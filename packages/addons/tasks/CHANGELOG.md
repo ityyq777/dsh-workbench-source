@@ -1,7 +1,17 @@
 # 任务插件 CHANGELOG
 
-> 包名：`dsh-workbench-tasks`；当前版本：5.20.3（以 `package.json` 为准）。
+> 包名：`dsh-workbench-tasks`；当前版本：5.20.4（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 5.20.4 — 2026-12-11
+
+窄屏记录页去掉按日期分段：记录平铺，顺序就是服务端分页的顺序。
+
+- 根因：用户反馈「任务记录页的窄屏设计不需要分组，就做记录的展示就行，有些过度设计了」。原来四档窄屏版式都按目标日期把一页记录切成逾期/今天/本周/稍后/已完成五段，段头粘性、可折叠、带计数，520–759 档还额外包一层分组卡并允许「就地新建到该段」。结果是：一条记录要先滚过段头才看得见；分段会按日期重排，跟服务端分页顺序不一致，翻页时同一段被拆到两页，「列表翻到哪了」没有稳定预期；段头折叠状态还要存进 nav 快照，换档后段头开合与数据无关地漂。
+- 修法：删掉 `views/narrow/sections.cjs`（分段、段头文案与 `bucketize`），窄档四档（≤519 单任务流、矮屏、520–759 双层列表、平板三栏中栏）统一走 `flow-kit.cjs` 的 `recordsNode` 平铺渲染——行顺序完全按数据层给的 `records` 顺序，不做二次排序；双层列表去掉分组卡与段内新建，新建统一走页脚主按钮；文案与日期工具落在新文件 `views/narrow/narrow-text.cjs`（`txt`/`todayISO`/`addDays`/`dayGap`/`dueText`/`isFinished`）。样式删掉 `.wbn-sec*`、`.wbn-card-group`、`.wbn-group-*` 与网格里的段组合，平铺容器换成 `.wbn-list`；卡片仍带 `dueText`（逾期 N 天/今天/明天/还有 N 天），信息量不靠段头补。
+- 决策：没有做「段头保留但默认全展开」的折中。段头哪怕常开也白占一行高度，且会让「第 N 条」这种位置读数在折叠态与展开态之间跳动；用户要的是记录本身。
+- 回归：`scripts/test/tasks-view/test-tasks-compact.mjs` 改为断言平铺语义（无 `wbn-sec-head`、无 `wbn-card-group`、行顺序等于数据顺序、双层列表有一层 `wbn-list`、退屏后行数回到 5），`scripts/test/tasks-form/test-tasks-review.mjs` 的 require 名单改到 `views/narrow/narrow-text.cjs`；`scripts/structure-map.json` 同步登记新文件。
+- 验证：390、600、834、844×390、1280×520 五档无段头无折叠；顺序与分页一致，下拉刷新与加载更多正常；空态/单条/长标题不再出现空空段头；320 无横滚。
 
 ## 5.20.3 — 2026-12-10
 

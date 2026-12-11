@@ -10,7 +10,7 @@ module.exports = function createThreePaneFlow(deps) {
   var React = deps.React;
   var h = React.createElement;
   var Icon = deps.Icon;
-  var SEC = require("./sections.cjs");
+  var TXT = require("./narrow-text.cjs");
   var kit = require("./flow-kit.cjs")(deps);
 
   function ThreePaneFlow(props) {
@@ -68,7 +68,7 @@ module.exports = function createThreePaneFlow(deps) {
           h(
             "div",
             { className: "wbn-scroll" },
-            h("div", { className: "wbn-pane-rows" }, flow.sectionsNode({
+            h("div", { className: "wbn-pane-rows" }, flow.recordsNode({
               row: flow.rows.CompactRow,
               checkable: true,
               onOpen: function (task) { flow.nav.setSelected(task.id); },

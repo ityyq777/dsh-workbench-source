@@ -5569,13 +5569,7 @@ var require_narrow_v2_styles = __commonJS({
       ".wbn-icon[aria-pressed=true]{background:color-mix(in oklab,var(--wb-accent) 16%,transparent);color:var(--wb-accent)}",
       ".wbn-link{border:0;background:transparent;padding:0;font:inherit;color:var(--wb-accent);cursor:pointer;text-decoration:underline}",
       // —— 分段头：粘性、带计数；点整行折叠，不是点小箭头 ——
-      ".wbn-sec{display:block}",
       // 结构元素多用 <button>：必须显式清掉 UA 的 2px outset 边框，否则深色下会出现一圈白框。
-      ".wbn-sec-head{display:flex;align-items:center;gap:8px;min-height:" + HIT + ";padding:0 12px;border:0;border-bottom:1px solid var(--wb-line);border-radius:0;background:color-mix(in oklab,var(--wb-card) 92%,var(--wb-surface));cursor:pointer;position:sticky;top:0;z-index:1}",
-      ".wbn-sec-name{font-size:12.5px;font-weight:600;letter-spacing:.02em}",
-      ".wbn-sec-count{min-width:20px;padding:0 6px;border-radius:9px;background:color-mix(in oklab,var(--wb-text,currentColor) 10%,transparent);color:var(--wb-muted);font-size:11.5px;line-height:18px;text-align:center;font-variant-numeric:tabular-nums}",
-      ".wbn-sec-body{display:block}",
-      ".wbn-sec[data-empty=true]{opacity:.6}",
       // —— 任务行：两行版（窄）与单行摘要版（中）共用勾选与尾部图标 ——
       ".wbn-row{display:flex;align-items:flex-start;gap:8px;padding:8px 10px 8px 6px;border-bottom:1px solid var(--wb-line);background:var(--wb-surface)}",
       ".wbn-row:hover{background:color-mix(in oklab,var(--wb-text,currentColor) 4%,var(--wb-surface))}",
@@ -5610,11 +5604,6 @@ var require_narrow_v2_styles = __commonJS({
       ".wbn-crow .wbn-main{flex-direction:row;align-items:center;gap:10px;overflow:hidden}.wbn-crow .wbn-title{flex:1;min-width:0}.wbn-crow .wbn-meta{flex:none;flex-wrap:nowrap;overflow:hidden}",
       ".wbn-crow.is-done .wbn-title{color:var(--wb-muted);text-decoration:line-through}",
       // —— 双层列表：分组卡 ——
-      ".wbn-groups{display:flex;flex-direction:column;gap:10px;padding:10px}",
-      ".wbn-card-group{border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-card);overflow:hidden}",
-      ".wbn-group-head{display:flex;align-items:center;gap:2px;padding-right:4px;border-bottom:1px solid var(--wb-line);background:var(--wb-card)}",
-      ".wbn-group-head .wbn-sec-head{flex:1;border:0;background:transparent;position:static}",
-      ".wbn-group-body{display:block}",
       // —— 时间线 / 工作区窄档：行是 <button>，UA 默认 inline-block，必须显式撑满 ——
       ".wbn-card{display:block;width:100%;box-sizing:border-box;padding:10px 14px;border:0;border-bottom:1px solid var(--wb-line);background:var(--wb-surface);color:inherit;text-align:left;font:inherit;cursor:pointer}",
       ".wbn-card:hover{background:var(--wb-card)}",
@@ -5691,15 +5680,13 @@ var require_narrow_v2_styles = __commonJS({
       ".wbn-selected{flex:1;font-size:12px;color:var(--wb-muted)}",
       // —— 短屏：只压头区与行高，不改结构 ——
       ".wbn-short .wbn-topbar{padding-top:2px;padding-bottom:2px}",
-      ".wbn-short .wbn-sec-head{min-height:var(--wb-ctl-h-md,32px)}",
       ".wbn-short .wbn-row{padding-top:5px;padding-bottom:5px}",
       ".wbn-short .wbn-summary{padding-top:8px}",
-      ".wbn-short .wbn-sec-body{max-height:34vh;overflow-y:auto;overscroll-behavior:contain}",
       // 矮屏最缺纵向空间：分段铺进自适应网格（列数由 CSS 算，壳不读宽度）。
+      // 记录平铺后的容器：窄档与矮屏都是一列，矮屏在宽容器里改多列 auto-fill。
+      ".wbn-list{display:flex;flex-direction:column;gap:8px;padding:10px}",
       ".wbn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;padding:8px}",
-      ".wbn-grid .wbn-sec{border:1px solid var(--wb-line);border-radius:10px;overflow:hidden;background:var(--wb-card)}",
       // 结构元素多用 <button>：必须显式清掉 UA 的 2px outset 边框，否则深色下会出现一圈白框。
-      ".wbn-grid .wbn-sec-head{position:static;border:0;border-bottom:1px solid var(--wb-line);border-radius:0}",
       // —— 三栏：目录 / 列表 / 详情同时可见 ——
       // 三栏宽度全用比例：窄档审计禁止「固定像素和 >340px」的栅格，太宽的平板按比例摊开即可。
       ".wbn-panes{display:grid;grid-template-columns:2fr 2.6fr 3fr;gap:0;flex:1;min-height:0;min-width:0;overflow:hidden}",
@@ -5709,7 +5696,6 @@ var require_narrow_v2_styles = __commonJS({
       ".wbn-pane-head strong{flex:1;min-width:0;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       ".wbn-tree-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 6px}",
       ".wbn-pane-rows{display:block}",
-      ".wbn-pane-list .wbn-sec-head{position:static}",
       // 目录栏只有 ~200px：宽档的树行会换行叠字，这里压成单行省略，描述与计数让位给名字。
       ".wbn-pane-tree .wbt-tree-row{font-size:12.5px;min-height:var(--wb-ctl-h-sm,26px)}",
       ".wbn-pane-tree .wbt-tn{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}",
@@ -11404,14 +11390,12 @@ var require_tasks_view = __commonJS({
   }
 });
 
-// packages/addons/tasks/client/views/narrow/sections.cjs
-var require_sections = __commonJS({
-  "packages/addons/tasks/client/views/narrow/sections.cjs"(exports2, module2) {
+// packages/addons/tasks/client/views/narrow/narrow-text.cjs
+var require_narrow_text = __commonJS({
+  "packages/addons/tasks/client/views/narrow/narrow-text.cjs"(exports2, module2) {
     "use strict";
-    var SECTIONS = ["overdue", "today", "week", "later", "done"];
     var LABELS = {
       zh: {
-        overdue: "\u903E\u671F",
         today: "\u4ECA\u5929",
         week: "\u672C\u5468",
         later: "\u7A0D\u540E",
@@ -11474,7 +11458,6 @@ var require_sections = __commonJS({
         noTimeline: "\u6CA1\u6709\u52A0\u5165\u65F6\u95F4\u7EBF",
         noWorkspace: "\u6CA1\u6709\u5173\u8054\u5DE5\u4F5C\u533A",
         noSource: "\u6CA1\u6709\u6765\u6E90\u4FE1\u606F",
-        emptySection: "\u8FD9\u4E00\u6BB5\u6CA1\u6709\u4EFB\u52A1",
         undo: "\u64A4\u9500",
         close: "\u5173\u95ED",
         titlePh: "\u8981\u505A\u4EC0\u4E48",
@@ -11555,7 +11538,6 @@ var require_sections = __commonJS({
         noTimeline: "Not in a timeline",
         noWorkspace: "No workspace linked",
         noSource: "No source info",
-        emptySection: "Nothing in this section",
         undo: "Undo",
         close: "Close",
         titlePh: "What to do",
@@ -11600,48 +11582,6 @@ var require_sections = __commonJS({
       var status = String(task && task.status);
       return status === "1" || status === "2" || status === "3";
     }
-    function bucketOf(task) {
-      if (isFinished(task)) return "done";
-      var gap = dayGap(task.targetDate);
-      if (gap === null) return "later";
-      if (gap < 0) return "overdue";
-      if (gap === 0) return "today";
-      if (gap <= 7) return "week";
-      return "later";
-    }
-    function compareInBucket(a, b, bucket) {
-      if (bucket === "done") {
-        var da = String(a.doneDate || a.shutdownDate || a.targetDate || "");
-        var db = String(b.doneDate || b.shutdownDate || b.targetDate || "");
-        if (da !== db) return da < db ? 1 : -1;
-      } else {
-        var ta = String(a.targetDate || "9999-12-31");
-        var tb = String(b.targetDate || "9999-12-31");
-        if (ta !== tb) return ta < tb ? -1 : 1;
-      }
-      var pa = Number(a.priority || 0);
-      var pb = Number(b.priority || 0);
-      if (pa !== pb) return pb - pa;
-      return String(a.id) < String(b.id) ? -1 : 1;
-    }
-    function bucketize(records) {
-      var buckets = {};
-      for (var i = 0; i < SECTIONS.length; i += 1) buckets[SECTIONS[i]] = [];
-      (records || []).forEach(function(task) {
-        buckets[bucketOf(task)].push(task);
-      });
-      var out = [];
-      for (var j = 0; j < SECTIONS.length; j += 1) {
-        var id = SECTIONS[j];
-        var tasks = buckets[id];
-        if (!tasks.length) continue;
-        tasks.sort(function(a, b) {
-          return compareInBucket(a, b, id);
-        });
-        out.push({ id, label: id, count: tasks.length, tasks });
-      }
-      return out;
-    }
     function dueText(task, lang) {
       var gap = dayGap(task.targetDate);
       if (!task.targetDate) return lang === "en" ? "No date" : "\u672A\u5B9A\u65E5\u671F";
@@ -11652,14 +11592,11 @@ var require_sections = __commonJS({
       return lang === "en" ? "in " + gap + "d" : gap + " \u5929\u540E";
     }
     module2.exports = {
-      SECTIONS,
       txt,
       todayISO,
       addDays,
       dayGap,
       isFinished,
-      bucketOf,
-      bucketize,
       dueText
     };
   }
@@ -12841,23 +12778,23 @@ var require_flow_kit = __commonJS({
     var QM = require_quick_menu();
     var G = require_gestures();
     var NAV = require_nav();
-    var SEC = require_sections();
+    var TXT = require_narrow_text();
     var CTX = { current: null };
     module2.exports = function createFlowKit(deps) {
       var React = deps.React;
       var h = React.createElement;
       var Icon2 = deps.Icon;
       var renderOverlays = deps.renderOverlays;
-      var panels = require_panels()({ React, Icon: Icon2, todayISO: SEC.todayISO, addDays: SEC.addDays });
-      var rows = require_row()({ React, Icon: Icon2, dueText: SEC.dueText, pClass: deps.pClass });
-      var compose = require_compose()({ React, Icon: Icon2, txt: SEC.txt, todayISO: SEC.todayISO, addDays: SEC.addDays });
+      var panels = require_panels()({ React, Icon: Icon2, todayISO: TXT.todayISO, addDays: TXT.addDays });
+      var rows = require_row()({ React, Icon: Icon2, dueText: TXT.dueText, pClass: deps.pClass });
+      var compose = require_compose()({ React, Icon: Icon2, txt: TXT.txt, todayISO: TXT.todayISO, addDays: TXT.addDays });
       var detail = require_detail()({
         React,
         Icon: Icon2,
-        txt: SEC.txt,
-        dueText: SEC.dueText,
-        dayGap: SEC.dayGap,
-        isFinished: SEC.isFinished,
+        txt: TXT.txt,
+        dueText: TXT.dueText,
+        dayGap: TXT.dayGap,
+        isFinished: TXT.isFinished,
         statusInfo: deps.statusInfo,
         pClass: deps.pClass,
         PathCrumbs: deps.PathCrumbs,
@@ -12892,7 +12829,7 @@ var require_flow_kit = __commonJS({
         var nav = NAV.navFor(m.api, { view: "tasks" });
         var snap = NAV.useNav(React, m.api, { view: "tasks" });
         var panelState = PS.usePanels(React, nav.panels);
-        var t = SEC.txt(lang);
+        var t = TXT.txt(lang);
         var quickState = React.useState(null);
         var quick = quickState[0];
         var setQuick = quickState[1];
@@ -12954,8 +12891,8 @@ var require_flow_kit = __commonJS({
           if (task) m.setTimelineTask(task);
         }
         function toggle(task) {
-          if (SEC.isFinished(task)) m.update(task, { type: "0", status: "0" });
-          else m.update(task, { type: "0", status: "2", date: SEC.todayISO() });
+          if (TXT.isFinished(task)) m.update(task, { type: "0", status: "0" });
+          else m.update(task, { type: "0", status: "2", date: TXT.todayISO() });
         }
         function openMenu(task, point) {
           setQuick({ task, x: point && point.clientX || 0, y: point && point.clientY || 0 });
@@ -13052,7 +12989,7 @@ var require_flow_kit = __commonJS({
         ctx.quickNode = function() {
           if (!quick || !quick.task) return null;
           var task = quick.task;
-          var done = SEC.isFinished(task);
+          var done = TXT.isFinished(task);
           var items = [
             {
               key: "toggle",
@@ -13237,59 +13174,31 @@ var require_flow_kit = __commonJS({
             )
           );
         };
-        ctx.sectionsNode = function(opts) {
+        ctx.recordsNode = function(opts) {
           var Row = opts && opts.row || rows.NarrowRow;
           var onOpen = opts && opts.onOpen || openDetail;
           var checkable = !opts || opts.checkable !== false;
-          var gapOf = SEC.dayGap;
           var records = m.data && m.data.records || [];
           if (!m.data && m.loading) return h("p", { className: "wbn-hint" }, t.loading);
           if (!records.length) return h("p", { className: "wbn-hint" }, t.noTask);
-          var groups = SEC.bucketize(records);
-          return groups.map(function(group) {
-            var open = nav.isOpen(group.id);
-            return h(
-              "section",
-              { key: group.id, className: "wbn-sec" + (open ? " is-open" : ""), "data-section": group.id },
-              h(
-                "button",
-                {
-                  type: "button",
-                  className: "wbn-sec-head",
-                  "aria-expanded": open ? "true" : "false",
-                  "data-wb-action": "toggle-section-" + group.id,
-                  onClick: function() {
-                    nav.toggleSection(group.id);
-                  }
-                },
-                h("span", { className: "wbn-sec-name" }, t[group.id]),
-                h("span", { className: "wbn-sec-count" }, group.count),
-                h(Icon2, { name: open ? "up" : "down", size: 14 })
-              ),
-              open ? h(
-                "div",
-                { className: "wbn-sec-body" },
-                group.tasks.map(function(task) {
-                  return h(Row, {
-                    key: String(task.id),
-                    task,
-                    lang,
-                    gap: gapOf(task.targetDate),
-                    t,
-                    selectionMode: m.selectionMode,
-                    checked: m.selectedIds ? m.selectedIds.has(String(task.id)) : false,
-                    checkable,
-                    onOpen,
-                    onToggle: toggle,
-                    onCheck: function(target) {
-                      m.toggleSelect(target.id);
-                    },
-                    onMenu: openMenu,
-                    disabled: false
-                  });
-                })
-              ) : null
-            );
+          return records.map(function(task) {
+            return h(Row, {
+              key: String(task.id),
+              task,
+              lang,
+              gap: TXT.dayGap(task.targetDate),
+              t,
+              selectionMode: m.selectionMode,
+              checked: m.selectedIds ? m.selectedIds.has(String(task.id)) : false,
+              checkable,
+              onOpen,
+              onToggle: toggle,
+              onCheck: function(target) {
+                m.toggleSelect(target.id);
+              },
+              onMenu: openMenu,
+              disabled: false
+            });
           });
         };
         ctx.overlaysNode = function() {
@@ -13318,7 +13227,7 @@ var require_three_pane = __commonJS({
       var React = deps.React;
       var h = React.createElement;
       var Icon2 = deps.Icon;
-      var SEC = require_sections();
+      var TXT = require_narrow_text();
       var kit = require_flow_kit()(deps);
       function ThreePaneFlow(props) {
         var m = props.model;
@@ -13379,7 +13288,7 @@ var require_three_pane = __commonJS({
               h(
                 "div",
                 { className: "wbn-scroll" },
-                h("div", { className: "wbn-pane-rows" }, flow.sectionsNode({
+                h("div", { className: "wbn-pane-rows" }, flow.recordsNode({
                   row: flow.rows.CompactRow,
                   checkable: true,
                   onOpen: function(task) {
@@ -13451,8 +13360,6 @@ var require_two_tier = __commonJS({
     module2.exports = function createTwoTierFlow(deps) {
       var React = deps.React;
       var h = React.createElement;
-      var Icon2 = deps.Icon;
-      var SEC = require_sections();
       var kit = require_flow_kit()(deps);
       function TwoTierFlow(props) {
         var m = props.model;
@@ -13471,73 +13378,11 @@ var require_two_tier = __commonJS({
           var el = scrollRef.current;
           if (el) el.scrollTop = flow.nav.scrollOf("flow");
         }, [flow.screen]);
-        function renderGroups() {
-          var records = m.data && m.data.records || [];
-          if (!records.length) return h("p", { className: "wbn-hint" }, t.noTask);
-          return SEC.bucketize(records).map(function(group) {
-            var open = flow.nav.isOpen(group.id);
-            var seed = group.id === "today" ? SEC.todayISO() : group.id === "week" ? SEC.addDays(7) : "";
-            return h(
-              "section",
-              { key: group.id, className: "wbn-card-group", "data-section": group.id },
-              h(
-                "div",
-                { className: "wbn-group-head" },
-                h(
-                  "button",
-                  {
-                    type: "button",
-                    className: "wbn-sec-head",
-                    "aria-expanded": open ? "true" : "false",
-                    "data-wb-action": "toggle-section-" + group.id,
-                    onClick: function() {
-                      flow.nav.toggleSection(group.id);
-                    }
-                  },
-                  h("span", { className: "wbn-sec-name" }, t[group.id]),
-                  h("span", { className: "wbn-sec-count" }, group.count),
-                  h(Icon2, { name: open ? "up" : "down", size: 14 })
-                ),
-                h(
-                  "button",
-                  {
-                    type: "button",
-                    className: "wbn-icon",
-                    "aria-label": t.newTask + " \xB7 " + t[group.id],
-                    onClick: function() {
-                      flow.openCompose("create");
-                      if (seed) flow.nav.saveDraft({ targetDate: seed });
-                    }
-                  },
-                  h(Icon2, { name: "plus", size: 15 })
-                )
-              ),
-              open ? h(
-                "div",
-                { className: "wbn-group-body" },
-                group.tasks.map(function(task) {
-                  return h(flow.rows.CompactRow, {
-                    key: String(task.id),
-                    task,
-                    lang,
-                    gap: SEC.dayGap(task.targetDate),
-                    t,
-                    // 520–759 与 ≤519 一致：行内不放勾选框，完成走长按菜单/详情页。
-                    checkable: false,
-                    selectionMode: m.selectionMode,
-                    checked: m.selectedIds ? m.selectedIds.has(String(task.id)) : false,
-                    onOpen: flow.openDetail,
-                    onToggle: flow.toggle,
-                    onCheck: function(target) {
-                      m.toggleSelect(target.id);
-                    },
-                    onMenu: flow.openMenu
-                  });
-                })
-              ) : null
-            );
-          });
-        }
+        var list = flow.recordsNode({
+          row: flow.rows.CompactRow,
+          checkable: false,
+          onOpen: flow.openDetail
+        });
         var main = screen ? screen : h(
           "div",
           { className: "wbn-screen", "data-wb-screen": "flow" },
@@ -13551,7 +13396,7 @@ var require_two_tier = __commonJS({
                 flow.nav.saveScroll("flow", event.currentTarget.scrollTop);
               }
             },
-            h("div", { className: "wbn-groups" }, renderGroups())
+            h("div", { className: "wbn-list" }, list)
           ),
           flow.footerNode()
         );
@@ -13623,7 +13468,7 @@ var require_single = __commonJS({
                 flow.nav.saveScroll("flow", event.currentTarget.scrollTop);
               }
             },
-            flow.sectionsNode({ row: flow.rows.NarrowRow, checkable: false })
+            flow.recordsNode({ row: flow.rows.NarrowRow, checkable: false })
           ),
           flow.footerNode()
         );
@@ -13689,7 +13534,7 @@ var require_short = __commonJS({
                 flow.nav.saveScroll("short", event.currentTarget.scrollTop);
               }
             },
-            h("div", { className: "wbn-grid" }, flow.sectionsNode({ row: flow.rows.NarrowRow, checkable: true }))
+            h("div", { className: "wbn-grid" }, flow.recordsNode({ row: flow.rows.NarrowRow, checkable: true }))
           ),
           flow.footerNode()
         );
@@ -15065,7 +14910,7 @@ var require_narrow_shell4 = __commonJS({
   var TimelineNarrowView = require_narrow_shell4()({ React, COPY, statusInfo, Icon: Icon2, injectCss });
   host.registerAddon({
     id: "wb-addon-tasks",
-    version: "5.20.3",
+    version: "5.20.4",
     icon: ICONS["list-checks"],
     // 贡献声明写在 registerAddon 里：卸载任务插件时宿主按 addonId 一起撤销，
     // 不会在邮件里留一个渲染即报错的孤儿按钮。

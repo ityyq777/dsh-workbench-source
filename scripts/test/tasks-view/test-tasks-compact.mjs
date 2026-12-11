@@ -167,14 +167,15 @@ const typeInto = (rt, node, value) => { node.props.onChange({ target: { value } 
   const model = makeModel();
   const tree = rt.mount(Flow, { model, lang: 'zh' });
   assert.equal(byClass(tree, 'wbn-root')[0].props['data-wb-layout'], 'narrow', '单任务流的档位标记');
-  // 分段：五个段头都带计数，未完成四段默认展开。
-  const heads = byClass(tree, 'wbn-sec-head');
-  assert.equal(heads.length, 5, '逾期/今天/本周/稍后/已完成五段');
-  assert.deepEqual(heads.map((node) => node.props['data-wb-action']), [
-    'toggle-section-overdue', 'toggle-section-today', 'toggle-section-week', 'toggle-section-later', 'toggle-section-done',
-  ]);
-  assert.deepEqual(byClass(tree, 'wbn-sec-count').map((node) => node.children[0]), [1, 1, 1, 1, 1]);
+  // 平铺：不再有段头与折叠，行顺序就是服务端分页给的顺序（11→15）。
+  assert.equal(byClass(tree, 'wbn-sec-head').length, 0, '记录页不再按日期切段');
+  assert.equal(byClass(tree, 'wbn-card-group').length, 0, '也不再有分组卡');
   assert.equal(byClass(tree, 'wbn-row').length, 5, '每行一件事');
+  assert.deepEqual(
+    byClass(tree, 'wbn-row').map((node) => node.props['data-task-id']),
+    ['11', '12', '13', '14', '15'],
+    '平铺顺序与服务端分页一致，不按日期重排',
+  );
 
   // 去掉行内完成勾选框（用户明确不要这个功能）：≤519 行内只剩「进详情 + 长按」两个入口，
   // 完成统一走长按菜单与详情页，所以这里断言「看得见的结果」——没有勾选框、行仍可点。
@@ -230,7 +231,8 @@ const typeInto = (rt, node, value) => { node.props.onChange({ target: { value } 
   const { rt, Flow } = loadFlow('two-tier');
   const tree = rt.mount(Flow, { model: makeModel(), lang: 'zh' });
   assert.equal(byClass(tree, 'wbn-root')[0].props['data-wb-layout'], 'compact');
-  assert.equal(byClass(tree, 'wbn-card-group').length, 5, '双层列表第一层是分组');
+  assert.equal(byClass(tree, 'wbn-card-group').length, 0, '双层列表也不再分组');
+  assert.equal(byClass(tree, 'wbn-list').length, 1, '记录放在一个平铺容器里');
   assert.equal(byClass(tree, 'wbn-crow').length, 5, '第二层是带摘要的行');
   assert.equal(byClass(tree, 'wbn-row').length, 0, '双层列表不渲染单任务流的版式');
   assert.equal(byClass(tree, 'wbn-check').length, 0, '520–759 行内同样不再渲染勾选框');
@@ -272,7 +274,7 @@ const typeInto = (rt, node, value) => { node.props.onChange({ target: { value } 
   // 分步屏单独挂载：屏栈里条件渲染会打乱垫片的 hook 槽位，分步行为在这里直接核对。
   const rt = createReact();
   Icon.rt = rt;
-  const SEC = loadCjs(join(TASKS, 'views/narrow/sections.cjs'), { react: rt.React });
+  const SEC = loadCjs(join(TASKS, 'views/narrow/narrow-text.cjs'), { react: rt.React });
   const calls = [];
   const api = { call(action, args) { calls.push({ action, args }); return Promise.resolve({ ok: true, result: {} }); } };
   const compose = loadCjs(join(TASKS, 'views/narrow/compose.cjs'), { react: rt.React })({
@@ -358,12 +360,12 @@ const typeInto = (rt, node, value) => { node.props.onChange({ target: { value } 
   const b = loadFlow('two-tier', shared);
   b.rt.mount(b.Flow, { model: makeModel({ api: navApi }), lang: 'zh' });
   assert.equal(byClass(b.rt.tree, 'wbn-seg').length, 5, '换到双层列表后详情屏还在');
-  assert.equal(byClass(b.rt.tree, 'wbn-card-group').length, 0, '有屏时主平面让位给屏栈');
+  assert.equal(byClass(b.rt.tree, 'wbn-crow').length, 0, '有屏时主平面让位给屏栈');
   // 退屏回到列表：同一份 nav 的返回栈，双层列表的分组又回来了。
   const close = findAll(b.rt.tree, (node) => node.props['data-wb-action'] === 'detail-back')[0];
   assert.ok(close, '详情顶栏有返回');
   click(b.rt, close);
-  assert.equal(byClass(b.rt.tree, 'wbn-card-group').length, 5, '返回后回到双层列表');
+  assert.equal(byClass(b.rt.tree, 'wbn-crow').length, 5, '返回后回到双层列表');
 }
 
 console.log('tasks narrow v2: OK');

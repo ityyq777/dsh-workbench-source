@@ -1,8 +1,9 @@
-// 520–759：双层列表。第一层是分组（分段卡），第二层是带摘要的行。
+// 520–759：单栏摘要列表（宽度只用来让一行多说一句）。
 //
 // 这一档多出来的宽度不用来开第二栏——520 宽分两栏每栏不到 260，标题必换行、日期必省略，
-// 比单栏更难读。宽度用在「一行里多说一句」：剩余天数、优先级、标签数、工作区数都在行内，
-// 每个分组还能就地新建到该段（今天的 + 就是今天到期的任务）。
+// 比单栏更难读。宽度用在「一行里多说一句」：剩余天数、优先级、标签数、工作区数都在行内。
+// 记录不分组：顺序就是数据层的顺序（与服务端分页一致），用户在手机上要的是「有哪些任务」，
+// 不是先认一遍段头再展开。
 "use strict";
 
 var G = require("../../../../lib/gestures.cjs");
@@ -10,8 +11,6 @@ var G = require("../../../../lib/gestures.cjs");
 module.exports = function createTwoTierFlow(deps) {
   var React = deps.React;
   var h = React.createElement;
-  var Icon = deps.Icon;
-  var SEC = require("./sections.cjs");
   var kit = require("./flow-kit.cjs")(deps);
 
   function TwoTierFlow(props) {
@@ -33,72 +32,13 @@ module.exports = function createTwoTierFlow(deps) {
       if (el) el.scrollTop = flow.nav.scrollOf("flow");
     }, [flow.screen]);
 
-    /** 分组卡：段头（名称/计数/该段新建） + 摘要行。 */
-    function renderGroups() {
-      var records = (m.data && m.data.records) || [];
-      if (!records.length) return h("p", { className: "wbn-hint" }, t.noTask);
-      return SEC.bucketize(records).map(function (group) {
-        var open = flow.nav.isOpen(group.id);
-        var seed = group.id === "today" ? SEC.todayISO() : group.id === "week" ? SEC.addDays(7) : "";
-        return h(
-          "section",
-          { key: group.id, className: "wbn-card-group", "data-section": group.id },
-          h(
-            "div",
-            { className: "wbn-group-head" },
-            h(
-              "button",
-              {
-                type: "button",
-                className: "wbn-sec-head",
-                "aria-expanded": open ? "true" : "false",
-                "data-wb-action": "toggle-section-" + group.id,
-                onClick: function () { flow.nav.toggleSection(group.id); },
-              },
-              h("span", { className: "wbn-sec-name" }, t[group.id]),
-              h("span", { className: "wbn-sec-count" }, group.count),
-              h(Icon, { name: open ? "up" : "down", size: 14 })
-            ),
-            h(
-              "button",
-              {
-                type: "button",
-                className: "wbn-icon",
-                "aria-label": t.newTask + " · " + t[group.id],
-                onClick: function () {
-                  flow.openCompose("create");
-                  if (seed) flow.nav.saveDraft({ targetDate: seed });
-                },
-              },
-              h(Icon, { name: "plus", size: 15 })
-            )
-          ),
-          open
-            ? h(
-                "div",
-                { className: "wbn-group-body" },
-                group.tasks.map(function (task) {
-                  return h(flow.rows.CompactRow, {
-                    key: String(task.id),
-                    task: task,
-                    lang: lang,
-                    gap: SEC.dayGap(task.targetDate),
-                    t: t,
-                    // 520–759 与 ≤519 一致：行内不放勾选框，完成走长按菜单/详情页。
-                    checkable: false,
-                    selectionMode: m.selectionMode,
-                    checked: m.selectedIds ? m.selectedIds.has(String(task.id)) : false,
-                    onOpen: flow.openDetail,
-                    onToggle: flow.toggle,
-                    onCheck: function (target) { m.toggleSelect(target.id); },
-                    onMenu: flow.openMenu,
-                  });
-                })
-              )
-            : null
-        );
-      });
-    }
+    // 记录平铺：520–759 比单栏多出来的宽度用在「一行多说一句」（剩余天数/优先级/标签数），
+    // 不再按日期切段。新建统一走页脚主按钮（footerNode 的 new-task），不再按段预填日期。
+    var list = flow.recordsNode({
+      row: flow.rows.CompactRow,
+      checkable: false,
+      onOpen: flow.openDetail,
+    });
 
     var main = screen
       ? screen
@@ -113,7 +53,7 @@ module.exports = function createTwoTierFlow(deps) {
               ref: scrollRef,
               onScroll: function (event) { flow.nav.saveScroll("flow", event.currentTarget.scrollTop); },
             },
-            h("div", { className: "wbn-groups" }, renderGroups())
+            h("div", { className: "wbn-list" }, list)
           ),
           flow.footerNode()
         );

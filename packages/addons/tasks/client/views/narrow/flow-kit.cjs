@@ -9,7 +9,7 @@ var PS = require("../../../../lib/panel-host.cjs");
 var QM = require("../../../../lib/quick-menu.cjs");
 var G = require("../../../../lib/gestures.cjs");
 var NAV = require("./nav.cjs");
-var SEC = require("./sections.cjs");
+var TXT = require("./narrow-text.cjs");
 
 // 面板正文按「声明」取：面板栈里存的是纯数据，正文在渲染时用当前模型拼出来，
 // 这样换档后旧栈里的面板也能继续渲染，而不是拿着上一层壳的闭包。
@@ -21,16 +21,16 @@ module.exports = function createFlowKit(deps) {
   var Icon = deps.Icon;
   var renderOverlays = deps.renderOverlays;
 
-  var panels = require("./panels.cjs")({ React: React, Icon: Icon, todayISO: SEC.todayISO, addDays: SEC.addDays });
-  var rows = require("./row.cjs")({ React: React, Icon: Icon, dueText: SEC.dueText, pClass: deps.pClass });
-  var compose = require("./compose.cjs")({ React: React, Icon: Icon, txt: SEC.txt, todayISO: SEC.todayISO, addDays: SEC.addDays });
+  var panels = require("./panels.cjs")({ React: React, Icon: Icon, todayISO: TXT.todayISO, addDays: TXT.addDays });
+  var rows = require("./row.cjs")({ React: React, Icon: Icon, dueText: TXT.dueText, pClass: deps.pClass });
+  var compose = require("./compose.cjs")({ React: React, Icon: Icon, txt: TXT.txt, todayISO: TXT.todayISO, addDays: TXT.addDays });
   var detail = require("./detail.cjs")({
     React: React,
     Icon: Icon,
-    txt: SEC.txt,
-    dueText: SEC.dueText,
-    dayGap: SEC.dayGap,
-    isFinished: SEC.isFinished,
+    txt: TXT.txt,
+    dueText: TXT.dueText,
+    dayGap: TXT.dayGap,
+    isFinished: TXT.isFinished,
     statusInfo: deps.statusInfo,
     pClass: deps.pClass,
     PathCrumbs: deps.PathCrumbs,
@@ -64,7 +64,7 @@ module.exports = function createFlowKit(deps) {
     var nav = NAV.navFor(m.api, { view: "tasks" });
     var snap = NAV.useNav(React, m.api, { view: "tasks" });
     var panelState = PS.usePanels(React, nav.panels);
-    var t = SEC.txt(lang);
+    var t = TXT.txt(lang);
     var quickState = React.useState(null);
     var quick = quickState[0];
     var setQuick = quickState[1];
@@ -134,8 +134,8 @@ module.exports = function createFlowKit(deps) {
     }
 
     function toggle(task) {
-      if (SEC.isFinished(task)) m.update(task, { type: "0", status: "0" });
-      else m.update(task, { type: "0", status: "2", date: SEC.todayISO() });
+      if (TXT.isFinished(task)) m.update(task, { type: "0", status: "0" });
+      else m.update(task, { type: "0", status: "2", date: TXT.todayISO() });
     }
 
     /** 长按：贴着触点弹就地动作菜单（改期/优先级/移表……），不走底 sheet。 */
@@ -237,7 +237,7 @@ module.exports = function createFlowKit(deps) {
     ctx.quickNode = function () {
       if (!quick || !quick.task) return null;
       var task = quick.task;
-      var done = SEC.isFinished(task);
+      var done = TXT.isFinished(task);
       var items = [
         {
           key: "toggle",
@@ -393,59 +393,31 @@ module.exports = function createFlowKit(deps) {
       );
     };
 
-    /** 分段列表：逾期/今天/本周/稍后/已完成，段头粘性、可折叠、带计数。 */
-    ctx.sectionsNode = function (opts) {
+    /** 记录平铺：顺序完全是数据层给的（与服务端分页一致），不再按日期切段、不带段头。 */
+    ctx.recordsNode = function (opts) {
       var Row = (opts && opts.row) || rows.NarrowRow;
       var onOpen = (opts && opts.onOpen) || openDetail;
-      // 勾选框由版式显式决定，缺省保留（矮屏与平板三栏不传，行为不变）。
+      // 勾选框由版式显式决定，缺省保留（矮屏与平板三栏面板里各自决定）。
       var checkable = !opts || opts.checkable !== false;
-      var gapOf = SEC.dayGap;
       var records = (m.data && m.data.records) || [];
       if (!m.data && m.loading) return h("p", { className: "wbn-hint" }, t.loading);
       if (!records.length) return h("p", { className: "wbn-hint" }, t.noTask);
-      var groups = SEC.bucketize(records);
-      return groups.map(function (group) {
-        var open = nav.isOpen(group.id);
-        return h(
-          "section",
-          { key: group.id, className: "wbn-sec" + (open ? " is-open" : ""), "data-section": group.id },
-          h(
-            "button",
-            {
-              type: "button",
-              className: "wbn-sec-head",
-              "aria-expanded": open ? "true" : "false",
-              "data-wb-action": "toggle-section-" + group.id,
-              onClick: function () { nav.toggleSection(group.id); },
-            },
-            h("span", { className: "wbn-sec-name" }, t[group.id]),
-            h("span", { className: "wbn-sec-count" }, group.count),
-            h(Icon, { name: open ? "up" : "down", size: 14 })
-          ),
-          open
-            ? h(
-                "div",
-                { className: "wbn-sec-body" },
-                group.tasks.map(function (task) {
-                  return h(Row, {
-                    key: String(task.id),
-                    task: task,
-                    lang: lang,
-                    gap: gapOf(task.targetDate),
-                    t: t,
-                    selectionMode: m.selectionMode,
-                    checked: m.selectedIds ? m.selectedIds.has(String(task.id)) : false,
-                    checkable: checkable,
-                    onOpen: onOpen,
-                    onToggle: toggle,
-                    onCheck: function (target) { m.toggleSelect(target.id); },
-                    onMenu: openMenu,
-                    disabled: false,
-                  });
-                })
-              )
-            : null
-        );
+      return records.map(function (task) {
+        return h(Row, {
+          key: String(task.id),
+          task: task,
+          lang: lang,
+          gap: TXT.dayGap(task.targetDate),
+          t: t,
+          selectionMode: m.selectionMode,
+          checked: m.selectedIds ? m.selectedIds.has(String(task.id)) : false,
+          checkable: checkable,
+          onOpen: onOpen,
+          onToggle: toggle,
+          onCheck: function (target) { m.toggleSelect(target.id); },
+          onMenu: openMenu,
+          disabled: false,
+        });
       });
     };
 

@@ -162,7 +162,7 @@
         "pad-shell.cjs": "views/shells/pad-shell.cjs",
         "narrow-v2-styles.cjs": "ui/narrow-v2-styles.cjs",
         "views/narrow/nav.cjs": "views/narrow/nav.cjs",
-        "views/narrow/sections.cjs": "views/narrow/sections.cjs",
+        "views/narrow/narrow-text.cjs": "views/narrow/narrow-text.cjs",
         "views/narrow/row.cjs": "views/narrow/row.cjs",
         "views/narrow/compose.cjs": "views/narrow/compose.cjs",
         "views/narrow/detail.cjs": "views/narrow/detail.cjs",
