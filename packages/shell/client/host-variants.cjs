@@ -40,6 +40,15 @@ var SettingsPad = require("./settings-pad.cjs");
 var ThemeWide = require("./theme-wide.cjs");
 var ThemeNarrow = require("./theme-narrow.cjs");
 var ThemeCompact = require("./theme-compact.cjs");
+var AccountWide = require("./account-wide.cjs");
+var AccountNarrow = require("./account-narrow.cjs");
+var AccountCompact = require("./account-compact.cjs");
+var AuditWide = require("./audit-wide.cjs");
+var AuditNarrow = require("./audit-narrow.cjs");
+var AuditCompact = require("./audit-compact.cjs");
+var ActionsWide = require("./actions-wide.cjs");
+var ActionsNarrow = require("./actions-narrow.cjs");
+var ActionsCompact = require("./actions-compact.cjs");
 
 /**
  * 页面 id → 变体声明。`id` 同时是页面标识（写进 `data-wb-variant` 的前缀），
@@ -99,6 +108,30 @@ var PAGES = {
     display: [
       { id: "compact", when: { maxWidth: 899 }, component: ThemeCompact.themeCompact },
       { id: "narrow", when: { maxWidth: 519 }, component: ThemeNarrow.themeNarrow },
+    ],
+  },
+  account: {
+    id: "account",
+    component: AccountWide.accountWide,
+    display: [
+      { id: "compact", when: { maxWidth: 759 }, component: AccountCompact.accountCompact },
+      { id: "narrow", when: { maxWidth: 519 }, component: AccountNarrow.accountNarrow },
+    ],
+  },
+  audit: {
+    id: "audit",
+    component: AuditWide.auditWide,
+    display: [
+      { id: "compact", when: { maxWidth: 759 }, component: AuditCompact.auditCompact },
+      { id: "narrow", when: { maxWidth: 519 }, component: AuditNarrow.auditNarrow },
+    ],
+  },
+  actions: {
+    id: "actions",
+    component: ActionsWide.actionsWide,
+    display: [
+      { id: "compact", when: { maxWidth: 759 }, component: ActionsCompact.actionsCompact },
+      { id: "narrow", when: { maxWidth: 519 }, component: ActionsNarrow.actionsNarrow },
     ],
   },
   views: {

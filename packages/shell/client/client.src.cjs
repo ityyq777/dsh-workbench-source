@@ -481,9 +481,7 @@ function currentLang() {
 }
 
 var systemTabs = require("./system-tabs.cjs")(react, jsx, useApi);
-var AccountTab = systemTabs.AccountTab;
 var BackupTab = systemTabs.BackupTab;
-var AuditTab = systemTabs.AuditTab;
 var homeCategory = require("./home-categories.cjs");
 var ViewTabs = require("./view-tabs.cjs")(react, pickTitle);
 // 窄档视图入口：宽 < 520 时页签收进顶栏的「⋯」，与第 6 条的顶栏预算共用同一个容器。
@@ -763,7 +761,17 @@ function WorkbenchPage(props) {
   }
 
   if (route === "roles") return h(require("./conversation/catalog.cjs"), { api: api, lang: lang, head: pageHead });
-  if (route === "actions") return SystemPages.actionsPage({ jsx: jsx, t: t, lang: lang, api: api, head: pageHead });
+  if (route === "actions") {
+    // 与账号、审计两页同一套裁决：页面自己按屏宽落到宽/紧凑/窄三档壳。宽档仍复用共享的
+    // Action 视图（左域右 action），窄档把域选择与搜索收进抽屉、action 改成卡片流；
+    // 已选域与搜索词在 actions-page.cjs 的容器里，换壳不会把用户勾好的域清回默认。
+    return jsx.jsx(require("./actions-page.cjs").HostActionsPage, {
+      jsx: jsx, React: react, h: h, api: api, t: t, lang: lang,
+      display: display, head: pageHead,
+      onBack: function () { go("home"); },
+      key: "actions",
+    });
+  }
   // 「数据」与「数据备份」已合并为同一个入口的两个页签；route==="backup" 保留为兼容入口
   // （旧书签、插件页的「先备份」），落到同一页并默认选中备份页签。
   // 必须按组件挂载（DataPagesView）：合并页工厂内部有 useState，直接调用会把 hook
@@ -777,9 +785,17 @@ function WorkbenchPage(props) {
     });
   }
   if (route === "audit") {
-    return jsx.jsxs("div", { className: "wb-root", children: [
-      jsx.jsxs("div", { className: "wb-inner wb-wide", children: [pageHead(t("tab_audit"), t("audit_desc")), jsx.jsx(AuditTab, { t: t, defaultPageSize: hostValues["ui.auditPageSize"] })] }),
-    ] });
+    // 页面自己按屏宽裁决到窄/紧凑/宽三档壳；筛选草稿、翻页与抽屉栈都在 audit-page.cjs 的容器里，
+    // 所以换壳（旋转、改窗口）不会把用户筛好的条件与第 5 页翻回默认。
+    return jsx.jsx(HostPages.PreferenceView, {
+      React: react,
+      component: require("./audit-page.cjs").HostAuditPage,
+      jsx: jsx, h: h, api: api, t: t, lang: lang,
+      display: display,
+      head: pageHead,
+      onBack: function () { go("home"); },
+      key: "audit",
+    });
   }
   if (route === "queue") {
     return jsx.jsx(require("./queue-host.cjs").QueueHost, {
@@ -835,9 +851,18 @@ function WorkbenchPage(props) {
     });
   }
   if (route === "account") {
-    return jsx.jsxs("div", { className: "wb-root", children: [
-      jsx.jsxs("div", { className: "wb-inner wb-wide", children: [pageHead(t("tab_account"), t("account_desc")), jsx.jsx(HostPages.PreferenceView, { React: react, component: AccountTab, api: api, t: t, lang: lang, openConfig: function () { go("config"); } }, "account")] }),
-    ] });
+    // 页面自己按屏宽裁决到窄/紧凑/宽三档壳；状态与取数在 account-page.cjs 的容器里，
+    // 换壳（旋转、改窗口）不会清掉登录表单与抽屉栈。PreferenceView 只补一份配置值。
+    return jsx.jsx(HostPages.PreferenceView, {
+      React: react,
+      component: require("./account-page.cjs").HostAccountPage,
+      jsx: jsx, h: h, api: api, t: t, lang: lang,
+      display: display,
+      head: pageHead,
+      openConfig: function () { go("config"); },
+      onBack: function () { go("home"); },
+      key: "account",
+    });
   }
   if (currentAddon) {
     var canRender = activeView && typeof activeView.component === "function";

@@ -122,7 +122,8 @@ const sync = {
   assert.match(network, /buildDeviceInfo\(\{/, "路由应复用 device-info 的组装函数");
   assert.match(network, /env: process\.env/, "环境信息由路由注入");
 
-  const tabs = readFileSync(resolve(ROOT, "packages/shell/client/system-tabs.cjs"), "utf8");
+  // 账号页的状态容器拆成独立文件后，取数在 account-page.cjs；这里按容器断言接线。
+  const tabs = readFileSync(resolve(ROOT, "packages/shell/client/account-page.cjs"), "utf8");
   assert.match(tabs, /api\.get\("\/device"\)/, "账号页应请求 /device");
   assert.match(tabs, /loadDevice\(\);/, "刷新时一并刷新设备信息");
   assert.match(tabs, /\/account"\)\.then/, "设备信息与 /account 并行请求，互不阻塞");

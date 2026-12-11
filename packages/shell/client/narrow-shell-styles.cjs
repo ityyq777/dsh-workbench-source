@@ -99,9 +99,25 @@ var CSS = [
   ".wbh-chip-btn.on{border-color:var(--wb-accent);color:var(--wb-accent)}",
   ".wbh-kv{display:flex;flex-direction:column;gap:3px;min-width:0}",
   ".wbh-kv-row{display:flex;align-items:baseline;gap:8px;min-width:0;font-size:12px}",
+  // 账号/审计两页的窄档壳根节点：一列纵向排布，撑满可用宽度（不做居中收窄）。
+  ".wbh-account,.wbh-audit,.wbh-actions{display:flex;flex-direction:column;min-width:0;min-height:0;height:100%}",
+  // 状态摘要卡：三行键值，行距紧一点，别让三行撑成一屏。
+  ".wbh-account-state{display:flex;flex-direction:column;gap:5px}",
+  // 记录卡：徽标在右、摘要可换行；时间与 actor 都在副行里，不挤标题。
+  ".wbh-audit-card{align-items:flex-start}",
+  ".wbh-audit-pager{align-items:center;flex-wrap:wrap}",
+  // 紧凑档（520–759）只是内容更宽：行更高、内边距更大，卡片数与窄档一致。
+  ".wbh-account-compact .wbh-row,.wbh-audit-compact .wbh-row{min-height:52px;padding:11px 12px}",
+  // Action 卡：名称与描述允许折行，右侧「来源 3/4」徽标不能被挤成竖排。
+  ".wbh-actions-card{align-items:flex-start}",
+  ".wbh-actions-card .wbh-row-title{font-family:var(--wb-mono,ui-monospace,monospace);overflow-wrap:anywhere}",
+  ".wbh-actions-card .wbh-badge{flex:none;white-space:nowrap}",
+  ".wbh-actions-compact .wbh-row{min-height:52px;padding:11px 12px}",
   ".wbh-kv-name{flex:0 0 auto;color:var(--wb-muted)}",
   ".wbh-kv-value{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
   ".wbh-row-card{cursor:pointer}",
+  // 入口卡右侧的箭头：只在「整行是一件事」的卡流里出现，颜色跟随主题。
+  ".wbh-arr{flex:none;font-size:16px;line-height:1;color:var(--wb-muted)}",
   ".wbh-more{width:100%;justify-content:center;margin-top:8px}",
   ".wbh-rows-grid{grid-template-columns:1fr}",
   ".wbh-json-sheet{display:flex;flex-direction:column;gap:8px;height:100%;min-height:0}",

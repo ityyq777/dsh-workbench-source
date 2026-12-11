@@ -83,13 +83,38 @@ try {
   // resolveHostVariant 返回宽档壳；所以凡是本测试点进去的页面，宽档壳都要登记进来，
   // 否则断言停在外壳元素上、看不到外壳内部的页头。插件页的宽档壳 addonsWide 只是
   // 一层转发（addonsWide → addonsPage），页头仍由 addonsPage 的 deps.head 渲染。
-  const HOST_SHELLS = new Set(["PageHost", "homeWide", "viewsWide", "dataWide", "queueWide", "addonsWide"]);
+  // 账号与审计页另有一层 PreferenceView：它挂载时异步读一次配置中心，桩里没有真实定时器，
+  // 直接把已知的 preferences 交给它的 component，断言仍落在真实的页面组件输出上。
+    // Action 权限页多一层状态容器（actions-page.cjs 的 HostActionsPage）：它持有所选域与抽屉栈，
+  // 桩里没有宽度，展开后落到宽档壳 actionsWide，页头仍由 deps.head 渲染。
+  const HOST_SHELLS = new Set(["PageHost", "homeWide", "viewsWide", "dataWide", "queueWide", "addonsWide", "auditWide", "accountWide", "actionsWide"]);
+  // 页面状态容器（actions-page.cjs 的 HostActionsPage、audit-page.cjs 的 HostAuditPage）各有
+  // 自己的 useState 序列：与首页共用一个槽数组会把「已选域」「筛选条件」读到路由 state 上，
+  // 所以给每次展开配一份独立状态池，只让路由 state 继续用宿主那份。
+  function callWithOwnState(fn, props) {
+    const pool = [];
+    let i = 0;
+    const local = Object.create(react);
+    local.useState = initial => {
+      const k = i++;
+      if (!(k in pool)) pool[k] = typeof initial === "function" ? initial() : initial;
+      return [pool[k], value => { pool[k] = typeof value === "function" ? value(pool[k]) : value; }];
+    };
+    return fn(Object.assign({}, props, { React: local }));
+  }
   function renderPage() {
     cursor = 0;
     const el = mainSlot();
     let page = el.type(el.props);
-    while (page && typeof page.type === "function" && HOST_SHELLS.has(page.type.name)) {
-      page = page.type(page.props);
+    while (page && typeof page.type === "function") {
+      const name = page.type.name;
+      if (name === "HostActionsPage") { page = callWithOwnState(page.type, page.props); continue; }
+      if (HOST_SHELLS.has(name)) { page = page.type(page.props); continue; }
+      if (name === "PreferenceView" && typeof page.props.component === "function") {
+        page = callWithOwnState(page.props.component, Object.assign({}, page.props, { preferences: {} }));
+        continue;
+      }
+      break;
     }
     return page;
   }

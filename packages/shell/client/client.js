@@ -1301,6 +1301,27 @@ var require_locale2 = __commonJS({
         search_partial: "\u90E8\u5206\u57DF\u641C\u7D22\u5931\u8D25",
         account_desc: "\u767B\u5F55\u4E91\u7AEF\u8D26\u53F7\uFF0C\u5907\u4EFD\u4E0E\u540C\u6B65\u6570\u636E",
         tab_actions: "Action \u6743\u9650",
+        action_domains: "\u57DF",
+        action_domains_pick: "\u5DF2\u9009 {n} \u4E2A\u57DF",
+        action_domains_all: "\u5168\u90E8\u57DF",
+        action_search: "\u641C\u7D22\u540D\u79F0\u3001\u63CF\u8FF0\u3001\u53C2\u6570",
+        action_count: "{n} \u4E2A action",
+        action_empty: "\u6CA1\u6709\u5339\u914D\u7684 action",
+        action_load_failed: "\u8BFB\u53D6 action \u6E05\u5355\u5931\u8D25",
+        action_retry: "\u91CD\u8BD5",
+        action_no_params: "\u65E0\u53C2\u6570",
+        action_params: "\u53C2\u6570",
+        action_param_required: "\u5FC5\u586B",
+        action_param_optional: "\u53EF\u9009",
+        action_origins: "\u5141\u8BB8\u6765\u6E90",
+        action_origins_hint: "\u52FE\u4E0A\u7684\u6765\u6E90\u624D\u80FD\u8C03\u7528\u8BE5 action\uFF0C\u5176\u4F59\u4F1A\u88AB ACTION_ORIGIN_DENIED \u62E6\u4E0B",
+        action_origins_saved: "\u5DF2\u66F4\u65B0\u5141\u8BB8\u6765\u6E90",
+        action_origins_saved_short: "\u5DF2\u4FDD\u5B58",
+        action_origins_saving: "\u4FDD\u5B58\u4E2D\u2026",
+        action_origins_failed: "\u66F4\u65B0\u5141\u8BB8\u6765\u6E90\u5931\u8D25",
+        action_origins_empty: "\u81F3\u5C11\u8981\u4FDD\u7559\u4E00\u4E2A\u6765\u6E90",
+        action_origins_pinned: "\u6765\u6E90\u56FA\u5B9A\uFF0C\u4E0D\u80FD\u4FEE\u6539",
+        action_done: "\u5B8C\u6210",
         actions_desc: "\u6309\u57DF\u67E5\u770B\u5DF2\u6CE8\u518C\u7684 action\uFF0C\u9010\u4E2A\u9009\u62E9\u5141\u8BB8\u7684\u8C03\u7528\u6765\u6E90\uFF08\u754C\u9762 / \u63D2\u4EF6 / agent / \u540C\u6B65\uFF09\uFF1B\u8BBE\u7F6E\u53EA\u5B58\u672C\u673A\u3001\u7ACB\u5373\u751F\u6548\uFF0C\u4E0D\u8FDB\u5907\u4EFD\u4E0E\u4E91\u540C\u6B65",
         tab_views: "\u89C6\u56FE",
         views_desc: "\u5BBF\u4E3B\u89C6\u89D2\u7684\u53EA\u8BFB\u8BCA\u65AD\uFF1A\u6BCF\u4E2A\u63D2\u4EF6\u6CE8\u518C\u4E86\u54EA\u4E9B\u89C6\u56FE\u3001\u58F0\u660E\u4E86\u51E0\u5957\u5F62\u6001\u3001\u6309\u4EC0\u4E48\u6761\u4EF6\u6311\uFF0C\u4EE5\u53CA\u5F53\u524D\u8BBE\u5907\u4F1A\u88AB\u89E3\u6790\u6210\u54EA\u4E00\u5957",
@@ -1414,6 +1435,8 @@ var require_locale2 = __commonJS({
         audit_all: "\u5168\u90E8",
         audit_ok_only: "\u53EA\u770B\u6210\u529F",
         audit_fail_only: "\u53EA\u770B\u5931\u8D25",
+        audit_result_ok: "\u6210\u529F",
+        audit_result_fail: "\u5931\u8D25",
         audit_q: "\u5173\u952E\u5B57",
         audit_since: "\u8D77\u59CB\u65E5\u671F",
         audit_until: "\u7ED3\u675F\u65E5\u671F",
@@ -1989,6 +2012,27 @@ var require_locale2 = __commonJS({
         search_partial: "Some domains failed",
         account_desc: "Sign in to back up and sync your data",
         tab_actions: "Action permissions",
+        action_domains: "Domains",
+        action_domains_pick: "{n} domains selected",
+        action_domains_all: "All domains",
+        action_search: "Search name, description, params",
+        action_count: "{n} actions",
+        action_empty: "No matching action",
+        action_load_failed: "Could not load the action list",
+        action_retry: "Retry",
+        action_no_params: "No parameters",
+        action_params: "Parameters",
+        action_param_required: "Required",
+        action_param_optional: "Optional",
+        action_origins: "Allowed origins",
+        action_origins_hint: "Only checked origins may call this action; the rest get ACTION_ORIGIN_DENIED",
+        action_origins_saved: "Allowed origins updated",
+        action_origins_saved_short: "Saved",
+        action_origins_saving: "Saving\u2026",
+        action_origins_failed: "Could not update allowed origins",
+        action_origins_empty: "Keep at least one origin",
+        action_origins_pinned: "Origins are fixed for this action",
+        action_done: "Done",
         actions_desc: "Browse actions by domain and pick which origins may call each one (UI / plugin / agent / sync); settings stay on this machine, apply immediately, and are never backed up or synced",
         tab_views: "Views",
         views_desc: "A read-only host-side diagnostic: which views each addon registered, which variants it declared, how they are selected, and what the current device resolves to",
@@ -2102,6 +2146,8 @@ var require_locale2 = __commonJS({
         audit_all: "All",
         audit_ok_only: "Succeeded",
         audit_fail_only: "Failed",
+        audit_result_ok: "Succeeded",
+        audit_result_fail: "Failed",
         audit_q: "Keyword",
         audit_since: "Since",
         audit_until: "Until",
@@ -5518,9 +5564,25 @@ var require_narrow_shell_styles = __commonJS({
       ".wbh-chip-btn.on{border-color:var(--wb-accent);color:var(--wb-accent)}",
       ".wbh-kv{display:flex;flex-direction:column;gap:3px;min-width:0}",
       ".wbh-kv-row{display:flex;align-items:baseline;gap:8px;min-width:0;font-size:12px}",
+      // 账号/审计两页的窄档壳根节点：一列纵向排布，撑满可用宽度（不做居中收窄）。
+      ".wbh-account,.wbh-audit,.wbh-actions{display:flex;flex-direction:column;min-width:0;min-height:0;height:100%}",
+      // 状态摘要卡：三行键值，行距紧一点，别让三行撑成一屏。
+      ".wbh-account-state{display:flex;flex-direction:column;gap:5px}",
+      // 记录卡：徽标在右、摘要可换行；时间与 actor 都在副行里，不挤标题。
+      ".wbh-audit-card{align-items:flex-start}",
+      ".wbh-audit-pager{align-items:center;flex-wrap:wrap}",
+      // 紧凑档（520–759）只是内容更宽：行更高、内边距更大，卡片数与窄档一致。
+      ".wbh-account-compact .wbh-row,.wbh-audit-compact .wbh-row{min-height:52px;padding:11px 12px}",
+      // Action 卡：名称与描述允许折行，右侧「来源 3/4」徽标不能被挤成竖排。
+      ".wbh-actions-card{align-items:flex-start}",
+      ".wbh-actions-card .wbh-row-title{font-family:var(--wb-mono,ui-monospace,monospace);overflow-wrap:anywhere}",
+      ".wbh-actions-card .wbh-badge{flex:none;white-space:nowrap}",
+      ".wbh-actions-compact .wbh-row{min-height:52px;padding:11px 12px}",
       ".wbh-kv-name{flex:0 0 auto;color:var(--wb-muted)}",
       ".wbh-kv-value{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       ".wbh-row-card{cursor:pointer}",
+      // 入口卡右侧的箭头：只在「整行是一件事」的卡流里出现，颜色跟随主题。
+      ".wbh-arr{flex:none;font-size:16px;line-height:1;color:var(--wb-muted)}",
       ".wbh-more{width:100%;justify-content:center;margin-top:8px}",
       ".wbh-rows-grid{grid-template-columns:1fr}",
       ".wbh-json-sheet{display:flex;flex-direction:column;gap:8px;height:100%;min-height:0}",
@@ -5790,23 +5852,6 @@ var require_styles3 = __commonJS({
       ".wb-audit-dim{opacity:.55}",
       ".wb-audit-pre{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;line-height:1.6;background:color-mix(in oklab,var(--wb-line) 18%,transparent);border-radius:8px;padding:9px 11px;margin:6px 0 4px}",
       ".wb-audit-pager{display:flex;align-items:center;gap:10px;margin-top:12px}",
-      // 窄档：六项筛选收进可开合面板；记录表把每行拆成「字段名 + 值」的卡片，不再横向滚动。
-      ".wb-audit-filter-toggle{display:none;margin-left:auto}",
-      "[data-wb-lt760] .wb-audit-filter-toggle{display:inline-flex;min-height:30px;padding:0 10px;font-size:12px}",
-      '[data-wb-lt760] .wb-audit-filters[data-collapsed="1"]{display:none}',
-      "[data-wb-lt760] .wb-audit-filters{gap:8px;margin-top:8px}",
-      "[data-wb-lt760] .wb-audit-field{flex:1 1 100%;font-size:11px}",
-      "[data-wb-lt760] .wb-audit-table{display:block;width:auto}",
-      "[data-wb-lt760] .wb-audit-table thead{display:none}",
-      "[data-wb-lt760] .wb-audit-table tbody{display:block}",
-      "[data-wb-lt760] .wb-audit-table tr{display:block;margin-bottom:8px;padding:8px 10px;border:1px solid var(--wb-line);border-radius:9px;background:var(--wb-card)}",
-      "[data-wb-lt760] .wb-audit-table tr:hover td{background:none}",
-      "[data-wb-lt760] .wb-audit-table td{display:flex;align-items:baseline;gap:10px;padding:2px 0;border:0;min-width:0;white-space:normal;overflow-wrap:anywhere}",
-      "[data-wb-lt760] .wb-audit-table td[data-label]::before{content:attr(data-label);flex:0 0 60px;font-size:11px;color:var(--wb-muted)}",
-      "[data-wb-lt760] .wb-audit-table td[colspan]{display:block;padding-top:6px}",
-      "[data-wb-lt760] .wb-audit-table .wb-audit-pre{margin:4px 0 0}",
-      "[data-wb-lt760] .wb-audit-summary{font-size:11px}",
-      "[data-wb-lt760] .wb-audit-pager{gap:8px;flex-wrap:wrap}",
       ".wb-sync-status{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;opacity:.7;margin-top:10px;line-height:1.6}",
       ".wb-sync-status b{font-weight:600;opacity:.9}",
       ".wb-conflict{display:flex;flex-direction:column;gap:8px;padding:10px 0;border-top:1px solid var(--wb-line);font-size:12px}",
@@ -6168,16 +6213,7 @@ var require_styles3 = __commonJS({
       ".wb-device-kv.bad .wb-device-v{color:var(--wb-danger)}",
       ".wb-device-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;padding:1px 6px;border:1px solid var(--wb-line);border-radius:6px;background:color-mix(in oklab,currentColor 4%,transparent)}",
       ".wb-device-copy-btn{font-size:11px;padding:1px 6px}",
-      // 窄档账号页：首屏先回答「登录了没 / 连的是哪朵云 / 上次何时同步」，登录表单收进按钮；
-      // 宽档这两条状态规则都不命中（摘要默认 display:none），页面外观不变。
-      ".wb-acct-summary{display:none}",
-      "[data-wb-lt760] .wb-acct-summary{display:flex;flex-direction:column;gap:5px}",
-      ".wb-acct-summary-line{font-size:12px;line-height:1.5;overflow-wrap:anywhere}",
-      ".wb-acct-login-toggle{display:none}",
-      "[data-wb-lt760] .wb-acct-login-toggle{display:inline-flex;min-height:30px;padding:0 10px;font-size:12px}",
-      '[data-wb-lt760] .wb-acct-login[data-collapsed="1"]{display:none}',
-      "[data-wb-lt760] .wb-stack{gap:8px;min-width:0}",
-      "[data-wb-lt760] .wb-stack>.wb-card{min-width:0;padding:12px}",
+      // 账号页窄档的形态切换交给 account-cards.cjs 的独立壳，这里不再用 CSS 藏结构。
       "[data-wb-lt760] .wb-sync-nums{flex-wrap:wrap}",
       ".wb-device-failed-chip{font-size:12px;padding:1px 8px;border:1px solid var(--wb-danger);border-radius:999px;background:transparent;color:inherit;cursor:pointer}",
       ".wb-device-failed-chip:hover{background:color-mix(in oklab,var(--wb-danger) 12%,transparent)}",
@@ -7229,74 +7265,52 @@ var require_action_domain_picker = __commonJS({
         var allPicked = domains.length > 0 && domains.every(function(d) {
           return picked.indexOf(d.id) >= 0;
         });
-        var foldState = React.useState(false);
-        var open = foldState[0];
-        var setOpen = foldState[1];
-        var summary = t.count(picked.length, domains.length);
         function emit(next) {
           if (typeof props.onChange === "function") props.onChange(next);
         }
         return h2(
           "aside",
-          { className: P + "-domains", "data-domain-picker": "1", "data-collapsed": open ? "0" : "1" },
-          h2(
-            "button",
-            {
-              type: "button",
-              className: P + "-domains-toggle",
-              "aria-expanded": open,
-              "data-domain-toggle": "1",
-              onClick: function() {
-                setOpen(!open);
-              }
-            },
-            h2("span", { className: P + "-domains-toggle-text" }, t.title + " \xB7 " + summary),
-            h2("span", { className: P + "-domains-caret", "aria-hidden": "true" }, open ? "\u25BE" : "\u25B8")
-          ),
+          { className: P + "-domains", "data-domain-picker": "1" },
           h2(
             "div",
-            { className: P + "-domains-body" },
-            h2(
-              "div",
-              { className: P + "-domains-head" },
-              h2("strong", { className: P + "-domains-title" }, t.title),
-              h2("span", { className: P + "-none" }, summary)
-            ),
-            domains.length ? h2(
+            { className: P + "-domains-head" },
+            h2("strong", { className: P + "-domains-title" }, t.title),
+            h2("span", { className: P + "-none" }, t.count(picked.length, domains.length))
+          ),
+          domains.length ? h2(
+            "label",
+            { className: P + "-domain " + P + "-domain-all" },
+            h2("input", {
+              type: "checkbox",
+              checked: allPicked,
+              "data-domain-all": "1",
+              "aria-label": t.selectAll,
+              onChange: function() {
+                emit(allPicked ? [] : domains.map(function(d) {
+                  return d.id;
+                }));
+              }
+            }),
+            h2("span", { className: P + "-domain-name" }, t.selectAll)
+          ) : h2("div", { className: P + "-none" }, t.empty),
+          domains.map(function(d) {
+            return h2(
               "label",
-              { className: P + "-domain " + P + "-domain-all" },
+              { className: P + "-domain", key: d.id, title: d.id },
               h2("input", {
                 type: "checkbox",
-                checked: allPicked,
-                "data-domain-all": "1",
-                "aria-label": t.selectAll,
+                checked: picked.indexOf(d.id) >= 0,
+                "data-domain": d.id,
                 onChange: function() {
-                  emit(allPicked ? [] : domains.map(function(d) {
-                    return d.id;
-                  }));
+                  emit(picked.indexOf(d.id) >= 0 ? picked.filter(function(id) {
+                    return id !== d.id;
+                  }) : picked.concat([d.id]));
                 }
               }),
-              h2("span", { className: P + "-domain-name" }, t.selectAll)
-            ) : h2("div", { className: P + "-none" }, t.empty),
-            domains.map(function(d) {
-              return h2(
-                "label",
-                { className: P + "-domain", key: d.id, title: d.id },
-                h2("input", {
-                  type: "checkbox",
-                  checked: picked.indexOf(d.id) >= 0,
-                  "data-domain": d.id,
-                  onChange: function() {
-                    emit(picked.indexOf(d.id) >= 0 ? picked.filter(function(id) {
-                      return id !== d.id;
-                    }) : picked.concat([d.id]));
-                  }
-                }),
-                h2("span", { className: P + "-domain-name" }, d.title || d.id),
-                typeof d.actionCount === "number" ? h2("span", { className: P + "-domain-count" }, String(d.actionCount)) : null
-              );
-            })
-          )
+              h2("span", { className: P + "-domain-name" }, d.title || d.id),
+              typeof d.actionCount === "number" ? h2("span", { className: P + "-domain-count" }, String(d.actionCount)) : null
+            );
+          })
         );
       };
     };
@@ -7336,12 +7350,6 @@ var require_action_schema_style = __commonJS({
         "." + P + "-domain-name{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}",
         "." + P + "-domain-count{flex:none;color:var(--dsw-alias-label-tertiary,inherit);font-size:11px;font-variant-numeric:tabular-nums}",
         "." + P + "-domain-all{font-weight:620;border-bottom:" + hairline + ";border-radius:7px 7px 0 0;margin-bottom:3px;padding-bottom:7px}",
-        // 窄档摘要按钮：宽档隐藏（清单常显），窄档才出现，点一下就地展开域清单。
-        "." + P + "-domains-toggle{display:none;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:7px 9px;border:1px solid var(--wb-border,#e3e5e9);border-radius:8px;background:var(--wb-surface,var(--dsw-alias-bg-layer-1,transparent));color:inherit;font:inherit;font-size:12.5px;text-align:left;cursor:pointer}",
-        "." + P + "-domains-toggle:hover{background:var(--dsw-alias-interactive-bg-hover,color-mix(in oklab,currentColor 5%,transparent))}",
-        "." + P + "-domains-toggle:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
-        "." + P + "-domains-toggle-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-        "." + P + "-domains-caret{flex:none;font-size:10px;color:var(--dsw-alias-label-tertiary,inherit)}",
         "." + P + "-list{display:flex;flex-direction:column;gap:8px}",
         "." + P + "-card{border:1px solid var(--wb-border,#e3e5e9);border-radius:10px;padding:10px 12px;background:var(--wb-surface,var(--dsw-alias-bg-layer-1,transparent));display:flex;flex-direction:column;gap:8px;min-width:0}",
         "." + P + "-cardhead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px}",
@@ -7378,7 +7386,7 @@ var require_action_schema_style = __commonJS({
         "." + P + "-toast{position:sticky;bottom:8px;align-self:flex-start;border-radius:999px;padding:3px 10px;background:var(--dsw-alias-bg-skeleton,#f2f3f5);font-size:11.5px;max-width:100%}",
         // 窄屏：五列参数表压成一列会丢失列名、且 table 布局按最小内容宽度撑破容器，
         // 这里整体改成块级网格：每行 = 名称 / 类型 / 必填 + 约束行 + 说明行，行间用细线分隔。
-        ":where([data-wb-lt760]) ." + P + "-split{grid-template-columns:minmax(0,1fr)}:where([data-wb-lt760]) ." + P + "-domains{position:static;max-height:none}:where([data-wb-lt760]) ." + P + "-domains-toggle{display:flex}:where([data-wb-lt760]) ." + P + '-domains[data-collapsed="1"] .' + P + "-domains-body{display:none}:where([data-wb-lt760]) ." + P + '-domains[data-collapsed="0"] .' + P + "-domains-body{max-height:min(45vh,320px);overflow:auto;overscroll-behavior:contain}:where([data-wb-lt760]) ." + P + "-domains-head{padding:6px 4px 6px}:where([data-wb-lt760]) ." + P + "-toast{max-width:100%;overflow-wrap:anywhere}:where([data-wb-lt760]) ." + P + "-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}:where([data-wb-lt760]) ." + P + "-search{grid-column:1/-1}:where([data-wb-lt760]) ." + P + "-toolbar>label{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:0}:where([data-wb-lt760]) ." + P + "-toolbar select{width:100%;min-width:0}:where([data-wb-lt760]) ." + P + "-cardhead{grid-template-columns:minmax(0,1fr);row-gap:6px}:where([data-wb-lt760]) ." + P + "-origins{justify-content:flex-start}:where([data-wb-lt760]) ." + P + "-table{display:block}:where([data-wb-lt760]) ." + P + "-table thead{display:none}:where([data-wb-lt760]) ." + P + "-table tbody{display:block}:where([data-wb-lt760]) ." + P + '-table tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"name type need" "extra extra extra" "desc desc desc";column-gap:8px;padding:9px 0;border-top:' + hairline + "}:where([data-wb-lt760]) ." + P + "-table tr:first-child{border-top:0;padding-top:2px}:where([data-wb-lt760]) ." + P + "-table tr:last-child{padding-bottom:2px}:where([data-wb-lt760]) ." + P + "-table td{display:block;border:0;padding:0;min-width:0}:where([data-wb-lt760]) ." + P + "-table td:empty{display:none}:where([data-wb-lt760]) ." + P + "-pname{grid-area:name;font-weight:640}:where([data-wb-lt760]) ." + P + "-ptype{grid-area:type;justify-self:start;align-self:center;color:var(--dsw-alias-label-tertiary,inherit)}:where([data-wb-lt760]) ." + P + "-pneed{grid-area:need;justify-self:end;align-self:center;font-size:11px;line-height:1.6;white-space:nowrap}:where([data-wb-lt760]) ." + P + "-pextra{grid-area:extra;margin-top:3px;color:var(--dsw-alias-label-secondary,inherit);line-height:1.55}:where([data-wb-lt760]) ." + P + "-pdesc{grid-area:desc;margin-top:3px;color:var(--dsw-alias-label-secondary,inherit);line-height:1.55}",
+        ":where([data-wb-lt760]) ." + P + "-split{grid-template-columns:minmax(0,1fr)}:where([data-wb-lt760]) ." + P + "-domains{position:static;max-height:180px}:where([data-wb-lt760]) ." + P + "-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}:where([data-wb-lt760]) ." + P + "-search{grid-column:1/-1}:where([data-wb-lt760]) ." + P + "-toolbar>label{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:0}:where([data-wb-lt760]) ." + P + "-toolbar select{width:100%;min-width:0}:where([data-wb-lt760]) ." + P + "-cardhead{grid-template-columns:minmax(0,1fr);row-gap:6px}:where([data-wb-lt760]) ." + P + "-origins{justify-content:flex-start}:where([data-wb-lt760]) ." + P + "-table{display:block}:where([data-wb-lt760]) ." + P + "-table thead{display:none}:where([data-wb-lt760]) ." + P + "-table tbody{display:block}:where([data-wb-lt760]) ." + P + '-table tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"name type need" "extra extra extra" "desc desc desc";column-gap:8px;padding:9px 0;border-top:' + hairline + "}:where([data-wb-lt760]) ." + P + "-table tr:first-child{border-top:0;padding-top:2px}:where([data-wb-lt760]) ." + P + "-table tr:last-child{padding-bottom:2px}:where([data-wb-lt760]) ." + P + "-table td{display:block;border:0;padding:0;min-width:0}:where([data-wb-lt760]) ." + P + "-table td:empty{display:none}:where([data-wb-lt760]) ." + P + "-pname{grid-area:name;font-weight:640}:where([data-wb-lt760]) ." + P + "-ptype{grid-area:type;justify-self:start;align-self:center;color:var(--dsw-alias-label-tertiary,inherit)}:where([data-wb-lt760]) ." + P + "-pneed{grid-area:need;justify-self:end;align-self:center;font-size:11px;line-height:1.6;white-space:nowrap}:where([data-wb-lt760]) ." + P + "-pextra{grid-area:extra;margin-top:3px;color:var(--dsw-alias-label-secondary,inherit);line-height:1.55}:where([data-wb-lt760]) ." + P + "-pdesc{grid-area:desc;margin-top:3px;color:var(--dsw-alias-label-secondary,inherit);line-height:1.55}",
         // 中等宽度（521–760px）三个筛选项正好排成一行，避免第三项独占一行显得参差。
         ":where([data-wb-lt760]:not([data-wb-lt480])){." + P + "-toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}}",
         ":where([data-wb-lt420]) ." + P + "-toolbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}:where([data-wb-lt420]) ." + P + "-card{padding:10px}:where([data-wb-lt420]) ." + P + "-table tr{padding:8px 0}"
@@ -8051,9 +8059,9 @@ var require_action_schema_view = __commonJS({
   }
 });
 
-// packages/shell/client/system-pages.cjs
-var require_system_pages = __commonJS({
-  "packages/shell/client/system-pages.cjs"(exports2, module2) {
+// packages/shell/client/actions-wide.cjs
+var require_actions_wide = __commonJS({
+  "packages/shell/client/actions-wide.cjs"(exports2, module2) {
     "use strict";
     var createActionSchemaView = require_action_schema_view();
     var ACTION_SCHEMA_VIEW = null;
@@ -8068,23 +8076,37 @@ var require_system_pages = __commonJS({
       }
       return ACTION_SCHEMA_VIEW;
     }
-    function actionsPage(deps) {
-      var jsx2 = deps.jsx;
-      var t = deps.t;
-      var lang = deps.lang;
-      var api = deps.api;
-      var View = actionSchemaView();
-      var hostApi = {
+    function hostApiOf(api) {
+      return {
         call: function(action, args) {
           return api.post("/domains/wb-shell/actions/" + encodeURIComponent(action), args || {});
         }
       };
-      return jsx2.jsxs("div", { className: "wb-root", children: [
-        jsx2.jsxs("div", { className: "wb-inner wb-wide", children: [
+    }
+    function actionsWide(deps) {
+      var jsx2 = deps.jsx;
+      var t = deps.t;
+      var View = actionSchemaView();
+      var hostApi = deps.hostApi || hostApiOf(deps.api);
+      return jsx2.jsxs("div", {
+        className: "wb-root",
+        "data-wb-variant": deps.variant || "actions.wide",
+        children: [jsx2.jsxs("div", { className: "wb-inner wb-wide", children: [
           deps.head(t("tab_actions"), t("actions_desc")),
-          jsx2.jsx(View, { api: hostApi, lang })
-        ] })
-      ] });
+          jsx2.jsx(View, { api: hostApi, lang: deps.lang })
+        ] })]
+      });
+    }
+    module2.exports = { actionsWide, hostApiOf, actionSchemaView };
+  }
+});
+
+// packages/shell/client/system-pages.cjs
+var require_system_pages = __commonJS({
+  "packages/shell/client/system-pages.cjs"(exports2, module2) {
+    "use strict";
+    function actionsPage(deps) {
+      return require_actions_wide().actionsWide(deps);
     }
     function manageCards(deps) {
       var t = deps.t;
@@ -19137,6 +19159,1456 @@ var require_theme_compact = __commonJS({
   }
 });
 
+// packages/shell/client/device-card.cjs
+var require_device_card = __commonJS({
+  "packages/shell/client/device-card.cjs"(exports2, module2) {
+    "use strict";
+    var Clip = require_clipboard();
+    function bytesText(size) {
+      var n = Number(size) || 0;
+      if (n < 1024) return n + " B";
+      if (n < 1024 * 1024) return (n / 1024).toFixed(1) + " KB";
+      if (n < 1024 * 1024 * 1024) return (n / 1024 / 1024).toFixed(1) + " MB";
+      return (n / 1024 / 1024 / 1024).toFixed(2) + " GB";
+    }
+    function agoText(t, value) {
+      var ts = Number(value) || 0;
+      if (!ts) return t("device_never");
+      var diff = Math.max(0, Date.now() - ts);
+      var minute = 6e4, hour = 36e5, day = 864e5;
+      if (diff < minute) return t("time_ago_just");
+      if (diff < hour) return t("time_ago_min").replace("{n}", String(Math.floor(diff / minute)));
+      if (diff < day) return t("time_ago_hour").replace("{n}", String(Math.floor(diff / hour)));
+      return t("time_ago_day").replace("{n}", String(Math.floor(diff / day)));
+    }
+    var MODE_KEYS = { none: "cloud_mode_none", private: "cloud_mode_private", shared: "cloud_mode_shared" };
+    module2.exports = function createDeviceCards(react2, jsx2) {
+      function kv(label, value, tone) {
+        return jsx2.jsxs("div", { className: "wb-device-kv" + (tone ? " " + tone : ""), children: [
+          jsx2.jsx("span", { className: "wb-device-k", children: label }),
+          jsx2.jsx("span", { className: "wb-device-v", children: value })
+        ] });
+      }
+      function copyValue(label, shown, full, props) {
+        var t = props.t;
+        var key = "c:" + label;
+        var isCopied = props.copied === key;
+        return jsx2.jsxs("div", { className: "wb-device-kv wb-device-copy", children: [
+          jsx2.jsx("span", { className: "wb-device-k", children: label }),
+          jsx2.jsx("span", { className: "wb-device-v", children: [
+            jsx2.jsx("code", { className: "wb-device-code", children: shown }),
+            jsx2.jsx("button", {
+              type: "button",
+              className: "wb-btn ghost wb-device-copy-btn",
+              onClick: function() {
+                props.onCopy(key, full);
+              },
+              children: isCopied ? t("device_copied") : t("device_copy"),
+              title: t("device_copy") + " " + label
+            })
+          ] })
+        ] });
+      }
+      function DeviceCard(props) {
+        var t = props.t;
+        var dev = props.device;
+        var head = jsx2.jsxs("div", { className: "wb-device-head", children: [
+          jsx2.jsx("b", { children: t("device_current") }),
+          jsx2.jsx("span", { className: "wb-hint", children: t("device_local_hint") }),
+          jsx2.jsx("button", { type: "button", className: "wb-btn ghost", onClick: props.onRefresh, children: t("device_refresh") })
+        ] });
+        if (!dev) return jsx2.jsxs("div", { className: "wb-card wb-device-card", children: [head, jsx2.jsx("div", { className: "wb-msg", children: t("device_loading") })] });
+        if (dev.ok === false) return jsx2.jsxs("div", { className: "wb-card wb-device-card", children: [head, jsx2.jsx("div", { className: "wb-err", children: String(dev.error || t("device_read_failed")) })] });
+        var syncFailed = (dev.failed_tables || []).length > 0;
+        var rowFailed = Number(dev.row_failures_total) || 0;
+        var who = jsx2.jsxs("div", { className: "wb-device-sec", children: [
+          jsx2.jsx("span", { className: "wb-device-sec-title", children: t("device_sec_local") }),
+          jsx2.jsxs("div", { className: "wb-device-grid", children: [
+            kv(t("device_display_name"), dev.device_name || t("device_name")),
+            copyValue(t("device_id"), dev.device_id_masked || "\u2014", dev.device_id || "", props),
+            kv(t("device_runtime"), [dev.platform, dev.arch, dev.node].filter(Boolean).join(" \xB7 ") || "\u2014"),
+            kv(t("device_host_version"), dev.shell_version || "\u2014"),
+            kv(t("device_dsh_version"), dev.dsh_version || "\u2014"),
+            kv(t("device_profile"), dev.profile || "\u2014"),
+            copyValue(t("device_data_dir"), dev.data_dir || "\u2014", dev.data_dir || "", props),
+            kv(t("device_db"), bytesText(dev.db_bytes) + " \xB7 " + (Number(dev.table_count) || 0) + " " + t("device_tables"))
+          ] })
+        ] });
+        var cloud = jsx2.jsxs("div", { className: "wb-device-sec", children: [
+          jsx2.jsx("span", { className: "wb-device-sec-title", children: t("device_sec_cloud") }),
+          jsx2.jsxs("div", { className: "wb-device-grid", children: [
+            kv(t("device_cloud_mode"), t(MODE_KEYS[dev.cloud_mode] || MODE_KEYS.none)),
+            dev.cloud_url ? copyValue(t("device_cloud_url"), dev.cloud_url, dev.cloud_url, props) : kv(t("device_cloud_url"), "\u2014"),
+            kv(t("device_user"), dev.user_id || "\u2014"),
+            kv(t("device_protocol"), "v" + (Number(dev.protocol) || 0) + (dev.epoch ? " \xB7 " + dev.epoch : ""))
+          ] })
+        ] });
+        var sync = jsx2.jsxs("div", { className: "wb-device-sec", children: [
+          jsx2.jsx("span", { className: "wb-device-sec-title", children: t("device_sec_sync") }),
+          jsx2.jsxs("div", { className: "wb-device-grid", children: [
+            kv(t("device_last_sync"), agoText(t, dev.last_sync_at)),
+            kv(t("device_last_result"), dev.last_sync_at ? dev.last_sync_ok ? t("device_ok") : t("device_failed") : "\u2014", dev.last_sync_at && !dev.last_sync_ok ? "bad" : ""),
+            kv(t("device_conflicts"), String(Number(dev.conflicts) || 0)),
+            kv(t("device_dead_letters"), String(Number(dev.dead_letters) || 0)),
+            kv(t("device_clock_offset"), Number(dev.clock_offset) ? String(Math.round(Number(dev.clock_offset) / 1e3)) + "s" : "0s"),
+            syncFailed ? jsx2.jsxs("div", { className: "wb-device-kv wb-device-failed", children: [
+              jsx2.jsx("span", { className: "wb-device-k", children: t("device_failed_tables") }),
+              jsx2.jsxs("span", { className: "wb-device-v", children: [
+                (dev.failed_tables || []).map(function(name) {
+                  return jsx2.jsx("button", { type: "button", className: "wb-device-failed-chip", onClick: props.onJumpConflicts, title: t("device_jump_conflicts"), children: name });
+                })
+              ] })
+            ] }) : null,
+            rowFailed ? jsx2.jsxs("div", { className: "wb-device-kv", children: [
+              jsx2.jsx("span", { className: "wb-device-k", children: t("device_row_failures") }),
+              jsx2.jsx("span", { className: "wb-device-v", children: String(rowFailed) })
+            ] }) : null
+          ] })
+        ] });
+        if (props.localOnly) return jsx2.jsxs("div", { className: "wb-card wb-device-card", children: [head, who] });
+        return jsx2.jsxs("div", { className: "wb-card wb-device-card", children: [head, who, cloud, sync] });
+      }
+      function DeviceListCard(props) {
+        var t = props.t;
+        var list = Array.isArray(props.devices) ? props.devices : [];
+        var head = jsx2.jsxs("div", { className: "wb-device-head", children: [
+          jsx2.jsx("b", { children: t("device_list") }),
+          jsx2.jsx("span", { className: "wb-hint", children: props.offline ? t("device_list_offline") : t("device_list_count").replace("{n}", String(list.length)) })
+        ] });
+        if (props.offline) return jsx2.jsxs("div", { className: "wb-card wb-device-list", children: [head, jsx2.jsx("div", { className: "wb-msg", children: t("device_list_offline_hint") })] });
+        if (!list.length) return jsx2.jsxs("div", { className: "wb-card wb-device-list", children: [head, jsx2.jsx("div", { className: "wb-msg", children: t("device_list_empty") })] });
+        return jsx2.jsxs("div", { className: "wb-card wb-device-list", children: [head, jsx2.jsx("ul", { className: "wb-device-items", children: list.map(function(d, index) {
+          var id = String(d.device_id || d.deviceId || d.id || "");
+          var current = Boolean(id) && id === props.currentId;
+          var name = d.device_name || d.deviceName || d.name || t("device_name");
+          var last = Number(d.last_sync_at || d.lastSyncAt || d.last_seen_at || d.lastSeenAt || 0);
+          return jsx2.jsxs("li", { className: "wb-device-item" + (current ? " wb-device-current" : ""), children: [
+            jsx2.jsx("span", { className: "wb-device-item-name", children: name }),
+            current ? jsx2.jsx("span", { className: "wb-device-badge", children: t("device_this_one") }) : null,
+            jsx2.jsx("code", { className: "wb-device-code", children: id ? String(d.device_id_masked || d.masked || "") || mask(id) : "\u2014" }),
+            jsx2.jsx("span", { className: "wb-hint", children: t("device_last_sync") + " " + (last ? agoText(t, last) : "\u2014") })
+          ] }, id || index);
+        }) })] });
+      }
+      return { DeviceCard, DeviceListCard, copyText: Clip.copyText };
+    };
+    function mask(id) {
+      var text = String(id || "");
+      if (!text) return "";
+      if (text.length <= 12) return text.slice(0, 4) + "\u2026";
+      return text.slice(0, 8) + "\u2026" + text.slice(-4);
+    }
+  }
+});
+
+// packages/shell/client/conflict-diff.cjs
+var require_conflict_diff = __commonJS({
+  "packages/shell/client/conflict-diff.cjs"(exports2, module2) {
+    "use strict";
+    var FIELD_LABELS = {
+      id: { zh: "ID", en: "ID" },
+      title: { zh: "\u6807\u9898", en: "Title" },
+      name: { zh: "\u540D\u79F0", en: "Name" },
+      description: { zh: "\u8BF4\u660E", en: "Description" },
+      status: { zh: "\u72B6\u6001", en: "Status" },
+      priority: { zh: "\u4F18\u5148\u7EA7", en: "Priority" },
+      difficulty: { zh: "\u96BE\u5EA6", en: "Difficulty" },
+      owner: { zh: "\u8D1F\u8D23\u4EBA", en: "Owner" },
+      tags: { zh: "\u6807\u7B7E", en: "Tags" },
+      target_date: { zh: "\u76EE\u6807\u65E5\u671F", en: "Target date" },
+      publish_date: { zh: "\u53D1\u5E03\u65E5\u671F", en: "Published" },
+      done_date: { zh: "\u5B8C\u6210\u65E5\u671F", en: "Done date" },
+      shutdown_date: { zh: "\u5173\u95ED\u65E5\u671F", en: "Closed date" },
+      created_at: { zh: "\u521B\u5EFA\u65F6\u95F4", en: "Created" },
+      updated_at: { zh: "\u66F4\u65B0\u65F6\u95F4", en: "Updated" },
+      deleted_at: { zh: "\u5220\u9664\u65F6\u95F4", en: "Deleted" },
+      claimed_at: { zh: "\u63A5\u53D6\u65F6\u95F4", en: "Claimed" },
+      claim_token: { zh: "\u63A5\u53D6\u4EE4\u724C", en: "Claim token" },
+      rev: { zh: "\u7248\u672C\u53F7", en: "Rev" },
+      table_id: { zh: "\u4EFB\u52A1\u8868", en: "Table" },
+      timeline_key: { zh: "\u65F6\u95F4\u7EBF", en: "Timeline" },
+      path: { zh: "\u8DEF\u5F84", en: "Path" },
+      parent_id: { zh: "\u4E0A\u7EA7\u8282\u70B9", en: "Parent" },
+      sort: { zh: "\u6392\u5E8F", en: "Sort" },
+      item_type: { zh: "\u5BF9\u8C61\u7C7B\u578B", en: "Item type" },
+      item_id: { zh: "\u5BF9\u8C61 ID", en: "Item ID" },
+      tag_id: { zh: "\u6807\u7B7E ID", en: "Tag ID" }
+    };
+    function stringify(value) {
+      if (value === void 0 || value === null) return "";
+      if (typeof value === "string") return value;
+      try {
+        return JSON.stringify(value);
+      } catch (e) {
+        return String(value);
+      }
+    }
+    function parsePayload(value) {
+      if (value === void 0 || value === null || value === "") return null;
+      if (typeof value === "object") return value;
+      try {
+        var parsed = JSON.parse(String(value));
+        return parsed && typeof parsed === "object" ? parsed : null;
+      } catch (e) {
+        return null;
+      }
+    }
+    function isTimestampKey(key) {
+      return /(^|_)(at|time)$/i.test(key);
+    }
+    function formatValue(key, value, lang) {
+      if (value === void 0 || value === null || value === "") return "\u2014";
+      if (isTimestampKey(key) && typeof value === "number" && value > 0) {
+        var date = new Date(value);
+        if (!isNaN(date.getTime())) return date.toLocaleString(lang === "en" ? "en-US" : "zh-CN");
+      }
+      if (typeof value === "boolean") return lang === "en" ? value ? "yes" : "no" : value ? "\u662F" : "\u5426";
+      return stringify(value);
+    }
+    function diffPayload(localRaw, serverRaw, lang) {
+      var local = parsePayload(localRaw);
+      var server = parsePayload(serverRaw);
+      var keys = {};
+      Object.keys(local || {}).forEach(function(key) {
+        keys[key] = true;
+      });
+      Object.keys(server || {}).forEach(function(key) {
+        keys[key] = true;
+      });
+      var fields = Object.keys(keys).sort().map(function(key) {
+        var left = local ? local[key] : void 0;
+        var right = server ? server[key] : void 0;
+        return {
+          key,
+          label: FIELD_LABELS[key] ? lang === "en" ? FIELD_LABELS[key].en : FIELD_LABELS[key].zh : key,
+          localText: local ? formatValue(key, left, lang) : "\u2014",
+          serverText: server ? formatValue(key, right, lang) : "\u2014",
+          same: stringify(left) === stringify(right)
+        };
+      });
+      var changed = fields.filter(function(field) {
+        return !field.same;
+      });
+      return {
+        fields,
+        changed,
+        same: fields.length - changed.length,
+        localMissing: !local,
+        serverMissing: !server
+      };
+    }
+    function kindLabel(kind, lang) {
+      var en = lang === "en";
+      if (kind === "push") return en ? "local push rejected" : "\u672C\u673A\u63A8\u9001\u88AB\u62D2";
+      if (kind === "pull") return en ? "cloud newer on pull" : "\u62C9\u53D6\u65F6\u53D1\u73B0\u672C\u673A\u4E5F\u6539\u8FC7";
+      if (!kind) return en ? "unknown" : "\u672A\u77E5\u6765\u6E90";
+      return String(kind);
+    }
+    module2.exports = {
+      FIELD_LABELS,
+      parsePayload,
+      formatValue,
+      diffPayload,
+      kindLabel
+    };
+  }
+});
+
+// packages/shell/client/sync-panel.cjs
+var require_sync_panel = __commonJS({
+  "packages/shell/client/sync-panel.cjs"(exports2, module2) {
+    "use strict";
+    var ConflictDiff = require_conflict_diff();
+    var createDisclosure = require_disclosure().createDisclosure;
+    function fill(template, values) {
+      if (typeof template !== "string") return "";
+      return template.replace(/\{(\w+)\}/g, function(match, key) {
+        return values && values[key] !== void 0 ? String(values[key]) : match;
+      });
+    }
+    function tableKey(name) {
+      return String(name || "").trim().toLowerCase().replace(/[-.\s]+/g, "_");
+    }
+    function deltaSum(delta) {
+      if (!delta) return 0;
+      return (Number(delta.inserted) || 0) + (Number(delta.updated) || 0) + (Number(delta.deleted) || 0);
+    }
+    function entryKind(entry) {
+      if (!entry) return null;
+      if (entry.kind) return entry.kind === "whole" ? "whole" : "rows";
+      return entry.mode === "tree" ? "whole" : "rows";
+    }
+    function strategyLabel(t, entry) {
+      if (!entry) return "";
+      if (entry.label) return String(entry.label);
+      if (entryKind(entry) === "whole") return t("sync_mode_tree");
+      if (entry.strategy && entry.strategy !== "row") return String(entry.strategy);
+      return t("sync_mode_row");
+    }
+    function deltaCell(jsx2, t, delta, kind) {
+      var text = delta ? delta.inserted + "/" + delta.updated + "/" + delta.deleted : "\u2014";
+      var title = delta ? t("sync_added") + " " + delta.inserted + " \xB7 " + t("sync_updated") + " " + delta.updated + " \xB7 " + t("sync_deleted") + " " + delta.deleted : "";
+      if (delta && kind === "whole") title = t("sync_tree_delta") + (title ? "\n" + title : "");
+      return jsx2.jsx("span", { className: "wb-sync-delta", title, children: text });
+    }
+    function numChip(jsx2, t, kind, value, side) {
+      var n = value === null || value === void 0 ? null : Number(value) || 0;
+      var rule = t(side ? "sync_" + side + "_" + kind + "_hint" : "sync_" + kind + "_hint");
+      return jsx2.jsx("span", {
+        className: "wb-sync-num " + kind + (n ? "" : " zero"),
+        title: rule + " " + (n === null ? "\u2014" : n),
+        children: n === null ? "\u2014" : String(n)
+      });
+    }
+    function deltaChips(jsx2, t, delta, kind, side) {
+      if (!delta) return jsx2.jsx("span", { className: "wb-sync-nums empty", children: "\u2014" });
+      var title = t("sync_added") + " " + delta.inserted + " \xB7 " + t("sync_updated") + " " + delta.updated + " \xB7 " + t("sync_deleted") + " " + delta.deleted;
+      if (kind === "whole") title = t("sync_tree_delta") + "\n" + title;
+      return jsx2.jsxs("span", { className: "wb-sync-nums", title, children: [
+        numChip(jsx2, t, "ins", delta.inserted, side),
+        numChip(jsx2, t, "upd", delta.updated, side),
+        numChip(jsx2, t, "del", delta.deleted, side)
+      ] });
+    }
+    function deltaTotals(pg) {
+      var local = pg.local, remote = pg.remote;
+      if (local && remote) return { local, remote };
+      local = { inserted: 0, updated: 0, deleted: 0 };
+      remote = { inserted: 0, updated: 0, deleted: 0 };
+      (pg.tables || []).forEach(function(x) {
+        if (!x.ok || !x.local || !x.remote) return;
+        local.inserted += x.local.inserted;
+        local.updated += x.local.updated;
+        local.deleted += x.local.deleted;
+        remote.inserted += x.remote.inserted;
+        remote.updated += x.remote.updated;
+        remote.deleted += x.remote.deleted;
+      });
+      return { local, remote };
+    }
+    function deltaText(delta) {
+      return delta.inserted + "/" + delta.updated + "/" + delta.deleted;
+    }
+    function mergeSyncRows(progress, conflicts) {
+      var rows = [];
+      var byKey = {};
+      function ensure(name) {
+        var key = tableKey(name);
+        if (!byKey[key]) {
+          byKey[key] = { key, name: String(name || ""), progress: null, conflicts: [] };
+          rows.push(byKey[key]);
+        }
+        return byKey[key];
+      }
+      var tables = progress && Array.isArray(progress.tables) ? progress.tables : [];
+      tables.forEach(function(entry) {
+        if (!entry || !entry.name) return;
+        var row = ensure(entry.name);
+        row.progress = entry;
+        row.name = String(entry.name);
+      });
+      (Array.isArray(conflicts) ? conflicts : []).forEach(function(conflict) {
+        if (!conflict) return;
+        ensure(conflict.table_name).conflicts.push(conflict);
+      });
+      rows.forEach(function(row) {
+        var entry = row.progress;
+        row.failed = !!(entry && entry.ok === false);
+        row.changed = !!(entry && deltaSum(entry.local) + deltaSum(entry.remote) > 0);
+        row.rank = row.failed ? 0 : row.conflicts.length ? 1 : row.changed ? 2 : 3;
+      });
+      rows.sort(function(a, b) {
+        return a.rank - b.rank || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+      });
+      return rows;
+    }
+    function createConflictRow(react2, jsx2) {
+      return function ConflictRow(props) {
+        var c = props.conflict || {};
+        var t = props.t;
+        var diff = ConflictDiff.diffPayload(c.local_payload, c.server_payload, props.lang);
+        var openState = react2.useState(props.defaultOpen !== false);
+        var open = openState[0];
+        var setOpen = openState[1];
+        var allState = react2.useState(false);
+        var showAll = allState[0];
+        var setShowAll = allState[1];
+        var fields = showAll ? diff.fields : diff.changed;
+        var summary = diff.changed.length ? fill(t("conflict_diff_count"), { n: diff.changed.length, same: diff.same }) : t("conflict_same_all");
+        var head = jsx2.jsxs("div", { className: "wb-conflict-head", children: [
+          jsx2.jsxs("div", { className: "wb-conflict-main", children: [
+            jsx2.jsxs("div", { className: "wb-conflict-id", children: [jsx2.jsx("b", { children: c.table_name || "" }), " \xB7 ", c.row_id || ""] }),
+            jsx2.jsxs("div", { className: "wb-conflict-meta", children: [
+              jsx2.jsx("span", { className: "wb-conflict-kind", children: ConflictDiff.kindLabel(c.kind, props.lang) }),
+              c.resolved_at ? jsx2.jsx("span", { className: "wb-conflict-done", children: t("conflict_auto_resolved") + " " + new Date(c.resolved_at).toLocaleString() }) : jsx2.jsx("span", { className: "wb-conflict-pending", children: t("conflict_pending") }),
+              c.local_updated_at ? " \xB7 " + t("conflict_local_time") + " " + new Date(c.local_updated_at).toLocaleString() : "",
+              c.server_updated_at ? " \xB7 " + t("conflict_server_time") + " " + new Date(c.server_updated_at).toLocaleString() : ""
+            ] })
+          ] }),
+          jsx2.jsxs("div", { className: "wb-conflict-actions", children: [
+            jsx2.jsx("button", { className: "wb-btn ghost", onClick: function() {
+              props.onResolve(c.id, "keep_local");
+            }, children: t("sync_keep_local") }),
+            jsx2.jsx("button", { className: "wb-btn ghost", onClick: function() {
+              props.onResolve(c.id, "keep_server");
+            }, children: t("sync_keep_server") }),
+            jsx2.jsx("button", { className: "wb-btn ghost", onClick: function() {
+              props.onResolve(c.id, "dismiss");
+            }, children: t("sync_dismiss") })
+          ] })
+        ] });
+        var toggle = jsx2.jsx("button", {
+          type: "button",
+          className: "wb-conflict-toggle",
+          "aria-expanded": open ? "true" : "false",
+          onClick: function() {
+            setOpen(!open);
+          },
+          children: [
+            jsx2.jsx("span", { className: "wb-conflict-caret", children: open ? "\u25BE" : "\u25B8" }),
+            jsx2.jsx("span", { children: summary }),
+            jsx2.jsx("span", { className: "wb-conflict-toggle-hint", children: open ? t("conflict_hide_diff") : t("conflict_show_diff") })
+          ]
+        });
+        var body = null;
+        if (open) {
+          var banner = null;
+          if (diff.localMissing) banner = jsx2.jsx("div", { className: "wb-conflict-note", children: t("conflict_local_missing") });
+          else if (diff.serverMissing) banner = jsx2.jsx("div", { className: "wb-conflict-note", children: t("conflict_server_missing") });
+          var table = fields.length ? jsx2.jsxs("div", { className: "wb-conflict-diff", role: "table", "aria-label": t("conflict_diff_table"), children: [
+            jsx2.jsxs("div", { className: "wb-conflict-row wb-conflict-tr", role: "row", children: [
+              jsx2.jsx("span", { role: "columnheader", children: t("conflict_field") }),
+              jsx2.jsx("span", { role: "columnheader", children: t("conflict_local_value") }),
+              jsx2.jsx("span", { role: "columnheader", children: t("conflict_server_value") })
+            ] }),
+            fields.map(function(field) {
+              return jsx2.jsxs("div", { className: "wb-conflict-row" + (field.same ? " same" : ""), role: "row", children: [
+                jsx2.jsx("span", { className: "wb-conflict-field", role: "cell", title: field.key, children: field.label }),
+                jsx2.jsx("span", { className: "wb-conflict-val" + (diff.localMissing ? " muted" : ""), role: "cell", children: field.localText }),
+                jsx2.jsx("span", { className: "wb-conflict-val" + (diff.serverMissing ? " muted" : ""), role: "cell", children: field.serverText })
+              ] }, field.key);
+            })
+          ] }) : null;
+          var foot = diff.changed.length ? null : jsx2.jsx("div", { className: "wb-conflict-note", children: t("conflict_no_diff") });
+          body = jsx2.jsxs("div", { className: "wb-conflict-body", children: [
+            banner,
+            diff.changed.length === 0 && !diff.localMissing && !diff.serverMissing ? foot : null,
+            table,
+            diff.changed.length ? jsx2.jsx("button", { type: "button", className: "wb-conflict-more", onClick: function() {
+              setShowAll(!showAll);
+            }, children: showAll ? t("conflict_only_changed") : fill(t("conflict_all_fields"), { n: diff.fields.length }) }) : null
+          ] });
+        }
+        return jsx2.jsxs("div", { className: "wb-conflict" + (open ? " open" : ""), children: [head, toggle, body] }, c.id);
+      };
+    }
+    function scheduleText(t, schedule) {
+      if (!schedule) return t("sync_paused");
+      var skipText = {
+        sync_busy: t("sync_skip_busy"),
+        not_logged_in: t("sync_skip_not_logged_in"),
+        loop_disabled: t("sync_skip_loop_disabled"),
+        startup_no_creds: t("sync_skip_startup_no_creds"),
+        startup_disabled: t("sync_skip_startup_disabled")
+      }[schedule.skipped_reason];
+      var head = schedule.enabled && schedule.next_run_at ? new Date(schedule.next_run_at).toLocaleTimeString() : t("sync_paused");
+      var text = head + " \xB7 " + fill(t("sync_every_minutes"), { n: schedule.interval_minutes || 1 });
+      return skipText ? text + " \xB7 " + skipText : text;
+    }
+    module2.exports = function createSyncPanel(react2, jsx2) {
+      var Disclosure = createDisclosure(react2).Disclosure;
+      var ConflictRow = createConflictRow(react2, jsx2);
+      function metric(label, value, tone, title) {
+        return jsx2.jsxs("div", { className: "wb-sync-metric" + (tone ? " " + tone : ""), title: title || "", children: [
+          jsx2.jsx("span", { className: "wb-sync-metric-k", children: label }),
+          jsx2.jsx("span", { className: "wb-sync-metric-v", children: value })
+        ] });
+      }
+      function SyncPanel(props) {
+        var t = props.t;
+        var lang = props.lang;
+        var ss = props.syncStatus || null;
+        var pg = ss && ss.progress ? ss.progress : null;
+        var conflicts = Array.isArray(props.conflicts) ? props.conflicts : [];
+        var excluded = ss && Array.isArray(ss.excluded) ? ss.excluded : [];
+        var fallbackDomains = ss && Array.isArray(ss.fallback_domains) ? ss.fallback_domains : [];
+        var rows = mergeSyncRows(pg, conflicts);
+        var openState = react2.useState({});
+        var openRows = openState[0];
+        var setOpenRows = openState[1];
+        var failed = rows.filter(function(row) {
+          return row.failed;
+        });
+        var conflicted = rows.filter(function(row) {
+          return row.conflicts.length > 0;
+        });
+        var rowFailures = ss && Array.isArray(ss.row_failures) ? ss.row_failures : [];
+        var rowFailuresTotal = Number(ss && ss.row_failures_total) || rowFailures.length;
+        var busyRows = rows.filter(function(row) {
+          return row.rank <= 2;
+        });
+        var quietRows = rows.filter(function(row) {
+          return row.rank === 3;
+        });
+        var totals = pg ? deltaTotals(pg) : null;
+        var done = pg && pg.total ? Math.min(pg.index || 0, pg.total) : 0;
+        var pct = pg && pg.total ? Math.round(done / pg.total * 100) : 0;
+        var running = !!(pg && pg.running);
+        var statusText = running ? t("cloud_syncing") : !pg ? t("sync_never") : pg.ok ? t("sync_ok") : t("sync_partial");
+        var conflictCount = ss && typeof ss.conflicts === "number" ? ss.conflicts : conflicts.length;
+        function rowOpen(row) {
+          return openRows[row.key] !== void 0 ? openRows[row.key] : row.conflicts.length > 0;
+        }
+        function toggleRow(row) {
+          var next = Object.assign({}, openRows);
+          next[row.key] = !rowOpen(row);
+          setOpenRows(next);
+        }
+        function rowNode(row) {
+          var entry = row.progress;
+          var open = rowOpen(row);
+          var details = row.conflicts.length > 0 || !!(entry && entry.ok === false);
+          var state = !entry ? "\u2014" : entry.ok ? "\u2713 " + strategyLabel(t, entry) : "\u2717 " + (entry.error || "");
+          return jsx2.jsxs("div", { className: "wb-sync-trow" + (row.failed ? " fail" : "") + (row.conflicts.length ? " conflict" : ""), children: [
+            jsx2.jsxs("div", { className: "wb-sync-tcells", children: [
+              jsx2.jsx("span", { className: "wb-sync-tname", children: row.name }),
+              deltaChips(jsx2, t, entry ? entry.remote : null, entryKind(entry), "device"),
+              deltaChips(jsx2, t, entry ? entry.local : null, entryKind(entry), "cloud"),
+              jsx2.jsx("span", { className: "wb-sync-tstate", title: state, children: state }),
+              row.conflicts.length ? jsx2.jsx("span", { className: "wb-sync-badge", children: fill(t("sync_row_conflicts"), { n: row.conflicts.length }) }) : jsx2.jsx("span", { className: "wb-sync-badge none", children: "" }),
+              details ? jsx2.jsx("button", {
+                type: "button",
+                className: "wb-btn ghost wb-sync-row-toggle",
+                "aria-expanded": open ? "true" : "false",
+                onClick: function() {
+                  toggleRow(row);
+                },
+                children: open ? t("sync_row_collapse") : t("sync_row_details")
+              }) : jsx2.jsx("span", {})
+            ] }),
+            open ? jsx2.jsxs("div", { className: "wb-sync-row-body", children: [
+              entry && entry.ok === false ? jsx2.jsx("div", { className: "wb-err wb-sync-row-error", children: entry.error || t("sync_partial") }) : null,
+              row.conflicts.map(function(conflict) {
+                return jsx2.jsx(ConflictRow, { conflict, t, lang, onResolve: props.onResolve }, conflict.id);
+              })
+            ] }) : null
+          ] }, row.key);
+        }
+        var head = jsx2.jsxs("div", { className: "wb-sync-panel-head", children: [
+          jsx2.jsx("b", { children: t("sync_panel_title") }),
+          jsx2.jsx("span", { className: "wb-hint", children: statusText }),
+          pg ? jsx2.jsx("span", { className: "wb-sync-count", children: done + "/" + (pg.total || 0) }) : null,
+          jsx2.jsx("button", { type: "button", className: "wb-btn", disabled: props.syncing, onClick: props.onSync, children: props.syncing ? "\u2026" : t("sync_now") })
+        ] });
+        return jsx2.jsxs("div", { className: "wb-card wb-sync-panel", id: "wb-conflicts", children: [
+          head,
+          pg ? jsx2.jsx("div", { className: "wb-sync-bar", children: jsx2.jsx("span", { style: { width: pct + "%" } }) }) : null,
+          pg && pg.current ? jsx2.jsx("div", { className: "wb-hint wb-sync-current", children: t("sync_current_table") + "\uFF1A" + pg.current }) : null,
+          props.msg ? jsx2.jsx("div", { className: "wb-msg wb-sync-msg", children: props.msg }) : null,
+          // 汇总：本机变更与云端变更各一组彩色数字，与下表两列的胶囊一一对应。
+          // 与逐表行同一套映射：本机变更 = 引擎 remote（落到本机），云端变更 = 引擎 local（进云端）。
+          jsx2.jsx("div", {
+            className: "wb-sync-deltas",
+            children: jsx2.jsxs("div", { className: "wb-sync-delta-sum", title: t("sync_delta_hint"), children: [
+              jsx2.jsx("b", { children: t("sync_delta_summary") }),
+              totals ? jsx2.jsxs("span", { className: "wb-sync-sum-group", children: [
+                jsx2.jsx("span", { className: "wb-sync-sum-label", children: t("sync_col_device") }),
+                deltaChips(jsx2, t, totals.remote, null, "device")
+              ] }) : null,
+              totals ? jsx2.jsxs("span", { className: "wb-sync-sum-group", children: [
+                jsx2.jsx("span", { className: "wb-sync-sum-label", children: t("sync_col_cloud") }),
+                deltaChips(jsx2, t, totals.local, null, "cloud")
+              ] }) : jsx2.jsx("span", { children: "\u2014" })
+            ] })
+          }),
+          // 口径写成可见的一行：两列按「变更落在哪一侧」读，逐项条件挂在列头的 title 上。
+          // 只在有进度时显示，空态不必解释一张不存在的表。
+          pg ? jsx2.jsx("div", { className: "wb-hint wb-sync-delta-note", children: t("sync_delta_hint") }) : null,
+          jsx2.jsxs("div", { className: "wb-sync-metrics", children: [
+            metric(t("sync_last"), ss && ss.last_sync_at ? new Date(ss.last_sync_at).toLocaleString() : t("sync_never")),
+            metric(t("sync_conflicts"), String(conflictCount), conflictCount ? "bad" : ""),
+            metric(t("sync_failed_tables"), String(failed.length), failed.length ? "bad" : "", failed.length ? failed.map(function(row) {
+              return row.name;
+            }).join(", ") : ""),
+            rowFailuresTotal ? metric(t("sync_partial_rows"), String(rowFailuresTotal), "bad", t("sync_partial_hint")) : null,
+            metric(t("sync_next"), scheduleText(t, ss && ss.schedule)),
+            ss && ss.clock_offset ? metric(t("sync_clock"), ss.clock_offset + "ms") : null
+          ] }),
+          // 行级失败清单：表 + 行 id + 方向 + 错误平铺，后端最多给 20 条，总数在指标里单独显示。
+          // 带 title 让超长错误能在悬停时看全，不再只留一句「同步成功」。
+          rowFailuresTotal ? jsx2.jsxs("div", { className: "wb-sync-rowfail", children: [
+            jsx2.jsx("div", { className: "wb-hint", children: t("sync_partial_hint") }),
+            jsx2.jsx("div", { className: "wb-sync-rowfail-list", children: rowFailures.map(function(it, i) {
+              return jsx2.jsxs("div", { className: "wb-sync-rowfail-item", title: String(it.error || ""), children: [
+                jsx2.jsx("b", { children: String(it.table || "") }),
+                jsx2.jsx("span", { className: "wb-sync-rowfail-id", children: "#" + String(it.row_id || "") }),
+                jsx2.jsx("span", { className: "wb-sync-rowfail-dir", children: "\u2192 " + t(it.phase === "push" ? "sync_col_cloud" : "sync_col_device") }),
+                jsx2.jsx("i", { children: String(it.error || "") })
+              ] }, String(it.table) + "-" + String(it.row_id) + "-" + i);
+            }) })
+          ] }) : null,
+          fallbackDomains.length ? jsx2.jsx("div", { className: "wb-hint wb-sync-fallback", children: fill(t("sync_fallback_notice"), { domains: fallbackDomains.join(", ") }) }) : null,
+          conflicted.length ? jsx2.jsxs("div", { className: "wb-sync-conflict-note", children: [
+            jsx2.jsx("span", { className: "wb-hint", children: t("sync_conflict_hint") }),
+            jsx2.jsx("span", { className: "wb-hint", children: ss && ss.conflicts_refreshed_at ? fill(t("conflict_refreshed_at"), { time: new Date(ss.conflicts_refreshed_at).toLocaleString() }) : t("conflict_never_refreshed") }),
+            jsx2.jsx("button", { type: "button", className: "wb-btn ghost wb-conflict-prune", onClick: props.onPrune, children: t("conflict_prune") })
+          ] }) : null,
+          // 表头固定列：表 / 本机变更三连 / 云端变更三连 / 状态 / 冲突 / 详情。
+          busyRows.length ? jsx2.jsxs("div", { className: "wb-sync-rows", children: [
+            jsx2.jsxs("div", { className: "wb-sync-thead", children: [
+              jsx2.jsx("span", { children: t("sync_col_table") }),
+              jsx2.jsxs("span", { title: t("sync_col_device_hint"), children: [t("sync_col_device"), jsx2.jsx("i", { className: "wb-sync-legend", children: t("sync_col_legend") })] }),
+              jsx2.jsxs("span", { title: t("sync_col_cloud_hint"), children: [t("sync_col_cloud"), jsx2.jsx("i", { className: "wb-sync-legend", children: t("sync_col_legend") })] }),
+              jsx2.jsx("span", { children: t("sync_col_state") }),
+              jsx2.jsx("span", { children: t("sync_conflicts") }),
+              jsx2.jsx("span", {})
+            ] }),
+            busyRows.map(rowNode)
+          ] }) : null,
+          quietRows.length ? jsx2.jsx(Disclosure, {
+            className: "wb-sync-quiet-disc",
+            attrs: { "data-sync-quiet": "1" },
+            title: fill(t("sync_other_tables"), { n: quietRows.length }),
+            meta: t("sync_quiet_meta"),
+            // 无变更的表也按上面的表名走等宽字体、同一套状态标记，排成自适应网格，
+            // 不再是从表格掉回一串裸文本列表；它们全是 0/0/0，再铺三列数字只会更吵。
+            children: jsx2.jsx("div", { className: "wb-sync-quiet", children: quietRows.map(function(row) {
+              var entry = row.progress;
+              var state = !entry ? "\u2014" : entry.ok ? "\u2713 " + strategyLabel(t, entry) : "\u2717 " + (entry.error || t("sync_partial"));
+              return jsx2.jsxs("div", { className: "wb-sync-quiet-item" + (entry && entry.ok === false ? " fail" : ""), title: state, children: [
+                jsx2.jsx("span", { className: "wb-sync-quiet-name", children: row.name }),
+                jsx2.jsx("span", { className: "wb-sync-quiet-state", children: state })
+              ] }, row.key);
+            }) })
+          }) : null,
+          // 临时表与未声明表：可见、置灰、不可勾选，并直接给出补齐办法。
+          excluded.length ? jsx2.jsx(Disclosure, {
+            className: "wb-sync-excluded-disc",
+            attrs: { "data-sync-excluded": "1" },
+            title: fill(t("sync_excluded_tables"), { n: excluded.length }),
+            meta: t("sync_excluded_meta"),
+            children: jsx2.jsx("div", { className: "wb-sync-excluded", children: excluded.map(function(item) {
+              var kind = item.reason === "empty_list" ? t("sync_excluded_kind_empty_list") : item.reason === "missing_updated_at" ? t("sync_excluded_kind_missing_updated_at") : item.persistence === "ephemeral" ? t("sync_excluded_kind_ephemeral") : t("sync_excluded_kind_undeclared");
+              var warn = item.reason === "missing_updated_at" || item.reason === "empty_list" || item.persistence === "undeclared";
+              return jsx2.jsxs("div", {
+                className: "wb-sync-excluded-item" + (warn ? " is-warn" : ""),
+                title: fill(t("sync_excluded_hint"), { kind }),
+                children: [
+                  jsx2.jsx("span", { className: "wb-sync-excluded-name", children: item.name }),
+                  jsx2.jsx("span", { className: "wb-sync-excluded-badge", children: kind })
+                ]
+              }, (item.domainId || "") + "/" + item.name);
+            }) })
+          }) : null,
+          !rows.length ? jsx2.jsx("div", { className: "wb-msg", children: t("sync_no_conflicts") }) : null
+        ] });
+      }
+      return { SyncPanel, ConflictRow, deltaCell, deltaTotals, deltaText, mergeSyncRows, scheduleText };
+    };
+  }
+});
+
+// packages/shell/client/account-wide.cjs
+var require_account_wide = __commonJS({
+  "packages/shell/client/account-wide.cjs"(exports2, module2) {
+    "use strict";
+    var DeviceCards = require_device_card();
+    var createSyncPanel = require_sync_panel();
+    var CARDS = /* @__PURE__ */ new Map();
+    function cardsFor(react2, jsx2) {
+      var hit = CARDS.get(react2);
+      if (hit && hit.jsx === jsx2) return hit.cards;
+      var cards = DeviceCards(react2, jsx2);
+      CARDS.set(react2, { jsx: jsx2, cards });
+      return cards;
+    }
+    var PANELS = /* @__PURE__ */ new Map();
+    function syncPanelFor(react2, jsx2) {
+      var hit = PANELS.get(react2);
+      if (hit && hit.jsx === jsx2) return hit.Panel;
+      var Panel = createSyncPanel(react2, jsx2).SyncPanel;
+      PANELS.set(react2, { jsx: jsx2, Panel });
+      return Panel;
+    }
+    function accountWide(props) {
+      var jsx2 = props.jsx;
+      var t = props.t;
+      var m = props.model;
+      var cards = cardsFor(props.React, jsx2);
+      var SyncPanel = syncPanelFor(props.React, jsx2);
+      function settingsCard() {
+        return jsx2.jsxs("div", { className: "wb-card wb-sec", children: [
+          jsx2.jsx("span", { children: t("cloud_settings") + " \xB7 " + (m.pending || !m.mode ? t("cloud_connecting") : t("cloud_mode_" + m.mode)) + (m.offline ? " \xB7 " + t("cloud_offline") : "") }),
+          jsx2.jsx("button", { type: "button", className: "wb-btn ghost", onClick: m.openConfig, children: t("cloud_open_config") })
+        ] });
+      }
+      var pendingCard = m.pending ? jsx2.jsxs("div", { className: "wb-card", role: "status", "aria-live": "polite", "data-wb-state": "cloud-pending", children: [
+        jsx2.jsx("div", { className: "wb-msg", children: t("cloud_connecting") }),
+        jsx2.jsx("div", { className: "wb-hint", children: t("cloud_connecting_hint") })
+      ] }) : null;
+      var offlineCard = m.offline ? jsx2.jsxs("div", { className: "wb-card wb-err", role: "alert", children: [
+        jsx2.jsx("div", { className: "wb-msg", children: t("cloud_offline_hint") }),
+        m.cloudError ? jsx2.jsx("div", { className: "wb-hint", children: m.cloudError }) : null,
+        jsx2.jsx("button", { type: "button", className: "wb-btn ghost", onClick: m.refresh, children: t("cloud_retry") })
+      ] }) : null;
+      var deviceCard = jsx2.jsx(cards.DeviceCard, { t, device: m.device, copied: m.copied, onCopy: m.copyValue, onRefresh: m.refresh, onJumpConflicts: m.jumpConflicts, localOnly: m.mode === "none" });
+      var deviceListCard = jsx2.jsx(cards.DeviceListCard, { t, devices: m.devices, currentId: m.device && m.device.device_id, offline: m.offline });
+      var body;
+      if (m.error) {
+        body = jsx2.jsxs("div", { className: "wb-card wb-err", role: "alert", children: [
+          t("cloud_read_failed") + " " + m.error,
+          jsx2.jsx("button", { type: "button", className: "wb-btn ghost", onClick: m.refresh, children: t("cloud_retry") })
+        ] });
+      } else if (m.pending) {
+        body = jsx2.jsxs(jsx2.Fragment, { children: [settingsCard(), pendingCard, deviceCard] });
+      } else if (m.mode === "none") {
+        body = jsx2.jsxs(jsx2.Fragment, { children: [settingsCard(), deviceCard] });
+      } else if (!m.loggedIn) {
+        if (m.mode !== "shared" || m.offline) {
+          body = jsx2.jsxs(jsx2.Fragment, { children: [settingsCard(), offlineCard, deviceCard] });
+        } else {
+          body = jsx2.jsxs(jsx2.Fragment, { children: [
+            settingsCard(),
+            jsx2.jsxs("div", { className: "wb-card", children: [
+              jsx2.jsx("div", { className: "wb-msg", children: t("not_logged_in") }),
+              jsx2.jsxs("div", { className: "wb-form", children: [
+                jsx2.jsx("input", { className: "wb-input", placeholder: t("email"), value: m.form.email, onChange: function(e) {
+                  m.setForm(Object.assign({}, m.form, { email: e.target.value }));
+                } }),
+                jsx2.jsx("input", { className: "wb-input", type: "password", placeholder: t("password"), value: m.form.password, onChange: function(e) {
+                  m.setForm(Object.assign({}, m.form, { password: e.target.value }));
+                }, onKeyDown: function(e) {
+                  if (e.key === "Enter") m.submit();
+                } }),
+                jsx2.jsx(require_switch().Switch, { h: props.React.createElement, checked: !!m.form.signup, label: t("signup"), onChange: function(next) {
+                  m.setForm(Object.assign({}, m.form, { signup: next }));
+                } }),
+                jsx2.jsx("button", { className: "wb-btn", onClick: function() {
+                  m.submit();
+                }, children: m.form.signup ? t("signup") : t("login") })
+              ] }),
+              m.msg ? jsx2.jsx("div", { className: "wb-err", style: { marginTop: 8 }, children: m.msg }) : null
+            ] }),
+            deviceCard
+          ] });
+        }
+      } else {
+        body = jsx2.jsxs(jsx2.Fragment, { children: [
+          settingsCard(),
+          offlineCard,
+          jsx2.jsxs("div", { className: "wb-card wb-sec wb-identity", children: [
+            jsx2.jsx("span", { children: t("logged_in_as") + " " + (m.mode === "private" ? t("cloud_mode_private") : m.me.user ? m.me.user.email : "") + " (" + t("device_name") + ")" }),
+            m.mode === "shared" ? jsx2.jsx("button", { type: "button", className: "wb-btn ghost", onClick: m.logout, children: t("logout") }) : null
+          ] }),
+          deviceCard,
+          deviceListCard,
+          jsx2.jsx(SyncPanel, {
+            t,
+            lang: props.lang,
+            preferences: props.preferences,
+            syncStatus: m.syncStatus,
+            conflicts: m.conflicts,
+            syncing: m.syncing,
+            msg: m.msg,
+            onSync: m.runSync,
+            onPrune: m.prune,
+            onResolve: m.resolve
+          })
+        ] });
+      }
+      return jsx2.jsxs("div", {
+        className: "wb-root",
+        "data-wb-variant": props.variant || "account.wide",
+        children: [jsx2.jsxs("div", { className: "wb-inner wb-wide", children: [
+          props.head(t("tab_account"), t("account_desc")),
+          jsx2.jsx("div", { className: "wb-stack", children: body })
+        ] })]
+      });
+    }
+    module2.exports = { accountWide };
+  }
+});
+
+// packages/shell/client/account-cards.cjs
+var require_account_cards = __commonJS({
+  "packages/shell/client/account-cards.cjs"(exports2, module2) {
+    "use strict";
+    var PM = require_panel_host();
+    var QM = require_quick_menu();
+    var SB = require_sticky_bar();
+    var SP = require_state_panel();
+    var backIcon = (init_arrow_left(), __toCommonJS(arrow_left_exports)).default;
+    function fill(template, n) {
+      if (typeof template !== "string") return "";
+      return template.replace(/\{n\}/g, n === void 0 ? "{n}" : String(n));
+    }
+    function clockText(value) {
+      var ts = Number(value) || 0;
+      if (!ts) return "";
+      try {
+        return new Date(ts).toLocaleString();
+      } catch (e) {
+        return String(ts);
+      }
+    }
+    function createAccountCards(config) {
+      var cfg = config || {};
+      function AccountCards(props) {
+        var jsx2 = props.jsx;
+        var React = props.React;
+        var t = props.t;
+        var m = props.model;
+        var h2 = typeof props.h === "function" ? props.h : React.createElement;
+        var menuState = React.useState(null);
+        var menu = menuState[0], setMenu = menuState[1];
+        function openMenu(event) {
+          var point = event && event.touches && event.touches[0] ? event.touches[0] : event;
+          setMenu({ x: point && point.clientX || 0, y: point && point.clientY || 0 });
+        }
+        function kv(name, value) {
+          return jsx2.jsxs("div", { className: "wbh-kv-row", children: [
+            jsx2.jsx("span", { className: "wbh-kv-name", children: name }),
+            jsx2.jsx("span", { className: "wbh-kv-value", children: value })
+          ] });
+        }
+        function entryCard(key, title, sub, badge, onOpen) {
+          return jsx2.jsxs("button", {
+            key,
+            type: "button",
+            className: "wbh-row",
+            onClick: onOpen,
+            children: [
+              jsx2.jsxs("span", { key: "main", className: "wbh-row-main", children: [
+                jsx2.jsx("span", { key: "title", className: "wbh-row-title", children: title }),
+                sub ? jsx2.jsx("span", { key: "sub", className: "wbh-row-sub", children: sub }) : null
+              ] }),
+              badge ? jsx2.jsx("span", { key: "badge", className: "wbh-badge", "data-tone": "warn", children: badge }) : null,
+              jsx2.jsx("span", { key: "arr", className: "wbh-arr", "aria-hidden": "true", children: "\u203A" })
+            ]
+          });
+        }
+        var loginText = m.pending ? t("cloud_connecting") : m.loggedIn ? m.mode === "private" ? t("cloud_mode_private") : t("logged_in_as") + (m.me && m.me.user ? " " + m.me.user.email : "") : t("not_logged_in");
+        var cloudText = (m.pending || !m.mode ? t("cloud_connecting") : t("cloud_mode_" + m.mode)) + (m.offline ? " \xB7 " + t("cloud_offline") : "");
+        var lastSyncText = m.lastSync ? clockText(m.lastSync) : t("sync_never");
+        var state = jsx2.jsxs("section", { key: "state", className: "wbh-card wbh-account-state", children: [
+          jsx2.jsxs("div", { key: "head", className: "wbh-card-head", children: [
+            jsx2.jsx("span", { key: "title", className: "wbh-card-title", children: t("tab_account") }),
+            jsx2.jsx("span", { key: "badge", className: "wbh-badge", "data-tone": m.offline ? "danger" : m.loggedIn ? "ok" : null, children: m.offline ? t("cloud_offline") : m.loggedIn ? t("logged_in_as") : t("not_logged_in") })
+          ] }),
+          kv(t("login"), loginText),
+          kv(t("cloud_settings"), cloudText),
+          kv(t("sync_last"), lastSyncText)
+        ] });
+        var errorCard = m.error ? jsx2.jsxs("div", { key: "err", className: "wbh-card wbh-home-error", role: "alert", children: [
+          jsx2.jsx("div", { key: "msg", className: "wbh-card-sub", children: t("cloud_read_failed") + " " + m.error }),
+          jsx2.jsx("button", { key: "retry", type: "button", className: "wbh-btn", onClick: m.refresh, children: t("cloud_retry") })
+        ] }) : null;
+        var offlineCard = m.offline ? jsx2.jsxs("div", { key: "off", className: "wbh-card wbh-home-error", role: "alert", children: [
+          jsx2.jsx("div", { key: "msg", className: "wbh-card-sub", children: t("cloud_offline_hint") }),
+          m.cloudError ? jsx2.jsx("div", { key: "why", className: "wbh-hint", children: m.cloudError }) : null,
+          jsx2.jsx("button", { key: "retry", type: "button", className: "wbh-btn", onClick: m.refresh, children: t("cloud_retry") })
+        ] }) : null;
+        var entries = [];
+        if (m.pending) {
+          entries.push(jsx2.jsx("div", { className: "wbh-hint", role: "status", "aria-live": "polite", "data-wb-state": "cloud-pending", children: t("cloud_connecting_hint") }));
+        } else if (!m.loggedIn) {
+          if (m.mode === "shared" && !m.offline) entries.push(entryCard("login", t("login") + " / " + t("signup"), t("not_logged_in"), null, m.openLogin));
+        } else {
+          entries.push(entryCard("sync", t("sync_panel_title"), t("sync_last") + " \xB7 " + lastSyncText, m.conflictCount ? t("sync_conflicts") + " " + m.conflictCount : null, m.openSync));
+        }
+        entries.push(entryCard("device", t("device_current"), m.device && m.device.device_name ? String(m.device.device_name) : t("device_local_hint"), null, m.openDevice));
+        if (m.loggedIn) entries.push(entryCard("devices", t("device_list"), fill(t("device_list_count"), m.devices.length), null, m.openDevices));
+        entries.push(entryCard("config", t("cloud_settings"), t("cloud_open_config"), null, m.openConfig));
+        if (m.loggedIn && m.mode === "shared") entries.push(entryCard("logout", t("logout"), m.me && m.me.user ? String(m.me.user.email) : "", null, m.logout));
+        var body = jsx2.jsxs(jsx2.Fragment, { children: [
+          state,
+          errorCard,
+          offlineCard,
+          jsx2.jsx("div", { key: "entries", className: "wbh-section", children: entries }),
+          m.msg ? jsx2.jsx("div", { key: "msg", className: "wbh-note", role: "status", children: m.msg }) : null
+        ] });
+        var actions = [];
+        if (m.loggedIn) actions.push({ key: "sync", label: m.syncing ? t("host_loading") : t("sync_now"), primary: true, onClick: m.runSync });
+        else if (m.mode === "shared" && !m.offline) actions.push({ key: "login", label: t("login") + " / " + t("signup"), primary: true, onClick: m.openLogin });
+        else actions.push({ key: "refresh", label: t("cloud_retry"), primary: true, onClick: m.refresh });
+        return jsx2.jsxs("div", {
+          className: "wb-root wbh-page wbh-account" + (cfg.className ? " " + cfg.className : ""),
+          "data-wb-variant": props.variant || "account.narrow",
+          children: [
+            jsx2.jsxs("header", { key: "top", className: "wbh-top", children: [
+              props.onBack ? jsx2.jsx("button", {
+                key: "back",
+                type: "button",
+                className: "wbh-icon-btn",
+                "aria-label": t("back_home"),
+                title: t("back_home"),
+                onClick: props.onBack,
+                // jsx.jsx 的第三参是 key：图标必须写进 children，否则按钮渲染成空方块。
+                children: jsx2.jsx(backIcon, { size: 16, strokeWidth: 2, "aria-hidden": "true" })
+              }) : null,
+              jsx2.jsxs("div", { key: "text", className: "wbh-top-text", children: [
+                jsx2.jsx("div", { key: "title", className: "wbh-top-title", children: t("tab_account") }),
+                jsx2.jsx("div", { key: "sub", className: "wbh-top-sub", children: loginText + " \xB7 " + lastSyncText })
+              ] }),
+              jsx2.jsxs("div", { key: "actions", className: "wbh-top-actions", children: [
+                jsx2.jsx("button", { key: "refresh", type: "button", className: "wbh-icon-btn", "aria-label": t("device_refresh"), onClick: m.refresh, children: "\u21BB" }),
+                jsx2.jsx("button", { key: "more", type: "button", className: "wbh-icon-btn", "aria-label": t("host_more"), onClick: openMenu, children: "\u22EF" })
+              ] })
+            ] }),
+            // 底条是 fixed：内容区留出它的高度，最后一张入口卡才不会被永久挡住。
+            jsx2.jsx("div", { key: "main", className: "wbh-main", style: SB.spacerStyle(), children: body }),
+            jsx2.jsx(SB.StickyBar, { key: "bar", h: h2, React, actions, maxVisible: 1 }),
+            menu ? jsx2.jsx(QM.QuickMenu, {
+              key: "menu",
+              h: h2,
+              React,
+              x: menu.x,
+              y: menu.y,
+              items: [
+                { key: "refresh", label: t("device_refresh"), onSelect: m.refresh },
+                { key: "config", label: t("cloud_open_config"), onSelect: m.openConfig },
+                m.loggedIn ? { key: "sync", label: t("sync_now"), onSelect: m.runSync } : null,
+                m.loggedIn && m.mode === "shared" ? { key: "logout", label: t("logout"), confirm: true, onSelect: m.logout } : null
+              ].filter(Boolean),
+              onClose: function() {
+                setMenu(null);
+              }
+            }) : null,
+            jsx2.jsx(PM.PanelHost, { key: "panels", h: h2, React, store: props.panels })
+          ]
+        });
+      }
+      return AccountCards;
+    }
+    module2.exports = { createAccountCards, clockText };
+  }
+});
+
+// packages/shell/client/account-narrow.cjs
+var require_account_narrow = __commonJS({
+  "packages/shell/client/account-narrow.cjs"(exports2, module2) {
+    "use strict";
+    var Cards = require_account_cards();
+    var accountNarrow = Cards.createAccountCards({ className: "" });
+    module2.exports = { accountNarrow };
+  }
+});
+
+// packages/shell/client/account-compact.cjs
+var require_account_compact = __commonJS({
+  "packages/shell/client/account-compact.cjs"(exports2, module2) {
+    "use strict";
+    var Cards = require_account_cards();
+    var accountCompact = Cards.createAccountCards({ className: "wbh-account-compact" });
+    module2.exports = { accountCompact };
+  }
+});
+
+// packages/shell/client/audit-wide.cjs
+var require_audit_wide = __commonJS({
+  "packages/shell/client/audit-wide.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var DS = require_dropdown_select();
+    function auditWide(props) {
+      var jsx2 = props.jsx;
+      var t = props.t;
+      var m = props.model;
+      function labeled(key, control) {
+        return jsx2.jsxs("label", { className: "wb-audit-field", children: [
+          jsx2.jsx("span", { children: t(m.labels[key]) }),
+          control
+        ] }, key);
+      }
+      var filtersCard = jsx2.jsxs("div", { className: "wb-card", children: [
+        jsx2.jsxs("div", { className: "wb-sec", children: [
+          jsx2.jsx("h3", { children: t("audit_filters") }),
+          jsx2.jsx("span", { className: "wb-hint", children: m.statsText })
+        ] }),
+        jsx2.jsxs("form", { className: "wb-audit-filters", onSubmit: function(e) {
+          e.preventDefault();
+          m.search();
+        }, children: [
+          labeled("action", jsx2.jsx("input", { className: "wb-input", placeholder: t("audit_action_prefix"), value: m.filters.action, onChange: function(e) {
+            m.field("action", e.target.value);
+          } })),
+          labeled("actor", jsx2.jsx(DS.Select, { className: "wb-select", "aria-label": t("audit_actor"), value: m.filters.actor, onChange: function(e) {
+            m.field("actor", e.target.value);
+          }, children: [
+            jsx2.jsx("option", { value: "", children: t("audit_all") + " \xB7 " + t("audit_actor") }),
+            ["agent", "ui", "sync"].map(function(v) {
+              return jsx2.jsx("option", { value: v, children: v }, v);
+            })
+          ] })),
+          labeled("ok", jsx2.jsx(DS.Select, { className: "wb-select", "aria-label": t("audit_ok"), value: m.filters.ok, onChange: function(e) {
+            m.field("ok", e.target.value);
+          }, children: [
+            jsx2.jsx("option", { value: "", children: t("audit_all") + " \xB7 " + t("audit_ok") }),
+            jsx2.jsx("option", { value: "true", children: t("audit_ok_only") }),
+            jsx2.jsx("option", { value: "false", children: t("audit_fail_only") })
+          ] })),
+          labeled("q", jsx2.jsx("input", { className: "wb-input", placeholder: t("audit_q"), value: m.filters.q, onChange: function(e) {
+            m.field("q", e.target.value);
+          } })),
+          labeled("since", jsx2.jsx("input", { className: "wb-input", type: "date", title: t("audit_since"), value: m.filters.since, onChange: function(e) {
+            m.field("since", e.target.value);
+          } })),
+          labeled("until", jsx2.jsx("input", { className: "wb-input", type: "date", title: t("audit_until"), value: m.filters.until, onChange: function(e) {
+            m.field("until", e.target.value);
+          } })),
+          jsx2.jsx("button", { className: "wb-btn", type: "submit", disabled: m.busy, children: m.busy ? "\u2026" : t("audit_search") }),
+          jsx2.jsx("button", { className: "wb-btn ghost", type: "button", disabled: m.busy, onClick: function() {
+            m.load(m.page);
+          }, children: t("audit_refresh") })
+        ] }),
+        jsx2.jsxs("div", { className: "wb-audit-summary", role: "status", "aria-live": "polite", children: [
+          jsx2.jsx("span", { children: (m.summary ? t("audit_active") + "\uFF1A" + m.summary : t("audit_all")) + " \xB7 " + (m.busy ? t("audit_loading") : m.err ? t("audit_load_failed") : t("audit_total") + " " + m.total) }),
+          m.active.length ? jsx2.jsx("button", { type: "button", className: "wb-btn ghost", onClick: m.clearFilters, children: t("audit_clear") }) : null
+        ] }),
+        m.err ? jsx2.jsx("div", { className: "wb-err", style: { marginTop: 10 }, children: m.err }) : null,
+        jsx2.jsx("div", { className: "wb-hint", style: { marginTop: 10 }, children: t("audit_reads_hint") + " \xB7 " + t("audit_retention") })
+      ] });
+      var tableCard = jsx2.jsxs("div", { className: "wb-card", children: [
+        jsx2.jsxs("div", { className: "wb-sec", children: [
+          jsx2.jsx("h3", { children: t("tab_audit") }),
+          jsx2.jsx("span", { className: "wb-hint", children: (m.busy ? t("audit_loading") : m.err ? t("audit_load_failed") : t("audit_total") + " " + m.total) + " \xB7 " + m.page + " / " + m.totalPages + " " + t("audit_page") })
+        ] }),
+        m.records.length ? jsx2.jsx("div", { style: { overflowX: "auto" }, children: jsx2.jsxs("table", { className: "wb-audit-table", children: [
+          jsx2.jsx("thead", { children: jsx2.jsxs("tr", { children: [
+            jsx2.jsx("th", { children: t("audit_time") }),
+            jsx2.jsx("th", { children: t("audit_actor") }),
+            jsx2.jsx("th", { children: t("audit_action") }),
+            jsx2.jsx("th", { children: t("audit_ok") }),
+            jsx2.jsx("th", { children: t("audit_target") }),
+            jsx2.jsx("th", { children: t("audit_duration") })
+          ] }) }),
+          jsx2.jsx("tbody", { children: m.records.map(function(r) {
+            var open = m.openId === r.id;
+            return jsx2.jsxs(React.Fragment, { children: [
+              jsx2.jsxs("tr", {
+                className: "wb-audit-row",
+                tabIndex: 0,
+                "aria-expanded": open,
+                onKeyDown: function(e) {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    m.setOpenId(open ? null : r.id);
+                  }
+                },
+                onClick: function() {
+                  m.setOpenId(open ? null : r.id);
+                },
+                children: [
+                  jsx2.jsx("td", { className: "wb-audit-mono", children: m.fmtTime(r.at) }),
+                  jsx2.jsx("td", { children: jsx2.jsx("span", { className: "wb-badge", children: r.actor }) }),
+                  jsx2.jsx("td", { className: "wb-audit-mono", children: r.action }),
+                  jsx2.jsx("td", { children: r.ok ? jsx2.jsx("span", { className: "wb-audit-ok", children: "\u2713" }) : jsx2.jsx("span", { className: "wb-audit-fail", children: "\u2717" }) }),
+                  jsx2.jsx("td", { className: "wb-audit-mono wb-audit-dim", children: r.target || "\u2014" }),
+                  jsx2.jsx("td", { className: "wb-audit-dim", children: (r.durationMs || 0) + " ms" })
+                ]
+              }),
+              open ? jsx2.jsx("tr", { children: jsx2.jsx("td", { colSpan: 6, children: jsx2.jsxs("div", { children: [
+                r.error ? jsx2.jsxs("div", { children: [
+                  jsx2.jsx("div", { className: "wb-audit-dim", children: t("audit_error") }),
+                  jsx2.jsx("div", { className: "wb-audit-pre", children: r.error })
+                ] }) : null,
+                jsx2.jsxs("div", { children: [
+                  jsx2.jsx("div", { className: "wb-audit-dim", children: t("audit_detail") + " \xB7 id=" + r.id }),
+                  jsx2.jsx("div", { className: "wb-audit-pre", children: m.shortJson(r.args, 1200) || "{}" }),
+                  r.result ? jsx2.jsx("div", { className: "wb-audit-pre", children: m.shortJson(r.result, 1200) }) : null
+                ] })
+              ] }) }) }) : null
+            ] }, r.id);
+          }) })
+        ] }) }) : jsx2.jsxs("div", { className: "wb-msg", children: [
+          m.busy ? t("audit_loading") : m.err ? t("audit_load_failed") : t("audit_empty"),
+          !m.busy && !m.err && m.active.length ? jsx2.jsx("button", { className: "wb-btn ghost", onClick: m.clearFilters, children: t("audit_clear") }) : null
+        ] }),
+        jsx2.jsxs("div", { className: "wb-audit-pager", children: [
+          jsx2.jsx("button", { className: "wb-btn ghost", disabled: m.busy || m.page <= 1, onClick: function() {
+            m.load(m.page - 1);
+          }, children: t("audit_prev") }),
+          jsx2.jsx("button", { className: "wb-btn ghost", disabled: m.busy || m.page >= m.totalPages, onClick: function() {
+            m.load(m.page + 1);
+          }, children: t("audit_next") }),
+          jsx2.jsx(DS.Select, { className: "wb-select", "aria-label": t("audit_page_size"), value: String(m.pageSize), onChange: function(e) {
+            m.setSize(e.target.value);
+          }, children: PAGES().map(function(n) {
+            return jsx2.jsx("option", { value: String(n), children: n + " / " + t("audit_page") }, n);
+          }) })
+        ] })
+      ] });
+      return jsx2.jsxs("div", {
+        className: "wb-root",
+        "data-wb-variant": props.variant || "audit.wide",
+        children: [jsx2.jsxs("div", { className: "wb-inner wb-wide", children: [
+          props.head(t("tab_audit"), t("audit_desc")),
+          jsx2.jsxs("div", { className: "wb-stack", children: [filtersCard, tableCard] })
+        ] })]
+      });
+    }
+    function PAGES() {
+      return [20, 50, 100, 200];
+    }
+    module2.exports = { auditWide };
+  }
+});
+
+// packages/shell/client/audit-cards.cjs
+var require_audit_cards = __commonJS({
+  "packages/shell/client/audit-cards.cjs"(exports2, module2) {
+    "use strict";
+    var PM = require_panel_host();
+    var SP = require_state_panel();
+    var SB = require_sticky_bar();
+    var DS = require_dropdown_select();
+    var backIcon = (init_arrow_left(), __toCommonJS(arrow_left_exports)).default;
+    function createAuditCards(config) {
+      var cfg = config || {};
+      function AuditCards(props) {
+        var jsx2 = props.jsx;
+        var React = props.React;
+        var t = props.t;
+        var m = props.model;
+        var h2 = typeof props.h === "function" ? props.h : React.createElement;
+        var lang = props.lang === "en" ? "en" : "zh";
+        function recordCard(record) {
+          var badge = jsx2.jsx("span", {
+            key: "badge",
+            className: "wbh-badge",
+            "data-tone": record.ok ? "ok" : "danger",
+            children: record.ok ? t("audit_result_ok") : t("audit_result_fail")
+          });
+          var sub = [m.fmtTime(record.at), record.actor, record.target || t("audit_no_target")].filter(Boolean).join(" \xB7 ");
+          return jsx2.jsxs("button", {
+            key: record.id,
+            type: "button",
+            className: "wbh-row wbh-audit-card",
+            "data-ok": record.ok ? "1" : "0",
+            "data-audit-id": record.id,
+            onClick: function() {
+              m.openRecord(record);
+            },
+            children: [
+              jsx2.jsxs("span", { key: "main", className: "wbh-row-main", children: [
+                jsx2.jsx("span", { key: "title", className: "wbh-row-title", children: record.action }),
+                jsx2.jsx("span", { key: "sub", className: "wbh-row-sub", children: sub })
+              ] }),
+              badge,
+              jsx2.jsx("span", { key: "arr", className: "wbh-arr", "aria-hidden": "true", children: "\u203A" })
+            ]
+          });
+        }
+        var list;
+        if (m.err) {
+          list = jsx2.jsx(SP.StatePanel, {
+            h: h2,
+            React,
+            kind: "error",
+            lang,
+            title: t("audit_load_failed"),
+            description: m.err,
+            onRetry: function() {
+              m.load(m.page);
+            },
+            retryLabel: t("audit_refresh")
+          });
+        } else if (m.busy && !m.records.length) {
+          list = jsx2.jsx(SP.StatePanel, { h: h2, React, kind: "skeleton", lang, title: t("audit_loading") });
+        } else if (!m.records.length) {
+          list = jsx2.jsx(SP.StatePanel, {
+            h: h2,
+            React,
+            kind: "empty",
+            lang,
+            title: t("audit_empty"),
+            description: m.active.length ? m.summary : t("audit_empty_hint"),
+            onAction: m.active.length ? m.clearFilters : null,
+            actionLabel: t("audit_clear")
+          });
+        } else {
+          list = jsx2.jsx("div", { className: "wbh-section", children: m.records.map(recordCard) });
+        }
+        var pager = jsx2.jsxs("div", { className: "wbh-section wbh-audit-pager", children: [
+          jsx2.jsx("button", {
+            key: "prev",
+            type: "button",
+            className: "wbh-btn",
+            disabled: m.busy || m.page <= 1,
+            onClick: function() {
+              m.load(m.page - 1);
+            },
+            children: t("audit_prev")
+          }),
+          jsx2.jsx("span", {
+            key: "pos",
+            className: "wbh-hint",
+            role: "status",
+            "aria-live": "polite",
+            children: (m.busy ? t("audit_loading") : t("audit_total") + " " + m.total) + " \xB7 " + m.page + " / " + m.totalPages
+          }),
+          jsx2.jsx("button", {
+            key: "next",
+            type: "button",
+            className: "wbh-btn",
+            disabled: m.busy || m.page >= m.totalPages,
+            onClick: function() {
+              m.load(m.page + 1);
+            },
+            children: t("audit_next")
+          }),
+          jsx2.jsx(DS.Select, {
+            key: "size",
+            className: "wbh-input",
+            "aria-label": t("audit_page_size"),
+            value: String(m.pageSize),
+            onChange: function(e) {
+              m.setSize(e.target.value);
+            },
+            children: [20, 50, 100, 200].map(function(n) {
+              return jsx2.jsx("option", { value: String(n), children: n + " / " + t("audit_page") }, n);
+            })
+          })
+        ] });
+        return jsx2.jsxs("div", {
+          className: "wb-root wbh-page wbh-audit" + (cfg.className ? " " + cfg.className : ""),
+          "data-wb-variant": props.variant || "audit.narrow",
+          children: [
+            jsx2.jsxs("header", { key: "top", className: "wbh-top", children: [
+              props.onBack ? jsx2.jsx("button", {
+                key: "back",
+                type: "button",
+                className: "wbh-icon-btn",
+                "aria-label": t("back_home"),
+                title: t("back_home"),
+                onClick: props.onBack,
+                // jsx.jsx 的第三参是 key：图标必须写进 children，否则按钮渲染成空方块。
+                children: jsx2.jsx(backIcon, { size: 16, strokeWidth: 2, "aria-hidden": "true" })
+              }) : null,
+              jsx2.jsxs("div", { key: "text", className: "wbh-top-text", children: [
+                jsx2.jsx("div", { key: "title", className: "wbh-top-title", children: t("tab_audit") }),
+                jsx2.jsx("div", { key: "sub", className: "wbh-top-sub", children: m.active.length ? m.summary : t("audit_all") })
+              ] }),
+              jsx2.jsxs("div", { key: "actions", className: "wbh-top-actions", children: [
+                jsx2.jsx("button", {
+                  key: "filters",
+                  type: "button",
+                  className: "wbh-icon-btn",
+                  "aria-label": t("audit_filters"),
+                  title: t("audit_filters"),
+                  "data-wb-action": "audit-open-filters",
+                  "aria-expanded": false,
+                  onClick: m.openFilters,
+                  children: m.active.length ? String(m.active.length) : "\u2630"
+                }),
+                jsx2.jsx("button", {
+                  key: "refresh",
+                  type: "button",
+                  className: "wbh-icon-btn",
+                  "aria-label": t("audit_refresh"),
+                  title: t("audit_refresh"),
+                  onClick: function() {
+                    m.load(m.page);
+                  },
+                  children: "\u21BB"
+                })
+              ] })
+            ] }),
+            jsx2.jsx("div", { key: "main", className: "wbh-main", style: SB.spacerStyle(), children: jsx2.jsxs(jsx2.Fragment, { children: [list, pager] }) }),
+            jsx2.jsx(SB.StickyBar, {
+              key: "bar",
+              h: h2,
+              React,
+              maxVisible: 2,
+              actions: [
+                { key: "filters", label: m.active.length ? t("audit_filters") + " \xB7 " + m.active.length : t("audit_filters"), primary: true, onClick: m.openFilters },
+                { key: "refresh", label: t("audit_refresh"), onClick: function() {
+                  m.load(m.page);
+                } }
+              ]
+            }),
+            jsx2.jsx(PM.PanelHost, { key: "panels", h: h2, React, store: props.panels })
+          ]
+        });
+      }
+      return AuditCards;
+    }
+    module2.exports = { createAuditCards };
+  }
+});
+
+// packages/shell/client/audit-narrow.cjs
+var require_audit_narrow = __commonJS({
+  "packages/shell/client/audit-narrow.cjs"(exports2, module2) {
+    "use strict";
+    var Cards = require_audit_cards();
+    var auditNarrow = Cards.createAuditCards({ className: "" });
+    module2.exports = { auditNarrow };
+  }
+});
+
+// packages/shell/client/audit-compact.cjs
+var require_audit_compact = __commonJS({
+  "packages/shell/client/audit-compact.cjs"(exports2, module2) {
+    "use strict";
+    var Cards = require_audit_cards();
+    var auditCompact = Cards.createAuditCards({ className: "wbh-audit-compact" });
+    module2.exports = { auditCompact };
+  }
+});
+
+// packages/shell/client/actions-cards.cjs
+var require_actions_cards = __commonJS({
+  "packages/shell/client/actions-cards.cjs"(exports2, module2) {
+    "use strict";
+    var PM = require_panel_host();
+    var SB = require_sticky_bar();
+    var SP = require_state_panel();
+    var backIcon = (init_arrow_left(), __toCommonJS(arrow_left_exports)).default;
+    function createActionsCards(config) {
+      var cfg = config || {};
+      function ActionsCards(props) {
+        var jsx2 = props.jsx;
+        var React = props.React;
+        var t = props.t;
+        var lang = props.lang === "en" ? "en" : "zh";
+        var m = props.model;
+        var h2 = typeof props.h === "function" ? props.h : React.createElement;
+        React.useEffect(function() {
+          m.ensure();
+        }, []);
+        var domainsLabel = m.fill(t("action_domains_pick"), m.pickedCount);
+        function actionCard(action) {
+          var origins = Array.isArray(action.origins) ? action.origins : [];
+          var declared = Array.isArray(action.originsDeclared) ? action.originsDeclared : origins;
+          return jsx2.jsxs("button", {
+            key: action.name,
+            type: "button",
+            className: "wbh-row wbh-actions-card",
+            "data-action": action.name,
+            onClick: function() {
+              m.openAction(action);
+            },
+            children: [
+              jsx2.jsxs("span", { key: "main", className: "wbh-row-main", children: [
+                jsx2.jsx("span", { key: "title", className: "wbh-row-title", children: action.name }),
+                jsx2.jsx("span", { key: "sub", className: "wbh-row-sub", children: action.description || action.domain })
+              ] }),
+              jsx2.jsx("span", { key: "badge", className: "wbh-badge", children: t("action_origins") + " " + origins.length + "/" + declared.length }),
+              jsx2.jsx("span", { key: "arr", className: "wbh-arr", "aria-hidden": "true", children: "\u203A" })
+            ]
+          });
+        }
+        var list;
+        if (m.err) {
+          list = jsx2.jsx(SP.StatePanel, {
+            h: h2,
+            React,
+            kind: "error",
+            lang,
+            title: t("action_load_failed"),
+            description: m.err,
+            onRetry: m.reload,
+            retryLabel: t("action_retry")
+          });
+        } else if (m.loading && !m.actions.length) {
+          list = jsx2.jsx(SP.StatePanel, { h: h2, React, kind: "skeleton", lang, title: t("host_loading") });
+        } else if (!m.actions.length) {
+          list = jsx2.jsx(SP.StatePanel, {
+            h: h2,
+            React,
+            kind: "empty",
+            lang,
+            title: t("action_empty"),
+            description: m.query ? m.query : null,
+            onAction: m.pickedCount ? null : m.openDomains,
+            actionLabel: m.pickedCount ? null : t("action_domains")
+          });
+        } else {
+          list = jsx2.jsx("div", { key: "list", className: "wbh-section", children: m.actions.map(actionCard) });
+        }
+        var body = jsx2.jsxs(jsx2.Fragment, { children: [
+          m.toast ? jsx2.jsx("div", { key: "toast", className: "wbh-note", role: "status", children: m.toast }) : null,
+          list
+        ] });
+        return jsx2.jsxs("div", {
+          className: "wb-root wbh-page wbh-actions" + (cfg.className ? " " + cfg.className : ""),
+          "data-wb-variant": props.variant || "actions.narrow",
+          children: [
+            jsx2.jsxs("header", { key: "top", className: "wbh-top", children: [
+              props.onBack ? jsx2.jsx("button", {
+                key: "back",
+                type: "button",
+                className: "wbh-icon-btn",
+                "aria-label": t("back_home"),
+                title: t("back_home"),
+                onClick: props.onBack,
+                // jsx.jsx 的第三参是 key：图标必须写进 children，否则按钮渲染成空方块。
+                children: jsx2.jsx(backIcon, { size: 16, strokeWidth: 2, "aria-hidden": "true" })
+              }) : null,
+              jsx2.jsxs("div", { key: "text", className: "wbh-top-text", children: [
+                jsx2.jsx("div", { key: "title", className: "wbh-top-title", children: t("tab_actions") }),
+                jsx2.jsx("div", { key: "sub", className: "wbh-top-sub", children: domainsLabel + " \xB7 " + m.fill(t("action_count"), m.actions.length) })
+              ] }),
+              jsx2.jsxs("div", { key: "actions", className: "wbh-top-actions", children: [
+                jsx2.jsx("button", {
+                  key: "domains",
+                  type: "button",
+                  className: "wbh-icon-btn",
+                  "data-wb-action": "actions-open-domains",
+                  "aria-label": t("action_domains"),
+                  title: domainsLabel,
+                  onClick: m.openDomains,
+                  children: "\u2304"
+                }),
+                jsx2.jsx("button", {
+                  key: "refresh",
+                  type: "button",
+                  className: "wbh-icon-btn",
+                  "aria-label": t("audit_refresh"),
+                  onClick: m.reload,
+                  children: "\u21BB"
+                })
+              ] })
+            ] }),
+            jsx2.jsx("div", { key: "main", className: "wbh-main", style: SB.spacerStyle(), children: body }),
+            jsx2.jsx(SB.StickyBar, {
+              key: "bar",
+              h: h2,
+              React,
+              maxVisible: 1,
+              actions: [{ key: "domains", label: domainsLabel, primary: true, onClick: m.openDomains }]
+            }),
+            jsx2.jsx(PM.PanelHost, { key: "panels", h: h2, React, store: props.panels })
+          ]
+        });
+      }
+      return ActionsCards;
+    }
+    module2.exports = { createActionsCards };
+  }
+});
+
+// packages/shell/client/actions-narrow.cjs
+var require_actions_narrow = __commonJS({
+  "packages/shell/client/actions-narrow.cjs"(exports2, module2) {
+    "use strict";
+    var Cards = require_actions_cards();
+    var actionsNarrow = Cards.createActionsCards({ className: "" });
+    module2.exports = { actionsNarrow };
+  }
+});
+
+// packages/shell/client/actions-compact.cjs
+var require_actions_compact = __commonJS({
+  "packages/shell/client/actions-compact.cjs"(exports2, module2) {
+    "use strict";
+    var Cards = require_actions_cards();
+    var actionsCompact = Cards.createActionsCards({ className: "wbh-actions-compact" });
+    module2.exports = { actionsCompact };
+  }
+});
+
 // packages/shell/client/host-variants.cjs
 var require_host_variants = __commonJS({
   "packages/shell/client/host-variants.cjs"(exports2, module2) {
@@ -19170,6 +20642,15 @@ var require_host_variants = __commonJS({
     var ThemeWide = require_theme_wide();
     var ThemeNarrow = require_theme_narrow();
     var ThemeCompact = require_theme_compact();
+    var AccountWide = require_account_wide();
+    var AccountNarrow = require_account_narrow();
+    var AccountCompact = require_account_compact();
+    var AuditWide = require_audit_wide();
+    var AuditNarrow = require_audit_narrow();
+    var AuditCompact = require_audit_compact();
+    var ActionsWide = require_actions_wide();
+    var ActionsNarrow = require_actions_narrow();
+    var ActionsCompact = require_actions_compact();
     var PAGES = {
       home: {
         id: "home",
@@ -19224,6 +20705,30 @@ var require_host_variants = __commonJS({
         display: [
           { id: "compact", when: { maxWidth: 899 }, component: ThemeCompact.themeCompact },
           { id: "narrow", when: { maxWidth: 519 }, component: ThemeNarrow.themeNarrow }
+        ]
+      },
+      account: {
+        id: "account",
+        component: AccountWide.accountWide,
+        display: [
+          { id: "compact", when: { maxWidth: 759 }, component: AccountCompact.accountCompact },
+          { id: "narrow", when: { maxWidth: 519 }, component: AccountNarrow.accountNarrow }
+        ]
+      },
+      audit: {
+        id: "audit",
+        component: AuditWide.auditWide,
+        display: [
+          { id: "compact", when: { maxWidth: 759 }, component: AuditCompact.auditCompact },
+          { id: "narrow", when: { maxWidth: 519 }, component: AuditNarrow.auditNarrow }
+        ]
+      },
+      actions: {
+        id: "actions",
+        component: ActionsWide.actionsWide,
+        display: [
+          { id: "compact", when: { maxWidth: 759 }, component: ActionsCompact.actionsCompact },
+          { id: "narrow", when: { maxWidth: 519 }, component: ActionsNarrow.actionsNarrow }
         ]
       },
       views: {
@@ -29987,1114 +31492,14 @@ var require_shared_runtime = __commonJS({
   }
 });
 
-// packages/shell/client/device-card.cjs
-var require_device_card = __commonJS({
-  "packages/shell/client/device-card.cjs"(exports2, module2) {
-    "use strict";
-    var Clip = require_clipboard();
-    function bytesText(size) {
-      var n = Number(size) || 0;
-      if (n < 1024) return n + " B";
-      if (n < 1024 * 1024) return (n / 1024).toFixed(1) + " KB";
-      if (n < 1024 * 1024 * 1024) return (n / 1024 / 1024).toFixed(1) + " MB";
-      return (n / 1024 / 1024 / 1024).toFixed(2) + " GB";
-    }
-    function agoText(t, value) {
-      var ts = Number(value) || 0;
-      if (!ts) return t("device_never");
-      var diff = Math.max(0, Date.now() - ts);
-      var minute = 6e4, hour = 36e5, day = 864e5;
-      if (diff < minute) return t("time_ago_just");
-      if (diff < hour) return t("time_ago_min").replace("{n}", String(Math.floor(diff / minute)));
-      if (diff < day) return t("time_ago_hour").replace("{n}", String(Math.floor(diff / hour)));
-      return t("time_ago_day").replace("{n}", String(Math.floor(diff / day)));
-    }
-    var MODE_KEYS = { none: "cloud_mode_none", private: "cloud_mode_private", shared: "cloud_mode_shared" };
-    module2.exports = function createDeviceCards(react2, jsx2) {
-      function kv(label, value, tone) {
-        return jsx2.jsxs("div", { className: "wb-device-kv" + (tone ? " " + tone : ""), children: [
-          jsx2.jsx("span", { className: "wb-device-k", children: label }),
-          jsx2.jsx("span", { className: "wb-device-v", children: value })
-        ] });
-      }
-      function copyValue(label, shown, full, props) {
-        var t = props.t;
-        var key = "c:" + label;
-        var isCopied = props.copied === key;
-        return jsx2.jsxs("div", { className: "wb-device-kv wb-device-copy", children: [
-          jsx2.jsx("span", { className: "wb-device-k", children: label }),
-          jsx2.jsx("span", { className: "wb-device-v", children: [
-            jsx2.jsx("code", { className: "wb-device-code", children: shown }),
-            jsx2.jsx("button", {
-              type: "button",
-              className: "wb-btn ghost wb-device-copy-btn",
-              onClick: function() {
-                props.onCopy(key, full);
-              },
-              children: isCopied ? t("device_copied") : t("device_copy"),
-              title: t("device_copy") + " " + label
-            })
-          ] })
-        ] });
-      }
-      function DeviceCard(props) {
-        var t = props.t;
-        var dev = props.device;
-        var head = jsx2.jsxs("div", { className: "wb-device-head", children: [
-          jsx2.jsx("b", { children: t("device_current") }),
-          jsx2.jsx("span", { className: "wb-hint", children: t("device_local_hint") }),
-          jsx2.jsx("button", { type: "button", className: "wb-btn ghost", onClick: props.onRefresh, children: t("device_refresh") })
-        ] });
-        if (!dev) return jsx2.jsxs("div", { className: "wb-card wb-device-card", children: [head, jsx2.jsx("div", { className: "wb-msg", children: t("device_loading") })] });
-        if (dev.ok === false) return jsx2.jsxs("div", { className: "wb-card wb-device-card", children: [head, jsx2.jsx("div", { className: "wb-err", children: String(dev.error || t("device_read_failed")) })] });
-        var syncFailed = (dev.failed_tables || []).length > 0;
-        var rowFailed = Number(dev.row_failures_total) || 0;
-        var who = jsx2.jsxs("div", { className: "wb-device-sec", children: [
-          jsx2.jsx("span", { className: "wb-device-sec-title", children: t("device_sec_local") }),
-          jsx2.jsxs("div", { className: "wb-device-grid", children: [
-            kv(t("device_display_name"), dev.device_name || t("device_name")),
-            copyValue(t("device_id"), dev.device_id_masked || "\u2014", dev.device_id || "", props),
-            kv(t("device_runtime"), [dev.platform, dev.arch, dev.node].filter(Boolean).join(" \xB7 ") || "\u2014"),
-            kv(t("device_host_version"), dev.shell_version || "\u2014"),
-            kv(t("device_dsh_version"), dev.dsh_version || "\u2014"),
-            kv(t("device_profile"), dev.profile || "\u2014"),
-            copyValue(t("device_data_dir"), dev.data_dir || "\u2014", dev.data_dir || "", props),
-            kv(t("device_db"), bytesText(dev.db_bytes) + " \xB7 " + (Number(dev.table_count) || 0) + " " + t("device_tables"))
-          ] })
-        ] });
-        var cloud = jsx2.jsxs("div", { className: "wb-device-sec", children: [
-          jsx2.jsx("span", { className: "wb-device-sec-title", children: t("device_sec_cloud") }),
-          jsx2.jsxs("div", { className: "wb-device-grid", children: [
-            kv(t("device_cloud_mode"), t(MODE_KEYS[dev.cloud_mode] || MODE_KEYS.none)),
-            dev.cloud_url ? copyValue(t("device_cloud_url"), dev.cloud_url, dev.cloud_url, props) : kv(t("device_cloud_url"), "\u2014"),
-            kv(t("device_user"), dev.user_id || "\u2014"),
-            kv(t("device_protocol"), "v" + (Number(dev.protocol) || 0) + (dev.epoch ? " \xB7 " + dev.epoch : ""))
-          ] })
-        ] });
-        var sync = jsx2.jsxs("div", { className: "wb-device-sec", children: [
-          jsx2.jsx("span", { className: "wb-device-sec-title", children: t("device_sec_sync") }),
-          jsx2.jsxs("div", { className: "wb-device-grid", children: [
-            kv(t("device_last_sync"), agoText(t, dev.last_sync_at)),
-            kv(t("device_last_result"), dev.last_sync_at ? dev.last_sync_ok ? t("device_ok") : t("device_failed") : "\u2014", dev.last_sync_at && !dev.last_sync_ok ? "bad" : ""),
-            kv(t("device_conflicts"), String(Number(dev.conflicts) || 0)),
-            kv(t("device_dead_letters"), String(Number(dev.dead_letters) || 0)),
-            kv(t("device_clock_offset"), Number(dev.clock_offset) ? String(Math.round(Number(dev.clock_offset) / 1e3)) + "s" : "0s"),
-            syncFailed ? jsx2.jsxs("div", { className: "wb-device-kv wb-device-failed", children: [
-              jsx2.jsx("span", { className: "wb-device-k", children: t("device_failed_tables") }),
-              jsx2.jsxs("span", { className: "wb-device-v", children: [
-                (dev.failed_tables || []).map(function(name) {
-                  return jsx2.jsx("button", { type: "button", className: "wb-device-failed-chip", onClick: props.onJumpConflicts, title: t("device_jump_conflicts"), children: name });
-                })
-              ] })
-            ] }) : null,
-            rowFailed ? jsx2.jsxs("div", { className: "wb-device-kv", children: [
-              jsx2.jsx("span", { className: "wb-device-k", children: t("device_row_failures") }),
-              jsx2.jsx("span", { className: "wb-device-v", children: String(rowFailed) })
-            ] }) : null
-          ] })
-        ] });
-        if (props.localOnly) return jsx2.jsxs("div", { className: "wb-card wb-device-card", children: [head, who] });
-        return jsx2.jsxs("div", { className: "wb-card wb-device-card", children: [head, who, cloud, sync] });
-      }
-      function DeviceListCard(props) {
-        var t = props.t;
-        var list = Array.isArray(props.devices) ? props.devices : [];
-        var head = jsx2.jsxs("div", { className: "wb-device-head", children: [
-          jsx2.jsx("b", { children: t("device_list") }),
-          jsx2.jsx("span", { className: "wb-hint", children: props.offline ? t("device_list_offline") : t("device_list_count").replace("{n}", String(list.length)) })
-        ] });
-        if (props.offline) return jsx2.jsxs("div", { className: "wb-card wb-device-list", children: [head, jsx2.jsx("div", { className: "wb-msg", children: t("device_list_offline_hint") })] });
-        if (!list.length) return jsx2.jsxs("div", { className: "wb-card wb-device-list", children: [head, jsx2.jsx("div", { className: "wb-msg", children: t("device_list_empty") })] });
-        return jsx2.jsxs("div", { className: "wb-card wb-device-list", children: [head, jsx2.jsx("ul", { className: "wb-device-items", children: list.map(function(d, index) {
-          var id = String(d.device_id || d.deviceId || d.id || "");
-          var current = Boolean(id) && id === props.currentId;
-          var name = d.device_name || d.deviceName || d.name || t("device_name");
-          var last = Number(d.last_sync_at || d.lastSyncAt || d.last_seen_at || d.lastSeenAt || 0);
-          return jsx2.jsxs("li", { className: "wb-device-item" + (current ? " wb-device-current" : ""), children: [
-            jsx2.jsx("span", { className: "wb-device-item-name", children: name }),
-            current ? jsx2.jsx("span", { className: "wb-device-badge", children: t("device_this_one") }) : null,
-            jsx2.jsx("code", { className: "wb-device-code", children: id ? String(d.device_id_masked || d.masked || "") || mask(id) : "\u2014" }),
-            jsx2.jsx("span", { className: "wb-hint", children: t("device_last_sync") + " " + (last ? agoText(t, last) : "\u2014") })
-          ] }, id || index);
-        }) })] });
-      }
-      return { DeviceCard, DeviceListCard, copyText: Clip.copyText };
-    };
-    function mask(id) {
-      var text = String(id || "");
-      if (!text) return "";
-      if (text.length <= 12) return text.slice(0, 4) + "\u2026";
-      return text.slice(0, 8) + "\u2026" + text.slice(-4);
-    }
-  }
-});
-
-// packages/shell/client/conflict-diff.cjs
-var require_conflict_diff = __commonJS({
-  "packages/shell/client/conflict-diff.cjs"(exports2, module2) {
-    "use strict";
-    var FIELD_LABELS = {
-      id: { zh: "ID", en: "ID" },
-      title: { zh: "\u6807\u9898", en: "Title" },
-      name: { zh: "\u540D\u79F0", en: "Name" },
-      description: { zh: "\u8BF4\u660E", en: "Description" },
-      status: { zh: "\u72B6\u6001", en: "Status" },
-      priority: { zh: "\u4F18\u5148\u7EA7", en: "Priority" },
-      difficulty: { zh: "\u96BE\u5EA6", en: "Difficulty" },
-      owner: { zh: "\u8D1F\u8D23\u4EBA", en: "Owner" },
-      tags: { zh: "\u6807\u7B7E", en: "Tags" },
-      target_date: { zh: "\u76EE\u6807\u65E5\u671F", en: "Target date" },
-      publish_date: { zh: "\u53D1\u5E03\u65E5\u671F", en: "Published" },
-      done_date: { zh: "\u5B8C\u6210\u65E5\u671F", en: "Done date" },
-      shutdown_date: { zh: "\u5173\u95ED\u65E5\u671F", en: "Closed date" },
-      created_at: { zh: "\u521B\u5EFA\u65F6\u95F4", en: "Created" },
-      updated_at: { zh: "\u66F4\u65B0\u65F6\u95F4", en: "Updated" },
-      deleted_at: { zh: "\u5220\u9664\u65F6\u95F4", en: "Deleted" },
-      claimed_at: { zh: "\u63A5\u53D6\u65F6\u95F4", en: "Claimed" },
-      claim_token: { zh: "\u63A5\u53D6\u4EE4\u724C", en: "Claim token" },
-      rev: { zh: "\u7248\u672C\u53F7", en: "Rev" },
-      table_id: { zh: "\u4EFB\u52A1\u8868", en: "Table" },
-      timeline_key: { zh: "\u65F6\u95F4\u7EBF", en: "Timeline" },
-      path: { zh: "\u8DEF\u5F84", en: "Path" },
-      parent_id: { zh: "\u4E0A\u7EA7\u8282\u70B9", en: "Parent" },
-      sort: { zh: "\u6392\u5E8F", en: "Sort" },
-      item_type: { zh: "\u5BF9\u8C61\u7C7B\u578B", en: "Item type" },
-      item_id: { zh: "\u5BF9\u8C61 ID", en: "Item ID" },
-      tag_id: { zh: "\u6807\u7B7E ID", en: "Tag ID" }
-    };
-    function stringify(value) {
-      if (value === void 0 || value === null) return "";
-      if (typeof value === "string") return value;
-      try {
-        return JSON.stringify(value);
-      } catch (e) {
-        return String(value);
-      }
-    }
-    function parsePayload(value) {
-      if (value === void 0 || value === null || value === "") return null;
-      if (typeof value === "object") return value;
-      try {
-        var parsed = JSON.parse(String(value));
-        return parsed && typeof parsed === "object" ? parsed : null;
-      } catch (e) {
-        return null;
-      }
-    }
-    function isTimestampKey(key) {
-      return /(^|_)(at|time)$/i.test(key);
-    }
-    function formatValue(key, value, lang) {
-      if (value === void 0 || value === null || value === "") return "\u2014";
-      if (isTimestampKey(key) && typeof value === "number" && value > 0) {
-        var date = new Date(value);
-        if (!isNaN(date.getTime())) return date.toLocaleString(lang === "en" ? "en-US" : "zh-CN");
-      }
-      if (typeof value === "boolean") return lang === "en" ? value ? "yes" : "no" : value ? "\u662F" : "\u5426";
-      return stringify(value);
-    }
-    function diffPayload(localRaw, serverRaw, lang) {
-      var local = parsePayload(localRaw);
-      var server = parsePayload(serverRaw);
-      var keys = {};
-      Object.keys(local || {}).forEach(function(key) {
-        keys[key] = true;
-      });
-      Object.keys(server || {}).forEach(function(key) {
-        keys[key] = true;
-      });
-      var fields = Object.keys(keys).sort().map(function(key) {
-        var left = local ? local[key] : void 0;
-        var right = server ? server[key] : void 0;
-        return {
-          key,
-          label: FIELD_LABELS[key] ? lang === "en" ? FIELD_LABELS[key].en : FIELD_LABELS[key].zh : key,
-          localText: local ? formatValue(key, left, lang) : "\u2014",
-          serverText: server ? formatValue(key, right, lang) : "\u2014",
-          same: stringify(left) === stringify(right)
-        };
-      });
-      var changed = fields.filter(function(field) {
-        return !field.same;
-      });
-      return {
-        fields,
-        changed,
-        same: fields.length - changed.length,
-        localMissing: !local,
-        serverMissing: !server
-      };
-    }
-    function kindLabel(kind, lang) {
-      var en = lang === "en";
-      if (kind === "push") return en ? "local push rejected" : "\u672C\u673A\u63A8\u9001\u88AB\u62D2";
-      if (kind === "pull") return en ? "cloud newer on pull" : "\u62C9\u53D6\u65F6\u53D1\u73B0\u672C\u673A\u4E5F\u6539\u8FC7";
-      if (!kind) return en ? "unknown" : "\u672A\u77E5\u6765\u6E90";
-      return String(kind);
-    }
-    module2.exports = {
-      FIELD_LABELS,
-      parsePayload,
-      formatValue,
-      diffPayload,
-      kindLabel
-    };
-  }
-});
-
-// packages/shell/client/sync-panel.cjs
-var require_sync_panel = __commonJS({
-  "packages/shell/client/sync-panel.cjs"(exports2, module2) {
-    "use strict";
-    var ConflictDiff = require_conflict_diff();
-    var createDisclosure = require_disclosure().createDisclosure;
-    function fill(template, values) {
-      if (typeof template !== "string") return "";
-      return template.replace(/\{(\w+)\}/g, function(match, key) {
-        return values && values[key] !== void 0 ? String(values[key]) : match;
-      });
-    }
-    function tableKey(name) {
-      return String(name || "").trim().toLowerCase().replace(/[-.\s]+/g, "_");
-    }
-    function deltaSum(delta) {
-      if (!delta) return 0;
-      return (Number(delta.inserted) || 0) + (Number(delta.updated) || 0) + (Number(delta.deleted) || 0);
-    }
-    function entryKind(entry) {
-      if (!entry) return null;
-      if (entry.kind) return entry.kind === "whole" ? "whole" : "rows";
-      return entry.mode === "tree" ? "whole" : "rows";
-    }
-    function strategyLabel(t, entry) {
-      if (!entry) return "";
-      if (entry.label) return String(entry.label);
-      if (entryKind(entry) === "whole") return t("sync_mode_tree");
-      if (entry.strategy && entry.strategy !== "row") return String(entry.strategy);
-      return t("sync_mode_row");
-    }
-    function deltaCell(jsx2, t, delta, kind) {
-      var text = delta ? delta.inserted + "/" + delta.updated + "/" + delta.deleted : "\u2014";
-      var title = delta ? t("sync_added") + " " + delta.inserted + " \xB7 " + t("sync_updated") + " " + delta.updated + " \xB7 " + t("sync_deleted") + " " + delta.deleted : "";
-      if (delta && kind === "whole") title = t("sync_tree_delta") + (title ? "\n" + title : "");
-      return jsx2.jsx("span", { className: "wb-sync-delta", title, children: text });
-    }
-    function numChip(jsx2, t, kind, value, side) {
-      var n = value === null || value === void 0 ? null : Number(value) || 0;
-      var rule = t(side ? "sync_" + side + "_" + kind + "_hint" : "sync_" + kind + "_hint");
-      return jsx2.jsx("span", {
-        className: "wb-sync-num " + kind + (n ? "" : " zero"),
-        title: rule + " " + (n === null ? "\u2014" : n),
-        children: n === null ? "\u2014" : String(n)
-      });
-    }
-    function deltaChips(jsx2, t, delta, kind, side) {
-      if (!delta) return jsx2.jsx("span", { className: "wb-sync-nums empty", children: "\u2014" });
-      var title = t("sync_added") + " " + delta.inserted + " \xB7 " + t("sync_updated") + " " + delta.updated + " \xB7 " + t("sync_deleted") + " " + delta.deleted;
-      if (kind === "whole") title = t("sync_tree_delta") + "\n" + title;
-      return jsx2.jsxs("span", { className: "wb-sync-nums", title, children: [
-        numChip(jsx2, t, "ins", delta.inserted, side),
-        numChip(jsx2, t, "upd", delta.updated, side),
-        numChip(jsx2, t, "del", delta.deleted, side)
-      ] });
-    }
-    function deltaTotals(pg) {
-      var local = pg.local, remote = pg.remote;
-      if (local && remote) return { local, remote };
-      local = { inserted: 0, updated: 0, deleted: 0 };
-      remote = { inserted: 0, updated: 0, deleted: 0 };
-      (pg.tables || []).forEach(function(x) {
-        if (!x.ok || !x.local || !x.remote) return;
-        local.inserted += x.local.inserted;
-        local.updated += x.local.updated;
-        local.deleted += x.local.deleted;
-        remote.inserted += x.remote.inserted;
-        remote.updated += x.remote.updated;
-        remote.deleted += x.remote.deleted;
-      });
-      return { local, remote };
-    }
-    function deltaText(delta) {
-      return delta.inserted + "/" + delta.updated + "/" + delta.deleted;
-    }
-    function mergeSyncRows(progress, conflicts) {
-      var rows = [];
-      var byKey = {};
-      function ensure(name) {
-        var key = tableKey(name);
-        if (!byKey[key]) {
-          byKey[key] = { key, name: String(name || ""), progress: null, conflicts: [] };
-          rows.push(byKey[key]);
-        }
-        return byKey[key];
-      }
-      var tables = progress && Array.isArray(progress.tables) ? progress.tables : [];
-      tables.forEach(function(entry) {
-        if (!entry || !entry.name) return;
-        var row = ensure(entry.name);
-        row.progress = entry;
-        row.name = String(entry.name);
-      });
-      (Array.isArray(conflicts) ? conflicts : []).forEach(function(conflict) {
-        if (!conflict) return;
-        ensure(conflict.table_name).conflicts.push(conflict);
-      });
-      rows.forEach(function(row) {
-        var entry = row.progress;
-        row.failed = !!(entry && entry.ok === false);
-        row.changed = !!(entry && deltaSum(entry.local) + deltaSum(entry.remote) > 0);
-        row.rank = row.failed ? 0 : row.conflicts.length ? 1 : row.changed ? 2 : 3;
-      });
-      rows.sort(function(a, b) {
-        return a.rank - b.rank || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
-      });
-      return rows;
-    }
-    function createConflictRow(react2, jsx2) {
-      return function ConflictRow(props) {
-        var c = props.conflict || {};
-        var t = props.t;
-        var diff = ConflictDiff.diffPayload(c.local_payload, c.server_payload, props.lang);
-        var openState = react2.useState(props.defaultOpen !== false);
-        var open = openState[0];
-        var setOpen = openState[1];
-        var allState = react2.useState(false);
-        var showAll = allState[0];
-        var setShowAll = allState[1];
-        var fields = showAll ? diff.fields : diff.changed;
-        var summary = diff.changed.length ? fill(t("conflict_diff_count"), { n: diff.changed.length, same: diff.same }) : t("conflict_same_all");
-        var head = jsx2.jsxs("div", { className: "wb-conflict-head", children: [
-          jsx2.jsxs("div", { className: "wb-conflict-main", children: [
-            jsx2.jsxs("div", { className: "wb-conflict-id", children: [jsx2.jsx("b", { children: c.table_name || "" }), " \xB7 ", c.row_id || ""] }),
-            jsx2.jsxs("div", { className: "wb-conflict-meta", children: [
-              jsx2.jsx("span", { className: "wb-conflict-kind", children: ConflictDiff.kindLabel(c.kind, props.lang) }),
-              c.resolved_at ? jsx2.jsx("span", { className: "wb-conflict-done", children: t("conflict_auto_resolved") + " " + new Date(c.resolved_at).toLocaleString() }) : jsx2.jsx("span", { className: "wb-conflict-pending", children: t("conflict_pending") }),
-              c.local_updated_at ? " \xB7 " + t("conflict_local_time") + " " + new Date(c.local_updated_at).toLocaleString() : "",
-              c.server_updated_at ? " \xB7 " + t("conflict_server_time") + " " + new Date(c.server_updated_at).toLocaleString() : ""
-            ] })
-          ] }),
-          jsx2.jsxs("div", { className: "wb-conflict-actions", children: [
-            jsx2.jsx("button", { className: "wb-btn ghost", onClick: function() {
-              props.onResolve(c.id, "keep_local");
-            }, children: t("sync_keep_local") }),
-            jsx2.jsx("button", { className: "wb-btn ghost", onClick: function() {
-              props.onResolve(c.id, "keep_server");
-            }, children: t("sync_keep_server") }),
-            jsx2.jsx("button", { className: "wb-btn ghost", onClick: function() {
-              props.onResolve(c.id, "dismiss");
-            }, children: t("sync_dismiss") })
-          ] })
-        ] });
-        var toggle = jsx2.jsx("button", {
-          type: "button",
-          className: "wb-conflict-toggle",
-          "aria-expanded": open ? "true" : "false",
-          onClick: function() {
-            setOpen(!open);
-          },
-          children: [
-            jsx2.jsx("span", { className: "wb-conflict-caret", children: open ? "\u25BE" : "\u25B8" }),
-            jsx2.jsx("span", { children: summary }),
-            jsx2.jsx("span", { className: "wb-conflict-toggle-hint", children: open ? t("conflict_hide_diff") : t("conflict_show_diff") })
-          ]
-        });
-        var body = null;
-        if (open) {
-          var banner = null;
-          if (diff.localMissing) banner = jsx2.jsx("div", { className: "wb-conflict-note", children: t("conflict_local_missing") });
-          else if (diff.serverMissing) banner = jsx2.jsx("div", { className: "wb-conflict-note", children: t("conflict_server_missing") });
-          var table = fields.length ? jsx2.jsxs("div", { className: "wb-conflict-diff", role: "table", "aria-label": t("conflict_diff_table"), children: [
-            jsx2.jsxs("div", { className: "wb-conflict-row wb-conflict-tr", role: "row", children: [
-              jsx2.jsx("span", { role: "columnheader", children: t("conflict_field") }),
-              jsx2.jsx("span", { role: "columnheader", children: t("conflict_local_value") }),
-              jsx2.jsx("span", { role: "columnheader", children: t("conflict_server_value") })
-            ] }),
-            fields.map(function(field) {
-              return jsx2.jsxs("div", { className: "wb-conflict-row" + (field.same ? " same" : ""), role: "row", children: [
-                jsx2.jsx("span", { className: "wb-conflict-field", role: "cell", title: field.key, children: field.label }),
-                jsx2.jsx("span", { className: "wb-conflict-val" + (diff.localMissing ? " muted" : ""), role: "cell", children: field.localText }),
-                jsx2.jsx("span", { className: "wb-conflict-val" + (diff.serverMissing ? " muted" : ""), role: "cell", children: field.serverText })
-              ] }, field.key);
-            })
-          ] }) : null;
-          var foot = diff.changed.length ? null : jsx2.jsx("div", { className: "wb-conflict-note", children: t("conflict_no_diff") });
-          body = jsx2.jsxs("div", { className: "wb-conflict-body", children: [
-            banner,
-            diff.changed.length === 0 && !diff.localMissing && !diff.serverMissing ? foot : null,
-            table,
-            diff.changed.length ? jsx2.jsx("button", { type: "button", className: "wb-conflict-more", onClick: function() {
-              setShowAll(!showAll);
-            }, children: showAll ? t("conflict_only_changed") : fill(t("conflict_all_fields"), { n: diff.fields.length }) }) : null
-          ] });
-        }
-        return jsx2.jsxs("div", { className: "wb-conflict" + (open ? " open" : ""), children: [head, toggle, body] }, c.id);
-      };
-    }
-    function scheduleText(t, schedule) {
-      if (!schedule) return t("sync_paused");
-      var skipText = {
-        sync_busy: t("sync_skip_busy"),
-        not_logged_in: t("sync_skip_not_logged_in"),
-        loop_disabled: t("sync_skip_loop_disabled"),
-        startup_no_creds: t("sync_skip_startup_no_creds"),
-        startup_disabled: t("sync_skip_startup_disabled")
-      }[schedule.skipped_reason];
-      var head = schedule.enabled && schedule.next_run_at ? new Date(schedule.next_run_at).toLocaleTimeString() : t("sync_paused");
-      var text = head + " \xB7 " + fill(t("sync_every_minutes"), { n: schedule.interval_minutes || 1 });
-      return skipText ? text + " \xB7 " + skipText : text;
-    }
-    module2.exports = function createSyncPanel(react2, jsx2) {
-      var Disclosure = createDisclosure(react2).Disclosure;
-      var ConflictRow = createConflictRow(react2, jsx2);
-      function metric(label, value, tone, title) {
-        return jsx2.jsxs("div", { className: "wb-sync-metric" + (tone ? " " + tone : ""), title: title || "", children: [
-          jsx2.jsx("span", { className: "wb-sync-metric-k", children: label }),
-          jsx2.jsx("span", { className: "wb-sync-metric-v", children: value })
-        ] });
-      }
-      function SyncPanel(props) {
-        var t = props.t;
-        var lang = props.lang;
-        var ss = props.syncStatus || null;
-        var pg = ss && ss.progress ? ss.progress : null;
-        var conflicts = Array.isArray(props.conflicts) ? props.conflicts : [];
-        var excluded = ss && Array.isArray(ss.excluded) ? ss.excluded : [];
-        var fallbackDomains = ss && Array.isArray(ss.fallback_domains) ? ss.fallback_domains : [];
-        var rows = mergeSyncRows(pg, conflicts);
-        var openState = react2.useState({});
-        var openRows = openState[0];
-        var setOpenRows = openState[1];
-        var failed = rows.filter(function(row) {
-          return row.failed;
-        });
-        var conflicted = rows.filter(function(row) {
-          return row.conflicts.length > 0;
-        });
-        var rowFailures = ss && Array.isArray(ss.row_failures) ? ss.row_failures : [];
-        var rowFailuresTotal = Number(ss && ss.row_failures_total) || rowFailures.length;
-        var busyRows = rows.filter(function(row) {
-          return row.rank <= 2;
-        });
-        var quietRows = rows.filter(function(row) {
-          return row.rank === 3;
-        });
-        var totals = pg ? deltaTotals(pg) : null;
-        var done = pg && pg.total ? Math.min(pg.index || 0, pg.total) : 0;
-        var pct = pg && pg.total ? Math.round(done / pg.total * 100) : 0;
-        var running = !!(pg && pg.running);
-        var statusText = running ? t("cloud_syncing") : !pg ? t("sync_never") : pg.ok ? t("sync_ok") : t("sync_partial");
-        var conflictCount = ss && typeof ss.conflicts === "number" ? ss.conflicts : conflicts.length;
-        function rowOpen(row) {
-          return openRows[row.key] !== void 0 ? openRows[row.key] : row.conflicts.length > 0;
-        }
-        function toggleRow(row) {
-          var next = Object.assign({}, openRows);
-          next[row.key] = !rowOpen(row);
-          setOpenRows(next);
-        }
-        function rowNode(row) {
-          var entry = row.progress;
-          var open = rowOpen(row);
-          var details = row.conflicts.length > 0 || !!(entry && entry.ok === false);
-          var state = !entry ? "\u2014" : entry.ok ? "\u2713 " + strategyLabel(t, entry) : "\u2717 " + (entry.error || "");
-          return jsx2.jsxs("div", { className: "wb-sync-trow" + (row.failed ? " fail" : "") + (row.conflicts.length ? " conflict" : ""), children: [
-            jsx2.jsxs("div", { className: "wb-sync-tcells", children: [
-              jsx2.jsx("span", { className: "wb-sync-tname", children: row.name }),
-              deltaChips(jsx2, t, entry ? entry.remote : null, entryKind(entry), "device"),
-              deltaChips(jsx2, t, entry ? entry.local : null, entryKind(entry), "cloud"),
-              jsx2.jsx("span", { className: "wb-sync-tstate", title: state, children: state }),
-              row.conflicts.length ? jsx2.jsx("span", { className: "wb-sync-badge", children: fill(t("sync_row_conflicts"), { n: row.conflicts.length }) }) : jsx2.jsx("span", { className: "wb-sync-badge none", children: "" }),
-              details ? jsx2.jsx("button", {
-                type: "button",
-                className: "wb-btn ghost wb-sync-row-toggle",
-                "aria-expanded": open ? "true" : "false",
-                onClick: function() {
-                  toggleRow(row);
-                },
-                children: open ? t("sync_row_collapse") : t("sync_row_details")
-              }) : jsx2.jsx("span", {})
-            ] }),
-            open ? jsx2.jsxs("div", { className: "wb-sync-row-body", children: [
-              entry && entry.ok === false ? jsx2.jsx("div", { className: "wb-err wb-sync-row-error", children: entry.error || t("sync_partial") }) : null,
-              row.conflicts.map(function(conflict) {
-                return jsx2.jsx(ConflictRow, { conflict, t, lang, onResolve: props.onResolve }, conflict.id);
-              })
-            ] }) : null
-          ] }, row.key);
-        }
-        var head = jsx2.jsxs("div", { className: "wb-sync-panel-head", children: [
-          jsx2.jsx("b", { children: t("sync_panel_title") }),
-          jsx2.jsx("span", { className: "wb-hint", children: statusText }),
-          pg ? jsx2.jsx("span", { className: "wb-sync-count", children: done + "/" + (pg.total || 0) }) : null,
-          jsx2.jsx("button", { type: "button", className: "wb-btn", disabled: props.syncing, onClick: props.onSync, children: props.syncing ? "\u2026" : t("sync_now") })
-        ] });
-        return jsx2.jsxs("div", { className: "wb-card wb-sync-panel", id: "wb-conflicts", children: [
-          head,
-          pg ? jsx2.jsx("div", { className: "wb-sync-bar", children: jsx2.jsx("span", { style: { width: pct + "%" } }) }) : null,
-          pg && pg.current ? jsx2.jsx("div", { className: "wb-hint wb-sync-current", children: t("sync_current_table") + "\uFF1A" + pg.current }) : null,
-          props.msg ? jsx2.jsx("div", { className: "wb-msg wb-sync-msg", children: props.msg }) : null,
-          // 汇总：本机变更与云端变更各一组彩色数字，与下表两列的胶囊一一对应。
-          // 与逐表行同一套映射：本机变更 = 引擎 remote（落到本机），云端变更 = 引擎 local（进云端）。
-          jsx2.jsx("div", {
-            className: "wb-sync-deltas",
-            children: jsx2.jsxs("div", { className: "wb-sync-delta-sum", title: t("sync_delta_hint"), children: [
-              jsx2.jsx("b", { children: t("sync_delta_summary") }),
-              totals ? jsx2.jsxs("span", { className: "wb-sync-sum-group", children: [
-                jsx2.jsx("span", { className: "wb-sync-sum-label", children: t("sync_col_device") }),
-                deltaChips(jsx2, t, totals.remote, null, "device")
-              ] }) : null,
-              totals ? jsx2.jsxs("span", { className: "wb-sync-sum-group", children: [
-                jsx2.jsx("span", { className: "wb-sync-sum-label", children: t("sync_col_cloud") }),
-                deltaChips(jsx2, t, totals.local, null, "cloud")
-              ] }) : jsx2.jsx("span", { children: "\u2014" })
-            ] })
-          }),
-          // 口径写成可见的一行：两列按「变更落在哪一侧」读，逐项条件挂在列头的 title 上。
-          // 只在有进度时显示，空态不必解释一张不存在的表。
-          pg ? jsx2.jsx("div", { className: "wb-hint wb-sync-delta-note", children: t("sync_delta_hint") }) : null,
-          jsx2.jsxs("div", { className: "wb-sync-metrics", children: [
-            metric(t("sync_last"), ss && ss.last_sync_at ? new Date(ss.last_sync_at).toLocaleString() : t("sync_never")),
-            metric(t("sync_conflicts"), String(conflictCount), conflictCount ? "bad" : ""),
-            metric(t("sync_failed_tables"), String(failed.length), failed.length ? "bad" : "", failed.length ? failed.map(function(row) {
-              return row.name;
-            }).join(", ") : ""),
-            rowFailuresTotal ? metric(t("sync_partial_rows"), String(rowFailuresTotal), "bad", t("sync_partial_hint")) : null,
-            metric(t("sync_next"), scheduleText(t, ss && ss.schedule)),
-            ss && ss.clock_offset ? metric(t("sync_clock"), ss.clock_offset + "ms") : null
-          ] }),
-          // 行级失败清单：表 + 行 id + 方向 + 错误平铺，后端最多给 20 条，总数在指标里单独显示。
-          // 带 title 让超长错误能在悬停时看全，不再只留一句「同步成功」。
-          rowFailuresTotal ? jsx2.jsxs("div", { className: "wb-sync-rowfail", children: [
-            jsx2.jsx("div", { className: "wb-hint", children: t("sync_partial_hint") }),
-            jsx2.jsx("div", { className: "wb-sync-rowfail-list", children: rowFailures.map(function(it, i) {
-              return jsx2.jsxs("div", { className: "wb-sync-rowfail-item", title: String(it.error || ""), children: [
-                jsx2.jsx("b", { children: String(it.table || "") }),
-                jsx2.jsx("span", { className: "wb-sync-rowfail-id", children: "#" + String(it.row_id || "") }),
-                jsx2.jsx("span", { className: "wb-sync-rowfail-dir", children: "\u2192 " + t(it.phase === "push" ? "sync_col_cloud" : "sync_col_device") }),
-                jsx2.jsx("i", { children: String(it.error || "") })
-              ] }, String(it.table) + "-" + String(it.row_id) + "-" + i);
-            }) })
-          ] }) : null,
-          fallbackDomains.length ? jsx2.jsx("div", { className: "wb-hint wb-sync-fallback", children: fill(t("sync_fallback_notice"), { domains: fallbackDomains.join(", ") }) }) : null,
-          conflicted.length ? jsx2.jsxs("div", { className: "wb-sync-conflict-note", children: [
-            jsx2.jsx("span", { className: "wb-hint", children: t("sync_conflict_hint") }),
-            jsx2.jsx("span", { className: "wb-hint", children: ss && ss.conflicts_refreshed_at ? fill(t("conflict_refreshed_at"), { time: new Date(ss.conflicts_refreshed_at).toLocaleString() }) : t("conflict_never_refreshed") }),
-            jsx2.jsx("button", { type: "button", className: "wb-btn ghost wb-conflict-prune", onClick: props.onPrune, children: t("conflict_prune") })
-          ] }) : null,
-          // 表头固定列：表 / 本机变更三连 / 云端变更三连 / 状态 / 冲突 / 详情。
-          busyRows.length ? jsx2.jsxs("div", { className: "wb-sync-rows", children: [
-            jsx2.jsxs("div", { className: "wb-sync-thead", children: [
-              jsx2.jsx("span", { children: t("sync_col_table") }),
-              jsx2.jsxs("span", { title: t("sync_col_device_hint"), children: [t("sync_col_device"), jsx2.jsx("i", { className: "wb-sync-legend", children: t("sync_col_legend") })] }),
-              jsx2.jsxs("span", { title: t("sync_col_cloud_hint"), children: [t("sync_col_cloud"), jsx2.jsx("i", { className: "wb-sync-legend", children: t("sync_col_legend") })] }),
-              jsx2.jsx("span", { children: t("sync_col_state") }),
-              jsx2.jsx("span", { children: t("sync_conflicts") }),
-              jsx2.jsx("span", {})
-            ] }),
-            busyRows.map(rowNode)
-          ] }) : null,
-          quietRows.length ? jsx2.jsx(Disclosure, {
-            className: "wb-sync-quiet-disc",
-            attrs: { "data-sync-quiet": "1" },
-            title: fill(t("sync_other_tables"), { n: quietRows.length }),
-            meta: t("sync_quiet_meta"),
-            // 无变更的表也按上面的表名走等宽字体、同一套状态标记，排成自适应网格，
-            // 不再是从表格掉回一串裸文本列表；它们全是 0/0/0，再铺三列数字只会更吵。
-            children: jsx2.jsx("div", { className: "wb-sync-quiet", children: quietRows.map(function(row) {
-              var entry = row.progress;
-              var state = !entry ? "\u2014" : entry.ok ? "\u2713 " + strategyLabel(t, entry) : "\u2717 " + (entry.error || t("sync_partial"));
-              return jsx2.jsxs("div", { className: "wb-sync-quiet-item" + (entry && entry.ok === false ? " fail" : ""), title: state, children: [
-                jsx2.jsx("span", { className: "wb-sync-quiet-name", children: row.name }),
-                jsx2.jsx("span", { className: "wb-sync-quiet-state", children: state })
-              ] }, row.key);
-            }) })
-          }) : null,
-          // 临时表与未声明表：可见、置灰、不可勾选，并直接给出补齐办法。
-          excluded.length ? jsx2.jsx(Disclosure, {
-            className: "wb-sync-excluded-disc",
-            attrs: { "data-sync-excluded": "1" },
-            title: fill(t("sync_excluded_tables"), { n: excluded.length }),
-            meta: t("sync_excluded_meta"),
-            children: jsx2.jsx("div", { className: "wb-sync-excluded", children: excluded.map(function(item) {
-              var kind = item.reason === "empty_list" ? t("sync_excluded_kind_empty_list") : item.reason === "missing_updated_at" ? t("sync_excluded_kind_missing_updated_at") : item.persistence === "ephemeral" ? t("sync_excluded_kind_ephemeral") : t("sync_excluded_kind_undeclared");
-              var warn = item.reason === "missing_updated_at" || item.reason === "empty_list" || item.persistence === "undeclared";
-              return jsx2.jsxs("div", {
-                className: "wb-sync-excluded-item" + (warn ? " is-warn" : ""),
-                title: fill(t("sync_excluded_hint"), { kind }),
-                children: [
-                  jsx2.jsx("span", { className: "wb-sync-excluded-name", children: item.name }),
-                  jsx2.jsx("span", { className: "wb-sync-excluded-badge", children: kind })
-                ]
-              }, (item.domainId || "") + "/" + item.name);
-            }) })
-          }) : null,
-          !rows.length ? jsx2.jsx("div", { className: "wb-msg", children: t("sync_no_conflicts") }) : null
-        ] });
-      }
-      return { SyncPanel, ConflictRow, deltaCell, deltaTotals, deltaText, mergeSyncRows, scheduleText };
-    };
-  }
-});
-
 // packages/shell/client/system-tabs.cjs
 var require_system_tabs = __commonJS({
   "packages/shell/client/system-tabs.cjs"(exports2, module2) {
     "use strict";
-    var DS = require_dropdown_select();
-    var SW = require_switch();
     module2.exports = function createSystemTabs(react2, jsx2, useApi2) {
       var BackupTab2 = require_backup_tab()(react2, jsx2).BackupTab;
-      var DeviceCards = require_device_card();
       var SyncPanelMod = require_sync_panel()(react2, jsx2);
-      function AccountTab2(props) {
-        var t = props.t;
-        var api = useApi2();
-        var st = react2.useState(null);
-        var me = st[0];
-        var setMe = st[1];
-        var st2 = react2.useState({ email: "", password: "", signup: false });
-        var form = st2[0];
-        var setForm = st2[1];
-        var st3 = react2.useState("");
-        var msg = st3[0];
-        var setMsg = st3[1];
-        var st4 = react2.useState(false);
-        var syncing = st4[0];
-        var setSyncing = st4[1];
-        var st5 = react2.useState(null);
-        var syncStatus = st5[0];
-        var setSyncStatus = st5[1];
-        var st6 = react2.useState([]);
-        var conflicts = st6[0];
-        var setConflicts = st6[1];
-        var st7 = react2.useState(false);
-        var loginOpen = st7[0];
-        var setLoginOpen = st7[1];
-        var dc = DeviceCards(react2, jsx2);
-        var dst = react2.useState(null);
-        var device = dst[0];
-        var setDevice = dst[1];
-        var cst = react2.useState("");
-        var copied = cst[0];
-        var setCopied = cst[1];
-        var SyncPanel = SyncPanelMod.SyncPanel;
-        function loadDevice() {
-          api.get("/device").then(function(r) {
-            setDevice(r && typeof r === "object" ? r : { ok: false });
-          }, function(e) {
-            setDevice({ ok: false, error: String(e && e.message || e) });
-          });
-        }
-        function copyValue(key, text) {
-          dc.copyText(text).then(function(ok) {
-            setCopied(ok ? key : "");
-            setMsg(ok ? "" : t("device_copy_failed"));
-            if (ok) setTimeout(function() {
-              setCopied("");
-            }, 2e3);
-          });
-        }
-        function jumpConflicts() {
-          var el = typeof document !== "undefined" ? document.getElementById("wb-conflicts") : null;
-          if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-        function refreshSync() {
-          api.get("/sync/status").then(function(r) {
-            if (r && r.ok) setSyncStatus(r);
-          });
-          api.get("/sync/conflicts?limit=" + ((props.preferences || {})["cloud.conflictLimit"] || 20)).then(function(r) {
-            setConflicts(r && Array.isArray(r.conflicts) ? r.conflicts : []);
-          });
-        }
-        function refresh() {
-          loadDevice();
-          api.get("/account").then(function(r) {
-            setMe(r && typeof r === "object" ? r : { ok: false });
-            if (r && r.logged_in && (r.mode === "shared" || r.mode === "private")) refreshSync();
-          }, function(e) {
-            setMe({ ok: false, error: String(e && e.message || e) });
-          });
-        }
-        react2.useEffect(function() {
-          refresh();
-        }, []);
-        react2.useEffect(function() {
-          if (!me || !me.logged_in || !["shared", "private"].includes(me.mode)) return void 0;
-          var es = new EventSource("/workbench/api/events");
-          function onSync() {
-            refreshSync();
-          }
-          es.addEventListener("sync-done", onSync);
-          es.addEventListener("sync-status", onSync);
-          return function() {
-            es.close();
-          };
-        }, [me && me.logged_in, me && me.mode]);
-        function submit() {
-          api.post("/account/login", { email: form.email, password: form.password, signup: form.signup }).then(function(r) {
-            setMsg(r.ok ? "" : r.error || "failed");
-            refresh();
-          });
-        }
-        function runSync() {
-          setSyncing(true);
-          api.post("/sync/now").then(function(r) {
-            setSyncing(false);
-            var rowFailed = Array.isArray(r && r.row_failures) ? r.row_failures.length : 0;
-            if (r && r.ok && Array.isArray(r.failed_tables) && r.failed_tables.length) {
-              setMsg(t("sync_partial") + ": " + r.failed_tables.join(", "));
-            } else if (r && r.ok && rowFailed) {
-              setMsg(t("cloud_sync_partial") + " " + rowFailed + " \xB7 " + t("sync_pushed") + " " + r.pushed + " \xB7 " + t("sync_pulled") + " " + r.pulled);
-            } else {
-              setMsg(r && r.ok ? t("sync_ok") + " \xB7 " + t("sync_pushed") + " " + r.pushed + " \xB7 " + t("sync_pulled") + " " + r.pulled : r && r.error || "fail");
-            }
-            refreshSync();
-          });
-        }
-        function prune() {
-          api.post("/sync/conflicts/prune", {}).then(function(r) {
-            setMsg(r && r.ok ? "" : t("sync_resolve_failed"));
-            refreshSync();
-          });
-        }
-        function resolve(id, action) {
-          api.post("/sync/conflicts/" + id + "/resolve", { action }).then(function(r) {
-            if (!r || !r.ok) setMsg(t("sync_resolve_failed"));
-            refreshSync();
-          });
-        }
-        if (me && me.ok === false) {
-          return jsx2.jsxs("div", { className: "wb-stack", children: [
-            jsx2.jsxs("div", { className: "wb-card wb-err", role: "alert", children: [
-              t("cloud_read_failed") + " " + (me.error || ""),
-              jsx2.jsx("button", { type: "button", className: "wb-btn ghost", onClick: refresh, children: t("cloud_retry") })
-            ] })
-          ] });
-        }
-        var pending = !me;
-        var mode = me ? me.mode || "none" : device && device.cloud_mode ? String(device.cloud_mode) : "";
-        var offline = !pending && mode !== "none" && me.cloud_reachable === false;
-        var deviceCard = jsx2.jsx(dc.DeviceCard, { t, device, copied, onCopy: copyValue, onRefresh: refresh, onJumpConflicts: jumpConflicts, localOnly: mode === "none" });
-        var deviceListCard = jsx2.jsx(dc.DeviceListCard, { t, devices: me && me.devices || [], currentId: device && device.device_id, offline });
-        var settingsCard = jsx2.jsxs("div", { className: "wb-card wb-sec", children: [
-          jsx2.jsx("span", { children: t("cloud_settings") + " \xB7 " + (pending || !mode ? t("cloud_connecting") : t("cloud_mode_" + mode)) + (offline ? " \xB7 " + t("cloud_offline") : "") }),
-          jsx2.jsx("button", { type: "button", className: "wb-btn ghost", onClick: props.openConfig, children: t("cloud_open_config") })
-        ] });
-        var pendingCard = pending ? jsx2.jsxs("div", { className: "wb-card", role: "status", "aria-live": "polite", "data-wb-state": "cloud-pending", children: [
-          jsx2.jsx("div", { className: "wb-msg", children: t("cloud_connecting") }),
-          jsx2.jsx("div", { className: "wb-hint", children: t("cloud_connecting_hint") })
-        ] }) : null;
-        var offlineCard = offline ? jsx2.jsxs("div", { className: "wb-card wb-err", role: "alert", children: [
-          jsx2.jsx("div", { className: "wb-msg", children: t("cloud_offline_hint") }),
-          me.cloud_error ? jsx2.jsx("div", { className: "wb-hint", children: me.cloud_error }) : null,
-          jsx2.jsx("button", { type: "button", className: "wb-btn ghost", onClick: refresh, children: t("cloud_retry") })
-        ] }) : null;
-        var lastSyncAt = Number(syncStatus && syncStatus.last_sync_at || device && device.last_sync_at || 0);
-        var summaryState = pending ? t("cloud_connecting") : me.logged_in ? mode === "private" ? t("cloud_mode_private") : t("logged_in_as") + (me.user ? " " + me.user.email : "") : t("not_logged_in");
-        var summaryCard = jsx2.jsxs("div", { className: "wb-card wb-acct-summary", children: [
-          jsx2.jsx("div", { className: "wb-acct-summary-line", children: summaryState }),
-          jsx2.jsx("div", { className: "wb-acct-summary-line", children: t("cloud_settings") + " \xB7 " + (pending || !mode ? t("cloud_connecting") : t("cloud_mode_" + mode) + (offline ? " \xB7 " + t("cloud_offline") : "")) }),
-          jsx2.jsx("div", { className: "wb-acct-summary-line", children: t("sync_last") + " \xB7 " + (lastSyncAt ? new Date(lastSyncAt).toLocaleString() : t("sync_never")) })
-        ] });
-        if (pending) return jsx2.jsxs("div", { className: "wb-stack", children: [summaryCard, settingsCard, pendingCard, deviceCard] });
-        if (mode === "none") return jsx2.jsxs("div", { className: "wb-stack", children: [summaryCard, settingsCard, deviceCard] });
-        if (!me.logged_in) {
-          if (mode !== "shared" || offline) return jsx2.jsxs("div", { className: "wb-stack", children: [summaryCard, settingsCard, offlineCard, deviceCard] });
-          return jsx2.jsxs("div", { className: "wb-stack", children: [
-            summaryCard,
-            settingsCard,
-            jsx2.jsxs("div", { className: "wb-card", children: [
-              jsx2.jsxs("div", { className: "wb-sec", children: [
-                jsx2.jsx("span", { className: "wb-msg", children: t("not_logged_in") }),
-                jsx2.jsx("button", { type: "button", className: "wb-btn ghost wb-acct-login-toggle", "aria-expanded": loginOpen, onClick: function() {
-                  setLoginOpen(!loginOpen);
-                }, children: loginOpen ? t("account_hide_form") : t("account_show_form") })
-              ] }),
-              jsx2.jsxs("div", { className: "wb-acct-login", "data-collapsed": loginOpen ? "0" : "1", children: [
-                jsx2.jsxs("div", { className: "wb-form", children: [
-                  jsx2.jsx("input", { className: "wb-input", placeholder: t("email"), value: form.email, onChange: function(e) {
-                    setForm(Object.assign({}, form, { email: e.target.value }));
-                  } }),
-                  jsx2.jsx("input", { className: "wb-input", type: "password", placeholder: t("password"), value: form.password, onChange: function(e) {
-                    setForm(Object.assign({}, form, { password: e.target.value }));
-                  }, onKeyDown: function(e) {
-                    if (e.key === "Enter") submit();
-                  } }),
-                  jsx2.jsx(SW.Switch, { h: react2.createElement, checked: !!form.signup, label: t("signup"), onChange: function(next) {
-                    setForm(Object.assign({}, form, { signup: next }));
-                  } }),
-                  jsx2.jsx("button", { className: "wb-btn", onClick: submit, children: form.signup ? t("signup") : t("login") })
-                ] }),
-                msg ? jsx2.jsx("div", { className: "wb-err", style: { marginTop: 8 }, children: msg }) : null
-              ] })
-            ] }),
-            deviceCard
-          ] });
-        }
-        var identityCard = jsx2.jsxs("div", { className: "wb-card wb-sec wb-identity", children: [
-          jsx2.jsx("span", { children: t("logged_in_as") + " " + (mode === "private" ? t("cloud_mode_private") : me.user ? me.user.email : "") + " (" + t("device_name") + ")" }),
-          mode === "shared" ? jsx2.jsx("button", { type: "button", className: "wb-btn ghost", onClick: function() {
-            api.post("/account/logout").then(refresh);
-          }, children: t("logout") }) : null
-        ] });
-        return jsx2.jsxs("div", { className: "wb-stack", children: [
-          summaryCard,
-          settingsCard,
-          offlineCard,
-          identityCard,
-          deviceCard,
-          deviceListCard,
-          jsx2.jsx(SyncPanel, {
-            t,
-            lang: props.lang,
-            preferences: props.preferences,
-            syncStatus,
-            conflicts,
-            syncing,
-            msg,
-            onSync: runSync,
-            onPrune: prune,
-            onResolve: resolve
-          })
-        ] });
-      }
-      function AuditTab2(props) {
-        var t = props.t;
-        var fst = react2.useState({ action: "", actor: "", ok: "", q: "", since: "", until: "" });
-        var filters = fst[0];
-        var setFilters = fst[1];
-        var pst = react2.useState(1);
-        var page = pst[0];
-        var setPage = pst[1];
-        var initialSize = [20, 50, 100, 200].indexOf(Number(props.defaultPageSize)) >= 0 ? Number(props.defaultPageSize) : 50;
-        var zst = react2.useState(initialSize);
-        var pageSize = zst[0];
-        var setPageSize = zst[1];
-        var dst = react2.useState(null);
-        var data = dst[0];
-        var setData = dst[1];
-        var sst = react2.useState(null);
-        var stats = sst[0];
-        var setStats = sst[1];
-        var bst = react2.useState(false);
-        var busy = bst[0];
-        var setBusy = bst[1];
-        var est = react2.useState("");
-        var err = est[0];
-        var setErr = est[1];
-        var ost = react2.useState(null);
-        var openId = ost[0];
-        var setOpenId = ost[1];
-        var ffst = react2.useState(false);
-        var filtersOpen = ffst[0];
-        var setFiltersOpen = ffst[1];
-        var latest = react2.useRef(0);
-        var currentFilters = react2.useRef(filters);
-        function query(p, size, filters2) {
-          var qs = new URLSearchParams();
-          if (filters2.action) qs.set("actionPrefix", filters2.action);
-          if (filters2.actor) qs.set("actor", filters2.actor);
-          if (filters2.ok !== "") qs.set("ok", filters2.ok);
-          if (filters2.q) qs.set("q", filters2.q);
-          if (filters2.since) qs.set("since", filters2.since);
-          if (filters2.until) qs.set("until", filters2.until);
-          qs.set("page", String(p));
-          qs.set("pageSize", String(size || pageSize));
-          qs.set("stats", "1");
-          qs.set("rangeDays", "30");
-          return qs.toString();
-        }
-        function load(p, size, selected) {
-          var request = ++latest.current;
-          setData(null);
-          setOpenId(null);
-          setPage(p || page);
-          setBusy(true);
-          setErr("");
-          fetch("/workbench/api/audit?" + query(p || page, size, selected || currentFilters.current)).then(function(r) {
-            return r.json();
-          }).then(function(j) {
-            if (request !== latest.current) return;
-            if (!j || j.ok === false) throw new Error(j && j.error || t("audit_load_failed"));
-            setData(j);
-            setStats(j.stats || null);
-            setPage(j.page || 1);
-          }).catch(function(e) {
-            if (request === latest.current) setErr(String(e && e.message || e));
-          }).then(function() {
-            if (request === latest.current) setBusy(false);
-          });
-        }
-        react2.useEffect(function() {
-          load(1);
-          return function() {
-            latest.current++;
-          };
-        }, []);
-        function applyFilters(next) {
-          currentFilters.current = next;
-          setFilters(next);
-          load(1, pageSize, next);
-        }
-        function field(key, value) {
-          applyFilters(Object.assign({}, currentFilters.current, { [key]: value }));
-        }
-        function clearFilters() {
-          applyFilters({ action: "", actor: "", ok: "", q: "", since: "", until: "" });
-        }
-        function search() {
-          load(1);
-        }
-        function setSize(n) {
-          var size = Math.max(10, Math.min(200, Number(n) || 50));
-          setPageSize(size);
-          load(1, size);
-        }
-        function fmtTime(ms) {
-          try {
-            var d = new Date(Number(ms));
-            return d.toLocaleString();
-          } catch (e) {
-            return String(ms);
-          }
-        }
-        function shortJson(text, limit) {
-          if (!text) return "";
-          return String(text).length > (limit || 400) ? String(text).slice(0, limit || 400) + "\u2026" : String(text);
-        }
-        var active = Object.keys(filters).filter(function(key) {
-          return filters[key] !== "";
-        });
-        var labels = { action: "audit_action_prefix", actor: "audit_actor", ok: "audit_ok", q: "audit_q", since: "audit_since", until: "audit_until" };
-        function labeled(key, control) {
-          return jsx2.jsxs("label", { className: "wb-audit-field", children: [jsx2.jsx("span", { children: t(labels[key]) }), control] }, key);
-        }
-        var summary = active.map(function(key) {
-          return t(labels[key]) + "=" + (key === "ok" ? t(filters.ok === "true" ? "audit_ok_only" : "audit_fail_only") : filters[key]);
-        }).join(" \xB7 ");
-        var records = data && data.records || [];
-        var total = data ? data.total : 0;
-        var totalPages = Math.max(1, Math.ceil(total / pageSize));
-        var statsText = stats ? t("audit_stats") + "\uFF1A" + totalOf(stats) + " \xB7 " + t("audit_failed") + " " + (stats.failed || 0) : "";
-        function totalOf(s) {
-          return t("audit_total") + " " + (s.total || 0);
-        }
-        return jsx2.jsxs(react2.Fragment, { children: [
-          jsx2.jsxs("div", { className: "wb-card", children: [
-            jsx2.jsxs("div", { className: "wb-sec", children: [
-              jsx2.jsx("h3", { children: t("audit_filters") }),
-              jsx2.jsx("span", { className: "wb-hint", children: statsText }),
-              // 筛选开关只在窄档出现（宽档 CSS 隐藏），文案带上已生效的条数，收起也知道筛了几项。
-              jsx2.jsx("button", {
-                type: "button",
-                className: "wb-btn ghost wb-audit-filter-toggle",
-                "aria-expanded": filtersOpen,
-                "data-wb-action": "audit-toggle-filters",
-                onClick: function() {
-                  setFiltersOpen(!filtersOpen);
-                },
-                children: (filtersOpen ? t("audit_hide_filters") : t("audit_show_filters")) + (active.length ? " \xB7 " + active.length : "")
-              })
-            ] }),
-            jsx2.jsxs("form", { className: "wb-audit-filters", "data-collapsed": filtersOpen ? "0" : "1", onSubmit: function(e) {
-              e.preventDefault();
-              search();
-            }, children: [
-              labeled("action", jsx2.jsx("input", { className: "wb-input", placeholder: t("audit_action_prefix"), value: filters.action, onChange: function(e) {
-                field("action", e.target.value);
-              } })),
-              labeled("actor", jsx2.jsx(DS.Select, { className: "wb-select", "aria-label": t("audit_actor"), value: filters.actor, onChange: function(e) {
-                field("actor", e.target.value);
-              }, children: [
-                jsx2.jsx("option", { value: "", children: t("audit_all") + " \xB7 " + t("audit_actor") }),
-                jsx2.jsx("option", { value: "agent", children: "agent" }),
-                jsx2.jsx("option", { value: "ui", children: "ui" }),
-                jsx2.jsx("option", { value: "sync", children: "sync" })
-              ] })),
-              labeled("ok", jsx2.jsx(DS.Select, { className: "wb-select", "aria-label": t("audit_ok"), value: filters.ok, onChange: function(e) {
-                field("ok", e.target.value);
-              }, children: [
-                jsx2.jsx("option", { value: "", children: t("audit_all") + " \xB7 " + t("audit_ok") }),
-                jsx2.jsx("option", { value: "true", children: t("audit_ok_only") }),
-                jsx2.jsx("option", { value: "false", children: t("audit_fail_only") })
-              ] })),
-              labeled("q", jsx2.jsx("input", { className: "wb-input", placeholder: t("audit_q"), value: filters.q, onChange: function(e) {
-                field("q", e.target.value);
-              } })),
-              labeled("since", jsx2.jsx("input", { className: "wb-input", type: "date", title: t("audit_since"), value: filters.since, onChange: function(e) {
-                field("since", e.target.value);
-              } })),
-              labeled("until", jsx2.jsx("input", { className: "wb-input", type: "date", title: t("audit_until"), value: filters.until, onChange: function(e) {
-                field("until", e.target.value);
-              } })),
-              jsx2.jsx("button", { className: "wb-btn", type: "submit", disabled: busy, children: busy ? "\u2026" : t("audit_search") }),
-              jsx2.jsx("button", { className: "wb-btn ghost", type: "button", disabled: busy, onClick: function() {
-                load(page);
-              }, children: t("audit_refresh") })
-            ] }),
-            jsx2.jsxs("div", { className: "wb-audit-summary", role: "status", "aria-live": "polite", children: [
-              jsx2.jsx("span", { children: (summary ? t("audit_active") + "\uFF1A" + summary : t("audit_all")) + " \xB7 " + (busy ? t("audit_loading") : err ? t("audit_load_failed") : t("audit_total") + " " + total) }),
-              active.length ? jsx2.jsx("button", { type: "button", className: "wb-btn ghost", onClick: clearFilters, children: t("audit_clear") }) : null
-            ] }),
-            err ? jsx2.jsx("div", { className: "wb-err", style: { marginTop: 10 }, children: err }) : null,
-            jsx2.jsx("div", { className: "wb-hint", style: { marginTop: 10 }, children: t("audit_reads_hint") + " \xB7 " + t("audit_retention") })
-          ] }),
-          jsx2.jsxs("div", { className: "wb-card", children: [
-            jsx2.jsxs("div", { className: "wb-sec", children: [
-              jsx2.jsx("h3", { children: t("tab_audit") }),
-              jsx2.jsx("span", { className: "wb-hint", children: (busy ? t("audit_loading") : err ? t("audit_load_failed") : t("audit_total") + " " + total) + " \xB7 " + page + " / " + totalPages + " " + t("audit_page") })
-            ] }),
-            records.length ? jsx2.jsx("div", { style: { overflowX: "auto" }, children: jsx2.jsxs("table", { className: "wb-audit-table", children: [
-              jsx2.jsx("thead", { children: jsx2.jsxs("tr", { children: [
-                jsx2.jsx("th", { children: t("audit_time") }),
-                jsx2.jsx("th", { children: t("audit_actor") }),
-                jsx2.jsx("th", { children: t("audit_action") }),
-                jsx2.jsx("th", { children: t("audit_ok") }),
-                jsx2.jsx("th", { children: t("audit_target") }),
-                jsx2.jsx("th", { children: t("audit_duration") })
-              ] }) }),
-              jsx2.jsx("tbody", { children: records.map(function(r) {
-                var open = openId === r.id;
-                return jsx2.jsxs(react2.Fragment, { children: [
-                  jsx2.jsxs("tr", { className: "wb-audit-row", tabIndex: 0, "aria-expanded": open, onKeyDown: function(e) {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      setOpenId(open ? null : r.id);
-                    }
-                  }, onClick: function() {
-                    setOpenId(open ? null : r.id);
-                  }, children: [
-                    jsx2.jsx("td", { "data-label": t("audit_time"), className: "wb-audit-mono", children: fmtTime(r.at) }),
-                    jsx2.jsx("td", { "data-label": t("audit_actor"), children: jsx2.jsx("span", { className: "wb-badge", children: r.actor }) }),
-                    jsx2.jsx("td", { "data-label": t("audit_action"), className: "wb-audit-mono", children: r.action }),
-                    jsx2.jsx("td", { "data-label": t("audit_ok"), children: r.ok ? jsx2.jsx("span", { className: "wb-audit-ok", children: "\u2713" }) : jsx2.jsx("span", { className: "wb-audit-fail", children: "\u2717" }) }),
-                    jsx2.jsx("td", { "data-label": t("audit_target"), className: "wb-audit-mono wb-audit-dim", children: r.target || "\u2014" }),
-                    jsx2.jsx("td", { "data-label": t("audit_duration"), className: "wb-audit-dim", children: (r.durationMs || 0) + " ms" })
-                  ] }),
-                  open ? jsx2.jsx("tr", { children: jsx2.jsx("td", { colSpan: 6, children: jsx2.jsxs("div", { children: [
-                    r.error ? jsx2.jsxs("div", { children: [jsx2.jsx("div", { className: "wb-audit-dim", children: t("audit_error") }), jsx2.jsx("div", { className: "wb-audit-pre", children: r.error })] }) : null,
-                    jsx2.jsxs("div", { children: [jsx2.jsx("div", { className: "wb-audit-dim", children: t("audit_detail") + " \xB7 id=" + r.id }), jsx2.jsx("div", { className: "wb-audit-pre", children: shortJson(r.args, 1200) || "{}" }), r.result ? jsx2.jsx("div", { className: "wb-audit-pre", children: shortJson(r.result, 1200) }) : null] })
-                  ] }) }) }) : null
-                ] }, r.id);
-              }) })
-            ] }) }) : jsx2.jsxs("div", { className: "wb-msg", children: [busy ? t("audit_loading") : err ? t("audit_load_failed") : t("audit_empty"), !busy && !err && active.length ? jsx2.jsx("button", { className: "wb-btn ghost", onClick: clearFilters, children: t("audit_clear") }) : null] }),
-            jsx2.jsxs("div", { className: "wb-audit-pager", children: [
-              jsx2.jsx("button", { className: "wb-btn ghost", disabled: busy || page <= 1, onClick: function() {
-                load(page - 1);
-              }, children: t("audit_prev") }),
-              jsx2.jsx("button", { className: "wb-btn ghost", disabled: busy || page >= totalPages, onClick: function() {
-                load(page + 1);
-              }, children: t("audit_next") }),
-              jsx2.jsx(DS.Select, { className: "wb-select", "aria-label": t("audit_page_size"), value: String(pageSize), onChange: function(e) {
-                setSize(e.target.value);
-              }, children: [20, 50, 100, 200].map(function(n) {
-                return jsx2.jsx("option", { value: String(n), children: n + " / " + t("audit_page") }, n);
-              }) })
-            ] })
-          ] })
-        ] });
-      }
-      return { AccountTab: AccountTab2, BackupTab: BackupTab2, AuditTab: AuditTab2, ConflictRow: SyncPanelMod.ConflictRow, deltaCell: SyncPanelMod.deltaCell, deltaTotals: SyncPanelMod.deltaTotals, deltaText: SyncPanelMod.deltaText };
+      return { BackupTab: BackupTab2, ConflictRow: SyncPanelMod.ConflictRow, deltaCell: SyncPanelMod.deltaCell, deltaTotals: SyncPanelMod.deltaTotals, deltaText: SyncPanelMod.deltaText };
     };
   }
 });
@@ -32302,6 +32707,570 @@ var require_catalog = __commonJS({
   }
 });
 
+// packages/shell/client/actions-page.cjs
+var require_actions_page = __commonJS({
+  "packages/shell/client/actions-page.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h2 = React.createElement;
+    var PM = require_panel_host();
+    var HostVariants2 = require_host_variants();
+    var schemaParams = require_action_schema_params();
+    var ORIGINS = ["ui", "plugin", "agent", "sync"];
+    var PINNED = "actions.setActionOrigins";
+    function fill(template, n) {
+      return String(template).replace("{n}", String(n));
+    }
+    function HostActionsPage(props) {
+      var jsx2 = props.jsx;
+      var react2 = props.React || React;
+      var t = props.t;
+      var lang = props.lang === "en" ? "en" : "zh";
+      var snapState = react2.useState(null);
+      var snap = snapState[0];
+      var setSnap = snapState[1];
+      var errState = react2.useState("");
+      var err = errState[0];
+      var setErr = errState[1];
+      var loadingState = react2.useState(false);
+      var loading = loadingState[0];
+      var setLoading = loadingState[1];
+      var queryState = react2.useState("");
+      var query = queryState[0];
+      var setQuery = queryState[1];
+      var pickedState = react2.useState(["wb-shell"]);
+      var picked = pickedState[0];
+      var setPicked = pickedState[1];
+      var savingState = react2.useState("");
+      var saving = savingState[0];
+      var setSaving = savingState[1];
+      var toastState = react2.useState("");
+      var toast = toastState[0];
+      var setToast = toastState[1];
+      var panels = react2.useRef(null);
+      if (!panels.current) panels.current = PM.createStore();
+      var started = react2.useRef(false);
+      var api = props.api;
+      function hostApi() {
+        return {
+          call: function(action, args) {
+            return api.post("/domains/wb-shell/actions/" + encodeURIComponent(action), args || {});
+          }
+        };
+      }
+      function unwrap(r) {
+        if (r && r.ok === false) throw new Error(String(r.error || r.text || t("action_load_failed")));
+        return r && r.result || r;
+      }
+      function load() {
+        if (!api || typeof api.post !== "function") {
+          setErr(t("action_load_failed"));
+          return;
+        }
+        setLoading(true);
+        setErr("");
+        Promise.resolve(hostApi().call("actions.list", { detail: true })).then(function(r) {
+          setSnap(unwrap(r) || null);
+          setLoading(false);
+        }, function(e) {
+          setErr(String(e && e.message || e || t("action_load_failed")));
+          setSnap(null);
+          setLoading(false);
+        });
+      }
+      function ensure() {
+        if (started.current) return;
+        started.current = true;
+        load();
+      }
+      var domains = snap && Array.isArray(snap.domains) ? snap.domains : [];
+      var all = snap && Array.isArray(snap.actions) ? snap.actions : [];
+      var needle = String(query || "").trim().toLowerCase();
+      var actions = all.filter(function(action) {
+        if (!action || picked.indexOf(action.domain) < 0) return false;
+        if (!needle) return true;
+        var bag = [action.name, action.domain, action.description].concat(
+          schemaParams.paramRows(action).map(function(row) {
+            return row.name + " " + row.type;
+          })
+        );
+        return bag.join(" ").toLowerCase().indexOf(needle) >= 0;
+      });
+      function toggleDomain(id) {
+        setPicked(function(prev) {
+          if (prev.indexOf(id) >= 0) return prev.filter(function(x) {
+            return x !== id;
+          });
+          return ORIGINS.length ? prev.concat([id]) : [id];
+        });
+      }
+      function pickAll(ids) {
+        setPicked(ids);
+      }
+      function toggleOrigin(action, origin) {
+        if (action.name === PINNED) {
+          setToast(t("action_origins_pinned"));
+          return;
+        }
+        var supported = Array.isArray(action.originsDeclared) ? action.originsDeclared : ORIGINS;
+        if (supported.indexOf(origin) < 0) {
+          setToast(t("action_origins_pinned"));
+          return;
+        }
+        var current = Array.isArray(action.origins) ? action.origins.slice() : [];
+        var next = current.indexOf(origin) >= 0 ? current.filter(function(o) {
+          return o !== origin;
+        }) : current.concat([origin]);
+        if (!next.length) {
+          setToast(t("action_origins_empty"));
+          return;
+        }
+        next = ORIGINS.filter(function(o) {
+          return next.indexOf(o) >= 0;
+        });
+        setSaving(action.name);
+        setToast("");
+        Promise.resolve(hostApi().call("actions.setActionOrigins", { action: action.name, origins: next })).then(function(r) {
+          var payload = unwrap(r);
+          var value = payload && Array.isArray(payload.origins) ? payload.origins : next;
+          var source = payload && typeof payload.source === "string" ? payload.source : action.originsSource;
+          setSnap(function(prev) {
+            if (!prev || !Array.isArray(prev.actions)) return prev;
+            return Object.assign({}, prev, {
+              actions: prev.actions.map(function(a) {
+                if (!a || a.name !== action.name) return a;
+                return Object.assign({}, a, { origins: value, originsSource: source });
+              })
+            });
+          });
+          setSaving("");
+          setToast(t("action_origins_saved"));
+        }, function(e) {
+          setSaving("");
+          setToast(t("action_origins_failed") + "\uFF1A" + String(e && e.message || e || ""));
+        });
+      }
+      function domainLabel(domain) {
+        var name = domain && typeof domain.title === "string" ? domain.title : "";
+        if (!name) name = domain && domain.id ? String(domain.id) : "";
+        return domain && typeof domain.actionCount === "number" ? name + " \xB7 " + domain.actionCount : name;
+      }
+      function openDomains() {
+        panels.current.push({
+          id: "actions-domains",
+          kind: "bottom",
+          title: t("action_domains"),
+          subtitle: fill(t("action_domains_pick"), picked.length),
+          height: "large",
+          closeAnimation: "none",
+          render: function(panel) {
+            return jsx2.jsxs("div", { className: "wbh-main", children: [
+              jsx2.jsx("label", { className: "wbh-filter-group", children: [
+                jsx2.jsx("span", { className: "wbh-filter-head", children: t("action_search") }),
+                jsx2.jsx("input", {
+                  className: "wb-input",
+                  type: "search",
+                  value: query,
+                  placeholder: t("action_search"),
+                  onChange: function(e) {
+                    setQuery(e.target.value);
+                  }
+                })
+              ] }),
+              jsx2.jsxs("div", { className: "wbh-section", children: [
+                jsx2.jsx("div", { className: "wbh-filter-head", children: t("action_domains") }),
+                jsx2.jsx("label", { className: "wbh-filter-row", children: [
+                  jsx2.jsx("input", {
+                    type: "checkbox",
+                    checked: domains.length > 0 && picked.length === domains.length,
+                    onChange: function() {
+                      pickAll(picked.length === domains.length ? [] : domains.map(function(d) {
+                        return d.id;
+                      }));
+                    }
+                  }),
+                  jsx2.jsx("span", { children: t("action_domains_all") })
+                ] }),
+                domains.map(function(d) {
+                  return jsx2.jsx("label", { className: "wbh-filter-row", children: [
+                    jsx2.jsx("input", {
+                      type: "checkbox",
+                      "data-domain": d.id,
+                      checked: picked.indexOf(d.id) >= 0,
+                      onChange: function() {
+                        toggleDomain(d.id);
+                      }
+                    }),
+                    jsx2.jsx("span", { children: domainLabel(d) })
+                  ] }, d.id);
+                })
+              ] }),
+              jsx2.jsx("button", { type: "button", className: "wbh-btn", "data-primary": "1", onClick: function() {
+                panel.close();
+              }, children: t("action_done") })
+            ] });
+          }
+        });
+      }
+      function openAction(action) {
+        var rows = schemaParams.paramRows(action);
+        panels.current.push({
+          id: "actions-" + action.name,
+          kind: "full",
+          title: action.name,
+          subtitle: action.domain,
+          closeAnimation: "none",
+          render: function() {
+            var supported = Array.isArray(action.originsDeclared) ? action.originsDeclared : ORIGINS;
+            var origins = Array.isArray(action.origins) ? action.origins : [];
+            var locked = action.name === PINNED;
+            return jsx2.jsxs("div", { className: "wbh-main", children: [
+              action.description ? jsx2.jsx("div", { className: "wbh-card wbh-card-sub", children: action.description }) : null,
+              jsx2.jsxs("div", { className: "wbh-section", children: [
+                jsx2.jsx("div", { className: "wbh-section-title", children: t("action_params") + " \xB7 " + (rows.length ? String(rows.length) : t("action_no_params")) }),
+                rows.length ? jsx2.jsx("div", { className: "wbh-card", children: rows.map(function(row) {
+                  return jsx2.jsxs("div", { className: "wbh-kv-row", children: [
+                    jsx2.jsx("span", { className: "wbh-kv-name", children: row.name }),
+                    jsx2.jsx("span", { className: "wbh-kv-value", children: (row.type || "any") + " \xB7 " + t(row.required ? "action_param_required" : "action_param_optional") + (row.description ? " \xB7 " + row.description : "") })
+                  ] }, row.name);
+                }) }) : jsx2.jsx("div", { className: "wbh-hint", children: t("action_no_params") })
+              ] }),
+              jsx2.jsxs("div", { className: "wbh-section", children: [
+                jsx2.jsx("div", { className: "wbh-section-title", children: t("action_origins") }),
+                jsx2.jsx("div", { className: "wbh-hint", children: locked ? t("action_origins_pinned") : t("action_origins_hint") }),
+                ORIGINS.filter(function(o) {
+                  return supported.indexOf(o) >= 0;
+                }).map(function(o) {
+                  return jsx2.jsx("label", { className: "wbh-filter-row", children: [
+                    jsx2.jsx("input", {
+                      type: "checkbox",
+                      "data-origin": o,
+                      checked: origins.indexOf(o) >= 0,
+                      disabled: locked || saving === action.name,
+                      onChange: function() {
+                        toggleOrigin(action, o);
+                      }
+                    }),
+                    jsx2.jsx("span", { children: o })
+                  ] }, o);
+                }),
+                saving === action.name ? jsx2.jsx("div", { className: "wbh-hint", children: t("action_origins_saving") }) : null,
+                toast ? jsx2.jsx("div", { className: "wbh-note", role: "status", children: toast }) : null
+              ] })
+            ] });
+          }
+        });
+      }
+      var model = {
+        lang,
+        domains,
+        actions,
+        total: all.length,
+        picked,
+        pickedCount: picked.length,
+        query,
+        setQuery,
+        loading,
+        err,
+        toast,
+        saving,
+        ensure,
+        reload: load,
+        toggleDomain,
+        pickAll,
+        toggleOrigin,
+        openDomains,
+        openAction,
+        fill,
+        originLabel: function(o) {
+          return o;
+        }
+      };
+      return h2(HostVariants2.PageHost, {
+        pageId: "actions",
+        display: props.display,
+        h: h2,
+        props: Object.assign({}, props, {
+          React: react2,
+          h: h2,
+          model,
+          panels: panels.current,
+          hostApi: hostApi()
+        })
+      });
+    }
+    module2.exports = { HostActionsPage, ORIGINS, PINNED };
+  }
+});
+
+// packages/shell/client/audit-page.cjs
+var require_audit_page = __commonJS({
+  "packages/shell/client/audit-page.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h2 = React.createElement;
+    var PM = require_panel_host();
+    var HostVariants2 = require_host_variants();
+    var DS = require_dropdown_select();
+    var PAGE_SIZES = [20, 50, 100, 200];
+    function fmtTime(ms) {
+      try {
+        return new Date(Number(ms)).toLocaleString();
+      } catch (e) {
+        return String(ms);
+      }
+    }
+    function shortJson(text, limit) {
+      if (!text) return "";
+      var s = String(text);
+      return s.length > (limit || 400) ? s.slice(0, limit || 400) + "\u2026" : s;
+    }
+    function HostAuditPage(props) {
+      var jsx2 = props.jsx;
+      var react2 = props.React || React;
+      var t = props.t;
+      var fst = react2.useState({ action: "", actor: "", ok: "", q: "", since: "", until: "" });
+      var filters = fst[0];
+      var setFilters = fst[1];
+      var pst = react2.useState(1);
+      var page = pst[0];
+      var setPage = pst[1];
+      var configured = Number(props.preferences && props.preferences["ui.auditPageSize"]);
+      var preferred = PAGE_SIZES.indexOf(configured) >= 0 ? configured : 50;
+      var zst = react2.useState(preferred);
+      var pageSize = zst[0];
+      var setPageSize = zst[1];
+      var dst = react2.useState(null);
+      var data = dst[0];
+      var setData = dst[1];
+      var sst = react2.useState(null);
+      var stats = sst[0];
+      var setStats = sst[1];
+      var bst = react2.useState(false);
+      var busy = bst[0];
+      var setBusy = bst[1];
+      var est = react2.useState("");
+      var err = est[0];
+      var setErr = est[1];
+      var ost = react2.useState(null);
+      var openId = ost[0];
+      var setOpenId = ost[1];
+      var panels = react2.useRef(null);
+      if (!panels.current) panels.current = PM.createStore();
+      var latest = react2.useRef(0);
+      var currentFilters = react2.useRef(filters);
+      function querystring(p, size, selected) {
+        var qs = new URLSearchParams();
+        if (selected.action) qs.set("actionPrefix", selected.action);
+        if (selected.actor) qs.set("actor", selected.actor);
+        if (selected.ok !== "") qs.set("ok", selected.ok);
+        if (selected.q) qs.set("q", selected.q);
+        if (selected.since) qs.set("since", selected.since);
+        if (selected.until) qs.set("until", selected.until);
+        qs.set("page", String(p));
+        qs.set("pageSize", String(size || pageSize));
+        qs.set("stats", "1");
+        qs.set("rangeDays", "30");
+        return qs.toString();
+      }
+      function load(p, size, selected) {
+        var request = ++latest.current;
+        setData(null);
+        setOpenId(null);
+        setPage(p || page);
+        setBusy(true);
+        setErr("");
+        fetch("/workbench/api/audit?" + querystring(p || page, size, selected || currentFilters.current)).then(function(r) {
+          return r.json();
+        }).then(function(j) {
+          if (request !== latest.current) return;
+          if (!j || j.ok === false) throw new Error(j && j.error || t("audit_load_failed"));
+          setData(j);
+          setStats(j.stats || null);
+          setPage(j.page || 1);
+        }).catch(function(e) {
+          if (request === latest.current) setErr(String(e && e.message || e));
+        }).then(function() {
+          if (request === latest.current) setBusy(false);
+        });
+      }
+      react2.useEffect(function() {
+        load(1);
+        return function() {
+          latest.current++;
+        };
+      }, []);
+      function applyFilters(next) {
+        currentFilters.current = next;
+        setFilters(next);
+        load(1, pageSize, next);
+      }
+      function field(key, value) {
+        applyFilters(Object.assign({}, currentFilters.current, { [key]: value }));
+      }
+      function clearFilters() {
+        applyFilters({ action: "", actor: "", ok: "", q: "", since: "", until: "" });
+      }
+      function search() {
+        load(1);
+      }
+      function setSize(n) {
+        var size = Math.max(10, Math.min(200, Number(n) || 50));
+        setPageSize(size);
+        load(1, size);
+      }
+      var LABELS = { action: "audit_action_prefix", actor: "audit_actor", ok: "audit_ok", q: "audit_q", since: "audit_since", until: "audit_until" };
+      var active = Object.keys(filters).filter(function(key) {
+        return filters[key] !== "";
+      });
+      var summary = active.map(function(key) {
+        return t(LABELS[key]) + "=" + (key === "ok" ? t(filters.ok === "true" ? "audit_result_ok" : "audit_result_fail") : filters[key]);
+      }).join(" \xB7 ");
+      var records = data && data.records || [];
+      var total = data ? data.total : 0;
+      var totalPages = Math.max(1, Math.ceil(total / pageSize));
+      var statsText = stats ? t("audit_stats") + "\uFF1A" + (t("audit_total") + " " + (stats.total || 0)) + " \xB7 " + t("audit_failed") + " " + (stats.failed || 0) : "";
+      function recordTitle(record) {
+        return record.ok ? t("audit_result_ok") : t("audit_result_fail");
+      }
+      function openFilters() {
+        panels.current.push({
+          id: "audit-filters",
+          kind: "bottom",
+          title: t("audit_filters"),
+          subtitle: active.length ? t("audit_active") + " " + active.length : t("audit_all"),
+          height: "large",
+          closeAnimation: "none",
+          render: function(panel) {
+            function labeled(key, control) {
+              return jsx2.jsxs("label", { className: "wbh-filter-group", children: [
+                jsx2.jsx("span", { className: "wbh-filter-head", children: t(LABELS[key]) }),
+                control
+              ] }, key);
+            }
+            return jsx2.jsxs("div", { className: "wbh-main", children: [
+              jsx2.jsxs("div", { className: "wbh-section", children: [
+                labeled("action", jsx2.jsx("input", { className: "wb-input", placeholder: t("audit_action_prefix"), value: filters.action, onChange: function(e) {
+                  field("action", e.target.value);
+                } })),
+                labeled("actor", jsx2.jsx(DS.Select, { className: "wb-select", "aria-label": t("audit_actor"), value: filters.actor, onChange: function(e) {
+                  field("actor", e.target.value);
+                }, children: [
+                  jsx2.jsx("option", { value: "", children: t("audit_all") + " \xB7 " + t("audit_actor") }),
+                  ["agent", "ui", "sync"].map(function(v) {
+                    return jsx2.jsx("option", { value: v, children: v }, v);
+                  })
+                ] })),
+                labeled("ok", jsx2.jsx(DS.Select, { className: "wb-select", "aria-label": t("audit_ok"), value: filters.ok, onChange: function(e) {
+                  field("ok", e.target.value);
+                }, children: [
+                  jsx2.jsx("option", { value: "", children: t("audit_all") + " \xB7 " + t("audit_ok") }),
+                  jsx2.jsx("option", { value: "true", children: t("audit_ok_only") }),
+                  jsx2.jsx("option", { value: "false", children: t("audit_fail_only") })
+                ] })),
+                labeled("q", jsx2.jsx("input", { className: "wb-input", placeholder: t("audit_q"), value: filters.q, onChange: function(e) {
+                  field("q", e.target.value);
+                } })),
+                labeled("since", jsx2.jsx("input", { className: "wb-input", type: "date", value: filters.since, onChange: function(e) {
+                  field("since", e.target.value);
+                } })),
+                labeled("until", jsx2.jsx("input", { className: "wb-input", type: "date", value: filters.until, onChange: function(e) {
+                  field("until", e.target.value);
+                } }))
+              ] }),
+              jsx2.jsx("div", { className: "wbh-hint", children: t("audit_reads_hint") + " \xB7 " + t("audit_retention") }),
+              jsx2.jsxs("div", { className: "wbh-section", children: [
+                jsx2.jsx("button", { type: "button", className: "wbh-btn", onClick: function() {
+                  clearFilters();
+                }, children: t("audit_clear") }),
+                jsx2.jsx("button", { type: "button", className: "wbh-btn", "data-primary": "1", onClick: function() {
+                  panel.close();
+                }, children: t("audit_search") })
+              ] })
+            ] });
+          }
+        });
+      }
+      function openRecord(record) {
+        panels.current.push({
+          id: "audit-record-" + record.id,
+          kind: "full",
+          title: t("audit_detail"),
+          subtitle: record.action,
+          closeAnimation: "none",
+          render: function() {
+            function kv(name, value) {
+              return jsx2.jsxs("div", { className: "wbh-kv-row", children: [
+                jsx2.jsx("span", { className: "wbh-kv-name", children: name }),
+                jsx2.jsx("span", { className: "wbh-kv-value", children: value })
+              ] });
+            }
+            return jsx2.jsxs("div", { className: "wbh-main", children: [
+              jsx2.jsxs("div", { className: "wbh-card", children: [
+                kv(t("audit_time"), fmtTime(record.at)),
+                kv(t("audit_actor"), record.actor),
+                kv(t("audit_action"), record.action),
+                kv(t("audit_ok"), recordTitle(record)),
+                kv(t("audit_target"), record.target || "\u2014"),
+                kv(t("audit_duration"), (record.durationMs || 0) + " ms"),
+                kv("id", record.id)
+              ] }),
+              record.error ? jsx2.jsxs("div", { className: "wbh-card", children: [
+                jsx2.jsx("div", { className: "wbh-card-title", children: t("audit_error") }),
+                jsx2.jsx("div", { className: "wb-audit-pre", children: record.error })
+              ] }) : null,
+              jsx2.jsxs("div", { className: "wbh-card", children: [
+                jsx2.jsx("div", { className: "wbh-card-title", children: t("audit_detail") }),
+                jsx2.jsx("div", { className: "wb-audit-pre", children: shortJson(record.args, 1200) || "{}" }),
+                record.result ? jsx2.jsx("div", { className: "wb-audit-pre", children: shortJson(record.result, 1200) }) : null
+              ] })
+            ] });
+          }
+        });
+      }
+      var model = {
+        filters,
+        active,
+        summary,
+        labels: LABELS,
+        records,
+        total,
+        page,
+        pageSize,
+        totalPages,
+        busy,
+        err,
+        statsText,
+        openId,
+        setOpenId,
+        fmtTime,
+        shortJson,
+        recordTitle,
+        field,
+        applyFilters,
+        clearFilters,
+        search,
+        setSize,
+        load,
+        openFilters,
+        openRecord
+      };
+      return h2(HostVariants2.PageHost, {
+        pageId: "audit",
+        display: props.display,
+        h: h2,
+        props: Object.assign({}, props, {
+          React: react2,
+          h: h2,
+          model,
+          panels: panels.current
+        })
+      });
+    }
+    module2.exports = { HostAuditPage, fmtTime, shortJson, PAGE_SIZES };
+  }
+});
+
 // packages/shell/client/queue-controller.cjs
 var require_queue_controller = __commonJS({
   "packages/shell/client/queue-controller.cjs"(exports2, module2) {
@@ -32715,6 +33684,303 @@ var require_inventory_page = __commonJS({
         }
       });
     };
+  }
+});
+
+// packages/shell/client/account-page.cjs
+var require_account_page = __commonJS({
+  "packages/shell/client/account-page.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h2 = React.createElement;
+    var PM = require_panel_host();
+    var HostVariants2 = require_host_variants();
+    var DeviceCards = require_device_card();
+    var createSyncPanel = require_sync_panel();
+    var SW = require_switch();
+    var DEVICE_CARDS = /* @__PURE__ */ new Map();
+    function deviceCardsFor(react2, jsx2) {
+      var hit = DEVICE_CARDS.get(react2);
+      if (hit && hit.jsx === jsx2) return hit.cards;
+      var cards = DeviceCards(react2, jsx2);
+      DEVICE_CARDS.set(react2, { jsx: jsx2, cards });
+      return cards;
+    }
+    var SYNC_PANELS = /* @__PURE__ */ new Map();
+    function syncPanelFor(react2, jsx2) {
+      var hit = SYNC_PANELS.get(react2);
+      if (hit && hit.jsx === jsx2) return hit.Panel;
+      var Panel = createSyncPanel(react2, jsx2).SyncPanel;
+      SYNC_PANELS.set(react2, { jsx: jsx2, Panel });
+      return Panel;
+    }
+    function lastSyncOf(syncStatus, device) {
+      return Number(syncStatus && syncStatus.last_sync_at || device && device.last_sync_at || 0);
+    }
+    function HostAccountPage(props) {
+      var jsx2 = props.jsx;
+      var react2 = props.React || React;
+      var t = props.t;
+      var api = props.api;
+      var cards = deviceCardsFor(react2, jsx2);
+      var SyncPanel = syncPanelFor(react2, jsx2);
+      var st = react2.useState(null);
+      var me = st[0];
+      var setMe = st[1];
+      var st2 = react2.useState({ email: "", password: "", signup: false });
+      var form = st2[0];
+      var setForm = st2[1];
+      var st3 = react2.useState("");
+      var msg = st3[0];
+      var setMsg = st3[1];
+      var st4 = react2.useState(false);
+      var syncing = st4[0];
+      var setSyncing = st4[1];
+      var st5 = react2.useState(null);
+      var syncStatus = st5[0];
+      var setSyncStatus = st5[1];
+      var st6 = react2.useState([]);
+      var conflicts = st6[0];
+      var setConflicts = st6[1];
+      var dst = react2.useState(null);
+      var device = dst[0];
+      var setDevice = dst[1];
+      var cst = react2.useState("");
+      var copied = cst[0];
+      var setCopied = cst[1];
+      var panels = react2.useRef(null);
+      if (!panels.current) panels.current = PM.createStore();
+      function loadDevice() {
+        api.get("/device").then(function(r) {
+          setDevice(r && typeof r === "object" ? r : { ok: false });
+        }, function(e) {
+          setDevice({ ok: false, error: String(e && e.message || e) });
+        });
+      }
+      function copyValue(key, text) {
+        cards.copyText(text).then(function(ok) {
+          setCopied(ok ? key : "");
+          setMsg(ok ? "" : t("device_copy_failed"));
+          if (ok) setTimeout(function() {
+            setCopied("");
+          }, 2e3);
+        });
+      }
+      function refreshSync() {
+        api.get("/sync/status").then(function(r) {
+          if (r && r.ok) setSyncStatus(r);
+        });
+        api.get("/sync/conflicts?limit=" + ((props.preferences || {})["cloud.conflictLimit"] || 20)).then(function(r) {
+          setConflicts(r && Array.isArray(r.conflicts) ? r.conflicts : []);
+        });
+      }
+      function refresh() {
+        loadDevice();
+        api.get("/account").then(function(r) {
+          setMe(r && typeof r === "object" ? r : { ok: false });
+          if (r && r.logged_in && (r.mode === "shared" || r.mode === "private")) refreshSync();
+        }, function(e) {
+          setMe({ ok: false, error: String(e && e.message || e) });
+        });
+      }
+      react2.useEffect(function() {
+        refresh();
+      }, []);
+      react2.useEffect(function() {
+        if (!me || !me.logged_in || !["shared", "private"].includes(me.mode)) return void 0;
+        var es = new EventSource("/workbench/api/events");
+        function onSync() {
+          refreshSync();
+        }
+        es.addEventListener("sync-done", onSync);
+        es.addEventListener("sync-status", onSync);
+        return function() {
+          es.close();
+        };
+      }, [me && me.logged_in, me && me.mode]);
+      function submit(close) {
+        api.post("/account/login", { email: form.email, password: form.password, signup: form.signup }).then(function(r) {
+          setMsg(r.ok ? "" : r.error || "failed");
+          if (r && r.ok && typeof close === "function") close();
+          refresh();
+        });
+      }
+      function logout() {
+        api.post("/account/logout").then(refresh);
+      }
+      function runSync() {
+        setSyncing(true);
+        api.post("/sync/now").then(function(r) {
+          setSyncing(false);
+          var rowFailed = Array.isArray(r && r.row_failures) ? r.row_failures.length : 0;
+          if (r && r.ok && Array.isArray(r.failed_tables) && r.failed_tables.length) {
+            setMsg(t("sync_partial") + ": " + r.failed_tables.join(", "));
+          } else if (r && r.ok && rowFailed) {
+            setMsg(t("cloud_sync_partial") + " " + rowFailed + " \xB7 " + t("sync_pushed") + " " + r.pushed + " \xB7 " + t("sync_pulled") + " " + r.pulled);
+          } else {
+            setMsg(r && r.ok ? t("sync_ok") + " \xB7 " + t("sync_pushed") + " " + r.pushed + " \xB7 " + t("sync_pulled") + " " + r.pulled : r && r.error || "fail");
+          }
+          refreshSync();
+        });
+      }
+      function prune() {
+        api.post("/sync/conflicts/prune", {}).then(function(r) {
+          setMsg(r && r.ok ? "" : t("sync_resolve_failed"));
+          refreshSync();
+        });
+      }
+      function resolve(id, action) {
+        api.post("/sync/conflicts/" + id + "/resolve", { action }).then(function(r) {
+          if (!r || !r.ok) setMsg(t("sync_resolve_failed"));
+          refreshSync();
+        });
+      }
+      var pending = !me;
+      var mode = me ? me.mode || "none" : device && device.cloud_mode ? String(device.cloud_mode) : "";
+      var offline = !pending && mode !== "none" && me.cloud_reachable === false;
+      var loggedIn = !!(me && me.logged_in);
+      var lastSync = lastSyncOf(syncStatus, device);
+      function loginPanel() {
+        panels.current.push({
+          id: "account-login",
+          kind: "full",
+          title: form.signup ? t("signup") : t("login"),
+          subtitle: t("account_desc"),
+          closeAnimation: "none",
+          render: function(panel) {
+            return jsx2.jsxs("div", { className: "wbh-main", children: [
+              jsx2.jsxs("div", { className: "wb-card", children: [
+                jsx2.jsxs("div", { className: "wb-form", children: [
+                  jsx2.jsx("input", { className: "wb-input", placeholder: t("email"), value: form.email, onChange: function(e) {
+                    setForm(Object.assign({}, form, { email: e.target.value }));
+                  } }),
+                  jsx2.jsx("input", { className: "wb-input", type: "password", placeholder: t("password"), value: form.password, onChange: function(e) {
+                    setForm(Object.assign({}, form, { password: e.target.value }));
+                  }, onKeyDown: function(e) {
+                    if (e.key === "Enter") submit(panel.close);
+                  } }),
+                  jsx2.jsx(SW.Switch, { h: react2.createElement, checked: !!form.signup, label: t("signup"), onChange: function(next) {
+                    setForm(Object.assign({}, form, { signup: next }));
+                  } })
+                ] }),
+                msg ? jsx2.jsx("div", { className: "wb-err", style: { marginTop: 8 }, children: msg }) : null,
+                jsx2.jsx("button", { type: "button", className: "wb-btn", onClick: function() {
+                  submit(panel.close);
+                }, children: form.signup ? t("signup") : t("login") })
+              ] })
+            ] });
+          }
+        });
+      }
+      function devicePanel() {
+        panels.current.push({
+          id: "account-device",
+          kind: "full",
+          title: t("device_current"),
+          closeAnimation: "none",
+          render: function() {
+            return jsx2.jsx("div", { className: "wbh-main", children: jsx2.jsx(cards.DeviceCard, {
+              t,
+              device,
+              copied,
+              onCopy: copyValue,
+              onRefresh: refresh,
+              onJumpConflicts: openSyncPanel,
+              localOnly: mode === "none"
+            }) });
+          }
+        });
+      }
+      function deviceListPanel() {
+        panels.current.push({
+          id: "account-devices",
+          kind: "full",
+          title: t("device_list"),
+          closeAnimation: "none",
+          render: function() {
+            return jsx2.jsx("div", { className: "wbh-main", children: jsx2.jsx(cards.DeviceListCard, {
+              t,
+              devices: me && me.devices || [],
+              currentId: device && device.device_id,
+              offline
+            }) });
+          }
+        });
+      }
+      function openSyncPanel() {
+        panels.current.push({
+          id: "account-sync",
+          kind: "full",
+          title: t("sync_panel_title"),
+          closeAnimation: "none",
+          render: function() {
+            return jsx2.jsx("div", { className: "wbh-main", children: jsx2.jsx(SyncPanel, {
+              t,
+              lang: props.lang,
+              preferences: props.preferences,
+              syncStatus,
+              conflicts,
+              syncing,
+              msg,
+              onSync: runSync,
+              onPrune: prune,
+              onResolve: resolve
+            }) });
+          }
+        });
+      }
+      var model = {
+        pending,
+        me,
+        mode,
+        offline,
+        loggedIn,
+        device,
+        devices: me && me.devices || [],
+        syncStatus,
+        conflicts,
+        conflictCount: conflicts.length,
+        syncing,
+        msg,
+        copied,
+        lastSync,
+        form,
+        setForm,
+        error: me && me.ok === false ? String(me.error || "") : "",
+        cloudError: me && me.cloud_error ? String(me.cloud_error) : "",
+        openConfig: props.openConfig,
+        openLogin: loginPanel,
+        openDevice: devicePanel,
+        openDevices: deviceListPanel,
+        openSync: openSyncPanel,
+        refresh,
+        refreshSync,
+        submit,
+        logout,
+        runSync,
+        prune,
+        resolve,
+        copyValue,
+        // 宽档有 #wb-conflicts 锚点就滚过去；窄档没有，等价于打开同步与冲突抽屉。
+        jumpConflicts: function() {
+          var el = typeof document !== "undefined" ? document.getElementById("wb-conflicts") : null;
+          if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
+          else openSyncPanel();
+        }
+      };
+      return h2(HostVariants2.PageHost, {
+        pageId: "account",
+        display: props.display,
+        h: h2,
+        props: Object.assign({}, props, {
+          React: react2,
+          h: h2,
+          model,
+          panels: panels.current
+        })
+      });
+    }
+    module2.exports = { HostAccountPage, lastSyncOf };
   }
 });
 
@@ -33241,9 +34507,7 @@ function currentLang() {
   return String(raw).toLowerCase().indexOf("zh") === 0 ? "zh" : "en";
 }
 var systemTabs = require_system_tabs()(react, jsx, useApi);
-var AccountTab = systemTabs.AccountTab;
 var BackupTab = systemTabs.BackupTab;
-var AuditTab = systemTabs.AuditTab;
 var homeCategory = require_home_categories();
 var ViewTabs = require_view_tabs()(react, pickTitle);
 var ViewMenu = require_view_menu().createViewMenu(react, pickTitle);
@@ -33538,7 +34802,22 @@ function WorkbenchPage(props) {
     });
   }
   if (route === "roles") return h(require_catalog(), { api, lang, head: pageHead });
-  if (route === "actions") return SystemPages.actionsPage({ jsx, t, lang, api, head: pageHead });
+  if (route === "actions") {
+    return jsx.jsx(require_actions_page().HostActionsPage, {
+      jsx,
+      React: react,
+      h,
+      api,
+      t,
+      lang,
+      display,
+      head: pageHead,
+      onBack: function() {
+        go("home");
+      },
+      key: "actions"
+    });
+  }
   if (route === "data" || route === "backup") {
     return jsx.jsx(DataPages.DataPagesView, {
       jsx,
@@ -33557,9 +34836,21 @@ function WorkbenchPage(props) {
     });
   }
   if (route === "audit") {
-    return jsx.jsxs("div", { className: "wb-root", children: [
-      jsx.jsxs("div", { className: "wb-inner wb-wide", children: [pageHead(t("tab_audit"), t("audit_desc")), jsx.jsx(AuditTab, { t, defaultPageSize: hostValues["ui.auditPageSize"] })] })
-    ] });
+    return jsx.jsx(HostPages.PreferenceView, {
+      React: react,
+      component: require_audit_page().HostAuditPage,
+      jsx,
+      h,
+      api,
+      t,
+      lang,
+      display,
+      head: pageHead,
+      onBack: function() {
+        go("home");
+      },
+      key: "audit"
+    });
   }
   if (route === "queue") {
     return jsx.jsx(require_queue_host().QueueHost, {
@@ -33649,11 +34940,24 @@ function WorkbenchPage(props) {
     });
   }
   if (route === "account") {
-    return jsx.jsxs("div", { className: "wb-root", children: [
-      jsx.jsxs("div", { className: "wb-inner wb-wide", children: [pageHead(t("tab_account"), t("account_desc")), jsx.jsx(HostPages.PreferenceView, { React: react, component: AccountTab, api, t, lang, openConfig: function() {
+    return jsx.jsx(HostPages.PreferenceView, {
+      React: react,
+      component: require_account_page().HostAccountPage,
+      jsx,
+      h,
+      api,
+      t,
+      lang,
+      display,
+      head: pageHead,
+      openConfig: function() {
         go("config");
-      } }, "account")] })
-    ] });
+      },
+      onBack: function() {
+        go("home");
+      },
+      key: "account"
+    });
   }
   if (currentAddon) {
     var canRender = activeView && typeof activeView.component === "function";

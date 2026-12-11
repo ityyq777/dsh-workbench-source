@@ -1,7 +1,42 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.34（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.35（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.35.35 — 2026-12-11
+
+账号与同步、审计日志、Action 权限三页改成「一档一壳」，窄屏不再靠 CSS 压扁桌面布局。
+
+- 根因：三页此前在 370–519 宽下仍把整页卡片、六列表格与「左域右 action」两栏塞进一列，
+  靠 `[data-wb-lt760]` 隐藏筛选、把表格改成块级卡片、把域清单收成一行摘要。结构切换写在
+  CSS 里，既违反 UI 规范「一档一个独立壳」（`docs/AGENTS规范/UI/08-窄屏与移动端.md` 红线 6），
+  也把二级信息留在主平面上（`docs/AGENTS规范/UI/11-窄屏容器与控件选型.md` 要求筛选、目录、
+  详情进 `panel-host` 抽屉）。用户实测 390 宽「没太大变化」，说的就是这个。
+- 修法：每页拆成「状态容器 + 变体声明 + 宽/紧凑/窄三档壳」。状态容器（`account-page.cjs`、
+  `audit-page.cjs`、`actions-page.cjs`）持取数、筛选草稿、已选域与抽屉栈；`host-variants.cjs`
+  新增 `account` / `audit` / `actions` 三组变体（≤759 紧凑、≤519 窄，`component` 互不相同）；
+  宽档壳保留桌面原形态，卡片流壳（`*-cards.cjs` 工厂 + 两档薄壳）主平面只做一件事：
+  顶栏一处主操作、一列记录卡、底部主操作。
+- 抽屉：审计筛选、Action 域选择与搜索用 `kind:"bottom"`（轻量多选）；审计记录详情、
+  Action 参数与逐项来源开关用 `kind:"full"`（需要返回栈）。宿主页没有业务插件的面板实例，
+  由页面自己 `PM.createStore()` 交给 `PM.PanelHost`，状态留在容器里，旋转/改窗口不丢。
+- 决策：共享选域器 `packages/addons/lib/action-domain-picker.cjs` 撤掉 0.35.34 加的窄档折叠按钮，
+  结构切换归各档壳；`system-pages.cjs` 的 `actionsPage` 只转发 `actionsWide`，避免同一页两份渲染。
+- 顶栏按钮：`react/jsx-runtime` 的 `jsx.jsx(type, props, key)` 第三参是 key，不是子节点。首轮把返回图标与
+  `↻`/`☰`/`⋯` 当第三参传，窄档顶栏于是只剩三个空白方块（用户实测截图指出）。改为一律写进 `children`，
+  真宿主 390 宽下返回图标、筛选入口与刷新按钮都有内容；同时修掉「同账号设备」把 `{n}` 当字面量输出的问题，
+  审计记录详情的结果列改用新键 `audit_result_ok/fail`（此前误用筛选选项文案「只看成功」）。
+- 回归：`scripts/test/host/test-host-pages.mjs`（账号与 Action 的三档壳、首屏、抽屉、来源开关）、
+  `scripts/test/audit/test-audit-ui.mjs`（筛选抽屉、记录详情、页大小）、
+  `scripts/test/queue/test-agent-access-ui.mjs`（多域视图与宿主接线）、
+  `scripts/test/host/test-host-narrow-pages.mjs`（变体声明与「样式里不再有结构开关」）、
+  `scripts/test/client/test-clients.mjs`（路由浅渲染展开容器）。
+- 验证：`pnpm build && pnpm dist:shell`、`pnpm audit:changelog`、`pnpm test` 192/192 通过；
+  `node scripts/audit/ui/audit-display-variants.mjs --update-baseline` 补齐三页的设备矩阵基线。
+  真宿主（`wb-e2e` profile，390 宽）：账号 `account.narrow` 一列入口卡、设备抽屉 `kind=full`；
+  审计 `audit.narrow` 50 张记录卡、筛选抽屉 `kind=bottom` 六项、记录抽屉 `kind=full` 六字段；
+  Action 权限 `actions.narrow` 73 张卡（已选 1 个域）、域抽屉 13 个复选框、action 抽屉 11 行参数
+  与来源多选；三页顶栏按钮均有可见内容，console 无报错。
 
 ## 0.35.34 — 2026-12-11
 

@@ -245,16 +245,6 @@ try {
   }
 } finally { globalThis.fetch = previousFetch; }
 
-// 账号与同步页打开后按方案读取列表；登录、同步与冲突裁决都是写操作，不能随方案自动执行。
-const calls = [];
-const syncApi = { get: async (path) => { calls.push(path); return path === "/account" ? { logged_in: true, mode: "shared" } : { ok: true }; }, post() { throw new Error("打开页面时发生写入"); } };
-const hooks = { ...reactStub(), useEffect: (fn) => fn() };
-const accountTab = require("../../../packages/shell/client/system-tabs.cjs")(hooks, fakeJsx, () => syncApi).AccountTab;
-for (const limit of [7, 20, 100]) {
-  accountTab({ t: deps.t, preferences: limit === 20 ? {} : { "cloud.conflictLimit": limit } });
-  await Promise.resolve();
-  assert.ok(calls.includes("/sync/conflicts?limit=" + limit));
-}
 // 配置卡读取已保存模式，选择草稿不写入；只有保存按钮提交连接参数。
 const CloudSettings = require("../../../packages/shell/client/cloud-settings.cjs");
 assert.ok(configHtml.includes("wbh-cloud-block"), "配置页必须挂载云端类型编辑器（折叠块内 bare 渲染）");
@@ -385,20 +375,56 @@ for (const saved of [undefined, 'none', 'private', 'shared']) {
   assert.equal(elements(switched, n => n.props?.children === 'cloud_sync_none_hint').length, 1, '切到仅本机后要给出说明');
 }
 
-for (const [mode, logged] of [['none', false], ['private', true], ['shared', false], ['shared', true]]) {
-  const mount = mountHooks();
-  const api = { get: async path => path === '/account' ? { ok: true, mode, logged_in: logged } : { ok: true }, post() { throw new Error('打开账号页不能发起写入'); } };
-  const tab = require('../../../packages/shell/client/system-tabs.cjs')(mount.react, fakeJsx, () => api).AccountTab;
-  let jumped = false;
-  const render = () => mount.render(() => tab({ t: deps.t, openConfig() { jumped = true; } }));
-  render(); await Promise.resolve(); const page = render();
-  assert.equal(elements(page, n => n.type === CloudSettings).length, 0);
-  elements(page, n => n.props?.children === 'cloud_open_config')[0].onClick(); assert.ok(jumped);
-  for (const [name, visible] of [['login', mode === 'shared' && !logged], ['logout', mode === 'shared' && logged]])
-    assert.equal(elements(page, n => n.type === 'button' && n.props.children === name).length, Number(visible));
-  // 立即同步按钮 0.27 起收进 SyncPanel（同步与冲突合并面板）：假 jsx 不展开函数组件，改判面板是否挂上。
-  assert.equal(elements(page, n => typeof n.type === 'function' && n.type.name === 'SyncPanel').length, Number(logged), '已登录才挂同步面板');
+// 账号与同步页：状态在 account-page.cjs 的容器里，壳按屏宽由 host-variants.cjs 裁决。
+// 这里只验证「取数口径」与「三档壳各自画出什么」，不测样式像素（样式在 test:host-narrow-pages）。
+const AccountPageMod = require("../../../packages/shell/client/account-page.cjs");
+function accountTree(mount, api, extra) {
+  const opts = extra || {};
+  const props = {
+    React: mount.react, jsx: fakeJsx, api, t: deps.t,
+    display: { width: opts.width || 1400 },
+    head: () => null, lang: "zh",
+    openConfig: opts.openConfig || (() => {}),
+    onBack() {}, preferences: opts.preferences || {},
+  };
+  const el = mount.render(() => AccountPageMod.HostAccountPage(props));
+  const shellEl = el.type(el.props);       // PageHost 已按 display 解析出壳
+  return { shellEl, tree: shellEl.type(shellEl.props) };
 }
+
+// 冲突上限来自宿主配置；打开页面只读列表，登录、同步与裁决都是写操作，不能随方案自动执行。
+{
+  const calls = [];
+  const syncApi = { get: async (path) => { calls.push(path); return path === "/account" ? { ok: true, logged_in: true, mode: "shared" } : { ok: true }; }, post() { throw new Error("打开页面时发生写入"); } };
+  for (const limit of [7, 20, 100]) {
+    calls.length = 0;
+    const mount = mountHooks();
+    accountTree(mount, syncApi, { preferences: limit === 20 ? {} : { "cloud.conflictLimit": limit } });
+    await Promise.resolve();
+    assert.ok(calls.includes("/sync/conflicts?limit=" + limit), "冲突上限要跟着宿主配置走：" + limit);
+  }
+}
+
+// 宽档兜底壳：四种云端形态各自该出现什么。
+for (const [mode, logged] of [["none", false], ["private", true], ["shared", false], ["shared", true]]) {
+  const mount = mountHooks();
+  const api = { get: async path => path === "/account" ? { ok: true, mode, logged_in: logged } : { ok: true }, post() { throw new Error("打开账号页不能发起写入"); } };
+  let jumped = false;
+  accountTree(mount, api, { openConfig() { jumped = true; } });
+  await Promise.resolve();
+  const { shellEl, tree: page } = accountTree(mount, api, { openConfig() { jumped = true; } });
+  assert.equal(shellEl.props.variant, "account.wide", "宽屏落到宽档壳");
+  assert.equal(elements(page, n => n.type === CloudSettings).length, 0);
+  const openers = elements(page, n => n.props?.children === "cloud_open_config");
+  if (!openers.length) console.error("DBG", mode, logged, JSON.stringify(page).slice(0, 800));
+  assert.equal(openers.length, 1, "宽档也要有一处「云端设置」入口");
+  openers[0].onClick(); assert.ok(jumped);
+  for (const [name, visible] of [["login", mode === "shared" && !logged], ["logout", mode === "shared" && logged]])
+    assert.equal(elements(page, n => n.type === "button" && n.props.children === name).length, Number(visible), name + " 按钮");
+  // 立即同步收进 SyncPanel（同步与冲突合并面板）：假 jsx 不展开函数组件，改判面板类型是否挂上。
+  assert.equal(elements(page, n => typeof n.type === "function" && n.type.name === "SyncPanel").length, Number(logged), "已登录才挂同步面板");
+}
+
 // 首屏：/account 还没回来（云端地址配错时会很久）也要先把本机部分画出来。
 // 事故形态是整页只剩一个「…」，用户既看不到云端类型也看不到本机设备。
 {
@@ -409,8 +435,7 @@ for (const [mode, logged] of [['none', false], ['private', true], ['shared', fal
       : new Promise(() => {}),
     post() { throw new Error('打开账号页不能发起写入'); },
   };
-  const tab = require('../../../packages/shell/client/system-tabs.cjs')(mount.react, fakeJsx, () => api).AccountTab;
-  const first = mount.render(() => tab({ t: deps.t, openConfig() {} }));
+  const first = accountTree(mount, api).tree;
   const texts = JSON.stringify(first);
   assert.ok(texts.includes('cloud_connecting'), '首屏云端段必须显示「正在连接」');
   assert.equal(elements(first, n => n.props?.['data-wb-state'] === 'cloud-pending').length, 1, '首屏要有连接中卡片');
@@ -419,36 +444,136 @@ for (const [mode, logged] of [['none', false], ['private', true], ['shared', fal
   // /account 直接失败（不是后端返回 ok:false，而是请求本身挂掉）：也要落到可重试的失败卡。
   const failMount = mountHooks();
   const failApi = { get: (path) => path === '/device' ? Promise.resolve({ ok: true }) : Promise.reject(new Error('network down')), post() { throw new Error('no write'); } };
-  const failTab = require('../../../packages/shell/client/system-tabs.cjs')(failMount.react, fakeJsx, () => failApi).AccountTab;
-  failMount.render(() => failTab({ t: deps.t, openConfig() {} }));
+  accountTree(failMount, failApi);
   await Promise.resolve();
-  const failed = failMount.render(() => failTab({ t: deps.t, openConfig() {} }));
+  const failed = accountTree(failMount, failApi).tree;
   const failTexts = JSON.stringify(failed);
   assert.ok(failTexts.includes('cloud_read_failed'), '/account 请求失败要有失败卡');
   assert.ok(failTexts.includes('network down'), '失败卡要写出原因');
   assert.ok(failTexts.includes('cloud_retry'), '失败卡要能重试');
 }
-// 窄档账号页：摘要卡与「收起登录表单」开关从一开始就在结构里，宽度只由 [data-wb-lt760] 的 CSS 决定，
-// 所以宽档规则不命中、外观不变；这里钉住结构，窄档样式在 test:host-narrow-pages 里一并核对。
+
+// 窄档壳：不是「把桌面卡片缩窄」，而是状态摘要 + 一列入口卡 + 底部主操作，
+// 设备全字段与同步冲突进 panel-host 全屏抽屉（UI/11 §5：长内容要返回栈用 full）。
 {
   const mount = mountHooks();
-  const api = { get: async path => path === '/account' ? { ok: true, mode: 'shared', logged_in: false } : { ok: true }, post() { throw new Error('打开账号页不能发起写入'); } };
-  const tab = require('../../../packages/shell/client/system-tabs.cjs')(mount.react, fakeJsx, () => api).AccountTab;
-  mount.render(() => tab({ t: deps.t, openConfig() {} }));
+  const api = { get: async path => path === '/account' ? { ok: true, mode: 'shared', logged_in: false, user: { email: 'a@b.c' }, cloud_reachable: true } : { ok: true }, post() { throw new Error('打开账号页不能发起写入'); } };
+  accountTree(mount, api, { width: 390 });
   await Promise.resolve();
-  let page = mount.render(() => tab({ t: deps.t, openConfig() {} }));
-  const summary = elements(page, n => n.props?.className === 'wb-card wb-acct-summary');
-  assert.equal(summary.length, 1, '未登录也要有窄档摘要卡');
-  assert.ok(JSON.stringify(summary[0]).includes('not_logged_in'), '摘要先回答「登录了没」');
-  assert.ok(JSON.stringify(summary[0]).includes('sync_never'), '摘要要写上次同步（没同步过也要写出来）');
-  const loginToggle = elements(page, n => n.type === 'button' && n.props?.className === 'wb-btn ghost wb-acct-login-toggle');
-  assert.equal(loginToggle.length, 1, '登录表单要能收起');
-  assert.equal(loginToggle[0]['aria-expanded'], false);
-  assert.equal(elements(page, n => n.props?.className === 'wb-acct-login')[0]['data-collapsed'], '1', '登录表单默认收起');
-  loginToggle[0].onClick();
-  page = mount.render(() => tab({ t: deps.t, openConfig() {} }));
-  assert.equal(elements(page, n => n.props?.className === 'wb-acct-login')[0]['data-collapsed'], '0', '点一次就展开登录表单');
-  assert.equal(elements(page, n => n.type === 'button' && n.props?.className === 'wb-btn ghost wb-acct-login-toggle')[0]['aria-expanded'], true);
+  const { shellEl, tree: page } = accountTree(mount, api, { width: 390 });
+  assert.equal(shellEl.props.variant, "account.narrow", "390 宽落到窄档壳");
+  assert.match(page.props.className, /wbh-page wbh-account/, "窄档壳是自己的根节点，不复用桌面 wb-inner");
+  assert.equal(page.props['data-wb-variant'], 'account.narrow');
+  assert.equal(elements(page, n => n.props?.className === 'wb-card wb-acct-summary').length, 0, '不再用桌面摘要卡凑窄档');
+  const state = elements(page, n => /wbh-card wbh-account-state/.test(String(n.props?.className || '')))[0];
+  assert.ok(state, '窄档先给一段状态摘要');
+  assert.ok(JSON.stringify(state).includes('not_logged_in'), '摘要先回答「登录了没」');
+  assert.ok(JSON.stringify(state).includes('sync_never'), '摘要要写上次同步（没同步过也要写出来）');
+  const rows = elements(page, n => n.type === 'button' && n.props?.className === 'wbh-row');
+  const titles = rows.map(r => JSON.stringify(r));
+  assert.ok(titles.some(x => x.includes('cloud_open_config')), '云端设置是其中一行入口');
+  assert.equal(elements(page, n => n.type === 'input').length, 0, '窄档首屏不摆登录表单');
+}
+
+// 窄档抽屉：设备全字段、同步与冲突都压进 panel-host 全屏页（UI/11 §5：长内容要返回栈用 full）。
+for (const [mark, name] of [["sync_panel_title", "同步与冲突"], ["device_current", "当前设备"]]) {
+  const mount = mountHooks();
+  const api = { get: async path => path === "/account" ? { ok: true, mode: "shared", logged_in: true, user: { email: "a@b.c" }, devices: [], cloud_reachable: true } : path === "/sync/conflicts?limit=20" ? { ok: true, conflicts: [] } : { ok: true }, post() { throw new Error("打开账号页不能发起写入"); } };
+  accountTree(mount, api, { width: 390 });
+  await Promise.resolve();
+  const { tree: page } = accountTree(mount, api, { width: 390 });
+  const rows = elements(page, n => n.type === "button" && n.props?.className === "wbh-row");
+  const target = rows.find(r => JSON.stringify(r).includes(mark));
+  assert.ok(target, name + " 要是窄档里的一行入口");
+  const panelHost = elements(page, n => n.props && n.props.store && typeof n.props.store.push === "function")[0];
+  assert.ok(panelHost, "窄档要挂 panel-host 面板栈");
+  target.onClick();
+  const list = panelHost.store.list;
+  assert.equal(list.length, 1, name + " 点一次压一层抽屉");
+  assert.equal(list[0].kind, "full", name + " 用全屏抽屉（需要返回栈，不压扁成半屏）");
+  assert.equal(typeof list[0].render, "function", name + " 抽屉要能自己画内容");
+}
+
+
+// Action 权限页：状态在 actions-page.cjs 的容器里，宽档复用共享双栏视图，窄档换成卡片流。
+const ActionsPageMod = require("../../../packages/shell/client/actions-page.cjs");
+function actionsTree(mount, api, extra) {
+  const opts = extra || {};
+  const props = {
+    React: mount.react, jsx: fakeJsx, api, t: deps.t,
+    display: { width: opts.width || 1400 },
+    head: () => null, lang: "zh", onBack() {},
+  };
+  // 整条「容器 → 变体裁决 → 壳」都在 render 里走完：壳的 useEffect 只在首帧触发，
+  // 放到 render 外调用会看到 first=false，卡片流就永远停在空态。
+  return mount.render(() => {
+    const root = ActionsPageMod.HostActionsPage(props);
+    const shellEl = root.type(root.props);
+    return { shellEl, tree: shellEl.type(shellEl.props) };
+  });
+}
+const ACTION_ROSTER = {
+  domains: [{ id: "wb-shell", title: "宿主元 action", actionCount: 2 }, { id: "wb-addon-vault", title: "保险箱", actionCount: 1 }],
+  actions: [
+    { name: "audit.list", domain: "wb-shell", description: "查审计", input: { type: "object", properties: {} }, origins: ["ui", "agent"], originsDeclared: ["ui", "agent"], originsSource: "declared" },
+    { name: "actions.setActionOrigins", domain: "wb-shell", description: "改允许来源", input: { type: "object", properties: {} }, origins: ["ui"], originsDeclared: ["ui"], originsSource: "declared" },
+    { name: "vault.status", domain: "wb-addon-vault", description: "保险箱状态", input: { type: "object", properties: {} }, origins: ["ui"], originsDeclared: ["ui", "plugin"], originsSource: "declared" },
+  ],
+};
+{
+  const posts = [];
+  const api = { post: async (path, body) => { posts.push({ path, body }); return { ok: true, result: ACTION_ROSTER }; } };
+  const mount = mountHooks();
+  actionsTree(mount, api, { width: 390 });
+  await Promise.resolve();
+  const { shellEl, tree: page } = actionsTree(mount, api, { width: 390 });
+  assert.equal(shellEl.props.variant, "actions.narrow", "390 宽落到窄档壳");
+  assert.equal(page.props["data-wb-variant"], "actions.narrow");
+  assert.match(page.props.className, /wbh-page wbh-actions/, "窄档壳是自己的根节点，不复用桌面 wb-inner");
+  assert.equal(elements(page, n => n.type === "table").length, 0, "窄档不渲染参数表");
+  assert.equal(elements(page, n => n.type === "input").length, 0, "搜索框与域复选框都进抽屉，首屏不摆");
+  const cards = elements(page, n => n.type === "button" && /wbh-actions-card/.test(String(n.props?.className || "")));
+  assert.equal(cards.length, 2, "默认只列宿主元域的 action（第三张卡属于没勾的域）");
+  assert.ok(cards.every(c => JSON.stringify(c).includes("action_origins")), "卡片要带允许来源的数量");
+
+  const panelHost = elements(page, n => n.props && n.props.store && typeof n.props.store.push === "function")[0];
+  assert.ok(panelHost, "窄档要挂 panel-host 面板栈");
+  const domainBtn = elements(page, n => n.props?.["data-wb-action"] === "actions-open-domains")[0];
+  assert.ok(domainBtn, "顶栏要有「已选 N 个域」的入口");
+  domainBtn.onClick();
+  const list = panelHost.store.list;
+  assert.equal(list.length, 1, "点一次压一层抽屉");
+  assert.equal(list[0].kind, "bottom", "域清单是轻量选择，用底部抽屉");
+  const drawer = list[0].render({ close() {} });
+  const boxes = elements(drawer, n => n.type === "input" && n.props?.["data-domain"]);
+  assert.equal(boxes.length, 2, "抽屉里逐域列出复选框");
+  assert.equal(elements(drawer, n => n.type === "input" && n.props?.type === "search").length, 1, "搜索与域选择在同一个抽屉");
+}
+
+// Action 卡点开进全屏抽屉：参数逐条列出，来源开关就地保存。
+{
+  const posts = [];
+  const api = { post: async (path, body) => { posts.push({ path, body }); return { ok: true, result: ACTION_ROSTER }; } };
+  const mount = mountHooks();
+  actionsTree(mount, api, { width: 390 });
+  await Promise.resolve();
+  const { tree: page } = actionsTree(mount, api, { width: 390 });
+  const card = elements(page, n => n.type === "button" && n.props?.["data-action"] === "audit.list")[0];
+  assert.ok(card, "action 卡要带 data-action 方便定位");
+  const panelHost = elements(page, n => n.props && n.props.store && typeof n.props.store.push === "function")[0];
+  card.onClick();
+  const panel = panelHost.store.list[0];
+  assert.equal(panel.kind, "full", "参数与来源开关需要返回栈，用全屏抽屉");
+  const detail = panel.render({ close() {} });
+  assert.ok(JSON.stringify(detail).includes("action_params"), "抽屉里要有参数段");
+  assert.ok(JSON.stringify(detail).includes("action_origins_hint"), "抽屉里要有来源说明");
+  const pluginBox = elements(detail, n => n.type === "input" && n.props?.["data-origin"] === "agent")[0];
+  assert.ok(pluginBox, "已声明的来源才有开关");
+  pluginBox.onChange();
+  await Promise.resolve();
+  const last = posts[posts.length - 1];
+  assert.equal(last.path, "/domains/wb-shell/actions/actions.setActionOrigins", "来源开关走同一个 action 端点");
+  assert.deepEqual(last.body, { action: "audit.list", origins: ["ui"] }, "关掉 agent 后要提交剩下的来源");
 }
 
 assert.ok(configHtml.includes("wbh-cfg-schemes"), "配置页应复用共享方案条");

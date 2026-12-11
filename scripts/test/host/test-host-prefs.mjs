@@ -204,9 +204,13 @@ try {
 
   // E. 客户端产物接线
   const clientJs = readFileSync(join(root, "packages/shell/client/client.js"), "utf8");
-  for (const needle of ["ui.homeCardMode", "ui.auditPageSize", "ui.queuePageSize", "ui.queueAutoRefresh", "ui.queueRefreshSeconds", "ui.queueRetentionDays", "defaultPageSize"]) {
+  for (const needle of ["ui.homeCardMode", "ui.auditPageSize", "ui.queuePageSize", "ui.queueAutoRefresh", "ui.queueRefreshSeconds", "ui.queueRetentionDays"]) {
     assert.ok(clientJs.includes(needle), "client.js 应包含 " + needle);
   }
+  // 审计页大小改由页面容器从配置中心读；原先由路由直接透传 defaultPageSize，
+  // 拆出 audit-page.cjs 后这条透传不存在了，改钉住真正的读取点。
+  const auditPageSrc = readFileSync(join(root, "packages/shell/client/audit-page.cjs"), "utf8");
+  assert.ok(auditPageSrc.includes('preferences["ui.auditPageSize"]'), "audit-page.cjs 必须从 preferences 读 ui.auditPageSize");
   const hostPages = readFileSync(join(root, "packages/shell/client/host-pages.cjs"), "utf8");
   for (const needle of ["ui.dataPageSize", "ui.dataShowSystemColumns", "ui.dataIncludeDeleted", "data.pageSize"]) {
     assert.ok(hostPages.includes(needle), "host-pages.cjs 应映射 " + needle);

@@ -227,17 +227,8 @@ const roster = {
   // 左侧域清单：每个已注册域一个原生复选框，外加一键全选。
   const picker = find(tree, (n) => n.props && n.props["data-domain-picker"] === "1");
   assert.ok(picker, "应渲染左侧域清单");
-  // 窄档摘要开关：宽档由 CSS 隐藏、窄档才出现，点一次就地展开，切换域不必滚回页面顶部。
-  const domainToggle = find(tree, (n) => n.props && n.props["data-domain-toggle"] === "1");
-  assert.ok(domainToggle, "窄档要有一行「已选几个域」的摘要开关");
-  assert.equal(domainToggle.props["aria-expanded"], false, "窄档默认收起域清单");
-  assert.match(text(domainToggle), /已选 1 \/ 2/, "摘要里直接写已选域数");
-  assert.equal(picker.props["data-collapsed"], "1", "收起态要带 data-collapsed，窄档 CSS 靠它隐藏清单");
-  domainToggle.props.onClick();
-  tree = m.rerender();
-  const expanded = find(tree, (n) => n.props && n.props["data-domain-picker"] === "1");
-  assert.equal(expanded.props["data-collapsed"], "0", "点一次就展开域清单");
-  assert.equal(find(tree, (n) => n.props && n.props["data-domain-toggle"] === "1").props["aria-expanded"], true);
+  // 宽档的域清单常显：窄档改由宿主 actions-card 壳把域选择收进抽屉，共享选域器不再自带折叠。
+  assert.equal(picker.props["data-collapsed"], undefined, "共享选域器不自带窄档折叠，结构切换留给各档壳");
   let boxes = findAll(tree, (n) => n.props && n.props["data-domain"]);
   assert.equal(JSON.stringify(boxes.map((n) => n.props["data-domain"])), JSON.stringify(["wb-shell", "wb-addon-vault"]), "宿主元域排最前，其余域也不漏");
   assert.ok(boxes.every((n) => n.type === "input" && n.props.type === "checkbox"), "域清单必须是原生复选框");
@@ -331,15 +322,21 @@ const roster = {
 {
   const shellClient = readFileSync(resolve(ROOT, "packages/shell/client/client.src.cjs"), "utf8");
   const systemPages = readFileSync(resolve(ROOT, "packages/shell/client/system-pages.cjs"), "utf8");
-  assert.match(shellClient, /SystemPages\.actionsPage\(\{ jsx: jsx, t: t, lang: lang, api: api, head: pageHead \}\)/, "宿主路由应挂到独立的 Action 权限页模块");
+  // 页面按屏宽裁决到三档壳：路由挂容器，容器再交给变体表，宽档兜底仍是共享双栏视图。
+  assert.match(shellClient, /require\("\.\/actions-page\.cjs"\)\.HostActionsPage/, "宿主路由应挂到 Action 权限页容器");
+  const actionsWideSrc = readFileSync(resolve(ROOT, "packages/shell/client/actions-wide.cjs"), "utf8");
+  assert.match(actionsWideSrc, /createActionSchemaView\(\{\s*domain: "wb-shell",\s*source: "actions\.list",\s*multiDomain: true/, "宽档复用共享 Action 页的多域模式");
+  assert.match(actionsWideSrc, /actions\/" \+ encodeURIComponent\(action\)/, "宿主页应直接打 wb-shell 的 action 端点");
+  const variantsSrc = readFileSync(resolve(ROOT, "packages/shell/client/host-variants.cjs"), "utf8");
+  assert.match(variantsSrc, /id: "actions",\s*component: ActionsWide\.actionsWide/, "变体表要把 actions 页注册成三档");
   // 首页卡片区已拆到 home-cards.cjs：壳只负责把 manageCards 传进去，渲染在 home-cards 里。
   const homeCards = readFileSync(resolve(ROOT, "packages/shell/client/home-cards.cjs"), "utf8");
   assert.match(shellClient, /manageCards: SystemPages\.manageCards/, "首页管理区应有 Action 权限等入口");
   assert.match(homeCards, /props\.manageCards\(\{/, "home-cards 应渲染管理入口网格");
   assert.ok(!/agentListPage/.test(shellClient), "Agent 权限清单页的路由必须删掉");
-  assert.match(systemPages, /createActionSchemaView\(\{\s*domain: "wb-shell",\s*source: "actions\.list",\s*multiDomain: true/, "宿主页复用共享 Action 页的多域模式");
+
   assert.ok(!/agentListPage|agent_list_/.test(systemPages), "宿主页模块不得残留 Agent 权限清单实现");
-  assert.match(systemPages, /actions\/" \+ encodeURIComponent\(action\)/, "宿主页应直接打 wb-shell 的 action 端点");
+
   const locale = readFileSync(resolve(ROOT, "packages/shell/client/locale.cjs"), "utf8");
   assert.equal((locale.match(/tab_actions:/g) || []).length, 2, "中英文都要有「Action 权限」文案");
   assert.ok(!/tab_agent_list|agent_list_desc|agent_list_col_/.test(locale), "Agent 权限清单的死键必须清掉");
