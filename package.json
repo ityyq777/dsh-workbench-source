@@ -40,6 +40,7 @@
     "test:config-form": "node scripts/test/config/test-config-form.mjs",
     "test:config-draft": "node scripts/test/config/test-config-draft.mjs",
     "test:config-remount": "node scripts/test/host/test-host-config-remount.mjs",
+    "test:host-settings-groups": "node scripts/test/host/test-host-settings-groups.mjs",
     "test:clients": "node scripts/test/client/test-clients.mjs && node scripts/test/shell/test-workbench-navigation.mjs && node scripts/test/ui/test-home-categories.mjs && node scripts/test/data/test-data-pages.mjs && node scripts/test/host/test-host-prefs.mjs && node scripts/test/sync/test-sync-progress-ui.mjs",
     "test:client-query": "node scripts/test/client/test-client-query.mjs",
     "test:slots": "node scripts/test/addon/test-addon-slots.mjs && node scripts/audit/ui/audit-slots.mjs",

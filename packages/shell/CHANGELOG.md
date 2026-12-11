@@ -1,7 +1,17 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.28（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.29（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.35.29 — 2026-12-11
+
+窄屏与紧凑档配置页去掉重复的「数据与备份」组：备份入口只留顶栏一个。
+
+- 根因：窄档（≤519）目录固定三组，第一组「数据与备份」下只有一行「备份与导入」，而同一屏顶栏右上的 `topActions` 已经挂着同一个主按钮——同一入口出现两次，还白占一组高度；紧凑档（≤759）把备份行并进了组内，组标题却仍叫「数据与备份」，实际装的是宿主配置，名不副实。两档的 `onOpen` 里因此都留着一条 `entry.key === "backup"` 的分支，既绕开 `openDomain` 的正常路径，也让「目录每一行都是一个配置域」这条约定失效。
+- 修法：窄档目录改为两组——「插件配置」「宿主」；紧凑档同样两组，装宿主配置的组标题改成真实职责名（`config_host`）。两档顶栏备份按钮抽成 `settings-parts.cjs` 的 `topActions`，成为这两档唯一入口；壳里的 `onOpen` 只剩 `model.openDomain(entry)`。分组构成抽成纯函数 `narrowGroups` / `compactGroups` 并导出，测试可直接断言分组而不必渲染整页。已无引用的 `config_backup_group`、`config_backup_entry_hint` 中英文案一并删除（`config_backup_entry` 仍被顶栏使用，保留）。pad 档不动。
+- 决策：紧凑档是在「删掉组内备份行」与「改标题、把行留下」之间选择的——顶栏已有同一入口，留下就是两处入口，所以删行。
+- 回归：新增 `scripts/test/host/test-host-settings-groups.mjs`（`pnpm test:host-settings-groups`），断言两档分组键序与组标题、目录内无 backup 键、无空组、紧凑档行仍带 key 与徽标、`topActions` 只有一个主按钮且回调真的触发、两语文案的增删。
+- 验证：390×844 真宿主下窄档目录只剩两具组，顶栏备份按钮仍能打开备份面板；320 无横滚。
 
 ## 0.35.28 — 2026-12-11
 

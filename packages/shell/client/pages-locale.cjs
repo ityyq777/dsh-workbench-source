@@ -9,10 +9,8 @@
 var PAGE_LOCALE = {
   zh: {
     // —— 设置页 ——
-    config_backup_group: "数据与备份",
     config_plugins_group: "插件配置",
     config_backup_entry: "备份与导入",
-    config_backup_entry_hint: "导出或导入数据备份",
     config_empty_title: "没有可配置的插件",
     config_empty_desc: "安装或启用插件后回到这里",
     config_save_failed: "保存失败",
@@ -94,10 +92,8 @@ var PAGE_LOCALE = {
     theme_danger: "危险",
   },
   en: {
-    config_backup_group: "Data & backup",
     config_plugins_group: "Add-on settings",
     config_backup_entry: "Backup & import",
-    config_backup_entry_hint: "Export or import a data backup",
     config_empty_title: "No add-ons to configure",
     config_empty_desc: "Install or enable an add-on, then come back",
     config_save_failed: "Save failed",

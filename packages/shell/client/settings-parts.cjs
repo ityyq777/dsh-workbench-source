@@ -117,8 +117,19 @@ function DomainPaneView(props) {
   ] });
 }
 
+/**
+ * 窄档与紧凑档顶栏的主按钮：备份与导入。
+ *
+ * 目录里不再放同一入口（那会多占一组高度且重复），所以这个按钮是这两档唯一入口；
+ * 抽出来是为了让「唯一入口」这件事在测试里可断言，而不是靠读源码字符串。
+ */
+function topActions(t, onBackup) {
+  return [{ key: "backup", label: t("config_backup_entry"), icon: "download", primary: true, onPress: onBackup }];
+}
+
 module.exports = {
   directory: directory,
   row: row,
+  topActions: topActions,
   DomainPaneView: DomainPaneView,
 };

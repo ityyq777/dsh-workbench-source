@@ -732,10 +732,8 @@ var require_pages_locale = __commonJS({
     var PAGE_LOCALE = {
       zh: {
         // —— 设置页 ——
-        config_backup_group: "\u6570\u636E\u4E0E\u5907\u4EFD",
         config_plugins_group: "\u63D2\u4EF6\u914D\u7F6E",
         config_backup_entry: "\u5907\u4EFD\u4E0E\u5BFC\u5165",
-        config_backup_entry_hint: "\u5BFC\u51FA\u6216\u5BFC\u5165\u6570\u636E\u5907\u4EFD",
         config_empty_title: "\u6CA1\u6709\u53EF\u914D\u7F6E\u7684\u63D2\u4EF6",
         config_empty_desc: "\u5B89\u88C5\u6216\u542F\u7528\u63D2\u4EF6\u540E\u56DE\u5230\u8FD9\u91CC",
         config_save_failed: "\u4FDD\u5B58\u5931\u8D25",
@@ -814,10 +812,8 @@ var require_pages_locale = __commonJS({
         theme_danger: "\u5371\u9669"
       },
       en: {
-        config_backup_group: "Data & backup",
         config_plugins_group: "Add-on settings",
         config_backup_entry: "Backup & import",
-        config_backup_entry_hint: "Export or import a data backup",
         config_empty_title: "No add-ons to configure",
         config_empty_desc: "Install or enable an add-on, then come back",
         config_save_failed: "Save failed",
@@ -17607,9 +17603,13 @@ var require_settings_parts = __commonJS({
         state.toast ? jsx2.jsx("div", { className: "wbh-note", role: "status", children: state.toast }) : null
       ] });
     }
+    function topActions(t, onBackup) {
+      return [{ key: "backup", label: t("config_backup_entry"), icon: "download", primary: true, onPress: onBackup }];
+    }
     module2.exports = {
       directory,
       row,
+      topActions,
       DomainPaneView
     };
   }
@@ -18142,6 +18142,12 @@ var require_settings_narrow = __commonJS({
     var HP = require_home_parts();
     var SM = require_settings_model();
     var SP = require_settings_parts();
+    function narrowGroups(t, domains, hostEntry) {
+      return [
+        { key: "plugins", title: t("config_plugins_group"), entries: domains },
+        { key: "host", title: t("config_host"), entries: hostEntry }
+      ];
+    }
     function settingsNarrow(props) {
       var jsx2 = props.jsx;
       var React = props.React;
@@ -18155,17 +18161,8 @@ var require_settings_narrow = __commonJS({
       var hostEntry = model.entries.filter(function(entry) {
         return entry.host;
       });
-      var backupEntry = { key: "backup", label: t("config_backup_entry"), hint: t("config_backup_entry_hint") };
-      var groups = [
-        { key: "backup", title: t("config_backup_group"), entries: [backupEntry] },
-        { key: "plugins", title: t("config_plugins_group"), entries: domains },
-        { key: "host", title: t("config_host"), entries: hostEntry }
-      ];
+      var groups = narrowGroups(t, domains, hostEntry);
       function onOpen(entry) {
-        if (entry.key === "backup") {
-          model.openBackup("export");
-          return;
-        }
         model.openDomain(entry);
       }
       var body;
@@ -18204,22 +18201,16 @@ var require_settings_narrow = __commonJS({
               props.go("home");
             } : null,
             backLabel: t("back_home"),
-            actions: [{
-              key: "backup",
-              label: t("config_backup_entry"),
-              icon: "download",
-              primary: true,
-              onPress: function() {
-                model.openBackup("export");
-              }
-            }]
+            actions: SP.topActions(t, function() {
+              model.openBackup("export");
+            })
           }),
           jsx2.jsx("div", { className: "wbh-main", children: body }),
           h2(PM.PanelHost, { h: h2, React, store: model.store })
         ]
       });
     }
-    module2.exports = { settingsNarrow };
+    module2.exports = { settingsNarrow, narrowGroups };
   }
 });
 
@@ -18231,6 +18222,15 @@ var require_settings_compact = __commonJS({
     var HP = require_home_parts();
     var SM = require_settings_model();
     var SP = require_settings_parts();
+    function compactGroups(t, domains, hostEntry) {
+      function slim(entry) {
+        return { key: entry.key, label: entry.label, meta: entry.meta, badge: entry.badge };
+      }
+      return [
+        { key: "common", title: t("config_host"), entries: hostEntry.map(slim) },
+        { key: "plugins", title: t("config_plugins_group"), entries: domains.map(slim) }
+      ];
+    }
     function settingsCompact(props) {
       var jsx2 = props.jsx;
       var React = props.React;
@@ -18244,20 +18244,8 @@ var require_settings_compact = __commonJS({
       var hostEntry = model.entries.filter(function(entry) {
         return entry.host;
       });
-      function slim(entry) {
-        return { key: entry.key, label: entry.label, meta: entry.meta, badge: entry.badge };
-      }
-      var common2 = hostEntry.map(slim);
-      common2.push({ key: "backup", label: t("config_backup_entry"), meta: t("config_backup_entry_hint") });
-      var groups = [
-        { key: "common", title: t("config_backup_group"), entries: common2 },
-        { key: "plugins", title: t("config_plugins_group"), entries: domains.map(slim) }
-      ];
+      var groups = compactGroups(t, domains, hostEntry);
       function onOpen(entry) {
-        if (entry.key === "backup") {
-          model.openBackup("export");
-          return;
-        }
         model.openDomain(entry);
       }
       return jsx2.jsxs("div", {
@@ -18273,15 +18261,9 @@ var require_settings_compact = __commonJS({
               props.go("home");
             } : null,
             backLabel: t("back_home"),
-            actions: [{
-              key: "backup",
-              label: t("config_backup_entry"),
-              icon: "download",
-              primary: true,
-              onPress: function() {
-                model.openBackup("export");
-              }
-            }]
+            actions: SP.topActions(t, function() {
+              model.openBackup("export");
+            })
           }),
           jsx2.jsxs("div", { className: "wbh-main", children: [
             model.error ? jsx2.jsx("div", { className: "wbh-note", role: "alert", children: model.error }) : null,
@@ -18303,7 +18285,7 @@ var require_settings_compact = __commonJS({
         ]
       });
     }
-    module2.exports = { settingsCompact };
+    module2.exports = { settingsCompact, compactGroups };
   }
 });
 
