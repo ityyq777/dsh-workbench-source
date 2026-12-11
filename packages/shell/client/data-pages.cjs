@@ -20,6 +20,20 @@ var createBackupTab = require("./backup-tab.cjs");
 /** 两个页签的顺序：「浏览」在前并作为默认页签。 */
 var TABS = ["data", "backup"];
 
+/**
+ * 备份页签的组件外壳只造一次（按 React + jsx 组合缓存）。
+ * 直接写在 dataPage 里会让它每次渲染都是新的组件类型，React 于是整块卸载重挂——
+ * 注释里「切回浏览页签仍留在树上、半填的表单不丢」就失效了，手机上还会连带丢焦点。
+ */
+var BACKUP_TABS = new Map();
+function backupTabFor(React, jsx) {
+  var hit = BACKUP_TABS.get(React);
+  if (hit && hit.jsx === jsx) return hit.Tab;
+  var Tab = createBackupTab(React, jsx).BackupTab;
+  BACKUP_TABS.set(React, { jsx: jsx, Tab: Tab });
+  return Tab;
+}
+
 /** 页签按钮：选中态同时给 aria-selected 与 .on，键盘用 ←/→ 在两者间切换。 */
 function tabButton(jsx, id, label, active, onPick) {
   return jsx.jsx("button", {
@@ -62,7 +76,7 @@ function dataPages(deps) {
     if (node && node.focus) node.focus();
   }
 
-  var BackupTab = createBackupTab(React, jsx).BackupTab;
+  var BackupTab = backupTabFor(React, jsx);
 
   var dataPanel = jsx.jsx("div", {
     className: "wb-data-pane",

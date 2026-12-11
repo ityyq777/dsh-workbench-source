@@ -17,6 +17,19 @@ var ConfigForm = require("./config-form.cjs");
 var schemes = require("../../addons/lib/config-scheme-bar.cjs");
 var createDisclosure = require("../../addons/lib/disclosure.cjs").createDisclosure;
 var DomainsMod = require("./host-config-domains.cjs");
+
+// 折叠外壳按 React 实例只造一次。组件工厂被写在渲染函数里时，每帧都会产出新的组件类型，
+// React 认不出是同一个组件，于是整块 `<details>` 连同里面的行和输入框一起卸载重挂——
+// 手机上表现为「打字几秒后页面像刷新、软键盘收起、刚打的字没了」（焦点与本地草稿随 DOM 消失）。
+// 与 event-payload-overlay.cjs 的 MODALS 同一种处理：同一个 React 只造一次外壳组件。
+var DISCLOSURES = new Map();
+function disclosureFor(react) {
+  var cached = DISCLOSURES.get(react);
+  if (cached) return cached;
+  var made = createDisclosure(react).Disclosure;
+  DISCLOSURES.set(react, made);
+  return made;
+}
 var DomainsConfig = DomainsMod.DomainsConfig;
 
 /**
@@ -176,7 +189,7 @@ function hostConfigPane(deps, view) {
   if (state.error) return jsx.jsx("div", { className: "wb-err", children: state.error });
   if (!state.ready) return jsx.jsx("div", { className: "wb-msg", children: t("loading") });
   // 宿主各板块与业务域共用同一个折叠外壳（共享 disclosure），避免这里再手写 wb-card + h3。
-  var Disc = createDisclosure(deps.React).Disclosure;
+  var Disc = disclosureFor(deps.React);
   function groupBlock(group, groupRows) {
     return jsx.jsx(Disc, {
       className: "wbh-config-group",

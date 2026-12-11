@@ -7944,17 +7944,24 @@ var require_system_pages = __commonJS({
   "packages/shell/client/system-pages.cjs"(exports2, module2) {
     "use strict";
     var createActionSchemaView = require_action_schema_view();
+    var ACTION_SCHEMA_VIEW = null;
+    function actionSchemaView() {
+      if (!ACTION_SCHEMA_VIEW) {
+        ACTION_SCHEMA_VIEW = createActionSchemaView({
+          domain: "wb-shell",
+          source: "actions.list",
+          multiDomain: true,
+          prefix: "wb"
+        }).ActionSchemaView;
+      }
+      return ACTION_SCHEMA_VIEW;
+    }
     function actionsPage(deps) {
       var jsx2 = deps.jsx;
       var t = deps.t;
       var lang = deps.lang;
       var api = deps.api;
-      var View = createActionSchemaView({
-        domain: "wb-shell",
-        source: "actions.list",
-        multiDomain: true,
-        prefix: "wb"
-      }).ActionSchemaView;
+      var View = actionSchemaView();
       var hostApi = {
         call: function(action, args) {
           return api.post("/domains/wb-shell/actions/" + encodeURIComponent(action), args || {});
@@ -10663,6 +10670,14 @@ var require_host_pages = __commonJS({
     var schemes = require_config_scheme_bar();
     var createDisclosure = require_disclosure().createDisclosure;
     var DomainsMod = require_host_config_domains();
+    var DISCLOSURES = /* @__PURE__ */ new Map();
+    function disclosureFor(react2) {
+      var cached = DISCLOSURES.get(react2);
+      if (cached) return cached;
+      var made = createDisclosure(react2).Disclosure;
+      DISCLOSURES.set(react2, made);
+      return made;
+    }
     var DomainsConfig = DomainsMod.DomainsConfig;
     function backupTablesOf(deps) {
       var out = [];
@@ -10796,7 +10811,7 @@ var require_host_pages = __commonJS({
       var state = view.state;
       if (state.error) return jsx2.jsx("div", { className: "wb-err", children: state.error });
       if (!state.ready) return jsx2.jsx("div", { className: "wb-msg", children: t("loading") });
-      var Disc = createDisclosure(deps.React).Disclosure;
+      var Disc = disclosureFor(deps.React);
       function groupBlock(group, groupRows) {
         return jsx2.jsx(Disc, {
           className: "wbh-config-group",
@@ -20090,6 +20105,14 @@ var require_data_pages = __commonJS({
     var DataPage = require_data_page();
     var createBackupTab = require_backup_tab();
     var TABS = ["data", "backup"];
+    var BACKUP_TABS = /* @__PURE__ */ new Map();
+    function backupTabFor(React, jsx2) {
+      var hit = BACKUP_TABS.get(React);
+      if (hit && hit.jsx === jsx2) return hit.Tab;
+      var Tab = createBackupTab(React, jsx2).BackupTab;
+      BACKUP_TABS.set(React, { jsx: jsx2, Tab });
+      return Tab;
+    }
     function tabButton(jsx2, id, label, active, onPick) {
       return jsx2.jsx("button", {
         type: "button",
@@ -20127,7 +20150,7 @@ var require_data_pages = __commonJS({
         var node = typeof document !== "undefined" && document.getElementById("wb-data-tab-" + next);
         if (node && node.focus) node.focus();
       }
-      var BackupTab2 = createBackupTab(React, jsx2).BackupTab;
+      var BackupTab2 = backupTabFor(React, jsx2);
       var dataPanel = jsx2.jsx("div", {
         className: "wb-data-pane",
         role: "tabpanel",

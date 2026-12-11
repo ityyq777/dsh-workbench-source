@@ -1,7 +1,17 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.27（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.28（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.35.28 — 2026-12-11
+
+再修手机端配置页「打字几秒后整块重置、软键盘自己收起」：这次是组件被 remount，不是禁用。
+
+- 根因：`host-pages.cjs` 的 `hostConfigPane` 在渲染函数体内调 `createDisclosure(...)`，每帧都产出一个新的 `Disclosure` 组件函数。React 按组件类型身份做复用，类型一变就把整块 `<details>` 连同里面的行、输入框全部卸载重挂；焦点与本地草稿都挂在被销毁的 DOM 上，于是输入几秒后页面「像刷新」、键盘收起、刚打的字回退成服务端值。手机端软键盘会跟随焦点，暴露得最明显。0.35.27 解决的是「落库期间被 disable」，这一版解决的是「DOM 被重建」，两者叠加才是用户看到的完整现象。
+- 修法：把折叠外壳提到模块级按 React 实例缓存（`disclosureFor(react)`，与 `event-payload-overlay.cjs` 的 `modalFor` 同一写法），配置分组与「云端」卡共用同一个组件类型。
+- 同类缺陷一并收掉：`data-pages.cjs` 的备份页签组件（`backupTabFor`）、`system-pages.cjs` 的 Action 权限页（`actionSchemaView`）原先也写在渲染函数里，每次渲染重建组件类型——前者让「切回浏览页签仍留在树上、半填表单不丢」的保活失效，后者会丢搜索框焦点与域勾选滚动位置。
+- 回归：新增 `scripts/test/host/test-host-config-remount.mjs`（`pnpm test:config-remount`），用同一个 React 垫片把三处各渲染两次，逐个节点断言组件类型是同一个函数对象；在旧代码上直接失败。
+- 验证：Playwright 390×844 真宿主复跑「连续输入 / 软键盘压缩视口 / 保存回包」三条，输入框节点与焦点全程存活。
 
 ## 0.35.27 — 2026-12-10
 

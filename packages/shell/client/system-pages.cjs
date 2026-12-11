@@ -15,6 +15,24 @@
 var createActionSchemaView = require("../../addons/lib/action-schema-view.cjs");
 
 /**
+ * Action 视图的组件外壳只造一次（首次用到时才造，避免模块加载期就去注入样式）。
+ * 造在 actionsPage 里会让本页每次渲染都是新的组件类型，React 整块重挂载——
+ * 左侧域勾选、右侧搜索框的焦点与滚动位置都会丢。
+ */
+var ACTION_SCHEMA_VIEW = null;
+function actionSchemaView() {
+  if (!ACTION_SCHEMA_VIEW) {
+    ACTION_SCHEMA_VIEW = createActionSchemaView({
+      domain: "wb-shell",
+      source: "actions.list",
+      multiDomain: true,
+      prefix: "wb",
+    }).ActionSchemaView;
+  }
+  return ACTION_SCHEMA_VIEW;
+}
+
+/**
  * 渲染「Action 权限」整页。deps: { jsx, t, lang, api, head }。
  * head(title, desc) 由宿主传入（含返回首页按钮与标题栏），保持与其它系统页一致。
  */
@@ -24,12 +42,7 @@ function actionsPage(deps) {
   var lang = deps.lang;
   var api = deps.api;
   // multiDomain：一次取全部域，左侧按域勾选；默认选中宿主元域 wb-shell。
-  var View = createActionSchemaView({
-    domain: "wb-shell",
-    source: "actions.list",
-    multiDomain: true,
-    prefix: "wb",
-  }).ActionSchemaView;
+  var View = actionSchemaView();
   // 宿主页没有业务插件的 apiFor，直接走 wb-shell 的 action 端点；跨域由宿主按 action 前缀路由。
   var hostApi = {
     call: function (action, args) {
