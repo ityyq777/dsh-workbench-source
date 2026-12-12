@@ -362,6 +362,14 @@ export function uploadAfterImport(api, shas) {
     const row = api.db.prepare("SELECT size FROM resource_blob WHERE sha256=?").get(sha);
     if (enqueue(api, { sha, size: row ? Number(row.size) : 0, direction: "upload", reason: "import" })) queued += 1;
   }
+  // 入队后立刻踢一次队列；失败只记日志，下一次定时 drain 会重试。
+  if (queued > 0) {
+    try {
+      Promise.resolve(drain(api)).catch((e: any) => api.log && api.log("[resources] 上传队列启动失败：" + (e && e.message)));
+    } catch (e: any) {
+      if (api.log) api.log("[resources] 上传队列启动失败：" + (e && e.message));
+    }
+  }
   return queued;
 }
 

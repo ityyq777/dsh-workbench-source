@@ -44,6 +44,8 @@ export function createHostResources(deps: any) {
   }
 
   /** 启动收尾：库就绪时做一次巡检，并把队列里的在途传输接着跑。 */
+  let timer: any = null;
+
   function start(): void {
     try {
       ensure();
@@ -54,6 +56,17 @@ export function createHostResources(deps: any) {
           deps.log("[resources] 启动巡检跳过：" + (e && e.message));
         }
         drain(adapter()).catch((e: any) => deps.log("[resources] 启动补传失败：" + (e && e.message)));
+        // 队列无人入队时也会定时自愈：失败传输按退避时间重试、断点续传的下一段继续。
+        if (!timer) {
+          timer = setInterval(() => {
+            try {
+              drain(adapter()).catch(() => {});
+            } catch {
+              /* 定时器里不抛错 */
+            }
+          }, 20000);
+          if (typeof timer.unref === "function") timer.unref();
+        }
       }
     } catch (e: any) {
       deps.log("[resources] 初始化失败：" + (e && e.message));
