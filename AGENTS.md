@@ -76,6 +76,10 @@
   只改一处会让某一个档位缺图标或缺副标题。改完要 `rg` 出全部 `CardRow` / 行渲染调用点，重启
   `dsh` 进程后用真宿主压窄到 390/320 档取 DOM 证据（单元测试往往只走其中一条路径）。
   见 [`UI/08-窄屏与移动端.md`](docs/AGENTS规范/UI/08-窄屏与移动端.md) 第 3 节。
+- **属性选择器的值必须加引号**：`[data-required=1]`、`[data-on=0]` 这类以数字开头的值不是合法
+  CSS，整条规则会被**静默丢弃**（`<style>` 里有、CSSOM 里 0 条匹配），表现为「主题状态样式不生效」
+  却查不出原因。一律写 `[data-required="1"]`；`scripts/test/ui/test-theme-states.mjs` 会拦。
+  见 [`UI/10-验证与常见错误.md`](docs/AGENTS规范/UI/10-验证与常见错误.md) 第 5 节。
 - **改控件后跑 `pnpm test:shared-ui`**：它会拦住回退到自研 `Button`/`Skeleton`/`Modal` 或内联 lucide
   require 的改动，见 [`UI/03-共享组件复用.md`](docs/AGENTS规范/UI/03-共享组件复用.md)。
 - **React 只有一条取法**：宿主与各插件的客户端一律 `require("react")`（构建时 external，
