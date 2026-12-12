@@ -43,9 +43,145 @@ export interface HostConfigItem {
 }
 
 /** 配置页分组顺序：审计与备份在最前，其后是本轮新增的界面/事件队列/自动化，云端最后。 */
-export const HOST_CONFIG_GROUPS = ["审计", "数据备份", "界面", "事件队列", "自动化", "云端"];
+export const HOST_CONFIG_GROUPS = ["审计", "数据备份", "界面", "事件队列", "自动化", "资源库", "云端"];
 
 const PAGE_SIZE_OPTIONS: HostConfigOption[] = [20, 50, 100, 200].map((value) => ({ value, label: String(value) }));
+
+/** 资源库（宿主内置）的可调项：与业务域配置同屏，不再单独开配置区。 */
+const RESOURCE_ITEMS: HostConfigItem[] = [
+  {
+    id: "store.quotaGB",
+    type: "number",
+    uiType: "slider",
+    defaultValue: 10,
+    min: 1,
+    max: 1000,
+    step: 1,
+    group: "资源库",
+    label: "本机配额（GB）",
+    description: "本机对象总大小上限，超出后拒绝导入",
+  },
+  {
+    id: "store.trashDays",
+    type: "number",
+    uiType: "slider",
+    defaultValue: 30,
+    min: 0,
+    max: 365,
+    step: 1,
+    group: "资源库",
+    label: "回收站保留天数",
+    description: "0 表示不自动清空回收站；删除只打墓碑，对象宽限期后回收",
+  },
+  {
+    id: "store.stagingDays",
+    type: "number",
+    uiType: "slider",
+    defaultValue: 7,
+    min: 1,
+    max: 30,
+    step: 1,
+    group: "资源库",
+    label: "临时文件保留天数",
+    description: "导入或下载中断留下的 .part 超过这个天数会被清理",
+  },
+  {
+    id: "store.blobGraceDays",
+    type: "number",
+    uiType: "slider",
+    defaultValue: 7,
+    min: 1,
+    max: 90,
+    step: 1,
+    group: "资源库",
+    label: "无引用对象宽限期（天）",
+    description: "资源失去最后一个引用后，对象在这段时间内仍保留，便于恢复",
+  },
+  {
+    id: "store.autoScan",
+    type: "boolean",
+    uiType: "switch",
+    defaultValue: true,
+    min: 0,
+    max: 0,
+    step: 0,
+    group: "资源库",
+    label: "打开资源页时巡检",
+    description: "进入资源页时检查根、对象与行是否对得上",
+  },
+  {
+    id: "cloud.uploadOnImport",
+    type: "boolean",
+    uiType: "switch",
+    defaultValue: true,
+    min: 0,
+    max: 0,
+    step: 0,
+    group: "云端",
+    label: "导入后上传字节",
+    description: "导入成功把新内容传到云端，并负责「本机有、云端缺」的补传；关=纯本地库",
+  },
+  {
+    id: "cloud.pullAllBytes",
+    type: "boolean",
+    uiType: "switch",
+    defaultValue: false,
+    min: 0,
+    max: 0,
+    step: 0,
+    group: "云端",
+    label: "全量拉取字节（仅字节）",
+    description: "开启后同步会把云端有、本机没有的字节全部下载；不影响元数据对账",
+  },
+  {
+    id: "cloud.uploadChunked",
+    type: "boolean",
+    uiType: "switch",
+    defaultValue: true,
+    min: 0,
+    max: 0,
+    step: 0,
+    group: "云端",
+    label: "分片上传",
+    description: "关闭则整文件 PUT；分片用于断点与单片重传",
+  },
+  {
+    id: "cloud.chunkMB",
+    type: "number",
+    uiType: "slider",
+    defaultValue: 8,
+    min: 5,
+    max: 64,
+    step: 1,
+    group: "云端",
+    label: "分片大小（MB）",
+    description: "S3 后端下限 5MB；200MB 文件按 8MB 约 25 片",
+  },
+  {
+    id: "cloud.maxConcurrent",
+    type: "number",
+    uiType: "slider",
+    defaultValue: 2,
+    min: 1,
+    max: 4,
+    step: 1,
+    group: "云端",
+    label: "并发传输数",
+    description: "同一时刻的上传/下载任务数，与导入并发分开",
+  },
+  {
+    id: "cloud.stagingDays",
+    type: "number",
+    uiType: "slider",
+    defaultValue: 7,
+    min: 1,
+    max: 30,
+    step: 1,
+    group: "云端",
+    label: "未完成传输保留天数",
+    description: "未完成上传/下载的 staging 与分片超过这个天数会被清理",
+  },
+];
 
 export const HOST_CONFIG_ITEMS: HostConfigItem[] = [
   {
@@ -266,6 +402,9 @@ export const HOST_CONFIG_ITEMS: HostConfigItem[] = [
     label: "允许调用的 action",
     description: "留空表示不额外限制；选中的 action 才允许被自动化规则调用。",
   },
+
+
+  ...RESOURCE_ITEMS,
 ];
 
 export const HOST_CONFIG_BY_ID: Map<string, HostConfigItem> = new Map(HOST_CONFIG_ITEMS.map((item) => [item.id, item]));

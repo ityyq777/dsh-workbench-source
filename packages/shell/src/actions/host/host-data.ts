@@ -290,6 +290,16 @@ async function queryPayload(db: any, args: any, ctx: HostDataContext): Promise<a
   return directQueryPayload(db, table, args);
 }
 
+/**
+ * 资源库内核读配置的入口：宿主内置资源域不再有自己的配置分区，
+ * 所有可调项都是宿主配置项（group 资源库 / 云端），这里统一取默认值 + 覆盖值。
+ */
+export function hostConfigValues(db: any): Record<string, unknown> {
+  const values: Record<string, unknown> = {};
+  for (const item of HOST_CONFIG_ITEMS) values[item.id] = readHostConfigValue(db, item).value;
+  return values;
+}
+
 function configState(db: any): any {
   const values: Record<string, unknown> = {};
   const overrides: Record<string, unknown> = {};
