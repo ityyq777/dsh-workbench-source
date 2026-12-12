@@ -4,10 +4,12 @@
  * ctx.workbench.registerDomain({...}) 注册自己的 action / view / 表。
  */
 
+import type { DomainCloudApi } from "./domain-cloud.js";
 import type { DomainRoleDef } from "./roles.js";
 export { parseDomainRoles, type DomainRoleDef } from "./roles.js";
 import { validateSharedTables, type DomainSharedTableDecl, type DomainTableDecl } from "./domain-tables.js";
 export * from "./domain-tables.js";
+export type { DomainCloudApi } from "./domain-cloud.js";
 import type { ViewDensity, ViewVariantDecl } from "./display.js";
 export * from "./display.js";
 
@@ -466,6 +468,8 @@ export interface SearchQueryResult {
 /** 业务插件在 setup 期间拿到的宿主 API（兼容旧 addon 的 setup 形态）。 */
 export interface DomainSetupApi {
   readonly addon: { id: string; version: string; dir: string };
+  /** 云端字节面（宿主账号页配置的私人与共享云端） */
+  readonly cloud: DomainCloudApi;
   /** 宿主打开的 SQLite（node:sqlite DatabaseSync），事务由业务插件自己组织 */
   readonly db: any;
   readonly shellVersion: string;

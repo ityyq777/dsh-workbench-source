@@ -159,6 +159,7 @@
     "test:automation": "node --test scripts/test/automation/test-automation-engine.mjs scripts/test/automation/test-automation-memory.mjs scripts/test/automation/test-automation-ui.mjs scripts/test/automation/test-automation-views.mjs scripts/test/automation/test-automation-host-prefix.mjs",
     "test:contacts": "node --test packages/addons/contacts/test/contacts.test.mjs packages/addons/contacts/test/migrate-contacts.test.mjs packages/addons/contacts/test/narrow-shell.test.mjs packages/addons/contacts/test/narrow-groups.test.mjs",
     "test:calendar": "node --test packages/addons/calendar/test/calendar.test.mjs packages/addons/calendar/test/migrate-calendar.test.mjs packages/addons/calendar/test/narrow-shell.test.mjs",
+    "test:resources": "node --test packages/addons/resources/test/resources.test.mjs",
     "test:mail": "node --test packages/addons/mail/test/*.test.mjs && node scripts/test/mail/test-mail-accounts.mjs && node scripts/test/mail/test-mail-mime.mjs && node scripts/test/mail/test-mail-layout.mjs && node scripts/test/mail/test-mail-vault-gate.mjs && node scripts/test/mail/test-mail-theme.mjs && node scripts/test/mail/test-mail-selection.mjs && node scripts/test/mail/test-mail-compact.mjs",
     "test:mail-theme": "node scripts/test/mail/test-mail-theme.mjs",
     "test:mail-vault-gate": "node scripts/test/mail/test-mail-vault-gate.mjs",

@@ -137,6 +137,17 @@ const ADDON_META = {
     marketZh: "DSH 弹幕：把自建弹幕轮播在整个界面，也可叠加到整个桌面，含弹幕库、逐条样式与权重轮播。",
     marketExtra: "桌面透明层依赖 Electron 外壳；弹幕库只存本机，不上传也不参与云同步。",
   },
+  resources: {
+    description: "个人工作台资源插件：本地对象库（目录树、导入/导出、回收站）与云端字节按需同步",
+    keywords: ["files", "storage", "objects", "sha256", "sync"],
+    marketCategory: "tools",
+    marketEn:
+      "Resources for DSH: a local content-addressed object store with a user-built folder tree, import by migration or copy, trash and GC, plus on-demand byte sync through the private or shared cloud.",
+    marketZh:
+      "DSH 资源：本地对象库，用户自建目录树，迁移/复制两种纳管方式，回收站与巡检；字节按需经私人或共享云同步。",
+    marketExtra:
+      "根路径由用户在本机选择且不参与云同步，库里内容按 sha256 对齐；元数据随云同步，字节默认留在云端、用到才拉。",
+  },
   automation: {
     description: "自动化兼容保留包：引擎自宿主 dsh-workbench-host 0.17.0 起已内化，本包既不提供独立能力也不插入任何插件行",
     keywords: ["automation", "scheduler", "compat"],

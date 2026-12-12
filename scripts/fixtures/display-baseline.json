@@ -797,6 +797,48 @@
       "variant": "narrow"
     }
   ],
+  "resources/resources": [
+    {
+      "device": "phone-portrait",
+      "variant": "narrow"
+    },
+    {
+      "device": "phone-landscape",
+      "variant": "default"
+    },
+    {
+      "device": "tablet-small-portrait",
+      "variant": "narrow"
+    },
+    {
+      "device": "tablet-portrait",
+      "variant": "default"
+    },
+    {
+      "device": "tablet-landscape",
+      "variant": "default"
+    },
+    {
+      "device": "split-half",
+      "variant": "narrow"
+    },
+    {
+      "device": "desktop",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-ultrawide",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-short",
+      "variant": "default"
+    },
+    {
+      "device": "phone-small",
+      "variant": "narrow"
+    }
+  ],
   "salary/stats": [
     {
       "device": "phone-portrait",

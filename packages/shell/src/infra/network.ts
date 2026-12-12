@@ -80,6 +80,43 @@ export function installNetwork({ ctx, state, saveCreds, clock, domains, emit, su
     return res.json();
   }
 
+  /**
+   * 原始 Response 版本：给业务域的 setup.cloud 用。业务域自己读状态码与字节流，
+   * 宿主只负责带令牌、401 刷新一次；不设固定超时，长下载由调用方给 signal。
+   */
+  async function cloudRequest(path: string, init: RequestInit = {}, retry = true): Promise<Response> {
+    const headers: Record<string, string> = { ...(init.headers as Record<string, string>) };
+    if (state.creds) headers.authorization = "Bearer " + state.creds.accessToken;
+    let res: Response;
+    try {
+      res = await fetch(state.cloudUrl + path, { ...init, headers });
+    } catch (e) {
+      throw cloudRequestError(e, CLOUD_TIMEOUT_MS);
+    }
+    if (res.status === 401 && retry && state.creds?.refreshToken) {
+      const refreshed = await fetch(state.cloudUrl + "/v1/auth/refresh", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ refresh_token: state.creds.refreshToken }),
+      })
+        .then((x) => x.json())
+        .catch(() => null);
+      if (refreshed?.ok) {
+        state.creds = {
+          accessToken: refreshed.accessToken,
+          refreshToken: refreshed.refreshToken,
+          userId: refreshed.userId,
+          deviceId: refreshed.deviceId,
+        };
+        saveCreds(state.creds);
+        return cloudRequest(path, init, false);
+      }
+      state.creds = null;
+      saveCreds(null);
+    }
+    return res;
+  }
+
   /** 云端健康检查缓存：首页/账号页共用，避免同步事件风暴时反复探测。 */
   let cloudHealthCache: { at: number; value: Record<string, unknown> } | null = null;
 
@@ -737,5 +774,5 @@ export function installNetwork({ ctx, state, saveCreds, clock, domains, emit, su
       ),
     "workbench-http",
   );
-return { runSync };
+return { runSync, cloudRequest };
 }

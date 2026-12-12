@@ -125,6 +125,8 @@ export function apply(ctx: any): void {
   };
   // 云端配置可能被命令行或另一个进程改写，用文件时间戳判断内存副本是否过期。
   let cloudConfigStampValue = cloudConfigStamp(WB_HOME);
+  /** 业务域 setup.cloud 的原始请求入口；network 安装完成后才有值。 */
+  let cloudRequestHolder: ((path: string, init?: RequestInit) => Promise<Response>) | null = null;
   const subscribers = new Set<Subscriber>();
   const domains = new Map<string, RegisteredDomain>();
   const clock = new SyncClock();
@@ -541,6 +543,17 @@ export function apply(ctx: any): void {
         if (table) setSyncStateText(state.db, "dirty:" + def.id + ":" + table, String(clock.now()));
       },
       log: (...args: unknown[]) => log("[" + def.id + "]", ...args),
+      cloud: {
+        available: () =>
+          state.cloudConfig.mode !== "none" && Boolean(state.cloudUrl) && Boolean(state.creds?.accessToken),
+        mode: () => state.cloudConfig.mode,
+        baseUrl: () => state.cloudUrl,
+        fetch: (path: string, init?: RequestInit) => {
+          if (!path.startsWith("/v1/")) return Promise.reject(new Error("cloud.fetch 只接受 /v1/ 开头的路径"));
+          if (!cloudRequestHolder) return Promise.reject(new Error("云端请求尚未就绪"));
+          return cloudRequestHolder(path, init);
+        },
+      },
     };
 
     // 「重试」要能重跑同一个 setup，但不重复注册 action / 配置，所以把上下文留在 rec 上。
@@ -812,7 +825,7 @@ export function apply(ctx: any): void {
   }
 
   const syncScheduleStatus: { get: () => SyncScheduleStatus | null } = { get: () => null };
-  const { runSync } = installNetwork({ ctx, state, saveCreds, clock, domains, emit, subscribers, listDomains, SHELL_VERSION, sessionRoles, audit, backupDomains, actionNames, invoke, log, schemaSnapshot, applyCloudConfig, reloadCloudConfigFromDisk, publicCloudConfig, clearAllData, extraSyncDomains: () => [hostConfigSyncDomain(configCenter), rolesSyncDomain(state.db)], getSyncSchedule: () => syncScheduleStatus.get(), onCredsChanged: () => reconfigureSyncSchedule(), dbPath: DB_PATH, dataDir: WB_HOME });
+  const { runSync, cloudRequest } = installNetwork({ ctx, state, saveCreds, clock, domains, emit, subscribers, listDomains, SHELL_VERSION, sessionRoles, audit, backupDomains, actionNames, invoke, log, schemaSnapshot, applyCloudConfig, reloadCloudConfigFromDisk, publicCloudConfig, clearAllData, extraSyncDomains: () => [hostConfigSyncDomain(configCenter), rolesSyncDomain(state.db)], getSyncSchedule: () => syncScheduleStatus.get(), onCredsChanged: () => reconfigureSyncSchedule(), dbPath: DB_PATH, dataDir: WB_HOME });
   runSyncHolder = runSync;
   installTool(ctx);
 
@@ -825,6 +838,7 @@ export function apply(ctx: any): void {
     onChange: (status) => emit("sync-status", status),
     log: (message: string, detail?: unknown) => log(message, detail),
   });
+  cloudRequestHolder = (path, init) => cloudRequest(path, init);
   syncScheduleStatus.get = () => scheduler.status();
   reconfigureSyncSchedule = () => scheduler.reconfigure();
   hostReadyScheduleHook = () => scheduler.onHostReady();

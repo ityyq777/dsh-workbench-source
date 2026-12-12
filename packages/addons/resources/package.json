@@ -1,0 +1,80 @@
+{
+  "name": "dsh-workbench-resources",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "个人工作台资源管理插件：本地对象库、目录树与按需字节同步",
+  "main": "lib/index.js",
+  "wb": {
+    "addon": {
+      "id": "wb-addon-resource",
+      "title": "资源",
+      "description": "资源：本地对象库（目录树、导入/导出、回收站）与云端字节按需同步",
+      "version": "0.1.0",
+      "minShell": "0.35.0",
+      "tables": [
+        "resource",
+        "resource_link",
+        "resource_blob",
+        "resource_op",
+        "resource_transfer",
+        "resource_transfer_part",
+        "resource_origin_local",
+        "resource_store_local"
+      ],
+      "views": [
+        "resources",
+        "health"
+      ],
+      "toolActions": [
+        "resources.capabilities",
+        "resources.storeStatus",
+        "resources.import",
+        "resources.tree",
+        "resources.list",
+        "resources.get",
+        "resources.update",
+        "resources.mkdir",
+        "resources.rename",
+        "resources.move",
+        "resources.delete",
+        "resources.restore",
+        "resources.purge",
+        "resources.scan",
+        "resources.verify",
+        "resources.gc",
+        "resources.stats",
+        "resources.os",
+        "resources.cloud",
+        "resources.transfers",
+        "resourcesTags.search",
+        "resourcesTags.byIds"
+      ],
+      "client": "lib/client.js"
+    }
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "dsh-workbench": "file:../../shell-dist"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "dsh-workbench"
+      ]
+    }
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "package.json"
+  ]
+}

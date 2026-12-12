@@ -306,6 +306,49 @@
         "views/records/narrow.cjs": "views/records/narrow.cjs"
       }
     },
+    "resources/lib": {
+      "root": "packages/addons/resources/lib",
+      "entries": [
+        "index.js"
+      ],
+      "generated": [
+        "client.js"
+      ],
+      "files": {
+        "index.js": "index.js",
+        "client.js": "client.js",
+        "db/db.js": "db/db.js",
+        "kernel/names.js": "kernel/names.js",
+        "kernel/store.js": "kernel/store.js",
+        "kernel/tree.js": "kernel/tree.js",
+        "kernel/import.js": "kernel/import.js",
+        "kernel/origin.js": "kernel/origin.js",
+        "kernel/scan.js": "kernel/scan.js",
+        "kernel/cloud.js": "kernel/cloud.js",
+        "domain/actions.js": "domain/actions.js",
+        "domain/sync.js": "domain/sync.js",
+        "domain/config.js": "domain/config.js"
+      }
+    },
+    "resources/client": {
+      "root": "packages/addons/resources/client",
+      "entries": [
+        "client.src.cjs"
+      ],
+      "generated": [
+
+      ],
+      "files": {
+        "client.src.cjs": "client.src.cjs",
+        "ui/format.cjs": "ui/format.cjs",
+        "ui/icons.cjs": "ui/icons.cjs",
+        "ui/styles.cjs": "ui/styles.cjs",
+        "views/store.cjs": "views/store.cjs",
+        "views/wide.cjs": "views/wide.cjs",
+        "views/narrow.cjs": "views/narrow.cjs",
+        "views/health.cjs": "views/health.cjs"
+      }
+    },
     "storage/lib": {
       "root": "packages/addons/storage/lib",
       "entries": [

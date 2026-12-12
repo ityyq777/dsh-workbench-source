@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
 const require = createRequire(import.meta.url);
 
-const ADDONS = ["tasks", "tags", "sites", "storage", "message", "vault", "connector", "contacts", "calendar", "mail", "salary", "danmaku", "devtools"];
+const ADDONS = ["tasks", "tags", "sites", "storage", "message", "vault", "connector", "contacts", "calendar", "mail", "salary", "danmaku", "devtools", "resources"];
 
 function wrapper(id) {
   return {

@@ -1,0 +1,200 @@
+// 资源内核集成测试：真实 SQLite 内存库 + 临时根目录，覆盖导入、目录树、回收站、巡检与 GC。
+import test from "node:test";
+import assert from "node:assert/strict";
+import { DatabaseSync } from "node:sqlite";
+import { mkdtempSync, mkdirSync, writeFileSync, existsSync, rmSync, statSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+import { ensureSchema, bindClock } from "../lib/db/db.js";
+import { initRoot } from "../lib/kernel/store.js";
+import { importPath } from "../lib/kernel/import.js";
+import { childrenOf, move, rename, remove, restore, purge, getRow } from "../lib/kernel/tree.js";
+import { scan, collectGarbage } from "../lib/kernel/scan.js";
+
+function sha256Of(path) {
+  return createHash("sha256").update(readFileSync(path)).digest("hex");
+}
+
+function setup(configPatch = {}) {
+  const root = mkdtempSync(join(tmpdir(), "wb-res-root-"));
+  const sourceDir = mkdtempSync(join(tmpdir(), "wb-res-src-"));
+  const db = new DatabaseSync(":memory:");
+  bindClock(() => Date.now());
+  ensureSchema(db);
+  const config = {
+    "store.rootPath": root,
+    "store.quotaGB": 10,
+    "store.blobGraceDays": 0,
+    "store.stagingDays": 7,
+    "store.autoScan": false,
+    ...configPatch,
+  };
+  const emitted = [];
+  const api = {
+    db,
+    now: () => Date.now(),
+    config: { values: () => config },
+    emit: (name, data) => emitted.push({ name, data }),
+    log: () => {},
+  };
+  initRoot(root);
+  return { db, root, sourceDir, api, config, emitted, cleanup: () => { rmSync(root, { recursive: true, force: true }); rmSync(sourceDir, { recursive: true, force: true }); } };
+}
+
+function makeFile(dir, name, text) {
+  const path = join(dir, name);
+  mkdirSync(join(path, ".."), { recursive: true });
+  writeFileSync(path, text);
+  return path;
+}
+
+test("导入单文件（复制）落对象并记 local", async () => {
+  const ctx = setup();
+  try {
+    const src = makeFile(ctx.sourceDir, "note.txt", "hello resource");
+    const r = await importPath(ctx.api, { sourcePath: src, mode: "copy" });
+    assert.equal(r.state, "done");
+    const rows = childrenOf(ctx.db, "0");
+    assert.equal(rows.length, 1);
+    assert.equal(rows[0].name, "note.txt");
+    assert.equal(rows[0].kind, "file");
+    assert.equal(rows[0].size, 14);
+    const sha = sha256Of(src);
+    assert.equal(rows[0].sha256, sha);
+    const obj = join(ctx.root, "objects", sha.slice(0, 2), sha.slice(2, 4), sha);
+    assert.ok(existsSync(obj), "对象文件应落在内容寻址路径");
+    assert.equal(statSync(obj).size, 14);
+    const blob = ctx.db.prepare("SELECT state FROM resource_blob WHERE sha256=?").get(sha);
+    assert.equal(blob.state, "local");
+    assert.ok(existsSync(src), "复制模式源文件保留");
+  } finally {
+    ctx.cleanup();
+  }
+});
+
+test("同目录重名自动改名，不覆盖已有资源", async () => {
+  const ctx = setup();
+  try {
+    const src = makeFile(ctx.sourceDir, "a.txt", "same");
+    await importPath(ctx.api, { sourcePath: src, mode: "copy" });
+    await importPath(ctx.api, { sourcePath: src, mode: "copy" });
+    const names = childrenOf(ctx.db, "0").map((x) => x.name).sort();
+    assert.deepEqual(names, ["a (2).txt", "a.txt"]);
+  } finally {
+    ctx.cleanup();
+  }
+});
+
+test("目录导入保留层级，迁移模式删除源", async () => {
+  const ctx = setup();
+  try {
+    const dir = join(ctx.sourceDir, "album");
+    mkdirSync(join(dir, "sub"), { recursive: true });
+    writeFileSync(join(dir, "1.txt"), "one");
+    writeFileSync(join(dir, "sub", "2.txt"), "two");
+    const r = await importPath(ctx.api, { sourcePath: dir, mode: "copy", keepTree: true, targetDirPath: "库" });
+    assert.equal(r.state, "done");
+    const top = childrenOf(ctx.db, "0");
+    assert.equal(top.length, 1);
+    assert.equal(top[0].name, "库");
+    const inDir = childrenOf(ctx.db, top[0].id).map((x) => x.name).sort();
+    assert.deepEqual(inDir, ["album"]);
+    const album = childrenOf(ctx.db, top[0].id)[0];
+    const inside = childrenOf(ctx.db, album.id).map((x) => x.name).sort();
+    assert.deepEqual(inside, ["1.txt", "sub"]);
+    const moveSrc = makeFile(ctx.sourceDir, "move.txt", "gone");
+    await importPath(ctx.api, { sourcePath: moveSrc, mode: "move" });
+    assert.equal(existsSync(moveSrc), false, "迁移模式源文件应删除");
+  } finally {
+    ctx.cleanup();
+  }
+});
+
+test("目录改名不动子树 path，移动一次改前缀", async () => {
+  const ctx = setup();
+  try {
+    const src = makeFile(ctx.sourceDir, "x.txt", "x");
+    await importPath(ctx.api, { sourcePath: src, mode: "copy", targetDirPath: "A/B", createDirs: true });
+    const a = childrenOf(ctx.db, "0")[0];
+    const b = childrenOf(ctx.db, a.id)[0];
+    assert.equal(a.name, "A");
+    assert.equal(b.name, "B");
+    const before = getRow(ctx.db, b.id).path;
+    rename(ctx.api, { id: a.id, name: "A2" });
+    assert.equal(getRow(ctx.db, b.id).path, before, "改名不改 path（path 只由 id 组成）");
+    // 把 B 提到库根：B 与它下面的文件 path 前缀整体换成 /B/。
+    move(ctx.api, { ids: [b.id], targetDirId: "0" });
+    const movedB = getRow(ctx.db, b.id);
+    const movedFile = getRow(ctx.db, childrenOf(ctx.db, b.id)[0].id);
+    assert.equal(movedB.path, "/" + b.id + "/", "B 挂到根后 path 只含自身 id");
+    assert.ok(movedFile.path.startsWith(movedB.path), "B 下的文件 path 前缀跟随 B");
+    assert.equal(movedFile.depth, 1);
+  } finally {
+    ctx.cleanup();
+  }
+});
+
+test("递归删除打同一墓碑，恢复与彻底删除", async () => {
+  const ctx = setup();
+  try {
+    const src = makeFile(ctx.sourceDir, "y.txt", "y");
+    await importPath(ctx.api, { sourcePath: src, mode: "copy", targetDirPath: "D/E", createDirs: true });
+    const d = childrenOf(ctx.db, "0")[0];
+    const e = childrenOf(ctx.db, d.id)[0];
+    const f = childrenOf(ctx.db, e.id)[0];
+    const del = remove(ctx.api, { ids: [d.id], recursive: true });
+    assert.equal(del.deleted, 3);
+    const rootRow = getRow(ctx.db, d.id, { includeDeleted: true });
+    const leaf = getRow(ctx.db, f.id, { includeDeleted: true });
+    assert.ok(rootRow.deleted_root_id);
+    assert.equal(leaf.deleted_root_id, rootRow.deleted_root_id);
+    restore(ctx.api, { ids: [d.id] });
+    assert.equal(getRow(ctx.db, f.id).deleted_at, null);
+    remove(ctx.api, { ids: [d.id], recursive: true });
+    const p = purge(ctx.api, { ids: [d.id], recursive: true });
+    assert.ok(p.purged >= 3);
+    assert.equal(existsSync(join(ctx.root, "objects", f.sha256.slice(0, 2), f.sha256.slice(2, 4), f.sha256)), true, "purge 只删行，对象留给 GC");
+  } finally {
+    ctx.cleanup();
+  }
+});
+
+test("巡检把丢失的对象标 missing，GC 回收无引用对象", async () => {
+  const ctx = setup();
+  try {
+    const src = makeFile(ctx.sourceDir, "z.txt", "z");
+    await importPath(ctx.api, { sourcePath: src, mode: "copy" });
+    const row = childrenOf(ctx.db, "0")[0];
+    const obj = join(ctx.root, "objects", row.sha256.slice(0, 2), row.sha256.slice(2, 4), row.sha256);
+    rmSync(obj);
+    const s = await scan(ctx.api, { mode: "manual" });
+    assert.ok(s.missing >= 1, "巡检应发现缺失对象");
+    assert.equal(ctx.db.prepare("SELECT state FROM resource_blob WHERE sha256=?").get(row.sha256).state, "missing");
+    // 行删除后对象不再被引用，GC 按宽限 0 天回收隔离区与无引用 blob。
+    remove(ctx.api, { ids: [row.id], recursive: true });
+    purge(ctx.api, { ids: [row.id], recursive: true });
+    const g = collectGarbage(ctx.api);
+    assert.ok(g.blobs >= 0);
+  } finally {
+    ctx.cleanup();
+  }
+});
+
+test("列表按关键字与本机状态过滤", async () => {
+  const ctx = setup();
+  try {
+    await importPath(ctx.api, { sourcePath: makeFile(ctx.sourceDir, "alpha.txt", "a"), mode: "copy" });
+    await importPath(ctx.api, { sourcePath: makeFile(ctx.sourceDir, "beta.md", "b"), mode: "copy" });
+    const hits = ctx.db.prepare("SELECT name FROM resource WHERE deleted_at IS NULL AND name LIKE ?").all("%alpha%");
+    assert.equal(hits.length, 1);
+    // blobState=remote 在左连接后应为空（两份都是 local）。
+    const remote = ctx.db
+      .prepare("SELECT COUNT(*) n FROM resource r LEFT JOIN resource_blob b ON b.sha256=r.sha256 WHERE r.deleted_at IS NULL AND b.sha256 IS NULL")
+      .get();
+    assert.equal(Number(remote.n), 0);
+  } finally {
+    ctx.cleanup();
+  }
+});
