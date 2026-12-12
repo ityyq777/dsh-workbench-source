@@ -71,10 +71,13 @@
 - **schema 是契约**：声明了就必须真读，读到了就必须声明；agent 可见的 schema 变化要同步
   五处版本号、能力清单、文档与测试。见
   [`02-ActionSchema与页面数据.md`](docs/AGENTS规范/02-ActionSchema与页面数据.md)。
-- **共享控件全覆盖**：12 个插件的图标、对话框外壳、按钮、骨架屏、标签筛选、统计图表基件
-  必须走 `packages/addons/lib/`；图标表按插件保留（体积原因），但渲染逻辑只准一份。改控件后
-  跑 `pnpm test:shared-ui`，它会拦住回退到自研 `Button`/`Skeleton`/`Modal` 或内联 lucide
-  require 的改动。见 [`UI/03-共享组件复用.md`](docs/AGENTS规范/UI/03-共享组件复用.md)。
+- **列表行改动要覆盖全部渲染路径**：同一个列表常在表格行、卡片流、真宿主窄档行三处分别渲染
+  （保险箱就是 `parts.cjs` 的 `renderRow`、`renderCards` 与 `secrets/screen.cjs` 的 `SecretRow`），
+  只改一处会让某一个档位缺图标或缺副标题。改完要 `rg` 出全部 `CardRow` / 行渲染调用点，重启
+  `dsh` 进程后用真宿主压窄到 390/320 档取 DOM 证据（单元测试往往只走其中一条路径）。
+  见 [`UI/08-窄屏与移动端.md`](docs/AGENTS规范/UI/08-窄屏与移动端.md) 第 3 节。
+- **改控件后跑 `pnpm test:shared-ui`**：它会拦住回退到自研 `Button`/`Skeleton`/`Modal` 或内联 lucide
+  require 的改动，见 [`UI/03-共享组件复用.md`](docs/AGENTS规范/UI/03-共享组件复用.md)。
 - **React 只有一条取法**：宿主与各插件的客户端一律 `require("react")`（构建时 external，
   运行时取 DSH 共享模块表）；禁止 `__WB_HOST__.react` / `host.h`，禁止把 react / react-dom
   打进产物——`pnpm build` 会逐个产物断言，内联即失败。测试桩与预览脚本要用同一份 require
