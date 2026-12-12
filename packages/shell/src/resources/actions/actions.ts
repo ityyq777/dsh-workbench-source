@@ -154,18 +154,15 @@ export function registerResourceActions(api) {
 
   def("resources.tree", {
     description: "读取某目录下的子节点（目录在前，按 sort）",
-    input: object({ parentId: str("目录 id，缺省为库根"), page: num("页码"), size: num("每页条数") }),
+    input: object({ parentId: str("目录 id，缺省为库根") }),
     execute: (args) => {
       const parentId = args && args.parentId ? String(args.parentId) : "0";
-      const size = sizeOf(args && args.size, 200, 500);
+      // 目录一次取全：文件管理器不做分页，打开目录即加载该目录全部子节点。
       const rows = childrenOf(api.db, parentId);
-      const page = Number(args && args.page) || 1;
-      const offset = (page - 1) * size;
       return {
         parentId,
         total: rows.length,
-        page: pageInfo(rows.length, page, size),
-        items: rows.slice(offset, offset + size).map((row) => rowView(api, row)),
+        items: rows.map((row) => rowView(api, row)),
       };
     },
   });

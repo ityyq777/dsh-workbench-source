@@ -10,6 +10,9 @@ var set = icons.create("wbr", {
   video: require("lucide-react/icons/film").default,
   archive: require("lucide-react/icons/archive").default,
   sync: require("lucide-react/icons/refresh-cw").default,
+  list: require("lucide-react/icons/list").default,
+  grid: require("lucide-react/icons/layout-grid").default,
+  "chevron-left": require("lucide-react/icons/chevron-left").default,
 }, { fallback: "file", classNameAppend: true, tabIcon: true });
 
 module.exports = { Icon: set.Icon, ICONS: set.ICONS, tabIcon: set.tabIcon };

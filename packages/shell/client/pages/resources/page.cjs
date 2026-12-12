@@ -6,8 +6,7 @@
 var React = require("react");
 var h = React.createElement;
 var CSS = require("./styles.cjs").CSS;
-var Wide = require("./wide.cjs").Wide;
-var Narrow = require("./narrow.cjs").Narrow;
+var FilesView = require("./wide.cjs").FilesView;
 var SyncView = require("./sync.cjs").SyncView;
 
 var injected = false;
@@ -19,12 +18,10 @@ function ensureStyle() {
 
 function ResourcesPage(props) {
   ensureStyle();
-  var display = props.display || {};
-  var wide = Number(display.width) >= 760;
   var tabState = React.useState("files");
   var tab = tabState[0];
   var setTab = tabState[1];
-  var Body = tab === "sync" ? SyncView : wide ? Wide : Narrow;
+  var Body = tab === "sync" ? SyncView : FilesView;
   return h(
     "div",
     { className: "wbr-host" },

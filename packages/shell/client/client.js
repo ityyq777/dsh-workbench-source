@@ -32808,6 +32808,57 @@ var require_styles4 = __commonJS({
       ".wbr-preview-frame{width:100%;height:58vh;border:0;border-radius:10px;background:var(--wb-surface)}",
       ".wbr-preview-text{max-height:58vh;overflow:auto;margin:0;padding:12px;border-radius:10px;background:var(--wb-line);color:var(--wb-text);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}",
       ".wbr-preview-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--wb-muted)}",
+      // 文件管理器主体
+      ".wbr-fm-scroll{flex:1;min-height:0;overflow:auto;border:1px solid var(--wb-border);border-radius:11px;background:var(--wb-surface)}",
+      ".wbr-crumb-item{border:0;background:transparent;color:var(--wb-muted);font:inherit;font-size:12px;padding:3px 6px;border-radius:6px;cursor:pointer;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbr-crumb-item:hover{background:var(--wb-line);color:var(--wb-text)}",
+      ".wbr-crumb-sep{color:var(--wb-muted);opacity:.55;padding:0 1px}",
+      ".wbr-seg{display:inline-flex;padding:2px;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-surface);gap:2px}",
+      ".wbr-seg-btn{display:inline-flex;align-items:center;justify-content:center;width:26px;height:24px;border:0;border-radius:6px;background:transparent;color:var(--wb-muted);cursor:pointer}",
+      ".wbr-seg-btn:hover{background:var(--wb-line);color:var(--wb-text)}",
+      ".wbr-seg-btn.is-active{background:var(--wb-card);color:var(--wb-text);box-shadow:0 1px 2px color-mix(in oklab,var(--wb-muted) 20%,transparent)}",
+      ".wbr-fm-list{display:flex;flex-direction:column;min-height:100%}",
+      ".wbr-fm-head{display:grid;grid-template-columns:minmax(0,1fr) 96px 96px 132px;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--wb-border);position:sticky;top:0;background:var(--wb-card);z-index:2}",
+      ".wbr-fm-head span,.wbr-fm-sort{font-size:11px;color:var(--wb-muted);text-align:left}",
+      ".wbr-fm-sort{border:0;background:transparent;font:inherit;font-size:11px;color:var(--wb-muted);cursor:pointer;padding:0}",
+      ".wbr-fm-sort:hover,.wbr-fm-sort.is-sorted{color:var(--wb-text)}",
+      ".wbr-fm-c-size,.wbr-fm-size{text-align:right}",
+      ".wbr-fm-c-time,.wbr-fm-time{text-align:right}",
+      ".wbr-fm-row{display:grid;grid-template-columns:minmax(0,1fr) 96px 96px 132px;gap:8px;align-items:center;padding:7px 12px;border-bottom:1px solid var(--wb-line);cursor:default;user-select:none}",
+      ".wbr-fm-row:hover{background:color-mix(in oklab,var(--wb-accent) 5%,transparent)}",
+      ".wbr-fm-row.is-selected{background:color-mix(in oklab,var(--wb-accent) 13%,transparent)}",
+      ".wbr-fm-row:focus-visible{outline:2px solid var(--wb-accent);outline-offset:-2px}",
+      ".wbr-fm-name{display:flex;align-items:center;gap:9px;min-width:0}",
+      ".wbr-fm-ico{display:inline-flex;color:var(--wb-muted);flex:0 0 auto}",
+      ".wbr-fm-ico.is-dir{color:var(--wb-accent)}",
+      ".wbr-fm-text{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbr-fm-note{font-size:11px;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:40%}",
+      ".wbr-fm-state{justify-self:start}",
+      ".wbr-fm-size,.wbr-fm-time{font-size:11px;color:var(--wb-muted);white-space:nowrap}",
+      ".wbr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;padding:14px}",
+      ".wbr-tile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 10px 10px;border:1px solid transparent;border-radius:10px;background:transparent;color:inherit;font:inherit;cursor:default;min-width:0}",
+      ".wbr-tile:hover{background:color-mix(in oklab,var(--wb-accent) 6%,transparent)}",
+      ".wbr-tile.is-selected{background:color-mix(in oklab,var(--wb-accent) 14%,transparent);border-color:color-mix(in oklab,var(--wb-accent) 35%,var(--wb-border))}",
+      ".wbr-tile:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
+      ".wbr-tile-ico{display:flex;color:var(--wb-muted)}",
+      ".wbr-tile:hover .wbr-tile-ico{color:var(--wb-text)}",
+      ".wbr-tile-name{font-size:12px;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbr-tile-meta{font-size:11px;color:var(--wb-muted)}",
+      ".wbr-fm-status{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--wb-muted);min-height:28px}",
+      ".wbr-fm-sel{color:var(--wb-accent);font-weight:600}",
+      // 右键菜单
+      ".wbr-menu{position:fixed;z-index:96;min-width:168px;padding:5px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-card);box-shadow:0 12px 32px color-mix(in oklab,var(--wb-muted) 35%,transparent)}",
+      ".wbr-menu-item{display:block;width:100%;text-align:left;border:0;background:transparent;color:inherit;font:inherit;font-size:12px;padding:6px 10px;border-radius:6px;cursor:pointer}",
+      ".wbr-menu-item:hover{background:var(--wb-line)}",
+      ".wbr-menu-item.is-danger{color:var(--wb-danger)}",
+      ".wbr-menu-sep{height:1px;background:var(--wb-line);margin:4px 2px}",
+      ".wbr-menu-label{padding:6px 10px;font-size:11px;color:var(--wb-muted)}",
+      // 窄档：只留名称与本机状态两列，尽量少挤
+      "@media (max-width:640px){",
+      ".wbr-fm-head,.wbr-fm-row{grid-template-columns:minmax(0,1fr) 84px}",
+      ".wbr-fm-c-size,.wbr-fm-size,.wbr-fm-c-time,.wbr-fm-time{display:none}",
+      ".wbr-search{width:100%}",
+      "}",
       // 吐司
       ".wbr-toast{position:fixed;right:18px;bottom:18px;z-index:95;max-width:min(420px,80vw);padding:9px 13px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-card);box-shadow:0 12px 32px color-mix(in oklab,var(--wb-muted) 35%,transparent);font-size:12px}"
     ]).join("\n");
@@ -33155,7 +33206,10 @@ var require_icons3 = __commonJS({
       audio: (init_music(), __toCommonJS(music_exports)).default,
       video: (init_film(), __toCommonJS(film_exports)).default,
       archive: (init_archive(), __toCommonJS(archive_exports)).default,
-      sync: (init_refresh_cw(), __toCommonJS(refresh_cw_exports)).default
+      sync: (init_refresh_cw(), __toCommonJS(refresh_cw_exports)).default,
+      list: (init_list(), __toCommonJS(list_exports)).default,
+      grid: (init_layout_grid(), __toCommonJS(layout_grid_exports)).default,
+      "chevron-left": (init_chevron_left(), __toCommonJS(chevron_left_exports)).default
     }, { fallback: "file", classNameAppend: true, tabIcon: true });
     module2.exports = { Icon: set.Icon, ICONS: set.ICONS, tabIcon: set.tabIcon };
   }
@@ -33697,7 +33751,6 @@ var require_wide2 = __commonJS({
     var Icon2 = require_icons3().Icon;
     var dialogs = require_dialogs();
     var Preview = require_preview();
-    var DS = require_dropdown_select();
     var h2 = React.createElement;
     function statePill(item) {
       if (item.kind === "dir") return null;
@@ -33706,32 +33759,38 @@ var require_wide2 = __commonJS({
       if (item.blobState === "missing") return h2("span", { className: "wbr-pill warn" }, "\u7F3A\u5931");
       return h2("span", { className: "wbr-pill" }, "\u4EC5\u5143\u6570\u636E");
     }
-    function emptyRow(query) {
-      return h2(
-        "tr",
-        null,
-        h2(
-          "td",
-          { colSpan: 5 },
-          h2(
-            "div",
-            { className: "wbr-empty-state" },
-            h2(Icon2, { name: query ? "search" : "folder", size: 30 }),
-            h2("p", { className: "wbr-empty-title" }, query ? "\u6CA1\u6709\u5339\u914D\u7684\u8D44\u6E90" : "\u8FD9\u4E2A\u76EE\u5F55\u8FD8\u662F\u7A7A\u7684"),
-            h2("p", { className: "wbr-empty-body" }, query ? "\u6362\u4E2A\u5173\u952E\u8BCD\uFF0C\u6216\u6E05\u7A7A\u641C\u7D22\u6846\u3002" : "\u70B9\u53F3\u4E0A\u89D2\u300C\u5BFC\u5165\u300D\u628A\u6587\u4EF6\u6216\u76EE\u5F55\u6536\u8FDB\u6765\uFF0C\u4E5F\u53EF\u4EE5\u5148\u300C\u65B0\u5EFA\u76EE\u5F55\u300D\u3002")
-          )
-        )
-      );
+    function when(ts) {
+      if (!ts) return "";
+      var d = new Date(ts);
+      if (isNaN(d.getTime())) return "";
+      var pad = function(n) {
+        return n < 10 ? "0" + n : String(n);
+      };
+      return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
     }
-    function Wide(props) {
+    function iconOf(item) {
+      return item.kind === "dir" ? "folder" : fmt.iconOf(item.ext);
+    }
+    function sortItems(items, sort) {
+      var list = items.slice();
+      var key = sort.key;
+      var dir = sort.dir === "desc" ? -1 : 1;
+      list.sort(function(a, b) {
+        if (a.kind === "dir" !== (b.kind === "dir")) return a.kind === "dir" ? -1 : 1;
+        var av = key === "name" ? String(a.name || "").toLowerCase() : key === "size" ? Number(a.size) || 0 : Number(a.updatedAt) || 0;
+        var bv = key === "name" ? String(b.name || "").toLowerCase() : key === "size" ? Number(b.size) || 0 : Number(b.updatedAt) || 0;
+        if (av < bv) return -1 * dir;
+        if (av > bv) return 1 * dir;
+        return 0;
+      });
+      return list;
+    }
+    function FilesView(props) {
       var store = useStore(props.api);
       var state = store.state;
       var dialogState = React.useState(null);
       var dialog = dialogState[0];
       var setDialog = dialogState[1];
-      var modeState = React.useState("copy");
-      var mode = modeState[0];
-      var setMode = modeState[1];
       var previewState = React.useState(null);
       var preview = previewState[0];
       var setPreview = previewState[1];
@@ -33741,22 +33800,82 @@ var require_wide2 = __commonJS({
       var settingsState = React.useState(false);
       var showSettings = settingsState[0];
       var setShowSettings = settingsState[1];
+      var viewState = React.useState(function() {
+        try {
+          return window.localStorage.getItem("wbr-view") === "grid" ? "grid" : "list";
+        } catch (e) {
+          return "list";
+        }
+      });
+      var viewMode = viewState[0];
+      var setViewMode = viewState[1];
+      var sortState = React.useState({ key: "name", dir: "asc" });
+      var sort = sortState[0];
+      var setSort = sortState[1];
+      var menuState = React.useState(null);
+      var menu = menuState[0];
+      var setMenu = menuState[1];
       React.useEffect(function() {
         store.loadStore().then(function(s) {
           if (s.state === "ready") store.loadTree("0", []);
         });
       }, []);
+      React.useEffect(function() {
+        if (!menu) return void 0;
+        var close = function() {
+          setMenu(null);
+        };
+        window.addEventListener("click", close);
+        window.addEventListener("keydown", close);
+        return function() {
+          window.removeEventListener("click", close);
+          window.removeEventListener("keydown", close);
+        };
+      }, [menu]);
+      function changeView(mode) {
+        setViewMode(mode);
+        try {
+          window.localStorage.setItem("wbr-view", mode);
+        } catch (e) {
+        }
+      }
       function refresh() {
         store.loadTree(state.parentId, state.trail);
       }
+      function goUp() {
+        if (!state.trail.length) return;
+        var trail = state.trail.slice(0, -1);
+        store.loadTree(trail.length ? trail[trail.length - 1].id : "0", trail);
+      }
+      function open(item) {
+        if (item.kind === "dir") return store.open(item);
+        if (item.blobState === "local") return setPreview(item);
+        return syncOne(item);
+      }
       function syncOne(item) {
         store.call("resources.cloud", { action: "toLocal", ids: [item.id] }).then(function(r) {
-          store.setMessage("\u5DF2\u52A0\u5165\u4E0B\u8F7D\u961F\u5217" + (r && r.queued ? "\uFF08" + r.queued + "\uFF09" : "") + "\uFF0C\u5B8C\u6210\u540E\u53EF\u9884\u89C8");
+          store.setMessage("\u5DF2\u52A0\u5165\u4E0B\u8F7D\u961F\u5217" + (r && r.queued ? "\uFF08" + r.queued + "\uFF09" : "") + "\uFF0C\u5B8C\u6210\u540E\u53EF\u6253\u5F00");
         }).catch(function(e) {
           store.setError(e.message);
         });
       }
+      function selectOnly(item, additive) {
+        if (additive) return store.toggle(item.id);
+        store.setState(function(s) {
+          var next = {};
+          next[item.id] = true;
+          return Object.assign({}, s, { selected: next });
+        });
+      }
+      function openMenu(e, item) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (item && !state.selected[item.id]) selectOnly(item, false);
+        setMenu({ x: Math.min(e.clientX, window.innerWidth - 200), y: Math.min(e.clientY, window.innerHeight - 260) });
+      }
       var info = state.store;
+      var items = sortItems(state.items, sort);
+      var selected = store.selectedIds;
       if (!state.loading && info && info.state !== "ready") {
         return h2(
           "div",
@@ -33764,9 +33883,9 @@ var require_wide2 = __commonJS({
           h2(
             "div",
             { className: "wbr-empty-state" },
-            h2("span", { className: "wbr-empty-ico" }, h2(Icon2, { name: "folder", size: 34 })),
+            h2("span", { className: "wbr-empty-ico" }, h2(Icon2, { name: "folder", size: 36 })),
             h2("h2", { className: "wbr-empty-title" }, "\u8FD8\u6CA1\u6709\u8D44\u6E90\u5E93"),
-            h2("p", { className: "wbr-empty-body" }, "\u6311\u4E00\u4E2A\u672C\u673A\u76EE\u5F55\u5F53\u5BF9\u8C61\u5E93\u6839\u8DEF\u5F84\u3002\u4E0D\u540C\u8BBE\u5907\u53EF\u4EE5\u9009\u4E0D\u540C\u76EE\u5F55\uFF0C\u5E93\u91CC\u7684\u5BF9\u8C61\u6309 sha256 \u5BF9\u9F50\u3002"),
+            h2("p", { className: "wbr-empty-body" }, "\u5148\u9009\u4E00\u4E2A\u672C\u673A\u76EE\u5F55\u5F53\u5BF9\u8C61\u5E93\u6839\u8DEF\u5F84\u3002\u4E0D\u540C\u8BBE\u5907\u53EF\u4EE5\u9009\u4E0D\u540C\u76EE\u5F55\uFF0C\u5E93\u91CC\u7684\u5BF9\u8C61\u6309 sha256 \u5BF9\u9F50\u3002"),
             h2("button", { type: "button", className: "wbr-btn primary", onClick: function() {
               setShowSettings(true);
             } }, "\u9009\u62E9\u6839\u76EE\u5F55")
@@ -33780,9 +33899,8 @@ var require_wide2 = __commonJS({
           } }) : null
         );
       }
-      var selected = store.selectedIds;
       var dialogNode = null;
-      if (dialog === "import") dialogNode = h2(dialogs.ImportDialog, { api: props.api, targetDirId: state.parentId, mode, targetLabel: state.trail.length ? state.trail[state.trail.length - 1].name : "\u5E93\u6839", onClose: function() {
+      if (dialog === "import") dialogNode = h2(dialogs.ImportDialog, { api: props.api, targetDirId: state.parentId, targetLabel: state.trail.length ? state.trail[state.trail.length - 1].name : "\u5E93\u6839", onClose: function() {
         setDialog(null);
       }, onDone: refresh });
       if (dialog === "mkdir") dialogNode = h2(dialogs.NameDialog, { api: props.api, mode: "mkdir", parentId: state.parentId, onClose: function() {
@@ -33801,46 +33919,150 @@ var require_wide2 = __commonJS({
         refresh();
         store.setMessage("\u5DF2\u79FB\u5165\u56DE\u6536\u7AD9");
       } });
+      var body = null;
+      if (state.items.length === 0 && !state.loading) {
+        body = h2(
+          "div",
+          { className: "wbr-empty-state" },
+          h2(Icon2, { name: state.query ? "search" : "folder", size: 34 }),
+          h2("h2", { className: "wbr-empty-title" }, state.query ? "\u6CA1\u6709\u5339\u914D\u7684\u6587\u4EF6" : "\u8FD9\u4E2A\u76EE\u5F55\u662F\u7A7A\u7684"),
+          h2("p", { className: "wbr-empty-body" }, state.query ? "\u6362\u4E2A\u5173\u952E\u8BCD\uFF0C\u6216\u6E05\u7A7A\u641C\u7D22\u6846\u3002" : "\u70B9\u53F3\u4E0A\u89D2\u300C\u5BFC\u5165\u300D\u628A\u6587\u4EF6\u6216\u76EE\u5F55\u6536\u8FDB\u6765\uFF0C\u4E5F\u53EF\u4EE5\u5148\u65B0\u5EFA\u76EE\u5F55\u3002")
+        );
+      } else if (viewMode === "grid") {
+        body = h2(
+          "div",
+          { className: "wbr-grid" },
+          items.map(function(item) {
+            return h2(
+              "button",
+              {
+                key: item.id,
+                type: "button",
+                className: "wbr-tile" + (state.selected[item.id] ? " is-selected" : ""),
+                onClick: function(e) {
+                  selectOnly(item, e.metaKey || e.ctrlKey);
+                },
+                onDoubleClick: function() {
+                  open(item);
+                },
+                onContextMenu: function(e) {
+                  openMenu(e, item);
+                },
+                title: item.name
+              },
+              h2("span", { className: "wbr-tile-ico" }, h2(Icon2, { name: iconOf(item), size: 34 })),
+              h2("span", { className: "wbr-tile-name" }, item.name),
+              h2("span", { className: "wbr-tile-meta" }, item.kind === "dir" ? "\u76EE\u5F55" : fmt.bytes(item.size)),
+              statePill(item) ? h2("span", { className: "wbr-tile-state" }, statePill(item)) : null
+            );
+          })
+        );
+      } else {
+        body = h2(
+          "div",
+          { className: "wbr-fm-list", role: "list" },
+          h2(
+            "div",
+            { className: "wbr-fm-head" },
+            h2("button", { type: "button", className: "wbr-fm-sort" + (sort.key === "name" ? " is-sorted" : ""), onClick: function() {
+              setSort({ key: "name", dir: sort.key === "name" && sort.dir === "asc" ? "desc" : "asc" });
+            } }, "\u540D\u79F0"),
+            h2("span", { className: "wbr-fm-c-size" }, "\u672C\u673A"),
+            h2("button", { type: "button", className: "wbr-fm-sort wbr-fm-c-size", onClick: function() {
+              setSort({ key: "size", dir: sort.key === "size" && sort.dir === "asc" ? "desc" : "asc" });
+            } }, "\u5927\u5C0F"),
+            h2("button", { type: "button", className: "wbr-fm-sort wbr-fm-c-time", onClick: function() {
+              setSort({ key: "updated", dir: sort.key === "updated" && sort.dir === "asc" ? "desc" : "asc" });
+            } }, "\u4FEE\u6539\u65F6\u95F4")
+          ),
+          items.map(function(item) {
+            return h2(
+              "div",
+              {
+                key: item.id,
+                role: "listitem",
+                tabIndex: 0,
+                className: "wbr-fm-row" + (state.selected[item.id] ? " is-selected" : ""),
+                onClick: function(e) {
+                  selectOnly(item, e.metaKey || e.ctrlKey);
+                },
+                onDoubleClick: function() {
+                  open(item);
+                },
+                onContextMenu: function(e) {
+                  openMenu(e, item);
+                },
+                onKeyDown: function(e) {
+                  if (e.key === "Enter") open(item);
+                }
+              },
+              h2(
+                "span",
+                { className: "wbr-fm-name" },
+                h2("span", { className: "wbr-fm-ico" + (item.kind === "dir" ? " is-dir" : "") }, h2(Icon2, { name: iconOf(item), size: 18 })),
+                h2("span", { className: "wbr-fm-text" }, item.name),
+                item.note ? h2("span", { className: "wbr-fm-note" }, item.note) : null
+              ),
+              h2("span", { className: "wbr-fm-state" }, statePill(item) || ""),
+              h2("span", { className: "wbr-fm-size" }, item.kind === "dir" ? "\u2014" : fmt.bytes(item.size)),
+              h2("span", { className: "wbr-fm-time" }, when(item.updatedAt))
+            );
+          })
+        );
+      }
       return h2(
         "div",
-        { className: "wbr-wrap" },
+        { className: "wbr-wrap", onContextMenu: function(e) {
+          e.preventDefault();
+          openMenu(e, null);
+        } },
         h2(
           "div",
           { className: "wbr-toolbar" },
+          h2("button", { type: "button", className: "wbr-icon-btn", onClick: goUp, disabled: !state.trail.length, "aria-label": "\u8FD4\u56DE\u4E0A\u4E00\u7EA7", title: "\u8FD4\u56DE\u4E0A\u4E00\u7EA7" }, h2(Icon2, { name: "chevron-left", size: 16 })),
           h2(
             "div",
-            { className: "wbr-crumb wbr-inline", "aria-label": "\u5F53\u524D\u76EE\u5F55" },
-            h2("button", { type: "button", className: "wbr-link", onClick: function() {
+            { className: "wbr-crumb", "aria-label": "\u5F53\u524D\u76EE\u5F55" },
+            h2("button", { type: "button", className: "wbr-crumb-item", onClick: function() {
               store.loadTree("0", []);
             } }, "\u8D44\u6E90"),
             state.trail.map(function(node) {
               return h2(
                 "span",
                 { key: node.id, className: "wbr-inline" },
-                h2("span", { className: "wbr-quiet" }, "/"),
-                h2("button", { type: "button", className: "wbr-link", onClick: function() {
+                h2("span", { className: "wbr-crumb-sep" }, "\u203A"),
+                h2("button", { type: "button", className: "wbr-crumb-item", onClick: function() {
                   store.loadTree(node.id, state.trail.slice(0, state.trail.indexOf(node) + 1));
                 } }, node.name)
               );
             })
           ),
           h2("span", { className: "wbr-spacer" }),
-          h2("input", { className: "wbr-search", placeholder: "\u641C\u7D22\u540D\u5B57\u6216\u5907\u6CE8", value: state.query, onChange: function(e) {
-            store.setState(function(s) {
-              return Object.assign({}, s, { query: e.target.value });
-            });
-            store.search(e.target.value);
-          }, "aria-label": "\u641C\u7D22\u8D44\u6E90" }),
+          h2("input", {
+            className: "wbr-search",
+            placeholder: "\u641C\u7D22\u540D\u5B57\u6216\u5907\u6CE8",
+            value: state.query,
+            "aria-label": "\u641C\u7D22\u8D44\u6E90",
+            onChange: function(e) {
+              store.setState(function(s) {
+                return Object.assign({}, s, { query: e.target.value });
+              });
+              store.search(e.target.value);
+            }
+          }),
           h2(
             "span",
-            { className: "wbr-inline" },
-            h2("button", { type: "button", className: "wbr-btn primary", onClick: function() {
-              setDialog("import");
-            } }, "\u5BFC\u5165"),
-            h2(DS.Select, { className: "wbr-select", value: mode, options: [{ value: "copy", label: "\u590D\u5236\uFF08\u4FDD\u7559\u6E90\uFF09" }, { value: "move", label: "\u8FC1\u79FB\uFF08\u5220\u6E90\uFF09" }], onChange: function(e) {
-              setMode(e.target.value);
-            }, "aria-label": "\u5BFC\u5165\u65B9\u5F0F" })
+            { className: "wbr-seg", role: "group", "aria-label": "\u89C6\u56FE" },
+            h2("button", { type: "button", className: "wbr-seg-btn" + (viewMode === "list" ? " is-active" : ""), onClick: function() {
+              changeView("list");
+            }, title: "\u5217\u8868" }, h2(Icon2, { name: "list", size: 16 })),
+            h2("button", { type: "button", className: "wbr-seg-btn" + (viewMode === "grid" ? " is-active" : ""), onClick: function() {
+              changeView("grid");
+            }, title: "\u7F51\u683C" }, h2(Icon2, { name: "grid", size: 16 }))
           ),
+          h2("button", { type: "button", className: "wbr-btn primary", onClick: function() {
+            setDialog("import");
+          } }, "\u5BFC\u5165"),
           h2("button", { type: "button", className: "wbr-btn", onClick: function() {
             setDialog("mkdir");
           } }, "\u65B0\u5EFA\u76EE\u5F55"),
@@ -33849,92 +34071,80 @@ var require_wide2 = __commonJS({
           } }, "\u56DE\u6536\u7AD9"),
           h2("button", { type: "button", className: "wbr-btn ghost", onClick: function() {
             setShowSettings(true);
-          } }, "\u5E93\u8BBE\u7F6E")
+          } }, "\u8BBE\u7F6E")
         ),
-        selected.length ? h2(
-          "div",
-          { className: "wbr-selbar" },
-          h2("span", { className: "wbr-selcount" }, "\u5DF2\u9009 " + selected.length + " \u9879"),
-          h2("button", { type: "button", className: "wbr-btn", onClick: function() {
-            store.call("resources.cloud", { action: "toLocal", ids: selected }).then(function(r) {
-              store.setMessage("\u5DF2\u6392\u961F\u4E0B\u8F7D " + (r.queued || 0) + " \u4E2A");
-              store.clearSelection();
-            });
-          } }, "\u540C\u6B65\u5230\u672C\u673A"),
-          h2("button", { type: "button", className: "wbr-btn", onClick: function() {
-            store.call("resources.cloud", { action: "toCloud", ids: selected }).then(function(r) {
-              store.setMessage("\u5DF2\u6392\u961F\u4E0A\u4F20 " + (r.queued || 0) + " \u4E2A");
-              store.clearSelection();
-            });
-          } }, "\u4E0A\u4F20\u5230\u4E91\u7AEF"),
-          h2("button", { type: "button", className: "wbr-btn", onClick: function() {
-            setDialog({ move: { ids: selected } });
-          } }, "\u79FB\u52A8"),
-          h2("button", { type: "button", className: "wbr-btn is-danger", onClick: function() {
-            setDialog({ del: { ids: selected, label: selected.length + " \u9879" } });
-          } }, "\u5220\u9664"),
-          h2("button", { type: "button", className: "wbr-btn ghost", onClick: store.clearSelection }, "\u53D6\u6D88")
-        ) : null,
         state.error ? h2("div", { className: "wbr-note is-danger" }, state.error) : null,
+        h2("div", { className: "wbr-fm-scroll" }, body),
         h2(
           "div",
-          { className: "wbr-table-wrap" },
-          h2(
-            "div",
-            { className: "wbr-table-scroll" },
-            h2(
-              "table",
-              { className: "wbr-table" },
-              h2("thead", null, h2("tr", null, h2("th", { className: "wbr-col-check" }, ""), h2("th", null, "\u540D\u79F0"), h2("th", { className: "wbr-col-size" }, "\u5927\u5C0F"), h2("th", { className: "wbr-col-state" }, "\u672C\u673A\u5B57\u8282"), h2("th", { className: "wbr-col-act" }, "\u64CD\u4F5C"))),
-              h2(
-                "tbody",
-                null,
-                state.items.length === 0 && !state.loading ? emptyRow(state.query) : state.items.map(function(item) {
-                  return h2(
-                    "tr",
-                    { key: item.id, className: state.selected[item.id] ? "is-selected" : "" },
-                    h2("td", null, h2("input", { type: "checkbox", checked: !!state.selected[item.id], onChange: function() {
-                      store.toggle(item.id);
-                    }, "aria-label": "\u9009\u62E9 " + item.name })),
-                    h2("td", null, h2("button", { type: "button", className: "wbr-name" + (item.kind === "dir" ? " is-dir" : ""), onClick: function() {
-                      if (item.kind === "dir") store.open(item);
-                      else setPreview(item);
-                    }, title: item.name }, h2("span", { className: "wbr-name-ico" }, h2(Icon2, { name: item.kind === "dir" ? "folder" : fmt.iconOf(item.ext), size: 16 })), h2("span", null, item.name))),
-                    h2("td", { className: "wbr-col-size" }, item.kind === "dir" ? "\u76EE\u5F55" : fmt.bytes(item.size)),
-                    h2("td", null, statePill(item)),
-                    h2(
-                      "td",
-                      null,
-                      h2(
-                        "span",
-                        { className: "wbr-act" },
-                        item.kind === "file" && item.blobState !== "local" ? h2("button", { type: "button", className: "wbr-link is-accent", onClick: function() {
-                          syncOne(item);
-                        } }, "\u540C\u6B65") : null,
-                        h2("button", { type: "button", className: "wbr-link", onClick: function() {
-                          setDialog({ rename: { id: item.id, name: item.name } });
-                        } }, "\u6539\u540D"),
-                        h2("button", { type: "button", className: "wbr-link", onClick: function() {
-                          setDialog({ move: { ids: [item.id] } });
-                        } }, "\u79FB\u52A8"),
-                        h2("button", { type: "button", className: "wbr-link is-danger", onClick: function() {
-                          setDialog({ del: { ids: [item.id], label: item.name } });
-                        } }, "\u5220\u9664")
-                      )
-                    )
-                  );
-                })
-              )
-            )
-          )
-        ),
-        h2(
-          "div",
-          { className: "wbr-foot" },
+          { className: "wbr-fm-status" },
           h2("span", null, state.items.length + " \u9879"),
+          selected.length ? h2("span", { className: "wbr-fm-sel" }, "\u5DF2\u9009 " + selected.length + " \u9879") : null,
           h2("span", { className: "wbr-grow" }),
-          info ? h2("span", { className: "wbr-quiet" }, "\u672C\u673A " + fmt.bytes(info.usedBytes) + " / " + fmt.bytes(info.quotaBytes) + (info.nodes ? " \xB7 " + info.nodes + " \u4E2A\u8282\u70B9" : "")) : null
+          selected.length ? h2(
+            "span",
+            { className: "wbr-inline" },
+            h2("button", { type: "button", className: "wbr-btn", onClick: function() {
+              store.call("resources.cloud", { action: "toLocal", ids: selected }).then(function(r) {
+                store.setMessage("\u5DF2\u6392\u961F\u4E0B\u8F7D " + (r.queued || 0) + " \u4E2A");
+                store.clearSelection();
+              });
+            } }, "\u540C\u6B65\u5230\u672C\u673A"),
+            h2("button", { type: "button", className: "wbr-btn", onClick: function() {
+              store.call("resources.cloud", { action: "toCloud", ids: selected }).then(function(r) {
+                store.setMessage("\u5DF2\u6392\u961F\u4E0A\u4F20 " + (r.queued || 0) + " \u4E2A");
+                store.clearSelection();
+              });
+            } }, "\u4E0A\u4F20"),
+            h2("button", { type: "button", className: "wbr-btn", onClick: function() {
+              setDialog({ move: { ids: selected } });
+            } }, "\u79FB\u52A8"),
+            h2("button", { type: "button", className: "wbr-btn is-danger", onClick: function() {
+              setDialog({ del: { ids: selected, label: selected.length + " \u9879" } });
+            } }, "\u5220\u9664")
+          ) : h2("span", { className: "wbr-quiet" }, info ? "\u672C\u673A " + fmt.bytes(info.usedBytes) + " / " + fmt.bytes(info.quotaBytes) : "")
         ),
+        menu ? h2(
+          "div",
+          { className: "wbr-menu", style: { left: menu.x + "px", top: menu.y + "px" }, role: "menu", onClick: function(e) {
+            e.stopPropagation();
+            setMenu(null);
+          } },
+          !selected.length ? h2("div", { className: "wbr-menu-label" }, "\u6CA1\u6709\u9009\u4E2D\u9879") : h2(
+            React.Fragment,
+            null,
+            !state.selected.length || selected.length === 1 ? h2("button", { type: "button", className: "wbr-menu-item", onClick: function() {
+              var one = items.filter(function(i) {
+                return state.selected[i.id];
+              })[0];
+              if (one) open(one);
+            } }, "\u6253\u5F00") : null,
+            h2("button", { type: "button", className: "wbr-menu-item", onClick: function() {
+              setDialog({ rename: { id: selected[0], name: (items.filter(function(i) {
+                return i.id === selected[0];
+              })[0] || {}).name || "" } });
+            } }, "\u6539\u540D"),
+            h2("button", { type: "button", className: "wbr-menu-item", onClick: function() {
+              setDialog({ move: { ids: selected } });
+            } }, "\u79FB\u52A8\u5230\u2026"),
+            h2("button", { type: "button", className: "wbr-menu-item", onClick: function() {
+              store.call("resources.cloud", { action: "toLocal", ids: selected }).then(function(r) {
+                store.setMessage("\u5DF2\u6392\u961F\u4E0B\u8F7D " + (r.queued || 0) + " \u4E2A");
+                store.clearSelection();
+              });
+            } }, "\u540C\u6B65\u5230\u672C\u673A"),
+            h2("button", { type: "button", className: "wbr-menu-item", onClick: function() {
+              store.call("resources.cloud", { action: "toCloud", ids: selected }).then(function(r) {
+                store.setMessage("\u5DF2\u6392\u961F\u4E0A\u4F20 " + (r.queued || 0) + " \u4E2A");
+                store.clearSelection();
+              });
+            } }, "\u4E0A\u4F20\u5230\u4E91\u7AEF"),
+            h2("div", { className: "wbr-menu-sep" }),
+            h2("button", { type: "button", className: "wbr-menu-item is-danger", onClick: function() {
+              setDialog({ del: { ids: selected, label: selected.length === 1 ? "\u9009\u4E2D\u9879" : selected.length + " \u9879" } });
+            } }, "\u5220\u9664")
+          )
+        ) : null,
         dialogNode,
         preview ? h2(Preview.PreviewDialog, { item: preview, onClose: function() {
           setPreview(null);
@@ -33952,187 +34162,7 @@ var require_wide2 = __commonJS({
         } }) : null
       );
     }
-    module2.exports = { Wide };
-  }
-});
-
-// packages/shell/client/pages/resources/narrow.cjs
-var require_narrow2 = __commonJS({
-  "packages/shell/client/pages/resources/narrow.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var useStore = require_store().useStore;
-    var fmt = require_format();
-    var Icon2 = require_icons3().Icon;
-    var dialogs = require_dialogs();
-    var Preview = require_preview();
-    var h2 = React.createElement;
-    function statePill(item) {
-      if (item.kind === "dir") return h2("span", { className: "wbr-pill" }, "\u76EE\u5F55");
-      if (item.blobState === "local") return h2("span", { className: "wbr-pill ok" }, "\u5DF2\u540C\u6B65");
-      if (item.blobState === "corrupt") return h2("span", { className: "wbr-pill error" }, "\u635F\u574F");
-      if (item.blobState === "missing") return h2("span", { className: "wbr-pill warn" }, "\u7F3A\u5931");
-      return h2("span", { className: "wbr-pill" }, "\u4EC5\u5143\u6570\u636E");
-    }
-    function Narrow(props) {
-      var store = useStore(props.api);
-      var state = store.state;
-      var dialogState = React.useState(null);
-      var dialog = dialogState[0];
-      var setDialog = dialogState[1];
-      var previewState = React.useState(null);
-      var preview = previewState[0];
-      var setPreview = previewState[1];
-      var trashState = React.useState(false);
-      var showTrash = trashState[0];
-      var setShowTrash = trashState[1];
-      React.useEffect(function() {
-        store.loadStore().then(function(s) {
-          if (s.state === "ready") store.loadTree("0", []);
-        });
-      }, []);
-      function refresh() {
-        store.loadTree(state.parentId, state.trail);
-      }
-      function syncOne(item) {
-        store.call("resources.cloud", { action: "toLocal", ids: [item.id] }).then(function(r) {
-          store.setMessage("\u5DF2\u52A0\u5165\u4E0B\u8F7D\u961F\u5217" + (r && r.queued ? "\uFF08" + r.queued + "\uFF09" : ""));
-        }).catch(function(e) {
-          store.setError(e.message);
-        });
-      }
-      var info = state.store;
-      var parent = state.trail.length ? state.trail[state.trail.length - 1] : null;
-      var parentTrail = state.trail.slice(0, -1);
-      if (!state.loading && info && info.state !== "ready") {
-        return h2(
-          "div",
-          { className: "wbr-wrap" },
-          h2(
-            "div",
-            { className: "wbr-empty-state" },
-            h2("span", { className: "wbr-empty-ico" }, h2(Icon2, { name: "folder", size: 34 })),
-            h2("h2", { className: "wbr-empty-title" }, "\u8FD8\u6CA1\u6709\u8D44\u6E90\u5E93"),
-            h2("p", { className: "wbr-empty-body" }, "\u6311\u4E00\u4E2A\u672C\u673A\u76EE\u5F55\u5F53\u6839\u8DEF\u5F84\uFF0C\u4E4B\u540E\u5C31\u80FD\u5BFC\u5165\u6587\u4EF6\u4E86\u3002"),
-            h2("button", { type: "button", className: "wbr-btn primary", onClick: function() {
-              setDialog("settings");
-            } }, "\u9009\u62E9\u6839\u76EE\u5F55")
-          ),
-          dialog === "settings" ? h2(dialogs.SettingsDialog, { api: props.api, onClose: function() {
-            setDialog(null);
-          }, onDone: function() {
-            store.loadStore().then(function(s) {
-              if (s.state === "ready") store.loadTree("0", []);
-            });
-          } }) : null
-        );
-      }
-      var dialogNode = null;
-      if (dialog === "import") dialogNode = h2(dialogs.ImportDialog, { api: props.api, targetDirId: state.parentId, targetLabel: parent ? parent.name : "\u5E93\u6839", onClose: function() {
-        setDialog(null);
-      }, onDone: refresh });
-      if (dialog === "mkdir") dialogNode = h2(dialogs.NameDialog, { api: props.api, mode: "mkdir", parentId: state.parentId, onClose: function() {
-        setDialog(null);
-      }, onDone: refresh });
-      if (dialog === "settings") dialogNode = h2(dialogs.SettingsDialog, { api: props.api, onClose: function() {
-        setDialog(null);
-      }, onDone: function() {
-        store.loadStore();
-      } });
-      if (dialog && dialog.rename) dialogNode = h2(dialogs.NameDialog, { api: props.api, mode: "rename", id: dialog.rename.id, initial: dialog.rename.name, onClose: function() {
-        setDialog(null);
-      }, onDone: refresh });
-      if (dialog && dialog.move) dialogNode = h2(dialogs.MoveDialog, { api: props.api, ids: dialog.move.ids, onClose: function() {
-        setDialog(null);
-      }, onDone: refresh });
-      if (dialog && dialog.del) dialogNode = h2(dialogs.ConfirmDialog, { api: props.api, title: "\u79FB\u5165\u56DE\u6536\u7AD9", message: "\u5220\u9664\u300C" + dialog.del.label + "\u300D\uFF1F\u4E4B\u540E\u653E\u5230\u56DE\u6536\u7AD9\uFF0C\u53EF\u4EE5\u6062\u590D\u3002", confirmText: "\u79FB\u5165\u56DE\u6536\u7AD9", action: "resources.delete", args: { ids: dialog.del.ids, recursive: true }, onClose: function() {
-        setDialog(null);
-      }, onDone: function() {
-        refresh();
-        store.setMessage("\u5DF2\u79FB\u5165\u56DE\u6536\u7AD9");
-      } });
-      return h2(
-        "div",
-        { className: "wbr-wrap" },
-        h2(
-          "div",
-          { className: "wbr-toolbar" },
-          h2("button", { type: "button", className: "wbr-btn ghost", onClick: function() {
-            store.loadTree(parent ? parent.id : "0", parentTrail);
-          }, disabled: !parent }, "\u8FD4\u56DE"),
-          h2("span", { className: "wbr-inline", style: { minWidth: 0 } }, h2("b", { className: "wbr-quiet", style: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, parent ? parent.name : "\u8D44\u6E90")),
-          h2("span", { className: "wbr-spacer" }),
-          h2("button", { type: "button", className: "wbr-btn primary", onClick: function() {
-            setDialog("import");
-          } }, "\u5BFC\u5165")
-        ),
-        state.error ? h2("div", { className: "wbr-note is-danger" }, state.error) : null,
-        h2(
-          "div",
-          { className: "wbr-cards" },
-          state.items.length === 0 && !state.loading ? h2("div", { className: "wbr-empty-state" }, h2(Icon2, { name: "folder", size: 30 }), h2("p", { className: "wbr-empty-title" }, "\u8FD9\u91CC\u8FD8\u6CA1\u6709\u8D44\u6E90"), h2("p", { className: "wbr-empty-body" }, "\u70B9\u53F3\u4E0A\u89D2\u300C\u5BFC\u5165\u300D\u628A\u6587\u4EF6\u6216\u76EE\u5F55\u6536\u8FDB\u6765\u3002")) : state.items.map(function(item) {
-            return h2(
-              "div",
-              { key: item.id, className: "wbr-card" },
-              h2(
-                "div",
-                { className: "wbr-card-top" },
-                h2(
-                  "button",
-                  { type: "button", className: "wbr-name" + (item.kind === "dir" ? " is-dir" : ""), onClick: function() {
-                    if (item.kind === "dir") store.open(item);
-                    else setPreview(item);
-                  }, title: item.name },
-                  h2("span", { className: "wbr-name-ico" }, h2(Icon2, { name: item.kind === "dir" ? "folder" : fmt.iconOf(item.ext), size: 18 })),
-                  h2("span", null, item.name)
-                ),
-                statePill(item)
-              ),
-              h2("div", { className: "wbr-vrow wbr-quiet" }, item.kind === "dir" ? "\u76EE\u5F55" : fmt.bytes(item.size) + " \xB7 " + (item.ext || "\u6587\u4EF6")),
-              h2(
-                "div",
-                { className: "wbr-card-actions" },
-                item.kind === "file" && item.blobState !== "local" ? h2("button", { type: "button", className: "wbr-btn ghost", onClick: function() {
-                  syncOne(item);
-                } }, "\u540C\u6B65\u5230\u672C\u673A") : null,
-                h2("button", { type: "button", className: "wbr-btn ghost", onClick: function() {
-                  setDialog({ rename: { id: item.id, name: item.name } });
-                } }, "\u6539\u540D"),
-                h2("button", { type: "button", className: "wbr-btn ghost", onClick: function() {
-                  setDialog({ move: { ids: [item.id] } });
-                } }, "\u79FB\u52A8"),
-                h2("button", { type: "button", className: "wbr-btn ghost is-danger", onClick: function() {
-                  setDialog({ del: { ids: [item.id], label: item.name } });
-                } }, "\u5220\u9664")
-              )
-            );
-          })
-        ),
-        h2(
-          "div",
-          { className: "wbr-foot" },
-          h2("button", { type: "button", className: "wbr-btn", onClick: function() {
-            setDialog("mkdir");
-          } }, "\u65B0\u5EFA\u76EE\u5F55"),
-          h2("button", { type: "button", className: "wbr-btn ghost", onClick: function() {
-            setShowTrash(true);
-          } }, "\u56DE\u6536\u7AD9"),
-          h2("span", { className: "wbr-grow" }),
-          info ? h2("span", { className: "wbr-quiet" }, fmt.bytes(info.usedBytes) + " / " + fmt.bytes(info.quotaBytes)) : null
-        ),
-        dialogNode,
-        preview ? h2(Preview.PreviewDialog, { item: preview, onClose: function() {
-          setPreview(null);
-        }, onSync: function(it) {
-          syncOne(it);
-          setPreview(null);
-        } }) : null,
-        showTrash ? h2(dialogs.TrashDialog, { api: props.api, onClose: function() {
-          setShowTrash(false);
-        }, onRestored: refresh }) : null
-      );
-    }
-    module2.exports = { Narrow };
+    module2.exports = { FilesView, Wide: FilesView };
   }
 });
 
@@ -34377,8 +34407,7 @@ var require_page = __commonJS({
     var React = require("react");
     var h2 = React.createElement;
     var CSS2 = require_styles4().CSS;
-    var Wide = require_wide2().Wide;
-    var Narrow = require_narrow2().Narrow;
+    var FilesView = require_wide2().FilesView;
     var SyncView = require_sync().SyncView;
     var injected = false;
     function ensureStyle() {
@@ -34388,12 +34417,10 @@ var require_page = __commonJS({
     }
     function ResourcesPage(props) {
       ensureStyle();
-      var display = props.display || {};
-      var wide = Number(display.width) >= 760;
       var tabState = React.useState("files");
       var tab = tabState[0];
       var setTab = tabState[1];
-      var Body = tab === "sync" ? SyncView : wide ? Wide : Narrow;
+      var Body = tab === "sync" ? SyncView : FilesView;
       return h2(
         "div",
         { className: "wbr-host" },

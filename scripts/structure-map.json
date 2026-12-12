@@ -834,7 +834,6 @@
         "pages/queue/queue-wide.cjs": "pages/queue/queue-wide.cjs",
         "pages/resources/format.cjs": "pages/resources/format.cjs",
         "pages/resources/icons.cjs": "pages/resources/icons.cjs",
-        "pages/resources/narrow.cjs": "pages/resources/narrow.cjs",
         "pages/resources/page.cjs": "pages/resources/page.cjs",
         "pages/resources/store.cjs": "pages/resources/store.cjs",
         "pages/resources/styles.cjs": "pages/resources/styles.cjs",
