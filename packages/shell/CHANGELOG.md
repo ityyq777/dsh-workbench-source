@@ -1,7 +1,25 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.42（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.36.0（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.36.0 — 2026-12-12
+
+资源库改为宿主内置能力（与事件队列、自动化同类），不再是子插件；新增「资源」页与 `resources.*` 元 action。
+
+- 后端：新增 `packages/shell/src/resources/`，把原插件内核（目录树、导入、巡检/GC、云传输）迁入宿主，
+  以 `wb-shell-resources` 伪域登记 8 张表；`resource` 走 whole 同步 + `reconcileResourceTree`，
+  `resource_link` 走行级 LWW，其余为本机 ephemeral 表；宿主启动时做一次巡检并把在途传输续跑。
+- 动作：22 个 `resources.*` action 直接进宿主元 action 表（`resources.tree/list/get/mkdir/rename/move/
+  delete/restore/purge/import/scan/verify/gc/cloud/transfers/storeStatus/stats/os/update/capabilities` 等），
+  插件来源与 agent 来源都可见，不再依赖插件注册。
+- 内容出口：`GET /workbench/api/resources/content?id=` 由宿主直接提供，支持 Range 与 HEAD，供预览/下载。
+- 配置：根路径与配额登记到配置中心 `wb-shell-resources`，整份 `localOnly`（不随账号同步）。
+- 界面：`packages/shell/client/pages/resources/` 两个页签（资源 / 同步）宽窄两档，首页「管理」区加入
+  资源卡；样式全部取主题 token。
+- 移除：`packages/addons/resources`、发布清单与结构映射里的插件条目、客户端测试的插件分支；
+  资源内核用例迁到 `scripts/test/host/test-host-resources.mjs`。
+- 同步/备份：资源伪域进 `extraSyncDomains` 与 `backupDomains`，字节不进备份。
 
 ## 0.35.42 — 2026-12-12
 

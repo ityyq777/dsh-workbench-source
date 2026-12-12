@@ -42,6 +42,12 @@ var CSS = [
   ".wbr-kv{padding:10px 12px;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-card);}",
   ".wbr-kv b{display:block;font-size:12px;color:var(--wb-muted);font-weight:500;margin-bottom:4px;}",
   ".wbr-kv span{font-size:14px;}",
+  ".wbr-host{display:flex;flex-direction:column;gap:12px;padding:16px 20px 24px;}",
+  ".wbr-tabs{display:flex;gap:4px;border-bottom:1px solid var(--wb-line);}",
+  ".wbr-tab{appearance:none;border:0;background:transparent;color:var(--wb-muted);font:inherit;padding:8px 12px;border-radius:8px 8px 0 0;cursor:pointer;}",
+  ".wbr-tab:hover{color:var(--wb-text);background:var(--wb-surface);}",
+  ".wbr-tab.is-active{color:var(--wb-text);box-shadow:inset 0 -2px 0 var(--wb-accent);}",
 ].join("\n");
 
 module.exports = { CSS: CSS };
+

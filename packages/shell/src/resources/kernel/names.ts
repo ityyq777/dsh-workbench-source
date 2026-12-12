@@ -1,10 +1,11 @@
+// @ts-nocheck
 /**
  * 名字、MIME、库内目录解析与展示路径。
  *
  * 规则来自设计稿 §6.4 / §11.1：名字单段、NFC 归一、拒绝分隔符与保留名、
  * 目标目录只按 parent_id + name_key 逐段查（path 列里只有 id，不能拿来匹配名字）。
  */
-import { now, newId, tx } from "../db/db.js";
+import { now, newId, tx } from "../db.js";
 
 const WINDOWS_RESERVED = new Set([
   "con", "prn", "aux", "nul",

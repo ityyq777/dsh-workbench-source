@@ -1,3 +1,4 @@
+// @ts-nocheck
 /**
  * 巡检与 GC。
  *
@@ -6,7 +7,7 @@
  */
 import { existsSync, readdirSync, rmSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { now } from "../db/db.js";
+import { now } from "../db.js";
 import { domainError } from "./names.js";
 import { gcStaging, objectAbs, probeStore, quarantineDir, rootPathOf, saveStore, stagingDir } from "./store.js";
 import { quarantineEntries } from "./store.js";

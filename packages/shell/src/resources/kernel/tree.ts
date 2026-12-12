@@ -1,10 +1,11 @@
+// @ts-nocheck
 /**
  * 资源树的增删改移。
  *
  * 与任务域 task_node 的路径模型一致：path 只含 id 链，改名不动 path，
  * 移动一次改写整棵子树的前缀，删除只打墓碑、不动对象。
  */
-import { now, tx } from "../db/db.js";
+import { now, tx } from "../db.js";
 import { cleanName, displayPath, domainError, insertDir, placement, resequence, siblingExists } from "./names.js";
 import { liveRefs } from "./store.js";
 

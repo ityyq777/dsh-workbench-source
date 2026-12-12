@@ -29,7 +29,7 @@ function cloudRequestError(error: unknown, timeoutMs: number): Error {
   return Object.assign(new Error("cloud request failed: " + message + (cause ? " (" + cause + ")" : "")), { code: "CLOUD_UNREACHABLE" });
 }
 
-export function installNetwork({ ctx, state, saveCreds, clock, domains, emit, subscribers, listDomains, SHELL_VERSION, sessionRoles, audit, backupDomains, actionNames, invoke, log, schemaSnapshot, applyCloudConfig, reloadCloudConfigFromDisk, publicCloudConfig, clearAllData, extraSyncDomains, getSyncSchedule, onCredsChanged, dbPath, dataDir }: any) {
+export function installNetwork({ ctx, state, saveCreds, clock, domains, emit, subscribers, listDomains, SHELL_VERSION, sessionRoles, audit, backupDomains, actionNames, invoke, log, schemaSnapshot, applyCloudConfig, reloadCloudConfigFromDisk, publicCloudConfig, clearAllData, extraSyncDomains, getSyncSchedule, onCredsChanged, dbPath, dataDir, resourcesContent }: any) {
   /**
    * 云端 fetch 封装（带 access token；401 时尝试 refresh 一次）。
    * 第四个参数是超时预算：它保证请求一定有结果，调用方拿到的要么是数据、要么是带原因的异常。
@@ -406,6 +406,18 @@ export function installNetwork({ ctx, state, saveCreds, clock, domains, emit, su
                 }
               }
 
+              if (p === "/resources/content" && (m === "GET" || m === "HEAD")) {
+                // 资源库内容出口：宿主内置能力，不在子插件 hook 链路上，支持 Range 续传。
+                if (typeof resourcesContent !== "function") return send(503, { ok: false, error: "resources unavailable" });
+                const out = await resourcesContent(Object.fromEntries(url.searchParams), req.headers.range);
+                res.writeHead(out.status, out.headers || {});
+                if (out.body && typeof out.body.pipe === "function") {
+                  out.body.pipe(res);
+                } else {
+                  res.end(out.body ? JSON.stringify(out.body) : "");
+                }
+                return;
+              }
               if (p === "/schema" && m === "GET") {
                 // 只读 schema 快照：Action 页用它渲染运行时注册，不经过 action 执行链路。
                 try {

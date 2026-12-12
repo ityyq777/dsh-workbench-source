@@ -1,9 +1,10 @@
+// @ts-nocheck
 /**
  * 本机来源记录（仅本机表）：move 导入后删源失败、或源被外部恢复时，
  * 用来提示「这个资源是从这台机器的某个路径迁移来的」，不参与同步。
  */
 import { lstatSync } from "node:fs";
-import { now } from "../db/db.js";
+import { now } from "../db.js";
 
 export function rememberOrigin(api, resourceId, sourcePath) {
   const db = api.db;

@@ -1,6 +1,6 @@
 // 健康视图：显示对象库根、占用、对象数、传输队列；数据只来自本插件 action。
 var React = require("react");
-var fmt = require("../ui/format.cjs");
+var fmt = require("./format.cjs");
 
 var h = React.createElement;
 

@@ -312,10 +312,10 @@ const roster = {
   const cards = pages.manageCards({ t, systemCard: (key, icon, title) => rt.React.createElement("b", { "data-card": key }, title) });
   // 「数据」与「数据备份」合并成一个入口后少一张卡：备份页签收进数据页里；
   // 0.35.41 下线工作台自己的插件页后，「插件」卡也不再有。
-  assert.equal(cards.length, 10, "合并备份页签、下线插件页后共十张卡");
+  assert.equal(cards.length, 11, "合并备份页签、下线插件页、0.36.0 起加资源卡后共十一张卡");
   assert.equal(
     JSON.stringify(cards.map((c) => c.props["data-card"])),
-    JSON.stringify(["roles", "actions", "queue", "automation", "views", "data", "config", "theme", "audit", "account"]),
+    JSON.stringify(["roles", "actions", "queue", "automation", "resources", "views", "data", "config", "theme", "audit", "account"]),
   );
 }
 

@@ -1,9 +1,10 @@
+// @ts-nocheck
 /**
  * 资源域 action 层：只做参数校验与编排，读写下沉到 kernel。
  */
 import { existsSync, statSync } from "node:fs";
 import { dirname, basename } from "node:path";
-import { newId, pageInfo, sizeOf } from "../db/db.js";
+import { newId, pageInfo, sizeOf } from "../db.js";
 import { domainError } from "../kernel/names.js";
 import {
   childrenOf,
@@ -19,7 +20,7 @@ import {
   subtreeOf,
 } from "../kernel/tree.js";
 import { importPath } from "../kernel/import.js";
-import { blobState, configValues, probeStore, quotaBytes, rootPathOf, storeRow, usedBytes } from "../kernel/store.js";
+import { blobState, configValues, initRoot, probeStore, quotaBytes, rootPathOf, storeRow, usedBytes } from "../kernel/store.js";
 import { collectGarbage, scan, verifySha } from "../kernel/scan.js";
 import {
   cancelTransfer,
@@ -94,7 +95,7 @@ export function registerResourceActions(api) {
     description: "列出资源域能力、表与配置键",
     input: object({}),
     execute: () => ({
-      domain: "wb-addon-resource",
+      domain: "wb-shell-resources",
       version: "0.1.0",
       actions: Object.keys(actions),
       tables: ["resource", "resource_link", "resource_blob", "resource_transfer", "resource_transfer_part", "resource_op"],
@@ -108,6 +109,7 @@ export function registerResourceActions(api) {
     input: object({}),
     execute: () => {
       const probe = probeStore(api);
+      if (probe.state === "ready") initRoot(probe.rootPath);
       const row = storeRow(api.db);
       return {
         state: probe.state,

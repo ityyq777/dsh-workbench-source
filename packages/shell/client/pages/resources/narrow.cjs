@@ -1,8 +1,8 @@
 // 窄档资源页（<760）：单列卡片，操作收进行内按钮，返回上级走顶部面包屑。
 var React = require("react");
 var useStore = require("./store.cjs").useStore;
-var fmt = require("../ui/format.cjs");
-var Icon = require("../ui/icons.cjs").Icon;
+var fmt = require("./format.cjs");
+var Icon = require("./icons.cjs").Icon;
 
 var h = React.createElement;
 
@@ -49,7 +49,7 @@ function Narrow(props) {
         h("button", { type: "button", className: "wbr-primary", onClick: function () {
           var root = window.prompt("对象库根目录（绝对路径）", "");
           if (!root) return;
-          store.call("wb.configCenterSet", { domain: "wb-addon-resource", values: { "store.rootPath": root } }).then(function () { store.loadStore().then(function (s) { if (s.state === "ready") store.loadTree("0", []); }); });
+          store.call("wb.configCenterSet", { domain: "wb-shell-resources", values: { "store.rootPath": root } }).then(function () { store.loadStore().then(function (s) { if (s.state === "ready") store.loadTree("0", []); }); });
         } }, "选择根目录"),
       ),
     );

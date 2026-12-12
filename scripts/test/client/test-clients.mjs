@@ -206,8 +206,6 @@ try {
     ["packages/addons/storage/lib/client.js", "dsh-workbench-storage", "wb-addon-storage", "storage"],
     ["packages/addons/message/lib/client.js", "dsh-workbench-message", "wb-addon-message", "inbox"],
   ];
-  // 资源插件没有 stats 页：它有资源页与同步页两个视图，其余插件仍是 stats 在前、列表在后。
-  mods.push(["packages/addons/resources/lib/client.js", "dsh-workbench-resources", "wb-addon-resource", "resources"]);
   for (const [file, id, addonId, viewId] of mods) {
     const mod = load(file, id);
     if (!mod || mod.name !== id) throw new Error("bad module " + id);
@@ -216,13 +214,9 @@ try {
     const hit = registered.find((r) => r.id === addonId);
     if (!hit) throw new Error("not registered: " + addonId);
     if (!hit.views.some((v) => v.id === viewId)) throw new Error("view missing: " + viewId);
-    if (addonId === "wb-addon-resource") {
-      if (!hit.views.some((v) => v.id === "health")) throw new Error("health view missing: " + addonId);
-    } else {
-      if (!hit.views.some((v) => v.id === "stats")) throw new Error("stats view missing: " + addonId);
-      if (hit.views[0].id !== "stats") throw new Error("stats view must stay first: " + addonId);
-      if (hit.views[1] && hit.views[1].id !== viewId) throw new Error("list view must stay second: " + addonId);
-    }
+    if (!hit.views.some((v) => v.id === "stats")) throw new Error("stats view missing: " + addonId);
+    if (hit.views[0].id !== "stats") throw new Error("stats view must stay first: " + addonId);
+    if (hit.views[1] && hit.views[1].id !== viewId) throw new Error("list view must stay second: " + addonId);
     if (!hit.views.every((v) => typeof v.component === "function")) throw new Error("bad component: " + addonId);
   }
   if (errors.length) throw new Error("console.error: " + errors.join(" | "));

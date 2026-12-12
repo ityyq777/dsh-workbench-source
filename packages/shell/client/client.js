@@ -940,6 +940,8 @@ var require_locale2 = __commonJS({
         tab_backup: "\u6570\u636E\u5907\u4EFD",
         tab_automation: "\u81EA\u52A8\u5316",
         automation_desc: "\u7528 action \u6216 AI \u89C4\u5219\u6309\u8BA1\u5212\u3001\u6309\u4E8B\u4EF6\u6267\u884C\u4EFB\u52A1\uFF1A\u7BA1\u7406\u89C4\u5219\u3001\u8FD0\u884C\u8BB0\u5F55\u4E0E\u8BBE\u7F6E",
+        tab_resources: "\u8D44\u6E90",
+        resources_desc: "\u672C\u673A\u5BF9\u8C61\u5E93\uFF1A\u76EE\u5F55\u6811\u3001\u6309\u9700\u4E0B\u8F7D\u5B57\u8282\u3001\u5DE1\u68C0\u4E0E\u4F20\u8F93\u961F\u5217",
         plugins_col_name: "\u63D2\u4EF6",
         plugins_col_version: "\u81EA\u62A5\u7248\u672C",
         plugins_col_installed: "\u5DF2\u88C5\u7248\u672C",
@@ -1665,6 +1667,8 @@ var require_locale2 = __commonJS({
         tab_backup: "Data backup",
         tab_automation: "Automation (built-in)",
         automation_desc: "Run actions or AI rules on a schedule or event: manage rules, run history and settings",
+        tab_resources: "Resources",
+        resources_desc: "Local object store: directory tree, on-demand bytes, scans and transfers",
         plugins_col_name: "Plugin",
         plugins_col_version: "Declared",
         plugins_col_installed: "Installed",
@@ -8385,6 +8389,7 @@ var require_system_pages = __commonJS({
         card("actions", "\u6743", t("tab_actions"), t("actions_desc")),
         card("queue", "\u961F", t("tab_queue"), t("queue_desc")),
         card("automation", "\u81EA", t("tab_automation"), t("automation_desc")),
+        card("resources", "\u8D44", t("tab_resources"), t("resources_desc")),
         card("views", "\u89C6", t("tab_views"), t("views_desc")),
         // 「数据」一张卡里含「浏览」「数据备份」两个页签，不再单独出备份入口。
         card("data", "\u6570", t("tab_data"), t("data_desc")),
@@ -32648,6 +32653,885 @@ var require_queue_host = __commonJS({
   }
 });
 
+// packages/shell/client/pages/resources/styles.cjs
+var require_styles4 = __commonJS({
+  "packages/shell/client/pages/resources/styles.cjs"(exports2, module2) {
+    "use strict";
+    var CSS2 = [
+      ".wbr-wrap{display:flex;flex-direction:column;gap:10px;width:100%;padding:14px 18px 20px;box-sizing:border-box;color:var(--wb-text);}",
+      ".wbr-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}",
+      ".wbr-crumb{display:flex;align-items:center;gap:2px;font-size:13px;color:var(--wb-muted);flex:1 1 220px;min-width:0;}",
+      ".wbr-crumb .wbr-link{font-size:13px;color:var(--wb-text);}",
+      ".wbr-search{flex:1 1 200px;min-width:140px;height:32px;padding:0 10px;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-surface);color:var(--wb-text);font-size:13px;}",
+      ".wbr-btn,.wbr-primary{height:32px;padding:0 12px;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-surface);color:var(--wb-text);font-size:13px;cursor:pointer;}",
+      ".wbr-btn:hover,.wbr-primary:hover{border-color:var(--wb-accent);}",
+      ".wbr-primary{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--wb-accent-text,#fff);}",
+      ".wbr-btn.is-danger{color:var(--wb-danger);}",
+      ".wbr-select{height:32px;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-surface);color:var(--wb-text);font-size:13px;}",
+      ".wbr-selbar{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-card);font-size:13px;}",
+      ".wbr-note{padding:8px 10px;border-radius:8px;background:var(--wb-card);border:1px solid var(--wb-border);font-size:13px;}",
+      ".wbr-note.is-danger{color:var(--wb-danger);border-color:var(--wb-danger);}",
+      ".wbr-table{display:flex;flex-direction:column;border:1px solid var(--wb-line);border-radius:12px;overflow:hidden;background:var(--wb-card);}",
+      ".wbr-row{display:grid;grid-template-columns:24px minmax(0,1fr) 72px 92px minmax(96px,auto);align-items:center;gap:8px;padding:8px 12px;border-top:1px solid var(--wb-line);font-size:13px;}",
+      ".wbr-row:first-child{border-top:0;}",
+      ".wbr-row.is-selected{background:var(--wb-surface);}",
+      ".wbr-head{color:var(--wb-muted);font-size:12px;background:var(--wb-surface);}",
+      ".wbr-name{display:flex;align-items:center;gap:8px;min-width:0;border:0;background:none;color:var(--wb-text);font-size:13px;text-align:left;cursor:pointer;padding:0;}",
+      ".wbr-name span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}",
+      ".wbr-meta,.wbr-state{color:var(--wb-muted);font-size:12px;white-space:nowrap;}",
+      ".wbr-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;}",
+      ".wbr-link{border:0;background:none;color:var(--wb-accent);font-size:12px;cursor:pointer;padding:2px 0;}",
+      ".wbr-link.is-danger{color:var(--wb-danger);}",
+      ".wbr-chip{display:inline-block;padding:1px 8px;border-radius:999px;border:1px solid var(--wb-border);font-size:11px;color:var(--wb-muted);white-space:nowrap;}",
+      ".wbr-chip.is-local{color:var(--wb-ok);border-color:var(--wb-ok);}",
+      ".wbr-chip.is-warn{color:var(--wb-warn);border-color:var(--wb-warn);}",
+      ".wbr-chip.is-danger{color:var(--wb-danger);border-color:var(--wb-danger);}",
+      ".wbr-blank{padding:28px 16px;text-align:center;color:var(--wb-muted);font-size:13px;}",
+      ".wbr-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:2px;}",
+      ".wbr-quiet{margin-left:auto;color:var(--wb-muted);font-size:12px;}",
+      ".wbr-empty{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:36px 0;max-width:620px;}",
+      ".wbr-empty h2{margin:0;font-size:18px;}",
+      ".wbr-empty p{margin:0;color:var(--wb-muted);font-size:13px;line-height:1.7;}",
+      ".wbr-cards{display:flex;flex-direction:column;gap:8px;}",
+      ".wbr-card{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-card);}",
+      ".wbr-card .wbr-name{flex:1;}",
+      ".wbr-card-actions{display:flex;gap:10px;margin-left:auto;}",
+      ".wbr-health{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;}",
+      ".wbr-kv{padding:10px 12px;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-card);}",
+      ".wbr-kv b{display:block;font-size:12px;color:var(--wb-muted);font-weight:500;margin-bottom:4px;}",
+      ".wbr-kv span{font-size:14px;}",
+      ".wbr-host{display:flex;flex-direction:column;gap:12px;padding:16px 20px 24px;}",
+      ".wbr-tabs{display:flex;gap:4px;border-bottom:1px solid var(--wb-line);}",
+      ".wbr-tab{appearance:none;border:0;background:transparent;color:var(--wb-muted);font:inherit;padding:8px 12px;border-radius:8px 8px 0 0;cursor:pointer;}",
+      ".wbr-tab:hover{color:var(--wb-text);background:var(--wb-surface);}",
+      ".wbr-tab.is-active{color:var(--wb-text);box-shadow:inset 0 -2px 0 var(--wb-accent);}"
+    ].join("\n");
+    module2.exports = { CSS: CSS2 };
+  }
+});
+
+// packages/shell/client/pages/resources/store.cjs
+var require_store = __commonJS({
+  "packages/shell/client/pages/resources/store.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    function useStore(api) {
+      var [state, setState] = React.useState({
+        loading: true,
+        store: null,
+        parentId: "0",
+        trail: [],
+        items: [],
+        total: 0,
+        query: "",
+        selected: {},
+        transfers: [],
+        message: null,
+        error: null
+      });
+      var call = React.useCallback(
+        function(name, args) {
+          return api.call(name, args || {});
+        },
+        [api]
+      );
+      var loadStore = React.useCallback(
+        function() {
+          return call("resources.storeStatus").then(function(store) {
+            setState(function(s) {
+              return Object.assign({}, s, { store, loading: false });
+            });
+            return store;
+          });
+        },
+        [call]
+      );
+      var loadTree = React.useCallback(
+        function(parentId, trail) {
+          return call("resources.tree", { parentId }).then(function(r) {
+            setState(function(s) {
+              return Object.assign({}, s, {
+                parentId,
+                trail: trail || s.trail,
+                items: r.items,
+                total: r.total,
+                loading: false,
+                error: null
+              });
+            });
+            return r;
+          });
+        },
+        [call]
+      );
+      var search = React.useCallback(
+        function(q) {
+          if (!q) return loadTree(state.parentId, state.trail);
+          return call("resources.list", { q, size: 100 }).then(function(r) {
+            setState(function(s) {
+              return Object.assign({}, s, { query: q, items: r.items, total: r.total, loading: false });
+            });
+          });
+        },
+        [call, loadTree, state.parentId, state.trail]
+      );
+      var open = React.useCallback(
+        function(item) {
+          if (item.kind === "dir") {
+            setState(function(s) {
+              return Object.assign({}, s, { trail: s.trail.concat([{ id: item.id, name: item.name }]) });
+            });
+            return loadTree(item.id);
+          }
+          if (item.blobState !== "local") {
+            return call("resources.cloud", { action: "toLocal", ids: [item.id] }).then(function() {
+              setState(function(s) {
+                return Object.assign({}, s, { message: "\u5DF2\u52A0\u5165\u4E0B\u8F7D\u961F\u5217\uFF0C\u5B8C\u6210\u540E\u53EF\u6253\u5F00" });
+              });
+            });
+          }
+          window.open("/workbench/api/resources/content?id=" + encodeURIComponent(item.id), "_blank");
+          return Promise.resolve();
+        },
+        [call, loadTree]
+      );
+      var toggle = React.useCallback(function(id) {
+        setState(function(s) {
+          var next = Object.assign({}, s.selected);
+          if (next[id]) delete next[id];
+          else next[id] = true;
+          return Object.assign({}, s, { selected: next });
+        });
+      }, []);
+      var clearSelection = React.useCallback(function() {
+        setState(function(s) {
+          return Object.assign({}, s, { selected: {} });
+        });
+      }, []);
+      var selectedIds = Object.keys(state.selected);
+      var run = React.useCallback(
+        function(name, args, after) {
+          return call(name, args).then(function(r) {
+            if (after) after();
+            return loadTree(state.parentId, state.trail).then(function() {
+              return r;
+            });
+          });
+        },
+        [call, loadTree, state.parentId, state.trail]
+      );
+      var setMessage = React.useCallback(function(message) {
+        setState(function(s) {
+          return Object.assign({}, s, { message, error: null });
+        });
+      }, []);
+      var setError = React.useCallback(function(error) {
+        setState(function(s) {
+          return Object.assign({}, s, { error, message: null });
+        });
+      }, []);
+      return { state, setState, call, loadStore, loadTree, search, open, toggle, clearSelection, selectedIds, run, setMessage, setError };
+    }
+    module2.exports = { useStore };
+  }
+});
+
+// packages/shell/client/pages/resources/format.cjs
+var require_format = __commonJS({
+  "packages/shell/client/pages/resources/format.cjs"(exports2, module2) {
+    "use strict";
+    function bytes(n) {
+      var v = Number(n) || 0;
+      if (v < 1024) return v + " B";
+      var units = ["KB", "MB", "GB", "TB"];
+      var i = -1;
+      do {
+        v /= 1024;
+        i += 1;
+      } while (v >= 1024 && i < units.length - 1);
+      return (v >= 10 ? v.toFixed(0) : v.toFixed(1)) + " " + units[i];
+    }
+    function iconOf(ext) {
+      var e = String(ext || "").toLowerCase();
+      if (/^(png|jpg|jpeg|gif|webp|bmp|svg|heic|avif)$/.test(e)) return "image";
+      if (/^(mp3|wav|flac|aac|m4a|ogg|opus)$/.test(e)) return "audio";
+      if (/^(mp4|mov|mkv|webm|avi)$/.test(e)) return "video";
+      if (/^(zip|7z|rar|gz|tar|bz2|xz)$/.test(e)) return "archive";
+      if (/^(md|txt|json|js|ts|cjs|mjs|py|java|sql|yml|yaml|toml|sh|css|html)$/.test(e)) return "file";
+      return "file";
+    }
+    function time(ts) {
+      if (!ts) return "";
+      var d = new Date(Number(ts));
+      if (Number.isNaN(d.getTime())) return "";
+      var pad = function(n) {
+        return (n < 10 ? "0" : "") + n;
+      };
+      return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+    }
+    module2.exports = { bytes, iconOf, time };
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/folder.mjs
+var folder_exports = {};
+__export(folder_exports, {
+  __iconData: () => __iconData62,
+  default: () => Folder
+});
+var __iconData62, Folder;
+var init_folder = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/folder.mjs"() {
+    init_createLucideIcon();
+    __iconData62 = {
+      name: "folder",
+      size: 24,
+      node: [
+        [
+          "path",
+          {
+            d: "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z",
+            key: "1kt360"
+          }
+        ]
+      ]
+    };
+    __iconData62.node;
+    Folder = createLucideIcon(__iconData62);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/file.mjs
+var file_exports = {};
+__export(file_exports, {
+  __iconData: () => __iconData63,
+  default: () => File
+});
+var __iconData63, File;
+var init_file = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/file.mjs"() {
+    init_createLucideIcon();
+    __iconData63 = {
+      name: "file",
+      size: 24,
+      node: [
+        [
+          "path",
+          {
+            d: "M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z",
+            key: "1oefj6"
+          }
+        ],
+        ["path", { d: "M14 2v5a1 1 0 0 0 1 1h5", key: "wfsgrz" }]
+      ]
+    };
+    __iconData63.node;
+    File = createLucideIcon(__iconData63);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/image.mjs
+var image_exports = {};
+__export(image_exports, {
+  __iconData: () => __iconData64,
+  default: () => Image
+});
+var __iconData64, Image;
+var init_image = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/image.mjs"() {
+    init_createLucideIcon();
+    __iconData64 = {
+      name: "image",
+      size: 24,
+      node: [
+        ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", ry: "2", key: "1m3agn" }],
+        ["circle", { cx: "9", cy: "9", r: "2", key: "af1f0g" }],
+        ["path", { d: "m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21", key: "1xmnt7" }]
+      ]
+    };
+    __iconData64.node;
+    Image = createLucideIcon(__iconData64);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eighth-notes.mjs
+var __iconData65, EighthNotes;
+var init_eighth_notes = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eighth-notes.mjs"() {
+    init_createLucideIcon();
+    __iconData65 = {
+      name: "eighth-notes",
+      size: 24,
+      node: [
+        ["path", { d: "M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19", key: "uy6ho8" }],
+        ["circle", { cx: "18", cy: "16", r: "3", key: "1hluhg" }],
+        ["circle", { cx: "6", cy: "19", r: "3", key: "1kj8tv" }]
+      ],
+      aliases: ["music"]
+    };
+    __iconData65.node;
+    EighthNotes = createLucideIcon(__iconData65);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/music.mjs
+var music_exports = {};
+__export(music_exports, {
+  default: () => EighthNotes
+});
+var init_music = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/music.mjs"() {
+    init_eighth_notes();
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/film.mjs
+var film_exports = {};
+__export(film_exports, {
+  __iconData: () => __iconData66,
+  default: () => Film
+});
+var __iconData66, Film;
+var init_film = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/film.mjs"() {
+    init_createLucideIcon();
+    __iconData66 = {
+      name: "film",
+      size: 24,
+      node: [
+        ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", key: "afitv7" }],
+        ["path", { d: "M7 3v18", key: "bbkbws" }],
+        ["path", { d: "M3 7.5h4", key: "zfgn84" }],
+        ["path", { d: "M3 12h18", key: "1i2n21" }],
+        ["path", { d: "M3 16.5h4", key: "1230mu" }],
+        ["path", { d: "M17 3v18", key: "in4fa5" }],
+        ["path", { d: "M17 7.5h4", key: "myr1c1" }],
+        ["path", { d: "M17 16.5h4", key: "go4c1d" }]
+      ]
+    };
+    __iconData66.node;
+    Film = createLucideIcon(__iconData66);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/archive.mjs
+var archive_exports = {};
+__export(archive_exports, {
+  __iconData: () => __iconData67,
+  default: () => Archive
+});
+var __iconData67, Archive;
+var init_archive = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/archive.mjs"() {
+    init_createLucideIcon();
+    __iconData67 = {
+      name: "archive",
+      size: 24,
+      node: [
+        ["rect", { width: "20", height: "5", x: "2", y: "3", rx: "1", key: "1wp1u1" }],
+        ["path", { d: "M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8", key: "1s80jp" }],
+        ["path", { d: "M10 12h4", key: "a56b0p" }]
+      ]
+    };
+    __iconData67.node;
+    Archive = createLucideIcon(__iconData67);
+  }
+});
+
+// packages/shell/client/pages/resources/icons.cjs
+var require_icons3 = __commonJS({
+  "packages/shell/client/pages/resources/icons.cjs"(exports2, module2) {
+    "use strict";
+    var icons = require_icons();
+    var set = icons.create("wbr", {
+      folder: (init_folder(), __toCommonJS(folder_exports)).default,
+      file: (init_file(), __toCommonJS(file_exports)).default,
+      image: (init_image(), __toCommonJS(image_exports)).default,
+      audio: (init_music(), __toCommonJS(music_exports)).default,
+      video: (init_film(), __toCommonJS(film_exports)).default,
+      archive: (init_archive(), __toCommonJS(archive_exports)).default,
+      sync: (init_refresh_cw(), __toCommonJS(refresh_cw_exports)).default
+    }, { fallback: "file", classNameAppend: true, tabIcon: true });
+    module2.exports = { Icon: set.Icon, ICONS: set.ICONS, tabIcon: set.tabIcon };
+  }
+});
+
+// packages/shell/client/pages/resources/wide.cjs
+var require_wide2 = __commonJS({
+  "packages/shell/client/pages/resources/wide.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var useStore = require_store().useStore;
+    var fmt = require_format();
+    var Icon2 = require_icons3().Icon;
+    var DS = require_dropdown_select();
+    var h2 = React.createElement;
+    function chip(item) {
+      if (item.kind === "dir") return null;
+      if (item.blobState === "local") return h2("span", { className: "wbr-chip is-local" }, "\u5DF2\u540C\u6B65");
+      if (item.blobState === "corrupt") return h2("span", { className: "wbr-chip is-danger" }, "\u635F\u574F");
+      if (item.blobState === "missing") return h2("span", { className: "wbr-chip is-warn" }, "\u7F3A\u5931");
+      return h2("span", { className: "wbr-chip" }, "\u4EC5\u5143\u6570\u636E");
+    }
+    function Row(props) {
+      var item = props.item;
+      var selected = !!props.selected;
+      return h2(
+        "div",
+        { className: "wbr-row" + (selected ? " is-selected" : "") },
+        h2("input", { type: "checkbox", checked: selected, onChange: function() {
+          props.onToggle(item.id);
+        }, "aria-label": "\u9009\u62E9 " + item.name }),
+        h2(
+          "button",
+          { className: "wbr-name", type: "button", onClick: function() {
+            props.onOpen(item);
+          }, title: item.name },
+          h2(Icon2, { name: item.kind === "dir" ? "folder" : fmt.iconOf(item.ext), size: 16 }),
+          h2("span", null, item.name)
+        ),
+        h2("span", { className: "wbr-meta" }, item.kind === "dir" ? "\u76EE\u5F55" : fmt.bytes(item.size)),
+        h2("span", { className: "wbr-state" }, chip(item)),
+        h2(
+          "span",
+          { className: "wbr-actions" },
+          item.kind === "file" && item.blobState !== "local" ? h2("button", { type: "button", className: "wbr-link", onClick: function() {
+            props.onSyncOne(item);
+          } }, "\u540C\u6B65\u5230\u672C\u673A") : null,
+          h2("button", { type: "button", className: "wbr-link", onClick: function() {
+            props.onRename(item);
+          } }, "\u6539\u540D"),
+          item.kind === "dir" ? h2("button", { type: "button", className: "wbr-link", onClick: function() {
+            props.onMove(item);
+          } }, "\u79FB\u52A8") : null,
+          h2("button", { type: "button", className: "wbr-link is-danger", onClick: function() {
+            props.onDelete(item);
+          } }, "\u5220\u9664")
+        )
+      );
+    }
+    function Wide(props) {
+      var store = useStore(props.api);
+      var state = store.state;
+      var [pathInput, setPathInput] = React.useState("");
+      var [mode, setMode] = React.useState("copy");
+      React.useEffect(function() {
+        store.loadStore().then(function(s) {
+          if (s.state === "ready") store.loadTree("0", []);
+        });
+      }, []);
+      function importPath() {
+        var source = window.prompt("\u8981\u7EB3\u7BA1\u7684\u7EDD\u5BF9\u8DEF\u5F84\uFF08\u6587\u4EF6\u6216\u76EE\u5F55\uFF09", pathInput);
+        if (!source) return;
+        var dirPath = window.prompt("\u653E\u8FDB\u5E93\u5185\u54EA\u4E2A\u76EE\u5F55\uFF1F\u7559\u7A7A\u8868\u793A\u6839\u76EE\u5F55", "/");
+        store.call("resources.import", { sourcePath: source, mode, targetDirPath: dirPath === "/" ? "" : dirPath, createDirs: true }).then(function(r) {
+          store.setMessage(r.state === "done" ? "\u5DF2\u5BFC\u5165" : "\u90E8\u5206\u5BFC\u5165\uFF0C\u5931\u8D25 " + (r.failed || 0) + " \u4E2A");
+          return store.loadTree(state.parentId, state.trail);
+        }).catch(function(e) {
+          store.setError(e.message);
+        });
+      }
+      function initRoot() {
+        var root = window.prompt("\u9009\u62E9\u5BF9\u8C61\u5E93\u6839\u76EE\u5F55\uFF08\u7EDD\u5BF9\u8DEF\u5F84\uFF09", "/Users/me/Resources");
+        if (!root) return;
+        store.call("wb.configCenterSet", { domain: "wb-shell-resources", values: { "store.rootPath": root } }).then(function() {
+          store.loadStore().then(function(s) {
+            if (s.state === "ready") store.loadTree("0", []);
+          });
+        }).catch(function(e) {
+          store.setError(e.message);
+        });
+      }
+      var storeInfo = state.store;
+      if (!state.loading && storeInfo && storeInfo.state !== "ready") {
+        return h2(
+          "div",
+          { className: "wbr-wrap" },
+          h2(
+            "div",
+            { className: "wbr-empty" },
+            h2("h2", null, "\u8FD8\u6CA1\u6709\u8D44\u6E90\u5E93"),
+            h2("p", null, "\u9009\u4E00\u4E2A\u672C\u673A\u76EE\u5F55\u4F5C\u4E3A\u5BF9\u8C61\u5E93\u6839\u8DEF\u5F84\u3002\u4E0D\u540C\u8BBE\u5907\u53EF\u4EE5\u9009\u4E0D\u540C\u76EE\u5F55\uFF0C\u5E93\u91CC\u7684\u5185\u5BB9\u6309 sha256 \u5BF9\u9F50\u3002"),
+            h2("button", { type: "button", className: "wbr-primary", onClick: initRoot }, "\u9009\u62E9\u6839\u76EE\u5F55")
+          )
+        );
+      }
+      var selectedCount = store.selectedIds.length;
+      return h2(
+        "div",
+        { className: "wbr-wrap" },
+        h2(
+          "div",
+          { className: "wbr-bar" },
+          h2(
+            "div",
+            { className: "wbr-crumb" },
+            h2("button", { type: "button", className: "wbr-link", onClick: function() {
+              store.setState(function(s) {
+                return Object.assign({}, s, { trail: [] });
+              });
+              store.loadTree("0", []);
+            } }, "\u8D44\u6E90"),
+            state.trail.map(function(node) {
+              return h2("span", { key: node.id }, " / ", h2("button", { type: "button", className: "wbr-link", onClick: function() {
+                store.loadTree(node.id, state.trail.slice(0, state.trail.indexOf(node) + 1));
+              } }, node.name));
+            })
+          ),
+          h2("input", { className: "wbr-search", placeholder: "\u641C\u7D22\u540D\u5B57\u6216\u5907\u6CE8", value: state.query, onChange: function(e) {
+            store.setState(function(s) {
+              return Object.assign({}, s, { query: e.target.value });
+            });
+            store.search(e.target.value);
+          } }),
+          h2("button", { type: "button", className: "wbr-btn", onClick: importPath }, "\u5BFC\u5165"),
+          h2(DS.Select, {
+            className: "wbr-select",
+            value: mode,
+            options: [{ value: "copy", label: "\u590D\u5236" }, { value: "move", label: "\u8FC1\u79FB" }],
+            onChange: function(e) {
+              setMode(e.target.value);
+            }
+          }),
+          h2("button", { type: "button", className: "wbr-btn", onClick: function() {
+            store.call("resources.scan", {}).then(function(r) {
+              store.setMessage("\u5DE1\u68C0\u5B8C\u6210\uFF1A\u5BF9\u8C61 " + r.objects + "\uFF0C\u7F3A\u5931 " + r.missing);
+            });
+          } }, "\u5DE1\u68C0"),
+          h2("button", { type: "button", className: "wbr-btn", onClick: function() {
+            store.call("resources.cloud", { action: "drain" }).then(function(r) {
+              store.setMessage("\u5904\u7406\u4E86 " + r.processed + " \u4E2A\u4F20\u8F93");
+            });
+          } }, "\u540C\u6B65\u961F\u5217"),
+          h2("button", { type: "button", className: "wbr-btn", onClick: initRoot }, "\u5E93\u8BBE\u7F6E")
+        ),
+        selectedCount ? h2(
+          "div",
+          { className: "wbr-selbar" },
+          h2("span", null, "\u5DF2\u9009 " + selectedCount + " \u9879"),
+          h2("button", { type: "button", className: "wbr-btn", onClick: function() {
+            store.call("resources.cloud", { action: "toLocal", ids: store.selectedIds }).then(function(r) {
+              store.setMessage("\u5DF2\u6392\u961F " + r.queued + " \u4E2A\u4E0B\u8F7D");
+              store.clearSelection();
+            });
+          } }, "\u540C\u6B65\u5230\u672C\u673A"),
+          h2("button", { type: "button", className: "wbr-btn", onClick: function() {
+            store.call("resources.cloud", { action: "toCloud", ids: store.selectedIds }).then(function(r) {
+              store.setMessage("\u5DF2\u6392\u961F " + r.queued + " \u4E2A\u4E0A\u4F20");
+              store.clearSelection();
+            });
+          } }, "\u4E0A\u4F20\u5230\u4E91\u7AEF"),
+          h2("button", { type: "button", className: "wbr-btn is-danger", onClick: function() {
+            if (!window.confirm("\u5220\u9664\u6240\u9009 " + selectedCount + " \u9879\u5230\u56DE\u6536\u7AD9\uFF1F")) return;
+            store.run("resources.delete", { ids: store.selectedIds, recursive: true }, store.clearSelection).then(function() {
+              store.setMessage("\u5DF2\u79FB\u5165\u56DE\u6536\u7AD9");
+            });
+          } }, "\u5220\u9664"),
+          h2("button", { type: "button", className: "wbr-btn", onClick: store.clearSelection }, "\u53D6\u6D88")
+        ) : null,
+        state.error ? h2("div", { className: "wbr-note is-danger" }, state.error) : null,
+        state.message ? h2("div", { className: "wbr-note" }, state.message) : null,
+        h2(
+          "div",
+          { className: "wbr-table" },
+          h2(
+            "div",
+            { className: "wbr-row wbr-head" },
+            h2("span", null, ""),
+            h2("span", null, "\u540D\u79F0"),
+            h2("span", null, "\u5927\u5C0F"),
+            h2("span", null, "\u672C\u673A\u5B57\u8282"),
+            h2("span", null, "\u64CD\u4F5C")
+          ),
+          state.items.length === 0 && !state.loading ? h2("div", { className: "wbr-blank" }, state.query ? "\u6CA1\u6709\u5339\u914D\u7684\u8D44\u6E90" : "\u8FD9\u4E2A\u76EE\u5F55\u8FD8\u662F\u7A7A\u7684\uFF0C\u70B9\u53F3\u4E0A\u89D2\u5BFC\u5165\u6587\u4EF6\u6216\u65B0\u5EFA\u76EE\u5F55") : state.items.map(function(item) {
+            return h2(Row, {
+              key: item.id,
+              item,
+              selected: !!state.selected[item.id],
+              onToggle: store.toggle,
+              onOpen: store.open,
+              onSyncOne: function() {
+                store.call("resources.cloud", { action: "toLocal", ids: [item.id] }).then(function() {
+                  store.setMessage("\u5DF2\u52A0\u5165\u4E0B\u8F7D\u961F\u5217");
+                });
+              },
+              onRename: function() {
+                var name = window.prompt("\u65B0\u540D\u5B57", item.name);
+                if (name) store.run("resources.rename", { id: item.id, name }).then(function() {
+                  store.setMessage("\u5DF2\u6539\u540D");
+                });
+              },
+              onMove: function() {
+                var path = window.prompt("\u79FB\u52A8\u5230\u5E93\u5185\u54EA\u4E2A\u76EE\u5F55", "/");
+                if (path !== null) store.run("resources.move", { ids: [item.id], targetDirPath: path === "/" ? "" : path }).then(function() {
+                  store.setMessage("\u5DF2\u79FB\u52A8");
+                });
+              },
+              onDelete: function() {
+                if (!window.confirm("\u5220\u9664\u300C" + item.name + "\u300D\uFF1F\u76EE\u5F55\u4F1A\u8FDE\u540C\u5185\u5BB9\u4E00\u8D77\u8FDB\u56DE\u6536\u7AD9")) return;
+                store.run("resources.delete", { ids: [item.id], recursive: true }).then(function() {
+                  store.setMessage("\u5DF2\u79FB\u5165\u56DE\u6536\u7AD9");
+                });
+              }
+            });
+          })
+        ),
+        h2(
+          "div",
+          { className: "wbr-foot" },
+          h2("button", { type: "button", className: "wbr-btn", onClick: function() {
+            var name = window.prompt("\u65B0\u76EE\u5F55\u540D");
+            if (name) store.run("resources.mkdir", { parentId: state.parentId, name }).then(function() {
+              store.setMessage("\u5DF2\u65B0\u5EFA\u76EE\u5F55");
+            });
+          } }, "\u65B0\u5EFA\u76EE\u5F55"),
+          h2("button", { type: "button", className: "wbr-btn", onClick: function() {
+            store.call("resources.gc", {}).then(function(r) {
+              store.setMessage("\u56DE\u6536 " + r.blobs + " \u4E2A\u65E0\u5F15\u7528\u5BF9\u8C61");
+            });
+          } }, "\u6E05\u7406"),
+          storeInfo ? h2("span", { className: "wbr-quiet" }, "\u672C\u673A " + fmt.bytes(storeInfo.usedBytes) + " / " + fmt.bytes(storeInfo.quotaBytes) + " \xB7 " + storeInfo.nodes + " \u4E2A\u8282\u70B9") : null
+        )
+      );
+    }
+    module2.exports = { Wide };
+  }
+});
+
+// packages/shell/client/pages/resources/narrow.cjs
+var require_narrow2 = __commonJS({
+  "packages/shell/client/pages/resources/narrow.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var useStore = require_store().useStore;
+    var fmt = require_format();
+    var Icon2 = require_icons3().Icon;
+    var h2 = React.createElement;
+    function chip(item) {
+      if (item.kind === "dir") return h2("span", { className: "wbr-chip" }, "\u76EE\u5F55");
+      if (item.blobState === "local") return h2("span", { className: "wbr-chip is-local" }, "\u5DF2\u540C\u6B65");
+      if (item.blobState === "corrupt") return h2("span", { className: "wbr-chip is-danger" }, "\u635F\u574F");
+      if (item.blobState === "missing") return h2("span", { className: "wbr-chip is-warn" }, "\u7F3A\u5931");
+      return h2("span", { className: "wbr-chip" }, "\u4EC5\u5143\u6570\u636E");
+    }
+    function Narrow(props) {
+      var store = useStore(props.api);
+      var state = store.state;
+      React.useEffect(function() {
+        store.loadStore().then(function(s) {
+          if (s.state === "ready") store.loadTree("0", []);
+        });
+      }, []);
+      function importPath() {
+        var source = window.prompt("\u8981\u7EB3\u7BA1\u7684\u7EDD\u5BF9\u8DEF\u5F84", "");
+        if (!source) return;
+        var move = window.confirm("\u9009\u300C\u786E\u5B9A\u300D\u8868\u793A\u8FC1\u79FB\uFF08\u6E90\u6587\u4EF6\u5220\u9664\uFF09\uFF0C\u300C\u53D6\u6D88\u300D\u8868\u793A\u590D\u5236\uFF08\u6E90\u6587\u4EF6\u4FDD\u7559\uFF09");
+        store.call("resources.import", { sourcePath: source, mode: move ? "move" : "copy", targetDirPath: "", createDirs: true }).then(function() {
+          store.setMessage("\u5DF2\u5BFC\u5165");
+          return store.loadTree(state.parentId, state.trail);
+        }).catch(function(e) {
+          store.setError(e.message);
+        });
+      }
+      var storeInfo = state.store;
+      var parent = state.trail.length ? state.trail[state.trail.length - 1] : null;
+      var parentTrail = state.trail.slice(0, -1);
+      if (!state.loading && storeInfo && storeInfo.state !== "ready") {
+        return h2(
+          "div",
+          { className: "wbr-wrap" },
+          h2(
+            "div",
+            { className: "wbr-empty" },
+            h2("h2", null, "\u8FD8\u6CA1\u6709\u8D44\u6E90\u5E93"),
+            h2("p", null, "\u9009\u4E00\u4E2A\u672C\u673A\u76EE\u5F55\u4F5C\u4E3A\u5BF9\u8C61\u5E93\u6839\u8DEF\u5F84\u3002"),
+            h2("button", { type: "button", className: "wbr-primary", onClick: function() {
+              var root = window.prompt("\u5BF9\u8C61\u5E93\u6839\u76EE\u5F55\uFF08\u7EDD\u5BF9\u8DEF\u5F84\uFF09", "");
+              if (!root) return;
+              store.call("wb.configCenterSet", { domain: "wb-shell-resources", values: { "store.rootPath": root } }).then(function() {
+                store.loadStore().then(function(s) {
+                  if (s.state === "ready") store.loadTree("0", []);
+                });
+              });
+            } }, "\u9009\u62E9\u6839\u76EE\u5F55")
+          )
+        );
+      }
+      return h2(
+        "div",
+        { className: "wbr-wrap" },
+        h2(
+          "div",
+          { className: "wbr-bar" },
+          h2("button", { type: "button", className: "wbr-btn", onClick: function() {
+            store.loadTree(parent ? parent.id : "0", parentTrail);
+          } }, "\u8FD4\u56DE"),
+          h2("span", { className: "wbr-crumb" }, state.trail.length ? state.trail[state.trail.length - 1].name : "\u8D44\u6E90"),
+          h2("button", { type: "button", className: "wbr-btn", onClick: importPath }, "\u5BFC\u5165")
+        ),
+        state.error ? h2("div", { className: "wbr-note is-danger" }, state.error) : null,
+        state.message ? h2("div", { className: "wbr-note" }, state.message) : null,
+        h2(
+          "div",
+          { className: "wbr-cards" },
+          state.items.map(function(item) {
+            return h2(
+              "div",
+              { key: item.id, className: "wbr-card" },
+              h2(
+                "button",
+                { type: "button", className: "wbr-name", onClick: function() {
+                  store.open(item);
+                } },
+                h2(Icon2, { name: item.kind === "dir" ? "folder" : fmt.iconOf(item.ext), size: 18 }),
+                h2("span", null, item.name)
+              ),
+              h2("span", { className: "wbr-meta" }, item.kind === "dir" ? "" : fmt.bytes(item.size)),
+              chip(item),
+              h2(
+                "span",
+                { className: "wbr-card-actions" },
+                item.kind === "file" && item.blobState !== "local" ? h2("button", { type: "button", className: "wbr-link", onClick: function() {
+                  store.call("resources.cloud", { action: "toLocal", ids: [item.id] }).then(function() {
+                    store.setMessage("\u5DF2\u52A0\u5165\u4E0B\u8F7D\u961F\u5217");
+                  });
+                } }, "\u540C\u6B65") : null,
+                h2("button", { type: "button", className: "wbr-link is-danger", onClick: function() {
+                  if (!window.confirm("\u5220\u9664\u300C" + item.name + "\u300D\uFF1F")) return;
+                  store.run("resources.delete", { ids: [item.id], recursive: true }).then(function() {
+                    store.setMessage("\u5DF2\u79FB\u5165\u56DE\u6536\u7AD9");
+                  });
+                } }, "\u5220\u9664")
+              )
+            );
+          }),
+          state.items.length === 0 && !state.loading ? h2("div", { className: "wbr-blank" }, "\u8FD9\u91CC\u8FD8\u6CA1\u6709\u8D44\u6E90") : null
+        ),
+        h2(
+          "div",
+          { className: "wbr-foot" },
+          h2("button", { type: "button", className: "wbr-btn", onClick: function() {
+            var name = window.prompt("\u65B0\u76EE\u5F55\u540D");
+            if (name) store.run("resources.mkdir", { parentId: state.parentId, name }).then(function() {
+              store.setMessage("\u5DF2\u65B0\u5EFA\u76EE\u5F55");
+            });
+          } }, "\u65B0\u5EFA\u76EE\u5F55"),
+          h2("button", { type: "button", className: "wbr-btn", onClick: function() {
+            store.call("resources.cloud", { action: "drain" }).then(function(r) {
+              store.setMessage("\u5904\u7406\u4E86 " + r.processed + " \u4E2A\u4F20\u8F93");
+            });
+          } }, "\u540C\u6B65\u961F\u5217"),
+          storeInfo ? h2("span", { className: "wbr-quiet" }, fmt.bytes(storeInfo.usedBytes) + " / " + fmt.bytes(storeInfo.quotaBytes)) : null
+        )
+      );
+    }
+    module2.exports = { Narrow };
+  }
+});
+
+// packages/shell/client/pages/resources/health.cjs
+var require_health = __commonJS({
+  "packages/shell/client/pages/resources/health.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var fmt = require_format();
+    var h2 = React.createElement;
+    function Health(props) {
+      var api = props.api;
+      var [data, setData] = React.useState(null);
+      var [error, setError] = React.useState(null);
+      React.useEffect(function() {
+        Promise.all([api.call("resources.storeStatus", {}), api.call("resources.stats", {}), api.call("resources.transfers", { limit: 20 })]).then(function(r) {
+          setData({ store: r[0], stats: r[1], transfers: r[2] });
+        }).catch(function(e) {
+          setError(e.message);
+        });
+      }, [api]);
+      if (error) return h2("div", { className: "wbr-wrap" }, h2("div", { className: "wbr-note is-danger" }, error));
+      if (!data) return h2("div", { className: "wbr-wrap" }, h2("div", { className: "wbr-blank" }, "\u8BFB\u53D6\u4E2D\u2026"));
+      var store = data.store || {};
+      var stats = data.stats || {};
+      var items = data.transfers && data.transfers.items || [];
+      return h2(
+        "div",
+        { className: "wbr-wrap" },
+        h2("div", { className: "wbr-bar" }, h2("strong", null, "\u5BF9\u8C61\u5E93\u72B6\u6001")),
+        h2(
+          "div",
+          { className: "wbr-health" },
+          h2("div", { className: "wbr-kv" }, h2("b", null, "\u6839\u8DEF\u5F84"), h2("span", null, store.rootPath || "\u672A\u521D\u59CB\u5316")),
+          h2("div", { className: "wbr-kv" }, h2("b", null, "\u5E03\u5C40"), h2("span", null, store.layout || "-")),
+          h2("div", { className: "wbr-kv" }, h2("b", null, "\u672C\u673A\u5360\u7528"), h2("span", null, fmt.bytes(store.usedBytes) + " / " + fmt.bytes(store.quotaBytes))),
+          h2("div", { className: "wbr-kv" }, h2("b", null, "\u6587\u4EF6 / \u76EE\u5F55"), h2("span", null, String(stats.files || 0) + " / " + String(stats.dirs || 0))),
+          h2("div", { className: "wbr-kv" }, h2("b", null, "\u672C\u673A\u5B57\u8282"), h2("span", null, String(stats.localBlobs || 0) + " \u4EFD \xB7 " + fmt.bytes(stats.bytes))),
+          h2("div", { className: "wbr-kv" }, h2("b", null, "\u56DE\u6536\u7AD9"), h2("span", null, String((stats.trash || []).length || stats.trash || 0)))
+        ),
+        h2("div", { className: "wbr-bar" }, h2("strong", null, "\u6700\u8FD1\u4F20\u8F93")),
+        h2(
+          "div",
+          { className: "wbr-table" },
+          items.length === 0 ? h2("div", { className: "wbr-blank" }, "\u961F\u5217\u4E3A\u7A7A") : items.map(function(t) {
+            return h2(
+              "div",
+              { className: "wbr-row", key: t.id, style: { gridTemplateColumns: "minmax(120px,1fr) 80px 120px 90px" } },
+              h2("span", null, t.sha256.slice(0, 12) + "\u2026"),
+              h2("span", { className: "wbr-meta" }, t.direction === "up" ? "\u4E0A\u4F20" : "\u4E0B\u8F7D"),
+              h2("span", { className: "wbr-meta" }, fmt.bytes(t.bytesDone) + " / " + fmt.bytes(t.bytesTotal)),
+              h2("span", { className: "wbr-meta" }, t.state)
+            );
+          })
+        )
+      );
+    }
+    module2.exports = { Health };
+  }
+});
+
+// packages/shell/client/pages/resources/page.cjs
+var require_page = __commonJS({
+  "packages/shell/client/pages/resources/page.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h2 = React.createElement;
+    var CSS2 = require_styles4().CSS;
+    var Wide = require_wide2().Wide;
+    var Narrow = require_narrow2().Narrow;
+    var Health = require_health().Health;
+    var injected = false;
+    function ensureStyle() {
+      if (injected) return;
+      injected = true;
+      require_inject_styles()({ id: "wb-host-resources-style", css: CSS2 });
+    }
+    function ResourcesPage(props) {
+      ensureStyle();
+      var display = props.display || {};
+      var wide = Number(display.width) >= 760;
+      var tabState = React.useState("files");
+      var tab = tabState[0];
+      var setTab = tabState[1];
+      var Body = tab === "health" ? Health : wide ? Wide : Narrow;
+      return h2(
+        "div",
+        { className: "wbr-host" },
+        props.head ? props.head("\u8D44\u6E90", "\u672C\u673A\u5BF9\u8C61\u5E93\uFF1B\u5B57\u8282\u6309\u9700\u4E0B\u8F7D\uFF0C\u5143\u6570\u636E\u968F\u8D26\u53F7\u540C\u6B65") : null,
+        h2(
+          "div",
+          { className: "wbr-tabs", role: "tablist" },
+          h2("button", { type: "button", role: "tab", className: "wbr-tab" + (tab === "files" ? " is-active" : ""), onClick: function() {
+            setTab("files");
+          } }, "\u8D44\u6E90"),
+          h2("button", { type: "button", role: "tab", className: "wbr-tab" + (tab === "health" ? " is-active" : ""), onClick: function() {
+            setTab("health");
+          } }, "\u540C\u6B65")
+        ),
+        h2(Body, { api: props.api })
+      );
+    }
+    module2.exports = { ResourcesPage };
+  }
+});
+
 // packages/shell/client/pages/views/views-styles.cjs
 var require_views_styles = __commonJS({
   "packages/shell/client/pages/views/views-styles.cjs"(exports2, module2) {
@@ -33966,6 +34850,7 @@ function WorkbenchPage(props) {
       }
     });
   }
+  if (route === "resources") return jsx.jsx(require_page().ResourcesPage, { jsx, React: react, api, lang, t, display, head: pageHead });
   if (route === "automation") {
     return jsx.jsx(AutomationPage, { h, jsx, React: react, api, lang, t, head: pageHead });
   }

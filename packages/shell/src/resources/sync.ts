@@ -1,9 +1,10 @@
+// @ts-nocheck
 /**
  * 整表同步的树收敛：resource 用 strategy "whole"，
  * 宿主把远端整表与本机整表交进来，这里合并、修孤儿、断环、重算 path/depth/sort，
  * 同级同名直接抛 PATH_AMBIGUOUS 拒绝收敛——树不允许歧义。
  */
-import { domainError } from "../kernel/names.js";
+import { domainError } from "./kernel/names.js";
 
 function mergeRows(remoteRows, localRows) {
   const byId = new Map();

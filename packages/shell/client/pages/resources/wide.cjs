@@ -1,9 +1,9 @@
 // 宽档资源页（≥760）：顶栏 + 选择条 + 表格行；数据源只用本插件 action。
 var React = require("react");
 var useStore = require("./store.cjs").useStore;
-var fmt = require("../ui/format.cjs");
-var Icon = require("../ui/icons.cjs").Icon;
-var DS = require("../../../lib/dropdown-select.cjs");
+var fmt = require("./format.cjs");
+var Icon = require("./icons.cjs").Icon;
+var DS = require("../../../../addons/lib/dropdown-select.cjs");
 
 var h = React.createElement;
 
@@ -72,7 +72,7 @@ function Wide(props) {
     var root = window.prompt("选择对象库根目录（绝对路径）", "/Users/me/Resources");
     if (!root) return;
     store
-      .call("wb.configCenterSet", { domain: "wb-addon-resource", values: { "store.rootPath": root } })
+      .call("wb.configCenterSet", { domain: "wb-shell-resources", values: { "store.rootPath": root } })
       .then(function () {
         store.loadStore().then(function (s) {
           if (s.state === "ready") store.loadTree("0", []);

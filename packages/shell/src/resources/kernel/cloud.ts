@@ -1,3 +1,4 @@
+// @ts-nocheck
 /**
  * 云端字节传输：上传（整文件 / 分片）、下载（断点续传）、check、配额。
  *
@@ -7,7 +8,7 @@
 import { createReadStream, createWriteStream, existsSync, mkdirSync, openSync, readSync, closeSync, statSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
-import { newId, now } from "../db/db.js";
+import { newId, now } from "../db.js";
 import { configValues, commitStaged, objectAbs, openObjectStream, rootPathOf, stagingDir } from "./store.js";
 import { domainError } from "./names.js";
 import { configNum } from "./scan.js";
@@ -76,7 +77,7 @@ export function enqueue(api, { sha, size, direction, reason = "manual" }) {
   const ts = now();
   db.prepare(
     "INSERT INTO resource_transfer(id,direction,sha256,state,bytes_done,bytes_total,attempts,etag,upload_id,part_size,chunked,error,reason,created_at,updated_at,started_at,finished_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-  ).run(id, direction, sha, "queued", 0, size || 0, 0, null, null, null, 1, null, reason, ts, ts, null, null);
+  ).run(id, direction, sha, "queued", 0, size || 0, 0, null, null, 0, 1, null, reason, ts, ts, null, null);
   return id;
 }
 

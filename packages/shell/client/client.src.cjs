@@ -757,6 +757,7 @@ function WorkbenchPage(props) {
       },
     });
   }
+  if (route === "resources") return jsx.jsx(require("./pages/resources/page.cjs").ResourcesPage, { jsx: jsx, React: react, api: api, lang: lang, t: t, display: display, head: pageHead });
   if (route === "automation") {
     return jsx.jsx(AutomationPage, { h: h, jsx: jsx, React: react, api: api, lang: lang, t: t, head: pageHead });
   }

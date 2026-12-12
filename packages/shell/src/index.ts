@@ -41,6 +41,7 @@ import { createEventQueue } from "./infra/event-queue.js";
 import { CONFIG_CHANGED_TYPE, HOST_EVENT_DECLS, HOST_READY_TYPE, configChangedDecl, type ConfigChangedPayload } from "./infra/host-events-decl.js";
 import { createConfigCenter } from "./config/config-center.js";
 import { hostConfigBackupDomain, hostConfigSyncDomain, migrateLegacyForDomain } from "./config/config-host-domain.js";
+import { createHostResources } from "./resources/service.js";
 import { createHostConfigActions } from "./config/host-config-actions.js";
 import { createHostReady } from "./infra/host-ready.js";
 import { createAgentRun } from "./actions/agent-run.js";
@@ -77,7 +78,7 @@ const CLOUD_DEFAULT = process.env.WB_CLOUD_URL ?? "http://127.0.0.1:8791";
  * 宿主 API 版本：业务插件用它做兼容判断，也是界面与备份 manifest 里显示的版本。
  * 必须与 packages/shell/package.json 的 version 一致（test:ownership-host 会拦）。
  */
-export const SHELL_VERSION = "0.35.42";
+export const SHELL_VERSION = "0.36.0";
 
 const DOMAIN_ID_RE = /^[a-z][a-z0-9_-]{2,63}$/;
 const ACTION_RE = /^[a-z][a-z0-9_-]*(?:\.[a-z][a-z0-9_-]*)+$/i;
@@ -300,6 +301,31 @@ export function apply(ctx: any): void {
   // 必须先于 createActions 建好，wb.configCenter* 这组元 action 要把它一起带进分发表。
   const configCenter = createConfigCenter({ db: state.db, log });
 
+  // 资源库是宿主内置能力（与事件队列、自动化同类）：表、action、同步伪域与内容出口
+  // 都在 resources/service.ts 里装配，不再作为子插件安装。
+  const resources = createHostResources({
+    db: state.db,
+    now: () => clock.now(),
+    log,
+    emit,
+    configValues: () => configCenter.values("wb-shell-resources"),
+    cloud: () => {
+      const mode = (state.cloudConfig && state.cloudConfig.mode) || "none";
+      return {
+        available: () => mode !== "none" && !!state.cloudUrl && !!(state.creds && state.creds.accessToken),
+        mode: () => mode,
+        baseUrl: () => state.cloudUrl || "",
+        fetch: (path: string, init?: RequestInit) => {
+          if (typeof path !== "string" || !path.startsWith("/v1/")) return Promise.reject(new Error("只允许 /v1/ 路径"));
+          if (!cloudRequestHolder) return Promise.reject(new Error("云端请求尚未就绪"));
+          return cloudRequestHolder(path, init);
+        },
+      };
+    },
+  });
+  configCenter.register("wb-shell-resources", resources.configDecl() as any);
+  resources.ensure();
+
   const { invoke, actionNames, installTool, schemaSnapshot } = createActions({
     domains,
     SHELL_VERSION,
@@ -313,6 +339,7 @@ export function apply(ctx: any): void {
     extraMetaActions: [
       ["host.agentRun", agentRun],
       ...automationDefs.entries(),
+      ...resources.actions.entries(),
       ...createHostConfigActions(configCenter).entries(),
     ],
     builtinAutomations: (domainId: string) => automation.builtinCount(domainId),
@@ -606,6 +633,13 @@ export function apply(ctx: any): void {
       enabled: true,
       error: null,
     });
+
+    // 资源库同样是宿主内置伪域：目录树与元数据随备份走，字节不进备份。
+    out.push({
+      def: resources.backupDomain(),
+      enabled: true,
+      error: null,
+    });
     return out;
   }
 
@@ -825,7 +859,7 @@ export function apply(ctx: any): void {
   }
 
   const syncScheduleStatus: { get: () => SyncScheduleStatus | null } = { get: () => null };
-  const { runSync, cloudRequest } = installNetwork({ ctx, state, saveCreds, clock, domains, emit, subscribers, listDomains, SHELL_VERSION, sessionRoles, audit, backupDomains, actionNames, invoke, log, schemaSnapshot, applyCloudConfig, reloadCloudConfigFromDisk, publicCloudConfig, clearAllData, extraSyncDomains: () => [hostConfigSyncDomain(configCenter), rolesSyncDomain(state.db)], getSyncSchedule: () => syncScheduleStatus.get(), onCredsChanged: () => reconfigureSyncSchedule(), dbPath: DB_PATH, dataDir: WB_HOME });
+  const { runSync, cloudRequest } = installNetwork({ ctx, state, saveCreds, clock, domains, emit, subscribers, listDomains, SHELL_VERSION, sessionRoles, audit, backupDomains, actionNames, invoke, log, schemaSnapshot, applyCloudConfig, reloadCloudConfigFromDisk, publicCloudConfig, clearAllData, resourcesContent: (query: any, range?: string) => resources.readContent(query, range), extraSyncDomains: () => [hostConfigSyncDomain(configCenter), rolesSyncDomain(state.db), resources.syncDomain()], getSyncSchedule: () => syncScheduleStatus.get(), onCredsChanged: () => reconfigureSyncSchedule(), dbPath: DB_PATH, dataDir: WB_HOME });
   runSyncHolder = runSync;
   installTool(ctx);
 
@@ -839,6 +873,7 @@ export function apply(ctx: any): void {
     log: (message: string, detail?: unknown) => log(message, detail),
   });
   cloudRequestHolder = (path, init) => cloudRequest(path, init);
+  resources.start();
   syncScheduleStatus.get = () => scheduler.status();
   reconfigureSyncSchedule = () => scheduler.reconfigure();
   hostReadyScheduleHook = () => scheduler.onHostReady();

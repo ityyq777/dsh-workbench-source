@@ -1,3 +1,4 @@
+// @ts-nocheck
 /**
  * 对象库根：配置读取、marker、物理布局与磁盘工具。
  *
@@ -24,7 +25,7 @@ import {
   writeSync,
 } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { now, tx } from "../db/db.js";
+import { now, tx } from "../db.js";
 import { domainError } from "./names.js";
 
 const MARKER = ".wb-resources.json";
@@ -149,6 +150,8 @@ export function requireReadyStore(api) {
     const [code, message] = map[probe.state] || ["store_not_ready", "资源库未就绪"];
     throw domainError(code, message);
   }
+  // 根刚被用户选中时可能还没有 objects/staging/quarantine 与 marker；写操作前幂等补齐。
+  initRoot(probe.rootPath);
   return probe;
 }
 

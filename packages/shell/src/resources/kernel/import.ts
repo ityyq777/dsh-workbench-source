@@ -1,3 +1,4 @@
+// @ts-nocheck
 /**
  * 导入管线：把本机文件/目录纳管进对象库。
  *
@@ -8,7 +9,7 @@ import { createReadStream, createWriteStream, lstatSync, readdirSync, rmSync, st
 import { basename, dirname, extname, join, resolve, sep } from "node:path";
 import { createHash } from "node:crypto";
 import { pipeline } from "node:stream/promises";
-import { newId, now, tx } from "../db/db.js";
+import { newId, now, tx } from "../db.js";
 import { cleanName, conflictName, domainError, ensureDirPath, mimeOf, placement, siblingExists } from "./names.js";
 import {
   assertRoom,

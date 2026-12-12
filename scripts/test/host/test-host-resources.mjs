@@ -7,11 +7,11 @@ import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { ensureSchema, bindClock } from "../lib/db/db.js";
-import { initRoot } from "../lib/kernel/store.js";
-import { importPath } from "../lib/kernel/import.js";
-import { childrenOf, move, rename, remove, restore, purge, getRow } from "../lib/kernel/tree.js";
-import { scan, collectGarbage } from "../lib/kernel/scan.js";
+import { ensureSchema, bindClock } from "../../../packages/shell/lib/resources/db.js";
+import { initRoot } from "../../../packages/shell/lib/resources/kernel/store.js";
+import { importPath } from "../../../packages/shell/lib/resources/kernel/import.js";
+import { childrenOf, move, rename, remove, restore, purge, getRow } from "../../../packages/shell/lib/resources/kernel/tree.js";
+import { scan, collectGarbage } from "../../../packages/shell/lib/resources/kernel/scan.js";
 
 function sha256Of(path) {
   return createHash("sha256").update(readFileSync(path)).digest("hex");

@@ -81,7 +81,7 @@ function useStore(api) {
           });
         });
       }
-      window.open("/workbench/hooks/wb-addon-resource/content?id=" + encodeURIComponent(item.id), "_blank");
+      window.open("/workbench/api/resources/content?id=" + encodeURIComponent(item.id), "_blank");
       return Promise.resolve();
     },
     [call, loadTree],
