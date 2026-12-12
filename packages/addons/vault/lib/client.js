@@ -5376,6 +5376,7 @@ var require_parts2 = __commonJS({
       renderKindPicker,
       renderToolbar,
       columnsFor,
+      kindAnchor,
       renderRow,
       renderTable,
       renderCards,
@@ -6260,7 +6261,8 @@ var require_screen = __commonJS({
         h(P.CardRow, {
           h,
           rowId: row.id,
-          title: row.name,
+          // 卡片档与表格档共用同一枚类型图标：窄档列表只有卡片，图标必须挂在名称左侧。
+          title: h(React.Fragment, null, Parts.kindAnchor(M, row), h("span", { className: "wbv-card-row-title-text" }, row.name)),
           badges: K.kindPills(h, K.kindsOf(row)),
           // 备注是唯一的口径：旧数据的 meta.username 由 Parts.noteOf 回退拼进来，不再单独占一行。
           meta: Parts.noteOf(meta) || "",

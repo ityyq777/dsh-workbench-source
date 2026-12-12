@@ -318,6 +318,7 @@ module.exports = {
   renderKindPicker: renderKindPicker,
   renderToolbar: renderToolbar,
   columnsFor: columnsFor,
+  kindAnchor: kindAnchor,
   renderRow: renderRow,
   renderTable: renderTable,
   renderCards: renderCards,

@@ -8,7 +8,8 @@
 凭据列表每行名称左侧补上类型图标（用户要求「凭据的各项左侧也可以加icon」，与站点列表同一口径），宽中窄三档一致：
 
 - `views/secrets/parts.cjs` 新增 `kindAnchor`：图标名从 `ui/kinds.cjs` 的 `KIND_ICON` 单一来源推导，一条凭据多种类型时取第一个、`title` 里列出全部，旧数据没有类型时由 `kindEntries` 兜底「其它」。
-- 宽度与中档表格在名称单元格内加行锚图标，右侧「类型」胶囊列原样保留（左图标是行锚，不替代类型列）；窄档卡片把同一枚图标放进 `CardRow` 标题行。
+- 宽窄档表格在名称单元格内加行锚图标，右侧「类型」胶囊列原样保留（左图标是行锚，不替代类型列）。
+- 卡片档有两处渲染点：`views/secrets/screen.cjs` 的 `SecretRow`（真宿主窄档与紧凑档走这里）与 `views/secrets/parts.cjs` 的 `renderCards`，两处都把同一枚图标放进 `CardRow` 标题行；`kindAnchor` 从 `parts.cjs` 导出复用，避免各写一份映射。
 - `ui/styles.cjs` 新增 `.wbv-cell-name` / `.wbv-cell-kind`，`.wbv-card-row-title` 改成横排并新增 `.wbv-card-row-title-text`；图标颜色取 `--wb-muted`，跟随主题，深浅主题都可见。
 
 ## 0.10.3 — 2026-12-10
