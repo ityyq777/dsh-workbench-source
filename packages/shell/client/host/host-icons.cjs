@@ -16,6 +16,7 @@ var ICONS = {
   actions: require("lucide-react/icons/shield-check").default,
   queue: require("lucide-react/icons/inbox").default,
   automation: require("lucide-react/icons/zap").default,
+  resources: require("lucide-react/icons/hard-drive").default,
   addons: require("lucide-react/icons/package").default,
   views: require("lucide-react/icons/layout-grid").default,
   data: require("lucide-react/icons/database").default,

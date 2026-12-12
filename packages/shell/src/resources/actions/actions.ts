@@ -20,7 +20,17 @@ import {
   subtreeOf,
 } from "../kernel/tree.js";
 import { importPath } from "../kernel/import.js";
-import { blobState, configValues, initRoot, probeStore, quotaBytes, rootPathOf, storeRow, usedBytes } from "../kernel/store.js";
+import {
+  blobState,
+  configValues,
+  openStore,
+  probeStore,
+  quotaBytes,
+  relocateStore,
+  rootPathOf,
+  storeRow,
+  usedBytes,
+} from "../kernel/store.js";
 import { collectGarbage, scan, verifySha } from "../kernel/scan.js";
 import {
   cancelTransfer,
@@ -108,12 +118,17 @@ export function registerResourceActions(api) {
     description: "查看本机对象库状态、用量与配额",
     input: object({}),
     execute: () => {
-      const probe = probeStore(api);
-      if (probe.state === "ready") initRoot(probe.rootPath);
+      let probe = probeStore(api);
+      try {
+        probe = openStore(api);
+      } catch {
+        /* 建库失败时仍把状态返回给页面，由页面提示 */
+      }
       const row = storeRow(api.db);
       return {
         state: probe.state,
         rootPath: probe.rootPath,
+        auto: probe.auto !== false,
         layout: probe.layout,
         usedBytes: usedBytes(api.db),
         quotaBytes: quotaBytes(api),
@@ -123,6 +138,15 @@ export function registerResourceActions(api) {
         lastScanAt: row ? row.last_scan_at : null,
         cloud: api.cloud && api.cloud.available() ? { available: true, mode: api.cloud.mode() } : { available: false, mode: "none" },
       };
+    },
+  });
+
+  def("resources.storeRelocate", {
+    description: "把本机对象库迁移到新的根目录（复制并校验 sha，成功后切换配置，旧根保留）",
+    input: object({ targetPath: str("新的根目录绝对路径") }, ["targetPath"]),
+    execute: (args) => {
+      const result = relocateStore(api, String(args.targetPath || ""));
+      return { ok: true, source: result.source, target: result.target, files: result.files, bytes: result.bytes };
     },
   });
 

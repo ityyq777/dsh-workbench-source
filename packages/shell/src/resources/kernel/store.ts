@@ -5,13 +5,16 @@
  * 物理对象只由 sha256 拼出（`objects/aa/bb/<sha>`），用户名字不进磁盘路径；
  * staging / quarantine 都留在根内，保证 rename 不跨卷。
  */
+import { createHash } from "node:crypto";
 import {
   accessSync,
   chmod,
   closeSync,
   constants as fsConstants,
+  copyFileSync,
   createReadStream,
   existsSync,
+  readdirSync,
   fstatSync,
   fsyncSync,
   mkdirSync,
@@ -24,7 +27,8 @@ import {
   writeFileSync,
   writeSync,
 } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, resolve, sep } from "node:path";
+import { homedir } from "node:os";
 import { now, tx } from "../db.js";
 import { domainError } from "./names.js";
 
@@ -39,10 +43,18 @@ export function configValues(api) {
   }
 }
 
+/**
+ * 没配根路径时的默认位置：与 workbench.db 同一个 WB_HOME 下。
+ * 和 SQLite 的库文件一样，用户不用先选目录；想换位置再走迁移。
+ */
+export function defaultRootPath() {
+  const home = process.env.WB_HOME || join(homedir(), ".dsh", "workbench");
+  return join(home, "resources");
+}
+
 export function rootPathOf(api) {
   const text = String(configValues(api)["store.rootPath"] || "").trim();
-  if (!text) throw domainError("store_not_ready", "还没有选择资源库根路径");
-  return resolve(text);
+  return resolve(text || defaultRootPath());
 }
 
 export function validSha(sha) {
@@ -123,26 +135,127 @@ export function saveStore(db, patch) {
 
 /** 当场判断根状态：配置为空=uninit，目录不在=offline，marker 布局不符=mismatch，否则 ready。 */
 export function probeStore(api) {
-  const root = String(configValues(api)["store.rootPath"] || "").trim();
-  if (!root) return { state: "uninit", rootPath: "", layout: LAYOUT };
-  const abs = resolve(root);
-  if (!existsSync(abs)) return { state: "offline", rootPath: abs, layout: LAYOUT };
+  const configured = String(configValues(api)["store.rootPath"] || "").trim();
+  const abs = resolve(configured || defaultRootPath());
+  const auto = !configured;
+  if (!existsSync(abs)) {
+    if (!auto) return { state: "offline", rootPath: abs, layout: LAYOUT };
+    try {
+      initRoot(abs);
+    } catch {
+      return { state: "offline", rootPath: abs, layout: LAYOUT, auto };
+    }
+  }
   try {
     accessSync(abs, fsConstants.W_OK);
   } catch {
-    return { state: "readonly", rootPath: abs, layout: LAYOUT };
+    return { state: "readonly", rootPath: abs, layout: LAYOUT, auto };
   }
   const marker = readMarker(abs);
-  if (marker && marker.layout !== LAYOUT) return { state: "mismatch", rootPath: abs, layout: marker.layout };
-  return { state: "ready", rootPath: abs, layout: (marker && marker.layout) || LAYOUT };
+  if (marker && marker.layout !== LAYOUT) return { state: "mismatch", rootPath: abs, layout: marker.layout, auto };
+  return { state: "ready", rootPath: abs, layout: (marker && marker.layout) || LAYOUT, auto };
+}
+
+function sha256File(path) {
+  const hash = createHash("sha256");
+  hash.update(readFileSync(path));
+  return hash.digest("hex");
+}
+
+function listObjects(root) {
+  const out = [];
+  const base = join(root, "objects");
+  const walk = (dir, rel) => {
+    let entries = [];
+    try {
+      entries = readdirSync(dir, { withFileTypes: true });
+    } catch {
+      return;
+    }
+    for (const entry of entries) {
+      const nextRel = rel ? rel + "/" + entry.name : entry.name;
+      if (entry.isDirectory()) walk(join(dir, entry.name), nextRel);
+      else if (entry.isFile() && !entry.name.startsWith(".")) out.push(nextRel);
+    }
+  };
+  walk(base, "");
+  return out;
+}
+
+/**
+ * 把整个对象库迁到新根：复制并逐个校验 sha，写 marker 后切换配置。
+ * 旧根原样保留，不删；用户确认后再自己处理。
+ */
+export function relocateStore(api, targetPath) {
+  const source = rootPathOf(api);
+  const target = resolve(String(targetPath || "").trim());
+  if (!target) throw domainError("invalid_target", "目标路径为空");
+  if (target === source) throw domainError("same_path", "目标路径与当前根路径相同");
+  const inside = (a, b) => a === b || a.startsWith(b + sep);
+  if (inside(target, source) || inside(source, target)) throw domainError("invalid_target", "目标目录不能是当前库的子孙目录，反之亦然");
+  const oldMarker = readMarker(target);
+  if (oldMarker && existsSync(join(target, "objects"))) throw domainError("target_not_empty", "目标目录已经是一个资源库，请换一个空目录");
+  const files = listObjects(source);
+  const needed = usedBytes(api.db);
+  mkdirSync(target, { recursive: true, mode: 0o700 });
+  const free = freeBytes(target);
+  if (free !== null && free < needed + 256 * 1024 ** 2) throw domainError("insufficient_space", "目标卷剩余空间不足");
+  let copied = 0;
+  const total = files.length;
+  announce("running", 0);
+  for (const rel of files) {
+    const from = join(source, rel);
+    const to = join(target, rel);
+    mkdirSync(dirname(to), { recursive: true, mode: 0o700 });
+    const staging = to + ".migrating";
+    copyFileSync(from, staging);
+    const expect = rel.split("/").pop();
+    if (sha256File(staging) !== expect) {
+      rmSync(staging, { force: true });
+      throw domainError("sha_mismatch", "复制校验失败：" + rel);
+    }
+    renameSync(staging, to);
+    copied += 1;
+    if (copied % 20 === 0 || copied === total) announce("running", copied);
+  }
+  initRoot(target);
+  if (api.config.set) api.config.set({ "store.rootPath": target });
+  else throw domainError("store_not_ready", "配置中心不可用，无法切换根路径");
+  announce("done", copied);
+  return { ok: true, source, target, files: copied, bytes: needed };
+
+  function announce(state, done) {
+    try {
+      api.emit("resources.op", { op: "relocate", state, total, done });
+    } catch {
+      /* 事件失败不影响迁移 */
+    }
+  }
+}
+
+/**
+ * 打开对象库：默认根不存在时自动建库（首次使用零交互），
+ * 只有用户显式配置了不可用的路径才报错。
+ */
+export function openStore(api) {
+  let probe = probeStore(api);
+  if (probe.state === "uninit") {
+    try {
+      initRoot(probe.rootPath);
+    } catch (e) {
+      throw domainError("store_unwritable", "无法创建对象库根目录：" + ((e && e.message) || e));
+    }
+    probe = probeStore(api);
+  }
+  return probe;
 }
 
 /** 根必须 ready，否则写操作直接拒绝。 */
 export function requireReadyStore(api) {
-  const probe = probeStore(api);
+  const probe = openStore(api);
   if (probe.state !== "ready") {
     const map = {
-      uninit: ["store_not_ready", "还没有选择资源库根路径"],
+      uninit: ["store_not_ready", "对象库根目录尚未就绪"],
       offline: ["store_offline", "根目录不可访问，可能被移动或拔盘"],
       readonly: ["store_readonly", "根目录不可写"],
       mismatch: ["store_mismatch", "根目录的布局版本与当前插件不一致"],
