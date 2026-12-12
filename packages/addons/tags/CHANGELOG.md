@@ -1,7 +1,15 @@
 # 标签插件 CHANGELOG
 
-> 包名：`dsh-workbench-tags`；当前版本：1.10.16（以 `package.json` 为准）。
+> 包名：`dsh-workbench-tags`；当前版本：1.10.17（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 1.10.17 — 2026-12-12
+
+- 配置分组改为多级层级：配置声明改用 `DomainConfigGroupDecl.parent` 声明上下级，不再是一层平铺。
+- 顶层收敛为「界面 / 列表 / 统计 / 数据」四组：`ui.page`（背景透明）、`ui.feedback`（删除确认、提示时长）、
+  `form` 并入 `list`、`stats.display`（展示与默认）、`stats.stale`（沉睡标签）；各项 `group` 按新层级归位，
+  id、默认值、类型与条件均未改。
+- 纯声明改动，配置值、默认值与宿主配置页渲染逻辑均无变化，升级后无需迁移。
 
 ## 1.10.16 — 2026-12-12
 

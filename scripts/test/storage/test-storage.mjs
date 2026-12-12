@@ -113,8 +113,10 @@ db.exec("DROP TRIGGER reject_mapping_insert; DROP TRIGGER reject_mapping_update"
 // ── 配置：声明交给宿主，读取走 api.config.values()，旧 action 变兼容层 ──
 // 声明形状自检（宿主 register 时已校验过一遍，这里守住事实源不被改坏）。
 const decl = configDecl();
-assert.equal(decl.groups.length, 3);
-assert.deepEqual(decl.groups.map((g) => g.key), ["ui", "list", "data"]);
+assert.equal(decl.groups.length, 5, "界面组下再分外观与交互两个子组");
+assert.deepEqual(decl.groups.map((g) => g.key), ["ui", "ui.appearance", "ui.interaction", "list", "data"]);
+assert.deepEqual(decl.groups.filter((g) => g.parent).map((g) => [g.key, g.parent]),
+  [["ui.appearance", "ui"], ["ui.interaction", "ui"]], "子组的上级必须是界面组");
 assert.equal(decl.items.length, 10);
 for (const item of decl.items) {
   assert.ok(decl.groups.some((g) => g.key === item.group), item.key + " 必须落在已声明分组");

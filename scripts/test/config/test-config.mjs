@@ -50,6 +50,24 @@ for (const entry of DOMAINS) {
   assert(Array.isArray(decl.items) && decl.items.length >= entry.minItems,
     entry.domain + " 配置项不少于 " + entry.minItems + "，实际 " + decl.items.length);
 
+  // 1.1 分组层级：parent 必须指向存在的分组、不能自指、链上不能成环（宿主 register 会拦，
+  // 这里再守一遍，避免某个插件把声明改坏后要等到装进 profile 才发现）。
+  const groupKeys = new Set(decl.groups.map((g) => g.key));
+  assert(groupKeys.size === decl.groups.length, entry.domain + " 的分组 key 有重复");
+  for (const group of decl.groups) {
+    if (!group.parent) continue;
+    assert(groupKeys.has(group.parent), entry.domain + " 的分组 " + group.key + " 指向不存在的上级 " + group.parent);
+    assert(group.parent !== group.key, entry.domain + " 的分组 " + group.key + " 以自己为上级");
+    const trail = new Set();
+    let cursor = group.parent;
+    while (cursor) {
+      assert(!trail.has(cursor), entry.domain + " 的分组 " + group.key + " 的上级链成环：" + cursor);
+      trail.add(cursor);
+      const up = decl.groups.find((g) => g.key === cursor);
+      cursor = up && up.parent;
+    }
+  }
+
   const keys = new Set();
   for (const item of decl.items) {
     assert(typeof item.key === "string" && item.key, entry.domain + " 的配置项缺 key");

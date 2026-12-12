@@ -505,18 +505,38 @@ var CSS = [
   ".wbh-domain-pane{min-width:0}",
   // 窄屏：目录退化为一行横向 chips（沿用数据页先例），右侧单域内容占满宽度。
   "@media (max-width:900px){.wbh-domains-split{grid-template-columns:minmax(0,1fr)}.wbh-domain-list{flex-direction:row;position:static;max-height:none;overflow-x:auto;overflow-y:hidden;padding:4px}.wbh-domain-item{width:auto;flex:0 0 auto;white-space:nowrap}.wbh-domain-item-meta{flex-wrap:nowrap}.wbh-domain-item.is-host{margin:0 6px 0 0;border-bottom-color:transparent}}",
-  // 分组头要和组内每条配置拉开层级：分组做成带强调色的标题条，配置项退回普通行。
   // 云端设置卡嵌在宿主条目里：降一档底色，避免和右侧主卡片形成「卡中卡」的双层描边。
   ".wbh-domain-card .wb-card{margin-top:14px;background:color-mix(in oklab,currentColor 2%,transparent)}",
-  ".wbh-domain-card .wb-disc{margin-top:14px;border:1px solid var(--wb-line);border-radius:10px;overflow:hidden;background:color-mix(in oklab,currentColor 2%,transparent)}",
-  // 分组头：左侧强调色竖条 + 着色底 + 更重字重，和组内配置项（普通行、常规字重）形成两层层级。
-  ".wbh-domain-card .wb-disc>summary{padding:9px 12px 9px 12px;font-size:13px;font-weight:700;letter-spacing:.02em;background:color-mix(in oklab,var(--wb-accent) 14%,transparent);box-shadow:inset 3px 0 0 var(--wb-accent);border-bottom:1px solid color-mix(in oklab,var(--wb-accent) 26%,var(--wb-line))}",
-  ".wbh-domain-card .wb-disc:not([open])>summary{border-bottom-color:transparent}",
-  ".wbh-domain-card .wb-disc>summary:hover{background:color-mix(in oklab,var(--wb-accent) 19%,transparent)}",
-  ".wbh-domain-card .wb-disc>summary:focus-visible{outline:2px solid var(--wb-accent);outline-offset:-2px}",
-  ".wbh-domain-card .wb-disc-title{font-size:13px}",
-  ".wbh-domain-card .wb-disc-body{padding:0 12px 4px}",
-  ".wbh-domain-card .wb-disc-meta{font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;background:color-mix(in oklab,var(--wb-accent) 18%,transparent);color:color-mix(in oklab,currentColor 78%,var(--wb-accent));opacity:1}",
+  // 层级导航：左侧分组树 + 右侧当前分组内容。缩进表达层级，选中态用强调色底；
+  // 窄档隐藏左树（目录已占同一屏），靠面包屑与子分组入口逐层钻进。
+  ".wbh-cfg-pane{display:flex;flex-direction:column;gap:10px}",
+  ".wbh-cfg-split{display:grid;grid-template-columns:minmax(0,208px) minmax(0,1fr);gap:14px;align-items:start}",
+  ".wbh-cfg-tree{display:flex;flex-direction:column;gap:1px;padding:5px;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-card);position:sticky;top:8px;max-height:62vh;overflow:auto}",
+  ".wbh-cfg-tree-row{display:flex;align-items:center;gap:4px;width:100%;padding:6px 8px;border:0;border-radius:7px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}",
+  ".wbh-cfg-tree-row:hover{background:color-mix(in oklab,currentColor 6%,transparent)}",
+  ".wbh-cfg-tree-row:focus-visible{outline:2px solid var(--wb-accent);outline-offset:-2px}",
+  ".wbh-cfg-tree-row[aria-selected=\"true\"]{background:color-mix(in oklab,var(--wb-accent) 16%,transparent);color:color-mix(in oklab,currentColor 82%,var(--wb-accent));font-weight:640}",
+  ".wbh-cfg-caret{display:inline-block;flex:0 0 12px;width:12px;font-size:10px;line-height:1;opacity:.55}",
+  ".wbh-cfg-caret.is-empty{opacity:0}",
+  ".wbh-cfg-tree-name{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px}",
+  ".wbh-cfg-count{flex:0 0 auto;font-size:11px;font-weight:600;opacity:.62}",
+  ".wbh-cfg-node{display:flex;flex-direction:column;gap:8px;min-width:0}",
+  ".wbh-cfg-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:11.5px;opacity:.85}",
+  ".wbh-cfg-crumb{padding:1px 2px;border:0;border-radius:4px;background:none;color:inherit;font:inherit;cursor:pointer}",
+  ".wbh-cfg-crumb:hover{color:var(--wb-accent);text-decoration:underline}",
+  ".wbh-cfg-crumb.is-current{font-weight:640;opacity:1;cursor:default;text-decoration:none}",
+  ".wbh-cfg-crumb-sep{opacity:.45}",
+  ".wbh-cfg-node-head{display:flex;align-items:baseline;gap:8px}",
+  ".wbh-cfg-node-head h4{margin:0;font-size:14px;font-weight:700}",
+  ".wbh-cfg-subtitle{margin-bottom:4px;font-size:11.5px;font-weight:640;opacity:.7}",
+  ".wbh-cfg-children{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}",
+  ".wbh-cfg-child{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border:1px solid var(--wb-line);border-radius:9px;background:color-mix(in oklab,currentColor 2%,transparent);color:inherit;font:inherit;text-align:left;cursor:pointer}",
+  ".wbh-cfg-child:hover{border-color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 8%,transparent)}",
+  ".wbh-cfg-child:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+  ".wbh-cfg-child-name{font-size:12.5px;font-weight:640}",
+  ".wbh-cfg-child-meta{overflow:hidden;font-size:11px;opacity:.62;text-overflow:ellipsis;white-space:nowrap}",
+  ".wbh-cfg-rows{display:flex;flex-direction:column}",
+  "@media (max-width:900px){.wbh-cfg-split{grid-template-columns:minmax(0,1fr)}.wbh-cfg-tree{display:none}.wbh-cfg-node{gap:10px}}",
   ".wbh-domain-card .wbh-config-label{font-size:13px;font-weight:520}",
   ".wbh-domain-card .wbh-config-row{padding:11px 0;border-top:1px solid color-mix(in oklab,currentColor 8%,transparent)}",
   ".wbh-domain-card .wbh-config-row:first-child{border-top:0}",
@@ -791,7 +811,7 @@ var NARROW_SHELL = [
 ];
 
 var AUTO_CSS = require("../automation/styles.cjs");
-// 折叠面板样式（.wb-disc）来自共享层，宿主此前没有用到；配置页分组折叠要它，故一并注入。
+// 折叠面板样式（.wb-disc）来自共享层：窄档配置面板与云同步面板仍在用，故一并注入。
 var DISC_CSS = require("../../../addons/lib/disclosure-styles.cjs");
 // 密度层 token（控件基线与语义尺寸）：宿主注入一次，插件与弹层共用同一套映射。
 var DENSITY_CSS = require("../../../addons/lib/density-tokens.cjs");

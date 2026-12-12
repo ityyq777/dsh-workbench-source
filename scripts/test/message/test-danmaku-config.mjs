@@ -32,7 +32,8 @@ const hostActions = createHostConfigActions(center);
 // ── 1. 声明：映射自现有 ITEMS/GROUPS，且能过宿主校验 ──
 const decl = configMod.configDecl();
 validateConfigDecl(DOMAIN, decl);
-assert(decl.groups.length === 3 && decl.items.length === 13, "声明 3 组 13 项：" + decl.groups.length + "/" + decl.items.length);
+assert(decl.groups.length === 7 && decl.items.length === 13, "声明 7 组 13 项：" + decl.groups.length + "/" + decl.items.length);
+assert(decl.groups.filter((g) => !g.parent).length === 3, "顶层仍是 3 个分组（播放 / 外观 / 桌面）");
 const byKey = Object.fromEntries(decl.items.map((item) => [item.key, item]));
 assert(byKey.enabled.uiType === "switch" && byKey.enabled.valueType === "boolean", "bool → switch/boolean");
 assert(byKey.intervalMs.uiType === "slider" && byKey.intervalMs.valueType === "number", "int → slider/number");

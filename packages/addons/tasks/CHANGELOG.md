@@ -1,7 +1,15 @@
 # 任务插件 CHANGELOG
 
-> 包名：`dsh-workbench-tasks`；当前版本：5.20.5（以 `package.json` 为准）。
+> 包名：`dsh-workbench-tasks`；当前版本：5.20.6（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 5.20.6 — 2026-12-12
+
+配置分组改为多级：顶层收敛为「界面 / 列表 / 新建 / 统计」四组，配置页改用左树 + 面包屑的层级导航。
+
+- 分组树：`list` 降级为纯容器，新增子分组 `list.rows`（记录页）；`data` 挂到 `list` 下；`stats` 保留本层通用项并新增子分组 `stats.recent`（最近任务）。
+- 配置项归位：`list.pageSize`、`list.sort` 移入 `list.rows`；`stats.recentPublishLimit` 等四个「最近…条数」移入 `stats.recent`；配置项 key、默认值、类型、条件与中英文案均未改动。
+- `configDecl()` 的分组声明补 `parent` 字段，交给宿主配置页的层级导航；原有分组 id 除新增子分组外保持不变。
 
 ## 5.20.5 — 2026-12-12
 
@@ -272,4 +280,3 @@
 - 标签筛选列表体改用共享 filter-checklist（搜索 + 滚动分页 + 三态文案）。
 
 > 当前版本 5.13.5 的变更未写入原源码注释，按“原样迁移”原则不补写；发版时请在此追加。
-

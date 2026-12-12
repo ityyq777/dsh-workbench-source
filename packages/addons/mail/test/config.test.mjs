@@ -23,6 +23,8 @@ import {
 import * as configModule from '../lib/infra/config.js';
 
 const DEFAULTS = {
+  // 0.16.4 新增：页面背景透明（显示类偏好），默认不开。
+  'ui.pageTransparent': false,
   'images.remote': true,
   'display.html': true,
   'display.mailTheme': 'original',
@@ -73,7 +75,13 @@ test('configDecl 是一份能通过宿主校验的声明', () => {
   assert.ok(Array.isArray(decl.items) && decl.items.length > 0, 'items 不能为空');
 
   const groupKeys = decl.groups.map((g) => g.key);
-  assert.deepEqual(groupKeys, ['images', 'display', 'read', 'list', 'autosync', 'debug']);
+  assert.deepEqual(groupKeys, ['reading', 'display', 'images', 'read', 'list', 'autosync', 'debug']);
+  // 分组可以再套分组：上级必须存在，且链上不能成环。
+  for (const group of decl.groups) {
+    if (!group.parent) continue;
+    assert.ok(groupKeys.includes(group.parent), group.key + ' 的上级不存在：' + group.parent);
+    assert.notEqual(group.parent, group.key, group.key + ' 不能以自己为上级');
+  }
   assert.equal(new Set(groupKeys).size, groupKeys.length, 'group key 必须唯一');
   for (const group of decl.groups) {
     assert.ok(group.key, 'group key 不能为空');

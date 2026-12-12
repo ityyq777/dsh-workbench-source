@@ -15,8 +15,14 @@ export const DOMAIN = "storage";
 export const SCHEMA_VERSION = 1;
 const GROUPS = [
   { id: "ui", zh: "界面", en: "Interface" },
+  // 「界面」按「看到的观感」与「动手后的反馈」再分一层：前两项只影响页面与正文怎么显示，
+  // 后两项决定点击是否二次确认、库存何时标偏低，语义上确实分得开。
+  { id: "ui.appearance", parent: "ui", zh: "外观与正文", en: "Appearance & body" },
+  { id: "ui.interaction", parent: "ui", zh: "交互与提示", en: "Interaction & hints" },
   { id: "list", zh: "列表", en: "List" },
   { id: "data", zh: "数据", en: "Data" },
+  // 「列表」「数据」各只有 3 项，分别就是分页/排序与分页/显示两件事，拆子层后叶子只剩一项，
+  // 反而多一次点击，所以保持扁平；顶层的分组本身也可以同时有子组和直属配置项。
 ];
 
 const option = (value) => ({ value, zh: String(value), en: String(value) });
@@ -24,7 +30,7 @@ const option = (value) => ({ value, zh: String(value), en: String(value) });
 const ITEMS = [
   {
     // 底色归属主自己：宿主进储物页时读这一项，true 才把页面外壳换成只剩主题底层。
-    id: "ui.pageTransparent", group: "ui", type: "bool", surface: "ui", apply: "mount", default: false,
+    id: "ui.pageTransparent", group: "ui.appearance", type: "bool", surface: "ui", apply: "mount", default: false,
     zh: "背景透明", en: "Transparent background",
     hintZh: "打开后储物页只留主题底层，皮肤壁纸透出来；卡片与表格仍有自己的底色",
     hintEn: "When on, the page keeps only the base layer so the skin wallpaper shows through; cards and tables keep their own background",
@@ -64,7 +70,7 @@ const ITEMS = [
   },
   {
     id: "ui.bodyMode",
-    group: "ui",
+    group: "ui.appearance",
     type: "enum",
     default: "markdown",
     zh: "正文初始显示模式",
@@ -78,7 +84,7 @@ const ITEMS = [
   },
   {
     id: "ui.confirmDelete",
-    group: "ui",
+    group: "ui.interaction",
     type: "bool",
     default: true,
     zh: "删除前确认",
@@ -88,7 +94,7 @@ const ITEMS = [
   },
   {
     id: "ui.lowStockThreshold",
-    group: "ui",
+    group: "ui.interaction",
     type: "int",
     default: 3,
     min: 0,
@@ -158,12 +164,13 @@ function valueTypeOf(item) {
 
 /**
  * 把 GROUPS/ITEMS 映射成宿主的 DomainConfigDecl；宿主注册时会校验
- * （分组必须存在、枚举必须有 options、switch/slider 的类型与默认值）。
+ * （分组必须存在、parent 必须指向本域分组且不成环、枚举必须有 options、
+ * switch/slider 的类型与默认值）。
  */
 export function configDecl() {
   return {
     groups: GROUPS.map(function (group, index) {
-      return { key: group.id, title: group.zh, order: index };
+      return { key: group.id, title: group.zh, order: index, parent: group.parent };
     }),
     items: ITEMS.map(function (item, index) {
       const decl = {

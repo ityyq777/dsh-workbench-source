@@ -265,7 +265,8 @@ assert(typeof configMod.configDecl === "function" && typeof configMod.bindHostCo
 const decl = configMod.configDecl();
 // 直接用宿主校验器：分组存在、枚举带 options、switch/slider 类型与默认值都必须过关。
 validateConfigDecl("wb-addon-tags", decl);
-assert(decl.groups.length === 5 && decl.items.length === 14, "配置声明 5 组 14 项：" + decl.groups.length + "/" + decl.items.length);
+assert(decl.groups.length === 9 && decl.items.length === 14, "配置声明 9 组 14 项：" + decl.groups.length + "/" + decl.items.length);
+assert(decl.groups.filter((g) => !g.parent).length === 4, "顶层分组 4 个（界面 / 列表 / 统计 / 数据）");
 const byKey = Object.fromEntries(decl.items.map(function (item) { return [item.key, item]; }));
 assert(byKey["ui.confirmDelete"].uiType === "switch" && byKey["ui.confirmDelete"].valueType === "boolean", "bool → switch/boolean");
 assert(byKey["stats.staleDays"].uiType === "slider" && byKey["stats.staleDays"].valueType === "number", "int → slider/number");
@@ -318,7 +319,7 @@ mod.apply({
 });
 assert(seenDefs.length === 1, "apply 注册了一个域");
 const def = seenDefs[0];
-assert(def.config && def.config.items.length === 14 && def.config.groups.length === 5, "registerDomain 带上 config 声明");
+assert(def.config && def.config.items.length === 14 && def.config.groups.length === 9, "registerDomain 带上 config 声明（含 5 个子组）");
 assert(def.views.every(function (v) { return v.id !== "config"; }), "插件不再声明 config 视图");
 assert(def.sync.tables.every(function (t) { return t.name !== "tag_config_scheme"; }), "同步声明不含旧配置表");
 assert(def.tables.indexOf("tag_config_scheme") === -1, "域表清单不含旧配置表");

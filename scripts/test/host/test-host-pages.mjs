@@ -81,6 +81,8 @@ assertRenderable(HostPages.configPage(deps), "配置页");
 
 const readyState = {
   ready: true,
+  // 真回执的 groups 是 { id, label }（HOST_CONFIG_GROUPS 按序给出），配置页据此建层级树。
+  groups: [{ id: "审计", label: "审计" }],
   items: [
     { id: "audit.recordReads", group: "审计", label: "记录读取", description: "是否记录读操作", type: "boolean" },
     { id: "audit.retentionDays", group: "审计", label: "保留天数", description: "默认 180", type: "number", min: 7, max: 3650, step: 1 },
@@ -99,10 +101,11 @@ assert.ok(readyPanel, "配置页必须挂载主从面板");
 assert.ok(readyPanel.host && readyPanel.host.key, "宿主项必须作为目录项交给主从面板");
 assert.equal(readyPanel.host.key, "wb-shell", "宿主项使用固定 key，避免和业务域撞键");
 assert.ok(readyPanel.host.pane, "宿主项必须带右栏内容");
-assertRenderable(readyPanel.host.pane, "宿主配置面板", 3);
+// 右栏是层级面板组件，内部由它自己渲染树与内容区，这里只确认元素类型可渲染。
+assertRenderable(readyPanel.host.pane, "宿主配置面板", 1);
 assert.ok(
-  elements(readyPanel.host.pane, n => n.props?.title === "审计").length > 0,
-  "宿主项右栏必须把审计分组交给折叠面板",
+  readyPanel.host.pane.props.groups.some((g) => g.key === "审计" && g.title === "审计"),
+  "宿主项右栏必须把回执里的分组转成层级节点：" + JSON.stringify(readyPanel.host.pane.props.groups),
 );
 
 // 业务域配置区块：宿主 action 回执是 { ok, result } 外壳，页面必须先解包，
@@ -135,11 +138,27 @@ const paneData = {
   overrides: { "num.n": 3 }, schemes: [], activeSchemeId: null,
 };
 const paneProps = { t: domainT, data: paneData, busy: false, lang: "zh", onSave() {}, onReset() {}, onScheme() {} };
-const paneClosed = DomainsMod.domainPane(paneProps);
-assert.equal(elements(paneClosed, n => n.props?.className === "wbh-config-row").length, 1, "条件不满足的插件配置项不应渲染");
+// 层级导航下「项」只在选到具体分组时才出现，所以这里把右栏真渲染一遍并指定选中的分组。
+const ConfigPane = require("../../../packages/shell/client/pages/config/config-pane.cjs");
+const paneCopy = { groups: "配置分组", rootTitle: "配置分组", childrenTitle: "子分组", crumbLabel: "配置层级", metaFormat: "{n} 项", empty: "none" };
+function renderDomainPane(extra) {
+  return renderToString(React.createElement(ConfigPane.ConfigGroupedPane, Object.assign({
+    React, lang: "zh", t: domainT, initialKey: "g", copy: paneCopy,
+    groups: paneData.declared.groups, items: paneData.declared.items,
+    values: paneData.values, overrides: paneData.overrides,
+    looseTitle: domainT.groupDefault, resetLabel: domainT.resetDefault,
+    onSave() {}, onReset() {},
+  }, extra)));
+}
+const rowCount = (html) => (html.match(/wbh-config-row/g) || []).length;
+assert.equal(rowCount(renderDomainPane()), 1, "条件不满足的插件配置项不应渲染");
 paneData.values["switch.on"] = true;
-const paneOpen = DomainsMod.domainPane(paneProps);
-assert.equal(elements(paneOpen, n => n.props?.className === "wbh-config-row").length, 2, "条件满足后插件配置项回来");
+assert.equal(rowCount(renderDomainPane()), 2, "条件满足后插件配置项回来");
+// 根视图只列顶层分组入口，不预先铺开所有配置行。
+const rootPaneHtml = renderDomainPane({ initialKey: "" });
+assert.equal(rowCount(rootPaneHtml), 0, "根视图不应直接铺开配置行");
+assert.ok(rootPaneHtml.includes("wbh-cfg-tree") && rootPaneHtml.includes("wbh-cfg-child"), "根视图应给出层级树与子分组入口");
+assert.ok(rootPaneHtml.includes("2 项"), "分组入口应带子树项数：" + rootPaneHtml.slice(0, 300));
 
 let hasDomainsBlock = false;
 walk(HostPages.configBody(deps, noopView), (node) => { if (node.type === DomainsMod.DomainsConfig) hasDomainsBlock = true; });
@@ -163,17 +182,23 @@ const dataHtml = renderToString(HostPages.dataPage(realDeps));
 assert.ok(dataHtml.includes("wbh-data"), "数据页应渲染出共享数据视图：" + dataHtml.slice(0, 200));
 assert.ok(dataHtml.includes("wb-page-head"), "数据页应带页头");
 
+// 根视图：左树 + 顶层分组入口，不铺开配置行。
 const configHtml = renderToString(HostPages.configBody(realDeps, noopView));
-assert.ok(configHtml.includes("wbctl-switch"), "配置页应渲染共享开关控件");
-assert.ok(configHtml.includes("wbctl-num"), "配置页应渲染共享数字输入");
-assert.ok(configHtml.includes('role="switch"'), "开关应是 role=switch");
-assert.ok(configHtml.includes('value="120"'), "数字输入应带出当前值");
-assert.ok(configHtml.includes("wb-disc"), "宿主各板块应统一使用共享折叠面板");
-assert.ok(configHtml.includes("wbh-config-group"), "宿主折叠块复用主从面板的分组钩子");
+assert.ok(configHtml.includes("wbh-cfg-tree") && configHtml.includes('role="tree"'), "宿主配置改为左树 + 右栏的层级导航");
+assert.ok(!configHtml.includes("wb-disc"), "配置页不再用折叠面板装分组");
+assert.ok(configHtml.includes("wbh-cfg-child") && configHtml.includes("审计"), "根视图应列出顶层分组入口");
+// 选到「审计」分组：组内配置行才渲染，控件仍是共享件。
+const auditHtml = renderToString(HostPages.configBody(realDeps, Object.assign({}, noopView, { initialKey: "审计" })));
+assert.ok(auditHtml.includes("wbctl-switch"), "选到分组应渲染共享开关控件");
+assert.ok(auditHtml.includes("wbctl-num"), "选到分组应渲染共享数字输入");
+assert.ok(auditHtml.includes('role="switch"'), "开关应是 role=switch");
+assert.ok(auditHtml.includes('value="120"'), "数字输入应带出当前值");
+assert.ok(auditHtml.includes("wbh-cfg-crumbs"), "选到分组应显示面包屑");
 
 // 宿主三个板块（审计/数据备份/云端）都要收进折叠面板，云端用 bare 模式避免双层卡片。
 const foldedState = {
   ready: true,
+  groups: [{ id: "审计", label: "审计" }, { id: "数据备份", label: "数据备份" }, { id: "云端", label: "云端" }],
   items: [
     { id: "audit.recordReads", group: "审计", label: "记录读取", type: "boolean" },
     { id: "backup.exportFormat", group: "数据备份", label: "默认导出格式", type: "select" },
@@ -182,9 +207,16 @@ const foldedState = {
   values: {}, overrides: {}, schemes: [], scheme: null, error: "",
 };
 const foldedHtml = renderToString(HostPages.configBody(realDeps, { state: foldedState, busy: false, toast: "", onSave: () => {}, onReset: () => {} }));
-assert.ok((foldedHtml.match(/class="wb-disc/g) || []).length >= 3, "审计/数据备份/云端三块都应是折叠面板：" + foldedHtml.slice(0, 300));
-assert.ok(foldedHtml.includes("数据备份") && foldedHtml.includes("审计") && foldedHtml.includes("cloud_card_title"), "三个板块标题都要在折叠头里");
-assert.ok(foldedHtml.includes("wbh-cloud-block"), "云端块在折叠面板内用 bare 模式渲染");
+assert.ok(!foldedHtml.includes("wb-disc"), "三个板块不再收进折叠面板：" + foldedHtml.slice(0, 300));
+assert.ok(
+  foldedHtml.includes("数据备份") && foldedHtml.includes("审计") && foldedHtml.includes("云端"),
+  "三个板块都要在层级树里",
+);
+assert.ok(!foldedHtml.includes("wbh-cloud-block"), "云端卡只在选到「云端」节点时才渲染，不在根视图预加载");
+// 选到「云端」节点：云端同步卡用 bare 模式塞进右栏，避免双层卡片。
+const cloudState = { state: Object.assign({}, foldedState, { schemes: [], scheme: null }), busy: false, toast: "", initialKey: "云端", onSave: () => {}, onReset: () => {} };
+const cloudHtml = renderToString(HostPages.configBody(realDeps, cloudState));
+assert.ok(cloudHtml.includes("wbh-cloud-block"), "「云端」节点应渲染云端同步卡：" + cloudHtml.slice(0, 300));
 
 function ConfigPageWrapper() {
   return HostPages.configPage(realDeps);
@@ -247,7 +279,7 @@ try {
 
 // 配置卡读取已保存模式，选择草稿不写入；只有保存按钮提交连接参数。
 const CloudSettings = require("../../../packages/shell/client/pages/account/cloud-settings.cjs");
-assert.ok(configHtml.includes("wbh-cloud-block"), "配置页必须挂载云端类型编辑器（折叠块内 bare 渲染）");
+assert.ok(cloudHtml.includes("wbh-cloud-block"), "选到「云端」节点必须挂载云端类型编辑器（bare 渲染，避免双层卡片）");
 function mountHooks() {
   const state = [];
   let cursor = 0, first = true;
@@ -280,6 +312,7 @@ for (const saved of [undefined, 'none', 'private', 'shared']) {
 // 循环关闭时间隔锁住并给原因，仅本机时整组策略不可用——合并后仍要能看出「为什么不能改」。
 const cfgState = {
   ready: true, error: "", schemes: [], scheme: null, overrides: {}, toast: "",
+  groups: [{ id: "数据备份", label: "数据备份" }, { id: "云端", label: "云端" }],
   items: [
     { id: "backup.exportFormat", type: "select", group: "数据备份", label: "默认导出格式", description: "", default: "zip" },
     { id: "cloud.conflictLimit", type: "number", group: "云端", label: "冲突列表条数", description: "", default: 20, min: 1, max: 100 },
@@ -293,9 +326,10 @@ const cfgView = { state: cfgState, busy: false, toast: "", onSave() {}, onReset(
 const cfgTree = HostPages.configBody(deps, cfgView);
 const cfgHost = elements(cfgTree, n => n.type === DomainsMod.DomainsConfig)[0].host;
 const cfgPane = cfgHost.pane;
-assert.equal(elements(cfgPane, n => n.props?.children === "云端").length, 0, "「云端」分组不应再单独出卡");
-assert.ok(elements(cfgPane, n => n.props?.title === "数据备份").length, "其它分组仍要独立成折叠块");
-const cloudCardEl = elements(cfgPane, n => n.type === CloudSettings)[0];
+// 层级导航下「云端」是树上的一个节点，不再作为顶层卡片出现，卡片由 nodeViews 顶替。
+assert.ok(!elements(cfgPane, n => n.props?.children === "云端").length, "「云端」分组不应再单独出卡");
+assert.deepEqual(cfgPane.props.groups.map((g) => g.key), ["数据备份", "云端"], "两个分组都要作为层级节点交给导航");
+const cloudCardEl = elements(cfgPane.props.nodeViews["云端"](), n => n.type === CloudSettings)[0];
 assert.ok(cloudCardEl && typeof cloudCardEl.preferenceRows === "function", "云端类型卡应接收偏好行");
 // 条件不满足 → 整行不渲染（不是禁用）；条件满足后回来，已保存值仍在。
 const closedRows = cloudCardEl.preferenceRows({});
@@ -681,14 +715,21 @@ const snapshot = {
   activeSchemeId: null,
   localOnly: false,
 };
-const paneHtml = renderToString(React.createElement(DomainsMod.domainPane, {
+const paneProps2 = {
   t: domCopy, lang: "zh", busy: false, data: snapshot,
   schemeCopy: {}, onSave: () => {}, onReset: () => {}, onScheme: () => {},
-}));
-assert.ok(paneHtml.includes("列表"), "右栏应渲染分组标题：" + paneHtml.slice(0, 200));
-assert.ok(paneHtml.includes("每页条数") && paneHtml.includes("紧凑模式"), "右栏应渲染组内配置项");
-assert.ok(paneHtml.includes("wb-disc"), "分组应复用共享折叠面板（<details class=wb-disc>）");
-assert.ok(paneHtml.includes("恢复默认"), "被覆盖的配置项应给出恢复默认入口");
+};
+// 根视图：左树列出分组，右栏给子组入口，不铺开配置行。
+const paneHtml = renderToString(React.createElement(DomainsMod.domainPane, paneProps2));
+assert.ok(paneHtml.includes("wbh-cfg-tree") && paneHtml.includes('role="tree"'), "右栏应给出分组层级树：" + paneHtml.slice(0, 300));
+assert.ok(paneHtml.includes("列表"), "层级树应渲染分组标题");
+assert.ok(paneHtml.includes("wbh-cfg-child") && paneHtml.includes("2 项"), "根视图应列出子分组入口与子树项数");
+assert.ok(!paneHtml.includes("wb-disc"), "分组不再用共享折叠面板装");
+// 选到该分组：面包屑 + 组内配置行 + 被覆盖项的恢复默认入口。
+const groupHtml = renderToString(React.createElement(DomainsMod.domainPane, Object.assign({ initialKey: "list" }, paneProps2)));
+assert.ok(groupHtml.includes("每页条数") && groupHtml.includes("紧凑模式"), "选中分组应渲染组内配置项");
+assert.ok(groupHtml.includes("wbh-cfg-crumbs"), "选中分组应显示面包屑");
+assert.ok(groupHtml.includes("恢复默认"), "被覆盖的配置项应给出恢复默认入口");
 
 // 懒加载口径：只对选中的域发 wb.configCenterGet，mount 时不能把每个域都拉一遍。
 const domainsSrc = require("node:fs").readFileSync(new URL("../../../packages/shell/client/host/host-config-domains.cjs", import.meta.url), "utf8");
@@ -703,7 +744,12 @@ assert.ok(domainsSrc.includes("if (!selected || selected === hostKey) return;"),
 const hostCss = require("../../../packages/shell/client/styles/styles.cjs");
 assert.ok(hostCss.includes(".wbh-domains-split{display:grid;grid-template-columns:minmax(0,212px) minmax(0,1fr)"), "左栏应为 212px 级固定列");
 assert.ok(hostCss.includes("@media (max-width:900px)") && hostCss.includes(".wbh-domain-list{flex-direction:row"), "≤900px 应退化为横向 chips");
-assert.ok(hostCss.includes(".wb-disc>summary"), "折叠面板共享样式必须随宿主样式一起注入");
+assert.ok(hostCss.includes(".wbh-cfg-split{display:grid"), "配置页层级导航样式必须随宿主样式一起注入");
+assert.ok(hostCss.includes(".wbh-cfg-crumb"), "面包屑样式必须随宿主样式一起注入");
+assert.ok(
+  hostCss.includes("@media (max-width:900px)") && /\.wbh-cfg-tree\{display:none/.test(hostCss),
+  "≤900px 应隐藏分组树，靠面包屑与子组入口钻取",
+);
 // 只检查本次新增的主从布局样式：颜色必须全部走主题 token，不能写死色值。
 const splitCss = hostCss.split("\n").filter((line) => /\.wbh-domain(?:-split|-list|-item|-pane)/.test(line)).join("\n");
 assert.ok(splitCss.length > 200, "主从布局样式应已注入：" + splitCss.length);

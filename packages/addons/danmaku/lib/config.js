@@ -2,13 +2,20 @@
 // 配置项元数据与读取：ITEMS / GROUPS 仍是唯一事实源；「配置项的值」与「配置方案」
 // 由宿主统一配置中心维护（表 host_config_scheme），本插件只在内存里缓存当前生效值。
 // 插件不再建自己的 <域>_config_scheme 表，也不再读写 meta 里的覆盖项。
+// GROUPS 支持 parent 形成多级分组（子组 id 统一写作「父组.含义」），只影响配置页
+// 的层级导航，不改变配置项的取值与读取路径。
 
 export const DOMAIN = "wb-addon-danmaku";
 export const SCHEMA_VERSION = 1;
 
 export const GROUPS = [
+  // 顶层组收敛为「播放 / 外观 / 桌面」，子组只承担细分归位；有直属项的组保持原 id。
   { id: "player", zh: "播放", en: "Playback" },
+  { id: "player.rotation", parent: "player", zh: "轮播节奏", en: "Rotation pacing" },
   { id: "look", zh: "外观", en: "Appearance" },
+  { id: "look.scroll", parent: "look", zh: "滚动与布局", en: "Scroll & layout" },
+  { id: "look.text", parent: "look", zh: "文字", en: "Text" },
+  { id: "look.motion", parent: "look", zh: "动效", en: "Motion" },
   { id: "desktop", zh: "桌面", en: "Desktop" },
 ];
 
@@ -52,7 +59,7 @@ export const ITEMS = [
   },
   {
     id: "intervalMs",
-    group: "player",
+    group: "player.rotation",
     type: "int",
     surface: "ui",
     apply: "runtime",
@@ -66,7 +73,7 @@ export const ITEMS = [
   },
   {
     id: "order",
-    group: "player",
+    group: "player.rotation",
     type: "enum",
     surface: "ui",
     apply: "runtime",
@@ -82,7 +89,7 @@ export const ITEMS = [
   },
   {
     id: "speed",
-    group: "look",
+    group: "look.scroll",
     type: "int",
     surface: "ui",
     apply: "runtime",
@@ -96,7 +103,7 @@ export const ITEMS = [
   },
   {
     id: "lanes",
-    group: "look",
+    group: "look.scroll",
     type: "int",
     surface: "ui",
     apply: "runtime",
@@ -110,7 +117,7 @@ export const ITEMS = [
   },
   {
     id: "band",
-    group: "look",
+    group: "look.scroll",
     type: "enum",
     surface: "ui",
     apply: "runtime",
@@ -127,7 +134,7 @@ export const ITEMS = [
   },
   {
     id: "fontSize",
-    group: "look",
+    group: "look.text",
     type: "int",
     surface: "ui",
     apply: "runtime",
@@ -141,7 +148,7 @@ export const ITEMS = [
   },
   {
     id: "opacity",
-    group: "look",
+    group: "look.text",
     type: "number",
     surface: "ui",
     apply: "runtime",
@@ -155,7 +162,7 @@ export const ITEMS = [
   },
   {
     id: "motion",
-    group: "look",
+    group: "look.motion",
     type: "enum",
     surface: "ui",
     apply: "runtime",
@@ -171,7 +178,7 @@ export const ITEMS = [
   },
   {
     id: "pauseOnInput",
-    group: "look",
+    group: "look.motion",
     type: "bool",
     surface: "ui",
     apply: "runtime",
@@ -229,7 +236,13 @@ function declTypes(item) {
  * 完全由 ITEMS / GROUPS 映射，不另立一套事实源；宿主据此渲染配置页并校验写入。
  */
 export function configDecl() {
-  const groups = GROUPS.map((group, index) => ({ key: group.id, title: group.zh, order: index + 1 }));
+  // parent 原样透传给宿主（缺省即顶层），分组顺序沿用 GROUPS 数组次序。
+  const groups = GROUPS.map((group, index) => ({
+    key: group.id,
+    title: group.zh,
+    order: index + 1,
+    parent: group.parent,
+  }));
   const items = ITEMS.map((item, index) => {
     const types = declTypes(item);
     const decl = {

@@ -71,6 +71,26 @@ export function validateConfigDecl(domain: string, decl: DomainConfigDecl): void
     if (groupKeys.has(key)) fail("配置分组 key 重复：" + domain + " / " + key);
     groupKeys.add(key);
   }
+  // 层级：parent 必须指向本域另一个分组，且不能被自身或后代指回来。深度不设上限，
+  // 但环会让配置页的树构建与面包屑在渲染期打转，所以必须在注册阶段就拒绝。
+  const parentOf = new Map<string, string>();
+  for (const group of groups) {
+    const key = String(group?.key ?? "").trim();
+    const parent = String(group?.parent ?? "").trim();
+    if (!parent) continue;
+    if (parent === key) fail("配置分组的上级不能是自身：" + domain + " / " + key);
+    if (!groupKeys.has(parent)) fail("配置分组的上级不存在：" + domain + " / " + key + " -> " + parent);
+    parentOf.set(key, parent);
+  }
+  for (const key of groupKeys) {
+    const trail = new Set<string>();
+    let cursor: string | undefined = key;
+    while (cursor) {
+      if (trail.has(cursor)) fail("配置分组出现环：" + domain + " / " + key);
+      trail.add(cursor);
+      cursor = parentOf.get(cursor);
+    }
+  }
   const seen = new Set<string>();
   for (const item of items) {
     const key = String(item?.key ?? "").trim();

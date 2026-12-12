@@ -13,12 +13,16 @@
 export const DOMAIN = "sites";
 export const SCHEMA_VERSION = 1;
 const GROUPS = [
+  // 分组按「界面 / 统计 / 数据」三个顶层组织，共两级。
+  // 「界面」自己留背景透明、删除确认、提示时长三项本层通用的外观与反馈项，
+  // 再按页面拆出「列表」「新建」；「数据」是纯容器，数据表与账号保险箱各自成组。
   { id: "ui", zh: "界面", en: "Interface" },
-  { id: "list", zh: "列表", en: "List" },
-  { id: "form", zh: "新建", en: "Create" },
+  { id: "list", parent: "ui", zh: "列表", en: "List" },
+  { id: "form", parent: "ui", zh: "新建", en: "Create" },
   { id: "stats", zh: "统计", en: "Statistics" },
   { id: "data", zh: "数据", en: "Data" },
-  { id: "vault", zh: "账号保险箱", en: "Account vault" },
+  { id: "data.table", parent: "data", zh: "数据表", en: "Table" },
+  { id: "vault", parent: "data", zh: "账号保险箱", en: "Account vault" },
 ];
 
 const SECTIONS = [
@@ -132,7 +136,7 @@ const ITEMS = [
     hintZh: "统计页顶部那排数字卡片", hintEn: "The KPI row at the top of Stats",
   },
   {
-    id: "data.pageSize", group: "data", type: "enum", surface: "ui", apply: "mount", default: 50,
+    id: "data.pageSize", group: "data.table", type: "enum", surface: "ui", apply: "mount", default: 50,
     zh: "数据页每页条数", en: "Data rows per page",
     hintZh: "「数据」视图默认每页显示多少行", hintEn: "Default rows per page in the Data view",
     values: [
@@ -144,12 +148,12 @@ const ITEMS = [
     ],
   },
   {
-    id: "data.showSystemColumns", group: "data", type: "bool", surface: "ui", apply: "mount", default: false,
+    id: "data.showSystemColumns", group: "data.table", type: "bool", surface: "ui", apply: "mount", default: false,
     zh: "显示系统列", en: "Show system columns",
     hintZh: "是否显示 rev / created_at / updated_at / deleted_at", hintEn: "Show rev / created_at / updated_at / deleted_at",
   },
   {
-    id: "data.includeDeleted", group: "data", type: "bool", surface: "ui", apply: "mount", default: false,
+    id: "data.includeDeleted", group: "data.table", type: "bool", surface: "ui", apply: "mount", default: false,
     zh: "包含已删除行", en: "Include deleted rows",
     hintZh: "默认只显示未软删的行", hintEn: "Deleted rows are hidden by default",
   },
@@ -248,13 +252,14 @@ function declOptions(item, valueType) {
 
 /**
  * 把旧 GROUPS/ITEMS 翻译成宿主统一配置中心的声明（DomainConfigDecl）。
- * 这里只做结构映射，合法性由宿主在 registerDomain 时校验；保持纯函数，
+ * 分组可带 parent 形成层级（上级必须存在、不能自指或成环，由宿主注册时校验）；
+ * 这里只做结构映射，非法声明由宿主在 registerDomain 时拒绝；保持纯函数，
  * 测试可以直接断言分组存在、默认值在可选范围内。
  */
 export function configDecl() {
   return {
     groups: GROUPS.map(function (group, index) {
-      return { key: group.id, title: group.zh, order: index };
+      return { key: group.id, title: group.zh, order: index, parent: group.parent };
     }),
     items: ITEMS.map(function (item, index) {
       const valueType = valueTypeOf(item);

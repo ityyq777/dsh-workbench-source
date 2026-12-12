@@ -20,11 +20,17 @@
 export const DOMAIN = "wb-addon-mail";
 export const SCHEMA_VERSION = 1;
 
+// 分组按「顶层 3 个、最深 3 层」组织：parent 指向同域另一个分组的 key，
+// 缺省的即顶层。配置项的 group 只指向分组 key，分组本身既可以有子分组，也可以有直属项。
 const GROUPS = [
-  { id: "images", zh: "图片", en: "Images" },
-  { id: "display", zh: "显示", en: "Display" },
-  { id: "read", zh: "阅读", en: "Reading" },
-  { id: "list", zh: "列表", en: "List" },
+  // 阅读与显示是纯容器（没有直属项），把与「看信」有关的四个组收在它下面。
+  { id: "reading", zh: "阅读与显示", en: "Reading & display" },
+  { id: "display", zh: "显示", en: "Display", parent: "reading" },
+  // 远程图片跟原信排版是一件事（它的 condition 依赖 display.html），所以挂在「显示」之下。
+  { id: "images", zh: "图片", en: "Images", parent: "display" },
+  { id: "read", zh: "阅读", en: "Reading", parent: "reading" },
+  { id: "list", zh: "列表", en: "List", parent: "reading" },
+  // 自动同步与诊断各自独立，保持为顶层分组，直接挂自己的配置项。
   { id: "autosync", zh: "自动同步", en: "Auto-sync" },
   { id: "debug", zh: "诊断", en: "Diagnostics" },
 ];
@@ -160,7 +166,7 @@ function declItem(item, order) {
 export function configDecl() {
   return {
     groups: GROUPS.map(function (group, index) {
-      return { key: group.id, title: group.zh, order: index };
+      return { key: group.id, title: group.zh, order: index, parent: group.parent };
     }),
     items: ITEMS.map(declItem),
   };

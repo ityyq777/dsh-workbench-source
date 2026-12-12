@@ -13,14 +13,20 @@
 export const CONFIG_DOMAIN = "wb-addon-message";
 export const SCHEMA_VERSION = 1;
 
+// 分组支持两级以上：parent 指向本级上级的 key，「提醒」「显示」只做容器，不带直属项。
 const GROUPS = [
-  { id: "sound", zh: "提示音", en: "Sound" },
-  { id: "quiet", zh: "免打扰", en: "Quiet hours" },
-  { id: "retention", zh: "保留期", en: "Retention" },
-  { id: "list", zh: "列表", en: "List" },
-  { id: "float", zh: "悬浮入口", en: "Floating button" },
+  // 提示音与免打扰都只影响收到消息时的提醒，收进同一个顶层容器更好找。
+  { id: "alert", zh: "提醒", en: "Alerts" },
+  { id: "sound", zh: "提示音", en: "Sound", parent: "alert" },
+  { id: "quiet", zh: "免打扰", en: "Quiet hours", parent: "alert" },
+  // 列表、悬浮入口与页面底色都属于界面呈现，收进同一个顶层容器。
+  { id: "display", zh: "显示", en: "Display" },
+  { id: "list", zh: "列表", en: "List", parent: "display" },
+  { id: "float", zh: "悬浮入口", en: "Floating button", parent: "display" },
   // 底色属于页面外壳，不属于某一组业务选项，单独成组放最后。
-  { id: "look", zh: "界面", en: "Interface" },
+  { id: "look", zh: "界面", en: "Interface", parent: "display" },
+  // 保留期管的是已读消息清理，和提醒、显示都无关，留在顶层。
+  { id: "retention", zh: "保留期", en: "Retention" },
 ];
 
 const ITEMS = [
@@ -183,7 +189,9 @@ function declItem(item, order) {
 /** 交给宿主配置中心的声明：分组与配置项都以本文件的 GROUPS / ITEMS 为唯一事实源。 */
 export function configDecl() {
   return {
-    groups: GROUPS.map((group, index) => ({ key: group.id, title: group.zh, order: index })),
+    groups: GROUPS.map(function (group, index) {
+      return { key: group.id, title: group.zh, order: index, parent: group.parent };
+    }),
     items: ITEMS.map((item, index) => declItem(item, index)),
   };
 }

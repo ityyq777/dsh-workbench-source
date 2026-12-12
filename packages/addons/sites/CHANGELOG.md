@@ -1,7 +1,17 @@
 # 站点插件 CHANGELOG
 
-> 包名：`dsh-workbench-sites`；当前版本：1.23.4（以 `package.json` 为准）。
+> 包名：`dsh-workbench-sites`；当前版本：1.23.5（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 1.23.5 — 2026-12-12
+
+- 配置声明接入多级分组（`DomainConfigGroupDecl.parent`）：顶层收敛为「界面 / 统计 / 数据」三组，
+  「列表」「新建」挂到「界面」下，「数据」改为纯容器，下设「数据表」「账号保险箱」。
+- `data.pageSize`、`data.showSystemColumns`、`data.includeDeleted` 归入新组 `data.table`；
+  「界面」保留背景透明、删除确认、提示停留时长三项本层通用项，统计页六项仍留在 `stats`，
+  带 `condition` 的项不挪窝。
+- 只改分组组织方式与配置项的 `group`：id、默认值、类型、condition、surface、apply 与中英文案全部未动，
+  客户端代码与宿主契约未改。
 
 ## 1.23.4 — 2026-12-12
 

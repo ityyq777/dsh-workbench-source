@@ -1,7 +1,15 @@
 # 储物插件 CHANGELOG
 
-> 包名：`dsh-workbench-storage`；当前版本：1.8.2 `package.json` 为准）。
+> 包名：`dsh-workbench-storage`；当前版本：1.8.3 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 1.8.3 — 2026-12-12
+
+- 配置声明接入多级分组：「界面」下新增「外观与正文」「交互与提示」两个子组（`parent: "ui"`），
+  `ui.pageTransparent`、`ui.bodyMode` 归前者，`ui.confirmDelete`、`ui.lowStockThreshold` 归后者；
+  客户端配置页按左树 + 面包屑直接呈现层级，这次只改声明里的分组与 `group`。
+- 配置项的 id、默认值、类型、condition/surface/apply 与中英文案均未改动；「列表」「数据」两组各 3 项，
+  语义上就是分页/排序与分页/显示，保持扁平，不硬造层级。
 
 ## 1.8.2 — 2026-12-12
 
@@ -75,4 +83,3 @@
 ## 1.5.4 — 2026-11-15
 
 - 标签筛选列表体改用共享 filter-checklist。
-

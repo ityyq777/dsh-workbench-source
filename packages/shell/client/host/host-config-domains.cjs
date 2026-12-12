@@ -1,6 +1,4 @@
 "use strict";
-// 配置分组标题可能是本地化对象（{zh,en}），交给 Disclosure 前统一归一。
-var pickTitle = require("../parts/title-text.cjs").pickTitle;
 /**
  * 宿主配置页的主从面板：左侧目录（宿主 + 各业务域），右侧单域配置。
  *
@@ -17,11 +15,9 @@ var h = React.createElement;
 var createCommon = require("../../../addons/lib/client-common.cjs");
 var schemes = require("../../../addons/lib/config-scheme-bar.cjs");
 var ConfigForm = require("../pages/config/config-form.cjs");
+var ConfigPane = require("../pages/config/config-pane.cjs");
 
 var common = createCommon("wbh");
-
-// 分组折叠复用共享 <details> 外壳（AGENTS 红线：禁止手写 details）。
-var Disc = require("../../../addons/lib/disclosure.cjs").createDisclosure(React).Disclosure;
 
 // 宿主自身配置在目录里的固定 key。业务域 id 取自插件包名，不会用这个前缀，避免撞键。
 // 打开配置页默认停在宿主项上（用户要求「点击页面默认展示宿主相关的配置项」），
@@ -38,6 +34,9 @@ var COPY = {
     schemeDefault: "默认值",
     overrideBadge: "已改 {n} 项",
     groupMeta: "{n} 项",
+    groups: "配置分组",
+    childrenTitle: "子分组",
+    crumbLabel: "配置层级",
     localOnly: "该域配置只在本机生效，不参与云端同步。",
     groupDefault: "通用",
     noItems: "该域没有可配置项。",
@@ -51,6 +50,9 @@ var COPY = {
     schemeDefault: "defaults",
     overrideBadge: "{n} changed",
     groupMeta: "{n} items",
+    groups: "Groups",
+    childrenTitle: "Subgroups",
+    crumbLabel: "Settings hierarchy",
     localOnly: "This domain's config stays on this device.",
     groupDefault: "General",
     noItems: "This domain has nothing to configure.",
@@ -74,7 +76,11 @@ function shortName(domain) {
   return String(domain || "").replace(/^wb-addon-/, "");
 }
 
-/** 右侧单域内容：不套卡片外壳，由主从布局的右栏负责。 */
+/**
+ * 右侧单域内容：不套卡片外壳，由主从布局的右栏负责。
+ * 分组声明是扁平数组（可带 parent），层级、缩进、面包屑都由 config-pane.cjs 负责，
+ * 这里只把快照里的值/覆盖项/方案栏翻成它的 props。
+ */
 function domainPane(props) {
   var t = props.t;
   var data = props.data;
@@ -83,45 +89,48 @@ function domainPane(props) {
   // 声明缺失说明宿主没把该域的 config 登记进来（或返回形状不对），给可读错误而不是整页抛异常。
   if (!data.declared) return h("div", { className: "wb-err" }, t.noItems);
   var groups = (data.declared.groups || []).slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
-  // 行与条件过滤交给共享表单；这里只负责「声明里的分组顺序」和折叠块外壳。
-  var rows = ConfigForm.ConfigForm({
-    React: React,
-    items: data.declared.items || [],
+  return h(ConfigPane.ConfigGroupedPane, {
+    // 换域必须重挂：选中的分组与折叠态属于某个域的声明，不该跟着列表缓存漂到别的域。
+    key: data.domain || "",
     groups: groups,
-    looseTitle: t.groupDefault,
+    items: data.declared.items || [],
     values: data.values,
     overrides: data.overrides,
     busy: props.busy,
     lang: props.lang,
     t: t,
+    looseTitle: t.groupDefault,
     resetLabel: props.resetDefault,
     onSave: props.onSave,
     onReset: props.onReset,
-    renderGroup: function (group, groupRows) {
-      return h(Disc, {
-        key: group.key,
-        className: "wbh-config-group",
-        title: pickTitle(group.title, props.lang) || group.key,
-        meta: t.groupMeta.replace("{n}", String(group.items.length)),
-        defaultOpen: true,
-      }, groupRows);
+    // 初始选中的分组：默认停在根，留出口给「从别处跳进某个分组」与测试定点检查。
+    initialKey: props.initialKey,
+    emptyText: t.noItems,
+    copy: {
+      groups: t.groups,
+      rootTitle: props.rootLabel || t.groups,
+      childrenTitle: t.childrenTitle,
+      crumbLabel: t.crumbLabel,
+      metaFormat: t.groupMeta,
+      empty: t.noItems,
     },
+    header: [
+      h(schemes.SchemeBar, {
+        key: "schemes",
+        prefix: "wbh", lang: props.lang, schemes: data.schemes, activeId: data.activeSchemeId, busy: props.busy,
+        copy: {
+          none: t.schemeNone || "不使用方案（声明默认值）", defaultHint: t.schemeDefaultHint || "",
+          syncedHint: t.schemeSyncedHint || "", confirmDelete: t.schemeConfirmDelete || "",
+          fromDefault: t.schemeFromDefault || "",
+        },
+        onCreate: function (name, from) { props.onScheme("Create", { name: name, from: from }); },
+        onRename: function (id, name) { props.onScheme("Rename", { id: id, name: name }); },
+        onDelete: function (id) { props.onScheme("Delete", { id: id }); },
+        onActivate: function (id) { props.onScheme("Activate", { id: id }); },
+      }),
+      data.declared.localOnly ? h("div", { key: "local", className: "wb-hint" }, t.localOnly) : null,
+    ],
   });
-  return h("div", { className: "wbh-domain-pane-body" },
-    h(schemes.SchemeBar, {
-      prefix: "wbh", lang: props.lang, schemes: data.schemes, activeId: data.activeSchemeId, busy: props.busy,
-      copy: {
-        none: t.schemeNone || "不使用方案（声明默认值）", defaultHint: t.schemeDefaultHint || "",
-        syncedHint: t.schemeSyncedHint || "", confirmDelete: t.schemeConfirmDelete || "",
-        fromDefault: t.schemeFromDefault || "",
-      },
-      onCreate: function (name, from) { props.onScheme("Create", { name: name, from: from }); },
-      onRename: function (id, name) { props.onScheme("Rename", { id: id, name: name }); },
-      onDelete: function (id) { props.onScheme("Delete", { id: id }); },
-      onActivate: function (id) { props.onScheme("Activate", { id: id }); },
-    }),
-    data.declared.localOnly ? h("div", { className: "wb-hint" }, t.localOnly) : null,
-    rows.length ? rows : h("div", { className: "wb-msg" }, t.noItems));
 }
 
 /**
@@ -299,7 +308,7 @@ function DomainsConfig(props) {
     resetDefault: props.resetDefault,
   };
   var pane = current.host ? hostEntry.pane : domainPane(Object.assign(
-    { t: t, lang: props.lang, busy: busy, data: data[current.key] },
+    { t: t, lang: props.lang, busy: busy, data: data[current.key], rootLabel: current.label },
     schemeCopy,
     {
       onSave: function (key, value) {

@@ -374,6 +374,8 @@ module.exports = {
   ConfigForm: ConfigForm,
   ConfigRows: ConfigRows,
   ConfigRow: ConfigRow,
+  // 层级导航要按 condition 过滤后的项算「N 项」与节点内容，两处口径必须同一份实现。
+  visibleItems: visibleItems,
   itemControl: itemControl,
   uiTypeOf: uiTypeOf,
   keyOf: keyOf,

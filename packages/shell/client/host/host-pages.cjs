@@ -14,22 +14,9 @@ var React = require("react");
 var createDataView = require("../../../addons/lib/data-view.cjs");
 var CloudSettings = require("../pages/account/cloud-settings.cjs");
 var ConfigForm = require("../pages/config/config-form.cjs");
+var ConfigPane = require("../pages/config/config-pane.cjs");
 var schemes = require("../../../addons/lib/config-scheme-bar.cjs");
-var createDisclosure = require("../../../addons/lib/disclosure.cjs").createDisclosure;
 var DomainsMod = require("./host-config-domains.cjs");
-
-// 折叠外壳按 React 实例只造一次。组件工厂被写在渲染函数里时，每帧都会产出新的组件类型，
-// React 认不出是同一个组件，于是整块 `<details>` 连同里面的行和输入框一起卸载重挂——
-// 手机上表现为「打字几秒后页面像刷新、软键盘收起、刚打的字没了」（焦点与本地草稿随 DOM 消失）。
-// 与 event-payload-overlay.cjs 的 MODALS 同一种处理：同一个 React 只造一次外壳组件。
-var DISCLOSURES = new Map();
-function disclosureFor(react) {
-  var cached = DISCLOSURES.get(react);
-  if (cached) return cached;
-  var made = createDisclosure(react).Disclosure;
-  DISCLOSURES.set(react, made);
-  return made;
-}
 var DomainsConfig = DomainsMod.DomainsConfig;
 
 /**
@@ -179,8 +166,11 @@ function configRows(deps, view, items, options) {
 }
 
 /**
- * 主从面板里宿主项的内容：方案栏 + 审计/数据备份分组 + 云端设置卡。
- * 渲染与保存逻辑与合并前一致，只是不再单独占页面最上方；云端偏好行仍按声明注入卡内。
+ * 主从面板里宿主项的内容：方案栏 + 分组层级树 + 当前分组内容。
+ *
+ * 分组声明由 wb.configGet 的 groups 下发（packages/shell/src/actions/host/host-data.ts 的
+ * configState），与业务域的声明同一套形状，所以两边共用 config-pane.cjs；
+ * 「云端」节点的内容换成整张 CloudSettings 卡，声明里的云端项作为 preferenceRows 注入。
  */
 function hostConfigPane(deps, view) {
   var jsx = deps.jsx;
@@ -188,27 +178,48 @@ function hostConfigPane(deps, view) {
   var state = view.state;
   if (state.error) return jsx.jsx("div", { className: "wb-err", children: state.error });
   if (!state.ready) return jsx.jsx("div", { className: "wb-msg", children: t("loading") });
-  // 宿主各板块与业务域共用同一个折叠外壳（共享 disclosure），避免这里再手写 wb-card + h3。
-  var Disc = disclosureFor(deps.React);
-  function groupBlock(group, groupRows) {
-    return jsx.jsx(Disc, {
-      className: "wbh-config-group",
-      title: pickTitle(group.title, deps.lang) || group.key,
-      meta: t("config_group_meta").replace("{n}", String(group.items.length)),
-      defaultOpen: true,
-      children: groupRows,
-    });
-  }
+  var groups = (state.groups || []).map(function (group) {
+    return { key: group.id, title: pickTitle(group.label, deps.lang) || group.id };
+  });
   var cloudItems = state.items.filter(function (item) { return (item.group || "通用") === "云端"; });
-  var cloudRows = null;
+  var nodeViews = null;
   if (cloudItems.length) {
-    // 条件判断交给声明（configRows 内统一过滤），这里只负责把行交出去。
-    cloudRows = function (options) {
-      return configRows(deps, view, cloudItems, options);
+    nodeViews = {};
+    // 条件判断交给声明（configRows 内统一过滤），这里只负责把云端行交出去。
+    nodeViews["云端"] = function () {
+      return jsx.jsx(CloudSettings, {
+        React: deps.React, jsx: jsx, api: deps.api, t: t, bare: true,
+        preferenceRows: function (options) { return configRows(deps, view, cloudItems, options); },
+        onPreferenceSave: view.onSave,
+      });
     };
   }
-  return jsx.jsxs("div", { className: "wbh-domain-pane-body", children: [
-    jsx.jsx(schemes.SchemeBar, {
+  return jsx.jsx(ConfigPane.ConfigGroupedPane, {
+    React: deps.React,
+    lang: deps.lang,
+    t: t,
+    groups: groups,
+    items: state.items,
+    values: state.values,
+    overrides: state.overrides,
+    busy: view.busy,
+    actionOptions: state.actionOptions || [],
+    modules: (deps.addons || []).filter(function (a) { return a.backup && a.backup.export; }),
+    tables: backupTablesOf(deps),
+    resetLabel: t("reset_default"),
+    initialKey: view.initialKey,
+    onSave: view.onSave,
+    onReset: view.onReset,
+    copy: {
+      groups: t("config_groups"),
+      rootTitle: t("config_host"),
+      childrenTitle: t("config_subgroups"),
+      crumbLabel: t("config_groups"),
+      metaFormat: t("config_group_meta"),
+      empty: t("config_group_empty"),
+    },
+    nodeViews: nodeViews,
+    header: jsx.jsx(schemes.SchemeBar, {
       prefix: "wbh", lang: deps.lang, schemes: state.schemes, activeId: state.scheme && state.scheme.id, busy: view.busy,
       copy: { none: t("config_scheme_none"), defaultHint: t("config_scheme_default"), syncedHint: t("config_scheme_local"),
         confirmDelete: t("config_scheme_delete"), fromDefault: t("config_scheme_from_default") },
@@ -216,36 +227,8 @@ function hostConfigPane(deps, view) {
       onRename: function (id, name) { view.onScheme("Rename", { id: id, name: name }); },
       onDelete: function (id) { view.onScheme("Delete", { id: id }); },
       onActivate: function (id) { view.onScheme("Activate", { id: id }); },
-    }, "schemes"),
-    // 普通分组交给共享表单：条件过滤、空组丢弃、控件映射都不在这里重复；外壳统一走折叠面板。
-    ConfigForm.ConfigForm({
-      React: deps.React,
-      items: state.items.filter(function (item) { return (item.group || "通用") !== "云端"; }),
-      values: state.values,
-      overrides: state.overrides,
-      busy: view.busy,
-      lang: deps.lang,
-      t: t,
-      actionOptions: state.actionOptions || [],
-      modules: (deps.addons || []).filter(function (a) { return a.backup && a.backup.export; }),
-    tables: backupTablesOf(deps),
-      resetLabel: t("reset_default"),
-      onSave: view.onSave,
-      onReset: view.onReset,
-      renderGroup: groupBlock,
     }),
-    // 云端块同样收进折叠面板：卡片头和标题由折叠头承担，内容用 bare 模式避免双层边框。
-    jsx.jsx(Disc, {
-      className: "wbh-config-group",
-      title: t("cloud_card_title"),
-      defaultOpen: true,
-      children: jsx.jsx(CloudSettings, {
-        React: deps.React, jsx: jsx, api: deps.api, t: t, bare: true,
-        preferenceRows: cloudRows,
-        onPreferenceSave: view.onSave,
-      }),
-    }),
-  ] });
+  });
 }
 
 /**

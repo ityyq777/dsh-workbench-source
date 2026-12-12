@@ -387,12 +387,21 @@ export interface DomainConfigItemDecl {
   condition?: DomainConfigCondition | DomainConfigCondition[];
 }
 
-/** 配置分组：配置页里的折叠面板。 */
+/**
+ * 配置分组：配置页层级导航里的一个节点。
+ *
+ * 分组可以嵌分组（`parent` 指向同域另一个分组的 key），深度不限但必须无环；
+ * 配置项只挂在分组上（`items[].group`），所以一个分组既可有子分组，也可有直属配置项，
+ * 两者都有的分组在配置页里先列直属项、再列子分组入口。
+ */
 export interface DomainConfigGroupDecl {
   key: string;
+  /** 节点标题；多语言由声明方给出当前语言文案 */
   title: string;
   description?: string;
-  /** 分组排序，小的在前 */
+  /** 上级分组 key；缺省表示顶层。必须在本域 groups 里存在，且链上不能自指或成环 */
+  parent?: string;
+  /** 同一父级下的排序，小的在前 */
   order?: number;
 }
 
@@ -894,4 +903,3 @@ export interface WbClientModule {
   /** 往别的插件界面贡献的组件；声明在这里才能随插件卸载一起撤销。 */
   slots?: WbSlotContribution[];
 }
-

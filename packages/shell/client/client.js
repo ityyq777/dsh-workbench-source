@@ -984,6 +984,9 @@ var require_locale2 = __commonJS({
         config_host: "\u5BBF\u4E3B",
         config_host_hint: "\u5BA1\u8BA1\u3001\u6570\u636E\u5907\u4EFD\u4E0E\u4E91\u7AEF\u540C\u6B65",
         config_group_meta: "{n} \u9879",
+        config_groups: "\u914D\u7F6E\u5206\u7EC4",
+        config_subgroups: "\u5B50\u5206\u7EC4",
+        config_group_empty: "\u8BE5\u5206\u7EC4\u6CA1\u6709\u914D\u7F6E\u9879\u3002",
         tab_queue: "\u4E8B\u4EF6\u961F\u5217",
         queue_desc: "\u5BBF\u4E3B\u4E8B\u4EF6\u961F\u5217\u7684\u8FD0\u884C\u89C6\u56FE\uFF1A\u5BBF\u4E3B\u4E0E\u5404\u63D2\u4EF6\u58F0\u660E\u4F1A\u53D1\u5E03/\u76D1\u542C\u54EA\u4E9B\u4E8B\u4EF6\u3001\u4E8B\u4EF6\u4E0E\u6309\u8BA2\u9605\u62C6\u51FA\u7684\u6295\u9012\uFF1B\u5931\u8D25\u6295\u9012\u53EF\u91CD\u6295\uFF0C\u5386\u53F2\u4E8B\u4EF6\u53EF\u6E05\u7406",
         queue_queued: "\u6392\u961F",
@@ -1711,6 +1714,9 @@ var require_locale2 = __commonJS({
         config_host: "Host",
         config_host_hint: "Audit, data backup and cloud sync",
         config_group_meta: "{n} items",
+        config_groups: "Groups",
+        config_subgroups: "Subgroups",
+        config_group_empty: "This group has nothing to configure.",
         tab_queue: "Event queue",
         queue_desc: "Runtime view of the host event queue: which events the host and each plugin declare to publish or listen to, plus events and per-subscription deliveries; failed deliveries can be replayed and finished events cleaned up",
         queue_queued: "Queued",
@@ -6351,18 +6357,38 @@ var require_styles3 = __commonJS({
       ".wbh-domain-pane{min-width:0}",
       // 窄屏：目录退化为一行横向 chips（沿用数据页先例），右侧单域内容占满宽度。
       "@media (max-width:900px){.wbh-domains-split{grid-template-columns:minmax(0,1fr)}.wbh-domain-list{flex-direction:row;position:static;max-height:none;overflow-x:auto;overflow-y:hidden;padding:4px}.wbh-domain-item{width:auto;flex:0 0 auto;white-space:nowrap}.wbh-domain-item-meta{flex-wrap:nowrap}.wbh-domain-item.is-host{margin:0 6px 0 0;border-bottom-color:transparent}}",
-      // 分组头要和组内每条配置拉开层级：分组做成带强调色的标题条，配置项退回普通行。
       // 云端设置卡嵌在宿主条目里：降一档底色，避免和右侧主卡片形成「卡中卡」的双层描边。
       ".wbh-domain-card .wb-card{margin-top:14px;background:color-mix(in oklab,currentColor 2%,transparent)}",
-      ".wbh-domain-card .wb-disc{margin-top:14px;border:1px solid var(--wb-line);border-radius:10px;overflow:hidden;background:color-mix(in oklab,currentColor 2%,transparent)}",
-      // 分组头：左侧强调色竖条 + 着色底 + 更重字重，和组内配置项（普通行、常规字重）形成两层层级。
-      ".wbh-domain-card .wb-disc>summary{padding:9px 12px 9px 12px;font-size:13px;font-weight:700;letter-spacing:.02em;background:color-mix(in oklab,var(--wb-accent) 14%,transparent);box-shadow:inset 3px 0 0 var(--wb-accent);border-bottom:1px solid color-mix(in oklab,var(--wb-accent) 26%,var(--wb-line))}",
-      ".wbh-domain-card .wb-disc:not([open])>summary{border-bottom-color:transparent}",
-      ".wbh-domain-card .wb-disc>summary:hover{background:color-mix(in oklab,var(--wb-accent) 19%,transparent)}",
-      ".wbh-domain-card .wb-disc>summary:focus-visible{outline:2px solid var(--wb-accent);outline-offset:-2px}",
-      ".wbh-domain-card .wb-disc-title{font-size:13px}",
-      ".wbh-domain-card .wb-disc-body{padding:0 12px 4px}",
-      ".wbh-domain-card .wb-disc-meta{font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;background:color-mix(in oklab,var(--wb-accent) 18%,transparent);color:color-mix(in oklab,currentColor 78%,var(--wb-accent));opacity:1}",
+      // 层级导航：左侧分组树 + 右侧当前分组内容。缩进表达层级，选中态用强调色底；
+      // 窄档隐藏左树（目录已占同一屏），靠面包屑与子分组入口逐层钻进。
+      ".wbh-cfg-pane{display:flex;flex-direction:column;gap:10px}",
+      ".wbh-cfg-split{display:grid;grid-template-columns:minmax(0,208px) minmax(0,1fr);gap:14px;align-items:start}",
+      ".wbh-cfg-tree{display:flex;flex-direction:column;gap:1px;padding:5px;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-card);position:sticky;top:8px;max-height:62vh;overflow:auto}",
+      ".wbh-cfg-tree-row{display:flex;align-items:center;gap:4px;width:100%;padding:6px 8px;border:0;border-radius:7px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}",
+      ".wbh-cfg-tree-row:hover{background:color-mix(in oklab,currentColor 6%,transparent)}",
+      ".wbh-cfg-tree-row:focus-visible{outline:2px solid var(--wb-accent);outline-offset:-2px}",
+      '.wbh-cfg-tree-row[aria-selected="true"]{background:color-mix(in oklab,var(--wb-accent) 16%,transparent);color:color-mix(in oklab,currentColor 82%,var(--wb-accent));font-weight:640}',
+      ".wbh-cfg-caret{display:inline-block;flex:0 0 12px;width:12px;font-size:10px;line-height:1;opacity:.55}",
+      ".wbh-cfg-caret.is-empty{opacity:0}",
+      ".wbh-cfg-tree-name{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px}",
+      ".wbh-cfg-count{flex:0 0 auto;font-size:11px;font-weight:600;opacity:.62}",
+      ".wbh-cfg-node{display:flex;flex-direction:column;gap:8px;min-width:0}",
+      ".wbh-cfg-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:11.5px;opacity:.85}",
+      ".wbh-cfg-crumb{padding:1px 2px;border:0;border-radius:4px;background:none;color:inherit;font:inherit;cursor:pointer}",
+      ".wbh-cfg-crumb:hover{color:var(--wb-accent);text-decoration:underline}",
+      ".wbh-cfg-crumb.is-current{font-weight:640;opacity:1;cursor:default;text-decoration:none}",
+      ".wbh-cfg-crumb-sep{opacity:.45}",
+      ".wbh-cfg-node-head{display:flex;align-items:baseline;gap:8px}",
+      ".wbh-cfg-node-head h4{margin:0;font-size:14px;font-weight:700}",
+      ".wbh-cfg-subtitle{margin-bottom:4px;font-size:11.5px;font-weight:640;opacity:.7}",
+      ".wbh-cfg-children{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}",
+      ".wbh-cfg-child{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border:1px solid var(--wb-line);border-radius:9px;background:color-mix(in oklab,currentColor 2%,transparent);color:inherit;font:inherit;text-align:left;cursor:pointer}",
+      ".wbh-cfg-child:hover{border-color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 8%,transparent)}",
+      ".wbh-cfg-child:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+      ".wbh-cfg-child-name{font-size:12.5px;font-weight:640}",
+      ".wbh-cfg-child-meta{overflow:hidden;font-size:11px;opacity:.62;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbh-cfg-rows{display:flex;flex-direction:column}",
+      "@media (max-width:900px){.wbh-cfg-split{grid-template-columns:minmax(0,1fr)}.wbh-cfg-tree{display:none}.wbh-cfg-node{gap:10px}}",
       ".wbh-domain-card .wbh-config-label{font-size:13px;font-weight:520}",
       ".wbh-domain-card .wbh-config-row{padding:11px 0;border-top:1px solid color-mix(in oklab,currentColor 8%,transparent)}",
       ".wbh-domain-card .wbh-config-row:first-child{border-top:0}",
@@ -6819,17 +6845,48 @@ var init_zap = __esm({
   }
 });
 
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hard-drive.mjs
+var hard_drive_exports = {};
+__export(hard_drive_exports, {
+  __iconData: () => __iconData8,
+  default: () => HardDrive
+});
+var __iconData8, HardDrive;
+var init_hard_drive = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hard-drive.mjs"() {
+    init_createLucideIcon();
+    __iconData8 = {
+      name: "hard-drive",
+      size: 24,
+      node: [
+        ["path", { d: "M10 16h.01", key: "1bzywj" }],
+        [
+          "path",
+          {
+            d: "M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z",
+            key: "18tbho"
+          }
+        ],
+        ["path", { d: "M21.946 12.013H2.054", key: "zqlbp7" }],
+        ["path", { d: "M6 16h.01", key: "1pmjb7" }]
+      ]
+    };
+    __iconData8.node;
+    HardDrive = createLucideIcon(__iconData8);
+  }
+});
+
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/package.mjs
 var package_exports = {};
 __export(package_exports, {
-  __iconData: () => __iconData8,
+  __iconData: () => __iconData9,
   default: () => Package
 });
-var __iconData8, Package;
+var __iconData9, Package;
 var init_package = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/package.mjs"() {
     init_createLucideIcon();
-    __iconData8 = {
+    __iconData9 = {
       name: "package",
       size: 24,
       node: [
@@ -6845,22 +6902,22 @@ var init_package = __esm({
         ["path", { d: "m7.5 4.27 9 5.15", key: "1c824w" }]
       ]
     };
-    __iconData8.node;
-    Package = createLucideIcon(__iconData8);
+    __iconData9.node;
+    Package = createLucideIcon(__iconData9);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layout-grid.mjs
 var layout_grid_exports = {};
 __export(layout_grid_exports, {
-  __iconData: () => __iconData9,
+  __iconData: () => __iconData10,
   default: () => LayoutGrid
 });
-var __iconData9, LayoutGrid;
+var __iconData10, LayoutGrid;
 var init_layout_grid = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layout-grid.mjs"() {
     init_createLucideIcon();
-    __iconData9 = {
+    __iconData10 = {
       name: "layout-grid",
       size: 24,
       node: [
@@ -6870,22 +6927,22 @@ var init_layout_grid = __esm({
         ["rect", { width: "7", height: "7", x: "3", y: "14", rx: "1", key: "1bb6yr" }]
       ]
     };
-    __iconData9.node;
-    LayoutGrid = createLucideIcon(__iconData9);
+    __iconData10.node;
+    LayoutGrid = createLucideIcon(__iconData10);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/database.mjs
 var database_exports = {};
 __export(database_exports, {
-  __iconData: () => __iconData10,
+  __iconData: () => __iconData11,
   default: () => Database
 });
-var __iconData10, Database;
+var __iconData11, Database;
 var init_database = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/database.mjs"() {
     init_createLucideIcon();
-    __iconData10 = {
+    __iconData11 = {
       name: "database",
       size: 24,
       node: [
@@ -6894,22 +6951,22 @@ var init_database = __esm({
         ["path", { d: "M3 12A9 3 0 0 0 21 12", key: "mv7ke4" }]
       ]
     };
-    __iconData10.node;
-    Database = createLucideIcon(__iconData10);
+    __iconData11.node;
+    Database = createLucideIcon(__iconData11);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/sliders-horizontal.mjs
 var sliders_horizontal_exports = {};
 __export(sliders_horizontal_exports, {
-  __iconData: () => __iconData11,
+  __iconData: () => __iconData12,
   default: () => SlidersHorizontal
 });
-var __iconData11, SlidersHorizontal;
+var __iconData12, SlidersHorizontal;
 var init_sliders_horizontal = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/sliders-horizontal.mjs"() {
     init_createLucideIcon();
-    __iconData11 = {
+    __iconData12 = {
       name: "sliders-horizontal",
       size: 24,
       node: [
@@ -6924,22 +6981,22 @@ var init_sliders_horizontal = __esm({
         ["path", { d: "M8 12H3", key: "a7s4jb" }]
       ]
     };
-    __iconData11.node;
-    SlidersHorizontal = createLucideIcon(__iconData11);
+    __iconData12.node;
+    SlidersHorizontal = createLucideIcon(__iconData12);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/scroll-text.mjs
 var scroll_text_exports = {};
 __export(scroll_text_exports, {
-  __iconData: () => __iconData12,
+  __iconData: () => __iconData13,
   default: () => ScrollText
 });
-var __iconData12, ScrollText;
+var __iconData13, ScrollText;
 var init_scroll_text = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/scroll-text.mjs"() {
     init_createLucideIcon();
-    __iconData12 = {
+    __iconData13 = {
       name: "scroll-text",
       size: 24,
       node: [
@@ -6955,22 +7012,22 @@ var init_scroll_text = __esm({
         ]
       ]
     };
-    __iconData12.node;
-    ScrollText = createLucideIcon(__iconData12);
+    __iconData13.node;
+    ScrollText = createLucideIcon(__iconData13);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/refresh-cw.mjs
 var refresh_cw_exports = {};
 __export(refresh_cw_exports, {
-  __iconData: () => __iconData13,
+  __iconData: () => __iconData14,
   default: () => RefreshCw
 });
-var __iconData13, RefreshCw;
+var __iconData14, RefreshCw;
 var init_refresh_cw = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/refresh-cw.mjs"() {
     init_createLucideIcon();
-    __iconData13 = {
+    __iconData14 = {
       name: "refresh-cw",
       size: 24,
       node: [
@@ -6980,8 +7037,8 @@ var init_refresh_cw = __esm({
         ["path", { d: "M8 16H3v5", key: "1cv678" }]
       ]
     };
-    __iconData13.node;
-    RefreshCw = createLucideIcon(__iconData13);
+    __iconData14.node;
+    RefreshCw = createLucideIcon(__iconData14);
   }
 });
 
@@ -6999,6 +7056,7 @@ var require_host_icons = __commonJS({
       actions: (init_shield_check(), __toCommonJS(shield_check_exports)).default,
       queue: (init_inbox(), __toCommonJS(inbox_exports)).default,
       automation: (init_zap(), __toCommonJS(zap_exports)).default,
+      resources: (init_hard_drive(), __toCommonJS(hard_drive_exports)).default,
       addons: (init_package(), __toCommonJS(package_exports)).default,
       views: (init_layout_grid(), __toCommonJS(layout_grid_exports)).default,
       data: (init_database(), __toCommonJS(database_exports)).default,
@@ -10550,12 +10608,454 @@ var require_config_form = __commonJS({
       ConfigForm,
       ConfigRows,
       ConfigRow,
+      // 层级导航要按 condition 过滤后的项算「N 项」与节点内容，两处口径必须同一份实现。
+      visibleItems,
       itemControl,
       uiTypeOf,
       keyOf,
       labelOf,
       optionLabel,
       optionValue
+    };
+  }
+});
+
+// packages/shell/client/pages/config/config-tree.cjs
+var require_config_tree = __commonJS({
+  "packages/shell/client/pages/config/config-tree.cjs"(exports2, module2) {
+    "use strict";
+    var pickTitle2 = require_title_text().pickTitle;
+    var React = require("react");
+    var h2 = React.createElement;
+    var LOOSE_KEY = "__loose";
+    function normKey(value) {
+      return String(value === null || value === void 0 ? "" : value).trim();
+    }
+    function normGroups(groups, lang) {
+      var list = [];
+      var seen = {};
+      (groups || []).forEach(function(group, index) {
+        if (!group || typeof group !== "object") return;
+        var key = normKey(group.key !== void 0 ? group.key : group.id);
+        if (!key || key === LOOSE_KEY || seen[key]) return;
+        seen[key] = true;
+        list.push({
+          key,
+          title: pickTitle2(group.title, lang) || pickTitle2(group.label, lang) || key,
+          description: group.description || "",
+          parent: normKey(group.parent),
+          order: typeof group.order === "number" ? group.order : index,
+          index
+        });
+      });
+      list.sort(function(a, b) {
+        if (a.order !== b.order) return a.order - b.order;
+        return a.index - b.index;
+      });
+      return list;
+    }
+    function buildTree(groups, items, options) {
+      var opts = options || {};
+      var lang = opts.lang;
+      var declared = normGroups(groups, lang);
+      var byKey = {};
+      declared.forEach(function(group) {
+        byKey[group.key] = group;
+      });
+      declared.forEach(function(group) {
+        var parent = group.parent;
+        group.parentKey = parent && parent !== group.key && byKey[parent] ? parent : "";
+      });
+      declared.forEach(function(group) {
+        var trail = {};
+        trail[group.key] = true;
+        var cursor = group.parentKey;
+        var guard = 0;
+        while (cursor && guard <= declared.length) {
+          if (trail[cursor]) {
+            group.parentKey = "";
+            break;
+          }
+          trail[cursor] = true;
+          cursor = byKey[cursor] ? byKey[cursor].parentKey : "";
+          guard += 1;
+        }
+      });
+      var roots = [];
+      declared.forEach(function(group) {
+        var node = {
+          key: group.key,
+          title: group.title,
+          description: group.description,
+          items: [],
+          children: [],
+          count: 0
+        };
+        group.node = node;
+        if (group.parentKey) byKey[group.parentKey].node.children.push(node);
+        else roots.push(node);
+      });
+      var loose = null;
+      (items || []).forEach(function(item) {
+        var key = normKey(item && item.group);
+        var group = key && byKey[key];
+        if (group) {
+          group.node.items.push(item);
+          return;
+        }
+        if (!loose) {
+          loose = { key: LOOSE_KEY, title: opts.looseTitle || "\u901A\u7528", description: "", items: [], children: [], count: 0 };
+        }
+        loose.items.push(item);
+      });
+      if (loose) roots.push(loose);
+      function total(node) {
+        var sum = node.items.length;
+        node.children.forEach(function(child) {
+          sum += total(child);
+        });
+        node.count = sum;
+        return sum;
+      }
+      roots.forEach(total);
+      function prune(list) {
+        return list.filter(function(node) {
+          node.children = prune(node.children);
+          return node.count > 0 || opts.keepEmpty === true;
+        });
+      }
+      return { roots: prune(roots), nodes: declared.map(function(group) {
+        return group.node;
+      }) };
+    }
+    function findNode(tree, key) {
+      var target = normKey(key);
+      if (!target) return null;
+      var hit = null;
+      (function walk(list) {
+        list.forEach(function(node) {
+          if (hit) return;
+          if (node.key === target) {
+            hit = node;
+            return;
+          }
+          walk(node.children);
+        });
+      })(tree.roots || []);
+      return hit;
+    }
+    function pathOf(tree, key) {
+      var target = normKey(key);
+      var found = null;
+      (function walk(list, trail) {
+        list.forEach(function(node) {
+          if (found) return;
+          var next = trail.concat([node]);
+          if (node.key === target) {
+            found = next;
+            return;
+          }
+          walk(node.children, next);
+        });
+      })(tree && tree.roots || [], []);
+      return found || [];
+    }
+    function flatten(tree, isOpen) {
+      var rows = [];
+      (function walk(list, depth) {
+        list.forEach(function(node) {
+          var hasChildren = node.children.length > 0;
+          var open = hasChildren ? Boolean(isOpen(node)) : false;
+          rows.push({ node, depth, hasChildren, open });
+          if (open) walk(node.children, depth + 1);
+        });
+      })(tree && tree.roots || [], 0);
+      return rows;
+    }
+    function rowId(key) {
+      return "wbh-cfg-tree-" + key;
+    }
+    function ConfigTree(props) {
+      var rows = props.rows || null;
+      var hasRows = Array.isArray(rows) ? rows.length > 0 : Boolean(rows);
+      var selected = props.selected || "";
+      function focusRow(index) {
+        var row = rows[index];
+        if (!row) return;
+        props.onSelect(row.node.key);
+        var el = typeof document !== "undefined" ? document.getElementById(rowId(row.node.key)) : null;
+        if (el && el.focus) el.focus();
+      }
+      function onKeyDown(event, index) {
+        var row = rows[index];
+        var key = event.key;
+        var to = null;
+        if (key === "ArrowDown") to = Math.min(rows.length - 1, index + 1);
+        else if (key === "ArrowUp") to = Math.max(0, index - 1);
+        else if (key === "Home") to = 0;
+        else if (key === "End") to = rows.length - 1;
+        else if (key === "ArrowRight") {
+          if (row.hasChildren && !row.open) {
+            event.preventDefault();
+            props.onToggle(row.node.key);
+            return;
+          }
+          if (rows[index + 1] && rows[index + 1].depth > row.depth) to = index + 1;
+        } else if (key === "ArrowLeft") {
+          if (row.hasChildren && row.open) {
+            event.preventDefault();
+            props.onToggle(row.node.key);
+            return;
+          }
+          for (var i = index - 1; i >= 0; i -= 1) {
+            if (rows[i].depth < row.depth) {
+              to = i;
+              break;
+            }
+          }
+        }
+        if (to === null || to === index) return;
+        event.preventDefault();
+        focusRow(to);
+      }
+      return h2("div", {
+        className: "wbh-cfg-tree",
+        role: "tree",
+        "aria-orientation": "vertical",
+        "aria-label": props.label
+      }, rows.map(function(row, index) {
+        var node = row.node;
+        var current = node.key === selected;
+        return h2(
+          "button",
+          {
+            key: node.key,
+            id: rowId(node.key),
+            type: "button",
+            role: "treeitem",
+            "aria-level": row.depth + 1,
+            "aria-selected": current,
+            "aria-expanded": row.hasChildren ? row.open : void 0,
+            tabIndex: current ? 0 : -1,
+            className: "wbh-cfg-tree-row" + (row.hasChildren ? " has-children" : ""),
+            style: { paddingLeft: 6 + row.depth * 14 + "px" },
+            onClick: function() {
+              props.onSelect(node.key);
+              if (row.hasChildren && !row.open) props.onToggle(node.key);
+            },
+            onKeyDown: function(event) {
+              onKeyDown(event, index);
+            }
+          },
+          h2("span", {
+            key: "caret",
+            className: "wbh-cfg-caret" + (row.hasChildren ? "" : " is-empty"),
+            "aria-hidden": "true",
+            onClick: function(event) {
+              if (!row.hasChildren) return;
+              event.stopPropagation();
+              props.onToggle(node.key);
+            }
+          }, row.hasChildren ? row.open ? "\u25BE" : "\u25B8" : ""),
+          h2("span", { key: "name", className: "wbh-cfg-tree-name" }, node.title),
+          h2("span", { key: "count", className: "wbh-cfg-count" }, props.countText(node))
+        );
+      }));
+    }
+    function ConfigNodePane(props) {
+      var copy = props.copy || {};
+      var node = props.node || null;
+      var roots = props.roots || [];
+      var kids = node ? node.children : roots;
+      var rows = props.rows || [];
+      var hasRows = Array.isArray(rows) ? rows.length > 0 : Boolean(rows);
+      var crumbs = props.crumbs || [];
+      var crumbItems = [];
+      crumbItems.push(h2("button", {
+        key: "__root",
+        type: "button",
+        className: "wbh-cfg-crumb" + (node ? "" : " is-current"),
+        "aria-current": node ? void 0 : "true",
+        onClick: function() {
+          props.onSelect("");
+        }
+      }, copy.rootTitle || copy.groups || ""));
+      crumbs.forEach(function(crumb) {
+        crumbItems.push(h2("span", { key: crumb.key + "-sep", className: "wbh-cfg-crumb-sep", "aria-hidden": "true" }, "/"));
+        crumbItems.push(h2("button", {
+          key: crumb.key,
+          type: "button",
+          className: "wbh-cfg-crumb" + (node && crumb.key === node.key ? " is-current" : ""),
+          "aria-current": node && crumb.key === node.key ? "true" : void 0,
+          onClick: function() {
+            props.onSelect(crumb.key);
+          }
+        }, crumb.title));
+      });
+      var meta = node ? String(copy.metaFormat || "{n}").replace("{n}", String(node.count)) : "";
+      var headTitle = node ? node.title : "";
+      if (!headTitle) headTitle = copy.groups || "";
+      return h2(
+        "div",
+        { className: "wbh-cfg-node" },
+        h2("nav", { className: "wbh-cfg-crumbs", "aria-label": copy.crumbLabel || "" }, crumbItems),
+        h2(
+          "div",
+          { className: "wbh-cfg-node-head" },
+          h2("h4", null, headTitle),
+          meta ? h2("span", { className: "wbh-cfg-count" }, meta) : null
+        ),
+        node && node.description ? h2("div", { className: "wb-hint" }, node.description) : null,
+        // 直属项在前、子分组入口在后：先看本层能改什么，再决定要不要继续往下钻。
+        hasRows ? h2("div", { className: "wbh-cfg-rows" }, rows) : null,
+        kids.length ? h2(
+          "div",
+          { className: "wbh-cfg-subs" },
+          node ? h2("div", { className: "wbh-cfg-subtitle" }, copy.childrenTitle || "") : null,
+          h2("div", { className: "wbh-cfg-children" }, kids.map(function(kid) {
+            var hint = kid.children.length ? kid.children.slice(0, 5).map(function(each) {
+              return each.title;
+            }).join("\u3001") : "";
+            return h2(
+              "button",
+              {
+                key: kid.key,
+                type: "button",
+                className: "wbh-cfg-child",
+                onClick: function() {
+                  props.onSelect(kid.key);
+                }
+              },
+              h2("span", { key: "name", className: "wbh-cfg-child-name" }, kid.title),
+              h2(
+                "span",
+                { key: "meta", className: "wbh-cfg-child-meta" },
+                String(copy.metaFormat || "{n}").replace("{n}", String(kid.count)) + (hint ? " \xB7 " + hint : "")
+              )
+            );
+          }))
+        ) : null,
+        !hasRows && !kids.length ? h2("div", { className: "wb-msg" }, copy.empty || "") : null
+      );
+    }
+    module2.exports = {
+      LOOSE_KEY,
+      normGroups,
+      buildTree,
+      findNode,
+      pathOf,
+      flatten,
+      ConfigTree,
+      ConfigNodePane
+    };
+  }
+});
+
+// packages/shell/client/pages/config/config-pane.cjs
+var require_config_pane = __commonJS({
+  "packages/shell/client/pages/config/config-pane.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h2 = React.createElement;
+    var ConfigForm = require_config_form();
+    var Tree = require_config_tree();
+    var DEFAULT_COPY = {
+      groups: "\u914D\u7F6E\u5206\u7EC4",
+      childrenTitle: "\u5B50\u5206\u7EC4",
+      crumbLabel: "\u914D\u7F6E\u5C42\u7EA7",
+      metaFormat: "{n} \u9879",
+      empty: "\u8BE5\u5206\u7EC4\u6CA1\u6709\u914D\u7F6E\u9879\u3002"
+    };
+    function rowPropsOf(props) {
+      return {
+        React,
+        // 全量项：先按 condition 过滤再建树；ConfigRows 内部也读同一份 items。
+        items: Array.isArray(props.items) ? props.items : [],
+        values: props.values || {},
+        overrides: props.overrides || {},
+        busy: Boolean(props.busy),
+        disabled: props.disabled === true,
+        disabledIds: props.disabledIds,
+        lang: props.lang,
+        t: props.t,
+        context: props.context || null,
+        modules: props.modules,
+        tables: props.tables,
+        actionOptions: props.actionOptions,
+        resetLabel: props.resetLabel,
+        onSave: props.onSave,
+        onReset: props.onReset
+      };
+    }
+    function ConfigGroupedPane(props) {
+      var copy = Object.assign({}, DEFAULT_COPY);
+      Object.keys(props.copy || {}).forEach(function(key) {
+        var value = props.copy[key];
+        if (value !== void 0 && value !== null && value !== "") copy[key] = value;
+      });
+      var rowProps = rowPropsOf(props);
+      var visible = ConfigForm.visibleItems(rowProps);
+      var tree = Tree.buildTree(props.groups, visible, {
+        lang: props.lang,
+        looseTitle: props.looseTitle,
+        keepEmpty: props.keepEmpty
+      });
+      var selS = React.useState(props.initialKey || "");
+      var sel = selS[0];
+      var setSel = selS[1];
+      var foldS = React.useState({});
+      var folded = foldS[0];
+      var setFolded = foldS[1];
+      var node = Tree.findNode(tree, sel);
+      var active = node ? sel : "";
+      var crumbs = node ? Tree.pathOf(tree, active) : [];
+      var custom = node && props.nodeViews && props.nodeViews[node.key] ? props.nodeViews[node.key]() : null;
+      var rows = null;
+      if (node && !custom && node.items.length) {
+        rows = ConfigForm.ConfigRows(Object.assign({}, rowProps, { items: node.items }));
+      }
+      function toggle(key) {
+        setFolded(function(prev) {
+          var next = Object.assign({}, prev);
+          if (next[key]) delete next[key];
+          else next[key] = true;
+          return next;
+        });
+      }
+      var body = tree.roots.length ? h2(
+        "div",
+        { className: "wbh-cfg-split" },
+        h2(Tree.ConfigTree, {
+          label: copy.groups,
+          rows: Tree.flatten(tree, function(each) {
+            return !folded[each.key];
+          }),
+          selected: active,
+          onSelect: setSel,
+          onToggle: toggle,
+          countText: function(each) {
+            return String(copy.metaFormat).replace("{n}", String(each.count));
+          }
+        }),
+        h2(Tree.ConfigNodePane, {
+          roots: tree.roots,
+          node,
+          crumbs,
+          rows: custom || rows,
+          copy,
+          onSelect: setSel
+        })
+      ) : h2("div", { className: "wb-msg" }, props.emptyText || copy.empty);
+      return h2(
+        "div",
+        { className: "wbh-domain-pane-body wbh-cfg-pane" },
+        props.header || null,
+        body
+      );
+    }
+    module2.exports = {
+      ConfigGroupedPane,
+      DEFAULT_COPY
     };
   }
 });
@@ -10736,14 +11236,13 @@ var require_client_common = __commonJS({
 var require_host_config_domains = __commonJS({
   "packages/shell/client/host/host-config-domains.cjs"(exports2, module2) {
     "use strict";
-    var pickTitle2 = require_title_text().pickTitle;
     var React = require("react");
     var h2 = React.createElement;
     var createCommon = require_client_common();
     var schemes = require_config_scheme_bar();
     var ConfigForm = require_config_form();
+    var ConfigPane = require_config_pane();
     var common2 = createCommon("wbh");
-    var Disc = require_disclosure().createDisclosure(React).Disclosure;
     var HOST_KEY = "wb-shell";
     var COPY = {
       zh: {
@@ -10755,6 +11254,9 @@ var require_host_config_domains = __commonJS({
         schemeDefault: "\u9ED8\u8BA4\u503C",
         overrideBadge: "\u5DF2\u6539 {n} \u9879",
         groupMeta: "{n} \u9879",
+        groups: "\u914D\u7F6E\u5206\u7EC4",
+        childrenTitle: "\u5B50\u5206\u7EC4",
+        crumbLabel: "\u914D\u7F6E\u5C42\u7EA7",
         localOnly: "\u8BE5\u57DF\u914D\u7F6E\u53EA\u5728\u672C\u673A\u751F\u6548\uFF0C\u4E0D\u53C2\u4E0E\u4E91\u7AEF\u540C\u6B65\u3002",
         groupDefault: "\u901A\u7528",
         noItems: "\u8BE5\u57DF\u6CA1\u6709\u53EF\u914D\u7F6E\u9879\u3002"
@@ -10768,6 +11270,9 @@ var require_host_config_domains = __commonJS({
         schemeDefault: "defaults",
         overrideBadge: "{n} changed",
         groupMeta: "{n} items",
+        groups: "Groups",
+        childrenTitle: "Subgroups",
+        crumbLabel: "Settings hierarchy",
         localOnly: "This domain's config stays on this device.",
         groupDefault: "General",
         noItems: "This domain has nothing to configure."
@@ -10792,61 +11297,62 @@ var require_host_config_domains = __commonJS({
       var groups = (data.declared.groups || []).slice().sort(function(a, b) {
         return (a.order || 0) - (b.order || 0);
       });
-      var rows = ConfigForm.ConfigForm({
-        React,
-        items: data.declared.items || [],
+      return h2(ConfigPane.ConfigGroupedPane, {
+        // 换域必须重挂：选中的分组与折叠态属于某个域的声明，不该跟着列表缓存漂到别的域。
+        key: data.domain || "",
         groups,
-        looseTitle: t.groupDefault,
+        items: data.declared.items || [],
         values: data.values,
         overrides: data.overrides,
         busy: props.busy,
         lang: props.lang,
         t,
+        looseTitle: t.groupDefault,
         resetLabel: props.resetDefault,
         onSave: props.onSave,
         onReset: props.onReset,
-        renderGroup: function(group, groupRows) {
-          return h2(Disc, {
-            key: group.key,
-            className: "wbh-config-group",
-            title: pickTitle2(group.title, props.lang) || group.key,
-            meta: t.groupMeta.replace("{n}", String(group.items.length)),
-            defaultOpen: true
-          }, groupRows);
-        }
+        // 初始选中的分组：默认停在根，留出口给「从别处跳进某个分组」与测试定点检查。
+        initialKey: props.initialKey,
+        emptyText: t.noItems,
+        copy: {
+          groups: t.groups,
+          rootTitle: props.rootLabel || t.groups,
+          childrenTitle: t.childrenTitle,
+          crumbLabel: t.crumbLabel,
+          metaFormat: t.groupMeta,
+          empty: t.noItems
+        },
+        header: [
+          h2(schemes.SchemeBar, {
+            key: "schemes",
+            prefix: "wbh",
+            lang: props.lang,
+            schemes: data.schemes,
+            activeId: data.activeSchemeId,
+            busy: props.busy,
+            copy: {
+              none: t.schemeNone || "\u4E0D\u4F7F\u7528\u65B9\u6848\uFF08\u58F0\u660E\u9ED8\u8BA4\u503C\uFF09",
+              defaultHint: t.schemeDefaultHint || "",
+              syncedHint: t.schemeSyncedHint || "",
+              confirmDelete: t.schemeConfirmDelete || "",
+              fromDefault: t.schemeFromDefault || ""
+            },
+            onCreate: function(name, from) {
+              props.onScheme("Create", { name, from });
+            },
+            onRename: function(id, name) {
+              props.onScheme("Rename", { id, name });
+            },
+            onDelete: function(id) {
+              props.onScheme("Delete", { id });
+            },
+            onActivate: function(id) {
+              props.onScheme("Activate", { id });
+            }
+          }),
+          data.declared.localOnly ? h2("div", { key: "local", className: "wb-hint" }, t.localOnly) : null
+        ]
       });
-      return h2(
-        "div",
-        { className: "wbh-domain-pane-body" },
-        h2(schemes.SchemeBar, {
-          prefix: "wbh",
-          lang: props.lang,
-          schemes: data.schemes,
-          activeId: data.activeSchemeId,
-          busy: props.busy,
-          copy: {
-            none: t.schemeNone || "\u4E0D\u4F7F\u7528\u65B9\u6848\uFF08\u58F0\u660E\u9ED8\u8BA4\u503C\uFF09",
-            defaultHint: t.schemeDefaultHint || "",
-            syncedHint: t.schemeSyncedHint || "",
-            confirmDelete: t.schemeConfirmDelete || "",
-            fromDefault: t.schemeFromDefault || ""
-          },
-          onCreate: function(name, from) {
-            props.onScheme("Create", { name, from });
-          },
-          onRename: function(id, name) {
-            props.onScheme("Rename", { id, name });
-          },
-          onDelete: function(id) {
-            props.onScheme("Delete", { id });
-          },
-          onActivate: function(id) {
-            props.onScheme("Activate", { id });
-          }
-        }),
-        data.declared.localOnly ? h2("div", { className: "wb-hint" }, t.localOnly) : null,
-        rows.length ? rows : h2("div", { className: "wb-msg" }, t.noItems)
-      );
     }
     function domainDirectory(props) {
       var t = props.t;
@@ -11015,7 +11521,7 @@ var require_host_config_domains = __commonJS({
         resetDefault: props.resetDefault
       };
       var pane = current.host ? hostEntry.pane : domainPane(Object.assign(
-        { t, lang: props.lang, busy, data: data[current.key] },
+        { t, lang: props.lang, busy, data: data[current.key], rootLabel: current.label },
         schemeCopy,
         {
           onSave: function(key, value) {
@@ -11083,17 +11589,9 @@ var require_host_pages = __commonJS({
     var createDataView = require_data_view();
     var CloudSettings = require_cloud_settings();
     var ConfigForm = require_config_form();
+    var ConfigPane = require_config_pane();
     var schemes = require_config_scheme_bar();
-    var createDisclosure = require_disclosure().createDisclosure;
     var DomainsMod = require_host_config_domains();
-    var DISCLOSURES = /* @__PURE__ */ new Map();
-    function disclosureFor(react2) {
-      var cached = DISCLOSURES.get(react2);
-      if (cached) return cached;
-      var made = createDisclosure(react2).Disclosure;
-      DISCLOSURES.set(react2, made);
-      return made;
-    }
     var DomainsConfig = DomainsMod.DomainsConfig;
     function backupTablesOf(deps) {
       var out = [];
@@ -11227,27 +11725,57 @@ var require_host_pages = __commonJS({
       var state = view.state;
       if (state.error) return jsx2.jsx("div", { className: "wb-err", children: state.error });
       if (!state.ready) return jsx2.jsx("div", { className: "wb-msg", children: t("loading") });
-      var Disc = disclosureFor(deps.React);
-      function groupBlock(group, groupRows) {
-        return jsx2.jsx(Disc, {
-          className: "wbh-config-group",
-          title: pickTitle2(group.title, deps.lang) || group.key,
-          meta: t("config_group_meta").replace("{n}", String(group.items.length)),
-          defaultOpen: true,
-          children: groupRows
-        });
-      }
+      var groups = (state.groups || []).map(function(group) {
+        return { key: group.id, title: pickTitle2(group.label, deps.lang) || group.id };
+      });
       var cloudItems = state.items.filter(function(item) {
         return (item.group || "\u901A\u7528") === "\u4E91\u7AEF";
       });
-      var cloudRows = null;
+      var nodeViews = null;
       if (cloudItems.length) {
-        cloudRows = function(options) {
-          return configRows(deps, view, cloudItems, options);
+        nodeViews = {};
+        nodeViews["\u4E91\u7AEF"] = function() {
+          return jsx2.jsx(CloudSettings, {
+            React: deps.React,
+            jsx: jsx2,
+            api: deps.api,
+            t,
+            bare: true,
+            preferenceRows: function(options) {
+              return configRows(deps, view, cloudItems, options);
+            },
+            onPreferenceSave: view.onSave
+          });
         };
       }
-      return jsx2.jsxs("div", { className: "wbh-domain-pane-body", children: [
-        jsx2.jsx(schemes.SchemeBar, {
+      return jsx2.jsx(ConfigPane.ConfigGroupedPane, {
+        React: deps.React,
+        lang: deps.lang,
+        t,
+        groups,
+        items: state.items,
+        values: state.values,
+        overrides: state.overrides,
+        busy: view.busy,
+        actionOptions: state.actionOptions || [],
+        modules: (deps.addons || []).filter(function(a) {
+          return a.backup && a.backup.export;
+        }),
+        tables: backupTablesOf(deps),
+        resetLabel: t("reset_default"),
+        initialKey: view.initialKey,
+        onSave: view.onSave,
+        onReset: view.onReset,
+        copy: {
+          groups: t("config_groups"),
+          rootTitle: t("config_host"),
+          childrenTitle: t("config_subgroups"),
+          crumbLabel: t("config_groups"),
+          metaFormat: t("config_group_meta"),
+          empty: t("config_group_empty")
+        },
+        nodeViews,
+        header: jsx2.jsx(schemes.SchemeBar, {
           prefix: "wbh",
           lang: deps.lang,
           schemes: state.schemes,
@@ -11272,44 +11800,8 @@ var require_host_pages = __commonJS({
           onActivate: function(id) {
             view.onScheme("Activate", { id });
           }
-        }, "schemes"),
-        // 普通分组交给共享表单：条件过滤、空组丢弃、控件映射都不在这里重复；外壳统一走折叠面板。
-        ConfigForm.ConfigForm({
-          React: deps.React,
-          items: state.items.filter(function(item) {
-            return (item.group || "\u901A\u7528") !== "\u4E91\u7AEF";
-          }),
-          values: state.values,
-          overrides: state.overrides,
-          busy: view.busy,
-          lang: deps.lang,
-          t,
-          actionOptions: state.actionOptions || [],
-          modules: (deps.addons || []).filter(function(a) {
-            return a.backup && a.backup.export;
-          }),
-          tables: backupTablesOf(deps),
-          resetLabel: t("reset_default"),
-          onSave: view.onSave,
-          onReset: view.onReset,
-          renderGroup: groupBlock
-        }),
-        // 云端块同样收进折叠面板：卡片头和标题由折叠头承担，内容用 bare 模式避免双层边框。
-        jsx2.jsx(Disc, {
-          className: "wbh-config-group",
-          title: t("cloud_card_title"),
-          defaultOpen: true,
-          children: jsx2.jsx(CloudSettings, {
-            React: deps.React,
-            jsx: jsx2,
-            api: deps.api,
-            t,
-            bare: true,
-            preferenceRows: cloudRows,
-            onPreferenceSave: view.onSave
-          })
         })
-      ] });
+      });
     }
     function configBody(deps, view) {
       var jsx2 = deps.jsx;
@@ -12088,14 +12580,14 @@ var require_clipboard = __commonJS({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/list-filter.mjs
 var list_filter_exports = {};
 __export(list_filter_exports, {
-  __iconData: () => __iconData14,
+  __iconData: () => __iconData15,
   default: () => ListFilter
 });
-var __iconData14, ListFilter;
+var __iconData15, ListFilter;
 var init_list_filter = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/list-filter.mjs"() {
     init_createLucideIcon();
-    __iconData14 = {
+    __iconData15 = {
       name: "list-filter",
       size: 24,
       node: [
@@ -12104,22 +12596,22 @@ var init_list_filter = __esm({
         ["path", { d: "M9 19h6", key: "456am0" }]
       ]
     };
-    __iconData14.node;
-    ListFilter = createLucideIcon(__iconData14);
+    __iconData15.node;
+    ListFilter = createLucideIcon(__iconData15);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-left.mjs
 var arrow_left_exports = {};
 __export(arrow_left_exports, {
-  __iconData: () => __iconData15,
+  __iconData: () => __iconData16,
   default: () => ArrowLeft
 });
-var __iconData15, ArrowLeft;
+var __iconData16, ArrowLeft;
 var init_arrow_left = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-left.mjs"() {
     init_createLucideIcon();
-    __iconData15 = {
+    __iconData16 = {
       name: "arrow-left",
       size: 24,
       node: [
@@ -12127,8 +12619,8 @@ var init_arrow_left = __esm({
         ["path", { d: "M19 12H5", key: "x3x0zl" }]
       ]
     };
-    __iconData15.node;
-    ArrowLeft = createLucideIcon(__iconData15);
+    __iconData16.node;
+    ArrowLeft = createLucideIcon(__iconData16);
   }
 });
 
@@ -12787,14 +13279,14 @@ var require_home_layout = __commonJS({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/grid-3x3.mjs
 var grid_3x3_exports = {};
 __export(grid_3x3_exports, {
-  __iconData: () => __iconData16,
+  __iconData: () => __iconData17,
   default: () => Grid3x3
 });
-var __iconData16, Grid3x3;
+var __iconData17, Grid3x3;
 var init_grid_3x3 = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/grid-3x3.mjs"() {
     init_createLucideIcon();
-    __iconData16 = {
+    __iconData17 = {
       name: "grid-3x3",
       size: 24,
       node: [
@@ -12806,22 +13298,22 @@ var init_grid_3x3 = __esm({
       ],
       aliases: ["grid", "grid-3-x-3"]
     };
-    __iconData16.node;
-    Grid3x3 = createLucideIcon(__iconData16);
+    __iconData17.node;
+    Grid3x3 = createLucideIcon(__iconData17);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layout-list.mjs
 var layout_list_exports = {};
 __export(layout_list_exports, {
-  __iconData: () => __iconData17,
+  __iconData: () => __iconData18,
   default: () => LayoutList
 });
-var __iconData17, LayoutList;
+var __iconData18, LayoutList;
 var init_layout_list = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layout-list.mjs"() {
     init_createLucideIcon();
-    __iconData17 = {
+    __iconData18 = {
       name: "layout-list",
       size: 24,
       node: [
@@ -12833,8 +13325,8 @@ var init_layout_list = __esm({
         ["path", { d: "M14 20h7", key: "11slyb" }]
       ]
     };
-    __iconData17.node;
-    LayoutList = createLucideIcon(__iconData17);
+    __iconData18.node;
+    LayoutList = createLucideIcon(__iconData18);
   }
 });
 
@@ -13057,14 +13549,14 @@ var require_home_wide = __commonJS({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/search.mjs
 var search_exports = {};
 __export(search_exports, {
-  __iconData: () => __iconData18,
+  __iconData: () => __iconData19,
   default: () => Search
 });
-var __iconData18, Search;
+var __iconData19, Search;
 var init_search = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/search.mjs"() {
     init_createLucideIcon();
-    __iconData18 = {
+    __iconData19 = {
       name: "search",
       size: 24,
       node: [
@@ -13072,17 +13564,17 @@ var init_search = __esm({
         ["circle", { cx: "11", cy: "11", r: "8", key: "4ej97u" }]
       ]
     };
-    __iconData18.node;
-    Search = createLucideIcon(__iconData18);
+    __iconData19.node;
+    Search = createLucideIcon(__iconData19);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/ellipsis.mjs
-var __iconData19, Ellipsis;
+var __iconData20, Ellipsis;
 var init_ellipsis = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/ellipsis.mjs"() {
     init_createLucideIcon();
-    __iconData19 = {
+    __iconData20 = {
       name: "ellipsis",
       size: 24,
       node: [
@@ -13092,8 +13584,8 @@ var init_ellipsis = __esm({
       ],
       aliases: ["more-horizontal"]
     };
-    __iconData19.node;
-    Ellipsis = createLucideIcon(__iconData19);
+    __iconData20.node;
+    Ellipsis = createLucideIcon(__iconData20);
   }
 });
 
@@ -13111,14 +13603,14 @@ var init_more_horizontal = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pin.mjs
 var pin_exports = {};
 __export(pin_exports, {
-  __iconData: () => __iconData20,
+  __iconData: () => __iconData21,
   default: () => Pin
 });
-var __iconData20, Pin;
+var __iconData21, Pin;
 var init_pin = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pin.mjs"() {
     init_createLucideIcon();
-    __iconData20 = {
+    __iconData21 = {
       name: "pin",
       size: 24,
       node: [
@@ -13132,42 +13624,42 @@ var init_pin = __esm({
         ]
       ]
     };
-    __iconData20.node;
-    Pin = createLucideIcon(__iconData20);
+    __iconData21.node;
+    Pin = createLucideIcon(__iconData21);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/check.mjs
 var check_exports = {};
 __export(check_exports, {
-  __iconData: () => __iconData21,
+  __iconData: () => __iconData22,
   default: () => Check
 });
-var __iconData21, Check;
+var __iconData22, Check;
 var init_check = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/check.mjs"() {
     init_createLucideIcon();
-    __iconData21 = {
+    __iconData22 = {
       name: "check",
       size: 24,
       node: [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]
     };
-    __iconData21.node;
-    Check = createLucideIcon(__iconData21);
+    __iconData22.node;
+    Check = createLucideIcon(__iconData22);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/grip-vertical.mjs
 var grip_vertical_exports = {};
 __export(grip_vertical_exports, {
-  __iconData: () => __iconData22,
+  __iconData: () => __iconData23,
   default: () => GripVertical
 });
-var __iconData22, GripVertical;
+var __iconData23, GripVertical;
 var init_grip_vertical = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/grip-vertical.mjs"() {
     init_createLucideIcon();
-    __iconData22 = {
+    __iconData23 = {
       name: "grip-vertical",
       size: 24,
       node: [
@@ -13179,22 +13671,22 @@ var init_grip_vertical = __esm({
         ["circle", { cx: "15", cy: "19", r: "1", key: "f4zoj3" }]
       ]
     };
-    __iconData22.node;
-    GripVertical = createLucideIcon(__iconData22);
+    __iconData23.node;
+    GripVertical = createLucideIcon(__iconData23);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/copy.mjs
 var copy_exports = {};
 __export(copy_exports, {
-  __iconData: () => __iconData23,
+  __iconData: () => __iconData24,
   default: () => Copy
 });
-var __iconData23, Copy;
+var __iconData24, Copy;
 var init_copy = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/copy.mjs"() {
     init_createLucideIcon();
-    __iconData23 = {
+    __iconData24 = {
       name: "copy",
       size: 24,
       node: [
@@ -13202,22 +13694,22 @@ var init_copy = __esm({
         ["path", { d: "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2", key: "zix9uf" }]
       ]
     };
-    __iconData23.node;
-    Copy = createLucideIcon(__iconData23);
+    __iconData24.node;
+    Copy = createLucideIcon(__iconData24);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/x.mjs
 var x_exports = {};
 __export(x_exports, {
-  __iconData: () => __iconData24,
+  __iconData: () => __iconData25,
   default: () => X
 });
-var __iconData24, X;
+var __iconData25, X;
 var init_x = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/x.mjs"() {
     init_createLucideIcon();
-    __iconData24 = {
+    __iconData25 = {
       name: "x",
       size: 24,
       node: [
@@ -13225,22 +13717,22 @@ var init_x = __esm({
         ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
       ]
     };
-    __iconData24.node;
-    X = createLucideIcon(__iconData24);
+    __iconData25.node;
+    X = createLucideIcon(__iconData25);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/download.mjs
 var download_exports = {};
 __export(download_exports, {
-  __iconData: () => __iconData25,
+  __iconData: () => __iconData26,
   default: () => Download
 });
-var __iconData25, Download;
+var __iconData26, Download;
 var init_download = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/download.mjs"() {
     init_createLucideIcon();
-    __iconData25 = {
+    __iconData26 = {
       name: "download",
       size: 24,
       node: [
@@ -13249,22 +13741,22 @@ var init_download = __esm({
         ["path", { d: "m7 10 5 5 5-5", key: "brsn70" }]
       ]
     };
-    __iconData25.node;
-    Download = createLucideIcon(__iconData25);
+    __iconData26.node;
+    Download = createLucideIcon(__iconData26);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/contrast.mjs
 var contrast_exports = {};
 __export(contrast_exports, {
-  __iconData: () => __iconData26,
+  __iconData: () => __iconData27,
   default: () => Contrast
 });
-var __iconData26, Contrast;
+var __iconData27, Contrast;
 var init_contrast = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/contrast.mjs"() {
     init_createLucideIcon();
-    __iconData26 = {
+    __iconData27 = {
       name: "contrast",
       size: 24,
       node: [
@@ -13272,8 +13764,8 @@ var init_contrast = __esm({
         ["path", { d: "M12 18a6 6 0 0 0 0-12v12z", key: "j4l70d" }]
       ]
     };
-    __iconData26.node;
-    Contrast = createLucideIcon(__iconData26);
+    __iconData27.node;
+    Contrast = createLucideIcon(__iconData27);
   }
 });
 
@@ -21046,14 +21538,14 @@ var require_icons = __commonJS({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/activity.mjs
 var activity_exports = {};
 __export(activity_exports, {
-  __iconData: () => __iconData27,
+  __iconData: () => __iconData28,
   default: () => Activity
 });
-var __iconData27, Activity;
+var __iconData28, Activity;
 var init_activity = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/activity.mjs"() {
     init_createLucideIcon();
-    __iconData27 = {
+    __iconData28 = {
       name: "activity",
       size: 24,
       node: [
@@ -21066,37 +21558,37 @@ var init_activity = __esm({
         ]
       ]
     };
-    __iconData27.node;
-    Activity = createLucideIcon(__iconData27);
+    __iconData28.node;
+    Activity = createLucideIcon(__iconData28);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/chevron-left.mjs
 var chevron_left_exports = {};
 __export(chevron_left_exports, {
-  __iconData: () => __iconData28,
+  __iconData: () => __iconData29,
   default: () => ChevronLeft
 });
-var __iconData28, ChevronLeft;
+var __iconData29, ChevronLeft;
 var init_chevron_left = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/chevron-left.mjs"() {
     init_createLucideIcon();
-    __iconData28 = {
+    __iconData29 = {
       name: "chevron-left",
       size: 24,
       node: [["path", { d: "m15 18-6-6 6-6", key: "1wnfg3" }]]
     };
-    __iconData28.node;
-    ChevronLeft = createLucideIcon(__iconData28);
+    __iconData29.node;
+    ChevronLeft = createLucideIcon(__iconData29);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/funnel.mjs
-var __iconData29, Funnel;
+var __iconData30, Funnel;
 var init_funnel = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/funnel.mjs"() {
     init_createLucideIcon();
-    __iconData29 = {
+    __iconData30 = {
       name: "funnel",
       size: 24,
       node: [
@@ -21110,8 +21602,8 @@ var init_funnel = __esm({
       ],
       aliases: ["filter"]
     };
-    __iconData29.node;
-    Funnel = createLucideIcon(__iconData29);
+    __iconData30.node;
+    Funnel = createLucideIcon(__iconData30);
   }
 });
 
@@ -21129,14 +21621,14 @@ var init_filter = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/shield-off.mjs
 var shield_off_exports = {};
 __export(shield_off_exports, {
-  __iconData: () => __iconData30,
+  __iconData: () => __iconData31,
   default: () => ShieldOff
 });
-var __iconData30, ShieldOff;
+var __iconData31, ShieldOff;
 var init_shield_off = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/shield-off.mjs"() {
     init_createLucideIcon();
-    __iconData30 = {
+    __iconData31 = {
       name: "shield-off",
       size: 24,
       node: [
@@ -21157,17 +21649,17 @@ var init_shield_off = __esm({
         ]
       ]
     };
-    __iconData30.node;
-    ShieldOff = createLucideIcon(__iconData30);
+    __iconData31.node;
+    ShieldOff = createLucideIcon(__iconData31);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/wand-sparkles.mjs
-var __iconData31, WandSparkles;
+var __iconData32, WandSparkles;
 var init_wand_sparkles = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/wand-sparkles.mjs"() {
     init_createLucideIcon();
-    __iconData31 = {
+    __iconData32 = {
       name: "wand-sparkles",
       size: 24,
       node: [
@@ -21188,8 +21680,8 @@ var init_wand_sparkles = __esm({
       ],
       aliases: ["wand-2"]
     };
-    __iconData31.node;
-    WandSparkles = createLucideIcon(__iconData31);
+    __iconData32.node;
+    WandSparkles = createLucideIcon(__iconData32);
   }
 });
 
@@ -21207,14 +21699,14 @@ var init_wand_2 = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/bot.mjs
 var bot_exports = {};
 __export(bot_exports, {
-  __iconData: () => __iconData32,
+  __iconData: () => __iconData33,
   default: () => Bot
 });
-var __iconData32, Bot;
+var __iconData33, Bot;
 var init_bot = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/bot.mjs"() {
     init_createLucideIcon();
-    __iconData32 = {
+    __iconData33 = {
       name: "bot",
       size: 24,
       node: [
@@ -21226,22 +21718,22 @@ var init_bot = __esm({
         ["path", { d: "M9 13v2", key: "rq6x2g" }]
       ]
     };
-    __iconData32.node;
-    Bot = createLucideIcon(__iconData32);
+    __iconData33.node;
+    Bot = createLucideIcon(__iconData33);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/calendar-clock.mjs
 var calendar_clock_exports = {};
 __export(calendar_clock_exports, {
-  __iconData: () => __iconData33,
+  __iconData: () => __iconData34,
   default: () => CalendarClock
 });
-var __iconData33, CalendarClock;
+var __iconData34, CalendarClock;
 var init_calendar_clock = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/calendar-clock.mjs"() {
     init_createLucideIcon();
-    __iconData33 = {
+    __iconData34 = {
       name: "calendar-clock",
       size: 24,
       node: [
@@ -21253,22 +21745,22 @@ var init_calendar_clock = __esm({
         ["circle", { cx: "16", cy: "16", r: "6", key: "qoo3c4" }]
       ]
     };
-    __iconData33.node;
-    CalendarClock = createLucideIcon(__iconData33);
+    __iconData34.node;
+    CalendarClock = createLucideIcon(__iconData34);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/clock.mjs
 var clock_exports = {};
 __export(clock_exports, {
-  __iconData: () => __iconData34,
+  __iconData: () => __iconData35,
   default: () => Clock
 });
-var __iconData34, Clock;
+var __iconData35, Clock;
 var init_clock = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/clock.mjs"() {
     init_createLucideIcon();
-    __iconData34 = {
+    __iconData35 = {
       name: "clock",
       size: 24,
       node: [
@@ -21276,22 +21768,22 @@ var init_clock = __esm({
         ["path", { d: "M12 6v6l4 2", key: "mmk7yg" }]
       ]
     };
-    __iconData34.node;
-    Clock = createLucideIcon(__iconData34);
+    __iconData35.node;
+    Clock = createLucideIcon(__iconData35);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hourglass.mjs
 var hourglass_exports = {};
 __export(hourglass_exports, {
-  __iconData: () => __iconData35,
+  __iconData: () => __iconData36,
   default: () => Hourglass
 });
-var __iconData35, Hourglass;
+var __iconData36, Hourglass;
 var init_hourglass = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hourglass.mjs"() {
     init_createLucideIcon();
-    __iconData35 = {
+    __iconData36 = {
       name: "hourglass",
       size: 24,
       node: [
@@ -21313,22 +21805,22 @@ var init_hourglass = __esm({
         ]
       ]
     };
-    __iconData35.node;
-    Hourglass = createLucideIcon(__iconData35);
+    __iconData36.node;
+    Hourglass = createLucideIcon(__iconData36);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/repeat.mjs
 var repeat_exports = {};
 __export(repeat_exports, {
-  __iconData: () => __iconData36,
+  __iconData: () => __iconData37,
   default: () => Repeat
 });
-var __iconData36, Repeat;
+var __iconData37, Repeat;
 var init_repeat = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/repeat.mjs"() {
     init_createLucideIcon();
-    __iconData36 = {
+    __iconData37 = {
       name: "repeat",
       size: 24,
       node: [
@@ -21338,22 +21830,22 @@ var init_repeat = __esm({
         ["path", { d: "M21 13v1a4 4 0 0 1-4 4H3", key: "1rx37r" }]
       ]
     };
-    __iconData36.node;
-    Repeat = createLucideIcon(__iconData36);
+    __iconData37.node;
+    Repeat = createLucideIcon(__iconData37);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/send.mjs
 var send_exports = {};
 __export(send_exports, {
-  __iconData: () => __iconData37,
+  __iconData: () => __iconData38,
   default: () => Send
 });
-var __iconData37, Send;
+var __iconData38, Send;
 var init_send = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/send.mjs"() {
     init_createLucideIcon();
-    __iconData37 = {
+    __iconData38 = {
       name: "send",
       size: 24,
       node: [
@@ -21367,22 +21859,22 @@ var init_send = __esm({
         ["path", { d: "m21.854 2.147-10.94 10.939", key: "12cjpa" }]
       ]
     };
-    __iconData37.node;
-    Send = createLucideIcon(__iconData37);
+    __iconData38.node;
+    Send = createLucideIcon(__iconData38);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/sparkles.mjs
 var sparkles_exports = {};
 __export(sparkles_exports, {
-  __iconData: () => __iconData38,
+  __iconData: () => __iconData39,
   default: () => Sparkles
 });
-var __iconData38, Sparkles;
+var __iconData39, Sparkles;
 var init_sparkles = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/sparkles.mjs"() {
     init_createLucideIcon();
-    __iconData38 = {
+    __iconData39 = {
       name: "sparkles",
       size: 24,
       node: [
@@ -21399,22 +21891,22 @@ var init_sparkles = __esm({
       ],
       aliases: ["stars"]
     };
-    __iconData38.node;
-    Sparkles = createLucideIcon(__iconData38);
+    __iconData39.node;
+    Sparkles = createLucideIcon(__iconData39);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/alarm-clock.mjs
 var alarm_clock_exports = {};
 __export(alarm_clock_exports, {
-  __iconData: () => __iconData39,
+  __iconData: () => __iconData40,
   default: () => AlarmClock
 });
-var __iconData39, AlarmClock;
+var __iconData40, AlarmClock;
 var init_alarm_clock = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/alarm-clock.mjs"() {
     init_createLucideIcon();
-    __iconData39 = {
+    __iconData40 = {
       name: "alarm-clock",
       size: 24,
       node: [
@@ -21426,17 +21918,17 @@ var init_alarm_clock = __esm({
         ["path", { d: "M17.64 18.67 20 21", key: "kv2oe2" }]
       ]
     };
-    __iconData39.node;
-    AlarmClock = createLucideIcon(__iconData39);
+    __iconData40.node;
+    AlarmClock = createLucideIcon(__iconData40);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/triangle-exclamation-point.mjs
-var __iconData40, TriangleExclamationPoint;
+var __iconData41, TriangleExclamationPoint;
 var init_triangle_exclamation_point = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/triangle-exclamation-point.mjs"() {
     init_createLucideIcon();
-    __iconData40 = {
+    __iconData41 = {
       name: "triangle-exclamation-point",
       size: 24,
       node: [
@@ -21452,8 +21944,8 @@ var init_triangle_exclamation_point = __esm({
       ],
       aliases: ["alert-triangle", "triangle-alert"]
     };
-    __iconData40.node;
-    TriangleExclamationPoint = createLucideIcon(__iconData40);
+    __iconData41.node;
+    TriangleExclamationPoint = createLucideIcon(__iconData41);
   }
 });
 
@@ -21469,11 +21961,11 @@ var init_alert_triangle = __esm({
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/circle-check-big.mjs
-var __iconData41, CircleCheckBig;
+var __iconData42, CircleCheckBig;
 var init_circle_check_big = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/circle-check-big.mjs"() {
     init_createLucideIcon();
-    __iconData41 = {
+    __iconData42 = {
       name: "circle-check-big",
       size: 24,
       node: [
@@ -21482,8 +21974,8 @@ var init_circle_check_big = __esm({
       ],
       aliases: ["check-circle"]
     };
-    __iconData41.node;
-    CircleCheckBig = createLucideIcon(__iconData41);
+    __iconData42.node;
+    CircleCheckBig = createLucideIcon(__iconData42);
   }
 });
 
@@ -21501,14 +21993,14 @@ var init_check_circle = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hand.mjs
 var hand_exports = {};
 __export(hand_exports, {
-  __iconData: () => __iconData42,
+  __iconData: () => __iconData43,
   default: () => Hand
 });
-var __iconData42, Hand;
+var __iconData43, Hand;
 var init_hand = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hand.mjs"() {
     init_createLucideIcon();
-    __iconData42 = {
+    __iconData43 = {
       name: "hand",
       size: 24,
       node: [
@@ -21524,17 +22016,17 @@ var init_hand = __esm({
         ]
       ]
     };
-    __iconData42.node;
-    Hand = createLucideIcon(__iconData42);
+    __iconData43.node;
+    Hand = createLucideIcon(__iconData43);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/rotate-ccw-clock.mjs
-var __iconData43, RotateCcwClock;
+var __iconData44, RotateCcwClock;
 var init_rotate_ccw_clock = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/rotate-ccw-clock.mjs"() {
     init_createLucideIcon();
-    __iconData43 = {
+    __iconData44 = {
       name: "rotate-ccw-clock",
       size: 24,
       node: [
@@ -21544,8 +22036,8 @@ var init_rotate_ccw_clock = __esm({
       ],
       aliases: ["history"]
     };
-    __iconData43.node;
-    RotateCcwClock = createLucideIcon(__iconData43);
+    __iconData44.node;
+    RotateCcwClock = createLucideIcon(__iconData44);
   }
 });
 
@@ -21563,14 +22055,14 @@ var init_history = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layers.mjs
 var layers_exports = {};
 __export(layers_exports, {
-  __iconData: () => __iconData44,
+  __iconData: () => __iconData45,
   default: () => Layers
 });
-var __iconData44, Layers;
+var __iconData45, Layers;
 var init_layers = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layers.mjs"() {
     init_createLucideIcon();
-    __iconData44 = {
+    __iconData45 = {
       name: "layers",
       size: 24,
       node: [
@@ -21598,22 +22090,22 @@ var init_layers = __esm({
       ],
       aliases: ["layers-3"]
     };
-    __iconData44.node;
-    Layers = createLucideIcon(__iconData44);
+    __iconData45.node;
+    Layers = createLucideIcon(__iconData45);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/list.mjs
 var list_exports = {};
 __export(list_exports, {
-  __iconData: () => __iconData45,
+  __iconData: () => __iconData46,
   default: () => List
 });
-var __iconData45, List;
+var __iconData46, List;
 var init_list = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/list.mjs"() {
     init_createLucideIcon();
-    __iconData45 = {
+    __iconData46 = {
       name: "list",
       size: 24,
       node: [
@@ -21625,22 +22117,22 @@ var init_list = __esm({
         ["path", { d: "M8 19h13", key: "m83p4d" }]
       ]
     };
-    __iconData45.node;
-    List = createLucideIcon(__iconData45);
+    __iconData46.node;
+    List = createLucideIcon(__iconData46);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pencil.mjs
 var pencil_exports = {};
 __export(pencil_exports, {
-  __iconData: () => __iconData46,
+  __iconData: () => __iconData47,
   default: () => Pencil
 });
-var __iconData46, Pencil;
+var __iconData47, Pencil;
 var init_pencil = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pencil.mjs"() {
     init_createLucideIcon();
-    __iconData46 = {
+    __iconData47 = {
       name: "pencil",
       size: 24,
       node: [
@@ -21654,22 +22146,22 @@ var init_pencil = __esm({
         ["path", { d: "m15 5 4 4", key: "1mk7zo" }]
       ]
     };
-    __iconData46.node;
-    Pencil = createLucideIcon(__iconData46);
+    __iconData47.node;
+    Pencil = createLucideIcon(__iconData47);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/plus.mjs
 var plus_exports = {};
 __export(plus_exports, {
-  __iconData: () => __iconData47,
+  __iconData: () => __iconData48,
   default: () => Plus
 });
-var __iconData47, Plus;
+var __iconData48, Plus;
 var init_plus = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/plus.mjs"() {
     init_createLucideIcon();
-    __iconData47 = {
+    __iconData48 = {
       name: "plus",
       size: 24,
       node: [
@@ -21677,22 +22169,22 @@ var init_plus = __esm({
         ["path", { d: "M12 5v14", key: "s699le" }]
       ]
     };
-    __iconData47.node;
-    Plus = createLucideIcon(__iconData47);
+    __iconData48.node;
+    Plus = createLucideIcon(__iconData48);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/play.mjs
 var play_exports = {};
 __export(play_exports, {
-  __iconData: () => __iconData48,
+  __iconData: () => __iconData49,
   default: () => Play
 });
-var __iconData48, Play;
+var __iconData49, Play;
 var init_play = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/play.mjs"() {
     init_createLucideIcon();
-    __iconData48 = {
+    __iconData49 = {
       name: "play",
       size: 24,
       node: [
@@ -21705,22 +22197,22 @@ var init_play = __esm({
         ]
       ]
     };
-    __iconData48.node;
-    Play = createLucideIcon(__iconData48);
+    __iconData49.node;
+    Play = createLucideIcon(__iconData49);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/power.mjs
 var power_exports = {};
 __export(power_exports, {
-  __iconData: () => __iconData49,
+  __iconData: () => __iconData50,
   default: () => Power
 });
-var __iconData49, Power;
+var __iconData50, Power;
 var init_power = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/power.mjs"() {
     init_createLucideIcon();
-    __iconData49 = {
+    __iconData50 = {
       name: "power",
       size: 24,
       node: [
@@ -21728,22 +22220,22 @@ var init_power = __esm({
         ["path", { d: "M18.4 6.6a9 9 0 1 1-12.77.04", key: "obofu9" }]
       ]
     };
-    __iconData49.node;
-    Power = createLucideIcon(__iconData49);
+    __iconData50.node;
+    Power = createLucideIcon(__iconData50);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/power-off.mjs
 var power_off_exports = {};
 __export(power_off_exports, {
-  __iconData: () => __iconData50,
+  __iconData: () => __iconData51,
   default: () => PowerOff
 });
-var __iconData50, PowerOff;
+var __iconData51, PowerOff;
 var init_power_off = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/power-off.mjs"() {
     init_createLucideIcon();
-    __iconData50 = {
+    __iconData51 = {
       name: "power-off",
       size: 24,
       node: [
@@ -21753,22 +22245,22 @@ var init_power_off = __esm({
         ["path", { d: "m2 2 20 20", key: "1ooewy" }]
       ]
     };
-    __iconData50.node;
-    PowerOff = createLucideIcon(__iconData50);
+    __iconData51.node;
+    PowerOff = createLucideIcon(__iconData51);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/radio.mjs
 var radio_exports = {};
 __export(radio_exports, {
-  __iconData: () => __iconData51,
+  __iconData: () => __iconData52,
   default: () => Radio
 });
-var __iconData51, Radio;
+var __iconData52, Radio;
 var init_radio = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/radio.mjs"() {
     init_createLucideIcon();
-    __iconData51 = {
+    __iconData52 = {
       name: "radio",
       size: 24,
       node: [
@@ -21779,22 +22271,22 @@ var init_radio = __esm({
         ["circle", { cx: "12", cy: "12", r: "2", key: "1c9p78" }]
       ]
     };
-    __iconData51.node;
-    Radio = createLucideIcon(__iconData51);
+    __iconData52.node;
+    Radio = createLucideIcon(__iconData52);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/skip-forward.mjs
 var skip_forward_exports = {};
 __export(skip_forward_exports, {
-  __iconData: () => __iconData52,
+  __iconData: () => __iconData53,
   default: () => SkipForward
 });
-var __iconData52, SkipForward;
+var __iconData53, SkipForward;
 var init_skip_forward = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/skip-forward.mjs"() {
     init_createLucideIcon();
-    __iconData52 = {
+    __iconData53 = {
       name: "skip-forward",
       size: 24,
       node: [
@@ -21808,22 +22300,22 @@ var init_skip_forward = __esm({
         ]
       ]
     };
-    __iconData52.node;
-    SkipForward = createLucideIcon(__iconData52);
+    __iconData53.node;
+    SkipForward = createLucideIcon(__iconData53);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/timer.mjs
 var timer_exports = {};
 __export(timer_exports, {
-  __iconData: () => __iconData53,
+  __iconData: () => __iconData54,
   default: () => Timer
 });
-var __iconData53, Timer;
+var __iconData54, Timer;
 var init_timer = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/timer.mjs"() {
     init_createLucideIcon();
-    __iconData53 = {
+    __iconData54 = {
       name: "timer",
       size: 24,
       node: [
@@ -21832,17 +22324,17 @@ var init_timer = __esm({
         ["circle", { cx: "12", cy: "14", r: "8", key: "1e1u0o" }]
       ]
     };
-    __iconData53.node;
-    Timer = createLucideIcon(__iconData53);
+    __iconData54.node;
+    Timer = createLucideIcon(__iconData54);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/trash.mjs
-var __iconData54, Trash;
+var __iconData55, Trash;
 var init_trash = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/trash.mjs"() {
     init_createLucideIcon();
-    __iconData54 = {
+    __iconData55 = {
       name: "trash",
       size: 24,
       node: [
@@ -21854,8 +22346,8 @@ var init_trash = __esm({
       ],
       aliases: ["trash-2"]
     };
-    __iconData54.node;
-    Trash = createLucideIcon(__iconData54);
+    __iconData55.node;
+    Trash = createLucideIcon(__iconData55);
   }
 });
 
@@ -27106,14 +27598,14 @@ var require_button = __commonJS({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/user.mjs
 var user_exports = {};
 __export(user_exports, {
-  __iconData: () => __iconData55,
+  __iconData: () => __iconData56,
   default: () => User
 });
-var __iconData55, User;
+var __iconData56, User;
 var init_user = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/user.mjs"() {
     init_createLucideIcon();
-    __iconData55 = {
+    __iconData56 = {
       name: "user",
       size: 24,
       node: [
@@ -27121,17 +27613,17 @@ var init_user = __esm({
         ["circle", { cx: "12", cy: "7", r: "4", key: "17ys0d" }]
       ]
     };
-    __iconData55.node;
-    User = createLucideIcon(__iconData55);
+    __iconData56.node;
+    User = createLucideIcon(__iconData56);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/circle-x.mjs
-var __iconData56, CircleX;
+var __iconData57, CircleX;
 var init_circle_x = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/circle-x.mjs"() {
     init_createLucideIcon();
-    __iconData56 = {
+    __iconData57 = {
       name: "circle-x",
       size: 24,
       node: [
@@ -27141,8 +27633,8 @@ var init_circle_x = __esm({
       ],
       aliases: ["x-circle"]
     };
-    __iconData56.node;
-    CircleX = createLucideIcon(__iconData56);
+    __iconData57.node;
+    CircleX = createLucideIcon(__iconData57);
   }
 });
 
@@ -27160,14 +27652,14 @@ var init_x_circle = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eye.mjs
 var eye_exports = {};
 __export(eye_exports, {
-  __iconData: () => __iconData57,
+  __iconData: () => __iconData58,
   default: () => Eye
 });
-var __iconData57, Eye;
+var __iconData58, Eye;
 var init_eye = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eye.mjs"() {
     init_createLucideIcon();
-    __iconData57 = {
+    __iconData58 = {
       name: "eye",
       size: 24,
       node: [
@@ -27181,22 +27673,22 @@ var init_eye = __esm({
         ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
       ]
     };
-    __iconData57.node;
-    Eye = createLucideIcon(__iconData57);
+    __iconData58.node;
+    Eye = createLucideIcon(__iconData58);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-right.mjs
 var arrow_right_exports = {};
 __export(arrow_right_exports, {
-  __iconData: () => __iconData58,
+  __iconData: () => __iconData59,
   default: () => ArrowRight
 });
-var __iconData58, ArrowRight;
+var __iconData59, ArrowRight;
 var init_arrow_right = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-right.mjs"() {
     init_createLucideIcon();
-    __iconData58 = {
+    __iconData59 = {
       name: "arrow-right",
       size: 24,
       node: [
@@ -27204,17 +27696,17 @@ var init_arrow_right = __esm({
         ["path", { d: "m12 5 7 7-7 7", key: "xquz4c" }]
       ]
     };
-    __iconData58.node;
-    ArrowRight = createLucideIcon(__iconData58);
+    __iconData59.node;
+    ArrowRight = createLucideIcon(__iconData59);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/code-xml.mjs
-var __iconData59, CodeXml;
+var __iconData60, CodeXml;
 var init_code_xml = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/code-xml.mjs"() {
     init_createLucideIcon();
-    __iconData59 = {
+    __iconData60 = {
       name: "code-xml",
       size: 24,
       node: [
@@ -27224,8 +27716,8 @@ var init_code_xml = __esm({
       ],
       aliases: ["code-2"]
     };
-    __iconData59.node;
-    CodeXml = createLucideIcon(__iconData59);
+    __iconData60.node;
+    CodeXml = createLucideIcon(__iconData60);
   }
 });
 
@@ -27243,14 +27735,14 @@ var init_code_2 = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pilcrow.mjs
 var pilcrow_exports = {};
 __export(pilcrow_exports, {
-  __iconData: () => __iconData60,
+  __iconData: () => __iconData61,
   default: () => Pilcrow
 });
-var __iconData60, Pilcrow;
+var __iconData61, Pilcrow;
 var init_pilcrow = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pilcrow.mjs"() {
     init_createLucideIcon();
-    __iconData60 = {
+    __iconData61 = {
       name: "pilcrow",
       size: 24,
       node: [
@@ -27259,8 +27751,8 @@ var init_pilcrow = __esm({
         ["path", { d: "M19 4H9.5a4.5 4.5 0 0 0 0 9H13", key: "sh4n9v" }]
       ]
     };
-    __iconData60.node;
-    Pilcrow = createLucideIcon(__iconData60);
+    __iconData61.node;
+    Pilcrow = createLucideIcon(__iconData61);
   }
 });
 
@@ -29400,14 +29892,14 @@ var require_search_picker = __commonJS({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eye-off.mjs
 var eye_off_exports = {};
 __export(eye_off_exports, {
-  __iconData: () => __iconData61,
+  __iconData: () => __iconData62,
   default: () => EyeOff
 });
-var __iconData61, EyeOff;
+var __iconData62, EyeOff;
 var init_eye_off = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eye-off.mjs"() {
     init_createLucideIcon();
-    __iconData61 = {
+    __iconData62 = {
       name: "eye-off",
       size: 24,
       node: [
@@ -29429,8 +29921,8 @@ var init_eye_off = __esm({
         ["path", { d: "m2 2 20 20", key: "1ooewy" }]
       ]
     };
-    __iconData61.node;
-    EyeOff = createLucideIcon(__iconData61);
+    __iconData62.node;
+    EyeOff = createLucideIcon(__iconData62);
   }
 });
 
@@ -32709,159 +33201,129 @@ var require_queue_host = __commonJS({
 var require_styles4 = __commonJS({
   "packages/shell/client/pages/resources/styles.cjs"(exports2, module2) {
     "use strict";
-    var base = require_client_base_styles()("wbr");
-    var CSS2 = base.concat([
-      // 页内页签：胶囊分段，贴在页头下方
-      ".wbr-tabs{display:inline-flex;align-self:flex-start;gap:2px;padding:3px;border:1px solid var(--wb-border);border-radius:9px;background:var(--wb-surface)}",
-      ".wbr-tab{border:0;background:transparent;color:var(--wb-muted);border-radius:6px;padding:5px 14px;font:inherit;font-size:12px;cursor:pointer}",
-      ".wbr-tab:hover{color:var(--wb-text)}",
-      ".wbr-tab.is-active{background:var(--wb-card);color:var(--wb-text);box-shadow:0 1px 2px color-mix(in oklab,var(--wb-muted) 18%,transparent)}",
-      ".wbr-crumb{display:inline-flex;align-items:center;gap:2px;min-width:0;font-size:12px;flex-wrap:wrap}",
-      ".wbr-crumb .wbr-link{height:24px;padding:0 5px;border-radius:6px;border:0;background:transparent;color:var(--wb-muted);font:inherit;font-size:12px;cursor:pointer}",
-      ".wbr-crumb .wbr-link:hover{background:var(--wb-line);color:var(--wb-text)}",
-      ".wbr-empty-ico{display:flex;color:var(--wb-muted)}",
-      ".wbr-vrow{font-size:11px;line-height:1.5}",
-      ".wbr-trash-row{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}",
-      ".wbr-close{width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--wb-muted);cursor:pointer;font-size:16px;line-height:1}",
-      ".wbr-close:hover{background:var(--wb-line);color:var(--wb-text)}",
-      // 工具栏
-      ".wbr-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
-      ".wbr-toolbar .wbr-spacer{flex:1 1 auto}",
-      ".wbr-search{width:min(280px,34vw);min-height:28px;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-surface);color:inherit;padding:0 10px;font:inherit;font-size:12px}",
-      ".wbr-search:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
-      ".wbr-btn.ghost{border-color:transparent;background:transparent}",
-      ".wbr-btn.ghost:hover:not(:disabled){background:var(--wb-line)}",
-      ".wbr-btn.is-danger{color:var(--wb-danger)}",
-      ".wbr-btn.is-danger:hover:not(:disabled){border-color:var(--wb-danger)}",
-      ".wbr-btn.primary:hover:not(:disabled){filter:brightness(1.06)}",
-      ".wbr-icon-btn.danger:hover{color:var(--wb-danger);border-color:var(--wb-danger)}",
-      // 选择条
-      ".wbr-selbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 10px;border:1px solid color-mix(in oklab,var(--wb-accent) 30%,var(--wb-border));border-radius:9px;background:color-mix(in oklab,var(--wb-accent) 8%,transparent);font-size:12px}",
-      ".wbr-selbar .wbr-selcount{font-weight:600}",
-      // 表格
-      ".wbr-table-wrap{border:1px solid var(--wb-border);border-radius:11px;background:var(--wb-surface);overflow:hidden;display:flex;flex-direction:column;min-height:0;flex:1}",
-      ".wbr-table-scroll{overflow:auto;min-height:0;flex:1}",
-      ".wbr-table thead th{position:sticky;top:0;z-index:1;background:var(--wb-card);border-bottom:1px solid var(--wb-border);font-size:11px;letter-spacing:.02em;text-transform:none}",
-      ".wbr-table td{padding:8px 10px;font-size:12px;vertical-align:middle}",
-      ".wbr-table th{padding:8px 10px}",
-      ".wbr-table tbody tr.is-selected{background:color-mix(in oklab,var(--wb-accent) 10%,transparent)}",
-      ".wbr-col-check{width:34px}",
-      ".wbr-col-size{width:92px;white-space:nowrap;color:var(--wb-muted);font-variant-numeric:tabular-nums}",
-      ".wbr-col-state{width:108px;white-space:nowrap}",
-      ".wbr-col-act{width:210px;white-space:nowrap;text-align:right}",
-      ".wbr-name{display:inline-flex;align-items:center;gap:8px;min-width:0;max-width:100%;border:0;background:transparent;color:inherit;font:inherit;font-size:12px;text-align:left;cursor:pointer;padding:2px 0}",
-      ".wbr-name:hover{color:var(--wb-accent)}",
-      ".wbr-name span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      ".wbr-name-ico{display:inline-flex;flex:0 0 auto;color:var(--wb-muted)}",
-      ".wbr-name.is-dir .wbr-name-ico{color:var(--wb-accent)}",
-      ".wbr-act{display:inline-flex;gap:2px;justify-content:flex-end;flex-wrap:wrap}",
-      ".wbr-act .wbr-link{display:inline-flex;align-items:center;height:24px;padding:0 6px;border-radius:6px;border:0;background:transparent;color:var(--wb-muted);font:inherit;font-size:12px;cursor:pointer}",
-      ".wbr-act .wbr-link:hover{background:var(--wb-line);color:var(--wb-text)}",
-      ".wbr-act .wbr-link.is-danger:hover{color:var(--wb-danger);background:color-mix(in oklab,var(--wb-danger) 10%,transparent)}",
-      ".wbr-act .wbr-link.is-accent{color:var(--wb-accent)}",
-      // 空态与底部
-      ".wbr-empty-state{display:flex;flex-direction:column;align-items:center;gap:10px;padding:44px 20px;text-align:center;border:1px dashed var(--wb-border);border-radius:11px;background:var(--wb-surface)}",
-      ".wbr-empty-title{font-size:14px;font-weight:650;margin:0}",
-      ".wbr-empty-body{font-size:12px;color:var(--wb-muted);margin:0;max-width:46ch;line-height:1.6}",
-      ".wbr-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--wb-muted);font-size:12px}",
-      ".wbr-foot .wbr-grow{flex:1 1 auto}",
-      ".wbr-quiet{color:var(--wb-muted)}",
-      ".wbr-note{margin:0;padding:6px 10px;border-radius:8px;font-size:12px;background:var(--wb-line);color:var(--wb-muted)}",
-      ".wbr-note.is-danger{background:color-mix(in oklab,var(--wb-danger) 10%,transparent);color:var(--wb-danger)}",
-      ".wbr-note.is-ok{background:color-mix(in oklab,var(--wb-ok) 10%,transparent);color:var(--wb-ok)}",
-      // 窄档卡片
-      ".wbr-cards{display:flex;flex-direction:column;gap:8px}",
-      ".wbr-card{display:flex;flex-direction:column;gap:6px;padding:11px 12px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-surface)}",
-      ".wbr-card-top{display:flex;align-items:center;gap:8px;justify-content:space-between}",
-      ".wbr-card-actions{display:flex;gap:2px;flex-wrap:wrap}",
-      // 弹层
-      ".wbr-mask{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-start;justify-content:center;padding:8vh 16px 24px;background:color-mix(in oklab,var(--wb-muted) 42%,transparent);backdrop-filter:blur(2px)}",
-      ".wbr-dialog{width:min(520px,100%);max-height:82vh;display:flex;flex-direction:column;border:1px solid var(--wb-border);border-radius:14px;background:var(--wb-card);box-shadow:0 24px 64px color-mix(in oklab,var(--wb-muted) 45%,transparent);overflow:hidden}",
-      ".wbr-dialog.is-wide{width:min(760px,100%)}",
-      ".wbr-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;border-bottom:1px solid var(--wb-line)}",
-      ".wbr-dialog-title{font-size:14px;font-weight:650;margin:0}",
-      ".wbr-dialog-body{display:flex;flex-direction:column;gap:12px;padding:14px 16px;overflow:auto}",
-      ".wbr-dialog-foot{display:flex;justify-content:flex-end;gap:8px;padding:12px 16px;border-top:1px solid var(--wb-line)}",
-      // 表单
-      ".wbr-stack{display:flex;flex-direction:column;gap:12px;min-width:0}",
-      ".wbr-field-label{font-size:12px;font-weight:600}",
-      ".wbr-field-hint{font-size:11px;color:var(--wb-muted);line-height:1.5;margin:0}",
-      ".wbr-input.is-invalid{border-color:var(--wb-danger)}",
-      ".wbr-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}",
-      ".wbr-toggle{display:flex;align-items:center;gap:8px;font-size:12px}",
-      ".wbr-toggle input{accent-color:var(--wb-accent)}",
-      ".wbr-inline{display:flex;align-items:center;gap:8px;min-width:0}",
-      ".wbr-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px}",
-      // 传输队列与状态卡
-      ".wbr-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}",
-      ".wbr-kpi-card{border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-surface);padding:10px 12px;display:flex;flex-direction:column;gap:4px}",
-      ".wbr-kpi-card b{font-size:19px;font-variant-numeric:tabular-nums}",
-      ".wbr-kpi-card span{font-size:11px;color:var(--wb-muted)}",
-      ".wbr-panel{border:1px solid var(--wb-border);border-radius:11px;background:var(--wb-surface);padding:12px;display:flex;flex-direction:column;gap:10px}",
-      ".wbr-panel-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}",
-      ".wbr-panel-h h3{font-size:13px;font-weight:650;margin:0}",
-      ".wbr-progress{height:4px;border-radius:999px;background:var(--wb-line);overflow:hidden;min-width:80px}",
-      ".wbr-progress i{display:block;height:100%;background:var(--wb-accent)}",
-      // 预览
-      ".wbr-preview-img{max-width:100%;max-height:58vh;object-fit:contain;border-radius:10px;background:var(--wb-surface)}",
-      ".wbr-preview-player{width:100%;max-height:58vh;border-radius:10px;background:var(--wb-surface)}",
-      ".wbr-preview-frame{width:100%;height:58vh;border:0;border-radius:10px;background:var(--wb-surface)}",
-      ".wbr-preview-text{max-height:58vh;overflow:auto;margin:0;padding:12px;border-radius:10px;background:var(--wb-line);color:var(--wb-text);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}",
-      ".wbr-preview-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--wb-muted)}",
-      // 文件管理器主体
-      ".wbr-fm-scroll{flex:1;min-height:0;overflow:auto;border:1px solid var(--wb-border);border-radius:11px;background:var(--wb-surface)}",
-      ".wbr-crumb-item{border:0;background:transparent;color:var(--wb-muted);font:inherit;font-size:12px;padding:3px 6px;border-radius:6px;cursor:pointer;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      ".wbr-crumb-item:hover{background:var(--wb-line);color:var(--wb-text)}",
-      ".wbr-crumb-sep{color:var(--wb-muted);opacity:.55;padding:0 1px}",
-      ".wbr-seg{display:inline-flex;padding:2px;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-surface);gap:2px}",
-      ".wbr-seg-btn{display:inline-flex;align-items:center;justify-content:center;width:26px;height:24px;border:0;border-radius:6px;background:transparent;color:var(--wb-muted);cursor:pointer}",
-      ".wbr-seg-btn:hover{background:var(--wb-line);color:var(--wb-text)}",
-      ".wbr-seg-btn.is-active{background:var(--wb-card);color:var(--wb-text);box-shadow:0 1px 2px color-mix(in oklab,var(--wb-muted) 20%,transparent)}",
-      ".wbr-fm-list{display:flex;flex-direction:column;min-height:100%}",
-      ".wbr-fm-head{display:grid;grid-template-columns:minmax(0,1fr) 96px 96px 132px;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--wb-border);position:sticky;top:0;background:var(--wb-card);z-index:2}",
-      ".wbr-fm-head span,.wbr-fm-sort{font-size:11px;color:var(--wb-muted);text-align:left}",
-      ".wbr-fm-sort{border:0;background:transparent;font:inherit;font-size:11px;color:var(--wb-muted);cursor:pointer;padding:0}",
-      ".wbr-fm-sort:hover,.wbr-fm-sort.is-sorted{color:var(--wb-text)}",
-      ".wbr-fm-c-size,.wbr-fm-size{text-align:right}",
-      ".wbr-fm-c-time,.wbr-fm-time{text-align:right}",
-      ".wbr-fm-row{display:grid;grid-template-columns:minmax(0,1fr) 96px 96px 132px;gap:8px;align-items:center;padding:7px 12px;border-bottom:1px solid var(--wb-line);cursor:default;user-select:none}",
-      ".wbr-fm-row:hover{background:color-mix(in oklab,var(--wb-accent) 5%,transparent)}",
-      ".wbr-fm-row.is-selected{background:color-mix(in oklab,var(--wb-accent) 13%,transparent)}",
-      ".wbr-fm-row:focus-visible{outline:2px solid var(--wb-accent);outline-offset:-2px}",
-      ".wbr-fm-name{display:flex;align-items:center;gap:9px;min-width:0}",
-      ".wbr-fm-ico{display:inline-flex;color:var(--wb-muted);flex:0 0 auto}",
-      ".wbr-fm-ico.is-dir{color:var(--wb-accent)}",
-      ".wbr-fm-text{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      ".wbr-fm-note{font-size:11px;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:40%}",
-      ".wbr-fm-state{justify-self:start}",
-      ".wbr-fm-size,.wbr-fm-time{font-size:11px;color:var(--wb-muted);white-space:nowrap}",
-      ".wbr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;padding:14px}",
-      ".wbr-tile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 10px 10px;border:1px solid transparent;border-radius:10px;background:transparent;color:inherit;font:inherit;cursor:default;min-width:0}",
-      ".wbr-tile:hover{background:color-mix(in oklab,var(--wb-accent) 6%,transparent)}",
-      ".wbr-tile.is-selected{background:color-mix(in oklab,var(--wb-accent) 14%,transparent);border-color:color-mix(in oklab,var(--wb-accent) 35%,var(--wb-border))}",
-      ".wbr-tile:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
-      ".wbr-tile-ico{display:flex;color:var(--wb-muted)}",
-      ".wbr-tile:hover .wbr-tile-ico{color:var(--wb-text)}",
-      ".wbr-tile-name{font-size:12px;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      ".wbr-tile-meta{font-size:11px;color:var(--wb-muted)}",
-      ".wbr-fm-status{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--wb-muted);min-height:28px}",
-      ".wbr-fm-sel{color:var(--wb-accent);font-weight:600}",
+    var SW = require_switch();
+    var NF = require_number_field();
+    var DS = require_dropdown_select();
+    var CSS2 = [
+      // 页面骨架：宿主已给出 .wb-inner.wb-view 这一层，页面只负责纵向排布与滚动槽。
+      // .wb-root 负责底色与 --wb-* token；页面只改内边距与滚动槽（列表/网格自己滚，整页不滚）。
+      ".wbrs-page{display:flex;flex-direction:column;gap:12px;height:100%;min-height:0;padding:16px 20px;overflow:hidden;box-sizing:border-box}",
+      "@media (max-width:760px){.wbrs-page{padding:12px}}",
+      ".wbrs-main{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}",
+      // 工具栏与面包屑
+      ".wbrs-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}",
+      ".wbrs-icon-btn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border:1px solid var(--wb-line);border-radius:8px;background:transparent;color:inherit;cursor:pointer;opacity:.85}",
+      ".wbrs-icon-btn:hover{opacity:1;background:color-mix(in oklab,currentColor 6%,transparent)}",
+      ".wbrs-icon-btn:disabled{opacity:.35;cursor:default;background:transparent}",
+      ".wbrs-crumbs{display:flex;align-items:center;gap:1px;min-width:0;overflow-x:auto;scrollbar-width:none;font-size:12.5px}",
+      ".wbrs-crumb{border:0;background:transparent;color:inherit;padding:4px 6px;border-radius:6px;cursor:pointer;font:inherit;font-size:12.5px;opacity:.72;white-space:nowrap}",
+      ".wbrs-crumb:hover{background:color-mix(in oklab,currentColor 7%,transparent);opacity:1}",
+      ".wbrs-crumb.is-cur{opacity:1;font-weight:600;cursor:default;background:transparent}",
+      ".wbrs-sep{opacity:.35;padding:0 1px}",
+      ".wbrs-search{flex:1 1 200px;min-width:130px;max-width:340px}",
+      ".wbrs-seg{display:inline-flex;border:1px solid var(--wb-line);border-radius:8px;overflow:hidden}",
+      ".wbrs-seg button{display:inline-flex;align-items:center;gap:4px;border:0;background:transparent;color:inherit;padding:6px 9px;font-size:12px;cursor:pointer;opacity:.62}",
+      ".wbrs-seg button:hover{opacity:.85}",
+      ".wbrs-seg button.on{opacity:1;background:color-mix(in oklab,var(--wb-accent,#11a89b) 14%,transparent)}",
+      ".wbrs-grow{flex:1 1 auto}",
+      // 列表视图：表头吸顶、行 hover/选中、窄档收列
+      ".wbrs-list{flex:1;min-height:0;overflow:auto;border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-surface)}",
+      ".wbrs-row-head,.wbrs-row{display:grid;grid-template-columns:minmax(0,1fr) 88px 92px 148px;align-items:center;gap:10px;padding:7px 12px;font-size:13px}",
+      ".wbrs-row-head{position:sticky;top:0;z-index:1;font-size:11.5px;font-weight:600;opacity:.62;background:var(--wb-card,var(--wb-surface));border-bottom:1px solid var(--wb-line)}",
+      ".wbrs-sort{border:0;background:transparent;color:inherit;font:inherit;font-size:11.5px;font-weight:600;cursor:pointer;text-align:left;padding:0;opacity:.8}",
+      ".wbrs-sort:hover{opacity:1}",
+      ".wbrs-sort.sorted{opacity:1;text-decoration:underline;text-underline-offset:3px}",
+      ".wbrs-row{border-bottom:1px solid var(--wb-line);cursor:default;user-select:none}",
+      ".wbrs-row:last-child{border-bottom:0}",
+      ".wbrs-row:hover{background:color-mix(in oklab,currentColor 5%,transparent)}",
+      ".wbrs-row.sel{background:color-mix(in oklab,var(--wb-accent,#11a89b) 13%,transparent)}",
+      ".wbrs-row:focus-visible{outline:2px solid var(--wb-accent,#11a89b);outline-offset:-2px}",
+      ".wbrs-name{display:flex;align-items:center;gap:8px;min-width:0}",
+      ".wbrs-ico{display:inline-flex;flex:none;opacity:.7}",
+      ".wbrs-ico.dir{opacity:.92}",
+      ".wbrs-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbrs-sub{font-size:11px;opacity:.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbrs-dim{font-size:12px;opacity:.62;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+      // 网格视图
+      ".wbrs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;padding:12px;align-content:start;flex:1;min-height:0;overflow:auto}",
+      ".wbrs-tile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 10px;border:1px solid transparent;border-radius:10px;background:transparent;color:inherit;font:inherit;cursor:default;text-align:center;min-width:0}",
+      ".wbrs-tile:hover{background:color-mix(in oklab,currentColor 5%,transparent)}",
+      ".wbrs-tile.sel{background:color-mix(in oklab,var(--wb-accent,#11a89b) 13%,transparent);border-color:color-mix(in oklab,var(--wb-accent,#11a89b) 55%,transparent)}",
+      ".wbrs-tile-name{font-size:12.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbrs-tile-meta{font-size:11px;opacity:.55}",
+      // 空态与底部状态条
+      ".wbrs-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:56px 16px;text-align:center;flex:1;justify-content:center;min-height:0}",
+      ".wbrs-empty strong{font-size:15px;font-weight:600}",
+      ".wbrs-empty p{margin:0;font-size:12.5px;opacity:.6;max-width:46ch;line-height:1.6}",
+      ".wbrs-status{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;opacity:.72;padding:0 2px}",
       // 右键菜单
-      ".wbr-menu{position:fixed;z-index:96;min-width:168px;padding:5px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-card);box-shadow:0 12px 32px color-mix(in oklab,var(--wb-muted) 35%,transparent)}",
-      ".wbr-menu-item{display:block;width:100%;text-align:left;border:0;background:transparent;color:inherit;font:inherit;font-size:12px;padding:6px 10px;border-radius:6px;cursor:pointer}",
-      ".wbr-menu-item:hover{background:var(--wb-line)}",
-      ".wbr-menu-item.is-danger{color:var(--wb-danger)}",
-      ".wbr-menu-sep{height:1px;background:var(--wb-line);margin:4px 2px}",
-      ".wbr-menu-label{padding:6px 10px;font-size:11px;color:var(--wb-muted)}",
-      // 窄档：只留名称与本机状态两列，尽量少挤
-      "@media (max-width:640px){",
-      ".wbr-fm-head,.wbr-fm-row{grid-template-columns:minmax(0,1fr) 84px}",
-      ".wbr-fm-c-size,.wbr-fm-size,.wbr-fm-c-time,.wbr-fm-time{display:none}",
-      ".wbr-search{width:100%}",
-      "}",
-      // 吐司
-      ".wbr-toast{position:fixed;right:18px;bottom:18px;z-index:95;max-width:min(420px,80vw);padding:9px 13px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-card);box-shadow:0 12px 32px color-mix(in oklab,var(--wb-muted) 35%,transparent);font-size:12px}"
-    ]).join("\n");
+      ".wbrs-menu{position:fixed;z-index:80;min-width:180px;padding:4px;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-card,var(--wb-surface));box-shadow:0 12px 30px color-mix(in oklab,currentColor 16%,transparent)}",
+      ".wbrs-menu-item{display:flex;width:100%;align-items:center;gap:8px;border:0;background:transparent;color:inherit;font:inherit;font-size:12.5px;padding:7px 10px;border-radius:6px;cursor:pointer;text-align:left}",
+      ".wbrs-menu-item:hover{background:color-mix(in oklab,currentColor 8%,transparent)}",
+      ".wbrs-menu-item.danger{color:var(--wb-danger,#e5484d)}",
+      ".wbrs-menu-sep{height:1px;background:var(--wb-line);margin:4px 2px}",
+      ".wbrs-menu-hint{padding:6px 10px;font-size:11.5px;opacity:.55}",
+      // 浮层（共享 overlay.cjs 只给行为，外观在这里）
+      // 遮罩与对话框对齐 packages/addons/lib/staged-dialog.cjs 的观感：muted 半透明 + 模糊，
+      // 对话框自身再用 layer-1 底色压一层，避免主题壁纸透上来发灰。
+      ".wbrs-mask{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:24px;background:color-mix(in oklab,var(--wb-muted,var(--wb-border,currentColor)) 58%,transparent);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}",
+      "@media (max-width:640px){.wbrs-mask{padding:0}}",
+      ".wbrs-dialog{width:min(92vw,440px);max-height:min(92vh,760px);display:flex;flex-direction:column;border:1px solid var(--wb-line);border-radius:12px;background-color:var(--dsw-alias-bg-layer-1,var(--dsw-alias-bg-layer-2,var(--wb-card,transparent)));background-image:linear-gradient(var(--wb-card,transparent),var(--wb-card,transparent));backdrop-filter:blur(12px) saturate(1.04);-webkit-backdrop-filter:blur(12px) saturate(1.04);box-shadow:0 24px 64px color-mix(in oklab,currentColor 18%,transparent),0 2px 8px color-mix(in oklab,currentColor 8%,transparent);overflow:hidden}",
+      ".wbrs-dialog.is-wide{width:min(94vw,720px)}",
+      "@media (max-width:640px){.wbrs-dialog,.wbrs-dialog.is-wide{width:100vw;max-height:100%;height:100%;border-radius:0}}",
+      ".wbrs-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 10px;border-bottom:1px solid var(--wb-line)}",
+      ".wbrs-dialog-title{font-size:14px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbrs-close{border:0;background:transparent;color:inherit;font-size:18px;line-height:1;padding:2px 4px;border-radius:6px;cursor:pointer;opacity:.65}",
+      ".wbrs-close:hover{opacity:1;background:color-mix(in oklab,currentColor 8%,transparent)}",
+      ".wbrs-dialog-body{display:flex;flex-direction:column;gap:10px;padding:14px;overflow:auto;min-height:0;font-size:13px}",
+      ".wbrs-dialog-foot{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;padding:10px 16px;border-top:1px solid var(--wb-line)}",
+      "@media (max-width:640px){.wbrs-dialog-body{padding:12px}.wbrs-dialog-foot{padding:8px 12px}}",
+      // 表单与说明
+      ".wbrs-field{display:flex;flex-direction:column;gap:4px;min-width:0}",
+      ".wbrs-field-label{font-size:11.5px;opacity:.68}",
+      ".wbrs-field-hint{font-size:11px;opacity:.5;line-height:1.5}",
+      ".wbrs-field .wb-input,.wbrs-field input.wb-input{width:100%}",
+      ".wbrs-inline{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}",
+      ".wbrs-stack{display:flex;flex-direction:column;gap:10px;min-width:0}",
+      ".wbrs-path{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--wb-line);border-radius:8px;background:color-mix(in oklab,currentColor 3%,transparent);font-size:12px}",
+      ".wbrs-path code{font-size:12px;overflow-wrap:anywhere;min-width:0}",
+      ".wbrs-quiet{font-size:12px;opacity:.55;line-height:1.6;margin:0}",
+      ".wbrs-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px}",
+      ".wbrs-trash{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--wb-line);border-radius:9px;flex-wrap:wrap}",
+      ".wbrs-trash-main{display:flex;flex-direction:column;gap:2px;flex:1 1 200px;min-width:0}",
+      ".wbrs-trash-main strong{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbrs-trash-main span{font-size:11.5px;opacity:.55}",
+      ".wbrs-badge{display:inline-flex;align-items:center;padding:1px 7px;border:1px solid var(--wb-line);border-radius:999px;font-size:10.5px;opacity:.75}",
+      ".wbrs-badge.ok{color:var(--wb-ok,#2f9e6e);border-color:color-mix(in oklab,var(--wb-ok,#2f9e6e) 42%,transparent)}",
+      ".wbrs-badge.warn{color:var(--wb-warn,#b7791f);border-color:color-mix(in oklab,var(--wb-warn,#b7791f) 42%,transparent)}",
+      ".wbrs-badge.bad{color:var(--wb-danger,#e5484d);border-color:color-mix(in oklab,var(--wb-danger,#e5484d) 42%,transparent)}",
+      // 同步页
+      ".wbrs-sync{display:flex;flex-direction:column;gap:12px;height:100%;min-height:0}",
+      ".wbrs-kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}",
+      ".wbrs-kpi{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-surface);min-width:0}",
+      ".wbrs-kpi span{font-size:11px;opacity:.6}",
+      ".wbrs-kpi b{font-size:15px;font-weight:600;overflow-wrap:anywhere}",
+      ".wbrs-panel{display:flex;flex-direction:column;gap:10px;padding:12px 14px;border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-surface);min-height:0}",
+      ".wbrs-panel-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
+      ".wbrs-panel-head h3{margin:0;font-size:13px;font-weight:600}",
+      ".wbrs-table-wrap{border:1px solid var(--wb-line);border-radius:10px;overflow:auto;min-height:0}",
+      ".wbrs-table{width:100%;border-collapse:collapse;font-size:12.5px}",
+      ".wbrs-table th{text-align:left;font-size:11.5px;font-weight:600;opacity:.6;padding:6px 8px;border-bottom:1px solid var(--wb-line);white-space:nowrap}",
+      ".wbrs-table td{padding:7px 8px;border-bottom:1px solid var(--wb-line);vertical-align:middle}",
+      ".wbrs-table tr:last-child td{border-bottom:0}",
+      ".wbrs-progress{position:relative;display:inline-block;width:88px;height:6px;border-radius:3px;background:color-mix(in oklab,currentColor 14%,transparent);overflow:hidden;vertical-align:middle}",
+      ".wbrs-progress i{position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--wb-accent,#11a89b)}",
+      // 预览
+      ".wbrs-preview{display:flex;align-items:center;justify-content:center;min-height:160px;max-height:60vh;overflow:auto;border-radius:10px;background:color-mix(in oklab,currentColor 4%,transparent);min-width:0}",
+      ".wbrs-preview img{max-width:100%;max-height:60vh;display:block}",
+      ".wbrs-preview audio,.wbrs-preview video{width:100%;max-height:60vh}",
+      ".wbrs-preview iframe{width:100%;height:56vh;border:0;background:var(--wb-card,var(--wb-surface))}",
+      ".wbrs-pre{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.6;margin:0;padding:12px;max-height:56vh;overflow:auto;width:100%}",
+      ".wbrs-meta-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11.5px;opacity:.62}",
+      ".wbrs-blank{padding:40px 16px;text-align:center;font-size:12.5px;opacity:.6;line-height:1.7}",
+      // 窄档：列表只留名字与状态，工具栏压缩
+      "@media (max-width:640px){.wbrs-row-head,.wbrs-row{grid-template-columns:minmax(0,1fr) 84px}.wbrs-row-head .wbrs-c-size,.wbrs-row-head .wbrs-c-time,.wbrs-row .wbrs-c-size,.wbrs-row .wbrs-c-time{display:none}.wbrs-search{flex-basis:100%;max-width:none}}"
+    ].concat(SW.styles || [], NF.styles || [], DS.styles || []).join("\n");
     module2.exports = { CSS: CSS2 };
   }
 });
@@ -33032,14 +33494,14 @@ var require_format = __commonJS({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/folder.mjs
 var folder_exports = {};
 __export(folder_exports, {
-  __iconData: () => __iconData62,
+  __iconData: () => __iconData63,
   default: () => Folder
 });
-var __iconData62, Folder;
+var __iconData63, Folder;
 var init_folder = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/folder.mjs"() {
     init_createLucideIcon();
-    __iconData62 = {
+    __iconData63 = {
       name: "folder",
       size: 24,
       node: [
@@ -33052,22 +33514,22 @@ var init_folder = __esm({
         ]
       ]
     };
-    __iconData62.node;
-    Folder = createLucideIcon(__iconData62);
+    __iconData63.node;
+    Folder = createLucideIcon(__iconData63);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/file.mjs
 var file_exports = {};
 __export(file_exports, {
-  __iconData: () => __iconData63,
+  __iconData: () => __iconData64,
   default: () => File
 });
-var __iconData63, File;
+var __iconData64, File;
 var init_file = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/file.mjs"() {
     init_createLucideIcon();
-    __iconData63 = {
+    __iconData64 = {
       name: "file",
       size: 24,
       node: [
@@ -33081,22 +33543,22 @@ var init_file = __esm({
         ["path", { d: "M14 2v5a1 1 0 0 0 1 1h5", key: "wfsgrz" }]
       ]
     };
-    __iconData63.node;
-    File = createLucideIcon(__iconData63);
+    __iconData64.node;
+    File = createLucideIcon(__iconData64);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/image.mjs
 var image_exports = {};
 __export(image_exports, {
-  __iconData: () => __iconData64,
+  __iconData: () => __iconData65,
   default: () => Image
 });
-var __iconData64, Image;
+var __iconData65, Image;
 var init_image = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/image.mjs"() {
     init_createLucideIcon();
-    __iconData64 = {
+    __iconData65 = {
       name: "image",
       size: 24,
       node: [
@@ -33105,17 +33567,17 @@ var init_image = __esm({
         ["path", { d: "m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21", key: "1xmnt7" }]
       ]
     };
-    __iconData64.node;
-    Image = createLucideIcon(__iconData64);
+    __iconData65.node;
+    Image = createLucideIcon(__iconData65);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eighth-notes.mjs
-var __iconData65, EighthNotes;
+var __iconData66, EighthNotes;
 var init_eighth_notes = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eighth-notes.mjs"() {
     init_createLucideIcon();
-    __iconData65 = {
+    __iconData66 = {
       name: "eighth-notes",
       size: 24,
       node: [
@@ -33125,8 +33587,8 @@ var init_eighth_notes = __esm({
       ],
       aliases: ["music"]
     };
-    __iconData65.node;
-    EighthNotes = createLucideIcon(__iconData65);
+    __iconData66.node;
+    EighthNotes = createLucideIcon(__iconData66);
   }
 });
 
@@ -33144,14 +33606,14 @@ var init_music = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/film.mjs
 var film_exports = {};
 __export(film_exports, {
-  __iconData: () => __iconData66,
+  __iconData: () => __iconData67,
   default: () => Film
 });
-var __iconData66, Film;
+var __iconData67, Film;
 var init_film = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/film.mjs"() {
     init_createLucideIcon();
-    __iconData66 = {
+    __iconData67 = {
       name: "film",
       size: 24,
       node: [
@@ -33165,22 +33627,22 @@ var init_film = __esm({
         ["path", { d: "M17 16.5h4", key: "go4c1d" }]
       ]
     };
-    __iconData66.node;
-    Film = createLucideIcon(__iconData66);
+    __iconData67.node;
+    Film = createLucideIcon(__iconData67);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/archive.mjs
 var archive_exports = {};
 __export(archive_exports, {
-  __iconData: () => __iconData67,
+  __iconData: () => __iconData68,
   default: () => Archive
 });
-var __iconData67, Archive;
+var __iconData68, Archive;
 var init_archive = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/archive.mjs"() {
     init_createLucideIcon();
-    __iconData67 = {
+    __iconData68 = {
       name: "archive",
       size: 24,
       node: [
@@ -33189,8 +33651,8 @@ var init_archive = __esm({
         ["path", { d: "M10 12h4", key: "a56b0p" }]
       ]
     };
-    __iconData67.node;
-    Archive = createLucideIcon(__iconData67);
+    __iconData68.node;
+    Archive = createLucideIcon(__iconData68);
   }
 });
 
@@ -33199,7 +33661,7 @@ var require_icons3 = __commonJS({
   "packages/shell/client/pages/resources/icons.cjs"(exports2, module2) {
     "use strict";
     var icons = require_icons();
-    var set = icons.create("wbr", {
+    var set = icons.create("wbrs", {
       folder: (init_folder(), __toCommonJS(folder_exports)).default,
       file: (init_file(), __toCommonJS(file_exports)).default,
       image: (init_image(), __toCommonJS(image_exports)).default,
@@ -33220,66 +33682,67 @@ var require_dialog = __commonJS({
   "packages/shell/client/pages/resources/dialog.cjs"(exports2, module2) {
     "use strict";
     var React = require("react");
-    var DS = require_dropdown_select();
     var h2 = React.createElement;
+    var createOverlay = require_overlay();
+    var SW = require_switch();
+    var NF = require_number_field();
+    var DS = require_dropdown_select();
+    var Select = DS.Select;
+    var Overlay = createOverlay({
+      maskClass: "wbrs-mask",
+      dialogClass: "wbrs-dialog",
+      dialogClassOf: function(props) {
+        return props.wide ? " is-wide" : "";
+      },
+      header: function(props) {
+        var heading = props.title;
+        return h2(
+          "header",
+          { className: "wbrs-dialog-head" },
+          h2("strong", { className: "wbrs-dialog-title", id: props.titleId || void 0 }, heading),
+          props.onClose && !props.busy ? h2("button", { type: "button", className: "wbrs-close", onClick: props.onClose, "aria-label": "\u5173\u95ED" }, "\xD7") : null
+        );
+      },
+      closeOnEscape: function(props) {
+        return !props.busy;
+      },
+      closeOnMask: function(props) {
+        return !props.busy;
+      }
+    });
     function Modal(props) {
-      React.useEffect(function() {
-        if (!props.onClose) return void 0;
-        function onKey(e) {
-          if (e.key === "Escape") {
-            e.preventDefault();
-            props.onClose();
-          }
-        }
-        window.addEventListener("keydown", onKey);
-        return function() {
-          window.removeEventListener("keydown", onKey);
-        };
-      }, [props.onClose]);
       return h2(
-        "div",
-        {
-          className: "wbr-mask",
-          onMouseDown: function(e) {
-            if (e.target === e.currentTarget && props.onClose) props.onClose();
-          }
-        },
-        h2(
-          "section",
-          { className: "wbr-dialog" + (props.wide ? " is-wide" : ""), role: "dialog", "aria-modal": "true", "aria-label": props.title },
-          h2(
-            "div",
-            { className: "wbr-dialog-head" },
-            h2("h2", { className: "wbr-dialog-title" }, props.title),
-            props.onClose ? h2("button", { type: "button", className: "wbr-icon-btn", onClick: props.onClose, "aria-label": "\u5173\u95ED" }, "\xD7") : null
-          ),
-          h2("div", { className: "wbr-dialog-body" }, props.children),
-          props.footer ? h2("div", { className: "wbr-dialog-foot" }, props.footer) : null
-        )
+        Overlay,
+        props,
+        h2("div", { className: "wbrs-dialog-body" }, props.children),
+        props.footer ? h2("footer", { className: "wbrs-dialog-foot" }, props.footer) : null
       );
     }
     function Field(props) {
       return h2(
         "label",
-        { className: "wbr-field" },
-        h2("span", { className: "wbr-field-label" }, props.label),
+        { className: "wbrs-field" },
+        h2("span", { className: "wbrs-field-label" }, props.label),
         props.children,
-        props.hint ? h2("span", { className: "wbr-field-hint" }, props.hint) : null
+        props.hint ? h2("span", { className: "wbrs-field-hint" }, props.hint) : null
       );
     }
     function TextInput(props) {
       return h2("input", {
-        className: "wbr-input",
+        className: "wb-input",
         type: "text",
         value: props.value,
         placeholder: props.placeholder || "",
         onChange: function(e) {
           props.onChange(e.target.value);
-        }
+        },
+        onKeyDown: props.onEnter ? function(e) {
+          if (e.key === "Enter") props.onEnter();
+        } : void 0
       });
     }
     function SelectInput(props) {
-      return h2(DS.Select, {
+      return h2(Select, {
         value: props.value,
         options: props.options || [],
         onChange: function(e) {
@@ -33288,20 +33751,39 @@ var require_dialog = __commonJS({
       });
     }
     function Toggle(props) {
-      return h2(
-        "label",
-        { className: "wbr-toggle" },
-        h2("input", {
-          type: "checkbox",
-          checked: !!props.checked,
-          onChange: function(e) {
-            props.onChange(e.target.checked);
-          }
-        }),
-        h2("span", null, props.label)
-      );
+      return h2(SW.Switch, {
+        h: h2,
+        checked: !!props.checked,
+        disabled: !!props.disabled,
+        label: props.label,
+        onChange: function(next) {
+          props.onChange(next);
+        }
+      });
     }
-    module2.exports = { Modal, Field, TextInput, SelectInput, Toggle };
+    function NumberInput(props) {
+      return h2(NF.NumberField, {
+        h: h2,
+        lang: props.lang === "en" ? "en" : "zh",
+        value: props.value,
+        min: props.min,
+        max: props.max,
+        integer: true,
+        unit: props.unit,
+        onCommit: function(next) {
+          props.onChange(next);
+        }
+      });
+    }
+    module2.exports = {
+      Modal,
+      Field,
+      TextInput,
+      SelectInput,
+      Toggle,
+      NumberInput,
+      componentStyles: [].concat(SW.styles || [], NF.styles || [], DS.styles || [])
+    };
   }
 });
 
@@ -33318,11 +33800,21 @@ var require_dialogs = __commonJS({
     }
     function ImportDialog(props) {
       var api = props.api;
-      var [source, setSource] = React.useState("");
-      var [mode, setMode] = React.useState("copy");
-      var [busy, setBusy] = React.useState(false);
-      var [error, setError] = React.useState(null);
-      var [result, setResult] = React.useState(null);
+      var sourceState = React.useState("");
+      var source = sourceState[0];
+      var setSource = sourceState[1];
+      var modeState = React.useState("copy");
+      var mode = modeState[0];
+      var setMode = modeState[1];
+      var busyState = React.useState(false);
+      var busy = busyState[0];
+      var setBusy = busyState[1];
+      var errorState = React.useState(null);
+      var error = errorState[0];
+      var setError = errorState[1];
+      var resultState = React.useState(null);
+      var result = resultState[0];
+      var setResult = resultState[1];
       function submit() {
         if (!source.trim()) {
           setError("\u8BF7\u586B\u5199\u8981\u7EB3\u7BA1\u7684\u7EDD\u5BF9\u8DEF\u5F84");
@@ -33345,61 +33837,63 @@ var require_dialogs = __commonJS({
         });
       }
       if (result) {
-        var moved = result.moved || result.copied || 0;
+        var count = result.moved || result.copied || 0;
         return h2(
           D.Modal,
-          { title: "\u5BFC\u5165\u7ED3\u679C", onClose: props.onClose },
-          h2(
-            "div",
-            { className: "wbr-stack" },
-            h2("p", null, result.state === "done" ? "\u5BFC\u5165\u5B8C\u6210\u3002" : "\u5BFC\u5165\u7ED3\u675F\uFF0C\u4F46\u6709\u5931\u8D25\u9879\u3002"),
-            h2("p", { className: "wbr-quiet" }, "\u65B0\u5165\u5E93 " + String(moved) + " \u9879\uFF0C\u5931\u8D25 " + String(result.failed || 0) + " \u9879\u3002"),
-            result.error ? h2("p", { className: "wbr-note is-danger" }, result.error) : null
-          ),
-          h2(React.Fragment, null, h2("button", { type: "button", className: "wbr-btn primary", onClick: props.onClose }, "\u77E5\u9053\u4E86"))
+          {
+            title: "\u5BFC\u5165\u7ED3\u679C",
+            onClose: props.onClose,
+            footer: h2("button", { type: "button", className: "wb-btn", onClick: props.onClose }, "\u77E5\u9053\u4E86")
+          },
+          result.state === "done" ? "\u5BFC\u5165\u5B8C\u6210\u3002" : "\u5BFC\u5165\u7ED3\u675F\uFF0C\u4F46\u6709\u5931\u8D25\u9879\u3002",
+          h2("p", { className: "wbrs-quiet" }, "\u65B0\u5165\u5E93 " + String(count) + " \u9879\uFF0C\u5931\u8D25 " + String(result.failed || 0) + " \u9879\u3002"),
+          result.error ? h2("p", { className: "wb-err" }, result.error) : null
         );
       }
       return h2(
         D.Modal,
         {
           title: "\u5BFC\u5165\u8D44\u6E90",
-          onClose: busy ? void 0 : props.onClose,
+          busy,
+          onClose: props.onClose,
           footer: h2(
             React.Fragment,
             null,
-            h2("button", { type: "button", className: "wbr-btn", onClick: props.onClose, disabled: busy }, "\u53D6\u6D88"),
-            h2("button", { type: "button", className: "wbr-btn primary", onClick: submit, disabled: busy }, busy ? "\u5BFC\u5165\u4E2D\u2026" : "\u5F00\u59CB\u5BFC\u5165")
+            h2("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose, disabled: busy }, "\u53D6\u6D88"),
+            h2("button", { type: "button", className: "wb-btn", onClick: submit, disabled: busy }, busy ? "\u5BFC\u5165\u4E2D\u2026" : "\u5F00\u59CB\u5BFC\u5165")
           )
         },
         h2(
-          "div",
-          { className: "wbr-stack" },
-          h2(
-            D.Field,
-            { label: "\u6E90\u8DEF\u5F84", hint: "\u672C\u673A\u7EDD\u5BF9\u8DEF\u5F84\uFF0C\u53EF\u4EE5\u662F\u6587\u4EF6\u6216\u76EE\u5F55\uFF1B\u76EE\u5F55\u4F1A\u6309\u539F\u5C42\u7EA7\u653E\u8FDB\u6765" },
-            h2(D.TextInput, { value: source, onChange: setSource, placeholder: "/Users/me/Downloads/photo.jpg" })
-          ),
-          h2(
-            D.Field,
-            { label: "\u7EB3\u7BA1\u65B9\u5F0F", hint: "\u8FC1\u79FB\u4F1A\u5220\u9664\u6E90\u6587\u4EF6\uFF1B\u590D\u5236\u4FDD\u7559\u6E90\u6587\u4EF6" },
-            h2(D.SelectInput, {
-              value: mode,
-              onChange: setMode,
-              options: [
-                { value: "copy", label: "\u590D\u5236\uFF08\u4FDD\u7559\u6E90\uFF09" },
-                { value: "move", label: "\u8FC1\u79FB\uFF08\u6E90\u6D88\u5931\uFF09" }
-              ]
-            })
-          ),
-          h2("p", { className: "wbr-quiet" }, "\u653E\u5165\uFF1A" + (props.targetLabel || "\u5E93\u6839")),
-          error ? h2("div", { className: "wbr-note is-danger" }, error) : null
-        )
+          D.Field,
+          { label: "\u6E90\u8DEF\u5F84", hint: "\u672C\u673A\u7EDD\u5BF9\u8DEF\u5F84\uFF0C\u53EF\u4EE5\u662F\u6587\u4EF6\u6216\u76EE\u5F55\uFF1B\u76EE\u5F55\u4F1A\u6309\u539F\u5C42\u7EA7\u653E\u8FDB\u6765" },
+          h2(D.TextInput, { value: source, onChange: setSource, placeholder: "/Users/me/Downloads/photo.jpg", onEnter: submit })
+        ),
+        h2(
+          D.Field,
+          { label: "\u7EB3\u7BA1\u65B9\u5F0F", hint: "\u8FC1\u79FB\u4F1A\u5220\u9664\u6E90\u6587\u4EF6\uFF1B\u590D\u5236\u4FDD\u7559\u6E90\u6587\u4EF6" },
+          h2(D.SelectInput, {
+            value: mode,
+            onChange: setMode,
+            options: [
+              { value: "copy", label: "\u590D\u5236\uFF08\u4FDD\u7559\u6E90\uFF09" },
+              { value: "move", label: "\u8FC1\u79FB\uFF08\u6E90\u6D88\u5931\uFF09" }
+            ]
+          })
+        ),
+        h2("p", { className: "wbrs-quiet" }, "\u653E\u5165\uFF1A" + (props.targetLabel || "\u5E93\u6839")),
+        error ? h2("p", { className: "wb-err" }, error) : null
       );
     }
     function NameDialog(props) {
-      var [value, setValue] = React.useState(props.initial || "");
-      var [busy, setBusy] = React.useState(false);
-      var [error, setError] = React.useState(null);
+      var valueState = React.useState(props.initial || "");
+      var value = valueState[0];
+      var setValue = valueState[1];
+      var busyState = React.useState(false);
+      var busy = busyState[0];
+      var setBusy = busyState[1];
+      var errorState = React.useState(null);
+      var error = errorState[0];
+      var setError = errorState[1];
       function submit() {
         var name = value.trim();
         if (!name) {
@@ -33421,25 +33915,31 @@ var require_dialogs = __commonJS({
       }
       return h2(
         D.Modal,
-        { title: props.mode === "mkdir" ? "\u65B0\u5EFA\u76EE\u5F55" : "\u91CD\u547D\u540D", onClose: busy ? void 0 : props.onClose },
-        h2(
-          "div",
-          { className: "wbr-stack" },
-          h2(D.Field, { label: "\u540D\u5B57" }, h2(D.TextInput, { value, onChange: setValue, placeholder: "\u65B0\u540D\u5B57" })),
-          error ? h2("div", { className: "wbr-note is-danger" }, error) : null
-        ),
-        h2(
-          React.Fragment,
-          null,
-          h2("button", { type: "button", className: "wbr-btn", onClick: props.onClose, disabled: busy }, "\u53D6\u6D88"),
-          h2("button", { type: "button", className: "wbr-btn primary", onClick: submit, disabled: busy }, busy ? "\u4FDD\u5B58\u4E2D\u2026" : "\u4FDD\u5B58")
-        )
+        {
+          title: props.mode === "mkdir" ? "\u65B0\u5EFA\u76EE\u5F55" : "\u91CD\u547D\u540D",
+          busy,
+          onClose: props.onClose,
+          footer: h2(
+            React.Fragment,
+            null,
+            h2("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose, disabled: busy }, "\u53D6\u6D88"),
+            h2("button", { type: "button", className: "wb-btn", onClick: submit, disabled: busy }, busy ? "\u4FDD\u5B58\u4E2D\u2026" : "\u4FDD\u5B58")
+          )
+        },
+        h2(D.Field, { label: "\u540D\u5B57" }, h2(D.TextInput, { value, onChange: setValue, placeholder: "\u65B0\u540D\u5B57", onEnter: submit })),
+        error ? h2("p", { className: "wb-err" }, error) : null
       );
     }
     function MoveDialog(props) {
-      var [path, setPath] = React.useState("/");
-      var [busy, setBusy] = React.useState(false);
-      var [error, setError] = React.useState(null);
+      var pathState = React.useState("/");
+      var path = pathState[0];
+      var setPath = pathState[1];
+      var busyState = React.useState(false);
+      var busy = busyState[0];
+      var setBusy = busyState[1];
+      var errorState = React.useState(null);
+      var error = errorState[0];
+      var setError = errorState[1];
       function submit() {
         setBusy(true);
         setError(null);
@@ -33458,24 +33958,28 @@ var require_dialogs = __commonJS({
       }
       return h2(
         D.Modal,
-        { title: "\u79FB\u52A8\u5230\u76EE\u5F55", onClose: busy ? void 0 : props.onClose },
-        h2(
-          "div",
-          { className: "wbr-stack" },
-          h2(D.Field, { label: "\u76EE\u6807\u76EE\u5F55", hint: "\u5E93\u5185\u8DEF\u5F84\uFF0C\u4F8B\u5982 /\u7167\u7247/2026\uFF1B\u7559\u7A7A\u6216 / \u8868\u793A\u6839\u76EE\u5F55" }, h2(D.TextInput, { value: path, onChange: setPath, placeholder: "/" })),
-          error ? h2("div", { className: "wbr-note is-danger" }, error) : null
-        ),
-        h2(
-          React.Fragment,
-          null,
-          h2("button", { type: "button", className: "wbr-btn", onClick: props.onClose, disabled: busy }, "\u53D6\u6D88"),
-          h2("button", { type: "button", className: "wbr-btn primary", onClick: submit, disabled: busy }, busy ? "\u79FB\u52A8\u4E2D\u2026" : "\u79FB\u52A8")
-        )
+        {
+          title: "\u79FB\u52A8\u5230\u76EE\u5F55",
+          busy,
+          onClose: props.onClose,
+          footer: h2(
+            React.Fragment,
+            null,
+            h2("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose, disabled: busy }, "\u53D6\u6D88"),
+            h2("button", { type: "button", className: "wb-btn", onClick: submit, disabled: busy }, busy ? "\u79FB\u52A8\u4E2D\u2026" : "\u79FB\u52A8")
+          )
+        },
+        h2(D.Field, { label: "\u76EE\u6807\u76EE\u5F55", hint: "\u5E93\u5185\u8DEF\u5F84\uFF0C\u4F8B\u5982 /\u7167\u7247/2026\uFF1B\u7559\u7A7A\u6216 / \u8868\u793A\u6839\u76EE\u5F55" }, h2(D.TextInput, { value: path, onChange: setPath, placeholder: "/", onEnter: submit })),
+        error ? h2("p", { className: "wb-err" }, error) : null
       );
     }
     function ConfirmDialog(props) {
-      var [busy, setBusy] = React.useState(false);
-      var [error, setError] = React.useState(null);
+      var busyState = React.useState(false);
+      var busy = busyState[0];
+      var setBusy = busyState[1];
+      var errorState = React.useState(null);
+      var error = errorState[0];
+      var setError = errorState[1];
       function submit() {
         setBusy(true);
         setError(null);
@@ -33490,26 +33994,32 @@ var require_dialogs = __commonJS({
       }
       return h2(
         D.Modal,
-        { title: props.title, onClose: busy ? void 0 : props.onClose },
-        h2(
-          "div",
-          { className: "wbr-stack" },
-          h2("p", null, props.message),
-          error ? h2("div", { className: "wbr-note is-danger" }, error) : null
-        ),
-        h2(
-          React.Fragment,
-          null,
-          h2("button", { type: "button", className: "wbr-btn", onClick: props.onClose, disabled: busy }, "\u53D6\u6D88"),
-          h2("button", { type: "button", className: "wbr-btn is-danger", onClick: submit, disabled: busy }, busy ? "\u5904\u7406\u4E2D\u2026" : props.confirmText || "\u786E\u5B9A")
-        )
+        {
+          title: props.title,
+          busy,
+          onClose: props.onClose,
+          footer: h2(
+            React.Fragment,
+            null,
+            h2("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose, disabled: busy }, "\u53D6\u6D88"),
+            h2("button", { type: "button", className: "wb-btn danger", onClick: submit, disabled: busy }, busy ? "\u5904\u7406\u4E2D\u2026" : props.confirmText || "\u786E\u5B9A")
+          )
+        },
+        h2("p", { className: "wbrs-quiet" }, props.message),
+        error ? h2("p", { className: "wb-err" }, error) : null
       );
     }
     function TrashDialog(props) {
       var api = props.api;
-      var [batches, setBatches] = React.useState(null);
-      var [error, setError] = React.useState(null);
-      var [busy, setBusy] = React.useState(false);
+      var batchesState = React.useState(null);
+      var batches = batchesState[0];
+      var setBatches = batchesState[1];
+      var errorState = React.useState(null);
+      var error = errorState[0];
+      var setError = errorState[1];
+      var busyState = React.useState(false);
+      var busy = busyState[0];
+      var setBusy = busyState[1];
       function load() {
         return api.call("resources.trash", {}).then(function(r) {
           setBatches(r.batches || []);
@@ -33534,49 +34044,97 @@ var require_dialogs = __commonJS({
       return h2(
         D.Modal,
         { title: "\u56DE\u6536\u7AD9", wide: true, onClose: props.onClose },
-        h2(
-          "div",
-          { className: "wbr-stack" },
-          error ? h2("div", { className: "wbr-note is-danger" }, error) : null,
-          !batches ? h2("p", { className: "wbr-quiet" }, "\u8BFB\u53D6\u4E2D\u2026") : null,
-          batches && batches.length === 0 ? h2("p", { className: "wbr-empty" }, "\u56DE\u6536\u7AD9\u662F\u7A7A\u7684") : null,
-          (batches || []).map(function(b) {
-            return h2(
-              "div",
-              { key: b.batch, className: "wbr-trash-row" },
-              h2(
-                "div",
-                { className: "wbr-stack", style: { flex: "1 1 220px", gap: 2 } },
-                h2("strong", null, b.name),
-                h2("span", { className: "wbr-quiet" }, b.path + " \xB7 " + String(b.count) + " \u9879 \xB7 " + fmt.bytes(b.bytes))
-              ),
-              h2(
-                "span",
-                { className: "wbr-inline" },
-                h2("button", { type: "button", className: "wbr-btn", disabled: busy, onClick: function() {
-                  act("resources.restore", b.batch);
-                } }, "\u6062\u590D"),
-                h2("button", { type: "button", className: "wbr-btn is-danger", disabled: busy, onClick: function() {
-                  act("resources.purge", b.batch);
-                } }, "\u5F7B\u5E95\u5220\u9664")
-              )
-            );
-          })
-        )
+        error ? h2("p", { className: "wb-err" }, error) : null,
+        !batches ? h2("p", { className: "wbrs-quiet" }, "\u8BFB\u53D6\u4E2D\u2026") : null,
+        batches && batches.length === 0 ? h2("div", { className: "wbrs-empty", style: { padding: "24px 12px" } }, h2("strong", null, "\u56DE\u6536\u7AD9\u662F\u7A7A\u7684"), h2("p", null, "\u5220\u9664\u7684\u8D44\u6E90\u4F1A\u5148\u505C\u5728\u8FD9\u91CC\uFF0C\u786E\u8BA4\u540E\u518D\u5F7B\u5E95\u6E05\u6389\u3002")) : null,
+        (batches || []).map(function(b) {
+          return h2(
+            "div",
+            { key: b.batch, className: "wbrs-trash" },
+            h2("div", { className: "wbrs-trash-main" }, h2("strong", null, b.name), h2("span", null, b.path + " \xB7 " + String(b.count) + " \u9879 \xB7 " + fmt.bytes(b.bytes))),
+            h2(
+              "span",
+              { className: "wbrs-inline" },
+              h2("button", { type: "button", className: "wb-btn ghost", disabled: busy, onClick: function() {
+                act("resources.restore", b.batch);
+              } }, "\u6062\u590D"),
+              h2("button", { type: "button", className: "wb-btn danger", disabled: busy, onClick: function() {
+                act("resources.purge", b.batch);
+              } }, "\u5F7B\u5E95\u5220\u9664")
+            )
+          );
+        })
       );
     }
     function SettingsDialog(props) {
       var api = props.api;
-      var [values, setValues] = React.useState(null);
-      var [error, setError] = React.useState(null);
-      var [busy, setBusy] = React.useState(false);
+      var valuesState = React.useState(null);
+      var values = valuesState[0];
+      var setValues = valuesState[1];
+      var errorState = React.useState(null);
+      var error = errorState[0];
+      var setError = errorState[1];
+      var busyState = React.useState(false);
+      var busy = busyState[0];
+      var setBusy = busyState[1];
+      var rootState = React.useState(null);
+      var root = rootState[0];
+      var setRoot = rootState[1];
+      var changingState = React.useState(false);
+      var changing = changingState[0];
+      var setChanging = changingState[1];
+      var newPathState = React.useState("");
+      var newPath = newPathState[0];
+      var setNewPath = newPathState[1];
+      var movingState = React.useState(null);
+      var moving = movingState[0];
+      var setMoving = movingState[1];
       React.useEffect(function() {
-        api.call("wb.configCenterGet", { domain: "wb-shell-resources" }).then(function(r) {
-          setValues(Object.assign({}, r.values || {}));
+        api.call("wb.configGet", {}).then(function(r) {
+          var source = r && r.values || {};
+          setValues({
+            "cloud.chunkMB": source["cloud.chunkMB"],
+            "cloud.maxConcurrent": source["cloud.maxConcurrent"],
+            "cloud.uploadChunked": source["cloud.uploadChunked"],
+            "cloud.pullAllBytes": source["cloud.pullAllBytes"]
+          });
         }).catch(function(e) {
           setError(errorText(e));
         });
+        api.call("resources.storeStatus", {}).then(function(r) {
+          setRoot({ path: r.rootPath, auto: !!r.auto, state: r.state });
+        }).catch(function(e) {
+          setError(errorText(e));
+        });
+        var off = null;
+        if (typeof api.on === "function") {
+          off = api.on("resources.op", function(ev) {
+            if (ev && ev.op === "relocate" && ev.state === "running") setMoving({ done: ev.done || 0, total: ev.total || 0 });
+          });
+        }
+        return function() {
+          if (typeof off === "function") off();
+        };
       }, []);
+      function startRelocate() {
+        var target = String(newPath || "").trim();
+        if (!target) return;
+        setError(null);
+        setBusy(true);
+        setMoving({ done: 0, total: 0 });
+        api.call("resources.storeRelocate", { targetPath: target }).then(function(r) {
+          setRoot({ path: r.target, auto: false, state: "ready" });
+          setMoving(null);
+          setChanging(false);
+          setNewPath("");
+          if (props.onDone) props.onDone();
+        }).catch(function(e) {
+          setMoving(null);
+          setError(errorText(e));
+        }).then(function() {
+          setBusy(false);
+        });
+      }
       function set(key, value) {
         setValues(function(v2) {
           var next = Object.assign({}, v2);
@@ -33587,7 +34145,7 @@ var require_dialogs = __commonJS({
       function save() {
         setBusy(true);
         setError(null);
-        api.call("wb.configCenterSet", { domain: "wb-shell-resources", values }).then(function() {
+        api.call("wb.configSet", { values }).then(function() {
           if (props.onDone) props.onDone();
           props.onClose();
         }).catch(function(e) {
@@ -33602,50 +34160,73 @@ var require_dialogs = __commonJS({
         {
           title: "\u8D44\u6E90\u5E93\u8BBE\u7F6E",
           wide: true,
-          onClose: busy ? void 0 : props.onClose,
+          busy,
+          onClose: props.onClose,
           footer: h2(
             React.Fragment,
             null,
-            h2("button", { type: "button", className: "wbr-btn", onClick: props.onClose, disabled: busy }, "\u53D6\u6D88"),
-            h2("button", { type: "button", className: "wbr-btn primary", onClick: save, disabled: busy || !values }, busy ? "\u4FDD\u5B58\u4E2D\u2026" : "\u4FDD\u5B58")
+            h2("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose, disabled: busy }, "\u53D6\u6D88"),
+            h2("button", { type: "button", className: "wb-btn", onClick: save, disabled: busy || !values }, busy ? "\u4FDD\u5B58\u4E2D\u2026" : "\u4FDD\u5B58")
           )
         },
+        error ? h2("p", { className: "wb-err" }, error) : null,
+        !values ? h2("p", { className: "wbrs-quiet" }, "\u8BFB\u53D6\u4E2D\u2026") : null,
         h2(
-          "div",
-          { className: "wbr-stack" },
-          error ? h2("div", { className: "wbr-note is-danger" }, error) : null,
-          !values ? h2("p", { className: "wbr-quiet" }, "\u8BFB\u53D6\u4E2D\u2026") : null,
-          values ? h2(
+          D.Field,
+          { label: "\u5BF9\u8C61\u5E93\u6839\u8DEF\u5F84", hint: "\u7A0B\u5E8F\u9ED8\u8BA4\u653E\u5728 ~/.dsh/workbench/resources\uFF0C\u4E00\u822C\u4E0D\u7528\u6539\u3002\u66F4\u6539\u4F1A\u628A\u672C\u673A\u5BF9\u8C61\u8FC1\u79FB\u8FC7\u53BB\uFF0C\u65E7\u76EE\u5F55\u4FDD\u7559\u3001\u53EF\u81EA\u884C\u5220\u9664\u3002" },
+          h2(
             "div",
-            { className: "wbr-grid2" },
-            h2(D.Field, { label: "\u5BF9\u8C61\u5E93\u6839\u8DEF\u5F84", hint: "\u672C\u673A\u7EDD\u5BF9\u8DEF\u5F84\uFF1B\u6362\u5E93\u524D\u8BF7\u5148\u628A\u65E7\u5E93\u5185\u5BB9\u8FC1\u79FB\u597D" }, h2(D.TextInput, { value: v["store.rootPath"] || "", onChange: function(x) {
-              set("store.rootPath", x);
-            }, placeholder: "/Users/me/Resources" })),
-            h2(D.Field, { label: "\u5206\u7247\u5927\u5C0F MB", hint: "5\u201364\uFF1B\u9ED8\u8BA4 8" }, h2(D.TextInput, { value: String(v["cloud.chunkMB"] || 8), onChange: function(x) {
-              set("cloud.chunkMB", Number(x) || 8);
-            } })),
-            h2(D.Field, { label: "\u5E76\u53D1\u4F20\u8F93\u6570", hint: "1\u20134\uFF1B\u9ED8\u8BA4 2" }, h2(D.TextInput, { value: String(v["cloud.maxConcurrent"] || 2), onChange: function(x) {
-              set("cloud.maxConcurrent", Number(x) || 2);
-            } })),
+            { className: "wbrs-path" },
+            h2("code", null, root ? root.path : "\u8BFB\u53D6\u4E2D\u2026"),
+            root && root.auto ? h2("span", { className: "wbrs-badge" }, "\u81EA\u52A8") : null,
+            h2("span", { className: "wbrs-grow" }),
+            changing ? null : h2("button", { type: "button", className: "wb-btn ghost", disabled: busy, onClick: function() {
+              setChanging(true);
+              setNewPath(root ? root.path : "");
+            } }, "\u66F4\u6539\u4F4D\u7F6E\u2026")
+          ),
+          changing ? h2(
+            "div",
+            { className: "wbrs-stack" },
+            h2(D.TextInput, { value: newPath, onChange: setNewPath, placeholder: "/Volumes/NAS/resources" }),
             h2(
               "div",
-              { className: "wbr-field" },
-              h2("span", { className: "wbr-field-label" }, "\u4E0A\u4F20\u65B9\u5F0F"),
-              h2(D.Toggle, { checked: v["cloud.uploadChunked"] !== false, onChange: function(x) {
-                set("cloud.uploadChunked", x);
-              }, label: "\u9ED8\u8BA4\u5206\u7247\u4E0A\u4F20\uFF08\u5173\u95ED\u5219\u6574\u6587\u4EF6 PUT\uFF09" })
+              { className: "wbrs-inline" },
+              h2("button", { type: "button", className: "wb-btn ghost", disabled: busy, onClick: function() {
+                setChanging(false);
+                setNewPath("");
+                setError(null);
+              } }, "\u53D6\u6D88\u66F4\u6539"),
+              h2("button", { type: "button", className: "wb-btn", disabled: busy || !String(newPath || "").trim(), onClick: startRelocate }, busy ? "\u8FC1\u79FB\u4E2D\u2026" : "\u8FC1\u79FB\u5230\u65B0\u4F4D\u7F6E")
             ),
-            h2(
-              "div",
-              { className: "wbr-field" },
-              h2("span", { className: "wbr-field-label" }, "\u5B57\u8282\u62C9\u53D6"),
-              h2(D.Toggle, { checked: !!v["cloud.pullAllBytes"], onChange: function(x) {
-                set("cloud.pullAllBytes", x);
-              }, label: "\u540C\u6B65\u65F6\u628A\u4E91\u7AEF\u6709\u3001\u672C\u673A\u6CA1\u6709\u7684\u5B57\u8282\u5168\u90E8\u62C9\u4E0B\u6765" })
-            )
-          ) : null,
-          h2("p", { className: "wbr-quiet" }, "\u8FD9\u4E9B\u8BBE\u7F6E\u53EA\u4F5C\u7528\u4E8E\u672C\u673A\uFF1B\u5143\u6570\u636E\u59CB\u7EC8\u968F\u8D26\u53F7\u5BF9\u8D26\u3002")
-        )
+            moving ? h2("p", { className: "wbrs-quiet" }, "\u5DF2\u590D\u5236 " + moving.done + " / " + (moving.total || moving.done) + " \u4E2A\u5BF9\u8C61\u2026") : h2("p", { className: "wbrs-quiet" }, "\u8FC1\u79FB\u6210\u529F\u540E\u624D\u5207\u6362\u914D\u7F6E\uFF1B\u4E2D\u65AD\u540E\u53EF\u91CD\u8DD1\uFF0C\u5DF2\u590D\u5236\u4E14\u5927\u5C0F\u4E00\u81F4\u7684\u4F1A\u8DF3\u8FC7\u3002")
+          ) : null
+        ),
+        values ? h2(
+          "div",
+          { className: "wbrs-stack" },
+          h2(
+            D.Field,
+            { label: "\u5206\u7247\u5927\u5C0F MB", hint: "5\u201364\uFF1B\u9ED8\u8BA4 8" },
+            h2(D.NumberInput, { value: Number(v["cloud.chunkMB"]) || 8, min: 5, max: 64, unit: "MB", onChange: function(x) {
+              set("cloud.chunkMB", x);
+            } })
+          ),
+          h2(
+            D.Field,
+            { label: "\u5E76\u53D1\u4F20\u8F93\u6570", hint: "1\u20134\uFF1B\u9ED8\u8BA4 2" },
+            h2(D.NumberInput, { value: Number(v["cloud.maxConcurrent"]) || 2, min: 1, max: 4, unit: "\u4E2A", onChange: function(x) {
+              set("cloud.maxConcurrent", x);
+            } })
+          ),
+          h2(D.Field, { label: "\u4E0A\u4F20\u65B9\u5F0F" }, h2(D.Toggle, { checked: v["cloud.uploadChunked"] !== false, onChange: function(x) {
+            set("cloud.uploadChunked", x);
+          }, label: "\u9ED8\u8BA4\u5206\u7247\u4E0A\u4F20\uFF08\u5173\u95ED\u5219\u6574\u6587\u4EF6 PUT\uFF09" })),
+          h2(D.Field, { label: "\u5B57\u8282\u62C9\u53D6" }, h2(D.Toggle, { checked: !!v["cloud.pullAllBytes"], onChange: function(x) {
+            set("cloud.pullAllBytes", x);
+          }, label: "\u540C\u6B65\u65F6\u628A\u4E91\u7AEF\u6709\u3001\u672C\u673A\u6CA1\u6709\u7684\u5B57\u8282\u5168\u90E8\u62C9\u4E0B\u6765" }))
+        ) : null,
+        h2("p", { className: "wbrs-quiet" }, "\u8FD9\u4E9B\u8BBE\u7F6E\u53EA\u4F5C\u7528\u4E8E\u672C\u673A\uFF1B\u5143\u6570\u636E\u59CB\u7EC8\u968F\u8D26\u53F7\u5BF9\u8D26\u3002")
       );
     }
     module2.exports = {
@@ -33680,8 +34261,12 @@ var require_preview = __commonJS({
       var item = props.item;
       var url = "/workbench/api/resources/content?id=" + encodeURIComponent(item.id);
       var kind = kindOf(item.ext);
-      var [text, setText] = React.useState(null);
-      var [error, setError] = React.useState(null);
+      var textState = React.useState(null);
+      var text = textState[0];
+      var setText = textState[1];
+      var errorState = React.useState(null);
+      var error = errorState[0];
+      var setError = errorState[1];
       React.useEffect(function() {
         if (kind !== "text" || item.blobState !== "local") return void 0;
         var alive = true;
@@ -33699,13 +34284,21 @@ var require_preview = __commonJS({
       }, [kind, item.id, item.blobState]);
       var remote = item.blobState !== "local";
       var body;
-      if (remote) body = h2("div", { className: "wbr-blank" }, "\u8FD9\u4EFD\u5B57\u8282\u8FD8\u6CA1\u540C\u6B65\u5230\u672C\u673A\uFF0C\u5148\u70B9\u4E0B\u9762\u7684\u300C\u540C\u6B65\u5230\u672C\u673A\u300D\u3002");
-      else if (kind === "image") body = h2("img", { className: "wbr-preview-img", src: url, alt: item.name });
-      else if (kind === "audio") body = h2("audio", { className: "wbr-preview-player", controls: true, src: url });
-      else if (kind === "video") body = h2("video", { className: "wbr-preview-player", controls: true, src: url });
-      else if (kind === "pdf") body = h2("iframe", { className: "wbr-preview-frame", src: url, title: item.name });
-      else if (kind === "text") body = error ? h2("div", { className: "wbr-note is-danger" }, error) : h2("pre", { className: "wbr-preview-text" }, text === null ? "\u8BFB\u53D6\u4E2D\u2026" : text);
-      else body = h2("div", { className: "wbr-blank" }, "\u8FD9\u79CD\u683C\u5F0F\u6CA1\u6709\u5185\u5D4C\u9884\u89C8\uFF0C\u53EF\u4EE5\u7528\u300C\u4E0B\u8F7D\u300D\u4FDD\u5B58\u5230\u672C\u673A\u518D\u6253\u5F00\u3002");
+      if (remote) {
+        body = h2("div", { className: "wbrs-blank" }, "\u8FD9\u4EFD\u5B57\u8282\u8FD8\u6CA1\u540C\u6B65\u5230\u672C\u673A\uFF0C\u5148\u70B9\u4E0B\u9762\u7684\u300C\u540C\u6B65\u5230\u672C\u673A\u300D\u3002");
+      } else if (kind === "image") {
+        body = h2("div", { className: "wbrs-preview" }, h2("img", { src: url, alt: item.name }));
+      } else if (kind === "audio") {
+        body = h2("div", { className: "wbrs-preview" }, h2("audio", { controls: true, src: url }));
+      } else if (kind === "video") {
+        body = h2("div", { className: "wbrs-preview" }, h2("video", { controls: true, src: url }));
+      } else if (kind === "pdf") {
+        body = h2("div", { className: "wbrs-preview" }, h2("iframe", { src: url, title: item.name }));
+      } else if (kind === "text") {
+        body = error ? h2("p", { className: "wb-err" }, error) : h2("div", { className: "wbrs-preview" }, h2("pre", { className: "wbrs-pre" }, text === null ? "\u8BFB\u53D6\u4E2D\u2026" : text));
+      } else {
+        body = h2("div", { className: "wbrs-blank" }, "\u8FD9\u79CD\u683C\u5F0F\u6CA1\u6709\u5185\u5D4C\u9884\u89C8\uFF0C\u53EF\u4EE5\u7528\u300C\u4E0B\u8F7D\u300D\u4FDD\u5B58\u5230\u672C\u673A\u518D\u6253\u5F00\u3002");
+      }
       return h2(
         D.Modal,
         {
@@ -33713,28 +34306,24 @@ var require_preview = __commonJS({
           wide: true,
           onClose: props.onClose,
           footer: h2(
-            "div",
-            { className: "wbr-dialog-foot" },
-            remote ? h2("button", { type: "button", className: "wbr-primary", onClick: function() {
+            React.Fragment,
+            null,
+            remote ? h2("button", { type: "button", className: "wb-btn", onClick: function() {
               if (props.onSync) props.onSync(item);
-            } }, "\u540C\u6B65\u5230\u672C\u673A") : h2("a", { className: "wbr-btn", href: url, download: item.name }, "\u4E0B\u8F7D"),
-            h2("button", { type: "button", className: "wbr-btn", onClick: props.onClose }, "\u5173\u95ED")
+            } }, "\u540C\u6B65\u5230\u672C\u673A") : h2("a", { className: "wb-btn ghost", href: url, download: item.name }, "\u4E0B\u8F7D"),
+            h2("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose }, "\u5173\u95ED")
           )
         },
         h2(
           "div",
-          { className: "wbr-stack" },
-          h2(
-            "div",
-            { className: "wbr-preview-meta" },
-            h2("span", { className: "wbr-chip" + (item.blobState === "local" ? " is-local" : "") }, item.blobState === "local" ? "\u672C\u673A\u5DF2\u6709" : "\u4EC5\u5143\u6570\u636E"),
-            h2("span", { className: "wbr-meta" }, item.ext ? item.ext.toUpperCase() : "\u672A\u77E5\u683C\u5F0F"),
-            h2("span", { className: "wbr-meta" }, fmt.bytes(item.size)),
-            h2("span", { className: "wbr-meta" }, "SHA " + String(item.sha256 || "").slice(0, 12) + "\u2026")
-          ),
-          body,
-          h2("p", { className: "wbr-meta" }, "\u5B58\u653E\u4F4D\u7F6E\uFF1A" + (item.parentPath || "/"))
-        )
+          { className: "wbrs-meta-row" },
+          h2("span", { className: "wb-badge wbrs-badge" + (item.blobState === "local" ? " ok" : "") }, item.blobState === "local" ? "\u672C\u673A\u5DF2\u6709" : "\u4EC5\u5143\u6570\u636E"),
+          h2("span", null, item.ext ? item.ext.toUpperCase() : "\u672A\u77E5\u683C\u5F0F"),
+          h2("span", null, fmt.bytes(item.size)),
+          h2("span", { className: "wbrs-mono" }, "SHA " + String(item.sha256 || "").slice(0, 12) + "\u2026")
+        ),
+        body,
+        h2("p", { className: "wbrs-quiet" }, "\u5B58\u653E\u4F4D\u7F6E\uFF1A" + (item.parentPath || "/"))
       );
     }
     module2.exports = { PreviewDialog };
@@ -33746,18 +34335,24 @@ var require_wide2 = __commonJS({
   "packages/shell/client/pages/resources/wide.cjs"(exports2, module2) {
     "use strict";
     var React = require("react");
+    var h2 = React.createElement;
     var useStore = require_store().useStore;
     var fmt = require_format();
     var Icon2 = require_icons3().Icon;
     var dialogs = require_dialogs();
     var Preview = require_preview();
-    var h2 = React.createElement;
-    function statePill(item) {
+    function badgeOf(item) {
       if (item.kind === "dir") return null;
-      if (item.blobState === "local") return h2("span", { className: "wbr-pill ok" }, "\u5DF2\u540C\u6B65");
-      if (item.blobState === "corrupt") return h2("span", { className: "wbr-pill error" }, "\u635F\u574F");
-      if (item.blobState === "missing") return h2("span", { className: "wbr-pill warn" }, "\u7F3A\u5931");
-      return h2("span", { className: "wbr-pill" }, "\u4EC5\u5143\u6570\u636E");
+      if (item.blobState === "local") return { tone: "ok", text: "\u5DF2\u540C\u6B65" };
+      if (item.blobState === "corrupt") return { tone: "bad", text: "\u635F\u574F" };
+      if (item.blobState === "missing") return { tone: "warn", text: "\u7F3A\u5931" };
+      return { tone: "", text: "\u4EC5\u5143\u6570\u636E" };
+    }
+    function Pill(props) {
+      var b = props.badge;
+      if (!b) return null;
+      var tip = props.hint || "";
+      return h2("span", { className: "wb-badge wbrs-badge" + (b.tone ? " " + b.tone : ""), title: tip }, b.text);
     }
     function when(ts) {
       if (!ts) return "";
@@ -33802,7 +34397,7 @@ var require_wide2 = __commonJS({
       var setShowSettings = settingsState[1];
       var viewState = React.useState(function() {
         try {
-          return window.localStorage.getItem("wbr-view") === "grid" ? "grid" : "list";
+          return window.localStorage.getItem("wbrs-view") === "grid" ? "grid" : "list";
         } catch (e) {
           return "list";
         }
@@ -33835,7 +34430,7 @@ var require_wide2 = __commonJS({
       function changeView(mode) {
         setViewMode(mode);
         try {
-          window.localStorage.setItem("wbr-view", mode);
+          window.localStorage.setItem("wbrs-view", mode);
         } catch (e) {
         }
       }
@@ -33879,67 +34474,141 @@ var require_wide2 = __commonJS({
       if (!state.loading && info && info.state !== "ready") {
         return h2(
           "div",
-          { className: "wbr-wrap" },
+          { className: "wbrs-stack" },
           h2(
             "div",
-            { className: "wbr-empty-state" },
-            h2("span", { className: "wbr-empty-ico" }, h2(Icon2, { name: "folder", size: 36 })),
-            h2("h2", { className: "wbr-empty-title" }, "\u8FD8\u6CA1\u6709\u8D44\u6E90\u5E93"),
-            h2("p", { className: "wbr-empty-body" }, "\u5148\u9009\u4E00\u4E2A\u672C\u673A\u76EE\u5F55\u5F53\u5BF9\u8C61\u5E93\u6839\u8DEF\u5F84\u3002\u4E0D\u540C\u8BBE\u5907\u53EF\u4EE5\u9009\u4E0D\u540C\u76EE\u5F55\uFF0C\u5E93\u91CC\u7684\u5BF9\u8C61\u6309 sha256 \u5BF9\u9F50\u3002"),
-            h2("button", { type: "button", className: "wbr-btn primary", onClick: function() {
-              setShowSettings(true);
-            } }, "\u9009\u62E9\u6839\u76EE\u5F55")
+            { className: "wbrs-empty" },
+            h2("span", { className: "wbrs-ico" }, h2(Icon2, { name: "folder", size: 36 })),
+            h2("strong", null, "\u5BF9\u8C61\u5E93\u672A\u5C31\u7EEA"),
+            h2(
+              "p",
+              null,
+              (info.rootPath ? "\u6839\u76EE\u5F55\uFF1A" + info.rootPath + "\u3002" : "") + "\u9ED8\u8BA4\u5E93\u5728 ~/.dsh/workbench/resources\uFF1B\u5982\u679C\u76EE\u5F55\u88AB\u79FB\u8D70\u6216\u6743\u9650\u4E0D\u8DB3\uFF0C\u4FEE\u597D\u540E\u70B9\u300C\u91CD\u65B0\u68C0\u6D4B\u300D\u3002"
+            ),
+            h2(
+              "div",
+              { className: "wbrs-inline" },
+              h2(
+                "button",
+                {
+                  type: "button",
+                  className: "wb-btn ghost",
+                  onClick: function() {
+                    store.loadStore().then(function(s) {
+                      if (s.state === "ready") store.loadTree("0", []);
+                    });
+                  }
+                },
+                "\u91CD\u65B0\u68C0\u6D4B"
+              ),
+              h2("button", { type: "button", className: "wb-btn", onClick: function() {
+                setShowSettings(true);
+              } }, "\u67E5\u770B\u8BBE\u7F6E")
+            )
           ),
-          showSettings ? h2(dialogs.SettingsDialog, { api: props.api, onClose: function() {
-            setShowSettings(false);
-          }, onDone: function() {
-            store.loadStore().then(function(s) {
-              if (s.state === "ready") store.loadTree("0", []);
-            });
-          } }) : null
+          showSettings ? h2(dialogs.SettingsDialog, {
+            api: props.api,
+            onClose: function() {
+              setShowSettings(false);
+            },
+            onDone: function() {
+              store.loadStore().then(function(s) {
+                if (s.state === "ready") store.loadTree("0", []);
+              });
+            }
+          }) : null
         );
       }
       var dialogNode = null;
-      if (dialog === "import") dialogNode = h2(dialogs.ImportDialog, { api: props.api, targetDirId: state.parentId, targetLabel: state.trail.length ? state.trail[state.trail.length - 1].name : "\u5E93\u6839", onClose: function() {
-        setDialog(null);
-      }, onDone: refresh });
-      if (dialog === "mkdir") dialogNode = h2(dialogs.NameDialog, { api: props.api, mode: "mkdir", parentId: state.parentId, onClose: function() {
-        setDialog(null);
-      }, onDone: refresh });
-      if (dialog && dialog.rename) dialogNode = h2(dialogs.NameDialog, { api: props.api, mode: "rename", id: dialog.rename.id, initial: dialog.rename.name, onClose: function() {
-        setDialog(null);
-      }, onDone: refresh });
-      if (dialog && dialog.move) dialogNode = h2(dialogs.MoveDialog, { api: props.api, ids: dialog.move.ids, onClose: function() {
-        setDialog(null);
-      }, onDone: refresh });
-      if (dialog && dialog.del) dialogNode = h2(dialogs.ConfirmDialog, { api: props.api, title: "\u79FB\u5165\u56DE\u6536\u7AD9", message: "\u5220\u9664\u300C" + dialog.del.label + "\u300D\uFF1F\u76EE\u5F55\u4F1A\u8FDE\u540C\u5185\u5BB9\u4E00\u8D77\u8FDB\u56DE\u6536\u7AD9\uFF0C\u4E4B\u540E\u53EF\u4EE5\u6062\u590D\u3002", confirmText: "\u79FB\u5165\u56DE\u6536\u7AD9", action: "resources.delete", args: { ids: dialog.del.ids, recursive: true }, onClose: function() {
-        setDialog(null);
-      }, onDone: function() {
-        store.clearSelection();
-        refresh();
-        store.setMessage("\u5DF2\u79FB\u5165\u56DE\u6536\u7AD9");
-      } });
+      if (dialog === "import")
+        dialogNode = h2(dialogs.ImportDialog, {
+          api: props.api,
+          targetDirId: state.parentId,
+          targetLabel: state.trail.length ? state.trail[state.trail.length - 1].name : "\u5E93\u6839",
+          onClose: function() {
+            setDialog(null);
+          },
+          onDone: refresh
+        });
+      if (dialog === "mkdir")
+        dialogNode = h2(dialogs.NameDialog, {
+          api: props.api,
+          mode: "mkdir",
+          parentId: state.parentId,
+          onClose: function() {
+            setDialog(null);
+          },
+          onDone: refresh
+        });
+      if (dialog && dialog.rename)
+        dialogNode = h2(dialogs.NameDialog, {
+          api: props.api,
+          mode: "rename",
+          id: dialog.rename.id,
+          initial: dialog.rename.name,
+          onClose: function() {
+            setDialog(null);
+          },
+          onDone: refresh
+        });
+      if (dialog && dialog.move)
+        dialogNode = h2(dialogs.MoveDialog, {
+          api: props.api,
+          ids: dialog.move.ids,
+          onClose: function() {
+            setDialog(null);
+          },
+          onDone: refresh
+        });
+      if (dialog && dialog.del)
+        dialogNode = h2(dialogs.ConfirmDialog, {
+          api: props.api,
+          title: "\u79FB\u5165\u56DE\u6536\u7AD9",
+          message: "\u5220\u9664\u300C" + dialog.del.label + "\u300D\uFF1F\u76EE\u5F55\u4F1A\u8FDE\u540C\u5185\u5BB9\u4E00\u8D77\u8FDB\u56DE\u6536\u7AD9\uFF0C\u4E4B\u540E\u53EF\u4EE5\u6062\u590D\u3002",
+          confirmText: "\u79FB\u5165\u56DE\u6536\u7AD9",
+          action: "resources.delete",
+          args: { ids: dialog.del.ids, recursive: true },
+          onClose: function() {
+            setDialog(null);
+          },
+          onDone: function() {
+            store.clearSelection();
+            refresh();
+            store.setMessage("\u5DF2\u79FB\u5165\u56DE\u6536\u7AD9");
+          }
+        });
       var body = null;
       if (state.items.length === 0 && !state.loading) {
         body = h2(
           "div",
-          { className: "wbr-empty-state" },
+          { className: "wbrs-empty" },
           h2(Icon2, { name: state.query ? "search" : "folder", size: 34 }),
-          h2("h2", { className: "wbr-empty-title" }, state.query ? "\u6CA1\u6709\u5339\u914D\u7684\u6587\u4EF6" : "\u8FD9\u4E2A\u76EE\u5F55\u662F\u7A7A\u7684"),
-          h2("p", { className: "wbr-empty-body" }, state.query ? "\u6362\u4E2A\u5173\u952E\u8BCD\uFF0C\u6216\u6E05\u7A7A\u641C\u7D22\u6846\u3002" : "\u70B9\u53F3\u4E0A\u89D2\u300C\u5BFC\u5165\u300D\u628A\u6587\u4EF6\u6216\u76EE\u5F55\u6536\u8FDB\u6765\uFF0C\u4E5F\u53EF\u4EE5\u5148\u65B0\u5EFA\u76EE\u5F55\u3002")
+          h2("strong", null, state.query ? "\u6CA1\u6709\u5339\u914D\u7684\u6587\u4EF6" : "\u8FD9\u4E2A\u76EE\u5F55\u662F\u7A7A\u7684"),
+          h2("p", null, state.query ? "\u6362\u4E2A\u5173\u952E\u8BCD\uFF0C\u6216\u6E05\u7A7A\u641C\u7D22\u6846\u3002" : "\u70B9\u4E0A\u65B9\u300C\u5BFC\u5165\u300D\u628A\u6587\u4EF6\u6216\u76EE\u5F55\u6536\u8FDB\u6765\uFF0C\u4E5F\u53EF\u4EE5\u5148\u65B0\u5EFA\u76EE\u5F55\u3002"),
+          state.query ? null : h2(
+            "div",
+            { className: "wbrs-inline" },
+            h2("button", { type: "button", className: "wb-btn", onClick: function() {
+              setDialog("import");
+            } }, "\u5BFC\u5165\u8D44\u6E90"),
+            h2("button", { type: "button", className: "wb-btn ghost", onClick: function() {
+              setDialog("mkdir");
+            } }, "\u65B0\u5EFA\u76EE\u5F55")
+          )
         );
       } else if (viewMode === "grid") {
         body = h2(
           "div",
-          { className: "wbr-grid" },
+          { className: "wbrs-grid" },
           items.map(function(item) {
             return h2(
               "button",
               {
                 key: item.id,
                 type: "button",
-                className: "wbr-tile" + (state.selected[item.id] ? " is-selected" : ""),
+                className: "wbrs-tile" + (state.selected[item.id] ? " sel" : ""),
                 onClick: function(e) {
+                  if (item.kind === "dir" && !(e.metaKey || e.ctrlKey)) return open(item);
                   selectOnly(item, e.metaKey || e.ctrlKey);
                 },
                 onDoubleClick: function() {
@@ -33950,30 +34619,54 @@ var require_wide2 = __commonJS({
                 },
                 title: item.name
               },
-              h2("span", { className: "wbr-tile-ico" }, h2(Icon2, { name: iconOf(item), size: 34 })),
-              h2("span", { className: "wbr-tile-name" }, item.name),
-              h2("span", { className: "wbr-tile-meta" }, item.kind === "dir" ? "\u76EE\u5F55" : fmt.bytes(item.size)),
-              statePill(item) ? h2("span", { className: "wbr-tile-state" }, statePill(item)) : null
+              h2("span", { className: "wbrs-ico" + (item.kind === "dir" ? " dir" : "") }, h2(Icon2, { name: iconOf(item), size: 34 })),
+              h2("span", { className: "wbrs-tile-name" }, item.name),
+              h2("span", { className: "wbrs-tile-meta" }, item.kind === "dir" ? "\u76EE\u5F55" : fmt.bytes(item.size)),
+              badgeOf(item) ? h2("span", { className: "wb-badge wbrs-badge" }, badgeOf(item).text) : null
             );
           })
         );
       } else {
         body = h2(
           "div",
-          { className: "wbr-fm-list", role: "list" },
+          { className: "wbrs-list", role: "list" },
           h2(
             "div",
-            { className: "wbr-fm-head" },
-            h2("button", { type: "button", className: "wbr-fm-sort" + (sort.key === "name" ? " is-sorted" : ""), onClick: function() {
-              setSort({ key: "name", dir: sort.key === "name" && sort.dir === "asc" ? "desc" : "asc" });
-            } }, "\u540D\u79F0"),
-            h2("span", { className: "wbr-fm-c-size" }, "\u672C\u673A"),
-            h2("button", { type: "button", className: "wbr-fm-sort wbr-fm-c-size", onClick: function() {
-              setSort({ key: "size", dir: sort.key === "size" && sort.dir === "asc" ? "desc" : "asc" });
-            } }, "\u5927\u5C0F"),
-            h2("button", { type: "button", className: "wbr-fm-sort wbr-fm-c-time", onClick: function() {
-              setSort({ key: "updated", dir: sort.key === "updated" && sort.dir === "asc" ? "desc" : "asc" });
-            } }, "\u4FEE\u6539\u65F6\u95F4")
+            { className: "wbrs-row-head" },
+            h2(
+              "button",
+              {
+                type: "button",
+                className: "wbrs-sort" + (sort.key === "name" ? " sorted" : ""),
+                onClick: function() {
+                  setSort({ key: "name", dir: sort.key === "name" && sort.dir === "asc" ? "desc" : "asc" });
+                }
+              },
+              "\u540D\u79F0"
+            ),
+            h2("span", { className: "wbrs-c-size" }, "\u672C\u673A"),
+            h2(
+              "button",
+              {
+                type: "button",
+                className: "wbrs-sort wbrs-c-size" + (sort.key === "size" ? " sorted" : ""),
+                onClick: function() {
+                  setSort({ key: "size", dir: sort.key === "size" && sort.dir === "asc" ? "desc" : "asc" });
+                }
+              },
+              "\u5927\u5C0F"
+            ),
+            h2(
+              "button",
+              {
+                type: "button",
+                className: "wbrs-sort wbrs-c-time" + (sort.key === "updated" ? " sorted" : ""),
+                onClick: function() {
+                  setSort({ key: "updated", dir: sort.key === "updated" && sort.dir === "asc" ? "desc" : "asc" });
+                }
+              },
+              "\u4FEE\u6539\u65F6\u95F4"
+            )
           ),
           items.map(function(item) {
             return h2(
@@ -33982,8 +34675,9 @@ var require_wide2 = __commonJS({
                 key: item.id,
                 role: "listitem",
                 tabIndex: 0,
-                className: "wbr-fm-row" + (state.selected[item.id] ? " is-selected" : ""),
+                className: "wbrs-row" + (state.selected[item.id] ? " sel" : ""),
                 onClick: function(e) {
+                  if (item.kind === "dir" && !(e.metaKey || e.ctrlKey)) return open(item);
                   selectOnly(item, e.metaKey || e.ctrlKey);
                 },
                 onDoubleClick: function() {
@@ -33998,48 +34692,65 @@ var require_wide2 = __commonJS({
               },
               h2(
                 "span",
-                { className: "wbr-fm-name" },
-                h2("span", { className: "wbr-fm-ico" + (item.kind === "dir" ? " is-dir" : "") }, h2(Icon2, { name: iconOf(item), size: 18 })),
-                h2("span", { className: "wbr-fm-text" }, item.name),
-                item.note ? h2("span", { className: "wbr-fm-note" }, item.note) : null
+                { className: "wbrs-name" },
+                h2("span", { className: "wbrs-ico" + (item.kind === "dir" ? " dir" : "") }, h2(Icon2, { name: iconOf(item), size: 17 })),
+                h2("span", { className: "wbrs-text" }, item.name),
+                item.note ? h2("span", { className: "wbrs-sub" }, item.note) : null
               ),
-              h2("span", { className: "wbr-fm-state" }, statePill(item) || ""),
-              h2("span", { className: "wbr-fm-size" }, item.kind === "dir" ? "\u2014" : fmt.bytes(item.size)),
-              h2("span", { className: "wbr-fm-time" }, when(item.updatedAt))
+              h2("span", { className: "wbrs-c-size" }, h2(Pill, { badge: badgeOf(item) })),
+              h2("span", { className: "wbrs-dim wbrs-c-size" }, item.kind === "dir" ? "\u2014" : fmt.bytes(item.size)),
+              h2("span", { className: "wbrs-dim wbrs-c-time" }, when(item.updatedAt))
             );
           })
         );
       }
       return h2(
         "div",
-        { className: "wbr-wrap", onContextMenu: function(e) {
+        { className: "wbrs-main", onContextMenu: function(e) {
           e.preventDefault();
           openMenu(e, null);
         } },
         h2(
           "div",
-          { className: "wbr-toolbar" },
-          h2("button", { type: "button", className: "wbr-icon-btn", onClick: goUp, disabled: !state.trail.length, "aria-label": "\u8FD4\u56DE\u4E0A\u4E00\u7EA7", title: "\u8FD4\u56DE\u4E0A\u4E00\u7EA7" }, h2(Icon2, { name: "chevron-left", size: 16 })),
+          { className: "wbrs-toolbar" },
+          h2(
+            "button",
+            { type: "button", className: "wbrs-icon-btn", onClick: goUp, disabled: !state.trail.length, "aria-label": "\u8FD4\u56DE\u4E0A\u4E00\u7EA7", title: "\u8FD4\u56DE\u4E0A\u4E00\u7EA7" },
+            h2(Icon2, { name: "chevron-left", size: 16 })
+          ),
           h2(
             "div",
-            { className: "wbr-crumb", "aria-label": "\u5F53\u524D\u76EE\u5F55" },
-            h2("button", { type: "button", className: "wbr-crumb-item", onClick: function() {
-              store.loadTree("0", []);
-            } }, "\u8D44\u6E90"),
-            state.trail.map(function(node) {
+            { className: "wbrs-crumbs", "aria-label": "\u5F53\u524D\u76EE\u5F55" },
+            h2(
+              "button",
+              { type: "button", className: "wbrs-crumb" + (state.trail.length ? "" : " is-cur"), onClick: function() {
+                store.loadTree("0", []);
+              } },
+              "\u5E93\u6839"
+            ),
+            state.trail.map(function(node, i) {
+              var last = i === state.trail.length - 1;
               return h2(
                 "span",
-                { key: node.id, className: "wbr-inline" },
-                h2("span", { className: "wbr-crumb-sep" }, "\u203A"),
-                h2("button", { type: "button", className: "wbr-crumb-item", onClick: function() {
-                  store.loadTree(node.id, state.trail.slice(0, state.trail.indexOf(node) + 1));
-                } }, node.name)
+                { key: node.id, className: "wbrs-inline" },
+                h2("span", { className: "wbrs-sep" }, "\u203A"),
+                h2(
+                  "button",
+                  {
+                    type: "button",
+                    className: "wbrs-crumb" + (last ? " is-cur" : ""),
+                    onClick: function() {
+                      store.loadTree(node.id, state.trail.slice(0, i + 1));
+                    }
+                  },
+                  node.name
+                )
               );
             })
           ),
-          h2("span", { className: "wbr-spacer" }),
+          h2("span", { className: "wbrs-grow" }),
           h2("input", {
-            className: "wbr-search",
+            className: "wb-input wbrs-search",
             placeholder: "\u641C\u7D22\u540D\u5B57\u6216\u5907\u6CE8",
             value: state.query,
             "aria-label": "\u641C\u7D22\u8D44\u6E90",
@@ -34052,114 +34763,193 @@ var require_wide2 = __commonJS({
           }),
           h2(
             "span",
-            { className: "wbr-seg", role: "group", "aria-label": "\u89C6\u56FE" },
-            h2("button", { type: "button", className: "wbr-seg-btn" + (viewMode === "list" ? " is-active" : ""), onClick: function() {
-              changeView("list");
-            }, title: "\u5217\u8868" }, h2(Icon2, { name: "list", size: 16 })),
-            h2("button", { type: "button", className: "wbr-seg-btn" + (viewMode === "grid" ? " is-active" : ""), onClick: function() {
-              changeView("grid");
-            }, title: "\u7F51\u683C" }, h2(Icon2, { name: "grid", size: 16 }))
+            { className: "wbrs-seg", role: "group", "aria-label": "\u89C6\u56FE" },
+            h2(
+              "button",
+              { type: "button", className: viewMode === "list" ? "on" : "", onClick: function() {
+                changeView("list");
+              }, title: "\u5217\u8868", "aria-pressed": viewMode === "list" },
+              h2(Icon2, { name: "list", size: 16 })
+            ),
+            h2(
+              "button",
+              { type: "button", className: viewMode === "grid" ? "on" : "", onClick: function() {
+                changeView("grid");
+              }, title: "\u7F51\u683C", "aria-pressed": viewMode === "grid" },
+              h2(Icon2, { name: "grid", size: 16 })
+            )
           ),
-          h2("button", { type: "button", className: "wbr-btn primary", onClick: function() {
+          h2("button", { type: "button", className: "wb-btn", onClick: function() {
             setDialog("import");
           } }, "\u5BFC\u5165"),
-          h2("button", { type: "button", className: "wbr-btn", onClick: function() {
+          h2("button", { type: "button", className: "wb-btn ghost", onClick: function() {
             setDialog("mkdir");
           } }, "\u65B0\u5EFA\u76EE\u5F55"),
-          h2("button", { type: "button", className: "wbr-btn ghost", onClick: function() {
+          h2("button", { type: "button", className: "wb-btn ghost", onClick: function() {
             setShowTrash(true);
           } }, "\u56DE\u6536\u7AD9"),
-          h2("button", { type: "button", className: "wbr-btn ghost", onClick: function() {
+          h2("button", { type: "button", className: "wb-btn ghost", onClick: function() {
             setShowSettings(true);
           } }, "\u8BBE\u7F6E")
         ),
-        state.error ? h2("div", { className: "wbr-note is-danger" }, state.error) : null,
-        h2("div", { className: "wbr-fm-scroll" }, body),
+        state.error ? h2("div", { className: "wb-err" }, state.error) : null,
+        body,
         h2(
           "div",
-          { className: "wbr-fm-status" },
+          { className: "wbrs-status" },
           h2("span", null, state.items.length + " \u9879"),
-          selected.length ? h2("span", { className: "wbr-fm-sel" }, "\u5DF2\u9009 " + selected.length + " \u9879") : null,
-          h2("span", { className: "wbr-grow" }),
+          selected.length ? h2("span", null, "\u5DF2\u9009 " + selected.length + " \u9879") : null,
+          h2("span", { className: "wbrs-grow" }),
           selected.length ? h2(
             "span",
-            { className: "wbr-inline" },
-            h2("button", { type: "button", className: "wbr-btn", onClick: function() {
-              store.call("resources.cloud", { action: "toLocal", ids: selected }).then(function(r) {
-                store.setMessage("\u5DF2\u6392\u961F\u4E0B\u8F7D " + (r.queued || 0) + " \u4E2A");
-                store.clearSelection();
-              });
-            } }, "\u540C\u6B65\u5230\u672C\u673A"),
-            h2("button", { type: "button", className: "wbr-btn", onClick: function() {
-              store.call("resources.cloud", { action: "toCloud", ids: selected }).then(function(r) {
-                store.setMessage("\u5DF2\u6392\u961F\u4E0A\u4F20 " + (r.queued || 0) + " \u4E2A");
-                store.clearSelection();
-              });
-            } }, "\u4E0A\u4F20"),
-            h2("button", { type: "button", className: "wbr-btn", onClick: function() {
+            { className: "wbrs-inline" },
+            h2(
+              "button",
+              {
+                type: "button",
+                className: "wb-btn ghost",
+                onClick: function() {
+                  store.call("resources.cloud", { action: "toLocal", ids: selected }).then(function(r) {
+                    store.setMessage("\u5DF2\u6392\u961F\u4E0B\u8F7D " + (r.queued || 0) + " \u4E2A");
+                    store.clearSelection();
+                  });
+                }
+              },
+              "\u540C\u6B65\u5230\u672C\u673A"
+            ),
+            h2(
+              "button",
+              {
+                type: "button",
+                className: "wb-btn ghost",
+                onClick: function() {
+                  store.call("resources.cloud", { action: "toCloud", ids: selected }).then(function(r) {
+                    store.setMessage("\u5DF2\u6392\u961F\u4E0A\u4F20 " + (r.queued || 0) + " \u4E2A");
+                    store.clearSelection();
+                  });
+                }
+              },
+              "\u4E0A\u4F20"
+            ),
+            h2("button", { type: "button", className: "wb-btn ghost", onClick: function() {
               setDialog({ move: { ids: selected } });
             } }, "\u79FB\u52A8"),
-            h2("button", { type: "button", className: "wbr-btn is-danger", onClick: function() {
-              setDialog({ del: { ids: selected, label: selected.length + " \u9879" } });
-            } }, "\u5220\u9664")
-          ) : h2("span", { className: "wbr-quiet" }, info ? "\u672C\u673A " + fmt.bytes(info.usedBytes) + " / " + fmt.bytes(info.quotaBytes) : "")
+            h2(
+              "button",
+              { type: "button", className: "wb-btn danger", onClick: function() {
+                setDialog({ del: { ids: selected, label: selected.length + " \u9879" } });
+              } },
+              "\u5220\u9664"
+            )
+          ) : h2("span", null, info ? "\u672C\u673A " + fmt.bytes(info.usedBytes) + " / " + fmt.bytes(info.quotaBytes) : "")
         ),
         menu ? h2(
           "div",
-          { className: "wbr-menu", style: { left: menu.x + "px", top: menu.y + "px" }, role: "menu", onClick: function(e) {
+          { className: "wbrs-menu", style: { left: menu.x + "px", top: menu.y + "px" }, role: "menu", onClick: function(e) {
             e.stopPropagation();
             setMenu(null);
           } },
-          !selected.length ? h2("div", { className: "wbr-menu-label" }, "\u6CA1\u6709\u9009\u4E2D\u9879") : h2(
+          !selected.length ? h2("div", { className: "wbrs-menu-hint" }, "\u6CA1\u6709\u9009\u4E2D\u9879") : h2(
             React.Fragment,
             null,
-            !state.selected.length || selected.length === 1 ? h2("button", { type: "button", className: "wbr-menu-item", onClick: function() {
-              var one = items.filter(function(i) {
-                return state.selected[i.id];
-              })[0];
-              if (one) open(one);
-            } }, "\u6253\u5F00") : null,
-            h2("button", { type: "button", className: "wbr-menu-item", onClick: function() {
-              setDialog({ rename: { id: selected[0], name: (items.filter(function(i) {
-                return i.id === selected[0];
-              })[0] || {}).name || "" } });
-            } }, "\u6539\u540D"),
-            h2("button", { type: "button", className: "wbr-menu-item", onClick: function() {
+            h2(
+              "button",
+              {
+                type: "button",
+                className: "wbrs-menu-item",
+                onClick: function() {
+                  var one = items.filter(function(i) {
+                    return state.selected[i.id];
+                  })[0];
+                  if (one) open(one);
+                }
+              },
+              "\u6253\u5F00"
+            ),
+            h2(
+              "button",
+              {
+                type: "button",
+                className: "wbrs-menu-item",
+                onClick: function() {
+                  setDialog({
+                    rename: { id: selected[0], name: (items.filter(function(i) {
+                      return i.id === selected[0];
+                    })[0] || {}).name || "" }
+                  });
+                }
+              },
+              "\u6539\u540D"
+            ),
+            h2("button", { type: "button", className: "wbrs-menu-item", onClick: function() {
               setDialog({ move: { ids: selected } });
             } }, "\u79FB\u52A8\u5230\u2026"),
-            h2("button", { type: "button", className: "wbr-menu-item", onClick: function() {
-              store.call("resources.cloud", { action: "toLocal", ids: selected }).then(function(r) {
-                store.setMessage("\u5DF2\u6392\u961F\u4E0B\u8F7D " + (r.queued || 0) + " \u4E2A");
-                store.clearSelection();
-              });
-            } }, "\u540C\u6B65\u5230\u672C\u673A"),
-            h2("button", { type: "button", className: "wbr-menu-item", onClick: function() {
-              store.call("resources.cloud", { action: "toCloud", ids: selected }).then(function(r) {
-                store.setMessage("\u5DF2\u6392\u961F\u4E0A\u4F20 " + (r.queued || 0) + " \u4E2A");
-                store.clearSelection();
-              });
-            } }, "\u4E0A\u4F20\u5230\u4E91\u7AEF"),
-            h2("div", { className: "wbr-menu-sep" }),
-            h2("button", { type: "button", className: "wbr-menu-item is-danger", onClick: function() {
-              setDialog({ del: { ids: selected, label: selected.length === 1 ? "\u9009\u4E2D\u9879" : selected.length + " \u9879" } });
-            } }, "\u5220\u9664")
+            h2(
+              "button",
+              {
+                type: "button",
+                className: "wbrs-menu-item",
+                onClick: function() {
+                  store.call("resources.cloud", { action: "toLocal", ids: selected }).then(function(r) {
+                    store.setMessage("\u5DF2\u6392\u961F\u4E0B\u8F7D " + (r.queued || 0) + " \u4E2A");
+                    store.clearSelection();
+                  });
+                }
+              },
+              "\u540C\u6B65\u5230\u672C\u673A"
+            ),
+            h2(
+              "button",
+              {
+                type: "button",
+                className: "wbrs-menu-item",
+                onClick: function() {
+                  store.call("resources.cloud", { action: "toCloud", ids: selected }).then(function(r) {
+                    store.setMessage("\u5DF2\u6392\u961F\u4E0A\u4F20 " + (r.queued || 0) + " \u4E2A");
+                    store.clearSelection();
+                  });
+                }
+              },
+              "\u4E0A\u4F20\u5230\u4E91\u7AEF"
+            ),
+            h2("div", { className: "wbrs-menu-sep" }),
+            h2(
+              "button",
+              {
+                type: "button",
+                className: "wbrs-menu-item danger",
+                onClick: function() {
+                  setDialog({ del: { ids: selected, label: selected.length === 1 ? "\u9009\u4E2D\u9879" : selected.length + " \u9879" } });
+                }
+              },
+              "\u5220\u9664"
+            )
           )
         ) : null,
         dialogNode,
-        preview ? h2(Preview.PreviewDialog, { item: preview, onClose: function() {
-          setPreview(null);
-        }, onSync: function(it) {
-          syncOne(it);
-          setPreview(null);
-        } }) : null,
+        preview ? h2(Preview.PreviewDialog, {
+          item: preview,
+          onClose: function() {
+            setPreview(null);
+          },
+          onSync: function(it) {
+            syncOne(it);
+            setPreview(null);
+          }
+        }) : null,
         showTrash ? h2(dialogs.TrashDialog, { api: props.api, onClose: function() {
           setShowTrash(false);
         }, onRestored: refresh }) : null,
-        showSettings ? h2(dialogs.SettingsDialog, { api: props.api, onClose: function() {
-          setShowSettings(false);
-        }, onDone: function() {
-          store.loadStore();
-        } }) : null
+        showSettings ? h2(dialogs.SettingsDialog, {
+          api: props.api,
+          onClose: function() {
+            setShowSettings(false);
+          },
+          onDone: function() {
+            store.loadStore();
+          }
+        }) : null,
+        state.message ? h2("div", { className: "wb-toast", role: "status" }, state.message) : null
       );
     }
     module2.exports = { FilesView, Wide: FilesView };
@@ -34186,6 +34976,9 @@ var require_sync = __commonJS({
       if (t.state === "done") return "\u5B8C\u6210";
       if (t.state === "canceled") return "\u5DF2\u53D6\u6D88";
       return t.state;
+    }
+    function Kpi(props) {
+      return h2("div", { className: "wbrs-kpi" }, h2("span", null, props.label), h2("b", null, props.value));
     }
     function SyncView(props) {
       var api = props.api;
@@ -34215,7 +35008,11 @@ var require_sync = __commonJS({
       var setShowTrash = trashState[1];
       var load = React.useCallback(
         function() {
-          return Promise.all([api.call("resources.cloud", { action: "status" }), api.call("resources.transfers", { limit: 50 }), api.call("resources.storeStatus", {})]).then(function(r) {
+          return Promise.all([
+            api.call("resources.cloud", { action: "status" }),
+            api.call("resources.transfers", { limit: 50 }),
+            api.call("resources.storeStatus", {})
+          ]).then(function(r) {
             setStatus(r[0]);
             setQueue(r[1] && r[1].items || []);
             setStore(r[2]);
@@ -34251,140 +35048,232 @@ var require_sync = __commonJS({
       var failed = queue.filter(function(t) {
         return t.state === "failed";
       }).length;
+      var cloudText = status ? status.available ? status.mode === "shared" ? "\u5171\u4EAB\u4E91\u7AEF" : "\u79C1\u4EBA\u4E91\u7AEF" : "\u672A\u914D\u7F6E" : "\u2026";
       return h2(
         "div",
-        { className: "wbr-wrap" },
-        store && store.state !== "ready" ? h2("div", { className: "wbr-note is-danger" }, "\u8FD8\u6CA1\u6709\u5BF9\u8C61\u5E93\u6839\u8DEF\u5F84\uFF0C\u5148\u5230\u300C\u8D44\u6E90\u300D\u9875\u9009\u62E9\u6839\u76EE\u5F55\u3002") : null,
-        error ? h2("div", { className: "wbr-note is-danger" }, error) : null,
-        message ? h2("div", { className: "wbr-note is-ok" }, message) : null,
+        { className: "wbrs-sync" },
+        store && store.state !== "ready" ? h2("div", { className: "wb-err" }, "\u8FD8\u6CA1\u6709\u53EF\u7528\u7684\u5BF9\u8C61\u5E93\u6839\u8DEF\u5F84\uFF0C\u5148\u5230\u300C\u8D44\u6E90\u300D\u9875\u91CD\u65B0\u68C0\u6D4B\u6216\u67E5\u770B\u8BBE\u7F6E\u3002") : null,
+        error ? h2("div", { className: "wb-err" }, error) : null,
+        message ? h2("div", { className: "wb-toast", role: "status" }, message) : null,
         h2(
           "div",
-          { className: "wbr-kpis" },
-          h2("div", { className: "wbr-kpi-card" }, h2("span", null, "\u4E91\u7AEF"), h2("b", null, status ? status.available ? status.mode === "shared" ? "\u5171\u4EAB\u4E91\u7AEF" : "\u79C1\u4EBA\u4E91\u7AEF" : "\u672A\u914D\u7F6E" : "\u2026")),
-          h2("div", { className: "wbr-kpi-card" }, h2("span", null, "\u4F20\u8F93 / \u5931\u8D25"), h2("b", null, active + (failed ? " \xB7 " + failed + " \u5931\u8D25" : ""))),
-          h2("div", { className: "wbr-kpi-card" }, h2("span", null, "\u4E91\u7AEF\u914D\u989D"), h2("b", null, status && status.quota ? fmt.bytes(status.quota.usedBytes) + " / " + fmt.bytes(status.quota.quotaBytes) : "\u2014")),
-          h2("div", { className: "wbr-kpi-card" }, h2("span", null, "\u672C\u673A\u7528\u91CF"), h2("b", null, store ? fmt.bytes(store.usedBytes) + " / " + fmt.bytes(store.quotaBytes) : "\u2014"))
+          { className: "wbrs-kpis" },
+          h2(Kpi, { label: "\u4E91\u7AEF", value: cloudText }),
+          h2(Kpi, { label: "\u4F20\u8F93 / \u5931\u8D25", value: active + (failed ? " \xB7 " + failed + " \u5931\u8D25" : "") }),
+          h2(Kpi, {
+            label: "\u4E91\u7AEF\u914D\u989D",
+            value: status && status.quota ? fmt.bytes(status.quota.usedBytes) + " / " + fmt.bytes(status.quota.quotaBytes) : "\u2014"
+          }),
+          h2(Kpi, { label: "\u672C\u673A\u7528\u91CF", value: store ? fmt.bytes(store.usedBytes) + " / " + fmt.bytes(store.quotaBytes) : "\u2014" })
         ),
         h2(
-          "div",
-          { className: "wbr-panel" },
+          "section",
+          { className: "wbrs-panel" },
           h2(
             "div",
-            { className: "wbr-panel-h" },
+            { className: "wbrs-panel-head" },
             h2("h3", null, "\u8FDE\u63A5\u4E0E\u961F\u5217"),
+            h2("span", { className: "wbrs-grow" }),
             h2(
-              "span",
-              { className: "wbr-inline" },
-              h2("button", { type: "button", className: "wbr-btn primary", disabled: busy, onClick: function() {
-                act("resources.cloud", { action: "drain" }, function(r) {
-                  return "\u5904\u7406\u4E86 " + (r.processed || 0) + " \u4E2A\u4F20\u8F93";
-                });
-              } }, "\u7ACB\u5373\u5904\u7406"),
-              h2("button", { type: "button", className: "wbr-btn", disabled: busy, onClick: function() {
-                act("resources.cloud", { action: "reconcile" }, function(r) {
-                  return "\u5BF9\u8D26\u5B8C\u6210\uFF1A\u8865\u4F20 " + (r.pushed || 0) + " \u4E2A";
-                });
-              } }, "\u5BF9\u8D26\u8865\u4F20"),
-              h2("button", { type: "button", className: "wbr-btn ghost", disabled: busy, onClick: function() {
-                act("resources.cloud", { action: "check", hashes: [] }, function() {
-                  return "\u5DF2\u5237\u65B0\u4E91\u7AEF\u72B6\u6001";
-                });
-              } }, "\u5237\u65B0\u72B6\u6001")
+              "button",
+              {
+                type: "button",
+                className: "wb-btn",
+                disabled: busy,
+                onClick: function() {
+                  act("resources.cloud", { action: "drain" }, function(r) {
+                    return "\u5904\u7406\u4E86 " + (r.processed || 0) + " \u4E2A\u4F20\u8F93";
+                  });
+                }
+              },
+              "\u7ACB\u5373\u5904\u7406"
+            ),
+            h2(
+              "button",
+              {
+                type: "button",
+                className: "wb-btn ghost",
+                disabled: busy,
+                onClick: function() {
+                  act("resources.cloud", { action: "reconcile" }, function(r) {
+                    return "\u5BF9\u8D26\u5B8C\u6210\uFF1A\u8865\u4F20 " + (r.pushed || 0) + " \u4E2A";
+                  });
+                }
+              },
+              "\u5BF9\u8D26\u8865\u4F20"
+            ),
+            h2(
+              "button",
+              {
+                type: "button",
+                className: "wb-btn ghost",
+                disabled: busy,
+                onClick: function() {
+                  act("resources.cloud", { action: "check", hashes: [] }, function() {
+                    return "\u5DF2\u5237\u65B0\u4E91\u7AEF\u72B6\u6001";
+                  });
+                }
+              },
+              "\u5237\u65B0\u72B6\u6001"
             )
           ),
           h2(
             "div",
-            { className: "wbr-table-wrap" },
+            { className: "wbrs-table-wrap" },
             h2(
-              "div",
-              { className: "wbr-table-scroll" },
+              "table",
+              { className: "wbrs-table" },
               h2(
-                "table",
-                { className: "wbr-table" },
-                h2("thead", null, h2("tr", null, h2("th", null, "\u8D44\u6E90 / SHA"), h2("th", { className: "wbr-col-size" }, "\u65B9\u5411"), h2("th", null, "\u8FDB\u5EA6"), h2("th", { className: "wbr-col-state" }, "\u72B6\u6001"), h2("th", { className: "wbr-col-act" }, "\u64CD\u4F5C"))),
-                h2(
-                  "tbody",
+                "thead",
+                null,
+                h2("tr", null, h2("th", null, "\u8D44\u6E90 / SHA"), h2("th", null, "\u65B9\u5411"), h2("th", null, "\u8FDB\u5EA6"), h2("th", null, "\u72B6\u6001"), h2("th", null, "\u64CD\u4F5C"))
+              ),
+              h2(
+                "tbody",
+                null,
+                queue.length === 0 ? h2(
+                  "tr",
                   null,
-                  queue.length === 0 ? h2("tr", null, h2("td", { colSpan: 5 }, h2("div", { className: "wbr-empty-state" }, h2("p", { className: "wbr-empty-title" }, "\u961F\u5217\u662F\u7A7A\u7684"), h2("p", { className: "wbr-empty-body" }, "\u5728\u300C\u8D44\u6E90\u300D\u9875\u9009\u4E2D\u6587\u4EF6\u70B9\u300C\u540C\u6B65\u5230\u672C\u673A\u300D\u6216\u300C\u4E0A\u4F20\u5230\u4E91\u7AEF\u300D\uFF0C\u4EFB\u52A1\u4F1A\u51FA\u73B0\u5728\u8FD9\u91CC\u3002")))) : queue.map(function(t) {
-                    return h2(
-                      "tr",
-                      { key: t.id },
-                      h2("td", null, h2("span", { className: "wbr-mono", title: t.sha256 }, String(t.sha256 || "").slice(0, 14) + "\u2026"), t.reason ? h2("span", { className: "wbr-quiet" }, " \xB7 " + t.reason) : null),
-                      h2("td", { className: "wbr-col-size" }, t.direction === "up" ? "\u4E0A\u4F20" : "\u4E0B\u8F7D"),
+                  h2(
+                    "td",
+                    { colSpan: 5 },
+                    h2(
+                      "div",
+                      { className: "wbrs-empty", style: { padding: "32px 12px" } },
+                      h2("strong", null, "\u961F\u5217\u662F\u7A7A\u7684"),
+                      h2("p", null, "\u5728\u300C\u8D44\u6E90\u300D\u9875\u9009\u4E2D\u6587\u4EF6\u70B9\u300C\u540C\u6B65\u5230\u672C\u673A\u300D\u6216\u300C\u4E0A\u4F20\u5230\u4E91\u7AEF\u300D\uFF0C\u4EFB\u52A1\u4F1A\u51FA\u73B0\u5728\u8FD9\u91CC\u3002")
+                    )
+                  )
+                ) : queue.map(function(t) {
+                  return h2(
+                    "tr",
+                    { key: t.id },
+                    h2(
+                      "td",
+                      null,
+                      h2("span", { className: "wbrs-mono", title: t.sha256 }, String(t.sha256 || "").slice(0, 14) + "\u2026"),
+                      t.reason ? h2("span", { className: "wbrs-quiet" }, " \xB7 " + t.reason) : null
+                    ),
+                    h2("td", null, t.direction === "up" ? "\u4E0A\u4F20" : "\u4E0B\u8F7D"),
+                    h2(
+                      "td",
+                      null,
                       h2(
-                        "td",
-                        null,
-                        h2(
-                          "span",
-                          { className: "wbr-inline" },
-                          h2("span", { className: "wbr-progress" }, h2("i", { style: { width: pct(t) + "%" } })),
-                          h2("span", { className: "wbr-quiet", style: { fontVariantNumeric: "tabular-nums" } }, pct(t) + "%")
-                        )
-                      ),
-                      h2("td", null, h2("span", { className: "wbr-pill" + (t.state === "failed" ? " error" : t.state === "done" ? " ok" : ""), title: t.error || "" }, statusLabel(t))),
+                        "span",
+                        { className: "wbrs-inline" },
+                        h2("span", { className: "wbrs-progress" }, h2("i", { style: { width: pct(t) + "%" } })),
+                        h2("span", { className: "wbrs-quiet", style: { fontVariantNumeric: "tabular-nums" } }, pct(t) + "%")
+                      )
+                    ),
+                    h2(
+                      "td",
+                      null,
                       h2(
-                        "td",
-                        null,
-                        h2(
-                          "span",
-                          { className: "wbr-act" },
-                          t.state === "queued" || t.state === "running" ? h2("button", { type: "button", className: "wbr-link", disabled: busy, onClick: function() {
+                        "span",
+                        { className: "wb-badge wbrs-badge" + (t.state === "failed" ? " bad" : t.state === "done" ? " ok" : ""), title: t.error || "" },
+                        statusLabel(t)
+                      )
+                    ),
+                    h2(
+                      "td",
+                      null,
+                      t.state === "queued" || t.state === "running" ? h2(
+                        "button",
+                        {
+                          type: "button",
+                          className: "wb-link",
+                          disabled: busy,
+                          onClick: function() {
                             act("resources.cloud", { action: "cancel", transferId: t.id }, function() {
                               return "\u5DF2\u53D6\u6D88";
                             });
-                          } }, "\u53D6\u6D88") : h2("button", { type: "button", className: "wbr-link", disabled: busy, onClick: function() {
+                          }
+                        },
+                        "\u53D6\u6D88"
+                      ) : h2(
+                        "button",
+                        {
+                          type: "button",
+                          className: "wb-link",
+                          disabled: busy,
+                          onClick: function() {
                             act("resources.cloud", { action: "retry", transferId: t.id }, function() {
                               return "\u5DF2\u91CD\u6392";
                             });
-                          } }, "\u91CD\u8BD5")
-                        )
+                          }
+                        },
+                        "\u91CD\u8BD5"
                       )
-                    );
-                  })
-                )
+                    )
+                  );
+                })
               )
             )
           )
         ),
         h2(
-          "div",
-          { className: "wbr-panel" },
+          "section",
+          { className: "wbrs-panel" },
           h2(
             "div",
-            { className: "wbr-panel-h" },
+            { className: "wbrs-panel-head" },
             h2("h3", null, "\u7EF4\u62A4\u4E0E\u8BBE\u7F6E"),
+            h2("span", { className: "wbrs-grow" }),
             h2(
-              "span",
-              { className: "wbr-inline" },
-              h2("button", { type: "button", className: "wbr-btn", disabled: busy, onClick: function() {
-                act("resources.scan", {}, function(r) {
-                  return "\u5DE1\u68C0\u5B8C\u6210\uFF1A\u5BF9\u8C61 " + r.objects + "\uFF0C\u7F3A\u5931 " + r.missing + "\uFF0C\u9694\u79BB " + r.quarantined;
-                });
-              } }, "\u5DE1\u68C0\u4E00\u81F4\u6027"),
-              h2("button", { type: "button", className: "wbr-btn", disabled: busy, onClick: function() {
-                act("resources.verify", { limit: 3 }, function(r) {
-                  var bad = (r.results || []).filter(function(x) {
-                    return !x.ok;
-                  }).length;
-                  return "\u62BD\u6837\u6821\u9A8C 3 \u4EFD\uFF0C\u5F02\u5E38 " + bad + " \u4EFD";
-                });
-              } }, "\u6821\u9A8C\u5B57\u8282"),
-              h2("button", { type: "button", className: "wbr-btn", disabled: busy, onClick: function() {
-                act("resources.gc", {}, function(r) {
-                  return "\u56DE\u6536 " + r.blobs + " \u4E2A\u65E0\u5F15\u7528\u5BF9\u8C61\uFF0C\u9694\u79BB\u533A\u6E05 " + r.quarantined + " \u4E2A";
-                });
-              } }, "\u6E05\u7406\u65E0\u5F15\u7528"),
-              h2("button", { type: "button", className: "wbr-btn ghost", onClick: function() {
-                setShowSettings(true);
-              } }, "\u5E93\u8BBE\u7F6E"),
-              h2("button", { type: "button", className: "wbr-btn ghost", onClick: function() {
-                setShowTrash(true);
-              } }, "\u56DE\u6536\u7AD9")
-            )
+              "button",
+              {
+                type: "button",
+                className: "wb-btn ghost",
+                disabled: busy,
+                onClick: function() {
+                  act("resources.scan", {}, function(r) {
+                    return "\u5DE1\u68C0\u5B8C\u6210\uFF1A\u5BF9\u8C61 " + r.objects + "\uFF0C\u7F3A\u5931 " + r.missing + "\uFF0C\u9694\u79BB " + r.quarantined;
+                  });
+                }
+              },
+              "\u5DE1\u68C0\u4E00\u81F4\u6027"
+            ),
+            h2(
+              "button",
+              {
+                type: "button",
+                className: "wb-btn ghost",
+                disabled: busy,
+                onClick: function() {
+                  act("resources.verify", { limit: 3 }, function(r) {
+                    var bad = (r.results || []).filter(function(x) {
+                      return !x.ok;
+                    }).length;
+                    return "\u62BD\u6837\u6821\u9A8C 3 \u4EFD\uFF0C\u5F02\u5E38 " + bad + " \u4EFD";
+                  });
+                }
+              },
+              "\u6821\u9A8C\u5B57\u8282"
+            ),
+            h2(
+              "button",
+              {
+                type: "button",
+                className: "wb-btn ghost",
+                disabled: busy,
+                onClick: function() {
+                  act("resources.gc", {}, function(r) {
+                    return "\u56DE\u6536 " + r.blobs + " \u4E2A\u65E0\u5F15\u7528\u5BF9\u8C61\uFF0C\u9694\u79BB\u533A\u6E05 " + r.quarantined + " \u4E2A";
+                  });
+                }
+              },
+              "\u6E05\u7406\u65E0\u5F15\u7528"
+            ),
+            h2("button", { type: "button", className: "wb-btn ghost", onClick: function() {
+              setShowSettings(true);
+            } }, "\u5E93\u8BBE\u7F6E"),
+            h2("button", { type: "button", className: "wb-btn ghost", onClick: function() {
+              setShowTrash(true);
+            } }, "\u56DE\u6536\u7AD9")
           ),
           store ? h2(
             "p",
-            { className: "wbr-quiet", style: { margin: 0, lineHeight: 1.6 } },
+            { className: "wbrs-quiet" },
             "\u6839\u8DEF\u5F84 " + (store.rootPath || "\u672A\u521D\u59CB\u5316") + " \xB7 " + String(store.nodes || 0) + " \u4E2A\u8282\u70B9 \xB7 \u672C\u673A " + fmt.bytes(store.usedBytes) + " / " + fmt.bytes(store.quotaBytes)
           ) : null
         ),
@@ -34415,6 +35304,10 @@ var require_page = __commonJS({
       injected = true;
       require_inject_styles()({ id: "wb-host-resources-style", css: CSS2 });
     }
+    var TABS = [
+      { key: "files", label: "\u8D44\u6E90" },
+      { key: "sync", label: "\u540C\u6B65" }
+    ];
     function ResourcesPage(props) {
       ensureStyle();
       var tabState = React.useState("files");
@@ -34423,22 +35316,33 @@ var require_page = __commonJS({
       var Body = tab === "sync" ? SyncView : FilesView;
       return h2(
         "div",
-        { className: "wbr-host" },
-        props.head ? props.head("\u8D44\u6E90", "\u672C\u673A\u5BF9\u8C61\u5E93\uFF1B\u5B57\u8282\u6309\u9700\u4E0B\u8F7D\uFF0C\u5143\u6570\u636E\u968F\u8D26\u53F7\u540C\u6B65") : null,
+        { className: "wb-root wbrs-page" },
+        props.head ? props.head("\u8D44\u6E90", "\u672C\u673A\u5BF9\u8C61\u5E93\uFF1B\u5143\u6570\u636E\u968F\u8D26\u53F7\u540C\u6B65\uFF0C\u5B57\u8282\u6309\u9700\u4E0B\u8F7D") : null,
         h2(
           "div",
-          { className: "wbr-tabs", role: "tablist" },
-          h2("button", { type: "button", role: "tab", className: "wbr-tab" + (tab === "files" ? " is-active" : ""), onClick: function() {
-            setTab("files");
-          } }, "\u8D44\u6E90"),
-          h2("button", { type: "button", role: "tab", className: "wbr-tab" + (tab === "sync" ? " is-active" : ""), onClick: function() {
-            setTab("sync");
-          } }, "\u540C\u6B65")
+          { className: "wb-tabs", role: "tablist" },
+          TABS.map(function(item) {
+            var on = tab === item.key;
+            return h2(
+              "button",
+              {
+                key: item.key,
+                type: "button",
+                role: "tab",
+                "aria-selected": on,
+                className: "wb-tab" + (on ? " on" : ""),
+                onClick: function() {
+                  setTab(item.key);
+                }
+              },
+              item.label
+            );
+          })
         ),
-        h2(Body, { api: props.api })
+        h2(Body, { api: props.api, lang: props.lang, onNavigate: setTab, onSwitchTab: setTab })
       );
     }
-    module2.exports = { ResourcesPage };
+    module2.exports = { ResourcesPage, TABS };
   }
 });
 

@@ -13,12 +13,17 @@
 
 export const DOMAIN = "tasks";
 export const SCHEMA_VERSION = 1;
+// 配置分组按「界面 / 列表 / 新建 / 统计」四块顶层组织，最多两层：
+// 纯容器组（例如 list）不放直属项，子分组 id 统一用「父组.含义」；
+// stats 同时有直属项与子分组，用于表达「本层通用 + 局部细分」。
 const GROUPS = [
   { id: "ui", zh: "界面", en: "Interface" },
-  { id: "list", zh: "列表", en: "List" },
+  { id: "list", zh: "列表", en: "List", parent: "ui" },
+  { id: "list.rows", zh: "记录页", en: "Records", parent: "list" },
+  { id: "data", zh: "数据", en: "Data" },
   { id: "form", zh: "新建", en: "Create" },
   { id: "stats", zh: "统计", en: "Statistics" },
-  { id: "data", zh: "数据", en: "Data" },
+  { id: "stats.recent", zh: "最近任务", en: "Recent tasks", parent: "stats" },
 ];
 
 const SECTIONS = [
@@ -70,7 +75,7 @@ const ITEMS = [
     hintZh: "左侧任务树初始展开到第几层（0 只展开根）", hintEn: "Initial tree depth (0 = root only)",
   },
   {
-    id: "list.pageSize", group: "list", type: "enum", surface: "ui", apply: "mount", default: 12,
+    id: "list.pageSize", group: "list.rows", type: "enum", surface: "ui", apply: "mount", default: 12,
     zh: "每页条数", en: "Page size",
     hintZh: "记录页每页显示多少条", hintEn: "Rows per page in Records",
     values: [
@@ -81,7 +86,7 @@ const ITEMS = [
     ],
   },
   {
-    id: "list.sort", group: "list", type: "enum", surface: "ui", apply: "mount", default: "auto",
+    id: "list.sort", group: "list.rows", type: "enum", surface: "ui", apply: "mount", default: "auto",
     zh: "默认排序", en: "Default sort",
     hintZh: "auto 表示沿用记录页的默认排序", hintEn: "auto keeps the default Records order",
     values: [
@@ -156,22 +161,22 @@ const ITEMS = [
     aliases: { recentPublish: "recent", recentDone: "recent", recentShutdown: "recent", trend: "eventTrend" },
   },
   {
-    id: "stats.recentPublishLimit", condition: { dependent_config_key: "stats.sections", condition_value: "recent" }, group: "stats", type: "int", surface: "ui", apply: "mount", default: 10, min: 1, max: 50,
+    id: "stats.recentPublishLimit", condition: { dependent_config_key: "stats.sections", condition_value: "recent" }, group: "stats.recent", type: "int", surface: "ui", apply: "mount", default: 10, min: 1, max: 50,
     zh: "最近发布条数", en: "Recently published rows",
     hintZh: "「最近发布」区块显示多少条（1–50）", hintEn: "Rows in Recently published (1–50)",
   },
   {
-    id: "stats.recentDoneLimit", condition: { dependent_config_key: "stats.sections", condition_value: "recent" }, group: "stats", type: "int", surface: "ui", apply: "mount", default: 10, min: 1, max: 50,
+    id: "stats.recentDoneLimit", condition: { dependent_config_key: "stats.sections", condition_value: "recent" }, group: "stats.recent", type: "int", surface: "ui", apply: "mount", default: 10, min: 1, max: 50,
     zh: "最近完成条数", en: "Recently completed rows",
     hintZh: "「最近完成」区块显示多少条（1–50）", hintEn: "Rows in Recently completed (1–50)",
   },
   {
-    id: "stats.recentShutdownLimit", condition: { dependent_config_key: "stats.sections", condition_value: "recent" }, group: "stats", type: "int", surface: "ui", apply: "mount", default: 10, min: 1, max: 50,
+    id: "stats.recentShutdownLimit", condition: { dependent_config_key: "stats.sections", condition_value: "recent" }, group: "stats.recent", type: "int", surface: "ui", apply: "mount", default: 10, min: 1, max: 50,
     zh: "最近关闭条数", en: "Recently closed rows",
     hintZh: "「最近关闭」区块显示多少条（1–50）", hintEn: "Rows in Recently closed (1–50)",
   },
   {
-    id: "stats.recentClaimedLimit", condition: { dependent_config_key: "stats.sections", condition_value: "recent" }, group: "stats", type: "int", surface: "ui", apply: "mount", default: 10, min: 1, max: 50,
+    id: "stats.recentClaimedLimit", condition: { dependent_config_key: "stats.sections", condition_value: "recent" }, group: "stats.recent", type: "int", surface: "ui", apply: "mount", default: 10, min: 1, max: 50,
     zh: "最近接取条数", en: "Recently claimed rows",
     hintZh: "「最近接取」页签显示多少条（1–50）；只统计有真实接取时间的任务", hintEn: "Rows in Recently claimed (1–50); only tasks with a real claim time",
   },
@@ -257,7 +262,7 @@ function declItem(item, index) {
 export function configDecl() {
   return {
     groups: GROUPS.map(function (group, index) {
-      return { key: group.id, title: group.zh, order: index };
+      return { key: group.id, title: group.zh, order: index, parent: group.parent };
     }),
     items: ITEMS.map(declItem),
   };

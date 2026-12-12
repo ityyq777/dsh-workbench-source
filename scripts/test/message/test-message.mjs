@@ -64,7 +64,7 @@ try {
   assert(domain.backup.export === false && domain.backup.import === false, "插件不再自带导入导出");
   const hostConfig = domain.hostConfig;
   assert(hostConfig && hostConfig.declared === true, "配置声明应已登记到宿主配置中心");
-  assert(hostConfig.groups === 6 && hostConfig.items === 15, "声明应含 6 组 15 项，实际 " + hostConfig.groups + "/" + hostConfig.items);
+  assert(hostConfig.groups === 8 && hostConfig.items === 15, "声明应含 8 组 15 项（含两个容器组下的子组），实际 " + hostConfig.groups + "/" + hostConfig.items);
   // 数据浏览已收敛到宿主统一「数据」页；配置页也已收敛到宿主设置里的「插件配置」。
   assert(domain.views.map((v) => v.id).join(",") === "stats,inbox", "视图顺序固定，配置页由宿主渲染");
 
@@ -132,7 +132,8 @@ try {
   // 8.1 声明本身必须合法（宿主 register 在 setup 之前就校验过一遍，这里再自证一次）。
   const { configDecl } = await import("../../../packages/addons/message/lib/infra/config.js");
   const decl = configDecl();
-  assert(decl.groups.length === 6, "配置分组 6 个，实际 " + decl.groups.length);
+  assert(decl.groups.length === 8, "配置分组 8 个（提醒/显示两个容器下各带子组），实际 " + decl.groups.length);
+  assert(decl.groups.filter((g) => !g.parent).length === 3, "顶层分组 3 个，实际 " + decl.groups.filter((g) => !g.parent).length);
   assert(decl.items.length === 15, "配置项 15 条，实际 " + decl.items.length);
   const groupKeys = decl.groups.map((g) => g.key);
   const UI_TYPES = ["switch", "slider", "input", "textarea", "select", "multiselect", "modules"];
@@ -180,7 +181,8 @@ try {
   const cfg = (await call("wb.configCenterGet", { domain: "wb-addon-message" })).result;
   assert(cfg.domain === "wb-addon-message", "宿主应返回完整域 id，实际 " + cfg.domain);
   assert(cfg.declared.items.length === 15, "宿主持有的声明应含 15 项");
-  assert(cfg.declared.groups.length === 6, "宿主持有的声明应含 6 组");
+  assert(cfg.declared.groups.length === 8, "宿主持有的声明应含 8 组");
+  assert(cfg.declared.groups.some((g) => g.key === "sound" && g.parent === "alert"), "宿主持有的声明应保留子组层级");
   assert(cfg.values["sound.enabled"] === true, "提示音默认开");
   assert(cfg.values["retention.readDays"] === 30, "已读保留默认 30 天");
   assert(cfg.values["float.enabled"] === true, "悬浮入口默认开");

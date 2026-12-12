@@ -800,6 +800,8 @@
         "pages/config/config-condition.cjs": "pages/config/config-condition.cjs",
         "pages/config/config-draft.cjs": "pages/config/config-draft.cjs",
         "pages/config/config-form.cjs": "pages/config/config-form.cjs",
+        "pages/config/config-pane.cjs": "pages/config/config-pane.cjs",
+        "pages/config/config-tree.cjs": "pages/config/config-tree.cjs",
         "pages/config/settings-compact.cjs": "pages/config/settings-compact.cjs",
         "pages/config/settings-model.cjs": "pages/config/settings-model.cjs",
         "pages/config/settings-narrow.cjs": "pages/config/settings-narrow.cjs",

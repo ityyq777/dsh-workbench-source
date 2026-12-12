@@ -13,11 +13,20 @@
 
 export const DOMAIN = "tags";
 export const SCHEMA_VERSION = 1;
+/**
+ * 配置分组：顶层入口收敛为「界面 / 列表 / 统计 / 数据」四个，子分组 id 用「父组.含义」。
+ * 一个分组既可以有子分组，也可以有直属配置项；上层只保留本层通用的项，
+ * 更细的归类下沉到子分组（如界面的页面外观与操作反馈、统计的展示与默认/沉睡标签）。
+ */
 const GROUPS = [
   { id: "ui", zh: "界面", en: "Interface" },
+  { id: "ui.page", zh: "页面外观", en: "Page appearance", parent: "ui" },
+  { id: "ui.feedback", zh: "操作反馈", en: "Action feedback", parent: "ui" },
   { id: "list", zh: "列表", en: "List" },
-  { id: "form", zh: "新建与重命名", en: "Create & rename" },
+  { id: "form", zh: "新建与重命名", en: "Create & rename", parent: "ui" },
   { id: "stats", zh: "统计", en: "Statistics" },
+  { id: "stats.display", zh: "展示与默认", en: "Display & defaults", parent: "stats" },
+  { id: "stats.stale", zh: "沉睡标签", en: "Dormant tags", parent: "stats" },
   { id: "data", zh: "数据", en: "Data" },
 ];
 
@@ -33,7 +42,7 @@ const SECTIONS = [
 const ITEMS = [
   {
     // 底色归属主自己：宿主进标签页时读这一项，true 才把页面外壳换成只剩主题底层。
-    id: "ui.pageTransparent", group: "ui", type: "bool", surface: "ui", apply: "mount", default: false,
+    id: "ui.pageTransparent", group: "ui.page", type: "bool", surface: "ui", apply: "mount", default: false,
     zh: "背景透明", en: "Transparent background",
     hintZh: "打开后标签页只留主题底层，皮肤壁纸透出来；卡片与表格仍有自己的底色",
     hintEn: "When on, the page keeps only the base layer so the skin wallpaper shows through; cards and tables keep their own background",
@@ -56,17 +65,17 @@ const ITEMS = [
     hintZh: "新建与重命名时允许的最大字符数（8–128）", hintEn: "Characters allowed when creating or renaming (8–128)",
   },
   {
-    id: "ui.confirmDelete", group: "ui", type: "bool", surface: "ui", apply: "mount", default: true,
+    id: "ui.confirmDelete", group: "ui.feedback", type: "bool", surface: "ui", apply: "mount", default: true,
     zh: "删除前确认", en: "Confirm before delete",
     hintZh: "关闭后点击删除立即生效，不再出现二次确认", hintEn: "When off, delete applies immediately without a second click",
   },
   {
-    id: "ui.toastDuration", group: "ui", type: "int", surface: "ui", apply: "mount", default: 2600, min: 800, max: 8000,
+    id: "ui.toastDuration", group: "ui.feedback", type: "int", surface: "ui", apply: "mount", default: 2600, min: 800, max: 8000,
     zh: "提示停留时长", en: "Toast duration",
     hintZh: "操作提示的停留毫秒数（800–8000）", hintEn: "How long a toast stays, in ms (800–8000)",
   },
   {
-    id: "stats.range", group: "stats", type: "enum", surface: "ui", apply: "mount", default: "30d",
+    id: "stats.range", group: "stats.display", type: "enum", surface: "ui", apply: "mount", default: "30d",
     zh: "默认时间范围", en: "Default range",
     hintZh: "打开统计页时默认选择的时间范围", hintEn: "Range selected when opening Stats",
     values: [
@@ -78,29 +87,29 @@ const ITEMS = [
     ],
   },
   {
-    id: "stats.top", group: "stats", type: "int", surface: "ui", apply: "mount", default: 10, min: 5, max: 100,
+    id: "stats.top", group: "stats.display", type: "int", surface: "ui", apply: "mount", default: 10, min: 5, max: 100,
     zh: "榜单条数", en: "Ranking size",
     hintZh: "清单条数（5–100），沉睡最多 20、最近使用最多 10；Top 100 标签独立显示", hintEn: "List size (5–100), dormant up to 20, recent up to 10; Top 100 tags is independent",
   },
   {
-    id: "stats.staleDays", condition: { dependent_config_key: "stats.sections", condition_value: "stale" }, group: "stats", type: "int", surface: "api", apply: "api", default: 90, min: 7, max: 3650,
+    id: "stats.staleDays", condition: { dependent_config_key: "stats.sections", condition_value: "stale" }, group: "stats.stale", type: "int", surface: "api", apply: "api", default: 90, min: 7, max: 3650,
     zh: "沉睡阈值（天）", en: "Dormant after (days)",
     hintZh: "多少天未使用算沉睡（7–3650）", hintEn: "Days without use before a tag counts as dormant (7–3650)",
   },
   {
-    id: "stats.staleIncludeUnused", condition: { dependent_config_key: "stats.sections", condition_value: "stale" }, group: "stats", type: "bool", surface: "api", apply: "api", default: true,
+    id: "stats.staleIncludeUnused", condition: { dependent_config_key: "stats.sections", condition_value: "stale" }, group: "stats.stale", type: "bool", surface: "api", apply: "api", default: true,
     zh: "沉睡含从未使用", en: "Include never-used tags",
     hintZh: "关闭后，从未使用过的标签不进入沉睡清单", hintEn: "When off, never-used tags are excluded from the dormant list",
   },
   {
-    id: "stats.sections", group: "stats", type: "multi", surface: "ui", apply: "mount",
+    id: "stats.sections", group: "stats.display", type: "multi", surface: "ui", apply: "mount",
     default: SECTIONS.map(function (s) { return s.value; }),
     zh: "显示的区块", en: "Visible sections",
     hintZh: "统计页展示哪些区块；KPI 由下一项单独控制", hintEn: "Sections rendered on Stats; KPIs are controlled separately",
     values: SECTIONS,
   },
   {
-    id: "stats.showKpi", group: "stats", type: "bool", surface: "ui", apply: "mount", default: true,
+    id: "stats.showKpi", group: "stats.display", type: "bool", surface: "ui", apply: "mount", default: true,
     zh: "显示 KPI", en: "Show KPIs",
     hintZh: "统计页顶部那排数字卡片", hintEn: "The KPI row at the top of Stats",
   },
@@ -160,7 +169,7 @@ function valueTypeOf(item) {
 export function configDecl() {
   return {
     groups: GROUPS.map(function (group, index) {
-      return { key: group.id, title: group.zh, order: index };
+      return { key: group.id, title: group.zh, order: index, parent: group.parent };
     }),
     items: ITEMS.map(function (item, index) {
       const decl = {

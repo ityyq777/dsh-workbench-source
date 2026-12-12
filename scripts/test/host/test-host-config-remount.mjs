@@ -113,7 +113,8 @@ const React = reactStub();
 const first = makeDeps(React, null);
 const paneA = HostPages.hostConfigPane(first.deps, makeConfigView({ "host.url": "DSH WebZZZ" }));
 const typesA = componentTypes(paneA);
-assert.ok(typesA.length >= 3, "配置面板应渲染出折叠组等组件，实际 " + typesA.length + " 个");
+// 面板本体已换成层级导航组件（内部自己渲染树与内容区），这里守的是「类型在两次渲染间不变」。
+assert.ok(typesA.length >= 1, "配置面板应渲染出元素树，实际 " + typesA.length + " 个");
 
 // 第二个 deps 对象、数值变化、busy 变化：等价于一次「保存成功回包后」的重渲染。
 const second = makeDeps(React, null);
