@@ -23,6 +23,13 @@ const option = (value) => ({ value, zh: String(value), en: String(value) });
 
 const ITEMS = [
   {
+    // 底色归属主自己：宿主进储物页时读这一项，true 才把页面外壳换成只剩主题底层。
+    id: "ui.pageTransparent", group: "ui", type: "bool", surface: "ui", apply: "mount", default: false,
+    zh: "背景透明", en: "Transparent background",
+    hintZh: "打开后储物页只留主题底层，皮肤壁纸透出来；卡片与表格仍有自己的底色",
+    hintEn: "When on, the page keeps only the base layer so the skin wallpaper shows through; cards and tables keep their own background",
+  },
+  {
     id: "list.pageSize",
     group: "list",
     type: "enum",

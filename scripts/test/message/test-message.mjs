@@ -64,7 +64,7 @@ try {
   assert(domain.backup.export === false && domain.backup.import === false, "插件不再自带导入导出");
   const hostConfig = domain.hostConfig;
   assert(hostConfig && hostConfig.declared === true, "配置声明应已登记到宿主配置中心");
-  assert(hostConfig.groups === 5 && hostConfig.items === 14, "声明应含 5 组 14 项，实际 " + hostConfig.groups + "/" + hostConfig.items);
+  assert(hostConfig.groups === 6 && hostConfig.items === 15, "声明应含 6 组 15 项，实际 " + hostConfig.groups + "/" + hostConfig.items);
   // 数据浏览已收敛到宿主统一「数据」页；配置页也已收敛到宿主设置里的「插件配置」。
   assert(domain.views.map((v) => v.id).join(",") === "stats,inbox", "视图顺序固定，配置页由宿主渲染");
 
@@ -132,8 +132,8 @@ try {
   // 8.1 声明本身必须合法（宿主 register 在 setup 之前就校验过一遍，这里再自证一次）。
   const { configDecl } = await import("../../../packages/addons/message/lib/infra/config.js");
   const decl = configDecl();
-  assert(decl.groups.length === 5, "配置分组 5 个，实际 " + decl.groups.length);
-  assert(decl.items.length === 14, "配置项 14 条，实际 " + decl.items.length);
+  assert(decl.groups.length === 6, "配置分组 6 个，实际 " + decl.groups.length);
+  assert(decl.items.length === 15, "配置项 15 条，实际 " + decl.items.length);
   const groupKeys = decl.groups.map((g) => g.key);
   const UI_TYPES = ["switch", "slider", "input", "textarea", "select", "multiselect", "modules"];
   const VALUE_TYPES = ["boolean", "number", "string", "string[]"];
@@ -179,8 +179,8 @@ try {
   // 8.3 配置读写直接走宿主 wb.configCenter*（插件侧 message.config* 兼容 action 已下线）。
   const cfg = (await call("wb.configCenterGet", { domain: "wb-addon-message" })).result;
   assert(cfg.domain === "wb-addon-message", "宿主应返回完整域 id，实际 " + cfg.domain);
-  assert(cfg.declared.items.length === 14, "宿主持有的声明应含 14 项");
-  assert(cfg.declared.groups.length === 5, "宿主持有的声明应含 5 组");
+  assert(cfg.declared.items.length === 15, "宿主持有的声明应含 15 项");
+  assert(cfg.declared.groups.length === 6, "宿主持有的声明应含 6 组");
   assert(cfg.values["sound.enabled"] === true, "提示音默认开");
   assert(cfg.values["retention.readDays"] === 30, "已读保留默认 30 天");
   assert(cfg.values["float.enabled"] === true, "悬浮入口默认开");

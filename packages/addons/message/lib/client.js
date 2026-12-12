@@ -4715,7 +4715,7 @@ var require_inject_styles = __commonJS({
   ensureStyles();
   host.registerAddon({
     id: "wb-addon-message",
-    version: "0.6.2",
+    version: "0.6.3",
     icon: ICONS["message-square"],
     views: [
       {

@@ -14,6 +14,13 @@ export const GROUPS = [
 
 export const ITEMS = [
   {
+    // 底色归属主自己：宿主进弹幕页时读这一项，true 才把页面外壳换成只剩主题底层。
+    id: "ui.pageTransparent", group: "look", type: "bool", surface: "ui", apply: "mount", default: false,
+    zh: "背景透明", en: "Transparent background",
+    hintZh: "打开后弹幕页只留主题底层，皮肤壁纸透出来；播放区与列表仍有自己的底色",
+    hintEn: "When on, the page keeps only the base layer so the skin wallpaper shows through; the player and list keep their own background",
+  },
+  {
     id: "enabled",
     group: "player",
     type: "bool",

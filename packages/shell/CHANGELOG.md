@@ -1,7 +1,19 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.36.1（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.36.2（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.36.2 — 2026-12-12
+
+插件页底色改由宿主按属主声明执行：7 个声明了配置的插件各加一条 `ui.pageTransparent`
+（默认关），宿主进插件页时读本域快照，true 才写 `data-wb-page-transparent`，离开即还原。
+
+- 客户端：`WorkbenchPage` 里新增一个 `useEffect`，进入插件页用 `wb.configCenterGet` 取
+  `wb-addon-<id>` 的值并开关共享属性；读失败按不透明处理，不影响宿主页。
+- 插件：任务/标签/站点/储物/邮件/消息/弹幕各在自己的配置 schema 里声明这一项，宿主不内建开关。
+- 文档：`docs/AGENTS规范/UI/01-布局与页面骨架.md` 的底色契约改为「插件声明、宿主执行」。
+- 测试：消息、标签、站点、弹幕的配置项数量断言同步 +1。
+
 
 ## 0.36.1 — 2026-12-12
 

@@ -37,6 +37,13 @@ const SECTIONS = [
 
 const ITEMS = [
   {
+    // 底色归属主自己：宿主进任务页时读这一项，true 才把页面外壳换成只剩主题底层。
+    id: "ui.pageTransparent", group: "ui", type: "bool", surface: "ui", apply: "mount", default: false,
+    zh: "背景透明", en: "Transparent background",
+    hintZh: "打开后任务页只留主题底层，皮肤壁纸透出来；卡片与表格仍有自己的底色",
+    hintEn: "When on, the page keeps only the base layer so the skin wallpaper shows through; cards and tables keep their own background",
+  },
+  {
     id: "ui.bodyMode", group: "ui", type: "enum", surface: "ui", apply: "mount", default: "markdown",
     zh: "正文显示模式", en: "Body display mode",
     hintZh: "任务正文初始模式；每块可独立临时切换，默认 Markdown；储物描述仍跟随此配置", hintEn: "Initial task body mode (Markdown by default); each block can toggle independently. Storage descriptions follow this setting",

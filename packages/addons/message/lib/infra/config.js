@@ -19,9 +19,18 @@ const GROUPS = [
   { id: "retention", zh: "保留期", en: "Retention" },
   { id: "list", zh: "列表", en: "List" },
   { id: "float", zh: "悬浮入口", en: "Floating button" },
+  // 底色属于页面外壳，不属于某一组业务选项，单独成组放最后。
+  { id: "look", zh: "界面", en: "Interface" },
 ];
 
 const ITEMS = [
+  {
+    // 底色归属主自己：宿主进消息页时读这一项，true 才把页面外壳换成只剩主题底层。
+    id: "ui.pageTransparent", group: "look", type: "bool", surface: "ui", apply: "mount", default: false,
+    zh: "背景透明", en: "Transparent background",
+    hintZh: "打开后消息页只留主题底层，皮肤壁纸透出来；收件列表与卡片仍有自己的底色",
+    hintEn: "When on, the page keeps only the base layer so the skin wallpaper shows through; the inbox and cards keep their own background",
+  },
   {
     id: "sound.enabled", group: "sound", type: "bool", surface: "ui", apply: "mount", default: true,
     zh: "新消息提示音", en: "Sound for new messages",

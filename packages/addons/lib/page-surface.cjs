@@ -11,7 +11,9 @@
  * 为什么不是宿主的全局配置项：透明度是每个页面属主自己的事，插件按自己的配置 schema
  * 声明（默认 false＝不透明），宿主只提供这条共享机制，不再加第二个全局开关。
  *
- * 使用方式：
+ * 使用方式：插件只要在自己的配置项里声明 `ui.pageTransparent`（默认 false），宿主进该插件页时
+ * 会读本域快照并调用 apply/还原，插件端不需要写渲染代码。不属于宿主全屏外壳的挂载点（自有浮层、
+ * 独立窗口）仍可自行开关：
  *   var PageSurface = require("../../../lib/page-surface.cjs");
  *   React.useEffect(function () {
  *     return PageSurface.mount(!!cfg.pageTransparent);

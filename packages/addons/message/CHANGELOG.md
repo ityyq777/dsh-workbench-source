@@ -1,7 +1,15 @@
 # 消息插件 CHANGELOG
 
-> 包名：`dsh-workbench-message`；当前版本：0.6.2 `package.json` 为准）。
+> 包名：`dsh-workbench-message`；当前版本：0.6.3 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.6.3 — 2026-12-12
+
+配置新增「背景透明」（`ui.pageTransparent`，默认关）：打开后本页只留主题底层，皮肤壁纸透出来；卡片与表格仍有自己的底色。
+宿主进本插件页时读这一项，离开即还原，插件端没有渲染代码。
+
+- 消息插件：`packages/addons/message/lib/infra/config.js` 的 ITEMS 顶部新增该布尔项，默认 `false`。
+
 
 ## 0.6.2 — 2026-12-12
 

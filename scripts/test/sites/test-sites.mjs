@@ -299,7 +299,7 @@ assert(domainDefs[0].config, "DomainDef 带 config 声明");
 const decl = domainDefs[0].config;
 const groupKeys = new Set(decl.groups.map(function (g) { return g.key; }));
 assert(decl.groups.length === 6, "配置分组数 " + decl.groups.length);
-assert(decl.items.length === 17, "配置项数 " + decl.items.length);
+assert(decl.items.length === 18, "配置项数 " + decl.items.length);
 assert(configDecl().items.length === decl.items.length, "configDecl() 与 DomainDef.config 同源");
 for (const group of decl.groups) assert(typeof group.key === "string" && group.key && group.title, "分组字段齐全：" + JSON.stringify(group));
 const uiTypes = ["switch", "slider", "input", "textarea", "select", "multiselect"];

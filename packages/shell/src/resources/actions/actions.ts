@@ -289,6 +289,12 @@ export function registerResourceActions(api) {
     execute: (args) => purge(api, { ids: requireIds(args), recursive: !!args.recursive }),
   });
 
+  def("resources.trash", {
+    description: "回收站批次列表：每批删除的根、数量、字节与删除时间",
+    input: object({}),
+    execute: () => ({ batches: trashBatches(api.db) }),
+  });
+
   def("resources.scan", {
     description: "巡检根、对象与行的一致性（不下载字节）",
     input: object({ mode: { type: "string", enum: ["startup", "manual"] } }),

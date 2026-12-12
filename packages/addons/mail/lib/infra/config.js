@@ -31,6 +31,13 @@ const GROUPS = [
 
 const ITEMS = [
   {
+    // 底色归属主自己：宿主进邮件页时读这一项，true 才把页面外壳换成只剩主题底层。
+    id: "ui.pageTransparent", group: "display", type: "bool", surface: "ui", apply: "mount", default: false,
+    zh: "背景透明", en: "Transparent background",
+    hintZh: "打开后邮件页只留主题底层，皮肤壁纸透出来；卡片与正文仍有自己的底色",
+    hintEn: "When on, the page keeps only the base layer so the skin wallpaper shows through; cards and message body keep their own background",
+  },
+  {
     id: "images.remote", condition: { dependent_config_key: "display.html", condition_value: true }, group: "images", type: "bool", surface: "ui", apply: "mount", default: true,
     zh: "默认加载远程图片", en: "Show remote images",
     hintZh: "打开即按原信显示图片；关闭后图片换成占位，每封可临时点「显示图片」。注意加载远程图片会让发件方知道你何时、从哪个 IP 读了这封信。",

@@ -16,6 +16,9 @@ var SystemPages = require("./chrome/system-pages.cjs");
 var HostPages = require("./host/host-pages.cjs");
 // 共享按钮/提示与错误文案：插件页的「迁移失败」面板不自己造 Button。
 var common = require("../../addons/lib/client-common.cjs")("wb");
+// 页面底色契约：插件页由属主在自己的配置里声明 `ui.pageTransparent`，宿主进页面时按值
+// 开关 <html data-wb-page-transparent>，离开即还原；宿主不内建开关、不读别的域。
+var PageSurface = require("../../addons/lib/page-surface.cjs");
 var DataPages = require("./pages/data/data-pages.cjs"); // 「数据」合并页：浏览 + 数据备份两个页签
 var HomeCards = require("./pages/home/home-cards.cjs"); // 首页卡片三态（标准/紧凑/列表）与切换控件
 var HomeLayout = require("./pages/home/home-layout.cjs"); // 首页排序/置顶的纯函数（配置键解析、分组、移动）
@@ -671,6 +674,30 @@ function WorkbenchPage(props) {
   }, []);
   // 把当前插件与视图表交给稳定的跳转句柄（闭包每次重建，引用不变）。
   navRef.current = { addonId: currentAddon ? currentAddon.id : "", views: viewList };
+  /**
+   * 插件页底色：只认属主自己声明的 `ui.pageTransparent`。
+   *
+   * 宿主在这里替插件页读一次本域配置快照（与配置页同一个 wb.configCenterGet），true 时
+   * 打开共享属性、false/未声明时关闭；离开插件页（回到首页或换插件）立刻还原，避免影响到
+   * 不透明的宿主页。宿主不提供全局开关，插件没声明这一项就永远是不透明。
+   */
+  // 注册表里的 addon id 可能已带域前缀（`wb-addon-mail`），也可能只写短名（`mail`）：
+  // 统一去掉前缀后按域规范拼回，避免拼成 `wb-addon-wb-addon-mail` 被后端判未知域。
+  var surfaceAddonId = currentAddon ? String(currentAddon.id || "").replace(/^wb-addon-/, "") : "";
+  react.useEffect(function () {
+    PageSurface.apply(false);
+    if (!surfaceAddonId) return undefined;
+    var alive = true;
+    api.call("wb.configCenterGet", { domain: "wb-addon-" + surfaceAddonId }).then(function (reply) {
+      var body = reply && reply.result !== undefined ? reply.result : reply;
+      var values = body && body.values ? body.values : {};
+      if (alive) PageSurface.apply(values["ui.pageTransparent"] === true);
+    }).catch(function () {
+      // 配置中心不可用（插件未声明配置）时保持不透明，不能因为一次读失败把底色改掉。
+      if (alive) PageSurface.apply(false);
+    });
+    return function () { alive = false; PageSurface.apply(false); };
+  }, [surfaceAddonId, api]);
   /** 图标兜底顺序：宿主内建表 → 插件注册表 → 标题首字符（最后一级只是防空白）。 */
   function cardIcon(id, title) {
     var HostIcon = HOST_ICONS.hostIcon(id);

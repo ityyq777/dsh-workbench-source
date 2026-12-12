@@ -32,6 +32,13 @@ const SECTIONS = [
 
 const ITEMS = [
   {
+    // 底色归属主自己：宿主进标签页时读这一项，true 才把页面外壳换成只剩主题底层。
+    id: "ui.pageTransparent", group: "ui", type: "bool", surface: "ui", apply: "mount", default: false,
+    zh: "背景透明", en: "Transparent background",
+    hintZh: "打开后标签页只留主题底层，皮肤壁纸透出来；卡片与表格仍有自己的底色",
+    hintEn: "When on, the page keeps only the base layer so the skin wallpaper shows through; cards and tables keep their own background",
+  },
+  {
     id: "list.pageSize", group: "list", type: "enum", surface: "ui", apply: "mount", default: 18,
     zh: "每页条数", en: "Page size",
     hintZh: "记录页每页显示多少个标签", hintEn: "Tags per page in Records",

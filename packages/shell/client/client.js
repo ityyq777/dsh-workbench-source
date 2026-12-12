@@ -11410,6 +11410,43 @@ var require_host_pages = __commonJS({
   }
 });
 
+// packages/addons/lib/page-surface.cjs
+var require_page_surface = __commonJS({
+  "packages/addons/lib/page-surface.cjs"(exports2, module2) {
+    "use strict";
+    var ATTR = "wbPageTransparent";
+    function docEl() {
+      return typeof document !== "undefined" && document ? document.documentElement : null;
+    }
+    function apply(transparent) {
+      var node = docEl();
+      if (!node) return false;
+      if (transparent) {
+        var data = node.dataset || (node.dataset = {});
+        data[ATTR] = "";
+      } else if (node.dataset) {
+        delete node.dataset[ATTR];
+      } else if (typeof node.removeAttribute === "function") {
+        node.removeAttribute("data-wb-page-transparent");
+      }
+      return Boolean(transparent);
+    }
+    function current() {
+      var node = docEl();
+      if (!node) return false;
+      if (node.dataset && node.dataset[ATTR] !== void 0) return true;
+      return typeof node.hasAttribute === "function" && node.hasAttribute("data-wb-page-transparent");
+    }
+    function mount(transparent) {
+      apply(transparent);
+      return function() {
+        apply(false);
+      };
+    }
+    module2.exports = { ATTR, apply, current, mount };
+  }
+});
+
 // packages/addons/lib/panel-rules.cjs
 var require_panel_rules = __commonJS({
   "packages/addons/lib/panel-rules.cjs"(exports2, module2) {
@@ -29099,43 +29136,6 @@ var require_list_pager = __commonJS({
   }
 });
 
-// packages/addons/lib/page-surface.cjs
-var require_page_surface = __commonJS({
-  "packages/addons/lib/page-surface.cjs"(exports2, module2) {
-    "use strict";
-    var ATTR = "wbPageTransparent";
-    function docEl() {
-      return typeof document !== "undefined" && document ? document.documentElement : null;
-    }
-    function apply(transparent) {
-      var node = docEl();
-      if (!node) return false;
-      if (transparent) {
-        var data = node.dataset || (node.dataset = {});
-        data[ATTR] = "";
-      } else if (node.dataset) {
-        delete node.dataset[ATTR];
-      } else if (typeof node.removeAttribute === "function") {
-        node.removeAttribute("data-wb-page-transparent");
-      }
-      return Boolean(transparent);
-    }
-    function current() {
-      var node = docEl();
-      if (!node) return false;
-      if (node.dataset && node.dataset[ATTR] !== void 0) return true;
-      return typeof node.hasAttribute === "function" && node.hasAttribute("data-wb-page-transparent");
-    }
-    function mount(transparent) {
-      apply(transparent);
-      return function() {
-        apply(false);
-      };
-    }
-    module2.exports = { ATTR, apply, current, mount };
-  }
-});
-
 // packages/addons/lib/search-picker.cjs
 var require_search_picker = __commonJS({
   "packages/addons/lib/search-picker.cjs"(exports2, module2) {
@@ -32709,55 +32709,108 @@ var require_queue_host = __commonJS({
 var require_styles4 = __commonJS({
   "packages/shell/client/pages/resources/styles.cjs"(exports2, module2) {
     "use strict";
-    var CSS2 = [
-      ".wbr-wrap{display:flex;flex-direction:column;gap:10px;width:100%;padding:14px 18px 20px;box-sizing:border-box;color:var(--wb-text);}",
-      ".wbr-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}",
-      ".wbr-crumb{display:flex;align-items:center;gap:2px;font-size:13px;color:var(--wb-muted);flex:1 1 220px;min-width:0;}",
-      ".wbr-crumb .wbr-link{font-size:13px;color:var(--wb-text);}",
-      ".wbr-search{flex:1 1 200px;min-width:140px;height:32px;padding:0 10px;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-surface);color:var(--wb-text);font-size:13px;}",
-      ".wbr-btn,.wbr-primary{height:32px;padding:0 12px;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-surface);color:var(--wb-text);font-size:13px;cursor:pointer;}",
-      ".wbr-btn:hover,.wbr-primary:hover{border-color:var(--wb-accent);}",
-      ".wbr-primary{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--wb-accent-text,#fff);}",
-      ".wbr-btn.is-danger{color:var(--wb-danger);}",
-      ".wbr-select{height:32px;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-surface);color:var(--wb-text);font-size:13px;}",
-      ".wbr-selbar{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-card);font-size:13px;}",
-      ".wbr-note{padding:8px 10px;border-radius:8px;background:var(--wb-card);border:1px solid var(--wb-border);font-size:13px;}",
-      ".wbr-note.is-danger{color:var(--wb-danger);border-color:var(--wb-danger);}",
-      ".wbr-table{display:flex;flex-direction:column;border:1px solid var(--wb-line);border-radius:12px;overflow:hidden;background:var(--wb-card);}",
-      ".wbr-row{display:grid;grid-template-columns:24px minmax(0,1fr) 72px 92px minmax(96px,auto);align-items:center;gap:8px;padding:8px 12px;border-top:1px solid var(--wb-line);font-size:13px;}",
-      ".wbr-row:first-child{border-top:0;}",
-      ".wbr-row.is-selected{background:var(--wb-surface);}",
-      ".wbr-head{color:var(--wb-muted);font-size:12px;background:var(--wb-surface);}",
-      ".wbr-name{display:flex;align-items:center;gap:8px;min-width:0;border:0;background:none;color:var(--wb-text);font-size:13px;text-align:left;cursor:pointer;padding:0;}",
-      ".wbr-name span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}",
-      ".wbr-meta,.wbr-state{color:var(--wb-muted);font-size:12px;white-space:nowrap;}",
-      ".wbr-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;}",
-      ".wbr-link{border:0;background:none;color:var(--wb-accent);font-size:12px;cursor:pointer;padding:2px 0;}",
-      ".wbr-link.is-danger{color:var(--wb-danger);}",
-      ".wbr-chip{display:inline-block;padding:1px 8px;border-radius:999px;border:1px solid var(--wb-border);font-size:11px;color:var(--wb-muted);white-space:nowrap;}",
-      ".wbr-chip.is-local{color:var(--wb-ok);border-color:var(--wb-ok);}",
-      ".wbr-chip.is-warn{color:var(--wb-warn);border-color:var(--wb-warn);}",
-      ".wbr-chip.is-danger{color:var(--wb-danger);border-color:var(--wb-danger);}",
-      ".wbr-blank{padding:28px 16px;text-align:center;color:var(--wb-muted);font-size:13px;}",
-      ".wbr-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:2px;}",
-      ".wbr-quiet{margin-left:auto;color:var(--wb-muted);font-size:12px;}",
-      ".wbr-empty{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:36px 0;max-width:620px;}",
-      ".wbr-empty h2{margin:0;font-size:18px;}",
-      ".wbr-empty p{margin:0;color:var(--wb-muted);font-size:13px;line-height:1.7;}",
-      ".wbr-cards{display:flex;flex-direction:column;gap:8px;}",
-      ".wbr-card{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-card);}",
-      ".wbr-card .wbr-name{flex:1;}",
-      ".wbr-card-actions{display:flex;gap:10px;margin-left:auto;}",
-      ".wbr-health{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;}",
-      ".wbr-kv{padding:10px 12px;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-card);}",
-      ".wbr-kv b{display:block;font-size:12px;color:var(--wb-muted);font-weight:500;margin-bottom:4px;}",
-      ".wbr-kv span{font-size:14px;}",
-      ".wbr-host{display:flex;flex-direction:column;gap:12px;padding:16px 20px 24px;}",
-      ".wbr-tabs{display:flex;gap:4px;border-bottom:1px solid var(--wb-line);}",
-      ".wbr-tab{appearance:none;border:0;background:transparent;color:var(--wb-muted);font:inherit;padding:8px 12px;border-radius:8px 8px 0 0;cursor:pointer;}",
-      ".wbr-tab:hover{color:var(--wb-text);background:var(--wb-surface);}",
-      ".wbr-tab.is-active{color:var(--wb-text);box-shadow:inset 0 -2px 0 var(--wb-accent);}"
-    ].join("\n");
+    var base = require_client_base_styles()("wbr");
+    var CSS2 = base.concat([
+      // 页内页签：胶囊分段，贴在页头下方
+      ".wbr-tabs{display:inline-flex;align-self:flex-start;gap:2px;padding:3px;border:1px solid var(--wb-border);border-radius:9px;background:var(--wb-surface)}",
+      ".wbr-tab{border:0;background:transparent;color:var(--wb-muted);border-radius:6px;padding:5px 14px;font:inherit;font-size:12px;cursor:pointer}",
+      ".wbr-tab:hover{color:var(--wb-text)}",
+      ".wbr-tab.is-active{background:var(--wb-card);color:var(--wb-text);box-shadow:0 1px 2px color-mix(in oklab,var(--wb-muted) 18%,transparent)}",
+      ".wbr-crumb{display:inline-flex;align-items:center;gap:2px;min-width:0;font-size:12px;flex-wrap:wrap}",
+      ".wbr-crumb .wbr-link{height:24px;padding:0 5px;border-radius:6px;border:0;background:transparent;color:var(--wb-muted);font:inherit;font-size:12px;cursor:pointer}",
+      ".wbr-crumb .wbr-link:hover{background:var(--wb-line);color:var(--wb-text)}",
+      ".wbr-empty-ico{display:flex;color:var(--wb-muted)}",
+      ".wbr-vrow{font-size:11px;line-height:1.5}",
+      ".wbr-trash-row{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}",
+      ".wbr-close{width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--wb-muted);cursor:pointer;font-size:16px;line-height:1}",
+      ".wbr-close:hover{background:var(--wb-line);color:var(--wb-text)}",
+      // 工具栏
+      ".wbr-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
+      ".wbr-toolbar .wbr-spacer{flex:1 1 auto}",
+      ".wbr-search{width:min(280px,34vw);min-height:28px;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-surface);color:inherit;padding:0 10px;font:inherit;font-size:12px}",
+      ".wbr-search:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+      ".wbr-btn.ghost{border-color:transparent;background:transparent}",
+      ".wbr-btn.ghost:hover:not(:disabled){background:var(--wb-line)}",
+      ".wbr-btn.is-danger{color:var(--wb-danger)}",
+      ".wbr-btn.is-danger:hover:not(:disabled){border-color:var(--wb-danger)}",
+      ".wbr-btn.primary:hover:not(:disabled){filter:brightness(1.06)}",
+      ".wbr-icon-btn.danger:hover{color:var(--wb-danger);border-color:var(--wb-danger)}",
+      // 选择条
+      ".wbr-selbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 10px;border:1px solid color-mix(in oklab,var(--wb-accent) 30%,var(--wb-border));border-radius:9px;background:color-mix(in oklab,var(--wb-accent) 8%,transparent);font-size:12px}",
+      ".wbr-selbar .wbr-selcount{font-weight:600}",
+      // 表格
+      ".wbr-table-wrap{border:1px solid var(--wb-border);border-radius:11px;background:var(--wb-surface);overflow:hidden;display:flex;flex-direction:column;min-height:0;flex:1}",
+      ".wbr-table-scroll{overflow:auto;min-height:0;flex:1}",
+      ".wbr-table thead th{position:sticky;top:0;z-index:1;background:var(--wb-card);border-bottom:1px solid var(--wb-border);font-size:11px;letter-spacing:.02em;text-transform:none}",
+      ".wbr-table td{padding:8px 10px;font-size:12px;vertical-align:middle}",
+      ".wbr-table th{padding:8px 10px}",
+      ".wbr-table tbody tr.is-selected{background:color-mix(in oklab,var(--wb-accent) 10%,transparent)}",
+      ".wbr-col-check{width:34px}",
+      ".wbr-col-size{width:92px;white-space:nowrap;color:var(--wb-muted);font-variant-numeric:tabular-nums}",
+      ".wbr-col-state{width:108px;white-space:nowrap}",
+      ".wbr-col-act{width:210px;white-space:nowrap;text-align:right}",
+      ".wbr-name{display:inline-flex;align-items:center;gap:8px;min-width:0;max-width:100%;border:0;background:transparent;color:inherit;font:inherit;font-size:12px;text-align:left;cursor:pointer;padding:2px 0}",
+      ".wbr-name:hover{color:var(--wb-accent)}",
+      ".wbr-name span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbr-name-ico{display:inline-flex;flex:0 0 auto;color:var(--wb-muted)}",
+      ".wbr-name.is-dir .wbr-name-ico{color:var(--wb-accent)}",
+      ".wbr-act{display:inline-flex;gap:2px;justify-content:flex-end;flex-wrap:wrap}",
+      ".wbr-act .wbr-link{display:inline-flex;align-items:center;height:24px;padding:0 6px;border-radius:6px;border:0;background:transparent;color:var(--wb-muted);font:inherit;font-size:12px;cursor:pointer}",
+      ".wbr-act .wbr-link:hover{background:var(--wb-line);color:var(--wb-text)}",
+      ".wbr-act .wbr-link.is-danger:hover{color:var(--wb-danger);background:color-mix(in oklab,var(--wb-danger) 10%,transparent)}",
+      ".wbr-act .wbr-link.is-accent{color:var(--wb-accent)}",
+      // 空态与底部
+      ".wbr-empty-state{display:flex;flex-direction:column;align-items:center;gap:10px;padding:44px 20px;text-align:center;border:1px dashed var(--wb-border);border-radius:11px;background:var(--wb-surface)}",
+      ".wbr-empty-title{font-size:14px;font-weight:650;margin:0}",
+      ".wbr-empty-body{font-size:12px;color:var(--wb-muted);margin:0;max-width:46ch;line-height:1.6}",
+      ".wbr-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--wb-muted);font-size:12px}",
+      ".wbr-foot .wbr-grow{flex:1 1 auto}",
+      ".wbr-quiet{color:var(--wb-muted)}",
+      ".wbr-note{margin:0;padding:6px 10px;border-radius:8px;font-size:12px;background:var(--wb-line);color:var(--wb-muted)}",
+      ".wbr-note.is-danger{background:color-mix(in oklab,var(--wb-danger) 10%,transparent);color:var(--wb-danger)}",
+      ".wbr-note.is-ok{background:color-mix(in oklab,var(--wb-ok) 10%,transparent);color:var(--wb-ok)}",
+      // 窄档卡片
+      ".wbr-cards{display:flex;flex-direction:column;gap:8px}",
+      ".wbr-card{display:flex;flex-direction:column;gap:6px;padding:11px 12px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-surface)}",
+      ".wbr-card-top{display:flex;align-items:center;gap:8px;justify-content:space-between}",
+      ".wbr-card-actions{display:flex;gap:2px;flex-wrap:wrap}",
+      // 弹层
+      ".wbr-mask{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-start;justify-content:center;padding:8vh 16px 24px;background:color-mix(in oklab,var(--wb-muted) 42%,transparent);backdrop-filter:blur(2px)}",
+      ".wbr-dialog{width:min(520px,100%);max-height:82vh;display:flex;flex-direction:column;border:1px solid var(--wb-border);border-radius:14px;background:var(--wb-card);box-shadow:0 24px 64px color-mix(in oklab,var(--wb-muted) 45%,transparent);overflow:hidden}",
+      ".wbr-dialog.is-wide{width:min(760px,100%)}",
+      ".wbr-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;border-bottom:1px solid var(--wb-line)}",
+      ".wbr-dialog-title{font-size:14px;font-weight:650;margin:0}",
+      ".wbr-dialog-body{display:flex;flex-direction:column;gap:12px;padding:14px 16px;overflow:auto}",
+      ".wbr-dialog-foot{display:flex;justify-content:flex-end;gap:8px;padding:12px 16px;border-top:1px solid var(--wb-line)}",
+      // 表单
+      ".wbr-stack{display:flex;flex-direction:column;gap:12px;min-width:0}",
+      ".wbr-field-label{font-size:12px;font-weight:600}",
+      ".wbr-field-hint{font-size:11px;color:var(--wb-muted);line-height:1.5;margin:0}",
+      ".wbr-input.is-invalid{border-color:var(--wb-danger)}",
+      ".wbr-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}",
+      ".wbr-toggle{display:flex;align-items:center;gap:8px;font-size:12px}",
+      ".wbr-toggle input{accent-color:var(--wb-accent)}",
+      ".wbr-inline{display:flex;align-items:center;gap:8px;min-width:0}",
+      ".wbr-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px}",
+      // 传输队列与状态卡
+      ".wbr-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}",
+      ".wbr-kpi-card{border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-surface);padding:10px 12px;display:flex;flex-direction:column;gap:4px}",
+      ".wbr-kpi-card b{font-size:19px;font-variant-numeric:tabular-nums}",
+      ".wbr-kpi-card span{font-size:11px;color:var(--wb-muted)}",
+      ".wbr-panel{border:1px solid var(--wb-border);border-radius:11px;background:var(--wb-surface);padding:12px;display:flex;flex-direction:column;gap:10px}",
+      ".wbr-panel-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}",
+      ".wbr-panel-h h3{font-size:13px;font-weight:650;margin:0}",
+      ".wbr-progress{height:4px;border-radius:999px;background:var(--wb-line);overflow:hidden;min-width:80px}",
+      ".wbr-progress i{display:block;height:100%;background:var(--wb-accent)}",
+      // 预览
+      ".wbr-preview-img{max-width:100%;max-height:58vh;object-fit:contain;border-radius:10px;background:var(--wb-surface)}",
+      ".wbr-preview-player{width:100%;max-height:58vh;border-radius:10px;background:var(--wb-surface)}",
+      ".wbr-preview-frame{width:100%;height:58vh;border:0;border-radius:10px;background:var(--wb-surface)}",
+      ".wbr-preview-text{max-height:58vh;overflow:auto;margin:0;padding:12px;border-radius:10px;background:var(--wb-line);color:var(--wb-text);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}",
+      ".wbr-preview-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--wb-muted)}",
+      // 吐司
+      ".wbr-toast{position:fixed;right:18px;bottom:18px;z-index:95;max-width:min(420px,80vw);padding:9px 13px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-card);box-shadow:0 12px 32px color-mix(in oklab,var(--wb-muted) 35%,transparent);font-size:12px}"
+    ]).join("\n");
     module2.exports = { CSS: CSS2 };
   }
 });
@@ -33108,6 +33161,532 @@ var require_icons3 = __commonJS({
   }
 });
 
+// packages/shell/client/pages/resources/dialog.cjs
+var require_dialog = __commonJS({
+  "packages/shell/client/pages/resources/dialog.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var DS = require_dropdown_select();
+    var h2 = React.createElement;
+    function Modal(props) {
+      React.useEffect(function() {
+        if (!props.onClose) return void 0;
+        function onKey(e) {
+          if (e.key === "Escape") {
+            e.preventDefault();
+            props.onClose();
+          }
+        }
+        window.addEventListener("keydown", onKey);
+        return function() {
+          window.removeEventListener("keydown", onKey);
+        };
+      }, [props.onClose]);
+      return h2(
+        "div",
+        {
+          className: "wbr-mask",
+          onMouseDown: function(e) {
+            if (e.target === e.currentTarget && props.onClose) props.onClose();
+          }
+        },
+        h2(
+          "section",
+          { className: "wbr-dialog" + (props.wide ? " is-wide" : ""), role: "dialog", "aria-modal": "true", "aria-label": props.title },
+          h2(
+            "div",
+            { className: "wbr-dialog-head" },
+            h2("h2", { className: "wbr-dialog-title" }, props.title),
+            props.onClose ? h2("button", { type: "button", className: "wbr-icon-btn", onClick: props.onClose, "aria-label": "\u5173\u95ED" }, "\xD7") : null
+          ),
+          h2("div", { className: "wbr-dialog-body" }, props.children),
+          props.footer ? h2("div", { className: "wbr-dialog-foot" }, props.footer) : null
+        )
+      );
+    }
+    function Field(props) {
+      return h2(
+        "label",
+        { className: "wbr-field" },
+        h2("span", { className: "wbr-field-label" }, props.label),
+        props.children,
+        props.hint ? h2("span", { className: "wbr-field-hint" }, props.hint) : null
+      );
+    }
+    function TextInput(props) {
+      return h2("input", {
+        className: "wbr-input",
+        type: "text",
+        value: props.value,
+        placeholder: props.placeholder || "",
+        onChange: function(e) {
+          props.onChange(e.target.value);
+        }
+      });
+    }
+    function SelectInput(props) {
+      return h2(DS.Select, {
+        value: props.value,
+        options: props.options || [],
+        onChange: function(e) {
+          props.onChange(e.target.value);
+        }
+      });
+    }
+    function Toggle(props) {
+      return h2(
+        "label",
+        { className: "wbr-toggle" },
+        h2("input", {
+          type: "checkbox",
+          checked: !!props.checked,
+          onChange: function(e) {
+            props.onChange(e.target.checked);
+          }
+        }),
+        h2("span", null, props.label)
+      );
+    }
+    module2.exports = { Modal, Field, TextInput, SelectInput, Toggle };
+  }
+});
+
+// packages/shell/client/pages/resources/dialogs.cjs
+var require_dialogs = __commonJS({
+  "packages/shell/client/pages/resources/dialogs.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h2 = React.createElement;
+    var D = require_dialog();
+    var fmt = require_format();
+    function errorText(e) {
+      return e && e.message || "\u64CD\u4F5C\u5931\u8D25";
+    }
+    function ImportDialog(props) {
+      var api = props.api;
+      var [source, setSource] = React.useState("");
+      var [mode, setMode] = React.useState("copy");
+      var [busy, setBusy] = React.useState(false);
+      var [error, setError] = React.useState(null);
+      var [result, setResult] = React.useState(null);
+      function submit() {
+        if (!source.trim()) {
+          setError("\u8BF7\u586B\u5199\u8981\u7EB3\u7BA1\u7684\u7EDD\u5BF9\u8DEF\u5F84");
+          return;
+        }
+        setBusy(true);
+        setError(null);
+        api.call("resources.import", {
+          sourcePath: source.trim(),
+          mode,
+          targetDirId: props.targetDirId || "0",
+          createDirs: true
+        }).then(function(r) {
+          setResult(r);
+          if (props.onDone) props.onDone(r);
+        }).catch(function(e) {
+          setError(errorText(e));
+        }).then(function() {
+          setBusy(false);
+        });
+      }
+      if (result) {
+        var moved = result.moved || result.copied || 0;
+        return h2(
+          D.Modal,
+          { title: "\u5BFC\u5165\u7ED3\u679C", onClose: props.onClose },
+          h2(
+            "div",
+            { className: "wbr-stack" },
+            h2("p", null, result.state === "done" ? "\u5BFC\u5165\u5B8C\u6210\u3002" : "\u5BFC\u5165\u7ED3\u675F\uFF0C\u4F46\u6709\u5931\u8D25\u9879\u3002"),
+            h2("p", { className: "wbr-quiet" }, "\u65B0\u5165\u5E93 " + String(moved) + " \u9879\uFF0C\u5931\u8D25 " + String(result.failed || 0) + " \u9879\u3002"),
+            result.error ? h2("p", { className: "wbr-note is-danger" }, result.error) : null
+          ),
+          h2(React.Fragment, null, h2("button", { type: "button", className: "wbr-btn primary", onClick: props.onClose }, "\u77E5\u9053\u4E86"))
+        );
+      }
+      return h2(
+        D.Modal,
+        {
+          title: "\u5BFC\u5165\u8D44\u6E90",
+          onClose: busy ? void 0 : props.onClose,
+          footer: h2(
+            React.Fragment,
+            null,
+            h2("button", { type: "button", className: "wbr-btn", onClick: props.onClose, disabled: busy }, "\u53D6\u6D88"),
+            h2("button", { type: "button", className: "wbr-btn primary", onClick: submit, disabled: busy }, busy ? "\u5BFC\u5165\u4E2D\u2026" : "\u5F00\u59CB\u5BFC\u5165")
+          )
+        },
+        h2(
+          "div",
+          { className: "wbr-stack" },
+          h2(
+            D.Field,
+            { label: "\u6E90\u8DEF\u5F84", hint: "\u672C\u673A\u7EDD\u5BF9\u8DEF\u5F84\uFF0C\u53EF\u4EE5\u662F\u6587\u4EF6\u6216\u76EE\u5F55\uFF1B\u76EE\u5F55\u4F1A\u6309\u539F\u5C42\u7EA7\u653E\u8FDB\u6765" },
+            h2(D.TextInput, { value: source, onChange: setSource, placeholder: "/Users/me/Downloads/photo.jpg" })
+          ),
+          h2(
+            D.Field,
+            { label: "\u7EB3\u7BA1\u65B9\u5F0F", hint: "\u8FC1\u79FB\u4F1A\u5220\u9664\u6E90\u6587\u4EF6\uFF1B\u590D\u5236\u4FDD\u7559\u6E90\u6587\u4EF6" },
+            h2(D.SelectInput, {
+              value: mode,
+              onChange: setMode,
+              options: [
+                { value: "copy", label: "\u590D\u5236\uFF08\u4FDD\u7559\u6E90\uFF09" },
+                { value: "move", label: "\u8FC1\u79FB\uFF08\u6E90\u6D88\u5931\uFF09" }
+              ]
+            })
+          ),
+          h2("p", { className: "wbr-quiet" }, "\u653E\u5165\uFF1A" + (props.targetLabel || "\u5E93\u6839")),
+          error ? h2("div", { className: "wbr-note is-danger" }, error) : null
+        )
+      );
+    }
+    function NameDialog(props) {
+      var [value, setValue] = React.useState(props.initial || "");
+      var [busy, setBusy] = React.useState(false);
+      var [error, setError] = React.useState(null);
+      function submit() {
+        var name = value.trim();
+        if (!name) {
+          setError("\u540D\u5B57\u4E0D\u80FD\u4E3A\u7A7A");
+          return;
+        }
+        setBusy(true);
+        setError(null);
+        var args = props.mode === "mkdir" ? { parentId: props.parentId || "0", name } : { id: props.id, name };
+        var action = props.mode === "mkdir" ? "resources.mkdir" : "resources.rename";
+        props.api.call(action, args).then(function(r) {
+          if (props.onDone) props.onDone(r);
+          props.onClose();
+        }).catch(function(e) {
+          setError(errorText(e));
+        }).then(function() {
+          setBusy(false);
+        });
+      }
+      return h2(
+        D.Modal,
+        { title: props.mode === "mkdir" ? "\u65B0\u5EFA\u76EE\u5F55" : "\u91CD\u547D\u540D", onClose: busy ? void 0 : props.onClose },
+        h2(
+          "div",
+          { className: "wbr-stack" },
+          h2(D.Field, { label: "\u540D\u5B57" }, h2(D.TextInput, { value, onChange: setValue, placeholder: "\u65B0\u540D\u5B57" })),
+          error ? h2("div", { className: "wbr-note is-danger" }, error) : null
+        ),
+        h2(
+          React.Fragment,
+          null,
+          h2("button", { type: "button", className: "wbr-btn", onClick: props.onClose, disabled: busy }, "\u53D6\u6D88"),
+          h2("button", { type: "button", className: "wbr-btn primary", onClick: submit, disabled: busy }, busy ? "\u4FDD\u5B58\u4E2D\u2026" : "\u4FDD\u5B58")
+        )
+      );
+    }
+    function MoveDialog(props) {
+      var [path, setPath] = React.useState("/");
+      var [busy, setBusy] = React.useState(false);
+      var [error, setError] = React.useState(null);
+      function submit() {
+        setBusy(true);
+        setError(null);
+        var target = path.trim();
+        props.api.call("resources.move", {
+          ids: props.ids || [props.id],
+          targetDirPath: target === "/" || target === "" ? "" : target
+        }).then(function(r) {
+          if (props.onDone) props.onDone(r);
+          props.onClose();
+        }).catch(function(e) {
+          setError(errorText(e));
+        }).then(function() {
+          setBusy(false);
+        });
+      }
+      return h2(
+        D.Modal,
+        { title: "\u79FB\u52A8\u5230\u76EE\u5F55", onClose: busy ? void 0 : props.onClose },
+        h2(
+          "div",
+          { className: "wbr-stack" },
+          h2(D.Field, { label: "\u76EE\u6807\u76EE\u5F55", hint: "\u5E93\u5185\u8DEF\u5F84\uFF0C\u4F8B\u5982 /\u7167\u7247/2026\uFF1B\u7559\u7A7A\u6216 / \u8868\u793A\u6839\u76EE\u5F55" }, h2(D.TextInput, { value: path, onChange: setPath, placeholder: "/" })),
+          error ? h2("div", { className: "wbr-note is-danger" }, error) : null
+        ),
+        h2(
+          React.Fragment,
+          null,
+          h2("button", { type: "button", className: "wbr-btn", onClick: props.onClose, disabled: busy }, "\u53D6\u6D88"),
+          h2("button", { type: "button", className: "wbr-btn primary", onClick: submit, disabled: busy }, busy ? "\u79FB\u52A8\u4E2D\u2026" : "\u79FB\u52A8")
+        )
+      );
+    }
+    function ConfirmDialog(props) {
+      var [busy, setBusy] = React.useState(false);
+      var [error, setError] = React.useState(null);
+      function submit() {
+        setBusy(true);
+        setError(null);
+        props.api.call(props.action, props.args || {}).then(function(r) {
+          if (props.onDone) props.onDone(r);
+          props.onClose();
+        }).catch(function(e) {
+          setError(errorText(e));
+        }).then(function() {
+          setBusy(false);
+        });
+      }
+      return h2(
+        D.Modal,
+        { title: props.title, onClose: busy ? void 0 : props.onClose },
+        h2(
+          "div",
+          { className: "wbr-stack" },
+          h2("p", null, props.message),
+          error ? h2("div", { className: "wbr-note is-danger" }, error) : null
+        ),
+        h2(
+          React.Fragment,
+          null,
+          h2("button", { type: "button", className: "wbr-btn", onClick: props.onClose, disabled: busy }, "\u53D6\u6D88"),
+          h2("button", { type: "button", className: "wbr-btn is-danger", onClick: submit, disabled: busy }, busy ? "\u5904\u7406\u4E2D\u2026" : props.confirmText || "\u786E\u5B9A")
+        )
+      );
+    }
+    function TrashDialog(props) {
+      var api = props.api;
+      var [batches, setBatches] = React.useState(null);
+      var [error, setError] = React.useState(null);
+      var [busy, setBusy] = React.useState(false);
+      function load() {
+        return api.call("resources.trash", {}).then(function(r) {
+          setBatches(r.batches || []);
+        }).catch(function(e) {
+          setError(errorText(e));
+        });
+      }
+      React.useEffect(function() {
+        load();
+      }, []);
+      function act(action, batch) {
+        setBusy(true);
+        setError(null);
+        api.call(action, { ids: [batch], recursive: true }).then(function() {
+          return load();
+        }).catch(function(e) {
+          setError(errorText(e));
+        }).then(function() {
+          setBusy(false);
+        });
+      }
+      return h2(
+        D.Modal,
+        { title: "\u56DE\u6536\u7AD9", wide: true, onClose: props.onClose },
+        h2(
+          "div",
+          { className: "wbr-stack" },
+          error ? h2("div", { className: "wbr-note is-danger" }, error) : null,
+          !batches ? h2("p", { className: "wbr-quiet" }, "\u8BFB\u53D6\u4E2D\u2026") : null,
+          batches && batches.length === 0 ? h2("p", { className: "wbr-empty" }, "\u56DE\u6536\u7AD9\u662F\u7A7A\u7684") : null,
+          (batches || []).map(function(b) {
+            return h2(
+              "div",
+              { key: b.batch, className: "wbr-trash-row" },
+              h2(
+                "div",
+                { className: "wbr-stack", style: { flex: "1 1 220px", gap: 2 } },
+                h2("strong", null, b.name),
+                h2("span", { className: "wbr-quiet" }, b.path + " \xB7 " + String(b.count) + " \u9879 \xB7 " + fmt.bytes(b.bytes))
+              ),
+              h2(
+                "span",
+                { className: "wbr-inline" },
+                h2("button", { type: "button", className: "wbr-btn", disabled: busy, onClick: function() {
+                  act("resources.restore", b.batch);
+                } }, "\u6062\u590D"),
+                h2("button", { type: "button", className: "wbr-btn is-danger", disabled: busy, onClick: function() {
+                  act("resources.purge", b.batch);
+                } }, "\u5F7B\u5E95\u5220\u9664")
+              )
+            );
+          })
+        )
+      );
+    }
+    function SettingsDialog(props) {
+      var api = props.api;
+      var [values, setValues] = React.useState(null);
+      var [error, setError] = React.useState(null);
+      var [busy, setBusy] = React.useState(false);
+      React.useEffect(function() {
+        api.call("wb.configCenterGet", { domain: "wb-shell-resources" }).then(function(r) {
+          setValues(Object.assign({}, r.values || {}));
+        }).catch(function(e) {
+          setError(errorText(e));
+        });
+      }, []);
+      function set(key, value) {
+        setValues(function(v2) {
+          var next = Object.assign({}, v2);
+          next[key] = value;
+          return next;
+        });
+      }
+      function save() {
+        setBusy(true);
+        setError(null);
+        api.call("wb.configCenterSet", { domain: "wb-shell-resources", values }).then(function() {
+          if (props.onDone) props.onDone();
+          props.onClose();
+        }).catch(function(e) {
+          setError(errorText(e));
+        }).then(function() {
+          setBusy(false);
+        });
+      }
+      var v = values || {};
+      return h2(
+        D.Modal,
+        {
+          title: "\u8D44\u6E90\u5E93\u8BBE\u7F6E",
+          wide: true,
+          onClose: busy ? void 0 : props.onClose,
+          footer: h2(
+            React.Fragment,
+            null,
+            h2("button", { type: "button", className: "wbr-btn", onClick: props.onClose, disabled: busy }, "\u53D6\u6D88"),
+            h2("button", { type: "button", className: "wbr-btn primary", onClick: save, disabled: busy || !values }, busy ? "\u4FDD\u5B58\u4E2D\u2026" : "\u4FDD\u5B58")
+          )
+        },
+        h2(
+          "div",
+          { className: "wbr-stack" },
+          error ? h2("div", { className: "wbr-note is-danger" }, error) : null,
+          !values ? h2("p", { className: "wbr-quiet" }, "\u8BFB\u53D6\u4E2D\u2026") : null,
+          values ? h2(
+            "div",
+            { className: "wbr-grid2" },
+            h2(D.Field, { label: "\u5BF9\u8C61\u5E93\u6839\u8DEF\u5F84", hint: "\u672C\u673A\u7EDD\u5BF9\u8DEF\u5F84\uFF1B\u6362\u5E93\u524D\u8BF7\u5148\u628A\u65E7\u5E93\u5185\u5BB9\u8FC1\u79FB\u597D" }, h2(D.TextInput, { value: v["store.rootPath"] || "", onChange: function(x) {
+              set("store.rootPath", x);
+            }, placeholder: "/Users/me/Resources" })),
+            h2(D.Field, { label: "\u5206\u7247\u5927\u5C0F MB", hint: "5\u201364\uFF1B\u9ED8\u8BA4 8" }, h2(D.TextInput, { value: String(v["cloud.chunkMB"] || 8), onChange: function(x) {
+              set("cloud.chunkMB", Number(x) || 8);
+            } })),
+            h2(D.Field, { label: "\u5E76\u53D1\u4F20\u8F93\u6570", hint: "1\u20134\uFF1B\u9ED8\u8BA4 2" }, h2(D.TextInput, { value: String(v["cloud.maxConcurrent"] || 2), onChange: function(x) {
+              set("cloud.maxConcurrent", Number(x) || 2);
+            } })),
+            h2(
+              "div",
+              { className: "wbr-field" },
+              h2("span", { className: "wbr-field-label" }, "\u4E0A\u4F20\u65B9\u5F0F"),
+              h2(D.Toggle, { checked: v["cloud.uploadChunked"] !== false, onChange: function(x) {
+                set("cloud.uploadChunked", x);
+              }, label: "\u9ED8\u8BA4\u5206\u7247\u4E0A\u4F20\uFF08\u5173\u95ED\u5219\u6574\u6587\u4EF6 PUT\uFF09" })
+            ),
+            h2(
+              "div",
+              { className: "wbr-field" },
+              h2("span", { className: "wbr-field-label" }, "\u5B57\u8282\u62C9\u53D6"),
+              h2(D.Toggle, { checked: !!v["cloud.pullAllBytes"], onChange: function(x) {
+                set("cloud.pullAllBytes", x);
+              }, label: "\u540C\u6B65\u65F6\u628A\u4E91\u7AEF\u6709\u3001\u672C\u673A\u6CA1\u6709\u7684\u5B57\u8282\u5168\u90E8\u62C9\u4E0B\u6765" })
+            )
+          ) : null,
+          h2("p", { className: "wbr-quiet" }, "\u8FD9\u4E9B\u8BBE\u7F6E\u53EA\u4F5C\u7528\u4E8E\u672C\u673A\uFF1B\u5143\u6570\u636E\u59CB\u7EC8\u968F\u8D26\u53F7\u5BF9\u8D26\u3002")
+        )
+      );
+    }
+    module2.exports = {
+      ImportDialog,
+      NameDialog,
+      MoveDialog,
+      ConfirmDialog,
+      TrashDialog,
+      SettingsDialog
+    };
+  }
+});
+
+// packages/shell/client/pages/resources/preview.cjs
+var require_preview = __commonJS({
+  "packages/shell/client/pages/resources/preview.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h2 = React.createElement;
+    var D = require_dialog();
+    var fmt = require_format();
+    function kindOf(ext) {
+      var e = String(ext || "").toLowerCase();
+      if (["png", "jpg", "jpeg", "gif", "webp", "svg", "bmp", "avif"].indexOf(e) >= 0) return "image";
+      if (["mp3", "wav", "m4a", "aac", "flac", "ogg"].indexOf(e) >= 0) return "audio";
+      if (["mp4", "webm", "mov", "m4v"].indexOf(e) >= 0) return "video";
+      if (["pdf"].indexOf(e) >= 0) return "pdf";
+      if (["txt", "md", "json", "log", "csv", "yaml", "yml", "js", "ts", "css", "html", "xml"].indexOf(e) >= 0) return "text";
+      return "other";
+    }
+    function PreviewDialog(props) {
+      var item = props.item;
+      var url = "/workbench/api/resources/content?id=" + encodeURIComponent(item.id);
+      var kind = kindOf(item.ext);
+      var [text, setText] = React.useState(null);
+      var [error, setError] = React.useState(null);
+      React.useEffect(function() {
+        if (kind !== "text" || item.blobState !== "local") return void 0;
+        var alive = true;
+        fetch(url, { headers: { Range: "bytes=0-65535" } }).then(function(r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.text();
+        }).then(function(t) {
+          if (alive) setText(t);
+        }).catch(function(e) {
+          if (alive) setError(e.message);
+        });
+        return function() {
+          alive = false;
+        };
+      }, [kind, item.id, item.blobState]);
+      var remote = item.blobState !== "local";
+      var body;
+      if (remote) body = h2("div", { className: "wbr-blank" }, "\u8FD9\u4EFD\u5B57\u8282\u8FD8\u6CA1\u540C\u6B65\u5230\u672C\u673A\uFF0C\u5148\u70B9\u4E0B\u9762\u7684\u300C\u540C\u6B65\u5230\u672C\u673A\u300D\u3002");
+      else if (kind === "image") body = h2("img", { className: "wbr-preview-img", src: url, alt: item.name });
+      else if (kind === "audio") body = h2("audio", { className: "wbr-preview-player", controls: true, src: url });
+      else if (kind === "video") body = h2("video", { className: "wbr-preview-player", controls: true, src: url });
+      else if (kind === "pdf") body = h2("iframe", { className: "wbr-preview-frame", src: url, title: item.name });
+      else if (kind === "text") body = error ? h2("div", { className: "wbr-note is-danger" }, error) : h2("pre", { className: "wbr-preview-text" }, text === null ? "\u8BFB\u53D6\u4E2D\u2026" : text);
+      else body = h2("div", { className: "wbr-blank" }, "\u8FD9\u79CD\u683C\u5F0F\u6CA1\u6709\u5185\u5D4C\u9884\u89C8\uFF0C\u53EF\u4EE5\u7528\u300C\u4E0B\u8F7D\u300D\u4FDD\u5B58\u5230\u672C\u673A\u518D\u6253\u5F00\u3002");
+      return h2(
+        D.Modal,
+        {
+          title: item.name,
+          wide: true,
+          onClose: props.onClose,
+          footer: h2(
+            "div",
+            { className: "wbr-dialog-foot" },
+            remote ? h2("button", { type: "button", className: "wbr-primary", onClick: function() {
+              if (props.onSync) props.onSync(item);
+            } }, "\u540C\u6B65\u5230\u672C\u673A") : h2("a", { className: "wbr-btn", href: url, download: item.name }, "\u4E0B\u8F7D"),
+            h2("button", { type: "button", className: "wbr-btn", onClick: props.onClose }, "\u5173\u95ED")
+          )
+        },
+        h2(
+          "div",
+          { className: "wbr-stack" },
+          h2(
+            "div",
+            { className: "wbr-preview-meta" },
+            h2("span", { className: "wbr-chip" + (item.blobState === "local" ? " is-local" : "") }, item.blobState === "local" ? "\u672C\u673A\u5DF2\u6709" : "\u4EC5\u5143\u6570\u636E"),
+            h2("span", { className: "wbr-meta" }, item.ext ? item.ext.toUpperCase() : "\u672A\u77E5\u683C\u5F0F"),
+            h2("span", { className: "wbr-meta" }, fmt.bytes(item.size)),
+            h2("span", { className: "wbr-meta" }, "SHA " + String(item.sha256 || "").slice(0, 12) + "\u2026")
+          ),
+          body,
+          h2("p", { className: "wbr-meta" }, "\u5B58\u653E\u4F4D\u7F6E\uFF1A" + (item.parentPath || "/"))
+        )
+      );
+    }
+    module2.exports = { PreviewDialog };
+  }
+});
+
 // packages/shell/client/pages/resources/wide.cjs
 var require_wide2 = __commonJS({
   "packages/shell/client/pages/resources/wide.cjs"(exports2, module2) {
@@ -33116,234 +33695,261 @@ var require_wide2 = __commonJS({
     var useStore = require_store().useStore;
     var fmt = require_format();
     var Icon2 = require_icons3().Icon;
+    var dialogs = require_dialogs();
+    var Preview = require_preview();
     var DS = require_dropdown_select();
     var h2 = React.createElement;
-    function chip(item) {
+    function statePill(item) {
       if (item.kind === "dir") return null;
-      if (item.blobState === "local") return h2("span", { className: "wbr-chip is-local" }, "\u5DF2\u540C\u6B65");
-      if (item.blobState === "corrupt") return h2("span", { className: "wbr-chip is-danger" }, "\u635F\u574F");
-      if (item.blobState === "missing") return h2("span", { className: "wbr-chip is-warn" }, "\u7F3A\u5931");
-      return h2("span", { className: "wbr-chip" }, "\u4EC5\u5143\u6570\u636E");
+      if (item.blobState === "local") return h2("span", { className: "wbr-pill ok" }, "\u5DF2\u540C\u6B65");
+      if (item.blobState === "corrupt") return h2("span", { className: "wbr-pill error" }, "\u635F\u574F");
+      if (item.blobState === "missing") return h2("span", { className: "wbr-pill warn" }, "\u7F3A\u5931");
+      return h2("span", { className: "wbr-pill" }, "\u4EC5\u5143\u6570\u636E");
     }
-    function Row(props) {
-      var item = props.item;
-      var selected = !!props.selected;
+    function emptyRow(query) {
       return h2(
-        "div",
-        { className: "wbr-row" + (selected ? " is-selected" : "") },
-        h2("input", { type: "checkbox", checked: selected, onChange: function() {
-          props.onToggle(item.id);
-        }, "aria-label": "\u9009\u62E9 " + item.name }),
+        "tr",
+        null,
         h2(
-          "button",
-          { className: "wbr-name", type: "button", onClick: function() {
-            props.onOpen(item);
-          }, title: item.name },
-          h2(Icon2, { name: item.kind === "dir" ? "folder" : fmt.iconOf(item.ext), size: 16 }),
-          h2("span", null, item.name)
-        ),
-        h2("span", { className: "wbr-meta" }, item.kind === "dir" ? "\u76EE\u5F55" : fmt.bytes(item.size)),
-        h2("span", { className: "wbr-state" }, chip(item)),
-        h2(
-          "span",
-          { className: "wbr-actions" },
-          item.kind === "file" && item.blobState !== "local" ? h2("button", { type: "button", className: "wbr-link", onClick: function() {
-            props.onSyncOne(item);
-          } }, "\u540C\u6B65\u5230\u672C\u673A") : null,
-          h2("button", { type: "button", className: "wbr-link", onClick: function() {
-            props.onRename(item);
-          } }, "\u6539\u540D"),
-          item.kind === "dir" ? h2("button", { type: "button", className: "wbr-link", onClick: function() {
-            props.onMove(item);
-          } }, "\u79FB\u52A8") : null,
-          h2("button", { type: "button", className: "wbr-link is-danger", onClick: function() {
-            props.onDelete(item);
-          } }, "\u5220\u9664")
+          "td",
+          { colSpan: 5 },
+          h2(
+            "div",
+            { className: "wbr-empty-state" },
+            h2(Icon2, { name: query ? "search" : "folder", size: 30 }),
+            h2("p", { className: "wbr-empty-title" }, query ? "\u6CA1\u6709\u5339\u914D\u7684\u8D44\u6E90" : "\u8FD9\u4E2A\u76EE\u5F55\u8FD8\u662F\u7A7A\u7684"),
+            h2("p", { className: "wbr-empty-body" }, query ? "\u6362\u4E2A\u5173\u952E\u8BCD\uFF0C\u6216\u6E05\u7A7A\u641C\u7D22\u6846\u3002" : "\u70B9\u53F3\u4E0A\u89D2\u300C\u5BFC\u5165\u300D\u628A\u6587\u4EF6\u6216\u76EE\u5F55\u6536\u8FDB\u6765\uFF0C\u4E5F\u53EF\u4EE5\u5148\u300C\u65B0\u5EFA\u76EE\u5F55\u300D\u3002")
+          )
         )
       );
     }
     function Wide(props) {
       var store = useStore(props.api);
       var state = store.state;
-      var [pathInput, setPathInput] = React.useState("");
-      var [mode, setMode] = React.useState("copy");
+      var dialogState = React.useState(null);
+      var dialog = dialogState[0];
+      var setDialog = dialogState[1];
+      var modeState = React.useState("copy");
+      var mode = modeState[0];
+      var setMode = modeState[1];
+      var previewState = React.useState(null);
+      var preview = previewState[0];
+      var setPreview = previewState[1];
+      var trashState = React.useState(false);
+      var showTrash = trashState[0];
+      var setShowTrash = trashState[1];
+      var settingsState = React.useState(false);
+      var showSettings = settingsState[0];
+      var setShowSettings = settingsState[1];
       React.useEffect(function() {
         store.loadStore().then(function(s) {
           if (s.state === "ready") store.loadTree("0", []);
         });
       }, []);
-      function importPath() {
-        var source = window.prompt("\u8981\u7EB3\u7BA1\u7684\u7EDD\u5BF9\u8DEF\u5F84\uFF08\u6587\u4EF6\u6216\u76EE\u5F55\uFF09", pathInput);
-        if (!source) return;
-        var dirPath = window.prompt("\u653E\u8FDB\u5E93\u5185\u54EA\u4E2A\u76EE\u5F55\uFF1F\u7559\u7A7A\u8868\u793A\u6839\u76EE\u5F55", "/");
-        store.call("resources.import", { sourcePath: source, mode, targetDirPath: dirPath === "/" ? "" : dirPath, createDirs: true }).then(function(r) {
-          store.setMessage(r.state === "done" ? "\u5DF2\u5BFC\u5165" : "\u90E8\u5206\u5BFC\u5165\uFF0C\u5931\u8D25 " + (r.failed || 0) + " \u4E2A");
-          return store.loadTree(state.parentId, state.trail);
+      function refresh() {
+        store.loadTree(state.parentId, state.trail);
+      }
+      function syncOne(item) {
+        store.call("resources.cloud", { action: "toLocal", ids: [item.id] }).then(function(r) {
+          store.setMessage("\u5DF2\u52A0\u5165\u4E0B\u8F7D\u961F\u5217" + (r && r.queued ? "\uFF08" + r.queued + "\uFF09" : "") + "\uFF0C\u5B8C\u6210\u540E\u53EF\u9884\u89C8");
         }).catch(function(e) {
           store.setError(e.message);
         });
       }
-      function initRoot() {
-        var root = window.prompt("\u9009\u62E9\u5BF9\u8C61\u5E93\u6839\u76EE\u5F55\uFF08\u7EDD\u5BF9\u8DEF\u5F84\uFF09", "/Users/me/Resources");
-        if (!root) return;
-        store.call("wb.configCenterSet", { domain: "wb-shell-resources", values: { "store.rootPath": root } }).then(function() {
-          store.loadStore().then(function(s) {
-            if (s.state === "ready") store.loadTree("0", []);
-          });
-        }).catch(function(e) {
-          store.setError(e.message);
-        });
-      }
-      var storeInfo = state.store;
-      if (!state.loading && storeInfo && storeInfo.state !== "ready") {
+      var info = state.store;
+      if (!state.loading && info && info.state !== "ready") {
         return h2(
           "div",
           { className: "wbr-wrap" },
           h2(
             "div",
-            { className: "wbr-empty" },
-            h2("h2", null, "\u8FD8\u6CA1\u6709\u8D44\u6E90\u5E93"),
-            h2("p", null, "\u9009\u4E00\u4E2A\u672C\u673A\u76EE\u5F55\u4F5C\u4E3A\u5BF9\u8C61\u5E93\u6839\u8DEF\u5F84\u3002\u4E0D\u540C\u8BBE\u5907\u53EF\u4EE5\u9009\u4E0D\u540C\u76EE\u5F55\uFF0C\u5E93\u91CC\u7684\u5185\u5BB9\u6309 sha256 \u5BF9\u9F50\u3002"),
-            h2("button", { type: "button", className: "wbr-primary", onClick: initRoot }, "\u9009\u62E9\u6839\u76EE\u5F55")
-          )
+            { className: "wbr-empty-state" },
+            h2("span", { className: "wbr-empty-ico" }, h2(Icon2, { name: "folder", size: 34 })),
+            h2("h2", { className: "wbr-empty-title" }, "\u8FD8\u6CA1\u6709\u8D44\u6E90\u5E93"),
+            h2("p", { className: "wbr-empty-body" }, "\u6311\u4E00\u4E2A\u672C\u673A\u76EE\u5F55\u5F53\u5BF9\u8C61\u5E93\u6839\u8DEF\u5F84\u3002\u4E0D\u540C\u8BBE\u5907\u53EF\u4EE5\u9009\u4E0D\u540C\u76EE\u5F55\uFF0C\u5E93\u91CC\u7684\u5BF9\u8C61\u6309 sha256 \u5BF9\u9F50\u3002"),
+            h2("button", { type: "button", className: "wbr-btn primary", onClick: function() {
+              setShowSettings(true);
+            } }, "\u9009\u62E9\u6839\u76EE\u5F55")
+          ),
+          showSettings ? h2(dialogs.SettingsDialog, { api: props.api, onClose: function() {
+            setShowSettings(false);
+          }, onDone: function() {
+            store.loadStore().then(function(s) {
+              if (s.state === "ready") store.loadTree("0", []);
+            });
+          } }) : null
         );
       }
-      var selectedCount = store.selectedIds.length;
+      var selected = store.selectedIds;
+      var dialogNode = null;
+      if (dialog === "import") dialogNode = h2(dialogs.ImportDialog, { api: props.api, targetDirId: state.parentId, mode, targetLabel: state.trail.length ? state.trail[state.trail.length - 1].name : "\u5E93\u6839", onClose: function() {
+        setDialog(null);
+      }, onDone: refresh });
+      if (dialog === "mkdir") dialogNode = h2(dialogs.NameDialog, { api: props.api, mode: "mkdir", parentId: state.parentId, onClose: function() {
+        setDialog(null);
+      }, onDone: refresh });
+      if (dialog && dialog.rename) dialogNode = h2(dialogs.NameDialog, { api: props.api, mode: "rename", id: dialog.rename.id, initial: dialog.rename.name, onClose: function() {
+        setDialog(null);
+      }, onDone: refresh });
+      if (dialog && dialog.move) dialogNode = h2(dialogs.MoveDialog, { api: props.api, ids: dialog.move.ids, onClose: function() {
+        setDialog(null);
+      }, onDone: refresh });
+      if (dialog && dialog.del) dialogNode = h2(dialogs.ConfirmDialog, { api: props.api, title: "\u79FB\u5165\u56DE\u6536\u7AD9", message: "\u5220\u9664\u300C" + dialog.del.label + "\u300D\uFF1F\u76EE\u5F55\u4F1A\u8FDE\u540C\u5185\u5BB9\u4E00\u8D77\u8FDB\u56DE\u6536\u7AD9\uFF0C\u4E4B\u540E\u53EF\u4EE5\u6062\u590D\u3002", confirmText: "\u79FB\u5165\u56DE\u6536\u7AD9", action: "resources.delete", args: { ids: dialog.del.ids, recursive: true }, onClose: function() {
+        setDialog(null);
+      }, onDone: function() {
+        store.clearSelection();
+        refresh();
+        store.setMessage("\u5DF2\u79FB\u5165\u56DE\u6536\u7AD9");
+      } });
       return h2(
         "div",
         { className: "wbr-wrap" },
         h2(
           "div",
-          { className: "wbr-bar" },
+          { className: "wbr-toolbar" },
           h2(
             "div",
-            { className: "wbr-crumb" },
+            { className: "wbr-crumb wbr-inline", "aria-label": "\u5F53\u524D\u76EE\u5F55" },
             h2("button", { type: "button", className: "wbr-link", onClick: function() {
-              store.setState(function(s) {
-                return Object.assign({}, s, { trail: [] });
-              });
               store.loadTree("0", []);
             } }, "\u8D44\u6E90"),
             state.trail.map(function(node) {
-              return h2("span", { key: node.id }, " / ", h2("button", { type: "button", className: "wbr-link", onClick: function() {
-                store.loadTree(node.id, state.trail.slice(0, state.trail.indexOf(node) + 1));
-              } }, node.name));
+              return h2(
+                "span",
+                { key: node.id, className: "wbr-inline" },
+                h2("span", { className: "wbr-quiet" }, "/"),
+                h2("button", { type: "button", className: "wbr-link", onClick: function() {
+                  store.loadTree(node.id, state.trail.slice(0, state.trail.indexOf(node) + 1));
+                } }, node.name)
+              );
             })
           ),
+          h2("span", { className: "wbr-spacer" }),
           h2("input", { className: "wbr-search", placeholder: "\u641C\u7D22\u540D\u5B57\u6216\u5907\u6CE8", value: state.query, onChange: function(e) {
             store.setState(function(s) {
               return Object.assign({}, s, { query: e.target.value });
             });
             store.search(e.target.value);
-          } }),
-          h2("button", { type: "button", className: "wbr-btn", onClick: importPath }, "\u5BFC\u5165"),
-          h2(DS.Select, {
-            className: "wbr-select",
-            value: mode,
-            options: [{ value: "copy", label: "\u590D\u5236" }, { value: "move", label: "\u8FC1\u79FB" }],
-            onChange: function(e) {
+          }, "aria-label": "\u641C\u7D22\u8D44\u6E90" }),
+          h2(
+            "span",
+            { className: "wbr-inline" },
+            h2("button", { type: "button", className: "wbr-btn primary", onClick: function() {
+              setDialog("import");
+            } }, "\u5BFC\u5165"),
+            h2(DS.Select, { className: "wbr-select", value: mode, options: [{ value: "copy", label: "\u590D\u5236\uFF08\u4FDD\u7559\u6E90\uFF09" }, { value: "move", label: "\u8FC1\u79FB\uFF08\u5220\u6E90\uFF09" }], onChange: function(e) {
               setMode(e.target.value);
-            }
-          }),
+            }, "aria-label": "\u5BFC\u5165\u65B9\u5F0F" })
+          ),
           h2("button", { type: "button", className: "wbr-btn", onClick: function() {
-            store.call("resources.scan", {}).then(function(r) {
-              store.setMessage("\u5DE1\u68C0\u5B8C\u6210\uFF1A\u5BF9\u8C61 " + r.objects + "\uFF0C\u7F3A\u5931 " + r.missing);
-            });
-          } }, "\u5DE1\u68C0"),
-          h2("button", { type: "button", className: "wbr-btn", onClick: function() {
-            store.call("resources.cloud", { action: "drain" }).then(function(r) {
-              store.setMessage("\u5904\u7406\u4E86 " + r.processed + " \u4E2A\u4F20\u8F93");
-            });
-          } }, "\u540C\u6B65\u961F\u5217"),
-          h2("button", { type: "button", className: "wbr-btn", onClick: initRoot }, "\u5E93\u8BBE\u7F6E")
+            setDialog("mkdir");
+          } }, "\u65B0\u5EFA\u76EE\u5F55"),
+          h2("button", { type: "button", className: "wbr-btn ghost", onClick: function() {
+            setShowTrash(true);
+          } }, "\u56DE\u6536\u7AD9"),
+          h2("button", { type: "button", className: "wbr-btn ghost", onClick: function() {
+            setShowSettings(true);
+          } }, "\u5E93\u8BBE\u7F6E")
         ),
-        selectedCount ? h2(
+        selected.length ? h2(
           "div",
           { className: "wbr-selbar" },
-          h2("span", null, "\u5DF2\u9009 " + selectedCount + " \u9879"),
+          h2("span", { className: "wbr-selcount" }, "\u5DF2\u9009 " + selected.length + " \u9879"),
           h2("button", { type: "button", className: "wbr-btn", onClick: function() {
-            store.call("resources.cloud", { action: "toLocal", ids: store.selectedIds }).then(function(r) {
-              store.setMessage("\u5DF2\u6392\u961F " + r.queued + " \u4E2A\u4E0B\u8F7D");
+            store.call("resources.cloud", { action: "toLocal", ids: selected }).then(function(r) {
+              store.setMessage("\u5DF2\u6392\u961F\u4E0B\u8F7D " + (r.queued || 0) + " \u4E2A");
               store.clearSelection();
             });
           } }, "\u540C\u6B65\u5230\u672C\u673A"),
           h2("button", { type: "button", className: "wbr-btn", onClick: function() {
-            store.call("resources.cloud", { action: "toCloud", ids: store.selectedIds }).then(function(r) {
-              store.setMessage("\u5DF2\u6392\u961F " + r.queued + " \u4E2A\u4E0A\u4F20");
+            store.call("resources.cloud", { action: "toCloud", ids: selected }).then(function(r) {
+              store.setMessage("\u5DF2\u6392\u961F\u4E0A\u4F20 " + (r.queued || 0) + " \u4E2A");
               store.clearSelection();
             });
           } }, "\u4E0A\u4F20\u5230\u4E91\u7AEF"),
+          h2("button", { type: "button", className: "wbr-btn", onClick: function() {
+            setDialog({ move: { ids: selected } });
+          } }, "\u79FB\u52A8"),
           h2("button", { type: "button", className: "wbr-btn is-danger", onClick: function() {
-            if (!window.confirm("\u5220\u9664\u6240\u9009 " + selectedCount + " \u9879\u5230\u56DE\u6536\u7AD9\uFF1F")) return;
-            store.run("resources.delete", { ids: store.selectedIds, recursive: true }, store.clearSelection).then(function() {
-              store.setMessage("\u5DF2\u79FB\u5165\u56DE\u6536\u7AD9");
-            });
+            setDialog({ del: { ids: selected, label: selected.length + " \u9879" } });
           } }, "\u5220\u9664"),
-          h2("button", { type: "button", className: "wbr-btn", onClick: store.clearSelection }, "\u53D6\u6D88")
+          h2("button", { type: "button", className: "wbr-btn ghost", onClick: store.clearSelection }, "\u53D6\u6D88")
         ) : null,
         state.error ? h2("div", { className: "wbr-note is-danger" }, state.error) : null,
-        state.message ? h2("div", { className: "wbr-note" }, state.message) : null,
         h2(
           "div",
-          { className: "wbr-table" },
+          { className: "wbr-table-wrap" },
           h2(
             "div",
-            { className: "wbr-row wbr-head" },
-            h2("span", null, ""),
-            h2("span", null, "\u540D\u79F0"),
-            h2("span", null, "\u5927\u5C0F"),
-            h2("span", null, "\u672C\u673A\u5B57\u8282"),
-            h2("span", null, "\u64CD\u4F5C")
-          ),
-          state.items.length === 0 && !state.loading ? h2("div", { className: "wbr-blank" }, state.query ? "\u6CA1\u6709\u5339\u914D\u7684\u8D44\u6E90" : "\u8FD9\u4E2A\u76EE\u5F55\u8FD8\u662F\u7A7A\u7684\uFF0C\u70B9\u53F3\u4E0A\u89D2\u5BFC\u5165\u6587\u4EF6\u6216\u65B0\u5EFA\u76EE\u5F55") : state.items.map(function(item) {
-            return h2(Row, {
-              key: item.id,
-              item,
-              selected: !!state.selected[item.id],
-              onToggle: store.toggle,
-              onOpen: store.open,
-              onSyncOne: function() {
-                store.call("resources.cloud", { action: "toLocal", ids: [item.id] }).then(function() {
-                  store.setMessage("\u5DF2\u52A0\u5165\u4E0B\u8F7D\u961F\u5217");
-                });
-              },
-              onRename: function() {
-                var name = window.prompt("\u65B0\u540D\u5B57", item.name);
-                if (name) store.run("resources.rename", { id: item.id, name }).then(function() {
-                  store.setMessage("\u5DF2\u6539\u540D");
-                });
-              },
-              onMove: function() {
-                var path = window.prompt("\u79FB\u52A8\u5230\u5E93\u5185\u54EA\u4E2A\u76EE\u5F55", "/");
-                if (path !== null) store.run("resources.move", { ids: [item.id], targetDirPath: path === "/" ? "" : path }).then(function() {
-                  store.setMessage("\u5DF2\u79FB\u52A8");
-                });
-              },
-              onDelete: function() {
-                if (!window.confirm("\u5220\u9664\u300C" + item.name + "\u300D\uFF1F\u76EE\u5F55\u4F1A\u8FDE\u540C\u5185\u5BB9\u4E00\u8D77\u8FDB\u56DE\u6536\u7AD9")) return;
-                store.run("resources.delete", { ids: [item.id], recursive: true }).then(function() {
-                  store.setMessage("\u5DF2\u79FB\u5165\u56DE\u6536\u7AD9");
-                });
-              }
-            });
-          })
+            { className: "wbr-table-scroll" },
+            h2(
+              "table",
+              { className: "wbr-table" },
+              h2("thead", null, h2("tr", null, h2("th", { className: "wbr-col-check" }, ""), h2("th", null, "\u540D\u79F0"), h2("th", { className: "wbr-col-size" }, "\u5927\u5C0F"), h2("th", { className: "wbr-col-state" }, "\u672C\u673A\u5B57\u8282"), h2("th", { className: "wbr-col-act" }, "\u64CD\u4F5C"))),
+              h2(
+                "tbody",
+                null,
+                state.items.length === 0 && !state.loading ? emptyRow(state.query) : state.items.map(function(item) {
+                  return h2(
+                    "tr",
+                    { key: item.id, className: state.selected[item.id] ? "is-selected" : "" },
+                    h2("td", null, h2("input", { type: "checkbox", checked: !!state.selected[item.id], onChange: function() {
+                      store.toggle(item.id);
+                    }, "aria-label": "\u9009\u62E9 " + item.name })),
+                    h2("td", null, h2("button", { type: "button", className: "wbr-name" + (item.kind === "dir" ? " is-dir" : ""), onClick: function() {
+                      if (item.kind === "dir") store.open(item);
+                      else setPreview(item);
+                    }, title: item.name }, h2("span", { className: "wbr-name-ico" }, h2(Icon2, { name: item.kind === "dir" ? "folder" : fmt.iconOf(item.ext), size: 16 })), h2("span", null, item.name))),
+                    h2("td", { className: "wbr-col-size" }, item.kind === "dir" ? "\u76EE\u5F55" : fmt.bytes(item.size)),
+                    h2("td", null, statePill(item)),
+                    h2(
+                      "td",
+                      null,
+                      h2(
+                        "span",
+                        { className: "wbr-act" },
+                        item.kind === "file" && item.blobState !== "local" ? h2("button", { type: "button", className: "wbr-link is-accent", onClick: function() {
+                          syncOne(item);
+                        } }, "\u540C\u6B65") : null,
+                        h2("button", { type: "button", className: "wbr-link", onClick: function() {
+                          setDialog({ rename: { id: item.id, name: item.name } });
+                        } }, "\u6539\u540D"),
+                        h2("button", { type: "button", className: "wbr-link", onClick: function() {
+                          setDialog({ move: { ids: [item.id] } });
+                        } }, "\u79FB\u52A8"),
+                        h2("button", { type: "button", className: "wbr-link is-danger", onClick: function() {
+                          setDialog({ del: { ids: [item.id], label: item.name } });
+                        } }, "\u5220\u9664")
+                      )
+                    )
+                  );
+                })
+              )
+            )
+          )
         ),
         h2(
           "div",
           { className: "wbr-foot" },
-          h2("button", { type: "button", className: "wbr-btn", onClick: function() {
-            var name = window.prompt("\u65B0\u76EE\u5F55\u540D");
-            if (name) store.run("resources.mkdir", { parentId: state.parentId, name }).then(function() {
-              store.setMessage("\u5DF2\u65B0\u5EFA\u76EE\u5F55");
-            });
-          } }, "\u65B0\u5EFA\u76EE\u5F55"),
-          h2("button", { type: "button", className: "wbr-btn", onClick: function() {
-            store.call("resources.gc", {}).then(function(r) {
-              store.setMessage("\u56DE\u6536 " + r.blobs + " \u4E2A\u65E0\u5F15\u7528\u5BF9\u8C61");
-            });
-          } }, "\u6E05\u7406"),
-          storeInfo ? h2("span", { className: "wbr-quiet" }, "\u672C\u673A " + fmt.bytes(storeInfo.usedBytes) + " / " + fmt.bytes(storeInfo.quotaBytes) + " \xB7 " + storeInfo.nodes + " \u4E2A\u8282\u70B9") : null
-        )
+          h2("span", null, state.items.length + " \u9879"),
+          h2("span", { className: "wbr-grow" }),
+          info ? h2("span", { className: "wbr-quiet" }, "\u672C\u673A " + fmt.bytes(info.usedBytes) + " / " + fmt.bytes(info.quotaBytes) + (info.nodes ? " \xB7 " + info.nodes + " \u4E2A\u8282\u70B9" : "")) : null
+        ),
+        dialogNode,
+        preview ? h2(Preview.PreviewDialog, { item: preview, onClose: function() {
+          setPreview(null);
+        }, onSync: function(it) {
+          syncOne(it);
+          setPreview(null);
+        } }) : null,
+        showTrash ? h2(dialogs.TrashDialog, { api: props.api, onClose: function() {
+          setShowTrash(false);
+        }, onRestored: refresh }) : null,
+        showSettings ? h2(dialogs.SettingsDialog, { api: props.api, onClose: function() {
+          setShowSettings(false);
+        }, onDone: function() {
+          store.loadStore();
+        } }) : null
       );
     }
     module2.exports = { Wide };
@@ -33358,184 +33964,409 @@ var require_narrow2 = __commonJS({
     var useStore = require_store().useStore;
     var fmt = require_format();
     var Icon2 = require_icons3().Icon;
+    var dialogs = require_dialogs();
+    var Preview = require_preview();
     var h2 = React.createElement;
-    function chip(item) {
-      if (item.kind === "dir") return h2("span", { className: "wbr-chip" }, "\u76EE\u5F55");
-      if (item.blobState === "local") return h2("span", { className: "wbr-chip is-local" }, "\u5DF2\u540C\u6B65");
-      if (item.blobState === "corrupt") return h2("span", { className: "wbr-chip is-danger" }, "\u635F\u574F");
-      if (item.blobState === "missing") return h2("span", { className: "wbr-chip is-warn" }, "\u7F3A\u5931");
-      return h2("span", { className: "wbr-chip" }, "\u4EC5\u5143\u6570\u636E");
+    function statePill(item) {
+      if (item.kind === "dir") return h2("span", { className: "wbr-pill" }, "\u76EE\u5F55");
+      if (item.blobState === "local") return h2("span", { className: "wbr-pill ok" }, "\u5DF2\u540C\u6B65");
+      if (item.blobState === "corrupt") return h2("span", { className: "wbr-pill error" }, "\u635F\u574F");
+      if (item.blobState === "missing") return h2("span", { className: "wbr-pill warn" }, "\u7F3A\u5931");
+      return h2("span", { className: "wbr-pill" }, "\u4EC5\u5143\u6570\u636E");
     }
     function Narrow(props) {
       var store = useStore(props.api);
       var state = store.state;
+      var dialogState = React.useState(null);
+      var dialog = dialogState[0];
+      var setDialog = dialogState[1];
+      var previewState = React.useState(null);
+      var preview = previewState[0];
+      var setPreview = previewState[1];
+      var trashState = React.useState(false);
+      var showTrash = trashState[0];
+      var setShowTrash = trashState[1];
       React.useEffect(function() {
         store.loadStore().then(function(s) {
           if (s.state === "ready") store.loadTree("0", []);
         });
       }, []);
-      function importPath() {
-        var source = window.prompt("\u8981\u7EB3\u7BA1\u7684\u7EDD\u5BF9\u8DEF\u5F84", "");
-        if (!source) return;
-        var move = window.confirm("\u9009\u300C\u786E\u5B9A\u300D\u8868\u793A\u8FC1\u79FB\uFF08\u6E90\u6587\u4EF6\u5220\u9664\uFF09\uFF0C\u300C\u53D6\u6D88\u300D\u8868\u793A\u590D\u5236\uFF08\u6E90\u6587\u4EF6\u4FDD\u7559\uFF09");
-        store.call("resources.import", { sourcePath: source, mode: move ? "move" : "copy", targetDirPath: "", createDirs: true }).then(function() {
-          store.setMessage("\u5DF2\u5BFC\u5165");
-          return store.loadTree(state.parentId, state.trail);
+      function refresh() {
+        store.loadTree(state.parentId, state.trail);
+      }
+      function syncOne(item) {
+        store.call("resources.cloud", { action: "toLocal", ids: [item.id] }).then(function(r) {
+          store.setMessage("\u5DF2\u52A0\u5165\u4E0B\u8F7D\u961F\u5217" + (r && r.queued ? "\uFF08" + r.queued + "\uFF09" : ""));
         }).catch(function(e) {
           store.setError(e.message);
         });
       }
-      var storeInfo = state.store;
+      var info = state.store;
       var parent = state.trail.length ? state.trail[state.trail.length - 1] : null;
       var parentTrail = state.trail.slice(0, -1);
-      if (!state.loading && storeInfo && storeInfo.state !== "ready") {
+      if (!state.loading && info && info.state !== "ready") {
         return h2(
           "div",
           { className: "wbr-wrap" },
           h2(
             "div",
-            { className: "wbr-empty" },
-            h2("h2", null, "\u8FD8\u6CA1\u6709\u8D44\u6E90\u5E93"),
-            h2("p", null, "\u9009\u4E00\u4E2A\u672C\u673A\u76EE\u5F55\u4F5C\u4E3A\u5BF9\u8C61\u5E93\u6839\u8DEF\u5F84\u3002"),
-            h2("button", { type: "button", className: "wbr-primary", onClick: function() {
-              var root = window.prompt("\u5BF9\u8C61\u5E93\u6839\u76EE\u5F55\uFF08\u7EDD\u5BF9\u8DEF\u5F84\uFF09", "");
-              if (!root) return;
-              store.call("wb.configCenterSet", { domain: "wb-shell-resources", values: { "store.rootPath": root } }).then(function() {
-                store.loadStore().then(function(s) {
-                  if (s.state === "ready") store.loadTree("0", []);
-                });
-              });
+            { className: "wbr-empty-state" },
+            h2("span", { className: "wbr-empty-ico" }, h2(Icon2, { name: "folder", size: 34 })),
+            h2("h2", { className: "wbr-empty-title" }, "\u8FD8\u6CA1\u6709\u8D44\u6E90\u5E93"),
+            h2("p", { className: "wbr-empty-body" }, "\u6311\u4E00\u4E2A\u672C\u673A\u76EE\u5F55\u5F53\u6839\u8DEF\u5F84\uFF0C\u4E4B\u540E\u5C31\u80FD\u5BFC\u5165\u6587\u4EF6\u4E86\u3002"),
+            h2("button", { type: "button", className: "wbr-btn primary", onClick: function() {
+              setDialog("settings");
             } }, "\u9009\u62E9\u6839\u76EE\u5F55")
-          )
+          ),
+          dialog === "settings" ? h2(dialogs.SettingsDialog, { api: props.api, onClose: function() {
+            setDialog(null);
+          }, onDone: function() {
+            store.loadStore().then(function(s) {
+              if (s.state === "ready") store.loadTree("0", []);
+            });
+          } }) : null
         );
       }
+      var dialogNode = null;
+      if (dialog === "import") dialogNode = h2(dialogs.ImportDialog, { api: props.api, targetDirId: state.parentId, targetLabel: parent ? parent.name : "\u5E93\u6839", onClose: function() {
+        setDialog(null);
+      }, onDone: refresh });
+      if (dialog === "mkdir") dialogNode = h2(dialogs.NameDialog, { api: props.api, mode: "mkdir", parentId: state.parentId, onClose: function() {
+        setDialog(null);
+      }, onDone: refresh });
+      if (dialog === "settings") dialogNode = h2(dialogs.SettingsDialog, { api: props.api, onClose: function() {
+        setDialog(null);
+      }, onDone: function() {
+        store.loadStore();
+      } });
+      if (dialog && dialog.rename) dialogNode = h2(dialogs.NameDialog, { api: props.api, mode: "rename", id: dialog.rename.id, initial: dialog.rename.name, onClose: function() {
+        setDialog(null);
+      }, onDone: refresh });
+      if (dialog && dialog.move) dialogNode = h2(dialogs.MoveDialog, { api: props.api, ids: dialog.move.ids, onClose: function() {
+        setDialog(null);
+      }, onDone: refresh });
+      if (dialog && dialog.del) dialogNode = h2(dialogs.ConfirmDialog, { api: props.api, title: "\u79FB\u5165\u56DE\u6536\u7AD9", message: "\u5220\u9664\u300C" + dialog.del.label + "\u300D\uFF1F\u4E4B\u540E\u653E\u5230\u56DE\u6536\u7AD9\uFF0C\u53EF\u4EE5\u6062\u590D\u3002", confirmText: "\u79FB\u5165\u56DE\u6536\u7AD9", action: "resources.delete", args: { ids: dialog.del.ids, recursive: true }, onClose: function() {
+        setDialog(null);
+      }, onDone: function() {
+        refresh();
+        store.setMessage("\u5DF2\u79FB\u5165\u56DE\u6536\u7AD9");
+      } });
       return h2(
         "div",
         { className: "wbr-wrap" },
         h2(
           "div",
-          { className: "wbr-bar" },
-          h2("button", { type: "button", className: "wbr-btn", onClick: function() {
+          { className: "wbr-toolbar" },
+          h2("button", { type: "button", className: "wbr-btn ghost", onClick: function() {
             store.loadTree(parent ? parent.id : "0", parentTrail);
-          } }, "\u8FD4\u56DE"),
-          h2("span", { className: "wbr-crumb" }, state.trail.length ? state.trail[state.trail.length - 1].name : "\u8D44\u6E90"),
-          h2("button", { type: "button", className: "wbr-btn", onClick: importPath }, "\u5BFC\u5165")
+          }, disabled: !parent }, "\u8FD4\u56DE"),
+          h2("span", { className: "wbr-inline", style: { minWidth: 0 } }, h2("b", { className: "wbr-quiet", style: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, parent ? parent.name : "\u8D44\u6E90")),
+          h2("span", { className: "wbr-spacer" }),
+          h2("button", { type: "button", className: "wbr-btn primary", onClick: function() {
+            setDialog("import");
+          } }, "\u5BFC\u5165")
         ),
         state.error ? h2("div", { className: "wbr-note is-danger" }, state.error) : null,
-        state.message ? h2("div", { className: "wbr-note" }, state.message) : null,
         h2(
           "div",
           { className: "wbr-cards" },
-          state.items.map(function(item) {
+          state.items.length === 0 && !state.loading ? h2("div", { className: "wbr-empty-state" }, h2(Icon2, { name: "folder", size: 30 }), h2("p", { className: "wbr-empty-title" }, "\u8FD9\u91CC\u8FD8\u6CA1\u6709\u8D44\u6E90"), h2("p", { className: "wbr-empty-body" }, "\u70B9\u53F3\u4E0A\u89D2\u300C\u5BFC\u5165\u300D\u628A\u6587\u4EF6\u6216\u76EE\u5F55\u6536\u8FDB\u6765\u3002")) : state.items.map(function(item) {
             return h2(
               "div",
               { key: item.id, className: "wbr-card" },
               h2(
-                "button",
-                { type: "button", className: "wbr-name", onClick: function() {
-                  store.open(item);
-                } },
-                h2(Icon2, { name: item.kind === "dir" ? "folder" : fmt.iconOf(item.ext), size: 18 }),
-                h2("span", null, item.name)
+                "div",
+                { className: "wbr-card-top" },
+                h2(
+                  "button",
+                  { type: "button", className: "wbr-name" + (item.kind === "dir" ? " is-dir" : ""), onClick: function() {
+                    if (item.kind === "dir") store.open(item);
+                    else setPreview(item);
+                  }, title: item.name },
+                  h2("span", { className: "wbr-name-ico" }, h2(Icon2, { name: item.kind === "dir" ? "folder" : fmt.iconOf(item.ext), size: 18 })),
+                  h2("span", null, item.name)
+                ),
+                statePill(item)
               ),
-              h2("span", { className: "wbr-meta" }, item.kind === "dir" ? "" : fmt.bytes(item.size)),
-              chip(item),
+              h2("div", { className: "wbr-vrow wbr-quiet" }, item.kind === "dir" ? "\u76EE\u5F55" : fmt.bytes(item.size) + " \xB7 " + (item.ext || "\u6587\u4EF6")),
               h2(
-                "span",
+                "div",
                 { className: "wbr-card-actions" },
-                item.kind === "file" && item.blobState !== "local" ? h2("button", { type: "button", className: "wbr-link", onClick: function() {
-                  store.call("resources.cloud", { action: "toLocal", ids: [item.id] }).then(function() {
-                    store.setMessage("\u5DF2\u52A0\u5165\u4E0B\u8F7D\u961F\u5217");
-                  });
-                } }, "\u540C\u6B65") : null,
-                h2("button", { type: "button", className: "wbr-link is-danger", onClick: function() {
-                  if (!window.confirm("\u5220\u9664\u300C" + item.name + "\u300D\uFF1F")) return;
-                  store.run("resources.delete", { ids: [item.id], recursive: true }).then(function() {
-                    store.setMessage("\u5DF2\u79FB\u5165\u56DE\u6536\u7AD9");
-                  });
+                item.kind === "file" && item.blobState !== "local" ? h2("button", { type: "button", className: "wbr-btn ghost", onClick: function() {
+                  syncOne(item);
+                } }, "\u540C\u6B65\u5230\u672C\u673A") : null,
+                h2("button", { type: "button", className: "wbr-btn ghost", onClick: function() {
+                  setDialog({ rename: { id: item.id, name: item.name } });
+                } }, "\u6539\u540D"),
+                h2("button", { type: "button", className: "wbr-btn ghost", onClick: function() {
+                  setDialog({ move: { ids: [item.id] } });
+                } }, "\u79FB\u52A8"),
+                h2("button", { type: "button", className: "wbr-btn ghost is-danger", onClick: function() {
+                  setDialog({ del: { ids: [item.id], label: item.name } });
                 } }, "\u5220\u9664")
               )
             );
-          }),
-          state.items.length === 0 && !state.loading ? h2("div", { className: "wbr-blank" }, "\u8FD9\u91CC\u8FD8\u6CA1\u6709\u8D44\u6E90") : null
+          })
         ),
         h2(
           "div",
           { className: "wbr-foot" },
           h2("button", { type: "button", className: "wbr-btn", onClick: function() {
-            var name = window.prompt("\u65B0\u76EE\u5F55\u540D");
-            if (name) store.run("resources.mkdir", { parentId: state.parentId, name }).then(function() {
-              store.setMessage("\u5DF2\u65B0\u5EFA\u76EE\u5F55");
-            });
+            setDialog("mkdir");
           } }, "\u65B0\u5EFA\u76EE\u5F55"),
-          h2("button", { type: "button", className: "wbr-btn", onClick: function() {
-            store.call("resources.cloud", { action: "drain" }).then(function(r) {
-              store.setMessage("\u5904\u7406\u4E86 " + r.processed + " \u4E2A\u4F20\u8F93");
-            });
-          } }, "\u540C\u6B65\u961F\u5217"),
-          storeInfo ? h2("span", { className: "wbr-quiet" }, fmt.bytes(storeInfo.usedBytes) + " / " + fmt.bytes(storeInfo.quotaBytes)) : null
-        )
+          h2("button", { type: "button", className: "wbr-btn ghost", onClick: function() {
+            setShowTrash(true);
+          } }, "\u56DE\u6536\u7AD9"),
+          h2("span", { className: "wbr-grow" }),
+          info ? h2("span", { className: "wbr-quiet" }, fmt.bytes(info.usedBytes) + " / " + fmt.bytes(info.quotaBytes)) : null
+        ),
+        dialogNode,
+        preview ? h2(Preview.PreviewDialog, { item: preview, onClose: function() {
+          setPreview(null);
+        }, onSync: function(it) {
+          syncOne(it);
+          setPreview(null);
+        } }) : null,
+        showTrash ? h2(dialogs.TrashDialog, { api: props.api, onClose: function() {
+          setShowTrash(false);
+        }, onRestored: refresh }) : null
       );
     }
     module2.exports = { Narrow };
   }
 });
 
-// packages/shell/client/pages/resources/health.cjs
-var require_health = __commonJS({
-  "packages/shell/client/pages/resources/health.cjs"(exports2, module2) {
+// packages/shell/client/pages/resources/sync.cjs
+var require_sync = __commonJS({
+  "packages/shell/client/pages/resources/sync.cjs"(exports2, module2) {
     "use strict";
     var React = require("react");
-    var fmt = require_format();
     var h2 = React.createElement;
-    function Health(props) {
+    var fmt = require_format();
+    var dialogs = require_dialogs();
+    function pct(t) {
+      var total = Number(t.bytesTotal) || 0;
+      if (!total) return 0;
+      return Math.min(100, Math.round((Number(t.bytesDone) || 0) * 100 / total));
+    }
+    function statusLabel(t) {
+      if (t.state === "queued") return "\u6392\u961F";
+      if (t.state === "running") return "\u4F20\u8F93\u4E2D";
+      if (t.state === "failed") return "\u5931\u8D25";
+      if (t.state === "done") return "\u5B8C\u6210";
+      if (t.state === "canceled") return "\u5DF2\u53D6\u6D88";
+      return t.state;
+    }
+    function SyncView(props) {
       var api = props.api;
-      var [data, setData] = React.useState(null);
-      var [error, setError] = React.useState(null);
+      var statusState = React.useState(null);
+      var status = statusState[0];
+      var setStatus = statusState[1];
+      var queueState = React.useState([]);
+      var queue = queueState[0];
+      var setQueue = queueState[1];
+      var storeState = React.useState(null);
+      var store = storeState[0];
+      var setStore = storeState[1];
+      var errorState = React.useState(null);
+      var error = errorState[0];
+      var setError = errorState[1];
+      var messageState = React.useState(null);
+      var message = messageState[0];
+      var setMessage = messageState[1];
+      var busyState = React.useState(false);
+      var busy = busyState[0];
+      var setBusy = busyState[1];
+      var settingsState = React.useState(false);
+      var showSettings = settingsState[0];
+      var setShowSettings = settingsState[1];
+      var trashState = React.useState(false);
+      var showTrash = trashState[0];
+      var setShowTrash = trashState[1];
+      var load = React.useCallback(
+        function() {
+          return Promise.all([api.call("resources.cloud", { action: "status" }), api.call("resources.transfers", { limit: 50 }), api.call("resources.storeStatus", {})]).then(function(r) {
+            setStatus(r[0]);
+            setQueue(r[1] && r[1].items || []);
+            setStore(r[2]);
+            setError(null);
+          }).catch(function(e) {
+            setError(e && e.message || "\u8BFB\u53D6\u5931\u8D25");
+          });
+        },
+        [api]
+      );
       React.useEffect(function() {
-        Promise.all([api.call("resources.storeStatus", {}), api.call("resources.stats", {}), api.call("resources.transfers", { limit: 20 })]).then(function(r) {
-          setData({ store: r[0], stats: r[1], transfers: r[2] });
+        load();
+        var timer = window.setInterval(load, 3e3);
+        return function() {
+          window.clearInterval(timer);
+        };
+      }, [load]);
+      function act(name, args, label) {
+        setBusy(true);
+        setMessage(null);
+        api.call(name, args || {}).then(function(r) {
+          if (label) setMessage(label(r));
+          return load();
         }).catch(function(e) {
-          setError(e.message);
+          setError(e && e.message || "\u64CD\u4F5C\u5931\u8D25");
+        }).then(function() {
+          setBusy(false);
         });
-      }, [api]);
-      if (error) return h2("div", { className: "wbr-wrap" }, h2("div", { className: "wbr-note is-danger" }, error));
-      if (!data) return h2("div", { className: "wbr-wrap" }, h2("div", { className: "wbr-blank" }, "\u8BFB\u53D6\u4E2D\u2026"));
-      var store = data.store || {};
-      var stats = data.stats || {};
-      var items = data.transfers && data.transfers.items || [];
+      }
+      var active = queue.filter(function(t) {
+        return t.state === "queued" || t.state === "running";
+      }).length;
+      var failed = queue.filter(function(t) {
+        return t.state === "failed";
+      }).length;
       return h2(
         "div",
         { className: "wbr-wrap" },
-        h2("div", { className: "wbr-bar" }, h2("strong", null, "\u5BF9\u8C61\u5E93\u72B6\u6001")),
+        store && store.state !== "ready" ? h2("div", { className: "wbr-note is-danger" }, "\u8FD8\u6CA1\u6709\u5BF9\u8C61\u5E93\u6839\u8DEF\u5F84\uFF0C\u5148\u5230\u300C\u8D44\u6E90\u300D\u9875\u9009\u62E9\u6839\u76EE\u5F55\u3002") : null,
+        error ? h2("div", { className: "wbr-note is-danger" }, error) : null,
+        message ? h2("div", { className: "wbr-note is-ok" }, message) : null,
         h2(
           "div",
-          { className: "wbr-health" },
-          h2("div", { className: "wbr-kv" }, h2("b", null, "\u6839\u8DEF\u5F84"), h2("span", null, store.rootPath || "\u672A\u521D\u59CB\u5316")),
-          h2("div", { className: "wbr-kv" }, h2("b", null, "\u5E03\u5C40"), h2("span", null, store.layout || "-")),
-          h2("div", { className: "wbr-kv" }, h2("b", null, "\u672C\u673A\u5360\u7528"), h2("span", null, fmt.bytes(store.usedBytes) + " / " + fmt.bytes(store.quotaBytes))),
-          h2("div", { className: "wbr-kv" }, h2("b", null, "\u6587\u4EF6 / \u76EE\u5F55"), h2("span", null, String(stats.files || 0) + " / " + String(stats.dirs || 0))),
-          h2("div", { className: "wbr-kv" }, h2("b", null, "\u672C\u673A\u5B57\u8282"), h2("span", null, String(stats.localBlobs || 0) + " \u4EFD \xB7 " + fmt.bytes(stats.bytes))),
-          h2("div", { className: "wbr-kv" }, h2("b", null, "\u56DE\u6536\u7AD9"), h2("span", null, String((stats.trash || []).length || stats.trash || 0)))
+          { className: "wbr-kpis" },
+          h2("div", { className: "wbr-kpi-card" }, h2("span", null, "\u4E91\u7AEF"), h2("b", null, status ? status.available ? status.mode === "shared" ? "\u5171\u4EAB\u4E91\u7AEF" : "\u79C1\u4EBA\u4E91\u7AEF" : "\u672A\u914D\u7F6E" : "\u2026")),
+          h2("div", { className: "wbr-kpi-card" }, h2("span", null, "\u4F20\u8F93 / \u5931\u8D25"), h2("b", null, active + (failed ? " \xB7 " + failed + " \u5931\u8D25" : ""))),
+          h2("div", { className: "wbr-kpi-card" }, h2("span", null, "\u4E91\u7AEF\u914D\u989D"), h2("b", null, status && status.quota ? fmt.bytes(status.quota.usedBytes) + " / " + fmt.bytes(status.quota.quotaBytes) : "\u2014")),
+          h2("div", { className: "wbr-kpi-card" }, h2("span", null, "\u672C\u673A\u7528\u91CF"), h2("b", null, store ? fmt.bytes(store.usedBytes) + " / " + fmt.bytes(store.quotaBytes) : "\u2014"))
         ),
-        h2("div", { className: "wbr-bar" }, h2("strong", null, "\u6700\u8FD1\u4F20\u8F93")),
         h2(
           "div",
-          { className: "wbr-table" },
-          items.length === 0 ? h2("div", { className: "wbr-blank" }, "\u961F\u5217\u4E3A\u7A7A") : items.map(function(t) {
-            return h2(
+          { className: "wbr-panel" },
+          h2(
+            "div",
+            { className: "wbr-panel-h" },
+            h2("h3", null, "\u8FDE\u63A5\u4E0E\u961F\u5217"),
+            h2(
+              "span",
+              { className: "wbr-inline" },
+              h2("button", { type: "button", className: "wbr-btn primary", disabled: busy, onClick: function() {
+                act("resources.cloud", { action: "drain" }, function(r) {
+                  return "\u5904\u7406\u4E86 " + (r.processed || 0) + " \u4E2A\u4F20\u8F93";
+                });
+              } }, "\u7ACB\u5373\u5904\u7406"),
+              h2("button", { type: "button", className: "wbr-btn", disabled: busy, onClick: function() {
+                act("resources.cloud", { action: "reconcile" }, function(r) {
+                  return "\u5BF9\u8D26\u5B8C\u6210\uFF1A\u8865\u4F20 " + (r.pushed || 0) + " \u4E2A";
+                });
+              } }, "\u5BF9\u8D26\u8865\u4F20"),
+              h2("button", { type: "button", className: "wbr-btn ghost", disabled: busy, onClick: function() {
+                act("resources.cloud", { action: "check", hashes: [] }, function() {
+                  return "\u5DF2\u5237\u65B0\u4E91\u7AEF\u72B6\u6001";
+                });
+              } }, "\u5237\u65B0\u72B6\u6001")
+            )
+          ),
+          h2(
+            "div",
+            { className: "wbr-table-wrap" },
+            h2(
               "div",
-              { className: "wbr-row", key: t.id, style: { gridTemplateColumns: "minmax(120px,1fr) 80px 120px 90px" } },
-              h2("span", null, t.sha256.slice(0, 12) + "\u2026"),
-              h2("span", { className: "wbr-meta" }, t.direction === "up" ? "\u4E0A\u4F20" : "\u4E0B\u8F7D"),
-              h2("span", { className: "wbr-meta" }, fmt.bytes(t.bytesDone) + " / " + fmt.bytes(t.bytesTotal)),
-              h2("span", { className: "wbr-meta" }, t.state)
-            );
-          })
-        )
+              { className: "wbr-table-scroll" },
+              h2(
+                "table",
+                { className: "wbr-table" },
+                h2("thead", null, h2("tr", null, h2("th", null, "\u8D44\u6E90 / SHA"), h2("th", { className: "wbr-col-size" }, "\u65B9\u5411"), h2("th", null, "\u8FDB\u5EA6"), h2("th", { className: "wbr-col-state" }, "\u72B6\u6001"), h2("th", { className: "wbr-col-act" }, "\u64CD\u4F5C"))),
+                h2(
+                  "tbody",
+                  null,
+                  queue.length === 0 ? h2("tr", null, h2("td", { colSpan: 5 }, h2("div", { className: "wbr-empty-state" }, h2("p", { className: "wbr-empty-title" }, "\u961F\u5217\u662F\u7A7A\u7684"), h2("p", { className: "wbr-empty-body" }, "\u5728\u300C\u8D44\u6E90\u300D\u9875\u9009\u4E2D\u6587\u4EF6\u70B9\u300C\u540C\u6B65\u5230\u672C\u673A\u300D\u6216\u300C\u4E0A\u4F20\u5230\u4E91\u7AEF\u300D\uFF0C\u4EFB\u52A1\u4F1A\u51FA\u73B0\u5728\u8FD9\u91CC\u3002")))) : queue.map(function(t) {
+                    return h2(
+                      "tr",
+                      { key: t.id },
+                      h2("td", null, h2("span", { className: "wbr-mono", title: t.sha256 }, String(t.sha256 || "").slice(0, 14) + "\u2026"), t.reason ? h2("span", { className: "wbr-quiet" }, " \xB7 " + t.reason) : null),
+                      h2("td", { className: "wbr-col-size" }, t.direction === "up" ? "\u4E0A\u4F20" : "\u4E0B\u8F7D"),
+                      h2(
+                        "td",
+                        null,
+                        h2(
+                          "span",
+                          { className: "wbr-inline" },
+                          h2("span", { className: "wbr-progress" }, h2("i", { style: { width: pct(t) + "%" } })),
+                          h2("span", { className: "wbr-quiet", style: { fontVariantNumeric: "tabular-nums" } }, pct(t) + "%")
+                        )
+                      ),
+                      h2("td", null, h2("span", { className: "wbr-pill" + (t.state === "failed" ? " error" : t.state === "done" ? " ok" : ""), title: t.error || "" }, statusLabel(t))),
+                      h2(
+                        "td",
+                        null,
+                        h2(
+                          "span",
+                          { className: "wbr-act" },
+                          t.state === "queued" || t.state === "running" ? h2("button", { type: "button", className: "wbr-link", disabled: busy, onClick: function() {
+                            act("resources.cloud", { action: "cancel", transferId: t.id }, function() {
+                              return "\u5DF2\u53D6\u6D88";
+                            });
+                          } }, "\u53D6\u6D88") : h2("button", { type: "button", className: "wbr-link", disabled: busy, onClick: function() {
+                            act("resources.cloud", { action: "retry", transferId: t.id }, function() {
+                              return "\u5DF2\u91CD\u6392";
+                            });
+                          } }, "\u91CD\u8BD5")
+                        )
+                      )
+                    );
+                  })
+                )
+              )
+            )
+          )
+        ),
+        h2(
+          "div",
+          { className: "wbr-panel" },
+          h2(
+            "div",
+            { className: "wbr-panel-h" },
+            h2("h3", null, "\u7EF4\u62A4\u4E0E\u8BBE\u7F6E"),
+            h2(
+              "span",
+              { className: "wbr-inline" },
+              h2("button", { type: "button", className: "wbr-btn", disabled: busy, onClick: function() {
+                act("resources.scan", {}, function(r) {
+                  return "\u5DE1\u68C0\u5B8C\u6210\uFF1A\u5BF9\u8C61 " + r.objects + "\uFF0C\u7F3A\u5931 " + r.missing + "\uFF0C\u9694\u79BB " + r.quarantined;
+                });
+              } }, "\u5DE1\u68C0\u4E00\u81F4\u6027"),
+              h2("button", { type: "button", className: "wbr-btn", disabled: busy, onClick: function() {
+                act("resources.verify", { limit: 3 }, function(r) {
+                  var bad = (r.results || []).filter(function(x) {
+                    return !x.ok;
+                  }).length;
+                  return "\u62BD\u6837\u6821\u9A8C 3 \u4EFD\uFF0C\u5F02\u5E38 " + bad + " \u4EFD";
+                });
+              } }, "\u6821\u9A8C\u5B57\u8282"),
+              h2("button", { type: "button", className: "wbr-btn", disabled: busy, onClick: function() {
+                act("resources.gc", {}, function(r) {
+                  return "\u56DE\u6536 " + r.blobs + " \u4E2A\u65E0\u5F15\u7528\u5BF9\u8C61\uFF0C\u9694\u79BB\u533A\u6E05 " + r.quarantined + " \u4E2A";
+                });
+              } }, "\u6E05\u7406\u65E0\u5F15\u7528"),
+              h2("button", { type: "button", className: "wbr-btn ghost", onClick: function() {
+                setShowSettings(true);
+              } }, "\u5E93\u8BBE\u7F6E"),
+              h2("button", { type: "button", className: "wbr-btn ghost", onClick: function() {
+                setShowTrash(true);
+              } }, "\u56DE\u6536\u7AD9")
+            )
+          ),
+          store ? h2(
+            "p",
+            { className: "wbr-quiet", style: { margin: 0, lineHeight: 1.6 } },
+            "\u6839\u8DEF\u5F84 " + (store.rootPath || "\u672A\u521D\u59CB\u5316") + " \xB7 " + String(store.nodes || 0) + " \u4E2A\u8282\u70B9 \xB7 \u672C\u673A " + fmt.bytes(store.usedBytes) + " / " + fmt.bytes(store.quotaBytes)
+          ) : null
+        ),
+        showSettings ? h2(dialogs.SettingsDialog, { api, onClose: function() {
+          setShowSettings(false);
+        }, onDone: load }) : null,
+        showTrash ? h2(dialogs.TrashDialog, { api, onClose: function() {
+          setShowTrash(false);
+        } }) : null
       );
     }
-    module2.exports = { Health };
+    module2.exports = { SyncView };
   }
 });
 
@@ -33548,7 +34379,7 @@ var require_page = __commonJS({
     var CSS2 = require_styles4().CSS;
     var Wide = require_wide2().Wide;
     var Narrow = require_narrow2().Narrow;
-    var Health = require_health().Health;
+    var SyncView = require_sync().SyncView;
     var injected = false;
     function ensureStyle() {
       if (injected) return;
@@ -33562,7 +34393,7 @@ var require_page = __commonJS({
       var tabState = React.useState("files");
       var tab = tabState[0];
       var setTab = tabState[1];
-      var Body = tab === "health" ? Health : wide ? Wide : Narrow;
+      var Body = tab === "sync" ? SyncView : wide ? Wide : Narrow;
       return h2(
         "div",
         { className: "wbr-host" },
@@ -33573,8 +34404,8 @@ var require_page = __commonJS({
           h2("button", { type: "button", role: "tab", className: "wbr-tab" + (tab === "files" ? " is-active" : ""), onClick: function() {
             setTab("files");
           } }, "\u8D44\u6E90"),
-          h2("button", { type: "button", role: "tab", className: "wbr-tab" + (tab === "health" ? " is-active" : ""), onClick: function() {
-            setTab("health");
+          h2("button", { type: "button", role: "tab", className: "wbr-tab" + (tab === "sync" ? " is-active" : ""), onClick: function() {
+            setTab("sync");
           } }, "\u540C\u6B65")
         ),
         h2(Body, { api: props.api })
@@ -34077,6 +34908,7 @@ var addonNav = require_addon_nav()();
 var SystemPages = require_system_pages();
 var HostPages = require_host_pages();
 var common = require_client_common()("wb");
+var PageSurface = require_page_surface();
 var DataPages = require_data_pages();
 var HomeCards = require_home_cards();
 var HomeLayout = require_home_layout();
@@ -34784,6 +35616,23 @@ function WorkbenchPage(props) {
     }
   }, []);
   navRef.current = { addonId: currentAddon ? currentAddon.id : "", views: viewList };
+  var surfaceAddonId = currentAddon ? String(currentAddon.id || "").replace(/^wb-addon-/, "") : "";
+  react.useEffect(function() {
+    PageSurface.apply(false);
+    if (!surfaceAddonId) return void 0;
+    var alive = true;
+    api.call("wb.configCenterGet", { domain: "wb-addon-" + surfaceAddonId }).then(function(reply) {
+      var body = reply && reply.result !== void 0 ? reply.result : reply;
+      var values = body && body.values ? body.values : {};
+      if (alive) PageSurface.apply(values["ui.pageTransparent"] === true);
+    }).catch(function() {
+      if (alive) PageSurface.apply(false);
+    });
+    return function() {
+      alive = false;
+      PageSurface.apply(false);
+    };
+  }, [surfaceAddonId, api]);
   function cardIcon(id, title) {
     var HostIcon = HOST_ICONS.hostIcon(id);
     if (HostIcon) return h(HostIcon, { size: 18, strokeWidth: 1.9, "aria-hidden": "true" });
