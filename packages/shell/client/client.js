@@ -33685,6 +33685,15 @@ var require_dialogs = __commonJS({
     var h2 = React.createElement;
     var D = require_dialog();
     var fmt = require_format();
+    var ConfigPane = require_config_pane();
+    var LOCALE2 = require_locale2();
+    var SETTINGS_GROUPS = ["\u8D44\u6E90\u5E93", "\u4E91\u7AEF"];
+    function translator(lang) {
+      var dict = LOCALE2[lang] || LOCALE2.zh || {};
+      return function(key) {
+        return dict[key] || key;
+      };
+    }
     function errorText(e) {
       return e && e.message || "\u64CD\u4F5C\u5931\u8D25";
     }
@@ -33958,15 +33967,19 @@ var require_dialogs = __commonJS({
     }
     function SettingsDialog(props) {
       var api = props.api;
-      var valuesState = React.useState(null);
-      var values = valuesState[0];
-      var setValues = valuesState[1];
+      var t = translator(props.lang);
+      var configState = React.useState(null);
+      var config = configState[0];
+      var setConfig = configState[1];
       var errorState = React.useState(null);
       var error = errorState[0];
       var setError = errorState[1];
       var busyState = React.useState(false);
       var busy = busyState[0];
       var setBusy = busyState[1];
+      var savingState = React.useState(false);
+      var saving = savingState[0];
+      var setSaving = savingState[1];
       var rootState = React.useState(null);
       var root = rootState[0];
       var setRoot = rootState[1];
@@ -33979,16 +33992,13 @@ var require_dialogs = __commonJS({
       var movingState = React.useState(null);
       var moving = movingState[0];
       var setMoving = movingState[1];
+      function loadConfig() {
+        return api.call("wb.configGet", {}).then(function(r) {
+          setConfig(r || null);
+        });
+      }
       React.useEffect(function() {
-        api.call("wb.configGet", {}).then(function(r) {
-          var source = r && r.values || {};
-          setValues({
-            "cloud.chunkMB": source["cloud.chunkMB"],
-            "cloud.maxConcurrent": source["cloud.maxConcurrent"],
-            "cloud.uploadChunked": source["cloud.uploadChunked"],
-            "cloud.pullAllBytes": source["cloud.pullAllBytes"]
-          });
-        }).catch(function(e) {
+        loadConfig().catch(function(e) {
           setError(errorText(e));
         });
         api.call("resources.storeStatus", {}).then(function(r) {
@@ -34025,42 +34035,63 @@ var require_dialogs = __commonJS({
           setBusy(false);
         });
       }
-      function set(key, value) {
-        setValues(function(v2) {
-          var next = Object.assign({}, v2);
-          next[key] = value;
-          return next;
-        });
-      }
-      function save() {
-        setBusy(true);
+      function saveValue(id, value) {
+        var patch = {};
+        patch[id] = value;
+        setSaving(true);
         setError(null);
-        api.call("wb.configSet", { values }).then(function() {
-          if (props.onDone) props.onDone();
-          props.onClose();
-        }).catch(function(e) {
+        return api.call("wb.configSet", { values: patch }).then(loadConfig).catch(function(e) {
           setError(errorText(e));
         }).then(function() {
-          setBusy(false);
+          setSaving(false);
         });
       }
-      var v = values || {};
+      function resetValue(id) {
+        setSaving(true);
+        setError(null);
+        return api.call("wb.configReset", { ids: [id] }).then(loadConfig).catch(function(e) {
+          setError(errorText(e));
+        }).then(function() {
+          setSaving(false);
+        });
+      }
+      var groups = (config && Array.isArray(config.groups) ? config.groups : []).filter(function(group) {
+        return SETTINGS_GROUPS.indexOf(group.id) >= 0;
+      }).map(function(group) {
+        return { key: group.id, title: group.label };
+      });
+      var items = (config && Array.isArray(config.items) ? config.items : []).filter(function(item) {
+        return SETTINGS_GROUPS.indexOf(item.group) >= 0;
+      });
+      var pane = config ? h2(ConfigPane.ConfigGroupedPane, {
+        groups,
+        items,
+        values: config.values || {},
+        overrides: config.overrides || {},
+        busy: saving,
+        disabled: busy,
+        lang: props.lang,
+        t,
+        looseTitle: "\u5176\u4ED6",
+        onSave: saveValue,
+        onReset: resetValue,
+        copy: {
+          groups: "\u5E93\u914D\u7F6E",
+          crumbLabel: "\u914D\u7F6E\u5C42\u7EA7",
+          metaFormat: "{n} \u9879",
+          empty: "\u8BE5\u5206\u7EC4\u6CA1\u6709\u914D\u7F6E\u9879\u3002"
+        }
+      }) : h2("p", { className: "wbrs-quiet" }, "\u8BFB\u53D6\u4E2D\u2026");
       return h2(
         D.Modal,
         {
           title: "\u8D44\u6E90\u5E93\u8BBE\u7F6E",
           wide: true,
-          busy,
+          busy: busy || saving,
           onClose: props.onClose,
-          footer: h2(
-            React.Fragment,
-            null,
-            h2("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose, disabled: busy }, "\u53D6\u6D88"),
-            h2("button", { type: "button", className: "wb-btn", onClick: save, disabled: busy || !values }, busy ? "\u4FDD\u5B58\u4E2D\u2026" : "\u4FDD\u5B58")
-          )
+          footer: h2("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose, disabled: busy }, "\u5173\u95ED")
         },
         error ? h2("p", { className: "wb-err" }, error) : null,
-        !values ? h2("p", { className: "wbrs-quiet" }, "\u8BFB\u53D6\u4E2D\u2026") : null,
         h2(
           D.Field,
           { label: "\u5BF9\u8C61\u5E93\u6839\u8DEF\u5F84", hint: "\u7A0B\u5E8F\u9ED8\u8BA4\u653E\u5728 ~/.dsh/workbench/resources\uFF0C\u4E00\u822C\u4E0D\u7528\u6539\u3002\u66F4\u6539\u4F1A\u628A\u672C\u673A\u5BF9\u8C61\u8FC1\u79FB\u8FC7\u53BB\uFF0C\u65E7\u76EE\u5F55\u4FDD\u7559\u3001\u53EF\u81EA\u884C\u5220\u9664\u3002" },
@@ -34092,31 +34123,8 @@ var require_dialogs = __commonJS({
             moving ? h2("p", { className: "wbrs-quiet" }, "\u5DF2\u590D\u5236 " + moving.done + " / " + (moving.total || moving.done) + " \u4E2A\u5BF9\u8C61\u2026") : h2("p", { className: "wbrs-quiet" }, "\u8FC1\u79FB\u6210\u529F\u540E\u624D\u5207\u6362\u914D\u7F6E\uFF1B\u4E2D\u65AD\u540E\u53EF\u91CD\u8DD1\uFF0C\u5DF2\u590D\u5236\u4E14\u5927\u5C0F\u4E00\u81F4\u7684\u4F1A\u8DF3\u8FC7\u3002")
           ) : null
         ),
-        values ? h2(
-          "div",
-          { className: "wbrs-stack" },
-          h2(
-            D.Field,
-            { label: "\u5206\u7247\u5927\u5C0F MB", hint: "5\u201364\uFF1B\u9ED8\u8BA4 8" },
-            h2(D.NumberInput, { value: Number(v["cloud.chunkMB"]) || 8, min: 5, max: 64, unit: "MB", onChange: function(x) {
-              set("cloud.chunkMB", x);
-            } })
-          ),
-          h2(
-            D.Field,
-            { label: "\u5E76\u53D1\u4F20\u8F93\u6570", hint: "1\u20134\uFF1B\u9ED8\u8BA4 2" },
-            h2(D.NumberInput, { value: Number(v["cloud.maxConcurrent"]) || 2, min: 1, max: 4, unit: "\u4E2A", onChange: function(x) {
-              set("cloud.maxConcurrent", x);
-            } })
-          ),
-          h2(D.Field, { label: "\u4E0A\u4F20\u65B9\u5F0F" }, h2(D.Toggle, { checked: v["cloud.uploadChunked"] !== false, onChange: function(x) {
-            set("cloud.uploadChunked", x);
-          }, label: "\u9ED8\u8BA4\u5206\u7247\u4E0A\u4F20\uFF08\u5173\u95ED\u5219\u6574\u6587\u4EF6 PUT\uFF09" })),
-          h2(D.Field, { label: "\u5B57\u8282\u62C9\u53D6" }, h2(D.Toggle, { checked: !!v["cloud.pullAllBytes"], onChange: function(x) {
-            set("cloud.pullAllBytes", x);
-          }, label: "\u540C\u6B65\u65F6\u628A\u4E91\u7AEF\u6709\u3001\u672C\u673A\u6CA1\u6709\u7684\u5B57\u8282\u5168\u90E8\u62C9\u4E0B\u6765" }))
-        ) : null,
-        h2("p", { className: "wbrs-quiet" }, "\u8FD9\u4E9B\u8BBE\u7F6E\u53EA\u4F5C\u7528\u4E8E\u672C\u673A\uFF1B\u5143\u6570\u636E\u59CB\u7EC8\u968F\u8D26\u53F7\u5BF9\u8D26\u3002")
+        pane,
+        h2("p", { className: "wbrs-quiet" }, "\u5BB9\u91CF\u4E0E\u4F20\u8F93\u8BBE\u7F6E\u6539\u5B8C\u7ACB\u5373\u4FDD\u5B58\uFF1B\u8FD9\u4E9B\u8BBE\u7F6E\u53EA\u4F5C\u7528\u4E8E\u672C\u673A\uFF0C\u5143\u6570\u636E\u59CB\u7EC8\u968F\u8D26\u53F7\u5BF9\u8D26\u3002")
       );
     }
     module2.exports = {
@@ -34398,6 +34406,7 @@ var require_wide2 = __commonJS({
           ),
           showSettings ? h2(dialogs.SettingsDialog, {
             api: props.api,
+            lang: props.lang,
             onClose: function() {
               setShowSettings(false);
             },
@@ -34832,6 +34841,7 @@ var require_wide2 = __commonJS({
         }, onRestored: refresh }) : null,
         showSettings ? h2(dialogs.SettingsDialog, {
           api: props.api,
+          lang: props.lang,
           onClose: function() {
             setShowSettings(false);
           },
@@ -35167,7 +35177,7 @@ var require_sync = __commonJS({
             "\u6839\u8DEF\u5F84 " + (store.rootPath || "\u672A\u521D\u59CB\u5316") + " \xB7 " + String(store.nodes || 0) + " \u4E2A\u8282\u70B9 \xB7 \u672C\u673A " + fmt.bytes(store.usedBytes) + " / " + fmt.bytes(store.quotaBytes)
           ) : null
         ),
-        showSettings ? h2(dialogs.SettingsDialog, { api, onClose: function() {
+        showSettings ? h2(dialogs.SettingsDialog, { api, lang: props.lang, onClose: function() {
           setShowSettings(false);
         }, onDone: load }) : null,
         showTrash ? h2(dialogs.TrashDialog, { api, onClose: function() {

@@ -203,6 +203,7 @@ function FilesView(props) {
       showSettings
         ? h(dialogs.SettingsDialog, {
             api: props.api,
+            lang: props.lang,
             onClose: function () {
               setShowSettings(false);
             },
@@ -612,6 +613,7 @@ function FilesView(props) {
     showSettings
       ? h(dialogs.SettingsDialog, {
           api: props.api,
+          lang: props.lang,
           onClose: function () { setShowSettings(false); },
           onDone: function () { store.loadStore(); },
         })

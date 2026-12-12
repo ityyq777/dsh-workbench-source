@@ -5,6 +5,19 @@ var React = require("react");
 var h = React.createElement;
 var D = require("./dialog.cjs");
 var fmt = require("./format.cjs");
+var ConfigPane = require("../config/config-pane.cjs");
+var LOCALE = require("../../locale/locale.cjs");
+
+// 库设置里出现的配置分组：容量与传输都在宿主声明的「资源库」「云端」两张卡里，
+// 不再在弹层里手写重复的四行，避免和宿主配置页两套口径。
+var SETTINGS_GROUPS = ["资源库", "云端"];
+
+function translator(lang) {
+  var dict = LOCALE[lang] || LOCALE.zh || {};
+  return function (key) {
+    return dict[key] || key;
+  };
+}
 
 function errorText(e) {
   return (e && e.message) || "操作失败";
@@ -319,15 +332,19 @@ function TrashDialog(props) {
 
 function SettingsDialog(props) {
   var api = props.api;
-  var valuesState = React.useState(null);
-  var values = valuesState[0];
-  var setValues = valuesState[1];
+  var t = translator(props.lang);
+  var configState = React.useState(null);
+  var config = configState[0];
+  var setConfig = configState[1];
   var errorState = React.useState(null);
   var error = errorState[0];
   var setError = errorState[1];
   var busyState = React.useState(false);
   var busy = busyState[0];
   var setBusy = busyState[1];
+  var savingState = React.useState(false);
+  var saving = savingState[0];
+  var setSaving = savingState[1];
   var rootState = React.useState(null);
   var root = rootState[0];
   var setRoot = rootState[1];
@@ -341,21 +358,17 @@ function SettingsDialog(props) {
   var moving = movingState[0];
   var setMoving = movingState[1];
 
+  // 配置项的声明与值都来自宿主：groups/items 给层级，values/overrides 给当前值与「已改」标记。
+  function loadConfig() {
+    return api.call("wb.configGet", {}).then(function (r) {
+      setConfig(r || null);
+    });
+  }
+
   React.useEffect(function () {
-    api
-      .call("wb.configGet", {})
-      .then(function (r) {
-        var source = (r && r.values) || {};
-        setValues({
-          "cloud.chunkMB": source["cloud.chunkMB"],
-          "cloud.maxConcurrent": source["cloud.maxConcurrent"],
-          "cloud.uploadChunked": source["cloud.uploadChunked"],
-          "cloud.pullAllBytes": source["cloud.pullAllBytes"],
-        });
-      })
-      .catch(function (e) {
-        setError(errorText(e));
-      });
+    loadConfig().catch(function (e) {
+      setError(errorText(e));
+    });
     api
       .call("resources.storeStatus", {})
       .then(function (r) {
@@ -399,48 +412,79 @@ function SettingsDialog(props) {
       });
   }
 
-  function set(key, value) {
-    setValues(function (v) {
-      var next = Object.assign({}, v);
-      next[key] = value;
-      return next;
-    });
-  }
-
-  function save() {
-    setBusy(true);
+  // 逐项即时保存：与宿主配置页同一个口径（只提交这一项，其余值不动）。
+  function saveValue(id, value) {
+    var patch = {};
+    patch[id] = value;
+    setSaving(true);
     setError(null);
-    api
-      .call("wb.configSet", { values: values })
-      .then(function () {
-        if (props.onDone) props.onDone();
-        props.onClose();
-      })
+    return api
+      .call("wb.configSet", { values: patch })
+      .then(loadConfig)
       .catch(function (e) {
         setError(errorText(e));
       })
       .then(function () {
-        setBusy(false);
+        setSaving(false);
       });
   }
 
-  var v = values || {};
+  function resetValue(id) {
+    setSaving(true);
+    setError(null);
+    return api
+      .call("wb.configReset", { ids: [id] })
+      .then(loadConfig)
+      .catch(function (e) {
+        setError(errorText(e));
+      })
+      .then(function () {
+        setSaving(false);
+      });
+  }
+
+  var groups = (config && Array.isArray(config.groups) ? config.groups : [])
+    .filter(function (group) {
+      return SETTINGS_GROUPS.indexOf(group.id) >= 0;
+    })
+    .map(function (group) {
+      return { key: group.id, title: group.label };
+    });
+  var items = (config && Array.isArray(config.items) ? config.items : []).filter(function (item) {
+    return SETTINGS_GROUPS.indexOf(item.group) >= 0;
+  });
+  var pane = config
+    ? h(ConfigPane.ConfigGroupedPane, {
+      groups: groups,
+      items: items,
+      values: config.values || {},
+      overrides: config.overrides || {},
+      busy: saving,
+      disabled: busy,
+      lang: props.lang,
+      t: t,
+      looseTitle: "其他",
+      onSave: saveValue,
+      onReset: resetValue,
+      copy: {
+        groups: "库配置",
+        crumbLabel: "配置层级",
+        metaFormat: "{n} 项",
+        empty: "该分组没有配置项。",
+      },
+    })
+    : h("p", { className: "wbrs-quiet" }, "读取中…");
+
   return h(
     D.Modal,
     {
       title: "资源库设置",
       wide: true,
-      busy: busy,
+      busy: busy || saving,
       onClose: props.onClose,
-      footer: h(
-        React.Fragment,
-        null,
-        h("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose, disabled: busy }, "取消"),
-        h("button", { type: "button", className: "wb-btn", onClick: save, disabled: busy || !values }, busy ? "保存中…" : "保存"),
-      ),
+      footer: h("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose, disabled: busy }, "关闭"),
     },
     error ? h("p", { className: "wb-err" }, error) : null,
-    !values ? h("p", { className: "wbrs-quiet" }, "读取中…") : null,
     h(
       D.Field,
       { label: "对象库根路径", hint: "程序默认放在 ~/.dsh/workbench/resources，一般不用改。更改会把本机对象迁移过去，旧目录保留、可自行删除。" },
@@ -471,25 +515,8 @@ function SettingsDialog(props) {
           )
         : null,
     ),
-    values
-      ? h(
-          "div",
-          { className: "wbrs-stack" },
-          h(
-            D.Field,
-            { label: "分片大小 MB", hint: "5–64；默认 8" },
-            h(D.NumberInput, { value: Number(v["cloud.chunkMB"]) || 8, min: 5, max: 64, unit: "MB", onChange: function (x) { set("cloud.chunkMB", x); } }),
-          ),
-          h(
-            D.Field,
-            { label: "并发传输数", hint: "1–4；默认 2" },
-            h(D.NumberInput, { value: Number(v["cloud.maxConcurrent"]) || 2, min: 1, max: 4, unit: "个", onChange: function (x) { set("cloud.maxConcurrent", x); } }),
-          ),
-          h(D.Field, { label: "上传方式" }, h(D.Toggle, { checked: v["cloud.uploadChunked"] !== false, onChange: function (x) { set("cloud.uploadChunked", x); }, label: "默认分片上传（关闭则整文件 PUT）" })),
-          h(D.Field, { label: "字节拉取" }, h(D.Toggle, { checked: !!v["cloud.pullAllBytes"], onChange: function (x) { set("cloud.pullAllBytes", x); }, label: "同步时把云端有、本机没有的字节全部拉下来" })),
-        )
-      : null,
-    h("p", { className: "wbrs-quiet" }, "这些设置只作用于本机；元数据始终随账号对账。"),
+    pane,
+    h("p", { className: "wbrs-quiet" }, "容量与传输设置改完立即保存；这些设置只作用于本机，元数据始终随账号对账。"),
   );
 }
 

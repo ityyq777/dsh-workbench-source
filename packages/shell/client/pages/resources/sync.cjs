@@ -338,7 +338,7 @@ function SyncView(props) {
           )
         : null,
     ),
-    showSettings ? h(dialogs.SettingsDialog, { api: api, onClose: function () { setShowSettings(false); }, onDone: load }) : null,
+    showSettings ? h(dialogs.SettingsDialog, { api: api, lang: props.lang, onClose: function () { setShowSettings(false); }, onDone: load }) : null,
     showTrash ? h(dialogs.TrashDialog, { api: api, onClose: function () { setShowTrash(false); } }) : null,
   );
 }
