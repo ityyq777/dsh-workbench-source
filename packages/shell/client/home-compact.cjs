@@ -82,8 +82,6 @@ function homeCompact(props) {
     body = HomeParts.emptyState(h, React, SP, {
       title: t("host_home_empty"),
       description: t("host_home_empty_desc"),
-      actionLabel: t("host_go_plugins"),
-      onAction: function () { props.go("addons"); },
       lang: lang,
     });
   } else {

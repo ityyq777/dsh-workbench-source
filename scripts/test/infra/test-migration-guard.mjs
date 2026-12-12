@@ -239,83 +239,12 @@ function open(name) {
   assert(cols.indexOf("b") >= 0, "快照必须是删列之前的结构");
   snapshot.close();
 
-  // 重试：宿主用注册时的 setupApi 重跑，成功后错误态与迁移状态一起翻绿。
-  const retried = await host.call("host.addons.retryMigration", { id: "wb-addon-migbad" });
-  const retryBody = retried && retried.result !== undefined ? retried.result : retried;
-  assert(retryBody && retryBody.ok === true, "重试应成功，实际：" + JSON.stringify(retryBody));
-  const after = host.listDomains().find((d) => d.id === "wb-addon-migbad");
-  assert(!after.error && after.enabled, "重试成功后该域要恢复可用");
-  assert(after.migration && after.migration.ok === true, "重试成功后迁移状态要是成功");
-  assert(host.db.prepare("SELECT count(*) AS c FROM bad_t").get().c === 1, "重试成功后数据要真正写进去");
-
   for (const fn of cleanups) {
     try { fn(); } catch { /* 清理失败不影响断言 */ }
   }
   rmSync(home, { recursive: true, force: true });
   delete process.env.WB_HOME;
-  console.log("✓ 4  宿主接线：失败回滚 + 原因进 publicInfo/meta + 其它域不受影响 + 破坏性快照 + 重试恢复");
-}
-
-// ── 5. 插件页渲染：迁移失败的行要显示原因，并给出「重试 / 导出本域库」 ──
-{
-  const { createRequire } = await import("node:module");
-  const req = createRequire(import.meta.url);
-  const jsxRuntime = req("react/jsx-runtime");
-  const addonsPage = req("../../../packages/shell/client/addons-page.cjs");
-
-  // 假 React：addons-page 只用 useState/useEffect，按调用顺序存状态即可复现真实渲染。
-  let state = [];
-  let cursor = 0;
-  let effects = [];
-  const React = {
-    useState(init) {
-      const i = cursor++;
-      if (!(i in state)) state[i] = init;
-      return [state[i], (next) => { state[i] = typeof next === "function" ? next(state[i]) : next; }];
-    },
-    useEffect(fn) { effects.push(fn); },
-  };
-  const row = {
-    id: "wb-addon-tasks",
-    title: "任务",
-    version: "5.5.3",
-    installed: "5.5.3",
-    update: null,
-    managed: false,
-    error: "模拟结构迁移失败",
-    migration: { phase: "setup", ok: false, error: "模拟结构迁移失败", at: 1, backup: null },
-  };
-  const api = { call: async () => ({ ok: true, result: { supported: true, manager: false, profile: "dev", addons: [row], note: "" } }) };
-  const page = () => {
-    cursor = 0;
-    return addonsPage({ jsx: jsxRuntime, React, api, t: (key) => key, lang: "zh", head: () => null });
-  };
-  // 函数组件要展开成宿主元素才找得到 data-*；AddonsBody 只在展开时调一次 hooks。
-  const walk = (node, out = []) => {
-    if (!node || typeof node !== "object") return out;
-    if (Array.isArray(node)) { node.forEach((child) => walk(child, out)); return out; }
-    if (typeof node.type === "function") { walk(node.type({ ...node.props, key: node.key }), out); return out; }
-    out.push(node);
-    walk(node.props?.children, out);
-    return out;
-  };
-  const text = (node) => (node == null ? "" : Array.isArray(node) ? node.map(text).join("") : typeof node === "object" ? text(node.props?.children) : String(node));
-
-  // 先展开一次：AddonsBody 是函数组件，只有被调用才会注册 useEffect（加载列表）。
-  const first = walk(page());
-  for (const fn of effects) fn();
-  effects = [];
-  for (let i = 0; i < 12; i++) await Promise.resolve();
-  const nodes = walk(page());
-  const statusNode = nodes.find((node) => node.props?.["data-addon-status"] === row.id);
-  assert(statusNode, "插件页要渲染该行的状态列");
-  assert(/migration_failed/.test(text(statusNode)), "失败行要显示「迁移失败」，实际：" + text(statusNode));
-  assert(/模拟结构迁移失败/.test(statusNode.props?.title || ""), "原因同时放在 title 里便于悬停查看");
-  const labels = nodes.filter((node) => node.type === "button").map(text);
-  assert(labels.indexOf("plugins_retry") >= 0, "失败行要给「重试」按钮");
-  assert(labels.indexOf("migration_export") >= 0, "失败行要给「导出本域库」按钮");
-  assert(first, "首次渲染不能为空");
-  console.log("✓ 5  插件页：失败行显示「迁移失败：原因」+ 重试 + 导出本域库");
+  console.log("✓ 4  宿主接线：失败回滚 + 原因进 publicInfo/meta + 其它域不受影响 + 破坏性快照");
 }
 
 // 识别器给日志用：三种破坏性语句都要能认出来。

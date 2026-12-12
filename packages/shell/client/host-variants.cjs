@@ -28,11 +28,6 @@ var QueueNarrow = require("./queue-narrow.cjs");
 var QueueCompact = require("./queue-compact.cjs");
 var QueuePad = require("./queue-pad.cjs");
 var QueueShort = require("./queue-short.cjs");
-var AddonsWide = require("./addons-wide.cjs");
-var AddonsNarrow = require("./addons-narrow.cjs");
-var AddonsCompact = require("./addons-compact.cjs");
-var AddonsPad = require("./addons-pad.cjs");
-var AddonsShort = require("./addons-short.cjs");
 var SettingsWide = require("./settings-wide.cjs");
 var SettingsNarrow = require("./settings-narrow.cjs");
 var SettingsCompact = require("./settings-compact.cjs");
@@ -86,19 +81,6 @@ var PAGES = {
       { id: "compact", when: { maxWidth: 759 }, component: QueueCompact.queueCompact },
       { id: "narrow", when: { maxWidth: 519 }, component: QueueNarrow.queueNarrow },
       { id: "short", when: { maxHeight: 560 }, component: QueueShort.queueShort },
-    ],
-  },
-  addons: {
-    id: "addons",
-    titleKey: "tab_addons",
-    icon: "addons",
-    component: AddonsWide.addonsWide,
-    display: [
-      { id: "pad", when: { maxWidth: 899 }, component: AddonsPad.addonsPad },
-      { id: "compact", when: { maxWidth: 759 }, component: AddonsCompact.addonsCompact },
-      { id: "narrow", when: { maxWidth: 519 }, component: AddonsNarrow.addonsNarrow },
-      // 横屏手机高度不够时同样退回单列卡，避免表格被压成两条缝还保留五列。
-      { id: "short", when: { maxHeight: 560 }, component: AddonsShort.addonsShort },
     ],
   },
   config: {

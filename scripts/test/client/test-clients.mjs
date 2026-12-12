@@ -81,13 +81,12 @@ try {
   //
   // 这里的桩没有 display（首帧量不到宽度），PageHost 会按 host-variants.cjs 的
   // resolveHostVariant 返回宽档壳；所以凡是本测试点进去的页面，宽档壳都要登记进来，
-  // 否则断言停在外壳元素上、看不到外壳内部的页头。插件页的宽档壳 addonsWide 只是
-  // 一层转发（addonsWide → addonsPage），页头仍由 addonsPage 的 deps.head 渲染。
+  // 否则断言停在外壳元素上、看不到外壳内部的页头。
   // 账号与审计页另有一层 PreferenceView：它挂载时异步读一次配置中心，桩里没有真实定时器，
   // 直接把已知的 preferences 交给它的 component，断言仍落在真实的页面组件输出上。
     // Action 权限页多一层状态容器（actions-page.cjs 的 HostActionsPage）：它持有所选域与抽屉栈，
   // 桩里没有宽度，展开后落到宽档壳 actionsWide，页头仍由 deps.head 渲染。
-  const HOST_SHELLS = new Set(["PageHost", "homeWide", "viewsWide", "dataWide", "queueWide", "addonsWide", "auditWide", "accountWide", "actionsWide"]);
+  const HOST_SHELLS = new Set(["PageHost", "homeWide", "viewsWide", "dataWide", "queueWide", "auditWide", "accountWide", "actionsWide"]);
   // 页面状态容器（actions-page.cjs 的 HostActionsPage、audit-page.cjs 的 HostAuditPage）各有
   // 自己的 useState 序列：与首页共用一个槽数组会把「已选域」「筛选条件」读到路由 state 上，
   // 所以给每次展开配一份独立状态池，只让路由 state 继续用宿主那份。
@@ -192,40 +191,6 @@ try {
   dataNodes.find(n => n.props?.className === "wb-back").props.onClick();
   if (![...nodes(renderPage())].some(n => n.props?.className === "wb-hero")) throw new Error("return home failed from data page");
   if (!entryOf("tab_data")) throw new Error("data entry lost after returning home");
-  // 插件页升级风险提示：版本操作区上方必须可见，且「打开数据备份」能直达备份页签；
-  // 返回首页后插件页入口仍在（验收里「返回后仍可检查更新和切换版本」）。
-  const addonsEntry = entryOf("tab_addons");
-  if (!addonsEntry) throw new Error("missing home entry: tab_addons");
-  addonsEntry.props.onClick();
-  // 页面主体是函数组件（AddonsBody），浅渲染不会进到它内部，这里按真实 props 调一次。
-  const pageNodes = [...nodes(renderPage())];
-  if (!pageNodes.some(n => n.type === "h2" && n.props.children === "tab_addons")) throw new Error("missing heading: tab_addons");
-  // 页面主体是 .wb-inner 的最后一个子节点（前面是 pageHead），按真实 props 调一次。
-  const inner = pageNodes.find(n => n.props && n.props.className === "wb-inner wb-wide");
-  const bodyEl = inner && [inner.props.children].flat(Infinity).slice(-1)[0];
-  if (!bodyEl || typeof bodyEl.type !== "function") throw new Error("plugin page has no body component");
-  states.length = 0;
-  cursor = 0;
-  const bodyTree = bodyEl.type(bodyEl.props);
-  const risk = [...nodes(bodyTree)].find(n => n.props?.className === "wb-notice warn wb-addons-risk");
-  if (!risk) throw new Error("plugin page missing upgrade risk tip");
-  const backupLink = [...nodes(risk)].find(n => n.type === "button" && n.props?.["data-addons-backup-link"] === "1");
-  if (!backupLink) throw new Error("upgrade risk tip missing backup link");
-  dataStates.length = 0;
-  backupLink.props.onClick();
-  const backupPage = dataPageNodes();
-  const backupTabs = backupPage.filter(n => n.type === "button" && n.props?.role === "tab");
-  if (backupTabs.length !== 2 || backupTabs[1].props["aria-selected"] !== true) throw new Error("backup link did not select the backup tab");
-  backupPage.find(n => n.props?.className === "wb-back").props.onClick();
-  if (!entryOf("tab_addons")) throw new Error("plugin page entry lost after returning from backup");
-  entryOf("tab_addons").props.onClick();
-  const againNodes = [...nodes(renderPage())];
-  const againInner = againNodes.find(n => n.props && n.props.className === "wb-inner wb-wide");
-  const againBody = againInner && [againInner.props.children].flat(Infinity).slice(-1)[0];
-  states.length = 0;
-  cursor = 0;
-  if (!againBody || typeof againBody.type !== "function" || ![...nodes(againBody.type(againBody.props))].some(n => n.props?.className === "wb-notice warn wb-addons-risk")) throw new Error("risk tip lost after re-entering plugin page");
-  againNodes.find(n => n.props?.className === "wb-back").props.onClick();
 
   const host = sandbox.__WB_HOST__;
   if (!host || typeof host.registerAddon !== "function") throw new Error("host bridge missing");

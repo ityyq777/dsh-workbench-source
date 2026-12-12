@@ -1,7 +1,27 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.40（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.41（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.35.41 — 2026-12-12
+
+下线工作台自己的「插件」页：前端界面与后端 action 一起移除，安装与升级统一交给 DSH 的插件页。
+
+- 后端：删除 `src/actions/host/host-addons.ts`（`host.addons.list` / `versions` / `checkUpdates` /
+  `install` / `retryMigration` 五个 action），`createActions` 的 `pluginCtx` / `retryDomain` 两个参数与
+  `index.ts` 的 `retryDomainSetup` 一并删除——它们只服务这五个 action。
+- 前端：删除 `addons-{page,model,parts,wide,pad,compact,narrow,short}.cjs` 八个文件；`host-variants.cjs`
+  去掉 `addons` 宿主页条目（宿主内置页 10 → 9）、五个壳的 require；`client.src.cjs` 去掉
+  `route === "addons"` 分支；`system-pages.cjs` 去掉首页「插件」卡；窄档/平板档首页与设置页的
+  「插件」按钮一并删除，空态文案改为「在 DSH 的插件页安装插件后回到这里」。
+- 迁移失败不再可重试：`AddonErrorPanel` 改为只读提示（原因 + 迁移前快照路径 + `migration_retry_hint`
+  指路），恢复办法是用 DSH 的插件页重装该插件。`/workbench/api/backup/domain-db` 端点为备份功能保留。
+- 文案与样式：删掉 `tab_addons` / `addons_desc` / `host_go_plugins` / `plugins_failed` /
+  `migration_retrying|retry_ok|retry_failed|export|exporting|export_failed` / `addons_switch_*`，
+  删掉 `.wb-addons*`（33 行）与 `.wbh-addons-*` / `.wbh-addon-*`（10 行）样式。
+- 测试：删 `scripts/test/host/test-host-addons.mjs` 与 `test:host-addons` 脚本；`test-migration-guard`
+  去掉「重试恢复」与插件页渲染两段；`test-host-pages` 只保留 `hostApi` 适配器断言；`test-clients`
+  去掉插件页场景；`test-views-inventory` 的内置页计数改跟注册表走。
 
 ## 0.35.40 — 2026-12-12
 

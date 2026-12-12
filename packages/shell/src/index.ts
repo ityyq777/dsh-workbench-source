@@ -77,7 +77,7 @@ const CLOUD_DEFAULT = process.env.WB_CLOUD_URL ?? "http://127.0.0.1:8791";
  * 宿主 API 版本：业务插件用它做兼容判断，也是界面与备份 manifest 里显示的版本。
  * 必须与 packages/shell/package.json 的 version 一致（test:ownership-host 会拦）。
  */
-export const SHELL_VERSION = "0.35.40";
+export const SHELL_VERSION = "0.35.41";
 
 const DOMAIN_ID_RE = /^[a-z][a-z0-9_-]{2,63}$/;
 const ACTION_RE = /^[a-z][a-z0-9_-]*(?:\.[a-z][a-z0-9_-]*)+$/i;
@@ -315,10 +315,6 @@ export function apply(ctx: any): void {
     ],
     builtinAutomations: (domainId: string) => automation.builtinCount(domainId),
     onHostPreferencesChanged: () => reconfigureSyncSchedule(),
-    // 插件更新要读 DSH 的 pluginManager 服务，只能从插件上下文里取；这里只传取值回调。
-    pluginCtx: () => ctx,
-    // 插件页「重试」：宿主侧负责重跑 setup，action 层只做转发与结果整形。
-    retryDomain: (id: string) => retryDomainSetup(id),
     queueRef,
   });
 
@@ -422,16 +418,6 @@ export function apply(ctx: any): void {
       rec.error = String((e && (e as Error).message) || e);
       log("业务域初始化失败（本域迁移已回滚）", rec.def.id, e);
     }
-  }
-
-  /** 插件页「重试」：用同一个 setupApi 重跑 setup，返回最新错误供界面立刻刷新。 */
-  function retryDomainSetup(id: string) {
-    const rec = domains.get(String(id));
-    if (!rec) throw new Error("业务域未注册：" + id);
-    if (!rec.setupApi) throw new Error("该业务域没有可重试的初始化上下文：" + id);
-    runDomainSetup(rec);
-    emit("domains-changed", listDomains());
-    return { id: rec.def.id, ok: rec.error === null, error: rec.error, migration: migrationGuard.status(rec.def.id) };
   }
 
   function registerAction(rec: RegisteredDomain, action: string, def: DomainActionDef): void {

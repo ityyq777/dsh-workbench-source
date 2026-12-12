@@ -167,60 +167,13 @@ function refreshAddons() {
     .catch(function (e) { console.warn("[dsh-workbench] 读取业务插件失败", e); return null; });
 }
 /**
- * 插件页的「迁移失败」面板：显示原因，并给「重试」「导出本域库」两个动作。
- * - 重试：宿主用注册时保存的 setupApi 重跑同一个 setup，不重新注册 action/配置。
- * - 导出本域库：下载整库快照（含该域的全部表），迁移失败时至少先把数据拿出去。
- * 两个按钮都用共享 Btn，不另造壳。
+ * 插件加载失败时的只读提示：说明失败原因与迁移备份位置。
+ *
+ * 「重试初始化」与「导出本域库」原来挂在插件页上；插件页下线后这两个后端入口一并移除，
+ * 恢复办法是用 DSH 的插件页重装该插件，让宿主重新执行初始化与结构迁移。
  */
 function AddonErrorPanel(props) {
-  var api = props.api, addon = props.addon, t = props.t;
-  var state = react.useState({ busy: "", error: "", ok: "" });
-  var view = state[0], setView = state[1];
-
-  function retry() {
-    setView({ busy: "retry", error: "", ok: "" });
-    HostPages.hostApi(api).call("host.addons.retryMigration", { id: addon.id })
-      .then(function (reply) {
-        var body = reply && reply.result !== undefined ? reply.result : reply;
-        if (body && body.ok) {
-          setView({ busy: "", error: "", ok: t("migration_retry_ok") });
-          // 宿主已发出 domains-changed，这里再显式拉一次，确保错误态立刻消失。
-          refreshAddons();
-        } else {
-          setView({ busy: "", error: (body && body.error) || t("plugins_failed"), ok: "" });
-        }
-      })
-      .catch(function (e) { setView({ busy: "", error: common.errText(e), ok: "" }); });
-  }
-
-  function exportDb() {
-    setView({ busy: "export", error: "", ok: "" });
-    fetch("/workbench/api/backup/domain-db?domain=" + encodeURIComponent(addon.id))
-      .then(function (r) {
-        if (!r.ok) {
-          return r.json().then(function (j) { throw new Error((j && j.error) || ("HTTP " + r.status)); });
-        }
-        var name = addon.id + ".db";
-        var cd = r.headers.get("content-disposition") || "";
-        var hit = /filename="([^"]+)"/.exec(cd);
-        if (hit) name = hit[1];
-        return r.blob().then(function (blob) {
-          var url = URL.createObjectURL(blob);
-          var a = document.createElement("a");
-          a.href = url;
-          a.download = name;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-        });
-      })
-      .then(function () { setView({ busy: "", error: "", ok: "" }); })
-      .catch(function (e) {
-        setView({ busy: "", error: t("migration_export_failed") + "：" + common.errText(e), ok: "" });
-      });
-  }
-
+  var addon = props.addon, t = props.t;
   var mig = addon.migration || null;
   return jsx.jsxs("div", { className: "wb-card", children: [
     jsx.jsx("div", { className: "wb-err", role: "alert", children: t("addon_error") + ": " + (addon.error || (mig && mig.error) || "") }),
@@ -230,12 +183,7 @@ function AddonErrorPanel(props) {
     mig && mig.backup
       ? jsx.jsx("div", { className: "wb-msg", children: t("migration_backup") + "：" + mig.backup })
       : null,
-    jsx.jsxs("div", { className: "wb-actions", style: { marginTop: 12 }, children: [
-      jsx.jsx(common.Btn, { h: jsx.jsx, kind: "primary", disabled: !!view.busy, onClick: retry, children: view.busy === "retry" ? t("migration_retrying") : t("plugins_retry") }),
-      jsx.jsx(common.Btn, { h: jsx.jsx, kind: "ghost", disabled: !!view.busy, onClick: exportDb, children: view.busy === "export" ? t("migration_exporting") : t("migration_export") }),
-    ] }),
-    view.error ? jsx.jsx("div", { className: "wb-err", role: "alert", style: { marginTop: 8 }, children: view.error }) : null,
-    view.ok ? jsx.jsx("div", { className: "wb-notice ok", children: view.ok }) : null,
+    jsx.jsx("div", { className: "wb-msg", style: { marginTop: 8 }, children: t("migration_retry_hint") }),
   ] });
 }
 
@@ -811,17 +759,6 @@ function WorkbenchPage(props) {
   }
   if (route === "automation") {
     return jsx.jsx(AutomationPage, { h: h, jsx: jsx, React: react, api: api, lang: lang, t: t, head: pageHead });
-  }
-  if (route === "addons") {
-    // 页面自己按屏宽裁决到窄/紧凑/平板/宽四个壳；openBackup 直达「数据」页备份页签，不另开弹窗。
-    return h(HostVariants.PageHost, {
-      h: h, pageId: "addons", display: display,
-      props: {
-        jsx: jsx, React: react, h: h, api: HostPages.hostApi(api), t: t, lang: lang, head: pageHead,
-        addons: addons, go: go,
-        openBackup: function () { go("data", { tab: "backup" }); },
-      },
-    });
   }
   if (route === "views") {
     // 总览页只读，不经过 hostApi：它读的是宿主内存里的注册表快照，不是业务 action。

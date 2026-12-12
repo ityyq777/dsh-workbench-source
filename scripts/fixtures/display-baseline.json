@@ -1595,48 +1595,6 @@
       "variant": "narrow"
     }
   ],
-  "host/addons": [
-    {
-      "device": "phone-portrait",
-      "variant": "narrow"
-    },
-    {
-      "device": "phone-landscape",
-      "variant": "short"
-    },
-    {
-      "device": "tablet-small-portrait",
-      "variant": "compact"
-    },
-    {
-      "device": "tablet-portrait",
-      "variant": "pad"
-    },
-    {
-      "device": "tablet-landscape",
-      "variant": "default"
-    },
-    {
-      "device": "split-half",
-      "variant": "narrow"
-    },
-    {
-      "device": "desktop",
-      "variant": "default"
-    },
-    {
-      "device": "desktop-ultrawide",
-      "variant": "default"
-    },
-    {
-      "device": "desktop-short",
-      "variant": "short"
-    },
-    {
-      "device": "phone-small",
-      "variant": "narrow"
-    }
-  ],
   "host/config": [
     {
       "device": "phone-portrait",

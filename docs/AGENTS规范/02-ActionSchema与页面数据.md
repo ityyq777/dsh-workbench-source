@@ -171,8 +171,8 @@ pnpm test:native && pnpm test:tags && pnpm test:sites && pnpm test:action-valida
 
 
 另有一条只影响「怎么升级」的声明契约：`DomainDef.update`（`{ source: "npm", package, registry?, distTag? }`），
-由宿主的 `host.addons.*` 与首页「插件」页使用，规则见 [`03-安装与交付.md`](./03-安装与交付.md) 的
-「插件自己声明 npm 更新来源」一节。
+规则见 [`03-安装与交付.md`](./03-安装与交付.md) 的「插件自己声明 npm 更新来源」一节。宿主 0.35.41 起
+`host.addons.*` 与首页「插件」页已下线，这条声明暂时没有界面消费方。
 
 
 ## 插件页面必须自证数据源，不许走宿主统一接口

@@ -194,7 +194,7 @@ const loadRegistry = async () => {
 
 // 标题键 → 中文名：只用于断言「名称不是 id」，不复制整份 locale。
 const HOST_TITLES = {
-  tab_home: "首页", tab_data: "数据", tab_queue: "事件队列", tab_addons: "插件", tab_config: "配置",
+  tab_home: "首页", tab_data: "数据", tab_queue: "事件队列", tab_config: "配置",
   tab_theme: "主题", tab_account: "账号与同步", tab_audit: "审计日志", tab_actions: "Action 权限",
   tab_views: "视图", host_pages_group: "宿主内置页",
 };
@@ -314,7 +314,7 @@ check("窄档渲染屏：按域折叠清单 + 行卡一屏，点开才进详情"
   assert.ok(text.includes("wbvi-ico"), "窄档的宿主页行缺图标节点");
 });
 
-check("宽档选中宿主分组时，中栏按 <pageId>.wide 列出 10 个内置页", async () => {
+check("宽档选中宿主分组时，中栏按 <pageId>.wide 列出全部内置页", async () => {
   // 页里没有任何业务插件时，默认选中就落在置顶的宿主分组上，正好用来验宽档中栏这条渲染路径。
   const tree = await renderPage({ width: 1440, height: 900, pointer: "fine", hover: true, platform: "web" }, { domains: [], addons: [] });
   const text = JSON.stringify(tree);

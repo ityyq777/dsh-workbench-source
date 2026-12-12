@@ -735,7 +735,7 @@ var require_pages_locale = __commonJS({
         config_plugins_group: "\u63D2\u4EF6\u914D\u7F6E",
         config_backup_entry: "\u5907\u4EFD\u4E0E\u5BFC\u5165",
         config_empty_title: "\u6CA1\u6709\u53EF\u914D\u7F6E\u7684\u63D2\u4EF6",
-        config_empty_desc: "\u5B89\u88C5\u6216\u542F\u7528\u63D2\u4EF6\u540E\u56DE\u5230\u8FD9\u91CC",
+        config_empty_desc: "\u5728 DSH \u7684\u63D2\u4EF6\u9875\u5B89\u88C5\u63D2\u4EF6\u540E\u56DE\u5230\u8FD9\u91CC",
         config_save_failed: "\u4FDD\u5B58\u5931\u8D25",
         config_pane_hint: "\u6539\u52A8\u5373\u5B58\uFF1B\u6062\u590D\u9ED8\u8BA4\u53EA\u5F71\u54CD\u8FD9\u4E00\u9879\u3002",
         // —— 备份四步（同一个 full 面板） ——
@@ -770,8 +770,6 @@ var require_pages_locale = __commonJS({
         addons_no_match: "\u6CA1\u6709\u5339\u914D\u7684\u63D2\u4EF6",
         addons_detail: "\u8BE6\u60C5",
         addons_detail_title: "\u63D2\u4EF6\u8BE6\u60C5",
-        addons_switch_pending: "\u542F\u7528/\u505C\u7528\u6682\u4E0D\u53EF\u7528\uFF1A\u5BBF\u4E3B\u8FD8\u6CA1\u6709\u542F\u505C action\uFF08\u5F85\u540E\u7AEF\u8865 host.addons.enable / disable\uFF09",
-        addons_switch_label: "\u542F\u7528\u72B6\u6001",
         addons_restart_hint: "\u7248\u672C\u53D8\u66F4\u540E\u9700\u8981\u91CD\u542F DSH \u624D\u751F\u6548\u3002",
         addons_copy_cmd: "\u590D\u5236\u5B89\u88C5\u547D\u4EE4",
         addons_copied: "\u5DF2\u590D\u5236",
@@ -815,7 +813,7 @@ var require_pages_locale = __commonJS({
         config_plugins_group: "Add-on settings",
         config_backup_entry: "Backup & import",
         config_empty_title: "No add-ons to configure",
-        config_empty_desc: "Install or enable an add-on, then come back",
+        config_empty_desc: "Install add-ons from DSH's plugin page, then come back",
         config_save_failed: "Save failed",
         config_pane_hint: "Changes save on edit; reset affects only this item.",
         backup_flow_title: "Backup & import",
@@ -848,8 +846,6 @@ var require_pages_locale = __commonJS({
         addons_no_match: "No matching add-on",
         addons_detail: "Details",
         addons_detail_title: "Add-on details",
-        addons_switch_pending: "Enable/disable unavailable: the host has no such action yet (host.addons.enable / disable pending)",
-        addons_switch_label: "Enabled",
         addons_restart_hint: "A version change needs a DSH restart to take effect.",
         addons_copy_cmd: "Copy install command",
         addons_copied: "Copied",
@@ -941,9 +937,7 @@ var require_locale2 = __commonJS({
         tab_theme: "\u4E3B\u9898",
         theme_desc: "\u4E3B\u9898\u9875\u53EA\u8BFB\u5F53\u524D\u751F\u6548\u7684 token \u4E0E\u914D\u8272\uFF0C\u5E76\u5728\u9875\u5185\u9884\u89C8\u6D45\u8272/\u6DF1\u8272\u4E0B\u7684\u53D6\u8272\u7ED3\u679C",
         tab_account: "\u8D26\u53F7\u4E0E\u540C\u6B65",
-        tab_addons: "\u63D2\u4EF6",
         tab_backup: "\u6570\u636E\u5907\u4EFD",
-        addons_desc: "\u6309\u63D2\u4EF6\u81EA\u5DF1\u58F0\u660E\u7684 npm \u66F4\u65B0\u6765\u6E90\u68C0\u67E5\u65B0\u7248\u672C\u5E76\u5347\u7EA7\uFF1B\u5B89\u88C5\u4EA4\u7ED9 DSH \u7684\u63D2\u4EF6\u7BA1\u7406\u5668\uFF0C\u9700\u8981\u91CD\u542F\u65F6\u4F1A\u660E\u786E\u63D0\u793A",
         tab_automation: "\u81EA\u52A8\u5316",
         automation_desc: "\u7528 action \u6216 AI \u89C4\u5219\u6309\u8BA1\u5212\u3001\u6309\u4E8B\u4EF6\u6267\u884C\u4EFB\u52A1\uFF1A\u7BA1\u7406\u89C4\u5219\u3001\u8FD0\u884C\u8BB0\u5F55\u4E0E\u8BBE\u7F6E",
         plugins_col_name: "\u63D2\u4EF6",
@@ -977,7 +971,6 @@ var require_locale2 = __commonJS({
         plugins_versions_check: "\u67E5\u770B\u7248\u672C",
         plugins_copied: "\u5DF2\u590D\u5236",
         plugins_copy_failed: "\u590D\u5236\u5931\u8D25\uFF0C\u8BF7\u624B\u52A8\u9009\u4E2D\u547D\u4EE4",
-        plugins_failed: "\u64CD\u4F5C\u6CA1\u6709\u6210\u529F",
         plugins_upgrade_risk: "\u5347\u7EA7\u6216\u5207\u6362\u7248\u672C\u53EF\u80FD\u6539\u53D8\u63D2\u4EF6\u7684\u6570\u636E\u7ED3\u6784\uFF0C\u65E7\u6570\u636E\u5728\u65B0\u7248\u91CC\u672A\u5FC5\u517C\u5BB9\u3002\u8BF7\u5148\u5728\u300C\u6570\u636E\u5907\u4EFD\u300D\u5BFC\u51FA\u6D89\u53CA\u7684\u6A21\u5757\uFF0C\u518D\u66F4\u65B0\u6216\u5207\u6362\u7248\u672C\u3002",
         plugins_backup_link: "\u6253\u5F00\u6570\u636E\u5907\u4EFD",
         tab_data: "\u6570\u636E",
@@ -1398,8 +1391,7 @@ var require_locale2 = __commonJS({
         host_unpin: "\u53D6\u6D88\u7F6E\u9876",
         host_pin_limit: "\u7F6E\u9876\u6700\u591A 3 \u5F20",
         host_home_empty: "\u8FD8\u6CA1\u6709\u9996\u9875\u5361",
-        host_home_empty_desc: "\u53BB\u63D2\u4EF6\u9875\u5B89\u88C5\u6216\u542F\u7528\u63D2\u4EF6\u540E\u56DE\u5230\u8FD9\u91CC",
-        host_go_plugins: "\u53BB\u63D2\u4EF6\u9875",
+        host_home_empty_desc: "\u5728 DSH \u7684\u63D2\u4EF6\u9875\u5B89\u88C5\u5DE5\u4F5C\u53F0\u63D2\u4EF6\u540E\u56DE\u5230\u8FD9\u91CC",
         host_copied: "\u5DF2\u590D\u5236",
         host_copy_failed: "\u590D\u5236\u5931\u8D25",
         host_copy_view_id: "\u590D\u5236\u89C6\u56FE id",
@@ -1509,13 +1501,8 @@ var require_locale2 = __commonJS({
         source_cloud: "\u4E91\u7AEF",
         source_local: "\u672C\u5730\u76EE\u5F55",
         migration_failed: "\u8FC1\u79FB\u5931\u8D25",
-        migration_retrying: "\u91CD\u8BD5\u4E2D\u2026",
-        migration_retry_ok: "\u91CD\u8BD5\u6210\u529F\uFF0C\u63D2\u4EF6\u5DF2\u6062\u590D",
-        migration_retry_failed: "\u91CD\u8BD5\u4ECD\u7136\u5931\u8D25",
-        migration_export: "\u5BFC\u51FA\u672C\u57DF\u5E93",
-        migration_exporting: "\u5BFC\u51FA\u4E2D\u2026",
-        migration_export_failed: "\u5BFC\u51FA\u5931\u8D25",
         migration_backup: "\u8FC1\u79FB\u524D\u5FEB\u7167",
+        migration_retry_hint: "\u63D2\u4EF6\u9875\u5DF2\u4E0B\u7EBF\uFF1A\u5728 DSH \u7684\u63D2\u4EF6\u9875\u91CD\u88C5\u8BE5\u63D2\u4EF6\uFF0C\u5BBF\u4E3B\u4F1A\u91CD\u65B0\u6267\u884C\u521D\u59CB\u5316\u4E0E\u7ED3\u6784\u8FC1\u79FB\u3002",
         version: "\u7248\u672C",
         latest: "\u6700\u65B0",
         shell_version: "\u58F3\u7248\u672C",
@@ -1675,9 +1662,7 @@ var require_locale2 = __commonJS({
         tab_theme: "Theme",
         theme_desc: "The theme page only reads the tokens in effect and previews the resulting colors in light and dark",
         tab_account: "Account & Sync",
-        tab_addons: "Addons",
         tab_backup: "Data backup",
-        addons_desc: "Check and install newer versions from each plugin's declared npm source; installation goes through DSH's plugin manager and a restart is called out when needed",
         tab_automation: "Automation (built-in)",
         automation_desc: "Run actions or AI rules on a schedule or event: manage rules, run history and settings",
         plugins_col_name: "Plugin",
@@ -1711,7 +1696,6 @@ var require_locale2 = __commonJS({
         plugins_versions_check: "Versions",
         plugins_copied: "Copied",
         plugins_copy_failed: "Copy failed; select the command manually",
-        plugins_failed: "The operation did not succeed",
         plugins_upgrade_risk: "Updating or switching versions can change a plugin's data shape, and older data may not work with the new version. Export the affected modules from Data backup before updating or switching.",
         plugins_backup_link: "Open data backup",
         tab_data: "Data",
@@ -2128,8 +2112,7 @@ var require_locale2 = __commonJS({
         host_unpin: "Unpin",
         host_pin_limit: "Up to 3 pins",
         host_home_empty: "No home cards yet",
-        host_home_empty_desc: "Install or enable addons, then come back here",
-        host_go_plugins: "Open addons",
+        host_home_empty_desc: "Install workbench addons from DSH's plugin page, then come back here",
         host_copied: "Copied",
         host_copy_failed: "Copy failed",
         host_copy_view_id: "Copy view id",
@@ -2239,13 +2222,8 @@ var require_locale2 = __commonJS({
         source_cloud: "cloud",
         source_local: "local dir",
         migration_failed: "migration failed",
-        migration_retrying: "Retrying\u2026",
-        migration_retry_ok: "Retried successfully; the addon is back",
-        migration_retry_failed: "Retry failed again",
-        migration_export: "Export domain DB",
-        migration_exporting: "Exporting\u2026",
-        migration_export_failed: "Export failed",
         migration_backup: "Pre-migration snapshot",
+        migration_retry_hint: "The addon page is gone: reinstall this addon from DSH's plugin page and the host will run initialization and migrations again.",
         version: "version",
         latest: "latest",
         shell_version: "shell",
@@ -5683,20 +5661,10 @@ var require_pages_styles = __commonJS({
       ".wbh-theme-dark{display:flex;flex-direction:column;gap:8px;min-width:0}",
       ".wbh-theme-cols{display:flex;flex-direction:column;gap:10px;min-width:0}",
       ".wbh-theme-col{display:flex;flex-direction:column;gap:8px;min-width:0;flex:1 1 0}",
-      // —— 插件页 / 详情 ——
-      ".wbh-addons-stats{display:flex;flex-wrap:wrap;gap:8px;padding:8px 10px;border-bottom:1px solid var(--wb-line);background:var(--wb-surface)}",
-      ".wbh-addons-stat{display:inline-flex;align-items:baseline;gap:4px;font-size:11px;color:var(--wb-muted)}",
-      ".wbh-addons-stat b{font-size:13px;color:var(--wb-text)}",
-      ".wbh-addons-search{display:flex;flex-direction:column;gap:8px;padding:10px}",
-      ".wbh-addon-status{font-size:11px;color:var(--wb-muted)}",
       ".wbh-tone-ok{color:var(--wb-ok)}",
       ".wbh-tone-warn{color:var(--wb-warn)}",
       ".wbh-tone-danger{color:var(--wb-danger)}",
       ".wbh-tone-muted{color:var(--wb-muted)}",
-      ".wbh-addon-state{display:flex;align-items:center;gap:8px;min-width:0;font-size:12px;color:var(--wb-text)}",
-      ".wbh-addon-body{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:12px;color:var(--wb-muted)}",
-      ".wbh-addon-error{font-size:11px;color:var(--wb-danger);overflow:hidden;text-overflow:ellipsis}",
-      ".wbh-addon-note{font-size:11px;color:var(--wb-muted);line-height:1.4}",
       ".wbh-select{min-height:32px;padding:0 6px;border:1px solid var(--wb-line);border-radius:8px;background:var(--wb-surface);color:inherit;font:inherit;font-size:12px}",
       ".wbh-detail{display:flex;flex-direction:column;gap:10px;padding:10px;min-width:0}",
       ".wbh-detail-cmd{display:block;padding:6px 8px;border:1px solid var(--wb-line);border-radius:6px;background:var(--wb-surface);font-size:11px;word-break:break-all;color:var(--wb-text)}",
@@ -6613,41 +6581,8 @@ var require_styles3 = __commonJS({
       ".wbq-updated{font-size:11.5px;color:var(--wb-muted);font-variant-numeric:tabular-nums;white-space:nowrap}",
       ".wbh-cfg-schemes{--cfg-line:var(--wb-line);--cfg-surface:var(--wb-surface);--cfg-muted:var(--wb-muted);--cfg-hover:var(--wb-card)}",
       ".wbh-modules{display:flex;flex-wrap:wrap;gap:8px;border:1px solid var(--wb-line);min-width:0}.wbh-modules label{display:inline-flex;align-items:center;gap:4px}",
-      ".wb-toast{position:sticky;bottom:12px;align-self:center;padding:7px 14px;border-radius:999px;border:1px solid var(--wb-line);background:var(--wb-surface);font-size:12px;box-shadow:0 6px 18px rgba(0,0,0,.12)}",
+      ".wb-toast{position:sticky;bottom:12px;align-self:center;padding:7px 14px;border-radius:999px;border:1px solid var(--wb-line);background:var(--wb-surface);font-size:12px;box-shadow:0 6px 18px rgba(0,0,0,.12)}"
       // 插件页（route=addons）：统计条 + 一张表，颜色只取主题 token。
-      ".wb-addons{display:flex;flex-direction:column;gap:12px;min-width:0}",
-      ".wb-addons-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-surface)}",
-      ".wb-addons-stats{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--wb-muted)}",
-      ".wb-addons-stat{display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap}",
-      ".wb-addons-stat b{font-size:15px;font-weight:600;color:inherit;font-variant-numeric:tabular-nums;opacity:.95}",
-      ".wb-addons-tablewrap{border:1px solid var(--wb-line);border-radius:12px;overflow:hidden;background:var(--wb-surface);min-width:0}",
-      ".wb-addons-table{width:100%;border-collapse:collapse;font-size:12px}",
-      ".wb-addons-table th{text-align:left;font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--wb-muted);padding:9px 12px;border-bottom:1px solid var(--wb-line);white-space:nowrap}",
-      ".wb-addons-table td{padding:10px 12px;border-bottom:1px solid var(--wb-line);vertical-align:middle}",
-      ".wb-addons-table tr:last-child td{border-bottom:0}",
-      ".wb-addons-table tbody tr:hover td{background:color-mix(in oklab,currentColor 3%,transparent)}",
-      ".wb-addons-name{font-size:13px;line-height:1.3}",
-      ".wb-addons-id{font-size:10.5px;line-height:1.4;color:var(--wb-muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}",
-      ".wb-addons-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px}",
-      ".wb-addons-dim{color:var(--wb-muted);font-size:11px;line-height:1.4;display:block}",
-      ".wb-addons-vers{display:flex;flex-direction:column;gap:2px}",
-      ".wb-addons-source{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}",
-      ".wb-addons-tag{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;border:1px solid var(--wb-line);background:color-mix(in oklab,currentColor 4%,transparent);font-size:10.5px;line-height:16px;color:var(--wb-muted);white-space:nowrap}",
-      ".wb-addons-tag.bad{border-color:color-mix(in oklab,var(--wb-warn) 42%,var(--wb-line));color:var(--wb-warn)}",
-      ".wb-addons-status{display:inline-block;font-size:11.5px;line-height:1.45;color:var(--wb-muted)}",
-      ".wb-addons-status.ok{color:var(--wb-ok)}",
-      ".wb-addons-status.warn{color:var(--wb-warn)}",
-      ".wb-addons-status.error{color:var(--wb-danger)}",
-      ".wb-addons-status.muted{color:var(--wb-muted)}",
-      ".wb-addons-col-actions{width:1%;white-space:nowrap}",
-      ".wb-addons-vsel{border:1px solid var(--wb-line);background:var(--wb-surface);color:inherit;border-radius:8px;padding:5px 8px;font:inherit;font-size:11.5px;outline:none;max-width:150px;cursor:pointer}",
-      ".wb-addons-vsel:focus{border-color:var(--wb-accent);box-shadow:0 0 0 3px color-mix(in oklab,var(--wb-accent) 14%,transparent)}",
-      ".wb-addons-cmd{display:block;margin-top:6px;padding:6px 8px;border-radius:6px;border:1px solid var(--wb-line);background:var(--wb-card);font-family:var(--wb-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:11.5px;white-space:pre-wrap;word-break:break-all;user-select:all}",
-      ".wb-addons-col-actions .wb-actions{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}",
-      ".wb-addons-error{display:flex;flex-direction:column;gap:8px;align-items:flex-start}",
-      ".wb-addons-risk{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap}",
-      ".wb-addons-risk-text{flex:1 1 260px;min-width:0}",
-      ".wb-addons-risk .wb-link{white-space:nowrap;font-size:12.5px;padding:0}"
     ].join("\n");
     var NARROW_SHELL = [
       // 四项制：返回 / 标题 / 主操作 / 「⋯」，同一行，不换行、不占第二行。
@@ -8450,7 +8385,6 @@ var require_system_pages = __commonJS({
         card("actions", "\u6743", t("tab_actions"), t("actions_desc")),
         card("queue", "\u961F", t("tab_queue"), t("queue_desc")),
         card("automation", "\u81EA", t("tab_automation"), t("automation_desc")),
-        card("addons", "\u4EF6", t("tab_addons"), t("addons_desc")),
         card("views", "\u89C6", t("tab_views"), t("views_desc")),
         // 「数据」一张卡里含「浏览」「数据备份」两个页签，不再单独出备份入口。
         card("data", "\u6570", t("tab_data"), t("data_desc")),
@@ -13641,10 +13575,6 @@ var require_home_narrow = __commonJS({
         body = HomeParts.emptyState(h2, React, SP, {
           title: t("host_home_empty"),
           description: t("host_home_empty_desc"),
-          actionLabel: t("host_go_plugins"),
-          onAction: function() {
-            props.go("addons");
-          },
           lang
         });
       } else if (arranging) {
@@ -13808,10 +13738,6 @@ var require_home_compact = __commonJS({
         body = HomeParts.emptyState(h2, React, SP, {
           title: t("host_home_empty"),
           description: t("host_home_empty_desc"),
-          actionLabel: t("host_go_plugins"),
-          onAction: function() {
-            props.go("addons");
-          },
           lang
         });
       } else {
@@ -16812,1265 +16738,6 @@ var require_queue_short = __commonJS({
   }
 });
 
-// packages/shell/client/addons-page.cjs
-var require_addons_page = __commonJS({
-  "packages/shell/client/addons-page.cjs"(exports2, module2) {
-    "use strict";
-    var DS = require_dropdown_select();
-    var common2 = require_client_common()("wb");
-    var pickTitle2 = require_title_text().pickTitle;
-    module2.exports = function addonsPage(deps) {
-      var lang = deps.lang || "zh";
-      var jsx2 = deps.jsx;
-      var React = deps.React;
-      var api = deps.api;
-      var t = deps.t;
-      var Btn = common2.Btn;
-      var Notice = common2.Notice;
-      var call = common2.call;
-      var errText = common2.errText;
-      function copyText(text) {
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
-        } catch (e) {
-        }
-        return Promise.reject(new Error("clipboard unavailable"));
-      }
-      function downloadDomainDb(id) {
-        return fetch("/workbench/api/backup/domain-db?domain=" + encodeURIComponent(id)).then(function(r) {
-          if (!r.ok) return r.json().then(function(j) {
-            throw new Error(j && j.error || "HTTP " + r.status);
-          });
-          var name = id + ".db";
-          var hit = /filename="([^"]+)"/.exec(r.headers.get("content-disposition") || "");
-          if (hit) name = hit[1];
-          return r.blob().then(function(blob) {
-            var url = URL.createObjectURL(blob);
-            var a = document.createElement("a");
-            a.href = url;
-            a.download = name;
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            setTimeout(function() {
-              URL.revokeObjectURL(url);
-            }, 1e3);
-          });
-        });
-      }
-      function SourceCell(props) {
-        var row = props.row;
-        if (row.problem) return jsx2.jsx("span", { className: "wb-addons-tag bad", title: row.problem, children: t("plugins_problem") });
-        if (!row.update) return jsx2.jsx("span", { className: "wb-addons-dim", children: t("plugins_no_source") });
-        return jsx2.jsxs("span", { className: "wb-addons-source", children: [
-          jsx2.jsx("span", { className: "wb-addons-tag", children: "npm" }),
-          jsx2.jsx("span", { className: "wb-addons-mono", children: row.update.package })
-        ] });
-      }
-      function VersionCell(props) {
-        var row = props.row;
-        return jsx2.jsxs("span", { className: "wb-addons-vers", children: [
-          jsx2.jsx("span", { className: "wb-addons-mono", children: row.version || "\u2014" }),
-          jsx2.jsx("span", {
-            className: "wb-addons-dim",
-            children: row.installed && row.installed !== row.version ? t("plugins_col_installed") + " " + row.installed : t("plugins_col_installed") + " " + (row.installed || t("plugins_not_installed"))
-          })
-        ] });
-      }
-      function AddonsBody() {
-        var state = React.useState({ loading: true, error: "", data: null });
-        var snap = state[0];
-        var setSnap = state[1];
-        var rowState = React.useState({});
-        var rows = rowState[0];
-        var setRows = rowState[1];
-        var noticeState = React.useState({ kind: "info", text: "" });
-        var notice = noticeState[0];
-        var setNotice = noticeState[1];
-        var load = function() {
-          setSnap({ loading: true, error: "", data: null });
-          call(api, "host.addons.list", {}).then(function(data) {
-            setSnap({ loading: false, error: "", data });
-          }).catch(function(e) {
-            setSnap({ loading: false, error: errText(e), data: null });
-          });
-        };
-        React.useEffect(function() {
-          load();
-        }, []);
-        function setRow(id, patch) {
-          setRows(function(prev) {
-            var next = Object.assign({}, prev);
-            next[id] = Object.assign({}, prev[id] || {}, patch);
-            return next;
-          });
-        }
-        function checkOne(row) {
-          setRow(row.id, { busy: "checking", text: "", tone: "" });
-          call(api, "host.addons.versions", { id: row.id }).then(function(data) {
-            if (data && data.status === "listed" && data.versions && data.versions.length) {
-              var versions = data.versions.map(function(item) {
-                return String(item.version);
-              });
-              var latest = versions[0];
-              if (row.installed && versions.indexOf(row.installed) < 0) versions = [row.installed].concat(versions);
-              setRow(row.id, {
-                busy: "",
-                latest,
-                canSwitch: data.canSwitch !== false,
-                versions,
-                pick: versions.indexOf(row.installed || "") >= 0 ? row.installed : latest,
-                // 「有没有新版」由服务端比过版本号（data.newer）：本地开发包可能比 registry 上的新，
-                // 只按「第一项不等于已装版本」判断会把旧版本写成可升级。
-                text: data.newer ? t("plugins_newer") + " " + latest : t("plugins_latest"),
-                tone: data.newer ? "warn" : "ok"
-              });
-            } else if (data && data.status === "listed") {
-              setRow(row.id, { busy: "", latest: "", text: t("plugins_latest"), tone: "ok" });
-            } else {
-              setRow(row.id, {
-                busy: "",
-                text: data && (data.problemText || data.reason || data.problem) || t("plugins_failed"),
-                detail: data && data.reason || "",
-                tone: "muted"
-              });
-            }
-          }).catch(function(e) {
-            setRow(row.id, { busy: "", text: errText(e), tone: "error" });
-          });
-        }
-        function retryMigrationOne(row) {
-          setRow(row.id, { busy: "migrating", text: "", tone: "" });
-          call(api, "host.addons.retryMigration", { id: row.id }).then(function(data) {
-            if (data && data.ok) {
-              setNotice({ kind: "ok", text: pickTitle2(row.title, lang) + "\uFF1A" + t("migration_retry_ok") });
-              load();
-            } else {
-              var text = data && data.error || t("migration_retry_failed");
-              setRow(row.id, { busy: "", text, tone: "error" });
-              setNotice({ kind: "error", text: pickTitle2(row.title, lang) + "\uFF1A" + text });
-            }
-          }).catch(function(e) {
-            setRow(row.id, { busy: "", text: errText(e), tone: "error" });
-            setNotice({ kind: "error", text: pickTitle2(row.title, lang) + "\uFF1A" + errText(e) });
-          });
-        }
-        function exportDomainOne(row) {
-          setRow(row.id, { busy: "exporting" });
-          downloadDomainDb(row.id).then(function() {
-            setRow(row.id, { busy: "" });
-          }).catch(function(e) {
-            setRow(row.id, { busy: "" });
-            setNotice({ kind: "error", text: t("migration_export_failed") + "\uFF1A" + errText(e) });
-          });
-        }
-        function installOne(row, version) {
-          setRow(row.id, { busy: "installing", text: "", tone: "" });
-          call(api, "host.addons.install", version ? { id: row.id, version } : { id: row.id }).then(function(data) {
-            var text = data && data.nextStep || t("plugins_failed");
-            var tone = data && data.restartRequired ? "warn" : data && data.changed ? "ok" : "error";
-            setRow(row.id, { busy: "", text, tone, latest: "" });
-            setNotice({ kind: tone, text: pickTitle2(row.title, lang) + "\uFF1A" + text });
-            call(api, "host.addons.list", {}).then(function(fresh) {
-              setSnap({ loading: false, error: "", data: fresh });
-            }).catch(function() {
-            });
-          }).catch(function(e) {
-            setRow(row.id, { busy: "", text: errText(e), tone: "error" });
-            setNotice({ kind: "error", text: pickTitle2(row.title, lang) + "\uFF1A" + errText(e) });
-          });
-        }
-        function checkAll() {
-          setNotice({ kind: "info", text: t("plugins_checking") });
-          call(api, "host.addons.checkUpdates", {}).then(function(data) {
-            var patch = {};
-            var seen = {};
-            var updates = data && data.updates || [];
-            var problems = data && data.problems || [];
-            updates.forEach(function(item) {
-              seen[item.id] = true;
-              patch[item.id] = { busy: "", latest: item.latest, text: t("plugins_newer") + " " + item.latest, tone: "warn" };
-            });
-            problems.forEach(function(item) {
-              seen[item.id] = true;
-              patch[item.id] = { busy: "", latest: "", text: item.problemText || item.problem || t("plugins_failed"), detail: item.detail || "", tone: "muted" };
-            });
-            (data && data.addons || []).forEach(function(row) {
-              if (seen[row.id] || !row.update) return;
-              patch[row.id] = { busy: "", latest: "", text: t("plugins_latest"), tone: "ok" };
-            });
-            if (Object.keys(patch).length) setRows(function(prev) {
-              return Object.assign({}, prev, patch);
-            });
-            if (!data || !data.supported) {
-              setNotice({ kind: "warn", text: data && data.note || t("plugins_manual") });
-              return;
-            }
-            setNotice({
-              kind: updates.length ? "warn" : "ok",
-              text: updates.length ? t("plugins_updates_found") + " " + updates.length : t("plugins_latest")
-            });
-          }).catch(function(e) {
-            setNotice({ kind: "error", text: errText(e) });
-          });
-        }
-        var list = snap.data && snap.data.addons || [];
-        var supported = !!(snap.data && snap.data.supported);
-        var updatable = list.filter(function(row) {
-          return row.update && supported && !row.local;
-        }).length;
-        var risk = jsx2.jsxs("div", { className: "wb-notice warn wb-addons-risk", "data-addons-risk": "1", children: [
-          jsx2.jsx("span", { className: "wb-addons-risk-text", children: t("plugins_upgrade_risk") }),
-          deps.openBackup ? jsx2.jsx("button", {
-            type: "button",
-            className: "wb-link",
-            "data-addons-backup-link": "1",
-            onClick: deps.openBackup,
-            children: t("plugins_backup_link")
-          }) : null
-        ] });
-        var bar = jsx2.jsxs("div", { className: "wb-addons-bar", children: [
-          jsx2.jsxs("div", { className: "wb-addons-stats", children: [
-            jsx2.jsxs("span", { className: "wb-addons-stat", children: [jsx2.jsx("b", { children: String(list.length) }), t("plugins_stat_total")] }),
-            supported ? jsx2.jsxs("span", { className: "wb-addons-stat", children: [jsx2.jsx("b", { children: String(updatable) }), t("plugins_stat_updatable")] }) : null
-          ] }),
-          jsx2.jsx("button", {
-            type: "button",
-            className: "wb-btn",
-            onClick: checkAll,
-            disabled: !supported || !list.length,
-            children: t("plugins_check_all")
-          })
-        ] });
-        var body;
-        if (snap.loading) {
-          body = jsx2.jsx("div", { className: "wb-msg", role: "status", children: t("plugins_loading") });
-        } else if (snap.error) {
-          body = jsx2.jsxs("div", { className: "wb-addons-error", children: [
-            jsx2.jsx("div", { className: "wb-err", role: "alert", children: snap.error }),
-            jsx2.jsx(Btn, { h: jsx2.jsx, kind: "ghost", children: t("plugins_retry"), onClick: load })
-          ] });
-        } else if (!list.length) {
-          body = jsx2.jsx("div", { className: "wb-msg wb-empty-cta", children: t("plugins_no_source") });
-        } else {
-          body = jsx2.jsxs("div", { className: "wb-addons-tablewrap", children: [
-            jsx2.jsxs("table", { className: "wb-addons-table", "data-addons-table": "1", children: [
-              jsx2.jsx("thead", { children: jsx2.jsx("tr", { children: [
-                jsx2.jsx("th", { children: t("plugins_col_name") }),
-                jsx2.jsx("th", { children: t("plugins_col_version") }),
-                jsx2.jsx("th", { children: t("plugins_col_source") }),
-                jsx2.jsx("th", { children: t("plugins_col_status") }),
-                jsx2.jsx("th", { className: "wb-addons-col-actions", children: t("plugins_col_actions") })
-              ] }) }),
-              jsx2.jsx("tbody", { children: list.map(function(row) {
-                var live = rows[row.id] || {};
-                var busy = live.busy === "checking" || live.busy === "installing" || live.busy === "migrating" || live.busy === "exporting";
-                var actions = [];
-                if (row.error || row.migration && row.migration.ok === false) {
-                  actions.push(jsx2.jsx(Btn, {
-                    h: jsx2.jsx,
-                    key: "migrate-retry",
-                    kind: "primary",
-                    disabled: busy,
-                    children: live.busy === "migrating" ? t("migration_retrying") : t("plugins_retry"),
-                    onClick: function() {
-                      retryMigrationOne(row);
-                    }
-                  }));
-                  actions.push(jsx2.jsx(Btn, {
-                    h: jsx2.jsx,
-                    key: "migrate-export",
-                    kind: "ghost",
-                    disabled: busy,
-                    children: live.busy === "exporting" ? t("migration_exporting") : t("migration_export"),
-                    onClick: function() {
-                      exportDomainOne(row);
-                    }
-                  }));
-                }
-                if (row.update && supported) {
-                  actions.push(jsx2.jsx(Btn, {
-                    h: jsx2.jsx,
-                    key: "check",
-                    kind: "ghost",
-                    disabled: busy,
-                    children: live.busy === "checking" ? t("plugins_checking") : t("plugins_check"),
-                    onClick: function() {
-                      checkOne(row);
-                    }
-                  }));
-                  if (live.versions && live.versions.length) {
-                    actions.push(jsx2.jsx(DS.Select, {
-                      className: "wb-addons-vsel",
-                      key: "vsel",
-                      "aria-label": t("plugins_versions"),
-                      value: live.pick || live.versions[0],
-                      disabled: busy || live.canSwitch === false,
-                      title: live.canSwitch === false ? t("plugins_local") : "",
-                      onChange: function(e) {
-                        setRow(row.id, { pick: e.target.value });
-                      },
-                      children: live.versions.map(function(version) {
-                        var current = version === row.installed;
-                        return jsx2.jsx("option", { value: version, children: current ? version + " \xB7 " + t("plugins_current") : version, key: version });
-                      })
-                    }));
-                    if (live.canSwitch !== false) {
-                      actions.push(jsx2.jsx(Btn, {
-                        h: jsx2.jsx,
-                        key: "install",
-                        disabled: busy || (live.pick || live.versions[0]) === row.installed,
-                        children: live.busy === "installing" ? t("plugins_installing") : t("plugins_switch"),
-                        onClick: function() {
-                          installOne(row, live.pick || live.versions[0]);
-                        }
-                      }));
-                    }
-                  }
-                }
-                if (row.command) {
-                  actions.push(jsx2.jsx(Btn, {
-                    h: jsx2.jsx,
-                    key: "copy",
-                    kind: "ghost",
-                    children: row.local ? t("plugins_copy_upgrade") : t("plugins_copy"),
-                    title: row.command,
-                    onClick: function() {
-                      copyText(row.command).then(function() {
-                        setNotice({ kind: "ok", text: t("plugins_copied"), command: row.command });
-                      }).catch(function() {
-                        setNotice({ kind: "warn", text: t("plugins_copy_failed"), command: row.command });
-                      });
-                    }
-                  }));
-                }
-                var failed = Boolean(row.error) || Boolean(row.migration && row.migration.ok === false);
-                var failText = row.error || row.migration && row.migration.error || "";
-                var statusText = live.text || (failed ? t("migration_failed") + "\uFF1A" + failText : row.local ? t("plugins_local") : "");
-                var tone = live.tone || (failed ? "error" : row.local ? "muted" : "");
-                return jsx2.jsxs("tr", { "data-addon-row": row.id, children: [
-                  jsx2.jsxs("td", { children: [
-                    jsx2.jsx("div", { className: "wb-addons-name", children: pickTitle2(row.title, lang) }),
-                    jsx2.jsx("div", { className: "wb-addons-id", children: row.id })
-                  ] }),
-                  jsx2.jsx("td", { children: jsx2.jsx(VersionCell, { row }) }),
-                  jsx2.jsx("td", { children: jsx2.jsx(SourceCell, { row }) }),
-                  jsx2.jsx("td", { children: statusText ? jsx2.jsx("span", { className: "wb-addons-status" + (tone ? " " + tone : ""), title: live.detail || failText || "", "data-addon-status": row.id, children: statusText }) : jsx2.jsx("span", { className: "wb-addons-dim", "data-addon-status": row.id, children: "\u2014" }) }),
-                  jsx2.jsx("td", { className: "wb-addons-col-actions", children: jsx2.jsx("div", { className: "wb-actions", children: actions }) })
-                ] }, row.id);
-              }) })
-            ] })
-          ] });
-        }
-        return jsx2.jsxs("div", { className: "wb-addons", children: [
-          supported ? null : jsx2.jsx(Notice, { h: jsx2.jsx, kind: "warn", text: snap.data && snap.data.note || t("plugins_manual") }),
-          risk,
-          bar,
-          notice.text ? jsx2.jsxs("div", {
-            className: "wb-notice " + (notice.kind === "ok" ? "ok" : notice.kind === "warn" ? "warn" : notice.kind === "error" ? "error" : "info"),
-            children: [
-              jsx2.jsx("span", { children: notice.text }),
-              notice.command ? jsx2.jsx("code", { className: "wb-addons-cmd", children: notice.command }) : null
-            ]
-          }) : null,
-          body
-        ] });
-      }
-      return jsx2.jsxs("div", { className: "wb-root", children: [
-        jsx2.jsxs("div", { className: "wb-inner wb-wide", children: [
-          deps.head(t("tab_addons"), t("addons_desc")),
-          jsx2.jsx(AddonsBody, {})
-        ] })
-      ] });
-    };
-  }
-});
-
-// packages/shell/client/addons-wide.cjs
-var require_addons_wide = __commonJS({
-  "packages/shell/client/addons-wide.cjs"(exports2, module2) {
-    "use strict";
-    var addonsPage = require_addons_page();
-    function addonsWide(props) {
-      return addonsPage(props);
-    }
-    module2.exports = { addonsWide };
-  }
-});
-
-// packages/shell/client/addons-model.cjs
-var require_addons_model = __commonJS({
-  "packages/shell/client/addons-model.cjs"(exports2, module2) {
-    "use strict";
-    var common2 = require_client_common()("wb");
-    var pickTitle2 = require_title_text().pickTitle;
-    var PM = require_panel_host();
-    var call = common2.call;
-    var errText = common2.errText;
-    function copyText(text) {
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
-      } catch (e) {
-      }
-      return Promise.reject(new Error("clipboard unavailable"));
-    }
-    function downloadDomainDb(id) {
-      return fetch("/workbench/api/backup/domain-db?domain=" + encodeURIComponent(id)).then(function(r) {
-        if (!r.ok) return r.json().then(function(j) {
-          throw new Error(j && j.error || "HTTP " + r.status);
-        });
-        var name = id + ".db";
-        var hit = /filename="([^"]+)"/.exec(r.headers.get("content-disposition") || "");
-        if (hit) name = hit[1];
-        return r.blob().then(function(blob) {
-          var url = URL.createObjectURL(blob);
-          var a = document.createElement("a");
-          a.href = url;
-          a.download = name;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          setTimeout(function() {
-            URL.revokeObjectURL(url);
-          }, 1e3);
-        });
-      });
-    }
-    function isBusy(live) {
-      return live.busy === "checking" || live.busy === "installing" || live.busy === "migrating" || live.busy === "exporting";
-    }
-    function isFailed(row) {
-      return Boolean(row.error) || Boolean(row.migration && row.migration.ok === false);
-    }
-    function statusOf(row, live, t) {
-      var failed = isFailed(row);
-      var failText = row.error || row.migration && row.migration.error || "";
-      var text = live.text || (failed ? t("migration_failed") + "\uFF1A" + failText : row.local ? t("plugins_local") : "");
-      var tone = live.tone || (failed ? "error" : row.local ? "muted" : "");
-      return { text, tone, detail: live.detail || failText || "" };
-    }
-    function useAddonsModel(deps) {
-      var React = deps.React;
-      var api = deps.api;
-      var t = deps.t;
-      var lang = deps.lang || "zh";
-      var snapS = React.useState({ loading: true, error: "", data: null });
-      var snap = snapS[0], setSnap = snapS[1];
-      var rowS = React.useState({});
-      var rows = rowS[0], setRows = rowS[1];
-      var noticeS = React.useState({ kind: "info", text: "" });
-      var notice = noticeS[0], setNotice = noticeS[1];
-      var queryS = React.useState("");
-      var query = queryS[0], setQuery = queryS[1];
-      var filterS = React.useState("all");
-      var filter = filterS[0], setFilter = filterS[1];
-      var storeRef = React.useRef(null);
-      if (!storeRef.current) storeRef.current = PM.createStore();
-      function load() {
-        setSnap({ loading: true, error: "", data: null });
-        call(api, "host.addons.list", {}).then(function(data) {
-          setSnap({ loading: false, error: "", data });
-        }).catch(function(e) {
-          setSnap({ loading: false, error: errText(e), data: null });
-        });
-      }
-      React.useEffect(function() {
-        load();
-      }, []);
-      function setRow(id, patch) {
-        setRows(function(prev) {
-          var next = Object.assign({}, prev);
-          next[id] = Object.assign({}, prev[id] || {}, patch);
-          return next;
-        });
-      }
-      function checkOne(row) {
-        setRow(row.id, { busy: "checking", text: "", tone: "" });
-        call(api, "host.addons.versions", { id: row.id }).then(function(data) {
-          if (data && data.status === "listed" && data.versions && data.versions.length) {
-            var versions = data.versions.map(function(item) {
-              return String(item.version);
-            });
-            var latest = versions[0];
-            if (row.installed && versions.indexOf(row.installed) < 0) versions = [row.installed].concat(versions);
-            setRow(row.id, {
-              busy: "",
-              latest,
-              canSwitch: data.canSwitch !== false,
-              versions,
-              pick: versions.indexOf(row.installed || "") >= 0 ? row.installed : latest,
-              // 「有没有新版」由服务端比过版本号（data.newer）：本地开发包可能比 registry 上的新。
-              text: data.newer ? t("plugins_newer") + " " + latest : t("plugins_latest"),
-              tone: data.newer ? "warn" : "ok"
-            });
-          } else if (data && data.status === "listed") {
-            setRow(row.id, { busy: "", latest: "", text: t("plugins_latest"), tone: "ok" });
-          } else {
-            setRow(row.id, {
-              busy: "",
-              text: data && (data.problemText || data.reason || data.problem) || t("plugins_failed"),
-              detail: data && data.reason || "",
-              tone: "muted"
-            });
-          }
-        }).catch(function(e) {
-          setRow(row.id, { busy: "", text: errText(e), tone: "error" });
-        });
-      }
-      function retryMigrationOne(row) {
-        setRow(row.id, { busy: "migrating", text: "", tone: "" });
-        call(api, "host.addons.retryMigration", { id: row.id }).then(function(data) {
-          if (data && data.ok) {
-            setNotice({ kind: "ok", text: pickTitle2(row.title, lang) + "\uFF1A" + t("migration_retry_ok") });
-            load();
-          } else {
-            var text = data && data.error || t("migration_retry_failed");
-            setRow(row.id, { busy: "", text, tone: "error" });
-            setNotice({ kind: "error", text: pickTitle2(row.title, lang) + "\uFF1A" + text });
-          }
-        }).catch(function(e) {
-          setRow(row.id, { busy: "", text: errText(e), tone: "error" });
-          setNotice({ kind: "error", text: pickTitle2(row.title, lang) + "\uFF1A" + errText(e) });
-        });
-      }
-      function exportDomainOne(row) {
-        setRow(row.id, { busy: "exporting" });
-        downloadDomainDb(row.id).then(function() {
-          setRow(row.id, { busy: "" });
-        }).catch(function(e) {
-          setRow(row.id, { busy: "" });
-          setNotice({ kind: "error", text: t("migration_export_failed") + "\uFF1A" + errText(e) });
-        });
-      }
-      function installOne(row, version) {
-        setRow(row.id, { busy: "installing", text: "", tone: "" });
-        call(api, "host.addons.install", version ? { id: row.id, version } : { id: row.id }).then(function(data) {
-          var text = data && data.nextStep || t("plugins_failed");
-          var tone = data && data.restartRequired ? "warn" : data && data.changed ? "ok" : "error";
-          setRow(row.id, { busy: "", text, tone, latest: "" });
-          setNotice({ kind: tone, text: pickTitle2(row.title, lang) + "\uFF1A" + text });
-          call(api, "host.addons.list", {}).then(function(fresh) {
-            setSnap({ loading: false, error: "", data: fresh });
-          }).catch(function() {
-          });
-        }).catch(function(e) {
-          setRow(row.id, { busy: "", text: errText(e), tone: "error" });
-          setNotice({ kind: "error", text: pickTitle2(row.title, lang) + "\uFF1A" + errText(e) });
-        });
-      }
-      function checkAll() {
-        setNotice({ kind: "info", text: t("plugins_checking") });
-        call(api, "host.addons.checkUpdates", {}).then(function(data) {
-          var patch = {};
-          var seen = {};
-          var updates = data && data.updates || [];
-          var problems = data && data.problems || [];
-          updates.forEach(function(item) {
-            seen[item.id] = true;
-            patch[item.id] = { busy: "", latest: item.latest, text: t("plugins_newer") + " " + item.latest, tone: "warn" };
-          });
-          problems.forEach(function(item) {
-            seen[item.id] = true;
-            patch[item.id] = { busy: "", latest: "", text: item.problemText || item.problem || t("plugins_failed"), detail: item.detail || "", tone: "muted" };
-          });
-          (data && data.addons || []).forEach(function(row) {
-            if (seen[row.id] || !row.update) return;
-            patch[row.id] = { busy: "", latest: "", text: t("plugins_latest"), tone: "ok" };
-          });
-          if (Object.keys(patch).length) setRows(function(prev) {
-            return Object.assign({}, prev, patch);
-          });
-          if (!data || !data.supported) {
-            setNotice({ kind: "warn", text: data && data.note || t("plugins_manual") });
-            return;
-          }
-          setNotice({
-            kind: updates.length ? "warn" : "ok",
-            text: updates.length ? t("plugins_updates_found") + " " + updates.length : t("plugins_latest")
-          });
-        }).catch(function(e) {
-          setNotice({ kind: "error", text: errText(e) });
-        });
-      }
-      var list = snap.data && snap.data.addons || [];
-      var supported = !!(snap.data && snap.data.supported);
-      var updatable = list.filter(function(row) {
-        return row.update && supported && !row.local;
-      }).length;
-      var counts = {
-        all: list.length,
-        updates: updatable,
-        problems: list.filter(isFailed).length
-      };
-      function matches(row) {
-        if (filter === "updates" && !(row.update && supported && !row.local)) return false;
-        if (filter === "problems" && !isFailed(row)) return false;
-        var q = String(query || "").trim().toLowerCase();
-        if (!q) return true;
-        var title = String(pickTitle2(row.title, lang) || "").toLowerCase();
-        return title.indexOf(q) >= 0 || String(row.id || "").toLowerCase().indexOf(q) >= 0;
-      }
-      var visible = list.filter(matches);
-      return {
-        snap,
-        rows,
-        notice,
-        noticeSet: setNotice,
-        list,
-        supported,
-        updatable,
-        counts,
-        visible,
-        query,
-        setQuery,
-        filter,
-        setFilter,
-        reload: load,
-        setRow,
-        checkOne,
-        retryMigrationOne,
-        exportDomainOne,
-        installOne,
-        checkAll,
-        copyText,
-        store: storeRef.current
-      };
-    }
-    module2.exports = {
-      useAddonsModel,
-      copyText,
-      downloadDomainDb,
-      isBusy,
-      isFailed,
-      statusOf
-    };
-  }
-});
-
-// packages/shell/client/addons-parts.cjs
-var require_addons_parts = __commonJS({
-  "packages/shell/client/addons-parts.cjs"(exports2, module2) {
-    "use strict";
-    var CL = require_card_list();
-    var SW = require_switch();
-    var DS = require_dropdown_select();
-    var pickTitle2 = require_title_text().pickTitle;
-    var M = require_addons_model();
-    function dotOf(row, live, t) {
-      var status = M.statusOf(row, live || {}, t);
-      if (status.tone) return { tone: status.tone };
-      if (row.update && row.update.package) return { tone: "muted" };
-      return { tone: "ok" };
-    }
-    function sourceText(row, t) {
-      if (row.problem) return t("plugins_problem") + "\uFF1A" + row.problem;
-      if (row.update && row.update.package) return "npm \xB7 " + row.update.package;
-      if (row.local) return t("plugins_local");
-      return t("plugins_no_source");
-    }
-    function cardRenderer(deps) {
-      var h2 = deps.h;
-      var t = deps.t;
-      var model = deps.model;
-      return function renderCard(row) {
-        var live = model.rows[row.id] || {};
-        var status = M.statusOf(row, live, t);
-        var failed = M.isFailed(row);
-        var checked = Boolean(row.installed) && !failed;
-        var body = h2("div", { className: "wbh-addon-body", key: "body" }, [
-          h2("div", { className: "wbh-addon-state", key: "state" }, [
-            h2("span", {
-              key: "text",
-              className: "wbh-addon-status" + (status.tone ? " wbh-tone-" + status.tone : ""),
-              title: status.detail,
-              "data-addon-status": row.id
-            }, status.text || "\u2014"),
-            h2(SW.Switch, {
-              key: "sw",
-              h: h2,
-              checked,
-              disabled: true,
-              showState: false,
-              label: t("addons_switch_label"),
-              title: t("addons_switch_pending"),
-              ariaLabel: t("addons_switch_label")
-            })
-          ]),
-          failed && (row.error || row.migration && row.migration.error) ? h2("div", { className: "wbh-addon-error", key: "err", role: "alert" }, row.error || row.migration.error) : null,
-          h2("div", { className: "wbh-addon-note", key: "note" }, t("addons_switch_pending"))
-        ]);
-        return h2(CL.Card, {
-          h: h2,
-          density: deps.density || "D1",
-          title: pickTitle2(row.title, deps.lang) || row.id,
-          meta: [row.id + " \xB7 " + sourceText(row, t)],
-          badges: [{ key: "v", label: "v" + (row.version || "\u2014") }],
-          dot: dotOf(row, live, t),
-          body,
-          // Card 把 actions 直接当 React 子节点渲染，这里必须给真元素；给 {key,label,onClick}
-          // 描述对象会触发 React #31（整页白屏）。
-          actions: [h2("button", {
-            key: "detail",
-            type: "button",
-            className: "wbcard-btn",
-            onClick: function(event) {
-              if (event && event.stopPropagation) event.stopPropagation();
-              deps.openDetail(row);
-            }
-          }, t("addons_detail"))],
-          onClick: function() {
-            deps.openDetail(row);
-          }
-        });
-      };
-    }
-    function AddonDetail(props) {
-      var h2 = props.h;
-      var React = props.React;
-      var t = props.t;
-      var model = props.model;
-      var row = props.row;
-      var live = model.rows[row.id] || {};
-      var status = M.statusOf(row, live, t);
-      var busy = M.isBusy(live);
-      var failed = M.isFailed(row);
-      var copiedS = React.useState("");
-      var copied = copiedS[0], setCopied = copiedS[1];
-      var actions = [];
-      if (failed) {
-        actions.push(h2("button", {
-          key: "retry",
-          type: "button",
-          className: "wbh-btn primary",
-          disabled: busy,
-          onClick: function() {
-            model.retryMigrationOne(row);
-          }
-        }, live.busy === "migrating" ? t("migration_retrying") : t("plugins_retry")));
-        actions.push(h2("button", {
-          key: "export",
-          type: "button",
-          className: "wbh-btn",
-          disabled: busy,
-          onClick: function() {
-            model.exportDomainOne(row);
-          }
-        }, live.busy === "exporting" ? t("migration_exporting") : t("migration_export")));
-      }
-      if (row.update && model.supported) {
-        actions.push(h2("button", {
-          key: "check",
-          type: "button",
-          className: "wbh-btn",
-          disabled: busy,
-          onClick: function() {
-            model.checkOne(row);
-          }
-        }, live.busy === "checking" ? t("plugins_checking") : t("plugins_check")));
-        if (live.versions && live.versions.length && live.canSwitch !== false) {
-          actions.push(h2(DS.Select, {
-            key: "vsel",
-            className: "wbh-select",
-            "aria-label": t("plugins_versions"),
-            value: live.pick || live.versions[0],
-            disabled: busy,
-            onChange: function(e) {
-              model.setRow(row.id, { pick: e.target.value });
-            },
-            children: live.versions.map(function(version) {
-              var current = version === row.installed;
-              return h2("option", { value: version, key: version }, current ? version + " \xB7 " + t("plugins_current") : version);
-            })
-          }));
-          actions.push(h2("button", {
-            key: "install",
-            type: "button",
-            className: "wbh-btn primary",
-            disabled: busy || (live.pick || live.versions[0]) === row.installed,
-            onClick: function() {
-              model.installOne(row, live.pick || live.versions[0]);
-            }
-          }, live.busy === "installing" ? t("plugins_installing") : t("plugins_switch")));
-        }
-      }
-      return h2("div", { className: "wbh-detail" }, [
-        h2("div", { className: "wbh-kv", key: "kv" }, [
-          h2("div", { className: "wbh-kv-row", key: "id" }, [
-            h2("span", { className: "wbh-kv-name" }, "id"),
-            h2("span", { className: "wbh-kv-value wbh-mono" }, row.id)
-          ]),
-          h2("div", { className: "wbh-kv-row", key: "ver" }, [
-            h2("span", { className: "wbh-kv-name" }, t("plugins_col_version")),
-            h2("span", { className: "wbh-kv-value wbh-mono" }, (row.version || "\u2014") + " / " + (row.installed || t("plugins_not_installed")))
-          ]),
-          h2("div", { className: "wbh-kv-row", key: "src" }, [
-            h2("span", { className: "wbh-kv-name" }, t("plugins_col_source")),
-            h2("span", { className: "wbh-kv-value" }, sourceText(row, t))
-          ]),
-          h2("div", { className: "wbh-kv-row", key: "status" }, [
-            h2("span", { className: "wbh-kv-name" }, t("plugins_col_status")),
-            h2("span", {
-              className: "wbh-kv-value" + (status.tone ? " wbh-tone-" + status.tone : ""),
-              "data-addon-status": "detail"
-            }, status.text || "\u2014")
-          ])
-        ]),
-        status.detail ? h2("div", { className: "wbh-note", key: "detail", role: "alert" }, status.detail) : null,
-        h2("div", { className: "wbh-hint", key: "restart" }, t("addons_restart_hint")),
-        row.command ? h2("div", { className: "wbh-detail-cmd", key: "cmd" }, [
-          h2("code", { className: "wbh-mono", key: "code" }, row.command),
-          h2("button", {
-            key: "copy",
-            type: "button",
-            className: "wbh-btn",
-            onClick: function() {
-              model.copyText(row.command).then(function() {
-                setCopied(t("addons_copied"));
-              }).catch(function() {
-                setCopied(t("plugins_copy_failed"));
-              });
-            }
-          }, copied || t("addons_copy_cmd"))
-        ]) : null,
-        h2("div", { className: "wbh-btn-row", key: "actions" }, actions),
-        h2("div", { className: "wbh-hint", key: "esc" }, t("addons_detail_close_hint"))
-      ]);
-    }
-    function detailPanel(deps, row) {
-      var h2 = deps.h;
-      return {
-        id: "addon-detail:" + row.id,
-        kind: "bottom",
-        height: "large",
-        title: deps.t("addons_detail_title"),
-        subtitle: pickTitle2(row.title, deps.lang) || row.id,
-        render: function(ctx) {
-          return h2(AddonDetail, {
-            h: h2,
-            React: deps.React,
-            t: deps.t,
-            lang: deps.lang,
-            model: deps.model,
-            row,
-            close: ctx && ctx.close
-          });
-        }
-      };
-    }
-    function filtersPanel(deps) {
-      var h2 = deps.h;
-      var model = deps.model;
-      var t = deps.t;
-      function chip(key, label, count) {
-        var on = model.filter === key;
-        return h2("button", {
-          key,
-          type: "button",
-          role: "radio",
-          "aria-checked": on ? "true" : "false",
-          className: "wbh-chip-btn" + (on ? " on" : ""),
-          onClick: function() {
-            model.setFilter(key);
-          }
-        }, label + (count !== void 0 ? " \xB7 " + count : ""));
-      }
-      return {
-        id: "addons-filters",
-        kind: "full",
-        title: t("addons_filters"),
-        render: function(ctx) {
-          return h2("div", { className: "wbh-filter-sheet" }, [
-            h2("div", { className: "wbh-filter-group", key: "q" }, [
-              h2("label", { className: "wbh-filter-head", key: "l", htmlFor: "wbh-addons-search" }, t("addons_search")),
-              h2("input", {
-                key: "i",
-                id: "wbh-addons-search",
-                className: "wbh-input",
-                type: "search",
-                value: model.query,
-                autoComplete: "off",
-                onChange: function(e) {
-                  model.setQuery(e.target.value);
-                }
-              })
-            ]),
-            h2("div", { className: "wbh-filter-group", key: "f", role: "radiogroup", "aria-label": t("addons_filters") }, [
-              chip("all", t("addons_filter_all"), model.counts.all),
-              chip("updates", t("addons_filter_updates"), model.counts.updates),
-              chip("problems", t("addons_filter_problems"), model.counts.problems)
-            ]),
-            h2("div", { className: "wbh-filter-actions", key: "a" }, [
-              h2("button", { key: "clear", type: "button", className: "wbh-btn", onClick: function() {
-                model.setQuery("");
-                model.setFilter("all");
-              } }, t("plugins_clear")),
-              h2("button", { key: "done", type: "button", className: "wbh-btn primary", onClick: function() {
-                if (ctx && ctx.close) ctx.close();
-              } }, t("plugins_done"))
-            ])
-          ]);
-        }
-      };
-    }
-    function noticeBar(jsx2, notice) {
-      if (!notice || !notice.text) return null;
-      var kind = notice.kind === "ok" ? "ok" : notice.kind === "warn" ? "warn" : notice.kind === "error" ? "error" : "info";
-      return jsx2.jsxs("div", { className: "wbh-note wbh-note-" + kind, role: "status", children: [
-        jsx2.jsx("span", { children: notice.text }),
-        notice.command ? jsx2.jsx("code", { className: "wbh-mono wbh-block", children: notice.command }) : null
-      ] });
-    }
-    function header(deps, model) {
-      var h2 = deps.h;
-      var t = deps.t;
-      var Parts = require_home_parts();
-      return Parts.topBar(h2, {
-        title: t("tab_addons"),
-        subtitle: model.supported ? null : void 0,
-        // 窄档顶栏四槽的第一槽：宿主页没有关闭面板的 layout API，只能给「返回首页」。
-        onBack: deps.onBack || null,
-        backLabel: t("back_home"),
-        actions: [
-          { key: "filters", icon: "search", label: t("addons_filters"), onPress: function() {
-            model.store.push(filtersPanel(deps));
-          } },
-          {
-            key: "check",
-            icon: "check",
-            label: t("plugins_check_all"),
-            primary: true,
-            onPress: function() {
-              model.checkAll();
-            }
-          }
-        ]
-      });
-    }
-    function statsBar(jsx2, model, t) {
-      return jsx2.jsxs("div", { className: "wbh-addons-stats", children: [
-        jsx2.jsxs("span", { className: "wbh-addons-stat", children: [jsx2.jsx("b", { children: String(model.counts.all) }), t("plugins_stat_total")] }),
-        model.supported ? jsx2.jsxs("span", { className: "wbh-addons-stat", children: [jsx2.jsx("b", { children: String(model.counts.updates) }), t("plugins_stat_updatable")] }) : null,
-        jsx2.jsx("span", { className: "wbh-grow" }),
-        jsx2.jsxs("span", { className: "wbh-hint", children: [model.filter === "all" ? t("addons_filter_all") : model.filter === "updates" ? t("addons_filter_updates") : t("addons_filter_problems"), model.query ? " \xB7 " + model.query : ""] })
-      ] });
-    }
-    function offlineBar(jsx2, model, t) {
-      if (model.supported) return null;
-      return jsx2.jsx("div", { className: "wbh-note", role: "status", children: t("addons_offline") });
-    }
-    module2.exports = {
-      header,
-      statsBar,
-      offlineBar,
-      cardRenderer,
-      detailPanel,
-      filtersPanel,
-      noticeBar,
-      AddonDetail,
-      sourceText,
-      dotOf
-    };
-  }
-});
-
-// packages/shell/client/addons-narrow.cjs
-var require_addons_narrow = __commonJS({
-  "packages/shell/client/addons-narrow.cjs"(exports2, module2) {
-    "use strict";
-    var CL = require_card_list();
-    var PM = require_panel_host();
-    var AM = require_addons_model();
-    var AP = require_addons_parts();
-    function addonsNarrow(props) {
-      var jsx2 = props.jsx;
-      var React = props.React;
-      var h2 = props.h || React.createElement;
-      var t = props.t;
-      var lang = props.lang || "zh";
-      var model = AM.useAddonsModel({ jsx: jsx2, React, api: props.api, t, lang });
-      var deps = {
-        h: h2,
-        React,
-        jsx: jsx2,
-        t,
-        lang,
-        model,
-        density: "D1",
-        openDetail: function(row) {
-          model.store.push(AP.detailPanel({ h: h2, React, t, lang, model }, row));
-        },
-        onBack: props.go ? function() {
-          props.go("home");
-        } : null
-      };
-      var body;
-      if (model.snap.loading) {
-        body = jsx2.jsx(CL.CardList, { h: h2, React, loading: true, items: [], skeletonCount: 4, density: "D1", empty: "" });
-      } else if (model.snap.error) {
-        body = jsx2.jsxs("div", { className: "wbh-pad", children: [
-          jsx2.jsx("div", { className: "wbh-note", role: "alert", children: model.snap.error }),
-          jsx2.jsx("button", { type: "button", className: "wbh-btn", onClick: model.reload, children: t("plugins_retry") })
-        ] });
-      } else {
-        body = jsx2.jsx(CL.CardList, {
-          h: h2,
-          React,
-          density: "D1",
-          items: model.visible,
-          keyOf: function(item) {
-            return item.id;
-          },
-          renderItem: AP.cardRenderer(deps),
-          empty: model.list.length ? t("addons_no_match") : t("plugins_no_source")
-        });
-      }
-      return jsx2.jsxs("div", {
-        className: "wb-root wbh-page wbh-addons",
-        "data-wb-variant": props.variant,
-        children: [
-          AP.header(deps, model),
-          AP.offlineBar(jsx2, model, t),
-          AP.noticeBar(jsx2, model.notice),
-          jsx2.jsx("div", { className: "wbh-main", id: "wbh-addons-main", children: body }),
-          h2(PM.PanelHost, { h: h2, React, store: model.store })
-        ]
-      });
-    }
-    module2.exports = { addonsNarrow };
-  }
-});
-
-// packages/shell/client/addons-compact.cjs
-var require_addons_compact = __commonJS({
-  "packages/shell/client/addons-compact.cjs"(exports2, module2) {
-    "use strict";
-    var CL = require_card_list();
-    var PM = require_panel_host();
-    var AM = require_addons_model();
-    var AP = require_addons_parts();
-    function addonsCompact(props) {
-      var jsx2 = props.jsx;
-      var React = props.React;
-      var h2 = props.h || React.createElement;
-      var t = props.t;
-      var lang = props.lang || "zh";
-      var model = AM.useAddonsModel({ jsx: jsx2, React, api: props.api, t, lang });
-      var deps = {
-        h: h2,
-        React,
-        jsx: jsx2,
-        t,
-        lang,
-        model,
-        density: "D2",
-        openDetail: function(row) {
-          var panel = AP.detailPanel({ h: h2, React, t, lang, model }, row);
-          panel.height = "half";
-          model.store.push(panel);
-        },
-        onBack: props.go ? function() {
-          props.go("home");
-        } : null
-      };
-      var body;
-      if (model.snap.loading) {
-        body = jsx2.jsx(CL.CardList, { h: h2, React, loading: true, items: [], skeletonCount: 5, density: "D2", empty: "" });
-      } else if (model.snap.error) {
-        body = jsx2.jsxs("div", { className: "wbh-pad", children: [
-          jsx2.jsx("div", { className: "wbh-note", role: "alert", children: model.snap.error }),
-          jsx2.jsx("button", { type: "button", className: "wbh-btn", onClick: model.reload, children: t("plugins_retry") })
-        ] });
-      } else {
-        body = jsx2.jsx(CL.CardList, {
-          h: h2,
-          React,
-          density: "D2",
-          items: model.visible,
-          keyOf: function(item) {
-            return item.id;
-          },
-          renderItem: AP.cardRenderer(deps),
-          empty: model.list.length ? t("addons_no_match") : t("plugins_no_source")
-        });
-      }
-      return jsx2.jsxs("div", {
-        className: "wb-root wbh-page wbh-addons wbh-compact",
-        "data-wb-variant": props.variant,
-        children: [
-          AP.header(deps, model),
-          AP.offlineBar(jsx2, model, t),
-          AP.statsBar(jsx2, model, t),
-          AP.noticeBar(jsx2, model.notice),
-          jsx2.jsx("div", { className: "wbh-main", id: "wbh-addons-main", children: body }),
-          h2(PM.PanelHost, { h: h2, React, store: model.store })
-        ]
-      });
-    }
-    module2.exports = { addonsCompact };
-  }
-});
-
-// packages/shell/client/addons-pad.cjs
-var require_addons_pad = __commonJS({
-  "packages/shell/client/addons-pad.cjs"(exports2, module2) {
-    "use strict";
-    var PM = require_panel_host();
-    var pickTitle2 = require_title_text().pickTitle;
-    var AM = require_addons_model();
-    var AP = require_addons_parts();
-    function addonsPad(props) {
-      var jsx2 = props.jsx;
-      var React = props.React;
-      var h2 = props.h || React.createElement;
-      var t = props.t;
-      var lang = props.lang || "zh";
-      var model = AM.useAddonsModel({ jsx: jsx2, React, api: props.api, t, lang });
-      var deps = {
-        h: h2,
-        React,
-        jsx: jsx2,
-        t,
-        lang,
-        model,
-        density: "D2",
-        openDetail: function(row) {
-          model.store.push(AP.detailPanel({ h: h2, React, t, lang, model }, row));
-        },
-        onBack: props.go ? function() {
-          props.go("home");
-        } : null
-      };
-      var body;
-      if (model.snap.loading) {
-        body = jsx2.jsx("div", { className: "wbh-pad wbh-hint", role: "status", children: t("plugins_loading") });
-      } else if (model.snap.error) {
-        body = jsx2.jsxs("div", { className: "wbh-pad", children: [
-          jsx2.jsx("div", { className: "wbh-note", role: "alert", children: model.snap.error }),
-          jsx2.jsx("button", { type: "button", className: "wbh-btn", onClick: model.reload, children: t("plugins_retry") })
-        ] });
-      } else if (!model.visible.length) {
-        body = jsx2.jsx("div", { className: "wbh-pad wbh-hint", children: model.list.length ? t("addons_no_match") : t("plugins_no_source") });
-      } else {
-        body = jsx2.jsx("div", {
-          className: "wbh-table-wrap",
-          children: jsx2.jsxs("table", { className: "wbh-table", "data-addons-table": "1", children: [
-            jsx2.jsx("thead", { children: jsx2.jsx("tr", { children: [
-              jsx2.jsx("th", { children: t("plugins_col_name") }),
-              jsx2.jsx("th", { children: t("plugins_col_version") }),
-              jsx2.jsx("th", { children: t("plugins_col_status") }),
-              jsx2.jsx("th", { children: t("plugins_col_actions") })
-            ] }) }),
-            jsx2.jsx("tbody", { children: model.visible.map(function(row) {
-              var live = model.rows[row.id] || {};
-              var status = AM.statusOf(row, live, t);
-              return jsx2.jsxs("tr", { "data-addon-row": row.id, children: [
-                jsx2.jsxs("td", { children: [
-                  jsx2.jsx("div", { className: "wbh-row-title", children: pickTitle2(row.title, lang) || row.id }),
-                  jsx2.jsx("div", { className: "wbh-row-sub wbh-mono", children: row.id })
-                ] }),
-                jsx2.jsx("td", { children: jsx2.jsxs("div", { className: "wbh-mono", children: [
-                  jsx2.jsx("div", { children: row.version || "\u2014" }),
-                  jsx2.jsx("div", { className: "wbh-row-sub", children: row.installed || t("plugins_not_installed") })
-                ] }) }),
-                jsx2.jsx("td", { children: status.text ? jsx2.jsx("span", { className: "wbh-addon-status" + (status.tone ? " wbh-tone-" + status.tone : ""), title: status.detail, "data-addon-status": row.id, children: status.text }) : jsx2.jsx("span", { className: "wbh-hint", "data-addon-status": row.id, children: "\u2014" }) }),
-                jsx2.jsx("td", { children: jsx2.jsx("button", {
-                  type: "button",
-                  className: "wbh-btn",
-                  onClick: function() {
-                    deps.openDetail(row);
-                  },
-                  children: t("addons_detail")
-                }) })
-              ] }, row.id);
-            }) })
-          ] })
-        });
-      }
-      return jsx2.jsxs("div", {
-        className: "wb-root wbh-page wbh-addons wbh-pad-view",
-        "data-wb-variant": props.variant,
-        children: [
-          AP.header(deps, model),
-          AP.offlineBar(jsx2, model, t),
-          AP.statsBar(jsx2, model, t),
-          AP.noticeBar(jsx2, model.notice),
-          jsx2.jsx("div", { className: "wbh-main", id: "wbh-addons-main", children: body }),
-          h2(PM.PanelHost, { h: h2, React, store: model.store })
-        ]
-      });
-    }
-    module2.exports = { addonsPad };
-  }
-});
-
-// packages/shell/client/addons-short.cjs
-var require_addons_short = __commonJS({
-  "packages/shell/client/addons-short.cjs"(exports2, module2) {
-    "use strict";
-    var CL = require_card_list();
-    var PM = require_panel_host();
-    var AM = require_addons_model();
-    var AP = require_addons_parts();
-    function addonsShort(props) {
-      var jsx2 = props.jsx;
-      var React = props.React;
-      var h2 = props.h || React.createElement;
-      var t = props.t;
-      var lang = props.lang || "zh";
-      var model = AM.useAddonsModel({ jsx: jsx2, React, api: props.api, t, lang });
-      var deps = {
-        h: h2,
-        React,
-        jsx: jsx2,
-        t,
-        lang,
-        model,
-        density: "D3",
-        openDetail: function(row) {
-          var panel = AP.detailPanel({ h: h2, React, t, lang, model }, row);
-          panel.height = "half";
-          model.store.push(panel);
-        },
-        onBack: props.go ? function() {
-          props.go("home");
-        } : null
-      };
-      var body;
-      if (model.snap.loading) {
-        body = jsx2.jsx(CL.CardList, { h: h2, React, loading: true, items: [], skeletonCount: 3, density: "D3", empty: "" });
-      } else if (model.snap.error) {
-        body = jsx2.jsxs("div", { className: "wbh-pad", children: [
-          jsx2.jsx("div", { className: "wbh-note", role: "alert", children: model.snap.error }),
-          jsx2.jsx("button", { type: "button", className: "wbh-btn", onClick: model.reload, children: t("plugins_retry") })
-        ] });
-      } else {
-        body = jsx2.jsx(CL.CardList, {
-          h: h2,
-          React,
-          density: "D3",
-          items: model.visible,
-          keyOf: function(item) {
-            return item.id;
-          },
-          renderItem: AP.cardRenderer(deps),
-          empty: model.list.length ? t("addons_no_match") : t("plugins_no_source")
-        });
-      }
-      return jsx2.jsxs("div", {
-        className: "wb-root wbh-page wbh-addons wbh-short",
-        "data-wb-variant": props.variant,
-        children: [
-          AP.header(deps, model),
-          AP.noticeBar(jsx2, model.notice),
-          jsx2.jsx("div", { className: "wbh-main", id: "wbh-addons-main", children: body }),
-          h2(PM.PanelHost, { h: h2, React, store: model.store })
-        ]
-      });
-    }
-    module2.exports = { addonsShort };
-  }
-});
-
 // packages/shell/client/settings-wide.cjs
 var require_settings_wide = __commonJS({
   "packages/shell/client/settings-wide.cjs"(exports2, module2) {
@@ -18773,15 +17440,7 @@ var require_settings_narrow = __commonJS({
           SP.directory(jsx2, React, groups, { onOpen, defaultOpen: "first" }),
           domains.length ? null : jsx2.jsxs("div", { className: "wbh-empty-note", children: [
             jsx2.jsx("div", { className: "wbh-set-row-title", children: t("config_empty_title") }),
-            jsx2.jsx("div", { className: "wbh-hint", children: t("config_empty_desc") }),
-            jsx2.jsx("button", {
-              type: "button",
-              className: "wbh-btn",
-              onClick: function() {
-                if (props.go) props.go("addons");
-              },
-              children: t("tab_addons")
-            })
+            jsx2.jsx("div", { className: "wbh-hint", children: t("config_empty_desc") })
           ] })
         ] });
       }
@@ -18867,15 +17526,7 @@ var require_settings_compact = __commonJS({
             SP.directory(jsx2, React, groups, { onOpen, defaultOpen: "all" }),
             domains.length ? null : jsx2.jsxs("div", { className: "wbh-empty-note", children: [
               jsx2.jsx("div", { className: "wbh-set-row-title", children: t("config_empty_title") }),
-              jsx2.jsx("div", { className: "wbh-hint", children: t("config_empty_desc") }),
-              jsx2.jsx("button", {
-                type: "button",
-                className: "wbh-btn",
-                onClick: function() {
-                  if (props.go) props.go("addons");
-                },
-                children: t("tab_addons")
-              })
+              jsx2.jsx("div", { className: "wbh-hint", children: t("config_empty_desc") })
             ] })
           ] }),
           h2(PM.PanelHost, { h: h2, React, store: model.store })
@@ -21085,11 +19736,6 @@ var require_host_variants = __commonJS({
     var QueueCompact = require_queue_compact();
     var QueuePad = require_queue_pad();
     var QueueShort = require_queue_short();
-    var AddonsWide = require_addons_wide();
-    var AddonsNarrow = require_addons_narrow();
-    var AddonsCompact = require_addons_compact();
-    var AddonsPad = require_addons_pad();
-    var AddonsShort = require_addons_short();
     var SettingsWide = require_settings_wide();
     var SettingsNarrow = require_settings_narrow();
     var SettingsCompact = require_settings_compact();
@@ -21138,19 +19784,6 @@ var require_host_variants = __commonJS({
           { id: "compact", when: { maxWidth: 759 }, component: QueueCompact.queueCompact },
           { id: "narrow", when: { maxWidth: 519 }, component: QueueNarrow.queueNarrow },
           { id: "short", when: { maxHeight: 560 }, component: QueueShort.queueShort }
-        ]
-      },
-      addons: {
-        id: "addons",
-        titleKey: "tab_addons",
-        icon: "addons",
-        component: AddonsWide.addonsWide,
-        display: [
-          { id: "pad", when: { maxWidth: 899 }, component: AddonsPad.addonsPad },
-          { id: "compact", when: { maxWidth: 759 }, component: AddonsCompact.addonsCompact },
-          { id: "narrow", when: { maxWidth: 519 }, component: AddonsNarrow.addonsNarrow },
-          // 横屏手机高度不够时同样退回单列卡，避免表格被压成两条缝还保留五列。
-          { id: "short", when: { maxHeight: 560 }, component: AddonsShort.addonsShort }
         ]
       },
       config: {
@@ -34685,64 +33318,13 @@ function refreshAddons() {
   });
 }
 function AddonErrorPanel(props) {
-  var api = props.api, addon = props.addon, t = props.t;
-  var state = react.useState({ busy: "", error: "", ok: "" });
-  var view = state[0], setView = state[1];
-  function retry() {
-    setView({ busy: "retry", error: "", ok: "" });
-    HostPages.hostApi(api).call("host.addons.retryMigration", { id: addon.id }).then(function(reply) {
-      var body = reply && reply.result !== void 0 ? reply.result : reply;
-      if (body && body.ok) {
-        setView({ busy: "", error: "", ok: t("migration_retry_ok") });
-        refreshAddons();
-      } else {
-        setView({ busy: "", error: body && body.error || t("plugins_failed"), ok: "" });
-      }
-    }).catch(function(e) {
-      setView({ busy: "", error: common.errText(e), ok: "" });
-    });
-  }
-  function exportDb() {
-    setView({ busy: "export", error: "", ok: "" });
-    fetch("/workbench/api/backup/domain-db?domain=" + encodeURIComponent(addon.id)).then(function(r) {
-      if (!r.ok) {
-        return r.json().then(function(j) {
-          throw new Error(j && j.error || "HTTP " + r.status);
-        });
-      }
-      var name = addon.id + ".db";
-      var cd = r.headers.get("content-disposition") || "";
-      var hit = /filename="([^"]+)"/.exec(cd);
-      if (hit) name = hit[1];
-      return r.blob().then(function(blob) {
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement("a");
-        a.href = url;
-        a.download = name;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(function() {
-          URL.revokeObjectURL(url);
-        }, 1e3);
-      });
-    }).then(function() {
-      setView({ busy: "", error: "", ok: "" });
-    }).catch(function(e) {
-      setView({ busy: "", error: t("migration_export_failed") + "\uFF1A" + common.errText(e), ok: "" });
-    });
-  }
+  var addon = props.addon, t = props.t;
   var mig = addon.migration || null;
   return jsx.jsxs("div", { className: "wb-card", children: [
     jsx.jsx("div", { className: "wb-err", role: "alert", children: t("addon_error") + ": " + (addon.error || mig && mig.error || "") }),
     mig && !mig.ok ? jsx.jsx("div", { className: "wb-msg", style: { marginTop: 8 }, children: t("migration_failed") + "\uFF1A" + (mig.error || "\u2014") + (mig.at ? "\uFF08" + new Date(mig.at).toLocaleString() + "\uFF09" : "") }) : null,
     mig && mig.backup ? jsx.jsx("div", { className: "wb-msg", children: t("migration_backup") + "\uFF1A" + mig.backup }) : null,
-    jsx.jsxs("div", { className: "wb-actions", style: { marginTop: 12 }, children: [
-      jsx.jsx(common.Btn, { h: jsx.jsx, kind: "primary", disabled: !!view.busy, onClick: retry, children: view.busy === "retry" ? t("migration_retrying") : t("plugins_retry") }),
-      jsx.jsx(common.Btn, { h: jsx.jsx, kind: "ghost", disabled: !!view.busy, onClick: exportDb, children: view.busy === "export" ? t("migration_exporting") : t("migration_export") })
-    ] }),
-    view.error ? jsx.jsx("div", { className: "wb-err", role: "alert", style: { marginTop: 8 }, children: view.error }) : null,
-    view.ok ? jsx.jsx("div", { className: "wb-notice ok", children: view.ok }) : null
+    jsx.jsx("div", { className: "wb-msg", style: { marginTop: 8 }, children: t("migration_retry_hint") })
   ] });
 }
 var streamState = { connected: false, listeners: /* @__PURE__ */ new Set() };
@@ -35386,27 +33968,6 @@ function WorkbenchPage(props) {
   }
   if (route === "automation") {
     return jsx.jsx(AutomationPage, { h, jsx, React: react, api, lang, t, head: pageHead });
-  }
-  if (route === "addons") {
-    return h(HostVariants.PageHost, {
-      h,
-      pageId: "addons",
-      display,
-      props: {
-        jsx,
-        React: react,
-        h,
-        api: HostPages.hostApi(api),
-        t,
-        lang,
-        head: pageHead,
-        addons,
-        go,
-        openBackup: function() {
-          go("data", { tab: "backup" });
-        }
-      }
-    });
   }
   if (route === "views") {
     var InventoryPage = require_inventory_page();

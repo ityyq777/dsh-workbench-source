@@ -103,7 +103,6 @@
     "test:cloud": "node scripts/test/host/test-host-cloud-default.mjs && node scripts/test/host/test-host-account-offline.mjs",
     "test:host-data": "node scripts/test/host/test-host-data.mjs",
     "test:meta": "node scripts/test/infra/test-meta-domains.mjs",
-    "test:host-addons": "node scripts/test/host/test-host-addons.mjs",
     "test:migration-guard": "node scripts/test/infra/test-migration-guard.mjs",
     "test:data-catalog": "node scripts/test/data/test-data-catalog.mjs",
     "test:table-persistence": "node scripts/test/ui/test-table-persistence.mjs",

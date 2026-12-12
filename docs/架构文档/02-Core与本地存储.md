@@ -89,8 +89,8 @@ sequenceDiagram
     else setup 抛错
         G->>DB: ROLLBACK
         G->>M: 记失败原因
-        G->>U: 错误继续抛出，界面可重跑
-        U->>H: host.addons.retryMigration
+        G->>U: 错误继续抛出，界面显示只读原因
+        U->>H: 用户到 DSH 插件页重装该插件
     end
 ```
 

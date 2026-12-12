@@ -58,10 +58,6 @@ function settingsCompact(props) {
         domains.length ? null : jsx.jsxs("div", { className: "wbh-empty-note", children: [
           jsx.jsx("div", { className: "wbh-set-row-title", children: t("config_empty_title") }),
           jsx.jsx("div", { className: "wbh-hint", children: t("config_empty_desc") }),
-          jsx.jsx("button", {
-            type: "button", className: "wbh-btn", onClick: function () { if (props.go) props.go("addons"); },
-            children: t("tab_addons"),
-          }),
         ] }),
       ] }),
       h(PM.PanelHost, { h: h, React: React, store: model.store }),

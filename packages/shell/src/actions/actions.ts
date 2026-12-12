@@ -8,7 +8,6 @@ import { createOriginAccess } from "./origin-access.js";
 import { BUILTIN_ACTIONS } from "./builtin-actions.js";
 import { createHostDataActions } from "./host/host-data.js";
 import { createHostMetaActions } from "./host/host-meta.js";
-import { createHostAddonActions } from "./host/host-addons.js";
 import { createHostEventActions } from "./host/host-events.js";
 import { createHostRoleActions } from "./host/host-roles.js";
 import { createArgsValidator } from "./validate-hook.js";
@@ -24,8 +23,6 @@ export function createActions({
   extraMetaActions,
   builtinAutomations,
   queueRef, sessionRoles,
-  pluginCtx,
-  retryDomain,
   onHostPreferencesChanged,
 }: any) {
   /** 宿主内置的元 action 归属域（不参与备份，也不是业务插件）。 */
@@ -540,8 +537,6 @@ function schemaSnapshot(domain?: string) {
   for (const [name, def] of createHostDataActions(db, { domains, onPreferencesChanged: onHostPreferencesChanged })) META_ACTIONS.set(name, def);
   // 本机 meta 记忆层：唯一的外部读写入口（读给 ui+agent，写只给 ui）。
   for (const [name, def] of createHostMetaActions(db)) META_ACTIONS.set(name, def);
-  // 宿主「插件」页：按插件自己声明的 npm 更新来源查版本、装版本（服务缺失时降级为命令）。
-  for (const [name, def] of Object.entries(createHostAddonActions({ domains, ctx: pluginCtx, retry: retryDomain })) as Array<[string, DomainActionDef]>) META_ACTIONS.set(name, def);
   // 宿主「事件队列」页：读队列三张表 + 插件事件授权清单 + 重投/清理，重投后踢一次 drain。
   for (const [name, def] of createHostEventActions(db, queueRef || { value: null }, domains)) {
     META_ACTIONS.set(name, def);
