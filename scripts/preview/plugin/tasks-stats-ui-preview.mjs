@@ -14,7 +14,7 @@ const { createRoot } = require('react-dom/client');
 const statsView = require('./packages/addons/tasks/client/views/stats.cjs');
 const copy = require('./packages/addons/tasks/client/ui/copy.cjs');
 const styles = require('./packages/addons/tasks/client/ui/styles.cjs');
-const shellCss = require('./packages/shell/client/styles.cjs');
+const shellCss = require('./packages/shell/client/styles/styles.cjs');
 
 var DAY = 86400000;
 function day(offset) {

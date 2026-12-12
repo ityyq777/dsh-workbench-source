@@ -45,7 +45,7 @@ state=[];cursor=0;effects=[];R.Fragment='fragment';R.useLayoutEffect=R.useEffect
 const mod={exports:{}};const listeners=new Set();
 // 视图出口现在会量设备描述符并挑变体壳：这里给它固定的桌面事实，避免在 node 里触发真实 DOM 测量。
 const fixedDisplay={width:1280,height:800,aspect:1.6,orientation:'landscape',pointer:'fine',hover:true,platform:'web',safe:{top:0,right:0,bottom:0,left:0}};
-runInNewContext(readFileSync('packages/shell/client/view-outlet.cjs','utf8'),{module:mod,document:{addEventListener:(_,fn)=>listeners.add(fn),removeEventListener:(_,fn)=>listeners.delete(fn)},require:(spec)=>{
+runInNewContext(readFileSync('packages/shell/client/chrome/view-outlet.cjs','utf8'),{module:mod,document:{addEventListener:(_,fn)=>listeners.add(fn),removeEventListener:(_,fn)=>listeners.delete(fn)},require:(spec)=>{
  const name=String(spec||'');
  if(name.includes('display-variants'))return require('../../../packages/addons/lib/display-variants.cjs');
  if(name.includes('display.cjs'))return {useDisplay:()=>fixedDisplay,densityOf:()=>'comfortable'};

@@ -20,7 +20,7 @@ const require = createRequire(import.meta.url);
 const React = require("react");
 const jsxRuntime = require("react/jsx-runtime");
 const { renderToString } = require("react-dom/server");
-const DataPages = require("../../../packages/shell/client/data-pages.cjs");
+const DataPages = require("../../../packages/shell/client/pages/data/data-pages.cjs");
 
 // data-view 渲染时会把样式挂到 document.head，Node 里给个最小实现。
 globalThis.document = globalThis.document || {

@@ -59,8 +59,8 @@ function loadShell(env) {
     requestAnimationFrame(fn) { fn(); return 1; },
     cancelAnimationFrame() {},
   };
-  const display = loadCjs("packages/shell/client/display.cjs", { react: rt.React }, globals);
-  const outlet = loadCjs("packages/shell/client/view-outlet.cjs", { react: rt.React }, globals);
+  const display = loadCjs("packages/shell/client/host/display.cjs", { react: rt.React }, globals);
+  const outlet = loadCjs("packages/shell/client/chrome/view-outlet.cjs", { react: rt.React }, globals);
   return { rt, display, outlet };
 }
 
@@ -157,7 +157,7 @@ check("padBox 把键盘高度加回去，描述符与换壳键都不变", () => 
 check("keyboard 量键盘高度、识别输入框、写 --wb-kb", () => {
   const rt = createReact();
   const env = makeEnv();
-  const keyboard = loadCjs("packages/shell/client/keyboard.cjs", { react: rt.React }, { window: env.window, document: env.document });
+  const keyboard = loadCjs("packages/shell/client/host/keyboard.cjs", { react: rt.React }, { window: env.window, document: env.document });
   assert.equal(keyboard.measureInset({ innerHeight: 844, visualViewport: { height: 844, offsetTop: 0 } }), 0, "没有键盘");
   assert.equal(keyboard.measureInset({ innerHeight: 844, visualViewport: { height: 544, offsetTop: 0 } }), 300, "键盘 300");
   assert.equal(keyboard.measureInset({ innerHeight: 844, visualViewport: { height: 800, offsetTop: 24 } }), 0, "地址栏伸缩不算键盘");
@@ -188,7 +188,7 @@ check("densityOf：触控端一律 comfortable，只有够宽够高的桌面窗�
 console.log("host-display: 窄档顶栏");
 
 check("窄档菜单项：当前视图打勾，点选走与页签相同的路由", () => {
-  const wire = loadCjs("packages/shell/client/view-menu.cjs", {}, {});
+  const wire = loadCjs("packages/shell/client/chrome/view-menu.cjs", {}, {});
   const hits = [];
   const views = [{ id: "list", title: "清单" }, { id: "stats", title: "统计" }];
   const items = wire.menuItems(
@@ -203,7 +203,7 @@ check("窄档菜单项：当前视图打勾，点选走与页签相同的路由"
 });
 
 check("菜单锚点按真视口夹边：320 宽不会挤到屏幕外", () => {
-  const wire = loadCjs("packages/shell/client/view-menu.cjs", {}, {});
+  const wire = loadCjs("packages/shell/client/chrome/view-menu.cjs", {}, {});
   const anchor = wire.anchorFor({ left: 300, top: 10, bottom: 40, width: 30, height: 30 }, 3, { width: 320, height: 640 });
   assert.ok(anchor.left + anchor.width <= 320 - 8 + 0.001, "右边界夹进视口，320 宽也不横向溢出");
   assert.equal(anchor.bottom, 42, "贴在触发器下沿 2px");
@@ -214,7 +214,7 @@ check("菜单锚点按真视口夹边：320 宽不会挤到屏幕外", () => {
 check("菜单挂载点：挂在最近的 .wb-root 上，不再留在顶栏里", () => {
   // 顶栏带 backdrop-filter，自己就是一个层叠上下文；菜单留在里面会被页面里的粘性日期条
   // （z-index 1/2）压住。所以 portal 容器必须是顶栏外面的 .wb-root，而不是触发器父节点。
-  const wire = loadCjs("packages/shell/client/view-menu.cjs", {}, {});
+  const wire = loadCjs("packages/shell/client/chrome/view-menu.cjs", {}, {});
   const mk = (cls, parent) => ({
     cls,
     parent,
@@ -239,7 +239,7 @@ check("菜单挂载点：挂在最近的 .wb-root 上，不再留在顶栏里", 
 });
 
 check("壳层样式：窄档顶栏只排像素，标题不再由 @media 藏掉", () => {
-  const css = loadCjs("packages/shell/client/styles.cjs", { react: createReact().React }, {});
+  const css = loadCjs("packages/shell/client/styles/styles.cjs", { react: createReact().React }, {});
   assert.ok(css.includes(".wb-root .wb-immersive-bar.wb-bar-narrow"), "窄档顶栏走类名，不写 @media 改结构");
   assert.ok(css.includes(".wb-view-menu .wb-menu-btn"), "「⋯」触发器有自己的像素规则");
   assert.ok(css.includes("padding-bottom:var(--wb-kb,0px)"), "键盘高度只压整屏壳层下沿");

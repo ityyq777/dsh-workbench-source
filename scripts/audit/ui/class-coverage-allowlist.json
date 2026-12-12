@@ -16,47 +16,47 @@
     },
     {
       "class": "wb-device-card",
-      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/device-card.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/pages/account/device-card.cjs），补样式前先留在这里，别让新缺口混进豁免。"
     },
     {
       "class": "wb-device-copy",
-      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/device-card.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/pages/account/device-card.cjs），补样式前先留在这里，别让新缺口混进豁免。"
     },
     {
       "class": "wb-device-failed",
-      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/device-card.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/pages/account/device-card.cjs），补样式前先留在这里，别让新缺口混进豁免。"
     },
     {
       "class": "wb-device-list",
-      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/device-card.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/pages/account/device-card.cjs），补样式前先留在这里，别让新缺口混进豁免。"
     },
     {
       "class": "wb-hero-mode",
-      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/home-cards.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/pages/home/home-cards.cjs），补样式前先留在这里，别让新缺口混进豁免。"
     },
     {
       "class": "wb-home",
-      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/home-cards.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/pages/home/home-cards.cjs），补样式前先留在这里，别让新缺口混进豁免。"
     },
     {
       "class": "wb-identity",
-      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/system-tabs.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/chrome/system-tabs.cjs），补样式前先留在这里，别让新缺口混进豁免。"
     },
     {
       "class": "wb-shell",
-      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/config-form.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/pages/config/config-form.cjs），补样式前先留在这里，别让新缺口混进豁免。"
     },
     {
       "class": "wb-sync-deltas",
-      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/sync-panel.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/pages/account/sync-panel.cjs），补样式前先留在这里，别让新缺口混进豁免。"
     },
     {
       "class": "wb-sync-excluded-disc",
-      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/sync-panel.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/pages/account/sync-panel.cjs），补样式前先留在这里，别让新缺口混进豁免。"
     },
     {
       "class": "wb-sync-quiet-disc",
-      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/sync-panel.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/pages/account/sync-panel.cjs），补样式前先留在这里，别让新缺口混进豁免。"
     },
     {
       "class": "wbc-cfg-danger",
@@ -316,31 +316,31 @@
     },
     {
       "class": "wbh-cloud-block",
-      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/cloud-settings.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/pages/account/cloud-settings.cjs），补样式前先留在这里，别让新缺口混进豁免。"
     },
     {
       "class": "wbh-cloud-hint",
-      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/cloud-settings.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/pages/account/cloud-settings.cjs），补样式前先留在这里，别让新缺口混进豁免。"
     },
     {
       "class": "wbh-config-group",
-      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/host-config-domains.cjs、packages/shell/client/host-pages.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/host/host-config-domains.cjs、packages/shell/client/host/host-pages.cjs），补样式前先留在这里，别让新缺口混进豁免。"
     },
     {
       "class": "wbh-data",
-      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/data-compact.cjs、packages/shell/client/data-narrow.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/pages/data/data-compact.cjs、packages/shell/client/pages/data/data-narrow.cjs），补样式前先留在这里，别让新缺口混进豁免。"
     },
     {
       "class": "wbh-data-wide",
-      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/data-wide.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/pages/data/data-wide.cjs），补样式前先留在这里，别让新缺口混进豁免。"
     },
     {
       "class": "wbh-domain-pane-body",
-      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/host-config-domains.cjs、packages/shell/client/host-pages.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/host/host-config-domains.cjs、packages/shell/client/host/host-pages.cjs），补样式前先留在这里，别让新缺口混进豁免。"
     },
     {
       "class": "wbh-filter-list",
-      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/host-data-parts.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/host/host-data-parts.cjs），补样式前先留在这里，别让新缺口混进豁免。"
     },
     {
       "class": "wbh-pad-view",
@@ -348,35 +348,35 @@
     },
     {
       "class": "wbh-queue",
-      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/queue-cards.cjs、packages/shell/client/queue-pad.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/pages/queue/queue-cards.cjs、packages/shell/client/pages/queue/queue-pad.cjs），补样式前先留在这里，别让新缺口混进豁免。"
     },
     {
       "class": "wbh-settings",
-      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/settings-compact.cjs、packages/shell/client/settings-narrow.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/pages/config/settings-compact.cjs、packages/shell/client/pages/config/settings-narrow.cjs），补样式前先留在这里，别让新缺口混进豁免。"
     },
     {
       "class": "wbh-settings-pad",
-      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/settings-pad.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/pages/config/settings-pad.cjs），补样式前先留在这里，别让新缺口混进豁免。"
     },
     {
       "class": "wbh-short",
-      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/addons-short.cjs、packages/shell/client/queue-short.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/addons-short.cjs、packages/shell/client/pages/queue/queue-short.cjs），补样式前先留在这里，别让新缺口混进豁免。"
     },
     {
       "class": "wbh-table-card",
-      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/host-data-parts.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/host/host-data-parts.cjs），补样式前先留在这里，别让新缺口混进豁免。"
     },
     {
       "class": "wbh-theme",
-      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/theme-compact.cjs、packages/shell/client/theme-narrow.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/pages/theme/theme-compact.cjs、packages/shell/client/pages/theme/theme-narrow.cjs），补样式前先留在这里，别让新缺口混进豁免。"
     },
     {
       "class": "wbh-theme-compact",
-      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/theme-compact.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/pages/theme/theme-compact.cjs），补样式前先留在这里，别让新缺口混进豁免。"
     },
     {
       "class": "wbh-theme-wide",
-      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/theme-wide.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/pages/theme/theme-wide.cjs），补样式前先留在这里，别让新缺口混进豁免。"
     },
     {
       "class": "wbi-detail",

@@ -118,7 +118,7 @@ function boot(width) {
     removeEventListener() {},
   };
   const view = loadCjs(
-    resolve(ROOT, "packages/shell/client/automation-page.cjs"),
+    resolve(ROOT, "packages/shell/client/pages/automation/automation-page.cjs"),
     { react: rt.React },
     {
       window: windowStub,

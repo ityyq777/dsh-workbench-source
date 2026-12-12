@@ -12,8 +12,8 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const HostPages = require("../../../packages/shell/client/host-pages.cjs");
-const DomainsMod = require("../../../packages/shell/client/host-config-domains.cjs");
+const HostPages = require("../../../packages/shell/client/host/host-pages.cjs");
+const DomainsMod = require("../../../packages/shell/client/host/host-config-domains.cjs");
 const React = require("react");
 const jsxRuntime = require("react/jsx-runtime");
 const { renderToString } = require("react-dom/server");
@@ -145,7 +145,7 @@ let hasDomainsBlock = false;
 walk(HostPages.configBody(deps, noopView), (node) => { if (node.type === DomainsMod.DomainsConfig) hasDomainsBlock = true; });
 assert.ok(hasDomainsBlock, "配置页必须挂载业务域配置区块，否则插件配置下线后无处可配");
 assert.ok(
-  elements(HostPages.configBody(deps, noopView), n => n.type === require("../../../packages/shell/client/cloud-settings.cjs")).length === 0,
+  elements(HostPages.configBody(deps, noopView), n => n.type === require("../../../packages/shell/client/pages/account/cloud-settings.cjs")).length === 0,
   "云端设置卡必须移进宿主项，不能再作为页面顶层卡片",
 );
 
@@ -212,7 +212,7 @@ const addons = [
   },
   { id: "two", title: "two", version: "1", backup: { export: true }, tableDefs: [{ name: "items", label: "条目", persistence: "persistent" }] },
 ];
-const backupTab = require("../../../packages/shell/client/backup-tab.cjs")(reactStub(), fakeJsx).BackupTab;
+const backupTab = require("../../../packages/shell/client/pages/data/backup-tab.cjs")(reactStub(), fakeJsx).BackupTab;
 const previousFetch = globalThis.fetch;
 const urls = [];
 globalThis.fetch = async (url) => { urls.push(url); return { ok: false, status: 400, json: async () => ({}) }; };
@@ -246,7 +246,7 @@ try {
 } finally { globalThis.fetch = previousFetch; }
 
 // 配置卡读取已保存模式，选择草稿不写入；只有保存按钮提交连接参数。
-const CloudSettings = require("../../../packages/shell/client/cloud-settings.cjs");
+const CloudSettings = require("../../../packages/shell/client/pages/account/cloud-settings.cjs");
 assert.ok(configHtml.includes("wbh-cloud-block"), "配置页必须挂载云端类型编辑器（折叠块内 bare 渲染）");
 function mountHooks() {
   const state = [];
@@ -377,7 +377,7 @@ for (const saved of [undefined, 'none', 'private', 'shared']) {
 
 // 账号与同步页：状态在 account-page.cjs 的容器里，壳按屏宽由 host-variants.cjs 裁决。
 // 这里只验证「取数口径」与「三档壳各自画出什么」，不测样式像素（样式在 test:host-narrow-pages）。
-const AccountPageMod = require("../../../packages/shell/client/account-page.cjs");
+const AccountPageMod = require("../../../packages/shell/client/pages/account/account-page.cjs");
 function accountTree(mount, api, extra) {
   const opts = extra || {};
   const props = {
@@ -496,7 +496,7 @@ for (const [mark, name] of [["sync_panel_title", "同步与冲突"], ["device_cu
 
 
 // Action 权限页：状态在 actions-page.cjs 的容器里，宽档复用共享双栏视图，窄档换成卡片流。
-const ActionsPageMod = require("../../../packages/shell/client/actions-page.cjs");
+const ActionsPageMod = require("../../../packages/shell/client/pages/actions/actions-page.cjs");
 function actionsTree(mount, api, extra) {
   const opts = extra || {};
   const props = {
@@ -598,7 +598,7 @@ const ACTION_ROSTER = {
   assert.deepEqual(originNames.map(n => n.children), ["ui", "agent"], "测试垫片里没有文案表，来源名要降级回原始 id 而不能是空标签");
   assert.equal(elements(detail, n => /wbh-origin-desc/.test(String(n.props?.className || ""))).length, 2, "每个来源行都留说明位");
   // 真实文案：四条来源在两种语言里都要有名称与说明，否则线上又退回裸 id。
-  const LOCALE = require("../../../packages/shell/client/locale.cjs");
+  const LOCALE = require("../../../packages/shell/client/locale/locale.cjs");
   for (const origin of ["ui", "plugin", "agent", "sync"]) {
     for (const lang of ["zh", "en"]) {
       assert.ok(LOCALE[lang]["action_origin_" + origin], "locale 缺少来源名 " + lang + ":" + origin);
@@ -691,7 +691,7 @@ assert.ok(paneHtml.includes("wb-disc"), "分组应复用共享折叠面板（<de
 assert.ok(paneHtml.includes("恢复默认"), "被覆盖的配置项应给出恢复默认入口");
 
 // 懒加载口径：只对选中的域发 wb.configCenterGet，mount 时不能把每个域都拉一遍。
-const domainsSrc = require("node:fs").readFileSync(new URL("../../../packages/shell/client/host-config-domains.cjs", import.meta.url), "utf8");
+const domainsSrc = require("node:fs").readFileSync(new URL("../../../packages/shell/client/host/host-config-domains.cjs", import.meta.url), "utf8");
 assert.ok(!/domains\.forEach\(function \(item\) \{ loadDomain/.test(domainsSrc), "不得在 mount 时并发读取所有域");
 assert.ok(domainsSrc.includes("if (data[selected]) return;"), "切回已加载的域应命中缓存，不再请求");
 assert.ok(domainsSrc.includes('var HOST_KEY = "wb-shell"'), "宿主项使用固定 key");
@@ -700,7 +700,7 @@ assert.ok(!domainsSrc.includes("localStorage"), "不再记忆上次选中的域�
 assert.ok(domainsSrc.includes("if (!selected || selected === hostKey) return;"), "宿主项的数据由 host-pages 读取，不能发 configCenterGet");
 
 // 主从布局样式：窄屏退化到 chips、只用主题 token。
-const hostCss = require("../../../packages/shell/client/styles.cjs");
+const hostCss = require("../../../packages/shell/client/styles/styles.cjs");
 assert.ok(hostCss.includes(".wbh-domains-split{display:grid;grid-template-columns:minmax(0,212px) minmax(0,1fr)"), "左栏应为 212px 级固定列");
 assert.ok(hostCss.includes("@media (max-width:900px)") && hostCss.includes(".wbh-domain-list{flex-direction:row"), "≤900px 应退化为横向 chips");
 assert.ok(hostCss.includes(".wb-disc>summary"), "折叠面板共享样式必须随宿主样式一起注入");

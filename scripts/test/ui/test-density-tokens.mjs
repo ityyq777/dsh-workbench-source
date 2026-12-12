@@ -93,7 +93,7 @@ check("只用 visual-tokens 的插件也能拿到密度映射", () => {
 });
 
 check("宿主全局样式已注入密度 token", () => {
-  const css = require("../../../packages/shell/client/styles.cjs");
+  const css = require("../../../packages/shell/client/styles/styles.cjs");
   assert.match(css, /\[data-wb-density="compact"\]/);
 });
 
@@ -101,7 +101,7 @@ check("paint 把密度与指针同时写到视图容器与 <html>（弹层与顶
   const html = { dataset: {}, style: { data: {}, setProperty(k, v) { this.data[k] = v; } } };
   const box = { dataset: {}, style: { data: {}, setProperty(k, v) { this.data[k] = v; } } };
   const documentStub = { documentElement: html, createElement: () => ({ style: {}, setAttribute() {} }), body: { appendChild() {} } };
-  const display = loadCjs("packages/shell/client/display.cjs", { react: createReact().React }, {
+  const display = loadCjs("packages/shell/client/host/display.cjs", { react: createReact().React }, {
     document: documentStub,
     navigator: { userAgent: "Mozilla/5.0 (iPhone) Safari" },
     window: { matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }), getComputedStyle: () => ({}) },

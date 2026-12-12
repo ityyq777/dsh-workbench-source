@@ -12,10 +12,10 @@ for (const f of viewFiles){const lines=readFileSync('packages/addons/tasks/clien
 const bundle=await build({entryPoints:['scripts/preview/fixtures/filter-bar-ui-fixture.cjs'],bundle:true,write:false,format:'iife',platform:'browser',logLevel:'silent'});
 console.log('Filter bar source and browser bundle PASS');
 if(process.argv.includes('--serve')){
- const hostStyles=readFileSync('packages/shell/client/styles.cjs','utf8');
+ const hostStyles=readFileSync('packages/shell/client/styles/styles.cjs','utf8');
  const {createRequire}=await import('node:module');
  const require=createRequire(import.meta.url);
- const css=require('../../../packages/shell/client/styles.cjs');
+ const css=require('../../../packages/shell/client/styles/styles.cjs');
  assert.ok(hostStyles.includes('.wb-immersive-main'));
  const server=createServer((req,res)=>{
   if(req.url==='/mobile'){res.setHeader('Content-Type','text/html');res.end('<!doctype html><title>375px filter fixture</title><iframe title="375px task view" src="/?host=dark" style="width:375px;height:780px;border:0"></iframe>');return;}

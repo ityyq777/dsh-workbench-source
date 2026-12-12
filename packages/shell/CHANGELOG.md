@@ -1,7 +1,22 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.41（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.42（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.35.42 — 2026-12-12
+
+把宿主的客户端源码 `packages/shell/client` 从扁平 97 个文件按功能拆成子目录，只做纯路径迁移，行为不变。
+
+- 分组：`host/`（宿主页框架与显示裁决）、`chrome/`（顶栏、页签、视图菜单、插槽等外壳）、`parts/`（面板
+  图标、标题文案一类小组件）、`styles/`、`locale/`，以及按页面归类的 `pages/{home,views,data,queue,actions,
+  audit,config,theme,account,automation}`；根目录只留白名单入口 `client.src.cjs` 与构建产物 `client.js`。
+- 迁移：95 个文件 `git mv`，291 处内部 `require`、241 处脚本与文档里的路径引用用脚本批量重写（相对
+  路径按新旧位置重算，不靠人肉替换）；`scripts/structure-map.json` 的 `shell/client-automation` scope
+  换成覆盖整棵树的 `shell/client`，`entries` 只放 `client.src.cjs`、`generated` 放 `client.js`。
+- 测试：`test-event-queue-page` / `test-host-conflict-ui` 里对源码 `require` 的字面量断言改成不依赖目录
+  深度的正则（`(?:../)*` 前缀），`test-structure` 的基线补登根目录两个文件，`view-tabs.test.mjs`
+  随入口一起上跳一层；顺带修正 `test-agent-access-ui` 里两处下线插件页后遗留的陈旧断言（首页卡 11 → 10、
+  路由 `require` 路径）。
 
 ## 0.35.41 — 2026-12-12
 

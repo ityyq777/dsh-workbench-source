@@ -725,9 +725,9 @@ var require_locale = __commonJS({
   }
 });
 
-// packages/shell/client/pages-locale.cjs
+// packages/shell/client/locale/pages-locale.cjs
 var require_pages_locale = __commonJS({
-  "packages/shell/client/pages-locale.cjs"(exports2, module2) {
+  "packages/shell/client/locale/pages-locale.cjs"(exports2, module2) {
     "use strict";
     var PAGE_LOCALE = {
       zh: {
@@ -889,9 +889,9 @@ var require_pages_locale = __commonJS({
   }
 });
 
-// packages/shell/client/locale.cjs
+// packages/shell/client/locale/locale.cjs
 var require_locale2 = __commonJS({
-  "packages/shell/client/locale.cjs"(exports2, module2) {
+  "packages/shell/client/locale/locale.cjs"(exports2, module2) {
     "use strict";
     var LOCALE2 = {
       zh: {
@@ -5598,9 +5598,9 @@ var require_sticky_bar = __commonJS({
   }
 });
 
-// packages/shell/client/pages-styles.cjs
+// packages/shell/client/styles/pages-styles.cjs
 var require_pages_styles = __commonJS({
-  "packages/shell/client/pages-styles.cjs"(exports2, module2) {
+  "packages/shell/client/styles/pages-styles.cjs"(exports2, module2) {
     "use strict";
     var CSS2 = [
       // —— 通用小件 ——
@@ -5674,9 +5674,9 @@ var require_pages_styles = __commonJS({
   }
 });
 
-// packages/shell/client/narrow-shell-styles.cjs
+// packages/shell/client/styles/narrow-shell-styles.cjs
 var require_narrow_shell_styles = __commonJS({
-  "packages/shell/client/narrow-shell-styles.cjs"(exports2, module2) {
+  "packages/shell/client/styles/narrow-shell-styles.cjs"(exports2, module2) {
     "use strict";
     var CL = require_card_list();
     var DS = require_drawer_sheet();
@@ -5841,9 +5841,9 @@ var require_narrow_shell_styles = __commonJS({
   }
 });
 
-// packages/shell/client/styles.cjs
+// packages/shell/client/styles/styles.cjs
 var require_styles3 = __commonJS({
-  "packages/shell/client/styles.cjs"(exports2, module2) {
+  "packages/shell/client/styles/styles.cjs"(exports2, module2) {
     "use strict";
     var SW = require_switch();
     var NF = require_number_field();
@@ -6972,9 +6972,9 @@ var init_refresh_cw = __esm({
   }
 });
 
-// packages/shell/client/host-icons.cjs
+// packages/shell/client/host/host-icons.cjs
 var require_host_icons = __commonJS({
-  "packages/shell/client/host-icons.cjs"(exports2, module2) {
+  "packages/shell/client/host/host-icons.cjs"(exports2, module2) {
     "use strict";
     var ICONS = {
       // 首页与主题页是 10 个内置页里最早进注册表的两页，图标一直缺登记，
@@ -7000,9 +7000,9 @@ var require_host_icons = __commonJS({
   }
 });
 
-// packages/shell/client/panellist-icon.cjs
+// packages/shell/client/parts/panellist-icon.cjs
 var require_panellist_icon = __commonJS({
-  "packages/shell/client/panellist-icon.cjs"(exports2, module2) {
+  "packages/shell/client/parts/panellist-icon.cjs"(exports2, module2) {
     "use strict";
     module2.exports = function PanellistIcon(h2) {
       return function Icon2(props) {
@@ -7020,9 +7020,9 @@ var require_panellist_icon = __commonJS({
   }
 });
 
-// packages/shell/client/addon-nav.cjs
+// packages/shell/client/chrome/addon-nav.cjs
 var require_addon_nav = __commonJS({
-  "packages/shell/client/addon-nav.cjs"(exports2, module2) {
+  "packages/shell/client/chrome/addon-nav.cjs"(exports2, module2) {
     "use strict";
     module2.exports = function createAddonNav() {
       var hook = null;
@@ -8328,9 +8328,9 @@ var require_action_schema_view = __commonJS({
   }
 });
 
-// packages/shell/client/actions-wide.cjs
+// packages/shell/client/pages/actions/actions-wide.cjs
 var require_actions_wide = __commonJS({
-  "packages/shell/client/actions-wide.cjs"(exports2, module2) {
+  "packages/shell/client/pages/actions/actions-wide.cjs"(exports2, module2) {
     "use strict";
     var createActionSchemaView = require_action_schema_view();
     var ACTION_SCHEMA_VIEW = null;
@@ -8370,9 +8370,9 @@ var require_actions_wide = __commonJS({
   }
 });
 
-// packages/shell/client/system-pages.cjs
+// packages/shell/client/chrome/system-pages.cjs
 var require_system_pages = __commonJS({
-  "packages/shell/client/system-pages.cjs"(exports2, module2) {
+  "packages/shell/client/chrome/system-pages.cjs"(exports2, module2) {
     "use strict";
     function actionsPage(deps) {
       return require_actions_wide().actionsWide(deps);
@@ -8399,9 +8399,9 @@ var require_system_pages = __commonJS({
   }
 });
 
-// packages/shell/client/title-text.cjs
+// packages/shell/client/parts/title-text.cjs
 var require_title_text = __commonJS({
-  "packages/shell/client/title-text.cjs"(exports2, module2) {
+  "packages/shell/client/parts/title-text.cjs"(exports2, module2) {
     "use strict";
     function pickTitle2(title, lang) {
       if (!title) return "";
@@ -9844,9 +9844,9 @@ var require_data_view = __commonJS({
   }
 });
 
-// packages/shell/client/cloud-settings.cjs
+// packages/shell/client/pages/account/cloud-settings.cjs
 var require_cloud_settings = __commonJS({
-  "packages/shell/client/cloud-settings.cjs"(exports2, module2) {
+  "packages/shell/client/pages/account/cloud-settings.cjs"(exports2, module2) {
     "use strict";
     var MODES = ["none", "private", "shared"];
     module2.exports = function CloudSettings(props) {
@@ -10052,9 +10052,9 @@ var require_cloud_settings = __commonJS({
   }
 });
 
-// packages/shell/client/config-condition.cjs
+// packages/shell/client/pages/config/config-condition.cjs
 var require_config_condition = __commonJS({
-  "packages/shell/client/config-condition.cjs"(exports2, module2) {
+  "packages/shell/client/pages/config/config-condition.cjs"(exports2, module2) {
     "use strict";
     function conditionsOf(item) {
       var raw = item && item.condition;
@@ -10091,9 +10091,9 @@ var require_config_condition = __commonJS({
   }
 });
 
-// packages/shell/client/config-draft.cjs
+// packages/shell/client/pages/config/config-draft.cjs
 var require_config_draft = __commonJS({
-  "packages/shell/client/config-draft.cjs"(exports2, module2) {
+  "packages/shell/client/pages/config/config-draft.cjs"(exports2, module2) {
     "use strict";
     var DEFAULT_DELAY = 400;
     function createCommitQueue(options) {
@@ -10142,9 +10142,9 @@ var require_config_draft = __commonJS({
   }
 });
 
-// packages/shell/client/config-form.cjs
+// packages/shell/client/pages/config/config-form.cjs
 var require_config_form = __commonJS({
-  "packages/shell/client/config-form.cjs"(exports2, module2) {
+  "packages/shell/client/pages/config/config-form.cjs"(exports2, module2) {
     "use strict";
     var pickTitle2 = require_title_text().pickTitle;
     var React = require("react");
@@ -10718,9 +10718,9 @@ var require_client_common = __commonJS({
   }
 });
 
-// packages/shell/client/host-config-domains.cjs
+// packages/shell/client/host/host-config-domains.cjs
 var require_host_config_domains = __commonJS({
-  "packages/shell/client/host-config-domains.cjs"(exports2, module2) {
+  "packages/shell/client/host/host-config-domains.cjs"(exports2, module2) {
     "use strict";
     var pickTitle2 = require_title_text().pickTitle;
     var React = require("react");
@@ -11060,9 +11060,9 @@ var require_host_config_domains = __commonJS({
   }
 });
 
-// packages/shell/client/host-pages.cjs
+// packages/shell/client/host/host-pages.cjs
 var require_host_pages = __commonJS({
-  "packages/shell/client/host-pages.cjs"(exports2, module2) {
+  "packages/shell/client/host/host-pages.cjs"(exports2, module2) {
     "use strict";
     var pickTitle2 = require_title_text().pickTitle;
     var React = require("react");
@@ -12081,9 +12081,9 @@ var init_arrow_left = __esm({
   }
 });
 
-// packages/shell/client/host-data-parts.cjs
+// packages/shell/client/host/host-data-parts.cjs
 var require_host_data_parts = __commonJS({
-  "packages/shell/client/host-data-parts.cjs"(exports2, module2) {
+  "packages/shell/client/host/host-data-parts.cjs"(exports2, module2) {
     "use strict";
     var CL = require_card_list();
     var SP = require_state_panel();
@@ -12609,9 +12609,9 @@ var init_layout_list = __esm({
   }
 });
 
-// packages/shell/client/home-cards.cjs
+// packages/shell/client/pages/home/home-cards.cjs
 var require_home_cards = __commonJS({
-  "packages/shell/client/home-cards.cjs"(exports2, module2) {
+  "packages/shell/client/pages/home/home-cards.cjs"(exports2, module2) {
     "use strict";
     var MODES = ["standard", "small", "list"];
     var STORE_KEY = "wb.home.cardMode";
@@ -12812,9 +12812,9 @@ var require_home_cards = __commonJS({
   }
 });
 
-// packages/shell/client/home-wide.cjs
+// packages/shell/client/pages/home/home-wide.cjs
 var require_home_wide = __commonJS({
-  "packages/shell/client/home-wide.cjs"(exports2, module2) {
+  "packages/shell/client/pages/home/home-wide.cjs"(exports2, module2) {
     "use strict";
     var HomeCards2 = require_home_cards();
     function homeWide(props) {
@@ -12824,9 +12824,9 @@ var require_home_wide = __commonJS({
   }
 });
 
-// packages/shell/client/home-categories.cjs
+// packages/shell/client/pages/home/home-categories.cjs
 var require_home_categories = __commonJS({
-  "packages/shell/client/home-categories.cjs"(exports2, module2) {
+  "packages/shell/client/pages/home/home-categories.cjs"(exports2, module2) {
     "use strict";
     var pickTitle2 = require_title_text().pickTitle;
     function categoryTitle(cat, t, lang) {
@@ -12893,9 +12893,9 @@ var require_home_categories = __commonJS({
   }
 });
 
-// packages/shell/client/home-layout.cjs
+// packages/shell/client/pages/home/home-layout.cjs
 var require_home_layout = __commonJS({
-  "packages/shell/client/home-layout.cjs"(exports2, module2) {
+  "packages/shell/client/pages/home/home-layout.cjs"(exports2, module2) {
     "use strict";
     var homeCategories = require_home_categories();
     var MAX_PINS = 3;
@@ -13221,9 +13221,9 @@ var init_contrast = __esm({
   }
 });
 
-// packages/shell/client/home-parts.cjs
+// packages/shell/client/pages/home/home-parts.cjs
 var require_home_parts = __commonJS({
-  "packages/shell/client/home-parts.cjs"(exports2, module2) {
+  "packages/shell/client/pages/home/home-parts.cjs"(exports2, module2) {
     "use strict";
     var TitleText = require_title_text();
     var ICONS = {
@@ -13355,9 +13355,9 @@ var require_home_parts = __commonJS({
   }
 });
 
-// packages/shell/client/home-narrow.cjs
+// packages/shell/client/pages/home/home-narrow.cjs
 var require_home_narrow = __commonJS({
-  "packages/shell/client/home-narrow.cjs"(exports2, module2) {
+  "packages/shell/client/pages/home/home-narrow.cjs"(exports2, module2) {
     "use strict";
     var HomeLayout2 = require_home_layout();
     var HomeParts = require_home_parts();
@@ -13664,9 +13664,9 @@ var require_home_narrow = __commonJS({
   }
 });
 
-// packages/shell/client/home-compact.cjs
+// packages/shell/client/pages/home/home-compact.cjs
 var require_home_compact = __commonJS({
-  "packages/shell/client/home-compact.cjs"(exports2, module2) {
+  "packages/shell/client/pages/home/home-compact.cjs"(exports2, module2) {
     "use strict";
     var HomeLayout2 = require_home_layout();
     var HomeParts = require_home_parts();
@@ -13764,9 +13764,9 @@ var require_home_compact = __commonJS({
   }
 });
 
-// packages/shell/client/views-inventory.cjs
+// packages/shell/client/pages/views/views-inventory.cjs
 var require_views_inventory = __commonJS({
-  "packages/shell/client/views-inventory.cjs"(exports2, module2) {
+  "packages/shell/client/pages/views/views-inventory.cjs"(exports2, module2) {
     "use strict";
     var pickTitle2 = require_title_text().pickTitle;
     var engine = require_display_variants();
@@ -14159,9 +14159,9 @@ var require_views_inventory = __commonJS({
   }
 });
 
-// packages/shell/client/views-parts.cjs
+// packages/shell/client/pages/views/views-parts.cjs
 var require_views_parts = __commonJS({
-  "packages/shell/client/views-parts.cjs"(exports2, module2) {
+  "packages/shell/client/pages/views/views-parts.cjs"(exports2, module2) {
     "use strict";
     var engine = require_display_variants();
     var StatePanel = require_state_panel();
@@ -14489,9 +14489,9 @@ var require_split_panel = __commonJS({
   }
 });
 
-// packages/shell/client/views-wide.cjs
+// packages/shell/client/pages/views/views-wide.cjs
 var require_views_wide = __commonJS({
-  "packages/shell/client/views-wide.cjs"(exports2, module2) {
+  "packages/shell/client/pages/views/views-wide.cjs"(exports2, module2) {
     "use strict";
     var Parts = require_views_parts();
     var HomeParts = require_home_parts();
@@ -14710,9 +14710,9 @@ var require_views_wide = __commonJS({
   }
 });
 
-// packages/shell/client/views-list.cjs
+// packages/shell/client/pages/views/views-list.cjs
 var require_views_list = __commonJS({
-  "packages/shell/client/views-list.cjs"(exports2, module2) {
+  "packages/shell/client/pages/views/views-list.cjs"(exports2, module2) {
     "use strict";
     var Parts = require_views_parts();
     var HomeParts = require_home_parts();
@@ -15091,9 +15091,9 @@ var require_views_list = __commonJS({
   }
 });
 
-// packages/shell/client/views-narrow.cjs
+// packages/shell/client/pages/views/views-narrow.cjs
 var require_views_narrow = __commonJS({
-  "packages/shell/client/views-narrow.cjs"(exports2, module2) {
+  "packages/shell/client/pages/views/views-narrow.cjs"(exports2, module2) {
     "use strict";
     var ViewsList = require_views_list();
     var viewsNarrow = ViewsList.createViewsList({ density: "D1", showTitle: false });
@@ -15101,9 +15101,9 @@ var require_views_narrow = __commonJS({
   }
 });
 
-// packages/shell/client/views-compact.cjs
+// packages/shell/client/pages/views/views-compact.cjs
 var require_views_compact = __commonJS({
-  "packages/shell/client/views-compact.cjs"(exports2, module2) {
+  "packages/shell/client/pages/views/views-compact.cjs"(exports2, module2) {
     "use strict";
     var ViewsList = require_views_list();
     var viewsCompact = ViewsList.createViewsList({ density: "D2", showTitle: true });
@@ -15111,9 +15111,9 @@ var require_views_compact = __commonJS({
   }
 });
 
-// packages/shell/client/views-pad.cjs
+// packages/shell/client/pages/views/views-pad.cjs
 var require_views_pad = __commonJS({
-  "packages/shell/client/views-pad.cjs"(exports2, module2) {
+  "packages/shell/client/pages/views/views-pad.cjs"(exports2, module2) {
     "use strict";
     var Parts = require_views_parts();
     var HomeParts = require_home_parts();
@@ -15314,9 +15314,9 @@ var require_views_pad = __commonJS({
   }
 });
 
-// packages/shell/client/data-wide.cjs
+// packages/shell/client/pages/data/data-wide.cjs
 var require_data_wide = __commonJS({
-  "packages/shell/client/data-wide.cjs"(exports2, module2) {
+  "packages/shell/client/pages/data/data-wide.cjs"(exports2, module2) {
     "use strict";
     var HostPages2 = require_host_pages();
     function dataWide(props) {
@@ -15331,9 +15331,9 @@ var require_data_wide = __commonJS({
   }
 });
 
-// packages/shell/client/data-narrow.cjs
+// packages/shell/client/pages/data/data-narrow.cjs
 var require_data_narrow = __commonJS({
-  "packages/shell/client/data-narrow.cjs"(exports2, module2) {
+  "packages/shell/client/pages/data/data-narrow.cjs"(exports2, module2) {
     "use strict";
     var Parts = require_host_data_parts();
     var TitleText = require_title_text();
@@ -15448,9 +15448,9 @@ var require_data_narrow = __commonJS({
   }
 });
 
-// packages/shell/client/data-compact.cjs
+// packages/shell/client/pages/data/data-compact.cjs
 var require_data_compact = __commonJS({
-  "packages/shell/client/data-compact.cjs"(exports2, module2) {
+  "packages/shell/client/pages/data/data-compact.cjs"(exports2, module2) {
     "use strict";
     var Parts = require_host_data_parts();
     var TitleText = require_title_text();
@@ -15542,9 +15542,9 @@ var require_data_compact = __commonJS({
   }
 });
 
-// packages/shell/client/data-pad.cjs
+// packages/shell/client/pages/data/data-pad.cjs
 var require_data_pad = __commonJS({
-  "packages/shell/client/data-pad.cjs"(exports2, module2) {
+  "packages/shell/client/pages/data/data-pad.cjs"(exports2, module2) {
     "use strict";
     var Parts = require_host_data_parts();
     var PM = require_panel_host();
@@ -15616,9 +15616,9 @@ var require_data_pad = __commonJS({
   }
 });
 
-// packages/shell/client/event-payload-overlay.cjs
+// packages/shell/client/pages/queue/event-payload-overlay.cjs
 var require_event_payload_overlay = __commonJS({
-  "packages/shell/client/event-payload-overlay.cjs"(exports2, module2) {
+  "packages/shell/client/pages/queue/event-payload-overlay.cjs"(exports2, module2) {
     "use strict";
     var createOverlay = require_overlay();
     var createCommon = require_client_common();
@@ -15743,9 +15743,9 @@ var require_event_payload_overlay = __commonJS({
   }
 });
 
-// packages/shell/client/event-queue-page.cjs
+// packages/shell/client/pages/queue/event-queue-page.cjs
 var require_event_queue_page = __commonJS({
-  "packages/shell/client/event-queue-page.cjs"(exports2, module2) {
+  "packages/shell/client/pages/queue/event-queue-page.cjs"(exports2, module2) {
     "use strict";
     var pickTitle2 = require_title_text().pickTitle;
     var PayloadOverlay = require_event_payload_overlay().PayloadOverlay;
@@ -16306,9 +16306,9 @@ var require_event_queue_page = __commonJS({
   }
 });
 
-// packages/shell/client/queue-wide.cjs
+// packages/shell/client/pages/queue/queue-wide.cjs
 var require_queue_wide = __commonJS({
-  "packages/shell/client/queue-wide.cjs"(exports2, module2) {
+  "packages/shell/client/pages/queue/queue-wide.cjs"(exports2, module2) {
     "use strict";
     var QueuePage2 = require_event_queue_page();
     function queueWide(props) {
@@ -16328,9 +16328,9 @@ var require_queue_wide = __commonJS({
   }
 });
 
-// packages/shell/client/queue-cards.cjs
+// packages/shell/client/pages/queue/queue-cards.cjs
 var require_queue_cards = __commonJS({
-  "packages/shell/client/queue-cards.cjs"(exports2, module2) {
+  "packages/shell/client/pages/queue/queue-cards.cjs"(exports2, module2) {
     "use strict";
     var Parts = require_host_data_parts();
     var PM = require_panel_host();
@@ -16608,9 +16608,9 @@ var require_queue_cards = __commonJS({
   }
 });
 
-// packages/shell/client/queue-narrow.cjs
+// packages/shell/client/pages/queue/queue-narrow.cjs
 var require_queue_narrow = __commonJS({
-  "packages/shell/client/queue-narrow.cjs"(exports2, module2) {
+  "packages/shell/client/pages/queue/queue-narrow.cjs"(exports2, module2) {
     "use strict";
     var Cards = require_queue_cards();
     var queueNarrow = Cards.createQueueCards({ className: "" });
@@ -16618,9 +16618,9 @@ var require_queue_narrow = __commonJS({
   }
 });
 
-// packages/shell/client/queue-compact.cjs
+// packages/shell/client/pages/queue/queue-compact.cjs
 var require_queue_compact = __commonJS({
-  "packages/shell/client/queue-compact.cjs"(exports2, module2) {
+  "packages/shell/client/pages/queue/queue-compact.cjs"(exports2, module2) {
     "use strict";
     var Cards = require_queue_cards();
     var queueCompact = Cards.createQueueCards({ className: "wbh-compact" });
@@ -16628,9 +16628,9 @@ var require_queue_compact = __commonJS({
   }
 });
 
-// packages/shell/client/queue-pad.cjs
+// packages/shell/client/pages/queue/queue-pad.cjs
 var require_queue_pad = __commonJS({
-  "packages/shell/client/queue-pad.cjs"(exports2, module2) {
+  "packages/shell/client/pages/queue/queue-pad.cjs"(exports2, module2) {
     "use strict";
     var Cards = require_queue_cards();
     var SP = require_state_panel();
@@ -16728,9 +16728,9 @@ var require_queue_pad = __commonJS({
   }
 });
 
-// packages/shell/client/queue-short.cjs
+// packages/shell/client/pages/queue/queue-short.cjs
 var require_queue_short = __commonJS({
-  "packages/shell/client/queue-short.cjs"(exports2, module2) {
+  "packages/shell/client/pages/queue/queue-short.cjs"(exports2, module2) {
     "use strict";
     var Cards = require_queue_cards();
     var queueShort = Cards.createQueueCards({ className: "wbh-short" });
@@ -16738,9 +16738,9 @@ var require_queue_short = __commonJS({
   }
 });
 
-// packages/shell/client/settings-wide.cjs
+// packages/shell/client/pages/config/settings-wide.cjs
 var require_settings_wide = __commonJS({
-  "packages/shell/client/settings-wide.cjs"(exports2, module2) {
+  "packages/shell/client/pages/config/settings-wide.cjs"(exports2, module2) {
     "use strict";
     var HostPages2 = require_host_pages();
     function settingsWide(props) {
@@ -16750,9 +16750,9 @@ var require_settings_wide = __commonJS({
   }
 });
 
-// packages/shell/client/settings-parts.cjs
+// packages/shell/client/pages/config/settings-parts.cjs
 var require_settings_parts = __commonJS({
-  "packages/shell/client/settings-parts.cjs"(exports2, module2) {
+  "packages/shell/client/pages/config/settings-parts.cjs"(exports2, module2) {
     "use strict";
     var SF = require_section_fold();
     var DomainsMod = require_host_config_domains();
@@ -16879,9 +16879,9 @@ var require_settings_parts = __commonJS({
   }
 });
 
-// packages/shell/client/backup-flow.cjs
+// packages/shell/client/pages/data/backup-flow.cjs
 var require_backup_flow = __commonJS({
-  "packages/shell/client/backup-flow.cjs"(exports2, module2) {
+  "packages/shell/client/pages/data/backup-flow.cjs"(exports2, module2) {
     "use strict";
     var steps = require_stepper();
     var SB = require_sticky_bar();
@@ -17203,9 +17203,9 @@ var require_backup_flow = __commonJS({
   }
 });
 
-// packages/shell/client/settings-model.cjs
+// packages/shell/client/pages/config/settings-model.cjs
 var require_settings_model = __commonJS({
-  "packages/shell/client/settings-model.cjs"(exports2, module2) {
+  "packages/shell/client/pages/config/settings-model.cjs"(exports2, module2) {
     "use strict";
     var React = require("react");
     var PM = require_panel_host();
@@ -17398,9 +17398,9 @@ var require_settings_model = __commonJS({
   }
 });
 
-// packages/shell/client/settings-narrow.cjs
+// packages/shell/client/pages/config/settings-narrow.cjs
 var require_settings_narrow = __commonJS({
-  "packages/shell/client/settings-narrow.cjs"(exports2, module2) {
+  "packages/shell/client/pages/config/settings-narrow.cjs"(exports2, module2) {
     "use strict";
     var PM = require_panel_host();
     var HP = require_home_parts();
@@ -17470,9 +17470,9 @@ var require_settings_narrow = __commonJS({
   }
 });
 
-// packages/shell/client/settings-compact.cjs
+// packages/shell/client/pages/config/settings-compact.cjs
 var require_settings_compact = __commonJS({
-  "packages/shell/client/settings-compact.cjs"(exports2, module2) {
+  "packages/shell/client/pages/config/settings-compact.cjs"(exports2, module2) {
     "use strict";
     var PM = require_panel_host();
     var HP = require_home_parts();
@@ -17688,9 +17688,9 @@ var require_scroll_strip = __commonJS({
   }
 });
 
-// packages/shell/client/settings-pad.cjs
+// packages/shell/client/pages/config/settings-pad.cjs
 var require_settings_pad = __commonJS({
-  "packages/shell/client/settings-pad.cjs"(exports2, module2) {
+  "packages/shell/client/pages/config/settings-pad.cjs"(exports2, module2) {
     "use strict";
     var SS = require_scroll_strip();
     var PM = require_panel_host();
@@ -17786,9 +17786,9 @@ var require_settings_pad = __commonJS({
   }
 });
 
-// packages/shell/client/theme-model.cjs
+// packages/shell/client/pages/theme/theme-model.cjs
 var require_theme_model = __commonJS({
-  "packages/shell/client/theme-model.cjs"(exports2, module2) {
+  "packages/shell/client/pages/theme/theme-model.cjs"(exports2, module2) {
     "use strict";
     var React = require("react");
     var GROUPS = [
@@ -17897,9 +17897,9 @@ var require_theme_model = __commonJS({
   }
 });
 
-// packages/shell/client/theme-parts.cjs
+// packages/shell/client/pages/theme/theme-parts.cjs
 var require_theme_parts = __commonJS({
-  "packages/shell/client/theme-parts.cjs"(exports2, module2) {
+  "packages/shell/client/pages/theme/theme-parts.cjs"(exports2, module2) {
     "use strict";
     var HP = require_home_parts();
     var SS = require_scroll_strip();
@@ -18089,9 +18089,9 @@ var require_theme_parts = __commonJS({
   }
 });
 
-// packages/shell/client/theme-wide.cjs
+// packages/shell/client/pages/theme/theme-wide.cjs
 var require_theme_wide = __commonJS({
-  "packages/shell/client/theme-wide.cjs"(exports2, module2) {
+  "packages/shell/client/pages/theme/theme-wide.cjs"(exports2, module2) {
     "use strict";
     var PM = require_panel_host();
     var TM = require_theme_model();
@@ -18146,9 +18146,9 @@ var require_theme_wide = __commonJS({
   }
 });
 
-// packages/shell/client/theme-narrow.cjs
+// packages/shell/client/pages/theme/theme-narrow.cjs
 var require_theme_narrow = __commonJS({
-  "packages/shell/client/theme-narrow.cjs"(exports2, module2) {
+  "packages/shell/client/pages/theme/theme-narrow.cjs"(exports2, module2) {
     "use strict";
     var PM = require_panel_host();
     var TM = require_theme_model();
@@ -18210,9 +18210,9 @@ var require_theme_narrow = __commonJS({
   }
 });
 
-// packages/shell/client/theme-compact.cjs
+// packages/shell/client/pages/theme/theme-compact.cjs
 var require_theme_compact = __commonJS({
-  "packages/shell/client/theme-compact.cjs"(exports2, module2) {
+  "packages/shell/client/pages/theme/theme-compact.cjs"(exports2, module2) {
     "use strict";
     var PM = require_panel_host();
     var TM = require_theme_model();
@@ -18265,9 +18265,9 @@ var require_theme_compact = __commonJS({
   }
 });
 
-// packages/shell/client/device-card.cjs
+// packages/shell/client/pages/account/device-card.cjs
 var require_device_card = __commonJS({
-  "packages/shell/client/device-card.cjs"(exports2, module2) {
+  "packages/shell/client/pages/account/device-card.cjs"(exports2, module2) {
     "use strict";
     var Clip = require_clipboard();
     function bytesText(size) {
@@ -18407,9 +18407,9 @@ var require_device_card = __commonJS({
   }
 });
 
-// packages/shell/client/conflict-diff.cjs
+// packages/shell/client/pages/data/conflict-diff.cjs
 var require_conflict_diff = __commonJS({
-  "packages/shell/client/conflict-diff.cjs"(exports2, module2) {
+  "packages/shell/client/pages/data/conflict-diff.cjs"(exports2, module2) {
     "use strict";
     var FIELD_LABELS = {
       id: { zh: "ID", en: "ID" },
@@ -18520,9 +18520,9 @@ var require_conflict_diff = __commonJS({
   }
 });
 
-// packages/shell/client/sync-panel.cjs
+// packages/shell/client/pages/account/sync-panel.cjs
 var require_sync_panel = __commonJS({
-  "packages/shell/client/sync-panel.cjs"(exports2, module2) {
+  "packages/shell/client/pages/account/sync-panel.cjs"(exports2, module2) {
     "use strict";
     var ConflictDiff = require_conflict_diff();
     var createDisclosure = require_disclosure().createDisclosure;
@@ -18914,9 +18914,9 @@ var require_sync_panel = __commonJS({
   }
 });
 
-// packages/shell/client/account-wide.cjs
+// packages/shell/client/pages/account/account-wide.cjs
 var require_account_wide = __commonJS({
-  "packages/shell/client/account-wide.cjs"(exports2, module2) {
+  "packages/shell/client/pages/account/account-wide.cjs"(exports2, module2) {
     "use strict";
     var DeviceCards = require_device_card();
     var createSyncPanel = require_sync_panel();
@@ -19035,9 +19035,9 @@ var require_account_wide = __commonJS({
   }
 });
 
-// packages/shell/client/account-cards.cjs
+// packages/shell/client/pages/account/account-cards.cjs
 var require_account_cards = __commonJS({
-  "packages/shell/client/account-cards.cjs"(exports2, module2) {
+  "packages/shell/client/pages/account/account-cards.cjs"(exports2, module2) {
     "use strict";
     var PM = require_panel_host();
     var QM = require_quick_menu();
@@ -19190,9 +19190,9 @@ var require_account_cards = __commonJS({
   }
 });
 
-// packages/shell/client/account-narrow.cjs
+// packages/shell/client/pages/account/account-narrow.cjs
 var require_account_narrow = __commonJS({
-  "packages/shell/client/account-narrow.cjs"(exports2, module2) {
+  "packages/shell/client/pages/account/account-narrow.cjs"(exports2, module2) {
     "use strict";
     var Cards = require_account_cards();
     var accountNarrow = Cards.createAccountCards({ className: "" });
@@ -19200,9 +19200,9 @@ var require_account_narrow = __commonJS({
   }
 });
 
-// packages/shell/client/account-compact.cjs
+// packages/shell/client/pages/account/account-compact.cjs
 var require_account_compact = __commonJS({
-  "packages/shell/client/account-compact.cjs"(exports2, module2) {
+  "packages/shell/client/pages/account/account-compact.cjs"(exports2, module2) {
     "use strict";
     var Cards = require_account_cards();
     var accountCompact = Cards.createAccountCards({ className: "wbh-account-compact" });
@@ -19210,9 +19210,9 @@ var require_account_compact = __commonJS({
   }
 });
 
-// packages/shell/client/audit-wide.cjs
+// packages/shell/client/pages/audit/audit-wide.cjs
 var require_audit_wide = __commonJS({
-  "packages/shell/client/audit-wide.cjs"(exports2, module2) {
+  "packages/shell/client/pages/audit/audit-wide.cjs"(exports2, module2) {
     "use strict";
     var React = require("react");
     var DS = require_dropdown_select();
@@ -19360,9 +19360,9 @@ var require_audit_wide = __commonJS({
   }
 });
 
-// packages/shell/client/audit-cards.cjs
+// packages/shell/client/pages/audit/audit-cards.cjs
 var require_audit_cards = __commonJS({
-  "packages/shell/client/audit-cards.cjs"(exports2, module2) {
+  "packages/shell/client/pages/audit/audit-cards.cjs"(exports2, module2) {
     "use strict";
     var PM = require_panel_host();
     var SP = require_state_panel();
@@ -19543,9 +19543,9 @@ var require_audit_cards = __commonJS({
   }
 });
 
-// packages/shell/client/audit-narrow.cjs
+// packages/shell/client/pages/audit/audit-narrow.cjs
 var require_audit_narrow = __commonJS({
-  "packages/shell/client/audit-narrow.cjs"(exports2, module2) {
+  "packages/shell/client/pages/audit/audit-narrow.cjs"(exports2, module2) {
     "use strict";
     var Cards = require_audit_cards();
     var auditNarrow = Cards.createAuditCards({ className: "" });
@@ -19553,9 +19553,9 @@ var require_audit_narrow = __commonJS({
   }
 });
 
-// packages/shell/client/audit-compact.cjs
+// packages/shell/client/pages/audit/audit-compact.cjs
 var require_audit_compact = __commonJS({
-  "packages/shell/client/audit-compact.cjs"(exports2, module2) {
+  "packages/shell/client/pages/audit/audit-compact.cjs"(exports2, module2) {
     "use strict";
     var Cards = require_audit_cards();
     var auditCompact = Cards.createAuditCards({ className: "wbh-audit-compact" });
@@ -19563,9 +19563,9 @@ var require_audit_compact = __commonJS({
   }
 });
 
-// packages/shell/client/actions-cards.cjs
+// packages/shell/client/pages/actions/actions-cards.cjs
 var require_actions_cards = __commonJS({
-  "packages/shell/client/actions-cards.cjs"(exports2, module2) {
+  "packages/shell/client/pages/actions/actions-cards.cjs"(exports2, module2) {
     "use strict";
     var PM = require_panel_host();
     var SB = require_sticky_bar();
@@ -19695,9 +19695,9 @@ var require_actions_cards = __commonJS({
   }
 });
 
-// packages/shell/client/actions-narrow.cjs
+// packages/shell/client/pages/actions/actions-narrow.cjs
 var require_actions_narrow = __commonJS({
-  "packages/shell/client/actions-narrow.cjs"(exports2, module2) {
+  "packages/shell/client/pages/actions/actions-narrow.cjs"(exports2, module2) {
     "use strict";
     var Cards = require_actions_cards();
     var actionsNarrow = Cards.createActionsCards({ className: "" });
@@ -19705,9 +19705,9 @@ var require_actions_narrow = __commonJS({
   }
 });
 
-// packages/shell/client/actions-compact.cjs
+// packages/shell/client/pages/actions/actions-compact.cjs
 var require_actions_compact = __commonJS({
-  "packages/shell/client/actions-compact.cjs"(exports2, module2) {
+  "packages/shell/client/pages/actions/actions-compact.cjs"(exports2, module2) {
     "use strict";
     var Cards = require_actions_cards();
     var actionsCompact = Cards.createActionsCards({ className: "wbh-actions-compact" });
@@ -19715,9 +19715,9 @@ var require_actions_compact = __commonJS({
   }
 });
 
-// packages/shell/client/host-variants.cjs
+// packages/shell/client/host/host-variants.cjs
 var require_host_variants = __commonJS({
-  "packages/shell/client/host-variants.cjs"(exports2, module2) {
+  "packages/shell/client/host/host-variants.cjs"(exports2, module2) {
     "use strict";
     var variants = require_display_variants();
     var HomeWide = require_home_wide();
@@ -19878,9 +19878,9 @@ var require_host_variants = __commonJS({
   }
 });
 
-// packages/shell/client/data-page.cjs
+// packages/shell/client/pages/data/data-page.cjs
 var require_data_page = __commonJS({
-  "packages/shell/client/data-page.cjs"(exports2, module2) {
+  "packages/shell/client/pages/data/data-page.cjs"(exports2, module2) {
     "use strict";
     var React = require("react");
     var h2 = React.createElement;
@@ -20184,9 +20184,9 @@ var require_data_page = __commonJS({
   }
 });
 
-// packages/shell/client/backup-tab.cjs
+// packages/shell/client/pages/data/backup-tab.cjs
 var require_backup_tab = __commonJS({
-  "packages/shell/client/backup-tab.cjs"(exports2, module2) {
+  "packages/shell/client/pages/data/backup-tab.cjs"(exports2, module2) {
     "use strict";
     var DS = require_dropdown_select();
     module2.exports = function createBackupTab(react2, jsx2) {
@@ -20812,9 +20812,9 @@ var require_backup_tab = __commonJS({
   }
 });
 
-// packages/shell/client/data-pages.cjs
+// packages/shell/client/pages/data/data-pages.cjs
 var require_data_pages = __commonJS({
-  "packages/shell/client/data-pages.cjs"(exports2, module2) {
+  "packages/shell/client/pages/data/data-pages.cjs"(exports2, module2) {
     "use strict";
     var HostPages2 = require_host_pages();
     var DataPage = require_data_page();
@@ -26370,9 +26370,9 @@ var require_wide = __commonJS({
   }
 });
 
-// packages/shell/client/shell-box.cjs
+// packages/shell/client/chrome/shell-box.cjs
 var require_shell_box = __commonJS({
-  "packages/shell/client/shell-box.cjs"(exports2, module2) {
+  "packages/shell/client/chrome/shell-box.cjs"(exports2, module2) {
     "use strict";
     var React = require("react");
     var NARROW_BAR = 520;
@@ -26427,9 +26427,9 @@ var require_shell_box = __commonJS({
   }
 });
 
-// packages/shell/client/automation-page.cjs
+// packages/shell/client/pages/automation/automation-page.cjs
 var require_automation_page = __commonJS({
-  "packages/shell/client/automation-page.cjs"(exports2, module2) {
+  "packages/shell/client/pages/automation/automation-page.cjs"(exports2, module2) {
     "use strict";
     var C = require_common();
     var icons = C.icons;
@@ -26850,9 +26850,9 @@ var require_automation_page = __commonJS({
   }
 });
 
-// packages/shell/client/slot-catalog.cjs
+// packages/shell/client/chrome/slot-catalog.cjs
 var require_slot_catalog = __commonJS({
-  "packages/shell/client/slot-catalog.cjs"(exports2, module2) {
+  "packages/shell/client/chrome/slot-catalog.cjs"(exports2, module2) {
     "use strict";
     var SLOTS = [
       {
@@ -26901,9 +26901,9 @@ var require_slot_catalog = __commonJS({
   }
 });
 
-// packages/shell/client/slot-registry.cjs
+// packages/shell/client/chrome/slot-registry.cjs
 var require_slot_registry = __commonJS({
-  "packages/shell/client/slot-registry.cjs"(exports2, module2) {
+  "packages/shell/client/chrome/slot-registry.cjs"(exports2, module2) {
     "use strict";
     var DEFAULT_ORDER = 100;
     var UNKNOWN_OWNER = "unknown";
@@ -27617,9 +27617,9 @@ var require_session_role = __commonJS({
   }
 });
 
-// packages/shell/client/action-routes.cjs
+// packages/shell/client/pages/actions/action-routes.cjs
 var require_action_routes = __commonJS({
-  "packages/shell/client/action-routes.cjs"(exports2, module2) {
+  "packages/shell/client/pages/actions/action-routes.cjs"(exports2, module2) {
     "use strict";
     var HOST_DOMAIN = "wb-shell";
     var ADDON_PREFIX = "wb-addon-";
@@ -27728,9 +27728,9 @@ var require_action_routes = __commonJS({
   }
 });
 
-// packages/shell/client/slot-outlet.cjs
+// packages/shell/client/chrome/slot-outlet.cjs
 var require_slot_outlet = __commonJS({
-  "packages/shell/client/slot-outlet.cjs"(exports2, module2) {
+  "packages/shell/client/chrome/slot-outlet.cjs"(exports2, module2) {
     "use strict";
     module2.exports = function createSlotOutlet(react2, deps) {
       var h2 = react2.createElement;
@@ -30450,9 +30450,9 @@ var require_vault_lock = __commonJS({
   }
 });
 
-// packages/shell/client/shared-runtime.cjs
+// packages/shell/client/host/shared-runtime.cjs
 var require_shared_runtime = __commonJS({
-  "packages/shell/client/shared-runtime.cjs"(exports2, module2) {
+  "packages/shell/client/host/shared-runtime.cjs"(exports2, module2) {
     "use strict";
     var MODULES = {
       "body-copy": require_body_copy(),
@@ -30517,9 +30517,9 @@ var require_shared_runtime = __commonJS({
   }
 });
 
-// packages/shell/client/system-tabs.cjs
+// packages/shell/client/chrome/system-tabs.cjs
 var require_system_tabs = __commonJS({
-  "packages/shell/client/system-tabs.cjs"(exports2, module2) {
+  "packages/shell/client/chrome/system-tabs.cjs"(exports2, module2) {
     "use strict";
     module2.exports = function createSystemTabs(react2, jsx2, useApi2) {
       var BackupTab2 = require_backup_tab()(react2, jsx2).BackupTab;
@@ -30529,9 +30529,9 @@ var require_system_tabs = __commonJS({
   }
 });
 
-// packages/shell/client/view-tabs.cjs
+// packages/shell/client/chrome/view-tabs.cjs
 var require_view_tabs = __commonJS({
-  "packages/shell/client/view-tabs.cjs"(exports2, module2) {
+  "packages/shell/client/chrome/view-tabs.cjs"(exports2, module2) {
     "use strict";
     module2.exports = function createViewTabs(react2, pickTitle2) {
       var h2 = react2.createElement;
@@ -30559,9 +30559,9 @@ var require_view_tabs = __commonJS({
   }
 });
 
-// packages/shell/client/view-menu.cjs
+// packages/shell/client/chrome/view-menu.cjs
 var require_view_menu = __commonJS({
-  "packages/shell/client/view-menu.cjs"(exports2, module2) {
+  "packages/shell/client/chrome/view-menu.cjs"(exports2, module2) {
     "use strict";
     var QM = require_quick_menu();
     var reactDom = require("react-dom") || {};
@@ -30680,9 +30680,9 @@ var require_view_menu = __commonJS({
   }
 });
 
-// packages/shell/client/keyboard.cjs
+// packages/shell/client/host/keyboard.cjs
 var require_keyboard = __commonJS({
-  "packages/shell/client/keyboard.cjs"(exports2, module2) {
+  "packages/shell/client/host/keyboard.cjs"(exports2, module2) {
     "use strict";
     var React = require("react");
     var VAR = "--wb-kb";
@@ -30857,9 +30857,9 @@ var require_keyboard = __commonJS({
   }
 });
 
-// packages/shell/client/display.cjs
+// packages/shell/client/host/display.cjs
 var require_display = __commonJS({
-  "packages/shell/client/display.cjs"(exports2, module2) {
+  "packages/shell/client/host/display.cjs"(exports2, module2) {
     "use strict";
     var React = require("react");
     var variants = require_display_variants();
@@ -31088,9 +31088,9 @@ var require_display = __commonJS({
   }
 });
 
-// packages/shell/client/view-outlet.cjs
+// packages/shell/client/chrome/view-outlet.cjs
 var require_view_outlet = __commonJS({
-  "packages/shell/client/view-outlet.cjs"(exports2, module2) {
+  "packages/shell/client/chrome/view-outlet.cjs"(exports2, module2) {
     "use strict";
     var React = require("react");
     var h2 = React.createElement;
@@ -31746,9 +31746,9 @@ var require_catalog = __commonJS({
   }
 });
 
-// packages/shell/client/actions-page.cjs
+// packages/shell/client/pages/actions/actions-page.cjs
 var require_actions_page = __commonJS({
-  "packages/shell/client/actions-page.cjs"(exports2, module2) {
+  "packages/shell/client/pages/actions/actions-page.cjs"(exports2, module2) {
     "use strict";
     var React = require("react");
     var h2 = React.createElement;
@@ -32102,9 +32102,9 @@ var require_actions_page = __commonJS({
   }
 });
 
-// packages/shell/client/audit-page.cjs
+// packages/shell/client/pages/audit/audit-page.cjs
 var require_audit_page = __commonJS({
-  "packages/shell/client/audit-page.cjs"(exports2, module2) {
+  "packages/shell/client/pages/audit/audit-page.cjs"(exports2, module2) {
     "use strict";
     var React = require("react");
     var h2 = React.createElement;
@@ -32374,9 +32374,9 @@ var require_audit_page = __commonJS({
   }
 });
 
-// packages/shell/client/queue-controller.cjs
+// packages/shell/client/pages/queue/queue-controller.cjs
 var require_queue_controller = __commonJS({
-  "packages/shell/client/queue-controller.cjs"(exports2, module2) {
+  "packages/shell/client/pages/queue/queue-controller.cjs"(exports2, module2) {
     "use strict";
     var React = require("react");
     var PM = require_panel_host();
@@ -32628,9 +32628,9 @@ var require_queue_controller = __commonJS({
   }
 });
 
-// packages/shell/client/queue-host.cjs
+// packages/shell/client/pages/queue/queue-host.cjs
 var require_queue_host = __commonJS({
-  "packages/shell/client/queue-host.cjs"(exports2, module2) {
+  "packages/shell/client/pages/queue/queue-host.cjs"(exports2, module2) {
     "use strict";
     var React = require("react");
     var Queue = require_queue_controller();
@@ -32648,9 +32648,9 @@ var require_queue_host = __commonJS({
   }
 });
 
-// packages/shell/client/views-styles.cjs
+// packages/shell/client/pages/views/views-styles.cjs
 var require_views_styles = __commonJS({
-  "packages/shell/client/views-styles.cjs"(exports2, module2) {
+  "packages/shell/client/pages/views/views-styles.cjs"(exports2, module2) {
     "use strict";
     var SplitPanel = require_split_panel();
     var StatePanel = require_state_panel();
@@ -32736,9 +32736,9 @@ var require_views_styles = __commonJS({
   }
 });
 
-// packages/shell/client/inventory-page.cjs
+// packages/shell/client/pages/views/inventory-page.cjs
 var require_inventory_page = __commonJS({
-  "packages/shell/client/inventory-page.cjs"(exports2, module2) {
+  "packages/shell/client/pages/views/inventory-page.cjs"(exports2, module2) {
     "use strict";
     var React = require("react");
     var h2 = require("react").createElement;
@@ -32831,9 +32831,9 @@ var require_inventory_page = __commonJS({
   }
 });
 
-// packages/shell/client/account-page.cjs
+// packages/shell/client/pages/account/account-page.cjs
 var require_account_page = __commonJS({
-  "packages/shell/client/account-page.cjs"(exports2, module2) {
+  "packages/shell/client/pages/account/account-page.cjs"(exports2, module2) {
     "use strict";
     var React = require("react");
     var h2 = React.createElement;

@@ -20,7 +20,7 @@ const ROOT = new URL('../../..', import.meta.url).pathname;
 const require = createRequire(import.meta.url);
 
 // 测试桩必须在 query.cjs 之前装好（query.cjs 顶层 require("react")）。
-const createActionRoutes = require(join(ROOT, 'packages/shell/client/action-routes.cjs'));
+const createActionRoutes = require(join(ROOT, 'packages/shell/client/pages/actions/action-routes.cjs'));
 const query = require(join(ROOT, 'packages/addons/lib/client/query.cjs'));
 
 function makeClock() {

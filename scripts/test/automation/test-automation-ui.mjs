@@ -22,7 +22,7 @@ const Runs = require("../../../packages/shell/client/automation/runs.cjs");
 const Picker = require("../../../packages/shell/client/automation/action-picker.cjs");
 
 const dir = path.join(process.cwd(), "packages/shell/client/automation");
-const pageFile = path.join(process.cwd(), "packages/shell/client/automation-page.cjs");
+const pageFile = path.join(process.cwd(), "packages/shell/client/pages/automation/automation-page.cjs");
 
 /** 宿主文案键是 auto_ 前缀 + 下划线；视图里仍写 rules.xxx，这里做与 common.cjs 相同的映射。 */
 function makeT(lang) {

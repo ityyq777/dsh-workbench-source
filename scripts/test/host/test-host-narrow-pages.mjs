@@ -17,13 +17,14 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const fs = require("node:fs");
 const path = require("node:path");
-const CLIENT_DIR = path.join(path.dirname(require.resolve("../../../packages/shell/client/styles.cjs")));
+// 客户端源码已按功能分子目录：这里取 client 根目录，读文件时写子目录相对路径。
+const CLIENT_DIR = path.join(path.dirname(require.resolve("../../../packages/shell/client/styles/styles.cjs")), "..");
 const readClient = (name) => fs.readFileSync(path.join(CLIENT_DIR, name), "utf8");
-const Narrow = require("../../../packages/shell/client/settings-narrow.cjs");
-const Compact = require("../../../packages/shell/client/settings-compact.cjs");
-const Parts = require("../../../packages/shell/client/settings-parts.cjs");
-const PAGE_LOCALE = require("../../../packages/shell/client/pages-locale.cjs");
-const PAGE_STYLES = require("../../../packages/shell/client/pages-styles.cjs");
+const Narrow = require("../../../packages/shell/client/pages/config/settings-narrow.cjs");
+const Compact = require("../../../packages/shell/client/pages/config/settings-compact.cjs");
+const Parts = require("../../../packages/shell/client/pages/config/settings-parts.cjs");
+const PAGE_LOCALE = require("../../../packages/shell/client/locale/pages-locale.cjs");
+const PAGE_STYLES = require("../../../packages/shell/client/styles/pages-styles.cjs");
 const PANEL_STYLES = require("../../../packages/addons/lib/panel-host-styles.cjs");
 
 const t = (key) => key;
@@ -135,20 +136,20 @@ assert.doesNotMatch(paneDecl, /margin:[^;]*auto/, "外框不得居中收窄");
 // UI/08 红线 6 禁止在 CSS 里切结构（display:none 藏筛选、把表格改成块），
 // UI/11 §3 要求筛选/目录进抽屉、§4 要求窄档记录改卡片流。所以这里钉住的是
 // 变体声明 + 壳互不相同 + 样式层不再出现结构开关，具体交互由各页的行为测试覆盖。
-const shellCss = require("../../../packages/shell/client/styles.cjs");
+const shellCss = require("../../../packages/shell/client/styles/styles.cjs");
 assert.equal(typeof shellCss, "string", "styles.cjs 必须导出拼好的 CSS 文本");
 
 // —— 9. 审计页：三档独立壳，样式里不许再用宽度藏结构 ——
 assert.ok(!/wb-audit-(filter-toggle|table td\[data-label\])/.test(shellCss), "审计页结构切换必须交给 audit-cards.cjs 的独立壳，样式里不再出现窄档藏结构规则");
 assert.ok(!/\[data-wb-lt760\] \.wb-audit-filters\[data-collapsed/.test(shellCss), "窄档筛选收起必须在抽屉里做，不能靠 CSS 隐藏主平面表单");
-const auditNarrow = require("../../../packages/shell/client/audit-narrow.cjs").auditNarrow;
-const auditCompact = require("../../../packages/shell/client/audit-compact.cjs").auditCompact;
-const auditWide = require("../../../packages/shell/client/audit-wide.cjs").auditWide;
+const auditNarrow = require("../../../packages/shell/client/pages/audit/audit-narrow.cjs").auditNarrow;
+const auditCompact = require("../../../packages/shell/client/pages/audit/audit-compact.cjs").auditCompact;
+const auditWide = require("../../../packages/shell/client/pages/audit/audit-wide.cjs").auditWide;
 for (const [name, comp] of [["narrow", auditNarrow], ["compact", auditCompact], ["wide", auditWide]])
   assert.equal(typeof comp, "function", name + " 档壳必须是组件");
 assert.notEqual(auditNarrow, auditCompact, "窄档与紧凑档不能是同一个组件");
 assert.notEqual(auditCompact, auditWide, "紧凑档与宽档不能是同一个组件");
-const auditPage = require("../../../packages/shell/client/host-variants.cjs").PAGES.audit;
+const auditPage = require("../../../packages/shell/client/host/host-variants.cjs").PAGES.audit;
 assert.deepEqual(auditPage.display.map(d => [d.id, d.when.maxWidth]), [["compact", 759], ["narrow", 519]], "审计页的变体表必须声明紧凑与窄两档");
 assert.equal(auditPage.component, auditWide, "宽档兜底壳");
 
@@ -156,14 +157,14 @@ assert.equal(auditPage.component, auditWide, "宽档兜底壳");
 // UI/08 红线 6：结构切换写在 CSS 里，换壳时抽屉栈与登录表单会一起清零；这里钉住两件事：
 // 样式层不再出现账号页的结构开关，三档壳是三个互不相同的组件（React 才不会跨档复用）。
 assert.ok(!/wb-acct-/.test(shellCss), "账号页结构切换必须交给 account-cards.cjs 的独立壳，样式里不再出现 wb-acct-* 开关");
-const accountNarrow = require("../../../packages/shell/client/account-narrow.cjs").accountNarrow;
-const accountCompact = require("../../../packages/shell/client/account-compact.cjs").accountCompact;
-const accountWide = require("../../../packages/shell/client/account-wide.cjs").accountWide;
+const accountNarrow = require("../../../packages/shell/client/pages/account/account-narrow.cjs").accountNarrow;
+const accountCompact = require("../../../packages/shell/client/pages/account/account-compact.cjs").accountCompact;
+const accountWide = require("../../../packages/shell/client/pages/account/account-wide.cjs").accountWide;
 for (const [name, comp] of [["narrow", accountNarrow], ["compact", accountCompact], ["wide", accountWide]])
   assert.equal(typeof comp, "function", name + " 档壳必须是组件");
 assert.notEqual(accountNarrow, accountCompact, "窄档与紧凑档不能是同一个组件");
 assert.notEqual(accountCompact, accountWide, "紧凑档与宽档不能是同一个组件");
-const accountPage = require("../../../packages/shell/client/host-variants.cjs").PAGES.account;
+const accountPage = require("../../../packages/shell/client/host/host-variants.cjs").PAGES.account;
 assert.deepEqual(accountPage.display.map(d => [d.id, d.when.maxWidth]), [["compact", 759], ["narrow", 519]], "账号页的变体表必须声明紧凑与窄两档");
 assert.equal(accountPage.component, accountWide, "宽档兜底壳");
 
@@ -172,19 +173,19 @@ assert.equal(accountPage.component, accountWide, "宽档兜底壳");
 // （折叠按钮留在共享件里，插件单域页也会跟着多出无用控件）。
 assert.ok(!/data-domain-toggle/.test(fs.readFileSync(path.join(CLIENT_DIR, "../../addons/lib/action-domain-picker.cjs"), "utf8")), "共享选域器不自带窄档折叠");
 assert.ok(!/wb-as-domains\[data-collapsed/.test(fs.readFileSync(path.join(CLIENT_DIR, "../../addons/lib/action-schema-style.cjs"), "utf8")), "共享样式里不再有窄档折叠规则");
-const actionsNarrow = require("../../../packages/shell/client/actions-narrow.cjs").actionsNarrow;
-const actionsCompact = require("../../../packages/shell/client/actions-compact.cjs").actionsCompact;
-const actionsWide = require("../../../packages/shell/client/actions-wide.cjs").actionsWide;
+const actionsNarrow = require("../../../packages/shell/client/pages/actions/actions-narrow.cjs").actionsNarrow;
+const actionsCompact = require("../../../packages/shell/client/pages/actions/actions-compact.cjs").actionsCompact;
+const actionsWide = require("../../../packages/shell/client/pages/actions/actions-wide.cjs").actionsWide;
 for (const [name, comp] of [["narrow", actionsNarrow], ["compact", actionsCompact], ["wide", actionsWide]])
   assert.equal(typeof comp, "function", name + " 档壳必须是组件");
 assert.notEqual(actionsNarrow, actionsCompact, "窄档与紧凑档不能是同一个组件");
 assert.notEqual(actionsCompact, actionsWide, "紧凑档与宽档不能是同一个组件");
-const actionsPage = require("../../../packages/shell/client/host-variants.cjs").PAGES.actions;
+const actionsPage = require("../../../packages/shell/client/host/host-variants.cjs").PAGES.actions;
 assert.deepEqual(actionsPage.display.map(d => [d.id, d.when.maxWidth]), [["compact", 759], ["narrow", 519]], "Action 权限页的变体表必须声明紧凑与窄两档");
 assert.equal(actionsPage.component, actionsWide, "宽档兜底壳");
 // 兼容入口只转发：老调用点仍然拿到宽档壳，不允许在 system-pages 里再写一份渲染。
-const systemPages = require("../../../packages/shell/client/system-pages.cjs");
+const systemPages = require("../../../packages/shell/client/chrome/system-pages.cjs");
 assert.equal(typeof systemPages.actionsPage, "function", "actionsPage 兼容入口保留");
-assert.ok(!/createActionSchemaView/.test(readClient("system-pages.cjs")), "渲染只能有一份：system-pages 不再直接引用共享视图");
+assert.ok(!/createActionSchemaView/.test(readClient("chrome/system-pages.cjs")), "渲染只能有一份：system-pages 不再直接引用共享视图");
 
 console.log("test-host-narrow-pages: ok");

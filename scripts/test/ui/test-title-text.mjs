@@ -13,7 +13,7 @@ import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("../../..", import.meta.url));
-const { pickTitle } = await import(join(ROOT, "packages/shell/client/title-text.cjs")).then((m) => m.default || m);
+const { pickTitle } = await import(join(ROOT, "packages/shell/client/parts/title-text.cjs")).then((m) => m.default || m);
 
 // 1) 取值语义
 assert.equal(pickTitle("任务", "zh"), "任务", "字符串原样返回");
@@ -26,7 +26,7 @@ assert.equal(pickTitle(undefined, "zh"), "", "undefined 返回空串");
 assert.equal(pickTitle(42, "zh"), "", "非字符串非对象返回空串");
 
 // 2) 源码守卫：宿主渲染层不许把 `.title` 直接当子节点/拼进字符串
-const SELF = "packages/shell/client/title-text.cjs";
+const SELF = "packages/shell/client/parts/title-text.cjs";
 function walk(dir, out) {
   for (const name of readdirSync(dir)) {
     const full = join(dir, name);

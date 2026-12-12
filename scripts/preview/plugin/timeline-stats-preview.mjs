@@ -12,7 +12,7 @@ const { createRoot } = require('react-dom/client');
 const section = require('./packages/addons/tasks/client/stats/timeline-section.cjs');
 const charts = require('./packages/addons/tasks/client/stats/charts.cjs');
 const styles = require('./packages/addons/tasks/client/ui/styles.cjs');
-const shellCss = require('./packages/shell/client/styles.cjs');
+const shellCss = require('./packages/shell/client/styles/styles.cjs');
 const ch = charts.makeCharts('wbt');
 
 var DAY = 86400000;

@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-const HostVariants = require('../../../packages/shell/client/host-variants.cjs');
-const HostAuditPage = require('../../../packages/shell/client/audit-page.cjs').HostAuditPage;
-const locale = require('../../../packages/shell/client/locale.cjs').zh;
+const HostVariants = require('../../../packages/shell/client/host/host-variants.cjs');
+const HostAuditPage = require('../../../packages/shell/client/pages/audit/audit-page.cjs').HostAuditPage;
+const locale = require('../../../packages/shell/client/locale/locale.cjs').zh;
 const slots = []; let cursor = 0; let cleanup; const queue = [];
 const react = {
   Fragment: 'fragment',
@@ -83,7 +83,7 @@ try {
   slots.length = 0;
   const narrow = draw({ display: { width: 390 } });
   assert.equal(narrow.shell.props.variant, 'audit.narrow');
-  assert.equal(narrow.shell.type, require('../../../packages/shell/client/audit-narrow.cjs').auditNarrow);
+  assert.equal(narrow.shell.type, require('../../../packages/shell/client/pages/audit/audit-narrow.cjs').auditNarrow);
   assert.match(narrow.tree.props.className, /wbh-page wbh-audit/);
   assert.equal(narrow.tree.props['data-wb-variant'], 'audit.narrow');
   await finish(queue.shift(), result(true, 1089));

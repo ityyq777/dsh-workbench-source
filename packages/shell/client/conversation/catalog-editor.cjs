@@ -18,7 +18,7 @@ var Icon = require("./icons.cjs").Icon;
 var Button = require("../../../addons/lib/button.cjs")({ prefix: "wbr", Icon: Icon });
 var Body = require("../../../addons/lib/markdown.cjs").createBody(React);
 var Steps = require("../../../addons/lib/stepper.cjs").Steps;
-var LOCALE = require("../locale.cjs");
+var LOCALE = require("../locale/locale.cjs");
 
 /** 页面文案从宿主字典取；缺键时退回中文，再把 {n} 一类占位填掉。 */
 function translator(lang) {

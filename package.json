@@ -61,7 +61,7 @@
     "test:action-validate": "node scripts/test/queue/test-action-validate.mjs",
     "test:schema": "node scripts/test/shell/test-shell-schema-endpoint.mjs",
     "preview:actions": "node scripts/preview/host/actions-ui-preview.mjs",
-    "test:view-icons": "node packages/shell/client/view-tabs.test.mjs && node packages/shell/client/view-tabs.test.mjs --bundle",
+    "test:view-icons": "node packages/shell/client/chrome/view-tabs.test.mjs && node packages/shell/client/chrome/view-tabs.test.mjs --bundle",
     "test:timeline": "node scripts/test/tasks-timeline/test-timeline-stats.mjs",
     "test:timeline-preview": "node scripts/test/tasks-timeline/test-tasks-timeline-preview.mjs",
     "test:workspaces": "node scripts/test/tasks-workspace/test-workspaces.mjs",

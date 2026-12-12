@@ -123,11 +123,11 @@ const sync = {
   assert.match(network, /env: process\.env/, "环境信息由路由注入");
 
   // 账号页的状态容器拆成独立文件后，取数在 account-page.cjs；这里按容器断言接线。
-  const tabs = readFileSync(resolve(ROOT, "packages/shell/client/account-page.cjs"), "utf8");
+  const tabs = readFileSync(resolve(ROOT, "packages/shell/client/pages/account/account-page.cjs"), "utf8");
   assert.match(tabs, /api\.get\("\/device"\)/, "账号页应请求 /device");
   assert.match(tabs, /loadDevice\(\);/, "刷新时一并刷新设备信息");
   assert.match(tabs, /\/account"\)\.then/, "设备信息与 /account 并行请求，互不阻塞");
-  const card = readFileSync(resolve(ROOT, "packages/shell/client/device-card.cjs"), "utf8");
+  const card = readFileSync(resolve(ROOT, "packages/shell/client/pages/account/device-card.cjs"), "utf8");
   assert.match(card, /device_id_masked/, "页面默认显示脱敏设备 ID");
   assert.match(card, /copyValue\(t\("device_id"\), dev\.device_id_masked \|\| "—", dev\.device_id/, "复制按钮拿的是完整设备 ID");
   assert.match(card, /copyValue\(t\("device_data_dir"\)/, "数据目录可复制");
@@ -140,11 +140,11 @@ const sync = {
   assert.match(clip, /execCommand\("copy"\)/, "非安全上下文要有兜底复制");
   assert.match(clip, /catch/, "复制失败不能抛异常");
 
-  const styles = readFileSync(resolve(ROOT, "packages/shell/client/styles.cjs"), "utf8");
+  const styles = readFileSync(resolve(ROOT, "packages/shell/client/styles/styles.cjs"), "utf8");
   assert.match(styles, /\.wb-device-current\{/, "当前设备高亮要有样式");
   assert.match(styles, /@media \(max-width:760px\)\{\.wb-device-grid\{grid-template-columns:1fr\}/, "窄屏设备网格退化为单列");
 
-  const localePack = (await import("../../../packages/shell/client/locale.cjs")).default;
+  const localePack = (await import("../../../packages/shell/client/locale/locale.cjs")).default;
   for (const key of ["device_current", "device_id", "device_list", "device_copy_failed", "time_ago_min"]) {
     assert.ok(localePack.zh[key] && localePack.en[key], "中英文案都要有 " + key);
   }

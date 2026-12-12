@@ -16,7 +16,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../../..", import.meta.url));
-const styles = readFileSync(join(root, "packages/shell/client/styles.cjs"), "utf8");
+const styles = readFileSync(join(root, "packages/shell/client/styles/styles.cjs"), "utf8");
 const clientSrc = readFileSync(join(root, "packages/shell/client/client.src.cjs"), "utf8");
 const bundle = readFileSync(join(root, "packages/shell/client/client.js"), "utf8");
 

@@ -16,9 +16,9 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const root = new URL("../../../", import.meta.url).pathname;
 
-const catalog = require(`${root}packages/shell/client/slot-catalog.cjs`);
-const createSlotRegistry = require(`${root}packages/shell/client/slot-registry.cjs`);
-const createSlotOutlet = require(`${root}packages/shell/client/slot-outlet.cjs`);
+const catalog = require(`${root}packages/shell/client/chrome/slot-catalog.cjs`);
+const createSlotRegistry = require(`${root}packages/shell/client/chrome/slot-registry.cjs`);
+const createSlotOutlet = require(`${root}packages/shell/client/chrome/slot-outlet.cjs`);
 
 const silent = () => {};
 

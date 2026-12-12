@@ -6,9 +6,9 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const React = require("react");
 const { renderToString } = require("react-dom/server");
-const createSystemTabs = require("../../../packages/shell/client/system-tabs.cjs");
-const theme = require("../../../packages/shell/client/styles.cjs");
-const locale = require("../../../packages/shell/client/locale.cjs");
+const createSystemTabs = require("../../../packages/shell/client/chrome/system-tabs.cjs");
+const theme = require("../../../packages/shell/client/styles/styles.cjs");
+const locale = require("../../../packages/shell/client/locale/locale.cjs");
 
 const jsx = {
   jsx: (type, props) => React.createElement(type, props || {}),

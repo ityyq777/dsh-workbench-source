@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const Draft = require("../../../packages/shell/client/config-draft.cjs");
+const Draft = require("../../../packages/shell/client/pages/config/config-draft.cjs");
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 

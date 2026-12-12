@@ -14,9 +14,9 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const HostPages = require("../../../packages/shell/client/host-pages.cjs");
-const DataPages = require("../../../packages/shell/client/data-pages.cjs");
-const SystemPages = require("../../../packages/shell/client/system-pages.cjs");
+const HostPages = require("../../../packages/shell/client/host/host-pages.cjs");
+const DataPages = require("../../../packages/shell/client/pages/data/data-pages.cjs");
+const SystemPages = require("../../../packages/shell/client/chrome/system-pages.cjs");
 
 // 共享控件渲染时会往 document.head 挂样式，Node 里给个最小实现。
 globalThis.document = globalThis.document || {

@@ -12,7 +12,7 @@ const require = createRequire(import.meta.url);
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..", "..", "..");
 
-const inventory = require(join(root, "packages/shell/client/views-inventory.cjs"));
+const inventory = require(join(root, "packages/shell/client/pages/views/views-inventory.cjs"));
 const engine = require(join(root, "packages/addons/lib/display-variants.cjs"));
 
 let passed = 0;
@@ -187,8 +187,8 @@ check("问题清单按严重度排序并可筛掉提示", () => {
 const loadRegistry = async () => {
   const { createReact, loadCjs } = await import("../../shared/data-ui-harness.mjs");
   const rt = createReact();
-  const HV = loadCjs("packages/shell/client/host-variants.cjs", { react: rt.React }, {});
-  const HI = loadCjs("packages/shell/client/host-icons.cjs", { react: rt.React }, {});
+  const HV = loadCjs("packages/shell/client/host/host-variants.cjs", { react: rt.React }, {});
+  const HI = loadCjs("packages/shell/client/host/host-icons.cjs", { react: rt.React }, {});
   return { PAGE_IDS: HV.PAGE_IDS, PAGES: HV.PAGES, resolveHostVariant: HV.resolveHostVariant, ICONS: HI.ICONS };
 };
 
@@ -278,7 +278,7 @@ const renderPage = async (display, extra) => {
       documentElement: { dataset: {}, style: { setProperty() {} } },
     },
   };
-  const page = loadCjs("packages/shell/client/inventory-page.cjs", { react: rt.React }, sandboxGlobals);
+  const page = loadCjs("packages/shell/client/pages/views/inventory-page.cjs", { react: rt.React }, sandboxGlobals);
   return rt.mount(page, {
     jsx: { jsx: rt.React.createElement, jsxs: rt.React.createElement, Fragment: rt.React.Fragment },
     React: rt.React,

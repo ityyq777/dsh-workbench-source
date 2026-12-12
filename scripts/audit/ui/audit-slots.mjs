@@ -17,7 +17,7 @@ import { createContext, runInContext } from "node:vm";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const catalog = require(new URL("../../../packages/shell/client/slot-catalog.cjs", import.meta.url).pathname);
+const catalog = require(new URL("../../../packages/shell/client/chrome/slot-catalog.cjs", import.meta.url).pathname);
 
 const ADDONS = [
   ["tasks", "dsh-workbench-tasks", "wb-addon-tasks"],

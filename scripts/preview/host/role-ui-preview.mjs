@@ -76,7 +76,7 @@ import { createRoot } from "react-dom/client";
 import picker from ${JSON.stringify(join(ROOT, "packages/shell/client/conversation/session-role.cjs"))};
 import catalog from ${JSON.stringify(join(ROOT, "packages/shell/client/conversation/catalog.cjs"))};
 import styles from ${JSON.stringify(join(ROOT, "packages/shell/client/conversation/styles.cjs"))};
-import hostStyles from ${JSON.stringify(join(ROOT, "packages/shell/client/styles.cjs"))};
+import hostStyles from ${JSON.stringify(join(ROOT, "packages/shell/client/styles/styles.cjs"))};
 
 // 先注入宿主全局样式，再注入页面样式：顺序与桌面端一致，页面规则才能覆盖宿主默认值。
 var hostStyle = document.createElement("style");

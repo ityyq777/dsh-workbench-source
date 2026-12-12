@@ -25,7 +25,7 @@ const portArg = (() => {
 /* ------------------------------------------------------- 产物与样式（服务端组装） */
 
 const hostStyles = createRequire(import.meta.url)(
-  path.join(ROOT, "packages/shell/client/styles.cjs")
+  path.join(ROOT, "packages/shell/client/styles/styles.cjs")
 );
 const autoStyles = require2(path.join(ROOT, "packages/shell/client/automation/styles.cjs"));
 const sharedStyles = require2(path.join(ROOT, "packages/addons/lib/client-base-styles.cjs"))("wbctl");
@@ -54,7 +54,7 @@ const pageCss = [
 const bundle = await build({
   stdin: {
     contents: [
-      'import page from "./packages/shell/client/automation-page.cjs";',
+      'import page from "./packages/shell/client/pages/automation/automation-page.cjs";',
       'import locale from "./packages/shell/client/automation/locale.cjs";',
       "window.__AUTO_PAGE__ = page;",
       "window.__AUTO_LOCALE__ = locale;",

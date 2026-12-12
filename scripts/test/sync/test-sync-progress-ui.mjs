@@ -9,9 +9,9 @@ const require = createRequire(import.meta.url);
 const ROOT = process.cwd();
 
 function load(lang) {
-  delete require.cache[require.resolve("../../../packages/shell/client/locale.cjs")];
-  delete require.cache[require.resolve("../../../packages/shell/client/system-tabs.cjs")];
-  const locale = require("../../../packages/shell/client/locale.cjs");
+  delete require.cache[require.resolve("../../../packages/shell/client/locale/locale.cjs")];
+  delete require.cache[require.resolve("../../../packages/shell/client/chrome/system-tabs.cjs")];
+  const locale = require("../../../packages/shell/client/locale/locale.cjs");
   const pack = locale[lang] ?? locale.zh;
   const t = (key) => pack[key] ?? key;
   const jsx = {
@@ -21,7 +21,7 @@ function load(lang) {
   const React = { useState: (v) => [v, () => {}], useEffect: () => {}, useMemo: (f) => f(), useRef: (v) => ({ current: v }),
     // store 订阅走 useSyncExternalStore：桩里直接读快照。
     useSyncExternalStore: (_sub, get) => get() };
-  const mod = require("../../../packages/shell/client/system-tabs.cjs")(React, jsx);
+  const mod = require("../../../packages/shell/client/chrome/system-tabs.cjs")(React, jsx);
   return { t, mod, locale };
 }
 
@@ -88,7 +88,7 @@ const en = load("en");
   assert.match(client, /sync_delta_hint/, "构建产物应包含口径说明文案");
   assert.match(client, /wb-sync-delta-sum/, "构建产物应包含顶部汇总行");
   // 逐表渲染 0.27 起搬进 sync-panel.cjs：面板按表对账，字段名照样不许写错。
-  const panelSrc = readFileSync(resolve(ROOT, "packages/shell/client/sync-panel.cjs"), "utf8");
+  const panelSrc = readFileSync(resolve(ROOT, "packages/shell/client/pages/account/sync-panel.cjs"), "utf8");
   assert.match(panelSrc, /entry\.local/, "逐表渲染应读进度里的 local 字段");
   assert.match(panelSrc, /entry\.remote/, "逐表渲染应读进度里的 remote 字段");
   // 0.27.1 起改成表格 + 分色数字：三类数字各一粒胶囊，表头列固定，不再用箭头和斜杠。
@@ -118,14 +118,14 @@ const en = load("en");
 
 // 7) 「不参与同步的表」：临时表与未声明表要能在同步页看见原因，而不是悄悄消失
 {
-  const panelSrc = readFileSync(resolve(ROOT, "packages/shell/client/sync-panel.cjs"), "utf8");
+  const panelSrc = readFileSync(resolve(ROOT, "packages/shell/client/pages/account/sync-panel.cjs"), "utf8");
   assert.match(panelSrc, /ss\.excluded/, "同步页应读 /sync/status 的 excluded 字段");
   assert.match(panelSrc, /data-sync-excluded/, "不参与同步的表应有独立区块");
   assert.match(panelSrc, /Disclosure/, "区块外壳复用共享 Disclosure，不手写折叠");
   assert.match(panelSrc, /sync_excluded_tables/, "区块标题走文案表");
   const client = readFileSync(resolve(ROOT, "packages/shell/client/client.js"), "utf8");
   assert.match(client, /wb-sync-excluded/, "构建产物应包含不参与同步的表区块");
-  const styles = readFileSync(resolve(ROOT, "packages/shell/client/styles.cjs"), "utf8");
+  const styles = readFileSync(resolve(ROOT, "packages/shell/client/styles/styles.cjs"), "utf8");
   assert.match(styles, /\.wb-sync-excluded-badge/, "需要徽标样式");
   assert.match(styles, /var\(--wb-warn\)/, "未声明态用 warn 主题色");
   // 跳过原因有三种新增写法（空清单、缺 updated_at、回退来源），都要有文案与渲染分支。

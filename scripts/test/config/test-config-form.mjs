@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const ConfigForm = require("../../../packages/shell/client/config-form.cjs");
+const ConfigForm = require("../../../packages/shell/client/pages/config/config-form.cjs");
 const React = require("react");
 const { renderToString } = require("react-dom/server");
 

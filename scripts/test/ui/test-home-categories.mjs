@@ -368,7 +368,7 @@ try {
 
   // 布局样式必须挂在根节点自身的修饰类上（.wb-root.mode-list），不是后代（.wb-root .mode-list）：
   // 首页根节点自己就带 wb-root 与 mode-*，后代选择器永远不会命中，三态会看起来完全一样。
-  const modeCss = readFileSync(resolve(process.cwd(), "packages/shell/client/styles.cjs"), "utf8");
+  const modeCss = readFileSync(resolve(process.cwd(), "packages/shell/client/styles/styles.cjs"), "utf8");
   for (const mode of ["mode-small", "mode-list"]) {
     assert.ok(modeCss.includes(".wb-root." + mode + " "), "三态样式应写成根节点修饰类 .wb-root." + mode);
     assert.ok(!modeCss.includes(".wb-root ." + mode), "不要写成后代选择器 .wb-root ." + mode + "（首页根节点自己就带这两个类）");

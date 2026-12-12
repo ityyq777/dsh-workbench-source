@@ -12,8 +12,8 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const Diff = require("../../../packages/shell/client/conflict-diff.cjs");
-const createSystemTabs = require("../../../packages/shell/client/system-tabs.cjs");
+const Diff = require("../../../packages/shell/client/pages/data/conflict-diff.cjs");
+const createSystemTabs = require("../../../packages/shell/client/chrome/system-tabs.cjs");
 
 // ---------- A. 纯函数 ----------
 {
@@ -229,14 +229,14 @@ const conflict = {
 // ---------- C. 源码与文案契约 ----------
 {
   // 冲突对照 0.27 起挂在同步面板的逐表行里：源码契约跟着搬进 sync-panel.cjs。
-  const source = readFileSync("packages/shell/client/sync-panel.cjs", "utf8");
-  assert.match(source, /require\("\.\/conflict-diff\.cjs"\)/, "面板要复用 diff 模块，不许内联解析");
+  const source = readFileSync("packages/shell/client/pages/account/sync-panel.cjs", "utf8");
+  assert.match(source, /require\("(?:\.\.\/)*data\/conflict-diff\.cjs"\)/, "面板要复用 diff 模块，不许内联解析");
   assert.match(source, /jsx\.jsx\(ConflictRow, \{ conflict: conflict, t: t, lang: lang, onResolve: props\.onResolve \}/);
-  const tabsSource = readFileSync("packages/shell/client/system-tabs.cjs", "utf8");
-  assert.match(tabsSource, /require\("\.\/sync-panel\.cjs"\)/, "账号页要挂合并后的同步面板");
+  const tabsSource = readFileSync("packages/shell/client/chrome/system-tabs.cjs", "utf8");
+  assert.match(tabsSource, /require\("(?:\.\.\/)*pages\/account\/sync-panel\.cjs"\)/, "账号页要挂合并后的同步面板");
   assert.ok(!/JSON\.parse\(c\.local_payload\)/.test(source), "解析逻辑只准在 conflict-diff.cjs 里一份");
 
-  const locale = readFileSync("packages/shell/client/locale.cjs", "utf8");
+  const locale = readFileSync("packages/shell/client/locale/locale.cjs", "utf8");
   const keys = ["conflict_diff_count", "conflict_same_all", "conflict_show_diff", "conflict_hide_diff",
     "conflict_local_value", "conflict_server_value", "conflict_local_missing", "conflict_server_missing",
     "conflict_no_diff", "conflict_all_fields"];
@@ -245,7 +245,7 @@ const conflict = {
     assert.equal(hits.length, 2, `文案键 ${key} 应中英各一份`);
   }
 
-  const styles = readFileSync("packages/shell/client/styles.cjs", "utf8");
+  const styles = readFileSync("packages/shell/client/styles/styles.cjs", "utf8");
   const block = styles.slice(styles.indexOf(".wb-conflict{"), styles.indexOf(".wb-conflict-more:hover"));
   assert.ok(block.length > 500, "样式块存在");
   assert.match(block, /grid-template-columns/, "对照表用两列布局");

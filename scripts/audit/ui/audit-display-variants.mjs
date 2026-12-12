@@ -337,7 +337,7 @@ for (const name of addonNames()) {
 
 // 宿主内置页的变体声明也要覆盖：`host-variants.cjs` 与插件 `client.src.cjs` 用同一份
 // `resolveVariant`，所以同样校验 id、谓词、组件定义、设备矩阵可达与「一档一个壳」。
-const HOST_VARIANTS_FILE = path.join(ROOT, "packages/shell/client/host-variants.cjs");
+const HOST_VARIANTS_FILE = path.join(ROOT, "packages/shell/client/host/host-variants.cjs");
 const HOST_SHELL_FILES = [
   "host-variants.cjs",
   "home-narrow.cjs",

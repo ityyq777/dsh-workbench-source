@@ -281,7 +281,7 @@ try {
   globalThis.window = globalThis;
   const React = (await import("react")).default;
   const { renderToString } = await import("react-dom/server");
-  const { queuePage } = await import("../../../packages/shell/client/event-queue-page.cjs");
+  const { queuePage } = await import("../../../packages/shell/client/pages/queue/event-queue-page.cjs");
   const jsxRuntime = await import("react/jsx-runtime");
   const apiStub = { post: () => new Promise(() => {}) };
   let html = "";
@@ -307,7 +307,7 @@ try {
 
   // 5. 宿主 action 路由回的是 { ok, result }，页面必须取 result 再用；
   //    直接把整包当数据用，空/非空都会显示成空表（曾经的「队列还是空的」）。
-  const { readResult } = await import("../../../packages/shell/client/event-queue-page.cjs");
+  const { readResult } = await import("../../../packages/shell/client/pages/queue/event-queue-page.cjs");
   assert(
     JSON.stringify(readResult({ ok: true, result: { events: { done: 7 } } })) === JSON.stringify({ events: { done: 7 } }),
     "readResult 应取出 result",
@@ -321,7 +321,7 @@ try {
   }
   assert(badEnvelope && String(badEnvelope.message).includes("未注册"), "ok:false 应抛错而不是当数据用");
 
-  const queuePageSrc = readFileSync(new URL("../../../packages/shell/client/event-queue-page.cjs", import.meta.url), "utf8");
+  const queuePageSrc = readFileSync(new URL("../../../packages/shell/client/pages/queue/event-queue-page.cjs", import.meta.url), "utf8");
   assert(/\.then\(readResult\)/.test(queuePageSrc), "队列页的请求必须经 readResult 解包");
 
   // 路由必须渲染组件外壳而不是直接调用页面函数，否则页面 hooks 会挂到
@@ -343,7 +343,7 @@ try {
   assert(!/return HostPages\.configPage\(/.test(clientSrc), "配置路由不得直接调用 configPage()");
 
   // 6. 载荷详情浮层：格式化口径、截断与「复用共享外壳」的约束。
-  const payloadMod = require("../../../packages/shell/client/event-payload-overlay.cjs");
+  const payloadMod = require("../../../packages/shell/client/pages/queue/event-payload-overlay.cjs");
   const pretty = payloadMod.formatPayload('{"domains":["wb-addon-mail","wb-addon-tasks"],"n":2}');
   assert(pretty.valid, "合法 JSON 应判为有效");
   assert(pretty.text.includes("\n  \"domains\""), "JSON 必须按 2 空格缩进，实际：" + pretty.text);
@@ -356,8 +356,8 @@ try {
   const big = payloadMod.clip("x".repeat(120 * 1024));
   assert(big.clipped && big.text.length === 100 * 1024, "超 100KB 应截断到 100KB");
 
-  const overlaySrc = readFileSync(new URL("../../../packages/shell/client/event-payload-overlay.cjs", import.meta.url), "utf8");
-  assert(/require\("\.\.\/\.\.\/addons\/lib\/overlay\.cjs"\)/.test(overlaySrc), "浮层外壳必须复用共享 overlay.cjs");
+  const overlaySrc = readFileSync(new URL("../../../packages/shell/client/pages/queue/event-payload-overlay.cjs", import.meta.url), "utf8");
+  assert(/require\("(?:\.\.\/)+addons\/lib\/overlay\.cjs"\)/.test(overlaySrc), "浮层外壳必须复用共享 overlay.cjs");
   assert(/createCommon\("wbq"\)/.test(overlaySrc) && /\.Json/.test(overlaySrc), "JSON 正文必须复用共享 Json 渲染");
   assert(/navigator\.clipboard/.test(overlaySrc) && /execCommand\("copy"\)/.test(overlaySrc), "复制要有剪贴板 API 与降级路径");
   assert(/payloadState/.test(queuePageSrc) && /setPayload\(r\)/.test(queuePageSrc), "载荷格应可点开浮层");

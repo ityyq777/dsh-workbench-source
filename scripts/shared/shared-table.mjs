@@ -2,7 +2,7 @@
  *
  * 插件产物里的相对共享控件引用在构建期被换成了读 `window.__WB_SHARED__` 的小壳
  * （见 scripts/build/build-addon-clients.mjs 的 sharedShimSource），浏览器里由宿主
- * packages/shell/client/shared-runtime.cjs 挂表。Node 侧的渲染测试没有宿主，就得自己挂一份：
+ * packages/shell/client/host/shared-runtime.cjs 挂表。Node 侧的渲染测试没有宿主，就得自己挂一份：
  * 表里的条目取自 packages/addons/lib 的源码，用与预览脚本同一套 react 垫片加载，
  * 保证测试看到的共享控件与真宿主是同一份实现，而不是另写一套桩。
  */
@@ -16,7 +16,7 @@ const LIB = resolve(ROOT, "packages/addons/lib");
 
 /** 从 shared-runtime.cjs 读出参与外置的模块短名，避免测试里维护第二份清单。 */
 export function sharedModuleNames() {
-  const src = readFileSync(resolve(ROOT, "packages/shell/client/shared-runtime.cjs"), "utf8");
+  const src = readFileSync(resolve(ROOT, "packages/shell/client/host/shared-runtime.cjs"), "utf8");
   const block = src.slice(src.indexOf("var MODULES = {"), src.indexOf("var VERSION ="));
   return [...block.matchAll(/"([a-z0-9-]+)":\s*require\(/g)].map((m) => m[1]);
 }
@@ -27,7 +27,7 @@ export function sharedModuleNames() {
  */
 export function createSharedTable(deps = {}, globals = {}) {
   const version = Number(
-    readFileSync(resolve(ROOT, "packages/shell/client/shared-runtime.cjs"), "utf8")
+    readFileSync(resolve(ROOT, "packages/shell/client/host/shared-runtime.cjs"), "utf8")
       .match(/var VERSION = (\d+);/)[1],
   );
   const sandbox = createContext(Object.assign({

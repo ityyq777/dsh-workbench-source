@@ -234,7 +234,7 @@ flowchart TD
 只会落到第一个页签。真正会白屏的是 `component` 存在但不是函数（例如工厂返回值被当成组件，
 见 §7 与 [07 §6](07-视图与跨插件界面.md) 的 React #130 事故）。
 
-页签组件在视图少于 2 个时整体返回 `null`（[`view-tabs.cjs`](../../packages/shell/client/view-tabs.cjs)）。
+页签组件在视图少于 2 个时整体返回 `null`（[`view-tabs.cjs`](../../packages/shell/client/chrome/view-tabs.cjs)）。
 `view-outlet.cjs` 负责单视图挂载：`keepAlive` 的视图常驻（`hidden` 切换而非卸载，引用存在 `kept` 里），并记录自身到祖先链每一层的 `scrollTop/scrollLeft`，切回时恢复（`view-outlet.cjs` 的 `useLayoutEffect`）；
 非 `keepAlive` 的视图每次切换重新挂载。
 `keepAlive` 目前只被 `view-outlet.cjs` 与两个插件使用，SDK 的 `WbClientModule.views` 类型尚未声明它。
@@ -245,9 +245,9 @@ flowchart TD
 
 | 入口 | 触发者 | 行为 |
 | --- | --- | --- |
-| `navigateAddon` | 任意插件 | 交给 `addon-nav.navigate`（[`addon-nav.cjs`](../../packages/shell/client/addon-nav.cjs)）：页面已挂载就直接走页面内钩子；未挂载则记 `pending` 并 `layout.selectPanel`，失败清空 `pending` 返回 `false` |
+| `navigateAddon` | 任意插件 | 交给 `addon-nav.navigate`（[`addon-nav.cjs`](../../packages/shell/client/chrome/addon-nav.cjs)）：页面已挂载就直接走页面内钩子；未挂载则记 `pending` 并 `layout.selectPanel`，失败清空 `pending` 返回 `false` |
 | 页面内 `go` / `navigateView` | 宿主自己 | `go(next, params)` 先写 `viewParams` 再换路由（[`client.src.cjs`](../../packages/shell/client/client.src.cjs)）；`navigateView` 校验视图存在才跳（同文件的 `navigateView`） |
-| 插槽 `onNavigate` | 贡献方组件 | 宿主按**贡献方的域**绑定（[`slot-outlet.cjs`](../../packages/shell/client/slot-outlet.cjs)），贡献方只传视图 id 与参数 |
+| 插槽 `onNavigate` | 贡献方组件 | 宿主按**贡献方的域**绑定（[`slot-outlet.cjs`](../../packages/shell/client/chrome/slot-outlet.cjs)），贡献方只传视图 id 与参数 |
 
 `pending` 的消费在 `WorkbenchPage` 的 effect 里（[`client.src.cjs`](../../packages/shell/client/client.src.cjs)）：
 先登记 `setHook`，再 `takePending()`；`addons` 为空时故意不取，避免清单未到就把待办丢掉。
@@ -261,7 +261,7 @@ flowchart TD
 
 - **参数不区分视图**：同一插件的所有视图共享同一个 `viewParams` 对象；插件自己按视图 id 决定用不用。
 - **切页签会清空参数**：页签的点击只调 `props.go("addon:" + addonId + ":" + view.id)`，不带第二参
-  （[`view-tabs.cjs`](../../packages/shell/client/view-tabs.cjs)），`go` 里调用 `navigation[1]` 时传入
+  （[`view-tabs.cjs`](../../packages/shell/client/chrome/view-tabs.cjs)），`go` 里调用 `navigation[1]` 时传入
   `params || {}`，参数就被重置成 `{}`。从邮件跳到任务详情再点页签，`messageId` 这类参数会消失。
 
 插件侧对参数的读取是显式的：mail 的 `withProps` 把 `p.viewParams` 原样透传给具体视图
@@ -304,10 +304,10 @@ graph TB
 规则只有四条，全部能在代码里指到：
 
 1. **白名单固定四个槽**：`item.actions`、`view.toolbar`、`settings.sections`、`home.card.footer`
-   （[`slot-catalog.cjs`](../../packages/shell/client/slot-catalog.cjs)）。slot id 写错不会报错，
+   （[`slot-catalog.cjs`](../../packages/shell/client/chrome/slot-catalog.cjs)）。slot id 写错不会报错，
    只会永不显示——所以 `pnpm test:slots` 变成必需项。
 2. **贡献校验严格**：必须是对象、`id` 非空、`component` 是函数、slot 在目录里、同槽 id 不重复；
-   重复者被拒而不是覆盖（[`slot-registry.cjs`](../../packages/shell/client/slot-registry.cjs)）。
+   重复者被拒而不是覆盖（[`slot-registry.cjs`](../../packages/shell/client/chrome/slot-registry.cjs)）。
    排序是 `order` 升序再 id 字典序（`slot-registry.cjs` 的 `get`），
    所以同一批贡献的顺序与安装顺序无关。
 3. **属主只放落点**：属主渲染 `Slot` 并传 `item`（`WbItemRef` 形状：`kind`、`id`、`title?`、`subtitle?`、`url?`，
@@ -335,7 +335,7 @@ graph TB
   `onNavigate` 由宿主绑定到贡献方自己的域，所以邮件只能跳自己的 `messages` 视图。
 
 一处与目录说明不一致：`item.actions` 的 props 文档要求 `kind` 带命名空间、举例 `mail.message`
-（[`slot-catalog.cjs`](../../packages/shell/client/slot-catalog.cjs)），tasks/mail 遵守了，
+（[`slot-catalog.cjs`](../../packages/shell/client/chrome/slot-catalog.cjs)），tasks/mail 遵守了，
 但 sites 写的是裸 `kind: "site"`（[`packages/addons/sites/client/views/sites-body.cjs`](../../packages/addons/sites/client/views/sites-body.cjs)），
 vault 也按裸 `"site"` 匹配（[`packages/addons/vault/client/views/slot-bind-site-groups.cjs`](../../packages/addons/vault/client/views/slot-bind-site-groups.cjs)）。
 想给站点加贡献，必须照现状写 `"site"`。
@@ -392,16 +392,16 @@ flowchart TB
    `dsh.client.inject:["dsh-workbench"]` 与构建顺序保证后加载（[`packages/addons/tasks/package.json`](../../packages/addons/tasks/package.json)）。
 3. `registerAddon` 只登记，不渲染：写注册表、`slotRegistry.addAll`、`notifyStore`。
 4. 视图清单两条来源、客户端优先：`registry.views` → `/domains.views` 回退（`WorkbenchPage` 的 `viewList`）。
-5. 导航两条路：页面内钩子 / 暂存 + `layout.selectPanel`（[`addon-nav.cjs`](../../packages/shell/client/addon-nav.cjs)）。
+5. 导航两条路：页面内钩子 / 暂存 + `layout.selectPanel`（[`addon-nav.cjs`](../../packages/shell/client/chrome/addon-nav.cjs)）。
 6. `viewParams` 单槽位、切页签即清空（[`client.src.cjs`](../../packages/shell/client/client.src.cjs)、
-   [`view-tabs.cjs`](../../packages/shell/client/view-tabs.cjs)）。
-7. 插槽白名单四个、贡献校验严、顺序与安装无关（[`slot-registry.cjs`](../../packages/shell/client/slot-registry.cjs) 的 `add` 与 `get`）。
+   [`view-tabs.cjs`](../../packages/shell/client/chrome/view-tabs.cjs)）。
+7. 插槽白名单四个、贡献校验严、顺序与安装无关（[`slot-registry.cjs`](../../packages/shell/client/chrome/slot-registry.cjs) 的 `add` 与 `get`）。
 8. `onNavigate` 按贡献方域绑定，跨插件跳转不需要贡献方知道属主
-   （[`slot-outlet.cjs`](../../packages/shell/client/slot-outlet.cjs)）。
+   （[`slot-outlet.cjs`](../../packages/shell/client/chrome/slot-outlet.cjs)）。
 9. 回链由来源方自己贡献：任务写标记、邮件认领
    （[`slot-back-to-message.cjs`](../../packages/addons/mail/client/views/slot-back-to-message.cjs)）。
 10. 失败隔离只有插槽层；视图层无边界、`error()` 恒 `null`、错误卡不可达
-    （[`slot-outlet.cjs`](../../packages/shell/client/slot-outlet.cjs)、
+    （[`slot-outlet.cjs`](../../packages/shell/client/chrome/slot-outlet.cjs)、
     [`client.src.cjs`](../../packages/shell/client/client.src.cjs) 的 `error` 与 `AddonErrorPanel`）。
 
 相邻章节：[07 视图与跨插件界面](07-视图与跨插件界面.md)（业务侧同一套视图与插槽）、

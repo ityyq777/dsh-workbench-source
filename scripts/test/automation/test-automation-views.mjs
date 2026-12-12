@@ -21,7 +21,7 @@ const Stats = require("../../../packages/shell/client/automation/stats.cjs");
 const Rules = require("../../../packages/shell/client/automation/rules.cjs");
 const Runs = require("../../../packages/shell/client/automation/runs.cjs");
 const Config = require("../../../packages/shell/client/automation/config.cjs");
-const Page = require("../../../packages/shell/client/automation-page.cjs");
+const Page = require("../../../packages/shell/client/pages/automation/automation-page.cjs");
 
 /** 与 common.cjs 的 autoT 同一套映射：auto_ 前缀 + 点号换下划线 + {变量}。 */
 function makeT(lang) {

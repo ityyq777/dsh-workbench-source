@@ -12,7 +12,7 @@ import { pathToFileURL } from "node:url";
 import { validateConfigDecl } from "../../../packages/shell/lib/config/config-center.js";
 
 const ROOT = join(import.meta.dirname, "..", "..", "..");
-const Condition = (await import(pathToFileURL(join(ROOT, "packages/shell/client/config-condition.cjs")).href)).default;
+const Condition = (await import(pathToFileURL(join(ROOT, "packages/shell/client/pages/config/config-condition.cjs")).href)).default;
 
 function decl(items) {
   return { groups: [{ key: "g", title: "组", order: 0 }], items };

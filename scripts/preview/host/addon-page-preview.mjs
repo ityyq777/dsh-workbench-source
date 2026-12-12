@@ -668,7 +668,7 @@ const fixtures = Object.assign({ "vault.status": { locked: false, initialized: t
 // storage / tasks / sites 的 ui.call 走 {ok, result} 信封，预览按插件名决定是否补外壳。
 const envelope = new Set(["storage", "tasks", "sites", "message"]).has(plugin);
 
-const css = path.join(ROOT, "packages/shell/client/styles.cjs");
+const css = path.join(ROOT, "packages/shell/client/styles/styles.cjs");
 const shellCss = (() => {
   try {
     const req = createRequire(import.meta.url);
@@ -1072,11 +1072,11 @@ const server = createServer(async (req, res) => {
     return;
   }
   if (url.pathname === "/shared.js") {
-    // 共享层垫片：真宿主的 window.__WB_SHARED__ 由 packages/shell/client/shared-runtime.cjs 挂，
+    // 共享层垫片：真宿主的 window.__WB_SHARED__ 由 packages/shell/client/host/shared-runtime.cjs 挂，
     // 预览这里直接把它 bundle 成 IIFE 跑一遍——两边同一份清单，不会出现「预览能跑真宿主缺模块」。
     const out = await build({
       stdin: {
-        contents: 'import runtime from "./packages/shell/client/shared-runtime.cjs"; runtime.install();',
+        contents: 'import runtime from "./packages/shell/client/host/shared-runtime.cjs"; runtime.install();',
         resolveDir: ROOT,
         loader: "js",
       },

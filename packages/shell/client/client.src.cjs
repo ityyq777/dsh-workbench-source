@@ -4,29 +4,29 @@ var react = require("react");
 var jsx = require("react/jsx-runtime");
 var h = react.createElement;
 var NS = "workbench";
-var LOCALE = require("./locale.cjs");
+var LOCALE = require("./locale/locale.cjs");
 
-var CSS = require("./styles.cjs");
+var CSS = require("./styles/styles.cjs");
 // 宿主内建页面的语义图标表（首页管理卡片与页头共用），见 host-icons.cjs。
-var HOST_ICONS = require("./host-icons.cjs");
-var createPanellistIcon = require("./panellist-icon.cjs");
-var addonNav = require("./addon-nav.cjs")();
+var HOST_ICONS = require("./host/host-icons.cjs");
+var createPanellistIcon = require("./parts/panellist-icon.cjs");
+var addonNav = require("./chrome/addon-nav.cjs")();
 // 共享 Action 视图：宿主「Action 权限」页用它的多域模式，数据源是 actions.list（宿主 action 不属于任何业务域）。
-var SystemPages = require("./system-pages.cjs");
-var HostPages = require("./host-pages.cjs");
+var SystemPages = require("./chrome/system-pages.cjs");
+var HostPages = require("./host/host-pages.cjs");
 // 共享按钮/提示与错误文案：插件页的「迁移失败」面板不自己造 Button。
 var common = require("../../addons/lib/client-common.cjs")("wb");
-var DataPages = require("./data-pages.cjs"); // 「数据」合并页：浏览 + 数据备份两个页签
-var HomeCards = require("./home-cards.cjs"); // 首页卡片三态（标准/紧凑/列表）与切换控件
-var HomeLayout = require("./home-layout.cjs"); // 首页排序/置顶的纯函数（配置键解析、分组、移动）
-var HostVariants = require("./host-variants.cjs"); // 宿主内置页的窄档变体裁决（一档一个壳）
+var DataPages = require("./pages/data/data-pages.cjs"); // 「数据」合并页：浏览 + 数据备份两个页签
+var HomeCards = require("./pages/home/home-cards.cjs"); // 首页卡片三态（标准/紧凑/列表）与切换控件
+var HomeLayout = require("./pages/home/home-layout.cjs"); // 首页排序/置顶的纯函数（配置键解析、分组、移动）
+var HostVariants = require("./host/host-variants.cjs"); // 宿主内置页的窄档变体裁决（一档一个壳）
 // 宿主「事件队列」页：队列三张表的运行视图 + 重投/清理。
-var QueuePage = require("./event-queue-page.cjs");
+var QueuePage = require("./pages/queue/event-queue-page.cjs");
 // 宿主「自动化」页：概览/规则/运行记录/设置/Action 五页签（数据页签已并入宿主数据页）。
-var AutomationPage = require("./automation-page.cjs");
+var AutomationPage = require("./pages/automation/automation-page.cjs");
 // 跨插件界面插槽：目录（白名单）+ 注册表（纯逻辑）。贡献变更要通知页面重渲染。
-var slotCatalog = require("./slot-catalog.cjs");
-var slotRegistry = require("./slot-registry.cjs")(slotCatalog, function () { notifyStore(); });
+var slotCatalog = require("./chrome/slot-catalog.cjs");
+var slotRegistry = require("./chrome/slot-registry.cjs")(slotCatalog, function () { notifyStore(); });
 
 // ── 子插件宿主桥（必须在任何 addon client.js 之前就位）──
 var registry = new Map();     // addonId -> AddonClientModule
@@ -41,7 +41,7 @@ var sessionRole = require("./conversation/session-role.cjs");
 var stream = null;
 var lastAddonError = null;
 // action → domain 路由表：归属以宿主注册表快照为准，缺失才回退前缀规则（见 action-routes.cjs）。
-var actionRoutes = require("./action-routes.cjs")({
+var actionRoutes = require("./pages/actions/action-routes.cjs")({
   fetch: function (path) { return fetch(path); },
   registry: registry,
   warn: function (message, detail) { console.warn(message, detail || ""); },
@@ -125,7 +125,7 @@ function apiFor(id) {
 }
 // 插槽落点：贡献者拿到的 api 是它自己域的（跨域写入仍走它自己的 action 与审计）；
 // 贡献变更沿用 store 通知链，注册晚于渲染也能补上。
-var slotOutlet = require("./slot-outlet.cjs")(react, {
+var slotOutlet = require("./chrome/slot-outlet.cjs")(react, {
   registry: slotRegistry,
   apiFor: apiFor,
   navigate: function (addonId, viewId, params) { return addonNav.navigate(NS, addonId, viewId, params); },
@@ -240,7 +240,7 @@ function useAddonStore() {
 // 共享控件表：必须在任何插件客户端注册之前挂好——插件在模块体里就会取这些控件，
 // 晚一步就是「window.__WB_SHARED__ 不存在」而不是降级。表里放的是 packages/addons/lib
 // 的原始导出，插件侧的构建期 shim 只负责查表，不包装语义。
-require("./shared-runtime.cjs").install();
+require("./host/shared-runtime.cjs").install();
 
 // 插件取 React 一律走 require("react")（构建 external，运行时由 factory(require) 查共享模块表）；
 // 宿主桥这里只留注册、路由、插槽这些宿主能力，不再代发 React，避免两套取法并存。
@@ -422,25 +422,25 @@ function CloudStatusPill(props) {
 }
 
 // 本地化标题归一（`title: {zh,en}`）统一由 title-text.cjs 实现，宿主各处共用一份。
-var pickTitle = require("./title-text.cjs").pickTitle;
+var pickTitle = require("./parts/title-text.cjs").pickTitle;
 function currentLang() {
   var raw = (document && document.documentElement && document.documentElement.lang) || (typeof navigator !== "undefined" && navigator.language) || "zh";
   return String(raw).toLowerCase().indexOf("zh") === 0 ? "zh" : "en";
 }
 
-var systemTabs = require("./system-tabs.cjs")(react, jsx, useApi);
+var systemTabs = require("./chrome/system-tabs.cjs")(react, jsx, useApi);
 var BackupTab = systemTabs.BackupTab;
-var homeCategory = require("./home-categories.cjs");
-var ViewTabs = require("./view-tabs.cjs")(react, pickTitle);
+var homeCategory = require("./pages/home/home-categories.cjs");
+var ViewTabs = require("./chrome/view-tabs.cjs")(react, pickTitle);
 // 窄档视图入口：宽 < 520 时页签收进顶栏的「⋯」，与第 6 条的顶栏预算共用同一个容器。
-var ViewMenu = require("./view-menu.cjs").createViewMenu(react, pickTitle);
+var ViewMenu = require("./chrome/view-menu.cjs").createViewMenu(react, pickTitle);
 // 键盘避让：visualViewport 量出的键盘高度只压主区，顶栏与底部操作条不动（见 keyboard.cjs）。
-var keyboard = require("./keyboard.cjs");
+var keyboard = require("./host/keyboard.cjs");
 // 顶栏宽度：决定页签是否收进「⋯」，量的是壳层容器而不是屏幕（见 shell-box.cjs）。
-var shellBox = require("./shell-box.cjs");
-var ViewOutlet = require("./view-outlet.cjs");
+var shellBox = require("./chrome/shell-box.cjs");
+var ViewOutlet = require("./chrome/view-outlet.cjs");
 // 设备能力描述符：量可用区域并写 CSS 上下文（见 display.cjs 与 61 方案 §5.1）。
-var displayFacts = require("./display.cjs");
+var displayFacts = require("./host/display.cjs");
 // 视图容器盒的落点：view-outlet 通过它量宽高，宿主不猜视口。
 var hostBoxRef = { current: null };
 // 壳层整屏盒（顶栏 + 主区）：只给壳层自己量顶栏宽度用，不下发给插件。
@@ -713,7 +713,7 @@ function WorkbenchPage(props) {
     // 与账号、审计两页同一套裁决：页面自己按屏宽落到宽/紧凑/窄三档壳。宽档仍复用共享的
     // Action 视图（左域右 action），窄档把域选择与搜索收进抽屉、action 改成卡片流；
     // 已选域与搜索词在 actions-page.cjs 的容器里，换壳不会把用户勾好的域清回默认。
-    return jsx.jsx(require("./actions-page.cjs").HostActionsPage, {
+    return jsx.jsx(require("./pages/actions/actions-page.cjs").HostActionsPage, {
       jsx: jsx, React: react, h: h, api: api, t: t, lang: lang,
       display: display, head: pageHead,
       onBack: function () { go("home"); },
@@ -737,7 +737,7 @@ function WorkbenchPage(props) {
     // 所以换壳（旋转、改窗口）不会把用户筛好的条件与第 5 页翻回默认。
     return jsx.jsx(HostPages.PreferenceView, {
       React: react,
-      component: require("./audit-page.cjs").HostAuditPage,
+      component: require("./pages/audit/audit-page.cjs").HostAuditPage,
       jsx: jsx, h: h, api: api, t: t, lang: lang,
       display: display,
       head: pageHead,
@@ -746,7 +746,7 @@ function WorkbenchPage(props) {
     });
   }
   if (route === "queue") {
-    return jsx.jsx(require("./queue-host.cjs").QueueHost, {
+    return jsx.jsx(require("./pages/queue/queue-host.cjs").QueueHost, {
       jsx: jsx, React: react, h: react.createElement, api: api, lang: lang, t: t, head: pageHead, display: display,
       onBack: function () { go("home"); },
       defaults: {
@@ -763,7 +763,7 @@ function WorkbenchPage(props) {
   if (route === "views") {
     // 总览页只读，不经过 hostApi：它读的是宿主内存里的注册表快照，不是业务 action。
     // 页面自己按屏宽裁决到窄/紧凑/平板/宽四个壳，外壳不再套一层 wb-inner，避免两套留白叠加。
-    var InventoryPage = require("./inventory-page.cjs");
+    var InventoryPage = require("./pages/views/inventory-page.cjs");
     return jsx.jsx(InventoryPage, {
       jsx: jsx, React: react, h: h, t: t, lang: lang, display: display,
       head: pageHead, go: go,
@@ -792,7 +792,7 @@ function WorkbenchPage(props) {
     // 换壳（旋转、改窗口）不会清掉登录表单与抽屉栈。PreferenceView 只补一份配置值。
     return jsx.jsx(HostPages.PreferenceView, {
       React: react,
-      component: require("./account-page.cjs").HostAccountPage,
+      component: require("./pages/account/account-page.cjs").HostAccountPage,
       jsx: jsx, h: h, api: api, t: t, lang: lang,
       display: display,
       head: pageHead,

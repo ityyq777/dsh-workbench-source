@@ -165,7 +165,7 @@ try {
   }
 
   // C. 事件队列默认值归一
-  const queueMod = await import("../../../packages/shell/client/event-queue-page.cjs").catch(() => null);
+  const queueMod = await import("../../../packages/shell/client/pages/queue/event-queue-page.cjs").catch(() => null);
   // .cjs 带 lucide require，改用构建产物里的模块导出更稳：直接从源码文本抽函数不现实，
   // 这里用 node:vm 以 stub require 加载源文件。
   const vm = await import("node:vm");
@@ -175,7 +175,7 @@ try {
     module: { exports: {} }, exports: {},
   };
   qsandbox.module.exports = qsandbox.exports;
-  vm.runInNewContext(readFileSync(join(root, "packages/shell/client/event-queue-page.cjs"), "utf8"), qsandbox, { filename: "event-queue-page.cjs" });
+  vm.runInNewContext(readFileSync(join(root, "packages/shell/client/pages/queue/event-queue-page.cjs"), "utf8"), qsandbox, { filename: "event-queue-page.cjs" });
   const { normalizeQueueDefaults } = qsandbox.module.exports;
   assert.ok(typeof normalizeQueueDefaults === "function", "应导出 normalizeQueueDefaults");
   // vm 里造出来的对象原型不同，deepStrictEqual 会因引用不等而失败，这里比 JSON。
@@ -209,15 +209,15 @@ try {
   }
   // 审计页大小改由页面容器从配置中心读；原先由路由直接透传 defaultPageSize，
   // 拆出 audit-page.cjs 后这条透传不存在了，改钉住真正的读取点。
-  const auditPageSrc = readFileSync(join(root, "packages/shell/client/audit-page.cjs"), "utf8");
+  const auditPageSrc = readFileSync(join(root, "packages/shell/client/pages/audit/audit-page.cjs"), "utf8");
   assert.ok(auditPageSrc.includes('preferences["ui.auditPageSize"]'), "audit-page.cjs 必须从 preferences 读 ui.auditPageSize");
-  const hostPages = readFileSync(join(root, "packages/shell/client/host-pages.cjs"), "utf8");
+  const hostPages = readFileSync(join(root, "packages/shell/client/host/host-pages.cjs"), "utf8");
   for (const needle of ["ui.dataPageSize", "ui.dataShowSystemColumns", "ui.dataIncludeDeleted", "data.pageSize"]) {
     assert.ok(hostPages.includes(needle), "host-pages.cjs 应映射 " + needle);
   }
-  const configForm = readFileSync(join(root, "packages/shell/client/config-form.cjs"), "utf8");
+  const configForm = readFileSync(join(root, "packages/shell/client/pages/config/config-form.cjs"), "utf8");
   assert.ok(configForm.includes('ui === "actions"'), "config-form 应有 actions 控件分支");
-  const queueSrc = readFileSync(join(root, "packages/shell/client/event-queue-page.cjs"), "utf8");
+  const queueSrc = readFileSync(join(root, "packages/shell/client/pages/queue/event-queue-page.cjs"), "utf8");
   assert.ok(!queueSrc.includes("olderThanDays: 7"), "清理天数不应再写死 7");
   assert.ok(!queueSrc.includes("5000)"), "轮询间隔不应再写死 5000");
 

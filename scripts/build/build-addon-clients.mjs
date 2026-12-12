@@ -80,9 +80,9 @@ function assertSharedExternal(file, name) {
 // ── 共享层外置（window.__WB_SHARED__）────────────────────────────────────────
 // packages/addons/lib 的共享控件原来被每个插件各打一份。DSH 给插件的 require 是固定表，
 // 不能加 workbench 自己的模块名，所以由宿主挂 window.__WB_SHARED__
-// （packages/shell/client/shared-runtime.cjs），这里用 onResolve/onLoad 把插件的相对导入
+// （packages/shell/client/host/shared-runtime.cjs），这里用 onResolve/onLoad 把插件的相对导入
 // 换成「查表」的小壳。缺模块一律显式抛错：宁可红屏并说清缺哪个，也不要静默白屏。
-// 参与外置的共享模块短名（= 文件名去 .cjs）。必须与 packages/shell/client/shared-runtime.cjs
+// 参与外置的共享模块短名（= 文件名去 .cjs）。必须与 packages/shell/client/host/shared-runtime.cjs
 // 的 MODULES 完全一致：少一个插件侧 shim 会在运行期抛「表里缺模块」，多一个宿主白挂。
 // icons.cjs 故意不在名单里——图标表按插件保留，合成总表会把所有插件图标打进每个包。
 const SHARED_MODULES = [
@@ -132,7 +132,7 @@ const SHARED_MODULES = [
 
 // 表版本：与 shared-runtime.cjs 的 VERSION 比对，防止宿主更新了共享层而插件产物是老的。
 function sharedTableVersion() {
-  const src = readFileSync(join(ROOT, "packages/shell/client/shared-runtime.cjs"), "utf8");
+  const src = readFileSync(join(ROOT, "packages/shell/client/host/shared-runtime.cjs"), "utf8");
   const m = src.match(/var VERSION = (\d+);/);
   if (!m) throw new Error("shared-runtime.cjs 里找不到 VERSION");
   return Number(m[1]);
