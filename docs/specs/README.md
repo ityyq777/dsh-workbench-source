@@ -103,7 +103,7 @@ java -jar target/workbench-cloud.jar
 | [63-多端适配概念手册](./63-多端适配概念手册.md) | 概念地图与卡片五栏（事实 / 决策 / 形态 / 表达）、三条不变式与误解问答 |
 | [64-视图总览页设计](./64-视图总览页设计.md) | 宿主内置只读诊断页：服务端与客户端视图注册对账、变体解析可视化、快照导出 |
 | [70-窄屏设计语言v2](./70-窄屏设计语言v2.md) | 窄屏重设计的判据层：D1/D2/D3 密度分级、首屏必达、二级信息四种保留与六问、14 模块形态矩阵、六态、触控与手势、每模块提纲与 8 条验收；模块设计稿索引见 [`narrow/`](./narrow/README.md) |
-| [71-资源管理设计](./71-资源管理设计.md) | 本地对象库：根路径由用户选择并可迁移（`localOnly`）、目录与资源同表（`parent_id`+`path`+`sort`+`depth`，参考 `task_node`，整表树收敛）、内容寻址布局、迁移/复制的两阶段提交与崩溃恢复、资源表与操作队列、巡检与孤儿宽限、**对象字节经云端同步（上传/断点下载/配额）**、共享云端按用户分层（`u/<userId>/`）、客户端凭据走宿主 `setup.cloud`、与 17 号文件的合并建议 |
+| [71-资源管理设计](./71-资源管理设计.md) | 本地对象库：根路径由用户选择并可迁移（`localOnly`）、目录与资源同表（`parent_id`+`path`+`sort`+`depth`，参考 `task_node`，整表树收敛）、内容寻址布局、迁移/复制的两阶段提交与崩溃恢复、资源表与操作队列、巡检与孤儿宽限、**对象字节经云端同步（默认分片上传、断点续传、整文件可选、配额）**、自动/手动共用一条队列（`cloud.autoSync`）、共享云端按用户分层（`u/<userId>/`）、两套云端同一套 GC、客户端凭据走宿主 `setup.cloud`、与 17 号文件的合并建议 |
 
 | [72-DSH上游提案-updateBundle在bundle-in-use时回退原位安装](./72-DSH上游提案-updateBundle在bundle-in-use时回退原位安装.md) | 可直接提交上游的 issue 草案：被别的 bundle 用 patch 引用时插件页升级在 `removing` 步报 `bundle-in-use` 并中止；取证 `updateBundle`/`removeBundle`/`installBundle` 三处符号级行为、最小 diff（`installTarget({ replaceRunning: true })` 回退原位安装）、8 条回归清单与影响面 |
 
