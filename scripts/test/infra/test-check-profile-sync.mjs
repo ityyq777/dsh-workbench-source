@@ -210,8 +210,48 @@ try {
     );
   }
 
+  // 11) bundle 用 link: 安装：Node 从仓库真实路径解析裸包名，跨包共享行会解析不到，退出码 2
+  {
+    const fixture = makeFixture("link-install", {}, {});
+    const linkDir = join(dirname(fixture.profile), "linked-mail");
+    writeJson(join(linkDir, "package.json"), {
+      name: "dsh-workbench-mail",
+      version: "12.0.0",
+      type: "module",
+      dependencies: { "dsh-workbench-host": "^1.0.0" },
+    });
+    const manifestPath = join(fixture.profile, "package.json");
+    const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+    manifest.dsh = { profile: { bundles: ["dsh-workbench-host", "dsh-workbench-mail"] } };
+    manifest.dependencies["dsh-workbench-mail"] = `link:${linkDir}`;
+    writeJson(manifestPath, manifest);
+    const { status, payload } = run(fixture, ["--skip-import"]);
+    assert.equal(status, 2, "link: 安装 bundle 应退出 2");
+    assert.ok(
+      payload.errors.some((error) => error.code === "BUNDLE_LINK_INSTALL" && /dsh-workbench-mail/.test(error.message)),
+      "应报 BUNDLE_LINK_INSTALL 并指出被链接的 bundle",
+    );
+    assert.ok(
+      !payload.errors.some((error) => error.code === "BUNDLE_LINK_INSTALL" && /dsh-workbench-host →/.test(error.message)),
+      "只报被链接的 bundle，不误伤 file: 安装的宿主",
+    );
+
+    // 纯个人插件（不依赖别的 bundle）用 link: 是正常用法，不报 BUNDLE_LINK_INSTALL
+    writeJson(join(linkDir, "package.json"), {
+      name: "dsh-workbench-mail",
+      version: "12.0.0",
+      type: "module",
+      dependencies: { "@deepseek-ai/schemastery": "^3.18.4" },
+    });
+    const personal = run(fixture, ["--skip-import"]);
+    assert.ok(
+      !personal.payload.errors.some((error) => error.code === "BUNDLE_LINK_INSTALL"),
+      "不依赖其他 bundle 的 link: 安装不应报错",
+    );
+  }
+
   console.log(
-    "✓ check-profile-sync：10 个场景通过（一致 / 版本落后 / 缺包 / 冒烟失败 / 目录缺失 / 历史宿主名 / 源码清单自洽 / 重复宿主 / 别名依赖 / 嵌套别名目录）",
+    "✓ check-profile-sync：11 个场景通过（一致 / 版本落后 / 缺包 / 冒烟失败 / 目录缺失 / 历史宿主名 / 源码清单自洽 / 重复宿主 / 别名依赖 / 嵌套别名目录 / link 安装）",
   );
 } finally {
   for (const dir of FIXTURES) rmSync(dir, { recursive: true, force: true });

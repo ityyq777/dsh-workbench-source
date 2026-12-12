@@ -280,6 +280,57 @@ function auditHostAliases(profileDir) {
   return errors;
 }
 
+/**
+ * 核对选中 bundle 的安装方式：本地 bundle 必须是 `file:` 实体拷贝，不能是 `link:`。
+ *
+ * 背景（2026-12-12 第二次事故）：把 15 个工作台包用 `link:` 装进 profile 后，
+ * 侧栏的「工作台」再次消失。日志里只有两行
+ * `workbench (dsh-workbench-host): failed to import: ModuleNotFoundError: Cannot find package 'dsh-workbench-host'`
+ * （`workbench-vault` 同样），其余子插件全部 `pending (waiting for service: workbench)`。
+ * 原因：Node 解析裸包名时从模块的真实路径往上找 node_modules，而 `link:` 装的是符号链接，
+ * 真实路径在仓库里（`/Users/yyq/.dsh/workbench/local-packages/...`），那里没有 profile 的
+ * node_modules；于是「子插件 patch 里插入的跨包共享行」（`- { id: workbench, name: 'dsh-workbench-host' }`、
+ * `workbench-vault`）按声明方目录解析不到宿主包，整条宿主后端不加载；自插自行（`workbench-tasks`
+ * 这类）因为 Node 的包自引用仍然能解析，所以只有宿主与 vault 掉线，更难发现。
+ * `file:` 安装会把包实体拷进 profile 的 node_modules，解析链因此回到 profile。
+ */
+function auditLinkInstalls(profileDir) {
+  const errors = [];
+  const manifest = readManifest(profileDir);
+  const bundles = Array.isArray(manifest?.dsh?.profile?.bundles) ? manifest.dsh.profile.bundles : [];
+  const deps = manifest?.dependencies || {};
+  // 只有「依赖了别的 bundle」的被链接包才会插跨包共享行，也才会在真实路径上解析失败；
+  // 纯个人插件的 link: 安装是正常用法，不拦。
+  const linked = [];
+  for (const bundle of bundles) {
+    const spec = deps[bundle];
+    if (typeof spec !== "string" || !spec.startsWith("link:")) continue;
+    const dir = dependencyDir(profileDir, spec);
+    let targetDeps = {};
+    try {
+      targetDeps = readManifest(dir)?.dependencies || {};
+    } catch {
+      targetDeps = {};
+    }
+    const crossed = Object.keys(targetDeps).filter((name) => name !== bundle && bundles.includes(name));
+    if (crossed.length > 0) linked.push(`${bundle} → ${spec.slice(5)}（依赖 bundle：${crossed.join("、")}）`);
+  }
+  if (linked.length > 0) {
+    const sample = linked.slice(0, 3).join("；");
+    errors.push({
+      code: "BUNDLE_LINK_INSTALL",
+      message:
+        `发现 ${linked.length} 个 bundle 用 link: 安装且依赖别的 bundle：${sample}` +
+        (linked.length > 3 ? " …" : "") +
+        "。link: 是符号链接，Node 会从仓库里的真实路径解析裸包名，profile 的 node_modules 不在解析链上；" +
+        "子插件 patch 里插入的跨包共享行（宿主行 workbench、workbench-vault）因此解析不到包，" +
+        "日志报 failed to import: ModuleNotFoundError，宿主后端整块不加载、工作台前端不渲染。" +
+        "请改用 file: 实体拷贝安装（把安装树复制一份、跨包依赖改写成 file: 相对路径），装完再核对。",
+    });
+  }
+  return errors;
+}
+
 async function main() {
   let opts;
   try {
@@ -315,6 +366,7 @@ async function main() {
 
   errors.push(...auditHostBundles(profileDir));
   errors.push(...auditHostAliases(profileDir));
+  errors.push(...auditLinkInstalls(profileDir));
 
   for (const pkg of sourceResult.packages) {
     const row = {
