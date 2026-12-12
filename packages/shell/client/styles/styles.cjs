@@ -14,6 +14,15 @@ var CSS = [
   // 只写 base 时整页是透明的，内容一短就露出皮肤壁纸，看起来像「底部大面积留白」。
   // 内层与 .wb-immersive 的底色同源，所以插件全屏页与宿主内置页的页面底色一致。
   ".wb-root{--wb-line:var(--dsw-alias-border-l2,color-mix(in oklab,currentColor 16%,transparent));--wb-surface:var(--dsw-alias-bg-layer-1,color-mix(in oklab,currentColor 4%,transparent));display:flex;flex-direction:column;height:100%;box-sizing:border-box;overflow:auto;color:inherit;font-size:13px;background:linear-gradient(var(--dsw-alias-bg-base,transparent),var(--dsw-alias-bg-base,transparent)),var(--dsw-alias-bg-layer-2,var(--dsw-alias-bg-layer-1,color-mix(in oklab,currentColor 4%,transparent)));padding:24px 28px}",
+  // 首页例外：首页是卡片流，用户希望默认透出皮肤壁纸，所以只有它按宿主配置
+  // ui.homeTransparent（默认开）去掉那层垫底的 layer-2，只留 base。普通主题的 base 本就不透明，
+  // 观感不变；皮肤主题把 base 的 alpha 调 0 时首页整页通透，其它内置页仍按上面两层铺满。
+  ".wb-root.wb-home-transparent{background:var(--dsw-alias-bg-base,transparent)}",
+  // 插件页底色契约（packages/addons/lib/page-surface.cjs）：透明度归各页面属主自己的配置项，
+  // 属主挂载时把 data-wb-page-transparent 写到 <html>（存在即生效），这里去掉垫底的 layer-2
+  // 与全屏外壳的毛玻璃，只留主题 base；没写的页面（默认）继续按上面两层铺满，保持不透明。
+  // backdrop-filter 并入同一条规则：全屏外壳本身就是 .wb-root，不必再写一个 .wb-immersive 块。
+  "html[data-wb-page-transparent] .wb-root{background:var(--dsw-alias-bg-base,transparent);backdrop-filter:none}",
   ".wb-inner{display:flex;flex-direction:column;gap:16px;width:100%;max-width:1040px;margin:0 auto}",
   ".wb-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}",
   ".wb-hero h2{margin:0;font-size:18px;font-weight:650;letter-spacing:.2px}",

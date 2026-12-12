@@ -11,6 +11,7 @@
  *     standard，并且永不抛错（隐私模式 / 配额满时只影响本次会话）。
  *   - lucide 图标由本文件自己 require，不合成总表（避免把整套图标打进宿主客户端）。
  */
+var HomeLayout = require("./home-layout.cjs");
 var MODES = ["standard", "small", "list"];
 var STORE_KEY = "wb.home.cardMode";
 var ICONS = {
@@ -194,7 +195,7 @@ function homeCards(props) {
     }) }),
   ];
   return jsx.jsx("div", {
-    className: "wb-root wb-home mode-" + mode,
+    className: HomeLayout.rootClass("wb-root wb-home mode-" + mode, props.transparent),
     "data-card-mode": mode,
     // 变体 id 由外壳裁决后传进来；宽档也写上，便于「当前命中哪一档」在本页可核对。
     "data-wb-variant": props.variant || undefined,

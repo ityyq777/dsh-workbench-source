@@ -5860,6 +5860,15 @@ var require_styles3 = __commonJS({
       // 只写 base 时整页是透明的，内容一短就露出皮肤壁纸，看起来像「底部大面积留白」。
       // 内层与 .wb-immersive 的底色同源，所以插件全屏页与宿主内置页的页面底色一致。
       ".wb-root{--wb-line:var(--dsw-alias-border-l2,color-mix(in oklab,currentColor 16%,transparent));--wb-surface:var(--dsw-alias-bg-layer-1,color-mix(in oklab,currentColor 4%,transparent));display:flex;flex-direction:column;height:100%;box-sizing:border-box;overflow:auto;color:inherit;font-size:13px;background:linear-gradient(var(--dsw-alias-bg-base,transparent),var(--dsw-alias-bg-base,transparent)),var(--dsw-alias-bg-layer-2,var(--dsw-alias-bg-layer-1,color-mix(in oklab,currentColor 4%,transparent)));padding:24px 28px}",
+      // 首页例外：首页是卡片流，用户希望默认透出皮肤壁纸，所以只有它按宿主配置
+      // ui.homeTransparent（默认开）去掉那层垫底的 layer-2，只留 base。普通主题的 base 本就不透明，
+      // 观感不变；皮肤主题把 base 的 alpha 调 0 时首页整页通透，其它内置页仍按上面两层铺满。
+      ".wb-root.wb-home-transparent{background:var(--dsw-alias-bg-base,transparent)}",
+      // 插件页底色契约（packages/addons/lib/page-surface.cjs）：透明度归各页面属主自己的配置项，
+      // 属主挂载时把 data-wb-page-transparent 写到 <html>（存在即生效），这里去掉垫底的 layer-2
+      // 与全屏外壳的毛玻璃，只留主题 base；没写的页面（默认）继续按上面两层铺满，保持不透明。
+      // backdrop-filter 并入同一条规则：全屏外壳本身就是 .wb-root，不必再写一个 .wb-immersive 块。
+      "html[data-wb-page-transparent] .wb-root{background:var(--dsw-alias-bg-base,transparent);backdrop-filter:none}",
       ".wb-inner{display:flex;flex-direction:column;gap:16px;width:100%;max-width:1040px;margin:0 auto}",
       ".wb-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}",
       ".wb-hero h2{margin:0;font-size:18px;font-weight:650;letter-spacing:.2px}",
@@ -12560,6 +12569,184 @@ var require_display_variants = __commonJS({
   }
 });
 
+// packages/shell/client/pages/home/home-categories.cjs
+var require_home_categories = __commonJS({
+  "packages/shell/client/pages/home/home-categories.cjs"(exports2, module2) {
+    "use strict";
+    var pickTitle2 = require_title_text().pickTitle;
+    function categoryTitle(cat, t, lang) {
+      var key = "cat_" + String(cat && cat.id);
+      var text = typeof t === "function" ? t(key) : key;
+      if (text && text !== key) return text;
+      return pickTitle2(cat && cat.title, lang) || String(cat && cat.id || "");
+    }
+    function homeGroups(categories, list, t, lang) {
+      var cats = Array.isArray(categories) ? categories : null;
+      if (!cats || !cats.length) return null;
+      var known = {};
+      var fallbackId = "";
+      cats.forEach(function(c) {
+        if (!c || !c.id) return;
+        known[c.id] = true;
+        if (c.fallback && !fallbackId) fallbackId = c.id;
+      });
+      if (!fallbackId) fallbackId = cats[cats.length - 1].id;
+      var bucket = {};
+      cats.forEach(function(c) {
+        if (c && c.id) bucket[c.id] = [];
+      });
+      (Array.isArray(list) ? list : []).forEach(function(a) {
+        var id = a && typeof a.category === "string" && known[a.category] ? a.category : fallbackId;
+        (bucket[id] || (bucket[id] = [])).push(a);
+      });
+      var groups = [];
+      cats.forEach(function(c) {
+        var items = bucket[c.id] || [];
+        if (!items.length) return;
+        groups.push({ id: c.id, title: categoryTitle(c, t, lang), count: items.length, items });
+      });
+      return groups;
+    }
+    function homeSection(jsx2, categories, list, opts) {
+      var groups = homeGroups(categories, list, opts.t, opts.lang);
+      if (!groups) return jsx2.jsx("div", { className: "wb-home-grid", children: list.map(opts.addonCard) });
+      return jsx2.jsx("div", {
+        className: "wb-home-cats",
+        children: groups.map(function(g) {
+          return jsx2.jsxs("section", {
+            className: "wb-home-cat",
+            children: [
+              jsx2.jsxs("div", {
+                className: "wb-home-cat-head",
+                children: [
+                  jsx2.jsx("h3", { children: pickTitle2(g.title, opts.lang) }),
+                  jsx2.jsx("span", { className: "wb-home-cat-count", children: g.count })
+                ]
+              }),
+              jsx2.jsx("div", { className: "wb-home-grid", children: g.items.map(opts.addonCard) })
+            ]
+          }, g.id);
+        })
+      });
+    }
+    module2.exports = {
+      homeGroups,
+      categoryTitle,
+      pickTitle: pickTitle2,
+      homeSection
+    };
+  }
+});
+
+// packages/shell/client/pages/home/home-layout.cjs
+var require_home_layout = __commonJS({
+  "packages/shell/client/pages/home/home-layout.cjs"(exports2, module2) {
+    "use strict";
+    var homeCategories = require_home_categories();
+    var MAX_PINS = 3;
+    function densityOfMode(mode) {
+      return mode === "list" || mode === "small" ? "D1" : "D2";
+    }
+    function rootClass(base, transparent) {
+      return transparent === false ? base : base + " wb-home-transparent";
+    }
+    function parseIds(value) {
+      var raw = value;
+      if (typeof raw === "string") {
+        try {
+          raw = JSON.parse(raw);
+        } catch (e) {
+          raw = [];
+        }
+      }
+      if (!Array.isArray(raw)) return [];
+      var seen = {};
+      var out = [];
+      raw.forEach(function(item) {
+        var id = typeof item === "string" ? item : "";
+        if (!id || seen[id]) return;
+        seen[id] = true;
+        out.push(id);
+      });
+      return out;
+    }
+    function keyOf(item) {
+      return String(item && item.id || "");
+    }
+    function sortByOrder(list, order) {
+      var index = {};
+      parseIds(order).forEach(function(id, position) {
+        index[id] = position;
+      });
+      return list.map(function(item, position) {
+        return { item, position, rank: index[keyOf(item)] };
+      }).sort(function(a, b) {
+        var ra = a.rank === void 0 ? Infinity : a.rank;
+        var rb = b.rank === void 0 ? Infinity : b.rank;
+        return ra === rb ? a.position - b.position : ra - rb;
+      }).map(function(entry) {
+        return entry.item;
+      });
+    }
+    function moveKey(order, from, to) {
+      var list = parseIds(order);
+      if (from < 0 || to < 0 || from >= list.length || to >= list.length || from === to) return list;
+      var next = list.slice();
+      var moved = next.splice(from, 1)[0];
+      next.splice(to, 0, moved);
+      return next;
+    }
+    function togglePin(pins, id) {
+      var list = parseIds(pins);
+      var at = list.indexOf(id);
+      if (at >= 0) {
+        list.splice(at, 1);
+        return list;
+      }
+      if (list.length >= MAX_PINS) return list;
+      return list.concat([id]);
+    }
+    function applyLayout(addons, categories, options, t, lang) {
+      var list = Array.isArray(addons) ? addons.slice() : [];
+      var pins = parseIds(options && options.pins);
+      var order = parseIds(options && options.order);
+      var sorted = sortByOrder(list, order);
+      var byId = {};
+      sorted.forEach(function(item) {
+        byId[keyOf(item)] = item;
+      });
+      var pinned = pins.map(function(id) {
+        return byId[id];
+      }).filter(Boolean).slice(0, MAX_PINS);
+      var pinnedIds = {};
+      pinned.forEach(function(item) {
+        pinnedIds[keyOf(item)] = true;
+      });
+      var rest = sorted.filter(function(item) {
+        return !pinnedIds[keyOf(item)];
+      });
+      var groups = homeCategories.homeGroups(categories, rest, t, lang);
+      return {
+        pinned,
+        // 无栏目定义（或栏目全空）时给一个兜底组：CardList 只认 groups，不能再退回平铺。
+        groups: groups && groups.length ? groups : rest.length ? [{ id: "all", key: "all", title: t("title"), count: rest.length, items: rest }] : [],
+        items: rest,
+        pins: pinned.map(keyOf)
+      };
+    }
+    module2.exports = {
+      MAX_PINS,
+      densityOfMode,
+      rootClass,
+      parseIds,
+      sortByOrder,
+      moveKey,
+      togglePin,
+      applyLayout
+    };
+  }
+});
+
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/grid-3x3.mjs
 var grid_3x3_exports = {};
 __export(grid_3x3_exports, {
@@ -12618,6 +12805,7 @@ var init_layout_list = __esm({
 var require_home_cards = __commonJS({
   "packages/shell/client/pages/home/home-cards.cjs"(exports2, module2) {
     "use strict";
+    var HomeLayout2 = require_home_layout();
     var MODES = ["standard", "small", "list"];
     var STORE_KEY = "wb.home.cardMode";
     var ICONS = {
@@ -12796,7 +12984,7 @@ var require_home_cards = __commonJS({
         }) })
       ];
       return jsx2.jsx("div", {
-        className: "wb-root wb-home mode-" + mode,
+        className: HomeLayout2.rootClass("wb-root wb-home mode-" + mode, props.transparent),
         "data-card-mode": mode,
         // 变体 id 由外壳裁决后传进来；宽档也写上，便于「当前命中哪一档」在本页可核对。
         "data-wb-variant": props.variant || void 0,
@@ -12826,180 +13014,6 @@ var require_home_wide = __commonJS({
       return HomeCards2.homeCards(props);
     }
     module2.exports = { homeWide };
-  }
-});
-
-// packages/shell/client/pages/home/home-categories.cjs
-var require_home_categories = __commonJS({
-  "packages/shell/client/pages/home/home-categories.cjs"(exports2, module2) {
-    "use strict";
-    var pickTitle2 = require_title_text().pickTitle;
-    function categoryTitle(cat, t, lang) {
-      var key = "cat_" + String(cat && cat.id);
-      var text = typeof t === "function" ? t(key) : key;
-      if (text && text !== key) return text;
-      return pickTitle2(cat && cat.title, lang) || String(cat && cat.id || "");
-    }
-    function homeGroups(categories, list, t, lang) {
-      var cats = Array.isArray(categories) ? categories : null;
-      if (!cats || !cats.length) return null;
-      var known = {};
-      var fallbackId = "";
-      cats.forEach(function(c) {
-        if (!c || !c.id) return;
-        known[c.id] = true;
-        if (c.fallback && !fallbackId) fallbackId = c.id;
-      });
-      if (!fallbackId) fallbackId = cats[cats.length - 1].id;
-      var bucket = {};
-      cats.forEach(function(c) {
-        if (c && c.id) bucket[c.id] = [];
-      });
-      (Array.isArray(list) ? list : []).forEach(function(a) {
-        var id = a && typeof a.category === "string" && known[a.category] ? a.category : fallbackId;
-        (bucket[id] || (bucket[id] = [])).push(a);
-      });
-      var groups = [];
-      cats.forEach(function(c) {
-        var items = bucket[c.id] || [];
-        if (!items.length) return;
-        groups.push({ id: c.id, title: categoryTitle(c, t, lang), count: items.length, items });
-      });
-      return groups;
-    }
-    function homeSection(jsx2, categories, list, opts) {
-      var groups = homeGroups(categories, list, opts.t, opts.lang);
-      if (!groups) return jsx2.jsx("div", { className: "wb-home-grid", children: list.map(opts.addonCard) });
-      return jsx2.jsx("div", {
-        className: "wb-home-cats",
-        children: groups.map(function(g) {
-          return jsx2.jsxs("section", {
-            className: "wb-home-cat",
-            children: [
-              jsx2.jsxs("div", {
-                className: "wb-home-cat-head",
-                children: [
-                  jsx2.jsx("h3", { children: pickTitle2(g.title, opts.lang) }),
-                  jsx2.jsx("span", { className: "wb-home-cat-count", children: g.count })
-                ]
-              }),
-              jsx2.jsx("div", { className: "wb-home-grid", children: g.items.map(opts.addonCard) })
-            ]
-          }, g.id);
-        })
-      });
-    }
-    module2.exports = {
-      homeGroups,
-      categoryTitle,
-      pickTitle: pickTitle2,
-      homeSection
-    };
-  }
-});
-
-// packages/shell/client/pages/home/home-layout.cjs
-var require_home_layout = __commonJS({
-  "packages/shell/client/pages/home/home-layout.cjs"(exports2, module2) {
-    "use strict";
-    var homeCategories = require_home_categories();
-    var MAX_PINS = 3;
-    function densityOfMode(mode) {
-      return mode === "list" || mode === "small" ? "D1" : "D2";
-    }
-    function parseIds(value) {
-      var raw = value;
-      if (typeof raw === "string") {
-        try {
-          raw = JSON.parse(raw);
-        } catch (e) {
-          raw = [];
-        }
-      }
-      if (!Array.isArray(raw)) return [];
-      var seen = {};
-      var out = [];
-      raw.forEach(function(item) {
-        var id = typeof item === "string" ? item : "";
-        if (!id || seen[id]) return;
-        seen[id] = true;
-        out.push(id);
-      });
-      return out;
-    }
-    function keyOf(item) {
-      return String(item && item.id || "");
-    }
-    function sortByOrder(list, order) {
-      var index = {};
-      parseIds(order).forEach(function(id, position) {
-        index[id] = position;
-      });
-      return list.map(function(item, position) {
-        return { item, position, rank: index[keyOf(item)] };
-      }).sort(function(a, b) {
-        var ra = a.rank === void 0 ? Infinity : a.rank;
-        var rb = b.rank === void 0 ? Infinity : b.rank;
-        return ra === rb ? a.position - b.position : ra - rb;
-      }).map(function(entry) {
-        return entry.item;
-      });
-    }
-    function moveKey(order, from, to) {
-      var list = parseIds(order);
-      if (from < 0 || to < 0 || from >= list.length || to >= list.length || from === to) return list;
-      var next = list.slice();
-      var moved = next.splice(from, 1)[0];
-      next.splice(to, 0, moved);
-      return next;
-    }
-    function togglePin(pins, id) {
-      var list = parseIds(pins);
-      var at = list.indexOf(id);
-      if (at >= 0) {
-        list.splice(at, 1);
-        return list;
-      }
-      if (list.length >= MAX_PINS) return list;
-      return list.concat([id]);
-    }
-    function applyLayout(addons, categories, options, t, lang) {
-      var list = Array.isArray(addons) ? addons.slice() : [];
-      var pins = parseIds(options && options.pins);
-      var order = parseIds(options && options.order);
-      var sorted = sortByOrder(list, order);
-      var byId = {};
-      sorted.forEach(function(item) {
-        byId[keyOf(item)] = item;
-      });
-      var pinned = pins.map(function(id) {
-        return byId[id];
-      }).filter(Boolean).slice(0, MAX_PINS);
-      var pinnedIds = {};
-      pinned.forEach(function(item) {
-        pinnedIds[keyOf(item)] = true;
-      });
-      var rest = sorted.filter(function(item) {
-        return !pinnedIds[keyOf(item)];
-      });
-      var groups = homeCategories.homeGroups(categories, rest, t, lang);
-      return {
-        pinned,
-        // 无栏目定义（或栏目全空）时给一个兜底组：CardList 只认 groups，不能再退回平铺。
-        groups: groups && groups.length ? groups : rest.length ? [{ id: "all", key: "all", title: t("title"), count: rest.length, items: rest }] : [],
-        items: rest,
-        pins: pinned.map(keyOf)
-      };
-    }
-    module2.exports = {
-      MAX_PINS,
-      densityOfMode,
-      parseIds,
-      sortByOrder,
-      moveKey,
-      togglePin,
-      applyLayout
-    };
   }
 });
 
@@ -13645,7 +13659,7 @@ var require_home_narrow = __commonJS({
         ]
       });
       return jsx2.jsxs("div", {
-        className: "wb-root wbh-page wbh-home",
+        className: HomeLayout2.rootClass("wb-root wbh-page wbh-home", props.transparent),
         "data-wb-variant": props.variant,
         children: [
           header,
@@ -13756,7 +13770,7 @@ var require_home_compact = __commonJS({
         ]
       });
       return jsx2.jsxs("div", {
-        className: "wb-root wbh-page wbh-home wbh-compact",
+        className: HomeLayout2.rootClass("wb-root wbh-page wbh-home wbh-compact", props.transparent),
         "data-wb-variant": props.variant,
         children: [
           header,
@@ -29085,6 +29099,43 @@ var require_list_pager = __commonJS({
   }
 });
 
+// packages/addons/lib/page-surface.cjs
+var require_page_surface = __commonJS({
+  "packages/addons/lib/page-surface.cjs"(exports2, module2) {
+    "use strict";
+    var ATTR = "wbPageTransparent";
+    function docEl() {
+      return typeof document !== "undefined" && document ? document.documentElement : null;
+    }
+    function apply(transparent) {
+      var node = docEl();
+      if (!node) return false;
+      if (transparent) {
+        var data = node.dataset || (node.dataset = {});
+        data[ATTR] = "";
+      } else if (node.dataset) {
+        delete node.dataset[ATTR];
+      } else if (typeof node.removeAttribute === "function") {
+        node.removeAttribute("data-wb-page-transparent");
+      }
+      return Boolean(transparent);
+    }
+    function current() {
+      var node = docEl();
+      if (!node) return false;
+      if (node.dataset && node.dataset[ATTR] !== void 0) return true;
+      return typeof node.hasAttribute === "function" && node.hasAttribute("data-wb-page-transparent");
+    }
+    function mount(transparent) {
+      apply(transparent);
+      return function() {
+        apply(false);
+      };
+    }
+    module2.exports = { ATTR, apply, current, mount };
+  }
+});
+
 // packages/addons/lib/search-picker.cjs
 var require_search_picker = __commonJS({
   "packages/addons/lib/search-picker.cjs"(exports2, module2) {
@@ -30486,6 +30537,7 @@ var require_shared_runtime = __commonJS({
       "markdown": require_markdown(),
       "number-field": require_number_field(),
       "overlay": require_overlay(),
+      "page-surface": require_page_surface(),
       "panel-host": require_panel_host(),
       "quick-menu": require_quick_menu(),
       "scroll-strip": require_scroll_strip(),
@@ -30503,7 +30555,7 @@ var require_shared_runtime = __commonJS({
       "vault-lock": require_vault_lock(),
       "visual-tokens": require_visual_tokens()
     };
-    var VERSION = 2;
+    var VERSION = 3;
     function install() {
       var modules = {};
       Object.keys(MODULES).forEach(function(name) {
@@ -34654,6 +34706,7 @@ function WorkbenchPage(props) {
   var hostValues = hostConfig && hostConfig.values || {};
   var homePins = HomeLayout.parseIds(hostValues["ui.homeCardPins"]);
   var homeOrder = HomeLayout.parseIds(hostValues["ui.homeCardOrder"]);
+  var homeTransparent = hostValues["ui.homeTransparent"] !== false;
   react.useEffect(function() {
     ensureCss();
   }, []);
@@ -34976,6 +35029,7 @@ function WorkbenchPage(props) {
       mode: cardMode,
       pins: homePins,
       order: homeOrder,
+      transparent: homeTransparent,
       onLayoutChange: function(layout) {
         saveHostConfig({
           "ui.homeCardOrder": layout.order,

@@ -17,6 +17,15 @@ function densityOfMode(mode) {
 }
 
 /**
+ * 首页根节点类名：三档壳共用，透明开关（宿主配置 `ui.homeTransparent`，默认开）只在这里判一次，
+ * 免得宽/紧凑/窄三处各写一遍而在某一档漏掉（样式只剩 `.wb-root.wb-home-transparent` 一条）。
+ * 只有显式 `false` 才算关：首帧还没读到 wb.configGet 回执时按默认值透明，别先闪一帧不透明底色。
+ */
+function rootClass(base, transparent) {
+  return transparent === false ? base : base + " wb-home-transparent";
+}
+
+/**
  * 配置里的 id 列表可能是数组，也可能是历史遗留的 JSON 字符串。
  * 非法项一律丢弃：顺序表只影响展示，坏数据不应该让首页报错。
  */
@@ -132,6 +141,7 @@ function applyLayout(addons, categories, options, t, lang) {
 module.exports = {
   MAX_PINS: MAX_PINS,
   densityOfMode: densityOfMode,
+  rootClass: rootClass,
   parseIds: parseIds,
   sortByOrder: sortByOrder,
   moveKey: moveKey,

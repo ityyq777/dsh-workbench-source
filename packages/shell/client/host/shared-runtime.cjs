@@ -46,6 +46,7 @@ var MODULES = {
   "markdown":                  require("../../../addons/lib/markdown.cjs"),
   "number-field":              require("../../../addons/lib/number-field.cjs"),
   "overlay":                   require("../../../addons/lib/overlay.cjs"),
+  "page-surface":              require("../../../addons/lib/page-surface.cjs"),
   "panel-host":                require("../../../addons/lib/panel-host.cjs"),
   "quick-menu":                require("../../../addons/lib/quick-menu.cjs"),
   "scroll-strip":              require("../../../addons/lib/scroll-strip.cjs"),
@@ -66,7 +67,7 @@ var MODULES = {
 
 // 表版本：以后某个共享模块改了导出形状（不是加字段，是换形状），就在这里 +1，
 // 老的插件产物拿到不匹配的版本时显式报错，而不是在某个视图里悄悄崩。
-var VERSION = 2;
+var VERSION = 3;
 
 function install() {
   var modules = {};

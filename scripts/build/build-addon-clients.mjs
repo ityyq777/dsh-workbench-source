@@ -112,6 +112,7 @@ const SHARED_MODULES = [
   "markdown",
   "number-field",
   "overlay",
+  "page-surface",
   "panel-host",
   "quick-menu",
   "scroll-strip",

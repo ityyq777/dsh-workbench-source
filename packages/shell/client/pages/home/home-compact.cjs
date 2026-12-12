@@ -97,7 +97,7 @@ function homeCompact(props) {
   });
 
   return jsx.jsxs("div", {
-    className: "wb-root wbh-page wbh-home wbh-compact",
+    className: HomeLayout.rootClass("wb-root wbh-page wbh-home wbh-compact", props.transparent),
     "data-wb-variant": props.variant,
     children: [
       header,

@@ -116,6 +116,21 @@ export const HOST_CONFIG_ITEMS: HostConfigItem[] = [
     description: "插件 id 的有序列表；未列出的插件排在后面，保持原有栏目顺序。",
   },
   {
+    // 首页底色开关：皮肤主题会把主题 base 的 alpha 调到 0，此时只写 base 的页面是通透的。
+    // 历史事故见 styles.cjs 里 .wb-root 的注释——短内容页露出壁纸被当成「底部大面积留白」，
+    // 于是所有页都垫了一层不透明底色；但首页是卡片流，用户希望默认透出壁纸。
+    id: "ui.homeTransparent",
+    type: "boolean",
+    uiType: "switch",
+    defaultValue: true,
+    min: 0,
+    max: 0,
+    step: 0,
+    group: "界面",
+    label: "首页背景透明",
+    description: "打开时首页只跟主题底层（皮肤主题下透出壁纸）；关掉后与其它页面一致，用主题底色铺满。",
+  },
+  {
     id: "ui.dataPageSize",
     type: "number",
     uiType: "select",

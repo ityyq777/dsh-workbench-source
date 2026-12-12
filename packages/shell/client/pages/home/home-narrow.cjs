@@ -290,7 +290,7 @@ function homeNarrow(props) {
   });
 
   return jsx.jsxs("div", {
-    className: "wb-root wbh-page wbh-home",
+    className: HomeLayout.rootClass("wb-root wbh-page wbh-home", props.transparent),
     "data-wb-variant": props.variant,
     children: [
       header,

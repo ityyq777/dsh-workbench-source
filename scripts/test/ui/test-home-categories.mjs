@@ -115,14 +115,16 @@ function nodes(node) {
 }
 
 /** 造一个最小浏览器沙箱，加载壳客户端并渲染首页。 */
-async function renderHome({ domains, categories, lang, storage, config }) {
+async function renderHome({ domains, categories, lang, storage, config, width }) {
   const react = reactStub();
   // useEffect 立即执行：让 useAddonStore 的 refreshAddons 真正发出请求。
   // 只执行副作用、不执行清理：清理会把「等请求回来再 setState」的 alive 标记提前置假。
   react.useEffect = (fn) => { fn(); };
   const jsx = { jsx: react.createElement, jsxs: react.createElement, Fragment: "Fragment" };
   const document = {
-    documentElement: { lang: lang || "zh" },
+    // 宿主页形态由 boxOf() 量的宽度决定：没有 .wb-root 可量时退到 documentElement.clientWidth，
+    // 所以这里必须给出宽度，否则三档永远落在宽档（no-display 回落宽档）。
+    documentElement: { lang: lang || "zh", clientWidth: width || 1400, clientHeight: 900 },
     head: { appendChild: () => {} },
     getElementById: () => null,
     createElement: () => ({ setAttribute() {}, appendChild() {}, textContent: "" }),
@@ -156,7 +158,8 @@ async function renderHome({ domains, categories, lang, storage, config }) {
     addEventListener() {},
     removeEventListener() {},
     matchMedia: () => null,
-    innerWidth: 1400,
+    // 宽度决定命中哪一档首页壳（500→窄档、700→紧凑档、1400→宽档）。
+    innerWidth: width || 1400,
     innerHeight: 900,
     getComputedStyle: () => ({ getPropertyValue: () => "", paddingTop: "0px", paddingRight: "0px", paddingBottom: "0px", paddingLeft: "0px" }),
     requestAnimationFrame: () => 0,
@@ -365,6 +368,31 @@ try {
   expectMode(bad.page, "standard");
   const bare = await renderHome({ domains: MODE_DOMAINS, categories: CATS, lang: "zh" });
   expectMode(bare.page, "standard");
+
+  // ── E：首页底色开关（宿主配置 ui.homeTransparent，默认开）──
+  // 默认透明：皮肤主题把 base alpha 调 0 时首页透出壁纸；关掉后与其它内置页一样铺满底色。
+  // 三档壳各自写根节点，必须逐档验证，否则只改宽档会让窄屏仍是深色底。
+  const homeRootOf = (page) => nodes(page).find((n) => typeof n.props?.["data-wb-variant"] === "string" && n.props["data-wb-variant"].indexOf("home.") === 0);
+  const rootInfo = (page) => {
+    const root = homeRootOf(page);
+    assert.ok(root, "首页根节点应带 data-wb-variant");
+    const cls = " " + (root.props.className || "") + " ";
+    return { variant: root.props["data-wb-variant"], transparent: cls.includes(" wb-home-transparent ") };
+  };
+  for (const [width, variant, label] of [[1400, "home.wide", "宽档"], [700, "home.compact", "紧凑档"], [500, "home.narrow", "窄档"]]) {
+    const open = await renderHome({ domains: DOMAINS, categories: CATS, lang: "zh", width });
+    const info = rootInfo(open.page);
+    assert.equal(info.variant, variant, label + "应命中 " + variant);
+    assert.equal(info.transparent, true, label + "默认应透明（配置缺省按开）");
+    const solid = await renderHome({ domains: DOMAINS, categories: CATS, lang: "zh", width, config: { "ui.homeTransparent": false } });
+    assert.equal(rootInfo(solid.page).transparent, false, label + "关掉开关后不应再带 wb-home-transparent");
+    assert.equal(rootInfo(solid.page).variant, variant, label + "关掉底色不影响档位裁决");
+  }
+  // 透明规则必须是低一级的两类选择器：只写 .wb-root 会被上面那条垫底规则盖掉，
+  // 写成 .wb-root .wb-home-transparent 则永远命不中（类就在根节点自己身上）。
+  const rootCss = readFileSync(resolve(process.cwd(), "packages/shell/client/styles/styles.cjs"), "utf8");
+  assert.ok(rootCss.includes(".wb-root.wb-home-transparent{background:var(--dsw-alias-bg-base,transparent)}"), "首页透明应只留 base：.wb-root.wb-home-transparent{background:var(--dsw-alias-bg-base,transparent)}");
+  assert.ok(!rootCss.includes(".wb-root .wb-home-transparent"), "不要写成后代选择器 .wb-root .wb-home-transparent");
 
   // 布局样式必须挂在根节点自身的修饰类上（.wb-root.mode-list），不是后代（.wb-root .mode-list）：
   // 首页根节点自己就带 wb-root 与 mode-*，后代选择器永远不会命中，三态会看起来完全一样。

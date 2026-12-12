@@ -593,6 +593,9 @@ function WorkbenchPage(props) {
   // 换设备、重装插件后布局应当还在，localStorage 做不到。
   var homePins = HomeLayout.parseIds(hostValues["ui.homeCardPins"]);
   var homeOrder = HomeLayout.parseIds(hostValues["ui.homeCardOrder"]);
+  // 首页底色：默认透明（透出皮肤壁纸），关掉后与其它内置页一样用主题底色铺满。
+  // 首帧还没读到回执时按默认值走，别让首页先闪一帧不透明。
+  var homeTransparent = hostValues["ui.homeTransparent"] !== false;
   react.useEffect(function () { ensureCss(); }, []);
 
   /** wb.configGet / wb.configSet 的回执外壳（{ ok, result }）在这里统一拆开。 */
@@ -856,6 +859,7 @@ function WorkbenchPage(props) {
       mode: cardMode,
       pins: homePins,
       order: homeOrder,
+      transparent: homeTransparent,
       onLayoutChange: function (layout) {
         saveHostConfig({
           "ui.homeCardOrder": layout.order,

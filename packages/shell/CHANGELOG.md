@@ -1,7 +1,25 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.36.0（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.36.1（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.36.1 — 2026-12-12
+
+首页底色改为可配置：新增宿主配置项 `ui.homeTransparent`（默认开），首页只留主题底层；
+其它页面默认仍不透明，透明度改由各页面属主自己的配置项决定。
+
+- 底色契约：新增共享库 `packages/addons/lib/page-surface.cjs`，插件页面按自己的配置项调用
+  `mount(transparent)` 把 `data-wb-page-transparent` 写到 `<html>`，卸载即还原；样式侧只认这个属性，
+  不再新增第二个全局透明开关（透明度归页面属主，宿主只出机制）。该库已进宿主共享层
+  `window.__WB_SHARED__`（共享表版本 2→3），插件侧不用各打一份。
+- 样式：`html[data-wb-page-transparent] .wb-root` 去掉垫底 layer-2 与毛玻璃，只留主题 base；
+  `.wb-root` 的两层底色（base + layer-2）保持不变，另加 `.wb-root.wb-home-transparent`
+  只保留 base；皮肤主题把 base 的 alpha 调 0 时首页透出壁纸，普通主题观感不变。
+- 客户端：`ui.homeTransparent` 经 `hostValues` 传进首页 props，宽/紧凑/窄三档壳统一走
+  `HomeLayout.rootClass()` 写根节点类名，避免只改一档而窄屏仍是深色底。
+- 配置：新增「界面 · 首页背景透明」开关；关掉后首页与其它内置页一样用主题底色铺满。
+- 测试：`test:clients` 的首页用例逐档断言根节点类名随开关变化，`test:host-data` 断言新项默认 `true`；
+  `test-theme-states` 新增底色契约段（`apply/current/mount` 还原、两条样式规则存在、默认态仍两层底色）。
 
 ## 0.36.0 — 2026-12-12
 

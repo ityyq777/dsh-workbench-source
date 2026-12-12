@@ -18,6 +18,7 @@
  * 只做静态兜底扫描，不替代实机核对：布局与对比度仍然要人工在浅色/深色下看一眼。
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
+import { createRequire } from "node:module";
 import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -146,6 +147,50 @@ for (const file of addonFiles) {
       }
     }
   }
+}
+
+// ---- D. 页面底色契约：默认不透明，要透明由页面属主自己开（lib/page-surface.cjs） ----
+{
+  const require_ = createRequire(import.meta.url);
+  const PageSurface = require_("../../../packages/addons/lib/page-surface.cjs");
+  const fail = (selector, reason) => failures.push({ file: "packages/addons/lib/page-surface.cjs", selector, reason });
+  // 最小 document 桩：属主页面只在挂载期碰 documentElement.dataset。
+  const el = { dataset: {} };
+  globalThis.document = { documentElement: el };
+  if (PageSurface.current()) fail("current()", "初始状态应为不透明");
+  PageSurface.apply(true);
+  if (el.dataset[PageSurface.ATTR] !== "" || !PageSurface.current())
+    fail("apply(true)", "透明必须靠在 <html> 上写出空值属性生效");
+  const restore = PageSurface.mount(true);
+  restore();
+  if (PageSurface.current() || el.dataset[PageSurface.ATTR] !== undefined)
+    fail("mount()", "卸载必须还原成不透明，否则会漏到下一个页面");
+  PageSurface.apply(true);
+  PageSurface.apply(true);
+  PageSurface.apply(false);
+  if (PageSurface.current()) fail("apply(false)", "关掉后必须清掉属性");
+  if (PageSurface.ATTR !== "wbPageTransparent") fail("ATTR", "属性名是宿主样式与插件共用的契约");
+
+  const css = readFileSync(join(SHELL_CLIENT, "styles", "styles.cjs"), "utf8");
+  const rule = "html[data-wb-page-transparent] .wb-root{background:var(--dsw-alias-bg-base,transparent);backdrop-filter:none}";
+  if (!css.includes(rule)) {
+    fail("html[data-wb-page-transparent] .wb-root", "缺少插件页透明规则：只留主题 base 并去掉毛玻璃");
+  }
+  const rootRule = css.match(/\.wb-root\{[^}]*\}/);
+  if (!rootRule || !rootRule[0].includes("--dsw-alias-bg-layer-2")) {
+    fail(".wb-root", "默认不透明的页面仍要垫 layer-2");
+  }
+  // 只有「首页开关」与「插件显式接管」允许把底色改成只剩 base，别处再出现就是偷偷全站透明
+  for (const match of css.matchAll(/\{[^}]*background:var\(--dsw-alias-bg-base,transparent\)[^}]*\}/g)) {
+    const head = css.slice(css.lastIndexOf("\n", match.index) + 1, match.index).trim().replace(/^.*?"/, "").trim();
+    if (!head.includes("wb-home-transparent") && !head.includes("data-wb-page-transparent")) {
+      fail(head, "只有首页与插件显式接管能把底色改成只剩 base");
+    }
+  }
+  // 首页的开关是宿主自己的配置项，不再有第二个全局页面透明配置项（用户明确否决）
+  const items = readFileSync(join(root, "packages", "shell", "src", "actions", "host", "host-config-items.ts"), "utf8");
+  if (!items.includes('id: "ui.homeTransparent"')) fail("host-config-items.ts", "首页透明开关必须由宿主配置项管理");
+  if (items.includes("pageTransparent")) fail("host-config-items.ts", "不能再加第二个全局页面透明配置项");
 }
 
 if (failures.length) {
