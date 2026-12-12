@@ -1,3 +1,7 @@
 packages:
   - packages/*
   - packages/addons/*
+# esbuild 是 Vite 构建链的必需依赖，必须允许它跑安装脚本，否则 pnpm 会在每次
+# 执行脚本前的自动 install 里报 ERR_PNPM_IGNORED_BUILDS，构建与测试闸门都起不来。
+allowBuilds:
+  esbuild: true
