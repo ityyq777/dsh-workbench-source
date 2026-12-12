@@ -19,8 +19,12 @@ function PreviewDialog(props) {
   var item = props.item;
   var url = "/workbench/api/resources/content?id=" + encodeURIComponent(item.id);
   var kind = kindOf(item.ext);
-  var [text, setText] = React.useState(null);
-  var [error, setError] = React.useState(null);
+  var textState = React.useState(null);
+  var text = textState[0];
+  var setText = textState[1];
+  var errorState = React.useState(null);
+  var error = errorState[0];
+  var setError = errorState[1];
 
   React.useEffect(function () {
     if (kind !== "text" || item.blobState !== "local") return undefined;
@@ -43,13 +47,21 @@ function PreviewDialog(props) {
 
   var remote = item.blobState !== "local";
   var body;
-  if (remote) body = h("div", { className: "wbr-blank" }, "这份字节还没同步到本机，先点下面的「同步到本机」。");
-  else if (kind === "image") body = h("img", { className: "wbr-preview-img", src: url, alt: item.name });
-  else if (kind === "audio") body = h("audio", { className: "wbr-preview-player", controls: true, src: url });
-  else if (kind === "video") body = h("video", { className: "wbr-preview-player", controls: true, src: url });
-  else if (kind === "pdf") body = h("iframe", { className: "wbr-preview-frame", src: url, title: item.name });
-  else if (kind === "text") body = error ? h("div", { className: "wbr-note is-danger" }, error) : h("pre", { className: "wbr-preview-text" }, text === null ? "读取中…" : text);
-  else body = h("div", { className: "wbr-blank" }, "这种格式没有内嵌预览，可以用「下载」保存到本机再打开。");
+  if (remote) {
+    body = h("div", { className: "wbrs-blank" }, "这份字节还没同步到本机，先点下面的「同步到本机」。");
+  } else if (kind === "image") {
+    body = h("div", { className: "wbrs-preview" }, h("img", { src: url, alt: item.name }));
+  } else if (kind === "audio") {
+    body = h("div", { className: "wbrs-preview" }, h("audio", { controls: true, src: url }));
+  } else if (kind === "video") {
+    body = h("div", { className: "wbrs-preview" }, h("video", { controls: true, src: url }));
+  } else if (kind === "pdf") {
+    body = h("div", { className: "wbrs-preview" }, h("iframe", { src: url, title: item.name }));
+  } else if (kind === "text") {
+    body = error ? h("p", { className: "wb-err" }, error) : h("div", { className: "wbrs-preview" }, h("pre", { className: "wbrs-pre" }, text === null ? "读取中…" : text));
+  } else {
+    body = h("div", { className: "wbrs-blank" }, "这种格式没有内嵌预览，可以用「下载」保存到本机再打开。");
+  }
 
   return h(
     D.Modal,
@@ -58,28 +70,24 @@ function PreviewDialog(props) {
       wide: true,
       onClose: props.onClose,
       footer: h(
-        "div",
-        { className: "wbr-dialog-foot" },
+        React.Fragment,
+        null,
         remote
-          ? h("button", { type: "button", className: "wbr-primary", onClick: function () { if (props.onSync) props.onSync(item); } }, "同步到本机")
-          : h("a", { className: "wbr-btn", href: url, download: item.name }, "下载"),
-        h("button", { type: "button", className: "wbr-btn", onClick: props.onClose }, "关闭"),
+          ? h("button", { type: "button", className: "wb-btn", onClick: function () { if (props.onSync) props.onSync(item); } }, "同步到本机")
+          : h("a", { className: "wb-btn ghost", href: url, download: item.name }, "下载"),
+        h("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose }, "关闭"),
       ),
     },
     h(
       "div",
-      { className: "wbr-stack" },
-      h(
-        "div",
-        { className: "wbr-preview-meta" },
-        h("span", { className: "wbr-chip" + (item.blobState === "local" ? " is-local" : "") }, item.blobState === "local" ? "本机已有" : "仅元数据"),
-        h("span", { className: "wbr-meta" }, item.ext ? item.ext.toUpperCase() : "未知格式"),
-        h("span", { className: "wbr-meta" }, fmt.bytes(item.size)),
-        h("span", { className: "wbr-meta" }, "SHA " + String(item.sha256 || "").slice(0, 12) + "…"),
-      ),
-      body,
-      h("p", { className: "wbr-meta" }, "存放位置：" + (item.parentPath || "/")),
+      { className: "wbrs-meta-row" },
+      h("span", { className: "wb-badge wbrs-badge" + (item.blobState === "local" ? " ok" : "") }, item.blobState === "local" ? "本机已有" : "仅元数据"),
+      h("span", null, item.ext ? item.ext.toUpperCase() : "未知格式"),
+      h("span", null, fmt.bytes(item.size)),
+      h("span", { className: "wbrs-mono" }, "SHA " + String(item.sha256 || "").slice(0, 12) + "…"),
     ),
+    body,
+    h("p", { className: "wbrs-quiet" }, "存放位置：" + (item.parentPath || "/")),
   );
 }
 

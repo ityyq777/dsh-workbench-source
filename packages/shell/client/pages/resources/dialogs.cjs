@@ -1,6 +1,6 @@
 "use strict";
 // 资源页的表单弹层：导入、新建目录、改名、移动、回收站、库设置。
-// 全部走宿主 action；不再用 window.prompt 那种一按就消失的原生输入框。
+// 全部走宿主 action；浮层外壳与控件来自共享组件，不再用 window.prompt 或原生 select。
 var React = require("react");
 var h = React.createElement;
 var D = require("./dialog.cjs");
@@ -12,11 +12,21 @@ function errorText(e) {
 
 function ImportDialog(props) {
   var api = props.api;
-  var [source, setSource] = React.useState("");
-  var [mode, setMode] = React.useState("copy");
-  var [busy, setBusy] = React.useState(false);
-  var [error, setError] = React.useState(null);
-  var [result, setResult] = React.useState(null);
+  var sourceState = React.useState("");
+  var source = sourceState[0];
+  var setSource = sourceState[1];
+  var modeState = React.useState("copy");
+  var mode = modeState[0];
+  var setMode = modeState[1];
+  var busyState = React.useState(false);
+  var busy = busyState[0];
+  var setBusy = busyState[1];
+  var errorState = React.useState(null);
+  var error = errorState[0];
+  var setError = errorState[1];
+  var resultState = React.useState(null);
+  var result = resultState[0];
+  var setResult = resultState[1];
 
   function submit() {
     if (!source.trim()) {
@@ -45,18 +55,17 @@ function ImportDialog(props) {
   }
 
   if (result) {
-    var moved = result.moved || result.copied || 0;
+    var count = result.moved || result.copied || 0;
     return h(
       D.Modal,
-      { title: "导入结果", onClose: props.onClose },
-      h(
-        "div",
-        { className: "wbr-stack" },
-        h("p", null, result.state === "done" ? "导入完成。" : "导入结束，但有失败项。"),
-        h("p", { className: "wbr-quiet" }, "新入库 " + String(moved) + " 项，失败 " + String(result.failed || 0) + " 项。"),
-        result.error ? h("p", { className: "wbr-note is-danger" }, result.error) : null,
-      ),
-      h(React.Fragment, null, h("button", { type: "button", className: "wbr-btn primary", onClick: props.onClose }, "知道了")),
+      {
+        title: "导入结果",
+        onClose: props.onClose,
+        footer: h("button", { type: "button", className: "wb-btn", onClick: props.onClose }, "知道了"),
+      },
+      result.state === "done" ? "导入完成。" : "导入结束，但有失败项。",
+      h("p", { className: "wbrs-quiet" }, "新入库 " + String(count) + " 项，失败 " + String(result.failed || 0) + " 项。"),
+      result.error ? h("p", { className: "wb-err" }, result.error) : null,
     );
   }
 
@@ -64,44 +73,47 @@ function ImportDialog(props) {
     D.Modal,
     {
       title: "导入资源",
-      onClose: busy ? undefined : props.onClose,
+      busy: busy,
+      onClose: props.onClose,
       footer: h(
         React.Fragment,
         null,
-        h("button", { type: "button", className: "wbr-btn", onClick: props.onClose, disabled: busy }, "取消"),
-        h("button", { type: "button", className: "wbr-btn primary", onClick: submit, disabled: busy }, busy ? "导入中…" : "开始导入"),
+        h("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose, disabled: busy }, "取消"),
+        h("button", { type: "button", className: "wb-btn", onClick: submit, disabled: busy }, busy ? "导入中…" : "开始导入"),
       ),
     },
     h(
-      "div",
-      { className: "wbr-stack" },
-      h(
-        D.Field,
-        { label: "源路径", hint: "本机绝对路径，可以是文件或目录；目录会按原层级放进来" },
-        h(D.TextInput, { value: source, onChange: setSource, placeholder: "/Users/me/Downloads/photo.jpg" }),
-      ),
-      h(
-        D.Field,
-        { label: "纳管方式", hint: "迁移会删除源文件；复制保留源文件" },
-        h(D.SelectInput, {
-          value: mode,
-          onChange: setMode,
-          options: [
-            { value: "copy", label: "复制（保留源）" },
-            { value: "move", label: "迁移（源消失）" },
-          ],
-        }),
-      ),
-      h("p", { className: "wbr-quiet" }, "放入：" + (props.targetLabel || "库根")),
-      error ? h("div", { className: "wbr-note is-danger" }, error) : null,
+      D.Field,
+      { label: "源路径", hint: "本机绝对路径，可以是文件或目录；目录会按原层级放进来" },
+      h(D.TextInput, { value: source, onChange: setSource, placeholder: "/Users/me/Downloads/photo.jpg", onEnter: submit }),
     ),
+    h(
+      D.Field,
+      { label: "纳管方式", hint: "迁移会删除源文件；复制保留源文件" },
+      h(D.SelectInput, {
+        value: mode,
+        onChange: setMode,
+        options: [
+          { value: "copy", label: "复制（保留源）" },
+          { value: "move", label: "迁移（源消失）" },
+        ],
+      }),
+    ),
+    h("p", { className: "wbrs-quiet" }, "放入：" + (props.targetLabel || "库根")),
+    error ? h("p", { className: "wb-err" }, error) : null,
   );
 }
 
 function NameDialog(props) {
-  var [value, setValue] = React.useState(props.initial || "");
-  var [busy, setBusy] = React.useState(false);
-  var [error, setError] = React.useState(null);
+  var valueState = React.useState(props.initial || "");
+  var value = valueState[0];
+  var setValue = valueState[1];
+  var busyState = React.useState(false);
+  var busy = busyState[0];
+  var setBusy = busyState[1];
+  var errorState = React.useState(null);
+  var error = errorState[0];
+  var setError = errorState[1];
 
   function submit() {
     var name = value.trim();
@@ -129,26 +141,32 @@ function NameDialog(props) {
 
   return h(
     D.Modal,
-    { title: props.mode === "mkdir" ? "新建目录" : "重命名", onClose: busy ? undefined : props.onClose },
-    h(
-      "div",
-      { className: "wbr-stack" },
-      h(D.Field, { label: "名字" }, h(D.TextInput, { value: value, onChange: setValue, placeholder: "新名字" })),
-      error ? h("div", { className: "wbr-note is-danger" }, error) : null,
-    ),
-    h(
-      React.Fragment,
-      null,
-      h("button", { type: "button", className: "wbr-btn", onClick: props.onClose, disabled: busy }, "取消"),
-      h("button", { type: "button", className: "wbr-btn primary", onClick: submit, disabled: busy }, busy ? "保存中…" : "保存"),
-    ),
+    {
+      title: props.mode === "mkdir" ? "新建目录" : "重命名",
+      busy: busy,
+      onClose: props.onClose,
+      footer: h(
+        React.Fragment,
+        null,
+        h("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose, disabled: busy }, "取消"),
+        h("button", { type: "button", className: "wb-btn", onClick: submit, disabled: busy }, busy ? "保存中…" : "保存"),
+      ),
+    },
+    h(D.Field, { label: "名字" }, h(D.TextInput, { value: value, onChange: setValue, placeholder: "新名字", onEnter: submit })),
+    error ? h("p", { className: "wb-err" }, error) : null,
   );
 }
 
 function MoveDialog(props) {
-  var [path, setPath] = React.useState("/");
-  var [busy, setBusy] = React.useState(false);
-  var [error, setError] = React.useState(null);
+  var pathState = React.useState("/");
+  var path = pathState[0];
+  var setPath = pathState[1];
+  var busyState = React.useState(false);
+  var busy = busyState[0];
+  var setBusy = busyState[1];
+  var errorState = React.useState(null);
+  var error = errorState[0];
+  var setError = errorState[1];
 
   function submit() {
     setBusy(true);
@@ -173,25 +191,30 @@ function MoveDialog(props) {
 
   return h(
     D.Modal,
-    { title: "移动到目录", onClose: busy ? undefined : props.onClose },
-    h(
-      "div",
-      { className: "wbr-stack" },
-      h(D.Field, { label: "目标目录", hint: "库内路径，例如 /照片/2026；留空或 / 表示根目录" }, h(D.TextInput, { value: path, onChange: setPath, placeholder: "/" })),
-      error ? h("div", { className: "wbr-note is-danger" }, error) : null,
-    ),
-    h(
-      React.Fragment,
-      null,
-      h("button", { type: "button", className: "wbr-btn", onClick: props.onClose, disabled: busy }, "取消"),
-      h("button", { type: "button", className: "wbr-btn primary", onClick: submit, disabled: busy }, busy ? "移动中…" : "移动"),
-    ),
+    {
+      title: "移动到目录",
+      busy: busy,
+      onClose: props.onClose,
+      footer: h(
+        React.Fragment,
+        null,
+        h("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose, disabled: busy }, "取消"),
+        h("button", { type: "button", className: "wb-btn", onClick: submit, disabled: busy }, busy ? "移动中…" : "移动"),
+      ),
+    },
+    h(D.Field, { label: "目标目录", hint: "库内路径，例如 /照片/2026；留空或 / 表示根目录" }, h(D.TextInput, { value: path, onChange: setPath, placeholder: "/", onEnter: submit })),
+    error ? h("p", { className: "wb-err" }, error) : null,
   );
 }
 
 function ConfirmDialog(props) {
-  var [busy, setBusy] = React.useState(false);
-  var [error, setError] = React.useState(null);
+  var busyState = React.useState(false);
+  var busy = busyState[0];
+  var setBusy = busyState[1];
+  var errorState = React.useState(null);
+  var error = errorState[0];
+  var setError = errorState[1];
+
   function submit() {
     setBusy(true);
     setError(null);
@@ -208,29 +231,36 @@ function ConfirmDialog(props) {
         setBusy(false);
       });
   }
+
   return h(
     D.Modal,
-    { title: props.title, onClose: busy ? undefined : props.onClose },
-    h(
-      "div",
-      { className: "wbr-stack" },
-      h("p", null, props.message),
-      error ? h("div", { className: "wbr-note is-danger" }, error) : null,
-    ),
-    h(
-      React.Fragment,
-      null,
-      h("button", { type: "button", className: "wbr-btn", onClick: props.onClose, disabled: busy }, "取消"),
-      h("button", { type: "button", className: "wbr-btn is-danger", onClick: submit, disabled: busy }, busy ? "处理中…" : props.confirmText || "确定"),
-    ),
+    {
+      title: props.title,
+      busy: busy,
+      onClose: props.onClose,
+      footer: h(
+        React.Fragment,
+        null,
+        h("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose, disabled: busy }, "取消"),
+        h("button", { type: "button", className: "wb-btn danger", onClick: submit, disabled: busy }, busy ? "处理中…" : props.confirmText || "确定"),
+      ),
+    },
+    h("p", { className: "wbrs-quiet" }, props.message),
+    error ? h("p", { className: "wb-err" }, error) : null,
   );
 }
 
 function TrashDialog(props) {
   var api = props.api;
-  var [batches, setBatches] = React.useState(null);
-  var [error, setError] = React.useState(null);
-  var [busy, setBusy] = React.useState(false);
+  var batchesState = React.useState(null);
+  var batches = batchesState[0];
+  var setBatches = batchesState[1];
+  var errorState = React.useState(null);
+  var error = errorState[0];
+  var setError = errorState[1];
+  var busyState = React.useState(false);
+  var busy = busyState[0];
+  var setBusy = busyState[1];
 
   function load() {
     return api
@@ -266,48 +296,108 @@ function TrashDialog(props) {
   return h(
     D.Modal,
     { title: "回收站", wide: true, onClose: props.onClose },
-    h(
-      "div",
-      { className: "wbr-stack" },
-      error ? h("div", { className: "wbr-note is-danger" }, error) : null,
-      !batches ? h("p", { className: "wbr-quiet" }, "读取中…") : null,
-      batches && batches.length === 0 ? h("p", { className: "wbr-empty" }, "回收站是空的") : null,
-      (batches || []).map(function (b) {
-        return h(
-          "div",
-          { key: b.batch, className: "wbr-trash-row" },
-          h("div", { className: "wbr-stack", style: { flex: "1 1 220px", gap: 2 } },
-            h("strong", null, b.name),
-            h("span", { className: "wbr-quiet" }, b.path + " · " + String(b.count) + " 项 · " + fmt.bytes(b.bytes)),
-          ),
-          h(
-            "span",
-            { className: "wbr-inline" },
-            h("button", { type: "button", className: "wbr-btn", disabled: busy, onClick: function () { act("resources.restore", b.batch); } }, "恢复"),
-            h("button", { type: "button", className: "wbr-btn is-danger", disabled: busy, onClick: function () { act("resources.purge", b.batch); } }, "彻底删除"),
-          ),
-        );
-      }),
-    ),
+    error ? h("p", { className: "wb-err" }, error) : null,
+    !batches ? h("p", { className: "wbrs-quiet" }, "读取中…") : null,
+    batches && batches.length === 0
+      ? h("div", { className: "wbrs-empty", style: { padding: "24px 12px" } }, h("strong", null, "回收站是空的"), h("p", null, "删除的资源会先停在这里，确认后再彻底清掉。"))
+      : null,
+    (batches || []).map(function (b) {
+      return h(
+        "div",
+        { key: b.batch, className: "wbrs-trash" },
+        h("div", { className: "wbrs-trash-main" }, h("strong", null, b.name), h("span", null, b.path + " · " + String(b.count) + " 项 · " + fmt.bytes(b.bytes))),
+        h(
+          "span",
+          { className: "wbrs-inline" },
+          h("button", { type: "button", className: "wb-btn ghost", disabled: busy, onClick: function () { act("resources.restore", b.batch); } }, "恢复"),
+          h("button", { type: "button", className: "wb-btn danger", disabled: busy, onClick: function () { act("resources.purge", b.batch); } }, "彻底删除"),
+        ),
+      );
+    }),
   );
 }
 
 function SettingsDialog(props) {
   var api = props.api;
-  var [values, setValues] = React.useState(null);
-  var [error, setError] = React.useState(null);
-  var [busy, setBusy] = React.useState(false);
+  var valuesState = React.useState(null);
+  var values = valuesState[0];
+  var setValues = valuesState[1];
+  var errorState = React.useState(null);
+  var error = errorState[0];
+  var setError = errorState[1];
+  var busyState = React.useState(false);
+  var busy = busyState[0];
+  var setBusy = busyState[1];
+  var rootState = React.useState(null);
+  var root = rootState[0];
+  var setRoot = rootState[1];
+  var changingState = React.useState(false);
+  var changing = changingState[0];
+  var setChanging = changingState[1];
+  var newPathState = React.useState("");
+  var newPath = newPathState[0];
+  var setNewPath = newPathState[1];
+  var movingState = React.useState(null);
+  var moving = movingState[0];
+  var setMoving = movingState[1];
 
   React.useEffect(function () {
     api
-      .call("wb.configCenterGet", { domain: "wb-shell-resources" })
+      .call("wb.configGet", {})
       .then(function (r) {
-        setValues(Object.assign({}, r.values || {}));
+        var source = (r && r.values) || {};
+        setValues({
+          "cloud.chunkMB": source["cloud.chunkMB"],
+          "cloud.maxConcurrent": source["cloud.maxConcurrent"],
+          "cloud.uploadChunked": source["cloud.uploadChunked"],
+          "cloud.pullAllBytes": source["cloud.pullAllBytes"],
+        });
       })
       .catch(function (e) {
         setError(errorText(e));
       });
+    api
+      .call("resources.storeStatus", {})
+      .then(function (r) {
+        setRoot({ path: r.rootPath, auto: !!r.auto, state: r.state });
+      })
+      .catch(function (e) {
+        setError(errorText(e));
+      });
+    var off = null;
+    if (typeof api.on === "function") {
+      off = api.on("resources.op", function (ev) {
+        if (ev && ev.op === "relocate" && ev.state === "running") setMoving({ done: ev.done || 0, total: ev.total || 0 });
+      });
+    }
+    return function () {
+      if (typeof off === "function") off();
+    };
   }, []);
+
+  function startRelocate() {
+    var target = String(newPath || "").trim();
+    if (!target) return;
+    setError(null);
+    setBusy(true);
+    setMoving({ done: 0, total: 0 });
+    api
+      .call("resources.storeRelocate", { targetPath: target })
+      .then(function (r) {
+        setRoot({ path: r.target, auto: false, state: "ready" });
+        setMoving(null);
+        setChanging(false);
+        setNewPath("");
+        if (props.onDone) props.onDone();
+      })
+      .catch(function (e) {
+        setMoving(null);
+        setError(errorText(e));
+      })
+      .then(function () {
+        setBusy(false);
+      });
+  }
 
   function set(key, value) {
     setValues(function (v) {
@@ -321,7 +411,7 @@ function SettingsDialog(props) {
     setBusy(true);
     setError(null);
     api
-      .call("wb.configCenterSet", { domain: "wb-shell-resources", values: values })
+      .call("wb.configSet", { values: values })
       .then(function () {
         if (props.onDone) props.onDone();
         props.onClose();
@@ -340,38 +430,66 @@ function SettingsDialog(props) {
     {
       title: "资源库设置",
       wide: true,
-      onClose: busy ? undefined : props.onClose,
+      busy: busy,
+      onClose: props.onClose,
       footer: h(
         React.Fragment,
         null,
-        h("button", { type: "button", className: "wbr-btn", onClick: props.onClose, disabled: busy }, "取消"),
-        h("button", { type: "button", className: "wbr-btn primary", onClick: save, disabled: busy || !values }, busy ? "保存中…" : "保存"),
+        h("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose, disabled: busy }, "取消"),
+        h("button", { type: "button", className: "wb-btn", onClick: save, disabled: busy || !values }, busy ? "保存中…" : "保存"),
       ),
     },
+    error ? h("p", { className: "wb-err" }, error) : null,
+    !values ? h("p", { className: "wbrs-quiet" }, "读取中…") : null,
     h(
-      "div",
-      { className: "wbr-stack" },
-      error ? h("div", { className: "wbr-note is-danger" }, error) : null,
-      !values ? h("p", { className: "wbr-quiet" }, "读取中…") : null,
-      values
+      D.Field,
+      { label: "对象库根路径", hint: "程序默认放在 ~/.dsh/workbench/resources，一般不用改。更改会把本机对象迁移过去，旧目录保留、可自行删除。" },
+      h(
+        "div",
+        { className: "wbrs-path" },
+        h("code", null, root ? root.path : "读取中…"),
+        root && root.auto ? h("span", { className: "wbrs-badge" }, "自动") : null,
+        h("span", { className: "wbrs-grow" }),
+        changing
+          ? null
+          : h("button", { type: "button", className: "wb-btn ghost", disabled: busy, onClick: function () { setChanging(true); setNewPath(root ? root.path : ""); } }, "更改位置…"),
+      ),
+      changing
         ? h(
             "div",
-            { className: "wbr-grid2" },
-            h(D.Field, { label: "对象库根路径", hint: "本机绝对路径；换库前请先把旧库内容迁移好" }, h(D.TextInput, { value: v["store.rootPath"] || "", onChange: function (x) { set("store.rootPath", x); }, placeholder: "/Users/me/Resources" })),
-            h(D.Field, { label: "分片大小 MB", hint: "5–64；默认 8" }, h(D.TextInput, { value: String(v["cloud.chunkMB"] || 8), onChange: function (x) { set("cloud.chunkMB", Number(x) || 8); } })),
-            h(D.Field, { label: "并发传输数", hint: "1–4；默认 2" }, h(D.TextInput, { value: String(v["cloud.maxConcurrent"] || 2), onChange: function (x) { set("cloud.maxConcurrent", Number(x) || 2); } })),
-            h("div", { className: "wbr-field" },
-              h("span", { className: "wbr-field-label" }, "上传方式"),
-              h(D.Toggle, { checked: v["cloud.uploadChunked"] !== false, onChange: function (x) { set("cloud.uploadChunked", x); }, label: "默认分片上传（关闭则整文件 PUT）" }),
+            { className: "wbrs-stack" },
+            h(D.TextInput, { value: newPath, onChange: setNewPath, placeholder: "/Volumes/NAS/resources" }),
+            h(
+              "div",
+              { className: "wbrs-inline" },
+              h("button", { type: "button", className: "wb-btn ghost", disabled: busy, onClick: function () { setChanging(false); setNewPath(""); setError(null); } }, "取消更改"),
+              h("button", { type: "button", className: "wb-btn", disabled: busy || !String(newPath || "").trim(), onClick: startRelocate }, busy ? "迁移中…" : "迁移到新位置"),
             ),
-            h("div", { className: "wbr-field" },
-              h("span", { className: "wbr-field-label" }, "字节拉取"),
-              h(D.Toggle, { checked: !!v["cloud.pullAllBytes"], onChange: function (x) { set("cloud.pullAllBytes", x); }, label: "同步时把云端有、本机没有的字节全部拉下来" }),
-            ),
+            moving
+              ? h("p", { className: "wbrs-quiet" }, "已复制 " + moving.done + " / " + (moving.total || moving.done) + " 个对象…")
+              : h("p", { className: "wbrs-quiet" }, "迁移成功后才切换配置；中断后可重跑，已复制且大小一致的会跳过。"),
           )
         : null,
-      h("p", { className: "wbr-quiet" }, "这些设置只作用于本机；元数据始终随账号对账。"),
     ),
+    values
+      ? h(
+          "div",
+          { className: "wbrs-stack" },
+          h(
+            D.Field,
+            { label: "分片大小 MB", hint: "5–64；默认 8" },
+            h(D.NumberInput, { value: Number(v["cloud.chunkMB"]) || 8, min: 5, max: 64, unit: "MB", onChange: function (x) { set("cloud.chunkMB", x); } }),
+          ),
+          h(
+            D.Field,
+            { label: "并发传输数", hint: "1–4；默认 2" },
+            h(D.NumberInput, { value: Number(v["cloud.maxConcurrent"]) || 2, min: 1, max: 4, unit: "个", onChange: function (x) { set("cloud.maxConcurrent", x); } }),
+          ),
+          h(D.Field, { label: "上传方式" }, h(D.Toggle, { checked: v["cloud.uploadChunked"] !== false, onChange: function (x) { set("cloud.uploadChunked", x); }, label: "默认分片上传（关闭则整文件 PUT）" })),
+          h(D.Field, { label: "字节拉取" }, h(D.Toggle, { checked: !!v["cloud.pullAllBytes"], onChange: function (x) { set("cloud.pullAllBytes", x); }, label: "同步时把云端有、本机没有的字节全部拉下来" })),
+        )
+      : null,
+    h("p", { className: "wbrs-quiet" }, "这些设置只作用于本机；元数据始终随账号对账。"),
   );
 }
 

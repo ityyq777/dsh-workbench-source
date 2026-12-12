@@ -2,33 +2,41 @@
 /**
  * 资源管理器：按文件管理器的方式组织页面。
  *
- * - 顶部：返回、面包屑、搜索、列表/网格切换、导入、更多操作。
- * - 主体：列表（默认）或网格；单击选中、双击打开，选中项右键或底部操作条处理。
+ * - 顶部：返回、面包屑、搜索、列表/网格切换、导入、新建目录、回收站、设置。
+ * - 主体：列表（默认）或网格；单击选中、目录单击进入、双击/Enter 打开，右键或底部操作条处理。
  * - 底部：项数、已选数量、本机用量；选中后可同步、上传、移动、删除。
- * 交互只调用 resources.* action，不直接碰数据表。
+ * 交互只调用 resources.* action，不直接碰数据表；按钮与输入框用宿主全局类。
  */
 var React = require("react");
+var h = React.createElement;
 var useStore = require("./store.cjs").useStore;
 var fmt = require("./format.cjs");
 var Icon = require("./icons.cjs").Icon;
 var dialogs = require("./dialogs.cjs");
 var Preview = require("./preview.cjs");
 
-var h = React.createElement;
-
-function statePill(item) {
+function badgeOf(item) {
   if (item.kind === "dir") return null;
-  if (item.blobState === "local") return h("span", { className: "wbr-pill ok" }, "已同步");
-  if (item.blobState === "corrupt") return h("span", { className: "wbr-pill error" }, "损坏");
-  if (item.blobState === "missing") return h("span", { className: "wbr-pill warn" }, "缺失");
-  return h("span", { className: "wbr-pill" }, "仅元数据");
+  if (item.blobState === "local") return { tone: "ok", text: "已同步" };
+  if (item.blobState === "corrupt") return { tone: "bad", text: "损坏" };
+  if (item.blobState === "missing") return { tone: "warn", text: "缺失" };
+  return { tone: "", text: "仅元数据" };
+}
+
+function Pill(props) {
+  var b = props.badge;
+  if (!b) return null;
+  var tip = props.hint || "";
+  return h("span", { className: "wb-badge wbrs-badge" + (b.tone ? " " + b.tone : ""), title: tip }, b.text);
 }
 
 function when(ts) {
   if (!ts) return "";
   var d = new Date(ts);
   if (isNaN(d.getTime())) return "";
-  var pad = function (n) { return n < 10 ? "0" + n : String(n); };
+  var pad = function (n) {
+    return n < 10 ? "0" + n : String(n);
+  };
   return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
 }
 
@@ -68,7 +76,7 @@ function FilesView(props) {
   var setShowSettings = settingsState[1];
   var viewState = React.useState(function () {
     try {
-      return window.localStorage.getItem("wbr-view") === "grid" ? "grid" : "list";
+      return window.localStorage.getItem("wbrs-view") === "grid" ? "grid" : "list";
     } catch (e) {
       return "list";
     }
@@ -90,7 +98,9 @@ function FilesView(props) {
 
   React.useEffect(function () {
     if (!menu) return undefined;
-    var close = function () { setMenu(null); };
+    var close = function () {
+      setMenu(null);
+    };
     window.addEventListener("click", close);
     window.addEventListener("keydown", close);
     return function () {
@@ -102,7 +112,7 @@ function FilesView(props) {
   function changeView(mode) {
     setViewMode(mode);
     try {
-      window.localStorage.setItem("wbr-view", mode);
+      window.localStorage.setItem("wbrs-view", mode);
     } catch (e) {
       /* 本地存储不可用时只影响本次会话 */
     }
@@ -155,72 +165,204 @@ function FilesView(props) {
   var items = sortItems(state.items, sort);
   var selected = store.selectedIds;
 
+  // 库不可用（根目录被移走、权限不足、布局不符）时先给恢复入口，不显示空列表。
   if (!state.loading && info && info.state !== "ready") {
     return h(
       "div",
-      { className: "wbr-wrap" },
+      { className: "wbrs-stack" },
       h(
         "div",
-        { className: "wbr-empty-state" },
-        h("span", { className: "wbr-empty-ico" }, h(Icon, { name: "folder", size: 36 })),
-        h("h2", { className: "wbr-empty-title" }, "还没有资源库"),
-        h("p", { className: "wbr-empty-body" }, "先选一个本机目录当对象库根路径。不同设备可以选不同目录，库里的对象按 sha256 对齐。"),
-        h("button", { type: "button", className: "wbr-btn primary", onClick: function () { setShowSettings(true); } }, "选择根目录"),
+        { className: "wbrs-empty" },
+        h("span", { className: "wbrs-ico" }, h(Icon, { name: "folder", size: 36 })),
+        h("strong", null, "对象库未就绪"),
+        h(
+          "p",
+          null,
+          (info.rootPath ? "根目录：" + info.rootPath + "。" : "") +
+            "默认库在 ~/.dsh/workbench/resources；如果目录被移走或权限不足，修好后点「重新检测」。",
+        ),
+        h(
+          "div",
+          { className: "wbrs-inline" },
+          h(
+            "button",
+            {
+              type: "button",
+              className: "wb-btn ghost",
+              onClick: function () {
+                store.loadStore().then(function (s) {
+                  if (s.state === "ready") store.loadTree("0", []);
+                });
+              },
+            },
+            "重新检测",
+          ),
+          h("button", { type: "button", className: "wb-btn", onClick: function () { setShowSettings(true); } }, "查看设置"),
+        ),
       ),
-      showSettings ? h(dialogs.SettingsDialog, { api: props.api, onClose: function () { setShowSettings(false); }, onDone: function () { store.loadStore().then(function (s) { if (s.state === "ready") store.loadTree("0", []); }); } }) : null,
+      showSettings
+        ? h(dialogs.SettingsDialog, {
+            api: props.api,
+            onClose: function () {
+              setShowSettings(false);
+            },
+            onDone: function () {
+              store.loadStore().then(function (s) {
+                if (s.state === "ready") store.loadTree("0", []);
+              });
+            },
+          })
+        : null,
     );
   }
 
   var dialogNode = null;
-  if (dialog === "import") dialogNode = h(dialogs.ImportDialog, { api: props.api, targetDirId: state.parentId, targetLabel: state.trail.length ? state.trail[state.trail.length - 1].name : "库根", onClose: function () { setDialog(null); }, onDone: refresh });
-  if (dialog === "mkdir") dialogNode = h(dialogs.NameDialog, { api: props.api, mode: "mkdir", parentId: state.parentId, onClose: function () { setDialog(null); }, onDone: refresh });
-  if (dialog && dialog.rename) dialogNode = h(dialogs.NameDialog, { api: props.api, mode: "rename", id: dialog.rename.id, initial: dialog.rename.name, onClose: function () { setDialog(null); }, onDone: refresh });
-  if (dialog && dialog.move) dialogNode = h(dialogs.MoveDialog, { api: props.api, ids: dialog.move.ids, onClose: function () { setDialog(null); }, onDone: refresh });
-  if (dialog && dialog.del) dialogNode = h(dialogs.ConfirmDialog, { api: props.api, title: "移入回收站", message: "删除「" + dialog.del.label + "」？目录会连同内容一起进回收站，之后可以恢复。", confirmText: "移入回收站", action: "resources.delete", args: { ids: dialog.del.ids, recursive: true }, onClose: function () { setDialog(null); }, onDone: function () { store.clearSelection(); refresh(); store.setMessage("已移入回收站"); } });
+  if (dialog === "import")
+    dialogNode = h(dialogs.ImportDialog, {
+      api: props.api,
+      targetDirId: state.parentId,
+      targetLabel: state.trail.length ? state.trail[state.trail.length - 1].name : "库根",
+      onClose: function () {
+        setDialog(null);
+      },
+      onDone: refresh,
+    });
+  if (dialog === "mkdir")
+    dialogNode = h(dialogs.NameDialog, {
+      api: props.api,
+      mode: "mkdir",
+      parentId: state.parentId,
+      onClose: function () {
+        setDialog(null);
+      },
+      onDone: refresh,
+    });
+  if (dialog && dialog.rename)
+    dialogNode = h(dialogs.NameDialog, {
+      api: props.api,
+      mode: "rename",
+      id: dialog.rename.id,
+      initial: dialog.rename.name,
+      onClose: function () {
+        setDialog(null);
+      },
+      onDone: refresh,
+    });
+  if (dialog && dialog.move)
+    dialogNode = h(dialogs.MoveDialog, {
+      api: props.api,
+      ids: dialog.move.ids,
+      onClose: function () {
+        setDialog(null);
+      },
+      onDone: refresh,
+    });
+  if (dialog && dialog.del)
+    dialogNode = h(dialogs.ConfirmDialog, {
+      api: props.api,
+      title: "移入回收站",
+      message: "删除「" + dialog.del.label + "」？目录会连同内容一起进回收站，之后可以恢复。",
+      confirmText: "移入回收站",
+      action: "resources.delete",
+      args: { ids: dialog.del.ids, recursive: true },
+      onClose: function () {
+        setDialog(null);
+      },
+      onDone: function () {
+        store.clearSelection();
+        refresh();
+        store.setMessage("已移入回收站");
+      },
+    });
 
   var body = null;
   if (state.items.length === 0 && !state.loading) {
     body = h(
       "div",
-      { className: "wbr-empty-state" },
+      { className: "wbrs-empty" },
       h(Icon, { name: state.query ? "search" : "folder", size: 34 }),
-      h("h2", { className: "wbr-empty-title" }, state.query ? "没有匹配的文件" : "这个目录是空的"),
-      h("p", { className: "wbr-empty-body" }, state.query ? "换个关键词，或清空搜索框。" : "点右上角「导入」把文件或目录收进来，也可以先新建目录。"),
+      h("strong", null, state.query ? "没有匹配的文件" : "这个目录是空的"),
+      h("p", null, state.query ? "换个关键词，或清空搜索框。" : "点上方「导入」把文件或目录收进来，也可以先新建目录。"),
+      state.query
+        ? null
+        : h(
+            "div",
+            { className: "wbrs-inline" },
+            h("button", { type: "button", className: "wb-btn", onClick: function () { setDialog("import"); } }, "导入资源"),
+            h("button", { type: "button", className: "wb-btn ghost", onClick: function () { setDialog("mkdir"); } }, "新建目录"),
+          ),
     );
   } else if (viewMode === "grid") {
     body = h(
       "div",
-      { className: "wbr-grid" },
+      { className: "wbrs-grid" },
       items.map(function (item) {
         return h(
           "button",
           {
             key: item.id,
             type: "button",
-            className: "wbr-tile" + (state.selected[item.id] ? " is-selected" : ""),
-            onClick: function (e) { selectOnly(item, e.metaKey || e.ctrlKey); },
-            onDoubleClick: function () { open(item); },
-            onContextMenu: function (e) { openMenu(e, item); },
+            className: "wbrs-tile" + (state.selected[item.id] ? " sel" : ""),
+            onClick: function (e) {
+              if (item.kind === "dir" && !(e.metaKey || e.ctrlKey)) return open(item);
+              selectOnly(item, e.metaKey || e.ctrlKey);
+            },
+            onDoubleClick: function () {
+              open(item);
+            },
+            onContextMenu: function (e) {
+              openMenu(e, item);
+            },
             title: item.name,
           },
-          h("span", { className: "wbr-tile-ico" }, h(Icon, { name: iconOf(item), size: 34 })),
-          h("span", { className: "wbr-tile-name" }, item.name),
-          h("span", { className: "wbr-tile-meta" }, item.kind === "dir" ? "目录" : fmt.bytes(item.size)),
-          statePill(item) ? h("span", { className: "wbr-tile-state" }, statePill(item)) : null,
+          h("span", { className: "wbrs-ico" + (item.kind === "dir" ? " dir" : "") }, h(Icon, { name: iconOf(item), size: 34 })),
+          h("span", { className: "wbrs-tile-name" }, item.name),
+          h("span", { className: "wbrs-tile-meta" }, item.kind === "dir" ? "目录" : fmt.bytes(item.size)),
+          badgeOf(item) ? h("span", { className: "wb-badge wbrs-badge" }, badgeOf(item).text) : null,
         );
       }),
     );
   } else {
     body = h(
       "div",
-      { className: "wbr-fm-list", role: "list" },
+      { className: "wbrs-list", role: "list" },
       h(
         "div",
-        { className: "wbr-fm-head" },
-        h("button", { type: "button", className: "wbr-fm-sort" + (sort.key === "name" ? " is-sorted" : ""), onClick: function () { setSort({ key: "name", dir: sort.key === "name" && sort.dir === "asc" ? "desc" : "asc" }); } }, "名称"),
-        h("span", { className: "wbr-fm-c-size" }, "本机"),
-        h("button", { type: "button", className: "wbr-fm-sort wbr-fm-c-size", onClick: function () { setSort({ key: "size", dir: sort.key === "size" && sort.dir === "asc" ? "desc" : "asc" }); } }, "大小"),
-        h("button", { type: "button", className: "wbr-fm-sort wbr-fm-c-time", onClick: function () { setSort({ key: "updated", dir: sort.key === "updated" && sort.dir === "asc" ? "desc" : "asc" }); } }, "修改时间"),
+        { className: "wbrs-row-head" },
+        h(
+          "button",
+          {
+            type: "button",
+            className: "wbrs-sort" + (sort.key === "name" ? " sorted" : ""),
+            onClick: function () {
+              setSort({ key: "name", dir: sort.key === "name" && sort.dir === "asc" ? "desc" : "asc" });
+            },
+          },
+          "名称",
+        ),
+        h("span", { className: "wbrs-c-size" }, "本机"),
+        h(
+          "button",
+          {
+            type: "button",
+            className: "wbrs-sort wbrs-c-size" + (sort.key === "size" ? " sorted" : ""),
+            onClick: function () {
+              setSort({ key: "size", dir: sort.key === "size" && sort.dir === "asc" ? "desc" : "asc" });
+            },
+          },
+          "大小",
+        ),
+        h(
+          "button",
+          {
+            type: "button",
+            className: "wbrs-sort wbrs-c-time" + (sort.key === "updated" ? " sorted" : ""),
+            onClick: function () {
+              setSort({ key: "updated", dir: sort.key === "updated" && sort.dir === "asc" ? "desc" : "asc" });
+            },
+          },
+          "修改时间",
+        ),
       ),
       items.map(function (item) {
         return h(
@@ -229,24 +371,31 @@ function FilesView(props) {
             key: item.id,
             role: "listitem",
             tabIndex: 0,
-            className: "wbr-fm-row" + (state.selected[item.id] ? " is-selected" : ""),
-            onClick: function (e) { selectOnly(item, e.metaKey || e.ctrlKey); },
-            onDoubleClick: function () { open(item); },
-            onContextMenu: function (e) { openMenu(e, item); },
+            className: "wbrs-row" + (state.selected[item.id] ? " sel" : ""),
+            onClick: function (e) {
+              if (item.kind === "dir" && !(e.metaKey || e.ctrlKey)) return open(item);
+              selectOnly(item, e.metaKey || e.ctrlKey);
+            },
+            onDoubleClick: function () {
+              open(item);
+            },
+            onContextMenu: function (e) {
+              openMenu(e, item);
+            },
             onKeyDown: function (e) {
               if (e.key === "Enter") open(item);
             },
           },
           h(
             "span",
-            { className: "wbr-fm-name" },
-            h("span", { className: "wbr-fm-ico" + (item.kind === "dir" ? " is-dir" : "") }, h(Icon, { name: iconOf(item), size: 18 })),
-            h("span", { className: "wbr-fm-text" }, item.name),
-            item.note ? h("span", { className: "wbr-fm-note" }, item.note) : null,
+            { className: "wbrs-name" },
+            h("span", { className: "wbrs-ico" + (item.kind === "dir" ? " dir" : "") }, h(Icon, { name: iconOf(item), size: 17 })),
+            h("span", { className: "wbrs-text" }, item.name),
+            item.note ? h("span", { className: "wbrs-sub" }, item.note) : null,
           ),
-          h("span", { className: "wbr-fm-state" }, statePill(item) || ""),
-          h("span", { className: "wbr-fm-size" }, item.kind === "dir" ? "—" : fmt.bytes(item.size)),
-          h("span", { className: "wbr-fm-time" }, when(item.updatedAt)),
+          h("span", { className: "wbrs-c-size" }, h(Pill, { badge: badgeOf(item) })),
+          h("span", { className: "wbrs-dim wbrs-c-size" }, item.kind === "dir" ? "—" : fmt.bytes(item.size)),
+          h("span", { className: "wbrs-dim wbrs-c-time" }, when(item.updatedAt)),
         );
       }),
     );
@@ -254,88 +403,220 @@ function FilesView(props) {
 
   return h(
     "div",
-    { className: "wbr-wrap", onContextMenu: function (e) { e.preventDefault(); openMenu(e, null); } },
+    { className: "wbrs-main", onContextMenu: function (e) { e.preventDefault(); openMenu(e, null); } },
     h(
       "div",
-      { className: "wbr-toolbar" },
-      h("button", { type: "button", className: "wbr-icon-btn", onClick: goUp, disabled: !state.trail.length, "aria-label": "返回上一级", title: "返回上一级" }, h(Icon, { name: "chevron-left", size: 16 })),
+      { className: "wbrs-toolbar" },
+      h(
+        "button",
+        { type: "button", className: "wbrs-icon-btn", onClick: goUp, disabled: !state.trail.length, "aria-label": "返回上一级", title: "返回上一级" },
+        h(Icon, { name: "chevron-left", size: 16 }),
+      ),
       h(
         "div",
-        { className: "wbr-crumb", "aria-label": "当前目录" },
-        h("button", { type: "button", className: "wbr-crumb-item", onClick: function () { store.loadTree("0", []); } }, "资源"),
-        state.trail.map(function (node) {
+        { className: "wbrs-crumbs", "aria-label": "当前目录" },
+        h(
+          "button",
+          { type: "button", className: "wbrs-crumb" + (state.trail.length ? "" : " is-cur"), onClick: function () { store.loadTree("0", []); } },
+          "库根",
+        ),
+        state.trail.map(function (node, i) {
+          var last = i === state.trail.length - 1;
           return h(
             "span",
-            { key: node.id, className: "wbr-inline" },
-            h("span", { className: "wbr-crumb-sep" }, "›"),
-            h("button", { type: "button", className: "wbr-crumb-item", onClick: function () { store.loadTree(node.id, state.trail.slice(0, state.trail.indexOf(node) + 1)); } }, node.name),
+            { key: node.id, className: "wbrs-inline" },
+            h("span", { className: "wbrs-sep" }, "›"),
+            h(
+              "button",
+              {
+                type: "button",
+                className: "wbrs-crumb" + (last ? " is-cur" : ""),
+                onClick: function () {
+                  store.loadTree(node.id, state.trail.slice(0, i + 1));
+                },
+              },
+              node.name,
+            ),
           );
         }),
       ),
-      h("span", { className: "wbr-spacer" }),
+      h("span", { className: "wbrs-grow" }),
       h("input", {
-        className: "wbr-search",
+        className: "wb-input wbrs-search",
         placeholder: "搜索名字或备注",
         value: state.query,
         "aria-label": "搜索资源",
         onChange: function (e) {
-          store.setState(function (s) { return Object.assign({}, s, { query: e.target.value }); });
+          store.setState(function (s) {
+            return Object.assign({}, s, { query: e.target.value });
+          });
           store.search(e.target.value);
         },
       }),
       h(
         "span",
-        { className: "wbr-seg", role: "group", "aria-label": "视图" },
-        h("button", { type: "button", className: "wbr-seg-btn" + (viewMode === "list" ? " is-active" : ""), onClick: function () { changeView("list"); }, title: "列表" }, h(Icon, { name: "list", size: 16 })),
-        h("button", { type: "button", className: "wbr-seg-btn" + (viewMode === "grid" ? " is-active" : ""), onClick: function () { changeView("grid"); }, title: "网格" }, h(Icon, { name: "grid", size: 16 })),
+        { className: "wbrs-seg", role: "group", "aria-label": "视图" },
+        h(
+          "button",
+          { type: "button", className: viewMode === "list" ? "on" : "", onClick: function () { changeView("list"); }, title: "列表", "aria-pressed": viewMode === "list" },
+          h(Icon, { name: "list", size: 16 }),
+        ),
+        h(
+          "button",
+          { type: "button", className: viewMode === "grid" ? "on" : "", onClick: function () { changeView("grid"); }, title: "网格", "aria-pressed": viewMode === "grid" },
+          h(Icon, { name: "grid", size: 16 }),
+        ),
       ),
-      h("button", { type: "button", className: "wbr-btn primary", onClick: function () { setDialog("import"); } }, "导入"),
-      h("button", { type: "button", className: "wbr-btn", onClick: function () { setDialog("mkdir"); } }, "新建目录"),
-      h("button", { type: "button", className: "wbr-btn ghost", onClick: function () { setShowTrash(true); } }, "回收站"),
-      h("button", { type: "button", className: "wbr-btn ghost", onClick: function () { setShowSettings(true); } }, "设置"),
+      h("button", { type: "button", className: "wb-btn", onClick: function () { setDialog("import"); } }, "导入"),
+      h("button", { type: "button", className: "wb-btn ghost", onClick: function () { setDialog("mkdir"); } }, "新建目录"),
+      h("button", { type: "button", className: "wb-btn ghost", onClick: function () { setShowTrash(true); } }, "回收站"),
+      h("button", { type: "button", className: "wb-btn ghost", onClick: function () { setShowSettings(true); } }, "设置"),
     ),
-    state.error ? h("div", { className: "wbr-note is-danger" }, state.error) : null,
-    h("div", { className: "wbr-fm-scroll" }, body),
+    state.error ? h("div", { className: "wb-err" }, state.error) : null,
+    body,
     h(
       "div",
-      { className: "wbr-fm-status" },
+      { className: "wbrs-status" },
       h("span", null, state.items.length + " 项"),
-      selected.length ? h("span", { className: "wbr-fm-sel" }, "已选 " + selected.length + " 项") : null,
-      h("span", { className: "wbr-grow" }),
+      selected.length ? h("span", null, "已选 " + selected.length + " 项") : null,
+      h("span", { className: "wbrs-grow" }),
       selected.length
         ? h(
             "span",
-            { className: "wbr-inline" },
-            h("button", { type: "button", className: "wbr-btn", onClick: function () { store.call("resources.cloud", { action: "toLocal", ids: selected }).then(function (r) { store.setMessage("已排队下载 " + (r.queued || 0) + " 个"); store.clearSelection(); }); } }, "同步到本机"),
-            h("button", { type: "button", className: "wbr-btn", onClick: function () { store.call("resources.cloud", { action: "toCloud", ids: selected }).then(function (r) { store.setMessage("已排队上传 " + (r.queued || 0) + " 个"); store.clearSelection(); }); } }, "上传"),
-            h("button", { type: "button", className: "wbr-btn", onClick: function () { setDialog({ move: { ids: selected } }); } }, "移动"),
-            h("button", { type: "button", className: "wbr-btn is-danger", onClick: function () { setDialog({ del: { ids: selected, label: selected.length + " 项" } }); } }, "删除"),
+            { className: "wbrs-inline" },
+            h(
+              "button",
+              {
+                type: "button",
+                className: "wb-btn ghost",
+                onClick: function () {
+                  store.call("resources.cloud", { action: "toLocal", ids: selected }).then(function (r) {
+                    store.setMessage("已排队下载 " + (r.queued || 0) + " 个");
+                    store.clearSelection();
+                  });
+                },
+              },
+              "同步到本机",
+            ),
+            h(
+              "button",
+              {
+                type: "button",
+                className: "wb-btn ghost",
+                onClick: function () {
+                  store.call("resources.cloud", { action: "toCloud", ids: selected }).then(function (r) {
+                    store.setMessage("已排队上传 " + (r.queued || 0) + " 个");
+                    store.clearSelection();
+                  });
+                },
+              },
+              "上传",
+            ),
+            h("button", { type: "button", className: "wb-btn ghost", onClick: function () { setDialog({ move: { ids: selected } }); } }, "移动"),
+            h(
+              "button",
+              { type: "button", className: "wb-btn danger", onClick: function () { setDialog({ del: { ids: selected, label: selected.length + " 项" } }); } },
+              "删除",
+            ),
           )
-        : h("span", { className: "wbr-quiet" }, info ? "本机 " + fmt.bytes(info.usedBytes) + " / " + fmt.bytes(info.quotaBytes) : ""),
+        : h("span", null, info ? "本机 " + fmt.bytes(info.usedBytes) + " / " + fmt.bytes(info.quotaBytes) : ""),
     ),
     menu
       ? h(
           "div",
-          { className: "wbr-menu", style: { left: menu.x + "px", top: menu.y + "px" }, role: "menu", onClick: function (e) { e.stopPropagation(); setMenu(null); } },
+          { className: "wbrs-menu", style: { left: menu.x + "px", top: menu.y + "px" }, role: "menu", onClick: function (e) { e.stopPropagation(); setMenu(null); } },
           !selected.length
-            ? h("div", { className: "wbr-menu-label" }, "没有选中项")
+            ? h("div", { className: "wbrs-menu-hint" }, "没有选中项")
             : h(
                 React.Fragment,
                 null,
-                !state.selected.length || selected.length === 1 ? h("button", { type: "button", className: "wbr-menu-item", onClick: function () { var one = items.filter(function (i) { return state.selected[i.id]; })[0]; if (one) open(one); } }, "打开") : null,
-                h("button", { type: "button", className: "wbr-menu-item", onClick: function () { setDialog({ rename: { id: selected[0], name: (items.filter(function (i) { return i.id === selected[0]; })[0] || {}).name || "" } }); } }, "改名"),
-                h("button", { type: "button", className: "wbr-menu-item", onClick: function () { setDialog({ move: { ids: selected } }); } }, "移动到…"),
-                h("button", { type: "button", className: "wbr-menu-item", onClick: function () { store.call("resources.cloud", { action: "toLocal", ids: selected }).then(function (r) { store.setMessage("已排队下载 " + (r.queued || 0) + " 个"); store.clearSelection(); }); } }, "同步到本机"),
-                h("button", { type: "button", className: "wbr-menu-item", onClick: function () { store.call("resources.cloud", { action: "toCloud", ids: selected }).then(function (r) { store.setMessage("已排队上传 " + (r.queued || 0) + " 个"); store.clearSelection(); }); } }, "上传到云端"),
-                h("div", { className: "wbr-menu-sep" }),
-                h("button", { type: "button", className: "wbr-menu-item is-danger", onClick: function () { setDialog({ del: { ids: selected, label: selected.length === 1 ? "选中项" : selected.length + " 项" } }); } }, "删除"),
+                h(
+                  "button",
+                  {
+                    type: "button",
+                    className: "wbrs-menu-item",
+                    onClick: function () {
+                      var one = items.filter(function (i) { return state.selected[i.id]; })[0];
+                      if (one) open(one);
+                    },
+                  },
+                  "打开",
+                ),
+                h(
+                  "button",
+                  {
+                    type: "button",
+                    className: "wbrs-menu-item",
+                    onClick: function () {
+                      setDialog({
+                        rename: { id: selected[0], name: (items.filter(function (i) { return i.id === selected[0]; })[0] || {}).name || "" },
+                      });
+                    },
+                  },
+                  "改名",
+                ),
+                h("button", { type: "button", className: "wbrs-menu-item", onClick: function () { setDialog({ move: { ids: selected } }); } }, "移动到…"),
+                h(
+                  "button",
+                  {
+                    type: "button",
+                    className: "wbrs-menu-item",
+                    onClick: function () {
+                      store.call("resources.cloud", { action: "toLocal", ids: selected }).then(function (r) {
+                        store.setMessage("已排队下载 " + (r.queued || 0) + " 个");
+                        store.clearSelection();
+                      });
+                    },
+                  },
+                  "同步到本机",
+                ),
+                h(
+                  "button",
+                  {
+                    type: "button",
+                    className: "wbrs-menu-item",
+                    onClick: function () {
+                      store.call("resources.cloud", { action: "toCloud", ids: selected }).then(function (r) {
+                        store.setMessage("已排队上传 " + (r.queued || 0) + " 个");
+                        store.clearSelection();
+                      });
+                    },
+                  },
+                  "上传到云端",
+                ),
+                h("div", { className: "wbrs-menu-sep" }),
+                h(
+                  "button",
+                  {
+                    type: "button",
+                    className: "wbrs-menu-item danger",
+                    onClick: function () { setDialog({ del: { ids: selected, label: selected.length === 1 ? "选中项" : selected.length + " 项" } }); },
+                  },
+                  "删除",
+                ),
               ),
         )
       : null,
     dialogNode,
-    preview ? h(Preview.PreviewDialog, { item: preview, onClose: function () { setPreview(null); }, onSync: function (it) { syncOne(it); setPreview(null); } }) : null,
+    preview
+      ? h(Preview.PreviewDialog, {
+          item: preview,
+          onClose: function () { setPreview(null); },
+          onSync: function (it) {
+            syncOne(it);
+            setPreview(null);
+          },
+        })
+      : null,
     showTrash ? h(dialogs.TrashDialog, { api: props.api, onClose: function () { setShowTrash(false); }, onRestored: refresh }) : null,
-    showSettings ? h(dialogs.SettingsDialog, { api: props.api, onClose: function () { setShowSettings(false); }, onDone: function () { store.loadStore(); } }) : null,
+    showSettings
+      ? h(dialogs.SettingsDialog, {
+          api: props.api,
+          onClose: function () { setShowSettings(false); },
+          onDone: function () { store.loadStore(); },
+        })
+      : null,
+    state.message ? h("div", { className: "wb-toast", role: "status" }, state.message) : null,
   );
 }
 

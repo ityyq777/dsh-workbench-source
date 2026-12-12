@@ -2,7 +2,7 @@
 // 图标表：lucide 图标按需引入，渲染统一走共享工厂 lib/icons.cjs（不在插件里再写一份 svg 渲染）。
 var icons = require("../../../../addons/lib/icons.cjs");
 
-var set = icons.create("wbr", {
+var set = icons.create("wbrs", {
   folder: require("lucide-react/icons/folder").default,
   file: require("lucide-react/icons/file").default,
   image: require("lucide-react/icons/image").default,
