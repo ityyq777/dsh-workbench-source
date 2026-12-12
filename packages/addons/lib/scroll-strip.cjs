@@ -24,8 +24,8 @@ var STYLES = [
   ".wbstrip-inner::-webkit-scrollbar{display:none}",
   ".wbstrip-inner>*{flex:none}",
   // 吸附：只在显式传 snap 时生效（分段切换要「一屏一段」，日期条则是自由滑）。
-  ".wbstrip[data-snap=1] .wbstrip-inner{scroll-snap-type:x proximity}",
-  ".wbstrip[data-snap=1] .wbstrip-chip,.wbstrip[data-snap=1] .wbstrip-group{scroll-snap-align:start}",
+  ".wbstrip[data-snap=\"1\"] .wbstrip-inner{scroll-snap-type:x proximity}",
+  ".wbstrip[data-snap=\"1\"] .wbstrip-chip,.wbstrip[data-snap=\"1\"] .wbstrip-group{scroll-snap-align:start}",
   ".wbstrip[data-edge=start] .wbstrip-inner,.wbstrip[data-edge=both] .wbstrip-inner{mask-image:linear-gradient(to right,transparent,currentColor 18px)}",
   ".wbstrip[data-edge=end] .wbstrip-inner,.wbstrip[data-edge=both] .wbstrip-inner{mask-image:linear-gradient(to left,transparent,currentColor 18px)}",
   ".wbstrip[data-edge=both] .wbstrip-inner{mask-image:linear-gradient(to right,transparent,currentColor 18px,currentColor calc(100% - 18px),transparent)}",
@@ -38,7 +38,7 @@ var STYLES = [
   ".wbstrip-chip{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-text);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}",
   ".wbstrip-chip::after{content:\"\";position:absolute;inset:-6px -2px;border-radius:999px}",
   ".wbstrip-chip:hover,.wbstrip-chip:focus-visible{border-color:var(--wb-border);outline:0}",
-  ".wbstrip-chip[data-active=1]{border-color:var(--wb-accent);color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 12%,var(--wb-surface))}",
+  ".wbstrip-chip[data-active=\"1\"]{border-color:var(--wb-accent);color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 12%,var(--wb-surface))}",
   ".wbstrip-chip[disabled]{opacity:.5;cursor:default}",
   "@media (prefers-reduced-motion: reduce){.wbstrip-inner{scroll-behavior:auto}}",
 ].join("\n");

@@ -3837,8 +3837,8 @@ var require_style = __commonJS({
         ".wbm-float-root .wbm-float-btn[data-ready]{transition:left .18s ease,top .18s ease,transform .18s ease,",
         "box-shadow .18s ease,background .18s ease,border-color .18s ease}",
         // 拖拽中必须跟手：关掉过渡，hover 的位移也一并取消。
-        ".wbm-float-root .wbm-float-btn[data-dragging=1]{cursor:grabbing;transition:none}",
-        ".wbm-float-root .wbm-float-btn[data-dragging=1]:hover{transform:none;",
+        '.wbm-float-root .wbm-float-btn[data-dragging="1"]{cursor:grabbing;transition:none}',
+        '.wbm-float-root .wbm-float-btn[data-dragging="1"]:hover{transform:none;',
         "box-shadow:0 8px 22px color-mix(in oklab,var(--wbm-float-ink) 22%,transparent),0 1px 3px color-mix(in oklab,var(--wbm-float-ink) 16%,transparent)}",
         ".wbm-float-root .wbm-float-btn:hover{transform:translateY(-1px);box-shadow:0 12px 26px color-mix(in oklab,var(--wbm-float-ink) 26%,transparent),0 1px 3px color-mix(in oklab,var(--wbm-float-ink) 18%,transparent);",
         "background:var(--dsw-alias-button-floating-hover,var(--wbm-float-bg))}",
@@ -3852,13 +3852,13 @@ var require_style = __commonJS({
         "box-shadow:0 0 0 2px var(--wbm-float-bg)}",
         ".wbm-float-root .wbm-float-btn[data-unread] .wbm-float-badge{display:inline-flex}",
         // 半隐藏时角标会有一半在视口外，直接收起角标；来新消息会先临时展开再显示。
-        ".wbm-float-root .wbm-float-btn[data-collapsed=1] .wbm-float-badge{display:none}",
-        ".wbm-float-root .wbm-float-btn[data-pulse=1]{animation:wbm-float-bounce .6s cubic-bezier(.34,1.56,.64,1)}",
+        '.wbm-float-root .wbm-float-btn[data-collapsed="1"] .wbm-float-badge{display:none}',
+        '.wbm-float-root .wbm-float-btn[data-pulse="1"]{animation:wbm-float-bounce .6s cubic-bezier(.34,1.56,.64,1)}',
         "@keyframes wbm-float-bounce{0%{transform:translateY(0)}35%{transform:translateY(-7px)}70%{transform:translateY(0)}100%{transform:translateY(0)}}",
         ":where([data-wb-lt640]) .wbm-float-root .wbm-float-btn{width:40px;height:40px}",
         ":where([data-wb-lt640]) .wbm-float-root .wbm-float-btn svg{width:18px;height:18px}",
         // 降低动态偏好：不做位移，只让描边闪一次颜色。
-        "@media (prefers-reduced-motion: reduce){.wbm-float-root .wbm-float-btn[data-pulse=1]{animation:none;",
+        '@media (prefers-reduced-motion: reduce){.wbm-float-root .wbm-float-btn[data-pulse="1"]{animation:none;',
         "border-color:var(--dsw-alias-brand-primary,var(--wb-accent))}",
         ".wbm-float-root .wbm-float-btn{transition:none}}"
       ];
@@ -4715,7 +4715,7 @@ var require_inject_styles = __commonJS({
   ensureStyles();
   host.registerAddon({
     id: "wb-addon-message",
-    version: "0.6.1",
+    version: "0.6.2",
     icon: ICONS["message-square"],
     views: [
       {

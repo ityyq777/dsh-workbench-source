@@ -14,6 +14,7 @@ var h = React.createElement;
 var PM = require("../../addons/lib/panel-host.cjs");
 var HostVariants = require("./host-variants.cjs");
 var schemaParams = require("../../addons/lib/action-schema-params.cjs");
+var Drawer = require("../../addons/lib/drawer-sheet.cjs");
 
 var ORIGINS = ["ui", "plugin", "agent", "sync"];
 /** 权限设置自身被钉死在 ui：允许改它会形成「关掉自己」的死锁（与共享视图同一口径）。 */
@@ -39,6 +40,20 @@ function HostActionsPage(props) {
   var panels = react.useRef(null);
   if (!panels.current) panels.current = PM.createStore();
   var started = react.useRef(false);
+  // 抽屉是命令式压栈的，render 闭包会攥住打开那一刻的 state：保存后的勾选态、
+  // 底条上的「保存中／已保存／失败原因」都靠这两个 ref 读到最新值。
+  var snapRef = react.useRef(null);
+  var toastRef = react.useRef("");
+  var savingRef = react.useRef("");
+  snapRef.current = snap;
+  toastRef.current = toast;
+  savingRef.current = saving;
+  /** 状态变化后再让栈顶重画一次：store 只在 push/replace 时通知订阅者。 */
+  function refreshTopPanel() {
+    var top = panels.current.top();
+    if (top) panels.current.replace(top);
+  }
+  react.useEffect(function () { refreshTopPanel(); }, [snap, toast, saving]);
 
   var api = props.api;
   function hostApi() {
@@ -131,6 +146,21 @@ function HostActionsPage(props) {
    * 域在抽屉里显示的名字：`title` 是各域自报的显示名（宿主元域没有），缺了就退回 id，
    * 再挂上该域的 action 数。这里归一成字符串再交给 JSX——渲染层不许把 `.title` 直接当子节点。
    */
+  /** 来源的可读名：locale 里有专名就用专名，没登记过的新来源降级显示原始 id。 */
+  function originName(o) {
+    var key = "action_origin_" + o;
+    var label = t(key);
+    if (!label || label === key) return o;
+    return label;
+  }
+  /** 来源的一句话说明；没登记过就给空串，不留占位。 */
+  function originDesc(o) {
+    var key = "action_origin_" + o + "_desc";
+    var text = t(key);
+    if (!text || text === key) return "";
+    return text;
+  }
+
   function domainLabel(domain) {
     var name = domain && typeof domain.title === "string" ? domain.title : "";
     if (!name) name = domain && domain.id ? String(domain.id) : "";
@@ -186,45 +216,87 @@ function HostActionsPage(props) {
 
   function openAction(action) {
     var rows = schemaParams.paramRows(action);
+    var actionName = action.name;
     panels.current.push({
-      id: "actions-" + action.name,
+      id: "actions-" + actionName,
       kind: "full",
       title: action.name,
       subtitle: action.domain,
       closeAnimation: "none",
       render: function () {
-        var supported = Array.isArray(action.originsDeclared) ? action.originsDeclared : ORIGINS;
-        var origins = Array.isArray(action.origins) ? action.origins : [];
-        var locked = action.name === PINNED;
-        return jsx.jsxs("div", { className: "wbh-main", children: [
-          action.description ? jsx.jsx("div", { className: "wbh-card wbh-card-sub", children: action.description }) : null,
+        // 从 snapRef 取最新的 action：保存来源后 snap 会换新对象，闭包里的 action 已经旧了。
+        var live = action;
+        var cache = snapRef.current;
+        if (cache && Array.isArray(cache.actions)) {
+          var found = cache.actions.filter(function (a) { return a && a.name === actionName; })[0];
+          if (found) live = found;
+        }
+        var supported = Array.isArray(live.originsDeclared) ? live.originsDeclared : ORIGINS;
+        var origins = Array.isArray(live.origins) ? live.origins : [];
+        var locked = actionName === PINNED;
+        var busy = savingRef.current === actionName;
+        var note = toastRef.current;
+        // 底条配色按提示的性质给：保存失败是 danger，被拒（至少留一个来源 / 置顶项只读）是 warn，
+        // 保存成功是 ok，其余（正在保存、操作说明）保持 muted，避免把「操作被拒」画成成功。
+        var tone = !note ? "idle"
+          : note.indexOf(t("action_origins_failed")) === 0 ? "danger"
+            : note === t("action_origins_saved") ? "ok"
+              : (note === t("action_origins_empty") || note === t("action_origins_pinned")) ? "warn"
+                : "idle";
+        return Drawer.Sheet(h, {
+          className: "wbdrawer-action",
+          // 常驻底条：保存反馈贴在手边，正文滚到第 5 个参数时仍然看得见结果。
+          footer: jsx.jsx("div", {
+            className: "wbh-action-status",
+            role: "status",
+            "aria-live": "polite",
+            "data-tone": busy ? "idle" : tone,
+            children: busy ? t("action_origins_saving") : (note || t("action_origins_foot_hint")),
+          }),
+        }, [
+          live.description ? jsx.jsx("div", { className: "wbh-card wbh-card-sub", children: live.description }) : null,
           jsx.jsxs("div", { className: "wbh-section", children: [
             jsx.jsx("div", { className: "wbh-section-title", children: t("action_params") + " · " + (rows.length ? String(rows.length) : t("action_no_params")) }),
-            rows.length ? jsx.jsx("div", { className: "wbh-card", children: rows.map(function (row) {
-              return jsx.jsxs("div", { className: "wbh-kv-row", children: [
-                jsx.jsx("span", { className: "wbh-kv-name", children: row.name }),
-                jsx.jsx("span", { className: "wbh-kv-value", children: (row.type || "any") + " · " + t(row.required ? "action_param_required" : "action_param_optional") + (row.description ? " · " + row.description : "") }),
+            rows.length ? jsx.jsx("div", { className: "wbh-card wbh-params", children: rows.map(function (row) {
+              return jsx.jsxs("div", { className: "wbh-param", "data-required": row.required ? "1" : "0", children: [
+                jsx.jsxs("div", { className: "wbh-param-head", children: [
+                  jsx.jsx("span", { className: "wbh-param-name", children: row.name }),
+                  // 必填不靠文字色：徽标本身带色块与前置圆点，读屏走 aria-label。
+                  jsx.jsx("span", {
+                    className: "wbh-param-badge",
+                    "data-required": row.required ? "1" : "0",
+                    "aria-label": row.required ? t("action_param_required") : t("action_param_optional"),
+                    children: row.required ? t("action_param_required") : t("action_param_optional"),
+                  }),
+                  jsx.jsx("span", { className: "wbh-param-type", children: row.type || "any" }),
+                ] }),
+                row.description ? jsx.jsx("div", { className: "wbh-param-desc", children: row.description }) : null,
               ] }, row.name);
             }) }) : jsx.jsx("div", { className: "wbh-hint", children: t("action_no_params") }),
           ] }),
           jsx.jsxs("div", { className: "wbh-section", children: [
             jsx.jsx("div", { className: "wbh-section-title", children: t("action_origins") }),
             jsx.jsx("div", { className: "wbh-hint", children: locked ? t("action_origins_pinned") : t("action_origins_hint") }),
-            ORIGINS.filter(function (o) { return supported.indexOf(o) >= 0; }).map(function (o) {
-              return jsx.jsx("label", { className: "wbh-filter-row", children: [
+            jsx.jsx("div", { className: "wbh-card wbh-origins", children: ORIGINS.filter(function (o) { return supported.indexOf(o) >= 0; }).map(function (o) {
+              var on = origins.indexOf(o) >= 0;
+              return jsx.jsxs("label", { className: "wbh-origin", "data-on": on ? "1" : "0", children: [
                 jsx.jsx("input", {
-                  type: "checkbox", "data-origin": o,
-                  checked: origins.indexOf(o) >= 0,
-                  disabled: locked || saving === action.name,
-                  onChange: function () { toggleOrigin(action, o); },
+                  type: "checkbox",
+                  "data-origin": o,
+                  "aria-label": originName(o),
+                  checked: on,
+                  disabled: locked || busy,
+                  onChange: function () { toggleOrigin(live, o); },
                 }),
-                jsx.jsx("span", { children: o }),
+                jsx.jsxs("span", { className: "wbh-origin-text", children: [
+                  jsx.jsx("span", { className: "wbh-origin-name", children: originName(o) }),
+                  jsx.jsx("span", { className: "wbh-origin-desc", children: originDesc(o) }),
+                ] }),
+                jsx.jsx("span", { className: "wbh-origin-mark", "aria-hidden": "true", children: on ? "✓" : "" }),
               ] }, o);
-            }),
-            saving === action.name ? jsx.jsx("div", { className: "wbh-hint", children: t("action_origins_saving") }) : null,
-            toast ? jsx.jsx("div", { className: "wbh-note", role: "status", children: toast }) : null,
+            }) }),
           ] }),
-        ] });
+        ]);
       },
     });
   }
@@ -235,7 +307,7 @@ function HostActionsPage(props) {
     loading: loading, err: err, toast: toast, saving: saving,
     ensure: ensure, reload: load, toggleDomain: toggleDomain, pickAll: pickAll, toggleOrigin: toggleOrigin,
     openDomains: openDomains, openAction: openAction,
-    fill: fill, originLabel: function (o) { return o; },
+    fill: fill, originLabel: originName,
   };
 
   return h(HostVariants.PageHost, {

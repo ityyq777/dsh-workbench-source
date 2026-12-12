@@ -109,6 +109,10 @@ try {
   assert.equal(recordStore.top().kind, 'full');
   const detail = recordStore.top().render({ close() { recordStore.pop(); } });
   const detailText = text(detail);
+  // 抽屉内容统一走共享 drawer-sheet：根节点 .wbdrawer，不再复用页级 .wbh-main（它会横滚）。
+  assert.equal(String(detail.props.className || ''), 'wbdrawer wbdrawer-audit', '记录详情要挂共享抽屉容器');
+  assert.equal(walk(detail).filter(n => n.props && n.props.className === 'wbh-main').length, 0, '抽屉里不应再出现 .wbh-main');
+  assert.equal(walk(filterBody).filter(n => /wbdrawer-foot/.test(String((n.props && n.props.className) || ''))).length, 1, '筛选动作常驻底条，滚到一半也能提交');
   for (const name of ['时间', '入口', 'action', '结果', '目标', '耗时']) assert.ok(detailText.includes(name), '详情要有 ' + name);
   cleanup();
   console.log('AUDIT UI PASS: automatic filters, latest response/error/loading, labels, global stats, empty/clear, pagination, submit, row keyboard, unmount, default reset, page-size preference, narrow filter drawer and record detail drawer');

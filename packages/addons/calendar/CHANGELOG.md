@@ -1,7 +1,11 @@
 # 日历插件 CHANGELOG
 
-> 包名：`dsh-workbench-calendar`；当前版本：0.1.29（以 `package.json` 为准）。
+> 包名：`dsh-workbench-calendar`；当前版本：0.1.30（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.1.30 — 2026-12-12
+
+状态类样式选择器补引号：`[data-primary=1]` / `[data-active=1]` / `[data-today=1]` / `[data-muted=1]` 这类取值以数字开头的属性选择器不是合法 CSS（值必须是标识符或字符串），整条规则会被浏览器静默丢弃——今天高亮、选中态、次要文字一直没真正生效。现在统一写成 `[data-x="1"]`，并由 `pnpm test:theme-states` 的新检查拦住回退。
 
 ## 0.1.29 — 2026-12-10
 

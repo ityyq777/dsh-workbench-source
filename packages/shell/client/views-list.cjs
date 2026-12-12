@@ -14,6 +14,7 @@ var HomeParts = require("./home-parts.cjs");
 var G = require("../../addons/lib/gestures.cjs");
 var QM = require("../../addons/lib/quick-menu.cjs");
 var SF = require("../../addons/lib/section-fold.cjs");
+var Drawer = require("../../addons/lib/drawer-sheet.cjs");
 var SP = require("../../addons/lib/state-panel.cjs");
 var DS = require("../../addons/lib/dropdown-select.cjs");
 var Clipboard = require("../../addons/lib/clipboard.cjs");
@@ -115,7 +116,7 @@ function ViewsList(props) {
       var currentDevice = null;
       if (live.device) latestModel.devices.forEach(function (item) { if (item.id === live.device) currentDevice = item; });
       var fact = currentDevice || latestModel.current;
-      return h("div", { className: "wbh-panel-stack" }, [
+      return Drawer.Sheet(h, { className: "wbdrawer-view" }, [
         h("div", { key: "meta", className: "wbvi-mono" }, [
           h("div", { key: "p" }, (plugin ? Parts.pluginTitle(plugin, lang, props.pickTitle) : row.pluginKey) + " · " + (plugin && plugin.enabled ? t("views_enabled") : t("views_disabled"))),
           h("div", { key: "d" }, plugin ? plugin.domainId + " " + plugin.version : ""),
@@ -178,7 +179,7 @@ function ViewsList(props) {
       title: t("views_overview"),
       render: function () {
         var latest = liveModel.current;
-        return h("div", { className: "wbh-panel-stack" }, [
+        return Drawer.Sheet(h, { className: "wbdrawer-view" }, [
           h("div", { key: "sum", className: "wbvi-mono" }, Inventory.summaryText(latest.totals)),
           h("div", { key: "dev", className: "wbvi-mono" }, latest.current ? t("views_current_device") + " " + latest.current.width + "×" + latest.current.height : t("views_no_display")),
           h("div", { key: "note", className: "wbvi-note" }, t("views_sim_note")),

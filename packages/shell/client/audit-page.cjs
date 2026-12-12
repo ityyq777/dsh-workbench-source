@@ -14,6 +14,7 @@ var h = React.createElement;
 var PM = require("../../addons/lib/panel-host.cjs");
 var HostVariants = require("./host-variants.cjs");
 var DS = require("../../addons/lib/dropdown-select.cjs");
+var Drawer = require("../../addons/lib/drawer-sheet.cjs");
 
 /** 页大小白名单：与后端 audit 路由一致，非法值回落 50。 */
 var PAGE_SIZES = [20, 50, 100, 200];
@@ -133,7 +134,14 @@ function HostAuditPage(props) {
             control,
           ] }, key);
         }
-        return jsx.jsxs("div", { className: "wbh-main", children: [
+        return Drawer.Sheet(h, {
+          className: "wbdrawer-audit",
+          // 两个动作常驻底条：筛选表单在窄档要滚，按钮跟着滚走就得滑到底才能提交。
+          footer: jsx.jsxs("div", { className: "wbh-filter-actions", children: [
+            jsx.jsx("button", { type: "button", className: "wbh-btn", onClick: function () { clearFilters(); }, children: t("audit_clear") }),
+            jsx.jsx("button", { type: "button", className: "wbh-btn", "data-primary": "1", onClick: function () { panel.close(); }, children: t("audit_search") }),
+          ] }),
+        }, [
           jsx.jsxs("div", { className: "wbh-section", children: [
             labeled("action", jsx.jsx("input", { className: "wb-input", placeholder: t("audit_action_prefix"), value: filters.action, onChange: function (e) { field("action", e.target.value); } })),
             labeled("actor", jsx.jsx(DS.Select, { className: "wb-select", "aria-label": t("audit_actor"), value: filters.actor, onChange: function (e) { field("actor", e.target.value); }, children: [
@@ -150,11 +158,7 @@ function HostAuditPage(props) {
             labeled("until", jsx.jsx("input", { className: "wb-input", type: "date", value: filters.until, onChange: function (e) { field("until", e.target.value); } })),
           ] }),
           jsx.jsx("div", { className: "wbh-hint", children: t("audit_reads_hint") + " · " + t("audit_retention") }),
-          jsx.jsxs("div", { className: "wbh-section", children: [
-            jsx.jsx("button", { type: "button", className: "wbh-btn", onClick: function () { clearFilters(); }, children: t("audit_clear") }),
-            jsx.jsx("button", { type: "button", className: "wbh-btn", "data-primary": "1", onClick: function () { panel.close(); }, children: t("audit_search") }),
-          ] }),
-        ] });
+        ]);
       },
     });
   }
@@ -173,7 +177,7 @@ function HostAuditPage(props) {
             jsx.jsx("span", { className: "wbh-kv-value", children: value }),
           ] });
         }
-        return jsx.jsxs("div", { className: "wbh-main", children: [
+        return Drawer.Sheet(h, { className: "wbdrawer-audit" }, [
           jsx.jsxs("div", { className: "wbh-card", children: [
             kv(t("audit_time"), fmtTime(record.at)),
             kv(t("audit_actor"), record.actor),
@@ -192,7 +196,7 @@ function HostAuditPage(props) {
             jsx.jsx("div", { className: "wb-audit-pre", children: shortJson(record.args, 1200) || "{}" }),
             record.result ? jsx.jsx("div", { className: "wb-audit-pre", children: shortJson(record.result, 1200) }) : null,
           ] }),
-        ] });
+        ]);
       },
     });
   }

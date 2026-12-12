@@ -1217,7 +1217,7 @@ var require_state_panel = __commonJS({
       // 动作：视觉 36、命中 40（§7），主操作用强调色填充。
       ".wbstate-act{min-height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-text);font:inherit;font-size:13px;cursor:pointer}",
       ".wbstate-act:hover,.wbstate-act:focus-visible{border-color:var(--wb-border);outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent)}",
-      ".wbstate-act[data-primary=1]{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--wb-card)}",
+      '.wbstate-act[data-primary="1"]{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--wb-card)}',
       // 错误态：标题用危险色，说明保持弱化，避免整屏通红。
       ".wbstate[data-kind=error] .wbstate-title{color:var(--wb-danger)}",
       // 离线/锁定：标题带一个状态点，和顶栏状态点的语义对齐。
@@ -1498,7 +1498,7 @@ var require_styles = __commonJS({
         ".wbdm-top-acts{flex:none;display:flex;align-items:center;gap:2px}",
         ".wbdm-ibtn{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;padding:0;border:0;border-radius:9px;background:transparent;color:var(--wb-muted);cursor:pointer}",
         ".wbdm-ibtn:hover,.wbdm-ibtn:focus-visible{background:color-mix(in oklab,var(--wb-text) 8%,transparent);color:var(--wb-text);outline:0}",
-        ".wbdm-ibtn[data-on=1]{color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 12%,transparent)}",
+        '.wbdm-ibtn[data-on="1"]{color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 12%,transparent)}',
         ".wbdm-ibtn.sm{min-width:32px;min-height:32px}",
         ".wbdm-top-sub{display:flex;align-items:center;gap:8px;min-width:0;font-size:11.5px;color:var(--wb-muted)}",
         ".wbdm-sub-text{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
@@ -4414,7 +4414,7 @@ function definition() {
   var tab = makeTab(React);
   return {
     id: ADDON_ID,
-    version: "0.4.17",
+    version: "0.4.18",
     icon: tab("megaphone"),
     views: [
       {

@@ -52,7 +52,7 @@ function pageStyles() {
     ".wbdm-top-acts{flex:none;display:flex;align-items:center;gap:2px}",
     ".wbdm-ibtn{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;padding:0;border:0;border-radius:9px;background:transparent;color:var(--wb-muted);cursor:pointer}",
     ".wbdm-ibtn:hover,.wbdm-ibtn:focus-visible{background:color-mix(in oklab,var(--wb-text) 8%,transparent);color:var(--wb-text);outline:0}",
-    ".wbdm-ibtn[data-on=1]{color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 12%,transparent)}",
+    ".wbdm-ibtn[data-on=\"1\"]{color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 12%,transparent)}",
     ".wbdm-ibtn.sm{min-width:32px;min-height:32px}",
     ".wbdm-top-sub{display:flex;align-items:center;gap:8px;min-width:0;font-size:11.5px;color:var(--wb-muted)}",
     ".wbdm-sub-text{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",

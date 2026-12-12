@@ -11,6 +11,10 @@
  *  B. 输入类控件（input / select / textarea 选择器）写了 outline:none，但同一文件里没有任何
  *     :focus-visible 规则给出 outline 或 box-shadow 之外的替代焦点指示。
  *
+ * C. 属性选择器的值必须是合法标识符或带引号：`[data-required=1]` 里的 `1` 以数字开头，
+ *    不是合法标识符，整条规则会被 CSS 解析器静默丢弃（选择器不报错、样式就是不生效）。
+ *    数字、布尔、带点或空格的取值一律写成 `[data-x="1"]`。
+ *
  * 只做静态兜底扫描，不替代实机核对：布局与对比度仍然要人工在浅色/深色下看一眼。
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
@@ -19,6 +23,7 @@ import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../../..", import.meta.url));
 const ADDONS = join(root, "packages", "addons");
+const SHELL_CLIENT = join(root, "packages", "shell", "client");
 
 /**
  * 要扫的文件：各插件客户端源码（含 client/ui、client/views 等子目录）+ 共享客户端库。
@@ -40,8 +45,14 @@ function collectFiles(dir, inClient = false, out = []) {
   return out;
 }
 
+/** 去掉注释：注释里用反引号举的写法示例不是真样式，别拿它当违规。 */
+function stripComments(source) {
+  return source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:\\])\/\/[^\n]*/g, "$1");
+}
+
 /** 从源码里取出字符串字面量（样式都是字符串拼出来的），避免把 JS 语法当 CSS 解析。 */
-function stringLiterals(source) {
+function stringLiterals(raw) {
+  const source = stripComments(raw);
   const out = [];
   const re = /"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|`((?:[^`\\]|\\.|\$(?!\{))*)`/g;
   let hit;
@@ -50,6 +61,21 @@ function stringLiterals(source) {
 }
 
 const STATE_RE = /:(hover|focus|focus-visible|active)\b/i;
+const ATTR_SEL_RE = /\[\s*([A-Za-z-]+)\s*=\s*([^\]"']*)\]/g;
+const IDENT_RE = /^-?[A-Za-z_][A-Za-z0-9_-]*$/;
+
+/** C. 属性选择器的值不是合法标识符、又没加引号（例如 `[data-required=1]`）。 */
+function bareNonIdentAttr(blob) {
+  const out = [];
+  let hit;
+  ATTR_SEL_RE.lastIndex = 0;
+  while ((hit = ATTR_SEL_RE.exec(blob))) {
+    const value = hit[2].trim();
+    if (!value || IDENT_RE.test(value)) continue;
+    out.push(`[${hit[1]}=${value}]`);
+  }
+  return out;
+}
 const VAR_RE = /var\((?:[^()]|\([^()]*\))*\)/g;
 const FIXED_COLOR_RE = /#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(/;
 
@@ -74,7 +100,24 @@ function rulesOf(file) {
 const failures = [];
 let ruleCount = 0;
 
-for (const file of collectFiles(ADDONS)) {
+const addonFiles = collectFiles(ADDONS);
+const shellFiles = collectFiles(SHELL_CLIENT);
+
+// C. 属性选择器的值没加引号又不是合法标识符，整条规则会被 CSS 解析器丢掉。
+// 这一条对宿主客户端同样适用（宿主与共享层的样式字符串共用一套解析规则）。
+for (const file of [...addonFiles, ...shellFiles]) {
+  const rel = relative(root, file).split(sep).join("/");
+  for (const bad of bareNonIdentAttr(stringLiterals(readFileSync(file, "utf8")).join(""))) {
+    failures.push({
+      file: rel,
+      selector: bad,
+      reason: '属性选择器的值不是合法标识符，整条规则会被 CSS 解析器静默丢弃；写成 [data-x="1"]',
+    });
+  }
+}
+
+// A/B 只扫插件与共享层：宿主底座的悬停态早有一套历史写法，不在本闸门的收口范围内。
+for (const file of addonFiles) {
   const rel = relative(root, file).split(sep).join("/");
   const rules = rulesOf(file);
   ruleCount += rules.length;
@@ -106,11 +149,11 @@ for (const file of collectFiles(ADDONS)) {
 }
 
 if (failures.length) {
-  console.error(`THEME STATES FAIL：${failures.length} 处悬停/焦点态没有跟随主题\n`);
+  console.error(`THEME STATES FAIL：${failures.length} 处主题或选择器写法问题\n`);
   for (const item of failures) {
     console.error(`- ${item.file}\n  ${item.selector}\n  ${item.reason}`);
   }
   process.exit(1);
 }
 
-console.log(`THEME STATES PASS：扫描 ${ruleCount} 条样式规则，悬停/焦点态全部走主题 token。`);
+console.log(`THEME STATES PASS：扫描 ${ruleCount} 条样式规则，悬停/焦点态全部走主题 token，属性选择器写法合法。`);

@@ -208,6 +208,8 @@ module.exports = [
   ".wbv-card-row-note{font-size:12px;line-height:1.5;overflow-wrap:anywhere}",
   // 紧凑行（凭据集窄档与两栏手机档）：条数胶囊并进标题行，描述与组数同一行，
   // 行高从 87px 收到 ~50px，一屏可见凭据集数量翻倍。
+  // 密集卡片流：一屏要放下 12 张以上凭据集，卡片间距收窄到 6px（默认 8px 会在 390 档多占半张卡）。
+  ".wbv-cards-dense{gap:6px}",
   ".wbv-card-row.dense{padding:6px 9px;gap:3px}",
   ".wbv-set-line{display:flex;align-items:center;gap:6px;min-width:0}",
   ".wbv-set-line-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",

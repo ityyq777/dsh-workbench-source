@@ -515,7 +515,7 @@ function actionsTree(mount, api, extra) {
 const ACTION_ROSTER = {
   domains: [{ id: "wb-shell", title: "宿主元 action", actionCount: 2 }, { id: "wb-addon-vault", title: "保险箱", actionCount: 1 }],
   actions: [
-    { name: "audit.list", domain: "wb-shell", description: "查审计", input: { type: "object", properties: {} }, origins: ["ui", "agent"], originsDeclared: ["ui", "agent"], originsSource: "declared" },
+    { name: "audit.list", domain: "wb-shell", description: "查审计", input: { type: "object", required: ["limit"], properties: { limit: { type: "integer", description: "返回条数，最多 200" }, action: { type: "string", description: "按 action 名前缀筛选" } } }, origins: ["ui", "agent"], originsDeclared: ["ui", "agent"], originsSource: "declared" },
     { name: "actions.setActionOrigins", domain: "wb-shell", description: "改允许来源", input: { type: "object", properties: {} }, origins: ["ui"], originsDeclared: ["ui"], originsSource: "declared" },
     { name: "vault.status", domain: "wb-addon-vault", description: "保险箱状态", input: { type: "object", properties: {} }, origins: ["ui"], originsDeclared: ["ui", "plugin"], originsSource: "declared" },
   ],
@@ -574,6 +574,37 @@ const ACTION_ROSTER = {
   const last = posts[posts.length - 1];
   assert.equal(last.path, "/domains/wb-shell/actions/actions.setActionOrigins", "来源开关走同一个 action 端点");
   assert.deepEqual(last.body, { action: "audit.list", origins: ["ui"] }, "关掉 agent 后要提交剩下的来源");
+
+  // T5：抽屉内容统一走共享 drawer-sheet，不再用会横滚的页级 .wbh-main。
+  assert.equal(String(detail.props.className || ""), "wbdrawer wbdrawer-action", "抽屉内容根是共享抽屉容器");
+  assert.equal(elements(detail, n => String(n.props?.className || "") === "wbh-main").length, 0, "抽屉里不再出现 .wbh-main");
+
+  // T6：参数改成「名称 + 必填徽标 + 类型」一行、说明另起一段，不再拼成一行被省略号吃掉。
+  const paramRows = elements(detail, n => /(^|\s)wbh-param(\s|$)/.test(String(n.props?.className || "")));
+  assert.equal(paramRows.length, 2, "两个参数各占一行");
+  const badges = elements(detail, n => /wbh-param-badge/.test(String(n.props?.className || "")));
+  assert.equal(badges.length, 2, "每个参数都有必填/可选徽标");
+  assert.equal(badges.filter(b => b["data-required"] === "1").length, 1, "只有 required 里那一个算必填");
+  assert.ok(badges.every(b => b["aria-label"] === "action_param_required" || b["aria-label"] === "action_param_optional"), "徽标要带无障碍名称");
+  assert.ok(JSON.stringify(detail).includes("返回条数，最多 200"), "参数说明要完整出现，不再被拼成一行截断");
+
+  const status = elements(detail, n => /wbh-action-status/.test(String(n.props?.className || "")))[0];
+  assert.ok(status, "抽屉底部要有常驻保存反馈区");
+  assert.equal(status.role, "status", "保存反馈要能被读屏播报");
+  assert.equal(status["aria-live"], "polite", "保存反馈走 aria-live，不抢焦点");
+  assert.equal(status.children, "action_origins_foot_hint", "没保存时底条给一句操作说明，不留空白");
+
+  const originNames = elements(detail, n => /wbh-origin-name/.test(String(n.props?.className || "")));
+  assert.deepEqual(originNames.map(n => n.children), ["ui", "agent"], "测试垫片里没有文案表，来源名要降级回原始 id 而不能是空标签");
+  assert.equal(elements(detail, n => /wbh-origin-desc/.test(String(n.props?.className || ""))).length, 2, "每个来源行都留说明位");
+  // 真实文案：四条来源在两种语言里都要有名称与说明，否则线上又退回裸 id。
+  const LOCALE = require("../../../packages/shell/client/locale.cjs");
+  for (const origin of ["ui", "plugin", "agent", "sync"]) {
+    for (const lang of ["zh", "en"]) {
+      assert.ok(LOCALE[lang]["action_origin_" + origin], "locale 缺少来源名 " + lang + ":" + origin);
+      assert.ok(LOCALE[lang]["action_origin_" + origin + "_desc"], "locale 缺少来源说明 " + lang + ":" + origin);
+    }
+  }
 }
 
 assert.ok(configHtml.includes("wbh-cfg-schemes"), "配置页应复用共享方案条");

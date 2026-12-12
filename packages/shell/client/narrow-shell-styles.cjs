@@ -10,6 +10,7 @@
  * 与 styles.cjs 的既有注入点合并成一份，避免运行时再插第二个 <style>。
  */
 var CL = require("../../addons/lib/card-list.cjs");
+var DS = require("../../addons/lib/drawer-sheet.cjs");
 var PS = require("../../addons/lib/panel-host-styles.cjs");
 var SF = require("../../addons/lib/section-fold.cjs");
 var SB = require("../../addons/lib/sticky-bar.cjs");
@@ -73,7 +74,7 @@ var CSS = [
   ".wbh-row{display:flex;align-items:center;gap:8px;width:100%;min-width:0;text-align:left;padding:9px 10px;border:1px solid var(--wb-line);border-radius:9px;background:var(--wb-card);color:inherit;font:inherit;cursor:pointer}",
   ".wbh-row:hover{border-color:var(--wb-accent)}",
   ".wbh-row:focus-visible{outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent)}",
-  ".wbh-row[data-active=1]{border-color:var(--wb-accent)}",
+  ".wbh-row[data-active=\"1\"]{border-color:var(--wb-accent)}",
   ".wbh-row-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}",
   ".wbh-row-title{font-size:13px;font-weight:600;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
   ".wbh-row-sub{font-size:11px;line-height:1.4;color:var(--wb-muted);overflow-wrap:anywhere}",
@@ -137,6 +138,39 @@ var CSS = [
   ".wbh-queue-stats{flex:none;padding:6px 10px 0;background:var(--wb-surface)}",
   ".wbh-event-card{gap:8px}",
   ".wbh-payload{display:flex;flex-direction:column;gap:8px;height:100%;min-height:0}",
+  // 抽屉内的说明文字不再单行截断（抽屉有折行容器，截断会把唯一的信息吃掉）。
+  ".wbdrawer .wbh-card-sub{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.5}",
+  // 参数卡：一行「名称 + 必填徽标 + 类型」，说明另起一段折行；行之间用分隔线而不是再套卡片。
+  ".wbh-params{display:flex;flex-direction:column;padding:2px 12px}",
+  ".wbh-param{display:flex;flex-direction:column;gap:3px;min-width:0;padding:9px 0;border-bottom:1px solid var(--wb-line)}",
+  ".wbh-param:first-child{padding-top:7px}",
+  ".wbh-param:last-child{border-bottom:0;padding-bottom:7px}",
+  ".wbh-param-head{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}",
+  ".wbh-param-name{min-width:0;font-size:12.5px;font-weight:600;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}",
+  ".wbh-param-badge{flex:none;display:inline-flex;align-items:center;gap:3px;font-size:11px;line-height:1.4;padding:0 6px 0 5px;border-radius:999px;border:1px solid var(--wb-line);color:var(--wb-muted)}",
+  ".wbh-param-badge::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.65}",
+  ".wbh-param-badge[data-required=\"1\"]{color:var(--wb-warn);border-color:color-mix(in oklab,var(--wb-warn) 45%,var(--wb-line))}",
+  ".wbh-param-badge[data-required=\"1\"]::before{opacity:1}",
+  ".wbh-param-type{flex:none;margin-left:auto;font-size:11.5px;color:var(--wb-muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}",
+  ".wbh-param-desc{font-size:12px;line-height:1.5;color:var(--wb-muted);overflow-wrap:anywhere}",
+  // 来源行：整行可点（label 包住 checkbox），右侧 ✓ 只是视觉确认，读屏靠 checkbox 自身。
+  ".wbh-origins{display:flex;flex-direction:column;padding:2px 12px}",
+  ".wbh-origin{display:flex;align-items:center;gap:9px;min-height:44px;padding:7px 0;border-bottom:1px solid var(--wb-line);cursor:pointer}",
+  ".wbh-origin:last-child{border-bottom:0}",
+  ".wbh-origin input{width:16px;height:16px;flex:none}",
+  ".wbh-origin-text{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}",
+  ".wbh-origin-name{font-size:13px;font-weight:500}",
+  ".wbh-origin-desc{font-size:12px;line-height:1.4;color:var(--wb-muted);overflow-wrap:anywhere}",
+  ".wbh-origin-mark{flex:none;width:16px;text-align:center;font-size:13px;color:var(--wb-accent)}",
+  ".wbh-origin[data-on=\"0\"] .wbh-origin-name{font-weight:400;color:var(--wb-muted)}",
+  ".wbh-origin:has(input:disabled){cursor:default;opacity:.7}",
+  ".wbh-origin:has(input:focus-visible){outline:2px solid var(--wb-accent);outline-offset:2px;border-radius:8px}",
+  // 抽屉底条里的保存反馈：正常态弱化，成功/失败用语义色。
+  ".wbh-action-status{font-size:12px;line-height:1.5;color:var(--wb-muted);min-height:18px}",
+  ".wbh-action-status[data-tone=ok]{color:var(--wb-ok)}",
+  ".wbh-action-status[data-tone=danger]{color:var(--wb-danger)}",
+  // 被拒的操作（例如取消最后一个来源）用 warn，不要跟「已保存」共用绿色。
+  ".wbh-action-status[data-tone=warn]{color:var(--wb-warn)}",
 ].join("\n");
 
-module.exports = [CSS, CL.styles, PS, SF.css, SB.styles, PG].join("\n");
+module.exports = [CSS, CL.styles, DS.styles, PS, SF.css, SB.styles, PG].join("\n");

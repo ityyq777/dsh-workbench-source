@@ -1015,7 +1015,7 @@ var require_state_panel = __commonJS({
       // 动作：视觉 36、命中 40（§7），主操作用强调色填充。
       ".wbstate-act{min-height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-text);font:inherit;font-size:13px;cursor:pointer}",
       ".wbstate-act:hover,.wbstate-act:focus-visible{border-color:var(--wb-border);outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent)}",
-      ".wbstate-act[data-primary=1]{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--wb-card)}",
+      '.wbstate-act[data-primary="1"]{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--wb-card)}',
       // 错误态：标题用危险色，说明保持弱化，避免整屏通红。
       ".wbstate[data-kind=error] .wbstate-title{color:var(--wb-danger)}",
       // 离线/锁定：标题带一个状态点，和顶栏状态点的语义对齐。

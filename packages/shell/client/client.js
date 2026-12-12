@@ -1321,6 +1321,15 @@ var require_locale2 = __commonJS({
         action_origins_failed: "\u66F4\u65B0\u5141\u8BB8\u6765\u6E90\u5931\u8D25",
         action_origins_empty: "\u81F3\u5C11\u8981\u4FDD\u7559\u4E00\u4E2A\u6765\u6E90",
         action_origins_pinned: "\u6765\u6E90\u56FA\u5B9A\uFF0C\u4E0D\u80FD\u4FEE\u6539",
+        action_origin_ui: "\u754C\u9762\u64CD\u4F5C",
+        action_origin_ui_desc: "\u5728\u5DE5\u4F5C\u53F0\u754C\u9762\u70B9\u6309\u94AE\u89E6\u53D1",
+        action_origin_plugin: "\u63D2\u4EF6\u5185\u90E8",
+        action_origin_plugin_desc: "\u63D2\u4EF6\u81EA\u5DF1\u7684\u4EE3\u7801\u5728\u540E\u53F0\u8C03\u7528",
+        action_origin_agent: "agent \u4F1A\u8BDD",
+        action_origin_agent_desc: "agent \u901A\u8FC7\u5DE5\u5177\u8C03\u7528\u6267\u884C",
+        action_origin_sync: "\u4E91\u540C\u6B65",
+        action_origin_sync_desc: "\u4E91\u540C\u6B65\u94FE\u8DEF\u642C\u8FD0\u6570\u636E\u65F6\u8C03\u7528",
+        action_origins_foot_hint: "\u52FE\u9009\u5373\u4FDD\u5B58\uFF0C\u6539\u5B8C\u53EF\u76F4\u63A5\u5173\u95ED",
         action_done: "\u5B8C\u6210",
         actions_desc: "\u6309\u57DF\u67E5\u770B\u5DF2\u6CE8\u518C\u7684 action\uFF0C\u9010\u4E2A\u9009\u62E9\u5141\u8BB8\u7684\u8C03\u7528\u6765\u6E90\uFF08\u754C\u9762 / \u63D2\u4EF6 / agent / \u540C\u6B65\uFF09\uFF1B\u8BBE\u7F6E\u53EA\u5B58\u672C\u673A\u3001\u7ACB\u5373\u751F\u6548\uFF0C\u4E0D\u8FDB\u5907\u4EFD\u4E0E\u4E91\u540C\u6B65",
         tab_views: "\u89C6\u56FE",
@@ -2037,6 +2046,15 @@ var require_locale2 = __commonJS({
         action_origins_failed: "Could not update allowed origins",
         action_origins_empty: "Keep at least one origin",
         action_origins_pinned: "Origins are fixed for this action",
+        action_origin_ui: "UI",
+        action_origin_ui_desc: "A button in the workbench UI",
+        action_origin_plugin: "Plugin",
+        action_origin_plugin_desc: "The plugin's own background code",
+        action_origin_agent: "Agent",
+        action_origin_agent_desc: "An agent calling it through tools",
+        action_origin_sync: "Sync",
+        action_origin_sync_desc: "The cloud sync pipeline",
+        action_origins_foot_hint: "Changes save immediately; safe to close",
         action_done: "Done",
         actions_desc: "Browse actions by domain and pick which origins may call each one (UI / plugin / agent / sync); settings stay on this machine, apply immediately, and are never backed up or synced",
         tab_views: "Views",
@@ -2640,7 +2658,7 @@ var require_state_panel = __commonJS({
       // 动作：视觉 36、命中 40（§7），主操作用强调色填充。
       ".wbstate-act{min-height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-text);font:inherit;font-size:13px;cursor:pointer}",
       ".wbstate-act:hover,.wbstate-act:focus-visible{border-color:var(--wb-border);outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent)}",
-      ".wbstate-act[data-primary=1]{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--wb-card)}",
+      '.wbstate-act[data-primary="1"]{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--wb-card)}',
       // 错误态：标题用危险色，说明保持弱化，避免整屏通红。
       ".wbstate[data-kind=error] .wbstate-title{color:var(--wb-danger)}",
       // 离线/锁定：标题带一个状态点，和顶栏状态点的语义对齐。
@@ -4293,13 +4311,13 @@ var require_card_list = __commonJS({
       // 下拉刷新：滚动容器由共享件提供，插件不再各自建一个 overflow:auto 再配一套指示条。
       ".wbcard-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior-y:contain;display:flex;flex-direction:column}",
       ".wbcard-pull{flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--wb-muted);font-size:12px;transition:height .12s ease}",
-      ".wbcard-pull[data-refreshing=1] .wbcard-pull-text{color:var(--wb-accent)}",
-      ".wbcard-item[data-pressing=1]{opacity:.72}",
+      '.wbcard-pull[data-refreshing="1"] .wbcard-pull-text{color:var(--wb-accent)}',
+      '.wbcard-item[data-pressing="1"]{opacity:.72}',
       ".wbcard-list-bar{display:flex;align-items:center;gap:8px;justify-content:center;padding:10px 0;color:var(--wb-muted);font-size:12px}",
       ".wbcard{border:1px solid var(--wb-line);border-radius:var(--wb-radius-card,10px);background:var(--wb-card);color:var(--wb-text);padding:11px 12px;display:flex;flex-direction:column;gap:8px;min-width:0;cursor:pointer;transition:border-color .12s ease,background .12s ease}",
       ".wbcard:hover{border-color:var(--wb-border)}",
       ".wbcard:focus-visible{outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent)}",
-      ".wbcard[data-active=1]{border-color:var(--wb-accent)}",
+      '.wbcard[data-active="1"]{border-color:var(--wb-accent)}',
       ".wbcard-top{display:flex;align-items:flex-start;gap:8px;min-width:0}",
       ".wbcard-title{flex:1;min-width:0;font-size:14px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}",
       ".wbcard-badges{display:flex;flex-wrap:wrap;gap:4px}",
@@ -4618,6 +4636,47 @@ var require_card_list = __commonJS({
   }
 });
 
+// packages/addons/lib/drawer-sheet.cjs
+var require_drawer_sheet = __commonJS({
+  "packages/addons/lib/drawer-sheet.cjs"(exports2, module2) {
+    "use strict";
+    var STYLES = [
+      // 抽屉根：撑满面板、纵向两段（正文 + 可选底条），自身不滚动。
+      ".wbdrawer{box-sizing:border-box;flex:1;min-width:0;min-height:0;width:100%;max-width:100%;display:flex;flex-direction:column;overflow:hidden;overflow-wrap:anywhere}",
+      // 卡片、键值行、折叠头都在这里统一成 border-box，避免 width:100% + padding 撑破父级。
+      ".wbdrawer *{box-sizing:border-box}",
+      ".wbdrawer-body{flex:1;min-height:0;min-width:0;overflow:auto;overscroll-behavior-y:contain;display:flex;flex-direction:column;gap:10px;padding:12px 12px calc(12px + var(--wb-safe-bottom,0px));overflow-wrap:anywhere}",
+      ".wbdrawer-foot{flex:none;display:flex;flex-direction:column;gap:6px;padding:8px 12px calc(10px + var(--wb-safe-bottom,0px));border-top:1px solid var(--wb-line);background:var(--wb-card)}",
+      ".wbdrawer .wbh-card,.wbdrawer .wbh-row,.wbdrawer .wbv-card{width:100%;max-width:100%}",
+      // 键值行默认 nowrap + 省略号，抽屉里改成折行，长值（uuid、target）可直接读全。
+      ".wbdrawer .wbh-kv-value{white-space:normal;overflow-wrap:anywhere}",
+      ".wbdrawer .wbvi-mono,.wbdrawer .wbh-mono{white-space:normal;overflow-wrap:anywhere}",
+      ".wbdrawer .wb-audit-pre{max-width:100%;overflow-wrap:anywhere}",
+      // 视图矩阵原来有 520px 硬下限，窄档必然横滚；抽屉里改成定宽表格 + 单元格折行。
+      ".wbdrawer .wbvi-matrix table{min-width:0;width:100%;table-layout:fixed}",
+      ".wbdrawer .wbvi-matrix th,.wbdrawer .wbvi-matrix td{white-space:normal;overflow-wrap:anywhere}",
+      // 审计抽屉：JSON 块在 390 宽下把字号收到 11.5px、内边距收到 9px，一行多放两个字符。
+      ".wbdrawer-audit .wb-audit-pre{font-size:11.5px;padding:8px 9px}",
+      // 视图抽屉：折叠头做成 44px 命中区，拇指在窄档也能点开变体分组。
+      ".wbdrawer-view .wbfold>summary{min-height:44px;padding-top:8px;padding-bottom:8px}",
+      // Action 抽屉：来源行再给一点高度，勾选时不会误触相邻一行。
+      ".wbdrawer-action .wbh-origin{min-height:48px}"
+    ].join("\n");
+    function Sheet(h2, props, children) {
+      var p = props || {};
+      var body = h2("div", { className: "wbdrawer-body" }, children || []);
+      if (!p.footer) {
+        return h2("div", { className: "wbdrawer" + (p.className ? " " + p.className : "") }, body);
+      }
+      return h2("div", { className: "wbdrawer" + (p.className ? " " + p.className : "") }, [
+        body,
+        h2("div", { className: "wbdrawer-foot" }, p.footer)
+      ]);
+    }
+    module2.exports = { styles: STYLES, STYLES, Sheet };
+  }
+});
+
 // packages/addons/lib/panel-host-styles.cjs
 var require_panel_host_styles = __commonJS({
   "packages/addons/lib/panel-host-styles.cjs"(exports2, module2) {
@@ -4654,7 +4713,7 @@ var require_panel_host_styles = __commonJS({
       ".wbpanel[data-kind=bottom] .wbpanel-body{width:100%;height:var(--wbpanel-h,var(--wb-panel-h-half,62%));max-height:var(--wb-panel-h-max,92%);border-radius:var(--wb-panel-radius,14px) var(--wb-panel-radius,14px) 0 0;padding-bottom:var(--wb-safe-bottom,0px);transition:height .16s ease-out}",
       ".wbpanel[data-kind=bottom][data-resizing] .wbpanel-body{transition:none}",
       // 键盘弹起时不再留底部安全区：那段留白会变成键盘与内容之间的一条空带。
-      ".wbpanel[data-keyboard=1][data-kind=bottom] .wbpanel-body{padding-bottom:0}",
+      '.wbpanel[data-keyboard="1"][data-kind=bottom] .wbpanel-body{padding-bottom:0}',
       // 拖拽把手：36×4 的横条，命中区放大到 22px 高，手指才好抓。
       ".wbpanel-grab{flex:none;display:flex;align-items:center;justify-content:center;height:22px;cursor:grab;touch-action:none;background:transparent;border:0;padding:0}",
       '.wbpanel-grab::before{content:"";width:36px;height:4px;border-radius:2px;background:var(--wb-line)}',
@@ -4683,11 +4742,11 @@ var require_panel_host_styles = __commonJS({
       ".wbpanel-foot{flex:none;border-top:1px solid var(--wb-line);background:var(--wb-card);padding-bottom:var(--wb-safe-bottom,0px)}",
       // 右滑返回：跟手位移直接写在 transform 上（不走 React 状态），松手后按过渡回位。
       ".wbpanel-body{transition:transform .16s ease-out}",
-      ".wbpanel-body[data-swiping=1]{transition:none}",
+      '.wbpanel-body[data-swiping="1"]{transition:none}',
       // 关闭动画：160ms 只动 transform + opacity（§8），由 JS 延迟出栈，reduced-motion 下直接出栈。
       // 关闭中的层要立刻停止接收指针，否则动画期间还能点到正在淡出的按钮。
-      ".wbpanel[data-closing=1]{pointer-events:none}",
-      "@media (prefers-reduced-motion: no-preference){@keyframes wbpanel-out{from{opacity:1}to{opacity:0}}.wbpanel[data-closing=1] .wbpanel-body{animation:wbpanel-out .16s ease-out forwards}.wbpanel-body{animation:wbpanel-in .16s ease-out}@keyframes wbpanel-in{from{transform:translateY(8px);opacity:.6}to{transform:none;opacity:1}}}"
+      '.wbpanel[data-closing="1"]{pointer-events:none}',
+      '@media (prefers-reduced-motion: no-preference){@keyframes wbpanel-out{from{opacity:1}to{opacity:0}}.wbpanel[data-closing="1"] .wbpanel-body{animation:wbpanel-out .16s ease-out forwards}.wbpanel-body{animation:wbpanel-in .16s ease-out}@keyframes wbpanel-in{from{transform:translateY(8px);opacity:.6}to{transform:none;opacity:1}}}'
     ].join("\n");
   }
 });
@@ -5427,7 +5486,7 @@ var require_sticky_bar = __commonJS({
       ".wbbar{position:fixed;left:0;right:0;bottom:var(--wb-kb,0px);z-index:850;display:flex;gap:8px;align-items:center;padding:8px 12px calc(8px + var(--wb-safe-bottom,0px));background:var(--wb-card);border-top:1px solid var(--wb-line);box-shadow:0 -4px 18px color-mix(in oklab,var(--wb-text,currentColor) 12%,transparent);min-height:calc(" + BAR_HEIGHT + "px + var(--wb-safe-bottom,0px))}",
       ".wbbar[data-tone=accent]{border-top-color:color-mix(in oklab,var(--wb-accent) 45%,var(--wb-line))}",
       // 键盘弹起时条子已经抬到键盘上沿，安全区留白要收掉，否则中间空出一条带。
-      ".wbbar[data-keyboard=1]{padding-bottom:8px}",
+      '.wbbar[data-keyboard="1"]{padding-bottom:8px}',
       ".wbbar-grow{flex:1;min-width:0}",
       ".wbbar .wbcard-btn,.wbbar button{min-height:40px}",
       ".wbbar-note{flex:1;min-width:0;font-size:12px;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
@@ -5436,7 +5495,7 @@ var require_sticky_bar = __commonJS({
       ".wbbar-act{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-text);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}",
       ".wbbar-act:hover,.wbbar-act:focus-visible{border-color:var(--wb-border);outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent)}",
       ".wbbar-act[disabled]{opacity:.5;cursor:default}",
-      ".wbbar-act[data-primary=1]{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--wb-card)}",
+      '.wbbar-act[data-primary="1"]{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--wb-card)}',
       ".wbbar-act[data-tone=danger]{color:var(--wb-danger);border-color:color-mix(in oklab,var(--wb-danger) 40%,var(--wb-line))}",
       ".wbbar-more{min-width:40px;padding:0 10px;font-size:16px;line-height:1}",
       // 面板里的底条：整屏面板本身已是 position:fixed 的盒子，条子再 fixed 会以视口为准，
@@ -5642,6 +5701,7 @@ var require_narrow_shell_styles = __commonJS({
   "packages/shell/client/narrow-shell-styles.cjs"(exports2, module2) {
     "use strict";
     var CL = require_card_list();
+    var DS = require_drawer_sheet();
     var PS = require_panel_host_styles();
     var SF = require_section_fold();
     var SB = require_sticky_bar();
@@ -5701,7 +5761,7 @@ var require_narrow_shell_styles = __commonJS({
       ".wbh-row{display:flex;align-items:center;gap:8px;width:100%;min-width:0;text-align:left;padding:9px 10px;border:1px solid var(--wb-line);border-radius:9px;background:var(--wb-card);color:inherit;font:inherit;cursor:pointer}",
       ".wbh-row:hover{border-color:var(--wb-accent)}",
       ".wbh-row:focus-visible{outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent)}",
-      ".wbh-row[data-active=1]{border-color:var(--wb-accent)}",
+      '.wbh-row[data-active="1"]{border-color:var(--wb-accent)}',
       ".wbh-row-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}",
       ".wbh-row-title{font-size:13px;font-weight:600;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
       ".wbh-row-sub{font-size:11px;line-height:1.4;color:var(--wb-muted);overflow-wrap:anywhere}",
@@ -5764,9 +5824,42 @@ var require_narrow_shell_styles = __commonJS({
       ".wbh-compact .wbh-data-grid{grid-template-columns:repeat(2,minmax(0,1fr))}",
       ".wbh-queue-stats{flex:none;padding:6px 10px 0;background:var(--wb-surface)}",
       ".wbh-event-card{gap:8px}",
-      ".wbh-payload{display:flex;flex-direction:column;gap:8px;height:100%;min-height:0}"
+      ".wbh-payload{display:flex;flex-direction:column;gap:8px;height:100%;min-height:0}",
+      // 抽屉内的说明文字不再单行截断（抽屉有折行容器，截断会把唯一的信息吃掉）。
+      ".wbdrawer .wbh-card-sub{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.5}",
+      // 参数卡：一行「名称 + 必填徽标 + 类型」，说明另起一段折行；行之间用分隔线而不是再套卡片。
+      ".wbh-params{display:flex;flex-direction:column;padding:2px 12px}",
+      ".wbh-param{display:flex;flex-direction:column;gap:3px;min-width:0;padding:9px 0;border-bottom:1px solid var(--wb-line)}",
+      ".wbh-param:first-child{padding-top:7px}",
+      ".wbh-param:last-child{border-bottom:0;padding-bottom:7px}",
+      ".wbh-param-head{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}",
+      ".wbh-param-name{min-width:0;font-size:12.5px;font-weight:600;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}",
+      ".wbh-param-badge{flex:none;display:inline-flex;align-items:center;gap:3px;font-size:11px;line-height:1.4;padding:0 6px 0 5px;border-radius:999px;border:1px solid var(--wb-line);color:var(--wb-muted)}",
+      ".wbh-param-badge::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.65}",
+      '.wbh-param-badge[data-required="1"]{color:var(--wb-warn);border-color:color-mix(in oklab,var(--wb-warn) 45%,var(--wb-line))}',
+      '.wbh-param-badge[data-required="1"]::before{opacity:1}',
+      ".wbh-param-type{flex:none;margin-left:auto;font-size:11.5px;color:var(--wb-muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}",
+      ".wbh-param-desc{font-size:12px;line-height:1.5;color:var(--wb-muted);overflow-wrap:anywhere}",
+      // 来源行：整行可点（label 包住 checkbox），右侧 ✓ 只是视觉确认，读屏靠 checkbox 自身。
+      ".wbh-origins{display:flex;flex-direction:column;padding:2px 12px}",
+      ".wbh-origin{display:flex;align-items:center;gap:9px;min-height:44px;padding:7px 0;border-bottom:1px solid var(--wb-line);cursor:pointer}",
+      ".wbh-origin:last-child{border-bottom:0}",
+      ".wbh-origin input{width:16px;height:16px;flex:none}",
+      ".wbh-origin-text{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}",
+      ".wbh-origin-name{font-size:13px;font-weight:500}",
+      ".wbh-origin-desc{font-size:12px;line-height:1.4;color:var(--wb-muted);overflow-wrap:anywhere}",
+      ".wbh-origin-mark{flex:none;width:16px;text-align:center;font-size:13px;color:var(--wb-accent)}",
+      '.wbh-origin[data-on="0"] .wbh-origin-name{font-weight:400;color:var(--wb-muted)}',
+      ".wbh-origin:has(input:disabled){cursor:default;opacity:.7}",
+      ".wbh-origin:has(input:focus-visible){outline:2px solid var(--wb-accent);outline-offset:2px;border-radius:8px}",
+      // 抽屉底条里的保存反馈：正常态弱化，成功/失败用语义色。
+      ".wbh-action-status{font-size:12px;line-height:1.5;color:var(--wb-muted);min-height:18px}",
+      ".wbh-action-status[data-tone=ok]{color:var(--wb-ok)}",
+      ".wbh-action-status[data-tone=danger]{color:var(--wb-danger)}",
+      // 被拒的操作（例如取消最后一个来源）用 warn，不要跟「已保存」共用绿色。
+      ".wbh-action-status[data-tone=warn]{color:var(--wb-warn)}"
     ].join("\n");
-    module2.exports = [CSS2, CL.styles, PS, SF.css, SB.styles, PG].join("\n");
+    module2.exports = [CSS2, CL.styles, DS.styles, PS, SF.css, SB.styles, PG].join("\n");
   }
 });
 
@@ -14503,6 +14596,7 @@ var require_views_list = __commonJS({
     var G = require_gestures();
     var QM = require_quick_menu();
     var SF = require_section_fold();
+    var Drawer = require_drawer_sheet();
     var SP = require_state_panel();
     var DS = require_dropdown_select();
     var Clipboard = require_clipboard();
@@ -14605,7 +14699,7 @@ var require_views_list = __commonJS({
             if (item.id === live.device) currentDevice = item;
           });
           var fact = currentDevice || latestModel.current;
-          return h2("div", { className: "wbh-panel-stack" }, [
+          return Drawer.Sheet(h2, { className: "wbdrawer-view" }, [
             h2("div", { key: "meta", className: "wbvi-mono" }, [
               h2("div", { key: "p" }, (plugin ? Parts.pluginTitle(plugin, lang, props.pickTitle) : row.pluginKey) + " \xB7 " + (plugin && plugin.enabled ? t("views_enabled") : t("views_disabled"))),
               h2("div", { key: "d" }, plugin ? plugin.domainId + " " + plugin.version : "")
@@ -14669,7 +14763,7 @@ var require_views_list = __commonJS({
           title: t("views_overview"),
           render: function() {
             var latest = liveModel.current;
-            return h2("div", { className: "wbh-panel-stack" }, [
+            return Drawer.Sheet(h2, { className: "wbdrawer-view" }, [
               h2("div", { key: "sum", className: "wbvi-mono" }, Inventory.summaryText(latest.totals)),
               h2("div", { key: "dev", className: "wbvi-mono" }, latest.current ? t("views_current_device") + " " + latest.current.width + "\xD7" + latest.current.height : t("views_no_display")),
               h2("div", { key: "note", className: "wbvi-note" }, t("views_sim_note"))
@@ -18600,8 +18694,8 @@ var require_scroll_strip = __commonJS({
       ".wbstrip-inner::-webkit-scrollbar{display:none}",
       ".wbstrip-inner>*{flex:none}",
       // 吸附：只在显式传 snap 时生效（分段切换要「一屏一段」，日期条则是自由滑）。
-      ".wbstrip[data-snap=1] .wbstrip-inner{scroll-snap-type:x proximity}",
-      ".wbstrip[data-snap=1] .wbstrip-chip,.wbstrip[data-snap=1] .wbstrip-group{scroll-snap-align:start}",
+      '.wbstrip[data-snap="1"] .wbstrip-inner{scroll-snap-type:x proximity}',
+      '.wbstrip[data-snap="1"] .wbstrip-chip,.wbstrip[data-snap="1"] .wbstrip-group{scroll-snap-align:start}',
       ".wbstrip[data-edge=start] .wbstrip-inner,.wbstrip[data-edge=both] .wbstrip-inner{mask-image:linear-gradient(to right,transparent,currentColor 18px)}",
       ".wbstrip[data-edge=end] .wbstrip-inner,.wbstrip[data-edge=both] .wbstrip-inner{mask-image:linear-gradient(to left,transparent,currentColor 18px)}",
       ".wbstrip[data-edge=both] .wbstrip-inner{mask-image:linear-gradient(to right,transparent,currentColor 18px,currentColor calc(100% - 18px),transparent)}",
@@ -18614,7 +18708,7 @@ var require_scroll_strip = __commonJS({
       ".wbstrip-chip{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-text);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}",
       '.wbstrip-chip::after{content:"";position:absolute;inset:-6px -2px;border-radius:999px}',
       ".wbstrip-chip:hover,.wbstrip-chip:focus-visible{border-color:var(--wb-border);outline:0}",
-      ".wbstrip-chip[data-active=1]{border-color:var(--wb-accent);color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 12%,var(--wb-surface))}",
+      '.wbstrip-chip[data-active="1"]{border-color:var(--wb-accent);color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 12%,var(--wb-surface))}',
       ".wbstrip-chip[disabled]{opacity:.5;cursor:default}",
       "@media (prefers-reduced-motion: reduce){.wbstrip-inner{scroll-behavior:auto}}"
     ].join("\n");
@@ -30504,7 +30598,7 @@ var require_sheet = __commonJS({
     var SNAP_EXPANDED = "92dvh";
     var STYLES = [
       ".wbsheet{position:relative;display:flex;flex-direction:column;min-height:0;width:100%;background:var(--wb-card);color:var(--wb-text);border-radius:14px 14px 0 0;box-shadow:0 -6px 24px color-mix(in oklab,var(--wb-text,currentColor) 16%,transparent);transition:height .16s ease}",
-      ".wbsheet[data-dragging=1]{transition:none}",
+      '.wbsheet[data-dragging="1"]{transition:none}',
       ".wbsheet-grip{flex:none;display:flex;justify-content:center;align-items:center;height:22px;cursor:grab;touch-action:none;background:transparent;border:0;padding:0;width:100%}",
       ".wbsheet-grip::before{content:'';width:36px;height:4px;border-radius:2px;background:var(--wb-line)}",
       ".wbsheet-grip:focus-visible{outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent)}",
@@ -32806,6 +32900,7 @@ var require_actions_page = __commonJS({
     var PM = require_panel_host();
     var HostVariants2 = require_host_variants();
     var schemaParams = require_action_schema_params();
+    var Drawer = require_drawer_sheet();
     var ORIGINS = ["ui", "plugin", "agent", "sync"];
     var PINNED = "actions.setActionOrigins";
     function fill(template, n) {
@@ -32840,6 +32935,19 @@ var require_actions_page = __commonJS({
       var panels = react2.useRef(null);
       if (!panels.current) panels.current = PM.createStore();
       var started = react2.useRef(false);
+      var snapRef = react2.useRef(null);
+      var toastRef = react2.useRef("");
+      var savingRef = react2.useRef("");
+      snapRef.current = snap;
+      toastRef.current = toast;
+      savingRef.current = saving;
+      function refreshTopPanel() {
+        var top = panels.current.top();
+        if (top) panels.current.replace(top);
+      }
+      react2.useEffect(function() {
+        refreshTopPanel();
+      }, [snap, toast, saving]);
       var api = props.api;
       function hostApi() {
         return {
@@ -32940,6 +33048,18 @@ var require_actions_page = __commonJS({
           setToast(t("action_origins_failed") + "\uFF1A" + String(e && e.message || e || ""));
         });
       }
+      function originName(o) {
+        var key = "action_origin_" + o;
+        var label = t(key);
+        if (!label || label === key) return o;
+        return label;
+      }
+      function originDesc(o) {
+        var key = "action_origin_" + o + "_desc";
+        var text = t(key);
+        if (!text || text === key) return "";
+        return text;
+      }
       function domainLabel(domain) {
         var name = domain && typeof domain.title === "string" ? domain.title : "";
         if (!name) name = domain && domain.id ? String(domain.id) : "";
@@ -33004,50 +33124,86 @@ var require_actions_page = __commonJS({
       }
       function openAction(action) {
         var rows = schemaParams.paramRows(action);
+        var actionName = action.name;
         panels.current.push({
-          id: "actions-" + action.name,
+          id: "actions-" + actionName,
           kind: "full",
           title: action.name,
           subtitle: action.domain,
           closeAnimation: "none",
           render: function() {
-            var supported = Array.isArray(action.originsDeclared) ? action.originsDeclared : ORIGINS;
-            var origins = Array.isArray(action.origins) ? action.origins : [];
-            var locked = action.name === PINNED;
-            return jsx2.jsxs("div", { className: "wbh-main", children: [
-              action.description ? jsx2.jsx("div", { className: "wbh-card wbh-card-sub", children: action.description }) : null,
+            var live = action;
+            var cache = snapRef.current;
+            if (cache && Array.isArray(cache.actions)) {
+              var found = cache.actions.filter(function(a) {
+                return a && a.name === actionName;
+              })[0];
+              if (found) live = found;
+            }
+            var supported = Array.isArray(live.originsDeclared) ? live.originsDeclared : ORIGINS;
+            var origins = Array.isArray(live.origins) ? live.origins : [];
+            var locked = actionName === PINNED;
+            var busy = savingRef.current === actionName;
+            var note = toastRef.current;
+            var tone = !note ? "idle" : note.indexOf(t("action_origins_failed")) === 0 ? "danger" : note === t("action_origins_saved") ? "ok" : note === t("action_origins_empty") || note === t("action_origins_pinned") ? "warn" : "idle";
+            return Drawer.Sheet(h2, {
+              className: "wbdrawer-action",
+              // 常驻底条：保存反馈贴在手边，正文滚到第 5 个参数时仍然看得见结果。
+              footer: jsx2.jsx("div", {
+                className: "wbh-action-status",
+                role: "status",
+                "aria-live": "polite",
+                "data-tone": busy ? "idle" : tone,
+                children: busy ? t("action_origins_saving") : note || t("action_origins_foot_hint")
+              })
+            }, [
+              live.description ? jsx2.jsx("div", { className: "wbh-card wbh-card-sub", children: live.description }) : null,
               jsx2.jsxs("div", { className: "wbh-section", children: [
                 jsx2.jsx("div", { className: "wbh-section-title", children: t("action_params") + " \xB7 " + (rows.length ? String(rows.length) : t("action_no_params")) }),
-                rows.length ? jsx2.jsx("div", { className: "wbh-card", children: rows.map(function(row) {
-                  return jsx2.jsxs("div", { className: "wbh-kv-row", children: [
-                    jsx2.jsx("span", { className: "wbh-kv-name", children: row.name }),
-                    jsx2.jsx("span", { className: "wbh-kv-value", children: (row.type || "any") + " \xB7 " + t(row.required ? "action_param_required" : "action_param_optional") + (row.description ? " \xB7 " + row.description : "") })
+                rows.length ? jsx2.jsx("div", { className: "wbh-card wbh-params", children: rows.map(function(row) {
+                  return jsx2.jsxs("div", { className: "wbh-param", "data-required": row.required ? "1" : "0", children: [
+                    jsx2.jsxs("div", { className: "wbh-param-head", children: [
+                      jsx2.jsx("span", { className: "wbh-param-name", children: row.name }),
+                      // 必填不靠文字色：徽标本身带色块与前置圆点，读屏走 aria-label。
+                      jsx2.jsx("span", {
+                        className: "wbh-param-badge",
+                        "data-required": row.required ? "1" : "0",
+                        "aria-label": row.required ? t("action_param_required") : t("action_param_optional"),
+                        children: row.required ? t("action_param_required") : t("action_param_optional")
+                      }),
+                      jsx2.jsx("span", { className: "wbh-param-type", children: row.type || "any" })
+                    ] }),
+                    row.description ? jsx2.jsx("div", { className: "wbh-param-desc", children: row.description }) : null
                   ] }, row.name);
                 }) }) : jsx2.jsx("div", { className: "wbh-hint", children: t("action_no_params") })
               ] }),
               jsx2.jsxs("div", { className: "wbh-section", children: [
                 jsx2.jsx("div", { className: "wbh-section-title", children: t("action_origins") }),
                 jsx2.jsx("div", { className: "wbh-hint", children: locked ? t("action_origins_pinned") : t("action_origins_hint") }),
-                ORIGINS.filter(function(o) {
+                jsx2.jsx("div", { className: "wbh-card wbh-origins", children: ORIGINS.filter(function(o) {
                   return supported.indexOf(o) >= 0;
                 }).map(function(o) {
-                  return jsx2.jsx("label", { className: "wbh-filter-row", children: [
+                  var on = origins.indexOf(o) >= 0;
+                  return jsx2.jsxs("label", { className: "wbh-origin", "data-on": on ? "1" : "0", children: [
                     jsx2.jsx("input", {
                       type: "checkbox",
                       "data-origin": o,
-                      checked: origins.indexOf(o) >= 0,
-                      disabled: locked || saving === action.name,
+                      "aria-label": originName(o),
+                      checked: on,
+                      disabled: locked || busy,
                       onChange: function() {
-                        toggleOrigin(action, o);
+                        toggleOrigin(live, o);
                       }
                     }),
-                    jsx2.jsx("span", { children: o })
+                    jsx2.jsxs("span", { className: "wbh-origin-text", children: [
+                      jsx2.jsx("span", { className: "wbh-origin-name", children: originName(o) }),
+                      jsx2.jsx("span", { className: "wbh-origin-desc", children: originDesc(o) })
+                    ] }),
+                    jsx2.jsx("span", { className: "wbh-origin-mark", "aria-hidden": "true", children: on ? "\u2713" : "" })
                   ] }, o);
-                }),
-                saving === action.name ? jsx2.jsx("div", { className: "wbh-hint", children: t("action_origins_saving") }) : null,
-                toast ? jsx2.jsx("div", { className: "wbh-note", role: "status", children: toast }) : null
+                }) })
               ] })
-            ] });
+            ]);
           }
         });
       }
@@ -33072,9 +33228,7 @@ var require_actions_page = __commonJS({
         openDomains,
         openAction,
         fill,
-        originLabel: function(o) {
-          return o;
-        }
+        originLabel: originName
       };
       return h2(HostVariants2.PageHost, {
         pageId: "actions",
@@ -33102,6 +33256,7 @@ var require_audit_page = __commonJS({
     var PM = require_panel_host();
     var HostVariants2 = require_host_variants();
     var DS = require_dropdown_select();
+    var Drawer = require_drawer_sheet();
     var PAGE_SIZES = [20, 50, 100, 200];
     function fmtTime(ms) {
       try {
@@ -33238,7 +33393,18 @@ var require_audit_page = __commonJS({
                 control
               ] }, key);
             }
-            return jsx2.jsxs("div", { className: "wbh-main", children: [
+            return Drawer.Sheet(h2, {
+              className: "wbdrawer-audit",
+              // 两个动作常驻底条：筛选表单在窄档要滚，按钮跟着滚走就得滑到底才能提交。
+              footer: jsx2.jsxs("div", { className: "wbh-filter-actions", children: [
+                jsx2.jsx("button", { type: "button", className: "wbh-btn", onClick: function() {
+                  clearFilters();
+                }, children: t("audit_clear") }),
+                jsx2.jsx("button", { type: "button", className: "wbh-btn", "data-primary": "1", onClick: function() {
+                  panel.close();
+                }, children: t("audit_search") })
+              ] })
+            }, [
               jsx2.jsxs("div", { className: "wbh-section", children: [
                 labeled("action", jsx2.jsx("input", { className: "wb-input", placeholder: t("audit_action_prefix"), value: filters.action, onChange: function(e) {
                   field("action", e.target.value);
@@ -33268,16 +33434,8 @@ var require_audit_page = __commonJS({
                   field("until", e.target.value);
                 } }))
               ] }),
-              jsx2.jsx("div", { className: "wbh-hint", children: t("audit_reads_hint") + " \xB7 " + t("audit_retention") }),
-              jsx2.jsxs("div", { className: "wbh-section", children: [
-                jsx2.jsx("button", { type: "button", className: "wbh-btn", onClick: function() {
-                  clearFilters();
-                }, children: t("audit_clear") }),
-                jsx2.jsx("button", { type: "button", className: "wbh-btn", "data-primary": "1", onClick: function() {
-                  panel.close();
-                }, children: t("audit_search") })
-              ] })
-            ] });
+              jsx2.jsx("div", { className: "wbh-hint", children: t("audit_reads_hint") + " \xB7 " + t("audit_retention") })
+            ]);
           }
         });
       }
@@ -33295,7 +33453,7 @@ var require_audit_page = __commonJS({
                 jsx2.jsx("span", { className: "wbh-kv-value", children: value })
               ] });
             }
-            return jsx2.jsxs("div", { className: "wbh-main", children: [
+            return Drawer.Sheet(h2, { className: "wbdrawer-audit" }, [
               jsx2.jsxs("div", { className: "wbh-card", children: [
                 kv(t("audit_time"), fmtTime(record.at)),
                 kv(t("audit_actor"), record.actor),
@@ -33314,7 +33472,7 @@ var require_audit_page = __commonJS({
                 jsx2.jsx("div", { className: "wb-audit-pre", children: shortJson(record.args, 1200) || "{}" }),
                 record.result ? jsx2.jsx("div", { className: "wb-audit-pre", children: shortJson(record.result, 1200) }) : null
               ] })
-            ] });
+            ]);
           }
         });
       }

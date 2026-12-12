@@ -35,7 +35,7 @@ module.exports = [
     "border-radius:var(--wb-panel-radius,14px) var(--wb-panel-radius,14px) 0 0;padding-bottom:var(--wb-safe-bottom,0px);transition:height .16s ease-out}",
   ".wbpanel[data-kind=bottom][data-resizing] .wbpanel-body{transition:none}",
   // 键盘弹起时不再留底部安全区：那段留白会变成键盘与内容之间的一条空带。
-  ".wbpanel[data-keyboard=1][data-kind=bottom] .wbpanel-body{padding-bottom:0}",
+  ".wbpanel[data-keyboard=\"1\"][data-kind=bottom] .wbpanel-body{padding-bottom:0}",
   // 拖拽把手：36×4 的横条，命中区放大到 22px 高，手指才好抓。
   ".wbpanel-grab{flex:none;display:flex;align-items:center;justify-content:center;height:22px;cursor:grab;touch-action:none;background:transparent;border:0;padding:0}",
   ".wbpanel-grab::before{content:\"\";width:36px;height:4px;border-radius:2px;background:var(--wb-line)}",
@@ -64,13 +64,13 @@ module.exports = [
   ".wbpanel-foot{flex:none;border-top:1px solid var(--wb-line);background:var(--wb-card);padding-bottom:var(--wb-safe-bottom,0px)}",
   // 右滑返回：跟手位移直接写在 transform 上（不走 React 状态），松手后按过渡回位。
   ".wbpanel-body{transition:transform .16s ease-out}",
-  ".wbpanel-body[data-swiping=1]{transition:none}",
+  ".wbpanel-body[data-swiping=\"1\"]{transition:none}",
   // 关闭动画：160ms 只动 transform + opacity（§8），由 JS 延迟出栈，reduced-motion 下直接出栈。
   // 关闭中的层要立刻停止接收指针，否则动画期间还能点到正在淡出的按钮。
-  ".wbpanel[data-closing=1]{pointer-events:none}",
+  ".wbpanel[data-closing=\"1\"]{pointer-events:none}",
   "@media (prefers-reduced-motion: no-preference){" +
     "@keyframes wbpanel-out{from{opacity:1}to{opacity:0}}" +
-    ".wbpanel[data-closing=1] .wbpanel-body{animation:wbpanel-out .16s ease-out forwards}" +
+    ".wbpanel[data-closing=\"1\"] .wbpanel-body{animation:wbpanel-out .16s ease-out forwards}" +
     ".wbpanel-body{animation:wbpanel-in .16s ease-out}" +
     "@keyframes wbpanel-in{from{transform:translateY(8px);opacity:.6}to{transform:none;opacity:1}}}",
 ].join("\n");

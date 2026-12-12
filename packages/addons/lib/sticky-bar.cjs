@@ -35,7 +35,7 @@ var STYLES = [
   ".wbbar{position:fixed;left:0;right:0;bottom:var(--wb-kb,0px);z-index:850;display:flex;gap:8px;align-items:center;padding:8px 12px calc(8px + var(--wb-safe-bottom,0px));background:var(--wb-card);border-top:1px solid var(--wb-line);box-shadow:0 -4px 18px color-mix(in oklab,var(--wb-text,currentColor) 12%,transparent);min-height:calc(" + BAR_HEIGHT + "px + var(--wb-safe-bottom,0px))}",
   ".wbbar[data-tone=accent]{border-top-color:color-mix(in oklab,var(--wb-accent) 45%,var(--wb-line))}",
   // 键盘弹起时条子已经抬到键盘上沿，安全区留白要收掉，否则中间空出一条带。
-  ".wbbar[data-keyboard=1]{padding-bottom:8px}",
+  ".wbbar[data-keyboard=\"1\"]{padding-bottom:8px}",
   ".wbbar-grow{flex:1;min-width:0}",
   ".wbbar .wbcard-btn,.wbbar button{min-height:40px}",
   ".wbbar-note{flex:1;min-width:0;font-size:12px;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
@@ -44,7 +44,7 @@ var STYLES = [
   ".wbbar-act{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-text);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}",
   ".wbbar-act:hover,.wbbar-act:focus-visible{border-color:var(--wb-border);outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent)}",
   ".wbbar-act[disabled]{opacity:.5;cursor:default}",
-  ".wbbar-act[data-primary=1]{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--wb-card)}",
+  ".wbbar-act[data-primary=\"1\"]{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--wb-card)}",
   ".wbbar-act[data-tone=danger]{color:var(--wb-danger);border-color:color-mix(in oklab,var(--wb-danger) 40%,var(--wb-line))}",
   ".wbbar-more{min-width:40px;padding:0 10px;font-size:16px;line-height:1}",
   // 面板里的底条：整屏面板本身已是 position:fixed 的盒子，条子再 fixed 会以视口为准，

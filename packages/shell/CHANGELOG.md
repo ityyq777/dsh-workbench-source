@@ -1,7 +1,41 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.37（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.39（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.35.39 — 2026-12-12
+
+Action 权限详情抽屉重排信息层级：参数拆成「名称 + 必填徽标 + 类型」加独立说明，来源行换成可读名称，
+保存反馈常驻抽屉底部。
+
+- 参数：原先一行把「类型 · 必填 · 说明」拼在一起，390 档只能看到省略号；现在每参数一行
+  名称（等宽字体）+ 必填/可选徽标（带前置圆点、`aria-label` 走完整文案）+ 右侧类型，说明另起一段折行。
+- 来源：复选框后面只有裸 id（`ui` / `agent`），现在给出名称与一句说明（locale 新增
+  `action_origin_*` 与 `action_origin_*_desc`，中英各四条）；未登记的新来源降级显示原始 id，不留空标签。
+- 反馈：保存中/已保存/失败原因移到共享抽屉的常驻底条（`role="status"` + `aria-live="polite"`），
+  正文滚到第 5 个参数时也能看见结果；没保存时显示一句操作说明而不是空白。
+- 刷新：抽屉是命令式压栈的，render 闭包会攥住打开那一刻的快照。新增 `snapRef/toastRef/savingRef`
+  与「状态变化后 `store.replace(栈顶)` 重画一次」，勾选态与底条文案跟着最新快照走。
+- 测试：`scripts/test/host/test-host-pages.mjs` 补参数行、徽标无障碍名称、底条 role/aria-live、
+  来源名降级与 locale 四条来源名齐备的断言。
+
+## 0.35.38 — 2026-12-12
+
+宿主三个窄档详情抽屉统一走共享内容容器：不再横向滚动、不再贴边。
+
+- 新件：`packages/addons/lib/drawer-sheet.cjs`（`Sheet(h, { className, footer }, children)`）。
+  根节点 `.wbdrawer` 声明 `border-box`，正文段 `.wbdrawer-body` 统一 12px 左右留白 +
+  `overflow-wrap:anywhere`，需要常驻底条时传 `footer`（`.wbdrawer-foot`，正文自己滚、底条不动）。
+- 横向溢出的真正原因：`.wbh-card` 是 `width:100%` + padding 12px + border 1px，在 content-box 下
+  比容器宽 26px，父级 `.wbh-main` 于是横滚（审计、Action 两个抽屉实测 390 → 416）。
+  `.wbdrawer *{box-sizing:border-box}` 一次收口；视图抽屉则是 `.wbh-panel-stack` 无内边距贴边 +
+  `.wbvi-matrix table{min-width:520px}` 撑破，抽屉内改成定宽表格 + 单元格折行。
+- 接入：`audit-page.cjs` 的记录详情与筛选抽屉、`views-list.cjs` 的 `openDetail` / `openOverview`、
+  `actions-page.cjs` 的 `openAction` 全部换成 `Drawer.Sheet`；筛选抽屉的两个动作下沉到常驻底条。
+- 样式注入：`narrow-shell-styles.cjs` 把 `DS.styles` 与共享件样式一起注入（仍只有一处 `NARROW_SHELL_CSS`）。
+- 测试：新增 `packages/addons/lib/drawer-sheet.test.mjs`（结构 + 三条样式防线）；
+  `scripts/test/audit/test-audit-ui.mjs` 与 `scripts/test/host/test-host-pages.mjs` 断言抽屉根是
+  `.wbdrawer`、不再出现 `.wbh-main`、筛选动作有底条。
 
 ## 0.35.37 — 2026-12-12
 

@@ -1037,11 +1037,8 @@
     {
       "class": "wbv-set-block",
       "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/vault/client/views/groups/parts.cjs），补样式前先留在这里，别让新缺口混进豁免。"
-    },
-    {
-      "class": "wbv-set-section",
-      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/vault/client/views/sets/screen.cjs），补样式前先留在这里，别让新缺口混进豁免。"
-    },
+    }
+,
     {
       "class": "wbv-sets-of",
       "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/vault/client/views/secrets-dialogs.cjs），补样式前先留在这里，别让新缺口混进豁免。"
