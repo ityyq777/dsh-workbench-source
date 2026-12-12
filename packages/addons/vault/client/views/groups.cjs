@@ -32,7 +32,8 @@ module.exports = function GroupsView(props) {
     Parts.renderNotice(M),
     h("div", { className: "wbv-split" },
       // renderListPane 自己就是 `.wbv-list`（.wbv-split 的第一条轨道），这里不再套一层。
-      Parts.renderListPane(M, Parts.renderListBody(M, Parts.renderItems(M))),
+      // 宽档右栏就是详情，点行只换右栏（selectGroup）；压栈会把同一份详情再叠一层整屏抽屉。
+      Parts.renderListPane(M, Parts.renderListBody(M, Parts.renderItems(M, M.selectGroup))),
       h("div", { className: "wbv-detail" }, Parts.renderDetailBody(M), Parts.renderDetailFoot(M))),
     Parts.renderForm(M),
     Parts.renderDeleteConfirm(M),

@@ -1,7 +1,24 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.36（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.37（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.35.37 — 2026-12-12
+
+窄档顶栏「⋯」视图菜单不再被页面内容压住：菜单改为 portal 到顶栏外面的 `.wb-root`。
+
+- 根因：`.wb-root .wb-immersive-bar` 带 `backdrop-filter`，自己就是层叠上下文；菜单的
+  `z-index:70` 只在这个上下文内部生效，页面里的粘性日期条（`z-index:1/2`）与相对定位行
+  处在更外层，会整片盖住顶栏上下文，第三项点不到。
+- 改法：`view-menu.cjs` 用 `react-dom` 的 `createPortal` 把菜单挂到 `node.closest(".wb-root")`
+  （`menuHostFor`），菜单因此与页面内容同级、`z-index:70` 直接对页面生效。挂 `.wb-root` 而不是
+  `document.body`：token 定义在那里，且它 `position:fixed;inset:0` 同时是浮层的包含块，锚点不偏。
+- 没有给顶栏加 `z-index`：那会把页面里 `z-index:900` 的面板栈整体压到顶栏下面，遮罩盖不住顶栏；
+  顶栏的 `backdrop-filter` 保留。`react-dom` 取不到时退回内联渲染，行为退化但不崩。
+- 测试：`scripts/test/host/test-host-display.mjs` 的「窄档顶栏」段补一条 `menuHostFor` 行为断言
+  （容器是顶栏外面的 `.wb-root`，拿不到 DOM 返回 null），`scripts/shared/data-ui-harness.mjs`
+  的 require 桩放行 `react-dom`（垫片无 DOM，走退化路径）。
+- 规范：`docs/AGENTS规范/UI/05-弹层与对话框.md` 新增第 5 节「顶栏里的弹层必须离开顶栏的层叠上下文」。
 
 ## 0.35.36 — 2026-12-12
 

@@ -143,3 +143,26 @@ test("样式：复用 disclosure 的样式表并追加计数徽标", () => {
   assert.match(css, /\.wbfold-count/);
   assert.doesNotMatch(css, /#[0-9a-fA-F]{3,8}\b/);
 });
+
+test("收起态摘要：hint 与计数同处折叠头右侧，不是换行文案", () => {
+  // 收起分区要让人不用展开就知道里面有什么：摘要在前、计数徽标在后。
+  const rt = createRt();
+  const SFb = SF.createSectionFold(rt.React);
+  const tree = SFb.SectionFold({
+    id: "g1",
+    title: "工作",
+    count: 3,
+    hint: "邮箱、代码仓库 等 3 个",
+    strategy: "never",
+    react: rt.React,
+    children: "body",
+  });
+  const meta = byClass(tree, "wbfold-meta")[0];
+  assert.ok(meta, "折叠头右侧是带布局的容器");
+  const hint = byClass(tree, "wbfold-hint")[0];
+  assert.equal(textOf(hint), "邮箱、代码仓库 等 3 个", "摘要原样显示");
+  assert.equal(textOf(byClass(tree, "wbfold-count")[0]), "3", "计数徽标仍在");
+  const plain = SFb.SectionFold({ id: "g2", title: "空", count: 0, strategy: "never", react: rt.React });
+  assert.equal(byClass(plain, "wbfold-hint").length, 0, "不传 hint 就不渲染摘要位，不留空占位");
+  assert.equal(textOf(byClass(plain, "wbfold-count")[0]), "0");
+});

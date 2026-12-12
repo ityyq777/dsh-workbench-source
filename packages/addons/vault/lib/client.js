@@ -1788,19 +1788,180 @@ var require_panel_host = __commonJS({
   }
 });
 
-// wb-shared:disclosure-styles
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/chevron-right.mjs
+var chevron_right_exports = {};
+__export(chevron_right_exports, {
+  __iconData: () => __iconData43,
+  default: () => ChevronRight
+});
+var __iconData43, ChevronRight;
+var init_chevron_right = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/chevron-right.mjs"() {
+    init_createLucideIcon();
+    __iconData43 = {
+      name: "chevron-right",
+      size: 24,
+      node: [["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]]
+    };
+    __iconData43.node;
+    ChevronRight = createLucideIcon(__iconData43);
+  }
+});
+
+// packages/addons/lib/disclosure-styles.cjs
 var require_disclosure_styles = __commonJS({
-  "wb-shared:disclosure-styles"(exports2, module2) {
-    var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adisclosure-styles \u65E0\u6CD5\u52A0\u8F7D");
-    if (t.version !== 2) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v2\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+  "packages/addons/lib/disclosure-styles.cjs"(exports2, module2) {
+    "use strict";
+    module2.exports = [
+      ".wb-disc{min-width:0;border:0;padding:0;margin:0}",
+      // 原生 details/summary 保留键盘与无障碍语义，这里只接管观感：去掉默认三角并铺满整行。
+      ".wb-disc>summary{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12.5px;font-weight:600;line-height:1.6;color:inherit;user-select:none;list-style:none;padding:2px 8px 2px 2px;margin:-2px -8px -2px -2px;border-radius:7px}",
+      ".wb-disc>summary::-webkit-details-marker{display:none}",
+      '.wb-disc>summary::marker{content:""}',
+      ".wb-disc>summary:hover{background:color-mix(in oklab,currentColor 6%,transparent)}",
+      ".wb-disc>summary:focus-visible{outline:2px solid var(--wb-accent,var(--dsw-alias-brand-primary,Highlight));outline-offset:2px}",
+      ".wb-disc-chev{flex:0 0 auto;width:14px;height:14px;transition:transform 160ms ease}",
+      ".wb-disc[open]>summary .wb-disc-chev{transform:rotate(90deg)}",
+      ".wb-disc-title{min-width:0;overflow-wrap:anywhere}",
+      ".wb-disc-meta{font-weight:400;font-size:12px;color:var(--wb-muted,var(--dsw-alias-label-tertiary,GrayText))}",
+      // 说明较长时改成两行：标题独占一行，口径说明落在标题下方并与标题左对齐。
+      // 只在调用方显式传 stacked 时生效，别的折叠面板仍是一行紧凑头。
+      '.wb-disc-stacked>summary{display:grid;grid-template-columns:14px minmax(0,1fr);grid-template-areas:"chev title" ". meta";column-gap:6px;row-gap:2px;align-items:center}',
+      ".wb-disc-stacked .wb-disc-chev{grid-area:chev}",
+      ".wb-disc-stacked .wb-disc-title{grid-area:title}",
+      ".wb-disc-stacked .wb-disc-meta{grid-area:meta;line-height:1.5;overflow-wrap:anywhere}",
+      ".wb-disc-body{margin-top:8px;min-width:0;animation:wb-disc-in 160ms ease}",
+      "@keyframes wb-disc-in{from{opacity:0;transform:translateY(-2px)}to{opacity:1;transform:none}}",
+      "@media(prefers-reduced-motion:reduce){.wb-disc-chev{transition:none}.wb-disc-body{animation:none}}"
+    ].join("\n");
+  }
+});
+
+// packages/addons/lib/disclosure.cjs
+var require_disclosure = __commonJS({
+  "packages/addons/lib/disclosure.cjs"(exports2, module2) {
+    "use strict";
+    var ChevronRight2 = (init_chevron_right(), __toCommonJS(chevron_right_exports)).default;
+    function createDisclosure(React) {
+      var h = React.createElement;
+      function Disclosure(props) {
+        var cls = "wb-disc" + (props.stacked ? " wb-disc-stacked" : "") + (props.className ? " " + props.className : "");
+        var attrs = Object.assign({ className: cls }, props.attrs || {});
+        if (props.open !== void 0) attrs.open = !!props.open;
+        else if (props.defaultOpen !== void 0) attrs.open = !!props.defaultOpen;
+        if (props.onToggle) attrs.onToggle = props.onToggle;
+        return h(
+          "details",
+          attrs,
+          h(
+            "summary",
+            null,
+            h(ChevronRight2, { className: "wb-disc-chev", "aria-hidden": true, focusable: false }),
+            h("span", { className: "wb-disc-title" }, props.title),
+            props.meta != null && props.meta !== "" ? h("span", { className: "wb-disc-meta" }, props.meta) : null
+          ),
+          h("div", { className: "wb-disc-body" }, props.children)
+        );
+      }
+      return { Disclosure, css: require_disclosure_styles() };
     }
-    if (!Object.prototype.hasOwnProperty.call(t.modules, "disclosure-styles")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 disclosure-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    module2.exports = { createDisclosure, css: require_disclosure_styles() };
+  }
+});
+
+// packages/addons/lib/section-fold.cjs
+var require_section_fold = __commonJS({
+  "packages/addons/lib/section-fold.cjs"(exports2, module2) {
+    "use strict";
+    var disclosure = require_disclosure();
+    var KEY_PREFIX = "wb-fold:";
+    var FOLD_STYLES = [
+      // 折叠头右侧那一簇：摘要（可选）+ 计数徽标。flex 是为了让摘要在窄屏上省略而不是换行。
+      ".wbfold-meta{display:flex;align-items:center;gap:6px;min-width:0}",
+      // 收起态的摘要：只说「里面大概有什么」，超宽截断，字号与计数一致（12px 口径）。
+      ".wbfold-hint{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--wb-muted)}",
+      // 计数徽标：折叠头右侧的小胶囊，比裸文字更像「数量」而不是「备注」。
+      ".wbfold-count{flex:none;min-width:18px;padding:0 5px;border-radius:999px;border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-muted);font-size:11px;line-height:1.6;text-align:center;font-variant-numeric:tabular-nums}",
+      // 折叠区分段之间的呼吸位：不做分割线，靠间距分层（分割线会和卡片边框打架）。
+      ".wbfold{min-width:0}",
+      ".wbfold+.wbfold{margin-top:2px}"
+    ].join("\n");
+    function foldKey(id, scope) {
+      var tail = String(id === void 0 || id === null ? "section" : id);
+      return KEY_PREFIX + (scope ? String(scope) + ":" : "") + tail;
     }
-    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
-    module2.exports = t.modules["disclosure-styles"];
+    function readFold(key, storage) {
+      try {
+        var box = storage || (typeof localStorage !== "undefined" ? localStorage : null);
+        if (!box || !key) return null;
+        var raw = box.getItem(key);
+        if (raw === null || raw === void 0) return null;
+        if (raw === "1" || raw === "true") return true;
+        if (raw === "0" || raw === "false") return false;
+        return null;
+      } catch (error) {
+        return null;
+      }
+    }
+    function writeFold(key, open, storage) {
+      try {
+        var box = storage || (typeof localStorage !== "undefined" ? localStorage : null);
+        if (!box || !key) return false;
+        box.setItem(key, open ? "1" : "0");
+        return true;
+      } catch (error) {
+        return false;
+      }
+    }
+    function defaultOpenFor(input) {
+      var opts = input || {};
+      if (typeof opts.defaultOpen === "boolean") return opts.defaultOpen;
+      var strategy = opts.strategy || "first";
+      if (strategy === "always" || strategy === "all") return true;
+      if (strategy === "never" || strategy === "none") return false;
+      return Number(opts.index) === 0;
+    }
+    function createSectionFold(React) {
+      var h = React.createElement;
+      var D = disclosure.createDisclosure(React);
+      function SectionFold(props) {
+        var key = props.storageKey ? foldKey(props.id, props.storageKey) : null;
+        var stored = key ? readFold(key) : null;
+        var open = stored === null ? defaultOpenFor({ defaultOpen: props.defaultOpen, strategy: props.strategy, index: props.index }) : stored;
+        var meta;
+        if (props.count === void 0 || props.count === null) meta = props.meta;
+        else {
+          meta = h("span", { className: "wbfold-meta" }, [
+            props.hint ? h("span", { className: "wbfold-hint", key: "hint", title: typeof props.hint === "string" ? props.hint : void 0 }, props.hint) : null,
+            h("span", { className: "wbfold-count", key: "count", "aria-label": (props.countLabel || "\u6761\u6570") + " " + props.count }, String(props.count))
+          ]);
+        }
+        return h(D.Disclosure, {
+          className: ("wbfold " + (props.className || "")).trim(),
+          title: props.title,
+          meta,
+          attrs: { "data-wb-fold": String(props.id || "") },
+          // 受控时直接把 open 交出去；否则用 defaultOpen 保留原生开合行为。
+          open: props.open,
+          defaultOpen: props.open === void 0 ? open : void 0,
+          onToggle: function(event) {
+            var next = !!(event && event.currentTarget && event.currentTarget.open);
+            if (key && props.open === void 0) writeFold(key, next);
+            if (typeof props.onToggle === "function") props.onToggle(next, props.id);
+          }
+        }, props.children);
+      }
+      return { SectionFold, css: disclosure.css.concat(FOLD_STYLES) };
+    }
+    module2.exports = {
+      KEY_PREFIX,
+      foldKey,
+      readFold,
+      writeFold,
+      defaultOpenFor,
+      createSectionFold,
+      css: require_disclosure_styles().concat(FOLD_STYLES)
+    };
   }
 });
 
@@ -2026,6 +2187,15 @@ var require_styles = __commonJS({
       ".wbv-card-row-title-text{min-width:0;overflow-wrap:anywhere}",
       ".wbv-card-row-sub{font-size:11.5px;color:var(--wb-muted);line-height:1.45;overflow-wrap:anywhere}",
       ".wbv-card-row-note{font-size:12px;line-height:1.5;overflow-wrap:anywhere}",
+      // 紧凑行（凭据集窄档与两栏手机档）：条数胶囊并进标题行，描述与组数同一行，
+      // 行高从 87px 收到 ~50px，一屏可见凭据集数量翻倍。
+      ".wbv-card-row.dense{padding:6px 9px;gap:3px}",
+      ".wbv-set-line{display:flex;align-items:center;gap:6px;min-width:0}",
+      ".wbv-set-line-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbv-set-line .wbv-pill{flex:none;font-weight:400}",
+      ".wbv-set-note{display:flex;align-items:baseline;gap:4px;min-width:0;font-size:12px;line-height:1.35;color:var(--wb-muted)}",
+      ".wbv-set-note-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbv-set-note-meta{flex:none;font-size:11.5px}",
       ".wbv-card-row-meta{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;font-size:11.5px;color:var(--wb-muted);min-width:0}",
       ".wbv-card-row-actions{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end}",
       ".wbv-card-row-actions .wbv-icon-btn{width:40px;height:40px;border-radius:10px;border-color:var(--wb-line);background:var(--wb-surface);color:inherit}",
@@ -2186,11 +2356,16 @@ var require_styles = __commonJS({
       ".wbv-gen-flags{display:flex;flex-wrap:wrap;gap:10px 14px}",
       ".wbv-gen-foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}",
       ".wbv-gen-meta{display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--wb-muted)}",
-      /* 凭据集 / 分组页的窄屏分区：可折叠分区带计数（disclosure 的标题已带 meta）。 */
+      /* 凭据集 / 分组页的分区：默认收起的折叠头（组名 + 摘要 + 计数胶囊），走共享 section-fold。 */
       ".wbv-sec-group{display:flex;flex-direction:column;gap:6px}",
-      ".wbv-sec-group-head{display:flex;align-items:center;gap:8px;min-height:36px;font-size:12.5px;font-weight:600}",
-      ".wbv-sec-group-head>.wbv-muted{font-weight:400}"
-    ].concat(require_stepper().styles, require_staged_dialog().styles).concat(require_vault_lock().create({ prefix: "wbv" }).styles()).concat(require_filter_checklist_styles(), require_list_pager().styles).concat(require_client_base_styles().secretFieldStyles, require_icon_label2().styles, require_switch().styles, require_panel_host().styles, require_disclosure_styles(), require_sticky_bar().styles, require_quick_menu().styles);
+      // 收起头固定一行：组名可省略、摘要可截断，都不许换行把行高撑破（≤44px 的触摸命中区）。
+      ".wbv-set-section>summary{gap:8px;min-height:40px;padding:6px 10px 6px 2px}",
+      ".wbv-set-section>summary .wb-disc-title{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbv-set-section>summary .wb-disc-meta{flex:0 1 auto;min-width:0;max-width:62%;display:flex}",
+      ".wbv-set-section>summary .wbfold-meta{min-width:0;overflow:hidden}",
+      // 组里只有一个凭据集时没有折叠头，那一行自己成段。
+      ".wbv-sec-single{min-width:0}"
+    ].concat(require_stepper().styles, require_staged_dialog().styles).concat(require_vault_lock().create({ prefix: "wbv" }).styles()).concat(require_filter_checklist_styles(), require_list_pager().styles).concat(require_client_base_styles().secretFieldStyles, require_icon_label2().styles, require_switch().styles, require_panel_host().styles, require_section_fold().css, require_sticky_bar().styles, require_quick_menu().styles);
   }
 });
 
@@ -3760,7 +3935,7 @@ var require_reset_guide = __commonJS({
 });
 
 // wb-shared:disclosure
-var require_disclosure = __commonJS({
+var require_disclosure2 = __commonJS({
   "wb-shared:disclosure"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adisclosure \u65E0\u6CD5\u52A0\u8F7D");
@@ -3786,7 +3961,7 @@ var require_parts = __commonJS({
     var iconLabel = require_icon_label2();
     var SecretField = require_secret_field();
     var ResetGuide = require_reset_guide();
-    var createDisclosure = require_disclosure().createDisclosure;
+    var createDisclosure = require_disclosure2().createDisclosure;
     var Lock2 = GLYPHS2["lock"];
     var Unlock = GLYPHS2["lock-open"];
     var ShieldPlus2 = GLYPHS2["shield-plus"];
@@ -6361,6 +6536,7 @@ var require_screen = __commonJS({
             type: "button",
             className: "wbv-pass-btn",
             "aria-label": "\u67E5\u770B\u660E\u6587",
+            "data-reveal-entry": "field",
             onClick: function() {
               M.revealRow(row);
             }
@@ -6428,13 +6604,12 @@ var require_screen = __commonJS({
           h("span", { className: "wbv-field-label" }, "\u6700\u8FD1\u4F7F\u7528"),
           h("div", { className: "wbv-field-value" }, row.lastUsedAt ? C.fmtTime(row.lastUsedAt, M.lang) : "\u4ECE\u672A\u4F7F\u7528")
         ),
+        // 底部这一行不再放「查看明文」：iconLabel 会把文字视觉隐藏，剩下的青色方块
+        // 既没有可见文案、又和字段内入口重复。主操作改成「复制密码」，最常用的动作带文字。
         h(
           "div",
           { className: "wbv-sec-actions" },
           h(C.Btn, { h, kind: "primary", onClick: function() {
-            M.revealRow(row);
-          } }, iconLabel(h, GLYPHS2.eye, "\u67E5\u770B\u660E\u6587")),
-          h(C.Btn, { h, onClick: function() {
             Quick.copySecret(M, row);
           } }, "\u590D\u5236\u5BC6\u7801"),
           h(C.Btn, { h, onClick: function() {
@@ -7878,7 +8053,7 @@ var require_state3 = __commonJS({
       }
       React.useEffect(function() {
         var cur = now().active;
-        if (cur && (tier === "mid" || tier === "compact" || tier === "narrow")) openDetailPanel(cur);
+        if (cur) openSet(cur);
       }, []);
       React.useEffect(function() {
         return function() {
@@ -8028,20 +8203,20 @@ var require_screen2 = __commonJS({
     var P = require_page();
     var GLYPHS2 = require_icons2().ICONS;
     var iconLabel = require_icon_label2();
-    var disclosure = require_disclosure();
+    var sectionFold = require_section_fold();
     var Parts = require_parts3();
-    var makers = typeof WeakMap === "function" ? /* @__PURE__ */ new WeakMap() : null;
-    var makerFallback = null;
-    function disclosureOf(M) {
+    var foldMakers = typeof WeakMap === "function" ? /* @__PURE__ */ new WeakMap() : null;
+    var foldFallback = null;
+    function sectionFoldOf(M) {
       var React = M.React && typeof M.React.createElement === "function" ? M.React : { createElement: M.h };
-      if (!makers || !React) {
-        if (!makerFallback) makerFallback = disclosure.createDisclosure(React);
-        return makerFallback;
+      if (!foldMakers || !React) {
+        if (!foldFallback) foldFallback = sectionFold.createSectionFold(React);
+        return foldFallback;
       }
-      var hit = makers.get(React);
+      var hit = foldMakers.get(React);
       if (!hit) {
-        hit = disclosure.createDisclosure(React);
-        makers.set(React, hit);
+        hit = sectionFold.createSectionFold(React);
+        foldMakers.set(React, hit);
       }
       return hit;
     }
@@ -8066,9 +8241,30 @@ var require_screen2 = __commonJS({
       if (loose.length) out.push({ id: "", title: "\u672A\u5206\u7EC4", count: loose.length, rows: loose });
       return out;
     }
-    function setRow(M, setRowData, onPick) {
+    function foldHint(sec) {
+      var rows = sec.rows || [];
+      var names = rows.slice(0, 2).map(function(row) {
+        return row.name;
+      }).filter(Boolean);
+      if (!names.length) return "";
+      return rows.length > names.length ? names.join("\u3001") + " \u7B49 " + rows.length + " \u4E2A" : names.join("\u3001");
+    }
+    function setRow(M, setRowData, onPick, dense) {
       var h = M.h;
       var on = M.active && M.active.id === setRowData.id;
+      var groupText = (setRowData.groupIds || []).length + " \u4E2A\u51ED\u636E\u96C6\u7EC4";
+      var countPill = h("span", { className: "wbv-pill" }, (setRowData.secretCount || 0) + " \u6761");
+      var row = dense ? {
+        className: "dense",
+        title: h("span", { className: "wbv-set-line" }, [
+          h("span", { className: "wbv-set-line-name" }, setRowData.name),
+          countPill
+        ]),
+        note: h("span", { className: "wbv-set-note" }, [
+          setRowData.description ? h("span", { className: "wbv-set-note-text" }, setRowData.description) : null,
+          h("span", { className: "wbv-set-note-meta" }, setRowData.description ? " \xB7 " + groupText : groupText)
+        ])
+      } : { title: setRowData.name, badges: countPill, note: setRowData.description || "", meta: groupText };
       return h("button", {
         key: setRowData.id,
         type: "button",
@@ -8080,32 +8276,33 @@ var require_screen2 = __commonJS({
             M.openSet(r);
           })(setRowData);
         }
-      }, h(P.CardRow, {
-        h,
-        rowId: setRowData.id,
-        title: setRowData.name,
-        badges: h("span", { className: "wbv-pill" }, (setRowData.secretCount || 0) + " \u6761"),
-        note: setRowData.description || "",
-        meta: (setRowData.groupIds || []).length + " \u4E2A\u51ED\u636E\u96C6\u7EC4"
-      }));
+      }, h(P.CardRow, Object.assign({ h, rowId: setRowData.id }, row)));
     }
     function renderGroupedList(M, opts) {
       var h = M.h;
       var o = opts || {};
-      var D = disclosureOf(M).Disclosure;
+      var D = sectionFoldOf(M).SectionFold;
       if (M.snap.loading) return h(C.Empty, { h, text: "\u8BFB\u53D6\u51ED\u636E\u96C6\u2026" });
       if (!M.items.length) return Parts.renderEmpty(M);
       var sections = sectionsOf(M);
       return h("div", { className: "wbv-sec-group" }, sections.map(function(sec) {
+        var key = sec.id || "loose";
+        var cards = h("div", { className: "wbv-cards wbv-cards-dense" }, sec.rows.map(function(row) {
+          return setRow(M, row, o.onPick, true);
+        }));
+        if (sec.count === 1) return h("div", { key, className: "wbv-sec-single" }, cards);
         return h(D, {
-          key: sec.id || "loose",
+          key,
+          id: key,
           title: sec.title,
-          meta: sec.count + " \u4E2A\u51ED\u636E\u96C6",
-          defaultOpen: true,
+          count: sec.count,
+          countLabel: "\u4E2A\u51ED\u636E\u96C6",
+          hint: foldHint(sec),
+          strategy: "never",
+          storageKey: o.foldScope || "vault-sets",
+          react: M.React,
           className: "wbv-set-section"
-        }, h("div", { className: "wbv-cards" }, sec.rows.map(function(row) {
-          return setRow(M, row, o.onPick);
-        })));
+        }, cards);
       }));
     }
     function renderRail(M) {
@@ -8267,7 +8464,7 @@ var require_compact3 = __commonJS({
             h(
               "div",
               { className: "wbv-pane-list" },
-              h("div", { className: "wbv-list-body" }, Screen.renderGroupedList(M, { onPick: M.openSet }))
+              h("div", { className: "wbv-list-body" }, Screen.renderGroupedList(M, { onPick: M.openSet, foldScope: "vault-sets-compact" }))
             ),
             h("div", { className: "wbv-pane-detail" }, Screen.renderDetailPane(M, {}))
           )
@@ -8305,7 +8502,7 @@ var require_narrow3 = __commonJS({
           h(P.PageHead, { h, count: M.snap.loading ? "" : M.items.length + " \u4E2A\u51ED\u636E\u96C6", actions: [Parts.renderCreateBtn(M, true)] }),
           h("div", { className: "wbv-toolbar" }, Parts.renderSearch(M)),
           Parts.renderNotice(M),
-          h("div", { className: "wbv-body" }, Screen.renderGroupedList(M, { onPick: M.openSet }))
+          h("div", { className: "wbv-body" }, Screen.renderGroupedList(M, { onPick: M.openSet, foldScope: "vault-sets-narrow" }))
         );
       }
       return M.stage.host(h(
@@ -8743,7 +8940,7 @@ var require_state4 = __commonJS({
       }, [activeId, activeSetKey, g.locked]);
       React.useEffect(function() {
         var cur = now().active;
-        if (cur && (tier === "mid" || tier === "compact" || tier === "narrow")) openDetailPanel(cur);
+        if (cur && tier === "narrow") openDetailPanel(cur);
       }, []);
       React.useEffect(function() {
         return function() {
@@ -8980,11 +9177,14 @@ var require_parts4 = __commonJS({
         renderPager(M)
       );
     }
+    function picker(M, onPick) {
+      return onPick || function(row) {
+        M.selectGroup(row);
+      };
+    }
     function renderItems(M, onPick) {
       var h = M.h;
-      var pick = onPick || function(row) {
-        M.openDetailPanel(row);
-      };
+      var pick = picker(M, onPick);
       return ListPager.pageSlice(M.rows, page(M), M.pageSize).map(function(row) {
         var on = M.active && M.active.id === row.id;
         var sets = M.setsOfGroup(row);
@@ -9017,9 +9217,7 @@ var require_parts4 = __commonJS({
     }
     function renderCards(M, detailed, onPick) {
       var h = M.h;
-      var pick = onPick || function(row) {
-        M.openDetailPanel(row);
-      };
+      var pick = picker(M, onPick);
       return ListPager.pageSlice(M.rows, page(M), M.pageSize).map(function(row) {
         var on = M.active && M.active.id === row.id;
         var sets = detailed ? M.setsOfGroup(row) : [];
@@ -9380,7 +9578,8 @@ var require_groups = __commonJS({
           "div",
           { className: "wbv-split" },
           // renderListPane 自己就是 `.wbv-list`（.wbv-split 的第一条轨道），这里不再套一层。
-          Parts.renderListPane(M, Parts.renderListBody(M, Parts.renderItems(M))),
+          // 宽档右栏就是详情，点行只换右栏（selectGroup）；压栈会把同一份详情再叠一层整屏抽屉。
+          Parts.renderListPane(M, Parts.renderListBody(M, Parts.renderItems(M, M.selectGroup))),
           h("div", { className: "wbv-detail" }, Parts.renderDetailBody(M), Parts.renderDetailFoot(M))
         ),
         Parts.renderForm(M),
@@ -9477,7 +9676,7 @@ var require_narrow4 = __commonJS({
           h(
             "div",
             { className: "wbv-body" },
-            Parts.renderListPane(M, Parts.renderListBody(M, Parts.renderCards(M, false)))
+            Parts.renderListPane(M, Parts.renderListBody(M, Parts.renderCards(M, false, M.openDetailPanel)))
           )
         );
       }
@@ -9706,7 +9905,7 @@ var GLYPHS = ICONSET.ICONS;
   var ConfigView = withProps(require_config(), "\u8BBE\u7F6E");
   host.registerAddon({
     id: "wb-addon-vault",
-    version: "0.10.4",
+    version: "0.10.7",
     icon: GLYPHS["shield-check"],
     slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
     views: [

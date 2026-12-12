@@ -108,6 +108,8 @@ function stubApi(opts = {}) {
   const items = [
     { id: "set-1", name: "集合一", description: "描述一", secretCount: 2, groupCount: 1, groupIds: ["grp-1"] },
     { id: "set-2", name: "集合二", description: "描述二", secretCount: 0, groupCount: 0, groupIds: [] },
+    // 组一再加一条：让「多条组折叠 / 单条组不折叠」两条分支都能被真渲染覆盖。
+    { id: "set-3", name: "集合三", description: "", secretCount: 1, groupCount: 1, groupIds: ["grp-1"] },
   ];
   const groups = [
     { id: "grp-1", name: "组一", description: "组描述一", setIds: ["set-1"], secretCount: 2 },
@@ -275,6 +277,11 @@ test("凭据集页四档：宽档两栏 / 三栏 / 两栏 / 按组折叠", async
   const narrow = await mount(k.rt, k.Views.narrow, "narrow", api);
   assert.ok(classes(narrow).includes("wb-disc"), "窄档按组折叠分区");
   assert.match(text(narrow), /组一/, "折叠分区标题是组名");
+  const folds = nodes(narrow).filter((n) => String(n.props.className || "").includes("wbv-set-section"));
+  assert.equal(folds.length, 1, "只有含多条凭据集的组才出折叠头");
+  assert.equal(folds[0].props.open, false, "分区默认收起，进页先看组清单");
+  assert.match(text(narrow), /集合一、集合三/, "收起头带组内前两个名称");
+  assert.ok(classes(narrow).includes("wbv-sec-single"), "组里只有一条时不渲染折叠头");
   assert.equal(api.calls.filter((n) => n === "vault.setList").length, 1, "换档不重发列表请求");
 });
 
@@ -284,7 +291,6 @@ test("凭据集组页三档：宽档两栏 / 两栏就地 / 窄档 push 详情",
 
   const wide = await mount(k.rt, k.Views.wide, "wide", api);
   assert.ok(classes(wide).includes("wbv-split"), "宽档左右分栏");
-
   const mid = await mount(k.rt, k.Views.mid, "mid", api);
   assert.ok(classes(mid).includes("wbv-panes"), "中档两栏就地看详情");
   assert.ok(classes(mid).includes("wbv-item"), "中档条目一行一个组");
@@ -297,6 +303,19 @@ test("凭据集组页三档：宽档两栏 / 两栏就地 / 窄档 push 详情",
   const detail = await click(k.rt, k.Views.narrow, props, row);
   assert.ok(classes(detail).includes("wbv-screen-head"), "窄档详情是整屏 push");
   assert.equal(api.calls.filter((n) => n === "vault.groupList").length, 1, "换档不重发列表请求");
+
+  // 宽档右栏就是详情：点行只换右栏，绝不能再叠一层同内容的整屏抽屉（曾经两条路径都弹）。
+  // 用独立沙箱：store 是模块级的，在同一个 k 里点行会把选中态带给上面的窄档。
+  const k2 = loadShells(SHELLS.groups);
+  const api2 = stubApi();
+  const wide2 = await mount(k2.rt, k2.Views.wide, "wide", api2);
+  const rows = nodes(wide2).filter((n) => String(n.props.className || "").split(/\s+/).includes("wbv-item") && typeof n.props.onClick === "function");
+  assert.ok(rows.length > 0, "宽档左栏一行一个组");
+  const wideProps = { api: api2, lang: "zh", h: k2.rt.React.createElement, React: k2.rt.React, variant: "wide" };
+  const afterPick = await click(k2.rt, k2.Views.wide, wideProps, rows[0]);
+  assert.equal(classes(afterPick).includes("wbpanel"), false, "宽档点行不压面板栈");
+  assert.equal(classes(afterPick).includes("wbv-mask"), false, "宽档点行没有遮罩");
+  assert.equal(classes(afterPick).includes("wbv-split"), true, "宽档仍是两栏就地");
 });
 
 test("状态页三档：宽档四张横排 / 中档两列 / 窄档两列 + 折叠指纹", async () => {

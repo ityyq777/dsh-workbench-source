@@ -5039,6 +5039,10 @@ var require_section_fold = __commonJS({
     var disclosure = require_disclosure();
     var KEY_PREFIX = "wb-fold:";
     var FOLD_STYLES = [
+      // 折叠头右侧那一簇：摘要（可选）+ 计数徽标。flex 是为了让摘要在窄屏上省略而不是换行。
+      ".wbfold-meta{display:flex;align-items:center;gap:6px;min-width:0}",
+      // 收起态的摘要：只说「里面大概有什么」，超宽截断，字号与计数一致（12px 口径）。
+      ".wbfold-hint{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--wb-muted)}",
       // 计数徽标：折叠头右侧的小胶囊，比裸文字更像「数量」而不是「备注」。
       ".wbfold-count{flex:none;min-width:18px;padding:0 5px;border-radius:999px;border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-muted);font-size:11px;line-height:1.6;text-align:center;font-variant-numeric:tabular-nums}",
       // 折叠区分段之间的呼吸位：不做分割线，靠间距分层（分割线会和卡片边框打架）。
@@ -5087,7 +5091,14 @@ var require_section_fold = __commonJS({
         var key = props.storageKey ? foldKey(props.id, props.storageKey) : null;
         var stored = key ? readFold(key) : null;
         var open = stored === null ? defaultOpenFor({ defaultOpen: props.defaultOpen, strategy: props.strategy, index: props.index }) : stored;
-        var meta = props.count === void 0 || props.count === null ? props.meta : h2("span", { className: "wbfold-count", "aria-label": (props.countLabel || "\u6761\u6570") + " " + props.count }, String(props.count));
+        var meta;
+        if (props.count === void 0 || props.count === null) meta = props.meta;
+        else {
+          meta = h2("span", { className: "wbfold-meta" }, [
+            props.hint ? h2("span", { className: "wbfold-hint", key: "hint", title: typeof props.hint === "string" ? props.hint : void 0 }, props.hint) : null,
+            h2("span", { className: "wbfold-count", key: "count", "aria-label": (props.countLabel || "\u6761\u6570") + " " + props.count }, String(props.count))
+          ]);
+        }
         return h2(D.Disclosure, {
           className: ("wbfold " + (props.className || "")).trim(),
           title: props.title,
@@ -31604,6 +31615,8 @@ var require_view_menu = __commonJS({
   "packages/shell/client/view-menu.cjs"(exports2, module2) {
     "use strict";
     var QM = require_quick_menu();
+    var reactDom = require("react-dom") || {};
+    var createPortal = typeof reactDom.createPortal === "function" ? reactDom.createPortal : null;
     var MENU_WIDTH = 200;
     var ROW_HEIGHT = 38;
     var MARGIN = 8;
@@ -31635,6 +31648,10 @@ var require_view_menu = __commonJS({
         top = above >= MARGIN ? above : Math.max(MARGIN, vh - height - MARGIN);
       }
       return { left, top: top - 2, right: left + width, bottom: top, width, height: Number(rect.height) || 0 };
+    }
+    function menuHostFor(node) {
+      if (!node || typeof node.closest !== "function") return null;
+      return node.closest(".wb-root");
     }
     function createViewMenu(react2, pickTitle2) {
       var h2 = react2.createElement;
@@ -31669,6 +31686,19 @@ var require_view_menu = __commonJS({
           );
         }
         var label = props.t ? props.t("view_menu") : "\u89C6\u56FE";
+        var menuHost = open ? menuHostFor(node) : null;
+        var menu = open ? h2(QM.QuickMenu, {
+          key: "menu",
+          h: h2,
+          React: react2,
+          items,
+          label,
+          anchorRect: rect,
+          width: rect ? rect.width : MENU_WIDTH,
+          onClose: function() {
+            setOpen(false);
+          }
+        }) : null;
         return h2("div", { className: "wb-view-menu" }, [
           h2(
             "button",
@@ -31686,23 +31716,18 @@ var require_view_menu = __commonJS({
             },
             "\u22EF"
           ),
-          open ? h2(QM.QuickMenu, {
-            key: "menu",
-            h: h2,
-            React: react2,
-            items,
-            label,
-            anchorRect: rect,
-            width: rect ? rect.width : MENU_WIDTH,
-            onClose: function() {
-              setOpen(false);
-            }
-          }) : null
+          menu && menuHost && createPortal ? createPortal(menu, menuHost) : menu
         ]);
       }
       return ViewMenu2;
     }
-    module2.exports = { createViewMenu, menuItems, anchorFor, MENU_WIDTH };
+    module2.exports = {
+      createViewMenu,
+      menuItems,
+      anchorFor,
+      menuHostFor,
+      MENU_WIDTH
+    };
   }
 });
 

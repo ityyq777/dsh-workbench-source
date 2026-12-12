@@ -400,10 +400,11 @@ function useModel(props, tier) {
     return function () { alive = false; };
   }, [activeId, activeSetKey, g.locked]);
 
-  // 换档重挂载：store 里还留着选中的组就重新压栈（同 id 在栈顶原地 replace，闭包换成新壳）。
+  // 换档重挂载：只有单列档的详情是一层抽屉，重建壳后要按 store 里的选中重新压栈
+  // （同 id 在栈顶原地 replace，闭包换成新壳）。宽档/两栏档的详情就在右栏，压栈只会多一层。
   React.useEffect(function () {
     var cur = now().active;
-    if (cur && (tier === "mid" || tier === "compact" || tier === "narrow")) openDetailPanel(cur);
+    if (cur && tier === "narrow") openDetailPanel(cur);
   }, []);
 
   // 壳卸载（换档或离开视图）时收起自己那一套面板：旧闭包里的明文不许留在栈上。

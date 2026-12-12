@@ -6,8 +6,19 @@
 //
 // 菜单本体复用共享件 quick-menu：固定定位、Esc/点外关闭、关闭后焦点归还、
 // 上下键在条目间移动都由它实现，这里只负责「从哪些视图生成哪些条目」与锚点换算。
+//
+// 菜单要挂在顶栏**外面**（`.wb-root.wb-immersive` 下、`.wb-immersive-main` 之后）：
+// `.wb-root .wb-immersive-bar` 带 `backdrop-filter`，自己就是一个层叠上下文，菜单的
+// `z-index:70` 只在那个上下文内部生效；而页面内容里的粘性日期条（`z-index:1/2`）与
+// 相对定位行在更外层的上下文里，反而盖住整条顶栏上下文——窄档第三项被日期条压住就是这么来的。
+// 不要用「给顶栏加 z-index」来绕：那会把页面里 `z-index:900` 的面板栈一起压到顶栏底下。
+// 也不要挂 `document.body`：`--wb-*` token 定义在 `.wb-root` 上，挂 body 会丢主题色。
 "use strict";
 var QM = require("../../addons/lib/quick-menu.cjs");
+// 浮层用宿主共享模块表里的 react-dom（与 conversation/session-role.cjs 同一条取法）。
+// 某个宿主版本没暴露它时退回内联渲染：菜单会被顶栏的层叠上下文困住，但功能不会崩。
+var reactDom = require("react-dom") || {};
+var createPortal = typeof reactDom.createPortal === "function" ? reactDom.createPortal : null;
 
 var MENU_WIDTH = 200;
 var ROW_HEIGHT = 38;
@@ -50,6 +61,16 @@ function anchorFor(rect, rows, box) {
   return { left: left, top: top - 2, right: left + width, bottom: top, width: width, height: Number(rect.height) || 0 };
 }
 
+/**
+ * 菜单挂载点（纯函数，供单测）：触发器往上找最近的 `.wb-root` 作为 portal 容器。
+ * 这个容器同时是 `--wb-*` token 的定义处与 `.wbqm` 固定定位的包含块，所以换容器不换坐标系。
+ * 拿不到（垫片里没有真 DOM、或将来顶栏不在 `.wb-root` 里）就返回 null，让调用方退回内联渲染。
+ */
+function menuHostFor(node) {
+  if (!node || typeof node.closest !== "function") return null;
+  return node.closest(".wb-root");
+}
+
 function createViewMenu(react, pickTitle) {
   var h = react.createElement;
 
@@ -90,6 +111,21 @@ function createViewMenu(react, pickTitle) {
       );
     }
     var label = props.t ? props.t("view_menu") : "视图";
+    // 锚点仍是视口坐标：挂载点 `.wb-root.wb-immersive` 是 `position:fixed;inset:0`，
+    // 它同时也是 `.wbqm` 的固定定位包含块，所以两边坐标系一致，不因换容器偏移。
+    var menuHost = open ? menuHostFor(node) : null;
+    var menu = open
+      ? h(QM.QuickMenu, {
+          key: "menu",
+          h: h,
+          React: react,
+          items: items,
+          label: label,
+          anchorRect: rect,
+          width: rect ? rect.width : MENU_WIDTH,
+          onClose: function () { setOpen(false); },
+        })
+      : null;
     return h("div", { className: "wb-view-menu" }, [
       h(
         "button",
@@ -105,22 +141,17 @@ function createViewMenu(react, pickTitle) {
         },
         "⋯",
       ),
-      open
-        ? h(QM.QuickMenu, {
-            key: "menu",
-            h: h,
-            React: react,
-            items: items,
-            label: label,
-            anchorRect: rect,
-            width: rect ? rect.width : MENU_WIDTH,
-            onClose: function () { setOpen(false); },
-          })
-        : null,
+      menu && menuHost && createPortal ? createPortal(menu, menuHost) : menu,
     ]);
   }
 
   return ViewMenu;
 }
 
-module.exports = { createViewMenu: createViewMenu, menuItems: menuItems, anchorFor: anchorFor, MENU_WIDTH: MENU_WIDTH };
+module.exports = {
+  createViewMenu: createViewMenu,
+  menuItems: menuItems,
+  anchorFor: anchorFor,
+  menuHostFor: menuHostFor,
+  MENU_WIDTH: MENU_WIDTH,
+};

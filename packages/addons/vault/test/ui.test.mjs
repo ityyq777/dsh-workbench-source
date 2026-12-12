@@ -557,6 +557,11 @@ function button(tree, label) {
   return hit[hit.length - 1] || null;
 }
 
+/** 按 aria-label 找按钮：字段内的「点按显示」按钮没有可见文案，只能靠标签定位。 */
+function buttonByLabel(tree, label) {
+  return walk(tree, []).find(function (n) { return n.type === "button" && n.props["aria-label"] === label; }) || null;
+}
+
 function fieldInput(tree, i) {
   return walk(tree, []).filter(function (n) { return n.type === "input"; })[i];
 }
@@ -1147,11 +1152,11 @@ async function mountRevealable() {
   view.paint();
   await flush();
   let tree = view.paint();
-  // 两栏档：点行只是选中，详情常驻右栏；再点详情的「查看明文」开明文抽屉。
+  // 两栏档：点行只是选中，详情常驻右栏；再点字段内的「点按显示」开明文抽屉。
   rowButton(tree).props.onClick();
   await flush();
   tree = view.paint();
-  button(tree, "查看明文").props.onClick();
+  buttonByLabel(tree, "查看明文").props.onClick();
   await flush();
   return { view: view, row: row };
 }
@@ -1176,7 +1181,7 @@ test("明文 30 秒自动隐藏：倒计时逐秒可见，到点收回并提示"
   rowButton(tree).props.onClick();
   await flush();
   tree = view.paint();
-  button(tree, "查看明文").props.onClick();
+  buttonByLabel(tree, "查看明文").props.onClick();
   await flush();
   tree = view.paint();
   assert.match(texts(tree), /明文将在 30 秒后自动隐藏/, "重新打开重新计满 30 秒");
@@ -1278,5 +1283,33 @@ test("窄档：主平面一条一行，点整行换详情屏，不并排、不�
   assert.equal(byClass(tree, "wbpanel").length, 0, "详情是换屏，不再压面板栈");
   assert.equal(byClass(tree, "wbv-screen-head").length, 1, "详情屏带返回键");
   assert.equal(byClass(tree, "wbv-pass").length, 1, "密码区默认遮蔽");
-  assert.ok(button(tree, "查看明文") && button(tree, "删除"), "动作都在详情屏底部");
+  // 底部动作行不再有「查看明文」：取明文只剩字段内那一处（见后一条用例）。
+  assert.ok(button(tree, "复制密码") && button(tree, "删除"), "动作都在详情屏底部");
+});
+
+test("凭据详情页只剩一处取明文入口：字段内的「点按显示」", () => {
+  // 原先底部动作行还有一颗 iconLabel 包的眼睛按钮：文字被视觉隐藏，屏幕上是无文案的
+  // 青色方块，与字段内入口重复。这里数渲染结果里的入口标记，不再断言源码字符串。
+  const Screen = require("../client/views/secrets/screen.cjs");
+  const hits = [];
+  const model = {
+    h,
+    React,
+    lang: "zh",
+    snap: {
+      activeRow: { id: "s1", name: "样例账号", kind: "account", url: "", note: "", setIds: [], lastUsedAt: 0 },
+      sets: [],
+    },
+    revealRow() { hits.push("reveal"); },
+    startEdit() {},
+    remove() {},
+    closeDetail() {},
+  };
+  const html = renderToStaticMarkup(Screen.renderDetailPane(model, {}));
+  assert.equal((html.match(/data-reveal-entry=/g) || []).length, 1, "详情页可触发明文弹层的入口恰好一个");
+  assert.equal((html.match(/aria-label="查看明文"/g) || []).length, 1, "保留的入口带可读标签");
+  assert.match(html, /点按显示/, "入口有可见文案，不靠 aria-label 猜");
+  assert.match(html, /复制密码/, "底部动作行仍在，主操作换成有文字的「复制密码」");
+  // 底部那颗眼睛按钮删掉后，动作行里不该再有第 2 个空文案的主按钮。
+  assert.doesNotMatch(html, /wbv-sec-actions[\s\S]*?查看明细|wbv-sec-actions[\s\S]*?eye/i, "动作行不再有眼睛图标");
 });

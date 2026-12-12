@@ -211,6 +211,33 @@ check("菜单锚点按真视口夹边：320 宽不会挤到屏幕外", () => {
   assert.ok(flipped.bottom + 4 * 38 + 12 <= 640 - 8 + 0.001, "下方放不下就翻到上方");
 });
 
+check("菜单挂载点：挂在最近的 .wb-root 上，不再留在顶栏里", () => {
+  // 顶栏带 backdrop-filter，自己就是一个层叠上下文；菜单留在里面会被页面里的粘性日期条
+  // （z-index 1/2）压住。所以 portal 容器必须是顶栏外面的 .wb-root，而不是触发器父节点。
+  const wire = loadCjs("packages/shell/client/view-menu.cjs", {}, {});
+  const mk = (cls, parent) => ({
+    cls,
+    parent,
+    closest(sel) {
+      const want = sel.replace(/^\./, "");
+      let n = this;
+      while (n) {
+        if (String(n.cls || "").split(/\s+/).includes(want)) return n;
+        n = n.parent;
+      }
+      return null;
+    },
+  });
+  const root = mk("wb-root wb-immersive", null);
+  const bar = mk("wb-immersive-bar", root);
+  const wrap = mk("wb-view-menu", bar);
+  const trigger = mk("wb-menu-btn", wrap);
+  assert.equal(wire.menuHostFor(trigger), root, "容器是顶栏外面的 .wb-root（token 与固定定位包含块都在它上面）");
+  assert.notEqual(wire.menuHostFor(trigger), bar, "不能退回顶栏：那正是被遮挡的层叠上下文");
+  assert.equal(wire.menuHostFor({}), null, "拿不到 DOM 时返回 null，调用方退回内联渲染，不抛错");
+  assert.equal(wire.menuHostFor(null), null);
+});
+
 check("壳层样式：窄档顶栏只排像素，标题不再由 @media 藏掉", () => {
   const css = loadCjs("packages/shell/client/styles.cjs", { react: createReact().React }, {});
   assert.ok(css.includes(".wb-root .wb-immersive-bar.wb-bar-narrow"), "窄档顶栏走类名，不写 @media 改结构");

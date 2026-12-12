@@ -11,21 +11,20 @@ var N = require("../../ui/notice.cjs");
 var P = require("../../ui/page.cjs");
 var GLYPHS = require("../../ui/icons.cjs").ICONS;
 var iconLabel = require("../../../../lib/icon-label.cjs");
-var disclosure = require("../../../../lib/disclosure.cjs");
+var sectionFold = require("../../../../lib/section-fold.cjs");
 var Parts = require("./parts.cjs");
 
-// createDisclosure 每次调用都新建组件类型，缓存一份，避免每帧重建把展开状态冲掉。
-var makers = typeof WeakMap === "function" ? new WeakMap() : null;
-var makerFallback = null;
-function disclosureOf(M) {
-  // 测试垫片没有 React.createElement，用壳传进来的 h 兜底；真 React 直接用它。
+// createSectionFold 每次调用都新建组件类型，按 React 缓存一份，避免每帧重建把展开状态冲掉。
+var foldMakers = typeof WeakMap === "function" ? new WeakMap() : null;
+var foldFallback = null;
+function sectionFoldOf(M) {
   var React = M.React && typeof M.React.createElement === "function" ? M.React : { createElement: M.h };
-  if (!makers || !React) {
-    if (!makerFallback) makerFallback = disclosure.createDisclosure(React);
-    return makerFallback;
+  if (!foldMakers || !React) {
+    if (!foldFallback) foldFallback = sectionFold.createSectionFold(React);
+    return foldFallback;
   }
-  var hit = makers.get(React);
-  if (!hit) { hit = disclosure.createDisclosure(React); makers.set(React, hit); }
+  var hit = foldMakers.get(React);
+  if (!hit) { hit = sectionFold.createSectionFold(React); foldMakers.set(React, hit); }
   return hit;
 }
 
@@ -44,10 +43,38 @@ function sectionsOf(M) {
   return out;
 }
 
+/**
+ * 收起态摘要：组内前两个名称，再多就写「等 N 个」（N 是组内总数）。
+ * 收起的分区也要能回答「这条组里都是些什么」，否则用户只能逐个展开找。
+ */
+function foldHint(sec) {
+  var rows = sec.rows || [];
+  var names = rows.slice(0, 2).map(function (row) { return row.name; }).filter(Boolean);
+  if (!names.length) return "";
+  return rows.length > names.length ? names.join("、") + " 等 " + rows.length + " 个" : names.join("、");
+}
+
 /** 一条凭据集：名称 + 条数 + 组数，点整行看详情。 */
-function setRow(M, setRowData, onPick) {
+function setRow(M, setRowData, onPick, dense) {
   var h = M.h;
   var on = M.active && M.active.id === setRowData.id;
+  var groupText = (setRowData.groupIds || []).length + " 个凭据集组";
+  var countPill = h("span", { className: "wbv-pill" }, (setRowData.secretCount || 0) + " 条");
+  // 窄档与两栏手机档走紧凑行：条数胶囊并进标题行，描述与组数合成同一行，
+  // 一屏能从 8 条涨到 14 条以上，同时名称仍是最重的一层（13.5px/600）。
+  var row = dense
+    ? {
+        className: "dense",
+        title: h("span", { className: "wbv-set-line" }, [
+          h("span", { className: "wbv-set-line-name" }, setRowData.name),
+          countPill,
+        ]),
+        note: h("span", { className: "wbv-set-note" }, [
+          setRowData.description ? h("span", { className: "wbv-set-note-text" }, setRowData.description) : null,
+          h("span", { className: "wbv-set-note-meta" }, setRowData.description ? " · " + groupText : groupText),
+        ]),
+      }
+    : { title: setRowData.name, badges: countPill, note: setRowData.description || "", meta: groupText };
   return h("button", {
     key: setRowData.id,
     type: "button",
@@ -55,34 +82,42 @@ function setRow(M, setRowData, onPick) {
     "aria-pressed": on ? "true" : "false",
     "data-row-id": setRowData.id,
     onClick: function () { (onPick || function (r) { M.openSet(r); })(setRowData); },
-  }, h(P.CardRow, {
-    h: h,
-    rowId: setRowData.id,
-    title: setRowData.name,
-    badges: h("span", { className: "wbv-pill" }, (setRowData.secretCount || 0) + " 条"),
-    note: setRowData.description || "",
-    meta: (setRowData.groupIds || []).length + " 个凭据集组",
-  }));
+  }, h(P.CardRow, Object.assign({ h: h, rowId: setRowData.id }, row)));
 }
 
-/** 折叠分区列表：窄档主平面与中档列表面板共用同一份行。 */
+/**
+ * 折叠分区列表：窄档主平面与两栏手机档共用同一份行。
+ *
+ * 分区默认全收起（strategy: "never"）：收起头本身带着组名、计数与组内前两个名称，
+ * 一屏能扫到更多组；组里只有一个凭据集时不需要折叠，直接渲染那一行。
+ * 展开状态按 `o.foldScope` 分开记（窄档与两栏档各记各的），刷新与切页签都沿用。
+ */
 function renderGroupedList(M, opts) {
   var h = M.h;
   var o = opts || {};
-  var D = disclosureOf(M).Disclosure;
+  var D = sectionFoldOf(M).SectionFold;
   if (M.snap.loading) return h(C.Empty, { h: h, text: "读取凭据集…" });
   if (!M.items.length) return Parts.renderEmpty(M);
   var sections = sectionsOf(M);
   return h("div", { className: "wbv-sec-group" }, sections.map(function (sec) {
+    var key = sec.id || "loose";
+    var cards = h("div", { className: "wbv-cards wbv-cards-dense" }, sec.rows.map(function (row) {
+      return setRow(M, row, o.onPick, true);
+    }));
+    // 组里只有一个凭据集：折叠头只会重复一行信息，直接给那一行。
+    if (sec.count === 1) return h("div", { key: key, className: "wbv-sec-single" }, cards);
     return h(D, {
-      key: sec.id || "loose",
+      key: key,
+      id: key,
       title: sec.title,
-      meta: sec.count + " 个凭据集",
-      defaultOpen: true,
+      count: sec.count,
+      countLabel: "个凭据集",
+      hint: foldHint(sec),
+      strategy: "never",
+      storageKey: o.foldScope || "vault-sets",
+      react: M.React,
       className: "wbv-set-section",
-    }, h("div", { className: "wbv-cards" }, sec.rows.map(function (row) {
-      return setRow(M, row, o.onPick);
-    })));
+    }, cards);
   }));
 }
 

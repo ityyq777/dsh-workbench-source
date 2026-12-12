@@ -27,7 +27,7 @@ module.exports = function SetsNarrow(props) {
       h(P.PageHead, { h: h, count: M.snap.loading ? "" : M.items.length + " 个凭据集", actions: [Parts.renderCreateBtn(M, true)] }),
       h("div", { className: "wbv-toolbar" }, Parts.renderSearch(M)),
       Parts.renderNotice(M),
-      h("div", { className: "wbv-body" }, Screen.renderGroupedList(M, { onPick: M.openSet })));
+      h("div", { className: "wbv-body" }, Screen.renderGroupedList(M, { onPick: M.openSet, foldScope: "vault-sets-narrow" })));
   }
 
   return M.stage.host(h(M.React.Fragment, null,

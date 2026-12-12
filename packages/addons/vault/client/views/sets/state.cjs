@@ -281,10 +281,11 @@ function useModel(props, tier) {
   function setPickQ(v) { set({ pickQ: v }); }
   function setDel(v) { set({ del: v }); }
 
-  // 换档重挂载：store 里还留着选中的凭据集就重新压栈（同 id 在栈顶原地 replace，闭包换成新壳）。
+  // 换档重挂载：凭据集四档的详情都长在正文里（宽档右栏、中档第三栏、两栏档右栏、窄档整屏），
+  // 所以换档只需按 store 里的选中重新取一遍详情，不要再压一层整屏面板。
   React.useEffect(function () {
     var cur = now().active;
-    if (cur && (tier === "mid" || tier === "compact" || tier === "narrow")) openDetailPanel(cur);
+    if (cur) openSet(cur);
   }, []);
 
   // 壳卸载（换档或离开视图）时收起自己那一套面板：旧闭包里的明文与表单不许留在栈上。

@@ -34,7 +34,7 @@ module.exports = function GroupsNarrow(props) {
       h(P.PageHead, { h: h, count: Parts.renderCount(M), actions: [Parts.renderCreateBtn(M, true)] }),
       Parts.renderNotice(M),
       h("div", { className: "wbv-body" },
-        Parts.renderListPane(M, Parts.renderListBody(M, Parts.renderCards(M, false)))));
+        Parts.renderListPane(M, Parts.renderListBody(M, Parts.renderCards(M, false, M.openDetailPanel)))));
   }
 
   return M.stage.host(h(M.React.Fragment, null,

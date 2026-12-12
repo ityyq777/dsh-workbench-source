@@ -134,7 +134,11 @@ function SecretList(props) {
     }) : null);
 }
 
-/** 屏蔽的口令字段：点按才去独立弹层取明文，详情页本身不放明文字节。 */
+/**
+ * 屏蔽的口令字段：点按才去独立弹层取明文，详情页本身不放明文字节。
+ * 这是详情页**唯一**的取明文入口（`data-reveal-entry` 由测试数成 1）：
+ * 入口贴着被遮蔽的数据本身，窄屏也不必滚到底部按钮行。
+ */
 function passField(M, row) {
   var h = M.h;
   return h("div", { className: "wbv-pass" },
@@ -143,6 +147,7 @@ function passField(M, row) {
       type: "button",
       className: "wbv-pass-btn",
       "aria-label": "查看明文",
+      "data-reveal-entry": "field",
       onClick: function () { M.revealRow(row); },
     }, h("code", { className: "wbv-pass-mask" }, "••••••••"),
     h("span", { className: "wbv-pass-hint" }, "点按显示")),
@@ -186,9 +191,10 @@ function renderDetailPane(M, opts) {
     h("div", { className: "wbv-field" },
       h("span", { className: "wbv-field-label" }, "最近使用"),
       h("div", { className: "wbv-field-value" }, row.lastUsedAt ? C.fmtTime(row.lastUsedAt, M.lang) : "从未使用")),
+    // 底部这一行不再放「查看明文」：iconLabel 会把文字视觉隐藏，剩下的青色方块
+    // 既没有可见文案、又和字段内入口重复。主操作改成「复制密码」，最常用的动作带文字。
     h("div", { className: "wbv-sec-actions" },
-      h(C.Btn, { h: h, kind: "primary", onClick: function () { M.revealRow(row); } }, iconLabel(h, GLYPHS.eye, "查看明文")),
-      h(C.Btn, { h: h, onClick: function () { Quick.copySecret(M, row); } }, "复制密码"),
+      h(C.Btn, { h: h, kind: "primary", onClick: function () { Quick.copySecret(M, row); } }, "复制密码"),
       h(C.Btn, { h: h, onClick: function () { M.startEdit(row); } }, iconLabel(h, GLYPHS.pencil, "编辑")),
       h(C.Btn, { h: h, kind: "danger", onClick: function () { M.remove(row); } }, iconLabel(h, GLYPHS["trash-2"], "删除"))));
 }

@@ -27,6 +27,9 @@ export function loadCjs(entryFile, deps = {}, globals = {}, sharedCache) {
       if (name.startsWith(".")) return load(resolve(dirname(file), name));
       // lucide 图标：渲染断言只关心结构，图元给一个空组件即可（图标表按插件各自 require）。
       if (name.startsWith("lucide-react/")) return { default: function Icon() { return null; } };
+      // react-dom 只在少数几处用来做 portal（如窄档顶栏的视图菜单）。垫片里没有真 DOM，
+      // 所以给空对象：调用方的 createPortal 为 null，自动退回内联渲染，正好覆盖退化路径。
+      if (name === "react-dom") return {};
       throw new Error("Unexpected runtime dependency: " + name);
     };
     runInContext(

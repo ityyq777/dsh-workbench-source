@@ -42,10 +42,18 @@ function renderListPane(M, body) {
     renderPager(M));
 }
 
+/**
+ * 条目默认只「选中」：有右栏的档就地换内容，不该替调用方决定压栈。
+ * 单列档（窄档）自己显式传 `M.openDetailPanel`，把整屏抽屉当成它的详情屏。
+ */
+function picker(M, onPick) {
+  return onPick || function (row) { M.selectGroup(row); };
+}
+
 /** 中档条目：一行一个组，图标 + 名称 + 条数，副信息是描述与凭据集个数。 */
 function renderItems(M, onPick) {
   var h = M.h;
-  var pick = onPick || function (row) { M.openDetailPanel(row); };
+  var pick = picker(M, onPick);
   return ListPager.pageSlice(M.rows, page(M), M.pageSize).map(function (row) {
     var on = M.active && M.active.id === row.id;
     var sets = M.setsOfGroup(row);
@@ -72,7 +80,7 @@ function renderItems(M, onPick) {
  */
 function renderCards(M, detailed, onPick) {
   var h = M.h;
-  var pick = onPick || function (row) { M.openDetailPanel(row); };
+  var pick = picker(M, onPick);
   return ListPager.pageSlice(M.rows, page(M), M.pageSize).map(function (row) {
     var on = M.active && M.active.id === row.id;
     // 只有需要展示「N 个凭据集」时才去拉每组的集合：窄档列表只留名称与条数，

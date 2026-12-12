@@ -15,6 +15,9 @@
  * 默认展开策略：`strategy: "first"`（默认，只有第一段展开）｜"always"｜"never"；
  * 想看某一段的展开态就传 `defaultOpen`，它优先级最高。传了 `storageKey` 之后用户的
  * 展开/收起会写进 localStorage（键 `wb-fold:<storageKey>:<id>`），下次进入沿用。
+ *
+ * 收起后要让人不用展开也知道里面有什么，就传 `hint`（如组内前两个名称）：
+ * 它渲染成折叠头里计数徽标左侧的弱化摘要，超宽省略，不换行、不撑高行头。
  */
 
 var disclosure = require("./disclosure.cjs");
@@ -23,6 +26,10 @@ var disclosure = require("./disclosure.cjs");
 var KEY_PREFIX = "wb-fold:";
 
 var FOLD_STYLES = [
+  // 折叠头右侧那一簇：摘要（可选）+ 计数徽标。flex 是为了让摘要在窄屏上省略而不是换行。
+  ".wbfold-meta{display:flex;align-items:center;gap:6px;min-width:0}",
+  // 收起态的摘要：只说「里面大概有什么」，超宽截断，字号与计数一致（12px 口径）。
+  ".wbfold-hint{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--wb-muted)}",
   // 计数徽标：折叠头右侧的小胶囊，比裸文字更像「数量」而不是「备注」。
   ".wbfold-count{flex:none;min-width:18px;padding:0 5px;border-radius:999px;border:1px solid var(--wb-line);" +
     "background:var(--wb-surface);color:var(--wb-muted);font-size:11px;line-height:1.6;text-align:center;" +
@@ -93,9 +100,17 @@ function createSectionFold(React) {
     var open = stored === null
       ? defaultOpenFor({ defaultOpen: props.defaultOpen, strategy: props.strategy, index: props.index })
       : stored;
-    var meta = props.count === undefined || props.count === null
-      ? props.meta
-      : h("span", { className: "wbfold-count", "aria-label": (props.countLabel || "条数") + " " + props.count }, String(props.count));
+    var meta;
+    if (props.count === undefined || props.count === null) meta = props.meta;
+    else {
+      // 计数与摘要同处折叠头右侧：摘要在前（先回答「有什么」），计数在后（再回答「几个」）。
+      meta = h("span", { className: "wbfold-meta" }, [
+        props.hint
+          ? h("span", { className: "wbfold-hint", key: "hint", title: typeof props.hint === "string" ? props.hint : undefined }, props.hint)
+          : null,
+        h("span", { className: "wbfold-count", key: "count", "aria-label": (props.countLabel || "条数") + " " + props.count }, String(props.count)),
+      ]);
+    }
     return h(D.Disclosure, {
       className: ("wbfold " + (props.className || "")).trim(),
       title: props.title,

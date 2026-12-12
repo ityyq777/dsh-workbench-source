@@ -1143,6 +1143,10 @@ var require_section_fold = __commonJS({
     var disclosure = require_disclosure();
     var KEY_PREFIX = "wb-fold:";
     var FOLD_STYLES = [
+      // 折叠头右侧那一簇：摘要（可选）+ 计数徽标。flex 是为了让摘要在窄屏上省略而不是换行。
+      ".wbfold-meta{display:flex;align-items:center;gap:6px;min-width:0}",
+      // 收起态的摘要：只说「里面大概有什么」，超宽截断，字号与计数一致（12px 口径）。
+      ".wbfold-hint{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--wb-muted)}",
       // 计数徽标：折叠头右侧的小胶囊，比裸文字更像「数量」而不是「备注」。
       ".wbfold-count{flex:none;min-width:18px;padding:0 5px;border-radius:999px;border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-muted);font-size:11px;line-height:1.6;text-align:center;font-variant-numeric:tabular-nums}",
       // 折叠区分段之间的呼吸位：不做分割线，靠间距分层（分割线会和卡片边框打架）。
@@ -1191,7 +1195,14 @@ var require_section_fold = __commonJS({
         var key = props.storageKey ? foldKey(props.id, props.storageKey) : null;
         var stored = key ? readFold(key) : null;
         var open = stored === null ? defaultOpenFor({ defaultOpen: props.defaultOpen, strategy: props.strategy, index: props.index }) : stored;
-        var meta = props.count === void 0 || props.count === null ? props.meta : h("span", { className: "wbfold-count", "aria-label": (props.countLabel || "\u6761\u6570") + " " + props.count }, String(props.count));
+        var meta;
+        if (props.count === void 0 || props.count === null) meta = props.meta;
+        else {
+          meta = h("span", { className: "wbfold-meta" }, [
+            props.hint ? h("span", { className: "wbfold-hint", key: "hint", title: typeof props.hint === "string" ? props.hint : void 0 }, props.hint) : null,
+            h("span", { className: "wbfold-count", key: "count", "aria-label": (props.countLabel || "\u6761\u6570") + " " + props.count }, String(props.count))
+          ]);
+        }
         return h(D.Disclosure, {
           className: ("wbfold " + (props.className || "")).trim(),
           title: props.title,

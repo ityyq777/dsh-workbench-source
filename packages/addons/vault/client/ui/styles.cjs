@@ -206,6 +206,15 @@ module.exports = [
   ".wbv-card-row-title-text{min-width:0;overflow-wrap:anywhere}",
   ".wbv-card-row-sub{font-size:11.5px;color:var(--wb-muted);line-height:1.45;overflow-wrap:anywhere}",
   ".wbv-card-row-note{font-size:12px;line-height:1.5;overflow-wrap:anywhere}",
+  // 紧凑行（凭据集窄档与两栏手机档）：条数胶囊并进标题行，描述与组数同一行，
+  // 行高从 87px 收到 ~50px，一屏可见凭据集数量翻倍。
+  ".wbv-card-row.dense{padding:6px 9px;gap:3px}",
+  ".wbv-set-line{display:flex;align-items:center;gap:6px;min-width:0}",
+  ".wbv-set-line-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+  ".wbv-set-line .wbv-pill{flex:none;font-weight:400}",
+  ".wbv-set-note{display:flex;align-items:baseline;gap:4px;min-width:0;font-size:12px;line-height:1.35;color:var(--wb-muted)}",
+  ".wbv-set-note-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+  ".wbv-set-note-meta{flex:none;font-size:11.5px}",
   ".wbv-card-row-meta{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;font-size:11.5px;color:var(--wb-muted);min-width:0}",
   ".wbv-card-row-actions{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end}",
   ".wbv-card-row-actions .wbv-icon-btn{width:40px;height:40px;border-radius:10px;border-color:var(--wb-line);background:var(--wb-surface);color:inherit}",
@@ -376,8 +385,13 @@ module.exports = [
   ".wbv-gen-foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}",
   ".wbv-gen-meta{display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--wb-muted)}",
 
-  /* 凭据集 / 分组页的窄屏分区：可折叠分区带计数（disclosure 的标题已带 meta）。 */
+  /* 凭据集 / 分组页的分区：默认收起的折叠头（组名 + 摘要 + 计数胶囊），走共享 section-fold。 */
   ".wbv-sec-group{display:flex;flex-direction:column;gap:6px}",
-  ".wbv-sec-group-head{display:flex;align-items:center;gap:8px;min-height:36px;font-size:12.5px;font-weight:600}",
-  ".wbv-sec-group-head>.wbv-muted{font-weight:400}",
-].concat(require("../../../lib/stepper.cjs").styles, require("../../../lib/staged-dialog.cjs").styles).concat(require("../../../lib/vault-lock.cjs").create({ prefix: "wbv" }).styles()).concat(require("../../../lib/filter-checklist-styles.cjs"), require("../../../lib/list-pager.cjs").styles).concat(require("../../../lib/client-base-styles.cjs").secretFieldStyles, require("../../../lib/icon-label.cjs").styles, require("../../../lib/switch.cjs").styles, require("../../../lib/panel-host.cjs").styles, require("../../../lib/disclosure-styles.cjs"), require("../../../lib/sticky-bar.cjs").styles, require("../../../lib/quick-menu.cjs").styles);
+  // 收起头固定一行：组名可省略、摘要可截断，都不许换行把行高撑破（≤44px 的触摸命中区）。
+  ".wbv-set-section>summary{gap:8px;min-height:40px;padding:6px 10px 6px 2px}",
+  ".wbv-set-section>summary .wb-disc-title{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+  ".wbv-set-section>summary .wb-disc-meta{flex:0 1 auto;min-width:0;max-width:62%;display:flex}",
+  ".wbv-set-section>summary .wbfold-meta{min-width:0;overflow:hidden}",
+  // 组里只有一个凭据集时没有折叠头，那一行自己成段。
+  ".wbv-sec-single{min-width:0}",
+].concat(require("../../../lib/stepper.cjs").styles, require("../../../lib/staged-dialog.cjs").styles).concat(require("../../../lib/vault-lock.cjs").create({ prefix: "wbv" }).styles()).concat(require("../../../lib/filter-checklist-styles.cjs"), require("../../../lib/list-pager.cjs").styles).concat(require("../../../lib/client-base-styles.cjs").secretFieldStyles, require("../../../lib/icon-label.cjs").styles, require("../../../lib/switch.cjs").styles, require("../../../lib/panel-host.cjs").styles, require("../../../lib/section-fold.cjs").css, require("../../../lib/sticky-bar.cjs").styles, require("../../../lib/quick-menu.cjs").styles);

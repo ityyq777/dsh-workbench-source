@@ -1,7 +1,43 @@
 # 凭据保险箱插件 CHANGELOG
 
-> 包名：`dsh-workbench-vault`；当前版本：0.10.4（以 `package.json` 为准）。
+> 包名：`dsh-workbench-vault`；当前版本：0.10.7（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.10.7 — 2026-12-12
+
+凭据集页窄档分区改为默认收起：收起头带组名、计数胶囊与组内前两个名称。
+
+- 分区从自写的 `disclosure.cjs` 调用换成共享 `lib/section-fold.cjs` 的 `SectionFold`，传
+  `strategy: "never"` 让所有分区初始收起（`defaultOpen` 优先级更高，这里不传）；展开状态按
+  `foldScope` 分开记（窄档 `vault-sets-narrow`、两栏手机档 `vault-sets-compact`），刷新与切页签沿用。
+- 收起头回答「里面有什么、有几个」：`hint` 给组内前两个名称（更多写「等 N 个」），计数胶囊沿用
+  共享件 `.wbfold-count`；`styles.cjs` 里删掉从没人用的 `.wbv-sec-group-head` 死规则，补上
+  `.wbv-set-section>summary` 的单行约束（组名可省略、摘要可截断，行高稳定在 40px 量级）。
+- 组里只有一个凭据集时不渲染折叠头（`.wbv-sec-single`），折叠头只会重复一行信息。
+- 窄档与两栏手机档的行改紧凑版（`CardRow className="dense"`）：条数胶囊并进标题行，描述与
+  组数合成一行（描述超宽省略），行高从 87px 收到 50px 量级，390×780 首屏可见凭据集从 5 条涨到 14 条以上。
+
+## 0.10.6 — 2026-12-12
+
+凭据详情页收敛取明文入口：只留字段内的「点按显示」，删掉底部那颗看不见文字的眼睛按钮。
+
+- `views/secrets/screen.cjs` 的底部动作行去掉 `C.Btn({kind:"primary"}) + iconLabel(eye, "查看明文")`：
+  `icon-label.cjs` 把文字视觉隐藏，屏幕上只剩一颗无文案的青色方块，而且与字段内入口重复触发同一弹层。
+- 字段内按钮补 `data-reveal-entry` 标记，四档详情页的可触发入口数由 `test/ui.test.mjs` 数成 1；
+  主操作改成有可见文案的「复制密码」（最常用、且不占额外宽度）。
+- 明文弹层本身（30 秒收回、切后台收回、复制与清空剪贴板、锁定后解锁再取）一行未改。
+
+## 0.10.5 — 2026-12-12
+
+凭据集组页宽档点行不再弹冗余抽屉：右栏就地换详情，只有单列档才压面板栈。
+
+- `views/groups.cjs` 显式把 `M.selectGroup` 交给 `renderItems`：右栏就是详情，点行只换右栏内容。
+  此前调用点漏传 `onPick`，落进 `parts.cjs` 的默认回退 `M.openDetailPanel`（既选中又压一层整屏面板），
+  于是右栏详情与同内容抽屉叠在一起。
+- `views/groups/parts.cjs` 的默认回退改成「只选中」，单列信息架构需要压栈时由壳显式传
+  `M.openDetailPanel`（`views/groups/narrow.cjs` 已显式传），漏传不会再静默多弹一层。
+- `views/groups/state.cjs` 的换档重挂载只在 `tier === "narrow"` 时重新压栈：宽档与两栏档的详情就在右栏，
+  宽→中档缩放不再多弹抽屉。`views/sets/state.cjs` 同类 effect 改成只重新取详情（凭据集四档详情都长在正文里）。
 
 ## 0.10.4 — 2026-12-12
 

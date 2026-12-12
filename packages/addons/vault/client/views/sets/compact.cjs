@@ -26,7 +26,7 @@ module.exports = function SetsCompact(props) {
       Parts.renderNotice(M),
       h("div", { className: "wbv-panes" },
         h("div", { className: "wbv-pane-list" },
-          h("div", { className: "wbv-list-body" }, Screen.renderGroupedList(M, { onPick: M.openSet }))),
+          h("div", { className: "wbv-list-body" }, Screen.renderGroupedList(M, { onPick: M.openSet, foldScope: "vault-sets-compact" }))),
         h("div", { className: "wbv-pane-detail" }, Screen.renderDetailPane(M, {})))),
     M.reveal.view,
     Parts.renderFormDialog(M),
