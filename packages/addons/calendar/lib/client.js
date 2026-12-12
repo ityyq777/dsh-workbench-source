@@ -4146,7 +4146,7 @@ var GLYPHS = require_icons2().ICONS;
   var ConfigNarrow = withProps(require_narrow3(), "\u8BBE\u7F6E");
   host.registerAddon({
     id: "wb-addon-calendar",
-    version: "0.1.30",
+    version: "0.1.31",
     icon: GLYPHS["calendar-days"],
     views: [
       {
