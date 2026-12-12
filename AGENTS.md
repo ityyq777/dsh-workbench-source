@@ -43,6 +43,12 @@
    `tables`、`Icon` 等参数接收上下文，不得 import 具体业务域；业务专属
    布局留在插件内，通过参数或样式追加扩展。例外：lucide 图标必须由各插件自己 require，
    不要合成一张总表，否则每个包都会打进所有插件的图标。
+   宿主内建页（资源、事件队列、自动化这类）根节点必须自带 `wb-root`：DSH 0.3.0 起内建页直接
+   挂在主内容槽、不再经过 `.wb-immersive` 外壳，`--wb-*` token 只在 `.wb-root` 上定义，缺了它
+   弹层会算成透明背景 + 白阴影，而布局看不出问题。新页面还要先全仓搜类名前缀（`wbr-` 已被
+   会话页占用），撞车不会报错，只会跨页面串样式。见
+   [`UI/01-布局与页面骨架.md`](docs/AGENTS规范/UI/01-布局与页面骨架.md) 第 1.4 节与
+   [`UI/10-验证与常见错误.md`](docs/AGENTS规范/UI/10-验证与常见错误.md)。
 
 详细实现、验证步骤和常见错误见
 [`UI 规范目录`](docs/AGENTS规范/UI/README.md)（按维度拆成 11 篇，原 `04-UI规范.md` 只保留索引）。
@@ -51,7 +57,9 @@
 
 - **交付必须核对 profile**：改插件后先 `pnpm build && pnpm dist:shell`，用带版本标识的完整
   安装源装进目标 profile，再跑 `pnpm audit:profile`；安装命令成功不等于已生效，进程未重载
-  时必须明确写“仍需重启”。见 [`03-安装与交付.md`](docs/AGENTS规范/03-安装与交付.md)。
+  时必须明确写“仍需重启”。安装源一律用 `file:` 绝对路径做实体拷贝，不要用 `link:`
+  （符号链接会让跨 bundle 共享行解析不到包，工作台前端整块不渲染）。见
+  [`03-安装与交付.md`](docs/AGENTS规范/03-安装与交付.md)。
 - **profile 里只能有一个宿主 bundle**：`dsh.profile.bundles` 里同时出现 `dsh-workbench` 与
   `dsh-workbench-host` 时，两者抢同一个 `id: workbench` patch 行，后者胜会顶掉宿主前端——
   所有子插件报「`window.__WB_HOST__` 不存在」，工作台前端整块不渲染，而服务端完全正常。
