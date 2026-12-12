@@ -8,7 +8,7 @@ var h = React.createElement;
 var CSS = require("./styles.cjs").CSS;
 var Wide = require("./wide.cjs").Wide;
 var Narrow = require("./narrow.cjs").Narrow;
-var Health = require("./health.cjs").Health;
+var SyncView = require("./sync.cjs").SyncView;
 
 var injected = false;
 function ensureStyle() {
@@ -24,7 +24,7 @@ function ResourcesPage(props) {
   var tabState = React.useState("files");
   var tab = tabState[0];
   var setTab = tabState[1];
-  var Body = tab === "health" ? Health : wide ? Wide : Narrow;
+  var Body = tab === "sync" ? SyncView : wide ? Wide : Narrow;
   return h(
     "div",
     { className: "wbr-host" },
@@ -33,7 +33,7 @@ function ResourcesPage(props) {
       "div",
       { className: "wbr-tabs", role: "tablist" },
       h("button", { type: "button", role: "tab", className: "wbr-tab" + (tab === "files" ? " is-active" : ""), onClick: function () { setTab("files"); } }, "资源"),
-      h("button", { type: "button", role: "tab", className: "wbr-tab" + (tab === "health" ? " is-active" : ""), onClick: function () { setTab("health"); } }, "同步"),
+      h("button", { type: "button", role: "tab", className: "wbr-tab" + (tab === "sync" ? " is-active" : ""), onClick: function () { setTab("sync"); } }, "同步"),
     ),
     h(Body, { api: props.api }),
   );

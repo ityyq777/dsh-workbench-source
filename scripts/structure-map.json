@@ -833,7 +833,6 @@
         "pages/queue/queue-short.cjs": "pages/queue/queue-short.cjs",
         "pages/queue/queue-wide.cjs": "pages/queue/queue-wide.cjs",
         "pages/resources/format.cjs": "pages/resources/format.cjs",
-        "pages/resources/health.cjs": "pages/resources/health.cjs",
         "pages/resources/icons.cjs": "pages/resources/icons.cjs",
         "pages/resources/narrow.cjs": "pages/resources/narrow.cjs",
         "pages/resources/page.cjs": "pages/resources/page.cjs",
@@ -858,7 +857,11 @@
         "parts/title-text.cjs": "parts/title-text.cjs",
         "styles/narrow-shell-styles.cjs": "styles/narrow-shell-styles.cjs",
         "styles/pages-styles.cjs": "styles/pages-styles.cjs",
-        "styles/styles.cjs": "styles/styles.cjs"
+        "styles/styles.cjs": "styles/styles.cjs",
+        "pages/resources/dialog.cjs": "pages/resources/dialog.cjs",
+        "pages/resources/dialogs.cjs": "pages/resources/dialogs.cjs",
+        "pages/resources/preview.cjs": "pages/resources/preview.cjs",
+        "pages/resources/sync.cjs": "pages/resources/sync.cjs"
       }
     }
   },
