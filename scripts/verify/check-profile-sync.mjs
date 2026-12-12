@@ -15,7 +15,7 @@
  *
  * 不自动安装、不自动构建、不自动重启：脚本只核对，修复仍走 AGENTS.md 的交付流程。
  */
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -192,6 +192,94 @@ function auditHostBundles(profileDir) {
   return errors;
 }
 
+/** `file:`/`link:` 依赖的目标目录；不是本地依赖返回空串。 */
+function dependencyDir(profileDir, spec) {
+  const match = /^(?:file|link):(.+)$/.exec(spec || "");
+  if (!match) return "";
+  return resolve(profileDir, expandHome(match[1]));
+}
+
+/** 目录里 package.json 的 name；读不到返回空串（坏文件另外由主流程报错）。 */
+function manifestName(dir) {
+  try {
+    return String(readManifest(dir)?.name || "");
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * 核对「依赖名 == 目标包名」与「目录名 == manifest name」。
+ *
+ * 背景（2026-12-12 事故）：子插件的宿主依赖被写成
+ * `"dsh-workbench-host": "file:…/packages/shell-dist"`，而那个目录的包名是
+ * `dsh-workbench`。pnpm hoisted 于是在每个子插件下装出一层
+ * `node_modules/dsh-workbench-host`，目录名是宿主、manifest 名却是旧的单体包。
+ * DSH 的 client-modules 按 loader 行名解析模块、再校验最近 package.json 的 name，
+ * 名字对不上就直接跳过：profile 里只有一个宿主 bundle、服务端全正常，
+ * 前端却整块不渲染，一条报错都没有。这里把两种形态都变成硬错误。
+ */
+function auditHostAliases(profileDir) {
+  const errors = [];
+  const manifest = readManifest(profileDir);
+  for (const [key, spec] of Object.entries(manifest?.dependencies || {})) {
+    const dir = dependencyDir(profileDir, spec);
+    if (!dir || !existsSync(join(dir, "package.json"))) continue;
+    const target = manifestName(dir);
+    if (target && target !== key) {
+      errors.push({
+        code: "HOST_DEPENDENCY_ALIAS",
+        message:
+          `profile 依赖 ${key} 指向的目录包名是 ${target}（${dir}）：依赖名必须等于目标 package.json 的 name，` +
+          "否则安装树里会出现「目录名对、包名不对」的别名目录，DSH 的 client-modules 会静默丢弃该模块。",
+      });
+    }
+  }
+
+  // 目录名与 manifest name 不一致的宿主别名目录（顶层与各子插件的嵌套 node_modules 都算）。
+  const modulesDir = join(profileDir, "node_modules");
+  const scopes = [];
+  for (const entry of readdirSync(modulesDir, { withFileTypes: true })) {
+    if (entry.name.startsWith("@")) {
+      for (const inner of readdirSync(join(modulesDir, entry.name), { withFileTypes: true })) {
+        scopes.push(join(modulesDir, entry.name, inner.name));
+      }
+    } else if (entry.isDirectory()) {
+      scopes.push(join(modulesDir, entry.name));
+    }
+  }
+  const shadowed = [];
+  for (const scope of scopes) {
+    const nestedDir = join(scope, "node_modules");
+    if (!existsSync(nestedDir)) continue;
+    for (const nested of readdirSync(nestedDir, { withFileTypes: true })) {
+      if (!nested.isDirectory() || !nested.name.startsWith("dsh-workbench")) continue;
+      const dir = join(nestedDir, nested.name);
+      const name = manifestName(dir);
+      if (name && name !== nested.name) shadowed.push(`${dir} → name=${name}`);
+    }
+  }
+  for (const scope of scopes) {
+    const name = manifestName(scope);
+    if (!name || !name.startsWith("dsh-workbench")) continue;
+    // 期望名取相对 node_modules 的路径（带 scope 的包是 @scope/name，不是末段目录名）。
+    if (name !== scope.slice(modulesDir.length + 1)) shadowed.push(`${scope} → name=${name}`);
+  }
+  if (shadowed.length > 0) {
+    const sample = shadowed.slice(0, 3).join("；");
+    errors.push({
+      code: "HOST_ALIAS_SHADOW",
+      message:
+        `发现 ${shadowed.length} 个「目录名与 manifest name 不一致」的宿主别名目录：${sample}` +
+        (shadowed.length > 3 ? " …" : "") +
+        "。DSH 的 client-modules 按名字解析，命中的 manifest name 对不上就静默丢弃宿主客户端" +
+        "（工作台整块不渲染）。根因是某个包的宿主依赖 key 与目标包名不一致；" +
+        "修好依赖后删掉 profile 的 node_modules 重装，不要手改目录名。",
+    });
+  }
+  return errors;
+}
+
 async function main() {
   let opts;
   try {
@@ -226,6 +314,7 @@ async function main() {
   }
 
   errors.push(...auditHostBundles(profileDir));
+  errors.push(...auditHostAliases(profileDir));
 
   for (const pkg of sourceResult.packages) {
     const row = {

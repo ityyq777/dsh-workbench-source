@@ -7,6 +7,6 @@
 # 既能被 js-yaml 和 DSH 正常解析、插入同一行，又不会被市场那套逐行正则数到。
 # 详见 docs/AGENTS规范/03-安装与交付.md。
 - insert:
-    - { id: workbench, name: 'dsh-workbench', config: { enabled: true } }
+    - { id: workbench, name: 'dsh-workbench-host', config: { enabled: true } }
     - id: workbench-message
       name: 'dsh-workbench-message'

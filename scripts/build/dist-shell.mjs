@@ -1,9 +1,16 @@
 /**
  * 产出 packages/shell-dist：dsh plugin add file: 可直接安装。
  * 内联 core 与 SDK 的运行时产物，保证安装后无需解析工作区依赖。
+ *
+ * 产物直接用发布身份（包名 dsh-workbench-host，patch 行名与客户端模块 id 同步改写）：
+ * 各子插件的宿主依赖 key 也是这个名字，装出来「目录名 == manifest name == loader 行名」。
+ * 若这里仍写内部名 dsh-workbench，任何按 key 装的目录都会变成
+ * `node_modules/dsh-workbench-host` 里躺着 name=`dsh-workbench` 的宿主，DSH 的
+ * client-modules 解析不到就静默丢弃宿主客户端，工作台整块不渲染。
  */
 import { cpSync, readFileSync, writeFileSync, rmSync, mkdirSync, readdirSync, existsSync } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
+import { PUBLISHED_HOST_NAME, rewriteHostClient, rewriteHostPatch } from "./host-identity.mjs";
 
 const root = join(import.meta.dirname, "..", "..");
 const out = join(root, "packages", "shell-dist");
@@ -49,6 +56,10 @@ const pkg = JSON.parse(readFileSync(join(root, "packages", "shell", "package.jso
 delete pkg.dependencies;
 delete pkg.devDependencies;
 delete pkg.scripts;
+pkg.name = PUBLISHED_HOST_NAME;
 pkg.main = "lib/index.js";
 writeFileSync(join(out, "package.json"), JSON.stringify(pkg, null, 2) + "\n");
+// patch 行名与客户端模块 id 必须跟着包名一起改成发布身份。
+rewriteHostPatch(join(out, "cordis.patch.yml"));
+rewriteHostClient(join(out, "client", "client.js"));
 console.log("shell-dist ready:", out);

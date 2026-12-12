@@ -47,7 +47,7 @@
     }
   },
   "dependencies": {
-    "dsh-workbench": "file:../../shell-dist"
+    "dsh-workbench-host": "file:../../shell-dist"
   },
   "dsh": {
     "bundle": {

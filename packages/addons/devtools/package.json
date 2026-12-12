@@ -27,7 +27,7 @@
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
-    "dsh-workbench": "file:../../shell-dist"
+    "dsh-workbench-host": "file:../../shell-dist"
   },
   "dsh": {
     "bundle": {

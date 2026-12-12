@@ -38,31 +38,31 @@ importers:
 
   packages/addons/automation:
     dependencies:
-      dsh-workbench:
+      dsh-workbench-host:
         specifier: file:../../shell-dist
         version: link:../../shell-dist
 
   packages/addons/calendar:
     dependencies:
-      dsh-workbench:
+      dsh-workbench-host:
         specifier: file:../../shell-dist
         version: link:../../shell-dist
 
   packages/addons/connector:
     dependencies:
-      dsh-workbench:
+      dsh-workbench-host:
         specifier: file:../../shell-dist
         version: link:../../shell-dist
 
   packages/addons/contacts:
     dependencies:
-      dsh-workbench:
+      dsh-workbench-host:
         specifier: file:../../shell-dist
         version: link:../../shell-dist
 
   packages/addons/danmaku:
     dependencies:
-      dsh-workbench:
+      dsh-workbench-host:
         specifier: file:../../shell-dist
         version: link:../../shell-dist
 
@@ -71,13 +71,13 @@ importers:
       bcryptjs:
         specifier: ^3.0.3
         version: 3.0.3
-      dsh-workbench:
+      dsh-workbench-host:
         specifier: file:../../shell-dist
         version: link:../../shell-dist
 
   packages/addons/mail:
     dependencies:
-      dsh-workbench:
+      dsh-workbench-host:
         specifier: file:../../shell-dist
         version: link:../../shell-dist
       dsh-workbench-vault:
@@ -86,43 +86,43 @@ importers:
 
   packages/addons/message:
     dependencies:
-      dsh-workbench:
+      dsh-workbench-host:
         specifier: file:../../shell-dist
         version: link:../../shell-dist
 
   packages/addons/salary:
     dependencies:
-      dsh-workbench:
+      dsh-workbench-host:
         specifier: file:../../shell-dist
         version: link:../../shell-dist
 
   packages/addons/sites:
     dependencies:
-      dsh-workbench:
+      dsh-workbench-host:
         specifier: file:../../shell-dist
         version: link:../../shell-dist
 
   packages/addons/storage:
     dependencies:
-      dsh-workbench:
+      dsh-workbench-host:
         specifier: file:../../shell-dist
         version: link:../../shell-dist
 
   packages/addons/tags:
     dependencies:
-      dsh-workbench:
+      dsh-workbench-host:
         specifier: file:../../shell-dist
         version: link:../../shell-dist
 
   packages/addons/tasks:
     dependencies:
-      dsh-workbench:
+      dsh-workbench-host:
         specifier: file:../../shell-dist
         version: link:../../shell-dist
 
   packages/addons/vault:
     dependencies:
-      dsh-workbench:
+      dsh-workbench-host:
         specifier: file:../../shell-dist
         version: link:../../shell-dist
 

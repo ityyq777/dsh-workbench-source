@@ -17,6 +17,7 @@
 import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { rewriteHostClient, rewriteHostPatch } from "./host-identity.mjs";
 
 const root = join(import.meta.dirname, "..", "..");
 const out = join(root, "dist", "release");
@@ -24,7 +25,9 @@ const OWNER = process.env.GITHUB_OWNER ?? "ityyq777";
 const REPO = process.env.GITHUB_REPO ?? "dsh-workbench";
 const HOST_NAME = process.env.NPM_HOST_NAME ?? "dsh-workbench-host";
 const REPO_URL = `https://github.com/${OWNER}/${REPO}`;
-const DSH_ENGINES = { dsh: ">=0.2.0-rc.1 <0.3.0" };
+// 只设下限、不设上限：插件用的接口都是长期稳定的那批，写死上限会让每次 DSH 升级
+// 都先被判定成「不兼容」而整包禁用。真遇到破坏性变更时再按文档收紧区间。
+const DSH_ENGINES = { dsh: ">=0.2.0-rc.1" };
 const NODE_ENGINES = { node: ">=22.5" };
 
 const addonsRoot = join(root, "packages", "addons");
@@ -273,24 +276,6 @@ function commonMeta(pkg, subdir, description, keywords) {
   delete pkg.scripts;
   return pkg;
 }
-function rewritePatch(file, hostName) {
-  const src = readFileSync(file, "utf8");
-  // 块式（`name: 'dsh-workbench'` 独占一行）与流式（`{ id: workbench, name: 'dsh-workbench' }`）
-  // 两种写法都要换成发布名。子插件的宿主行故意写成流式（见 docs/AGENTS规范/03-安装与交付.md），
-  // 只按行首匹配的旧正则改不到它，发布出去会指向源码里才有的包名。
-  const next = src.replace(/(\bname:\s*)(['"]?)dsh-workbench\2(?=\s*(?:[,}#]|$))/gm, (_match, key, quote) => `${key}${quote}${hostName}${quote}`);
-  if (/name:\s*['"]?dsh-workbench(?![-.\w])/u.test(next)) {
-    throw new Error(`patch 里的宿主名没有全部改写：${file}`);
-  }
-  writeFileSync(file, next);
-}
-function rewriteHostClient(file, hostName) {
-  const src = readFileSync(file, "utf8");
-  const next = src.replace('id: "dsh-workbench"', `id: "${hostName}"`);
-  if (next === src) throw new Error("host client module id not rewritten");
-  writeFileSync(file, next);
-}
-
 // 发布前先过 CHANGELOG 审计：缺文件、头部版本不一致、缺当前版本条目都不要发出去。
 const changelogAudit = spawnSync(process.execPath, [join(root, "scripts", "audit", "audit-changelog.mjs")], {
   stdio: "inherit",
@@ -315,7 +300,7 @@ const hostPkg = commonMeta(
 hostPkg.name = HOST_NAME;
 hostPkg.files = ["lib", "client", "cordis.patch.yml", "README.md", "LICENSE", "CHANGELOG.md"];
 writeJson(join(hostDir, "package.json"), hostPkg);
-rewritePatch(join(hostDir, "cordis.patch.yml"), HOST_NAME);
+rewriteHostPatch(join(hostDir, "cordis.patch.yml"), HOST_NAME);
 rewriteHostClient(join(hostDir, "client", "client.js"), HOST_NAME);
 writeFileSync(join(hostDir, "README.md"), packageReadme(hostPkg, "宿主本身不提供业务视图；安装任一业务插件即可使用。业务插件会自动依赖本包。"));
 cpSync(join(root, "LICENSE"), join(hostDir, "LICENSE"));
@@ -349,8 +334,10 @@ for (const [key, meta] of Object.entries(ADDON_META)) {
     ...new Set([...(pkg.files ?? ["lib", "cordis.patch.yml"]), "README.md", "LICENSE", "CHANGELOG.md"]),
   ];
   const deps = { ...(pkg.dependencies ?? {}) };
+  // 宿主依赖统一改写成发布版本号：它不在 built 里（宿主单独成包），不能走本地依赖解析。
   delete deps["dsh-workbench"];
   for (const [name, spec] of Object.entries(deps)) {
+    if (name === HOST_NAME) continue;
     if (!/^(?:file|link|workspace):/.test(spec)) continue;
     const provider = Object.values(built).find((dep) => dep.name === name);
     if (!provider) throw new Error(`${pkg.name} 的本地依赖 ${name} 必须先进入发布清单`);
@@ -362,7 +349,7 @@ for (const [key, meta] of Object.entries(ADDON_META)) {
     pkg.dsh.client.inject = pkg.dsh.client.inject.map((x) => (x === "dsh-workbench" ? HOST_NAME : x));
   }
   writeJson(join(dir, "package.json"), pkg);
-  rewritePatch(join(dir, "cordis.patch.yml"), HOST_NAME);
+  rewriteHostPatch(join(dir, "cordis.patch.yml"), HOST_NAME);
   writeFileSync(join(dir, "README.md"), packageReadme(pkg, meta.marketExtra));
   cpSync(join(root, "LICENSE"), join(dir, "LICENSE"));
   built[key] = pkg;

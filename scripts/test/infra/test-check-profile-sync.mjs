@@ -11,7 +11,7 @@ const TMP = mkdtempSync(join(tmpdir(), "wb-profile-sync-"));
 const FIXTURES = [];
 
 const SOURCE_PKGS = [
-  { dir: "packages/shell-dist", name: "dsh-workbench", version: "1.0.0" },
+  { dir: "packages/shell-dist", name: "dsh-workbench-host", version: "1.0.0" },
   { dir: "packages/addons/tasks", name: "dsh-workbench-tasks", version: "2.0.0", addon: true },
   { dir: "packages/addons/tags", name: "dsh-workbench-tags", version: "3.0.0", addon: true },
   { dir: "packages/addons/sites", name: "dsh-workbench-sites", version: "4.0.0", addon: true },
@@ -46,8 +46,9 @@ function makeSource(root, { versions = {}, addonVersions = {} } = {}) {
   return root;
 }
 
-function makeProfile(root, { versions = {}, missing = [], broken = [], publishedHostName = false } = {}) {
-  const names = publishedHostName ? { "dsh-workbench": "dsh-workbench-host" } : {};
+function makeProfile(root, { versions = {}, missing = [], broken = [], legacyHostName = false } = {}) {
+  // legacyHostName 模拟历史 profile：只有内部名目录，源码侧已经是发布名。
+  const names = legacyHostName ? { "dsh-workbench-host": "dsh-workbench" } : {};
   const deps = {};
   for (const pkg of SOURCE_PKGS) {
     const name = names[pkg.name] || pkg.name;
@@ -96,7 +97,7 @@ try {
     assert.equal(payload.ok, true);
     assert.equal(payload.packages.length, SOURCE_PKGS.length);
     assert.ok(payload.packages.every((pkg) => pkg.ok && pkg.importOk === true));
-    assert.equal(payload.packages[0].name, "dsh-workbench");
+    assert.equal(payload.packages[0].name, "dsh-workbench-host");
     assert.match(payload.packages[0].via, /^file:/, "应回显安装源");
   }
 
@@ -145,12 +146,12 @@ try {
     assert.doesNotMatch(stderr, /at .*check-profile-sync\.mjs:\d+/, "不应输出调用栈");
   }
 
-  // 6) 发布名宿主：优先命中 dsh-workbench-host
+  // 6) 历史 profile 只装了内部名 dsh-workbench：仍能命中并核对版本
   {
-    const fixture = makeFixture("published-host", {}, { publishedHostName: true });
+    const fixture = makeFixture("legacy-host", {}, { legacyHostName: true });
     const { status, payload } = run(fixture);
     assert.equal(status, 0);
-    assert.equal(payload.packages[0].name, "dsh-workbench-host");
+    assert.equal(payload.packages[0].name, "dsh-workbench");
   }
 
   // 7) 源码自身 version 与 wb.addon.version 不一致：退出码 2
@@ -163,7 +164,7 @@ try {
 
   // 8) 重复宿主 bundle：dsh-workbench 与 dsh-workbench-host 同时进 bundles，退出码 2
   {
-    const fixture = makeFixture("duplicate-host", {}, { publishedHostName: true });
+    const fixture = makeFixture("duplicate-host", {}, {});
     const manifestPath = join(fixture.profile, "package.json");
     const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
     manifest.dsh = { profile: { bundles: ["dsh-workbench-host", "dsh-workbench"] } };
@@ -177,7 +178,41 @@ try {
     );
   }
 
-  console.log("✓ check-profile-sync：8 个场景通过（一致 / 版本落后 / 缺包 / 冒烟失败 / 目录缺失 / 发布名宿主 / 源码清单自洽 / 重复宿主）");
+  // 9) 依赖名与目标包名不一致（别名依赖）：退出码 2
+  {
+    const fixture = makeFixture("alias-dependency", {}, {});
+    const legacy = join(fixture.profile, "local", "legacy-shell");
+    writeJson(join(legacy, "package.json"), { name: "dsh-workbench", version: "0.36.1" });
+    const manifestPath = join(fixture.profile, "package.json");
+    const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+    manifest.dependencies["dsh-workbench-host"] = "file:./local/legacy-shell";
+    writeJson(manifestPath, manifest);
+    const { status, payload } = run(fixture, ["--skip-import"]);
+    assert.equal(status, 2, "别名依赖应退出 2");
+    assert.ok(
+      payload.errors.some((error) => error.code === "HOST_DEPENDENCY_ALIAS"),
+      "应报 HOST_DEPENDENCY_ALIAS",
+    );
+  }
+
+  // 10) 嵌套别名目录（目录名是宿主、manifest 名是旧单体包）：退出码 2
+  {
+    const fixture = makeFixture("alias-shadow", {}, {});
+    writeJson(join(fixture.profile, "node_modules", "dsh-workbench-tasks", "node_modules", "dsh-workbench-host", "package.json"), {
+      name: "dsh-workbench",
+      version: "0.36.1",
+    });
+    const { status, payload } = run(fixture, ["--skip-import"]);
+    assert.equal(status, 2, "嵌套别名目录应退出 2");
+    assert.ok(
+      payload.errors.some((error) => error.code === "HOST_ALIAS_SHADOW" && /dsh-workbench-tasks/.test(error.message)),
+      "应报 HOST_ALIAS_SHADOW 并指出嵌套目录",
+    );
+  }
+
+  console.log(
+    "✓ check-profile-sync：10 个场景通过（一致 / 版本落后 / 缺包 / 冒烟失败 / 目录缺失 / 历史宿主名 / 源码清单自洽 / 重复宿主 / 别名依赖 / 嵌套别名目录）",
+  );
 } finally {
   for (const dir of FIXTURES) rmSync(dir, { recursive: true, force: true });
 }
