@@ -328,7 +328,8 @@ const roster = {
   assert.match(actionsWideSrc, /createActionSchemaView\(\{\s*domain: "wb-shell",\s*source: "actions\.list",\s*multiDomain: true/, "宽档复用共享 Action 页的多域模式");
   assert.match(actionsWideSrc, /actions\/" \+ encodeURIComponent\(action\)/, "宿主页应直接打 wb-shell 的 action 端点");
   const variantsSrc = readFileSync(resolve(ROOT, "packages/shell/client/host-variants.cjs"), "utf8");
-  assert.match(variantsSrc, /id: "actions",\s*component: ActionsWide\.actionsWide/, "变体表要把 actions 页注册成三档");
+  // 注册表条目现在还会带 titleKey/icon（视图总览要用），断言只关心「actions 页用宽档兜底」这件事。
+  assert.match(variantsSrc, /id: "actions",[\s\S]{0,160}?component: ActionsWide\.actionsWide/, "变体表要把 actions 页注册成三档");
   // 首页卡片区已拆到 home-cards.cjs：壳只负责把 manageCards 传进去，渲染在 home-cards 里。
   const homeCards = readFileSync(resolve(ROOT, "packages/shell/client/home-cards.cjs"), "utf8");
   assert.match(shellClient, /manageCards: SystemPages\.manageCards/, "首页管理区应有 Action 权限等入口");

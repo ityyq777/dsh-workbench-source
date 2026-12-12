@@ -57,6 +57,8 @@ var ActionsCompact = require("./actions-compact.cjs");
 var PAGES = {
   home: {
     id: "home",
+    titleKey: "tab_home",
+    icon: "home",
     component: HomeWide.homeWide,
     display: [
       { id: "compact", when: { maxWidth: 759 }, component: HomeCompact.homeCompact },
@@ -65,6 +67,8 @@ var PAGES = {
   },
   data: {
     id: "data",
+    titleKey: "tab_data",
+    icon: "data",
     component: DataWide.dataWide,
     display: [
       { id: "pad", when: { maxWidth: 899 }, component: DataPad.dataPad },
@@ -74,6 +78,8 @@ var PAGES = {
   },
   queue: {
     id: "queue",
+    titleKey: "tab_queue",
+    icon: "queue",
     component: QueueWide.queueWide,
     display: [
       { id: "pad", when: { maxWidth: 899 }, component: QueuePad.queuePad },
@@ -84,6 +90,8 @@ var PAGES = {
   },
   addons: {
     id: "addons",
+    titleKey: "tab_addons",
+    icon: "addons",
     component: AddonsWide.addonsWide,
     display: [
       { id: "pad", when: { maxWidth: 899 }, component: AddonsPad.addonsPad },
@@ -95,6 +103,8 @@ var PAGES = {
   },
   config: {
     id: "config",
+    titleKey: "tab_config",
+    icon: "config",
     component: SettingsWide.settingsWide,
     display: [
       { id: "pad", when: { maxWidth: 899 }, component: SettingsPad.settingsPad },
@@ -104,6 +114,8 @@ var PAGES = {
   },
   theme: {
     id: "theme",
+    titleKey: "tab_theme",
+    icon: "theme",
     component: ThemeWide.themeWide,
     display: [
       { id: "compact", when: { maxWidth: 899 }, component: ThemeCompact.themeCompact },
@@ -112,6 +124,8 @@ var PAGES = {
   },
   account: {
     id: "account",
+    titleKey: "tab_account",
+    icon: "account",
     component: AccountWide.accountWide,
     display: [
       { id: "compact", when: { maxWidth: 759 }, component: AccountCompact.accountCompact },
@@ -120,6 +134,8 @@ var PAGES = {
   },
   audit: {
     id: "audit",
+    titleKey: "tab_audit",
+    icon: "audit",
     component: AuditWide.auditWide,
     display: [
       { id: "compact", when: { maxWidth: 759 }, component: AuditCompact.auditCompact },
@@ -128,6 +144,8 @@ var PAGES = {
   },
   actions: {
     id: "actions",
+    titleKey: "tab_actions",
+    icon: "actions",
     component: ActionsWide.actionsWide,
     display: [
       { id: "compact", when: { maxWidth: 759 }, component: ActionsCompact.actionsCompact },
@@ -136,6 +154,8 @@ var PAGES = {
   },
   views: {
     id: "views",
+    titleKey: "tab_views",
+    icon: "views",
     component: ViewsWide.viewsWide,
     display: [
       { id: "pad", when: { maxWidth: 899 }, component: ViewsPad.viewsPad },

@@ -58,6 +58,93 @@ function pluginKey(domainId, addonId) {
   return fromDomain || String(addonId || "");
 }
 
+/** 宿主内置页在聚合结果里的伪插件键。与真实域 id 不可能撞：域名至少是 `wb-addon-*`。 */
+var HOST_PAGES_KEY = "host-pages";
+
+/**
+ * 把宿主内置页注册表（`host-variants.cjs` 的 `PAGES`）翻成聚合层认的条目。
+ *
+ * 为什么注册表由调用方传进来、聚合层不 require 它：注册表背后挂着 40 多个壳组件，
+ * 纯函数测试只想拿到「id → 变体声明」这张表。参数化之后测试能用垫片加载真注册表再传进来，
+ * 既不手抄清单，也不用把整棵 React 树拖进聚合层。
+ *
+ * 标题与图标只从注册表取：`PAGES` 每项自带 `titleKey`（locale 的 `tab_*` 键）与 `icon`
+ * （`host-icons.cjs` 的 `ICONS` 键），所以页面上不会再出现「标题首字母」这种兜底。
+ */
+function hostPagesOf(pages, opts) {
+  var o = opts || {};
+  var t = typeof o.t === "function" ? o.t : function (key) { return key; };
+  var ids = Array.isArray(o.ids) ? o.ids.map(String) : Object.keys(pages || {});
+  var out = [];
+  ids.forEach(function (id) {
+    var page = (pages || {})[id];
+    if (!page) return;
+    out.push({
+      id: String(id),
+      titleKey: page.titleKey || "",
+      icon: page.icon || "",
+      title: page.titleKey ? t(page.titleKey) : String(id),
+      page: page,
+    });
+  });
+  return out;
+}
+
+/** 宿主页真实写进 `data-wb-variant` 的值：`<pageId>.<变体>`，兜底宽档是 `<pageId>.wide`。 */
+function hostVariantLabel(pageId, id) {
+  return pageId + "." + (id === "default" ? "wide" : id);
+}
+
+/**
+ * 一个宿主内置页的体检：变体表直接取 `PAGES[page].display`，命中设备用与运行时同一个解析器。
+ * 内置页不走服务端声明，因此 E1/E2/I1/I3 这类「域与客户端对不上」的检查在这里一律不适用，
+ * 结果固定是空问题清单——页面总的问题计数不会被宿主页污染。
+ */
+function inspectHostPage(entry, devices, current) {
+  var page = entry.page || {};
+  var list = Array.isArray(page.display) ? page.display : [];
+  var variants = list.map(function (variant) {
+    var variantId = variant && variant.id ? String(variant.id) : "(无 id)";
+    return {
+      id: variantId,
+      when: (variant && variant.when) || null,
+      whenText: engine.whenText && variant && variant.when ? engine.whenText(variant.when) : "兜底",
+      unsupported: !!(variant && variant.unsupported),
+      ok: !!(variant && typeof variant.component === "function"),
+      hits: (function () {
+        var acc = [];
+        (devices || []).forEach(function (device) {
+          var resolved = engine.resolveVariant(page, device);
+          if (resolved && resolved.id === variantId) acc.push(device.id || (device.width + "x" + device.height));
+        });
+        return acc;
+      })(),
+    };
+  });
+  var resolvedCurrent = current ? engine.resolveVariant(page, current) : null;
+  var currentId = resolvedCurrent ? resolvedCurrent.id : "default";
+  // 名称只认注册表给的那一份：标题对象归 pickTitle 管，宿主页的标题早已由 hostPagesOf 归一成字符串，
+  // 这里不再写 `|| entry.id` 兜底——那正是 test:title-text 拦截的写法（会把本地化对象漏进 children）。
+  var name = typeof entry.title === "string" ? entry.title : "";
+  if (!name) name = String(entry.id);
+  return {
+    id: entry.id,
+    title: name,
+    builtin: true,
+    pageId: entry.id,
+    icon: entry.icon || "",
+    raw: page,
+    hasComponent: typeof page.component === "function",
+    declared: true,
+    density: null,
+    variants: variants,
+    // current 给页面显示用（与真宿主 data-wb-variant 同形），currentRaw 给「命中哪一条变体」比对用。
+    current: hostVariantLabel(entry.id, currentId),
+    currentRaw: currentId,
+    issues: [],
+  };
+}
+
 /** 视图的可渲染变体：不声明 `display` 时视作单个兜底壳。 */
 function variantsOf(view) {
   var decl = view && view.display;
@@ -136,6 +223,8 @@ function inspectVariants(view, devices) {
  * `input`：
  *   domains       服务端 publicInfo 数组（含 id/title/version/enabled/error/views/slots/slotHosts）
  *   addons        客户端 WbClientModule 数组
+ *   hostPages     `hostPagesOf(PAGES, {t})` 的结果（宿主内置页；缺省则不产出这一来源）
+ *   hostPagesTitle 宿主内置页分组的标题（本地化后的字符串）
  *   slots         宿主插槽目录（`{id, title?, owner?}`）
  *   contributions 全部插槽贡献快照（`{slot, id, addonId, order?, ok?, error?}`）
  *   display       当前设备描述符（可空）
@@ -147,6 +236,8 @@ function buildInventory(input) {
   var lang = source.lang === "en" ? "en" : "zh";
   var domains = Array.isArray(source.domains) ? source.domains : [];
   var addons = Array.isArray(source.addons) ? source.addons : [];
+  var hostPages = Array.isArray(source.hostPages) ? source.hostPages : [];
+  var hostTitle = source.hostPagesTitle ? String(source.hostPagesTitle) : HOST_PAGES_KEY;
   var slots = Array.isArray(source.slots) ? source.slots : [];
   var contributions = Array.isArray(source.contributions) ? source.contributions : [];
   var devices = (Array.isArray(source.devices) && source.devices.length ? source.devices : DEVICE_PRESETS).map(normalizeDisplay).filter(Boolean);
@@ -177,7 +268,29 @@ function buildInventory(input) {
     addonByKey[pluginKey(String(addon.id))] = addon;
   });
 
-  var plugins = domains.map(function (domain) {
+  // 宿主内置页作为置顶的伪插件分组：它既不是服务端域也不是客户端 addon，
+  // 但确实是「视图」的一半来源（10 个页面各有一套展示变体），漏掉等于诊断页缺一半。
+  // 内置页的视图直接由注册表构造，不经「服务端 × 客户端」对账，所以不会冒出 E1/E2/I3 误报。
+  var builtin = hostPages.length
+    ? [{
+      key: HOST_PAGES_KEY,
+      builtin: true,
+      domainId: hostTitle,
+      title: hostTitle,
+      version: "",
+      enabled: true,
+      error: "",
+      views: hostPages.map(function (entry) { return inspectHostPage(entry, devices, current); }),
+      serverViews: 0,
+      clientViews: hostPages.length,
+      slots: [],
+      slotHosts: [],
+      contributions: [],
+      issues: [],
+    }]
+    : [];
+
+  var plugins = builtin.concat(domains.map(function (domain) {
     var key = pluginKey(domain.id);
     var addon = addonByKey[String(domain.id)] || addonByKey[key] || null;
     var issues = [];
@@ -277,7 +390,7 @@ function buildInventory(input) {
         .map(function (item) { return { slot: item.slot, id: item.id, addonId: item.addonId, order: item.order, ok: item.ok !== false, error: item.error || "" }; }),
       issues: issues.concat(viewIssues),
     };
-  });
+  }));
 
   var totals = { plugins: plugins.length, views: 0, variants: 0, error: 0, warn: 0, info: 0 };
   plugins.forEach(function (plugin) {
@@ -305,14 +418,31 @@ function buildInventory(input) {
   };
 }
 
-/** 单个视图在指定设备上的裁决结果：模拟器与运行时共用同一个解析器。 */
+/**
+ * 单个视图在指定设备上的裁决结果：模拟器与运行时共用同一个解析器。
+ *
+ * 既接受聚合层产出的视图对象（带 `raw`），也接受裸的视图声明（测试里直接喂 taskView()）。
+ * 宿主页的结果按真实 DOM 口径补成 `<pageId>.<变体>`——宿主 PageHost 写进 `data-wb-variant`
+ * 的就是这个形状，模拟器只有输出同一形状，验收时才能拿它和真机逐条对上。
+ */
 function simulateView(view, display) {
+  var target = view && view.raw ? view.raw : view;
+  var builtin = !!(view && view.builtin && view.pageId);
   var fact = normalizeDisplay(display);
-  if (!fact) return { id: "default", specificity: -1, reason: "no-display", unsupported: false, whenText: "" };
-  var resolved = engine.resolveVariant(view, fact);
+  if (!fact) {
+    return {
+      id: builtin ? hostVariantLabel(view.pageId, "default") : "default",
+      specificity: -1,
+      reason: "no-display",
+      unsupported: false,
+      whenText: "",
+    };
+  }
+  var resolved = engine.resolveVariant(target, fact);
   var variant = resolved && resolved.variant ? resolved.variant : null;
+  var id = resolved ? resolved.id : "default";
   return {
-    id: resolved ? resolved.id : "default",
+    id: builtin ? hostVariantLabel(view.pageId, id) : id,
     specificity: resolved ? resolved.specificity : -1,
     reason: resolved ? resolved.reason : "no-match",
     unsupported: !!(resolved && resolved.unsupported),
@@ -346,7 +476,10 @@ function summaryText(totals) {
 
 module.exports = {
   DEVICE_PRESETS: DEVICE_PRESETS,
+  HOST_PAGES_KEY: HOST_PAGES_KEY,
   pluginKey: pluginKey,
+  hostPagesOf: hostPagesOf,
+  hostVariantLabel: hostVariantLabel,
   variantsOf: variantsOf,
   normalizeDisplay: normalizeDisplay,
   inspectVariants: inspectVariants,

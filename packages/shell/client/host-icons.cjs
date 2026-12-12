@@ -7,6 +7,11 @@
 "use strict";
 
 var ICONS = {
+  // 首页与主题页是 10 个内置页里最早进注册表的两页，图标一直缺登记，
+  // 导致视图总览与「工作台管理」卡只看得到标题首字母。这里补齐后，
+  // 两处都按路由 id 取图标，不再有任何一处走首字母兜底。
+  home: require("lucide-react/icons/house").default,
+  theme: require("lucide-react/icons/palette").default,
   roles: require("lucide-react/icons/user-cog").default,
   actions: require("lucide-react/icons/shield-check").default,
   queue: require("lucide-react/icons/inbox").default,

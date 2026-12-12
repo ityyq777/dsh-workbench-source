@@ -65,7 +65,9 @@ function viewsPad(props) {
       onClick: function () { patch({ plugin: row.pluginKey, view: row.id }); },
     }, [
       h("span", { className: "wbh-row-main", key: "main" }, [
-        h("span", { className: "wbh-row-title", key: "title" }, row.id),
+        // 宿主内置页的 id 是路由名（home），人看的是名称（首页）；普通插件仍显示视图 id。
+        row.builtin ? h("span", { className: "wbh-row-title", key: "name" }, row.title) : null,
+        row.builtin ? Parts.iconNode(h, row.icon, "wbvi-ico") : null,
         h("span", { className: "wbh-mono", key: "id" }, row.id),
         h("span", { className: "wbh-badges", key: "badges" }, badges),
       ]),

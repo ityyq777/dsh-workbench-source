@@ -55,7 +55,10 @@ function ViewRow(props) {
     onContextMenu: onContext,
   }, lp.handlers), [
     h("span", { className: "wbh-row-main", key: "main" }, [
-      cfg.showTitle ? h("span", { className: "wbh-row-title", key: "title" }, row.id) : null,
+      // 宿主内置页显示名称（首页/主题…）而不是路由名，图标按注册表声明取；普通插件维持原样。
+      row.builtin ? h("span", { className: "wbh-row-title", key: "name" }, row.title) : null,
+      row.builtin ? Parts.iconNode(h, row.icon, "wbvi-ico") : null,
+      cfg.showTitle && !row.builtin ? h("span", { className: "wbh-row-title", key: "title" }, row.id) : null,
       h("span", { className: "wbh-mono", key: "id" }, row.id),
       h("span", { className: "wbh-badges", key: "badges" }, badges),
     ]),

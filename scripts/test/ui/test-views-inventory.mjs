@@ -183,7 +183,86 @@ check("问题清单按严重度排序并可筛掉提示", () => {
   assert.ok(inventory.collectIssues(model, "error").every((item) => item.severity === "error"));
 });
 
-const renderPage = async (display) => {
+// 宿主内置页来源：注册表用测试垫片加载真文件，清单与变体数一律跟它比，不在这里手抄。
+const loadRegistry = async () => {
+  const { createReact, loadCjs } = await import("../../shared/data-ui-harness.mjs");
+  const rt = createReact();
+  const HV = loadCjs("packages/shell/client/host-variants.cjs", { react: rt.React }, {});
+  const HI = loadCjs("packages/shell/client/host-icons.cjs", { react: rt.React }, {});
+  return { PAGE_IDS: HV.PAGE_IDS, PAGES: HV.PAGES, resolveHostVariant: HV.resolveHostVariant, ICONS: HI.ICONS };
+};
+
+// 标题键 → 中文名：只用于断言「名称不是 id」，不复制整份 locale。
+const HOST_TITLES = {
+  tab_home: "首页", tab_data: "数据", tab_queue: "事件队列", tab_addons: "插件", tab_config: "配置",
+  tab_theme: "主题", tab_account: "账号与同步", tab_audit: "审计日志", tab_actions: "Action 权限",
+  tab_views: "视图", host_pages_group: "宿主内置页",
+};
+const hostT = (key) => HOST_TITLES[key] || key;
+
+check("宿主内置页：条目与注册表 PAGE_IDS 逐条相等", async () => {
+  const reg = await loadRegistry();
+  const hostPages = inventory.hostPagesOf(reg.PAGES, { t: hostT });
+  const model = inventory.buildInventory({ hostPages: hostPages, hostPagesTitle: hostT("host_pages_group") });
+  const host = model.plugins[0];
+  assert.equal(host.key, inventory.HOST_PAGES_KEY);
+  assert.equal(host.builtin, true);
+  assert.deepEqual(host.views.map((item) => item.id), reg.PAGE_IDS, "内置页 id 必须与 PAGES 顺序完全一致");
+  assert.equal(host.title, "宿主内置页");
+});
+
+check("宿主内置页：变体数与 PAGES.display 一致、when 文本与名称图标齐备", async () => {
+  const reg = await loadRegistry();
+  const hostPages = inventory.hostPagesOf(reg.PAGES, { t: hostT });
+  const model = inventory.buildInventory({ hostPages: hostPages, hostPagesTitle: "宿主内置页" });
+  model.plugins[0].views.forEach((view) => {
+    const page = reg.PAGES[view.id];
+    assert.equal(view.variants.length, (page.display || []).length, `${view.id} 的变体数与 PAGES.display 不一致`);
+    view.variants.forEach((variant) => {
+      assert.ok(variant.whenText && variant.whenText.length > 0, `${view.id}/${variant.id} 缺 when 文本`);
+      assert.equal(variant.ok, true, `${view.id}/${variant.id} 的壳组件不可用`);
+    });
+    assert.notEqual(view.title, view.id, `${view.id} 仍在用路由名当名称`);
+    assert.ok(page.titleKey, `${view.id} 没声明 titleKey`);
+    assert.ok(page.icon && reg.ICONS[page.icon], `${view.id} 的图标 ${page.icon} 没在 host-icons 里登记`);
+  });
+});
+
+check("宿主内置页：模拟器在全部设备预设上等于真宿主 data-wb-variant", async () => {
+  const reg = await loadRegistry();
+  const hostPages = inventory.hostPagesOf(reg.PAGES, { t: hostT });
+  const model = inventory.buildInventory({ hostPages: hostPages, hostPagesTitle: "宿主内置页" });
+  model.plugins[0].views.forEach((view) => {
+    inventory.DEVICE_PRESETS.forEach((device) => {
+      const real = reg.resolveHostVariant(view.id, device);
+      const expected = view.id + "." + (real.id === "default" ? "wide" : real.id);
+      const simulated = inventory.simulateView(view, device);
+      assert.equal(simulated.id, expected, `${view.id} 在 ${device.id} 上的模拟结果与真宿主不一致`);
+    });
+  });
+});
+
+check("宿主内置页：不产生任何一致性检查误报", async () => {
+  const reg = await loadRegistry();
+  const hostPages = inventory.hostPagesOf(reg.PAGES, { t: hostT });
+  const plain = inventory.buildInventory({ domains: [DOMAIN], addons: [ADDON], slots: SLOTS, contributions: [], display: null });
+  const withHost = inventory.buildInventory({
+    domains: [DOMAIN], addons: [ADDON], slots: SLOTS, contributions: [], display: null,
+    hostPages: hostPages, hostPagesTitle: "宿主内置页",
+  });
+  // 系统插件（域来源）的问题清单逐条不变：宿主页只是并列的来源，不该改动别的来源的结论。
+  const systemPlain = plain.plugins.filter((item) => !item.builtin);
+  const systemWith = withHost.plugins.filter((item) => !item.builtin);
+  assert.deepEqual(systemWith.map((item) => item.issues), systemPlain.map((item) => item.issues));
+  assert.equal(withHost.plugins[0].issues.length, 0, "宿主分组自己也不该有问题");
+  assert.equal(withHost.totals.plugins, plain.totals.plugins + 1);
+  assert.equal(withHost.totals.views, plain.totals.views + reg.PAGE_IDS.length);
+  assert.equal(withHost.totals.error, plain.totals.error);
+  assert.equal(withHost.totals.warn, plain.totals.warn);
+  assert.equal(withHost.totals.info, plain.totals.info);
+});
+
+const renderPage = async (display, extra) => {
   // 页面里有 hooks，必须用垫片渲染；且模块里的 require("react") 要换成垫片，
   // 否则打进真实 React 会因为不在组件体内调用 hook 报「Invalid hook call」。
   const { createReact, loadCjs } = await import("../../shared/data-ui-harness.mjs");
@@ -204,9 +283,9 @@ const renderPage = async (display) => {
     jsx: { jsx: rt.React.createElement, jsxs: rt.React.createElement, Fragment: rt.React.Fragment },
     React: rt.React,
     h: rt.React.createElement,
-    t: (key) => key,
+    t: hostT,
     lang: "zh",
-    snapshot: () => ({ domains: [DOMAIN], addons: [ADDON], slots: SLOTS, contributions: [], display: display }),
+    snapshot: () => Object.assign({ domains: [DOMAIN], addons: [ADDON], slots: SLOTS, contributions: [], display: display }, extra || {}),
   });
 };
 
@@ -217,6 +296,8 @@ check("宽档渲染三栏骨架（冒烟）", async () => {
   assert.ok(text.includes("wbvi-body"), "缺少三栏骨架");
   assert.ok(text.includes("1440"), "没有把当前设备尺寸画出来");
   assert.ok(!text.includes("wbvi-list"), "宽档不该走屏栈");
+  // 默认选中的是第一个业务插件，所以宽档这里只需要看到宿主分组确实被列出（它在左栏）。
+  assert.ok(text.includes("宿主内置页"), "宽档左栏缺宿主内置页分组");
 });
 
 check("窄档渲染屏：按域折叠清单 + 行卡一屏，点开才进详情", async () => {
@@ -227,6 +308,21 @@ check("窄档渲染屏：按域折叠清单 + 行卡一屏，点开才进详情"
   assert.ok(text.includes("wbh-row"), "窄档首屏是视图行卡");
   assert.ok(!text.includes("wbvi-body"), "窄档不能再压三栏");
   assert.ok(text.includes("390"), "当前设备尺寸仍要能被看到（窄档在标题副行）");
+  // 窄档是另一条渲染路径，宿主分组与图标必须同样出现。
+  assert.ok(text.includes("宿主内置页"), "窄档缺宿主内置页分组");
+  assert.ok(text.includes("首页"), "窄档缺宿主页名称");
+  assert.ok(text.includes("wbvi-ico"), "窄档的宿主页行缺图标节点");
+});
+
+check("宽档选中宿主分组时，中栏按 <pageId>.wide 列出 10 个内置页", async () => {
+  // 页里没有任何业务插件时，默认选中就落在置顶的宿主分组上，正好用来验宽档中栏这条渲染路径。
+  const tree = await renderPage({ width: 1440, height: 900, pointer: "fine", hover: true, platform: "web" }, { domains: [], addons: [] });
+  const text = JSON.stringify(tree);
+  assert.ok(text.includes("宿主内置页"), "缺宿主内置页分组");
+  assert.ok(text.includes("首页"), "缺宿主页名称（不能只画路由名 home）");
+  assert.ok(text.includes("wbvi-ico"), "缺宿主页图标节点");
+  assert.ok(text.includes("home.wide"), "宿主页变体没按 <pageId>.wide 口径显示");
+  assert.ok(text.includes("主题"), "缺 theme 页名称");
 });
 
 let failed = 0;

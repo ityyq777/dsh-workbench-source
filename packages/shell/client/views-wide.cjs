@@ -68,7 +68,7 @@ function viewsWide(props) {
           className: "wbvi-item",
           "aria-current": plugin.key === view.plugin,
           onClick: function () { pick(plugin.key, ""); },
-          title: plugin.domainId + " · " + plugin.version,
+          title: [plugin.domainId, plugin.version].filter(Boolean).join(" · "),
         }, [
           h("span", { className: "wbvi-dot " + tone, key: "d" }),
           h("span", { className: "wbvi-grow", key: "n" }, Parts.pluginTitle(plugin, lang, props.pickTitle)),
@@ -83,7 +83,8 @@ function viewsWide(props) {
     middle = h("div", { className: "wbvi-pane" }, [
       h("div", { className: "wbvi-pane-h", key: "h" }, [
         h("span", { key: "t" }, Parts.pluginTitle(selectedPlugin, lang, props.pickTitle) + " · " + (selectedPlugin.enabled ? t("views_enabled") : t("views_disabled"))),
-        h("span", { className: "wbvi-mono", key: "v" }, selectedPlugin.domainId + " " + selectedPlugin.version),
+        // 宿主内置页的 domainId 与标题同字，再画一遍就成「宿主内置页 · 已启用宿主内置页」。
+        selectedPlugin.builtin ? null : h("span", { className: "wbvi-mono", key: "v" }, [selectedPlugin.domainId, selectedPlugin.version].filter(Boolean).join(" ")),
       ]),
       h("div", { className: "wbvi-pane-b plain", key: "b" }, [
         h("table", { className: "wbvi-table", key: "tb" }, [
@@ -106,7 +107,10 @@ function viewsWide(props) {
               onKeyDown: function (event) { onRowKey(event, selectedPlugin.key, item.id); },
             }, [
               h("td", { key: "id" }, h("span", { className: "wbvi-mono" }, item.id)),
-              h("td", { key: "t" }, Parts.label(item.title)),
+              h("td", { key: "t" }, [
+                Parts.iconNode(h, item.icon, "wbvi-ico"),
+                Parts.label(item.title),
+              ]),
               h("td", { key: "n" }, [
                 h("span", { className: "wbvi-tag", key: "c" }, String(item.variants.length)),
                 item.density ? h("span", { className: "wbvi-tag", key: "d" }, item.density) : null,

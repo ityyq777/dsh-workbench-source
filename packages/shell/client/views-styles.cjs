@@ -52,6 +52,12 @@ var CSS = [
   ".wbvi-row:focus-visible td{box-shadow:inset 0 0 0 2px var(--wb-accent)}",
   ".wbvi-row:focus-visible{background:var(--wb-surface)}",
   ".wbvi-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--wb-muted)}",
+  // 宿主内置页行前的语义图标：颜色落在 svg 上（表格里的 span 会被宿主基座压成正文色）。
+  ".wbvi-ico{display:inline-block;margin-right:6px;vertical-align:-2px;flex:none;color:var(--wb-muted,color-mix(in oklab,currentColor 58%,transparent))}",
+  // 宿主页（.wbvi）挂在 DSH 主面板里，不在 .wb-root 之内，而 --wb-* 只在 .wb-root 上定义：
+  // 不补这份映射，页面里所有 var(--wb-*) 会整条失效（边框消失、次要文字掉回正文色）。
+  // 取值与 styles.cjs 的 .wb-root 保持同一份映射，这里只定义变量、不改任何布局。
+  ".wbvi{--wb-line:var(--dsw-alias-border-l2,color-mix(in oklab,currentColor 16%,transparent));--wb-surface:var(--dsw-alias-bg-layer-1,color-mix(in oklab,currentColor 4%,transparent));--wb-text:var(--dsw-alias-label-primary,currentColor);--wb-card:var(--dsw-alias-bg-layer-1,var(--dsw-alias-bg-layer-2,color-mix(in oklab,currentColor 6%,transparent)));--wb-accent:var(--dsw-alias-brand-primary,#11a89b);--wb-muted:var(--dsw-alias-label-secondary,color-mix(in oklab,currentColor 58%,transparent));--wb-ok:var(--dsw-alias-state-success-primary,#18a058);--wb-warn:var(--dsw-alias-state-warn-primary,var(--dsw-alias-state-warning-primary,#d48806));--wb-danger:var(--dsw-alias-state-error-primary,#e5484d)}",
   ".wbvi-tag{display:inline-block;border:1px solid var(--wb-line);border-radius:6px;padding:0 5px;font-size:12px;line-height:1.6;color:var(--wb-muted);margin-right:4px}",
   ".wbvi-tag.err{border-color:var(--wb-danger);color:var(--wb-danger)} .wbvi-tag.warn{border-color:var(--wb-warn);color:var(--wb-warn)}",
   ".wbvi-tabs{display:flex;gap:4px}",

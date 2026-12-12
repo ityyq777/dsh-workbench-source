@@ -65,6 +65,9 @@ function rowsOf(plugins, lang, pickTitle) {
         key: plugin.key + "/" + view.id,
         id: view.id,
         title: label(view.title),
+        // 宿主内置页的行要单独显示名称与图标：它们的 id 是路由名（home），名称才是「首页」。
+        builtin: !!view.builtin,
+        icon: view.icon || "",
         pluginKey: plugin.key,
         pluginTitle: pluginTitle(plugin, lang, pickTitle),
         variants: view.variants.length,
@@ -86,6 +89,27 @@ function matchesQuery(row, query, issuesOnly) {
   // row.title 已由 buildInventory 归一成字符串；先取出再拼接，避免把可能的本地化对象直接塞进文案。
   var titlePart = row.title;
   return (row.id + " " + titlePart + " " + row.pluginTitle + " " + row.current).toLowerCase().indexOf(q) >= 0;
+}
+
+/**
+ * 宿主内置页的图标：名字来自 `host-variants.cjs` 的 `icon` 字段，组件由 `host-icons.cjs`
+ * 按路由 id 提供。取不到就返回 null（不画兜底字符）——图标表少一项应当在测试里暴露，而不是糊一个首字母。
+ */
+function iconNode(h, name, className) {
+  if (!name) return null;
+  var icons = require("./host-icons.cjs");
+  var Icon = icons.hostIcon(name);
+  if (!Icon) return null;
+  return h(Icon, { className: className || "wbvi-ico", size: 13, "aria-hidden": "true" });
+}
+
+/**
+ * 变体 id → 页面显示文本。普通插件就是变体 id；宿主页统一补成 `<pageId>.<变体>`，
+ * 与宿主 PageHost 写进 `data-wb-variant` 的值逐字相同（兜底宽档是 `<pageId>.wide`）。
+ */
+function variantLabel(view, id) {
+  if (!view || !view.builtin) return id;
+  return view.pageId + "." + (id === "default" ? "wide" : id);
 }
 
 function preview(value, max) {
@@ -127,7 +151,7 @@ function variantsList(h, deps) {
     return h("div", {
       key: variant.id + index,
       className: "wbvi-variant",
-      "data-hit": String(variant.id === view.current),
+      "data-hit": String(variant.id === (view.currentRaw || view.current)),
       "data-ok": String(variant.ok),
     }, [
       h("div", { key: "h", className: "wbvi-variant-h" }, [
@@ -155,7 +179,7 @@ function variantsList(h, deps) {
         return h("tr", { key: device.id }, [
           h("td", { key: "d", className: "mono" }, device.label || device.id),
           h("td", { key: "s", className: "mono" }, device.width + "×" + device.height),
-          h("td", { key: "r", className: "mono " + (resolved && resolved.id !== "default" ? "hit" : "") }, resolved ? resolved.id : "—"),
+          h("td", { key: "r", className: "mono " + (resolved && (resolved.id !== "default" || view.builtin) ? "hit" : "") }, resolved ? variantLabel(view, resolved.id) : "—"),
         ]);
       })),
     ])));
@@ -163,10 +187,10 @@ function variantsList(h, deps) {
   }
   nodes.push(h("div", { key: "matrix", className: "wbvi-matrix" }, (deps.devices || []).map(function (device) {
     var resolved = view.raw ? engine.resolveVariant(view.raw, device) : null;
-    var hit = resolved && resolved.id !== "default";
+    var hit = resolved && (resolved.id !== "default" || view.builtin);
     return h("div", { key: device.id, className: "wbvi-hit", "data-hit": String(!!hit) }, [
       h("span", { key: "d", className: "wbvi-hit-name" }, (device.label || device.id) + " · " + device.width + "×" + device.height),
-      h("span", { key: "r", className: "wbvi-mono" }, resolved ? resolved.id : "—"),
+      h("span", { key: "r", className: "wbvi-mono" }, resolved ? variantLabel(view, resolved.id) : "—"),
     ]);
   })));
   return nodes;
@@ -175,7 +199,7 @@ function variantsList(h, deps) {
 function simulator(h, deps) {
   var view = deps.view;
   var fact = deps.fact;
-  var result = view.raw ? require("./views-inventory.cjs").simulateView(view.raw, fact) : { id: "—", specificity: 0, reason: "no-view", whenText: "—" };
+  var result = view.raw ? require("./views-inventory.cjs").simulateView(view, fact) : { id: "—", specificity: 0, reason: "no-view", whenText: "—" };
   var options = [{ id: "", label: deps.t("views_use_current") }].concat((deps.devices || []).map(function (item) {
     return { id: item.id, label: (item.label || item.id) + " · " + item.width + "×" + item.height };
   }));
@@ -236,6 +260,8 @@ module.exports = {
   countBy: countBy,
   label: label,
   pluginTitle: pluginTitle,
+  iconNode: iconNode,
+  variantLabel: variantLabel,
   domainGroups: domainGroups,
   rowsOf: rowsOf,
   matchesQuery: matchesQuery,

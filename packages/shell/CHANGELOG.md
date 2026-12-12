@@ -1,7 +1,27 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.39（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.40（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.35.40 — 2026-12-12
+
+视图总览页补上宿主 10 个内置页这一来源：聚合层、模拟器与四档渲染都能看到它们。
+
+- 来源：`buildInventory` 增 `hostPages` / `hostPagesTitle` 入参，产物是置顶的伪插件分组
+  （`key: "host-pages"`、`builtin: true`、`version: ""`）。注册表由页面传进来
+  （`hostPagesOf(PAGES, { t })`），聚合层不 require `host-variants.cjs`，纯函数测试可以用垫片
+  加载真注册表再比对，不必手抄 10 条清单。
+- 单一来源：`PAGES` 每项补 `titleKey`（locale 的 `tab_*`）与 `icon`（`host-icons.cjs` 的键），
+  页面不再拼名称或兜底首字母；`ICONS` 补 `home`、`theme` 两项，locale 补 `tab_home`、`tab_theme`、
+  `theme_desc` 与 `host_pages_group`/`_desc`（后两者原先被 `system-pages.cjs` 用着却没有键）。
+- 口径：内置页的变体展示文本统一补成 `<pageId>.<变体>`（兜底宽档 `<pageId>.wide`），与真宿主
+  `data-wb-variant` 逐字相同；页面内部用 `currentRaw` 保留裸变体 id 做命中比对。
+- 规则：E1/E2/E6/W1/W2/I1/I3 对内置页不适用，其问题清单恒为空，页面总计数不受影响。
+- 渲染：宽档中栏标题列、平板档行、窄档行在最前面画语义图标（`.wbvi-ico`，颜色落在 svg 上），
+  内置页行显示名称而不是路由名；默认选中仍是第一个业务插件，宿主分组只置顶显示。
+- 测试：`scripts/test/ui/test-views-inventory.mjs` 增 5 条用例（条目等于 `PAGE_IDS`、变体数与
+  `display` 一致、10 个设备预设上模拟器与 `resolveHostVariant` 同结论、不新增问题计数、
+  宽档选中宿主分组时中栏按 `<pageId>.wide` 列出），当前 20/20 通过。
 
 ## 0.35.39 — 2026-12-12
 

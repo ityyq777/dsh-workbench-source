@@ -937,6 +937,9 @@ var require_locale2 = __commonJS({
         nav: "\u5DE5\u4F5C\u53F0",
         title: "\u5DE5\u4F5C\u53F0",
         tagline: "\u79BB\u7EBF\u4F18\u5148 \xB7 \u4E1A\u52A1\u63D2\u4EF6\u7531 DSH \u5B89\u88C5",
+        tab_home: "\u9996\u9875",
+        tab_theme: "\u4E3B\u9898",
+        theme_desc: "\u4E3B\u9898\u9875\u53EA\u8BFB\u5F53\u524D\u751F\u6548\u7684 token \u4E0E\u914D\u8272\uFF0C\u5E76\u5728\u9875\u5185\u9884\u89C8\u6D45\u8272/\u6DF1\u8272\u4E0B\u7684\u53D6\u8272\u7ED3\u679C",
         tab_account: "\u8D26\u53F7\u4E0E\u540C\u6B65",
         tab_addons: "\u63D2\u4EF6",
         tab_backup: "\u6570\u636E\u5907\u4EFD",
@@ -1356,6 +1359,8 @@ var require_locale2 = __commonJS({
         views_disabled: "\u5DF2\u505C\u7528",
         views_no_views: "\u8FD9\u4E2A\u63D2\u4EF6\u6CA1\u6709\u6CE8\u518C\u89C6\u56FE",
         views_pick_plugin: "\u5148\u9009\u5DE6\u8FB9\u4E00\u4E2A\u63D2\u4EF6",
+        host_pages_group: "\u5BBF\u4E3B\u5185\u7F6E\u9875",
+        host_pages_group_desc: "\u5BBF\u4E3B\u81EA\u5DF1\u7684 10 \u4E2A\u9875\u9762\uFF1B\u5B83\u4EEC\u4E0D\u662F\u63D2\u4EF6\u57DF\uFF0C\u53D8\u4F53\u7531 host-variants \u7684 PAGES \u58F0\u660E",
         views_pick_view: "\u5148\u9009\u4E00\u4E2A\u89C6\u56FE",
         views_pick_view_desc: "\u4E2D\u680F\u70B9\u4E00\u884C\uFF0C\u53F3\u680F\u7ED9\u8FD9\u5957\u89C6\u56FE\u7684\u53D8\u4F53\u3001\u6A21\u62DF\u4E0E\u63D2\u69FD\u3002",
         views_errors_only: "\u53EA\u770B\u9519\u8BEF\u4E0E\u8B66\u544A",
@@ -1666,6 +1671,9 @@ var require_locale2 = __commonJS({
         nav: "Workbench",
         title: "Workbench",
         tagline: "Offline-first \xB7 addons installed by DSH",
+        tab_home: "Home",
+        tab_theme: "Theme",
+        theme_desc: "The theme page only reads the tokens in effect and previews the resulting colors in light and dark",
         tab_account: "Account & Sync",
         tab_addons: "Addons",
         tab_backup: "Data backup",
@@ -2081,6 +2089,8 @@ var require_locale2 = __commonJS({
         views_disabled: "disabled",
         views_no_views: "This addon registered no views",
         views_pick_plugin: "Pick an addon on the left",
+        host_pages_group: "Host pages",
+        host_pages_group_desc: "The host's own 10 pages; they are not addon domains, their variants are declared in host-variants PAGES",
         views_pick_view: "Pick a view first",
         views_pick_view_desc: "Pick a row in the middle column to see its variants, simulator and slots.",
         views_errors_only: "Errors and warnings only",
@@ -6681,17 +6691,79 @@ var require_styles3 = __commonJS({
   }
 });
 
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/house.mjs
+var house_exports = {};
+__export(house_exports, {
+  __iconData: () => __iconData2,
+  default: () => House
+});
+var __iconData2, House;
+var init_house = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/house.mjs"() {
+    init_createLucideIcon();
+    __iconData2 = {
+      name: "house",
+      size: 24,
+      node: [
+        ["path", { d: "M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8", key: "5wwlr5" }],
+        [
+          "path",
+          {
+            d: "M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z",
+            key: "r6nss1"
+          }
+        ]
+      ],
+      aliases: ["home"]
+    };
+    __iconData2.node;
+    House = createLucideIcon(__iconData2);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/palette.mjs
+var palette_exports = {};
+__export(palette_exports, {
+  __iconData: () => __iconData3,
+  default: () => Palette
+});
+var __iconData3, Palette;
+var init_palette = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/palette.mjs"() {
+    init_createLucideIcon();
+    __iconData3 = {
+      name: "palette",
+      size: 24,
+      node: [
+        [
+          "path",
+          {
+            d: "M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z",
+            key: "e79jfc"
+          }
+        ],
+        ["circle", { cx: "13.5", cy: "6.5", r: ".5", fill: "currentColor", key: "1okk4w" }],
+        ["circle", { cx: "17.5", cy: "10.5", r: ".5", fill: "currentColor", key: "f64h9f" }],
+        ["circle", { cx: "6.5", cy: "12.5", r: ".5", fill: "currentColor", key: "qy21gx" }],
+        ["circle", { cx: "8.5", cy: "7.5", r: ".5", fill: "currentColor", key: "fotxhn" }]
+      ]
+    };
+    __iconData3.node;
+    Palette = createLucideIcon(__iconData3);
+  }
+});
+
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/user-cog.mjs
 var user_cog_exports = {};
 __export(user_cog_exports, {
-  __iconData: () => __iconData2,
+  __iconData: () => __iconData4,
   default: () => UserCog
 });
-var __iconData2, UserCog;
+var __iconData4, UserCog;
 var init_user_cog = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/user-cog.mjs"() {
     init_createLucideIcon();
-    __iconData2 = {
+    __iconData4 = {
       name: "user-cog",
       size: 24,
       node: [
@@ -6708,22 +6780,22 @@ var init_user_cog = __esm({
         ["circle", { cx: "9", cy: "7", r: "4", key: "nufk8" }]
       ]
     };
-    __iconData2.node;
-    UserCog = createLucideIcon(__iconData2);
+    __iconData4.node;
+    UserCog = createLucideIcon(__iconData4);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/shield-check.mjs
 var shield_check_exports = {};
 __export(shield_check_exports, {
-  __iconData: () => __iconData3,
+  __iconData: () => __iconData5,
   default: () => ShieldCheck
 });
-var __iconData3, ShieldCheck;
+var __iconData5, ShieldCheck;
 var init_shield_check = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/shield-check.mjs"() {
     init_createLucideIcon();
-    __iconData3 = {
+    __iconData5 = {
       name: "shield-check",
       size: 24,
       node: [
@@ -6737,22 +6809,22 @@ var init_shield_check = __esm({
         ["path", { d: "m9 12 2 2 4-4", key: "dzmm74" }]
       ]
     };
-    __iconData3.node;
-    ShieldCheck = createLucideIcon(__iconData3);
+    __iconData5.node;
+    ShieldCheck = createLucideIcon(__iconData5);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/inbox.mjs
 var inbox_exports = {};
 __export(inbox_exports, {
-  __iconData: () => __iconData4,
+  __iconData: () => __iconData6,
   default: () => Inbox
 });
-var __iconData4, Inbox;
+var __iconData6, Inbox;
 var init_inbox = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/inbox.mjs"() {
     init_createLucideIcon();
-    __iconData4 = {
+    __iconData6 = {
       name: "inbox",
       size: 24,
       node: [
@@ -6766,22 +6838,22 @@ var init_inbox = __esm({
         ]
       ]
     };
-    __iconData4.node;
-    Inbox = createLucideIcon(__iconData4);
+    __iconData6.node;
+    Inbox = createLucideIcon(__iconData6);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/zap.mjs
 var zap_exports = {};
 __export(zap_exports, {
-  __iconData: () => __iconData5,
+  __iconData: () => __iconData7,
   default: () => Zap
 });
-var __iconData5, Zap;
+var __iconData7, Zap;
 var init_zap = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/zap.mjs"() {
     init_createLucideIcon();
-    __iconData5 = {
+    __iconData7 = {
       name: "zap",
       size: 24,
       node: [
@@ -6794,22 +6866,22 @@ var init_zap = __esm({
         ]
       ]
     };
-    __iconData5.node;
-    Zap = createLucideIcon(__iconData5);
+    __iconData7.node;
+    Zap = createLucideIcon(__iconData7);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/package.mjs
 var package_exports = {};
 __export(package_exports, {
-  __iconData: () => __iconData6,
+  __iconData: () => __iconData8,
   default: () => Package
 });
-var __iconData6, Package;
+var __iconData8, Package;
 var init_package = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/package.mjs"() {
     init_createLucideIcon();
-    __iconData6 = {
+    __iconData8 = {
       name: "package",
       size: 24,
       node: [
@@ -6825,22 +6897,22 @@ var init_package = __esm({
         ["path", { d: "m7.5 4.27 9 5.15", key: "1c824w" }]
       ]
     };
-    __iconData6.node;
-    Package = createLucideIcon(__iconData6);
+    __iconData8.node;
+    Package = createLucideIcon(__iconData8);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layout-grid.mjs
 var layout_grid_exports = {};
 __export(layout_grid_exports, {
-  __iconData: () => __iconData7,
+  __iconData: () => __iconData9,
   default: () => LayoutGrid
 });
-var __iconData7, LayoutGrid;
+var __iconData9, LayoutGrid;
 var init_layout_grid = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layout-grid.mjs"() {
     init_createLucideIcon();
-    __iconData7 = {
+    __iconData9 = {
       name: "layout-grid",
       size: 24,
       node: [
@@ -6850,22 +6922,22 @@ var init_layout_grid = __esm({
         ["rect", { width: "7", height: "7", x: "3", y: "14", rx: "1", key: "1bb6yr" }]
       ]
     };
-    __iconData7.node;
-    LayoutGrid = createLucideIcon(__iconData7);
+    __iconData9.node;
+    LayoutGrid = createLucideIcon(__iconData9);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/database.mjs
 var database_exports = {};
 __export(database_exports, {
-  __iconData: () => __iconData8,
+  __iconData: () => __iconData10,
   default: () => Database
 });
-var __iconData8, Database;
+var __iconData10, Database;
 var init_database = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/database.mjs"() {
     init_createLucideIcon();
-    __iconData8 = {
+    __iconData10 = {
       name: "database",
       size: 24,
       node: [
@@ -6874,22 +6946,22 @@ var init_database = __esm({
         ["path", { d: "M3 12A9 3 0 0 0 21 12", key: "mv7ke4" }]
       ]
     };
-    __iconData8.node;
-    Database = createLucideIcon(__iconData8);
+    __iconData10.node;
+    Database = createLucideIcon(__iconData10);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/sliders-horizontal.mjs
 var sliders_horizontal_exports = {};
 __export(sliders_horizontal_exports, {
-  __iconData: () => __iconData9,
+  __iconData: () => __iconData11,
   default: () => SlidersHorizontal
 });
-var __iconData9, SlidersHorizontal;
+var __iconData11, SlidersHorizontal;
 var init_sliders_horizontal = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/sliders-horizontal.mjs"() {
     init_createLucideIcon();
-    __iconData9 = {
+    __iconData11 = {
       name: "sliders-horizontal",
       size: 24,
       node: [
@@ -6904,22 +6976,22 @@ var init_sliders_horizontal = __esm({
         ["path", { d: "M8 12H3", key: "a7s4jb" }]
       ]
     };
-    __iconData9.node;
-    SlidersHorizontal = createLucideIcon(__iconData9);
+    __iconData11.node;
+    SlidersHorizontal = createLucideIcon(__iconData11);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/scroll-text.mjs
 var scroll_text_exports = {};
 __export(scroll_text_exports, {
-  __iconData: () => __iconData10,
+  __iconData: () => __iconData12,
   default: () => ScrollText
 });
-var __iconData10, ScrollText;
+var __iconData12, ScrollText;
 var init_scroll_text = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/scroll-text.mjs"() {
     init_createLucideIcon();
-    __iconData10 = {
+    __iconData12 = {
       name: "scroll-text",
       size: 24,
       node: [
@@ -6935,22 +7007,22 @@ var init_scroll_text = __esm({
         ]
       ]
     };
-    __iconData10.node;
-    ScrollText = createLucideIcon(__iconData10);
+    __iconData12.node;
+    ScrollText = createLucideIcon(__iconData12);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/refresh-cw.mjs
 var refresh_cw_exports = {};
 __export(refresh_cw_exports, {
-  __iconData: () => __iconData11,
+  __iconData: () => __iconData13,
   default: () => RefreshCw
 });
-var __iconData11, RefreshCw;
+var __iconData13, RefreshCw;
 var init_refresh_cw = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/refresh-cw.mjs"() {
     init_createLucideIcon();
-    __iconData11 = {
+    __iconData13 = {
       name: "refresh-cw",
       size: 24,
       node: [
@@ -6960,8 +7032,8 @@ var init_refresh_cw = __esm({
         ["path", { d: "M8 16H3v5", key: "1cv678" }]
       ]
     };
-    __iconData11.node;
-    RefreshCw = createLucideIcon(__iconData11);
+    __iconData13.node;
+    RefreshCw = createLucideIcon(__iconData13);
   }
 });
 
@@ -6970,6 +7042,11 @@ var require_host_icons = __commonJS({
   "packages/shell/client/host-icons.cjs"(exports2, module2) {
     "use strict";
     var ICONS = {
+      // 首页与主题页是 10 个内置页里最早进注册表的两页，图标一直缺登记，
+      // 导致视图总览与「工作台管理」卡只看得到标题首字母。这里补齐后，
+      // 两处都按路由 id 取图标，不再有任何一处走首字母兜底。
+      home: (init_house(), __toCommonJS(house_exports)).default,
+      theme: (init_palette(), __toCommonJS(palette_exports)).default,
       roles: (init_user_cog(), __toCommonJS(user_cog_exports)).default,
       actions: (init_shield_check(), __toCommonJS(shield_check_exports)).default,
       queue: (init_inbox(), __toCommonJS(inbox_exports)).default,
@@ -12026,14 +12103,14 @@ var require_clipboard = __commonJS({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/list-filter.mjs
 var list_filter_exports = {};
 __export(list_filter_exports, {
-  __iconData: () => __iconData12,
+  __iconData: () => __iconData14,
   default: () => ListFilter
 });
-var __iconData12, ListFilter;
+var __iconData14, ListFilter;
 var init_list_filter = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/list-filter.mjs"() {
     init_createLucideIcon();
-    __iconData12 = {
+    __iconData14 = {
       name: "list-filter",
       size: 24,
       node: [
@@ -12042,22 +12119,22 @@ var init_list_filter = __esm({
         ["path", { d: "M9 19h6", key: "456am0" }]
       ]
     };
-    __iconData12.node;
-    ListFilter = createLucideIcon(__iconData12);
+    __iconData14.node;
+    ListFilter = createLucideIcon(__iconData14);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-left.mjs
 var arrow_left_exports = {};
 __export(arrow_left_exports, {
-  __iconData: () => __iconData13,
+  __iconData: () => __iconData15,
   default: () => ArrowLeft
 });
-var __iconData13, ArrowLeft;
+var __iconData15, ArrowLeft;
 var init_arrow_left = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-left.mjs"() {
     init_createLucideIcon();
-    __iconData13 = {
+    __iconData15 = {
       name: "arrow-left",
       size: 24,
       node: [
@@ -12065,8 +12142,8 @@ var init_arrow_left = __esm({
         ["path", { d: "M19 12H5", key: "x3x0zl" }]
       ]
     };
-    __iconData13.node;
-    ArrowLeft = createLucideIcon(__iconData13);
+    __iconData15.node;
+    ArrowLeft = createLucideIcon(__iconData15);
   }
 });
 
@@ -12547,14 +12624,14 @@ var require_display_variants = __commonJS({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/grid-3x3.mjs
 var grid_3x3_exports = {};
 __export(grid_3x3_exports, {
-  __iconData: () => __iconData14,
+  __iconData: () => __iconData16,
   default: () => Grid3x3
 });
-var __iconData14, Grid3x3;
+var __iconData16, Grid3x3;
 var init_grid_3x3 = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/grid-3x3.mjs"() {
     init_createLucideIcon();
-    __iconData14 = {
+    __iconData16 = {
       name: "grid-3x3",
       size: 24,
       node: [
@@ -12566,22 +12643,22 @@ var init_grid_3x3 = __esm({
       ],
       aliases: ["grid", "grid-3-x-3"]
     };
-    __iconData14.node;
-    Grid3x3 = createLucideIcon(__iconData14);
+    __iconData16.node;
+    Grid3x3 = createLucideIcon(__iconData16);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layout-list.mjs
 var layout_list_exports = {};
 __export(layout_list_exports, {
-  __iconData: () => __iconData15,
+  __iconData: () => __iconData17,
   default: () => LayoutList
 });
-var __iconData15, LayoutList;
+var __iconData17, LayoutList;
 var init_layout_list = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layout-list.mjs"() {
     init_createLucideIcon();
-    __iconData15 = {
+    __iconData17 = {
       name: "layout-list",
       size: 24,
       node: [
@@ -12593,8 +12670,8 @@ var init_layout_list = __esm({
         ["path", { d: "M14 20h7", key: "11slyb" }]
       ]
     };
-    __iconData15.node;
-    LayoutList = createLucideIcon(__iconData15);
+    __iconData17.node;
+    LayoutList = createLucideIcon(__iconData17);
   }
 });
 
@@ -12990,14 +13067,14 @@ var require_home_layout = __commonJS({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/search.mjs
 var search_exports = {};
 __export(search_exports, {
-  __iconData: () => __iconData16,
+  __iconData: () => __iconData18,
   default: () => Search
 });
-var __iconData16, Search;
+var __iconData18, Search;
 var init_search = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/search.mjs"() {
     init_createLucideIcon();
-    __iconData16 = {
+    __iconData18 = {
       name: "search",
       size: 24,
       node: [
@@ -13005,17 +13082,17 @@ var init_search = __esm({
         ["circle", { cx: "11", cy: "11", r: "8", key: "4ej97u" }]
       ]
     };
-    __iconData16.node;
-    Search = createLucideIcon(__iconData16);
+    __iconData18.node;
+    Search = createLucideIcon(__iconData18);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/ellipsis.mjs
-var __iconData17, Ellipsis;
+var __iconData19, Ellipsis;
 var init_ellipsis = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/ellipsis.mjs"() {
     init_createLucideIcon();
-    __iconData17 = {
+    __iconData19 = {
       name: "ellipsis",
       size: 24,
       node: [
@@ -13025,8 +13102,8 @@ var init_ellipsis = __esm({
       ],
       aliases: ["more-horizontal"]
     };
-    __iconData17.node;
-    Ellipsis = createLucideIcon(__iconData17);
+    __iconData19.node;
+    Ellipsis = createLucideIcon(__iconData19);
   }
 });
 
@@ -13044,14 +13121,14 @@ var init_more_horizontal = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pin.mjs
 var pin_exports = {};
 __export(pin_exports, {
-  __iconData: () => __iconData18,
+  __iconData: () => __iconData20,
   default: () => Pin
 });
-var __iconData18, Pin;
+var __iconData20, Pin;
 var init_pin = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pin.mjs"() {
     init_createLucideIcon();
-    __iconData18 = {
+    __iconData20 = {
       name: "pin",
       size: 24,
       node: [
@@ -13065,42 +13142,42 @@ var init_pin = __esm({
         ]
       ]
     };
-    __iconData18.node;
-    Pin = createLucideIcon(__iconData18);
+    __iconData20.node;
+    Pin = createLucideIcon(__iconData20);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/check.mjs
 var check_exports = {};
 __export(check_exports, {
-  __iconData: () => __iconData19,
+  __iconData: () => __iconData21,
   default: () => Check
 });
-var __iconData19, Check;
+var __iconData21, Check;
 var init_check = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/check.mjs"() {
     init_createLucideIcon();
-    __iconData19 = {
+    __iconData21 = {
       name: "check",
       size: 24,
       node: [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]
     };
-    __iconData19.node;
-    Check = createLucideIcon(__iconData19);
+    __iconData21.node;
+    Check = createLucideIcon(__iconData21);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/grip-vertical.mjs
 var grip_vertical_exports = {};
 __export(grip_vertical_exports, {
-  __iconData: () => __iconData20,
+  __iconData: () => __iconData22,
   default: () => GripVertical
 });
-var __iconData20, GripVertical;
+var __iconData22, GripVertical;
 var init_grip_vertical = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/grip-vertical.mjs"() {
     init_createLucideIcon();
-    __iconData20 = {
+    __iconData22 = {
       name: "grip-vertical",
       size: 24,
       node: [
@@ -13112,22 +13189,22 @@ var init_grip_vertical = __esm({
         ["circle", { cx: "15", cy: "19", r: "1", key: "f4zoj3" }]
       ]
     };
-    __iconData20.node;
-    GripVertical = createLucideIcon(__iconData20);
+    __iconData22.node;
+    GripVertical = createLucideIcon(__iconData22);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/copy.mjs
 var copy_exports = {};
 __export(copy_exports, {
-  __iconData: () => __iconData21,
+  __iconData: () => __iconData23,
   default: () => Copy
 });
-var __iconData21, Copy;
+var __iconData23, Copy;
 var init_copy = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/copy.mjs"() {
     init_createLucideIcon();
-    __iconData21 = {
+    __iconData23 = {
       name: "copy",
       size: 24,
       node: [
@@ -13135,22 +13212,22 @@ var init_copy = __esm({
         ["path", { d: "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2", key: "zix9uf" }]
       ]
     };
-    __iconData21.node;
-    Copy = createLucideIcon(__iconData21);
+    __iconData23.node;
+    Copy = createLucideIcon(__iconData23);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/x.mjs
 var x_exports = {};
 __export(x_exports, {
-  __iconData: () => __iconData22,
+  __iconData: () => __iconData24,
   default: () => X
 });
-var __iconData22, X;
+var __iconData24, X;
 var init_x = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/x.mjs"() {
     init_createLucideIcon();
-    __iconData22 = {
+    __iconData24 = {
       name: "x",
       size: 24,
       node: [
@@ -13158,22 +13235,22 @@ var init_x = __esm({
         ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
       ]
     };
-    __iconData22.node;
-    X = createLucideIcon(__iconData22);
+    __iconData24.node;
+    X = createLucideIcon(__iconData24);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/download.mjs
 var download_exports = {};
 __export(download_exports, {
-  __iconData: () => __iconData23,
+  __iconData: () => __iconData25,
   default: () => Download
 });
-var __iconData23, Download;
+var __iconData25, Download;
 var init_download = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/download.mjs"() {
     init_createLucideIcon();
-    __iconData23 = {
+    __iconData25 = {
       name: "download",
       size: 24,
       node: [
@@ -13182,22 +13259,22 @@ var init_download = __esm({
         ["path", { d: "m7 10 5 5 5-5", key: "brsn70" }]
       ]
     };
-    __iconData23.node;
-    Download = createLucideIcon(__iconData23);
+    __iconData25.node;
+    Download = createLucideIcon(__iconData25);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/contrast.mjs
 var contrast_exports = {};
 __export(contrast_exports, {
-  __iconData: () => __iconData24,
+  __iconData: () => __iconData26,
   default: () => Contrast
 });
-var __iconData24, Contrast;
+var __iconData26, Contrast;
 var init_contrast = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/contrast.mjs"() {
     init_createLucideIcon();
-    __iconData24 = {
+    __iconData26 = {
       name: "contrast",
       size: 24,
       node: [
@@ -13205,8 +13282,8 @@ var init_contrast = __esm({
         ["path", { d: "M12 18a6 6 0 0 0 0-12v12z", key: "j4l70d" }]
       ]
     };
-    __iconData24.node;
-    Contrast = createLucideIcon(__iconData24);
+    __iconData26.node;
+    Contrast = createLucideIcon(__iconData26);
   }
 });
 
@@ -13784,6 +13861,72 @@ var require_views_inventory = __commonJS({
       var fromDomain = String(domainId || "").replace(/^wb-addon-/, "");
       return fromDomain || String(addonId || "");
     }
+    var HOST_PAGES_KEY = "host-pages";
+    function hostPagesOf(pages, opts) {
+      var o = opts || {};
+      var t = typeof o.t === "function" ? o.t : function(key) {
+        return key;
+      };
+      var ids = Array.isArray(o.ids) ? o.ids.map(String) : Object.keys(pages || {});
+      var out = [];
+      ids.forEach(function(id) {
+        var page = (pages || {})[id];
+        if (!page) return;
+        out.push({
+          id: String(id),
+          titleKey: page.titleKey || "",
+          icon: page.icon || "",
+          title: page.titleKey ? t(page.titleKey) : String(id),
+          page
+        });
+      });
+      return out;
+    }
+    function hostVariantLabel(pageId, id) {
+      return pageId + "." + (id === "default" ? "wide" : id);
+    }
+    function inspectHostPage(entry, devices, current) {
+      var page = entry.page || {};
+      var list = Array.isArray(page.display) ? page.display : [];
+      var variants = list.map(function(variant) {
+        var variantId = variant && variant.id ? String(variant.id) : "(\u65E0 id)";
+        return {
+          id: variantId,
+          when: variant && variant.when || null,
+          whenText: engine.whenText && variant && variant.when ? engine.whenText(variant.when) : "\u515C\u5E95",
+          unsupported: !!(variant && variant.unsupported),
+          ok: !!(variant && typeof variant.component === "function"),
+          hits: (function() {
+            var acc = [];
+            (devices || []).forEach(function(device) {
+              var resolved = engine.resolveVariant(page, device);
+              if (resolved && resolved.id === variantId) acc.push(device.id || device.width + "x" + device.height);
+            });
+            return acc;
+          })()
+        };
+      });
+      var resolvedCurrent = current ? engine.resolveVariant(page, current) : null;
+      var currentId = resolvedCurrent ? resolvedCurrent.id : "default";
+      var name = typeof entry.title === "string" ? entry.title : "";
+      if (!name) name = String(entry.id);
+      return {
+        id: entry.id,
+        title: name,
+        builtin: true,
+        pageId: entry.id,
+        icon: entry.icon || "",
+        raw: page,
+        hasComponent: typeof page.component === "function",
+        declared: true,
+        density: null,
+        variants,
+        // current 给页面显示用（与真宿主 data-wb-variant 同形），currentRaw 给「命中哪一条变体」比对用。
+        current: hostVariantLabel(entry.id, currentId),
+        currentRaw: currentId,
+        issues: []
+      };
+    }
     function variantsOf(view) {
       var decl = view && view.display;
       if (Array.isArray(decl) && decl.length) return decl;
@@ -13852,6 +13995,8 @@ var require_views_inventory = __commonJS({
       var lang = source.lang === "en" ? "en" : "zh";
       var domains = Array.isArray(source.domains) ? source.domains : [];
       var addons = Array.isArray(source.addons) ? source.addons : [];
+      var hostPages = Array.isArray(source.hostPages) ? source.hostPages : [];
+      var hostTitle = source.hostPagesTitle ? String(source.hostPagesTitle) : HOST_PAGES_KEY;
       var slots = Array.isArray(source.slots) ? source.slots : [];
       var contributions = Array.isArray(source.contributions) ? source.contributions : [];
       var devices = (Array.isArray(source.devices) && source.devices.length ? source.devices : DEVICE_PRESETS).map(normalizeDisplay).filter(Boolean);
@@ -13878,7 +14023,25 @@ var require_views_inventory = __commonJS({
         addonByKey[String(addon.id)] = addon;
         addonByKey[pluginKey(String(addon.id))] = addon;
       });
-      var plugins = domains.map(function(domain) {
+      var builtin = hostPages.length ? [{
+        key: HOST_PAGES_KEY,
+        builtin: true,
+        domainId: hostTitle,
+        title: hostTitle,
+        version: "",
+        enabled: true,
+        error: "",
+        views: hostPages.map(function(entry) {
+          return inspectHostPage(entry, devices, current);
+        }),
+        serverViews: 0,
+        clientViews: hostPages.length,
+        slots: [],
+        slotHosts: [],
+        contributions: [],
+        issues: []
+      }] : [];
+      var plugins = builtin.concat(domains.map(function(domain) {
         var key = pluginKey(domain.id);
         var addon = addonByKey[String(domain.id)] || addonByKey[key] || null;
         var issues = [];
@@ -13979,7 +14142,7 @@ var require_views_inventory = __commonJS({
           }),
           issues: issues.concat(viewIssues)
         };
-      });
+      }));
       var totals = { plugins: plugins.length, views: 0, variants: 0, error: 0, warn: 0, info: 0 };
       plugins.forEach(function(plugin) {
         totals.views += plugin.views.length;
@@ -14010,12 +14173,23 @@ var require_views_inventory = __commonJS({
       };
     }
     function simulateView(view, display) {
+      var target = view && view.raw ? view.raw : view;
+      var builtin = !!(view && view.builtin && view.pageId);
       var fact = normalizeDisplay(display);
-      if (!fact) return { id: "default", specificity: -1, reason: "no-display", unsupported: false, whenText: "" };
-      var resolved = engine.resolveVariant(view, fact);
+      if (!fact) {
+        return {
+          id: builtin ? hostVariantLabel(view.pageId, "default") : "default",
+          specificity: -1,
+          reason: "no-display",
+          unsupported: false,
+          whenText: ""
+        };
+      }
+      var resolved = engine.resolveVariant(target, fact);
       var variant = resolved && resolved.variant ? resolved.variant : null;
+      var id = resolved ? resolved.id : "default";
       return {
-        id: resolved ? resolved.id : "default",
+        id: builtin ? hostVariantLabel(view.pageId, id) : id,
         specificity: resolved ? resolved.specificity : -1,
         reason: resolved ? resolved.reason : "no-match",
         unsupported: !!(resolved && resolved.unsupported),
@@ -14044,7 +14218,10 @@ var require_views_inventory = __commonJS({
     }
     module2.exports = {
       DEVICE_PRESETS,
+      HOST_PAGES_KEY,
       pluginKey,
+      hostPagesOf,
+      hostVariantLabel,
       variantsOf,
       normalizeDisplay,
       inspectVariants,
@@ -14113,6 +14290,9 @@ var require_views_parts = __commonJS({
             key: plugin.key + "/" + view.id,
             id: view.id,
             title: label(view.title),
+            // 宿主内置页的行要单独显示名称与图标：它们的 id 是路由名（home），名称才是「首页」。
+            builtin: !!view.builtin,
+            icon: view.icon || "",
             pluginKey: plugin.key,
             pluginTitle: pluginTitle(plugin, lang, pickTitle2),
             variants: view.variants.length,
@@ -14132,6 +14312,17 @@ var require_views_parts = __commonJS({
       var q = String(query).toLowerCase();
       var titlePart = row.title;
       return (row.id + " " + titlePart + " " + row.pluginTitle + " " + row.current).toLowerCase().indexOf(q) >= 0;
+    }
+    function iconNode(h2, name, className) {
+      if (!name) return null;
+      var icons = require_host_icons();
+      var Icon2 = icons.hostIcon(name);
+      if (!Icon2) return null;
+      return h2(Icon2, { className: className || "wbvi-ico", size: 13, "aria-hidden": "true" });
+    }
+    function variantLabel(view, id) {
+      if (!view || !view.builtin) return id;
+      return view.pageId + "." + (id === "default" ? "wide" : id);
     }
     function preview(value, max) {
       var text = String(value === void 0 || value === null ? "" : value);
@@ -14171,7 +14362,7 @@ var require_views_parts = __commonJS({
         return h2("div", {
           key: variant.id + index,
           className: "wbvi-variant",
-          "data-hit": String(variant.id === view.current),
+          "data-hit": String(variant.id === (view.currentRaw || view.current)),
           "data-ok": String(variant.ok)
         }, [
           h2("div", { key: "h", className: "wbvi-variant-h" }, [
@@ -14196,7 +14387,7 @@ var require_views_parts = __commonJS({
             return h2("tr", { key: device.id }, [
               h2("td", { key: "d", className: "mono" }, device.label || device.id),
               h2("td", { key: "s", className: "mono" }, device.width + "\xD7" + device.height),
-              h2("td", { key: "r", className: "mono " + (resolved && resolved.id !== "default" ? "hit" : "") }, resolved ? resolved.id : "\u2014")
+              h2("td", { key: "r", className: "mono " + (resolved && (resolved.id !== "default" || view.builtin) ? "hit" : "") }, resolved ? variantLabel(view, resolved.id) : "\u2014")
             ]);
           }))
         ])));
@@ -14204,10 +14395,10 @@ var require_views_parts = __commonJS({
       }
       nodes.push(h2("div", { key: "matrix", className: "wbvi-matrix" }, (deps.devices || []).map(function(device) {
         var resolved = view.raw ? engine.resolveVariant(view.raw, device) : null;
-        var hit = resolved && resolved.id !== "default";
+        var hit = resolved && (resolved.id !== "default" || view.builtin);
         return h2("div", { key: device.id, className: "wbvi-hit", "data-hit": String(!!hit) }, [
           h2("span", { key: "d", className: "wbvi-hit-name" }, (device.label || device.id) + " \xB7 " + device.width + "\xD7" + device.height),
-          h2("span", { key: "r", className: "wbvi-mono" }, resolved ? resolved.id : "\u2014")
+          h2("span", { key: "r", className: "wbvi-mono" }, resolved ? variantLabel(view, resolved.id) : "\u2014")
         ]);
       })));
       return nodes;
@@ -14215,7 +14406,7 @@ var require_views_parts = __commonJS({
     function simulator(h2, deps) {
       var view = deps.view;
       var fact = deps.fact;
-      var result = view.raw ? require_views_inventory().simulateView(view.raw, fact) : { id: "\u2014", specificity: 0, reason: "no-view", whenText: "\u2014" };
+      var result = view.raw ? require_views_inventory().simulateView(view, fact) : { id: "\u2014", specificity: 0, reason: "no-view", whenText: "\u2014" };
       var options = [{ id: "", label: deps.t("views_use_current") }].concat((deps.devices || []).map(function(item) {
         return { id: item.id, label: (item.label || item.id) + " \xB7 " + item.width + "\xD7" + item.height };
       }));
@@ -14275,6 +14466,8 @@ var require_views_parts = __commonJS({
       countBy,
       label,
       pluginTitle,
+      iconNode,
+      variantLabel,
       domainGroups,
       rowsOf,
       matchesQuery,
@@ -14431,7 +14624,7 @@ var require_views_wide = __commonJS({
             onClick: function() {
               pick(plugin.key, "");
             },
-            title: plugin.domainId + " \xB7 " + plugin.version
+            title: [plugin.domainId, plugin.version].filter(Boolean).join(" \xB7 ")
           }, [
             h2("span", { className: "wbvi-dot " + tone, key: "d" }),
             h2("span", { className: "wbvi-grow", key: "n" }, Parts.pluginTitle(plugin, lang, props.pickTitle)),
@@ -14444,7 +14637,8 @@ var require_views_wide = __commonJS({
         middle = h2("div", { className: "wbvi-pane" }, [
           h2("div", { className: "wbvi-pane-h", key: "h" }, [
             h2("span", { key: "t" }, Parts.pluginTitle(selectedPlugin, lang, props.pickTitle) + " \xB7 " + (selectedPlugin.enabled ? t("views_enabled") : t("views_disabled"))),
-            h2("span", { className: "wbvi-mono", key: "v" }, selectedPlugin.domainId + " " + selectedPlugin.version)
+            // 宿主内置页的 domainId 与标题同字，再画一遍就成「宿主内置页 · 已启用宿主内置页」。
+            selectedPlugin.builtin ? null : h2("span", { className: "wbvi-mono", key: "v" }, [selectedPlugin.domainId, selectedPlugin.version].filter(Boolean).join(" "))
           ]),
           h2("div", { className: "wbvi-pane-b plain", key: "b" }, [
             h2("table", { className: "wbvi-table", key: "tb" }, [
@@ -14471,7 +14665,10 @@ var require_views_wide = __commonJS({
                   }
                 }, [
                   h2("td", { key: "id" }, h2("span", { className: "wbvi-mono" }, item.id)),
-                  h2("td", { key: "t" }, Parts.label(item.title)),
+                  h2("td", { key: "t" }, [
+                    Parts.iconNode(h2, item.icon, "wbvi-ico"),
+                    Parts.label(item.title)
+                  ]),
                   h2("td", { key: "n" }, [
                     h2("span", { className: "wbvi-tag", key: "c" }, String(item.variants.length)),
                     item.density ? h2("span", { className: "wbvi-tag", key: "d" }, item.density) : null
@@ -14634,7 +14831,10 @@ var require_views_list = __commonJS({
         onContextMenu: onContext
       }, lp.handlers), [
         h2("span", { className: "wbh-row-main", key: "main" }, [
-          cfg.showTitle ? h2("span", { className: "wbh-row-title", key: "title" }, row.id) : null,
+          // 宿主内置页显示名称（首页/主题…）而不是路由名，图标按注册表声明取；普通插件维持原样。
+          row.builtin ? h2("span", { className: "wbh-row-title", key: "name" }, row.title) : null,
+          row.builtin ? Parts.iconNode(h2, row.icon, "wbvi-ico") : null,
+          cfg.showTitle && !row.builtin ? h2("span", { className: "wbh-row-title", key: "title" }, row.id) : null,
           h2("span", { className: "wbh-mono", key: "id" }, row.id),
           h2("span", { className: "wbh-badges", key: "badges" }, badges)
         ])
@@ -15055,7 +15255,9 @@ var require_views_pad = __commonJS({
           }
         }, [
           h2("span", { className: "wbh-row-main", key: "main" }, [
-            h2("span", { className: "wbh-row-title", key: "title" }, row.id),
+            // 宿主内置页的 id 是路由名（home），人看的是名称（首页）；普通插件仍显示视图 id。
+            row.builtin ? h2("span", { className: "wbh-row-title", key: "name" }, row.title) : null,
+            row.builtin ? Parts.iconNode(h2, row.icon, "wbvi-ico") : null,
             h2("span", { className: "wbh-mono", key: "id" }, row.id),
             h2("span", { className: "wbh-badges", key: "badges" }, badges)
           ])
@@ -20907,6 +21109,8 @@ var require_host_variants = __commonJS({
     var PAGES = {
       home: {
         id: "home",
+        titleKey: "tab_home",
+        icon: "home",
         component: HomeWide.homeWide,
         display: [
           { id: "compact", when: { maxWidth: 759 }, component: HomeCompact.homeCompact },
@@ -20915,6 +21119,8 @@ var require_host_variants = __commonJS({
       },
       data: {
         id: "data",
+        titleKey: "tab_data",
+        icon: "data",
         component: DataWide.dataWide,
         display: [
           { id: "pad", when: { maxWidth: 899 }, component: DataPad.dataPad },
@@ -20924,6 +21130,8 @@ var require_host_variants = __commonJS({
       },
       queue: {
         id: "queue",
+        titleKey: "tab_queue",
+        icon: "queue",
         component: QueueWide.queueWide,
         display: [
           { id: "pad", when: { maxWidth: 899 }, component: QueuePad.queuePad },
@@ -20934,6 +21142,8 @@ var require_host_variants = __commonJS({
       },
       addons: {
         id: "addons",
+        titleKey: "tab_addons",
+        icon: "addons",
         component: AddonsWide.addonsWide,
         display: [
           { id: "pad", when: { maxWidth: 899 }, component: AddonsPad.addonsPad },
@@ -20945,6 +21155,8 @@ var require_host_variants = __commonJS({
       },
       config: {
         id: "config",
+        titleKey: "tab_config",
+        icon: "config",
         component: SettingsWide.settingsWide,
         display: [
           { id: "pad", when: { maxWidth: 899 }, component: SettingsPad.settingsPad },
@@ -20954,6 +21166,8 @@ var require_host_variants = __commonJS({
       },
       theme: {
         id: "theme",
+        titleKey: "tab_theme",
+        icon: "theme",
         component: ThemeWide.themeWide,
         display: [
           { id: "compact", when: { maxWidth: 899 }, component: ThemeCompact.themeCompact },
@@ -20962,6 +21176,8 @@ var require_host_variants = __commonJS({
       },
       account: {
         id: "account",
+        titleKey: "tab_account",
+        icon: "account",
         component: AccountWide.accountWide,
         display: [
           { id: "compact", when: { maxWidth: 759 }, component: AccountCompact.accountCompact },
@@ -20970,6 +21186,8 @@ var require_host_variants = __commonJS({
       },
       audit: {
         id: "audit",
+        titleKey: "tab_audit",
+        icon: "audit",
         component: AuditWide.auditWide,
         display: [
           { id: "compact", when: { maxWidth: 759 }, component: AuditCompact.auditCompact },
@@ -20978,6 +21196,8 @@ var require_host_variants = __commonJS({
       },
       actions: {
         id: "actions",
+        titleKey: "tab_actions",
+        icon: "actions",
         component: ActionsWide.actionsWide,
         display: [
           { id: "compact", when: { maxWidth: 759 }, component: ActionsCompact.actionsCompact },
@@ -20986,6 +21206,8 @@ var require_host_variants = __commonJS({
       },
       views: {
         id: "views",
+        titleKey: "tab_views",
+        icon: "views",
         component: ViewsWide.viewsWide,
         display: [
           { id: "pad", when: { maxWidth: 899 }, component: ViewsPad.viewsPad },
@@ -22135,14 +22357,14 @@ var require_icons = __commonJS({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/activity.mjs
 var activity_exports = {};
 __export(activity_exports, {
-  __iconData: () => __iconData25,
+  __iconData: () => __iconData27,
   default: () => Activity
 });
-var __iconData25, Activity;
+var __iconData27, Activity;
 var init_activity = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/activity.mjs"() {
     init_createLucideIcon();
-    __iconData25 = {
+    __iconData27 = {
       name: "activity",
       size: 24,
       node: [
@@ -22155,37 +22377,37 @@ var init_activity = __esm({
         ]
       ]
     };
-    __iconData25.node;
-    Activity = createLucideIcon(__iconData25);
+    __iconData27.node;
+    Activity = createLucideIcon(__iconData27);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/chevron-left.mjs
 var chevron_left_exports = {};
 __export(chevron_left_exports, {
-  __iconData: () => __iconData26,
+  __iconData: () => __iconData28,
   default: () => ChevronLeft
 });
-var __iconData26, ChevronLeft;
+var __iconData28, ChevronLeft;
 var init_chevron_left = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/chevron-left.mjs"() {
     init_createLucideIcon();
-    __iconData26 = {
+    __iconData28 = {
       name: "chevron-left",
       size: 24,
       node: [["path", { d: "m15 18-6-6 6-6", key: "1wnfg3" }]]
     };
-    __iconData26.node;
-    ChevronLeft = createLucideIcon(__iconData26);
+    __iconData28.node;
+    ChevronLeft = createLucideIcon(__iconData28);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/funnel.mjs
-var __iconData27, Funnel;
+var __iconData29, Funnel;
 var init_funnel = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/funnel.mjs"() {
     init_createLucideIcon();
-    __iconData27 = {
+    __iconData29 = {
       name: "funnel",
       size: 24,
       node: [
@@ -22199,8 +22421,8 @@ var init_funnel = __esm({
       ],
       aliases: ["filter"]
     };
-    __iconData27.node;
-    Funnel = createLucideIcon(__iconData27);
+    __iconData29.node;
+    Funnel = createLucideIcon(__iconData29);
   }
 });
 
@@ -22218,14 +22440,14 @@ var init_filter = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/shield-off.mjs
 var shield_off_exports = {};
 __export(shield_off_exports, {
-  __iconData: () => __iconData28,
+  __iconData: () => __iconData30,
   default: () => ShieldOff
 });
-var __iconData28, ShieldOff;
+var __iconData30, ShieldOff;
 var init_shield_off = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/shield-off.mjs"() {
     init_createLucideIcon();
-    __iconData28 = {
+    __iconData30 = {
       name: "shield-off",
       size: 24,
       node: [
@@ -22246,17 +22468,17 @@ var init_shield_off = __esm({
         ]
       ]
     };
-    __iconData28.node;
-    ShieldOff = createLucideIcon(__iconData28);
+    __iconData30.node;
+    ShieldOff = createLucideIcon(__iconData30);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/wand-sparkles.mjs
-var __iconData29, WandSparkles;
+var __iconData31, WandSparkles;
 var init_wand_sparkles = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/wand-sparkles.mjs"() {
     init_createLucideIcon();
-    __iconData29 = {
+    __iconData31 = {
       name: "wand-sparkles",
       size: 24,
       node: [
@@ -22277,8 +22499,8 @@ var init_wand_sparkles = __esm({
       ],
       aliases: ["wand-2"]
     };
-    __iconData29.node;
-    WandSparkles = createLucideIcon(__iconData29);
+    __iconData31.node;
+    WandSparkles = createLucideIcon(__iconData31);
   }
 });
 
@@ -22296,14 +22518,14 @@ var init_wand_2 = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/bot.mjs
 var bot_exports = {};
 __export(bot_exports, {
-  __iconData: () => __iconData30,
+  __iconData: () => __iconData32,
   default: () => Bot
 });
-var __iconData30, Bot;
+var __iconData32, Bot;
 var init_bot = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/bot.mjs"() {
     init_createLucideIcon();
-    __iconData30 = {
+    __iconData32 = {
       name: "bot",
       size: 24,
       node: [
@@ -22315,22 +22537,22 @@ var init_bot = __esm({
         ["path", { d: "M9 13v2", key: "rq6x2g" }]
       ]
     };
-    __iconData30.node;
-    Bot = createLucideIcon(__iconData30);
+    __iconData32.node;
+    Bot = createLucideIcon(__iconData32);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/calendar-clock.mjs
 var calendar_clock_exports = {};
 __export(calendar_clock_exports, {
-  __iconData: () => __iconData31,
+  __iconData: () => __iconData33,
   default: () => CalendarClock
 });
-var __iconData31, CalendarClock;
+var __iconData33, CalendarClock;
 var init_calendar_clock = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/calendar-clock.mjs"() {
     init_createLucideIcon();
-    __iconData31 = {
+    __iconData33 = {
       name: "calendar-clock",
       size: 24,
       node: [
@@ -22342,22 +22564,22 @@ var init_calendar_clock = __esm({
         ["circle", { cx: "16", cy: "16", r: "6", key: "qoo3c4" }]
       ]
     };
-    __iconData31.node;
-    CalendarClock = createLucideIcon(__iconData31);
+    __iconData33.node;
+    CalendarClock = createLucideIcon(__iconData33);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/clock.mjs
 var clock_exports = {};
 __export(clock_exports, {
-  __iconData: () => __iconData32,
+  __iconData: () => __iconData34,
   default: () => Clock
 });
-var __iconData32, Clock;
+var __iconData34, Clock;
 var init_clock = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/clock.mjs"() {
     init_createLucideIcon();
-    __iconData32 = {
+    __iconData34 = {
       name: "clock",
       size: 24,
       node: [
@@ -22365,22 +22587,22 @@ var init_clock = __esm({
         ["path", { d: "M12 6v6l4 2", key: "mmk7yg" }]
       ]
     };
-    __iconData32.node;
-    Clock = createLucideIcon(__iconData32);
+    __iconData34.node;
+    Clock = createLucideIcon(__iconData34);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hourglass.mjs
 var hourglass_exports = {};
 __export(hourglass_exports, {
-  __iconData: () => __iconData33,
+  __iconData: () => __iconData35,
   default: () => Hourglass
 });
-var __iconData33, Hourglass;
+var __iconData35, Hourglass;
 var init_hourglass = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hourglass.mjs"() {
     init_createLucideIcon();
-    __iconData33 = {
+    __iconData35 = {
       name: "hourglass",
       size: 24,
       node: [
@@ -22402,22 +22624,22 @@ var init_hourglass = __esm({
         ]
       ]
     };
-    __iconData33.node;
-    Hourglass = createLucideIcon(__iconData33);
+    __iconData35.node;
+    Hourglass = createLucideIcon(__iconData35);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/repeat.mjs
 var repeat_exports = {};
 __export(repeat_exports, {
-  __iconData: () => __iconData34,
+  __iconData: () => __iconData36,
   default: () => Repeat
 });
-var __iconData34, Repeat;
+var __iconData36, Repeat;
 var init_repeat = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/repeat.mjs"() {
     init_createLucideIcon();
-    __iconData34 = {
+    __iconData36 = {
       name: "repeat",
       size: 24,
       node: [
@@ -22427,22 +22649,22 @@ var init_repeat = __esm({
         ["path", { d: "M21 13v1a4 4 0 0 1-4 4H3", key: "1rx37r" }]
       ]
     };
-    __iconData34.node;
-    Repeat = createLucideIcon(__iconData34);
+    __iconData36.node;
+    Repeat = createLucideIcon(__iconData36);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/send.mjs
 var send_exports = {};
 __export(send_exports, {
-  __iconData: () => __iconData35,
+  __iconData: () => __iconData37,
   default: () => Send
 });
-var __iconData35, Send;
+var __iconData37, Send;
 var init_send = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/send.mjs"() {
     init_createLucideIcon();
-    __iconData35 = {
+    __iconData37 = {
       name: "send",
       size: 24,
       node: [
@@ -22456,22 +22678,22 @@ var init_send = __esm({
         ["path", { d: "m21.854 2.147-10.94 10.939", key: "12cjpa" }]
       ]
     };
-    __iconData35.node;
-    Send = createLucideIcon(__iconData35);
+    __iconData37.node;
+    Send = createLucideIcon(__iconData37);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/sparkles.mjs
 var sparkles_exports = {};
 __export(sparkles_exports, {
-  __iconData: () => __iconData36,
+  __iconData: () => __iconData38,
   default: () => Sparkles
 });
-var __iconData36, Sparkles;
+var __iconData38, Sparkles;
 var init_sparkles = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/sparkles.mjs"() {
     init_createLucideIcon();
-    __iconData36 = {
+    __iconData38 = {
       name: "sparkles",
       size: 24,
       node: [
@@ -22488,22 +22710,22 @@ var init_sparkles = __esm({
       ],
       aliases: ["stars"]
     };
-    __iconData36.node;
-    Sparkles = createLucideIcon(__iconData36);
+    __iconData38.node;
+    Sparkles = createLucideIcon(__iconData38);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/alarm-clock.mjs
 var alarm_clock_exports = {};
 __export(alarm_clock_exports, {
-  __iconData: () => __iconData37,
+  __iconData: () => __iconData39,
   default: () => AlarmClock
 });
-var __iconData37, AlarmClock;
+var __iconData39, AlarmClock;
 var init_alarm_clock = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/alarm-clock.mjs"() {
     init_createLucideIcon();
-    __iconData37 = {
+    __iconData39 = {
       name: "alarm-clock",
       size: 24,
       node: [
@@ -22515,17 +22737,17 @@ var init_alarm_clock = __esm({
         ["path", { d: "M17.64 18.67 20 21", key: "kv2oe2" }]
       ]
     };
-    __iconData37.node;
-    AlarmClock = createLucideIcon(__iconData37);
+    __iconData39.node;
+    AlarmClock = createLucideIcon(__iconData39);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/triangle-exclamation-point.mjs
-var __iconData38, TriangleExclamationPoint;
+var __iconData40, TriangleExclamationPoint;
 var init_triangle_exclamation_point = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/triangle-exclamation-point.mjs"() {
     init_createLucideIcon();
-    __iconData38 = {
+    __iconData40 = {
       name: "triangle-exclamation-point",
       size: 24,
       node: [
@@ -22541,8 +22763,8 @@ var init_triangle_exclamation_point = __esm({
       ],
       aliases: ["alert-triangle", "triangle-alert"]
     };
-    __iconData38.node;
-    TriangleExclamationPoint = createLucideIcon(__iconData38);
+    __iconData40.node;
+    TriangleExclamationPoint = createLucideIcon(__iconData40);
   }
 });
 
@@ -22558,11 +22780,11 @@ var init_alert_triangle = __esm({
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/circle-check-big.mjs
-var __iconData39, CircleCheckBig;
+var __iconData41, CircleCheckBig;
 var init_circle_check_big = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/circle-check-big.mjs"() {
     init_createLucideIcon();
-    __iconData39 = {
+    __iconData41 = {
       name: "circle-check-big",
       size: 24,
       node: [
@@ -22571,8 +22793,8 @@ var init_circle_check_big = __esm({
       ],
       aliases: ["check-circle"]
     };
-    __iconData39.node;
-    CircleCheckBig = createLucideIcon(__iconData39);
+    __iconData41.node;
+    CircleCheckBig = createLucideIcon(__iconData41);
   }
 });
 
@@ -22590,14 +22812,14 @@ var init_check_circle = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hand.mjs
 var hand_exports = {};
 __export(hand_exports, {
-  __iconData: () => __iconData40,
+  __iconData: () => __iconData42,
   default: () => Hand
 });
-var __iconData40, Hand;
+var __iconData42, Hand;
 var init_hand = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hand.mjs"() {
     init_createLucideIcon();
-    __iconData40 = {
+    __iconData42 = {
       name: "hand",
       size: 24,
       node: [
@@ -22613,17 +22835,17 @@ var init_hand = __esm({
         ]
       ]
     };
-    __iconData40.node;
-    Hand = createLucideIcon(__iconData40);
+    __iconData42.node;
+    Hand = createLucideIcon(__iconData42);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/rotate-ccw-clock.mjs
-var __iconData41, RotateCcwClock;
+var __iconData43, RotateCcwClock;
 var init_rotate_ccw_clock = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/rotate-ccw-clock.mjs"() {
     init_createLucideIcon();
-    __iconData41 = {
+    __iconData43 = {
       name: "rotate-ccw-clock",
       size: 24,
       node: [
@@ -22633,8 +22855,8 @@ var init_rotate_ccw_clock = __esm({
       ],
       aliases: ["history"]
     };
-    __iconData41.node;
-    RotateCcwClock = createLucideIcon(__iconData41);
+    __iconData43.node;
+    RotateCcwClock = createLucideIcon(__iconData43);
   }
 });
 
@@ -22652,14 +22874,14 @@ var init_history = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layers.mjs
 var layers_exports = {};
 __export(layers_exports, {
-  __iconData: () => __iconData42,
+  __iconData: () => __iconData44,
   default: () => Layers
 });
-var __iconData42, Layers;
+var __iconData44, Layers;
 var init_layers = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layers.mjs"() {
     init_createLucideIcon();
-    __iconData42 = {
+    __iconData44 = {
       name: "layers",
       size: 24,
       node: [
@@ -22687,22 +22909,22 @@ var init_layers = __esm({
       ],
       aliases: ["layers-3"]
     };
-    __iconData42.node;
-    Layers = createLucideIcon(__iconData42);
+    __iconData44.node;
+    Layers = createLucideIcon(__iconData44);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/list.mjs
 var list_exports = {};
 __export(list_exports, {
-  __iconData: () => __iconData43,
+  __iconData: () => __iconData45,
   default: () => List
 });
-var __iconData43, List;
+var __iconData45, List;
 var init_list = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/list.mjs"() {
     init_createLucideIcon();
-    __iconData43 = {
+    __iconData45 = {
       name: "list",
       size: 24,
       node: [
@@ -22714,22 +22936,22 @@ var init_list = __esm({
         ["path", { d: "M8 19h13", key: "m83p4d" }]
       ]
     };
-    __iconData43.node;
-    List = createLucideIcon(__iconData43);
+    __iconData45.node;
+    List = createLucideIcon(__iconData45);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pencil.mjs
 var pencil_exports = {};
 __export(pencil_exports, {
-  __iconData: () => __iconData44,
+  __iconData: () => __iconData46,
   default: () => Pencil
 });
-var __iconData44, Pencil;
+var __iconData46, Pencil;
 var init_pencil = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pencil.mjs"() {
     init_createLucideIcon();
-    __iconData44 = {
+    __iconData46 = {
       name: "pencil",
       size: 24,
       node: [
@@ -22743,22 +22965,22 @@ var init_pencil = __esm({
         ["path", { d: "m15 5 4 4", key: "1mk7zo" }]
       ]
     };
-    __iconData44.node;
-    Pencil = createLucideIcon(__iconData44);
+    __iconData46.node;
+    Pencil = createLucideIcon(__iconData46);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/plus.mjs
 var plus_exports = {};
 __export(plus_exports, {
-  __iconData: () => __iconData45,
+  __iconData: () => __iconData47,
   default: () => Plus
 });
-var __iconData45, Plus;
+var __iconData47, Plus;
 var init_plus = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/plus.mjs"() {
     init_createLucideIcon();
-    __iconData45 = {
+    __iconData47 = {
       name: "plus",
       size: 24,
       node: [
@@ -22766,22 +22988,22 @@ var init_plus = __esm({
         ["path", { d: "M12 5v14", key: "s699le" }]
       ]
     };
-    __iconData45.node;
-    Plus = createLucideIcon(__iconData45);
+    __iconData47.node;
+    Plus = createLucideIcon(__iconData47);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/play.mjs
 var play_exports = {};
 __export(play_exports, {
-  __iconData: () => __iconData46,
+  __iconData: () => __iconData48,
   default: () => Play
 });
-var __iconData46, Play;
+var __iconData48, Play;
 var init_play = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/play.mjs"() {
     init_createLucideIcon();
-    __iconData46 = {
+    __iconData48 = {
       name: "play",
       size: 24,
       node: [
@@ -22794,22 +23016,22 @@ var init_play = __esm({
         ]
       ]
     };
-    __iconData46.node;
-    Play = createLucideIcon(__iconData46);
+    __iconData48.node;
+    Play = createLucideIcon(__iconData48);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/power.mjs
 var power_exports = {};
 __export(power_exports, {
-  __iconData: () => __iconData47,
+  __iconData: () => __iconData49,
   default: () => Power
 });
-var __iconData47, Power;
+var __iconData49, Power;
 var init_power = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/power.mjs"() {
     init_createLucideIcon();
-    __iconData47 = {
+    __iconData49 = {
       name: "power",
       size: 24,
       node: [
@@ -22817,22 +23039,22 @@ var init_power = __esm({
         ["path", { d: "M18.4 6.6a9 9 0 1 1-12.77.04", key: "obofu9" }]
       ]
     };
-    __iconData47.node;
-    Power = createLucideIcon(__iconData47);
+    __iconData49.node;
+    Power = createLucideIcon(__iconData49);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/power-off.mjs
 var power_off_exports = {};
 __export(power_off_exports, {
-  __iconData: () => __iconData48,
+  __iconData: () => __iconData50,
   default: () => PowerOff
 });
-var __iconData48, PowerOff;
+var __iconData50, PowerOff;
 var init_power_off = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/power-off.mjs"() {
     init_createLucideIcon();
-    __iconData48 = {
+    __iconData50 = {
       name: "power-off",
       size: 24,
       node: [
@@ -22842,22 +23064,22 @@ var init_power_off = __esm({
         ["path", { d: "m2 2 20 20", key: "1ooewy" }]
       ]
     };
-    __iconData48.node;
-    PowerOff = createLucideIcon(__iconData48);
+    __iconData50.node;
+    PowerOff = createLucideIcon(__iconData50);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/radio.mjs
 var radio_exports = {};
 __export(radio_exports, {
-  __iconData: () => __iconData49,
+  __iconData: () => __iconData51,
   default: () => Radio
 });
-var __iconData49, Radio;
+var __iconData51, Radio;
 var init_radio = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/radio.mjs"() {
     init_createLucideIcon();
-    __iconData49 = {
+    __iconData51 = {
       name: "radio",
       size: 24,
       node: [
@@ -22868,22 +23090,22 @@ var init_radio = __esm({
         ["circle", { cx: "12", cy: "12", r: "2", key: "1c9p78" }]
       ]
     };
-    __iconData49.node;
-    Radio = createLucideIcon(__iconData49);
+    __iconData51.node;
+    Radio = createLucideIcon(__iconData51);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/skip-forward.mjs
 var skip_forward_exports = {};
 __export(skip_forward_exports, {
-  __iconData: () => __iconData50,
+  __iconData: () => __iconData52,
   default: () => SkipForward
 });
-var __iconData50, SkipForward;
+var __iconData52, SkipForward;
 var init_skip_forward = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/skip-forward.mjs"() {
     init_createLucideIcon();
-    __iconData50 = {
+    __iconData52 = {
       name: "skip-forward",
       size: 24,
       node: [
@@ -22897,22 +23119,22 @@ var init_skip_forward = __esm({
         ]
       ]
     };
-    __iconData50.node;
-    SkipForward = createLucideIcon(__iconData50);
+    __iconData52.node;
+    SkipForward = createLucideIcon(__iconData52);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/timer.mjs
 var timer_exports = {};
 __export(timer_exports, {
-  __iconData: () => __iconData51,
+  __iconData: () => __iconData53,
   default: () => Timer
 });
-var __iconData51, Timer;
+var __iconData53, Timer;
 var init_timer = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/timer.mjs"() {
     init_createLucideIcon();
-    __iconData51 = {
+    __iconData53 = {
       name: "timer",
       size: 24,
       node: [
@@ -22921,17 +23143,17 @@ var init_timer = __esm({
         ["circle", { cx: "12", cy: "14", r: "8", key: "1e1u0o" }]
       ]
     };
-    __iconData51.node;
-    Timer = createLucideIcon(__iconData51);
+    __iconData53.node;
+    Timer = createLucideIcon(__iconData53);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/trash.mjs
-var __iconData52, Trash;
+var __iconData54, Trash;
 var init_trash = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/trash.mjs"() {
     init_createLucideIcon();
-    __iconData52 = {
+    __iconData54 = {
       name: "trash",
       size: 24,
       node: [
@@ -22943,8 +23165,8 @@ var init_trash = __esm({
       ],
       aliases: ["trash-2"]
     };
-    __iconData52.node;
-    Trash = createLucideIcon(__iconData52);
+    __iconData54.node;
+    Trash = createLucideIcon(__iconData54);
   }
 });
 
@@ -28195,14 +28417,14 @@ var require_button = __commonJS({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/user.mjs
 var user_exports = {};
 __export(user_exports, {
-  __iconData: () => __iconData53,
+  __iconData: () => __iconData55,
   default: () => User
 });
-var __iconData53, User;
+var __iconData55, User;
 var init_user = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/user.mjs"() {
     init_createLucideIcon();
-    __iconData53 = {
+    __iconData55 = {
       name: "user",
       size: 24,
       node: [
@@ -28210,17 +28432,17 @@ var init_user = __esm({
         ["circle", { cx: "12", cy: "7", r: "4", key: "17ys0d" }]
       ]
     };
-    __iconData53.node;
-    User = createLucideIcon(__iconData53);
+    __iconData55.node;
+    User = createLucideIcon(__iconData55);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/circle-x.mjs
-var __iconData54, CircleX;
+var __iconData56, CircleX;
 var init_circle_x = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/circle-x.mjs"() {
     init_createLucideIcon();
-    __iconData54 = {
+    __iconData56 = {
       name: "circle-x",
       size: 24,
       node: [
@@ -28230,8 +28452,8 @@ var init_circle_x = __esm({
       ],
       aliases: ["x-circle"]
     };
-    __iconData54.node;
-    CircleX = createLucideIcon(__iconData54);
+    __iconData56.node;
+    CircleX = createLucideIcon(__iconData56);
   }
 });
 
@@ -28249,14 +28471,14 @@ var init_x_circle = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eye.mjs
 var eye_exports = {};
 __export(eye_exports, {
-  __iconData: () => __iconData55,
+  __iconData: () => __iconData57,
   default: () => Eye
 });
-var __iconData55, Eye;
+var __iconData57, Eye;
 var init_eye = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eye.mjs"() {
     init_createLucideIcon();
-    __iconData55 = {
+    __iconData57 = {
       name: "eye",
       size: 24,
       node: [
@@ -28270,22 +28492,22 @@ var init_eye = __esm({
         ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
       ]
     };
-    __iconData55.node;
-    Eye = createLucideIcon(__iconData55);
+    __iconData57.node;
+    Eye = createLucideIcon(__iconData57);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-right.mjs
 var arrow_right_exports = {};
 __export(arrow_right_exports, {
-  __iconData: () => __iconData56,
+  __iconData: () => __iconData58,
   default: () => ArrowRight
 });
-var __iconData56, ArrowRight;
+var __iconData58, ArrowRight;
 var init_arrow_right = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-right.mjs"() {
     init_createLucideIcon();
-    __iconData56 = {
+    __iconData58 = {
       name: "arrow-right",
       size: 24,
       node: [
@@ -28293,17 +28515,17 @@ var init_arrow_right = __esm({
         ["path", { d: "m12 5 7 7-7 7", key: "xquz4c" }]
       ]
     };
-    __iconData56.node;
-    ArrowRight = createLucideIcon(__iconData56);
+    __iconData58.node;
+    ArrowRight = createLucideIcon(__iconData58);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/code-xml.mjs
-var __iconData57, CodeXml;
+var __iconData59, CodeXml;
 var init_code_xml = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/code-xml.mjs"() {
     init_createLucideIcon();
-    __iconData57 = {
+    __iconData59 = {
       name: "code-xml",
       size: 24,
       node: [
@@ -28313,8 +28535,8 @@ var init_code_xml = __esm({
       ],
       aliases: ["code-2"]
     };
-    __iconData57.node;
-    CodeXml = createLucideIcon(__iconData57);
+    __iconData59.node;
+    CodeXml = createLucideIcon(__iconData59);
   }
 });
 
@@ -28332,14 +28554,14 @@ var init_code_2 = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pilcrow.mjs
 var pilcrow_exports = {};
 __export(pilcrow_exports, {
-  __iconData: () => __iconData58,
+  __iconData: () => __iconData60,
   default: () => Pilcrow
 });
-var __iconData58, Pilcrow;
+var __iconData60, Pilcrow;
 var init_pilcrow = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pilcrow.mjs"() {
     init_createLucideIcon();
-    __iconData58 = {
+    __iconData60 = {
       name: "pilcrow",
       size: 24,
       node: [
@@ -28348,8 +28570,8 @@ var init_pilcrow = __esm({
         ["path", { d: "M19 4H9.5a4.5 4.5 0 0 0 0 9H13", key: "sh4n9v" }]
       ]
     };
-    __iconData58.node;
-    Pilcrow = createLucideIcon(__iconData58);
+    __iconData60.node;
+    Pilcrow = createLucideIcon(__iconData60);
   }
 });
 
@@ -30489,14 +30711,14 @@ var require_search_picker = __commonJS({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eye-off.mjs
 var eye_off_exports = {};
 __export(eye_off_exports, {
-  __iconData: () => __iconData59,
+  __iconData: () => __iconData61,
   default: () => EyeOff
 });
-var __iconData59, EyeOff;
+var __iconData61, EyeOff;
 var init_eye_off = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eye-off.mjs"() {
     init_createLucideIcon();
-    __iconData59 = {
+    __iconData61 = {
       name: "eye-off",
       size: 24,
       node: [
@@ -30518,8 +30740,8 @@ var init_eye_off = __esm({
         ["path", { d: "m2 2 20 20", key: "1ooewy" }]
       ]
     };
-    __iconData59.node;
-    EyeOff = createLucideIcon(__iconData59);
+    __iconData61.node;
+    EyeOff = createLucideIcon(__iconData61);
   }
 });
 
@@ -33837,6 +34059,12 @@ var require_views_styles = __commonJS({
       ".wbvi-row:focus-visible td{box-shadow:inset 0 0 0 2px var(--wb-accent)}",
       ".wbvi-row:focus-visible{background:var(--wb-surface)}",
       ".wbvi-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--wb-muted)}",
+      // 宿主内置页行前的语义图标：颜色落在 svg 上（表格里的 span 会被宿主基座压成正文色）。
+      ".wbvi-ico{display:inline-block;margin-right:6px;vertical-align:-2px;flex:none;color:var(--wb-muted,color-mix(in oklab,currentColor 58%,transparent))}",
+      // 宿主页（.wbvi）挂在 DSH 主面板里，不在 .wb-root 之内，而 --wb-* 只在 .wb-root 上定义：
+      // 不补这份映射，页面里所有 var(--wb-*) 会整条失效（边框消失、次要文字掉回正文色）。
+      // 取值与 styles.cjs 的 .wb-root 保持同一份映射，这里只定义变量、不改任何布局。
+      ".wbvi{--wb-line:var(--dsw-alias-border-l2,color-mix(in oklab,currentColor 16%,transparent));--wb-surface:var(--dsw-alias-bg-layer-1,color-mix(in oklab,currentColor 4%,transparent));--wb-text:var(--dsw-alias-label-primary,currentColor);--wb-card:var(--dsw-alias-bg-layer-1,var(--dsw-alias-bg-layer-2,color-mix(in oklab,currentColor 6%,transparent)));--wb-accent:var(--dsw-alias-brand-primary,#11a89b);--wb-muted:var(--dsw-alias-label-secondary,color-mix(in oklab,currentColor 58%,transparent));--wb-ok:var(--dsw-alias-state-success-primary,#18a058);--wb-warn:var(--dsw-alias-state-warn-primary,var(--dsw-alias-state-warning-primary,#d48806));--wb-danger:var(--dsw-alias-state-error-primary,#e5484d)}",
       ".wbvi-tag{display:inline-block;border:1px solid var(--wb-line);border-radius:6px;padding:0 5px;font-size:12px;line-height:1.6;color:var(--wb-muted);margin-right:4px}",
       ".wbvi-tag.err{border-color:var(--wb-danger);color:var(--wb-danger)} .wbvi-tag.warn{border-color:var(--wb-warn);color:var(--wb-warn)}",
       ".wbvi-tabs{display:flex;gap:4px}",
@@ -33898,11 +34126,20 @@ var require_inventory_page = __commonJS({
         return snapshot ? snapshot() : {};
       }, [snapshot, storeVersion2]);
       var model = React.useMemo(function() {
-        return inventory.buildInventory(Object.assign({ lang }, raw));
-      }, [raw, lang]);
+        var hostPages = inventory.hostPagesOf(HostVariants2.PAGES, { t });
+        return inventory.buildInventory(Object.assign({
+          lang,
+          hostPages,
+          hostPagesTitle: t("host_pages_group")
+        }, raw));
+      }, [raw, lang, storeVersion2, t]);
       var plugins = model.plugins;
+      var firstReal = null;
+      plugins.forEach(function(item) {
+        if (!firstReal && !item.builtin) firstReal = item;
+      });
       var state = React.useState({
-        plugin: plugins.length ? plugins[0].key : "",
+        plugin: firstReal ? firstReal.key : plugins.length ? plugins[0].key : "",
         view: "",
         device: "",
         tab: "variants",

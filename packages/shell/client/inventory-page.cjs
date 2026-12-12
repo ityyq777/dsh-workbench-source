@@ -38,10 +38,23 @@ module.exports = function InventoryPage(deps) {
   var storeVersion = deps.storeVersion;
   // store 版本变了就重取：插件注册晚于挂载时不能把旧快照缓存住。
   var raw = React.useMemo(function () { return snapshot ? snapshot() : {}; }, [snapshot, storeVersion]);
-  var model = React.useMemo(function () { return inventory.buildInventory(Object.assign({ lang: lang }, raw)); }, [raw, lang]);
+  var model = React.useMemo(function () {
+    // 宿主内置页既不是服务端域也不是客户端 addon，注册表也不在 snapshot 里：这里把
+    // host-variants 的 PAGES 翻成聚合层认的条目传进去。标题走 titleKey（locale 的 tab_*）、
+    // 图标走 icon（host-icons），两处都是单一来源，本页不再自己拼名称或兜底首字母。
+    var hostPages = inventory.hostPagesOf(HostVariants.PAGES, { t: t });
+    return inventory.buildInventory(Object.assign({
+      lang: lang,
+      hostPages: hostPages,
+      hostPagesTitle: t("host_pages_group"),
+    }, raw));
+  }, [raw, lang, storeVersion, t]);
   var plugins = model.plugins;
+  // 默认停在第一个业务插件上：宿主内置页置顶是为了让人看见它，不是为了让诊断台一进来就选中它。
+  var firstReal = null;
+  plugins.forEach(function (item) { if (!firstReal && !item.builtin) firstReal = item; });
   var state = React.useState({
-    plugin: plugins.length ? plugins[0].key : "",
+    plugin: firstReal ? firstReal.key : plugins.length ? plugins[0].key : "",
     view: "",
     device: "",
     tab: "variants",
