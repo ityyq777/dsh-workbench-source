@@ -4414,7 +4414,7 @@ function definition() {
   var tab = makeTab(React);
   return {
     id: ADDON_ID,
-    version: "0.4.20",
+    version: "0.4.21",
     icon: tab("megaphone"),
     views: [
       {

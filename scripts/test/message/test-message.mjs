@@ -131,7 +131,9 @@ try {
   // 8. 配置：声明交给宿主，旧 action 仍是可用兼容层。
   // 8.1 声明本身必须合法（宿主 register 在 setup 之前就校验过一遍，这里再自证一次）。
   const { configDecl } = await import("../../../packages/addons/message/lib/infra/config.js");
-  const decl = configDecl();
+  const { normalizeConfigDecl } = await import("../../../packages/shell/lib/config/config-center.js");
+  // 声明是一条 nodes 序列，宿主的注册与校验都会先归一化成 groups/items。
+  const decl = normalizeConfigDecl("wb-addon-message", configDecl());
   assert(decl.groups.length === 8, "配置分组 8 个（提醒/显示两个容器下各带子组），实际 " + decl.groups.length);
   assert(decl.groups.filter((g) => !g.parent).length === 3, "顶层分组 3 个，实际 " + decl.groups.filter((g) => !g.parent).length);
   assert(decl.items.length === 15, "配置项 15 条，实际 " + decl.items.length);

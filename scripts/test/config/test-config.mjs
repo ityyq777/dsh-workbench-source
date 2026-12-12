@@ -15,7 +15,7 @@
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { validateConfigDecl } from "../../../packages/shell/lib/config/config-center.js";
+import { normalizeConfigDecl, validateConfigDecl } from "../../../packages/shell/lib/config/config-center.js";
 
 function assert(cond, msg) { if (!cond) throw new Error("ASSERT: " + msg); }
 
@@ -42,7 +42,8 @@ for (const entry of DOMAINS) {
   const mod = await import(join(ROOT, entry.mod));
   assert(typeof mod.configDecl === "function", entry.domain + " 必须导出 configDecl()");
 
-  const decl = mod.configDecl();
+  // 声明可以是 groups/items 两张表，也可以是一条 nodes 序列；统一归一化后再按同一套规则验。
+  const decl = normalizeConfigDecl(entry.domain, mod.configDecl());
   // 1. 宿主校验器是唯一裁判：分组、控件类型、默认值、选项、范围约束都在这里拦。
   validateConfigDecl(entry.domain, decl);
 

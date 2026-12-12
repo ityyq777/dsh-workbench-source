@@ -11,6 +11,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  CONFIG_GROUPS,
+  CONFIG_ITEMS,
+  CONFIG_NODES,
   DOMAIN,
   bindHostConfig,
   configDecl,
@@ -71,35 +74,45 @@ function hostApi(values) {
 
 test('configDecl 是一份能通过宿主校验的声明', () => {
   const decl = configDecl();
-  assert.ok(Array.isArray(decl.groups) && decl.groups.length > 0, 'groups 不能为空');
-  assert.ok(Array.isArray(decl.items) && decl.items.length > 0, 'items 不能为空');
+  // 统一节点声明：组与项在同一条数组里，数组顺序就是配置页的渲染顺序。
+  assert.ok(Array.isArray(decl.nodes) && decl.nodes.length > 0, 'nodes 不能为空');
+  assert.ok(decl.groups === undefined && decl.items === undefined, '不应再同时给 groups/items 两张表');
+  assert.deepEqual(
+    decl.nodes.map((node) => node.kind + ':' + node.key),
+    CONFIG_NODES.map((node) => node.kind + ':' + node.id),
+    'nodes 的顺序与 CONFIG_NODES 一致',
+  );
+  const groups = decl.nodes.filter((node) => node.kind === 'group');
+  const items = decl.nodes.filter((node) => node.kind === 'item');
+  assert.ok(groups.length > 0 && items.length > 0, '组与项都要有');
 
-  const groupKeys = decl.groups.map((g) => g.key);
-  assert.deepEqual(groupKeys, ['reading', 'display', 'images', 'read', 'list', 'autosync', 'debug']);
+  const groupKeys = groups.map((g) => g.key);
+  assert.deepEqual(groupKeys, CONFIG_GROUPS.map((g) => g.id));
   // 分组可以再套分组：上级必须存在，且链上不能成环。
-  for (const group of decl.groups) {
+  for (const group of groups) {
     if (!group.parent) continue;
     assert.ok(groupKeys.includes(group.parent), group.key + ' 的上级不存在：' + group.parent);
     assert.notEqual(group.parent, group.key, group.key + ' 不能以自己为上级');
   }
   assert.equal(new Set(groupKeys).size, groupKeys.length, 'group key 必须唯一');
-  for (const group of decl.groups) {
+  for (const group of groups) {
     assert.ok(group.key, 'group key 不能为空');
     assert.ok(group.title, group.key + ' 需要 title');
   }
 
-  const itemKeys = decl.items.map((item) => item.key);
-  assert.deepEqual(itemKeys, Object.keys(DEFAULTS));
+  const itemKeys = items.map((item) => item.key);
+  assert.deepEqual(itemKeys, CONFIG_ITEMS.map((item) => item.id));
   assert.equal(new Set(itemKeys).size, itemKeys.length, 'item key 必须唯一');
   const UI_TYPES = ['switch', 'slider', 'input', 'textarea', 'select', 'multiselect', 'modules'];
   const VALUE_TYPES = ['boolean', 'number', 'string', 'string[]'];
-  for (const [index, item] of decl.items.entries()) {
+  for (const item of items) {
     assert.ok(item.key, 'item key 不能为空');
     assert.ok(item.name, item.key + ' 需要 name');
     assert.ok(groupKeys.includes(item.group), item.key + ' 的 group 不存在的：' + item.group);
     assert.ok(UI_TYPES.includes(item.uiType), item.key + ' 的 uiType 不受支持：' + item.uiType);
     assert.ok(VALUE_TYPES.includes(item.valueType), item.key + ' 的 valueType 不受支持：' + item.valueType);
-    assert.equal(item.order, index, item.key + ' 的 order 应等于声明顺序');
+    // order 由宿主按 nodes 下标写入，插件声明里不该自己带。
+    assert.equal(item.order, undefined, item.key + ' 不该自带 order');
     assert.notEqual(item.default, undefined, item.key + ' 需要 default');
     assert.equal(typeof item.default, item.valueType === 'boolean' ? 'boolean' : item.valueType, item.key + ' 的 default 与 valueType 不一致');
 
@@ -122,9 +135,9 @@ test('configDecl 是一份能通过宿主校验的声明', () => {
     }
   }
 
-  const pageSize = decl.items.find((item) => item.key === 'list.pageSize');
+  const pageSize = items.find((item) => item.key === 'list.pageSize');
   assert.deepEqual([pageSize.uiType, pageSize.valueType, pageSize.min, pageSize.max], ['slider', 'number', 10, 50]);
-  const mode = decl.items.find((item) => item.key === 'autosync.mode');
+  const mode = items.find((item) => item.key === 'autosync.mode');
   assert.deepEqual(mode.options, [
     { value: 'interval', label: '定时循环' },
     { value: 'idle', label: 'IMAP 推送' },

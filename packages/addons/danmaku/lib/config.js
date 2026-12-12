@@ -1,33 +1,21 @@
 "use strict";
-// 配置项元数据与读取：ITEMS / GROUPS 仍是唯一事实源；「配置项的值」与「配置方案」
-// 由宿主统一配置中心维护（表 host_config_scheme），本插件只在内存里缓存当前生效值。
-// 插件不再建自己的 <域>_config_scheme 表，也不再读写 meta 里的覆盖项。
-// GROUPS 支持 parent 形成多级分组（子组 id 统一写作「父组.含义」），只影响配置页
-// 的层级导航，不改变配置项的取值与读取路径。
+// 配置项元数据与读取：CONFIG_NODES 是唯一事实源——组是配置页的一张卡、项是卡里的
+// 一行，两者写在同一份数组里，宿主按数组顺序渲染，组节点后面紧跟它的直属项；
+// CONFIG_GROUPS / CONFIG_ITEMS 只是这份表的两个筛选视图，不再维护第二张表。
+// 「配置项的值」与「配置方案」由宿主统一配置中心维护（表 host_config_scheme），
+// 本插件只在内存里缓存当前生效值。插件不建自己的 <域>_config_scheme 表，也不再
+// 读写 meta 里的覆盖项。组节点支持 parent 形成多级分组（子组 id 统一写作
+// 「父组.含义」），只影响配置页的层级导航，不改变配置项的取值与读取路径。
 
 export const DOMAIN = "wb-addon-danmaku";
 export const SCHEMA_VERSION = 1;
 
-export const GROUPS = [
+export const CONFIG_NODES = [
   // 顶层组收敛为「播放 / 外观 / 桌面」，子组只承担细分归位；有直属项的组保持原 id。
-  { id: "player", zh: "播放", en: "Playback" },
-  { id: "player.rotation", parent: "player", zh: "轮播节奏", en: "Rotation pacing" },
-  { id: "look", zh: "外观", en: "Appearance" },
-  { id: "look.scroll", parent: "look", zh: "滚动与布局", en: "Scroll & layout" },
-  { id: "look.text", parent: "look", zh: "文字", en: "Text" },
-  { id: "look.motion", parent: "look", zh: "动效", en: "Motion" },
-  { id: "desktop", zh: "桌面", en: "Desktop" },
-];
-
-export const ITEMS = [
+  // 每个组节点后面紧跟它的直属项，数组顺序就是配置页的渲染顺序。
+  { kind: "group", id: "player", zh: "播放", en: "Playback" },
   {
-    // 底色归属主自己：宿主进弹幕页时读这一项，true 才把页面外壳换成只剩主题底层。
-    id: "ui.pageTransparent", group: "look", type: "bool", surface: "ui", apply: "mount", default: false,
-    zh: "背景透明", en: "Transparent background",
-    hintZh: "打开后弹幕页只留主题底层，皮肤壁纸透出来；播放区与列表仍有自己的底色",
-    hintEn: "When on, the page keeps only the base layer so the skin wallpaper shows through; the player and list keep their own background",
-  },
-  {
+    kind: "item",
     id: "enabled",
     group: "player",
     type: "bool",
@@ -40,6 +28,7 @@ export const ITEMS = [
     hintEn: "Turns off both the in-app and desktop layers; the library is kept.",
   },
   {
+    kind: "item",
     id: "surface",
     group: "player",
     type: "enum",
@@ -57,7 +46,9 @@ export const ITEMS = [
     hintZh: "DSH 窗口层始终跟随应用；选「桌面」或「两端」会启动独立透明窗覆盖所有屏幕，首次可能需要下载 Electron 运行时。",
     hintEn: "The DSH layer follows the app window; Desktop or Both starts a transparent always-on-top layer (may download the Electron runtime on first use).",
   },
+  { kind: "group", id: "player.rotation", parent: "player", zh: "轮播节奏", en: "Rotation pacing" },
   {
+    kind: "item",
     id: "intervalMs",
     group: "player.rotation",
     type: "int",
@@ -72,6 +63,7 @@ export const ITEMS = [
     hintEn: "Gap between two danmaku; a small library feels denser.",
   },
   {
+    kind: "item",
     id: "order",
     group: "player.rotation",
     type: "enum",
@@ -87,7 +79,23 @@ export const ITEMS = [
     hintZh: "随机模式用洗牌袋：一轮内每条只出现一次。",
     hintEn: "Shuffle uses a bag: each line appears once per round.",
   },
+  { kind: "group", id: "look", zh: "外观", en: "Appearance" },
   {
+    kind: "item",
+    // 底色归属主自己：宿主进弹幕页时读这一项，true 才把页面外壳换成只剩主题底层。
+    id: "ui.pageTransparent",
+    group: "look",
+    type: "bool",
+    surface: "ui",
+    apply: "mount",
+    default: false,
+    zh: "背景透明", en: "Transparent background",
+    hintZh: "打开后弹幕页只留主题底层，皮肤壁纸透出来；播放区与列表仍有自己的底色",
+    hintEn: "When on, the page keeps only the base layer so the skin wallpaper shows through; the player and list keep their own background",
+  },
+  { kind: "group", id: "look.scroll", parent: "look", zh: "滚动与布局", en: "Scroll & layout" },
+  {
+    kind: "item",
     id: "speed",
     group: "look.scroll",
     type: "int",
@@ -102,6 +110,7 @@ export const ITEMS = [
     hintEn: "Constant speed, so longer lines take longer to cross.",
   },
   {
+    kind: "item",
     id: "lanes",
     group: "look.scroll",
     type: "int",
@@ -116,6 +125,7 @@ export const ITEMS = [
     hintEn: "How many rows can be in flight; lane height shrinks on short screens.",
   },
   {
+    kind: "item",
     id: "band",
     group: "look.scroll",
     type: "enum",
@@ -132,7 +142,9 @@ export const ITEMS = [
     hintZh: "只想当氛围时用整屏；不想压住内容时用上半屏或下半屏。",
     hintEn: "Whole screen is ambient; a half band keeps content readable.",
   },
+  { kind: "group", id: "look.text", parent: "look", zh: "文字", en: "Text" },
   {
+    kind: "item",
     id: "fontSize",
     group: "look.text",
     type: "int",
@@ -147,6 +159,7 @@ export const ITEMS = [
     hintEn: "Works with opacity; the desktop layer follows too.",
   },
   {
+    kind: "item",
     id: "opacity",
     group: "look.text",
     type: "number",
@@ -160,7 +173,9 @@ export const ITEMS = [
     hintZh: "0.2 很淡，1 完全不透明。",
     hintEn: "0.2 is faint, 1 is fully opaque.",
   },
+  { kind: "group", id: "look.motion", parent: "look", zh: "动效", en: "Motion" },
   {
+    kind: "item",
     id: "motion",
     group: "look.motion",
     type: "enum",
@@ -177,6 +192,7 @@ export const ITEMS = [
     hintEn: "With reduced motion, lines fade in place instead of flying.",
   },
   {
+    kind: "item",
     id: "pauseOnInput",
     group: "look.motion",
     type: "bool",
@@ -188,7 +204,9 @@ export const ITEMS = [
     hintZh: "在输入框里打字时暂停，停手 3 秒或移开焦点后自动继续；只是点一下输入框不会暂停。",
     hintEn: "Pauses while you type, resumes 3s after you stop or when focus leaves. Clicking an input alone does not pause.",
   },
+  { kind: "group", id: "desktop", zh: "桌面", en: "Desktop" },
   {
+    kind: "item",
     id: "desktopDisplays",
     group: "desktop",
     type: "enum",
@@ -206,7 +224,13 @@ export const ITEMS = [
   },
 ];
 
-const ITEM_BY_ID = new Map(ITEMS.map((item) => [item.id, item]));
+// 两个筛选视图供读取路径与诊断快照使用；顺序沿用节点表次序，不另立事实源。
+export const CONFIG_GROUPS = CONFIG_NODES.filter((node) => node.kind === "group")
+  .map((node) => { const copy = Object.assign({}, node); delete copy.kind; return copy; });
+export const CONFIG_ITEMS = CONFIG_NODES.filter((node) => node.kind === "item")
+  .map((node) => { const copy = Object.assign({}, node); delete copy.kind; return copy; });
+
+const ITEM_BY_ID = new Map(CONFIG_ITEMS.map((item) => [item.id, item]));
 
 // ── 宿主统一配置中心 ───────────────────────────────────────────────────────
 
@@ -217,7 +241,7 @@ let unsubscribe = null;
 let cache = null;
 
 /**
- * 旧 ITEMS.type → 宿主 DomainConfigDecl 的 uiType / valueType。
+ * 节点上的 type → 宿主 DomainConfigDecl 的 uiType / valueType。
  * 注意：小数项不能声明成 slider——宿主对 slider 一律取整（0.92 会被抹成 1），
  * 所以 number 走 input 控件 + step 0.01，由宿主按 valueType=number 校验范围。
  */
@@ -232,38 +256,44 @@ function declTypes(item) {
 }
 
 /**
+ * 单个项节点 → 宿主 DomainConfigDecl 的 item 字段。
+ * 不含 order：宿主按 nodes 的数组下标决定渲染顺序，不另写一份顺序。
+ */
+function declItem(item) {
+  const types = declTypes(item);
+  const decl = {
+    key: item.id,
+    name: item.zh,
+    description: item.hintZh || "",
+    group: item.group,
+    uiType: types.uiType,
+    valueType: types.valueType,
+    default: item.default,
+  };
+  if (typeof item.min === "number") decl.min = item.min;
+  if (typeof item.max === "number") decl.max = item.max;
+  if (types.valueType === "number") decl.step = types.uiType === "slider" ? 1 : 0.01;
+  if (Array.isArray(item.values) && item.values.length) {
+    decl.options = item.values.map((option) => ({ value: option.value, label: option.zh }));
+  }
+  return decl;
+}
+
+/**
  * 声明给宿主统一配置中心：registerDomain({ config: configDecl() })。
- * 完全由 ITEMS / GROUPS 映射，不另立一套事实源；宿主据此渲染配置页并校验写入。
+ * 完全由 CONFIG_NODES 映射，不另立一套事实源；宿主按 nodes 的数组顺序渲染卡片
+ * 与行、决定层级（组靠 parent 归位），并据此校验写入。
  */
 export function configDecl() {
-  // parent 原样透传给宿主（缺省即顶层），分组顺序沿用 GROUPS 数组次序。
-  const groups = GROUPS.map((group, index) => ({
-    key: group.id,
-    title: group.zh,
-    order: index + 1,
-    parent: group.parent,
-  }));
-  const items = ITEMS.map((item, index) => {
-    const types = declTypes(item);
-    const decl = {
-      key: item.id,
-      name: item.zh,
-      description: item.hintZh || "",
-      group: item.group,
-      uiType: types.uiType,
-      valueType: types.valueType,
-      order: index + 1,
-      default: item.default,
-    };
-    if (typeof item.min === "number") decl.min = item.min;
-    if (typeof item.max === "number") decl.max = item.max;
-    if (types.valueType === "number") decl.step = types.uiType === "slider" ? 1 : 0.01;
-    if (Array.isArray(item.values) && item.values.length) {
-      decl.options = item.values.map((option) => ({ value: option.value, label: option.zh }));
+  // 顺序即数组下标：组节点后紧跟它的直属项，宿主按下标填 order。
+  const nodes = CONFIG_NODES.map((node) => {
+    if (node.kind === "group") {
+      // parent 原样透传给宿主（缺省即顶层）。
+      return { kind: "group", key: node.id, title: node.zh, parent: node.parent };
     }
-    return decl;
+    return Object.assign({ kind: "item" }, declItem(node));
   });
-  return { groups, items };
+  return { nodes };
 }
 
 /**
@@ -357,7 +387,7 @@ function readState() {
   const values = Object.create(null);
   const overrides = Object.create(null);
   const warnings = [];
-  for (const item of ITEMS) values[item.id] = item.default;
+  for (const item of CONFIG_ITEMS) values[item.id] = item.default;
   if (hostConfig) {
     let raw = null;
     try {
@@ -379,7 +409,7 @@ function readState() {
     }
   }
   // 覆盖项按「生效值 ≠ 声明默认值」推断：宿主句柄不暴露覆盖项明细，这里只求兼容旧读法。
-  for (const item of ITEMS) {
+  for (const item of CONFIG_ITEMS) {
     if (JSON.stringify(values[item.id]) !== JSON.stringify(item.default)) overrides[item.id] = values[item.id];
   }
   let scheme = null;
@@ -413,8 +443,8 @@ export function configState() {
     domain: DOMAIN,
     schemaVersion: SCHEMA_VERSION,
     host: Boolean(hostConfig),
-    groups: GROUPS,
-    items: ITEMS.map(publicItem),
+    groups: CONFIG_GROUPS,
+    items: CONFIG_ITEMS.map(publicItem),
     values: loaded.values,
     overrides: loaded.overrides,
     warnings: loaded.warnings,

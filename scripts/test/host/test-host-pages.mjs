@@ -157,7 +157,7 @@ assert.equal(rowCount(renderDomainPane()), 2, "条件满足后插件配置项回
 // 根视图只列顶层分组入口，不预先铺开所有配置行。
 const rootPaneHtml = renderDomainPane({ initialKey: "" });
 assert.equal(rowCount(rootPaneHtml), 0, "根视图不应直接铺开配置行");
-assert.ok(rootPaneHtml.includes("wbh-cfg-tree") && rootPaneHtml.includes("wbh-cfg-child"), "根视图应给出层级树与子分组入口");
+assert.ok(rootPaneHtml.includes("wbh-cfg-group-card"), "根视图应把顶层分组渲染成可点击的卡片入口");
 assert.ok(rootPaneHtml.includes("2 项"), "分组入口应带子树项数：" + rootPaneHtml.slice(0, 300));
 
 let hasDomainsBlock = false;
@@ -184,9 +184,9 @@ assert.ok(dataHtml.includes("wb-page-head"), "数据页应带页头");
 
 // 根视图：左树 + 顶层分组入口，不铺开配置行。
 const configHtml = renderToString(HostPages.configBody(realDeps, noopView));
-assert.ok(configHtml.includes("wbh-cfg-tree") && configHtml.includes('role="tree"'), "宿主配置改为左树 + 右栏的层级导航");
+assert.ok(configHtml.includes("wbh-cfg-group-card") && !configHtml.includes('role="tree"'), "宿主配置改为单面板：分组是卡片，不再有独立的树控件");
 assert.ok(!configHtml.includes("wb-disc"), "配置页不再用折叠面板装分组");
-assert.ok(configHtml.includes("wbh-cfg-child") && configHtml.includes("审计"), "根视图应列出顶层分组入口");
+assert.ok(configHtml.includes("wbh-cfg-group-card") && configHtml.includes("审计"), "根视图应列出顶层分组卡片");
 // 选到「审计」分组：组内配置行才渲染，控件仍是共享件。
 const auditHtml = renderToString(HostPages.configBody(realDeps, Object.assign({}, noopView, { initialKey: "审计" })));
 assert.ok(auditHtml.includes("wbctl-switch"), "选到分组应渲染共享开关控件");
@@ -721,9 +721,9 @@ const paneProps2 = {
 };
 // 根视图：左树列出分组，右栏给子组入口，不铺开配置行。
 const paneHtml = renderToString(React.createElement(DomainsMod.domainPane, paneProps2));
-assert.ok(paneHtml.includes("wbh-cfg-tree") && paneHtml.includes('role="tree"'), "右栏应给出分组层级树：" + paneHtml.slice(0, 300));
+assert.ok(paneHtml.includes("wbh-cfg-group-card"), "面板应把分组渲染成卡片：" + paneHtml.slice(0, 300));
 assert.ok(paneHtml.includes("列表"), "层级树应渲染分组标题");
-assert.ok(paneHtml.includes("wbh-cfg-child") && paneHtml.includes("2 项"), "根视图应列出子分组入口与子树项数");
+assert.ok(paneHtml.includes("wbh-cfg-group-card") && paneHtml.includes("2 项"), "根视图应列出分组卡片与子树项数");
 assert.ok(!paneHtml.includes("wb-disc"), "分组不再用共享折叠面板装");
 // 选到该分组：面包屑 + 组内配置行 + 被覆盖项的恢复默认入口。
 const groupHtml = renderToString(React.createElement(DomainsMod.domainPane, Object.assign({ initialKey: "list" }, paneProps2)));
@@ -744,12 +744,9 @@ assert.ok(domainsSrc.includes("if (!selected || selected === hostKey) return;"),
 const hostCss = require("../../../packages/shell/client/styles/styles.cjs");
 assert.ok(hostCss.includes(".wbh-domains-split{display:grid;grid-template-columns:minmax(0,212px) minmax(0,1fr)"), "左栏应为 212px 级固定列");
 assert.ok(hostCss.includes("@media (max-width:900px)") && hostCss.includes(".wbh-domain-list{flex-direction:row"), "≤900px 应退化为横向 chips");
-assert.ok(hostCss.includes(".wbh-cfg-split{display:grid"), "配置页层级导航样式必须随宿主样式一起注入");
+assert.ok(hostCss.includes(".wbh-cfg-group-card"), "配置页分组卡片样式必须随宿主样式一起注入");
 assert.ok(hostCss.includes(".wbh-cfg-crumb"), "面包屑样式必须随宿主样式一起注入");
-assert.ok(
-  hostCss.includes("@media (max-width:900px)") && /\.wbh-cfg-tree\{display:none/.test(hostCss),
-  "≤900px 应隐藏分组树，靠面包屑与子组入口钻取",
-);
+assert.ok(!/\.wbh-cfg-tree\{/.test(hostCss), "单面板方案不该再留下树控件样式");
 // 只检查本次新增的主从布局样式：颜色必须全部走主题 token，不能写死色值。
 const splitCss = hostCss.split("\n").filter((line) => /\.wbh-domain(?:-split|-list|-item|-pane)/.test(line)).join("\n");
 assert.ok(splitCss.length > 200, "主从布局样式应已注入：" + splitCss.length);

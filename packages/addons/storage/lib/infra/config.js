@@ -1,5 +1,5 @@
 /**
- * 物品插件的配置：声明（GROUPS/ITEMS 是唯一事实源）+ 宿主统一配置中心的读取缓存。
+ * 物品插件的配置：声明（CONFIG_NODES 是唯一事实源）+ 宿主统一配置中心的读取缓存。
  *
  * 配置方案由宿主维护（host_config_scheme，按域隔离）：本插件只在 registerDomain
  * 里声明 configDecl()，setup 时 bindHostConfig(api) 拿到 api.config，
@@ -13,62 +13,27 @@
 
 export const DOMAIN = "storage";
 export const SCHEMA_VERSION = 1;
-const GROUPS = [
-  { id: "ui", zh: "界面", en: "Interface" },
-  // 「界面」按「看到的观感」与「动手后的反馈」再分一层：前两项只影响页面与正文怎么显示，
-  // 后两项决定点击是否二次确认、库存何时标偏低，语义上确实分得开。
-  { id: "ui.appearance", parent: "ui", zh: "外观与正文", en: "Appearance & body" },
-  { id: "ui.interaction", parent: "ui", zh: "交互与提示", en: "Interaction & hints" },
-  { id: "list", zh: "列表", en: "List" },
-  { id: "data", zh: "数据", en: "Data" },
-  // 「列表」「数据」各只有 3 项，分别就是分页/排序与分页/显示两件事，拆子层后叶子只剩一项，
-  // 反而多一次点击，所以保持扁平；顶层的分组本身也可以同时有子组和直属配置项。
-];
-
 const option = (value) => ({ value, zh: String(value), en: String(value) });
 
-const ITEMS = [
+/**
+ * 唯一事实源：分组（卡片）与配置项（行）混在一张表里，数组顺序就是宿主配置页的顺序。
+ * 分组后面紧跟它的直属项；子组仍是分组，按原分组先后排列。
+ */
+export const CONFIG_NODES = [
+  { kind: "group", id: "ui", zh: "界面", en: "Interface" },
+  // 「界面」按「看到的观感」与「动手后的反馈」再分一层：前两项只影响页面与正文怎么显示，
+  // 后两项决定点击是否二次确认、库存何时标偏低，语义上确实分得开。
+  { kind: "group", id: "ui.appearance", parent: "ui", zh: "外观与正文", en: "Appearance & body" },
   {
     // 底色归属主自己：宿主进储物页时读这一项，true 才把页面外壳换成只剩主题底层。
+    kind: "item",
     id: "ui.pageTransparent", group: "ui.appearance", type: "bool", surface: "ui", apply: "mount", default: false,
     zh: "背景透明", en: "Transparent background",
     hintZh: "打开后储物页只留主题底层，皮肤壁纸透出来；卡片与表格仍有自己的底色",
     hintEn: "When on, the page keeps only the base layer so the skin wallpaper shows through; cards and tables keep their own background",
   },
   {
-    id: "list.pageSize",
-    group: "list",
-    type: "enum",
-    default: 16,
-    zh: "每页条数",
-    en: "Page size",
-    hintZh: "记录页每页显示多少个物品",
-    hintEn: "Items per page in Records",
-    values: [8, 16, 24, 32, 48].map(option),
-  },
-  {
-    id: "list.sortColumn",
-    group: "list",
-    type: "enum",
-    default: "update_time",
-    zh: "默认排序列",
-    en: "Sort column",
-    hintZh: "打开记录页时默认按哪一列排序",
-    hintEn: "Column sorted by default in Records",
-    values: ["update_time", "create_time", "name", "brand", "stock", "location"].map(option),
-  },
-  {
-    id: "list.sortOrder",
-    group: "list",
-    type: "enum",
-    default: "desc",
-    zh: "排序方向",
-    en: "Sort order",
-    hintZh: "升序或降序",
-    hintEn: "Ascending or descending",
-    values: ["asc", "desc"].map(option),
-  },
-  {
+    kind: "item",
     id: "ui.bodyMode",
     group: "ui.appearance",
     type: "enum",
@@ -82,7 +47,9 @@ const ITEMS = [
       { value: "text", zh: "纯文本", en: "Plain text" },
     ],
   },
+  { kind: "group", id: "ui.interaction", parent: "ui", zh: "交互与提示", en: "Interaction & hints" },
   {
+    kind: "item",
     id: "ui.confirmDelete",
     group: "ui.interaction",
     type: "bool",
@@ -93,6 +60,7 @@ const ITEMS = [
     hintEn: "When off, delete applies immediately without a second click",
   },
   {
+    kind: "item",
     id: "ui.lowStockThreshold",
     group: "ui.interaction",
     type: "int",
@@ -104,7 +72,48 @@ const ITEMS = [
     hintZh: "数量低于该值时就地标为偏低；0 表示不提示。统计页的「偏低」计数同口径",
     hintEn: "Quantities below this are flagged in place; 0 disables the hint. Same rule for the Low count in Stats",
   },
+  { kind: "group", id: "list", zh: "列表", en: "List" },
   {
+    kind: "item",
+    id: "list.pageSize",
+    group: "list",
+    type: "enum",
+    default: 16,
+    zh: "每页条数",
+    en: "Page size",
+    hintZh: "记录页每页显示多少个物品",
+    hintEn: "Items per page in Records",
+    values: [8, 16, 24, 32, 48].map(option),
+  },
+  {
+    kind: "item",
+    id: "list.sortColumn",
+    group: "list",
+    type: "enum",
+    default: "update_time",
+    zh: "默认排序列",
+    en: "Sort column",
+    hintZh: "打开记录页时默认按哪一列排序",
+    hintEn: "Column sorted by default in Records",
+    values: ["update_time", "create_time", "name", "brand", "stock", "location"].map(option),
+  },
+  {
+    kind: "item",
+    id: "list.sortOrder",
+    group: "list",
+    type: "enum",
+    default: "desc",
+    zh: "排序方向",
+    en: "Sort order",
+    hintZh: "升序或降序",
+    hintEn: "Ascending or descending",
+    values: ["asc", "desc"].map(option),
+  },
+  { kind: "group", id: "data", zh: "数据", en: "Data" },
+  // 「列表」「数据」各只有 3 项，分别就是分页/排序与分页/显示两件事，拆子层后叶子只剩一项，
+  // 反而多一次点击，所以保持扁平；顶层的分组本身也可以同时有子组和直属配置项。
+  {
+    kind: "item",
     id: "data.pageSize",
     group: "data",
     type: "enum",
@@ -116,6 +125,7 @@ const ITEMS = [
     values: [10, 25, 50, 100, 200].map(option),
   },
   {
+    kind: "item",
     id: "data.includeDeleted",
     group: "data",
     type: "bool",
@@ -126,6 +136,7 @@ const ITEMS = [
     hintEn: "Deleted rows are hidden by default",
   },
   {
+    kind: "item",
     id: "data.showSystemColumns",
     group: "data",
     type: "bool",
@@ -135,10 +146,13 @@ const ITEMS = [
     hintZh: "是否显示 rev / created_at / updated_at / deleted_at",
     hintEn: "Show rev / created_at / updated_at / deleted_at",
   },
-].map((item) => ({ surface: "ui", apply: "mount", ...item }));
+  // surface/apply 原本由旧 ITEMS 表末尾的 map 统一补默认值，合并后保持同样的兜底顺序（节点自带值优先）。
+].map((node) => (node.kind === "item" ? { surface: "ui", apply: "mount", ...node } : node));
 
 const BY_ID = Object.create(null);
-for (const item of ITEMS) BY_ID[item.id] = item;
+for (const node of CONFIG_NODES) {
+  if (node.kind === "item") BY_ID[node.id] = node;
+}
 
 /** 旧 type → 宿主控件类型。 */
 function uiTypeOf(item) {
@@ -162,38 +176,42 @@ function valueTypeOf(item) {
   return "string";
 }
 
+/** 把一条配置项节点映射成宿主的配置项声明；order 由宿主按节点下标填。 */
+function declItem(item) {
+  const decl = {
+    key: item.id,
+    name: item.zh,
+    description: item.hintZh || "",
+    group: item.group,
+    uiType: uiTypeOf(item),
+    valueType: valueTypeOf(item),
+    default: item.default,
+  };
+  if (item.min !== undefined) decl.min = item.min;
+  if (item.max !== undefined) decl.max = item.max;
+  if (item.values) {
+    decl.options = item.values.map(function (o) {
+      return { value: o.value, label: o.zh, description: o.en };
+    });
+  }
+  // 条件展示由宿主统一执行：声明里写依赖，页面不再逐处手写判断。
+  if (item.condition) decl.condition = item.condition;
+
+  return decl;
+}
+
 /**
- * 把 GROUPS/ITEMS 映射成宿主的 DomainConfigDecl；宿主注册时会校验
+ * 把 CONFIG_NODES 映射成宿主的 DomainConfigDecl（统一节点数组）；宿主注册时会校验
  * （分组必须存在、parent 必须指向本域分组且不成环、枚举必须有 options、
- * switch/slider 的类型与默认值）。
+ * switch/slider 的类型与默认值），并按下标填 order。
  */
 export function configDecl() {
   return {
-    groups: GROUPS.map(function (group, index) {
-      return { key: group.id, title: group.zh, order: index, parent: group.parent };
-    }),
-    items: ITEMS.map(function (item, index) {
-      const decl = {
-        key: item.id,
-        name: item.zh,
-        description: item.hintZh || "",
-        group: item.group,
-        uiType: uiTypeOf(item),
-        valueType: valueTypeOf(item),
-        order: index,
-        default: item.default,
-      };
-      if (item.min !== undefined) decl.min = item.min;
-      if (item.max !== undefined) decl.max = item.max;
-      if (item.values) {
-        decl.options = item.values.map(function (o) {
-          return { value: o.value, label: o.zh, description: o.en };
-        });
+    nodes: CONFIG_NODES.map(function (node) {
+      if (node.kind === "group") {
+        return { kind: "group", key: node.id, title: node.zh, parent: node.parent };
       }
-      // 条件展示由宿主统一执行：声明里写依赖，页面不再逐处手写判断。
-      if (item.condition) decl.condition = item.condition;
-
-      return decl;
+      return Object.assign({ kind: "item" }, declItem(node));
     }),
   };
 }
@@ -227,7 +245,7 @@ function defaultOf(item) {
 function effectiveValues() {
   if (cachedValues) return cachedValues;
   const values = Object.create(null);
-  for (const item of ITEMS) values[item.id] = defaultOf(item);
+  for (const item of CONFIG_ITEMS) values[item.id] = defaultOf(item);
   if (hostConfig) {
     let live = null;
     try { live = hostConfig.values(); } catch (e) { live = null; }
@@ -319,7 +337,7 @@ export function loadConfig(_db) {
   const values = Object.create(null);
   const overrides = Object.create(null);
   const warnings = [];
-  for (const item of ITEMS) {
+  for (const item of CONFIG_ITEMS) {
     const fallback = defaultOf(item);
     const raw = Object.prototype.hasOwnProperty.call(live, item.id) ? live[item.id] : undefined;
     if (raw === undefined || raw === null) {
@@ -350,8 +368,8 @@ export function configState(_db) {
   return {
     domain: DOMAIN,
     schemaVersion: SCHEMA_VERSION,
-    groups: GROUPS,
-    items: ITEMS.map(publicItem),
+    groups: CONFIG_GROUPS,
+    items: CONFIG_ITEMS.map(publicItem),
     values: loaded.values,
     overrides: loaded.overrides,
     warnings: loaded.warnings,
@@ -360,5 +378,15 @@ export function configState(_db) {
   };
 }
 
-export const CONFIG_GROUPS = GROUPS;
-export const CONFIG_ITEMS = ITEMS;
+// 旧调用点（configState / 单测）仍按 GROUPS、ITEMS 的形状读：这里只是 CONFIG_NODES 的两种投影。
+export const CONFIG_GROUPS = CONFIG_NODES.filter((node) => node.kind === "group").map(function (node) {
+  const group = { id: node.id, zh: node.zh, en: node.en };
+  if (node.parent) group.parent = node.parent;
+  return group;
+});
+
+export const CONFIG_ITEMS = CONFIG_NODES.filter((node) => node.kind === "item").map(function (node) {
+  const item = Object.assign({}, node);
+  delete item.kind;
+  return item;
+});

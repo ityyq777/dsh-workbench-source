@@ -213,7 +213,6 @@ function hostConfigPane(deps, view) {
     copy: {
       groups: t("config_groups"),
       rootTitle: t("config_host"),
-      childrenTitle: t("config_subgroups"),
       crumbLabel: t("config_groups"),
       metaFormat: t("config_group_meta"),
       empty: t("config_group_empty"),

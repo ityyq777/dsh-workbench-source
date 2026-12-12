@@ -9,7 +9,7 @@
 import assert from "node:assert/strict";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { validateConfigDecl } from "../../../packages/shell/lib/config/config-center.js";
+import { normalizeConfigDecl, validateConfigDecl } from "../../../packages/shell/lib/config/config-center.js";
 
 const ROOT = join(import.meta.dirname, "..", "..", "..");
 const Condition = (await import(pathToFileURL(join(ROOT, "packages/shell/client/pages/config/config-condition.cjs")).href)).default;
@@ -102,8 +102,9 @@ const MIGRATED = {
 };
 for (const [domain, spec] of Object.entries(MIGRATED)) {
   const mod = await import(pathToFileURL(join(ROOT, spec.file)).href);
-  const d = mod.configDecl();
-  validateConfigDecl(domain, d);
+  const declared = mod.configDecl();
+  validateConfigDecl(domain, declared);
+  const d = normalizeConfigDecl(domain, declared);
   const byKey = new Map(d.items.map((entry) => [entry.key, entry]));
   for (const [key, expected] of Object.entries(spec.items)) {
     const entry = byKey.get(key);

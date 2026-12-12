@@ -43,6 +43,7 @@ import { createConfigCenter } from "./config/config-center.js";
 import { hostConfigBackupDomain, hostConfigSyncDomain, migrateLegacyForDomain } from "./config/config-host-domain.js";
 import { createHostResources } from "./resources/service.js";
 import { createHostConfigActions } from "./config/host-config-actions.js";
+import { hostConfigValues } from "./actions/host/host-data.js";
 import { createHostReady } from "./infra/host-ready.js";
 import { createAgentRun } from "./actions/agent-run.js";
 import { installNetwork } from "./infra/network.js";
@@ -78,7 +79,7 @@ const CLOUD_DEFAULT = process.env.WB_CLOUD_URL ?? "http://127.0.0.1:8791";
  * 宿主 API 版本：业务插件用它做兼容判断，也是界面与备份 manifest 里显示的版本。
  * 必须与 packages/shell/package.json 的 version 一致（test:ownership-host 会拦）。
  */
-export const SHELL_VERSION = "0.37.0";
+export const SHELL_VERSION = "0.38.0";
 
 const DOMAIN_ID_RE = /^[a-z][a-z0-9_-]{2,63}$/;
 const ACTION_RE = /^[a-z][a-z0-9_-]*(?:\.[a-z][a-z0-9_-]*)+$/i;
@@ -308,7 +309,7 @@ export function apply(ctx: any): void {
     now: () => clock.now(),
     log,
     emit,
-    configValues: () => configCenter.values("wb-shell-resources"),
+    configValues: () => hostConfigValues(state.db),
     cloud: () => {
       const mode = (state.cloudConfig && state.cloudConfig.mode) || "none";
       return {
@@ -323,7 +324,6 @@ export function apply(ctx: any): void {
       };
     },
   });
-  configCenter.register("wb-shell-resources", resources.configDecl() as any);
   resources.ensure();
 
   const { invoke, actionNames, installTool, schemaSnapshot } = createActions({

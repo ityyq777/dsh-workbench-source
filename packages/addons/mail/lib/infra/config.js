@@ -2,14 +2,14 @@
  * 邮件插件的配置项：声明（唯一事实源）与读取。
  *
  * 配置所有权已交给宿主的统一配置中心：
- * - `configDecl()` 把下面的 GROUPS/ITEMS 映射成宿主声明，在 registerDomain 里登记；
+ * - `configDecl()` 把下面的 CONFIG_NODES 映射成宿主声明，在 registerDomain 里登记；
  * - `bindHostConfig(api)` 在 setup 里接住宿主的 `api.config`（values/scheme/onChange）与
  *   `api.call`，之后读取一律走模块内缓存，宿主 onChange 时失效；
  * - 旧的 `mail_config_scheme` 表、meta 覆盖项与方案增删改查已经删除，升级时由宿主按域 id
  *   把旧表幂等搬进 `host_config_scheme`（方案指针沿用 `configScheme.<domain>.active`）。
  * 账户与密码类信息一律不进配置——凭据仍由保险箱托管。
  *
- * ITEMS 上的 `type` 是插件内部口径（bool/int/multi），只给界面渲染与兼容读回用：
+ * 配置项节点上的 `type` 是插件内部口径（bool/int/multi），只给界面渲染与兼容读回用：
  * 映射到宿主声明时 bool→switch/boolean、int→slider/number、multi→select/string。
  * 本插件的 multi 是「单选枚举、值存单个字符串」，不能映射成 multiselect 的 string[]。
  *
@@ -20,23 +20,16 @@
 export const DOMAIN = "wb-addon-mail";
 export const SCHEMA_VERSION = 1;
 
-// 分组按「顶层 3 个、最深 3 层」组织：parent 指向同域另一个分组的 key，
-// 缺省的即顶层。配置项的 group 只指向分组 key，分组本身既可以有子分组，也可以有直属项。
-const GROUPS = [
+// 配置节点表（唯一事实源）：数组顺序就是宿主配置页的渲染顺序——组是卡片、项是行。
+// 分组按「顶层 3 个、最深 3 层」组织：parent 指向同域另一个分组的 id，缺省的即顶层；
+// 配置项的 group 只指向分组 id，分组本身既可以有子分组，也可以有直属项。
+// 每个组节点后面紧跟它的直属项，于是父组在前、子组在后，项跟着自己的组。
+export const CONFIG_NODES = [
   // 阅读与显示是纯容器（没有直属项），把与「看信」有关的四个组收在它下面。
-  { id: "reading", zh: "阅读与显示", en: "Reading & display" },
-  { id: "display", zh: "显示", en: "Display", parent: "reading" },
-  // 远程图片跟原信排版是一件事（它的 condition 依赖 display.html），所以挂在「显示」之下。
-  { id: "images", zh: "图片", en: "Images", parent: "display" },
-  { id: "read", zh: "阅读", en: "Reading", parent: "reading" },
-  { id: "list", zh: "列表", en: "List", parent: "reading" },
-  // 自动同步与诊断各自独立，保持为顶层分组，直接挂自己的配置项。
-  { id: "autosync", zh: "自动同步", en: "Auto-sync" },
-  { id: "debug", zh: "诊断", en: "Diagnostics" },
-];
-
-const ITEMS = [
+  { kind: "group", id: "reading", zh: "阅读与显示", en: "Reading & display" },
+  { kind: "group", id: "display", zh: "显示", en: "Display", parent: "reading" },
   {
+    kind: "item",
     // 底色归属主自己：宿主进邮件页时读这一项，true 才把页面外壳换成只剩主题底层。
     id: "ui.pageTransparent", group: "display", type: "bool", surface: "ui", apply: "mount", default: false,
     zh: "背景透明", en: "Transparent background",
@@ -44,49 +37,63 @@ const ITEMS = [
     hintEn: "When on, the page keeps only the base layer so the skin wallpaper shows through; cards and message body keep their own background",
   },
   {
-    id: "images.remote", condition: { dependent_config_key: "display.html", condition_value: true }, group: "images", type: "bool", surface: "ui", apply: "mount", default: true,
-    zh: "默认加载远程图片", en: "Show remote images",
-    hintZh: "打开即按原信显示图片；关闭后图片换成占位，每封可临时点「显示图片」。注意加载远程图片会让发件方知道你何时、从哪个 IP 读了这封信。",
-    hintEn: "Images load as the sender wrote them. When off, images are blocked and you can reveal them per mail. Loading remote images tells the sender when and from which IP you read it.",
-  },
-  {
+    kind: "item",
     id: "display.html", group: "display", type: "bool", surface: "ui", apply: "mount", default: true,
     zh: "优先原信排版", en: "Prefer HTML layout",
     hintZh: "用原文的 HTML 排版显示（沙箱内渲染，样式不外泄）；关闭后统一按纯文本显示。",
     hintEn: "Render the original HTML inside a sandbox; turn off to always show plain text.",
   },
   {
+    kind: "item",
     id: "display.mailTheme", group: "display", type: "multi", surface: "ui", apply: "mount", default: "original",
     values: ["original", "app"],
     zh: "正文配色", en: "Mail colour scheme",
     hintZh: "original 表示按发件方原设计配色（浅色邮件用浅纸面、深色邮件用深色纸面）；app 表示正文跟随界面主题。单封邮件也可以在阅读区页头临时切换。",
     hintEn: "original keeps the sender's own colour scheme; app follows the app theme. Each mail can also be toggled in the reader header.",
   },
+  // 远程图片跟原信排版是一件事（它的 condition 依赖 display.html），所以挂在「显示」之下。
+  { kind: "group", id: "images", zh: "图片", en: "Images", parent: "display" },
   {
+    kind: "item",
+    id: "images.remote", condition: { dependent_config_key: "display.html", condition_value: true }, group: "images", type: "bool", surface: "ui", apply: "mount", default: true,
+    zh: "默认加载远程图片", en: "Show remote images",
+    hintZh: "打开即按原信显示图片；关闭后图片换成占位，每封可临时点「显示图片」。注意加载远程图片会让发件方知道你何时、从哪个 IP 读了这封信。",
+    hintEn: "Images load as the sender wrote them. When off, images are blocked and you can reveal them per mail. Loading remote images tells the sender when and from which IP you read it.",
+  },
+  { kind: "group", id: "read", zh: "阅读", en: "Reading", parent: "reading" },
+  {
+    kind: "item",
     id: "read.autoSeen", group: "read", type: "bool", surface: "ui", apply: "mount", default: true,
     zh: "打开即标为已读", en: "Mark as read on open",
     hintZh: "打开一封信即回写已读；关闭后需要手动点「标为已读」。",
     hintEn: "Opening a mail marks it read; when off you mark it read manually.",
   },
+  { kind: "group", id: "list", zh: "列表", en: "List", parent: "reading" },
   {
+    kind: "item",
     id: "list.pageSize", group: "list", type: "int", surface: "ui", apply: "mount", default: 20, min: 10, max: 50,
     zh: "每次加载封数", en: "Messages per page",
     hintZh: "列表一次加载多少封，也作为每次抓取新信的封数（10–50）。",
     hintEn: "How many mails load at a time and how many are fetched per sync (10–50).",
   },
+  // 自动同步与诊断各自独立，保持为顶层分组，直接挂自己的配置项。
+  { kind: "group", id: "autosync", zh: "自动同步", en: "Auto-sync" },
   {
+    kind: "item",
     id: "autosync.enabled", group: "autosync", type: "bool", surface: "ui", apply: "background", default: true,
     zh: "自动收取新邮件", en: "Fetch new mail automatically",
     hintZh: "默认开启：邮件插件在后台按下面的方式检查收件箱，发现新信就抓取信头并提醒。保险箱锁着时不会执行——后台同步不需要、也不会保存你的密码明文。",
     hintEn: "On by default: the mail add-on checks the inbox in the background and fetches new messages. Nothing runs while the credential vault is locked; the background never caches your password.",
   },
   {
+    kind: "item",
     id: "autosync.onUnlock", condition: { dependent_config_key: "autosync.enabled", condition_value: true }, group: "autosync", type: "bool", surface: "ui", apply: "background", default: true,
     zh: "解锁保险箱后立即同步", en: "Sync right after the vault unlocks",
     hintZh: "默认开启：保险箱解锁的那一刻立即同步一轮，不必等定时器。关掉后解锁不再触发同步，仍按「同步方式」收信。",
     hintEn: "On by default: one sync round starts as soon as the vault unlocks. Turn it off to rely only on the sync method above.",
   },
   {
+    kind: "item",
     id: "autosync.mode", condition: { dependent_config_key: "autosync.enabled", condition_value: true }, group: "autosync", type: "multi", surface: "ui", apply: "background", default: "interval",
     values: ["interval", "idle"],
     valueLabels: {
@@ -98,24 +105,34 @@ const ITEMS = [
     hintEn: "Interval reconnects every few minutes and works everywhere; IMAP push keeps one long-lived connection so the server tells us immediately (a few providers do not support it).",
   },
   {
+    kind: "item",
     id: "autosync.intervalSec", condition: { dependent_config_key: "autosync.enabled", condition_value: true }, group: "autosync", type: "int", surface: "ui", apply: "background", default: 300, min: 60, max: 1800,
     zh: "定时间隔（秒）", en: "Interval (seconds)",
     hintZh: "定时循环的间隔，60–1800 秒。太短会被服务商限流；IMAP 推送模式下它仍是兜底检查周期。",
     hintEn: "Seconds between checks, 60–1800. Very short intervals may be throttled; in IMAP push mode this stays as a safety net.",
   },
   {
+    kind: "item",
     id: "autosync.notify", condition: { dependent_config_key: "autosync.enabled", condition_value: true }, group: "autosync", type: "bool", surface: "ui", apply: "background", default: true,
     zh: "新邮件通知（推事件给订阅方）", en: "Publish new mail events for subscribers",
     hintZh: "自动抓到的新邮件会推一条事件进宿主事件队列，订阅了该事件的消息插件会留一条提醒（同一批新信只提醒一次）。",
     hintEn: "Each batch of new mail is pushed onto the host event queue; any subscriber (e.g. the messages add-on) turns it into one notice.",
   },
+  { kind: "group", id: "debug", zh: "诊断", en: "Diagnostics" },
   {
+    kind: "item",
     id: "debug.fetch", group: "debug", type: "bool", surface: "ui", apply: "mount", default: false,
     zh: "记录正文取数细节", en: "Log body fetch details",
     hintZh: "打开后，读取正文分段时会把 section、服务器声明尺寸、实际字节数与响应 key 打到宿主日志，用于排查「正文下载失败」。默认关闭。",
     hintEn: "When on, every body segment logs its section, declared size, actual bytes and response key. Off by default.",
   },
 ];
+
+/** 分组与配置项的派生视图：别处仍按「两张表」读取，语义与合并前一致。 */
+export const CONFIG_GROUPS = CONFIG_NODES.filter((node) => node.kind === "group")
+  .map((node) => { const copy = Object.assign({}, node); delete copy.kind; return copy; });
+export const CONFIG_ITEMS = CONFIG_NODES.filter((node) => node.kind === "item")
+  .map((node) => { const copy = Object.assign({}, node); delete copy.kind; return copy; });
 
 /** 枚举项的中文/英文标签：界面与回执都从这里取，避免两处各写一份。 */
 export function valueLabels(item, id) {
@@ -125,12 +142,11 @@ export function valueLabels(item, id) {
 
 // ── 宿主配置中心的声明映射 ────────────────────────────────────────────────
 
-function declItem(item, order) {
+function declItem(item) {
   const decl = {
     key: item.id,
     name: item.zh,
     group: item.group,
-    order: order,
     default: item.default,
   };
   if (item.hintZh) decl.description = item.hintZh;
@@ -161,14 +177,17 @@ function declItem(item, order) {
 
 /**
  * 映射成宿主配置中心要求的 DomainConfigDecl（registerDomain 的 `config` 字段）。
- * GROUPS/ITEMS 是唯一事实源，这里只做形状转换，不另存一份默认值或范围。
+ * CONFIG_NODES 是唯一事实源，这里只做形状转换，不另存一份默认值或范围；
+ * 顺序原样保留，组与项的 order 由宿主按数组下标填。
  */
 export function configDecl() {
   return {
-    groups: GROUPS.map(function (group, index) {
-      return { key: group.id, title: group.zh, order: index, parent: group.parent };
+    nodes: CONFIG_NODES.map(function (node) {
+      if (node.kind === "group") {
+        return { kind: "group", key: node.id, title: node.zh, parent: node.parent };
+      }
+      return Object.assign({ kind: "item" }, declItem(node));
     }),
-    items: ITEMS.map(declItem),
   };
 }
 
@@ -182,7 +201,7 @@ let unsubscribe = null;
 
 function itemDefaults() {
   const out = {};
-  for (const item of ITEMS) out[item.id] = item.default;
+  for (const item of CONFIG_ITEMS) out[item.id] = item.default;
   return out;
 }
 
@@ -197,7 +216,7 @@ function hostValues() {
     raw = null;
   }
   if (raw && typeof raw === "object") {
-    for (const item of ITEMS) {
+    for (const item of CONFIG_ITEMS) {
       if (Object.prototype.hasOwnProperty.call(raw, item.id)) values[item.id] = raw[item.id];
     }
   }
@@ -278,7 +297,7 @@ export function bindHostConfig(api) {
 export function loadConfig() {
   const values = Object.assign({}, hostValues());
   const overrides = {};
-  for (const item of ITEMS) {
+  for (const item of CONFIG_ITEMS) {
     if (JSON.stringify(values[item.id]) !== JSON.stringify(item.default)) overrides[item.id] = values[item.id];
   }
   return {
@@ -302,8 +321,8 @@ export function configState() {
   return {
     domain: DOMAIN,
     schemaVersion: SCHEMA_VERSION,
-    groups: GROUPS,
-    items: ITEMS.map(publicItem),
+    groups: CONFIG_GROUPS,
+    items: CONFIG_ITEMS.map(publicItem),
     values: loaded.values,
     overrides: loaded.overrides,
     warnings: loaded.warnings,

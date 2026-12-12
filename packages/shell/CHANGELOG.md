@@ -1,7 +1,23 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.37.0（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.38.0（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.38.0 — 2026-12-12
+
+配置页改为单面板逐层下钻，配置声明统一走 `nodes` 一条序列。
+
+- 域内导航不再用左侧分组树，也没有折叠面板：一次只显示一个节点——顶部面包屑（点任意一级回上层），
+  下面按声明顺序把该层的配置项与子分组交错铺开，子分组是可点击的卡片（副标题给子树项数与孙组标题）。
+  默认停在根（只列顶层分组卡片），`initialKey` 可以直接落进某个分组；宿主「云端」节点整块换成云同步卡。
+- `packages/shell/src/config/config-center.ts` 新增 `normalizeConfigDecl`：把 `nodes` 按下标拆回
+  `groups` / `items` 并写 `order`，`validateConfigDecl` 与 `register` 都先归一化，老的
+  `{ groups, items }` 声明继续可用。
+- 新增 `packages/shell/client/pages/config/config-tree.cjs` 的 `buildTree` / `ConfigNodePane` 与
+  `config-pane.cjs` 的 `ConfigGroupedPane`；`config-form.cjs` 导出 `visibleItems`，让「N 项」与内容区
+  共用同一份条件过滤口径。
+- 删掉 `.wbh-cfg-tree*` / `.wbh-cfg-split` / 子组入口列表等树形样式，换成 `.wbh-cfg-entries` /
+  `.wbh-cfg-group-card` 一组卡片样式；颜色仍全部来自主题 token。
 
 ## 0.37.0 — 2026-12-12
 

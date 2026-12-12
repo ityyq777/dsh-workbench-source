@@ -48,7 +48,7 @@ const mod = await import("../../../packages/addons/tags/lib/index.js");
 mod.setup(api);
 
 const configMod = await import("../../../packages/addons/tags/lib/infra/config.js");
-const { validateConfigDecl } = await import("../../../packages/shell/lib/config/config-center.js");
+const { normalizeConfigDecl, validateConfigDecl } = await import("../../../packages/shell/lib/config/config-center.js");
 
 function call(name, args) {
   return defs[name].execute(args, { origin: "ui", emit: api.emit });
@@ -262,9 +262,11 @@ sampleDb.close();
 
 /* ── 配置交给宿主统一配置中心 ── */
 assert(typeof configMod.configDecl === "function" && typeof configMod.bindHostConfig === "function", "config.js 暴露 configDecl/bindHostConfig");
-const decl = configMod.configDecl();
+const declared = configMod.configDecl();
 // 直接用宿主校验器：分组存在、枚举带 options、switch/slider 类型与默认值都必须过关。
-validateConfigDecl("wb-addon-tags", decl);
+validateConfigDecl("wb-addon-tags", declared);
+// 声明是一条 nodes 序列，宿主的注册与校验都会先归一化成 groups/items。
+const decl = normalizeConfigDecl("wb-addon-tags", declared);
 assert(decl.groups.length === 9 && decl.items.length === 14, "配置声明 9 组 14 项：" + decl.groups.length + "/" + decl.items.length);
 assert(decl.groups.filter((g) => !g.parent).length === 4, "顶层分组 4 个（界面 / 列表 / 统计 / 数据）");
 const byKey = Object.fromEntries(decl.items.map(function (item) { return [item.key, item]; }));
@@ -319,7 +321,7 @@ mod.apply({
 });
 assert(seenDefs.length === 1, "apply 注册了一个域");
 const def = seenDefs[0];
-assert(def.config && def.config.items.length === 14 && def.config.groups.length === 9, "registerDomain 带上 config 声明（含 5 个子组）");
+assert(def.config && Array.isArray(def.config.nodes) && def.config.nodes.length === 23, "registerDomain 带上 config 声明（9 组 14 项 = 23 个节点）");
 assert(def.views.every(function (v) { return v.id !== "config"; }), "插件不再声明 config 视图");
 assert(def.sync.tables.every(function (t) { return t.name !== "tag_config_scheme"; }), "同步声明不含旧配置表");
 assert(def.tables.indexOf("tag_config_scheme") === -1, "域表清单不含旧配置表");

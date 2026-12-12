@@ -984,8 +984,7 @@ var require_locale2 = __commonJS({
         config_host: "\u5BBF\u4E3B",
         config_host_hint: "\u5BA1\u8BA1\u3001\u6570\u636E\u5907\u4EFD\u4E0E\u4E91\u7AEF\u540C\u6B65",
         config_group_meta: "{n} \u9879",
-        config_groups: "\u914D\u7F6E\u5206\u7EC4",
-        config_subgroups: "\u5B50\u5206\u7EC4",
+        config_groups: "\u914D\u7F6E",
         config_group_empty: "\u8BE5\u5206\u7EC4\u6CA1\u6709\u914D\u7F6E\u9879\u3002",
         tab_queue: "\u4E8B\u4EF6\u961F\u5217",
         queue_desc: "\u5BBF\u4E3B\u4E8B\u4EF6\u961F\u5217\u7684\u8FD0\u884C\u89C6\u56FE\uFF1A\u5BBF\u4E3B\u4E0E\u5404\u63D2\u4EF6\u58F0\u660E\u4F1A\u53D1\u5E03/\u76D1\u542C\u54EA\u4E9B\u4E8B\u4EF6\u3001\u4E8B\u4EF6\u4E0E\u6309\u8BA2\u9605\u62C6\u51FA\u7684\u6295\u9012\uFF1B\u5931\u8D25\u6295\u9012\u53EF\u91CD\u6295\uFF0C\u5386\u53F2\u4E8B\u4EF6\u53EF\u6E05\u7406",
@@ -1714,8 +1713,7 @@ var require_locale2 = __commonJS({
         config_host: "Host",
         config_host_hint: "Audit, data backup and cloud sync",
         config_group_meta: "{n} items",
-        config_groups: "Groups",
-        config_subgroups: "Subgroups",
+        config_groups: "Settings",
         config_group_empty: "This group has nothing to configure.",
         tab_queue: "Event queue",
         queue_desc: "Runtime view of the host event queue: which events the host and each plugin declare to publish or listen to, plus events and per-subscription deliveries; failed deliveries can be replayed and finished events cleaned up",
@@ -6362,16 +6360,6 @@ var require_styles3 = __commonJS({
       // 层级导航：左侧分组树 + 右侧当前分组内容。缩进表达层级，选中态用强调色底；
       // 窄档隐藏左树（目录已占同一屏），靠面包屑与子分组入口逐层钻进。
       ".wbh-cfg-pane{display:flex;flex-direction:column;gap:10px}",
-      ".wbh-cfg-split{display:grid;grid-template-columns:minmax(0,208px) minmax(0,1fr);gap:14px;align-items:start}",
-      ".wbh-cfg-tree{display:flex;flex-direction:column;gap:1px;padding:5px;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-card);position:sticky;top:8px;max-height:62vh;overflow:auto}",
-      ".wbh-cfg-tree-row{display:flex;align-items:center;gap:4px;width:100%;padding:6px 8px;border:0;border-radius:7px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}",
-      ".wbh-cfg-tree-row:hover{background:color-mix(in oklab,currentColor 6%,transparent)}",
-      ".wbh-cfg-tree-row:focus-visible{outline:2px solid var(--wb-accent);outline-offset:-2px}",
-      '.wbh-cfg-tree-row[aria-selected="true"]{background:color-mix(in oklab,var(--wb-accent) 16%,transparent);color:color-mix(in oklab,currentColor 82%,var(--wb-accent));font-weight:640}',
-      ".wbh-cfg-caret{display:inline-block;flex:0 0 12px;width:12px;font-size:10px;line-height:1;opacity:.55}",
-      ".wbh-cfg-caret.is-empty{opacity:0}",
-      ".wbh-cfg-tree-name{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px}",
-      ".wbh-cfg-count{flex:0 0 auto;font-size:11px;font-weight:600;opacity:.62}",
       ".wbh-cfg-node{display:flex;flex-direction:column;gap:8px;min-width:0}",
       ".wbh-cfg-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:11.5px;opacity:.85}",
       ".wbh-cfg-crumb{padding:1px 2px;border:0;border-radius:4px;background:none;color:inherit;font:inherit;cursor:pointer}",
@@ -6380,15 +6368,14 @@ var require_styles3 = __commonJS({
       ".wbh-cfg-crumb-sep{opacity:.45}",
       ".wbh-cfg-node-head{display:flex;align-items:baseline;gap:8px}",
       ".wbh-cfg-node-head h4{margin:0;font-size:14px;font-weight:700}",
-      ".wbh-cfg-subtitle{margin-bottom:4px;font-size:11.5px;font-weight:640;opacity:.7}",
-      ".wbh-cfg-children{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}",
-      ".wbh-cfg-child{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border:1px solid var(--wb-line);border-radius:9px;background:color-mix(in oklab,currentColor 2%,transparent);color:inherit;font:inherit;text-align:left;cursor:pointer}",
-      ".wbh-cfg-child:hover{border-color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 8%,transparent)}",
-      ".wbh-cfg-child:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
-      ".wbh-cfg-child-name{font-size:12.5px;font-weight:640}",
-      ".wbh-cfg-child-meta{overflow:hidden;font-size:11px;opacity:.62;text-overflow:ellipsis;white-space:nowrap}",
-      ".wbh-cfg-rows{display:flex;flex-direction:column}",
-      "@media (max-width:900px){.wbh-cfg-split{grid-template-columns:minmax(0,1fr)}.wbh-cfg-tree{display:none}.wbh-cfg-node{gap:10px}}",
+      ".wbh-cfg-count{flex:0 0 auto;font-size:11px;font-weight:600;opacity:.62}",
+      ".wbh-cfg-entries{display:flex;flex-direction:column;gap:8px}",
+      ".wbh-cfg-group-card{display:flex;align-items:baseline;gap:10px;width:100%;padding:10px 12px;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-card);color:inherit;font:inherit;text-align:left;cursor:pointer}",
+      ".wbh-cfg-group-card:hover{border-color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 7%,var(--wb-card))}",
+      ".wbh-cfg-group-card:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+      '.wbh-cfg-group-card::after{content:"\u203A";margin-left:auto;font-size:15px;line-height:1;opacity:.45}',
+      ".wbh-cfg-group-name{flex:0 1 auto;min-width:0;overflow:hidden;font-size:13px;font-weight:640;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbh-cfg-group-meta{flex:1 1 auto;min-width:0;overflow:hidden;font-size:11px;opacity:.62;text-overflow:ellipsis;white-space:nowrap}",
       ".wbh-domain-card .wbh-config-label{font-size:13px;font-weight:520}",
       ".wbh-domain-card .wbh-config-row{padding:11px 0;border-top:1px solid color-mix(in oklab,currentColor 8%,transparent)}",
       ".wbh-domain-card .wbh-config-row:first-child{border-top:0}",
@@ -10654,6 +10641,9 @@ var require_config_tree = __commonJS({
       });
       return list;
     }
+    function entryOrder(entry) {
+      return typeof entry.order === "number" ? entry.order : Number.POSITIVE_INFINITY;
+    }
     function buildTree(groups, items, options) {
       var opts = options || {};
       var lang = opts.lang;
@@ -10682,13 +10672,17 @@ var require_config_tree = __commonJS({
         }
       });
       var roots = [];
+      var seq = 0;
       declared.forEach(function(group) {
         var node = {
           key: group.key,
           title: group.title,
           description: group.description,
+          order: group.order,
+          seq: seq++,
           items: [],
           children: [],
+          entries: [],
           count: 0
         };
         group.node = node;
@@ -10696,17 +10690,32 @@ var require_config_tree = __commonJS({
         else roots.push(node);
       });
       var loose = null;
+      var looseSeq = 0;
       (items || []).forEach(function(item) {
         var key = normKey(item && item.group);
+        var order = item && typeof item.order === "number" ? item.order : void 0;
+        var entry = { kind: "item", item, order, seq: looseSeq++ };
         var group = key && byKey[key];
         if (group) {
           group.node.items.push(item);
+          group.node.entries.push(entry);
           return;
         }
         if (!loose) {
-          loose = { key: LOOSE_KEY, title: opts.looseTitle || "\u901A\u7528", description: "", items: [], children: [], count: 0 };
+          loose = {
+            key: LOOSE_KEY,
+            title: opts.looseTitle || "\u901A\u7528",
+            description: "",
+            order: Number.POSITIVE_INFINITY,
+            seq: seq++,
+            items: [],
+            children: [],
+            entries: [],
+            count: 0
+          };
         }
         loose.items.push(item);
+        loose.entries.push(entry);
       });
       if (loose) roots.push(loose);
       function total(node) {
@@ -10718,6 +10727,21 @@ var require_config_tree = __commonJS({
         return sum;
       }
       roots.forEach(total);
+      function sortEntries(list) {
+        return list.sort(function(a, b) {
+          var delta = entryOrder(a) - entryOrder(b);
+          return delta !== 0 ? delta : a.seq - b.seq;
+        });
+      }
+      function mixEntries(node) {
+        var groups2 = node.children.map(function(child) {
+          mixEntries(child);
+          return { kind: "group", node: child, order: child.order, seq: child.seq };
+        });
+        node.entries = sortEntries(node.entries.concat(groups2));
+        return node;
+      }
+      roots.forEach(mixEntries);
       function prune(list) {
         return list.filter(function(node) {
           node.children = prune(node.children);
@@ -10760,115 +10784,44 @@ var require_config_tree = __commonJS({
       })(tree && tree.roots || [], []);
       return found || [];
     }
-    function flatten(tree, isOpen) {
-      var rows = [];
-      (function walk(list, depth) {
-        list.forEach(function(node) {
-          var hasChildren = node.children.length > 0;
-          var open = hasChildren ? Boolean(isOpen(node)) : false;
-          rows.push({ node, depth, hasChildren, open });
-          if (open) walk(node.children, depth + 1);
-        });
-      })(tree && tree.roots || [], 0);
-      return rows;
-    }
-    function rowId(key) {
-      return "wbh-cfg-tree-" + key;
-    }
-    function ConfigTree(props) {
-      var rows = props.rows || null;
-      var hasRows = Array.isArray(rows) ? rows.length > 0 : Boolean(rows);
-      var selected = props.selected || "";
-      function focusRow(index) {
-        var row = rows[index];
-        if (!row) return;
-        props.onSelect(row.node.key);
-        var el = typeof document !== "undefined" ? document.getElementById(rowId(row.node.key)) : null;
-        if (el && el.focus) el.focus();
-      }
-      function onKeyDown(event, index) {
-        var row = rows[index];
-        var key = event.key;
-        var to = null;
-        if (key === "ArrowDown") to = Math.min(rows.length - 1, index + 1);
-        else if (key === "ArrowUp") to = Math.max(0, index - 1);
-        else if (key === "Home") to = 0;
-        else if (key === "End") to = rows.length - 1;
-        else if (key === "ArrowRight") {
-          if (row.hasChildren && !row.open) {
-            event.preventDefault();
-            props.onToggle(row.node.key);
-            return;
-          }
-          if (rows[index + 1] && rows[index + 1].depth > row.depth) to = index + 1;
-        } else if (key === "ArrowLeft") {
-          if (row.hasChildren && row.open) {
-            event.preventDefault();
-            props.onToggle(row.node.key);
-            return;
-          }
-          for (var i = index - 1; i >= 0; i -= 1) {
-            if (rows[i].depth < row.depth) {
-              to = i;
-              break;
-            }
-          }
-        }
-        if (to === null || to === index) return;
-        event.preventDefault();
-        focusRow(to);
-      }
-      return h2("div", {
-        className: "wbh-cfg-tree",
-        role: "tree",
-        "aria-orientation": "vertical",
-        "aria-label": props.label
-      }, rows.map(function(row, index) {
-        var node = row.node;
-        var current = node.key === selected;
-        return h2(
-          "button",
-          {
-            key: node.key,
-            id: rowId(node.key),
-            type: "button",
-            role: "treeitem",
-            "aria-level": row.depth + 1,
-            "aria-selected": current,
-            "aria-expanded": row.hasChildren ? row.open : void 0,
-            tabIndex: current ? 0 : -1,
-            className: "wbh-cfg-tree-row" + (row.hasChildren ? " has-children" : ""),
-            style: { paddingLeft: 6 + row.depth * 14 + "px" },
-            onClick: function() {
-              props.onSelect(node.key);
-              if (row.hasChildren && !row.open) props.onToggle(node.key);
-            },
-            onKeyDown: function(event) {
-              onKeyDown(event, index);
-            }
-          },
-          h2("span", {
-            key: "caret",
-            className: "wbh-cfg-caret" + (row.hasChildren ? "" : " is-empty"),
-            "aria-hidden": "true",
-            onClick: function(event) {
-              if (!row.hasChildren) return;
-              event.stopPropagation();
-              props.onToggle(node.key);
-            }
-          }, row.hasChildren ? row.open ? "\u25BE" : "\u25B8" : ""),
-          h2("span", { key: "name", className: "wbh-cfg-tree-name" }, node.title),
-          h2("span", { key: "count", className: "wbh-cfg-count" }, props.countText(node))
-        );
-      }));
-    }
     function ConfigNodePane(props) {
       var copy = props.copy || {};
       var node = props.node || null;
       var roots = props.roots || [];
-      var kids = node ? node.children : roots;
-      var rows = props.rows || [];
-      var hasRows = Array.isArray(rows) ? rows.length > 0 : Boolean(rows);
+      var entries = node ? node.entries : roots.map(function(kid) {
+        return { kind: "group", node: kid };
+      });
+      var renderRow = typeof props.renderRow === "function" ? props.renderRow : null;
+      var custom = props.custom || null;
+      var metaText = function(count) {
+        return String(copy.metaFormat || "{n}").replace("{n}", String(count));
+      };
+      var blocks = [];
+      if (custom) blocks.push(h2("div", { key: "custom", className: "wbh-cfg-custom" }, custom));
+      else entries.forEach(function(entry) {
+        if (entry.kind === "group" && entry.node) {
+          var kid = entry.node;
+          var hint = kid.children.length ? kid.children.slice(0, 5).map(function(each) {
+            return each.title;
+          }).join("\u3001") : "";
+          blocks.push(h2(
+            "button",
+            {
+              key: "g:" + kid.key,
+              type: "button",
+              className: "wbh-cfg-group-card",
+              onClick: function() {
+                props.onSelect(kid.key);
+              }
+            },
+            h2("span", { key: "name", className: "wbh-cfg-group-name" }, kid.title),
+            h2("span", { key: "meta", className: "wbh-cfg-group-meta" }, metaText(kid.count) + (hint ? " \xB7 " + hint : ""))
+          ));
+          return;
+        }
+        if (entry.kind === "item" && renderRow) blocks.push(renderRow(entry.item));
+      });
+      var hasBlocks = blocks.length > 0;
       var crumbs = props.crumbs || [];
       var crumbItems = [];
       crumbItems.push(h2("button", {
@@ -10906,36 +10859,7 @@ var require_config_tree = __commonJS({
           meta ? h2("span", { className: "wbh-cfg-count" }, meta) : null
         ),
         node && node.description ? h2("div", { className: "wb-hint" }, node.description) : null,
-        // 直属项在前、子分组入口在后：先看本层能改什么，再决定要不要继续往下钻。
-        hasRows ? h2("div", { className: "wbh-cfg-rows" }, rows) : null,
-        kids.length ? h2(
-          "div",
-          { className: "wbh-cfg-subs" },
-          node ? h2("div", { className: "wbh-cfg-subtitle" }, copy.childrenTitle || "") : null,
-          h2("div", { className: "wbh-cfg-children" }, kids.map(function(kid) {
-            var hint = kid.children.length ? kid.children.slice(0, 5).map(function(each) {
-              return each.title;
-            }).join("\u3001") : "";
-            return h2(
-              "button",
-              {
-                key: kid.key,
-                type: "button",
-                className: "wbh-cfg-child",
-                onClick: function() {
-                  props.onSelect(kid.key);
-                }
-              },
-              h2("span", { key: "name", className: "wbh-cfg-child-name" }, kid.title),
-              h2(
-                "span",
-                { key: "meta", className: "wbh-cfg-child-meta" },
-                String(copy.metaFormat || "{n}").replace("{n}", String(kid.count)) + (hint ? " \xB7 " + hint : "")
-              )
-            );
-          }))
-        ) : null,
-        !hasRows && !kids.length ? h2("div", { className: "wb-msg" }, copy.empty || "") : null
+        hasBlocks ? h2("div", { className: "wbh-cfg-entries" }, blocks) : h2("div", { className: "wb-msg" }, copy.empty || "")
       );
     }
     module2.exports = {
@@ -10944,8 +10868,6 @@ var require_config_tree = __commonJS({
       buildTree,
       findNode,
       pathOf,
-      flatten,
-      ConfigTree,
       ConfigNodePane
     };
   }
@@ -10960,8 +10882,7 @@ var require_config_pane = __commonJS({
     var ConfigForm = require_config_form();
     var Tree = require_config_tree();
     var DEFAULT_COPY = {
-      groups: "\u914D\u7F6E\u5206\u7EC4",
-      childrenTitle: "\u5B50\u5206\u7EC4",
+      groups: "\u914D\u7F6E",
       crumbLabel: "\u914D\u7F6E\u5C42\u7EA7",
       metaFormat: "{n} \u9879",
       empty: "\u8BE5\u5206\u7EC4\u6CA1\u6709\u914D\u7F6E\u9879\u3002"
@@ -11003,49 +10924,22 @@ var require_config_pane = __commonJS({
       var selS = React.useState(props.initialKey || "");
       var sel = selS[0];
       var setSel = selS[1];
-      var foldS = React.useState({});
-      var folded = foldS[0];
-      var setFolded = foldS[1];
       var node = Tree.findNode(tree, sel);
       var active = node ? sel : "";
       var crumbs = node ? Tree.pathOf(tree, active) : [];
       var custom = node && props.nodeViews && props.nodeViews[node.key] ? props.nodeViews[node.key]() : null;
-      var rows = null;
-      if (node && !custom && node.items.length) {
-        rows = ConfigForm.ConfigRows(Object.assign({}, rowProps, { items: node.items }));
+      function renderRow(item) {
+        return ConfigForm.ConfigRow(Object.assign({}, rowProps, { item }));
       }
-      function toggle(key) {
-        setFolded(function(prev) {
-          var next = Object.assign({}, prev);
-          if (next[key]) delete next[key];
-          else next[key] = true;
-          return next;
-        });
-      }
-      var body = tree.roots.length ? h2(
-        "div",
-        { className: "wbh-cfg-split" },
-        h2(Tree.ConfigTree, {
-          label: copy.groups,
-          rows: Tree.flatten(tree, function(each) {
-            return !folded[each.key];
-          }),
-          selected: active,
-          onSelect: setSel,
-          onToggle: toggle,
-          countText: function(each) {
-            return String(copy.metaFormat).replace("{n}", String(each.count));
-          }
-        }),
-        h2(Tree.ConfigNodePane, {
-          roots: tree.roots,
-          node,
-          crumbs,
-          rows: custom || rows,
-          copy,
-          onSelect: setSel
-        })
-      ) : h2("div", { className: "wb-msg" }, props.emptyText || copy.empty);
+      var body = tree.roots.length ? h2(Tree.ConfigNodePane, {
+        roots: tree.roots,
+        node,
+        crumbs,
+        custom,
+        renderRow,
+        copy,
+        onSelect: setSel
+      }) : h2("div", { className: "wb-msg" }, props.emptyText || copy.empty);
       return h2(
         "div",
         { className: "wbh-domain-pane-body wbh-cfg-pane" },
@@ -11255,7 +11149,6 @@ var require_host_config_domains = __commonJS({
         overrideBadge: "\u5DF2\u6539 {n} \u9879",
         groupMeta: "{n} \u9879",
         groups: "\u914D\u7F6E\u5206\u7EC4",
-        childrenTitle: "\u5B50\u5206\u7EC4",
         crumbLabel: "\u914D\u7F6E\u5C42\u7EA7",
         localOnly: "\u8BE5\u57DF\u914D\u7F6E\u53EA\u5728\u672C\u673A\u751F\u6548\uFF0C\u4E0D\u53C2\u4E0E\u4E91\u7AEF\u540C\u6B65\u3002",
         groupDefault: "\u901A\u7528",
@@ -11271,7 +11164,6 @@ var require_host_config_domains = __commonJS({
         overrideBadge: "{n} changed",
         groupMeta: "{n} items",
         groups: "Groups",
-        childrenTitle: "Subgroups",
         crumbLabel: "Settings hierarchy",
         localOnly: "This domain's config stays on this device.",
         groupDefault: "General",
@@ -11317,7 +11209,6 @@ var require_host_config_domains = __commonJS({
         copy: {
           groups: t.groups,
           rootTitle: props.rootLabel || t.groups,
-          childrenTitle: t.childrenTitle,
           crumbLabel: t.crumbLabel,
           metaFormat: t.groupMeta,
           empty: t.noItems
@@ -11769,7 +11660,6 @@ var require_host_pages = __commonJS({
         copy: {
           groups: t("config_groups"),
           rootTitle: t("config_host"),
-          childrenTitle: t("config_subgroups"),
           crumbLabel: t("config_groups"),
           metaFormat: t("config_group_meta"),
           empty: t("config_group_empty")

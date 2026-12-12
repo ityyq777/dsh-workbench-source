@@ -1,7 +1,7 @@
 /**
  * 任务插件的配置项：白名单声明 + 宿主统一配置中心的读缓存。
  *
- * 配置的定义（ITEMS/GROUPS）仍是本文件里的唯一事实源，但「配置方案」的存储、
+ * 配置的定义（CONFIG_NODES）仍是本文件里的唯一事实源，但「配置方案」的存储、
  * 校验与写入全部交给宿主：registerDomain 时用 configDecl() 声明，宿主登记到
  * host_config_scheme，并按 `configScheme.<业务域>.active` 决定本机当前方案。
  * 因此本文件不再建表、不再读写 meta 覆盖项、也不再做方案 CRUD。
@@ -13,18 +13,6 @@
 
 export const DOMAIN = "tasks";
 export const SCHEMA_VERSION = 1;
-// 配置分组按「界面 / 列表 / 新建 / 统计」四块顶层组织，最多两层：
-// 纯容器组（例如 list）不放直属项，子分组 id 统一用「父组.含义」；
-// stats 同时有直属项与子分组，用于表达「本层通用 + 局部细分」。
-const GROUPS = [
-  { id: "ui", zh: "界面", en: "Interface" },
-  { id: "list", zh: "列表", en: "List", parent: "ui" },
-  { id: "list.rows", zh: "记录页", en: "Records", parent: "list" },
-  { id: "data", zh: "数据", en: "Data" },
-  { id: "form", zh: "新建", en: "Create" },
-  { id: "stats", zh: "统计", en: "Statistics" },
-  { id: "stats.recent", zh: "最近任务", en: "Recent tasks", parent: "stats" },
-];
 
 const SECTIONS = [
   { value: "eventTrend", zh: "事件趋势", en: "Event trend" },
@@ -40,22 +28,27 @@ const SECTIONS = [
   { value: "recent", zh: "最近任务", en: "Recent tasks" },
 ];
 
-const ITEMS = [
+// 配置节点按「界面 / 列表 / 新建 / 统计」四块顶层组织，最多两层：
+// 组节点（kind: "group"）是卡片，项节点（kind: "item"）是卡片里的行，宿主按数组顺序渲染；
+// 每个组节点后面紧跟它的直属项。纯容器组（例如 list）不放直属项，子分组 id 统一用「父组.含义」；
+// stats 同时有直属项与子分组，用于表达「本层通用 + 局部细分」。
+export const CONFIG_NODES = [
+  { kind: "group", id: "ui", zh: "界面", en: "Interface" },
   {
     // 底色归属主自己：宿主进任务页时读这一项，true 才把页面外壳换成只剩主题底层。
-    id: "ui.pageTransparent", group: "ui", type: "bool", surface: "ui", apply: "mount", default: false,
+    kind: "item", id: "ui.pageTransparent", group: "ui", type: "bool", surface: "ui", apply: "mount", default: false,
     zh: "背景透明", en: "Transparent background",
     hintZh: "打开后任务页只留主题底层，皮肤壁纸透出来；卡片与表格仍有自己的底色",
     hintEn: "When on, the page keeps only the base layer so the skin wallpaper shows through; cards and tables keep their own background",
   },
   {
-    id: "ui.bodyMode", group: "ui", type: "enum", surface: "ui", apply: "mount", default: "markdown",
+    kind: "item", id: "ui.bodyMode", group: "ui", type: "enum", surface: "ui", apply: "mount", default: "markdown",
     zh: "正文显示模式", en: "Body display mode",
     hintZh: "任务正文初始模式；每块可独立临时切换，默认 Markdown；储物描述仍跟随此配置", hintEn: "Initial task body mode (Markdown by default); each block can toggle independently. Storage descriptions follow this setting",
     values: [{ value: "markdown", zh: "Markdown", en: "Markdown" }, { value: "text", zh: "纯文本", en: "Plain text" }],
   },
   {
-    id: "ui.defaultPreset", group: "ui", type: "enum", surface: "ui", apply: "mount", default: "",
+    kind: "item", id: "ui.defaultPreset", group: "ui", type: "enum", surface: "ui", apply: "mount", default: "",
     zh: "默认快捷筛选", en: "Default quick filter",
     hintZh: "打开记录页时自动套用的快捷查询预设；「全部」表示不套用（有会话筛选记忆时以记忆为准）",
     hintEn: "Quick filter applied when Records opens; All means none (session memory wins when present)",
@@ -70,12 +63,19 @@ const ITEMS = [
     ],
   },
   {
-    id: "ui.expandDepth", group: "ui", type: "int", surface: "ui", apply: "mount", default: 2, min: 0, max: 9,
+    kind: "item", id: "ui.expandDepth", group: "ui", type: "int", surface: "ui", apply: "mount", default: 2, min: 0, max: 9,
     zh: "默认展开层级", en: "Default tree depth",
     hintZh: "左侧任务树初始展开到第几层（0 只展开根）", hintEn: "Initial tree depth (0 = root only)",
   },
   {
-    id: "list.pageSize", group: "list.rows", type: "enum", surface: "ui", apply: "mount", default: 12,
+    kind: "item", id: "ui.confirmDelete", group: "ui", type: "bool", surface: "ui", apply: "mount", default: true,
+    zh: "删除前确认", en: "Confirm before delete",
+    hintZh: "删除任务或任务单元时弹出确认框", hintEn: "Ask before deleting tasks or task units",
+  },
+  { kind: "group", id: "list", zh: "列表", en: "List", parent: "ui" },
+  { kind: "group", id: "list.rows", zh: "记录页", en: "Records", parent: "list" },
+  {
+    kind: "item", id: "list.pageSize", group: "list.rows", type: "enum", surface: "ui", apply: "mount", default: 12,
     zh: "每页条数", en: "Page size",
     hintZh: "记录页每页显示多少条", hintEn: "Rows per page in Records",
     values: [
@@ -86,7 +86,7 @@ const ITEMS = [
     ],
   },
   {
-    id: "list.sort", group: "list.rows", type: "enum", surface: "ui", apply: "mount", default: "auto",
+    kind: "item", id: "list.sort", group: "list.rows", type: "enum", surface: "ui", apply: "mount", default: "auto",
     zh: "默认排序", en: "Default sort",
     hintZh: "auto 表示沿用记录页的默认排序", hintEn: "auto keeps the default Records order",
     values: [
@@ -103,95 +103,9 @@ const ITEMS = [
       { value: "-created", zh: "创建时间降序", en: "Created desc" },
     ],
   },
+  { kind: "group", id: "data", zh: "数据", en: "Data" },
   {
-    id: "form.defaultPriority", group: "form", type: "int", surface: "ui", apply: "mount", default: 1, min: 0, max: 10,
-    zh: "默认优先级", en: "Default priority",
-    hintZh: "新建任务表单里的初始优先级", hintEn: "Initial priority in the create form",
-  },
-  {
-    id: "form.defaultDifficulty", group: "form", type: "int", surface: "ui", apply: "mount", default: 0, min: 0, max: 5,
-    zh: "默认难度", en: "Default difficulty",
-    hintZh: "兼容旧配置；新建任务默认未设置（0），请按实际改动填写", hintEn: "Legacy setting; new tasks start unset (0), assess the actual change",
-  },
-  {
-    id: "form.defaultTargetOffset", group: "form", type: "int", surface: "ui", apply: "mount", default: 0, min: -365, max: 365,
-    zh: "目标日期偏移", en: "Target date offset",
-    hintZh: "新建表单的目标日期相对今天的天数，0 表示当天", hintEn: "Target date offset in days from today (0 = today)",
-  },
-  {
-    id: "form.autoCreateTags", group: "form", type: "bool", surface: "api", apply: "api", default: true,
-    zh: "自动创建未知标签", en: "Auto-create unknown tags",
-    hintZh: "关闭后，写入任务时遇到不存在的标签名会直接报错", hintEn: "When off, unknown tag names cause an error instead of being created",
-  },
-  {
-    id: "stats.range", group: "stats", type: "enum", surface: "ui", apply: "mount", default: "30d",
-    zh: "默认时间范围", en: "Default range",
-    hintZh: "打开统计页时默认选择的时间范围", hintEn: "Range selected when opening Stats",
-    values: [
-      { value: "7d", zh: "近 7 天", en: "7 days" },
-      { value: "30d", zh: "近 30 天", en: "30 days" },
-      { value: "90d", zh: "近 90 天", en: "90 days" },
-      { value: "365d", zh: "近 1 年", en: "1 year" },
-      { value: "all", zh: "全部", en: "All" },
-    ],
-  },
-  {
-    id: "stats.top", group: "stats", type: "int", surface: "ui", apply: "mount", default: 10, min: 5, max: 20,
-    zh: "榜单条数", en: "Ranking size",
-    hintZh: "排行/清单最多显示多少条（5–20）", hintEn: "Rows shown in rankings and lists (5–20)",
-  },
-  {
-    id: "stats.weekStartsOn", group: "stats", type: "enum", surface: "api", apply: "api", default: 1,
-    zh: "每周起始日", en: "Week starts on",
-    hintZh: "按周分桶时，一周从哪天开始", hintEn: "First day of week when bucketing by week",
-    values: [
-      { value: 1, zh: "周一", en: "Monday" },
-      { value: 0, zh: "周日", en: "Sunday" },
-    ],
-  },
-  {
-    id: "stats.sections", group: "stats", type: "multi", surface: "ui", apply: "mount",
-    default: SECTIONS.map((s) => s.value),
-    zh: "显示的区块", en: "Visible sections",
-    hintZh: "统计页展示哪些区块；KPI 由下一项单独控制", hintEn: "Sections rendered on Stats; KPIs are controlled separately",
-    values: SECTIONS,
-    // 5.2.15 把三张最近清单卡并成一张「最近任务」：旧值里的三个 id 迁移到 recent，避免整项回退默认。
-    // 5.2.21 删除与事件趋势重复的旧「新增/完成/到期趋势」卡：旧值 trend 迁到 eventTrend，
-    // 否则整项会被判成非法取值并回退默认，用户失去其它区块的开关。
-    aliases: { recentPublish: "recent", recentDone: "recent", recentShutdown: "recent", trend: "eventTrend" },
-  },
-  {
-    id: "stats.recentPublishLimit", condition: { dependent_config_key: "stats.sections", condition_value: "recent" }, group: "stats.recent", type: "int", surface: "ui", apply: "mount", default: 10, min: 1, max: 50,
-    zh: "最近发布条数", en: "Recently published rows",
-    hintZh: "「最近发布」区块显示多少条（1–50）", hintEn: "Rows in Recently published (1–50)",
-  },
-  {
-    id: "stats.recentDoneLimit", condition: { dependent_config_key: "stats.sections", condition_value: "recent" }, group: "stats.recent", type: "int", surface: "ui", apply: "mount", default: 10, min: 1, max: 50,
-    zh: "最近完成条数", en: "Recently completed rows",
-    hintZh: "「最近完成」区块显示多少条（1–50）", hintEn: "Rows in Recently completed (1–50)",
-  },
-  {
-    id: "stats.recentShutdownLimit", condition: { dependent_config_key: "stats.sections", condition_value: "recent" }, group: "stats.recent", type: "int", surface: "ui", apply: "mount", default: 10, min: 1, max: 50,
-    zh: "最近关闭条数", en: "Recently closed rows",
-    hintZh: "「最近关闭」区块显示多少条（1–50）", hintEn: "Rows in Recently closed (1–50)",
-  },
-  {
-    id: "stats.recentClaimedLimit", condition: { dependent_config_key: "stats.sections", condition_value: "recent" }, group: "stats.recent", type: "int", surface: "ui", apply: "mount", default: 10, min: 1, max: 50,
-    zh: "最近接取条数", en: "Recently claimed rows",
-    hintZh: "「最近接取」页签显示多少条（1–50）；只统计有真实接取时间的任务", hintEn: "Rows in Recently claimed (1–50); only tasks with a real claim time",
-  },
-  {
-    id: "ui.confirmDelete", group: "ui", type: "bool", surface: "ui", apply: "mount", default: true,
-    zh: "删除前确认", en: "Confirm before delete",
-    hintZh: "删除任务或任务单元时弹出确认框", hintEn: "Ask before deleting tasks or task units",
-  },
-  {
-    id: "stats.showKpi", group: "stats", type: "bool", surface: "ui", apply: "mount", default: true,
-    zh: "显示 KPI", en: "Show KPIs",
-    hintZh: "统计页顶部那排数字卡片", hintEn: "The KPI row at the top of Stats",
-  },
-  {
-    id: "data.pageSize", group: "data", type: "enum", surface: "ui", apply: "mount", default: 50,
+    kind: "item", id: "data.pageSize", group: "data", type: "enum", surface: "ui", apply: "mount", default: 50,
     zh: "数据页每页条数", en: "Data rows per page",
     hintZh: "「数据」视图默认每页显示多少行", hintEn: "Default rows per page in the Data view",
     values: [
@@ -203,18 +117,103 @@ const ITEMS = [
     ],
   },
   {
-    id: "data.showSystemColumns", group: "data", type: "bool", surface: "ui", apply: "mount", default: false,
+    kind: "item", id: "data.showSystemColumns", group: "data", type: "bool", surface: "ui", apply: "mount", default: false,
     zh: "显示系统列", en: "Show system columns",
     hintZh: "是否显示 rev / created_at / updated_at / deleted_at", hintEn: "Show rev / created_at / updated_at / deleted_at",
   },
   {
-    id: "data.includeDeleted", group: "data", type: "bool", surface: "ui", apply: "mount", default: false,
+    kind: "item", id: "data.includeDeleted", group: "data", type: "bool", surface: "ui", apply: "mount", default: false,
     zh: "包含已删除行", en: "Include deleted rows",
     hintZh: "默认只显示未软删的行", hintEn: "Deleted rows are hidden by default",
   },
+  { kind: "group", id: "form", zh: "新建", en: "Create" },
+  {
+    kind: "item", id: "form.defaultPriority", group: "form", type: "int", surface: "ui", apply: "mount", default: 1, min: 0, max: 10,
+    zh: "默认优先级", en: "Default priority",
+    hintZh: "新建任务表单里的初始优先级", hintEn: "Initial priority in the create form",
+  },
+  {
+    kind: "item", id: "form.defaultDifficulty", group: "form", type: "int", surface: "ui", apply: "mount", default: 0, min: 0, max: 5,
+    zh: "默认难度", en: "Default difficulty",
+    hintZh: "兼容旧配置；新建任务默认未设置（0），请按实际改动填写", hintEn: "Legacy setting; new tasks start unset (0), assess the actual change",
+  },
+  {
+    kind: "item", id: "form.defaultTargetOffset", group: "form", type: "int", surface: "ui", apply: "mount", default: 0, min: -365, max: 365,
+    zh: "目标日期偏移", en: "Target date offset",
+    hintZh: "新建表单的目标日期相对今天的天数，0 表示当天", hintEn: "Target date offset in days from today (0 = today)",
+  },
+  {
+    kind: "item", id: "form.autoCreateTags", group: "form", type: "bool", surface: "api", apply: "api", default: true,
+    zh: "自动创建未知标签", en: "Auto-create unknown tags",
+    hintZh: "关闭后，写入任务时遇到不存在的标签名会直接报错", hintEn: "When off, unknown tag names cause an error instead of being created",
+  },
+  { kind: "group", id: "stats", zh: "统计", en: "Statistics" },
+  {
+    kind: "item", id: "stats.range", group: "stats", type: "enum", surface: "ui", apply: "mount", default: "30d",
+    zh: "默认时间范围", en: "Default range",
+    hintZh: "打开统计页时默认选择的时间范围", hintEn: "Range selected when opening Stats",
+    values: [
+      { value: "7d", zh: "近 7 天", en: "7 days" },
+      { value: "30d", zh: "近 30 天", en: "30 days" },
+      { value: "90d", zh: "近 90 天", en: "90 days" },
+      { value: "365d", zh: "近 1 年", en: "1 year" },
+      { value: "all", zh: "全部", en: "All" },
+    ],
+  },
+  {
+    kind: "item", id: "stats.top", group: "stats", type: "int", surface: "ui", apply: "mount", default: 10, min: 5, max: 20,
+    zh: "榜单条数", en: "Ranking size",
+    hintZh: "排行/清单最多显示多少条（5–20）", hintEn: "Rows shown in rankings and lists (5–20)",
+  },
+  {
+    kind: "item", id: "stats.weekStartsOn", group: "stats", type: "enum", surface: "api", apply: "api", default: 1,
+    zh: "每周起始日", en: "Week starts on",
+    hintZh: "按周分桶时，一周从哪天开始", hintEn: "First day of week when bucketing by week",
+    values: [
+      { value: 1, zh: "周一", en: "Monday" },
+      { value: 0, zh: "周日", en: "Sunday" },
+    ],
+  },
+  {
+    kind: "item", id: "stats.sections", group: "stats", type: "multi", surface: "ui", apply: "mount",
+    default: SECTIONS.map((s) => s.value),
+    zh: "显示的区块", en: "Visible sections",
+    hintZh: "统计页展示哪些区块；KPI 由下一项单独控制", hintEn: "Sections rendered on Stats; KPIs are controlled separately",
+    values: SECTIONS,
+    // 5.2.15 把三张最近清单卡并成一张「最近任务」：旧值里的三个 id 迁移到 recent，避免整项回退默认。
+    // 5.2.21 删除与事件趋势重复的旧「新增/完成/到期趋势」卡：旧值 trend 迁到 eventTrend，
+    // 否则整项会被判成非法取值并回退默认，用户失去其它区块的开关。
+    aliases: { recentPublish: "recent", recentDone: "recent", recentShutdown: "recent", trend: "eventTrend" },
+  },
+  {
+    kind: "item", id: "stats.showKpi", group: "stats", type: "bool", surface: "ui", apply: "mount", default: true,
+    zh: "显示 KPI", en: "Show KPIs",
+    hintZh: "统计页顶部那排数字卡片", hintEn: "The KPI row at the top of Stats",
+  },
+  { kind: "group", id: "stats.recent", zh: "最近任务", en: "Recent tasks", parent: "stats" },
+  {
+    kind: "item", id: "stats.recentPublishLimit", condition: { dependent_config_key: "stats.sections", condition_value: "recent" }, group: "stats.recent", type: "int", surface: "ui", apply: "mount", default: 10, min: 1, max: 50,
+    zh: "最近发布条数", en: "Recently published rows",
+    hintZh: "「最近发布」区块显示多少条（1–50）", hintEn: "Rows in Recently published (1–50)",
+  },
+  {
+    kind: "item", id: "stats.recentDoneLimit", condition: { dependent_config_key: "stats.sections", condition_value: "recent" }, group: "stats.recent", type: "int", surface: "ui", apply: "mount", default: 10, min: 1, max: 50,
+    zh: "最近完成条数", en: "Recently completed rows",
+    hintZh: "「最近完成」区块显示多少条（1–50）", hintEn: "Rows in Recently completed (1–50)",
+  },
+  {
+    kind: "item", id: "stats.recentShutdownLimit", condition: { dependent_config_key: "stats.sections", condition_value: "recent" }, group: "stats.recent", type: "int", surface: "ui", apply: "mount", default: 10, min: 1, max: 50,
+    zh: "最近关闭条数", en: "Recently closed rows",
+    hintZh: "「最近关闭」区块显示多少条（1–50）", hintEn: "Rows in Recently closed (1–50)",
+  },
+  {
+    kind: "item", id: "stats.recentClaimedLimit", condition: { dependent_config_key: "stats.sections", condition_value: "recent" }, group: "stats.recent", type: "int", surface: "ui", apply: "mount", default: 10, min: 1, max: 50,
+    zh: "最近接取条数", en: "Recently claimed rows",
+    hintZh: "「最近接取」页签显示多少条（1–50）；只统计有真实接取时间的任务", hintEn: "Rows in Recently claimed (1–50); only tasks with a real claim time",
+  },
 ];
 
-/* ── 声明：旧 ITEMS/GROUPS → 宿主 DomainConfigDecl ───────────────────── */
+/* ── 声明：CONFIG_NODES → 宿主 DomainConfigDecl ─────────────────────── */
 
 function optionsOf(item) {
   return (item.values || []).map(function (o) {
@@ -232,11 +231,11 @@ function uiOf(item) {
     const numeric = values.length > 0 && values.every(function (v) { return typeof v === "number"; });
     return { uiType: "select", valueType: numeric ? "number" : "string" };
   }
-  // 纯文本一律 input；旧 ITEMS 里暂时没有长文本项，保留 textarea 的映射入口。
+  // 纯文本一律 input；旧声明里暂时没有长文本项，保留 textarea 的映射入口。
   return { uiType: item.multiline ? "textarea" : "input", valueType: "string" };
 }
 
-function declItem(item, index) {
+function declItem(item) {
   const ui = uiOf(item);
   const out = {
     key: item.id,
@@ -245,7 +244,6 @@ function declItem(item, index) {
     group: item.group,
     uiType: ui.uiType,
     valueType: ui.valueType,
-    order: index,
     default: item.default,
   };
   if (item.min !== undefined) out.min = item.min;
@@ -258,13 +256,15 @@ function declItem(item, index) {
   return out;
 }
 
-/** 宿主 DomainConfigDecl：registerDomain({ config: configDecl() }) 用。 */
+/** 宿主 DomainConfigDecl：registerDomain({ config: configDecl() }) 用；order 由宿主按数组下标填。 */
 export function configDecl() {
   return {
-    groups: GROUPS.map(function (group, index) {
-      return { key: group.id, title: group.zh, order: index, parent: group.parent };
+    nodes: CONFIG_NODES.map(function (node) {
+      if (node.kind === "group") {
+        return { kind: "group", key: node.id, title: node.zh, parent: node.parent };
+      }
+      return Object.assign({ kind: "item" }, declItem(node));
     }),
-    items: ITEMS.map(declItem),
   };
 }
 
@@ -295,7 +295,7 @@ export function bindHostConfig(api) {
 /** 未绑定宿主的兜底（单测直接 import）：只给声明默认值，不再读任何库。 */
 function defaultValues() {
   const values = Object.create(null);
-  for (const item of ITEMS) values[item.id] = Array.isArray(item.default) ? item.default.slice() : item.default;
+  for (const item of CONFIG_ITEMS) values[item.id] = Array.isArray(item.default) ? item.default.slice() : item.default;
   return values;
 }
 
@@ -318,7 +318,7 @@ function computeValues() {
   const raw = rawValues();
   const values = Object.create(null);
   const warnings = [];
-  for (const item of ITEMS) {
+  for (const item of CONFIG_ITEMS) {
     const src = raw[item.id];
     if (src === undefined) {
       values[item.id] = Array.isArray(item.default) ? item.default.slice() : item.default;
@@ -406,7 +406,7 @@ export function coerceValue(item, raw) {
 export function loadConfig(_db) {
   const values = copyValues();
   const overrides = Object.create(null);
-  for (const item of ITEMS) {
+  for (const item of CONFIG_ITEMS) {
     if (JSON.stringify(values[item.id]) !== JSON.stringify(item.default)) overrides[item.id] = values[item.id];
   }
   return { values: values, overrides: overrides, warnings: cachedWarnings.slice(), scheme: currentScheme() };
@@ -423,8 +423,8 @@ export function configState(_db) {
   return {
     domain: DOMAIN,
     schemaVersion: SCHEMA_VERSION,
-    groups: GROUPS,
-    items: ITEMS.map(function (item) {
+    groups: CONFIG_GROUPS,
+    items: CONFIG_ITEMS.map(function (item) {
       return { id: item.id, group: item.group, type: item.type, default: item.default, zh: item.zh, en: item.en };
     }),
     values: loaded.values,
@@ -435,5 +435,15 @@ export function configState(_db) {
   };
 }
 
-export const CONFIG_GROUPS = GROUPS;
-export const CONFIG_ITEMS = ITEMS;
+// 旧调用点（configState / 单测）仍按 GROUPS、ITEMS 的形状读：这里只是 CONFIG_NODES 的两种投影。
+export const CONFIG_GROUPS = CONFIG_NODES.filter((node) => node.kind === "group").map(function (node) {
+  const group = { id: node.id, zh: node.zh, en: node.en };
+  if (node.parent) group.parent = node.parent;
+  return group;
+});
+
+export const CONFIG_ITEMS = CONFIG_NODES.filter((node) => node.kind === "item").map(function (node) {
+  const item = Object.assign({}, node);
+  delete item.kind;
+  return item;
+});

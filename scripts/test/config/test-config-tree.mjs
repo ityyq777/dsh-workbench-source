@@ -46,10 +46,10 @@ const items = [
 ];
 const tree = Tree.buildTree(groups, items, { lang: "zh", looseTitle: "通用" });
 assert.deepEqual(tree.roots.map((n) => n.key), ["ui", "data", Tree.LOOSE_KEY], "顶层按声明顺序，归属不明的项收进合成叶");
-const ui = Tree.findNode(tree, "ui");
-assert.equal(ui.items.length, 1, "父分组的直属项只算自己的项");
-assert.equal(ui.children.length, 1, "父分组应挂子分组");
-assert.equal(ui.count, 3, "项数应含整棵子树（父组 1 项 + 两层子组各 1 项）");
+const uiNode = Tree.findNode(tree, "ui");
+assert.equal(uiNode.items.length, 1, "父分组的直属项只算自己的项");
+assert.equal(uiNode.children.length, 1, "父分组应挂子分组");
+assert.equal(uiNode.count, 3, "项数应含整棵子树（父组 1 项 + 两层子组各 1 项）");
 assert.equal(Tree.findNode(tree, "ui.home.hero").count, 1, "叶子节点的项数就是自己的项数");
 assert.equal(Tree.findNode(tree, Tree.LOOSE_KEY).title, "通用", "合成叶标题取 looseTitle");
 assert.deepEqual(
@@ -88,49 +88,55 @@ assert.ok(brokenRoots.includes("c") || brokenRoots.includes("d"), "成环时必�
   assert.equal(new Set(path).size, path.length, "面包屑链上不能重复出现同一个节点（成环会重复）：" + key);
 });
 
-/* ---------- 5. 扁平化：折叠态只藏子孙 ---------- */
-const rows = Tree.flatten(tree, () => true);
-assert.deepEqual(rows.map((r) => [r.node.key, r.depth]), [
-  ["ui", 0], ["ui.home", 1], ["ui.home.hero", 2], ["data", 0], [Tree.LOOSE_KEY, 0],
-], "全展开时按先序给出可见行与层级");
-const folded = Tree.flatten(tree, (node) => node.key !== "ui");
-assert.deepEqual(folded.map((r) => r.node.key), ["ui", "data", Tree.LOOSE_KEY], "收起父节点应藏起整棵子树");
+/* ---------- 5. 同层条目按 order 交错：分组卡片与配置项共用一条序列 ---------- */
+const mixGroups = [
+  { key: "ui", title: "界面", order: 0 },
+  { key: "ui.home", title: "首页", order: 2, parent: "ui" },
+];
+const mixItems = [
+  item("ui.theme", "ui"),
+  item("ui.density", "ui"),
+  item("ui.home.title", "ui.home"),
+];
+mixItems[0].order = 1;
+mixItems[1].order = 3;
+mixItems[2].order = 0;
+const mixed = Tree.buildTree(mixGroups, mixItems, { lang: "zh" });
+const rootEntries = Tree.findNode(mixed, "ui").entries.map((e) => [e.kind, e.kind === "group" ? e.node.key : e.item.key]);
+assert.deepEqual(rootEntries, [
+  ["item", "ui.theme"],    // order 1
+  ["group", "ui.home"],    // order 2
+  ["item", "ui.density"],  // order 3
+], "同层条目应按 order 交错排列：" + JSON.stringify(rootEntries));
+// 没写 order 的条目等价于 Infinity：排在有 order 的后面，且不会丢。
+const noOrder = Tree.buildTree(
+  [{ key: "a", title: "甲" }, { key: "a.c", title: "子组", parent: "a" }],
+  [item("a.x", "a")],
+  { lang: "zh" },
+);
+assert.deepEqual(
+  Tree.findNode(noOrder, "a").entries.map((e) => [e.kind, e.kind === "group" ? e.node.key : e.item.key]),
+  [["group", "a.c"], ["item", "a.x"]],
+  "无 order 时按声明先后稳定排序",
+);
 
-/* ---------- 6. 树导航组件：role/aria 与折叠三角 ---------- */
-const renderTree = (props) => renderToString(React.createElement(Tree.ConfigTree, Object.assign({
-  label: "配置分组",
-  rows: rows,
-  selected: "ui.home",
-  onSelect() {},
-  onToggle() {},
-  countText: (node) => node.count + " 项",
-}, props)));
-const treeHtml = renderTree();
-assert.ok(treeHtml.includes('role="tree"'), "容器应是 role=tree");
-assert.equal((treeHtml.match(/role="treeitem"/g) || []).length, 5, "每个可见行是一个 treeitem");
-assert.ok(treeHtml.includes('aria-level="3"'), "深层节点应带 aria-level");
-assert.ok(treeHtml.includes('aria-selected="true"'), "选中节点应 aria-selected=true");
-assert.equal((treeHtml.match(/aria-selected="true"/g) || []).length, 1, "同一时刻只有一个选中节点");
-assert.ok(treeHtml.includes('aria-expanded="true"'), "有子节点的行应给出展开态");
-assert.ok(treeHtml.includes("wbh-cfg-caret"), "有子节点的行应有折叠三角");
-assert.ok(treeHtml.includes("3 项"), "行上应显示子树项数");
-
-/* ---------- 7. 节点面板：面包屑 + 直属行 + 子组入口 ---------- */
+/* ---------- 6. 节点面板：面包屑 + 条目按声明顺序铺开 ---------- */
 const renderPane = (props) => renderToString(React.createElement(Tree.ConfigNodePane, Object.assign({
   roots: tree.roots,
-  node: ui,
+  node: uiNode,
   crumbs: Tree.pathOf(tree, "ui"),
-  rows: [React.createElement("div", { key: "row", className: "wbh-config-row" }, "行")],
-  copy: { rootTitle: "配置分组", childrenTitle: "子分组", crumbLabel: "配置层级", metaFormat: "{n} 项" },
+  renderRow: (it) => React.createElement("div", { key: it.key, className: "wbh-config-row" }, it.key),
+  copy: { rootTitle: "配置分组", crumbLabel: "配置层级", metaFormat: "{n} 项", empty: "该分组没有配置项。" },
   onSelect() {},
 }, props)));
 const paneHtml = renderPane();
 assert.ok(paneHtml.includes("wbh-cfg-crumbs"), "应渲染面包屑");
 assert.ok(paneHtml.includes("wbh-config-row"), "应渲染直属配置行");
-assert.ok(paneHtml.includes("wbh-cfg-child") && paneHtml.includes("首页"), "应给出子分组入口并带上子组标题");
+assert.ok(paneHtml.includes("wbh-cfg-group-card") && paneHtml.includes("首页"), "子分组应渲染成入口卡片并带上标题");
 assert.ok(paneHtml.includes("3 项"), "节点标题旁应显示子树项数");
-const rootHtml = renderPane({ node: null, crumbs: [], rows: null });
-assert.ok(!rootHtml.includes("wbh-config-row"), "根视图没有直属行");
-assert.ok(rootHtml.includes("界面") && rootHtml.includes("数据"), "根视图列出顶层分组入口：" + rootHtml.slice(0, 200));
+const rootHtml = renderPane({ node: null, crumbs: [] });
+assert.ok(rootHtml.includes("界面") && rootHtml.includes("数据"), "根视图列出顶层分组卡片：" + rootHtml.slice(0, 200));
+const cloudHtml = renderPane({ custom: React.createElement("div", { className: "wbh-cloud-block" }, "云同步") });
+assert.ok(cloudHtml.includes("wbh-cloud-block") && !cloudHtml.includes("wbh-cfg-group-card"), "custom 时整块替换条目区");
 
-console.log("CONFIG TREE TEST PASS：建树、剪枝、防环兜底、扁平化与树/节点面板渲染");
+console.log("CONFIG TREE TEST PASS：建树、剪枝、防环兜底、同层交错与节点面板渲染");

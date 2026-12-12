@@ -10,7 +10,7 @@ import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const { createConfigCenter, validateConfigDecl } = await import("../../../packages/shell/lib/config/config-center.js");
+const { createConfigCenter, normalizeConfigDecl, validateConfigDecl } = await import("../../../packages/shell/lib/config/config-center.js");
 const { createHostConfigActions } = await import("../../../packages/shell/lib/config/host-config-actions.js");
 const configMod = await import("../../../packages/addons/danmaku/lib/config.js");
 const { apply } = await import("../../../packages/addons/danmaku/lib/index.js");
@@ -30,8 +30,10 @@ const center = createConfigCenter({ db, log: () => {}, notify: (domain, change) 
 const hostActions = createHostConfigActions(center);
 
 // ── 1. 声明：映射自现有 ITEMS/GROUPS，且能过宿主校验 ──
-const decl = configMod.configDecl();
-validateConfigDecl(DOMAIN, decl);
+const declared = configMod.configDecl();
+validateConfigDecl(DOMAIN, declared);
+// 声明是一条 nodes 序列，宿主的校验与注册都会先归一化成 groups/items。
+const decl = normalizeConfigDecl(DOMAIN, declared);
 assert(decl.groups.length === 7 && decl.items.length === 13, "声明 7 组 13 项：" + decl.groups.length + "/" + decl.items.length);
 assert(decl.groups.filter((g) => !g.parent).length === 3, "顶层仍是 3 个分组（播放 / 外观 / 桌面）");
 const byKey = Object.fromEntries(decl.items.map((item) => [item.key, item]));
@@ -81,7 +83,7 @@ apply({
 void disposeDomain;
 
 assert(typeof api.domainDef === "object" && api.domainDef !== null, "apply 注册了域");
-assert(typeof api.domainDef.config === "object" && Array.isArray(api.domainDef.config.items), "registerDomain 带上 config 声明");
+assert(typeof api.domainDef.config === "object" && Array.isArray(api.domainDef.config.nodes), "registerDomain 带上 config 声明");
 validateConfigDecl(api.domainDef.id, api.domainDef.config);
 assert(api.domainDef.views.every((view) => view.id !== "config"), "域声明不再有 config 视图");
 assert(api.domainDef.views.length === 1 && api.domainDef.views[0].id === "library", "只剩弹幕库视图");

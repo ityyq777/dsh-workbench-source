@@ -1,5 +1,5 @@
 /**
- * 标签插件的配置：声明（GROUPS/ITEMS 是唯一事实源）+ 宿主统一配置中心的读取缓存。
+ * 标签插件的配置：声明（CONFIG_NODES 是唯一事实源）+ 宿主统一配置中心的读取缓存。
  *
  * 配置方案由宿主维护（host_config_scheme，按域隔离）：本插件只在 registerDomain
  * 里声明 configDecl()，setup 时 bindHostConfig(api) 拿到 api.config，
@@ -13,23 +13,8 @@
 
 export const DOMAIN = "tags";
 export const SCHEMA_VERSION = 1;
-/**
- * 配置分组：顶层入口收敛为「界面 / 列表 / 统计 / 数据」四个，子分组 id 用「父组.含义」。
- * 一个分组既可以有子分组，也可以有直属配置项；上层只保留本层通用的项，
- * 更细的归类下沉到子分组（如界面的页面外观与操作反馈、统计的展示与默认/沉睡标签）。
- */
-const GROUPS = [
-  { id: "ui", zh: "界面", en: "Interface" },
-  { id: "ui.page", zh: "页面外观", en: "Page appearance", parent: "ui" },
-  { id: "ui.feedback", zh: "操作反馈", en: "Action feedback", parent: "ui" },
-  { id: "list", zh: "列表", en: "List" },
-  { id: "form", zh: "新建与重命名", en: "Create & rename", parent: "ui" },
-  { id: "stats", zh: "统计", en: "Statistics" },
-  { id: "stats.display", zh: "展示与默认", en: "Display & defaults", parent: "stats" },
-  { id: "stats.stale", zh: "沉睡标签", en: "Dormant tags", parent: "stats" },
-  { id: "data", zh: "数据", en: "Data" },
-];
 
+/** 「统计」页可显示的区块：既是 stats.sections 的候选取值，也是它的默认值来源。 */
 const SECTIONS = [
   { value: "usage", zh: "使用分布", en: "Usage distribution" },
   { value: "top", zh: "Top 100 标签", en: "Top 100 tags" },
@@ -39,15 +24,40 @@ const SECTIONS = [
   { value: "recent", zh: "最近使用", en: "Recently used" },
 ];
 
-const ITEMS = [
+/**
+ * 配置节点：组=卡片、项=行，宿主按数组顺序渲染。
+ * 顶层入口收敛为「界面 / 列表 / 统计 / 数据」四个，子分组 id 用「父组.含义」；
+ * 数组里按原分组先后排列，每个组节点后面紧跟它的直属项（项的 group 指向所属组，子分组用 parent 挂父组）。
+ * 一个分组既可以有子分组，也可以有直属配置项；上层只保留本层通用的项，
+ * 更细的归类下沉到子分组（如界面的页面外观与操作反馈、统计的展示与默认/沉睡标签）。
+ */
+const CONFIG_NODES = [
+  { kind: "group", id: "ui", zh: "界面", en: "Interface" },
+  { kind: "group", id: "ui.page", zh: "页面外观", en: "Page appearance", parent: "ui" },
   {
+    kind: "item",
     // 底色归属主自己：宿主进标签页时读这一项，true 才把页面外壳换成只剩主题底层。
     id: "ui.pageTransparent", group: "ui.page", type: "bool", surface: "ui", apply: "mount", default: false,
     zh: "背景透明", en: "Transparent background",
     hintZh: "打开后标签页只留主题底层，皮肤壁纸透出来；卡片与表格仍有自己的底色",
     hintEn: "When on, the page keeps only the base layer so the skin wallpaper shows through; cards and tables keep their own background",
   },
+  { kind: "group", id: "ui.feedback", zh: "操作反馈", en: "Action feedback", parent: "ui" },
   {
+    kind: "item",
+    id: "ui.confirmDelete", group: "ui.feedback", type: "bool", surface: "ui", apply: "mount", default: true,
+    zh: "删除前确认", en: "Confirm before delete",
+    hintZh: "关闭后点击删除立即生效，不再出现二次确认", hintEn: "When off, delete applies immediately without a second click",
+  },
+  {
+    kind: "item",
+    id: "ui.toastDuration", group: "ui.feedback", type: "int", surface: "ui", apply: "mount", default: 2600, min: 800, max: 8000,
+    zh: "提示停留时长", en: "Toast duration",
+    hintZh: "操作提示的停留毫秒数（800–8000）", hintEn: "How long a toast stays, in ms (800–8000)",
+  },
+  { kind: "group", id: "list", zh: "列表", en: "List" },
+  {
+    kind: "item",
     id: "list.pageSize", group: "list", type: "enum", surface: "ui", apply: "mount", default: 18,
     zh: "每页条数", en: "Page size",
     hintZh: "记录页每页显示多少个标签", hintEn: "Tags per page in Records",
@@ -59,22 +69,17 @@ const ITEMS = [
       { value: 48, zh: "48 个", en: "48" },
     ],
   },
+  { kind: "group", id: "form", zh: "新建与重命名", en: "Create & rename", parent: "ui" },
   {
+    kind: "item",
     id: "form.maxNameLength", group: "form", type: "int", surface: "api", apply: "api", default: 64, min: 8, max: 128,
     zh: "名称长度上限", en: "Max name length",
     hintZh: "新建与重命名时允许的最大字符数（8–128）", hintEn: "Characters allowed when creating or renaming (8–128)",
   },
+  { kind: "group", id: "stats", zh: "统计", en: "Statistics" },
+  { kind: "group", id: "stats.display", zh: "展示与默认", en: "Display & defaults", parent: "stats" },
   {
-    id: "ui.confirmDelete", group: "ui.feedback", type: "bool", surface: "ui", apply: "mount", default: true,
-    zh: "删除前确认", en: "Confirm before delete",
-    hintZh: "关闭后点击删除立即生效，不再出现二次确认", hintEn: "When off, delete applies immediately without a second click",
-  },
-  {
-    id: "ui.toastDuration", group: "ui.feedback", type: "int", surface: "ui", apply: "mount", default: 2600, min: 800, max: 8000,
-    zh: "提示停留时长", en: "Toast duration",
-    hintZh: "操作提示的停留毫秒数（800–8000）", hintEn: "How long a toast stays, in ms (800–8000)",
-  },
-  {
+    kind: "item",
     id: "stats.range", group: "stats.display", type: "enum", surface: "ui", apply: "mount", default: "30d",
     zh: "默认时间范围", en: "Default range",
     hintZh: "打开统计页时默认选择的时间范围", hintEn: "Range selected when opening Stats",
@@ -87,21 +92,13 @@ const ITEMS = [
     ],
   },
   {
+    kind: "item",
     id: "stats.top", group: "stats.display", type: "int", surface: "ui", apply: "mount", default: 10, min: 5, max: 100,
     zh: "榜单条数", en: "Ranking size",
     hintZh: "清单条数（5–100），沉睡最多 20、最近使用最多 10；Top 100 标签独立显示", hintEn: "List size (5–100), dormant up to 20, recent up to 10; Top 100 tags is independent",
   },
   {
-    id: "stats.staleDays", condition: { dependent_config_key: "stats.sections", condition_value: "stale" }, group: "stats.stale", type: "int", surface: "api", apply: "api", default: 90, min: 7, max: 3650,
-    zh: "沉睡阈值（天）", en: "Dormant after (days)",
-    hintZh: "多少天未使用算沉睡（7–3650）", hintEn: "Days without use before a tag counts as dormant (7–3650)",
-  },
-  {
-    id: "stats.staleIncludeUnused", condition: { dependent_config_key: "stats.sections", condition_value: "stale" }, group: "stats.stale", type: "bool", surface: "api", apply: "api", default: true,
-    zh: "沉睡含从未使用", en: "Include never-used tags",
-    hintZh: "关闭后，从未使用过的标签不进入沉睡清单", hintEn: "When off, never-used tags are excluded from the dormant list",
-  },
-  {
+    kind: "item",
     id: "stats.sections", group: "stats.display", type: "multi", surface: "ui", apply: "mount",
     default: SECTIONS.map(function (s) { return s.value; }),
     zh: "显示的区块", en: "Visible sections",
@@ -109,11 +106,27 @@ const ITEMS = [
     values: SECTIONS,
   },
   {
+    kind: "item",
     id: "stats.showKpi", group: "stats.display", type: "bool", surface: "ui", apply: "mount", default: true,
     zh: "显示 KPI", en: "Show KPIs",
     hintZh: "统计页顶部那排数字卡片", hintEn: "The KPI row at the top of Stats",
   },
+  { kind: "group", id: "stats.stale", zh: "沉睡标签", en: "Dormant tags", parent: "stats" },
   {
+    kind: "item",
+    id: "stats.staleDays", condition: { dependent_config_key: "stats.sections", condition_value: "stale" }, group: "stats.stale", type: "int", surface: "api", apply: "api", default: 90, min: 7, max: 3650,
+    zh: "沉睡阈值（天）", en: "Dormant after (days)",
+    hintZh: "多少天未使用算沉睡（7–3650）", hintEn: "Days without use before a tag counts as dormant (7–3650)",
+  },
+  {
+    kind: "item",
+    id: "stats.staleIncludeUnused", condition: { dependent_config_key: "stats.sections", condition_value: "stale" }, group: "stats.stale", type: "bool", surface: "api", apply: "api", default: true,
+    zh: "沉睡含从未使用", en: "Include never-used tags",
+    hintZh: "关闭后，从未使用过的标签不进入沉睡清单", hintEn: "When off, never-used tags are excluded from the dormant list",
+  },
+  { kind: "group", id: "data", zh: "数据", en: "Data" },
+  {
+    kind: "item",
     id: "data.pageSize", group: "data", type: "enum", surface: "ui", apply: "mount", default: 50,
     zh: "数据页每页条数", en: "Data rows per page",
     hintZh: "「数据」视图默认每页显示多少行", hintEn: "Default rows per page in the Data view",
@@ -126,11 +139,13 @@ const ITEMS = [
     ],
   },
   {
+    kind: "item",
     id: "data.showSystemColumns", group: "data", type: "bool", surface: "ui", apply: "mount", default: false,
     zh: "显示系统列", en: "Show system columns",
     hintZh: "是否显示 rev / created_at / updated_at / deleted_at", hintEn: "Show rev / created_at / updated_at / deleted_at",
   },
   {
+    kind: "item",
     id: "data.includeDeleted", group: "data", type: "bool", surface: "ui", apply: "mount", default: false,
     zh: "包含已删除行", en: "Include deleted rows",
     hintZh: "默认只显示未软删的行", hintEn: "Deleted rows are hidden by default",
@@ -138,7 +153,9 @@ const ITEMS = [
 ];
 
 const BY_ID = Object.create(null);
-for (const item of ITEMS) BY_ID[item.id] = item;
+for (const node of CONFIG_NODES) {
+  if (node.kind === "item") BY_ID[node.id] = node;
+}
 
 /** 旧 type → 宿主控件类型。 */
 function uiTypeOf(item) {
@@ -162,38 +179,43 @@ function valueTypeOf(item) {
   return "string";
 }
 
+/** 把一条配置项节点映射成宿主声明项；order 由宿主按 nodes 数组下标填。 */
+function declItem(node) {
+  const decl = {
+    key: node.id,
+    name: node.zh,
+    description: node.hintZh || "",
+    group: node.group,
+    uiType: uiTypeOf(node),
+    valueType: valueTypeOf(node),
+    default: node.default,
+  };
+  if (node.min !== undefined) decl.min = node.min;
+  if (node.max !== undefined) decl.max = node.max;
+  if (decl.uiType === "slider") decl.step = 1;
+  if (node.values) {
+    decl.options = node.values.map(function (option) {
+      return { value: option.value, label: option.zh, description: option.en };
+    });
+  }
+  // 条件展示由宿主统一执行：声明里写依赖，页面不再逐处手写判断。
+  if (node.condition) decl.condition = node.condition;
+
+  return decl;
+}
+
 /**
- * 把 GROUPS/ITEMS 映射成宿主的 DomainConfigDecl；宿主注册时会校验
+ * 把 CONFIG_NODES 映射成宿主的 DomainConfigDecl：组节点给分组声明、项节点给配置项声明，
+ * 宿主按 nodes 数组顺序渲染（order 由它按下标填）。宿主注册时会校验
  * （分组必须存在、枚举必须有 options、switch/slider 的类型与默认值）。
  */
 export function configDecl() {
   return {
-    groups: GROUPS.map(function (group, index) {
-      return { key: group.id, title: group.zh, order: index, parent: group.parent };
-    }),
-    items: ITEMS.map(function (item, index) {
-      const decl = {
-        key: item.id,
-        name: item.zh,
-        description: item.hintZh || "",
-        group: item.group,
-        uiType: uiTypeOf(item),
-        valueType: valueTypeOf(item),
-        order: index,
-        default: item.default,
-      };
-      if (item.min !== undefined) decl.min = item.min;
-      if (item.max !== undefined) decl.max = item.max;
-      if (decl.uiType === "slider") decl.step = 1;
-      if (item.values) {
-        decl.options = item.values.map(function (option) {
-          return { value: option.value, label: option.zh, description: option.en };
-        });
+    nodes: CONFIG_NODES.map(function (node) {
+      if (node.kind === "group") {
+        return { kind: "group", key: node.id, title: node.zh, parent: node.parent };
       }
-      // 条件展示由宿主统一执行：声明里写依赖，页面不再逐处手写判断。
-      if (item.condition) decl.condition = item.condition;
-
-      return decl;
+      return Object.assign({ kind: "item" }, declItem(node));
     }),
   };
 }
@@ -227,7 +249,7 @@ function defaultOf(item) {
 function effectiveValues() {
   if (cachedValues) return cachedValues;
   const values = Object.create(null);
-  for (const item of ITEMS) values[item.id] = defaultOf(item);
+  for (const item of CONFIG_ITEMS) values[item.id] = defaultOf(item);
   if (hostConfig) {
     let live = null;
     try { live = hostConfig.values(); } catch (e) { live = null; }
@@ -319,7 +341,7 @@ export function loadConfig(_db) {
   const values = Object.create(null);
   const overrides = Object.create(null);
   const warnings = [];
-  for (const item of ITEMS) {
+  for (const item of CONFIG_ITEMS) {
     const fallback = defaultOf(item);
     const raw = Object.prototype.hasOwnProperty.call(live, item.id) ? live[item.id] : undefined;
     if (raw === undefined || raw === null) {
@@ -350,8 +372,8 @@ export function configState(_db) {
   return {
     domain: DOMAIN,
     schemaVersion: SCHEMA_VERSION,
-    groups: GROUPS,
-    items: ITEMS.map(publicItem),
+    groups: CONFIG_GROUPS,
+    items: CONFIG_ITEMS.map(publicItem),
     values: loaded.values,
     overrides: loaded.overrides,
     warnings: loaded.warnings,
@@ -360,5 +382,11 @@ export function configState(_db) {
   };
 }
 
-export const CONFIG_GROUPS = GROUPS;
-export const CONFIG_ITEMS = ITEMS;
+/**
+ * 组 / 项视图：不再另立事实表，一律由 CONFIG_NODES 过滤派生，顺序与数组一致。
+ * 组=卡片、项=行，宿主按 nodes 数组顺序渲染。
+ */
+export const CONFIG_GROUPS = CONFIG_NODES.filter(function (node) { return node.kind === "group"; })
+  .map(function (node) { const copy = Object.assign({}, node); delete copy.kind; return copy; });
+export const CONFIG_ITEMS = CONFIG_NODES.filter(function (node) { return node.kind === "item"; })
+  .map(function (node) { const copy = Object.assign({}, node); delete copy.kind; return copy; });

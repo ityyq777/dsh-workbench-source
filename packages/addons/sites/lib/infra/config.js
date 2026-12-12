@@ -1,8 +1,9 @@
 /**
  * 站点插件的配置声明与兼容读取层。
  *
- * GROUPS/ITEMS 仍是配置项的唯一事实源：configDecl() 把它们翻译成宿主统一配置
- * 中心的声明，随 registerDomain 一起登记。读取走 setup 注入的 api.config
+ * CONFIG_NODES 仍是配置项的唯一事实源：一张数组同时描述分组（卡片）与配置项（行），
+ * 宿主按数组顺序渲染；configDecl() 把它翻译成宿主统一配置中心的声明，随 registerDomain
+ * 一起登记。读取走 setup 注入的 api.config
  * （首次取值后缓存，宿主推送变更时失效），默认值仍留在本文件。
  *
  * 方案表（建表、覆盖项、CRUD、同步与备份）已全部交给宿主 host_config_scheme：
@@ -12,18 +13,6 @@
 
 export const DOMAIN = "sites";
 export const SCHEMA_VERSION = 1;
-const GROUPS = [
-  // 分组按「界面 / 统计 / 数据」三个顶层组织，共两级。
-  // 「界面」自己留背景透明、删除确认、提示时长三项本层通用的外观与反馈项，
-  // 再按页面拆出「列表」「新建」；「数据」是纯容器，数据表与账号保险箱各自成组。
-  { id: "ui", zh: "界面", en: "Interface" },
-  { id: "list", parent: "ui", zh: "列表", en: "List" },
-  { id: "form", parent: "ui", zh: "新建", en: "Create" },
-  { id: "stats", zh: "统计", en: "Statistics" },
-  { id: "data", zh: "数据", en: "Data" },
-  { id: "data.table", parent: "data", zh: "数据表", en: "Table" },
-  { id: "vault", parent: "data", zh: "账号保险箱", en: "Account vault" },
-];
 
 const SECTIONS = [
   { value: "links", zh: "链接数量分布", en: "Link count" },
@@ -37,8 +26,13 @@ const SECTIONS = [
   { value: "emptyNodes", zh: "空目录", en: "Empty directories" },
 ];
 
-const ITEMS = [
+// 分组按「界面 / 统计 / 数据」三个顶层组织，共两级。
+// 「界面」自己留背景透明、删除确认、提示时长三项本层通用的外观与反馈项，
+// 再按页面拆出「列表」「新建」；「数据」是纯容器，数据表与账号保险箱各自成组。
+export const CONFIG_NODES = [
+  { kind: "group", id: "ui", zh: "界面", en: "Interface" },
   {
+    kind: "item",
     // 底色归属主自己：宿主进站点页时读这一项，true 才把页面外壳换成只剩主题底层。
     id: "ui.pageTransparent", group: "ui", type: "bool", surface: "ui", apply: "mount", default: false,
     zh: "背景透明", en: "Transparent background",
@@ -46,6 +40,20 @@ const ITEMS = [
     hintEn: "When on, the page keeps only the base layer so the skin wallpaper shows through; cards and tables keep their own background",
   },
   {
+    kind: "item",
+    id: "ui.confirmDelete", group: "ui", type: "bool", surface: "ui", apply: "mount", default: true,
+    zh: "删除前确认", en: "Confirm before delete",
+    hintZh: "关闭后删除站点不再弹确认框", hintEn: "When off, deleting a site skips the confirm dialog",
+  },
+  {
+    kind: "item",
+    id: "ui.toastDuration", group: "ui", type: "int", surface: "ui", apply: "mount", default: 2600, min: 800, max: 8000,
+    zh: "提示停留时长", en: "Toast duration",
+    hintZh: "操作提示的停留毫秒数（800–8000）", hintEn: "How long a toast stays, in ms (800–8000)",
+  },
+  { kind: "group", id: "list", zh: "列表", en: "List", parent: "ui" },
+  {
+    kind: "item",
     id: "list.pageSize", group: "list", type: "enum", surface: "ui", apply: "mount", default: 16,
     zh: "每页条数", en: "Page size",
     hintZh: "记录页每页显示多少个站点", hintEn: "Sites per page in Records",
@@ -58,6 +66,7 @@ const ITEMS = [
     ],
   },
   {
+    kind: "item",
     id: "list.sortColumn", group: "list", type: "enum", surface: "ui", apply: "mount", default: "update_time",
     zh: "默认排序列", en: "Default sort column",
     hintZh: "记录页默认按哪一列排序", hintEn: "Column used for the default order",
@@ -68,6 +77,7 @@ const ITEMS = [
     ],
   },
   {
+    kind: "item",
     id: "list.sortOrder", group: "list", type: "enum", surface: "ui", apply: "mount", default: "desc",
     zh: "默认排序方向", en: "Default sort order",
     hintZh: "配合上一项使用", hintEn: "Used together with the column above",
@@ -76,27 +86,22 @@ const ITEMS = [
       { value: "asc", zh: "升序", en: "Ascending" },
     ],
   },
+  { kind: "group", id: "form", zh: "新建", en: "Create", parent: "ui" },
   {
+    kind: "item",
     id: "form.defaultBindable", group: "form", type: "bool", surface: "ui", apply: "mount", default: true,
     zh: "新增默认可绑定", en: "Bindable by default",
     hintZh: "新建站点表单里「可绑定」的初始状态", hintEn: "Initial Bindable state in the create form",
   },
   {
+    kind: "item",
     id: "form.maxLinks", group: "form", type: "int", surface: "api", apply: "api", default: 10, min: 1, max: 50,
     zh: "链接数上限", en: "Max links",
     hintZh: "一个站点最多保存多少条链接（1–50）", hintEn: "Links allowed per site (1–50)",
   },
+  { kind: "group", id: "stats", zh: "统计", en: "Statistics" },
   {
-    id: "ui.confirmDelete", group: "ui", type: "bool", surface: "ui", apply: "mount", default: true,
-    zh: "删除前确认", en: "Confirm before delete",
-    hintZh: "关闭后删除站点不再弹确认框", hintEn: "When off, deleting a site skips the confirm dialog",
-  },
-  {
-    id: "ui.toastDuration", group: "ui", type: "int", surface: "ui", apply: "mount", default: 2600, min: 800, max: 8000,
-    zh: "提示停留时长", en: "Toast duration",
-    hintZh: "操作提示的停留毫秒数（800–8000）", hintEn: "How long a toast stays, in ms (800–8000)",
-  },
-  {
+    kind: "item",
     id: "stats.range", group: "stats", type: "enum", surface: "ui", apply: "mount", default: "30d",
     zh: "默认时间范围", en: "Default range",
     hintZh: "打开统计页时默认选择的时间范围", hintEn: "Range selected when opening Stats",
@@ -109,21 +114,25 @@ const ITEMS = [
     ],
   },
   {
+    kind: "item",
     id: "stats.top", group: "stats", type: "int", surface: "ui", apply: "mount", default: 10, min: 5, max: 20,
     zh: "榜单条数", en: "Ranking size",
     hintZh: "排行/清单最多显示多少条（5–20）", hintEn: "Rows shown in rankings and lists (5–20)",
   },
   {
+    kind: "item",
     id: "stats.staleDays", condition: { dependent_config_key: "stats.sections", condition_value: "stale" }, group: "stats", type: "int", surface: "api", apply: "api", default: 90, min: 7, max: 3650,
     zh: "陈旧阈值（天）", en: "Stale after (days)",
     hintZh: "新鲜度分桶的最后一档阈值（7–3650）", hintEn: "Threshold for the oldest freshness bucket (7–3650)",
   },
   {
+    kind: "item",
     id: "stats.duplicateLimit", condition: { dependent_config_key: "stats.sections", condition_value: "dup" }, group: "stats", type: "int", surface: "api", apply: "api", default: 5, min: 1, max: 20,
     zh: "重复 URL 组数", en: "Duplicate groups",
     hintZh: "重复 URL 清单最多列几组（1–20）", hintEn: "How many duplicate groups to list (1–20)",
   },
   {
+    kind: "item",
     id: "stats.sections", group: "stats", type: "multi", surface: "ui", apply: "mount",
     default: SECTIONS.map(function (s) { return s.value; }),
     zh: "显示的区块", en: "Visible sections",
@@ -131,11 +140,15 @@ const ITEMS = [
     values: SECTIONS,
   },
   {
+    kind: "item",
     id: "stats.showKpi", group: "stats", type: "bool", surface: "ui", apply: "mount", default: true,
     zh: "显示 KPI", en: "Show KPIs",
     hintZh: "统计页顶部那排数字卡片", hintEn: "The KPI row at the top of Stats",
   },
+  { kind: "group", id: "data", zh: "数据", en: "Data" },
+  { kind: "group", id: "data.table", zh: "数据表", en: "Table", parent: "data" },
   {
+    kind: "item",
     id: "data.pageSize", group: "data.table", type: "enum", surface: "ui", apply: "mount", default: 50,
     zh: "数据页每页条数", en: "Data rows per page",
     hintZh: "「数据」视图默认每页显示多少行", hintEn: "Default rows per page in the Data view",
@@ -148,16 +161,20 @@ const ITEMS = [
     ],
   },
   {
+    kind: "item",
     id: "data.showSystemColumns", group: "data.table", type: "bool", surface: "ui", apply: "mount", default: false,
     zh: "显示系统列", en: "Show system columns",
     hintZh: "是否显示 rev / created_at / updated_at / deleted_at", hintEn: "Show rev / created_at / updated_at / deleted_at",
   },
   {
+    kind: "item",
     id: "data.includeDeleted", group: "data.table", type: "bool", surface: "ui", apply: "mount", default: false,
     zh: "包含已删除行", en: "Include deleted rows",
     hintZh: "默认只显示未软删的行", hintEn: "Deleted rows are hidden by default",
   },
+  { kind: "group", id: "vault", zh: "账号保险箱", en: "Account vault", parent: "data" },
   {
+    kind: "item",
     id: "vault.idleMinutes", group: "vault", type: "int", surface: "ui", apply: "mount", default: 15, min: 1, max: 120,
     zh: "自动锁定（分钟）", en: "Auto lock (minutes)",
     hintZh: "账号保险箱解锁后，空闲多少分钟自动锁定并清空内存密钥", hintEn: "Lock the vault and wipe the in-memory key after this many idle minutes",
@@ -250,43 +267,47 @@ function declOptions(item, valueType) {
   });
 }
 
+/** 单个配置项的声明；order 由宿主按它在 CONFIG_NODES 里的下标填。 */
+function declItem(item) {
+  const valueType = valueTypeOf(item);
+  const decl = {
+    key: item.id,
+    name: item.zh,
+    description: item.hintZh || item.hintEn || "",
+    group: item.group,
+    uiType: uiTypeOf(item),
+    valueType: valueType,
+    default: item.default,
+  };
+  if (valueType === "number") {
+    if (item.min !== undefined) decl.min = item.min;
+    if (item.max !== undefined) decl.max = item.max;
+    decl.step = 1;
+  }
+  if (valueType === "string") {
+    if (item.minLength !== undefined) decl.minLength = item.minLength;
+    if (item.maxLength !== undefined) decl.maxLength = item.maxLength;
+  }
+  if (item.values) decl.options = declOptions(item, valueType);
+  // 条件展示由宿主统一执行：声明里写依赖，页面不再逐处手写判断。
+  if (item.condition) decl.condition = item.condition;
+
+  return decl;
+}
+
 /**
- * 把旧 GROUPS/ITEMS 翻译成宿主统一配置中心的声明（DomainConfigDecl）。
+ * 把 CONFIG_NODES 翻译成宿主统一配置中心的声明（DomainConfigDecl）。
  * 分组可带 parent 形成层级（上级必须存在、不能自指或成环，由宿主注册时校验）；
- * 这里只做结构映射，非法声明由宿主在 registerDomain 时拒绝；保持纯函数，
- * 测试可以直接断言分组存在、默认值在可选范围内。
+ * 数组顺序即渲染顺序，order 由宿主按下标填；这里只做结构映射，非法声明由宿主在
+ * registerDomain 时拒绝；保持纯函数，测试可以直接断言分组存在、默认值在可选范围内。
  */
 export function configDecl() {
   return {
-    groups: GROUPS.map(function (group, index) {
-      return { key: group.id, title: group.zh, order: index, parent: group.parent };
-    }),
-    items: ITEMS.map(function (item, index) {
-      const valueType = valueTypeOf(item);
-      const decl = {
-        key: item.id,
-        name: item.zh,
-        description: item.hintZh || item.hintEn || "",
-        group: item.group,
-        uiType: uiTypeOf(item),
-        valueType: valueType,
-        order: index,
-        default: item.default,
-      };
-      if (valueType === "number") {
-        if (item.min !== undefined) decl.min = item.min;
-        if (item.max !== undefined) decl.max = item.max;
-        decl.step = 1;
+    nodes: CONFIG_NODES.map(function (node) {
+      if (node.kind === "group") {
+        return { kind: "group", key: node.id, title: node.zh, parent: node.parent };
       }
-      if (valueType === "string") {
-        if (item.minLength !== undefined) decl.minLength = item.minLength;
-        if (item.maxLength !== undefined) decl.maxLength = item.maxLength;
-      }
-      if (item.values) decl.options = declOptions(item, valueType);
-      // 条件展示由宿主统一执行：声明里写依赖，页面不再逐处手写判断。
-      if (item.condition) decl.condition = item.condition;
-
-      return decl;
+      return Object.assign({ kind: "item" }, declItem(node));
     }),
   };
 }
@@ -316,7 +337,7 @@ export function bindHostConfig(api) {
 
 function defaults() {
   const values = Object.create(null);
-  for (const item of ITEMS) values[item.id] = item.default;
+  for (const item of CONFIG_ITEMS) values[item.id] = item.default;
   return values;
 }
 
@@ -356,8 +377,8 @@ export function configState() {
   return {
     domain: DOMAIN,
     schemaVersion: SCHEMA_VERSION,
-    groups: GROUPS,
-    items: ITEMS.map(publicItem),
+    groups: CONFIG_GROUPS,
+    items: CONFIG_ITEMS.map(publicItem),
     values: loaded.values,
     overrides: loaded.overrides,
     warnings: loaded.warnings,
@@ -368,5 +389,8 @@ export function configState() {
   };
 }
 
-export const CONFIG_GROUPS = GROUPS;
-export const CONFIG_ITEMS = ITEMS;
+// 旧调用方仍按「分组表 + 配置项表」取数据，这里从 CONFIG_NODES 过滤派生，与节点表同序同源。
+export const CONFIG_GROUPS = CONFIG_NODES.filter(function (node) { return node.kind === "group"; })
+  .map(function (node) { const copy = Object.assign({}, node); delete copy.kind; return copy; });
+export const CONFIG_ITEMS = CONFIG_NODES.filter(function (node) { return node.kind === "item"; })
+  .map(function (node) { const copy = Object.assign({}, node); delete copy.kind; return copy; });

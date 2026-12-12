@@ -27,7 +27,7 @@ function snapshot(center: ConfigCenter, domain: string) {
     domain,
     declared: {
       groups: decl.groups ?? [],
-      items: decl.items.map((item) => ({
+      items: (decl.items ?? []).map((item) => ({
         key: item.key,
         name: item.name,
         description: item.description ?? "",
@@ -68,7 +68,7 @@ function brief(domain: string, center: ConfigCenter) {
   const overrides = center.overrides(domain);
   return {
     domain,
-    itemCount: decl.items.length,
+    itemCount: (decl.items ?? []).length,
     groupCount: (decl.groups ?? []).length,
     schemeCount: center.listSchemes(domain).length,
     activeSchemeId: active ? active.id : null,

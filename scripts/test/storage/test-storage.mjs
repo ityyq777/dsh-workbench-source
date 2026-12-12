@@ -6,7 +6,7 @@ import { exportStorageData, importStorageData } from "../../../packages/addons/s
 import { configDecl } from "../../../packages/addons/storage/lib/infra/config.js";
 import { ensureSchema as ensureTagsSchema } from "../../../packages/addons/tags/lib/db/db.js";
 import { exportTagsData, importTagsData } from "../../../packages/addons/tags/lib/infra/backup.js";
-import { createConfigCenter } from "../../../packages/shell/lib/config/config-center.js";
+import { createConfigCenter, normalizeConfigDecl } from "../../../packages/shell/lib/config/config-center.js";
 import { createHostConfigActions } from "../../../packages/shell/lib/config/host-config-actions.js";
 const db = new DatabaseSync(":memory:"),
   defs = {},
@@ -112,7 +112,8 @@ assert.equal(call("storage.get", { id: first.id }).tags.length, 2);
 db.exec("DROP TRIGGER reject_mapping_insert; DROP TRIGGER reject_mapping_update");
 // ── 配置：声明交给宿主，读取走 api.config.values()，旧 action 变兼容层 ──
 // 声明形状自检（宿主 register 时已校验过一遍，这里守住事实源不被改坏）。
-const decl = configDecl();
+const declared = configDecl();
+const decl = normalizeConfigDecl("wb-addon-storage", declared);
 assert.equal(decl.groups.length, 5, "界面组下再分外观与交互两个子组");
 assert.deepEqual(decl.groups.map((g) => g.key), ["ui", "ui.appearance", "ui.interaction", "list", "data"]);
 assert.deepEqual(decl.groups.filter((g) => g.parent).map((g) => [g.key, g.parent]),
@@ -325,7 +326,7 @@ assert.equal(domain.version, pkg.version);
 assert.equal(domain.views.find((v) => v.id === "stats").title.zh, "统计");
 // 配置视图已交给宿主统一配置页：插件不再注册 config 视图，只留声明。
 assert.equal(domain.views.some((v) => v.id === "config"), false, "插件不应再注册配置视图");
-assert.deepEqual(domain.config, configDecl(), "registerDomain 必须带 config 声明");
+assert.deepEqual(domain.config, declared, "registerDomain 必须带 config 声明原样");
 // 0.30 起表声明带持久性：domain.tables 是 [{name,persistence}]，不再是裸表名数组。
 assert.deepEqual(domain.tables.map((t) => t.name), ["storage"]);
 assert.equal(domain.tables[0].persistence, "persistent", "储物数据必须声明为持久表，才进同步与备份");

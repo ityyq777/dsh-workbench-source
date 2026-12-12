@@ -1,7 +1,17 @@
 # SDK CHANGELOG
 
-> 包名：`@wb/sdk`；当前版本：0.13.0（以 `package.json` 为准）。
+> 包名：`@wb/sdk`；当前版本：0.14.0（以 `package.json` 为准）。
 > 本文件自 0.11.1 起维护；更早的版本史见 git 提交，不回填。
+
+## 0.14.0 — 2026-12-12
+
+配置声明合并成一条 `nodes` 序列，组与项的先后顺序不再靠 `order` 手工对齐。
+
+- 新增 `DomainConfigNodeDecl`（`{ kind: "group" } & DomainConfigGroupDecl` 或
+  `{ kind: "item" } & DomainConfigItemDecl`）；`DomainConfigDecl` 新增可选 `nodes`，
+  并把 `groups` / `items` 改成可选——两者都支持，同时给时以 `nodes` 为准。
+- 语义：数组下标就是渲染顺序（宿主 `normalizeConfigDecl` 按下标写入 `order`），
+  组是非叶子、配置项是叶子，组里可以再套组（`parent`）。
 
 ## 0.13.0 — 2026-12-12
 

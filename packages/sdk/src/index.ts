@@ -401,17 +401,38 @@ export interface DomainConfigGroupDecl {
   description?: string;
   /** 上级分组 key；缺省表示顶层。必须在本域 groups 里存在，且链上不能自指或成环 */
   parent?: string;
-  /** 同一父级下的排序，小的在前 */
+  /**
+   * 同一父级下的排序，小的在前。与配置项的 order 共用一条序列：
+   * 用 `nodes` 声明时宿主按节点数组下标写入，因此分组卡片与配置行能按声明顺序交错。
+   */
   order?: number;
 }
 
 /**
+ * 统一节点声明：分组与配置项放进同一个数组，数组顺序就是页面上的顺序。
+ *
+ * 分组的 `kind` 是 `"group"`，配置项的 `kind` 是 `"item"`；其余字段与各自的声明结构一致。
+ * 有了它就不必再分两张表猜「这个组该排在哪几项之间」，宿主会按数组下标填 `order`，
+ * 配置页据此在同一个面板里交错渲染分组入口与配置行。
+ */
+export type DomainConfigNodeDecl =
+  | ({ kind: "group" } & DomainConfigGroupDecl)
+  | ({ kind: "item" } & DomainConfigItemDecl);
+
+/**
  * 一个业务域的配置声明。宿主据此渲染唯一的配置页、校验写入并按域存储方案；
  * 插件自己不再维护配置方案表，只在内存里缓存当前生效值。
+ *
+ * 推荐用 `nodes` 声明（分组与项混在一个数组里）；`groups` / `items` 仍然支持，
+ * 为老插件保留，两者都给时以 `nodes` 为准。
  */
 export interface DomainConfigDecl {
-  groups: DomainConfigGroupDecl[];
-  items: DomainConfigItemDecl[];
+  /** 老写法：分组单独一张表；与 `nodes` 二选一，两者都给时以 `nodes` 为准 */
+  groups?: DomainConfigGroupDecl[];
+  /** 老写法：配置项单独一张表；`item.group` 指向 `groups` 里的 key */
+  items?: DomainConfigItemDecl[];
+  /** 统一节点声明：分组与配置项按数组顺序渲染 */
+  nodes?: DomainConfigNodeDecl[];
   /** 本域默认方案：不入库，宿主只把它显示在「默认」位置 */
   defaultScheme?: { name?: string; data?: Record<string, unknown> };
   /** true 表示本域方案只存本机、不参与云端同步（默认参与） */

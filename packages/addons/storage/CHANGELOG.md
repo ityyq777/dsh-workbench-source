@@ -1,7 +1,16 @@
 # 储物插件 CHANGELOG
 
-> 包名：`dsh-workbench-storage`；当前版本：1.8.3 `package.json` 为准）。
+> 包名：`dsh-workbench-storage`；当前版本：1.8.4 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 1.8.4 — 2026-12-12
+
+配置声明统一成一张 `CONFIG_NODES`：组与配置项按渲染顺序混排，每个组后面紧跟它的直属项。
+
+- 原来的 `GROUPS` / `ITEMS` 并为 `CONFIG_NODES`，`CONFIG_GROUPS` / `CONFIG_ITEMS` 由它派生，
+  「界面 → 外观与正文 / 交互与提示」的层级与全部配置项字段保持不变；`surface` / `apply` 兜底照旧。
+- `configDecl()` 改为返回 `{ nodes }`，`order` 交给宿主按数组下标填；配置页据此把组画成卡片、
+  组与行按声明顺序交错铺开。
 
 ## 1.8.3 — 2026-12-12
 

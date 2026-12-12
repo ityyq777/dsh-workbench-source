@@ -9,7 +9,7 @@
  * 4. 8 个旧配置 action 已彻底移除，改为直接调宿主 wb.configCenter* 完成读写与方案操作。
  */
 import { configDecl, bindHostConfig, loadConfig, configValues, configState, CONFIG_GROUPS, CONFIG_ITEMS } from "../../../packages/addons/tasks/lib/infra/config.js";
-import { validateConfigDecl } from "../../../packages/shell/lib/config/config-center.js";
+import { normalizeConfigDecl, validateConfigDecl } from "../../../packages/shell/lib/config/config-center.js";
 
 function assert(cond, msg) { if (!cond) throw new Error("ASSERT: " + msg); }
 function eq(actual, expected, msg) {
@@ -19,8 +19,10 @@ function eq(actual, expected, msg) {
 }
 
 // ── 1. 声明：旧 GROUPS/ITEMS 映射成宿主 DomainConfigDecl ──
-const decl = configDecl();
-validateConfigDecl("tasks", decl); // 不合法会直接抛错，消息里带具体项
+const declared = configDecl();
+validateConfigDecl("tasks", declared); // 不合法会直接抛错，消息里带具体项
+// 声明是统一的 nodes 序列，宿主的注册与校验都会先归一化成 groups/items。
+const decl = normalizeConfigDecl("tasks", declared);
 assert(decl.groups.length === CONFIG_GROUPS.length, "分组数量应与 CONFIG_GROUPS 一致");
 assert(decl.items.length === CONFIG_ITEMS.length, "配置项数量应与 CONFIG_ITEMS 一致");
 eq(decl.items.map((item) => item.key), CONFIG_ITEMS.map((item) => item.id), "声明项的 key 应与旧 id 一一对应");
@@ -54,7 +56,7 @@ apply({
   effect(fn) { fn(); },
 });
 assert(domain && domain.id === "wb-addon-tasks", "应注册任务域");
-eq(domain.config, decl, "registerDomain 应带上 configDecl()");
+eq(domain.config, declared, "registerDomain 应带上 configDecl() 的原始声明");
 // 断言的是「不再有 config 页」，不是这三条视图本身：工作区页签是客户端一直在用的，
 // 服务端此前漏声明，这里一并把它列为应有项。
 eq(domain.views.map((view) => view.id), ["stats", "tasks", "timeline", "workspace"], "views 不应再有 config 页");

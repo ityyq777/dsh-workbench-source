@@ -8,7 +8,7 @@
  * 本模块不依赖 HTTP 与 UI，便于单测直接灌一个内存库。
  */
 import { randomUUID } from "node:crypto";
-import type { DomainConfigApi, DomainConfigDecl, DomainConfigItemDecl } from "@wb/sdk";
+import type { DomainConfigApi, DomainConfigDecl, DomainConfigGroupDecl, DomainConfigItemDecl } from "@wb/sdk";
 import { HOST_META_DOMAIN, metaDelete, metaGet, metaSet } from "@wb/core";
 import { CONFIG_POINTER_KEY, clearLegacyPointers, readLegacyPointer } from "./config-pointer.js";
 import { validateConfigConditions } from "./config-condition.js";
@@ -58,11 +58,45 @@ function fail(message: string): never {
   throw new Error(message);
 }
 
+/**
+ * 把统一节点声明拆回 groups / items，并按数组下标写 order。
+ *
+ * 插件用 `nodes` 写一份声明就够：分组与配置项混在同一个数组里，数组顺序就是页面顺序。
+ * 拆开之后 order 落在两者身上，同一父级下就能按 order 交错（分组入口卡片与配置行）。
+ * 没有 `nodes` 的老声明原样返回，仍按各自的 order 排序。
+ */
+export function normalizeConfigDecl(
+  domain: string,
+  decl: DomainConfigDecl,
+): { groups: DomainConfigGroupDecl[]; items: DomainConfigItemDecl[]; defaultScheme?: DomainConfigDecl["defaultScheme"]; localOnly?: boolean } {
+  const nodes = Array.isArray(decl?.nodes) ? decl.nodes : [];
+  const base = {
+    defaultScheme: decl?.defaultScheme,
+    localOnly: decl?.localOnly,
+  };
+  if (!nodes.length) {
+    return { ...base, groups: Array.isArray(decl?.groups) ? decl.groups : [], items: Array.isArray(decl?.items) ? decl.items : [] };
+  }
+  const groups: DomainConfigGroupDecl[] = [];
+  const items: DomainConfigItemDecl[] = [];
+  nodes.forEach((node, index) => {
+    if (!node || typeof node !== "object") fail("配置节点必须是对象：" + domain + " / 第 " + index + " 个");
+    const kind = String((node as { kind?: unknown }).kind ?? "");
+    const rest = { ...(node as any) };
+    delete rest.kind;
+    if (kind === "group") groups.push({ ...rest, order: index });
+    else if (kind === "item") items.push({ ...rest, order: index });
+    else fail("配置节点缺少 kind（group 或 item）：" + domain + " / 第 " + index + " 个");
+  });
+  return { ...base, groups, items };
+}
+
 /** 校验一份声明；非法声明在注册阶段就失败，而不是等到配置页渲染时。 */
 export function validateConfigDecl(domain: string, decl: DomainConfigDecl): void {
   if (!decl || typeof decl !== "object") fail("配置声明必须是对象：" + domain);
-  const groups = Array.isArray(decl.groups) ? decl.groups : [];
-  const items = Array.isArray(decl.items) ? decl.items : [];
+  const normalized = normalizeConfigDecl(domain, decl);
+  const groups = normalized.groups;
+  const items = normalized.items;
   if (!items.length) fail("配置声明没有任何配置项：" + domain);
   const groupKeys = new Set<string>();
   for (const group of groups) {
@@ -104,8 +138,8 @@ export function validateConfigDecl(domain: string, decl: DomainConfigDecl): void
     checkItemShape(domain, item);
   }
   validateConfigConditions(domain, items as DomainConfigItemDecl[]);
-  if (decl.defaultScheme && decl.defaultScheme.data) {
-    for (const key of Object.keys(decl.defaultScheme.data)) {
+  if (normalized.defaultScheme && normalized.defaultScheme.data) {
+    for (const key of Object.keys(normalized.defaultScheme.data)) {
       if (!seen.has(key)) fail("默认方案引用了未声明的配置项：" + domain + " / " + key);
     }
   }
@@ -277,7 +311,7 @@ export function createConfigCenter(options: ConfigCenterOptions) {
     const decl = decls.get(domain);
     const out: Record<string, unknown> = {};
     if (!decl) return out;
-    for (const item of decl.items) {
+    for (const item of decl.items ?? []) {
       const raw = decl.defaultScheme && Object.hasOwn(decl.defaultScheme.data ?? {}, item.key)
         ? decl.defaultScheme!.data![item.key]
         : item.default === undefined
@@ -300,7 +334,7 @@ export function createConfigCenter(options: ConfigCenterOptions) {
     if (!scheme) return base;
     const decl = decls.get(domain);
     for (const [key, value] of Object.entries(scheme.data)) {
-      if (decl && !decl.items.some((item) => item.key === key)) continue;
+      if (decl && !(decl.items ?? []).some((item) => item.key === key)) continue;
       base[key] = value;
     }
     return base;
@@ -308,7 +342,7 @@ export function createConfigCenter(options: ConfigCenterOptions) {
 
   function itemOf(domain: string, key: string): DomainConfigItemDecl {
     const decl = decls.get(domain) ?? fail("域 " + domain + " 没有声明配置");
-    const item = decl.items.find((it) => it.key === key);
+    const item = (decl.items ?? []).find((it) => it.key === key);
     if (!item) fail("未知配置项：" + domain + " / " + key);
     return item;
   }
@@ -385,11 +419,14 @@ export function createConfigCenter(options: ConfigCenterOptions) {
     /** 注册（或热重载覆盖）一个域的配置声明。 */
     register(domain: string, decl: DomainConfigDecl) {
       validateConfigDecl(domain, decl);
+      // 校验通过后再拆一次：`nodes` 声明的 order 由宿主统一下发，页面据此交错渲染。
+      const normalized = normalizeConfigDecl(domain, decl);
       decls.set(domain, {
-        ...decl,
-        groups: [...(decl.groups ?? [])].sort((a, b) => Number(a.order ?? 0) - Number(b.order ?? 0)),
-        items: [...(decl.items ?? [])].sort((a, b) => Number(a.order ?? 0) - Number(b.order ?? 0)),
-      });
+        groups: [...normalized.groups].sort((a, b) => Number(a.order ?? 0) - Number(b.order ?? 0)),
+        items: [...normalized.items].sort((a, b) => Number(a.order ?? 0) - Number(b.order ?? 0)),
+        ...(normalized.defaultScheme ? { defaultScheme: normalized.defaultScheme } : {}),
+        ...(normalized.localOnly === undefined ? {} : { localOnly: normalized.localOnly }),
+      } as DomainConfigDecl);
     },
 
     has(domain: string) {
@@ -417,7 +454,7 @@ export function createConfigCenter(options: ConfigCenterOptions) {
       const decl = decls.get(domain);
       const out: Record<string, unknown> = {};
       for (const [key, value] of Object.entries(scheme.data)) {
-        if (decl && !decl.items.some((item) => item.key === key)) continue;
+        if (decl && !(decl.items ?? []).some((item) => item.key === key)) continue;
         out[key] = value;
       }
       return out;
@@ -448,7 +485,7 @@ export function createConfigCenter(options: ConfigCenterOptions) {
     reset(domain: string, keys?: string[]): ConfigChange & { reset: string[] } {
       if (!decls.has(domain)) fail("域 " + domain + " 没有声明配置");
       const decl = decls.get(domain)!;
-      const targets = Array.isArray(keys) && keys.length ? keys.map(String) : decl.items.map((item) => item.key);
+      const targets = Array.isArray(keys) && keys.length ? keys.map(String) : (decl.items ?? []).map((item) => item.key);
       const before = values(domain);
       const scheme = activeScheme(domain);
       if (scheme) {
@@ -585,7 +622,7 @@ export function createConfigCenter(options: ConfigCenterOptions) {
     poke(domain: string, reason: ConfigChange["reason"] = "scheme"): void {
       const decl = decls.get(domain);
       if (!decl) return;
-      fire(domain, { reason, itemKeys: decl.items.map((item) => item.key) });
+      fire(domain, { reason, itemKeys: (decl.items ?? []).map((item) => item.key) });
     },
 
     /** 测试与宿主热更新用：替换通知钩子。 */

@@ -1,7 +1,16 @@
 # 弹幕插件 CHANGELOG
 
-> 包名：`dsh-workbench-danmaku`；当前版本：0.4.20（以 `package.json` 为准）。
+> 包名：`dsh-workbench-danmaku`；当前版本：0.4.21（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.4.21 — 2026-12-12
+
+配置声明统一成一张 `CONFIG_NODES`：组与配置项按渲染顺序混排，每个组后面紧跟它的直属项。
+
+- 原来的 `GROUPS` / `ITEMS` 并为 `CONFIG_NODES`（7 组 + 13 项），`CONFIG_GROUPS` / `CONFIG_ITEMS`
+  由它派生，分组层级（播放 / 外观 / 桌面）与全部配置项字段保持不变。
+- `configDecl()` 改为返回 `{ nodes }`，`order` 交给宿主按数组下标填；配置页据此把组画成卡片、
+  组与行按声明顺序交错铺开。
 
 ## 0.4.20 — 2026-12-12
 

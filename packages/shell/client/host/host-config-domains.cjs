@@ -35,7 +35,6 @@ var COPY = {
     overrideBadge: "已改 {n} 项",
     groupMeta: "{n} 项",
     groups: "配置分组",
-    childrenTitle: "子分组",
     crumbLabel: "配置层级",
     localOnly: "该域配置只在本机生效，不参与云端同步。",
     groupDefault: "通用",
@@ -51,7 +50,6 @@ var COPY = {
     overrideBadge: "{n} changed",
     groupMeta: "{n} items",
     groups: "Groups",
-    childrenTitle: "Subgroups",
     crumbLabel: "Settings hierarchy",
     localOnly: "This domain's config stays on this device.",
     groupDefault: "General",
@@ -109,7 +107,6 @@ function domainPane(props) {
     copy: {
       groups: t.groups,
       rootTitle: props.rootLabel || t.groups,
-      childrenTitle: t.childrenTitle,
       crumbLabel: t.crumbLabel,
       metaFormat: t.groupMeta,
       empty: t.noItems,

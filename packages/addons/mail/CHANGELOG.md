@@ -1,7 +1,17 @@
 # 邮件插件 CHANGELOG
 
-> 包名：`dsh-workbench-mail`；当前版本：0.16.5（以 `package.json` 为准）。
+> 包名：`dsh-workbench-mail`；当前版本：0.16.6（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.16.6 — 2026-12-12
+
+配置声明统一成一张 `CONFIG_NODES`：组与配置项按渲染顺序混排，每个组后面紧跟它的直属项。
+
+- 原来的 `GROUPS` / `ITEMS` 两张表并为 `CONFIG_NODES`，`CONFIG_GROUPS` / `CONFIG_ITEMS` 由它派生，
+  内容与改前逐字段一致（分组 id、`parent`、配置项 id / 默认值 / 类型 / 条件 / 文案全部未动）。
+- `configDecl()` 改为返回 `{ nodes }`：组节点是 `{ kind: "group", key, title, parent }`，
+  配置项节点是 `{ kind: "item", ...原声明字段 }`；`order` 交给宿主按数组下标填，插件不再自己写。
+- 配置页据此把组画成卡片、项画成行，按声明顺序交错铺开；本插件不涉及客户端代码。
 
 ## 0.16.5 — 2026-12-12
 
