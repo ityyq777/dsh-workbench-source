@@ -254,7 +254,9 @@ function docFiles(dir) {
 function scan(truth) {
   const drift = [...truth.drift];
   const report = { files: 0, lines: 0, ignored: 0, anchors: 0 };
-  for (const file of docFiles(DOCS)) {
+  // 根 README 的安装章节也带版本对照表与 minShell 说明，一并纳入自检。
+  const targets = [...docFiles(DOCS), join(ROOT, 'README.md')].filter((file) => existsSync(file));
+  for (const file of targets) {
     const rel = slash(relative(ROOT, file));
     const lines = readFileSync(file, 'utf8').split(/\r?\n/);
     report.files += 1;
@@ -308,7 +310,7 @@ function main() {
   }
   console.log('[audit-docs] 文档版本自检');
   console.log(`  真值：宿主 ${truth.shell.version} / SHELL_VERSION ${truth.shellVersion ?? '缺失'}；SDK ${truth.sdk.version}；插件 ${truth.addons.length} 个（minShell ${truth.minShell}–${truth.maxShell}）`);
-  console.log(`  扫描：docs/**/*.md ${report.files} 个文件；命中锚点 ${report.anchors} 处；忽略标记 ${report.ignored} 行`);
+  console.log(`  扫描：docs/**/*.md 与根 README.md 共 ${report.files} 个文件；命中锚点 ${report.anchors} 处；忽略标记 ${report.ignored} 行`);
   for (const issue of truth.issues) {
     console.log(`[真值] ${issue.file}${issue.line ? `:${issue.line}` : ''} ${issue.message}`);
   }
