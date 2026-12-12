@@ -85,6 +85,13 @@ module.exports = [
     ".wbs-site-name{font-weight:600;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
     ".wbs-site-name{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:inherit;text-decoration:none}",
     "a.wbs-site-name:hover{color:var(--wbs-accent);text-decoration:underline}",
+    // 站名行的行锚图标：与名称同一行、基线居中对齐；名称吃满剩余宽度，省略号仍归名称。
+    ".wbs-site-line{display:flex;align-items:center;gap:6px;min-width:0}",
+    ".wbs-site-line .wbs-site-name{flex:1 1 auto;min-width:0}",
+    ".wbs-site-ico{display:inline-flex;align-items:center;flex:none}",
+    // 取色写在 svg 上：表格单元格里的 span 颜色会被宿主基座样式压回正文色，落在外层容器不生效。
+    ".wbs-site-ico .wbs-svg{display:block;color:var(--wbs-muted)}",
+    ".wbs-site-line:hover .wbs-site-ico .wbs-svg{color:var(--wbs-accent)}",
     ".wbs-site-desc{font-size:11px;line-height:1.4;color:var(--wbs-muted);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
     ".wbs-site-link{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:11.5px;color:var(--wbs-accent);text-decoration:none;max-width:100%;overflow:hidden;white-space:nowrap;vertical-align:top}",
     ".wbs-site-link .wbs-svg{opacity:.75}",
@@ -207,7 +214,11 @@ module.exports = [
     ".wbs-sitecard-dot{flex:none;width:7px;height:7px;border-radius:999px;background:var(--wb-ok);margin:0 3px}",
     ".wbs-sitecard-dot[data-state=warn]{background:var(--wb-warn)}",
     ".wbs-sitecard-id{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0}",
-    ".wbs-sitecard-name{font-size:13.5px;font-weight:600;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    // 标题行是「图标 + 名称」的横排：省略号交给名称格子，图标自己不参与收缩。
+    ".wbs-sitecard-name{display:flex;align-items:center;gap:5px;min-width:0;font-size:13.5px;font-weight:600;line-height:1.35}",
+    ".wbs-sitecard-ico{display:inline-flex;align-items:center;flex:none}",
+    ".wbs-sitecard-ico .wbs-svg{display:block;color:var(--wbs-muted)}",
+    ".wbs-sitecard-name-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
     ".wbs-sitecard-host{font-size:11.5px;line-height:1.35;color:var(--wbs-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
     // 40×40 命中区：图标只有 15px，靠内边距补足手指落点。
     ".wbs-sitecard-open{display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;margin:-8px -8px -8px 0;border-radius:10px;color:var(--wbs-muted);text-decoration:none}",

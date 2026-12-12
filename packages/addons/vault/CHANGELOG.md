@@ -1,7 +1,15 @@
 # 凭据保险箱插件 CHANGELOG
 
-> 包名：`dsh-workbench-vault`；当前版本：0.10.3（以 `package.json` 为准）。
+> 包名：`dsh-workbench-vault`；当前版本：0.10.4（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.10.4 — 2026-12-12
+
+凭据列表每行名称左侧补上类型图标（用户要求「凭据的各项左侧也可以加icon」，与站点列表同一口径），宽中窄三档一致：
+
+- `views/secrets/parts.cjs` 新增 `kindAnchor`：图标名从 `ui/kinds.cjs` 的 `KIND_ICON` 单一来源推导，一条凭据多种类型时取第一个、`title` 里列出全部，旧数据没有类型时由 `kindEntries` 兜底「其它」。
+- 宽度与中档表格在名称单元格内加行锚图标，右侧「类型」胶囊列原样保留（左图标是行锚，不替代类型列）；窄档卡片把同一枚图标放进 `CardRow` 标题行。
+- `ui/styles.cjs` 新增 `.wbv-cell-name` / `.wbv-cell-kind`，`.wbv-card-row-title` 改成横排并新增 `.wbv-card-row-title-text`；图标颜色取 `--wb-muted`，跟随主题，深浅主题都可见。
 
 ## 0.10.3 — 2026-12-10
 

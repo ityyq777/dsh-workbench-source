@@ -95,7 +95,11 @@ function viewsPad(props) {
 
   var right;
   if (!selectedView) {
-    right = h("div", { className: "wbvi-empty", key: "empty" }, t("views_pick_view"));
+    right = HomeParts.emptyState(h, React, SP, {
+      lang: lang,
+      title: t("views_pick_view"),
+      description: t("views_pick_view_desc"),
+    });
   } else {
     right = h("div", { className: "wbh-panel-stack", key: "detail" }, [
       h("div", { className: "wbh-row-main", key: "head" }, [

@@ -1960,6 +1960,9 @@ var require_styles = __commonJS({
       ".wbv-table code{font-size:11px;color:var(--wb-muted)}",
       ".wbv-table .wbv-actions{display:flex;align-items:center;gap:2px;justify-content:flex-end;flex-wrap:wrap}",
       ".wbv-table .wbv-cell-main{font-weight:600}",
+      // 名称列：类型图标 + 名称横排（图标是行锚，颜色走主题 token，不抢类型列胶囊的色相）。
+      ".wbv-cell-name{display:flex;align-items:center;gap:6px;min-width:0}",
+      ".wbv-cell-kind{display:inline-flex;align-items:center;flex:none;color:var(--wb-muted)}",
       ".wbv-table .wbv-note-cell{max-width:220px;overflow-wrap:anywhere}",
       ".wbv-note-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}",
       ".wbv-note-name{flex:none;max-width:38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:var(--wb-muted)}",
@@ -2019,7 +2022,8 @@ var require_styles = __commonJS({
       ".wbv-card-row{display:flex;flex-direction:column;gap:6px;padding:10px 11px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-card);min-width:0}",
       ".wbv-card-row-top{display:flex;align-items:flex-start;gap:8px;min-width:0}",
       ".wbv-card-row-main{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}",
-      ".wbv-card-row-title{font-weight:600;font-size:13.5px;line-height:1.35;overflow-wrap:anywhere}",
+      ".wbv-card-row-title{display:flex;align-items:center;gap:6px;min-width:0;font-weight:600;font-size:13.5px;line-height:1.35;overflow-wrap:anywhere}",
+      ".wbv-card-row-title-text{min-width:0;overflow-wrap:anywhere}",
       ".wbv-card-row-sub{font-size:11.5px;color:var(--wb-muted);line-height:1.45;overflow-wrap:anywhere}",
       ".wbv-card-row-note{font-size:12px;line-height:1.5;overflow-wrap:anywhere}",
       ".wbv-card-row-meta{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;font-size:11.5px;color:var(--wb-muted);min-width:0}",
@@ -5044,7 +5048,8 @@ var require_secrets_dialogs = __commonJS({
 var require_parts2 = __commonJS({
   "packages/addons/vault/client/views/secrets/parts.cjs"(exports2, module2) {
     "use strict";
-    var GLYPHS2 = require_icons2().ICONS;
+    var Icons = require_icons2();
+    var GLYPHS2 = Icons.ICONS;
     var C = require_common();
     var N = require_notice();
     var P = require_page();
@@ -5143,6 +5148,16 @@ var require_parts2 = __commonJS({
         { key: "ops", label: "\u64CD\u4F5C", align: "right" }
       ];
     }
+    function kindAnchor(M, row) {
+      var h = M.h;
+      var kinds = K.kindsOf(row);
+      var first = K.kindEntries(kinds)[0];
+      return h(
+        "span",
+        { className: "wbv-cell-kind", title: K.kindsText(kinds) },
+        h(Icons.Icon, { name: K.KIND_ICON[first.id] || K.KIND_ICON.other, size: "inline" })
+      );
+    }
     function renderRow(M, row) {
       var h = M.h;
       var meta = metaOf(row);
@@ -5150,7 +5165,12 @@ var require_parts2 = __commonJS({
       return h(
         "tr",
         { key: row.id },
-        h("td", null, h("div", { className: "wbv-cell-main" }, row.name), h("div", { className: "wbv-cell-sub" }, row.id)),
+        h(
+          "td",
+          null,
+          h("div", { className: "wbv-cell-name" }, kindAnchor(M, row), h("div", { className: "wbv-cell-main" }, row.name)),
+          h("div", { className: "wbv-cell-sub" }, row.id)
+        ),
         withKind ? h("td", { className: "wbv-c-kind", title: K.kindsText(K.kindsOf(row)) }, K.kindPills(h, K.kindsOf(row))) : null,
         h("td", null, noteOf(meta) || "\u2014"),
         withKind ? h("td", { className: "wbv-c-used" }, C.fmtTime(row.lastUsedAt, M.lang)) : null,
@@ -5198,7 +5218,8 @@ var require_parts2 = __commonJS({
         }, h(P.CardRow, {
           h,
           rowId: row.id,
-          title: row.name,
+          // 标题本身带行锚图标：卡片档与表格档同一枚图标，不是另起一套映射。
+          title: h(M.React.Fragment, null, kindAnchor(M, row), h("span", { className: "wbv-card-row-title-text" }, row.name)),
           badges: K.kindPills(h, K.kindsOf(row)),
           meta: detailed ? "\u6700\u8FD1\u4F7F\u7528 " + (row.lastUsedAt ? C.fmtTime(row.lastUsedAt, M.lang) : "\u4ECE\u672A\u4F7F\u7528") : ""
         }));
@@ -9683,7 +9704,7 @@ var GLYPHS = ICONSET.ICONS;
   var ConfigView = withProps(require_config(), "\u8BBE\u7F6E");
   host.registerAddon({
     id: "wb-addon-vault",
-    version: "0.10.3",
+    version: "0.10.4",
     icon: GLYPHS["shield-check"],
     slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
     views: [

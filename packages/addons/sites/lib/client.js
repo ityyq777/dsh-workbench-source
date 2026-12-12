@@ -3173,12 +3173,19 @@ var require_list_view = __commonJS({
                 h2("td", null, h2("input", { type: "checkbox", checked: !!p.selected[s.id], onChange: function() {
                   p.onToggleSelect(s);
                 }, "aria-label": text(lang, "pick") })),
+                // 站名左侧的行锚图标：有默认链接用 globe、没有用 link（语义同站点本身，不取远端 favicon）。
+                // 图标与名称放在同一行容器里，名称仍占满剩余宽度并保留省略号，三档表格一致。
                 h2(
                   "td",
                   null,
-                  p.onOpenName ? h2("button", { type: "button", className: "wbs-site-name as-link", title: s.siteName, onClick: function() {
-                    p.onOpenName(s);
-                  } }, s.siteName) : s.defaultLink ? h2("a", { className: "wbs-site-name", href: s.defaultLink, target: "_blank", rel: "noreferrer noopener", title: s.defaultLink }, s.siteName) : h2("div", { className: "wbs-site-name", title: s.siteName }, s.siteName),
+                  h2(
+                    "div",
+                    { className: "wbs-site-line" },
+                    h2("span", { className: "wbs-site-ico" }, h2(Icon2, { name: s.defaultLink ? "globe" : "link", size: 13 })),
+                    p.onOpenName ? h2("button", { type: "button", className: "wbs-site-name as-link", title: s.siteName, onClick: function() {
+                      p.onOpenName(s);
+                    } }, s.siteName) : s.defaultLink ? h2("a", { className: "wbs-site-name", href: s.defaultLink, target: "_blank", rel: "noreferrer noopener", title: s.defaultLink }, s.siteName) : h2("div", { className: "wbs-site-name", title: s.siteName }, s.siteName)
+                  ),
                   s.description ? h2("div", { className: "wbs-site-desc", title: s.description }, s.description) : null
                 ),
                 tagsVisible ? h2("td", { className: "wbs-c-tags" }, s.tags && s.tags.length ? h2("div", {
@@ -5181,7 +5188,13 @@ var require_site_card = __commonJS({
           h2(
             "div",
             { className: "wbs-sitecard-id" },
-            h2("div", { className: "wbs-sitecard-name", title: s.siteName }, s.siteName),
+            // 卡片标题行与宽中档表格同口径：站名左侧一枚语义图标，名称单独一格才收得住省略号。
+            h2(
+              "div",
+              { className: "wbs-sitecard-name", title: s.siteName },
+              h2("span", { className: "wbs-sitecard-ico" }, h2(Icon2, { name: s.defaultLink ? "globe" : "link", size: 13 })),
+              h2("span", { className: "wbs-sitecard-name-text" }, s.siteName)
+            ),
             h2("div", { className: "wbs-sitecard-host", title: s.defaultLink || "" }, host || text(lang, "noLink"))
           ),
           s.defaultLink ? h2("a", {
@@ -6996,6 +7009,13 @@ var require_styles = __commonJS({
       ".wbs-site-name{font-weight:600;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       ".wbs-site-name{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:inherit;text-decoration:none}",
       "a.wbs-site-name:hover{color:var(--wbs-accent);text-decoration:underline}",
+      // 站名行的行锚图标：与名称同一行、基线居中对齐；名称吃满剩余宽度，省略号仍归名称。
+      ".wbs-site-line{display:flex;align-items:center;gap:6px;min-width:0}",
+      ".wbs-site-line .wbs-site-name{flex:1 1 auto;min-width:0}",
+      ".wbs-site-ico{display:inline-flex;align-items:center;flex:none}",
+      // 取色写在 svg 上：表格单元格里的 span 颜色会被宿主基座样式压回正文色，落在外层容器不生效。
+      ".wbs-site-ico .wbs-svg{display:block;color:var(--wbs-muted)}",
+      ".wbs-site-line:hover .wbs-site-ico .wbs-svg{color:var(--wbs-accent)}",
       ".wbs-site-desc{font-size:11px;line-height:1.4;color:var(--wbs-muted);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       ".wbs-site-link{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:11.5px;color:var(--wbs-accent);text-decoration:none;max-width:100%;overflow:hidden;white-space:nowrap;vertical-align:top}",
       ".wbs-site-link .wbs-svg{opacity:.75}",
@@ -7118,7 +7138,11 @@ var require_styles = __commonJS({
       ".wbs-sitecard-dot{flex:none;width:7px;height:7px;border-radius:999px;background:var(--wb-ok);margin:0 3px}",
       ".wbs-sitecard-dot[data-state=warn]{background:var(--wb-warn)}",
       ".wbs-sitecard-id{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0}",
-      ".wbs-sitecard-name{font-size:13.5px;font-weight:600;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      // 标题行是「图标 + 名称」的横排：省略号交给名称格子，图标自己不参与收缩。
+      ".wbs-sitecard-name{display:flex;align-items:center;gap:5px;min-width:0;font-size:13.5px;font-weight:600;line-height:1.35}",
+      ".wbs-sitecard-ico{display:inline-flex;align-items:center;flex:none}",
+      ".wbs-sitecard-ico .wbs-svg{display:block;color:var(--wbs-muted)}",
+      ".wbs-sitecard-name-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       ".wbs-sitecard-host{font-size:11.5px;line-height:1.35;color:var(--wbs-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       // 40×40 命中区：图标只有 15px，靠内边距补足手指落点。
       ".wbs-sitecard-open{display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;margin:-8px -8px -8px 0;border-radius:10px;color:var(--wbs-muted);text-decoration:none}",
@@ -7381,7 +7405,7 @@ var staged = require_staged_dialog();
   injectStyles({ id: "wb-addon-sites-css", css: cssText });
   host.registerAddon({
     id: "wb-addon-sites",
-    version: "1.23.2",
+    version: "1.23.3",
     icon: icons.ICONS["globe"],
     views: [
       // 每个尺寸段一个独立壳：宿主用 resolveVariant 裁决命中哪一个，只挂载那一个组件。

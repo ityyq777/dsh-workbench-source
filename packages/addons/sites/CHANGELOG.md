@@ -1,7 +1,16 @@
 # 站点插件 CHANGELOG
 
-> 包名：`dsh-workbench-sites`；当前版本：1.23.2（以 `package.json` 为准）。
+> 包名：`dsh-workbench-sites`；当前版本：1.23.3（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 1.23.3 — 2026-12-12
+
+站点列表每行标题左侧补上站点图标（用户要求「列表的各项的标题左侧可以加 icon」），宽中窄三档一致：
+
+- `views/parts/list-view.cjs` 的站名单元格改成「图标 + 名称」横排：有 `defaultLink` 用 `globe`、没有用 `link`，复用 `ui/icons.cjs` 现有别名，不新增图标资源；名称仍吃满剩余宽度并保留省略号，宽档与中档共用同一处。
+- `views/parts/site-card.cjs` 的窄档卡片标题行同一枚图标，名称收进 `.wbs-sitecard-name-text` 才收得住省略号。
+- `ui/styles.cjs` 新增 `.wbs-site-line` / `.wbs-site-ico` / `.wbs-sitecard-ico` / `.wbs-sitecard-name-text`：图标颜色走 `--wbs-muted`，行悬停转 `--wbs-accent`，都由 DSH 主题 token 派生，深浅主题一致，不引发行高变化。
+- 不抓远端 favicon（属于新增网络能力，另议），不改表结构、列集合与排序。
 
 ## 1.23.2 — 2026-12-10
 

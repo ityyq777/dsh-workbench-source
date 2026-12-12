@@ -1348,8 +1348,13 @@ var require_locale2 = __commonJS({
         views_no_views: "\u8FD9\u4E2A\u63D2\u4EF6\u6CA1\u6709\u6CE8\u518C\u89C6\u56FE",
         views_pick_plugin: "\u5148\u9009\u5DE6\u8FB9\u4E00\u4E2A\u63D2\u4EF6",
         views_pick_view: "\u5148\u9009\u4E00\u4E2A\u89C6\u56FE",
+        views_pick_view_desc: "\u4E2D\u680F\u70B9\u4E00\u884C\uFF0C\u53F3\u680F\u7ED9\u8FD9\u5957\u89C6\u56FE\u7684\u53D8\u4F53\u3001\u6A21\u62DF\u4E0E\u63D2\u69FD\u3002",
         views_errors_only: "\u53EA\u770B\u9519\u8BEF\u4E0E\u8B66\u544A",
         views_no_issues: "\u6CA1\u6709\u53D1\u73B0\u95EE\u9898",
+        views_no_issues_desc: "\u5F53\u524D\u7B5B\u9009\u4E0B\u6240\u6709\u89C6\u56FE\u90FD\u901A\u8FC7\u4E86\u68C0\u67E5\u3002",
+        views_no_plugins: "\u6CA1\u6709\u5DF2\u6CE8\u518C\u7684\u63D2\u4EF6",
+        views_no_plugins_desc: "\u542F\u7528\u4E00\u4E2A\u4E1A\u52A1\u63D2\u4EF6\u540E\uFF0C\u8FD9\u91CC\u4F1A\u5217\u51FA\u5B83\u6CE8\u518C\u7684\u89C6\u56FE\u3002",
+        views_pick_plugin_desc: "\u5DE6\u4FA7\u9009\u4E2D\u63D2\u4EF6\uFF0C\u4E2D\u680F\u5C31\u4F1A\u5217\u51FA\u5B83\u6CE8\u518C\u7684\u6BCF\u4E2A\u89C6\u56FE\u3002",
         views_slot_hosts: "\u843D\u70B9\u7531",
         views_slot_contribs: "\u8D21\u732E\u6765\u81EA",
         views_never_hit: "\u77E9\u9635\u5185\u4ECE\u672A\u547D\u4E2D",
@@ -2059,8 +2064,13 @@ var require_locale2 = __commonJS({
         views_no_views: "This addon registered no views",
         views_pick_plugin: "Pick an addon on the left",
         views_pick_view: "Pick a view first",
+        views_pick_view_desc: "Pick a row in the middle column to see its variants, simulator and slots.",
         views_errors_only: "Errors and warnings only",
         views_no_issues: "Nothing to report",
+        views_no_issues_desc: "Every view passed the checks under this filter.",
+        views_no_plugins: "No addons registered",
+        views_no_plugins_desc: "Enable a business addon and its views show up here.",
+        views_pick_plugin_desc: "Select an addon on the left to list the views it registered.",
         views_slot_hosts: "Hosted by",
         views_slot_contribs: "Contributions",
         views_never_hit: "never matched",
@@ -2580,6 +2590,148 @@ var require_number_field = __commonJS({
       rangeHint,
       messages,
       styles: NUMBER_STYLES
+    };
+  }
+});
+
+// packages/addons/lib/skeleton.cjs
+var require_skeleton = __commonJS({
+  "packages/addons/lib/skeleton.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h2 = React.createElement;
+    module2.exports = function createSkeleton(options) {
+      var opts = options || {};
+      var prefix = opts.prefix;
+      var text = opts.text || function(lang) {
+        return lang === "en" ? "Loading\u2026" : "\u8BFB\u53D6\u4E2D\u2026";
+      };
+      return function Skeleton(props) {
+        var label = props.label || text(props.lang);
+        return h2(
+          "div",
+          { className: prefix + "-root " + prefix + "-grid " + prefix + "-skeleton", role: "status", "aria-label": label, "aria-busy": true },
+          h2("span", { className: prefix + "-sr" }, label),
+          [0, 1, 2].map(function(i) {
+            return h2(
+              "div",
+              { key: i, className: prefix + "-card " + prefix + "-skeleton-card", "aria-hidden": true },
+              h2("div", { className: prefix + "-sk" }),
+              h2("div", { className: prefix + "-sk" }),
+              h2("div", { className: prefix + "-sk" })
+            );
+          })
+        );
+      };
+    };
+  }
+});
+
+// packages/addons/lib/state-panel.cjs
+var require_state_panel = __commonJS({
+  "packages/addons/lib/state-panel.cjs"(exports2, module2) {
+    "use strict";
+    var createSkeleton = require_skeleton();
+    var STYLES = [
+      ".wbstate{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:0;padding:32px 20px;text-align:center;color:var(--wb-muted)}",
+      ".wbstate-title{font-size:14px;font-weight:600;color:var(--wb-text);line-height:1.4}",
+      ".wbstate-desc{max-width:280px;font-size:12.5px;line-height:1.55;overflow-wrap:anywhere}",
+      ".wbstate-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}",
+      // 动作：视觉 36、命中 40（§7），主操作用强调色填充。
+      ".wbstate-act{min-height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-text);font:inherit;font-size:13px;cursor:pointer}",
+      ".wbstate-act:hover,.wbstate-act:focus-visible{border-color:var(--wb-border);outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent)}",
+      ".wbstate-act[data-primary=1]{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--wb-card)}",
+      // 错误态：标题用危险色，说明保持弱化，避免整屏通红。
+      ".wbstate[data-kind=error] .wbstate-title{color:var(--wb-danger)}",
+      // 离线/锁定：标题带一个状态点，和顶栏状态点的语义对齐。
+      ".wbstate[data-kind=offline] .wbstate-title,.wbstate[data-kind=locked] .wbstate-title{display:inline-flex;align-items:center;gap:6px}",
+      ".wbstate-dot{width:8px;height:8px;border-radius:50%;background:var(--wb-warn)}",
+      ".wbstate[data-kind=locked] .wbstate-dot{background:var(--wb-muted)}"
+    ].join("\n");
+    var TEXT = {
+      empty: { title: { zh: "\u8FD8\u6CA1\u6709\u5185\u5BB9", en: "Nothing here" }, desc: { zh: "", en: "" }, action: { zh: "\u65B0\u5EFA", en: "Create" } },
+      error: { title: { zh: "\u52A0\u8F7D\u5931\u8D25", en: "Couldn't load" }, desc: { zh: "\u7F51\u7EDC\u4F3C\u4E4E\u4E0D\u592A\u7A33\u5B9A\uFF0C\u7A0D\u540E\u518D\u8BD5\u3002", en: "The network looks unstable. Try again." }, action: { zh: "\u91CD\u8BD5", en: "Retry" } },
+      offline: { title: { zh: "\u5F53\u524D\u79BB\u7EBF", en: "Offline" }, desc: { zh: "\u6062\u590D\u7F51\u7EDC\u540E\u4F1A\u81EA\u52A8\u7EE7\u7EED\u3002", en: "It will resume when you're back online." }, action: { zh: "\u91CD\u8BD5", en: "Retry" } },
+      locked: { title: { zh: "\u5185\u5BB9\u5DF2\u9501\u5B9A", en: "Locked" }, desc: { zh: "\u89E3\u9501\u540E\u624D\u80FD\u67E5\u770B\u3002", en: "Unlock to view." }, action: { zh: "\u89E3\u9501", en: "Unlock" } },
+      skeleton: { title: { zh: "\u8BFB\u53D6\u4E2D", en: "Loading" }, desc: { zh: "", en: "" }, action: { zh: "", en: "" } }
+    };
+    var KINDS = { empty: true, error: true, offline: true, locked: true, skeleton: true };
+    var SKELETONS = {};
+    function skeletonFor(prefix) {
+      var name = prefix || "wbsp";
+      if (!SKELETONS[name]) {
+        SKELETONS[name] = createSkeleton({
+          prefix: name,
+          text: function(lang) {
+            return lang === "en" ? "Loading\u2026" : "\u8BFB\u53D6\u4E2D\u2026";
+          }
+        });
+      }
+      return SKELETONS[name];
+    }
+    function StatePanel(props) {
+      var h2 = props.h;
+      var kind = KINDS[props.kind] ? props.kind : "empty";
+      var lang = props.lang === "en" ? "en" : "zh";
+      var pack = TEXT[kind];
+      var title = props.title !== void 0 && props.title !== null ? props.title : pack.title[lang];
+      var description = props.description !== void 0 && props.description !== null ? props.description : pack.desc[lang];
+      if (kind === "skeleton") {
+        var Skeleton = skeletonFor(props.prefix);
+        return h2("div", {
+          className: "wbstate" + (props.className ? " " + props.className : ""),
+          "data-kind": "skeleton",
+          role: "status",
+          "aria-busy": true,
+          "aria-label": props.label || title
+        }, h2(Skeleton, { lang, label: props.label || title }));
+      }
+      var actions = [];
+      if (kind === "error" || kind === "offline") {
+        var retry = props.onRetry || props.onAction;
+        if (typeof retry === "function") {
+          actions.push(h2("button", {
+            key: "retry",
+            type: "button",
+            className: "wbstate-act",
+            "data-primary": "1",
+            onClick: retry
+          }, props.retryLabel || pack.action[lang]));
+        }
+      }
+      if (!actions.length) {
+        if (props.action) actions.push(props.action);
+        else if (typeof props.onAction === "function") {
+          actions.push(h2("button", {
+            key: "act",
+            type: "button",
+            className: "wbstate-act",
+            "data-primary": "1",
+            onClick: props.onAction
+          }, props.actionLabel || pack.action[lang]));
+        }
+      }
+      return h2("div", {
+        className: "wbstate" + (props.className ? " " + props.className : ""),
+        "data-kind": kind,
+        role: kind === "error" ? "alert" : "status"
+      }, [
+        h2(
+          "div",
+          { className: "wbstate-title", key: "title" },
+          kind === "offline" || kind === "locked" ? [h2("span", { className: "wbstate-dot", key: "dot", "aria-hidden": "true" }), title] : title
+        ),
+        description ? h2("div", { className: "wbstate-desc", key: "desc" }, description) : null,
+        actions.length ? h2("div", { className: "wbstate-acts", key: "acts" }, actions) : null,
+        props.children || null
+      ]);
+    }
+    module2.exports = {
+      styles: STYLES,
+      KINDS,
+      TEXT,
+      skeletonFor,
+      StatePanel
     };
   }
 });
@@ -5613,6 +5765,7 @@ var require_styles3 = __commonJS({
     "use strict";
     var SW = require_switch();
     var NF = require_number_field();
+    var STATEPANEL = require_state_panel();
     var schemeStyles = require_config_scheme_bar().styles.join("\n").replace(/__P__/g, "wbh");
     var CSS2 = [
       // 页面底色分两层：外层是主题的 base（普通主题下不透明，观感与历史完全一致），
@@ -6420,7 +6573,7 @@ var require_styles3 = __commonJS({
     var DISC_CSS = require_disclosure_styles();
     var DENSITY_CSS = require_density_tokens();
     var NARROW_SHELL_CSS = require_narrow_shell_styles();
-    module2.exports = CSS2 + "\n" + NARROW_SHELL.join("\n") + "\n" + schemeStyles + "\n" + SW.styles.join("\n") + "\n" + NF.styles.join("\n") + "\n" + AUTO_CSS + "\n" + DISC_CSS + "\n" + DENSITY_CSS + "\n" + NARROW_SHELL_CSS;
+    module2.exports = CSS2 + "\n" + NARROW_SHELL.join("\n") + "\n" + schemeStyles + "\n" + SW.styles.join("\n") + "\n" + NF.styles.join("\n") + "\n" + AUTO_CSS + "\n" + DISC_CSS + "\n" + DENSITY_CSS + "\n" + NARROW_SHELL_CSS + "\n" + STATEPANEL.styles;
   }
 });
 
@@ -11730,148 +11883,6 @@ var require_panel_host = __commonJS({
   }
 });
 
-// packages/addons/lib/skeleton.cjs
-var require_skeleton = __commonJS({
-  "packages/addons/lib/skeleton.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var h2 = React.createElement;
-    module2.exports = function createSkeleton(options) {
-      var opts = options || {};
-      var prefix = opts.prefix;
-      var text = opts.text || function(lang) {
-        return lang === "en" ? "Loading\u2026" : "\u8BFB\u53D6\u4E2D\u2026";
-      };
-      return function Skeleton(props) {
-        var label = props.label || text(props.lang);
-        return h2(
-          "div",
-          { className: prefix + "-root " + prefix + "-grid " + prefix + "-skeleton", role: "status", "aria-label": label, "aria-busy": true },
-          h2("span", { className: prefix + "-sr" }, label),
-          [0, 1, 2].map(function(i) {
-            return h2(
-              "div",
-              { key: i, className: prefix + "-card " + prefix + "-skeleton-card", "aria-hidden": true },
-              h2("div", { className: prefix + "-sk" }),
-              h2("div", { className: prefix + "-sk" }),
-              h2("div", { className: prefix + "-sk" })
-            );
-          })
-        );
-      };
-    };
-  }
-});
-
-// packages/addons/lib/state-panel.cjs
-var require_state_panel = __commonJS({
-  "packages/addons/lib/state-panel.cjs"(exports2, module2) {
-    "use strict";
-    var createSkeleton = require_skeleton();
-    var STYLES = [
-      ".wbstate{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:0;padding:32px 20px;text-align:center;color:var(--wb-muted)}",
-      ".wbstate-title{font-size:14px;font-weight:600;color:var(--wb-text);line-height:1.4}",
-      ".wbstate-desc{max-width:280px;font-size:12.5px;line-height:1.55;overflow-wrap:anywhere}",
-      ".wbstate-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}",
-      // 动作：视觉 36、命中 40（§7），主操作用强调色填充。
-      ".wbstate-act{min-height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-text);font:inherit;font-size:13px;cursor:pointer}",
-      ".wbstate-act:hover,.wbstate-act:focus-visible{border-color:var(--wb-border);outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent)}",
-      ".wbstate-act[data-primary=1]{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--wb-card)}",
-      // 错误态：标题用危险色，说明保持弱化，避免整屏通红。
-      ".wbstate[data-kind=error] .wbstate-title{color:var(--wb-danger)}",
-      // 离线/锁定：标题带一个状态点，和顶栏状态点的语义对齐。
-      ".wbstate[data-kind=offline] .wbstate-title,.wbstate[data-kind=locked] .wbstate-title{display:inline-flex;align-items:center;gap:6px}",
-      ".wbstate-dot{width:8px;height:8px;border-radius:50%;background:var(--wb-warn)}",
-      ".wbstate[data-kind=locked] .wbstate-dot{background:var(--wb-muted)}"
-    ].join("\n");
-    var TEXT = {
-      empty: { title: { zh: "\u8FD8\u6CA1\u6709\u5185\u5BB9", en: "Nothing here" }, desc: { zh: "", en: "" }, action: { zh: "\u65B0\u5EFA", en: "Create" } },
-      error: { title: { zh: "\u52A0\u8F7D\u5931\u8D25", en: "Couldn't load" }, desc: { zh: "\u7F51\u7EDC\u4F3C\u4E4E\u4E0D\u592A\u7A33\u5B9A\uFF0C\u7A0D\u540E\u518D\u8BD5\u3002", en: "The network looks unstable. Try again." }, action: { zh: "\u91CD\u8BD5", en: "Retry" } },
-      offline: { title: { zh: "\u5F53\u524D\u79BB\u7EBF", en: "Offline" }, desc: { zh: "\u6062\u590D\u7F51\u7EDC\u540E\u4F1A\u81EA\u52A8\u7EE7\u7EED\u3002", en: "It will resume when you're back online." }, action: { zh: "\u91CD\u8BD5", en: "Retry" } },
-      locked: { title: { zh: "\u5185\u5BB9\u5DF2\u9501\u5B9A", en: "Locked" }, desc: { zh: "\u89E3\u9501\u540E\u624D\u80FD\u67E5\u770B\u3002", en: "Unlock to view." }, action: { zh: "\u89E3\u9501", en: "Unlock" } },
-      skeleton: { title: { zh: "\u8BFB\u53D6\u4E2D", en: "Loading" }, desc: { zh: "", en: "" }, action: { zh: "", en: "" } }
-    };
-    var KINDS = { empty: true, error: true, offline: true, locked: true, skeleton: true };
-    var SKELETONS = {};
-    function skeletonFor(prefix) {
-      var name = prefix || "wbsp";
-      if (!SKELETONS[name]) {
-        SKELETONS[name] = createSkeleton({
-          prefix: name,
-          text: function(lang) {
-            return lang === "en" ? "Loading\u2026" : "\u8BFB\u53D6\u4E2D\u2026";
-          }
-        });
-      }
-      return SKELETONS[name];
-    }
-    function StatePanel(props) {
-      var h2 = props.h;
-      var kind = KINDS[props.kind] ? props.kind : "empty";
-      var lang = props.lang === "en" ? "en" : "zh";
-      var pack = TEXT[kind];
-      var title = props.title !== void 0 && props.title !== null ? props.title : pack.title[lang];
-      var description = props.description !== void 0 && props.description !== null ? props.description : pack.desc[lang];
-      if (kind === "skeleton") {
-        var Skeleton = skeletonFor(props.prefix);
-        return h2("div", {
-          className: "wbstate" + (props.className ? " " + props.className : ""),
-          "data-kind": "skeleton",
-          role: "status",
-          "aria-busy": true,
-          "aria-label": props.label || title
-        }, h2(Skeleton, { lang, label: props.label || title }));
-      }
-      var actions = [];
-      if (kind === "error" || kind === "offline") {
-        var retry = props.onRetry || props.onAction;
-        if (typeof retry === "function") {
-          actions.push(h2("button", {
-            key: "retry",
-            type: "button",
-            className: "wbstate-act",
-            "data-primary": "1",
-            onClick: retry
-          }, props.retryLabel || pack.action[lang]));
-        }
-      }
-      if (!actions.length) {
-        if (props.action) actions.push(props.action);
-        else if (typeof props.onAction === "function") {
-          actions.push(h2("button", {
-            key: "act",
-            type: "button",
-            className: "wbstate-act",
-            "data-primary": "1",
-            onClick: props.onAction
-          }, props.actionLabel || pack.action[lang]));
-        }
-      }
-      return h2("div", {
-        className: "wbstate" + (props.className ? " " + props.className : ""),
-        "data-kind": kind,
-        role: kind === "error" ? "alert" : "status"
-      }, [
-        h2(
-          "div",
-          { className: "wbstate-title", key: "title" },
-          kind === "offline" || kind === "locked" ? [h2("span", { className: "wbstate-dot", key: "dot", "aria-hidden": "true" }), title] : title
-        ),
-        description ? h2("div", { className: "wbstate-desc", key: "desc" }, description) : null,
-        actions.length ? h2("div", { className: "wbstate-acts", key: "acts" }, actions) : null,
-        props.children || null
-      ]);
-    }
-    module2.exports = {
-      styles: STYLES,
-      KINDS,
-      TEXT,
-      skeletonFor,
-      StatePanel
-    };
-  }
-});
-
 // packages/addons/lib/clipboard.cjs
 var require_clipboard = __commonJS({
   "packages/addons/lib/clipboard.cjs"(exports2, module2) {
@@ -13946,6 +13957,7 @@ var require_views_parts = __commonJS({
   "packages/shell/client/views-parts.cjs"(exports2, module2) {
     "use strict";
     var engine = require_display_variants();
+    var StatePanel = require_state_panel();
     function severityOf(issue) {
       return issue && issue.severity ? issue.severity : "info";
     }
@@ -14024,14 +14036,20 @@ var require_views_parts = __commonJS({
     }
     function issuesList(h2, deps) {
       var issues = deps.issues || [];
-      if (!issues.length) return h2("div", { className: "wbvi-empty" }, deps.t("views_no_issues"));
+      if (!issues.length) {
+        return require_home_parts().emptyState(h2, deps.React || require("react"), StatePanel, {
+          lang: deps.lang,
+          title: deps.t("views_no_issues"),
+          description: deps.t("views_no_issues_desc")
+        });
+      }
       return h2("div", { className: "wbh-panel-stack" }, issues.map(function(item, index) {
         var tone = severityOf(item) === "error" ? "danger" : severityOf(item) === "warn" ? "warn" : "";
         return h2("div", { key: (item.code || "issue") + index, className: "wbvi-issue", title: item.detail || "" }, [
           h2("span", { key: "c", className: "wbh-badge", "data-tone": tone }, item.code || "info"),
           h2(
             "span",
-            { key: "d", className: "wbvi-grow", style: { whiteSpace: "normal" } },
+            { key: "d", className: "wbvi-grow wbvi-wrap" },
             (deps.pickTitle(item.title, deps.lang) || item.plugin || "") + "\uFF1A" + (item.detail || "")
           )
         ]);
@@ -14052,13 +14070,13 @@ var require_views_parts = __commonJS({
           "data-hit": String(variant.id === view.current),
           "data-ok": String(variant.ok)
         }, [
-          h2("div", { key: "h", style: { display: "flex", alignItems: "center", gap: 6 } }, [
-            h2("span", { key: "i", style: { fontWeight: 600 } }, variant.id),
+          h2("div", { key: "h", className: "wbvi-variant-h" }, [
+            h2("span", { key: "i", className: "wbvi-strong" }, variant.id),
             variant.unsupported ? h2("span", { key: "u", className: "wbvi-tag warn" }, deps.t("views_unsupported")) : null,
             h2("span", { key: "g", className: "wbvi-grow" }),
             variant.hits && variant.hits.length ? h2("span", { key: "hit", className: "wbvi-tag", title: variant.hits.join("\u3001") }, variant.hits.length + " " + deps.t("views_hits")) : h2("span", { key: "never", className: "wbvi-tag warn" }, deps.t("views_never_hit"))
           ]),
-          h2("div", { key: "w", className: "wbvi-mono", title: variant.whenText, style: { whiteSpace: "normal" } }, preview(variant.whenText, 80))
+          h2("div", { key: "w", className: "wbvi-mono wbvi-wrap", title: variant.whenText }, preview(variant.whenText, 80))
         ]);
       })));
       nodes.push(h2("div", { key: "matrix-title", className: "wbvi-note" }, deps.t("views_matrix")));
@@ -14121,9 +14139,9 @@ var require_views_parts = __commonJS({
           }))
         ]),
         h2("div", { key: "rows", className: "wbh-panel-stack" }, rows.map(function(row) {
-          return h2("div", { key: row[0], style: { display: "flex", gap: 8, fontSize: 12 } }, [
-            h2("span", { key: "k", style: { color: "var(--wb-muted)", flex: "0 0 46%" } }, row[0]),
-            h2("span", { key: "v", className: "wbvi-mono", style: { whiteSpace: "normal" } }, row[1])
+          return h2("div", { key: row[0], className: "wbvi-kv" }, [
+            h2("span", { key: "k", className: "wbvi-kv-k" }, row[0]),
+            h2("span", { key: "v", className: "wbvi-kv-v wbvi-mono wbvi-wrap" }, row[1])
           ]);
         })),
         h2("div", { key: "note", className: "wbvi-note" }, deps.t("views_sim_note"))
@@ -14134,12 +14152,12 @@ var require_views_parts = __commonJS({
         var plugin = deps.plugin;
         var declared = plugin && (plugin.slots.indexOf(slot.id) >= 0 || plugin.slotHosts.indexOf(slot.id) >= 0);
         return h2("div", { key: slot.id, className: "wbvi-variant", "data-ok": String(!!declared) }, [
-          h2("div", { key: "t", style: { display: "flex", gap: 6, alignItems: "center" } }, [
+          h2("div", { key: "t", className: "wbvi-variant-h" }, [
             h2("span", { key: "id", className: "wbvi-mono" }, slot.id),
             h2("span", { key: "n", className: "wbvi-grow" }, label(slot.title))
           ]),
-          h2("div", { key: "h", className: "wbvi-mono", style: { whiteSpace: "normal" } }, deps.t("views_slot_hosts") + "\uFF1A" + (slot.hosts.join("\u3001") || "\u2014")),
-          h2("div", { key: "c", className: "wbvi-mono", style: { whiteSpace: "normal" } }, deps.t("views_slot_contribs") + "\uFF1A" + (slot.contributions.map(function(item) {
+          h2("div", { key: "h", className: "wbvi-mono wbvi-wrap" }, deps.t("views_slot_hosts") + "\uFF1A" + (slot.hosts.join("\u3001") || "\u2014")),
+          h2("div", { key: "c", className: "wbvi-mono wbvi-wrap" }, deps.t("views_slot_contribs") + "\uFF1A" + (slot.contributions.map(function(item) {
             return item.addonId + "/" + item.id;
           }).join("\u3001") || "\u2014"))
         ]);
@@ -14165,14 +14183,102 @@ var require_views_parts = __commonJS({
   }
 });
 
+// packages/addons/lib/split-panel.cjs
+var require_split_panel = __commonJS({
+  "packages/addons/lib/split-panel.cjs"(exports2, module2) {
+    "use strict";
+    var SPLIT_STYLES = [
+      ".wbsplit{display:flex;align-items:stretch;flex:1;min-height:0;min-width:0}",
+      ".wbsplit-side{flex:none;min-width:0;min-height:0;display:flex;flex-direction:column}",
+      ".wbsplit-handle{flex:none;width:15px;margin:0 1px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--wb-muted,currentColor);cursor:col-resize;display:flex;align-items:center;justify-content:center;opacity:.5;touch-action:none;font:inherit}",
+      ".wbsplit-handle::before{content:'';width:2px;height:30px;border-radius:2px;background:currentColor;opacity:.55}",
+      ".wbsplit-handle:hover,.wbsplit-handle:focus-visible{opacity:1;background:var(--wb-soft,color-mix(in srgb,currentColor 8%,transparent));outline:0}",
+      ".wbsplit-handle:focus-visible{box-shadow:inset 0 0 0 2px var(--wb-accent,currentColor)}",
+      ".wbsplit-main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}"
+    ];
+    function SplitPanel(props) {
+      var h2 = props.h;
+      var min = Number(props.minWidth) > 0 ? Number(props.minWidth) : 180;
+      var max = Number(props.maxWidth) > 0 ? Number(props.maxWidth) : 560;
+      var width = Math.round(Math.max(min, Math.min(max, Number(props.width) > 0 ? Number(props.width) : min)));
+      var collapsed = !!props.collapsed;
+      function setWidth(next) {
+        if (typeof props.onWidth !== "function") return;
+        props.onWidth(Math.round(Math.max(min, Math.min(max, next))));
+      }
+      function onPointerDown(e) {
+        if (e.button !== void 0 && e.button !== 0) return;
+        e.preventDefault();
+        var startX = e.clientX;
+        var startWidth = width;
+        var win = typeof window !== "undefined" ? window : null;
+        if (!win) return;
+        function move(ev) {
+          setWidth(startWidth + (ev.clientX - startX));
+        }
+        function up() {
+          win.removeEventListener("pointermove", move);
+          win.removeEventListener("pointerup", up);
+          win.removeEventListener("pointercancel", up);
+          if (typeof document !== "undefined" && document.body) document.body.style.cursor = "";
+        }
+        if (typeof document !== "undefined" && document.body) document.body.style.cursor = "col-resize";
+        win.addEventListener("pointermove", move);
+        win.addEventListener("pointerup", up);
+        win.addEventListener("pointercancel", up);
+      }
+      function onKeyDown(e) {
+        var step = e.shiftKey ? 48 : 16;
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          setWidth(width - step);
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          setWidth(width + step);
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          setWidth(min);
+        } else if (e.key === "End") {
+          e.preventDefault();
+          setWidth(max);
+        }
+      }
+      return h2(
+        "div",
+        { className: "wbsplit" + (collapsed ? " collapsed" : "") },
+        collapsed ? null : h2("div", { className: "wbsplit-side", style: { width: width + "px" } }, props.left),
+        collapsed ? null : h2("div", {
+          className: "wbsplit-handle",
+          role: "separator",
+          tabIndex: 0,
+          "aria-orientation": "vertical",
+          "aria-valuenow": width,
+          "aria-valuemin": min,
+          "aria-valuemax": max,
+          title: props.label || "",
+          onPointerDown,
+          onKeyDown
+        }),
+        h2("div", { className: "wbsplit-main" }, props.right)
+      );
+    }
+    module2.exports = { SplitPanel, styles: SPLIT_STYLES };
+  }
+});
+
 // packages/shell/client/views-wide.cjs
 var require_views_wide = __commonJS({
   "packages/shell/client/views-wide.cjs"(exports2, module2) {
     "use strict";
     var Parts = require_views_parts();
+    var HomeParts = require_home_parts();
+    var SplitPanel = require_split_panel();
+    var StatePanel = require_state_panel();
     var DS = require_dropdown_select();
+    var Inventory = require_views_inventory();
     function viewsWide(props) {
       var jsx2 = props.jsx;
+      var React = props.React || require("react");
       var h2 = typeof props.h === "function" ? props.h : require("react").createElement;
       var t = props.t;
       var lang = props.lang;
@@ -14190,15 +14296,26 @@ var require_views_wide = __commonJS({
           if (item.id === view.view) selectedView = item;
         });
       }
+      var lane = React.useState(220);
+      var laneWidth = lane[0];
+      var setLaneWidth = lane[1];
       function pick(pluginKey, viewId) {
         patch({ plugin: pluginKey, view: viewId || "", tab: "variants" });
+      }
+      function onRowKey(event, pluginKey, viewId) {
+        if (event.key !== "Enter" && event.key !== " " && event.key !== "Spacebar") return;
+        if (event.preventDefault) event.preventDefault();
+        pick(pluginKey, viewId);
+      }
+      function empty(node, options) {
+        return HomeParts.emptyState(h2, React, StatePanel, Object.assign({ lang }, options));
       }
       var list = h2("div", { className: "wbvi-pane" }, [
         h2("div", { className: "wbvi-pane-h", key: "h" }, [
           h2("span", { key: "t" }, t("views_pane_plugins")),
           h2("span", { className: "wbvi-mono", key: "c" }, String(plugins.length))
         ]),
-        h2("div", { className: "wbvi-pane-b", key: "b" }, plugins.map(function(plugin) {
+        h2("div", { className: "wbvi-pane-b", key: "b" }, plugins.length ? plugins.map(function(plugin) {
           var errs = Parts.countBy(plugin.issues, "error");
           var warns = Parts.countBy(plugin.issues, "warn");
           var tone = errs ? "err" : warns ? "warn" : "ok";
@@ -14216,7 +14333,7 @@ var require_views_wide = __commonJS({
             h2("span", { className: "wbvi-grow", key: "n" }, Parts.pluginTitle(plugin, lang, props.pickTitle)),
             h2("small", { key: "v" }, plugin.views.length + " " + t("views_stat_views"))
           ]);
-        }))
+        }) : empty(null, { title: t("views_no_plugins"), description: t("views_no_plugins_desc") }))
       ]);
       var middle = null;
       if (selectedPlugin) {
@@ -14225,7 +14342,7 @@ var require_views_wide = __commonJS({
             h2("span", { key: "t" }, Parts.pluginTitle(selectedPlugin, lang, props.pickTitle) + " \xB7 " + (selectedPlugin.enabled ? t("views_enabled") : t("views_disabled"))),
             h2("span", { className: "wbvi-mono", key: "v" }, selectedPlugin.domainId + " " + selectedPlugin.version)
           ]),
-          h2("div", { className: "wbvi-pane-b", key: "b", style: { padding: 0 } }, [
+          h2("div", { className: "wbvi-pane-b plain", key: "b" }, [
             h2("table", { className: "wbvi-table", key: "tb" }, [
               h2("thead", { key: "th" }, h2("tr", null, [
                 h2("th", { key: "id" }, t("views_col_view")),
@@ -14237,9 +14354,18 @@ var require_views_wide = __commonJS({
               h2("tbody", { key: "tbody" }, selectedPlugin.views.map(function(item) {
                 var errs = Parts.countBy(item.issues, "error");
                 var warns = Parts.countBy(item.issues, "warn");
-                return h2("tr", { key: item.id, className: "wbvi-row", "aria-current": item.id === view.view, onClick: function() {
-                  pick(selectedPlugin.key, item.id);
-                } }, [
+                return h2("tr", {
+                  key: item.id,
+                  className: "wbvi-row",
+                  "aria-current": item.id === view.view,
+                  tabIndex: 0,
+                  onClick: function() {
+                    pick(selectedPlugin.key, item.id);
+                  },
+                  onKeyDown: function(event) {
+                    onRowKey(event, selectedPlugin.key, item.id);
+                  }
+                }, [
                   h2("td", { key: "id" }, h2("span", { className: "wbvi-mono" }, item.id)),
                   h2("td", { key: "t" }, Parts.label(item.title)),
                   h2("td", { key: "n" }, [
@@ -14254,34 +14380,36 @@ var require_views_wide = __commonJS({
                 ]);
               }))
             ]),
-            !selectedPlugin.views.length ? h2("div", { className: "wbvi-empty", key: "empty" }, t("views_no_views")) : null
+            !selectedPlugin.views.length ? empty(null, { key: "empty", title: t("views_no_views") }) : null
           ])
         ]);
       } else {
-        middle = h2("div", { className: "wbvi-pane" }, h2("div", { className: "wbvi-empty" }, t("views_pick_plugin")));
+        middle = h2("div", { className: "wbvi-pane" }, empty(null, {
+          title: t("views_pick_plugin"),
+          description: t("views_pick_plugin_desc")
+        }));
       }
-      var side = h2("div", { className: "wbvi-pane side" }, [
+      var side = h2("div", { className: "wbvi-pane" }, [
         h2("div", { className: "wbvi-pane-h", key: "h" }, [
           h2("div", { className: "wbvi-tabs", key: "tabs" }, ["variants", "simulate", "slots", "issues"].map(function(id) {
             return h2("button", {
               key: id,
               type: "button",
               className: "wbvi-item",
-              style: { padding: "2px 8px", fontSize: 12 },
               "aria-current": view.tab === id,
               onClick: function() {
                 patch({ tab: id });
               }
             }, t("views_tab_" + id));
           })),
-          h2("span", { className: "wbvi-mono", key: "s" }, require_views_inventory().summaryText(model.totals))
+          h2("span", { className: "wbvi-mono", key: "s" }, Inventory.summaryText(model.totals))
         ]),
-        h2("div", { className: "wbvi-pane-b", key: "b", style: { padding: "8px 10px" } }, sideBody())
+        h2("div", { className: "wbvi-pane-b wbvi-side-body", key: "b" }, sideBody())
       ]);
       function sideBody() {
         if (view.tab === "issues") {
           return [
-            h2("label", { key: "f", className: "wbvi-field", style: { flexDirection: "row", alignItems: "center", gap: 6, padding: "0 0 6px" } }, [
+            h2("label", { key: "f", className: "wbvi-field inline" }, [
               h2("input", { type: "checkbox", key: "c", checked: view.issuesOnly, onChange: function(event) {
                 patch({ issuesOnly: event.target.checked });
               } }),
@@ -14298,7 +14426,9 @@ var require_views_wide = __commonJS({
         if (view.tab === "slots") {
           return Parts.slotsList(h2, { model, plugin: selectedPlugin, t });
         }
-        if (!selectedView) return h2("div", { className: "wbvi-empty" }, t("views_pick_view"));
+        if (!selectedView) {
+          return empty(null, { title: t("views_pick_view"), description: t("views_pick_view_desc") });
+        }
         if (view.tab === "simulate") {
           return Parts.simulator(h2, {
             h: h2,
@@ -14321,6 +14451,20 @@ var require_views_wide = __commonJS({
           matrix: "table"
         });
       }
+      var body = h2(
+        "div",
+        { className: "wbvi-body", key: "body" },
+        h2(SplitPanel.SplitPanel, {
+          h: h2,
+          width: laneWidth,
+          minWidth: 180,
+          maxWidth: 340,
+          onWidth: setLaneWidth,
+          label: t("views_pane_plugins"),
+          left: list,
+          right: h2("div", { className: "wbvi-split2" }, [middle, side])
+        })
+      );
       return h2("div", { className: "wbvi", "data-wb-variant": props.variant }, [
         props.head ? h2("div", { key: "head" }, props.head(t("tab_views"), t("views_desc"))) : null,
         h2("div", { className: "wbvi-bar", key: "bar" }, [
@@ -14332,7 +14476,7 @@ var require_views_wide = __commonJS({
           h2("span", { className: "wbvi-grow", key: "g" }),
           model.current ? h2("span", { className: "wbvi-chip", key: "c" }, t("views_current_device") + " " + model.current.width + "\xD7" + model.current.height) : h2("span", { className: "wbvi-chip warn", key: "c2" }, t("views_no_display"))
         ]),
-        h2("div", { className: "wbvi-body", key: "body" }, [list, middle, side])
+        body
       ]);
     }
     module2.exports = { viewsWide };
@@ -14837,7 +14981,11 @@ var require_views_pad = __commonJS({
       );
       var right;
       if (!selectedView) {
-        right = h2("div", { className: "wbvi-empty", key: "empty" }, t("views_pick_view"));
+        right = HomeParts.emptyState(h2, React, SP, {
+          lang,
+          title: t("views_pick_view"),
+          description: t("views_pick_view_desc")
+        });
       } else {
         right = h2("div", { className: "wbh-panel-stack", key: "detail" }, [
           h2("div", { className: "wbh-row-main", key: "head" }, [
@@ -30469,89 +30617,6 @@ var require_sheet = __commonJS({
   }
 });
 
-// packages/addons/lib/split-panel.cjs
-var require_split_panel = __commonJS({
-  "packages/addons/lib/split-panel.cjs"(exports2, module2) {
-    "use strict";
-    var SPLIT_STYLES = [
-      ".wbsplit{display:flex;align-items:stretch;flex:1;min-height:0;min-width:0}",
-      ".wbsplit-side{flex:none;min-width:0;min-height:0;display:flex;flex-direction:column}",
-      ".wbsplit-handle{flex:none;width:15px;margin:0 1px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--wb-muted,currentColor);cursor:col-resize;display:flex;align-items:center;justify-content:center;opacity:.5;touch-action:none;font:inherit}",
-      ".wbsplit-handle::before{content:'';width:2px;height:30px;border-radius:2px;background:currentColor;opacity:.55}",
-      ".wbsplit-handle:hover,.wbsplit-handle:focus-visible{opacity:1;background:var(--wb-soft,color-mix(in srgb,currentColor 8%,transparent));outline:0}",
-      ".wbsplit-handle:focus-visible{box-shadow:inset 0 0 0 2px var(--wb-accent,currentColor)}",
-      ".wbsplit-main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}"
-    ];
-    function SplitPanel(props) {
-      var h2 = props.h;
-      var min = Number(props.minWidth) > 0 ? Number(props.minWidth) : 180;
-      var max = Number(props.maxWidth) > 0 ? Number(props.maxWidth) : 560;
-      var width = Math.round(Math.max(min, Math.min(max, Number(props.width) > 0 ? Number(props.width) : min)));
-      var collapsed = !!props.collapsed;
-      function setWidth(next) {
-        if (typeof props.onWidth !== "function") return;
-        props.onWidth(Math.round(Math.max(min, Math.min(max, next))));
-      }
-      function onPointerDown(e) {
-        if (e.button !== void 0 && e.button !== 0) return;
-        e.preventDefault();
-        var startX = e.clientX;
-        var startWidth = width;
-        var win = typeof window !== "undefined" ? window : null;
-        if (!win) return;
-        function move(ev) {
-          setWidth(startWidth + (ev.clientX - startX));
-        }
-        function up() {
-          win.removeEventListener("pointermove", move);
-          win.removeEventListener("pointerup", up);
-          win.removeEventListener("pointercancel", up);
-          if (typeof document !== "undefined" && document.body) document.body.style.cursor = "";
-        }
-        if (typeof document !== "undefined" && document.body) document.body.style.cursor = "col-resize";
-        win.addEventListener("pointermove", move);
-        win.addEventListener("pointerup", up);
-        win.addEventListener("pointercancel", up);
-      }
-      function onKeyDown(e) {
-        var step = e.shiftKey ? 48 : 16;
-        if (e.key === "ArrowLeft") {
-          e.preventDefault();
-          setWidth(width - step);
-        } else if (e.key === "ArrowRight") {
-          e.preventDefault();
-          setWidth(width + step);
-        } else if (e.key === "Home") {
-          e.preventDefault();
-          setWidth(min);
-        } else if (e.key === "End") {
-          e.preventDefault();
-          setWidth(max);
-        }
-      }
-      return h2(
-        "div",
-        { className: "wbsplit" + (collapsed ? " collapsed" : "") },
-        collapsed ? null : h2("div", { className: "wbsplit-side", style: { width: width + "px" } }, props.left),
-        collapsed ? null : h2("div", {
-          className: "wbsplit-handle",
-          role: "separator",
-          tabIndex: 0,
-          "aria-orientation": "vertical",
-          "aria-valuenow": width,
-          "aria-valuemin": min,
-          "aria-valuemax": max,
-          title: props.label || "",
-          onPointerDown,
-          onKeyDown
-        }),
-        h2("div", { className: "wbsplit-main" }, props.right)
-      );
-    }
-    module2.exports = { SplitPanel, styles: SPLIT_STYLES };
-  }
-});
-
 // packages/addons/lib/stats-charts.cjs
 var require_stats_charts = __commonJS({
   "packages/addons/lib/stats-charts.cjs"(exports2, module2) {
@@ -33549,55 +33614,81 @@ var require_queue_host = __commonJS({
 var require_views_styles = __commonJS({
   "packages/shell/client/views-styles.cjs"(exports2, module2) {
     "use strict";
+    var SplitPanel = require_split_panel();
+    var StatePanel = require_state_panel();
     var CSS2 = [
       ".wbvi{display:flex;flex-direction:column;gap:12px;min-height:0;flex:1}",
       ".wbvi-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}",
-      ".wbvi-chip{border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-text);border-radius:999px;padding:3px 10px;font-size:12px}",
+      ".wbvi-chip{border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-text);border-radius:999px;padding:3px 10px;font-size:13px;line-height:1.5}",
       ".wbvi-chip[aria-pressed=true]{border-color:var(--wb-accent);color:var(--wb-accent)}",
       ".wbvi-chip.err{color:var(--wb-danger)} .wbvi-chip.warn{color:var(--wb-warn)}",
-      ".wbvi-body{display:grid;grid-template-columns:220px minmax(0,1fr) minmax(0,1.1fr);gap:12px;min-height:0;flex:1}",
-      ".wbvi-pane{border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-card);display:flex;flex-direction:column;min-height:0;overflow:hidden}",
-      ".wbvi-pane-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-bottom:1px solid var(--wb-line);font-size:12px;color:var(--wb-muted)}",
-      ".wbvi-pane-b{overflow:auto;padding:6px;display:flex;flex-direction:column;gap:4px;min-height:0}",
-      ".wbvi-item{display:flex;align-items:center;gap:8px;text-align:left;border:1px solid transparent;background:transparent;color:var(--wb-text);border-radius:8px;padding:6px 8px;font-size:13px;cursor:pointer}",
+      // 三栏：左右两栏由共享 split-panel 承担（可拖、可折叠、键盘可调），这里只给它一个同高的容器。
+      ".wbvi-body{display:flex;align-items:stretch;gap:0;min-height:0;flex:1}",
+      ".wbvi-body .wbsplit{min-height:0}",
+      // 中右两栏：同一份内容的「表 / 详情」并排，固定比例，不参与拖宽。
+      ".wbvi-split2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:12px;min-height:0;flex:1;min-width:0}",
+      ".wbvi-pane{border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-card);display:flex;flex-direction:column;min-height:0;overflow:hidden;flex:1}",
+      ".wbvi-pane-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-bottom:1px solid var(--wb-line);font-size:13px;color:var(--wb-muted);min-height:38px}",
+      ".wbvi-pane-h .wbvi-mono{flex:none}",
+      ".wbvi-pane-b{overflow:auto;padding:6px;display:flex;flex-direction:column;gap:4px;min-height:0;flex:1}",
+      ".wbvi-pane-b.plain{padding:0}",
+      ".wbvi-side-body{padding:8px 10px}",
+      ".wbvi-item{display:flex;align-items:center;gap:8px;text-align:left;border:1px solid transparent;background:transparent;color:var(--wb-text);border-radius:8px;padding:6px 8px;font-size:13px;cursor:pointer;font-family:inherit}",
       ".wbvi-item:hover{background:var(--wb-surface)} .wbvi-item[aria-current=true]{border-color:var(--wb-accent);background:var(--wb-surface)}",
-      ".wbvi-item small{color:var(--wb-muted);font-size:11px}",
+      ".wbvi-item:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+      ".wbvi-item small{color:var(--wb-muted);font-size:12px}",
+      // 右栏页签：与正文同字号，命中区靠 min-height 抬到 32，不再用内联 padding 压尺寸。
+      ".wbvi-tabs .wbvi-item{padding:4px 9px;min-height:32px}",
       ".wbvi-grow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbvi-wrap{white-space:normal;overflow-wrap:anywhere}",
+      ".wbvi-strong{font-weight:600}",
       ".wbvi-dot{width:7px;height:7px;border-radius:50%;background:var(--wb-line);flex:0 0 auto}",
       ".wbvi-dot.err{background:var(--wb-danger)} .wbvi-dot.warn{background:var(--wb-warn)} .wbvi-dot.ok{background:var(--wb-ok)}",
-      ".wbvi-table{width:100%;border-collapse:collapse;font-size:12px}",
-      ".wbvi-table th,.wbvi-table td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--wb-line);vertical-align:top}",
+      ".wbvi-table{width:100%;border-collapse:collapse;font-size:13px}",
+      ".wbvi-table th,.wbvi-table td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--wb-line);vertical-align:top}",
       ".wbvi-table th{color:var(--wb-muted);font-weight:500;position:sticky;top:0;background:var(--wb-card)}",
-      ".wbvi-row{cursor:pointer} .wbvi-row[aria-current=true] td{background:var(--wb-surface)}",
-      ".wbvi-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--wb-muted)}",
-      ".wbvi-tag{display:inline-block;border:1px solid var(--wb-line);border-radius:6px;padding:0 5px;font-size:11px;color:var(--wb-muted);margin-right:4px}",
+      ".wbvi-table tbody tr:last-child td{border-bottom:0}",
+      ".wbvi-row{cursor:pointer;outline:0}",
+      ".wbvi-row[aria-current=true] td{background:var(--wb-surface)}",
+      // 中栏表格行可键盘进入：焦点环画在整行上，选中态仍用 aria-current，两者不互相顶。
+      ".wbvi-row:focus-visible td{box-shadow:inset 0 0 0 2px var(--wb-accent)}",
+      ".wbvi-row:focus-visible{background:var(--wb-surface)}",
+      ".wbvi-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--wb-muted)}",
+      ".wbvi-tag{display:inline-block;border:1px solid var(--wb-line);border-radius:6px;padding:0 5px;font-size:12px;line-height:1.6;color:var(--wb-muted);margin-right:4px}",
       ".wbvi-tag.err{border-color:var(--wb-danger);color:var(--wb-danger)} .wbvi-tag.warn{border-color:var(--wb-warn);color:var(--wb-warn)}",
       ".wbvi-tabs{display:flex;gap:4px}",
-      ".wbvi-field{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--wb-muted);padding:8px 10px}",
-      ".wbvi-field select,.wbvi-field input{background:var(--wb-card);color:var(--wb-text);border:1px solid var(--wb-line);border-radius:8px;padding:5px 8px;font-size:12px}",
-      ".wbvi-variant{border:1px solid var(--wb-line);border-radius:8px;padding:7px 9px;display:flex;flex-direction:column;gap:4px;font-size:12px}",
+      ".wbvi-field{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--wb-muted);padding:8px 10px}",
+      ".wbvi-field.inline{flex-direction:row;align-items:center;gap:6px;padding:0 0 6px}",
+      ".wbvi-field select,.wbvi-field input{background:var(--wb-card);color:var(--wb-text);border:1px solid var(--wb-line);border-radius:8px;padding:5px 8px;font-size:13px;font-family:inherit}",
+      ".wbvi-variant{border:1px solid var(--wb-line);border-radius:8px;padding:7px 9px;display:flex;flex-direction:column;gap:4px;font-size:13px}",
+      ".wbvi-variant-h{display:flex;align-items:center;gap:6px}",
       ".wbvi-variant[data-hit=true]{border-color:var(--wb-accent)}",
       ".wbvi-variant[data-ok=false]{border-color:var(--wb-danger)}",
-      ".wbvi-empty{padding:18px 10px;color:var(--wb-muted);font-size:12px;text-align:center}",
-      ".wbvi-issue{display:flex;gap:8px;align-items:flex-start;font-size:12px;padding:5px 6px;border-radius:6px}",
+      // 键值行（模拟器）：键固定 46% 宽，值换行而不是被 nowrap 截断。
+      ".wbvi-kv{display:flex;gap:8px;font-size:13px;align-items:baseline}",
+      ".wbvi-kv-k{color:var(--wb-muted);flex:0 0 46%;min-width:0}",
+      ".wbvi-kv-v{flex:1;min-width:0}",
+      ".wbvi-issue{display:flex;gap:8px;align-items:flex-start;font-size:13px;padding:5px 6px;border-radius:6px}",
       ".wbvi-issue:hover{background:var(--wb-surface)}",
       ".wbvi-matrix{border:1px solid var(--wb-line);border-radius:8px;overflow:auto}",
-      ".wbvi-matrix table{border-collapse:collapse;font-size:11px;min-width:520px}",
-      ".wbvi-matrix th,.wbvi-matrix td{padding:4px 6px;border-bottom:1px solid var(--wb-line);white-space:nowrap;text-align:center}",
+      ".wbvi-matrix table{border-collapse:collapse;font-size:12px;min-width:520px}",
+      ".wbvi-matrix th,.wbvi-matrix td{padding:5px 7px;border-bottom:1px solid var(--wb-line);white-space:nowrap;text-align:center}",
       ".wbvi-matrix td.mono{text-align:left;font-family:ui-monospace,Menlo,monospace}",
       ".wbvi-matrix .hit{color:var(--wb-accent);font-weight:600}",
       // 窄档补充：搜索行、视图行、命中矩阵改成行列表（窄档不渲染 table）。
       ".wbvi-filter{flex:none;display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--wb-surface);border-bottom:1px solid var(--wb-line)}",
       ".wbvi-filter input{flex:1;min-width:0;background:var(--wb-card);color:inherit;border:1px solid var(--wb-line);border-radius:8px;padding:6px 9px;font-size:13px}",
       ".wbvi-filter input:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
-      ".wbvi-hit{display:flex;align-items:center;gap:8px;padding:5px 6px;border-bottom:1px solid var(--wb-line);font-size:12px}",
+      ".wbvi-hit{display:flex;align-items:center;gap:8px;padding:5px 6px;border-bottom:1px solid var(--wb-line);font-size:13px}",
       ".wbvi-hit:last-child{border-bottom:0}",
       ".wbvi-hit-name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
       ".wbvi-hit[data-hit=true] .wbvi-hit-name{color:var(--wb-accent);font-weight:600}",
-      ".wbvi-note{padding:6px 2px;font-size:12px;line-height:1.5;color:var(--wb-muted)}",
-      ".wbvi-copy-note{color:var(--wb-ok)}"
+      ".wbvi-note{padding:6px 2px;font-size:12px;line-height:1.55;color:var(--wb-muted)}",
+      ".wbvi-copy-note{color:var(--wb-ok)}",
+      // 分栏里的面板（state-panel / split-panel）需要能被撑满，避免空态在栏里只占一小块。
+      ".wbvi-pane-b .wbstate,.wbvi .wbstate{flex:1}"
     ].join("\n");
-    module2.exports = { CSS: CSS2 };
+    module2.exports = { CSS: [CSS2, SplitPanel.styles.join("\n"), StatePanel.styles].join("\n") };
   }
 });
 

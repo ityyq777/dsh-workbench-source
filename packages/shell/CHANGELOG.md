@@ -1,7 +1,25 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.35（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.35.36（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.35.36 — 2026-12-12
+
+「视图」总览页与其余页面统一：字号回到正文 13px、元信息 12px，空态与左右分栏改用共享件。
+
+- 字号：`.wbvi-chip` / `.wbvi-pane-h` / `.wbvi-table` / `.wbvi-variant` / `.wbvi-issue` / `.wbvi-hit`
+  由 12px 提到 13px，`.wbvi-mono` / `.wbvi-tag` / 设备矩阵由 11px 提到 12px；此前这套表格
+  自成一套密度，比宿主其它页密一档。
+- 空态：宽档三处「先选插件 / 先选视图 / 没有视图」与问题清单空态原先各自写一行 `.wbvi-empty`
+  灰字，现统一走共享 `state-panel.cjs` 的 `StatePanel`（标题 + 说明 + 一个动作），
+  与平板档、窄档已有的空态同源；`.wbvi-empty` 这一套自写样式随之删掉。
+- 分栏：宽档左栏改走共享 `split-panel.cjs`，宽度可拖、键盘可调，页面不再写死 220px 栅格；
+  中右两栏是同内容的「表 / 详情」，仍按固定比例并排。
+- 内联尺寸清零：`views-parts.cjs` 与 `views-wide.cjs` 里的 `style={{...}}` 全部换成
+  `.wbvi-kv` / `.wbvi-field.inline` / `.wbvi-variant-h` / `.wbvi-wrap` 等样式表类名。
+- 键盘：中栏视图行补 `tabIndex` 与 Enter / Space 选中，焦点环画在整行上，`aria-current` 选中态保留。
+- 顺手修：宿主主样式表此前没有注入 `state-panel` 的样式，内置页（首页、队列、数据等）的
+  空态一直是「有结构没版式」的裸文字；现在与其它共享件一起注入一次。
 
 ## 0.35.35 — 2026-12-11
 

@@ -7,6 +7,7 @@
  * 否则三档会慢慢给出不同结论，而这个页面本身就是用来对齐结论的诊断页。
  */
 var engine = require("../../addons/lib/display-variants.cjs");
+var StatePanel = require("../../addons/lib/state-panel.cjs");
 
 function severityOf(issue) {
   return issue && issue.severity ? issue.severity : "info";
@@ -95,12 +96,19 @@ function preview(value, max) {
 
 function issuesList(h, deps) {
   var issues = deps.issues || [];
-  if (!issues.length) return h("div", { className: "wbvi-empty" }, deps.t("views_no_issues"));
+  // 空态用共享 state-panel：与页面其余空态同一套标题/说明/动作，不再是一行灰字。
+  if (!issues.length) {
+    return require("./home-parts.cjs").emptyState(h, deps.React || require("react"), StatePanel, {
+      lang: deps.lang,
+      title: deps.t("views_no_issues"),
+      description: deps.t("views_no_issues_desc"),
+    });
+  }
   return h("div", { className: "wbh-panel-stack" }, issues.map(function (item, index) {
     var tone = severityOf(item) === "error" ? "danger" : severityOf(item) === "warn" ? "warn" : "";
     return h("div", { key: (item.code || "issue") + index, className: "wbvi-issue", title: item.detail || "" }, [
       h("span", { key: "c", className: "wbh-badge", "data-tone": tone }, item.code || "info"),
-      h("span", { key: "d", className: "wbvi-grow", style: { whiteSpace: "normal" } },
+      h("span", { key: "d", className: "wbvi-grow wbvi-wrap" },
         (deps.pickTitle(item.title, deps.lang) || item.plugin || "") + "：" + (item.detail || "")),
     ]);
   }));
@@ -122,15 +130,15 @@ function variantsList(h, deps) {
       "data-hit": String(variant.id === view.current),
       "data-ok": String(variant.ok),
     }, [
-      h("div", { key: "h", style: { display: "flex", alignItems: "center", gap: 6 } }, [
-        h("span", { key: "i", style: { fontWeight: 600 } }, variant.id),
+      h("div", { key: "h", className: "wbvi-variant-h" }, [
+        h("span", { key: "i", className: "wbvi-strong" }, variant.id),
         variant.unsupported ? h("span", { key: "u", className: "wbvi-tag warn" }, deps.t("views_unsupported")) : null,
         h("span", { key: "g", className: "wbvi-grow" }),
         variant.hits && variant.hits.length
           ? h("span", { key: "hit", className: "wbvi-tag", title: variant.hits.join("、") }, variant.hits.length + " " + deps.t("views_hits"))
           : h("span", { key: "never", className: "wbvi-tag warn" }, deps.t("views_never_hit")),
       ]),
-      h("div", { key: "w", className: "wbvi-mono", title: variant.whenText, style: { whiteSpace: "normal" } }, preview(variant.whenText, 80)),
+      h("div", { key: "w", className: "wbvi-mono wbvi-wrap", title: variant.whenText }, preview(variant.whenText, 80)),
     ]);
   })));
   nodes.push(h("div", { key: "matrix-title", className: "wbvi-note" }, deps.t("views_matrix")));
@@ -191,9 +199,9 @@ function simulator(h, deps) {
       }, options.map(function (item) { return h("option", { key: item.id, value: item.id }, item.label); })),
     ]),
     h("div", { key: "rows", className: "wbh-panel-stack" }, rows.map(function (row) {
-      return h("div", { key: row[0], style: { display: "flex", gap: 8, fontSize: 12 } }, [
-        h("span", { key: "k", style: { color: "var(--wb-muted)", flex: "0 0 46%" } }, row[0]),
-        h("span", { key: "v", className: "wbvi-mono", style: { whiteSpace: "normal" } }, row[1]),
+      return h("div", { key: row[0], className: "wbvi-kv" }, [
+        h("span", { key: "k", className: "wbvi-kv-k" }, row[0]),
+        h("span", { key: "v", className: "wbvi-kv-v wbvi-mono wbvi-wrap" }, row[1]),
       ]);
     })),
     h("div", { key: "note", className: "wbvi-note" }, deps.t("views_sim_note")),
@@ -205,12 +213,12 @@ function slotsList(h, deps) {
     var plugin = deps.plugin;
     var declared = plugin && (plugin.slots.indexOf(slot.id) >= 0 || plugin.slotHosts.indexOf(slot.id) >= 0);
     return h("div", { key: slot.id, className: "wbvi-variant", "data-ok": String(!!declared) }, [
-      h("div", { key: "t", style: { display: "flex", gap: 6, alignItems: "center" } }, [
+      h("div", { key: "t", className: "wbvi-variant-h" }, [
         h("span", { key: "id", className: "wbvi-mono" }, slot.id),
         h("span", { key: "n", className: "wbvi-grow" }, label(slot.title)),
       ]),
-      h("div", { key: "h", className: "wbvi-mono", style: { whiteSpace: "normal" } }, deps.t("views_slot_hosts") + "：" + (slot.hosts.join("、") || "—")),
-      h("div", { key: "c", className: "wbvi-mono", style: { whiteSpace: "normal" } }, deps.t("views_slot_contribs") + "：" + (slot.contributions.map(function (item) { return item.addonId + "/" + item.id; }).join("、") || "—")),
+      h("div", { key: "h", className: "wbvi-mono wbvi-wrap" }, deps.t("views_slot_hosts") + "：" + (slot.hosts.join("、") || "—")),
+      h("div", { key: "c", className: "wbvi-mono wbvi-wrap" }, deps.t("views_slot_contribs") + "：" + (slot.contributions.map(function (item) { return item.addonId + "/" + item.id; }).join("、") || "—")),
     ]);
   }));
 }

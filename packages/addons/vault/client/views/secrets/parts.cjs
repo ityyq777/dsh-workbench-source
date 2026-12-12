@@ -5,7 +5,8 @@
  * 各档壳只负责「怎么摆」——页头放几个动作、工具条在不在、列表走表格还是卡片行；
  * 行长什么样、详情里有哪些字段、弹层挂在哪个栈上，都在这里，避免每拆一档就复制一遍。
  */
-var GLYPHS = require("../../ui/icons.cjs").ICONS;
+var Icons = require("../../ui/icons.cjs");
+var GLYPHS = Icons.ICONS;
 var C = require("../../ui/common.cjs");
 var N = require("../../ui/notice.cjs");
 var P = require("../../ui/page.cjs");
@@ -109,12 +110,26 @@ function columnsFor(tier) {
   ];
 }
 
+/**
+ * 行锚图标：名称左侧的类型图标，口径与右侧「类型」胶囊同源（kinds.cjs 的 KIND_ICON）。
+ * 一条凭据多种类型时取第一个，title 里列出全部；没有类型的旧数据由 kindEntries 兜底「其它」。
+ */
+function kindAnchor(M, row) {
+  var h = M.h;
+  var kinds = K.kindsOf(row);
+  var first = K.kindEntries(kinds)[0];
+  return h("span", { className: "wbv-cell-kind", title: K.kindsText(kinds) },
+    h(Icons.Icon, { name: K.KIND_ICON[first.id] || K.KIND_ICON.other, size: "inline" }));
+}
+
 function renderRow(M, row) {
   var h = M.h;
   var meta = metaOf(row);
   var withKind = M.tier !== "mid";
   return h("tr", { key: row.id },
-    h("td", null, h("div", { className: "wbv-cell-main" }, row.name), h("div", { className: "wbv-cell-sub" }, row.id)),
+    h("td", null,
+      h("div", { className: "wbv-cell-name" }, kindAnchor(M, row), h("div", { className: "wbv-cell-main" }, row.name)),
+      h("div", { className: "wbv-cell-sub" }, row.id)),
     withKind ? h("td", { className: "wbv-c-kind", title: K.kindsText(K.kindsOf(row)) }, K.kindPills(h, K.kindsOf(row))) : null,
     h("td", null, noteOf(meta) || "—"),
     withKind ? h("td", { className: "wbv-c-used" }, C.fmtTime(row.lastUsedAt, M.lang)) : null,
@@ -152,7 +167,8 @@ function renderCards(M, rows, detailed) {
     }, h(P.CardRow, {
       h: h,
       rowId: row.id,
-      title: row.name,
+      // 标题本身带行锚图标：卡片档与表格档同一枚图标，不是另起一套映射。
+      title: h(M.React.Fragment, null, kindAnchor(M, row), h("span", { className: "wbv-card-row-title-text" }, row.name)),
       badges: K.kindPills(h, K.kindsOf(row)),
       meta: detailed ? "最近使用 " + (row.lastUsedAt ? C.fmtTime(row.lastUsedAt, M.lang) : "从未使用") : "",
     }));

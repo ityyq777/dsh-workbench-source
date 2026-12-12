@@ -82,7 +82,10 @@ function SiteCard(p) {
         onClick: function (e) { if (e && e.stopPropagation) e.stopPropagation(); },
       }) : StateDot({ lang: lang, hasLink: !!s.defaultLink }),
       h("div", { className: "wbs-sitecard-id" },
-        h("div", { className: "wbs-sitecard-name", title: s.siteName }, s.siteName),
+        // 卡片标题行与宽中档表格同口径：站名左侧一枚语义图标，名称单独一格才收得住省略号。
+        h("div", { className: "wbs-sitecard-name", title: s.siteName },
+          h("span", { className: "wbs-sitecard-ico" }, h(Icon, { name: s.defaultLink ? "globe" : "link", size: 13 })),
+          h("span", { className: "wbs-sitecard-name-text" }, s.siteName)),
         h("div", { className: "wbs-sitecard-host", title: s.defaultLink || "" }, host || text(lang, "noLink")),
       ),
       s.defaultLink

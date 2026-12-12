@@ -54,12 +54,16 @@ function TableView(p) {
         !p.loading ? sites.map(function (s) {
           var row = h("tr", { key: s.id },
             h("td", null, h("input", { type: "checkbox", checked: !!p.selected[s.id], onChange: function () { p.onToggleSelect(s); }, "aria-label": text(lang, "pick") })),
+            // 站名左侧的行锚图标：有默认链接用 globe、没有用 link（语义同站点本身，不取远端 favicon）。
+            // 图标与名称放在同一行容器里，名称仍占满剩余宽度并保留省略号，三档表格一致。
             h("td", null,
-              p.onOpenName
-                ? h("button", { type: "button", className: "wbs-site-name as-link", title: s.siteName, onClick: function () { p.onOpenName(s); } }, s.siteName)
-                : s.defaultLink
-                ? h("a", { className: "wbs-site-name", href: s.defaultLink, target: "_blank", rel: "noreferrer noopener", title: s.defaultLink }, s.siteName)
-                : h("div", { className: "wbs-site-name", title: s.siteName }, s.siteName),
+              h("div", { className: "wbs-site-line" },
+                h("span", { className: "wbs-site-ico" }, h(Icon, { name: s.defaultLink ? "globe" : "link", size: 13 })),
+                p.onOpenName
+                  ? h("button", { type: "button", className: "wbs-site-name as-link", title: s.siteName, onClick: function () { p.onOpenName(s); } }, s.siteName)
+                  : s.defaultLink
+                  ? h("a", { className: "wbs-site-name", href: s.defaultLink, target: "_blank", rel: "noreferrer noopener", title: s.defaultLink }, s.siteName)
+                  : h("div", { className: "wbs-site-name", title: s.siteName }, s.siteName)),
               s.description ? h("div", { className: "wbs-site-desc", title: s.description }, s.description) : null,
             ),
             tagsVisible ? h("td", { className: "wbs-c-tags" }, s.tags && s.tags.length ? h("div", {

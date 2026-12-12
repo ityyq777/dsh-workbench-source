@@ -3,6 +3,9 @@
 // 布尔开关控件（wbctl-*）与业务插件共用 lib/switch.cjs，避免宿主再写一套私有开关样式。
 var SW = require("../../addons/lib/switch.cjs");
 var NF = require("../../addons/lib/number-field.cjs");
+// 空态/骨架/错误态：内置页的 emptyState 走共享 state-panel，样式必须一并注入，
+// 否则 .wbstate 只有结构没有版式（此前只注入了结构，宿主内置页空态是裸文字）。
+var STATEPANEL = require("../../addons/lib/state-panel.cjs");
 var schemeStyles = require("../../addons/lib/config-scheme-bar.cjs").styles.join("\n").replace(/__P__/g, "wbh");
 var CSS = [
   // 页面底色分两层：外层是主题的 base（普通主题下不透明，观感与历史完全一致），
@@ -819,4 +822,4 @@ var DENSITY_CSS = require("../../addons/lib/density-tokens.cjs");
 // 宿主内置页窄/紧凑档的补充样式（含共享卡片流、面板栈、折叠与贴底条样式）。
 // 与 CSS 一起只注入一次，避免切到窄档时再插第二个 <style> 造成闪烁。
 var NARROW_SHELL_CSS = require("./narrow-shell-styles.cjs");
-module.exports = CSS + "\n" + NARROW_SHELL.join("\n") + "\n" + schemeStyles + "\n" + SW.styles.join("\n") + "\n" + NF.styles.join("\n") + "\n" + AUTO_CSS + "\n" + DISC_CSS + "\n" + DENSITY_CSS + "\n" + NARROW_SHELL_CSS;
+module.exports = CSS + "\n" + NARROW_SHELL.join("\n") + "\n" + schemeStyles + "\n" + SW.styles.join("\n") + "\n" + NF.styles.join("\n") + "\n" + AUTO_CSS + "\n" + DISC_CSS + "\n" + DENSITY_CSS + "\n" + NARROW_SHELL_CSS + "\n" + STATEPANEL.styles;
