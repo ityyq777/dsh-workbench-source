@@ -20,6 +20,10 @@ var DomainsMod = require("./host-config-domains.cjs");
 var DomainsConfig = DomainsMod.DomainsConfig;
 
 /**
+ * 云端同步项所在的分组键。浏览器侧与服务端各自打包，不能直接 import 服务端常量，
+ * 所以这里重写一份，必须与 packages/shell/src/actions/host/host-config-items.ts 的
+ */
+/**
  * 数据页的目录由宿主 action 下发（wb.dataTables）：宿主内置平台表 + 各业务域声明
  * 或暴露的表，按域分组。页面不再维护一份表名清单——之前这里少了自动化三张表，
  * 与宿主白名单对不上，正是这次收敛掉的问题。
@@ -179,14 +183,23 @@ function hostConfigPane(deps, view) {
   if (state.error) return jsx.jsx("div", { className: "wb-err", children: state.error });
   if (!state.ready) return jsx.jsx("div", { className: "wb-msg", children: t("loading") });
   var groups = (state.groups || []).map(function (group) {
-    return { key: group.id, title: pickTitle(group.label, deps.lang) || group.id };
+    return {
+      key: group.id,
+      title: pickTitle(group.title, deps.lang) || group.id,
+      parent: group.parent || "",
+      view: group.view || "",
+    };
   });
-  var cloudItems = state.items.filter(function (item) { return (item.group || "通用") === "云端"; });
+  // 哪一组换成云端设置卡由声明的 view 决定，不再按组名或组键硬编码。
+  var cloudGroup = groups.filter(function (group) { return group.view === "cloud"; })[0];
+  var cloudItems = cloudGroup
+    ? state.items.filter(function (item) { return item.group === cloudGroup.key; })
+    : [];
   var nodeViews = null;
-  if (cloudItems.length) {
+  if (cloudGroup) {
     nodeViews = {};
     // 条件判断交给声明（configRows 内统一过滤），这里只负责把云端行交出去。
-    nodeViews["云端"] = function () {
+    nodeViews[cloudGroup.key] = function () {
       return jsx.jsx(CloudSettings, {
         React: deps.React, jsx: jsx, api: deps.api, t: t, bare: true,
         preferenceRows: function (options) { return configRows(deps, view, cloudItems, options); },

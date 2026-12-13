@@ -11663,15 +11663,23 @@ var require_host_pages = __commonJS({
       if (state.error) return jsx2.jsx("div", { className: "wb-err", children: state.error });
       if (!state.ready) return jsx2.jsx("div", { className: "wb-msg", children: t("loading") });
       var groups = (state.groups || []).map(function(group) {
-        return { key: group.id, title: pickTitle2(group.label, deps.lang) || group.id };
+        return {
+          key: group.id,
+          title: pickTitle2(group.title, deps.lang) || group.id,
+          parent: group.parent || "",
+          view: group.view || ""
+        };
       });
-      var cloudItems = state.items.filter(function(item) {
-        return (item.group || "\u901A\u7528") === "\u4E91\u7AEF";
-      });
+      var cloudGroup = groups.filter(function(group) {
+        return group.view === "cloud";
+      })[0];
+      var cloudItems = cloudGroup ? state.items.filter(function(item) {
+        return item.group === cloudGroup.key;
+      }) : [];
       var nodeViews = null;
-      if (cloudItems.length) {
+      if (cloudGroup) {
         nodeViews = {};
-        nodeViews["\u4E91\u7AEF"] = function() {
+        nodeViews[cloudGroup.key] = function() {
           return jsx2.jsx(CloudSettings, {
             React: deps.React,
             jsx: jsx2,
@@ -33739,7 +33747,6 @@ var require_dialogs = __commonJS({
     var fmt = require_format();
     var ConfigPane = require_config_pane();
     var LOCALE2 = require_locale2();
-    var SETTINGS_GROUPS = ["\u8D44\u6E90\u5E93", "\u4E91\u7AEF"];
     function translator(lang) {
       var dict = LOCALE2[lang] || LOCALE2.zh || {};
       return function(key) {
@@ -34108,12 +34115,15 @@ var require_dialogs = __commonJS({
         });
       }
       var groups = (config && Array.isArray(config.groups) ? config.groups : []).filter(function(group) {
-        return SETTINGS_GROUPS.indexOf(group.id) >= 0;
+        return group.view === "store";
       }).map(function(group) {
         return { key: group.id, title: group.label };
       });
+      var storeKeys = groups.map(function(group) {
+        return group.key;
+      });
       var items = (config && Array.isArray(config.items) ? config.items : []).filter(function(item) {
-        return SETTINGS_GROUPS.indexOf(item.group) >= 0;
+        return storeKeys.indexOf(item.group) >= 0;
       });
       var pane = config ? h2(ConfigPane.ConfigGroupedPane, {
         groups,

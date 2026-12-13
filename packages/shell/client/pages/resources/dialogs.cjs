@@ -8,9 +8,8 @@ var fmt = require("./format.cjs");
 var ConfigPane = require("../config/config-pane.cjs");
 var LOCALE = require("../../locale/locale.cjs");
 
-// 库设置里出现的配置分组：容量与传输都在宿主声明的「资源库」「云端」两张卡里，
-// 不再在弹层里手写重复的四行，避免和宿主配置页两套口径。
-var SETTINGS_GROUPS = ["资源库", "云端"];
+// 库设置里出现的配置分组：由宿主声明的 view === "store" 决定，
+// 弹层不再维护分组白名单，也不会和宿主配置页出现两套口径。
 
 function translator(lang) {
   var dict = LOCALE[lang] || LOCALE.zh || {};
@@ -445,13 +444,14 @@ function SettingsDialog(props) {
 
   var groups = (config && Array.isArray(config.groups) ? config.groups : [])
     .filter(function (group) {
-      return SETTINGS_GROUPS.indexOf(group.id) >= 0;
+      return group.view === "store";
     })
     .map(function (group) {
       return { key: group.id, title: group.label };
     });
+  var storeKeys = groups.map(function (group) { return group.key; });
   var items = (config && Array.isArray(config.items) ? config.items : []).filter(function (item) {
-    return SETTINGS_GROUPS.indexOf(item.group) >= 0;
+    return storeKeys.indexOf(item.group) >= 0;
   });
   var pane = config
     ? h(ConfigPane.ConfigGroupedPane, {

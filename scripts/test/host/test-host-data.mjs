@@ -148,15 +148,38 @@ try {
   assert(config.values["ui.homeTransparent"] === true, "首页背景透明默认开（实际 " + JSON.stringify(config.values["ui.homeTransparent"]) + "）");
   assert(config.values["ui.pageShell"] === "follow", "宿主页面呈现方式默认跟随首页（实际 " + JSON.stringify(config.values["ui.pageShell"]) + "）");
   assert(JSON.stringify(config.values["automation.allowedActions"]) === "[]", "allowedActions 默认空数组");
-  const groups = config.groups.map((g) => g.id);
-  for (const id of ["首页", "页面外观", "数据页", "审计页", "事件队列页", "资源页·本机存储", "资源页·云端字节", "备份页", "云端同步页", "自动化页"])
-    assert(groups.includes(id), "缺少配置分组 " + id + "（实际 " + groups.join(",") + "）");
-  // 分组按「配置归哪张页面」切：一张页面的配置进同一组，大页面再按页内区块分（资源页拆本机/云端）。
-  // 单组上限 6 项（一张页面的区块内条目数），列出的分组都得有项，不能留空壳。
+  // 分组是两层树：分组键是稳定英文 id（标题只是展示文案，改文案不该影响任何逻辑），
+  // 父分组只做导航、自身不承载配置项，配置项挂在叶分组上，叶子单组最多 6 项。
+  const groupById = new Map(config.groups.map((g) => [g.id, g]));
+  const PARENTS = ["pages", "storage", "backup"];
+  const LEAVES = ["home", "appearance", "data", "audit", "queue", "store.local", "store.cloud", "backup.local", "backup.cloud", "automation"];
+  for (const id of [...PARENTS, ...LEAVES]) assert(groupById.has(id), "缺少配置分组 " + id + "（实际 " + [...groupById.keys()].join(",") + "）");
+  assert(config.groups.length === PARENTS.length + LEAVES.length, "分组总数应为 3 个父分组 + 10 个叶分组");
   const perGroup = new Map();
   for (const item of config.items) perGroup.set(item.group, (perGroup.get(item.group) || 0) + 1);
   for (const [group, count] of perGroup) assert(count <= 6, "分组「" + group + "」有 " + count + " 项，超过 6 项");
-  for (const group of groups) assert(perGroup.has(group), "分组「" + group + "」没有任何配置项");
+  for (const leaf of LEAVES) {
+    assert(perGroup.has(leaf), "叶分组「" + leaf + "」没有任何配置项");
+    assert(perGroup.get(leaf) <= 6, "叶分组「" + leaf + "」有 " + perGroup.get(leaf) + " 项，超过 6 项");
+  }
+  for (const parent of PARENTS) {
+    assert(perGroup.get(parent) === undefined, "父分组「" + parent + "」不该直接挂配置项");
+    const children = config.groups.filter((g) => g.parent === parent);
+    assert(children.length >= 2, "父分组「" + parent + "」至少要有两个子分组（实际 " + children.length + "）");
+  }
+  for (const group of config.groups) if (group.parent) assert(groupById.has(group.parent), "分组「" + group.id + "」的上级 " + group.parent + " 不存在");
+  // 云端同步项的分组键是客户端把它换成账户卡片的匹配依据，必须稳定且唯一。
+  const cloudSyncIds = ["cloud.conflictLimit", "cloud.syncOnStartup", "cloud.syncLoopEnabled", "cloud.syncIntervalMinutes"];
+  for (const id of cloudSyncIds) {
+    const item = config.items.find((i) => i.id === id);
+    assert(item, "缺少云端同步项 " + id);
+    assert(item.group === "backup.cloud", id + " 应归入云端同步页分组（实际 " + item.group + "）");
+  }
+  // 传输项与同步项分属两张卡：不能又并回一个组，否则资源页的库设置会混进同步策略。
+  for (const id of ["cloud.uploadChunked", "cloud.chunkMB", "cloud.maxConcurrent"]) {
+    const item = config.items.find((i) => i.id === id);
+    assert(item && item.group === "store.cloud", id + " 应归入云端传输分组（实际 " + (item && item.group) + "）");
+  }
   const refresh = config.items.find((i) => i.id === "ui.queueRefreshSeconds");
   assert(refresh.condition && refresh.condition.dependent_config_key === "ui.queueAutoRefresh", "刷新间隔应挂在自动刷新开关上：" + JSON.stringify(refresh.condition));
   assert(config.items.some((i) => i.id === "automation.allowedActions" && i.uiType === "actions"), "allowedActions 应声明 actions 控件");

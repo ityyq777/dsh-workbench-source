@@ -1,7 +1,26 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.39.0（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.39.1（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.39.1 — 2026-12-13
+
+宿主配置改成与插件同一套树声明：一棵 `HOST_CONFIG_NODES` 同时管分组与归属，并修掉云端配置整体消失的回归。
+
+- `packages/shell/src/actions/host/host-config-items.ts` 的 `HOST_CONFIG_NODES` 是唯一事实源：
+  `kind: "group"` 带 `children`，`kind: "item"` 是配置项；顶层「页面」「数据与存储」「备份与同步」
+  「自动化页」，叶分组各管一张页面（首页、页面外观、数据页、审计页、事件队列页、本机存储、
+  云端传输、备份页、云端同步、自动化页）。`HOST_CONFIG_GROUPS`、`HOST_CONFIG_ITEMS` 都是这棵树
+  深度优先展开的结果，配置项声明里不再写 `group`，改标题也不会影响任何逻辑。
+- 备份与同步的七项偏好存在方案表里，树上用 `kind: "pref"` 占位：照常出现在导航与配置页，
+  但不进 meta 白名单，读写仍走 `backup-schemes.ts`。
+- 界面形态由分组自带的 `view` 声明：`cloud` 用账户页的云端设置卡渲染，`store` 进资源页的库设置
+  弹层，缺省按普通配置行渲染。客户端据此定位节点，删掉 `HOST_CLOUD_GROUP` / `CLOUD_GROUP`
+  两处常量与资源页的 `SETTINGS_GROUPS` 白名单。
+- 修回归：按中文组名匹配云端组的两处（配置页的云端卡顶替、资源页库设置弹层）在上一轮改名后
+  全部失效，4 项同步策略与库设置内容整体消失；现在按 `view` 定位，与组名无关。
+- `wb.configGet` 的 `groups` 带 `{ id, title, parent, view }`；`test-host-data` 改为断言树的父组/叶组
+  结构与各配置项的归属，`test-host-pages` 的假回执改用稳定分组键。
 
 ## 0.39.0 — 2026-12-13
 

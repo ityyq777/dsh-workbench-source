@@ -316,7 +316,13 @@ function configState(db: any): any {
   return {
     domain: DOMAIN,
     items: [...HOST_CONFIG_ITEMS.map(describeHostConfigItem), ...preferenceItems],
-    groups: HOST_CONFIG_GROUPS.map(id => ({ id, label: id })),
+    groups: HOST_CONFIG_GROUPS.map((group) => ({
+      id: group.id,
+      label: group.title.zh,
+      title: group.title,
+      parent: group.parent || "",
+      view: group.view || "",
+    })),
     scheme: current ? { id: current.id, name: current.name } : null,
     schemes: store.schemes.map(({ id, name }) => ({ id, name })),
     values,
