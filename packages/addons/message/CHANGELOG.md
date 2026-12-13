@@ -1,7 +1,16 @@
 # 消息插件 CHANGELOG
 
-> 包名：`dsh-workbench-message`；当前版本：0.6.8（以 `package.json` 为准）。
+> 包名：`dsh-workbench-message`；当前版本：0.7.0（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.7.0 — 2026-12-13
+
+周期清理改由宿主自动化规则驱动，`minShell` 提到 0.40.0（规则清单指针是 0.40.0 起的契约）。
+
+- `DomainDef.automations` 登记 `{ manifestAction: "message.automationRules" }`。
+- 新增 action `message.automationRules`：保留天数大于 0 时返回 `pruneRead` 规则（每天 03:00 调 `message.pruneRead`），设为 0 时清单为空——规则集随配置收敛，不靠运行时判断空转。
+- 新增内部 action `message.pruneRead`（仅 `plugin` 来源）：复用既有 `pruneMessages`，单次最多 200 条，返回删除条数。
+- 启动时的一次性清理保留（长时间不开工作台后先压一轮），不再有任何定时器。
 
 ## 0.6.8 — 2026-12-13
 

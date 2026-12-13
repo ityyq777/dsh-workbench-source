@@ -328,6 +328,41 @@ export function messageStats(api, args) {
 
 export function registerMessageActions(api) {
   const action = api.action;
+  // 规则清单入口：自动化服务在 setup 落定后调它拿本域规则（见宿主 0.40.0 的清单指针）。
+  action("message.automationRules", {
+    origins: ["plugin"],
+    description: "内部：返回本域内置自动化规则清单（自动化服务在 setup 落定后调用，不是给 agent/界面用的）",
+    input: { type: "object", properties: {}, additionalProperties: false },
+    execute: () => {
+      const rules = [];
+      let days = Number(configValues(api.db)["retention.readDays"]);
+      if (Number.isFinite(days) && days > 0) {
+        rules.push({
+          key: "pruneRead",
+          title: "每天 03:00 清理已读消息",
+          description:
+            "按配置项 retention.readDays 删除已读超期的消息，并按总量上限从最旧的已读开始删；保留天数设为 0（不清理）时这条规则不出现。",
+          trigger: { kind: "dailyAt", time: "03:00", tz: "Asia/Shanghai" },
+          action: { name: "message.pruneRead", args: {} },
+          defaultEnabled: true,
+        });
+      }
+      return { rules };
+    },
+  });
+  // 周期清理入口：宿主自动化规则 `auto:wb-addon-message:pruneRead` 每天凌晨调一次。
+  // 只给 plugin 来源——它按配置里的保留天数删已读消息，不能让界面/agent 顺手点名清库。
+  action("message.pruneRead", {
+    origins: ["plugin"],
+    description:
+      "内部入口（由宿主自动化规则调用，不是给 agent/界面用的）：按配置项 retention.readDays 物理删除已读超期的消息，并按总量上限从最旧的已读开始删，单次最多 200 条。返回本次删除条数。",
+    input: { type: "object", properties: {}, additionalProperties: false },
+    execute: () => {
+      const removed = pruneMessages(api.db, configValues(api.db), now());
+      if (removed) api.log("message addon: 周期清理 " + removed + " 条");
+      return { removed: removed };
+    },
+  });
   action("message.send", {
     description:
       "发送一条消息到工作台消息中心（agent、子插件、界面共用入口）。level 越严重越显眼；dedupeKey 相同且未删除时幂等返回已有消息（deduped=true）。写入只落本机库，不参与同步与备份。",

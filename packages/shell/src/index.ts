@@ -16,6 +16,7 @@ import { parseDomainRoles } from "@wb/sdk";
 import { createSessionRoles } from "./session/roles.js";
 import { ensureRolesSyncTable, rolesBackupDomain, rolesSyncDomain, seedRolesSync } from "./infra/roles/sync.js";
 import type {
+  BuiltinAutomationDecl,
   DomainActionDef,
   DomainDef,
   DomainPublicInfo,
@@ -334,6 +335,8 @@ export function apply(ctx: any): void {
   });
   resources.ensure();
 
+  // 规则驱动的循环同步：清单 action 在它之外，宿主 action host.syncRun 要等调度器建好才有指向。
+  let syncRuleRunHolder: (() => Promise<unknown>) | null = null;
   const { invoke, actionNames, installTool, schemaSnapshot, actionOwnerOf } = createActions({
     domains,
     SHELL_VERSION,
@@ -355,7 +358,34 @@ export function apply(ctx: any): void {
           origins: ["plugin"],
           originsDefault: [],
           agentVisible: false,
-          execute: () => ({ rules: HOST_AUTOMATIONS, version: SHELL_VERSION }),
+          execute: () => {
+            // 循环同步的规则随配置出现/消失：关掉「循环同步」就不该留一条空转的定时规则。
+            const rules: BuiltinAutomationDecl[] = HOST_AUTOMATIONS.slice();
+            const sync = cloudSyncSchedule(state.db);
+            if (sync.loopEnabled) {
+              rules.push({
+                key: "syncLoop",
+                title: "每 " + sync.intervalMinutes + " 分钟同步云端",
+                description:
+                  "按 cloud.syncIntervalMinutes 把本机改动推到云端、把远端变化拉回来；手动同步与启动补同步仍走原有入口，这条只负责循环那部分。",
+                trigger: { kind: "interval", everyMinutes: sync.intervalMinutes },
+                action: { name: "host.syncRun", args: {} },
+                defaultEnabled: true,
+              });
+            }
+            return { rules, version: SHELL_VERSION };
+          },
+        } as DomainActionDef,
+      ],
+      [
+        "host.syncRun",
+        {
+          description: "内部：按循环同步配置跑一轮云端同步（由自动化规则 auto:wb-shell:syncLoop 调用）",
+          input: { type: "object", properties: {} },
+          origins: ["plugin"],
+          originsDefault: [],
+          agentVisible: false,
+          execute: () => (syncRuleRunHolder ? syncRuleRunHolder() : { skipped: true, reason: "not-ready" }),
         } as DomainActionDef,
       ],
       ...automationDefs.entries(),
@@ -953,6 +983,8 @@ export function apply(ctx: any): void {
   // ── 同步调度：启动补同步 + 可开关的循环同步 + 可调间隔（配置见「云端」偏好） ──
   // 间隔与开关都来自本机配置方案；配置一改就重建定时器，不需要重启宿主。
   const scheduler = createSyncScheduler({
+    // 循环那一段交给自动化规则：调度器只算 next_run_at 给界面看，不再自建定时器。
+    ruleDriven: true,
     readConfig: () => cloudSyncSchedule(state.db),
     canSync: () => Boolean(state.creds),
     run: () => runSync(),
@@ -962,6 +994,7 @@ export function apply(ctx: any): void {
   cloudRequestHolder = (path, init) => cloudRequest(path, init);
   resources.start();
   syncScheduleStatus.get = () => scheduler.status();
+  syncRuleRunHolder = () => scheduler.runInterval();
   reconfigureSyncSchedule = () => scheduler.reconfigure();
   hostReadyScheduleHook = () => scheduler.onHostReady();
   scheduler.start();

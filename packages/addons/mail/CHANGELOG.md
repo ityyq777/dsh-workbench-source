@@ -1,7 +1,17 @@
 # 邮件插件 CHANGELOG
 
-> 包名：`dsh-workbench-mail`；当前版本：0.16.10（以 `package.json` 为准）。
+> 包名：`dsh-workbench-mail`；当前版本：0.16.11（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.16.11 — 2026-12-13
+
+定时自动同步改由宿主自动化规则驱动，本域不再自建 5 秒 tick。
+
+- 删除 `SCHED_TICK_MS` / `START_DELAY_MS` 与 `setInterval`、启动延迟定时器；`start()` 只负责按配置铺开 IDLE 长连接（IDLE 是持续会话，不属于周期任务）。
+- 新增内部 action `mail.autosyncRun`（仅 `plugin` 来源）：看一遍各账户到期时间，把到期的收件箱同步一轮；`autosync.intervalSec` 仍是抓取间隔，规则频率只是检查粒度。
+- `mail.automationRules` 增加 `autosyncDue` 规则（每 30 秒调 `mail.autosyncRun`），且随 `autosync.enabled` 出现或消失——关掉自动同步后自动化页不会留一条永远跳过的规则。
+- 启动时仍立即跑一轮，避免界面上「上次同步」空着；保险箱锁闸门位置不变（每一轮同步前问 `vault.status`）。
+- 新增测试 `scripts/test/mail/test-mail-automation-rules.mjs`。
 
 ## 0.16.10 — 2026-12-13
 

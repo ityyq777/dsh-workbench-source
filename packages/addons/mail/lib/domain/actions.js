@@ -1,5 +1,6 @@
 /** 邮件 action：读允许 agent；写/发信/同步/自检仅 UI。 */
 import { PROVIDER_SCHEMA, PROVIDERS } from "./providers.js";
+import { configValues } from "../infra/config.js";
 const S = (d) => ({ type: "string", description: d });
 const N = (d) => ({ type: "number", description: d });
 const B = (d) => ({ type: "boolean", description: d });
@@ -93,9 +94,16 @@ export function registerMailActions(api, mail) {
   // 规则清单 action：宿主自动化服务在 setup 落定、配置变更与就绪对账时调用；只读、不用解锁保险箱。
   action("mail.automationRules", {
     origins: ["plugin"],
-    description: "内部：返回本域内置自动化规则清单（自动化服务调用，供每日未读摘要调度）",
+    description: "内部：返回本域内置自动化规则清单（自动化服务调用）：每日未读摘要 + 到期账户同步",
     input: obj({}),
     execute: () => {
+      let autosyncOn = true;
+      try {
+        autosyncOn = configValues()["autosync.enabled"] !== false;
+      } catch {
+        // 配置读不到按开启走：清单拉取失败只是少一条规则，不该连摘要一起消失。
+        autosyncOn = true;
+      }
       const rules = [
         {
           key: "daily-unread-digest",
@@ -107,7 +115,19 @@ export function registerMailActions(api, mail) {
           editableArgs: true,
         },
       ];
-      // 配置里关掉定时自动同步时，摘要照旧（它只读本地缓存），规则集不随配置增加条目。
+      // 「按时到期抓一次收件箱」随 autosync.enabled 出现或消失：关掉自动同步就不该留一条
+      // 每 30 秒空转的规则（自动化页也不该列一条永远跳过的条目）。
+      if (autosyncOn) {
+        rules.push({
+          key: "autosyncDue",
+          title: "同步到期的邮件账户",
+          description:
+            "每 30 秒看一遍各账户的到期时间，把到期的收件箱同步一轮；真正的抓取间隔由配置项 autosync.intervalSec（60–1800 秒）决定，保险箱锁着时整轮跳过。",
+          trigger: { kind: "interval", everySeconds: 30 },
+          action: { name: "mail.autosyncRun", args: {} },
+          defaultEnabled: true,
+        });
+      }
       return { rules };
     },
   });

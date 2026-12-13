@@ -2,7 +2,8 @@
  * 邮件自动同步：后台把"收信"从界面动作变成域内能力。
  *
  * 三件事：
- * 1. 调度：定时循环（默认，每账户独立到期）或 IMAP IDLE（服务器推 EXISTS）。
+ * 1. 调度：定时循环（默认，每账户独立到期）由宿主自动化规则驱动（`auto:wb-addon-mail:autosyncDue`，
+ *    30 秒一次，调 `mail.autosyncRun`）；IMAP IDLE 是长连接，仍由本域持有，服务器推 EXISTS。
  * 2. 闸门：每一轮都先问 `vault.status`，保险箱锁着就整轮跳过——绝不为后台同步缓存明文密码。
  * 3. 通知：真正插入了新信才发 `mail.synced` 广播；再往宿主事件队列推一条 mail.messages-synced，
  *    由订阅方（消息插件）自己消费，本插件不判断谁装了、也不等消费结果。
@@ -12,8 +13,6 @@
 import { configValues } from "../infra/config.js";
 import { IDLE_REFRESH_MS, openIdle } from "../infra/imap-idle.js";
 
-const SCHED_TICK_MS = 5000; // 调度粒度：每 5 秒看一次谁到期，避免多账户同时握手
-const START_DELAY_MS = 3000; // 应用启动后先让界面把首屏加载完
 const MAX_BACKOFF_MS = 5 * 60 * 1000;
 
 const defaults = { enabled: true, mode: "interval", intervalSec: 300, pageSize: 20, notify: true, onUnlock: true };
@@ -28,8 +27,6 @@ function message(error) {
 export function createAutoSync({ db, engine, api, log }) {
   const states = new Map(); // accountId -> { nextAt, lastAt, lastInserted, lastError, connected, mode }
   const status = { running: false, mode: "interval", skippedLocked: 0, lastAt: 0, busy: false };
-  let timer = null;
-  let startTimer = null;
   let idleStops = [];
 
   function config() {
@@ -165,12 +162,17 @@ export function createAutoSync({ db, engine, api, log }) {
   }
 
   async function tickInterval() {
-    if (status.busy) return;
+    if (status.busy) return 0;
     status.busy = true;
+    let ran = 0;
     try {
       const cfg = config();
-      if (!cfg.enabled || status.mode !== "interval") return;
-      for (const acc of dueAccounts(cfg)) await runAccount(acc, cfg);
+      if (!cfg.enabled || status.mode !== "interval") return 0;
+      for (const acc of dueAccounts(cfg)) {
+        await runAccount(acc, cfg);
+        ran += 1;
+      }
+      return ran;
     } finally {
       status.busy = false;
     }
@@ -178,13 +180,34 @@ export function createAutoSync({ db, engine, api, log }) {
 
   // IDLE 模式下仍按 intervalSec 跑一次探测：服务器漏推、连接被中间设备静默掐断都能兜住。
   async function tickBackstop(cfg) {
-    if (status.busy) return;
+    if (status.busy) return 0;
     status.busy = true;
+    let ran = 0;
     try {
-      for (const acc of dueAccounts(cfg)) await runAccount(acc, cfg);
+      for (const acc of dueAccounts(cfg)) {
+        await runAccount(acc, cfg);
+        ran += 1;
+      }
+      return ran;
     } finally {
       status.busy = false;
     }
+  }
+
+  /**
+   * 规则入口：自动化服务每 30 秒调一次（不是给界面/agent 用的）。
+   *
+   * 只负责「此刻谁到期就同步谁」，账户到期时间仍在 dueAccounts 里按 intervalSec 算——
+   * 规则频率决定的是检查粒度，不是抓取频率，两者不要混。
+   */
+  async function runDue(reason) {
+    const cfg = config();
+    status.mode = cfg.mode;
+    if (!cfg.enabled) return { skipped: true, reason: "disabled", mode: cfg.mode, ran: 0 };
+    if (status.busy) return { skipped: true, reason: "busy", mode: cfg.mode, ran: 0 };
+    const ran = cfg.mode === "idle" ? await tickBackstop(cfg) : await tickInterval();
+    if (ran > 0) log("mail: 规则触发的自动同步", String(reason || "schedule"), "账户 " + ran + " 个");
+    return { mode: cfg.mode, ran: ran, reason: String(reason || "schedule") };
   }
 
   function startIdleAccount(acc, cfg, stopSignal) {
@@ -265,16 +288,19 @@ export function createAutoSync({ db, engine, api, log }) {
     restart();
   }
   function stop() {
-    if (timer) clearInterval(timer);
-    if (startTimer) clearTimeout(startTimer);
-    timer = null;
-    startTimer = null;
     idleStops.forEach((s) => {
       s.stopped = true;
     });
     idleStops = [];
     status.running = false;
   }
+  /**
+   * 重新按配置铺开后台能力。
+   *
+   * 定时循环不再由本域起计时器：它变成一条内置规则（`auto:wb-addon-mail:autosyncDue`），
+   * 由宿主自动化服务按 30 秒节拍调 `mail.autosyncRun`。这里只处理 IDLE 长连接——
+   * 那是持续会话，不是周期任务，不能塞进规则里。
+   */
   function restart() {
     stop();
     const cfg = config();
@@ -284,22 +310,17 @@ export function createAutoSync({ db, engine, api, log }) {
       return;
     }
     status.running = true;
-    startTimer = setTimeout(() => {
-      // 定时循环与 IDLE 共用同一个按到期时间排队的探测器；IDLE 模式下它是兜底。
-      timer = setInterval(() => {
-        if (status.mode === "idle") void tickBackstop(config());
-        else void tickInterval();
-      }, SCHED_TICK_MS);
-      if (status.mode === "interval") void tickInterval();
-      else {
-        for (const acc of accounts()) {
-          const stopSignal = { stopped: false };
-          idleStops.push(stopSignal);
-          startIdleAccount(acc, cfg, stopSignal);
-        }
-        void tickBackstop(cfg);
+    if (status.mode === "idle") {
+      for (const acc of accounts()) {
+        const stopSignal = { stopped: false };
+        idleStops.push(stopSignal);
+        startIdleAccount(acc, cfg, stopSignal);
       }
-    }, START_DELAY_MS);
+      void tickBackstop(cfg);
+    } else {
+      // 启动先跑一轮：规则第一条要到 30 秒后，别让界面上的「上次同步」空着。
+      void tickInterval();
+    }
     log("mail: 自动同步已启动", cfg.mode, cfg.intervalSec + "s");
   }
   function statusReport() {
@@ -325,7 +346,7 @@ export function createAutoSync({ db, engine, api, log }) {
       }),
     };
   }
-  return { start, stop, restart, statusReport, syncNew, syncNow, syncOnUnlock };
+  return { start, stop, restart, runDue, statusReport, syncNew, syncNow, syncOnUnlock };
 }
 
 /**
@@ -391,6 +412,21 @@ export function registerAutoSyncActions(api, autoSync) {
       if (!r || r.ignored) return "已忽略未处理的事件";
       if (r.skipped) return "跳过即时同步：" + skipReason(r.reason);
       return "已即时同步：" + (r.accounts || 0) + " 个账户，新信 " + (r.inserted || 0) + " 封";
+    },
+  });
+
+  // 周期入口：宿主自动化规则 `auto:wb-addon-mail:autosyncDue`（每 30 秒）调这里。
+  // 只给 plugin 来源——它绕的是用户开关已经校验过的路径，不能让界面/agent 直接点名调。
+  api.action("mail.autosyncRun", {
+    origins: ["plugin"],
+    description:
+      "内部入口（由宿主自动化规则调用，不是给 agent/界面用的）：看一遍各账户的到期时间，把到期的收件箱同步一轮。自动同步关闭时跳过；已有一轮在跑时返回 busy；间隔与每账户到期时间仍由 autosync.intervalSec 决定，这里只管检查粒度。",
+    input: { type: "object", properties: {}, additionalProperties: false },
+    execute: () => autoSync.runDue("schedule"),
+    render: (r) => {
+      if (!r || r.skipped) return "跳过自动同步：" + skipReason(r && r.reason);
+      const mode = r.mode === "idle" ? "IMAP 推送兜底" : "定时循环";
+      return "自动同步（" + mode + "）：本轮到期 " + (r.ran || 0) + " 个账户。";
     },
   });
 

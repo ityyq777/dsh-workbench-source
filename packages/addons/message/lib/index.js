@@ -3,7 +3,7 @@
  * 工作台内统一的消息发送入口：agent、子插件、界面都调用 message.send。
  * 消息只落本机 SQLite，不同步、不进备份；配置由宿主统一配置中心维护。
  * 与其他插件弱耦合：不 import 业务插件，跨域调用走 host.invoke("message.send") 或客户端 api.call。
- * 当前版本：0.6.7（以 package.json 为准）。
+ * 当前版本：0.7.0（以 package.json 为准）。
  * 版本历史见 CHANGELOG.md。
  */
 
@@ -67,6 +67,8 @@ export function apply(ctx) {
         events: {
           subscriptionAction: "message.eventSubscriptions",
         },
+        // 周期清理不再自己起定时器：只登记规则清单指针，由自动化服务在 setup 落定后拉取。
+        automations: { manifestAction: "message.automationRules" },
         // 宿主统一配置中心：声明即登记，配置页由宿主渲染；本域不再自建配置表。
         config: configDecl(),
         // 只在本机保存：显式声明不同步任何表（不写 sync 时宿主默认按行同步）。

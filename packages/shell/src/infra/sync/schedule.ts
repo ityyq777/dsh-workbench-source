@@ -55,6 +55,11 @@ export interface SyncSchedulerDeps {
   now?: () => number;
   setTimer?: (fn: () => void, ms: number) => unknown;
   clearTimer?: (handle: unknown) => void;
+  /**
+   * 循环同步由宿主自动化规则驱动时置 true：本模块只算 next_run_at 给界面看，
+   * 不再自己起定时器（规则的触发器就是那条 setInterval 的替代品）。
+   */
+  ruleDriven?: boolean;
   /** 状态变化通知：宿主用来推 sync-status 事件，页面不必轮询。 */
   onChange?: (status: SyncScheduleStatus) => void;
   log?: (message: string, detail?: unknown) => void;
@@ -67,6 +72,8 @@ export interface SyncScheduler {
   reconfigure(): void;
   /** 收到宿主「系统就绪」广播：按需补一轮，整机只做一次。 */
   onHostReady(): void;
+  /** 规则入口：自动化服务按间隔调一次，等价于原来定时器到点。 */
+  runInterval(): Promise<void>;
   status(): SyncScheduleStatus;
 }
 
@@ -83,6 +90,7 @@ export function createSyncScheduler(deps: SyncSchedulerDeps): SyncScheduler {
   const now = deps.now ?? (() => Date.now());
   const setTimer = deps.setTimer ?? ((fn: () => void, ms: number) => setTimeout(fn, ms));
   const clearTimer = deps.clearTimer ?? ((handle: unknown) => clearTimeout(handle as ReturnType<typeof setTimeout>));
+  const ruleDriven = deps.ruleDriven === true;
 
   let timer: unknown = null;
   let running = false;
@@ -135,6 +143,12 @@ export function createSyncScheduler(deps: SyncSchedulerDeps): SyncScheduler {
   function arm(minutes: number): void {
     disarm();
     const delay = minutes * 60_000;
+    if (ruleDriven) {
+      // 规则驱动：只记「下一次预计在什么时候」，真正的到点由自动化引擎负责。
+      armKey = String(minutes);
+      status.next_run_at = now() + delay;
+      return;
+    }
     armKey = String(minutes);
     status.next_run_at = now() + delay;
     timer = setTimer(() => {
@@ -230,6 +244,7 @@ export function createSyncScheduler(deps: SyncSchedulerDeps): SyncScheduler {
       emitChange();
     },
     reconfigure,
+    runInterval: () => fire("interval"),
     onHostReady() {
       if (stopped || startupDone) return;
       startupDone = true;
