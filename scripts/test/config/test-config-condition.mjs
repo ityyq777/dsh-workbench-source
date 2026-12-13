@@ -121,7 +121,9 @@ for (const [domain, spec] of Object.entries(MIGRATED)) {
 
 // ⑪ 宿主云端偏好：四项都声明「非仅本机」，间隔额外依赖循环开关（AND）。
 const hostPrefs = (await import(pathToFileURL(join(ROOT, "packages/shell/lib/actions/backup-schemes.js")).href)).preferenceItems;
-const cloudPrefs = hostPrefs.filter((item) => item.group === "云端");
+// 分组只是展示文案，按 id 取项，避免调整配置页分组时把这条契约测试一起改红。
+const cloudPrefIds = ["cloud.conflictLimit", "cloud.syncOnStartup", "cloud.syncLoopEnabled", "cloud.syncIntervalMinutes"];
+const cloudPrefs = hostPrefs.filter((item) => cloudPrefIds.includes(item.id));
 assert.equal(cloudPrefs.length, 4, "云端偏好应为 4 项，实际 " + cloudPrefs.length);
 for (const item of cloudPrefs) {
   const list = Array.isArray(item.condition) ? item.condition : [item.condition];

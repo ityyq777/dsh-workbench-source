@@ -134,7 +134,7 @@ try {
   let config = (await uiCall("wb.configGet", {})).payload.result;
   assert(config.items.some((i) => i.id === "audit.recordReads"), "缺少 audit.recordReads");
   assert(config.items.some((i) => i.id === "audit.retentionDays"), "缺少 audit.retentionDays");
-  // 本轮新增的 12 项：界面 5、事件队列 4、自动化 3，键名就是 meta 的键，改 id 等于丢用户设置。
+  // 配置项的 id 就是 meta 的键，改 id 等于丢用户设置。
   const newIds = [
     "ui.homeCardMode", "ui.homeCardOrder", "ui.homeCardPins", "ui.homeTransparent", "ui.pageShell", "ui.dataPageSize", "ui.dataShowSystemColumns", "ui.dataIncludeDeleted", "ui.auditPageSize",
     "ui.queuePageSize", "ui.queueAutoRefresh", "ui.queueRefreshSeconds", "ui.queueRetentionDays",
@@ -149,7 +149,13 @@ try {
   assert(config.values["ui.pageShell"] === "follow", "宿主页面呈现方式默认跟随首页（实际 " + JSON.stringify(config.values["ui.pageShell"]) + "）");
   assert(JSON.stringify(config.values["automation.allowedActions"]) === "[]", "allowedActions 默认空数组");
   const groups = config.groups.map((g) => g.id);
-  for (const id of ["审计", "界面", "事件队列", "自动化"]) assert(groups.includes(id), "缺少配置分组 " + id + "（实际 " + groups.join(",") + "）");
+  for (const id of ["首页", "页面外观", "列表与分页", "数据页", "事件队列", "审计", "数据备份", "同步时机", "云端传输", "分片上传", "云端暂存", "冲突与诊断", "资源库配额", "资源库清理", "资源库巡检", "自动化"])
+    assert(groups.includes(id), "缺少配置分组 " + id + "（实际 " + groups.join(",") + "）");
+  // 一个分组只回答一个问题：单组不超过 3 项，且列出的分组都得有项，不能留空壳。
+  const perGroup = new Map();
+  for (const item of config.items) perGroup.set(item.group, (perGroup.get(item.group) || 0) + 1);
+  for (const [group, count] of perGroup) assert(count <= 3, "分组「" + group + "」有 " + count + " 项，超过 3 项");
+  for (const group of groups) assert(perGroup.has(group), "分组「" + group + "」没有任何配置项");
   const refresh = config.items.find((i) => i.id === "ui.queueRefreshSeconds");
   assert(refresh.condition && refresh.condition.dependent_config_key === "ui.queueAutoRefresh", "刷新间隔应挂在自动刷新开关上：" + JSON.stringify(refresh.condition));
   assert(config.items.some((i) => i.id === "automation.allowedActions" && i.uiType === "actions"), "allowedActions 应声明 actions 控件");

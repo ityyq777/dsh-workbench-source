@@ -62,7 +62,8 @@ try {
     const item = byId.get(id);
     assert.ok(item, "缺少配置项：" + id);
     assert.equal(item.type, type, id + " 控件类型不对");
-    assert.equal(item.group, "云端", id + " 不在云端分组");
+    // 分组只是配置页的展示文案，同步调度三项同属「同步时机」；断言分组名是为了确认它们没被拆散。
+    assert.equal(item.group, "同步时机", id + " 不在「同步时机」分组");
     assert.equal(state.values[id], value, id + " 默认值不对");
   }
   assert.equal(byId.get("cloud.syncIntervalMinutes").min, 1);
