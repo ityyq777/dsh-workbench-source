@@ -1,6 +1,6 @@
 /**
  * wb-addon-contacts：本地联系人、分组与 vCard 导入导出。
- * 当前版本：0.1.24（以 package.json 为准）。
+ * 当前版本：0.2.0（以 package.json 为准）。
  * 版本历史见 CHANGELOG.md。
  */
 import { bindClock, ensureSchema } from "./db/db.js";
@@ -10,11 +10,14 @@ import { createRequire } from "node:module";
 const ADDON_VERSION = createRequire(import.meta.url)("../package.json").version;
 import { createContacts } from "./domain/contacts.js";
 import { registerContactActions } from "./domain/actions.js";
+import { bindHostConfig, configDecl } from "./infra/config.js";
 
 export const inject = ["workbench"];
 let engine = null;
 
 export function setup(api) {
+  // 配置句柄先绑：引擎与 action 都在它之后创建，读到的一定是当前方案的生效值。
+  bindHostConfig(api);
   if (typeof api.now === "function") bindClock(api.now);
   ensureSchema(api.db);
   engine = createContacts({ db: api.db, host: api, log: api.log });
@@ -58,6 +61,8 @@ export function apply(ctx) {
       { id: "importExport", title: { zh: "导入导出", en: "Import / Export" } },
       { id: "config", title: { zh: "设置", en: "Settings" } },
     ],
+    // vCard 批量导入导出上限交宿主配置中心，配置页可见可调（见 lib/infra/config.js）。
+    config: configDecl(),
     capability: {
       taskOwnership: { boundary: "联系人用 contacts.create；跟进联系人的工作项用 tasks.create。", query: "contacts" },
       summary: "保存本地联系人与分组，支持 vCard 导入导出；不提供邮件发送或日历。",
@@ -68,7 +73,7 @@ export function apply(ctx) {
         { name: "groups", type: "array", description: "分组 id 列表" },
       ],
       notFor: ["不做 CardDAV 同步", "不做邮件发送"],
-      notes: ["联系人、分组与多值字段会随云同步在多台设备间收敛；备份同样包含联系人与分组。", "vCard 导入最多 500 条，导出默认最多 200 条。"],
+      notes: ["联系人、分组与多值字段会随云同步在多台设备间收敛；备份同样包含联系人与分组。", "vCard 导入、导出各有一条条数上限，可在工作台配置页调整（默认导入 500 条、导出 200 条）。"],
     },
     exportData: () => ({ contacts: engine.list({ limit: 200 }).items, groups: engine.groups() }),
     importData: (payload, _ctx, options) => {

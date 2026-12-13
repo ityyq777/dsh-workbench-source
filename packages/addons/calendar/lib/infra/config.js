@@ -1,0 +1,172 @@
+/**
+ * 日历插件的配置声明与生效值读取层。
+ *
+ * CONFIG_NODES 是配置项的唯一事实源：一张数组同时描述分组（卡片）与配置项（行），
+ * 宿主按数组顺序渲染；configDecl() 把它翻译成宿主统一配置中心的声明，随 registerDomain
+ * 一起登记。读取走 setup 注入的 api.config（首次取值后缓存，宿主推送变更时失效），
+ * 默认值仍留在本文件——默认值与改造前的硬编码常量一致，升级后行为不变。
+ */
+
+export const DOMAIN = "calendar";
+
+// 分组按「默认值 / 日程视图」两段组织：前者影响新建事件与服务端兜底，后者只影响桌面日程页的铺法。
+export const CONFIG_NODES = [
+  { kind: "group", id: "defaults", zh: "默认值", en: "Defaults" },
+  {
+    kind: "item",
+    id: "calendar.defaultDuration",
+    group: "defaults",
+    type: "int",
+    surface: "ui",
+    apply: "mount",
+    default: 60,
+    min: 5,
+    max: 480,
+    zh: "默认事件时长（分钟）",
+    en: "Default event duration (minutes)",
+    hintZh: "新建事件时预填的时长；接口只给开始时间时也按它补结束时间（5–480 分钟）",
+    hintEn: "Prefilled duration in the create form; also used to fill in a missing end time (5–480 minutes)",
+  },
+  { kind: "group", id: "views", zh: "日程视图", en: "Agenda views" },
+  {
+    kind: "item",
+    id: "calendar.upcomingDays",
+    group: "views",
+    type: "int",
+    surface: "ui",
+    apply: "mount",
+    default: 14,
+    min: 1,
+    max: 60,
+    zh: "日程页未来天数",
+    en: "Upcoming days on the agenda page",
+    hintZh: "宽屏日程页从今天往后铺多少天（1–60）；另有昨天一行用来接住跨天日程",
+    hintEn: "How many days from today the wide agenda page lists (1–60), plus a yesterday row for multi-day events",
+  },
+];
+
+/**
+ * 旧 type 映射：enum 的 valueType 由选项值的实际类型决定（数字枚举保持 number）。
+ * 与宿主配置中心的 uiType/valueType 一一对应，配置页据此选共享控件。
+ */
+function valueTypeOf(item) {
+  if (item.type === "bool") return "boolean";
+  if (item.type === "int") return "number";
+  if (item.type === "multi") return "string[]";
+  if (item.type === "enum") {
+    const first = (item.values || [])[0];
+    return first && typeof first.value === "number" ? "number" : "string";
+  }
+  return "string";
+}
+
+function uiTypeOf(item) {
+  if (item.type === "bool") return "switch";
+  if (item.type === "int") return "slider";
+  if (item.type === "multi") return "multiselect";
+  if (item.type === "enum") return "select";
+  return item.longText ? "textarea" : "input";
+}
+
+/** 单个配置项的声明；order 由宿主按它在 CONFIG_NODES 里的下标填。 */
+function declItem(item) {
+  const valueType = valueTypeOf(item);
+  const decl = {
+    key: item.id,
+    name: item.zh,
+    description: item.hintZh || item.hintEn || "",
+    group: item.group,
+    uiType: uiTypeOf(item),
+    valueType: valueType,
+    default: item.default,
+  };
+  if (valueType === "number") {
+    if (item.min !== undefined) decl.min = item.min;
+    if (item.max !== undefined) decl.max = item.max;
+    decl.step = 1;
+  }
+  if (valueType === "string") {
+    if (item.minLength !== undefined) decl.minLength = item.minLength;
+    if (item.maxLength !== undefined) decl.maxLength = item.maxLength;
+  }
+  if (item.values) {
+    decl.options = item.values.map(function (option) {
+      return { value: valueType === "number" ? Number(option.value) : String(option.value), label: option.zh };
+    });
+  }
+  return decl;
+}
+
+/**
+ * 把 CONFIG_NODES 翻译成宿主统一配置中心的声明（DomainConfigDecl）。
+ * 分组可带 parent 形成层级；数组顺序即渲染顺序，非法声明由宿主在 registerDomain 时拒绝。
+ */
+export function configDecl() {
+  return {
+    nodes: CONFIG_NODES.map(function (node) {
+      if (node.kind === "group") {
+        return { kind: "group", key: node.id, title: node.zh, parent: node.parent };
+      }
+      return Object.assign({ kind: "item" }, declItem(node));
+    }),
+  };
+}
+
+// ---- 宿主配置句柄与生效值缓存 ----
+
+let hostApi = null;
+let hostUnsubscribe = null;
+let cachedValues = null;
+
+/**
+ * 绑定宿主配置句柄：api.config 提供 values()/scheme()/onChange(cb)。
+ * 变更事件只清缓存，下一次读取自然拿到新值；返回退订函数便于测试清理。
+ */
+export function bindHostConfig(api) {
+  // 重复绑定（测试或热重载）时先退掉旧订阅，避免旧句柄继续接收通知。
+  if (typeof hostUnsubscribe === "function") {
+    try { hostUnsubscribe(); } catch { /* 旧订阅已失效 */ }
+  }
+  hostUnsubscribe = null;
+  hostApi = api && api.config && typeof api.config.values === "function" ? api.config : null;
+  cachedValues = null;
+  if (!hostApi || typeof hostApi.onChange !== "function") return null;
+  hostUnsubscribe = hostApi.onChange(function () { cachedValues = null; });
+  return typeof hostUnsubscribe === "function" ? hostUnsubscribe : null;
+}
+
+function defaults() {
+  const values = Object.create(null);
+  for (const node of CONFIG_NODES) {
+    if (node.kind === "item") values[node.id] = node.default;
+  }
+  return values;
+}
+
+/** 生效值：声明默认值 + 当前方案覆盖项，由宿主计算；这里只缓存一次。 */
+function currentValues() {
+  if (cachedValues) return cachedValues;
+  const values = defaults();
+  let live = null;
+  if (hostApi) {
+    try { live = hostApi.values(); } catch { live = null; }
+  }
+  if (live && typeof live === "object") Object.assign(values, live);
+  cachedValues = values;
+  return cachedValues;
+}
+
+/** 读取配置。保留 values/overrides/warnings/scheme 结构，覆盖项与方案元数据归宿主。 */
+export function loadConfig() {
+  const scheme = hostApi && typeof hostApi.scheme === "function" ? hostApi.scheme() : null;
+  return {
+    values: Object.assign(Object.create(null), currentValues()),
+    overrides: Object.create(null),
+    warnings: [],
+    scheme: scheme ? { id: String(scheme.id), name: String(scheme.name) } : null,
+  };
+}
+
+export function configValues() {
+  return loadConfig().values;
+}

@@ -1,6 +1,6 @@
 /**
  * wb-addon-calendar：本地日历、事件、参与人与提醒。
- * 当前版本：0.1.24（以 package.json 为准）。
+ * 当前版本：0.2.0（以 package.json 为准）。
  * 版本历史见 CHANGELOG.md。
  */
 import { bindClock, ensureSchema } from "./db/db.js";
@@ -10,11 +10,14 @@ import { createRequire } from "node:module";
 const ADDON_VERSION = createRequire(import.meta.url)("../package.json").version;
 import { createCalendar } from "./domain/calendar.js";
 import { registerCalendarActions } from "./domain/actions.js";
+import { bindHostConfig, configDecl } from "./infra/config.js";
 
 export const inject = ["workbench"];
 let engine = null;
 
 export function setup(api) {
+  // 配置句柄先绑：引擎与 action 都在它之后创建，读到的一定是当前方案的生效值。
+  bindHostConfig(api);
   if (typeof api.now === "function") bindClock(api.now);
   ensureSchema(api.db);
   engine = createCalendar({ db: api.db, host: api, log: api.log });
@@ -56,6 +59,8 @@ export function apply(ctx) {
       { id: "calendars", title: { zh: "日历", en: "Calendars" } },
       { id: "config", title: { zh: "设置", en: "Settings" } },
     ],
+    // 默认时长与日程页铺法交宿主配置中心，配置页可见可调（见 lib/infra/config.js）。
+    config: configDecl(),
     capability: {
       taskOwnership: { boundary: "日程用 calendar.eventCreate；需要跟进的行动项用 tasks.create。", query: "calendar" },
       summary: "保存本地日历与事件，支持参与人、提醒和跨域搜索；不做 CalDAV 同步。",

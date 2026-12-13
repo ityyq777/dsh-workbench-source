@@ -8,6 +8,7 @@
 var storeLib = require("../store.cjs");
 var panelHost = require("../../../../lib/panel-host.cjs");
 var C = require("../../ui/common.cjs");
+var configClient = require("../../../../lib/config-client.cjs");
 
 var DEFAULT_VISIBLE = { netPay: true, grossPay: true, basePay: true, performancePay: true, allowance: true, performanceBonus: true };
 var DEFAULT_SOCIAL = { pension: true, medical: true, unemployment: true, housingFund: true, incomeTax: true, deductTotal: true };
@@ -29,6 +30,8 @@ function seed(api, props) {
     loaded: false,
     year: props.initialYear || new Date().getFullYear(),
     basis: props.initialBasis || "arrival",
+    // 用户手动切过口径就不再跟随宿主配置的默认值。
+    basisTouched: !!props.initialBasis,
     amount: props.initialAmount || "net",
     metric: props.initialMetric || "netPay",
     visible: Object.assign({}, DEFAULT_VISIBLE, props.initialVisible || {}),
@@ -87,6 +90,24 @@ function ensure(api, props) {
   if (state.loaded) return;
   set({ loaded: true });
   load();
+  syncDefaultBasis(api, props);
+}
+
+/**
+ * 默认统计口径以宿主配置为准：先按旧默认（到账月）出数，读到配置后再切一次。
+ * 这样配置中心不可达时首屏不受影响；用户已经手动切过口径时不再覆盖。
+ */
+function syncDefaultBasis(api, props) {
+  if (props.initialBasis) return;
+  var seedAt = seedKeyOf(props);
+  configClient.readConfig(api, "salary", { "salary.defaultBasis": "arrival" }).then(function (values) {
+    var state = get();
+    if (!state || state.api !== api || state.seedKey !== seedAt || state.basisTouched) return;
+    var want = values["salary.defaultBasis"] === "income" ? "income" : "arrival";
+    if (want === state.basis) return;
+    set({ basis: want });
+    load();
+  });
 }
 
 function refresh() {
@@ -104,7 +125,7 @@ function setYear(year) {
 }
 
 function setBasis(basis) {
-  set({ basis: basis });
+  set({ basis: basis, basisTouched: true });
   clearHovers();
   load();
 }

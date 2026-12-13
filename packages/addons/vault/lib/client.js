@@ -4640,6 +4640,22 @@ var require_ask_passphrase = __commonJS({
   }
 });
 
+// wb-shared:config-client
+var require_config_client = __commonJS({
+  "wb-shared:config-client"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aconfig-client \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 3) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "config-client")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 config-client\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["config-client"];
+  }
+});
+
 // packages/addons/vault/client/ui/reveal.cjs
 var require_reveal = __commonJS({
   "packages/addons/vault/client/ui/reveal.cjs"(exports2, module2) {
@@ -4647,6 +4663,7 @@ var require_reveal = __commonJS({
     var Dialog = require_dialog().Dialog;
     var AskPassphrase = require_ask_passphrase();
     var N = require_notice();
+    var ConfigClient = require_config_client();
     var AUTO_HIDE_SECONDS = 30;
     var TICK_MS = 1e3;
     var REVEAL_ID = "vault-reveal";
@@ -4670,6 +4687,20 @@ var require_reveal = __commonJS({
       var noteS = React.useState("");
       var busyS = React.useState(false);
       var leftS = React.useState(0);
+      var autoHideS = React.useState(AUTO_HIDE_SECONDS);
+      var autoHide = autoHideS[0];
+      React.useEffect(function() {
+        var alive = true;
+        ConfigClient.readConfig(api, "vault", { "vault.autoHideSeconds": AUTO_HIDE_SECONDS }).then(function(values) {
+          if (!alive) return;
+          var secs = Number(values["vault.autoHideSeconds"]);
+          if (Number.isInteger(secs) && secs >= 5 && secs <= 300) autoHideS[1](secs);
+        }).catch(function() {
+        });
+        return function() {
+          alive = false;
+        };
+      }, [api]);
       var openRef = React.useRef(null);
       var leftRef = React.useRef(0);
       var noteRef = React.useRef("");
@@ -4698,15 +4729,15 @@ var require_reveal = __commonJS({
       }
       function arm() {
         clearTimers();
-        leftRef.current = AUTO_HIDE_SECONDS;
-        leftS[1](AUTO_HIDE_SECONDS);
+        leftRef.current = autoHide;
+        leftS[1](autoHide);
         timers.current.tick = setInterval(function() {
           leftRef.current = Math.max(0, leftRef.current - 1);
           leftS[1](leftRef.current);
         }, TICK_MS);
         timers.current.auto = setTimeout(function() {
           hide("auto");
-        }, AUTO_HIDE_SECONDS * TICK_MS);
+        }, autoHide * TICK_MS);
       }
       function clearClipboardQuiet() {
         var clip = clipApi();
@@ -9907,7 +9938,7 @@ var GLYPHS = ICONSET.ICONS;
   var ConfigView = withProps(require_config(), "\u8BBE\u7F6E");
   host.registerAddon({
     id: "wb-addon-vault",
-    version: "0.10.8",
+    version: "0.11.0",
     icon: GLYPHS["shield-check"],
     slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
     views: [

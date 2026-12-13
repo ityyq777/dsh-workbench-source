@@ -4190,6 +4190,22 @@ var require_narrow4 = __commonJS({
   }
 });
 
+// wb-shared:config-client
+var require_config_client = __commonJS({
+  "wb-shared:config-client"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aconfig-client \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 3) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "config-client")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 config-client\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["config-client"];
+  }
+});
+
 // packages/addons/connector/client/views/config/narrow.cjs
 var require_narrow5 = __commonJS({
   "packages/addons/connector/client/views/config/narrow.cjs"(exports2, module2) {
@@ -4199,11 +4215,13 @@ var require_narrow5 = __commonJS({
     var P = require_parts();
     var PS = require_panel_host();
     var SF = require_section_fold();
+    var configClient = require_config_client();
     module2.exports = function ConfigNarrow(props) {
       var h = props.h, React = props.React, api = props.api, lang = props.lang || "zh";
       var st = S.useQuery(React, api, "connector.status", {}, []);
       var vaultQ = S.useQuery(React, api, "vault.status", {}, []);
       var srcQ = S.useQuery(React, api, "connector.sourceList", {});
+      var cfg = configClient.useConfig(api, "connector", { "connector.maxBackoffHours": 6 });
       var ps = S.panelsOf(api, "config");
       var tick = React.useState(0);
       React.useEffect(function() {
@@ -4282,7 +4300,8 @@ var require_narrow5 = __commonJS({
             row("due", "\u5F53\u524D\u5230\u671F", (Number(d.due) || 0) + " \u4E2A\u6765\u6E90\u5F85\u8FD0\u884C"),
             row("tick", "\u68C0\u67E5\u9891\u7387", "\u5BBF\u4E3B\u6BCF 15 \u79D2\u68C0\u67E5\u4E00\u6B21\uFF0C\u5355\u6B21\u6700\u591A\u8FD0\u884C 3 \u4E2A\u5230\u671F\u6765\u6E90"),
             row("gap", "\u6765\u6E90\u95F4\u9694", "\u6BCF\u4E2A\u6765\u6E90\u95F4\u9694\u6700\u5C11 60 \u79D2\uFF0C\u6700\u957F 7 \u5929\uFF1B0 \u8868\u793A\u53EA\u624B\u52A8\u6216\u63A8\u9001"),
-            row("back", "\u5931\u8D25\u9000\u907F", "\u6309 60/120/240\u2026\u79D2\u6307\u6570\u9000\u907F\uFF0C\u4E0A\u9650\u7EA6 1 \u5C0F\u65F6\uFF1B\u8FDE\u7EED\u5931\u8D25\u5199 last_error")
+            row("back", "\u5931\u8D25\u9000\u907F", "\u6309 60/120/240\u2026\u79D2\u6307\u6570\u9000\u907F\uFF0C\u4E0A\u9650 " + cfg.values["connector.maxBackoffHours"] + " \u5C0F\u65F6\uFF1B\u8FDE\u7EED\u5931\u8D25\u5199 last_error"),
+            row("where", "\u914D\u7F6E\u5165\u53E3", "\u5165\u5E93\u6761\u6570\u4E0A\u9650\u3001\u9000\u907F\u4E0A\u9650\u4E0E Webhook \u4F53\u79EF\u4E0A\u9650\u5DF2\u8FC1\u79FB\u5230\u5DE5\u4F5C\u53F0\u914D\u7F6E\u9875")
           ]),
           h(Fold, {
             key: "vault",
@@ -4484,10 +4503,12 @@ var require_config = __commonJS({
   "packages/addons/connector/client/views/config.cjs"(exports2, module2) {
     "use strict";
     var C = require_common();
+    var configClient = require_config_client();
     module2.exports = function ConfigView(props) {
       var h = props.h, api = props.api, React = props.React;
       var st = C.useLoad(React, api, "connector.status", {}, []);
       var v = C.useLoad(React, api, "vault.status", {}, []);
+      var cfg = configClient.useConfig(api, "connector", { "connector.maxBackoffHours": 6 });
       var d = st.data || {}, vault = v.data || {};
       return h(
         "div",
@@ -4497,7 +4518,7 @@ var require_config = __commonJS({
           v.refresh();
         } }, "\u5237\u65B0")),
         st.error ? h(C.Notice, { h, kind: "error", text: st.error }) : null,
-        h("div", { className: "wbc-card" }, h("strong", null, "\u8C03\u5EA6"), h("ul", { className: "wbc-sub" }, h("li", null, "\u5BBF\u4E3B\u6BCF 15 \u79D2\u68C0\u67E5\u4E00\u6B21\uFF0C\u5355\u6B21\u6700\u591A\u8FD0\u884C 3 \u4E2A\u5230\u671F\u6765\u6E90\u3002"), h("li", null, "\u6BCF\u4E2A\u6765\u6E90\u95F4\u9694\u6700\u5C11 60 \u79D2\uFF0C\u6700\u957F 7 \u5929\uFF1B0 \u8868\u793A\u53EA\u624B\u52A8\u6216\u63A8\u9001\u3002"), h("li", null, "\u5931\u8D25\u6309 60/120/240\u2026\u79D2\u6307\u6570\u9000\u907F\uFF0C\u4E0A\u9650\u7EA6 1 \u5C0F\u65F6\uFF1B\u8FDE\u7EED\u5931\u8D25\u4F1A\u5199 last_error\u3002"), h("li", null, "\u5F53\u524D\u5230\u671F\uFF1A", String(d.due || 0), " \u4E2A\u3002"))),
+        h("div", { className: "wbc-card" }, h("strong", null, "\u8C03\u5EA6"), h("ul", { className: "wbc-sub" }, h("li", null, "\u5BBF\u4E3B\u6BCF 15 \u79D2\u68C0\u67E5\u4E00\u6B21\uFF0C\u5355\u6B21\u6700\u591A\u8FD0\u884C 3 \u4E2A\u5230\u671F\u6765\u6E90\u3002"), h("li", null, "\u6BCF\u4E2A\u6765\u6E90\u95F4\u9694\u6700\u5C11 60 \u79D2\uFF0C\u6700\u957F 7 \u5929\uFF1B0 \u8868\u793A\u53EA\u624B\u52A8\u6216\u63A8\u9001\u3002"), h("li", null, "\u5931\u8D25\u6309 60/120/240\u2026\u79D2\u6307\u6570\u9000\u907F\uFF0C\u4E0A\u9650 " + cfg.values["connector.maxBackoffHours"] + " \u5C0F\u65F6\uFF1B\u8FDE\u7EED\u5931\u8D25\u4F1A\u5199 last_error\u3002"), h("li", null, "\u5F53\u524D\u5230\u671F\uFF1A", String(d.due || 0), " \u4E2A\u3002"), h("li", null, "\u5165\u5E93\u6761\u6570\u4E0A\u9650\u3001\u9000\u907F\u4E0A\u9650\u4E0E Webhook \u4F53\u79EF\u4E0A\u9650\u5DF2\u8FC1\u79FB\u5230\u5DE5\u4F5C\u53F0\u914D\u7F6E\u9875\uFF1B\u672C\u9875\u53EA\u8BFB\u5C55\u793A\u5F53\u524D\u751F\u6548\u503C\u3002"))),
         h("div", { className: "wbc-card" }, h("strong", null, "\u51ED\u636E\u8FB9\u754C"), h("p", { className: "wbc-sub" }, "token \u53EA\u5B58\u5728 vault\uFF1B\u8FDE\u63A5\u5668\u901A\u8FC7 plugin \u79DF\u7EA6\u5728\u5185\u5B58\u91CC\u53D6\u7528\uFF0C\u5217\u8868\u4E0E\u6570\u636E\u9875\u90FD\u4E0D\u4F1A\u56DE\u663E\u660E\u6587\u3002"), h("div", { className: "wbc-row" }, h("span", null, "\u4FDD\u9669\u7BB1\uFF1A"), h(C.Pill, { h, kind: vault.unlocked ? "ok" : "warn" }, vault.unlocked ? "\u5DF2\u89E3\u9501" : "\u5DF2\u9501\u5B9A"), h("span", { className: "wbc-muted" }, vault.initialized ? vault.locked ? "\u4E3B\u53E3\u4EE4\u672A\u8F93\u5165" : "\u5DF2\u7528\u4E3B\u53E3\u4EE4\u89E3\u9501" : "\u672A\u521D\u59CB\u5316"), h("span", { className: "wbc-muted" }, "\u5230\u300C\u4FDD\u9669\u7BB1\u300D\u89C6\u56FE\u521B\u5EFA/\u89E3\u9501\u51ED\u636E"))),
         h("div", { className: "wbc-card" }, h("strong", null, "Webhook \u5165\u53E3"), h("p", { className: "wbc-sub" }, "\u9ED8\u8BA4\u53EA\u5141\u8BB8\u672C\u673A\u56DE\u73AF\uFF1B\u516C\u7F51\u8BF7\u7528\u53CD\u5411\u4EE3\u7406\u8F6C\u5230 127.0.0.1\uFF0C\u4E0D\u8981\u76F4\u63A5\u66B4\u9732\u7AEF\u53E3\u3002"), h("pre", { className: "wbc-json" }, 'POST /workbench/hooks/connector/inbound?source=<sourceId>\nHeader: x-webhook-token: <token>\nBody: {"id":"\u53EF\u9009","title":"\u2026","body":"\u2026","url":"\u2026"}')),
         h("div", { className: "wbc-card" }, h("strong", null, "Driver"), (st.data && st.data.drivers || []).map(function(x) {
@@ -4590,7 +4611,7 @@ var GLYPHS = require_icons2().ICONS;
   ensureStyles();
   host.registerAddon({
     id: "wb-addon-connector",
-    version: "0.1.29",
+    version: "0.2.0",
     icon: GLYPHS["rss"],
     views: [
       {

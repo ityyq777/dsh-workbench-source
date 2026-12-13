@@ -5,10 +5,11 @@
  * 注册业务域只是为了进「个人工作台」的模块清单与首页卡片；
  * 所有功能都在 client.js 里本地完成（不联网、不落盘），
  * 因此这里不声明 capability / toolActions，也不配置同步与事件。
- * 当前版本：0.4.0（以 package.json 为准）。
+ * 当前版本：0.6.0（以 package.json 为准）。
  * 版本历史见 CHANGELOG.md。
  */
 import { createRequire } from "node:module";
+import { configDecl } from "./infra/config.js";
 
 const require = createRequire(import.meta.url);
 const pkg = require("../package.json");
@@ -29,6 +30,8 @@ export function apply(ctx) {
       version: pkg.version,
       update: { source: "npm", package: pkg.name },
       category: "other",
+      // 配置项统一登记到宿主配置中心；纯前端生效值由客户端 useConfig 读取。
+      config: configDecl(),
       tables: [],
       views: [{ id: "tools", title: { zh: "开发者工具", en: "Dev Tools" } }],
     });

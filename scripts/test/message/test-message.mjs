@@ -64,7 +64,7 @@ try {
   assert(domain.backup.export === false && domain.backup.import === false, "插件不再自带导入导出");
   const hostConfig = domain.hostConfig;
   assert(hostConfig && hostConfig.declared === true, "配置声明应已登记到宿主配置中心");
-  assert(hostConfig.groups === 8 && hostConfig.items === 15, "声明应含 8 组 15 项（含两个容器组下的子组），实际 " + hostConfig.groups + "/" + hostConfig.items);
+  assert(hostConfig.groups === 10 && hostConfig.items === 15, "声明应含 10 组 15 项（含两个容器组下的子组与两组第三层），实际 " + hostConfig.groups + "/" + hostConfig.items);
   // 数据浏览已收敛到宿主统一「数据」页；配置页也已收敛到宿主设置里的「插件配置」。
   assert(domain.views.map((v) => v.id).join(",") === "stats,inbox", "视图顺序固定，配置页由宿主渲染");
 
@@ -134,9 +134,26 @@ try {
   const { normalizeConfigDecl } = await import("../../../packages/shell/lib/config/config-center.js");
   // 声明是一条 nodes 序列，宿主的注册与校验都会先归一化成 groups/items。
   const decl = normalizeConfigDecl("wb-addon-message", configDecl());
-  assert(decl.groups.length === 8, "配置分组 8 个（提醒/显示两个容器下各带子组），实际 " + decl.groups.length);
+  assert(decl.groups.length === 10, "配置分组 10 个（提醒/显示两个容器下各带子组，另有「免打扰时段」「贴边与收起」两组第三层），实际 " + decl.groups.length);
   assert(decl.groups.filter((g) => !g.parent).length === 3, "顶层分组 3 个，实际 " + decl.groups.filter((g) => !g.parent).length);
   assert(decl.items.length === 15, "配置项 15 条，实际 " + decl.items.length);
+  // 分组树逐组锁定：id、上级、直属项数。容器组只做导航，直属项一律 ≤3，第三层只有两组。
+  const EXPECTED_GROUPS = [
+    ["alert", "", 0],
+    ["sound", "alert", 3],
+    ["quiet", "alert", 2],
+    ["quiet.window", "quiet", 2],
+    ["display", "", 0],
+    ["display.page", "display", 1],
+    ["list", "display", 1],
+    ["float", "display", 3],
+    ["float.behavior", "float", 2],
+    ["retention", "", 1],
+  ];
+  const actualGroups = decl.groups.map((g) => [g.key, g.parent || "", decl.items.filter((i) => i.group === g.key).length]);
+  assert(JSON.stringify(actualGroups) === JSON.stringify(EXPECTED_GROUPS), "分组树不符：实际 " + JSON.stringify(actualGroups));
+  const depthOf = (g) => (g.parent ? depthOf(decl.groups.find((x) => x.key === g.parent)) + 1 : 1);
+  assert(Math.max(...decl.groups.map(depthOf)) === 3, "最深分层应为 3 层");
   const groupKeys = decl.groups.map((g) => g.key);
   const UI_TYPES = ["switch", "slider", "input", "textarea", "select", "multiselect", "modules"];
   const VALUE_TYPES = ["boolean", "number", "string", "string[]"];
@@ -183,8 +200,9 @@ try {
   const cfg = (await call("wb.configCenterGet", { domain: "wb-addon-message" })).result;
   assert(cfg.domain === "wb-addon-message", "宿主应返回完整域 id，实际 " + cfg.domain);
   assert(cfg.declared.items.length === 15, "宿主持有的声明应含 15 项");
-  assert(cfg.declared.groups.length === 8, "宿主持有的声明应含 8 组");
+  assert(cfg.declared.groups.length === 10, "宿主持有的声明应含 10 组");
   assert(cfg.declared.groups.some((g) => g.key === "sound" && g.parent === "alert"), "宿主持有的声明应保留子组层级");
+  assert(cfg.declared.groups.some((g) => g.key === "float.behavior" && g.parent === "float"), "宿主持有的声明应保留第三层子组");
   assert(cfg.values["sound.enabled"] === true, "提示音默认开");
   assert(cfg.values["retention.readDays"] === 30, "已读保留默认 30 天");
   assert(cfg.values["float.enabled"] === true, "悬浮入口默认开");

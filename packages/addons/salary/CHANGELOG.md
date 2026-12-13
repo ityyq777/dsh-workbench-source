@@ -1,7 +1,19 @@
 # 工资插件 CHANGELOG
 
-> 包名：`dsh-workbench-salary`；当前版本：0.5.2（以 `package.json` 为准）。
+> 包名：`dsh-workbench-salary`；当前版本：0.6.0（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.6.0 — 2026-12-13
+
+- 新增宿主配置声明 `lib/infra/config.js`，把三项原写死在计算逻辑里的口径交给工作台配置页：
+  金额小数位 `salary.roundDigits`（默认 2，0–4）、统计默认口径
+  `salary.defaultBasis`（默认按到账月，可选按所属月）、季度折线跨度
+  `salary.quarterWindow`（默认 8，2–40）。默认值与旧行为一致，升级后统计结果不变。
+- 读取点在服务端：`lib/domain/model.js` 的 `round2` 按配置位数取整（非法值兜底 2），
+  `lib/domain/salary.js` 的 `stats()` 用配置的默认口径与季度跨度；显式传入的 `basis` 仍优先。
+- 统计页也跟随默认口径：`client/views/stats/store.cjs` 读到宿主配置后切换一次口径，
+  用户手动切过就不再覆盖；配置中心不可达时仍是原来的到账月。
+- 修正季度折线注释：跨度可配置后不再写死「最近 8 个季度」。
 
 ## 0.5.2 — 2026-12-12
 

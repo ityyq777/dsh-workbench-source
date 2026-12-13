@@ -146,6 +146,37 @@ test('configDecl 是一份能通过宿主校验的声明', () => {
   assert.equal(mode.valueType, 'string');
 });
 
+test('配置分组树：容器只做导航，每组直属项不超过 3，最深两层', () => {
+  const decl = configDecl();
+  const groups = decl.nodes.filter((node) => node.kind === 'group');
+  const items = decl.nodes.filter((node) => node.kind === 'item');
+  // 逐组锁定 [id, 上级, 直属项数]，顺序即配置页渲染顺序。
+  const expected = [
+    ['reading', '', 0],
+    ['display', 'reading', 3],
+    ['images', 'reading', 1],
+    ['read', 'reading', 1],
+    ['list', 'reading', 1],
+    ['sync', '', 0],
+    ['sync.trigger', 'sync', 2],
+    ['sync.schedule', 'sync', 2],
+    ['sync.notify', 'sync', 1],
+    ['debug', '', 1],
+  ];
+  const actual = groups.map((group) => [group.key, group.parent || '', items.filter((item) => item.group === group.key).length]);
+  assert.deepEqual(actual, expected);
+  assert.equal(groups.filter((group) => !group.parent).length, 3, '顶层分组 3 个');
+  assert.equal(groups.length, 10, '分组 10 个');
+  assert.equal(items.length, 12, '配置项 12 条');
+  // 容器组（无直属项）只有导航价值：子组不足两个就必须扁平化。
+  for (const group of groups) {
+    const children = groups.filter((child) => child.parent === group.key);
+    const own = items.filter((item) => item.group === group.key);
+    assert.ok(own.length <= 3, group.key + ' 直属项超过 3 条：' + own.length);
+    if (own.length === 0) assert.ok(children.length >= 2, group.key + ' 只有一个子组，应扁平化');
+  }
+});
+
 test('没接宿主时按默认值继续，不碰数据库', () => {
   unbindHostConfig();
   const loaded = loadConfig();

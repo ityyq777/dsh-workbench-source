@@ -61,6 +61,8 @@ function buildModel(props) {
   });
   var runner = session.runnerOf(toolId);
   return {
+    // 单元组件要用宿主 api 读配置（如时间戳单位），这里透传下去。
+    api: props.api,
     lang: lang,
     T: T,
     toolId: toolId,

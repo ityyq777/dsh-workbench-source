@@ -114,10 +114,24 @@ db.exec("DROP TRIGGER reject_mapping_insert; DROP TRIGGER reject_mapping_update"
 // 声明形状自检（宿主 register 时已校验过一遍，这里守住事实源不被改坏）。
 const declared = configDecl();
 const decl = normalizeConfigDecl("wb-addon-storage", declared);
-assert.equal(decl.groups.length, 5, "界面组下再分外观与交互两个子组");
-assert.deepEqual(decl.groups.map((g) => g.key), ["ui", "ui.appearance", "ui.interaction", "list", "data"]);
+assert.equal(decl.groups.length, 11, "界面 / 列表 / 数据三个功能面 + 八个叶子组");
+assert.deepEqual(decl.groups.map((g) => g.key),
+  ["ui", "ui.background", "ui.body", "ui.delete", "ui.stock", "list", "list.paging", "list.sort", "data", "data.paging", "data.columns"]);
 assert.deepEqual(decl.groups.filter((g) => g.parent).map((g) => [g.key, g.parent]),
-  [["ui.appearance", "ui"], ["ui.interaction", "ui"]], "子组的上级必须是界面组");
+  [["ui.background", "ui"], ["ui.body", "ui"], ["ui.delete", "ui"], ["ui.stock", "ui"],
+    ["list.paging", "list"], ["list.sort", "list"], ["data.paging", "data"], ["data.columns", "data"]],
+  "子组的上级必须是所在功能面");
+// 每个叶子组只回答一个问题（1–2 条），三个顶层组只做导航（0 条）。
+assert.deepEqual(decl.groups.map((g) => [g.key, decl.items.filter((i) => i.group === g.key).length]),
+  [["ui", 0], ["ui.background", 1], ["ui.body", 1], ["ui.delete", 1], ["ui.stock", 1],
+    ["list", 0], ["list.paging", 1], ["list.sort", 2],
+    ["data", 0], ["data.paging", 1], ["data.columns", 2]],
+  "叶子组 1–2 项、容器组 0 项");
+assert.deepEqual(decl.items.map((i) => [i.key, i.group]),
+  [["ui.pageTransparent", "ui.background"], ["ui.bodyMode", "ui.body"], ["ui.confirmDelete", "ui.delete"], ["ui.lowStockThreshold", "ui.stock"],
+    ["list.pageSize", "list.paging"], ["list.sortColumn", "list.sort"], ["list.sortOrder", "list.sort"],
+    ["data.pageSize", "data.paging"], ["data.includeDeleted", "data.columns"], ["data.showSystemColumns", "data.columns"]],
+  "条目归组：每项落在回答它的那个叶子组");
 assert.equal(decl.items.length, 10);
 for (const item of decl.items) {
   assert.ok(decl.groups.some((g) => g.key === item.group), item.key + " 必须落在已声明分组");

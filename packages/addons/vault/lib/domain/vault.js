@@ -33,6 +33,7 @@ import {
   usageMap,
 } from "../db/db.js";
 import { createSets } from "./sets.js";
+import { DEFAULT_IDLE_MINUTES, configValues } from "../infra/config.js";
 import { migrateV7, migrateV8, migrateV9, migrateV10 } from "../db/db.js";
 import { migrateAccountsToV5, migrateToV3, migrateToV6 } from "./migrate.js";
 import { repairSecretAad } from "./repair.js";
@@ -87,13 +88,23 @@ export function createVault({ db, log = () => {} }) {
 
   function touch() {
     if (!state.dek) return;
-    const device = deviceGet(db);
-    const idle = Number((device && device.idle_timeout_sec) || 900);
+    const idle = idleTimeoutSec();
     if (idle > 0 && state.lastActivity && now() - state.lastActivity > idle * 1000) {
       lock();
       throw new Error("保险箱已因空闲锁定");
     }
     state.lastActivity = now();
+  }
+
+  /**
+   * 空闲锁定时长（秒）：以宿主配置中心的「空闲自动锁定（分钟）」为准。
+   * 配置不可用（宿主未就绪、值非法）时回落到声明默认值，行为与升级前一致。
+   */
+  function idleTimeoutSec() {
+    const values = configValues();
+    const minutes = Number(values["vault.idleMinutes"]);
+    const use = Number.isInteger(minutes) && minutes > 0 ? minutes : DEFAULT_IDLE_MINUTES;
+    return use * 60;
   }
 
   function lock() {
@@ -241,7 +252,7 @@ export function createVault({ db, log = () => {} }) {
       initialized: initialized(),
       locked: !state.dek,
       passphraseHint: head ? String(head.passphrase_fp || "") : "",
-      idleTimeoutSec: Number(device.idle_timeout_sec || 900),
+      idleTimeoutSec: idleTimeoutSec(),
       secretCount: count,
       groupCount,
       lastUnlockAt: Number(device.last_unlock_at || 0) || null,
@@ -286,7 +297,7 @@ export function createVault({ db, log = () => {} }) {
         created_at: ts,
       });
       deviceSet(db, {
-        idle_timeout_sec: 900,
+        idle_timeout_sec: idleTimeoutSec(),
         last_unlock_at: ts,
         passphrase_rev_seen: 1,
         created_at: ts,

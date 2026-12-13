@@ -1,5 +1,7 @@
 /** 工资字段、金额校验与派生口径：日期维度，日结/月结共用一套金额字段。 */
 
+import { configValues } from "../infra/config.js";
+
 /**
  * 18 个金额字段。group 决定表单分组：
  * income 收入项 / pretax 税前扣款 / social 社保与个税 / total 汇总。
@@ -63,7 +65,11 @@ export function normalizeEmploymentType(value) {
 export function round2(value) {
   const n = Number(value);
   if (!Number.isFinite(n)) return 0;
-  return Math.round((n + Number.EPSILON) * 100) / 100;
+  // 小数位归宿主配置中心管（默认 2 位）；未绑定宿主或值异常时按 2 位兜底。
+  const rawDigits = Number(configValues()["salary.roundDigits"]);
+  const digits = Number.isInteger(rawDigits) && rawDigits >= 0 && rawDigits <= 4 ? rawDigits : 2;
+  const factor = Math.pow(10, digits);
+  return Math.round((n + Number.EPSILON) * factor) / factor;
 }
 
 export function hasValue(value) {

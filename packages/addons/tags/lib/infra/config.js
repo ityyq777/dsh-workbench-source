@@ -26,10 +26,10 @@ const SECTIONS = [
 
 /**
  * 配置节点：组=卡片、项=行，宿主按数组顺序渲染。
- * 顶层入口收敛为「界面 / 列表 / 统计 / 数据」四个，子分组 id 用「父组.含义」；
+ * 顶层入口收敛为「界面 / 列表 / 统计 / 数据表」四个，子分组 id 用「父组.含义」；
  * 数组里按原分组先后排列，每个组节点后面紧跟它的直属项（项的 group 指向所属组，子分组用 parent 挂父组）。
- * 一个分组既可以有子分组，也可以有直属配置项；上层只保留本层通用的项，
- * 更细的归类下沉到子分组（如界面的页面外观与操作反馈、统计的展示与默认/沉睡标签）。
+ * 每个分组直接承载的条目不超过 3 条：界面按页面外观 / 操作反馈 / 新建与重命名拆，
+ * 统计按默认范围与榜单 / 展示内容 / 沉睡标签拆；只挂一个子组的容器不再空点一层。
  */
 const CONFIG_NODES = [
   { kind: "group", id: "ui", zh: "界面", en: "Interface" },
@@ -55,6 +55,13 @@ const CONFIG_NODES = [
     zh: "提示停留时长", en: "Toast duration",
     hintZh: "操作提示的停留毫秒数（800–8000）", hintEn: "How long a toast stays, in ms (800–8000)",
   },
+  { kind: "group", id: "form", zh: "新建与重命名", en: "Create & rename", parent: "ui" },
+  {
+    kind: "item",
+    id: "form.maxNameLength", group: "form", type: "int", surface: "api", apply: "api", default: 64, min: 8, max: 128,
+    zh: "名称长度上限", en: "Max name length",
+    hintZh: "新建与重命名时允许的最大字符数（8–128）", hintEn: "Characters allowed when creating or renaming (8–128)",
+  },
   { kind: "group", id: "list", zh: "列表", en: "List" },
   {
     kind: "item",
@@ -69,18 +76,11 @@ const CONFIG_NODES = [
       { value: 48, zh: "48 个", en: "48" },
     ],
   },
-  { kind: "group", id: "form", zh: "新建与重命名", en: "Create & rename", parent: "ui" },
-  {
-    kind: "item",
-    id: "form.maxNameLength", group: "form", type: "int", surface: "api", apply: "api", default: 64, min: 8, max: 128,
-    zh: "名称长度上限", en: "Max name length",
-    hintZh: "新建与重命名时允许的最大字符数（8–128）", hintEn: "Characters allowed when creating or renaming (8–128)",
-  },
   { kind: "group", id: "stats", zh: "统计", en: "Statistics" },
-  { kind: "group", id: "stats.display", zh: "展示与默认", en: "Display & defaults", parent: "stats" },
+  { kind: "group", id: "stats.defaults", zh: "默认范围与榜单", en: "Range & ranking", parent: "stats" },
   {
     kind: "item",
-    id: "stats.range", group: "stats.display", type: "enum", surface: "ui", apply: "mount", default: "30d",
+    id: "stats.range", group: "stats.defaults", type: "enum", surface: "ui", apply: "mount", default: "30d",
     zh: "默认时间范围", en: "Default range",
     hintZh: "打开统计页时默认选择的时间范围", hintEn: "Range selected when opening Stats",
     values: [
@@ -93,10 +93,11 @@ const CONFIG_NODES = [
   },
   {
     kind: "item",
-    id: "stats.top", group: "stats.display", type: "int", surface: "ui", apply: "mount", default: 10, min: 5, max: 100,
+    id: "stats.top", group: "stats.defaults", type: "int", surface: "ui", apply: "mount", default: 10, min: 5, max: 100,
     zh: "榜单条数", en: "Ranking size",
     hintZh: "清单条数（5–100），沉睡最多 20、最近使用最多 10；Top 100 标签独立显示", hintEn: "List size (5–100), dormant up to 20, recent up to 10; Top 100 tags is independent",
   },
+  { kind: "group", id: "stats.display", zh: "展示内容", en: "Displayed content", parent: "stats" },
   {
     kind: "item",
     id: "stats.sections", group: "stats.display", type: "multi", surface: "ui", apply: "mount",
@@ -124,7 +125,7 @@ const CONFIG_NODES = [
     zh: "沉睡含从未使用", en: "Include never-used tags",
     hintZh: "关闭后，从未使用过的标签不进入沉睡清单", hintEn: "When off, never-used tags are excluded from the dormant list",
   },
-  { kind: "group", id: "data", zh: "数据", en: "Data" },
+  { kind: "group", id: "data", zh: "数据表", en: "Data table" },
   {
     kind: "item",
     id: "data.pageSize", group: "data", type: "enum", surface: "ui", apply: "mount", default: 50,

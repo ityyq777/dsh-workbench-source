@@ -34,9 +34,29 @@ const declared = configMod.configDecl();
 validateConfigDecl(DOMAIN, declared);
 // 声明是一条 nodes 序列，宿主的校验与注册都会先归一化成 groups/items。
 const decl = normalizeConfigDecl(DOMAIN, declared);
-assert(decl.groups.length === 7 && decl.items.length === 13, "声明 7 组 13 项：" + decl.groups.length + "/" + decl.items.length);
+assert(decl.groups.length === 10 && decl.items.length === 13, "声明 10 组 13 项：" + decl.groups.length + "/" + decl.items.length);
 assert(decl.groups.filter((g) => !g.parent).length === 3, "顶层仍是 3 个分组（播放 / 外观 / 桌面）");
+assert(
+  decl.groups.map((g) => g.key).join(",") ===
+    "player,player.rotation,player.pause,look,look.text,look.speed,look.spread,look.motion,look.page,desktop",
+  "分组顺序：每个功能面下按使用频率排列",
+);
+// 每个叶子组只回答一个问题（1–2 条）；「外观」本层不放直属项，只做导航。
+const direct = (key) => decl.items.filter((item) => item.group === key).length;
+assert(
+  decl.groups.map((g) => g.key + ":" + direct(g.key)).join(",") ===
+    "player:2,player.rotation:2,player.pause:1,look:0,look.text:2,look.speed:1,look.spread:2,look.motion:1,look.page:1,desktop:1",
+  "叶子组 1–2 项、容器组 0 项",
+);
+assert(decl.groups.filter((g) => g.parent).every((g) => g.key.startsWith(g.parent + ".")), "子组 id 为「父组.语义」");
 const byKey = Object.fromEntries(decl.items.map((item) => [item.key, item]));
+assert(byKey.pauseOnInput.group === "player.pause", "打字时暂停归播放（输入干扰），不再挂在外观");
+assert(byKey["ui.pageTransparent"].group === "look.page", "页面底色独立成组，不再与弹幕外观混在一层");
+// 面板行序跟着声明下标交错：播放面板先列「启用弹幕 / 显示位置」两行，再列两张子组卡片。
+const nodeAt = (id) => configMod.CONFIG_NODES.findIndex((node) => node.id === id);
+assert(nodeAt("enabled") < nodeAt("player.rotation"), "总开关行排在轮播节奏卡片之前");
+assert(nodeAt("surface") < nodeAt("player.rotation"), "显示位置行排在轮播节奏卡片之前");
+assert(nodeAt("player") < nodeAt("enabled"), "播放组自己的入口在前");
 assert(byKey.enabled.uiType === "switch" && byKey.enabled.valueType === "boolean", "bool → switch/boolean");
 assert(byKey.intervalMs.uiType === "slider" && byKey.intervalMs.valueType === "number", "int → slider/number");
 assert(byKey.surface.uiType === "select" && byKey.surface.valueType === "string", "enum → select/string");

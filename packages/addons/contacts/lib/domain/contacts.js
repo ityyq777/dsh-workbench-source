@@ -1,9 +1,16 @@
 /** 联系人域：本地联系人、分组、多值字段与 vCard 3.0 导入导出。 */
 import { contactRow, groupRow, newId, now } from "../db/db.js";
+import { configValues } from "../infra/config.js";
 
 const FIELD_KINDS = new Set(["email", "phone", "im", "url", "other"]);
 function bad(msg) { const e = new Error(msg); e.status = 400; return e; }
 function plain(v) { return v && typeof v === "object" && !Array.isArray(v); }
+
+/** 批量导入导出上限：取自配置项的整数，读坏了退回声明默认值。 */
+function limitOf(key, fallback) {
+  const n = Number(configValues()[key]);
+  return Number.isFinite(n) && n > 0 ? Math.floor(n) : fallback;
+}
 function str(v, max) { return String(v == null ? "" : v).trim().slice(0, max); }
 
 function parseFields(input) {
@@ -194,15 +201,29 @@ export function createContacts({ db, host, log = () => {} }) {
     return out;
   }
   function importVcf(text) {
-    const cards = parseVcf(text).slice(0, 500);
+    const cards = parseVcf(text).slice(0, limitOf("contacts.importLimit", 500));
     let imported = 0, skipped = 0;
     for (const c of cards) {
       try { create(c); imported += 1; } catch { skipped += 1; }
     }
     return { imported, skipped };
   }
+  /**
+   * 按导出上限逐页取联系人：list 单次最多 200 条，上限更高时靠翻页凑满，
+   * 而不是像从前那样静默截断在第 200 条。
+   */
+  function allForExport(limit) {
+    const rows = [];
+    while (rows.length < limit) {
+      const size = Math.min(200, limit - rows.length);
+      const page = list({ limit: size, offset: rows.length }).items;
+      rows.push(...page);
+      if (page.length < size) break;
+    }
+    return rows;
+  }
   function exportVcf(ids) {
-    const rows = Array.isArray(ids) && ids.length ? ids.map(one).filter(Boolean) : list({ limit: 200 }).items;
+    const rows = Array.isArray(ids) && ids.length ? ids.map(one).filter(Boolean) : allForExport(limitOf("contacts.exportLimit", 200));
     const lines = [];
     for (const c of rows) {
       lines.push("BEGIN:VCARD", "VERSION:3.0", "FN:" + c.name);

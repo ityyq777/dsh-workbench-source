@@ -1,6 +1,6 @@
 /**
  * wb-addon-salary：按日期记录日结/月结工资、收入项、扣款项与实发统计。
- * 当前版本：0.4.23（以 package.json 为准）。
+ * 当前版本：0.6.0（以 package.json 为准）。
  * 版本历史见 CHANGELOG.md。
  */
 import { bindClock, ensureSchema } from "./db/db.js";
@@ -10,11 +10,13 @@ import { createRequire } from "node:module";
 const ADDON_VERSION = createRequire(import.meta.url)("../package.json").version;
 import { createSalary } from "./domain/salary.js";
 import { registerSalaryActions } from "./domain/actions.js";
+import { bindHostConfig, configDecl } from "./infra/config.js";
 
 export const inject = ["workbench"];
 let engine = null;
 
 export function setup(api) {
+  bindHostConfig(api);
   if (typeof api.now === "function") bindClock(api.now);
   ensureSchema(api.db);
   engine = createSalary({ db: api.db, host: api, log: api.log });
@@ -38,6 +40,8 @@ export function apply(ctx) {
     // 更新来源：宿主「插件」页按它查新版本并安装（只认官方 npm registry）。
     update: { source: "npm", package: "dsh-workbench-salary" },
     category: "finance",
+    // 配置项统一登记到宿主配置中心（含分组与默认值）。
+    config: configDecl(),
     // 工资记录随备份迁移，也参与云同步（软删除行按墓碑同步到其它设备）。
     tables: [
       { name: "salary_record", persistence: "persistent", backupKey: "records" },

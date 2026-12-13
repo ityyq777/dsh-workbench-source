@@ -10,6 +10,10 @@ var F = require("../../ui/format.cjs");
 var I = require("../../ui/icons.cjs");
 var SP = require("../../../../lib/state-panel.cjs");
 var DS = require("../../../../lib/dropdown-select.cjs");
+var configClient = require("../../../../lib/config-client.cjs");
+
+// 配置页可调的默认值在首帧拿不到真实值，先用声明默认值兜底（与改造前的硬编码一致）。
+var CFG_FALLBACK = { "calendar.defaultDuration": 60 };
 
 function calendarOptions(calendars, lang) {
   return (calendars || []).map(function (cal) {
@@ -82,14 +86,17 @@ function QuickCreatePanel(props) {
   var lang = ctx.lang;
   var anchor = ctx.ctrl.state.anchor;
   var calendars = ctx.ctrl.calendars;
+  var cfg = configClient.useConfig(ctx.api, "calendar", CFG_FALLBACK, React);
+  // 默认时长归工作台配置页：首帧取声明默认值，读到方案后跟真值；用户手改过就以输入框为准。
+  var defMinutes = Number(cfg.values["calendar.defaultDuration"]) || 60;
   var titleS = React.useState("");
   var title = titleS[0];
   var setTitle = titleS[1];
   var startS = React.useState(F.toLocalInput(F.atTime(anchor, 10)));
   var start = startS[0];
   var setStart = startS[1];
-  var minutesS = React.useState(60);
-  var minutes = minutesS[0];
+  var minutesS = React.useState(null);
+  var minutes = minutesS[0] == null ? defMinutes : minutesS[0];
   var setMinutes = minutesS[1];
   var calS = React.useState(firstCalendarId(calendars));
   var calId = calS[0];

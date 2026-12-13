@@ -26,32 +26,34 @@ const SECTIONS = [
   { value: "emptyNodes", zh: "空目录", en: "Empty directories" },
 ];
 
-// 分组按「界面 / 统计 / 数据」三个顶层组织，共两级。
-// 「界面」自己留背景透明、删除确认、提示时长三项本层通用的外观与反馈项，
-// 再按页面拆出「列表」「新建」；「数据」是纯容器，数据表与账号保险箱各自成组。
+// 分组按「界面 / 统计 / 数据」三个顶层组织，最多两级，每个分组直接承载的条目不超过 3 条。
+// 「界面」是纯容器，按使用场景拆成页面与反馈、列表与排序、新建站点；
+// 「统计」分默认视图、展示内容与区块阈值三组；「数据」直接承载数据表的三项——
+// 只挂一个子组时不再空点一层。账号保险箱的自动锁定归 vault 域自己声明，这里不再重复。
 export const CONFIG_NODES = [
   { kind: "group", id: "ui", zh: "界面", en: "Interface" },
+  { kind: "group", id: "ui.page", zh: "页面与反馈", en: "Page & feedback", parent: "ui" },
   {
     kind: "item",
     // 底色归属主自己：宿主进站点页时读这一项，true 才把页面外壳换成只剩主题底层。
-    id: "ui.pageTransparent", group: "ui", type: "bool", surface: "ui", apply: "mount", default: false,
+    id: "ui.pageTransparent", group: "ui.page", type: "bool", surface: "ui", apply: "mount", default: false,
     zh: "背景透明", en: "Transparent background",
     hintZh: "打开后站点页只留主题底层，皮肤壁纸透出来；卡片与表格仍有自己的底色",
     hintEn: "When on, the page keeps only the base layer so the skin wallpaper shows through; cards and tables keep their own background",
   },
   {
     kind: "item",
-    id: "ui.confirmDelete", group: "ui", type: "bool", surface: "ui", apply: "mount", default: true,
+    id: "ui.confirmDelete", group: "ui.page", type: "bool", surface: "ui", apply: "mount", default: true,
     zh: "删除前确认", en: "Confirm before delete",
     hintZh: "关闭后删除站点不再弹确认框", hintEn: "When off, deleting a site skips the confirm dialog",
   },
   {
     kind: "item",
-    id: "ui.toastDuration", group: "ui", type: "int", surface: "ui", apply: "mount", default: 2600, min: 800, max: 8000,
+    id: "ui.toastDuration", group: "ui.page", type: "int", surface: "ui", apply: "mount", default: 2600, min: 800, max: 8000,
     zh: "提示停留时长", en: "Toast duration",
     hintZh: "操作提示的停留毫秒数（800–8000）", hintEn: "How long a toast stays, in ms (800–8000)",
   },
-  { kind: "group", id: "list", zh: "列表", en: "List", parent: "ui" },
+  { kind: "group", id: "list", zh: "列表与排序", en: "List & sorting", parent: "ui" },
   {
     kind: "item",
     id: "list.pageSize", group: "list", type: "enum", surface: "ui", apply: "mount", default: 16,
@@ -86,7 +88,7 @@ export const CONFIG_NODES = [
       { value: "asc", zh: "升序", en: "Ascending" },
     ],
   },
-  { kind: "group", id: "form", zh: "新建", en: "Create", parent: "ui" },
+  { kind: "group", id: "form", zh: "新建站点", en: "Create site", parent: "ui" },
   {
     kind: "item",
     id: "form.defaultBindable", group: "form", type: "bool", surface: "ui", apply: "mount", default: true,
@@ -100,9 +102,10 @@ export const CONFIG_NODES = [
     hintZh: "一个站点最多保存多少条链接（1–50）", hintEn: "Links allowed per site (1–50)",
   },
   { kind: "group", id: "stats", zh: "统计", en: "Statistics" },
+  { kind: "group", id: "stats.defaults", zh: "默认视图", en: "Default view", parent: "stats" },
   {
     kind: "item",
-    id: "stats.range", group: "stats", type: "enum", surface: "ui", apply: "mount", default: "30d",
+    id: "stats.range", group: "stats.defaults", type: "enum", surface: "ui", apply: "mount", default: "30d",
     zh: "默认时间范围", en: "Default range",
     hintZh: "打开统计页时默认选择的时间范围", hintEn: "Range selected when opening Stats",
     values: [
@@ -115,25 +118,14 @@ export const CONFIG_NODES = [
   },
   {
     kind: "item",
-    id: "stats.top", group: "stats", type: "int", surface: "ui", apply: "mount", default: 10, min: 5, max: 20,
+    id: "stats.top", group: "stats.defaults", type: "int", surface: "ui", apply: "mount", default: 10, min: 5, max: 20,
     zh: "榜单条数", en: "Ranking size",
     hintZh: "排行/清单最多显示多少条（5–20）", hintEn: "Rows shown in rankings and lists (5–20)",
   },
+  { kind: "group", id: "stats.display", zh: "展示内容", en: "Displayed content", parent: "stats" },
   {
     kind: "item",
-    id: "stats.staleDays", condition: { dependent_config_key: "stats.sections", condition_value: "stale" }, group: "stats", type: "int", surface: "api", apply: "api", default: 90, min: 7, max: 3650,
-    zh: "陈旧阈值（天）", en: "Stale after (days)",
-    hintZh: "新鲜度分桶的最后一档阈值（7–3650）", hintEn: "Threshold for the oldest freshness bucket (7–3650)",
-  },
-  {
-    kind: "item",
-    id: "stats.duplicateLimit", condition: { dependent_config_key: "stats.sections", condition_value: "dup" }, group: "stats", type: "int", surface: "api", apply: "api", default: 5, min: 1, max: 20,
-    zh: "重复 URL 组数", en: "Duplicate groups",
-    hintZh: "重复 URL 清单最多列几组（1–20）", hintEn: "How many duplicate groups to list (1–20)",
-  },
-  {
-    kind: "item",
-    id: "stats.sections", group: "stats", type: "multi", surface: "ui", apply: "mount",
+    id: "stats.sections", group: "stats.display", type: "multi", surface: "ui", apply: "mount",
     default: SECTIONS.map(function (s) { return s.value; }),
     zh: "显示的区块", en: "Visible sections",
     hintZh: "统计页展示哪些区块；KPI 由下一项单独控制", hintEn: "Sections rendered on Stats; KPIs are controlled separately",
@@ -141,15 +133,27 @@ export const CONFIG_NODES = [
   },
   {
     kind: "item",
-    id: "stats.showKpi", group: "stats", type: "bool", surface: "ui", apply: "mount", default: true,
+    id: "stats.showKpi", group: "stats.display", type: "bool", surface: "ui", apply: "mount", default: true,
     zh: "显示 KPI", en: "Show KPIs",
     hintZh: "统计页顶部那排数字卡片", hintEn: "The KPI row at the top of Stats",
   },
-  { kind: "group", id: "data", zh: "数据", en: "Data" },
-  { kind: "group", id: "data.table", zh: "数据表", en: "Table", parent: "data" },
+  { kind: "group", id: "stats.threshold", zh: "区块阈值", en: "Section thresholds", parent: "stats" },
   {
     kind: "item",
-    id: "data.pageSize", group: "data.table", type: "enum", surface: "ui", apply: "mount", default: 50,
+    id: "stats.staleDays", condition: { dependent_config_key: "stats.sections", condition_value: "stale" }, group: "stats.threshold", type: "int", surface: "api", apply: "api", default: 90, min: 7, max: 3650,
+    zh: "陈旧阈值（天）", en: "Stale after (days)",
+    hintZh: "新鲜度分桶的最后一档阈值（7–3650）", hintEn: "Threshold for the oldest freshness bucket (7–3650)",
+  },
+  {
+    kind: "item",
+    id: "stats.duplicateLimit", condition: { dependent_config_key: "stats.sections", condition_value: "dup" }, group: "stats.threshold", type: "int", surface: "api", apply: "api", default: 5, min: 1, max: 20,
+    zh: "重复 URL 组数", en: "Duplicate groups",
+    hintZh: "重复 URL 清单最多列几组（1–20）", hintEn: "How many duplicate groups to list (1–20)",
+  },
+  { kind: "group", id: "data", zh: "数据表", en: "Data table" },
+  {
+    kind: "item",
+    id: "data.pageSize", group: "data", type: "enum", surface: "ui", apply: "mount", default: 50,
     zh: "数据页每页条数", en: "Data rows per page",
     hintZh: "「数据」视图默认每页显示多少行", hintEn: "Default rows per page in the Data view",
     values: [
@@ -162,22 +166,15 @@ export const CONFIG_NODES = [
   },
   {
     kind: "item",
-    id: "data.showSystemColumns", group: "data.table", type: "bool", surface: "ui", apply: "mount", default: false,
+    id: "data.showSystemColumns", group: "data", type: "bool", surface: "ui", apply: "mount", default: false,
     zh: "显示系统列", en: "Show system columns",
     hintZh: "是否显示 rev / created_at / updated_at / deleted_at", hintEn: "Show rev / created_at / updated_at / deleted_at",
   },
   {
     kind: "item",
-    id: "data.includeDeleted", group: "data.table", type: "bool", surface: "ui", apply: "mount", default: false,
+    id: "data.includeDeleted", group: "data", type: "bool", surface: "ui", apply: "mount", default: false,
     zh: "包含已删除行", en: "Include deleted rows",
     hintZh: "默认只显示未软删的行", hintEn: "Deleted rows are hidden by default",
-  },
-  { kind: "group", id: "vault", zh: "账号保险箱", en: "Account vault", parent: "data" },
-  {
-    kind: "item",
-    id: "vault.idleMinutes", group: "vault", type: "int", surface: "ui", apply: "mount", default: 15, min: 1, max: 120,
-    zh: "自动锁定（分钟）", en: "Auto lock (minutes)",
-    hintZh: "账号保险箱解锁后，空闲多少分钟自动锁定并清空内存密钥", hintEn: "Lock the vault and wipe the in-memory key after this many idle minutes",
   },
 ];
 

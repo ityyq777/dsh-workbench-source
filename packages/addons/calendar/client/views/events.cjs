@@ -1,6 +1,6 @@
 "use strict";
 /**
- * 桌面兜底（≥900）：按日分组的 14 天日程 + 页内新建表单。
+ * 桌面兜底（≥900）：按日分组的未来 N 天日程（默认 14）+ 页内新建表单。
  *
  * 不声明 display，只作为宽档之外的兜底；取数与面板仍走共享 store，
  * 所以从窄屏拉宽到桌面时选中日、日历开关、窗口缓存都还在。
@@ -12,6 +12,10 @@ var panels = require("./events/panels.cjs");
 var C = require("../ui/common.cjs");
 var I = require("../ui/icons.cjs");
 var F = require("../ui/format.cjs");
+var configClient = require("../../../lib/config-client.cjs");
+
+// 配置页可调的默认值在首帧拿不到真实值，先用声明默认值兜底（与改造前的硬编码一致）。
+var CFG_FALLBACK = { "calendar.defaultDuration": 60, "calendar.upcomingDays": 14 };
 
 module.exports = function DesktopEvents(props) {
   var h = props.h;
@@ -20,6 +24,10 @@ module.exports = function DesktopEvents(props) {
   var ctrl = controller.useEvents(React, props);
   var st = ctrl.state;
   var ctx = { h: h, React: React, C: C, api: props.api, lang: lang, ctrl: ctrl };
+  var cfg = configClient.useConfig(props.api, "calendar", CFG_FALLBACK, React);
+  // 默认时长与日程页铺多少天都归工作台配置页，这里只做取值与兜底。
+  var spanMinutes = Number(cfg.values["calendar.defaultDuration"]) || 60;
+  var upcomingDays = Number(cfg.values["calendar.upcomingDays"]) || 14;
 
   var openS = React.useState(false);
   var open = openS[0];
@@ -50,7 +58,7 @@ module.exports = function DesktopEvents(props) {
       return;
     }
     ctrl.actions
-      .createEvent({ title: String(title).trim(), startAt: startTs, endAt: startTs + 3600000, location: loc })
+      .createEvent({ title: String(title).trim(), startAt: startTs, endAt: startTs + spanMinutes * 60000, location: loc })
       .then(function () {
         setOpen(false);
         setTitle("");
@@ -87,7 +95,8 @@ module.exports = function DesktopEvents(props) {
     : null;
 
   var days = [];
-  for (var i = -1; i <= 13; i += 1) days.push(F.addDays(F.todayKey(), i));
+  // 沿用 -1 起点（昨天那行接住跨天日程），往后铺 upcomingDays 天。
+  for (var i = -1; i < upcomingDays; i += 1) days.push(F.addDays(F.todayKey(), i));
   var blocks = days.map(function (day) {
     var items = ctrl.eventsOn(day);
     if (!items.length && i < 0) return null;

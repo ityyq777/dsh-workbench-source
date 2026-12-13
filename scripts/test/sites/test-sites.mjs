@@ -299,10 +299,22 @@ const { siteSync } = await import("../../../packages/addons/sites/lib/infra/sync
 assert(domainDefs[0].config, "DomainDef 带 config 声明");
 const decl = normalizeConfigDecl("wb-addon-sites", domainDefs[0].config);
 const groupKeys = new Set(decl.groups.map(function (g) { return g.key; }));
-assert(decl.groups.length === 7, "配置分组数（含界面下两个子组与数据下的数据表组）" + decl.groups.length);
+assert(decl.groups.length === 9, "配置分组数 9（界面 3 子组 + 统计 3 子组 + 数据表）" + decl.groups.length);
 assert(decl.groups.filter((g) => !g.parent).length === 3, "顶层分组 3 个（界面 / 统计 / 数据），实际 " + decl.groups.filter((g) => !g.parent).length);
-assert(decl.items.length === 18, "配置项数 " + decl.items.length);
+assert(decl.items.length === 17, "配置项数 17（删掉无人读取的 vault.idleMinutes 后）" + decl.items.length);
 assert(normalizeConfigDecl("wb-addon-sites", configDecl()).items.length === decl.items.length, "configDecl() 与 DomainDef.config 同源");
+// 分组细分规则：每个分组直接承载 ≤3 项、层级 ≤2 级（顶层 + 子组）、容器不能只挂一个子组。
+const parents = new Map(decl.groups.map((g) => [g.key, g.parent || ""]));
+for (const group of decl.groups) {
+  const own = decl.items.filter((item) => item.group === group.key).length;
+  assert(own <= 3, "分组直属条目不超过 3：" + group.key + " -> " + own);
+  const children = decl.groups.filter((g) => g.parent === group.key);
+  assert(own > 0 || children.length !== 1, "容器不能只挂一个子组：" + group.key);
+  let depth = 1;
+  let cursor = group.parent;
+  while (cursor) { depth += 1; cursor = parents.get(cursor); }
+  assert(depth <= 3, "分组层级不超过 3：" + group.key + " -> " + depth);
+}
 for (const group of decl.groups) assert(typeof group.key === "string" && group.key && group.title, "分组字段齐全：" + JSON.stringify(group));
 const uiTypes = ["switch", "slider", "input", "textarea", "select", "multiselect"];
 const valueTypes = ["boolean", "number", "string", "string[]"];

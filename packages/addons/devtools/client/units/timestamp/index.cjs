@@ -9,6 +9,7 @@ var C = require("../../ui/common.cjs");
 var i18n = require("../../ui/i18n.cjs");
 var session = require("../../ui/session.cjs");
 var copyText = require("../../../../lib/clipboard.cjs").copyText;
+var configClient = require("../../../../lib/config-client.cjs");
 
 var RELATIVE_UNIT = { second: "tsSecond", minute: "tsMinute", hour: "tsHour", day: "tsDay" };
 
@@ -20,6 +21,29 @@ module.exports = function TimestampUnit(props) {
   var [text, setText] = session.useStored(React, "timestamp.text", "");
   var [copied, setCopied] = React.useState("");
   var [tick, setTick] = React.useState(0);
+  // 纯数字单位由宿主配置中心管（自动/秒/毫秒）；宿主不可达时按自动识别，与本页旧行为一致。
+  var cfg = configClient.useConfig(props.api, "devtools", { "devtools.timestampUnit": "auto" });
+  // useConfig 只在挂载时读一次，本视图又常驻（keepAlive），所以订阅配置变更重新取值。
+  var [tsUnit, setTsUnit] = React.useState(cfg.values["devtools.timestampUnit"] || "auto");
+
+  React.useEffect(
+    function () {
+      setTsUnit(cfg.values["devtools.timestampUnit"] || "auto");
+    },
+    [cfg.values["devtools.timestampUnit"]],
+  );
+
+  React.useEffect(
+    function () {
+      if (!props.api) return undefined;
+      return configClient.subscribeConfigChange(props.api, "devtools", function () {
+        configClient.readConfig(props.api, "devtools", { "devtools.timestampUnit": "auto" }).then(function (values) {
+          setTsUnit(values["devtools.timestampUnit"] || "auto");
+        }, function () {});
+      });
+    },
+    [props.api],
+  );
 
   React.useEffect(
     function () {
@@ -37,9 +61,9 @@ module.exports = function TimestampUnit(props) {
 
   var parsed = React.useMemo(
     function () {
-      return ts.parse(text);
+      return ts.parse(text, tsUnit);
     },
-    [text],
+    [text, tsUnit],
   );
 
   // 相对时间每秒刷新：tick 只负责触发重渲染，具体时间在渲染期现取。

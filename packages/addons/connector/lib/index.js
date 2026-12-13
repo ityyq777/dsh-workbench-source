@@ -1,7 +1,7 @@
 /**
  * wb-addon-connector：把外部内容接入工作台。
  * 只有来源定义参与云同步；cursor、secret_id、条目与运行记录都留在本机。
- * 当前版本：0.1.23（以 package.json 为准）。
+ * 当前版本：0.2.0（以 package.json 为准）。
  * 版本历史见 CHANGELOG.md。
  */
 import { ensureSchema, bindClock } from "./db/db.js";
@@ -11,6 +11,7 @@ import { createRequire } from "node:module";
 const ADDON_VERSION = createRequire(import.meta.url)("../package.json").version;
 import { createConnector } from "./domain/connector.js";
 import { registerConnectorActions } from "./domain/actions.js";
+import { bindHostConfig, configDecl } from "./infra/config.js";
 
 export const name = "dsh-workbench-connector";
 export const inject = ["workbench"];
@@ -33,6 +34,8 @@ export function createDomain(host) {
     // 更新来源：宿主「插件」页按它查新版本并安装（只认官方 npm registry）。
     update: { source: "npm", package: "dsh-workbench-connector" },
     category: "auto",
+    // 配置项统一登记到宿主配置中心（含分组与默认值）。
+    config: configDecl(),
     // 只有来源定义随备份与同步；游标状态、条目与运行记录都留在本机。
     tables: [
       { name: "connector_source", persistence: "persistent", backupKey: "sources" },
@@ -80,6 +83,7 @@ export function createDomain(host) {
       notes: ["只有来源定义参与云同步；新设备首次拉取后需要重新绑定凭据。"],
     },
     setup(api) {
+      bindHostConfig(api);
       ensureSchema(api.db);
       bindClock(() => api.now());
       connector = createConnector({ db: api.db, host, log: api.log, emit: api.emit });

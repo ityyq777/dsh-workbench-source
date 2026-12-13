@@ -1,7 +1,7 @@
 /**
  * wb-addon-vault：独立凭据保险箱域。
  * 明文只在 UI reveal 或 plugin lease 时短暂出现；agent 永远拿不到。
- * 当前版本：0.8.1（以 package.json 为准）。
+ * 当前版本：0.11.0（以 package.json 为准）。
  * 版本历史见 CHANGELOG.md。
  */
 import { ensureSchema, bindClock, SCHEMA_VERSION } from "./db/db.js";
@@ -12,6 +12,7 @@ const ADDON_VERSION = createRequire(import.meta.url)("../package.json").version;
 import { createVault } from "./domain/vault.js";
 import { createGroups } from "./domain/groups.js";
 import { registerVaultActions } from "./domain/actions.js";
+import { bindHostConfig, configDecl } from "./infra/config.js";
 
 export const name = "dsh-workbench-vault";
 export const inject = ["workbench"];
@@ -137,6 +138,8 @@ export function createDomain(host) {
     // 贡献声明：保险箱往「条目操作」插槽里挂「凭据分组」（见 client/views/slot-bind-site-groups.cjs）。
     // 站点用 slotHosts 提供落点；站点没装时 capabilities 会写「暂无落点」，不会静默不显示。
     slots: ["item.actions"],
+    // 统一配置：保险箱自己声明可配项（空闲锁定分钟数、明文显示时长），由宿主配置页渲染。
+    config: configDecl(),
     views: [
       { id: "status", title: "保险箱", icon: "shield" },
       { id: "secrets", title: "凭据", icon: "key" },
@@ -205,6 +208,8 @@ export function createDomain(host) {
     setup(api) {
       ensureSchema(api.db);
       bindClock(() => api.now());
+      // 配置句柄必须先绑：vault.touch() 判空闲锁定就读它（宿主未就绪时回落到声明默认值）。
+      bindHostConfig(api);
       vault = createVault({ db: api.db, log: api.log });
       groups = createGroups({ db: api.db });
       // 2026-12 起不再自证 Action 清单：宿主「Action 权限」页直接读注册表（actions.list）。

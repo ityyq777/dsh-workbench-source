@@ -1332,6 +1332,22 @@ var require_common = __commonJS({
   }
 });
 
+// wb-shared:config-client
+var require_config_client = __commonJS({
+  "wb-shared:config-client"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aconfig-client \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 3) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "config-client")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 config-client\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["config-client"];
+  }
+});
+
 // packages/addons/salary/client/views/stats/store.cjs
 var require_store2 = __commonJS({
   "packages/addons/salary/client/views/stats/store.cjs"(exports2, module2) {
@@ -1339,6 +1355,7 @@ var require_store2 = __commonJS({
     var storeLib = require_store();
     var panelHost = require_panel_host();
     var C = require_common();
+    var configClient = require_config_client();
     var DEFAULT_VISIBLE = { netPay: true, grossPay: true, basePay: true, performancePay: true, allowance: true, performanceBonus: true };
     var DEFAULT_SOCIAL = { pension: true, medical: true, unemployment: true, housingFund: true, incomeTax: true, deductTotal: true };
     function seedKeyOf(props) {
@@ -1362,6 +1379,8 @@ var require_store2 = __commonJS({
         loaded: false,
         year: props.initialYear || (/* @__PURE__ */ new Date()).getFullYear(),
         basis: props.initialBasis || "arrival",
+        // 用户手动切过口径就不再跟随宿主配置的默认值。
+        basisTouched: !!props.initialBasis,
         amount: props.initialAmount || "net",
         metric: props.initialMetric || "netPay",
         visible: Object.assign({}, DEFAULT_VISIBLE, props.initialVisible || {}),
@@ -1413,6 +1432,19 @@ var require_store2 = __commonJS({
       if (state.loaded) return;
       set({ loaded: true });
       load();
+      syncDefaultBasis(api, props);
+    }
+    function syncDefaultBasis(api, props) {
+      if (props.initialBasis) return;
+      var seedAt = seedKeyOf(props);
+      configClient.readConfig(api, "salary", { "salary.defaultBasis": "arrival" }).then(function(values) {
+        var state = get();
+        if (!state || state.api !== api || state.seedKey !== seedAt || state.basisTouched) return;
+        var want = values["salary.defaultBasis"] === "income" ? "income" : "arrival";
+        if (want === state.basis) return;
+        set({ basis: want });
+        load();
+      });
     }
     function refresh() {
       load();
@@ -1426,7 +1458,7 @@ var require_store2 = __commonJS({
       load();
     }
     function setBasis(basis) {
-      set({ basis });
+      set({ basis, basisTouched: true });
       clearHovers();
       load();
     }
@@ -5317,7 +5349,7 @@ var GLYPHS = require_icons2().ICONS;
   ensureStyles();
   host.registerAddon({
     id: "wb-addon-salary",
-    version: "0.5.2",
+    version: "0.6.0",
     icon: GLYPHS["wallet"],
     views: [
       {

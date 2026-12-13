@@ -1,7 +1,15 @@
 # 日历插件 CHANGELOG
 
-> 包名：`dsh-workbench-calendar`；当前版本：0.1.31（以 `package.json` 为准）。
+> 包名：`dsh-workbench-calendar`；当前版本：0.2.0（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.2.0 — 2026-12-13
+
+接入宿主统一配置页：日历域首次声明配置项，工作台配置中心（配置页）里即可见可调。
+
+- 新增配置项 `calendar.defaultDuration`（默认事件时长，5–480 分钟，默认 60）：快速录入面板与桌面页内新建表单预填该时长；接口只给开始时间时，服务端也按它补结束时间（`lib/domain/calendar.js` 的 `createEvent`、`importEventRow`）。
+- 新增配置项 `calendar.upcomingDays`（日程页未来天数，1–60，默认 14）：宽屏日程页从今天往后铺多少天，昨天固定保留一行（`client/views/events.cjs`）。
+- 两项默认值等于改造前的硬编码常量，升级后行为不变；插件自带的「设置」页只有概况与数据说明，没有同类设置项，因此不涉及写入入口迁移。
 
 ## 0.1.31 — 2026-12-12
 

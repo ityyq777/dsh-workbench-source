@@ -12,9 +12,8 @@ import {
   sourceRow,
   tx,
 } from "../db/db.js";
+import { configValues } from "../infra/config.js";
 
-const MAX_ITEMS = 5000;
-const MAX_BACKOFF_MS = 6 * 60 * 60 * 1000;
 const LOOPBACK = new Set(["127.0.0.1", "::1", "::ffff:127.0.0.1"]);
 
 function hashOf(item) {
@@ -287,7 +286,9 @@ export function createConnector({ db, host, log = () => {}, emit = null }) {
         cursor: source.state ? source.state.cursor : "",
         signal: AbortSignal.timeout(25000),
       });
-      const items = Array.isArray(res.items) ? res.items.slice(0, MAX_ITEMS) : [];
+      // 宿主写入会按声明的范围校验；这里再兜一层，防止旧方案里的脏数据把条目全丢掉。
+      const maxItems = Number(configValues()["connector.maxItems"]) || 5000;
+      const items = Array.isArray(res.items) ? res.items.slice(0, maxItems) : [];
       counts.fetched = items.length;
       for (const item of items) {
         const kind = upsertItem(source.id, item);
@@ -315,7 +316,9 @@ export function createConnector({ db, host, log = () => {}, emit = null }) {
       const msg = String((error && error.message) || error);
       const state = db.prepare("SELECT fail_count FROM connector_source_state WHERE source_id=?").get(source.id);
       const failCount = Number(state?.fail_count || 0) + 1;
-      const delay = Math.min((source.scheduleSec || 900) * 1000 * Math.pow(2, Math.min(failCount, 6)), MAX_BACKOFF_MS);
+      const maxBackoffHours = Number(configValues()["connector.maxBackoffHours"]) || 6;
+      const maxBackoffMs = maxBackoffHours * 60 * 60 * 1000;
+      const delay = Math.min((source.scheduleSec || 900) * 1000 * Math.pow(2, Math.min(failCount, 6)), maxBackoffMs);
       const ts = now();
       db.prepare(
         "UPDATE connector_source_state SET last_run_at=?, last_status='error', last_error=?, fail_count=?, next_run_at=?, updated_at=? WHERE source_id=?",

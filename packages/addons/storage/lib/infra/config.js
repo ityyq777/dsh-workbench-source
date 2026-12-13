@@ -18,24 +18,28 @@ const option = (value) => ({ value, zh: String(value), en: String(value) });
 /**
  * 唯一事实源：分组（卡片）与配置项（行）混在一张表里，数组顺序就是宿主配置页的顺序。
  * 分组后面紧跟它的直属项；子组仍是分组，按原分组先后排列。
+ *
+ * 分组按「用户在配置页上会问的一个问题」切：顶层「界面 / 列表 / 数据」只做导航，
+ * 每个功能面下的叶子组只放回答同一问题的条目（1–2 条），所以叶子组不再兼管两件事。
  */
 export const CONFIG_NODES = [
   { kind: "group", id: "ui", zh: "界面", en: "Interface" },
-  // 「界面」按「看到的观感」与「动手后的反馈」再分一层：前两项只影响页面与正文怎么显示，
-  // 后两项决定点击是否二次确认、库存何时标偏低，语义上确实分得开。
-  { kind: "group", id: "ui.appearance", parent: "ui", zh: "外观与正文", en: "Appearance & body" },
+  // 「界面」原来的「外观与正文」「交互与提示」两组各混了两件不相干的事：页面底色与正文渲染、
+  // 误删保护与库存提醒。现在按问题拆成四个并列叶子组，各自只回答一句话。
+  { kind: "group", id: "ui.background", parent: "ui", zh: "页面底色", en: "Page Background" },
   {
     // 底色归属主自己：宿主进储物页时读这一项，true 才把页面外壳换成只剩主题底层。
     kind: "item",
-    id: "ui.pageTransparent", group: "ui.appearance", type: "bool", surface: "ui", apply: "mount", default: false,
+    id: "ui.pageTransparent", group: "ui.background", type: "bool", surface: "ui", apply: "mount", default: false,
     zh: "背景透明", en: "Transparent background",
     hintZh: "打开后储物页只留主题底层，皮肤壁纸透出来；卡片与表格仍有自己的底色",
     hintEn: "When on, the page keeps only the base layer so the skin wallpaper shows through; cards and tables keep their own background",
   },
+  { kind: "group", id: "ui.body", parent: "ui", zh: "正文显示", en: "Body Display" },
   {
     kind: "item",
     id: "ui.bodyMode",
-    group: "ui.appearance",
+    group: "ui.body",
     type: "enum",
     default: "markdown",
     zh: "正文初始显示模式",
@@ -47,11 +51,11 @@ export const CONFIG_NODES = [
       { value: "text", zh: "纯文本", en: "Plain text" },
     ],
   },
-  { kind: "group", id: "ui.interaction", parent: "ui", zh: "交互与提示", en: "Interaction & hints" },
+  { kind: "group", id: "ui.delete", parent: "ui", zh: "删除确认", en: "Delete Confirmation" },
   {
     kind: "item",
     id: "ui.confirmDelete",
-    group: "ui.interaction",
+    group: "ui.delete",
     type: "bool",
     default: true,
     zh: "删除前确认",
@@ -59,10 +63,11 @@ export const CONFIG_NODES = [
     hintZh: "关闭后点击删除立即生效，不再二次确认",
     hintEn: "When off, delete applies immediately without a second click",
   },
+  { kind: "group", id: "ui.stock", parent: "ui", zh: "库存提醒", en: "Stock Hints" },
   {
     kind: "item",
     id: "ui.lowStockThreshold",
-    group: "ui.interaction",
+    group: "ui.stock",
     type: "int",
     default: 3,
     min: 0,
@@ -73,10 +78,13 @@ export const CONFIG_NODES = [
     hintEn: "Quantities below this are flagged in place; 0 disables the hint. Same rule for the Low count in Stats",
   },
   { kind: "group", id: "list", zh: "列表", en: "List" },
+  // 记录页的两件事：一页显示多少（分页）与按什么排（排序）。「每页条数」独立成组；
+  // 排序列与排序方向仍同组，因为它们回答的是同一个问题——默认按哪列、哪个方向。
+  { kind: "group", id: "list.paging", parent: "list", zh: "每页条数", en: "Page Size" },
   {
     kind: "item",
     id: "list.pageSize",
-    group: "list",
+    group: "list.paging",
     type: "enum",
     default: 16,
     zh: "每页条数",
@@ -85,10 +93,11 @@ export const CONFIG_NODES = [
     hintEn: "Items per page in Records",
     values: [8, 16, 24, 32, 48].map(option),
   },
+  { kind: "group", id: "list.sort", parent: "list", zh: "排序规则", en: "Sort Rules" },
   {
     kind: "item",
     id: "list.sortColumn",
-    group: "list",
+    group: "list.sort",
     type: "enum",
     default: "update_time",
     zh: "默认排序列",
@@ -100,7 +109,7 @@ export const CONFIG_NODES = [
   {
     kind: "item",
     id: "list.sortOrder",
-    group: "list",
+    group: "list.sort",
     type: "enum",
     default: "desc",
     zh: "排序方向",
@@ -110,12 +119,13 @@ export const CONFIG_NODES = [
     values: ["asc", "desc"].map(option),
   },
   { kind: "group", id: "data", zh: "数据", en: "Data" },
-  // 「列表」「数据」各只有 3 项，分别就是分页/排序与分页/显示两件事，拆子层后叶子只剩一项，
-  // 反而多一次点击，所以保持扁平；顶层的分组本身也可以同时有子组和直属配置项。
+  // 数据视图同理：分页与「显示哪些行列」是两件事。后一组把「含已删除」与「系统列」放在一起，
+  // 因为它们回答的是同一个问题——这张表里哪些行、哪些列要出现。
+  { kind: "group", id: "data.paging", parent: "data", zh: "每页行数", en: "Rows Per Page" },
   {
     kind: "item",
     id: "data.pageSize",
-    group: "data",
+    group: "data.paging",
     type: "enum",
     default: 50,
     zh: "数据每页条数",
@@ -124,10 +134,11 @@ export const CONFIG_NODES = [
     hintEn: "Default rows per page in the Data view",
     values: [10, 25, 50, 100, 200].map(option),
   },
+  { kind: "group", id: "data.columns", parent: "data", zh: "可见行列", en: "Visible Rows & Columns" },
   {
     kind: "item",
     id: "data.includeDeleted",
-    group: "data",
+    group: "data.columns",
     type: "bool",
     default: false,
     zh: "包含已删除行",
@@ -138,7 +149,7 @@ export const CONFIG_NODES = [
   {
     kind: "item",
     id: "data.showSystemColumns",
-    group: "data",
+    group: "data.columns",
     type: "bool",
     default: false,
     zh: "显示系统列",

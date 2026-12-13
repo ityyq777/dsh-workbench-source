@@ -54,12 +54,13 @@ function toIso(ms) {
 
 /**
  * 解析输入：
- *   - 纯数字：<= 10 位按秒、> 10 位按毫秒（1700000000 → 2023-11-15）；
+ *   - 纯数字：默认 <= 10 位按秒、> 10 位按毫秒（1700000000 → 2023-11-15）；
+ *     调用方传 unit="s"/"ms" 时按指定单位解释，不再猜；
  *     支持负数与小数秒；
  *   - `YYYY-MM-DD HH:mm[:ss]` 按**本地时区**解析（与 json.site 一致，符合直觉）；
  *   - 其它字符串交给 Date 解析（ISO 8601 等）。
  */
-function parse(text) {
+function parse(text, unit) {
   var raw = String(text == null ? "" : text).trim();
   if (!raw) return { ok: false, empty: true, error: "empty" };
 
@@ -67,7 +68,8 @@ function parse(text) {
     var num = Number(raw);
     if (!isFinite(num)) return { ok: false, error: "bad-number" };
     var magnitude = Math.abs(num);
-    var isSeconds = magnitude < 1e11; // 1973-03-03 之前用秒；再大基本是毫秒
+    // 默认按量级猜（1973-03-03 之前用秒；再大基本是毫秒），用户指定单位时以指定为准。
+    var isSeconds = unit === "s" ? true : unit === "ms" ? false : magnitude < 1e11;
     var ms = Math.round(isSeconds ? num * 1000 : num);
     if (!isFinite(new Date(ms).getTime())) return { ok: false, error: "out-of-range" };
     return { ok: true, ms: ms, unit: isSeconds ? "s" : "ms" };

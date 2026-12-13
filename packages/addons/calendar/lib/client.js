@@ -2182,6 +2182,22 @@ var require_dropdown_select = __commonJS({
   }
 });
 
+// wb-shared:config-client
+var require_config_client = __commonJS({
+  "wb-shared:config-client"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aconfig-client \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 3) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "config-client")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 config-client\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["config-client"];
+  }
+});
+
 // packages/addons/calendar/client/views/events/panels.cjs
 var require_panels = __commonJS({
   "packages/addons/calendar/client/views/events/panels.cjs"(exports2, module2) {
@@ -2190,6 +2206,8 @@ var require_panels = __commonJS({
     var I = require_icons2();
     var SP = require_state_panel();
     var DS = require_dropdown_select();
+    var configClient = require_config_client();
+    var CFG_FALLBACK = { "calendar.defaultDuration": 60 };
     function calendarOptions(calendars, lang) {
       return (calendars || []).map(function(cal) {
         return { value: cal.id, label: cal.name || cal.id };
@@ -2262,14 +2280,16 @@ var require_panels = __commonJS({
       var lang = ctx.lang;
       var anchor = ctx.ctrl.state.anchor;
       var calendars = ctx.ctrl.calendars;
+      var cfg = configClient.useConfig(ctx.api, "calendar", CFG_FALLBACK, React);
+      var defMinutes = Number(cfg.values["calendar.defaultDuration"]) || 60;
       var titleS = React.useState("");
       var title = titleS[0];
       var setTitle = titleS[1];
       var startS = React.useState(F.toLocalInput(F.atTime(anchor, 10)));
       var start = startS[0];
       var setStart = startS[1];
-      var minutesS = React.useState(60);
-      var minutes = minutesS[0];
+      var minutesS = React.useState(null);
+      var minutes = minutesS[0] == null ? defMinutes : minutesS[0];
       var setMinutes = minutesS[1];
       var calS = React.useState(firstCalendarId(calendars));
       var calId = calS[0];
@@ -3006,6 +3026,8 @@ var require_events = __commonJS({
     var C = require_common();
     var I = require_icons2();
     var F = require_format();
+    var configClient = require_config_client();
+    var CFG_FALLBACK = { "calendar.defaultDuration": 60, "calendar.upcomingDays": 14 };
     module2.exports = function DesktopEvents(props) {
       var h = props.h;
       var React = props.React;
@@ -3013,6 +3035,9 @@ var require_events = __commonJS({
       var ctrl = controller.useEvents(React, props);
       var st = ctrl.state;
       var ctx = { h, React, C, api: props.api, lang, ctrl };
+      var cfg = configClient.useConfig(props.api, "calendar", CFG_FALLBACK, React);
+      var spanMinutes = Number(cfg.values["calendar.defaultDuration"]) || 60;
+      var upcomingDays = Number(cfg.values["calendar.upcomingDays"]) || 14;
       var openS = React.useState(false);
       var open = openS[0];
       var setOpen = openS[1];
@@ -3039,7 +3064,7 @@ var require_events = __commonJS({
           setErr(lang === "en" ? "Title and a valid time are required" : "\u8BF7\u586B\u5199\u6807\u9898\u4E0E\u5408\u6CD5\u65F6\u95F4");
           return;
         }
-        ctrl.actions.createEvent({ title: String(title).trim(), startAt: startTs, endAt: startTs + 36e5, location: loc }).then(function() {
+        ctrl.actions.createEvent({ title: String(title).trim(), startAt: startTs, endAt: startTs + spanMinutes * 6e4, location: loc }).then(function() {
           setOpen(false);
           setTitle("");
           setLoc("");
@@ -3078,7 +3103,7 @@ var require_events = __commonJS({
         ])
       ]) : null;
       var days = [];
-      for (var i = -1; i <= 13; i += 1) days.push(F.addDays(F.todayKey(), i));
+      for (var i = -1; i < upcomingDays; i += 1) days.push(F.addDays(F.todayKey(), i));
       var blocks = days.map(function(day) {
         var items = ctrl.eventsOn(day);
         if (!items.length && i < 0) return null;
@@ -4146,7 +4171,7 @@ var GLYPHS = require_icons2().ICONS;
   var ConfigNarrow = withProps(require_narrow3(), "\u8BBE\u7F6E");
   host.registerAddon({
     id: "wb-addon-calendar",
-    version: "0.1.31",
+    version: "0.2.0",
     icon: GLYPHS["calendar-days"],
     views: [
       {

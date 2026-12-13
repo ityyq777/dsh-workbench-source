@@ -1,7 +1,17 @@
 # 开发者工具插件 CHANGELOG
 
-> 包名：`dsh-workbench-devtools`；当前版本：0.5.2（以 `package.json` 为准）。
+> 包名：`dsh-workbench-devtools`；当前版本：0.6.0（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.6.0 — 2026-12-13
+
+- 新增宿主配置声明 `lib/infra/config.js`：时间戳换算的纯数字单位
+  `devtools.timestampUnit`（默认自动识别，可选按秒 / 按毫秒）。默认值与原「按量级猜」的
+  行为一致，升级后换算结果不变。
+- 纯前端读取：时间戳单元用共享模块 `config-client.cjs` 的 `useConfig` 读宿主配置，
+  工具视图把宿主 `api` 透传给单元；宿主不可达时回退到「自动识别」。
+- 视图常驻（keepAlive）时会订阅宿主配置变更事件并重新取值，配置页改完无需重开视图。
+- `client/units/timestamp/ts.cjs` 的 `parse(text, unit)` 支持强制单位，原自动判断保留为默认分支。
 
 ## 0.5.2 — 2026-12-12
 

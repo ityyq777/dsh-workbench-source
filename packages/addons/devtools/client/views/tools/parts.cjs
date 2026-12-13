@@ -163,6 +163,7 @@ function UnitHost(props) {
     h(Unit, {
       h: h,
       React: React,
+      api: m.api,
       lang: m.lang,
       active: true,
       stacked: props.stacked !== false,

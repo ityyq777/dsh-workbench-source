@@ -10,6 +10,9 @@
  */
 import { configDecl, bindHostConfig, loadConfig, configValues, configState, CONFIG_GROUPS, CONFIG_ITEMS } from "../../../packages/addons/tasks/lib/infra/config.js";
 import { normalizeConfigDecl, validateConfigDecl } from "../../../packages/shell/lib/config/config-center.js";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
 
 function assert(cond, msg) { if (!cond) throw new Error("ASSERT: " + msg); }
 function eq(actual, expected, msg) {
@@ -23,9 +26,46 @@ const declared = configDecl();
 validateConfigDecl("tasks", declared); // 不合法会直接抛错，消息里带具体项
 // 声明是统一的 nodes 序列，宿主的注册与校验都会先归一化成 groups/items。
 const decl = normalizeConfigDecl("tasks", declared);
-assert(decl.groups.length === CONFIG_GROUPS.length, "分组数量应与 CONFIG_GROUPS 一致");
-assert(decl.items.length === CONFIG_ITEMS.length, "配置项数量应与 CONFIG_ITEMS 一致");
-eq(decl.items.map((item) => item.key), CONFIG_ITEMS.map((item) => item.id), "声明项的 key 应与旧 id 一一对应");
+// 分组重组后的形状写死：13 组 / 23 项，id、parent、直属项都不许漂。
+assert(decl.groups.length === 13, "分组应恰好 13 个（实际 " + decl.groups.length + "）");
+assert(decl.items.length === 23, "配置项应恰好 23 条（实际 " + decl.items.length + "）");
+// 顶层顺序就是配置页卡片顺序：界面 → 列表与分页 → 新建表单 → 统计 → 数据表。
+eq(decl.groups.filter((group) => !group.parent).map((group) => group.key), ["ui", "list", "form", "stats", "data"], "顶层分组顺序");
+// 每个分组直接承载哪些项：直属项超过 3 条只允许 stats.recent（四张最近清单各一条配额）。
+const directKeys = {};
+for (const item of decl.items) (directKeys[item.group] ||= []).push(item.key);
+const layout = decl.groups.map((group) => [group.key, group.parent || null, directKeys[group.key] || []]);
+layout.sort((a, b) => a[0].localeCompare(b[0]));
+eq(layout, [
+  ["data", null, ["data.pageSize", "data.showSystemColumns", "data.includeDeleted"]],
+  ["form", null, []],
+  ["form.defaults", "form", ["form.defaultPriority", "form.defaultDifficulty", "form.defaultTargetOffset"]],
+  ["form.tags", "form", ["form.autoCreateTags"]],
+  ["list", null, ["list.pageSize", "list.sort"]],
+  ["stats", null, []],
+  ["stats.display", "stats", ["stats.sections", "stats.showKpi", "stats.top"]],
+  ["stats.recent", "stats", ["stats.recentPublishLimit", "stats.recentDoneLimit", "stats.recentShutdownLimit", "stats.recentClaimedLimit"]],
+  ["stats.time", "stats", ["stats.range", "stats.weekStartsOn"]],
+  ["ui", null, []],
+  ["ui.feedback", "ui", ["ui.confirmDelete"]],
+  ["ui.page", "ui", ["ui.pageTransparent", "ui.bodyMode"]],
+  ["ui.view", "ui", ["ui.defaultPreset", "ui.expandDepth"]],
+], "分组 id、parent 与直属项必须与重组后的声明一致");
+eq(decl.groups.map((group) => group.key), CONFIG_GROUPS.map((group) => group.id), "声明分组应与 CONFIG_GROUPS 同源同序");
+eq(decl.items.map((item) => item.key), CONFIG_ITEMS.map((item) => item.id), "声明项的 key 应与 CONFIG_ITEMS 同源同序");
+// 真建树：配置页根层只剩 5 张顶层卡片，容器卡片的「N 项」是整棵子树的合计。
+const Tree = require("../../../packages/shell/client/pages/config/config-tree.cjs");
+const tree = Tree.buildTree(decl.groups, decl.items, { lang: "zh" });
+eq(tree.roots.map((node) => [node.key, node.title, node.count]), [
+  ["ui", "界面", 5],
+  ["list", "列表与分页", 2],
+  ["form", "新建表单", 4],
+  ["stats", "统计", 9],
+  ["data", "数据表", 3],
+], "配置页根层卡片与子树项数");
+eq(Tree.findNode(tree, "ui").children.map((node) => [node.key, node.count]), [["ui.page", 2], ["ui.view", 2], ["ui.feedback", 1]], "界面子分组");
+eq(Tree.findNode(tree, "form").children.map((node) => [node.key, node.count]), [["form.defaults", 3], ["form.tags", 1]], "新建表单子分组");
+eq(Tree.findNode(tree, "stats").children.map((node) => [node.key, node.count]), [["stats.time", 2], ["stats.display", 3], ["stats.recent", 4]], "统计子分组");
 const byKey = new Map(decl.items.map((item) => [item.key, item]));
 for (const item of decl.items) {
   assert(typeof item.name === "string" && item.name.length > 0, item.key + " 缺少中文名");
@@ -153,7 +193,7 @@ const setSnapshot = await invoke("wb.configCenterSet", { domain: "wb-addon-tasks
 eq(setSnapshot.values["ui.bodyMode"], "text", "wb.configCenterSet 应写进宿主配置中心");
 const live = await invoke("wb.configCenterGet", { domain: "wb-addon-tasks" });
 eq(live.values["ui.bodyMode"], "text", "wb.configCenterGet 应返回宿主快照");
-assert(live.declared.items.length === CONFIG_ITEMS.length, "wb.configCenterGet 应带宿主声明");
+assert(live.declared.items.length === 23, "wb.configCenterGet 应带 23 条宿主声明（实际 " + live.declared.items.length + "）");
 
 // 方案：新建生效 → 切回默认 → 值回到默认
 const created = await invoke("wb.configCenterSchemeCreate", { domain: "wb-addon-tasks", name: "联调方案", from: "current" });

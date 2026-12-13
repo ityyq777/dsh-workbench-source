@@ -4,8 +4,8 @@
  *
  * 安全边界（这里是整个插件里明文唯一可能出现的地方）：
  * 1. 明文只活在弹层打开期间的 state 里，关闭即清空；不写日志、不进 URL、不提到模块级变量。
- * 2. 停留上限 30 秒：到点自动收回明文，并在列表页留一句「明文已自动隐藏」；
- *    倒计时可见，点「继续显示」可重新计满 30 秒（不是无限续期）。
+ * 2. 停留上限默认 30 秒（工作台配置页「明文显示」分组可调）：到点自动收回明文，并在列表页
+ *    留一句「明文已自动隐藏」；倒计时可见，点「继续显示」重新计满一遍（不是无限续期）。
  * 3. 切到后台（visibilitychange 变 hidden）立即收回，不等倒计时。
  * 4. 复制后提示用「清空剪贴板」，点击才写空串；不在后台偷偷改剪贴板内容。
  * 5. 只看不承诺防截屏：截屏/共享屏幕由用户自己避免，弹层里只做文字提醒。
@@ -20,8 +20,12 @@
 var Dialog = require("./dialog.cjs").Dialog;
 var AskPassphrase = require("./ask-passphrase.cjs");
 var N = require("./notice.cjs");
+var ConfigClient = require("../../../lib/config-client.cjs");
 
-/** 明文停留上限（秒）与倒计时步长。 */
+/**
+ * 明文停留上限（秒）的声明默认值；实际值从宿主配置中心「明文显示」分组读，
+ * 宿主不可用时回落到这里，行为与升级前一致。
+ */
 var AUTO_HIDE_SECONDS = 30;
 var TICK_MS = 1000;
 /** 面板层的固定 id：同一时刻只允许一层明文面板，解锁后也能精确地关掉它。 */
@@ -48,6 +52,24 @@ module.exports = function useReveal(ctx) {
   var noteS = React.useState(""); // 复制结果 / 无剪贴板时的回退提示
   var busyS = React.useState(false);
   var leftS = React.useState(0); // 倒计时剩余秒数
+  var autoHideS = React.useState(AUTO_HIDE_SECONDS); // 明文停留上限（秒），可被配置覆盖
+  var autoHide = autoHideS[0];
+
+  // 读宿主配置：只在挂载时读一次，读不到（宿主未就绪/请求失败）就沿用声明默认值。
+  React.useEffect(function () {
+    var alive = true;
+    ConfigClient.readConfig(api, "vault", { "vault.autoHideSeconds": AUTO_HIDE_SECONDS })
+      .then(function (values) {
+        if (!alive) return;
+        var secs = Number(values["vault.autoHideSeconds"]);
+        // 只接受合法区间：5–300 秒，与配置声明的 min/max 一致。
+        if (Number.isInteger(secs) && secs >= 5 && secs <= 300) autoHideS[1](secs);
+      })
+      .catch(function () {
+        // 读不到配置不打扰用户：沿用声明默认值即可（明文照常显示）。
+      });
+    return function () { alive = false; };
+  }, [api]);
 
   // 面板的 render 闭包在 push 那一刻定型，之后不会随视图重渲染更新；
   // 所以明文、剩余秒数、提示都镜像到 ref，面板只读 ref。
@@ -83,18 +105,18 @@ module.exports = function useReveal(ctx) {
     }
   }
 
-  /** 重新计满 30 秒：打开明文与点「继续显示」走同一段。 */
+  /** 重新计满停留时长：打开明文与点「继续显示」走同一段。 */
   function arm() {
     clearTimers();
-    leftRef.current = AUTO_HIDE_SECONDS;
-    leftS[1](AUTO_HIDE_SECONDS);
+    leftRef.current = autoHide;
+    leftS[1](autoHide);
     timers.current.tick = setInterval(function () {
       leftRef.current = Math.max(0, leftRef.current - 1);
       leftS[1](leftRef.current);
     }, TICK_MS);
     timers.current.auto = setTimeout(function () {
       hide("auto");
-    }, AUTO_HIDE_SECONDS * TICK_MS);
+    }, autoHide * TICK_MS);
   }
 
   /** 复制后关闭弹层时顺手清空剪贴板（尽力而为，失败不打扰用户）。 */

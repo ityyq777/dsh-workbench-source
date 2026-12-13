@@ -4,8 +4,8 @@
  * 支持 token 与 HMAC-SHA256 两种鉴权，带时间窗、重放缓存、IP 允许列表与按来源限流。
  */
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
+import { configValues } from "../infra/config.js";
 
-const MAX_BODY = 256 * 1024;
 const rateBySource = new Map();
 const seenBySource = new Map();
 
@@ -161,7 +161,9 @@ export const webhookDriver = {
     if (!ipAllowed(ip, config.ipAllowlist)) throw fail("来源 IP 不在允许列表：" + ip, 403);
     checkRate(source, config);
     const raw = Buffer.from(req.body || []).toString("utf8");
-    if (raw.length > MAX_BODY) throw fail("webhook body 超过 256KB", 413);
+    const maxBodyKb = Number(configValues()["connector.webhookMaxBodyKb"]) || 256;
+    const maxBody = maxBodyKb * 1024;
+    if (raw.length > maxBody) throw fail("webhook body 超过 " + Math.round(maxBody / 1024) + "KB", 413);
     if (config.authMode === "hmac") {
       verifyHmac(req, Object.assign({}, config, { __sourceId: source.id }), secret, raw);
     } else {

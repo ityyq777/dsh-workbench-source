@@ -4217,6 +4217,22 @@ var require_state3 = __commonJS({
   }
 });
 
+// wb-shared:config-client
+var require_config_client = __commonJS({
+  "wb-shared:config-client"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aconfig-client \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 3) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "config-client")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 config-client\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["config-client"];
+  }
+});
+
 // packages/addons/contacts/client/views/importExport/wide.cjs
 var require_wide3 = __commonJS({
   "packages/addons/contacts/client/views/importExport/wide.cjs"(exports2, module2) {
@@ -4225,10 +4241,15 @@ var require_wide3 = __commonJS({
     var h = React.createElement;
     var C = require_common();
     var state = require_state3();
+    var configClient = require_config_client();
+    var CFG_FALLBACK = { "contacts.importLimit": 500, "contacts.exportLimit": 200 };
     module2.exports = function ImportWide(props) {
       var store = state.storeFor(props.api);
       var st = store.state;
       store.useStore(React);
+      var cfg = configClient.useConfig(props.api, "contacts", CFG_FALLBACK, React);
+      var importMax = Number(cfg.values["contacts.importLimit"]) || 500;
+      var exportMax = Number(cfg.values["contacts.exportLimit"]) || 200;
       return h(
         "div",
         { className: "wbct-shell wbct-wide-shell", "data-variant": "wide" },
@@ -4240,7 +4261,7 @@ var require_wide3 = __commonJS({
             "section",
             { className: "wbct-section" },
             h("h3", null, "\u5BFC\u5165 vCard"),
-            h("p", { className: "wbct-muted" }, "\u7C98\u8D34 vCard 3.0 \u6587\u672C\uFF1B\u6BCF\u5F20\u5361\u7247\u9700\u6709 FN \u4E0E\u81F3\u5C11\u4E00\u4E2A EMAIL/TEL/URL\u3002\u6700\u591A 500 \u6761\u3002"),
+            h("p", { className: "wbct-muted" }, "\u7C98\u8D34 vCard 3.0 \u6587\u672C\uFF1B\u6BCF\u5F20\u5361\u7247\u9700\u6709 FN \u4E0E\u81F3\u5C11\u4E00\u4E2A EMAIL/TEL/URL\u3002\u6700\u591A " + importMax + " \u6761\u3002"),
             h("textarea", { className: "wbct-input wbct-code", rows: 8, value: st.text, "aria-label": "vCard \u6587\u672C", placeholder: "BEGIN:VCARD...", onChange: function(e) {
               store.setText(e.target.value);
             } }),
@@ -4256,7 +4277,7 @@ var require_wide3 = __commonJS({
             h("h3", null, "\u5BFC\u51FA vCard"),
             h(C.Btn, { h, onClick: function() {
               store.exportAll();
-            } }, "\u5BFC\u51FA\u5168\u90E8\uFF08\u6700\u591A 200 \u6761\uFF09"),
+            } }, "\u5BFC\u51FA\u5168\u90E8\uFF08\u6700\u591A " + exportMax + " \u6761\uFF09"),
             h("textarea", { className: "wbct-input wbct-code", rows: 10, value: st.out, readOnly: true, "aria-label": "\u5BFC\u51FA\u7684 vCard" })
           )
         )
@@ -4275,10 +4296,14 @@ var require_narrow3 = __commonJS({
     var icons = require_icons2();
     var statePanel = require_state_panel();
     var state = require_state3();
+    var configClient = require_config_client();
+    var CFG_FALLBACK = { "contacts.importLimit": 500 };
     module2.exports = function ImportNarrow(props) {
       var store = state.storeFor(props.api);
       var st = store.state;
       store.useStore(React);
+      var cfg = configClient.useConfig(props.api, "contacts", CFG_FALLBACK, React);
+      var importMax = Number(cfg.values["contacts.importLimit"]) || 500;
       function back() {
         store.go("pick");
       }
@@ -4317,7 +4342,7 @@ var require_narrow3 = __commonJS({
               store.importText();
             }
           },
-          h("p", { className: "wbct-muted" }, "\u7C98\u8D34 vCard 3.0 \u6587\u672C\uFF1B\u6BCF\u5F20\u5361\u7247\u9700\u6709 FN \u4E0E\u81F3\u5C11\u4E00\u4E2A EMAIL/TEL/URL\uFF0C\u6700\u591A 500 \u6761\u3002"),
+          h("p", { className: "wbct-muted" }, "\u7C98\u8D34 vCard 3.0 \u6587\u672C\uFF1B\u6BCF\u5F20\u5361\u7247\u9700\u6709 FN \u4E0E\u81F3\u5C11\u4E00\u4E2A EMAIL/TEL/URL\uFF0C\u6700\u591A " + importMax + " \u6761\u3002"),
           h("textarea", { className: "wbct-input wbct-code", rows: 12, value: st.text, "aria-label": "vCard \u6587\u672C", placeholder: "BEGIN:VCARD...", onChange: function(e) {
             store.setText(e.target.value);
           } }),
@@ -4594,7 +4619,7 @@ var GLYPHS = require_icons2().ICONS;
   ensureStyles();
   host.registerAddon({
     id: "wb-addon-contacts",
-    version: "0.1.31",
+    version: "0.2.0",
     icon: GLYPHS["users"],
     views: [
       {

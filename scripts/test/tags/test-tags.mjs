@@ -267,8 +267,20 @@ const declared = configMod.configDecl();
 validateConfigDecl("wb-addon-tags", declared);
 // 声明是一条 nodes 序列，宿主的注册与校验都会先归一化成 groups/items。
 const decl = normalizeConfigDecl("wb-addon-tags", declared);
-assert(decl.groups.length === 9 && decl.items.length === 14, "配置声明 9 组 14 项：" + decl.groups.length + "/" + decl.items.length);
-assert(decl.groups.filter((g) => !g.parent).length === 4, "顶层分组 4 个（界面 / 列表 / 统计 / 数据）");
+assert(decl.groups.length === 10 && decl.items.length === 14, "配置声明 10 组 14 项：" + decl.groups.length + "/" + decl.items.length);
+assert(decl.groups.filter((g) => !g.parent).length === 4, "顶层分组 4 个（界面 / 列表 / 统计 / 数据表）");
+// 分组细分规则：每个分组直接承载 ≤3 项、层级 ≤2 级、容器不能只挂一个子组。
+const parents = new Map(decl.groups.map((g) => [g.key, g.parent || ""]));
+for (const group of decl.groups) {
+  const own = decl.items.filter((item) => item.group === group.key).length;
+  assert(own <= 3, "分组直属条目不超过 3：" + group.key + " -> " + own);
+  const kids = decl.groups.filter((g) => g.parent === group.key);
+  assert(own > 0 || kids.length !== 1, "容器不能只挂一个子组：" + group.key);
+  let depth = 1;
+  let cursor = group.parent;
+  while (cursor) { depth += 1; cursor = parents.get(cursor); }
+  assert(depth <= 3, "分组层级不超过 3：" + group.key + " -> " + depth);
+}
 const byKey = Object.fromEntries(decl.items.map(function (item) { return [item.key, item]; }));
 assert(byKey["ui.confirmDelete"].uiType === "switch" && byKey["ui.confirmDelete"].valueType === "boolean", "bool → switch/boolean");
 assert(byKey["stats.staleDays"].uiType === "slider" && byKey["stats.staleDays"].valueType === "number", "int → slider/number");
@@ -321,7 +333,7 @@ mod.apply({
 });
 assert(seenDefs.length === 1, "apply 注册了一个域");
 const def = seenDefs[0];
-assert(def.config && Array.isArray(def.config.nodes) && def.config.nodes.length === 23, "registerDomain 带上 config 声明（9 组 14 项 = 23 个节点）");
+assert(def.config && Array.isArray(def.config.nodes) && def.config.nodes.length === 24, "registerDomain 带上 config 声明（10 组 14 项 = 24 个节点）");
 assert(def.views.every(function (v) { return v.id !== "config"; }), "插件不再声明 config 视图");
 assert(def.sync.tables.every(function (t) { return t.name !== "tag_config_scheme"; }), "同步声明不含旧配置表");
 assert(def.tables.indexOf("tag_config_scheme") === -1, "域表清单不含旧配置表");

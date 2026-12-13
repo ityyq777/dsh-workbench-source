@@ -29,7 +29,10 @@ const F = require(path.join(root, 'packages/addons/calendar/client/ui/format.cjs
 const store = require(path.join(root, 'packages/addons/calendar/client/views/events/store.cjs'));
 
 const TODAY = F.todayKey();
-const DAY2 = F.addDays(TODAY, 2);
+// 日期条只铺「今天所在的自然周」，TODAY+2 在周五~周日会落到下一周，
+// 断言就会随星期几漂移（周日跑必红）。取窗口内除今天之外的另一天，优先今天之后。
+const WEEK = F.weekDays(TODAY);
+const DAY2 = WEEK.find((day) => day > TODAY) || WEEK.find((day) => day < TODAY) || F.addDays(TODAY, 2);
 const DAY30 = F.addDays(TODAY, 30);
 
 /** 同一天 9:00 起四件相互重叠的事件：用来验证「最多两列 + 折成 +N」。 */
@@ -167,7 +170,7 @@ test('窄壳：首屏渲染日期条 + 当日议程，点窗口内日期不重�
 
   // 窗口内的另一天：只换选中日，不重新取数。
   const chip = chipFor(tree, DAY2);
-  assert.ok(chip, '日期条上有 +2 天的 chip');
+  assert.ok(chip, '日期条上有窗口内另一天的 chip');
   tree = await click(chip);
   const snapshot = store.get();
   assert.equal(snapshot.anchor, DAY2, '选中日期落到壳之上的状态');

@@ -1,5 +1,12 @@
 /** 日历域引擎：本地日历、事件、参与人、提醒；RRULE 只存原文，不展开。 */
 import { calRow, eventRow, newId, now } from "../db/db.js";
+import { configValues } from "../infra/config.js";
+
+/** 默认事件跨度（毫秒）：取自配置项 calendar.defaultDuration，默认 60 分钟，读坏了退回 60。 */
+function defaultSpanMs() {
+  const minutes = Number(configValues()["calendar.defaultDuration"]);
+  return (Number.isFinite(minutes) && minutes > 0 ? minutes : 60) * 60000;
+}
 
 export function createCalendar({ db, host, log }) {
   const one = (sql, ...args) => db.prepare(sql).get(...args);
@@ -128,7 +135,7 @@ export function createCalendar({ db, host, log }) {
     const title = String(input.title || "").trim();
     if (!title) throw new Error("事件标题不能为空");
     const startAt = Number(input.startAt);
-    const endAt = Number(input.endAt ?? startAt + 3600000);
+    const endAt = Number(input.endAt ?? startAt + defaultSpanMs());
     if (!Number.isFinite(startAt) || !Number.isFinite(endAt) || endAt < startAt) throw new Error("事件时间不合法");
     const id = newId("evt");
     db.exec("BEGIN");
@@ -197,7 +204,7 @@ export function createCalendar({ db, host, log }) {
     const title = String((ev && ev.title) || "").trim();
     if (!title) throw new Error("事件标题不能为空");
     const startAt = Number(ev.startAt);
-    const endAt = Number(ev.endAt ?? startAt + 3600000);
+    const endAt = Number(ev.endAt ?? startAt + defaultSpanMs());
     if (!Number.isFinite(startAt) || !Number.isFinite(endAt) || endAt < startAt) throw new Error("事件时间不合法");
     const backupId = typeof ev.id === "string" ? ev.id.trim() : "";
     let local = backupId ? one("SELECT * FROM calendar_event WHERE id=?", backupId) : null;

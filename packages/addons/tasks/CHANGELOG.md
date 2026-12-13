@@ -1,7 +1,17 @@
 # 任务插件 CHANGELOG
 
-> 包名：`dsh-workbench-tasks`；当前版本：5.20.7（以 `package.json` 为准）。
+> 包名：`dsh-workbench-tasks`；当前版本：5.20.8（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 5.20.8 — 2026-12-13
+
+配置页的 tasks 分组重新归纳：7 组扩到 13 组，顶层 5 张卡片、第二层按对象用途继续拆分，配置项 key 与取值一律未动。
+
+- 顶层顺序改为「界面 / 列表与分页 / 新建表单 / 统计 / 数据表」。原来的 `list` 容器与 `list.rows` 子组合并成单个顶层 `list`（列表与分页），不再先点进空容器才看到两项。
+- 界面拆成 `ui.page`（页面外观）、`ui.view`（列表默认视图）、`ui.feedback`（操作反馈）；新建拆成 `form.defaults`（字段默认值）、`form.tags`（标签处理）；统计拆成 `stats.time`（时间口径）、`stats.display`（展示内容）、`stats.recent`（最近任务配额）。每个分组直属条目不超过 3 条。
+- `stats.recent` 保留 4 条配额（发布 / 完成 / 关闭 / 接取）：四个「最近」区块各对应一条，且都随 `stats.sections` 的条件联动，拆开会让同一区块的设置分散到两处，作为批准的例外保留。
+- 分组 id 与标题只影响展示；23 个配置项的 id、类型、默认值、范围、选项与条件均未改动，用户已保存的覆盖值不受影响。
+- 回归：`scripts/test/tasks-form/test-tasks-config.mjs` 写死 13 组 / 23 项的分组 id、parent、直属项与配置页根层卡片，并继续校验声明与 `CONFIG_GROUPS` / `CONFIG_ITEMS` 同源同序。
 
 ## 5.20.7 — 2026-12-12
 

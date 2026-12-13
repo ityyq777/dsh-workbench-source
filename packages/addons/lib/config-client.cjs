@@ -76,9 +76,15 @@ function fetchHost(action, args) {
 /** 调宿主 action：有 api.call 走它（宿主客户端已把 wb.* 路由到 wb-shell），否则直连 HTTP。 */
 function callHost(api, action, args) {
   if (api && typeof api.call === "function") {
-    return Promise.resolve(api.call(action, args)).catch(function (error) {
-      return { ok: false, error: String((error && error.message) || error) };
-    });
+    // api.call 可能同步抛（动作未注册、宿主路由缺失、测试替身只认本域 action）：
+    // 包一层，把它变成「失败回执」而不是让渲染期同步崩掉。
+    try {
+      return Promise.resolve(api.call(action, args)).catch(function (error) {
+        return { ok: false, error: String((error && error.message) || error) };
+      });
+    } catch (error) {
+      return Promise.resolve({ ok: false, error: String((error && error.message) || error) });
+    }
   }
   if (typeof fetch !== "function") return Promise.reject(new Error("当前环境没有 fetch，读不到宿主配置中心"));
   return fetchHost(action, args);

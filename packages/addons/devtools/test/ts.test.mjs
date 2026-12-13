@@ -24,6 +24,19 @@ test("负数与小数秒", () => {
   assert.equal(ts.parse("1700000000.5").ms, 1700000000500);
 });
 
+test("强制单位：按秒/按毫秒时不按量级猜", () => {
+  // 1700000000000 默认按毫秒；强制按秒时同串应被当成秒（年份越界则直接报错，不再猜）。
+  assert.equal(ts.parse("1700000000000", "ms").ms, 1700000000000);
+  assert.equal(ts.parse("1700000000000", "ms").unit, "ms");
+  assert.equal(ts.parse("1700000000", "s").unit, "s");
+  assert.equal(ts.parse("1700000000", "s").ms, 1700000000000);
+  // 把 10 位秒数当毫秒：1970-01-01 附近，仍合法。
+  assert.equal(ts.parse("1700000000", "ms").ms, 1700000000);
+  // auto 与不传等价。
+  assert.equal(ts.parse("1700000000", "auto").unit, "s");
+  assert.equal(ts.parse("1700000000000", "auto").unit, "ms");
+});
+
 test("本地日期时间按本地时区解析", () => {
   const out = ts.parse("2023-11-15 08:30:00");
   assert.equal(out.ok, true);

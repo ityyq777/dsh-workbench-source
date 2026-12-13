@@ -21,13 +21,15 @@ export const DOMAIN = "wb-addon-mail";
 export const SCHEMA_VERSION = 1;
 
 // 配置节点表（唯一事实源）：数组顺序就是宿主配置页的渲染顺序——组是卡片、项是行。
-// 分组按「顶层 3 个、最深 3 层」组织：parent 指向同域另一个分组的 id，缺省的即顶层；
+// 分组按「顶层 3 个、最深 2 层」组织：parent 指向同域另一个分组的 id，缺省的即顶层；
 // 配置项的 group 只指向分组 id，分组本身既可以有子分组，也可以有直属项。
 // 每个组节点后面紧跟它的直属项，于是父组在前、子组在后，项跟着自己的组。
+// 分组 id 与标题只决定展示位置，配置项的 key 才是用户覆盖值的存储键，所以分组可以自由拆并。
 export const CONFIG_NODES = [
-  // 阅读与显示是纯容器（没有直属项），把与「看信」有关的四个组收在它下面。
-  { kind: "group", id: "reading", zh: "阅读与显示", en: "Reading & display" },
-  { kind: "group", id: "display", zh: "显示", en: "Display", parent: "reading" },
+  // 阅读与显示是纯容器（没有直属项），把与「看信」有关的四个组收在它下面：
+  // 正文怎么显示 → 图片怎么加载 → 阅读时怎么标已读 → 列表一次加载多少。
+  { kind: "group", id: "reading", zh: "阅读与显示", en: "Reading & Display" },
+  { kind: "group", id: "display", zh: "正文显示", en: "Message Body", parent: "reading" },
   {
     kind: "item",
     // 底色归属主自己：宿主进邮件页时读这一项，true 才把页面外壳换成只剩主题底层。
@@ -51,8 +53,8 @@ export const CONFIG_NODES = [
     hintZh: "original 表示按发件方原设计配色（浅色邮件用浅纸面、深色邮件用深色纸面）；app 表示正文跟随界面主题。单封邮件也可以在阅读区页头临时切换。",
     hintEn: "original keeps the sender's own colour scheme; app follows the app theme. Each mail can also be toggled in the reader header.",
   },
-  // 远程图片跟原信排版是一件事（它的 condition 依赖 display.html），所以挂在「显示」之下。
-  { kind: "group", id: "images", zh: "图片", en: "Images", parent: "display" },
+  // 远程图片单独成组：它既是隐私开关（condition 依赖 display.html），也常被单独关掉。
+  { kind: "group", id: "images", zh: "远程图片", en: "Remote Images", parent: "reading" },
   {
     kind: "item",
     id: "images.remote", condition: { dependent_config_key: "display.html", condition_value: true }, group: "images", type: "bool", surface: "ui", apply: "mount", default: true,
@@ -60,7 +62,7 @@ export const CONFIG_NODES = [
     hintZh: "打开即按原信显示图片；关闭后图片换成占位，每封可临时点「显示图片」。注意加载远程图片会让发件方知道你何时、从哪个 IP 读了这封信。",
     hintEn: "Images load as the sender wrote them. When off, images are blocked and you can reveal them per mail. Loading remote images tells the sender when and from which IP you read it.",
   },
-  { kind: "group", id: "read", zh: "阅读", en: "Reading", parent: "reading" },
+  { kind: "group", id: "read", zh: "阅读行为", en: "Reading Behaviour", parent: "reading" },
   {
     kind: "item",
     id: "read.autoSeen", group: "read", type: "bool", surface: "ui", apply: "mount", default: true,
@@ -68,7 +70,7 @@ export const CONFIG_NODES = [
     hintZh: "打开一封信即回写已读；关闭后需要手动点「标为已读」。",
     hintEn: "Opening a mail marks it read; when off you mark it read manually.",
   },
-  { kind: "group", id: "list", zh: "列表", en: "List", parent: "reading" },
+  { kind: "group", id: "list", zh: "列表分页", en: "List Pagination", parent: "reading" },
   {
     kind: "item",
     id: "list.pageSize", group: "list", type: "int", surface: "ui", apply: "mount", default: 20, min: 10, max: 50,
@@ -76,25 +78,29 @@ export const CONFIG_NODES = [
     hintZh: "列表一次加载多少封，也作为每次抓取新信的封数（10–50）。",
     hintEn: "How many mails load at a time and how many are fetched per sync (10–50).",
   },
-  // 自动同步与诊断各自独立，保持为顶层分组，直接挂自己的配置项。
-  { kind: "group", id: "autosync", zh: "自动同步", en: "Auto-sync" },
+  // 自动同步按「什么时候收 → 多久收一次 → 收到要不要提醒」拆成三个子组，
+  // 顶层容器本身不带条目，只做导航。
+  { kind: "group", id: "sync", zh: "自动同步", en: "Auto-Sync" },
+  { kind: "group", id: "sync.trigger", zh: "自动收取时机", en: "When to Fetch", parent: "sync" },
   {
     kind: "item",
-    id: "autosync.enabled", group: "autosync", type: "bool", surface: "ui", apply: "background", default: true,
+    id: "autosync.enabled", group: "sync.trigger", type: "bool", surface: "ui", apply: "background", default: true,
     zh: "自动收取新邮件", en: "Fetch new mail automatically",
     hintZh: "默认开启：邮件插件在后台按下面的方式检查收件箱，发现新信就抓取信头并提醒。保险箱锁着时不会执行——后台同步不需要、也不会保存你的密码明文。",
     hintEn: "On by default: the mail add-on checks the inbox in the background and fetches new messages. Nothing runs while the credential vault is locked; the background never caches your password.",
   },
   {
     kind: "item",
-    id: "autosync.onUnlock", condition: { dependent_config_key: "autosync.enabled", condition_value: true }, group: "autosync", type: "bool", surface: "ui", apply: "background", default: true,
+    id: "autosync.onUnlock", condition: { dependent_config_key: "autosync.enabled", condition_value: true }, group: "sync.trigger", type: "bool", surface: "ui", apply: "background", default: true,
     zh: "解锁保险箱后立即同步", en: "Sync right after the vault unlocks",
     hintZh: "默认开启：保险箱解锁的那一刻立即同步一轮，不必等定时器。关掉后解锁不再触发同步，仍按「同步方式」收信。",
     hintEn: "On by default: one sync round starts as soon as the vault unlocks. Turn it off to rely only on the sync method above.",
   },
+  // 同步方式决定间隔的含义，所以排在间隔之前。
+  { kind: "group", id: "sync.schedule", zh: "同步节奏", en: "Sync Cadence", parent: "sync" },
   {
     kind: "item",
-    id: "autosync.mode", condition: { dependent_config_key: "autosync.enabled", condition_value: true }, group: "autosync", type: "multi", surface: "ui", apply: "background", default: "interval",
+    id: "autosync.mode", condition: { dependent_config_key: "autosync.enabled", condition_value: true }, group: "sync.schedule", type: "multi", surface: "ui", apply: "background", default: "interval",
     values: ["interval", "idle"],
     valueLabels: {
       interval: { zh: "定时循环", en: "Interval" },
@@ -106,14 +112,15 @@ export const CONFIG_NODES = [
   },
   {
     kind: "item",
-    id: "autosync.intervalSec", condition: { dependent_config_key: "autosync.enabled", condition_value: true }, group: "autosync", type: "int", surface: "ui", apply: "background", default: 300, min: 60, max: 1800,
+    id: "autosync.intervalSec", condition: { dependent_config_key: "autosync.enabled", condition_value: true }, group: "sync.schedule", type: "int", surface: "ui", apply: "background", default: 300, min: 60, max: 1800,
     zh: "定时间隔（秒）", en: "Interval (seconds)",
     hintZh: "定时循环的间隔，60–1800 秒。太短会被服务商限流；IMAP 推送模式下它仍是兜底检查周期。",
     hintEn: "Seconds between checks, 60–1800. Very short intervals may be throttled; in IMAP push mode this stays as a safety net.",
   },
+  { kind: "group", id: "sync.notify", zh: "新邮件通知", en: "New-Mail Notices", parent: "sync" },
   {
     kind: "item",
-    id: "autosync.notify", condition: { dependent_config_key: "autosync.enabled", condition_value: true }, group: "autosync", type: "bool", surface: "ui", apply: "background", default: true,
+    id: "autosync.notify", condition: { dependent_config_key: "autosync.enabled", condition_value: true }, group: "sync.notify", type: "bool", surface: "ui", apply: "background", default: true,
     zh: "新邮件通知（推事件给订阅方）", en: "Publish new mail events for subscribers",
     hintZh: "自动抓到的新邮件会推一条事件进宿主事件队列，订阅了该事件的消息插件会留一条提醒（同一批新信只提醒一次）。",
     hintEn: "Each batch of new mail is pushed onto the host event queue; any subscriber (e.g. the messages add-on) turns it into one notice.",

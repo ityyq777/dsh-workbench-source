@@ -522,7 +522,8 @@
       ],
       "files": {
         "index.js": "index.js",
-        "client.js": "client.js"
+        "client.js": "client.js",
+        "infra/config.js": "infra/config.js"
       }
     },
     "devtools/client": {

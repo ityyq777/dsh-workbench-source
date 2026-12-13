@@ -10861,14 +10861,14 @@ var require_ts = __commonJS({
         return "";
       }
     }
-    function parse(text) {
+    function parse(text, unit) {
       var raw = String(text == null ? "" : text).trim();
       if (!raw) return { ok: false, empty: true, error: "empty" };
       if (/^[+-]?\d+(?:\.\d+)?$/.test(raw)) {
         var num = Number(raw);
         if (!isFinite(num)) return { ok: false, error: "bad-number" };
         var magnitude = Math.abs(num);
-        var isSeconds = magnitude < 1e11;
+        var isSeconds = unit === "s" ? true : unit === "ms" ? false : magnitude < 1e11;
         var ms = Math.round(isSeconds ? num * 1e3 : num);
         if (!isFinite(new Date(ms).getTime())) return { ok: false, error: "out-of-range" };
         return { ok: true, ms, unit: isSeconds ? "s" : "ms" };
@@ -10915,6 +10915,22 @@ var require_ts = __commonJS({
   }
 });
 
+// wb-shared:config-client
+var require_config_client = __commonJS({
+  "wb-shared:config-client"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aconfig-client \u65E0\u6CD5\u52A0\u8F7D");
+    if (t.version !== 3) {
+      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "config-client")) {
+      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 config-client\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["config-client"];
+  }
+});
+
 // packages/addons/devtools/client/units/timestamp/index.cjs
 var require_timestamp = __commonJS({
   "packages/addons/devtools/client/units/timestamp/index.cjs"(exports2, module2) {
@@ -10925,6 +10941,7 @@ var require_timestamp = __commonJS({
     var i18n = require_i18n();
     var session = require_session();
     var copyText = require_clipboard().copyText;
+    var configClient = require_config_client();
     var RELATIVE_UNIT = { second: "tsSecond", minute: "tsMinute", hour: "tsHour", day: "tsDay" };
     module2.exports = function TimestampUnit(props) {
       var h = props.h || React2.createElement;
@@ -10933,6 +10950,26 @@ var require_timestamp = __commonJS({
       var [text, setText] = session.useStored(React2, "timestamp.text", "");
       var [copied, setCopied] = React2.useState("");
       var [tick, setTick] = React2.useState(0);
+      var cfg = configClient.useConfig(props.api, "devtools", { "devtools.timestampUnit": "auto" });
+      var [tsUnit, setTsUnit] = React2.useState(cfg.values["devtools.timestampUnit"] || "auto");
+      React2.useEffect(
+        function() {
+          setTsUnit(cfg.values["devtools.timestampUnit"] || "auto");
+        },
+        [cfg.values["devtools.timestampUnit"]]
+      );
+      React2.useEffect(
+        function() {
+          if (!props.api) return void 0;
+          return configClient.subscribeConfigChange(props.api, "devtools", function() {
+            configClient.readConfig(props.api, "devtools", { "devtools.timestampUnit": "auto" }).then(function(values) {
+              setTsUnit(values["devtools.timestampUnit"] || "auto");
+            }, function() {
+            });
+          });
+        },
+        [props.api]
+      );
       React2.useEffect(
         function() {
           var timer = setInterval(function() {
@@ -10948,9 +10985,9 @@ var require_timestamp = __commonJS({
       );
       var parsed = React2.useMemo(
         function() {
-          return ts.parse(text);
+          return ts.parse(text, tsUnit);
         },
-        [text]
+        [text, tsUnit]
       );
       var nowMs = Date.now();
       var now = parsed.ok ? parsed.ms : 0;
@@ -11186,6 +11223,8 @@ var require_tools = __commonJS({
       });
       var runner = session.runnerOf(toolId);
       return {
+        // 单元组件要用宿主 api 读配置（如时间戳单位），这里透传下去。
+        api: props.api,
         lang,
         T,
         toolId,
@@ -11363,6 +11402,7 @@ var require_parts = __commonJS({
         h(Unit, {
           h,
           React: React2,
+          api: m.api,
           lang: m.lang,
           active: true,
           stacked: props.stacked !== false,
@@ -11745,7 +11785,7 @@ function withHost(Inner) {
 function definition() {
   return {
     id: ADDON_ID,
-    version: "0.5.2",
+    version: "0.6.0",
     icon: ui.ICONS["braces"],
     views: [
       {

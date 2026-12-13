@@ -1,7 +1,19 @@
 # 凭据保险箱插件 CHANGELOG
 
-> 包名：`dsh-workbench-vault`；当前版本：0.10.8（以 `package.json` 为准）。
+> 包名：`dsh-workbench-vault`；当前版本：0.11.0（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.11.0 — 2026-12-13
+
+保险箱开始向工作台统一配置页声明自己的可配置项：空闲自动锁定时长与明文显示时长不再是写死的常量。
+
+- 新增 `lib/infra/config.js`：`CONFIG_NODES` 声明「锁定」分组下的 `vault.idleMinutes`（默认 15 分钟，1–120）
+  与「明文显示」分组下的 `vault.autoHideSeconds`（默认 30 秒，5–300）；`configDecl()` 随 `registerDomain`
+  登记，`bindHostConfig(api)` 在 setup 里绑定宿主配置句柄，宿主未就绪时回落声明默认值。
+- `lib/domain/vault.js` 的 `touch()` 与 `status()` 改读 `idleTimeoutSec()`（配置值 × 60 秒），初始化与重建
+  写入 `vault_device.idle_timeout_sec` 时也用配置值；升级后默认行为与原来一致（15 分钟）。
+- 客户端 `client/ui/reveal.cjs` 的明文停留上限改为读宿主配置（共享 `lib/config-client.cjs` 的 `readConfig`），
+  倒计时与自动收回仍走同一段 `arm()`；宿主读不到配置时沿用 30 秒。`lib/client.js` 一并重建。
 
 ## 0.10.8 — 2026-12-12
 
@@ -298,4 +310,3 @@
 - 集合层（分组 ⊃ 集合 ⊃ 凭据）+ 七种通用凭据类型；密文与口令包裹上云，使用记录留本机。
 
 > 当前版本 0.7.41 的变更未写入原源码注释，按“原样迁移”原则不补写；发版时请在此追加。
-

@@ -1,7 +1,17 @@
 # 连接器插件 CHANGELOG
 
-> 包名：`dsh-workbench-connector`；当前版本：0.1.29（以 `package.json` 为准）。
+> 包名：`dsh-workbench-connector`；当前版本：0.2.0（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.2.0 — 2026-12-13
+
+- 新增宿主配置声明 `lib/infra/config.js`，把三项原写死在服务端的参数交给工作台配置页：
+  单来源保留条目上限 `connector.maxItems`（默认 5000）、失败退避上限
+  `connector.maxBackoffHours`（默认 6 小时）、Webhook 请求体上限
+  `connector.webhookMaxBodyKb`（默认 256KB）。默认值与原常量一致，升级后行为不变。
+- 读取点在服务端实时生效：`lib/domain/connector.js` 的入库截断与退避计算、
+  `lib/drivers/webhook.js` 的体积校验都改为读 `configValues()`，宿主改配置后下一轮轮询即生效。
+- 插件自带「设置」页的退避说明改为读同一份配置值（含窄档），不再写死「上限约 1 小时」；该页仍只读，没有重复的写入入口。
 
 ## 0.1.29 — 2026-12-12
 

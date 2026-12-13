@@ -10,11 +10,17 @@ var C = require("../../ui/common.cjs");
 var icons = require("../../ui/icons.cjs");
 var statePanel = require("../../../../lib/state-panel.cjs");
 var state = require("./state.cjs");
+var configClient = require("../../../../lib/config-client.cjs");
+
+// 上限归工作台配置页：首帧用声明默认值兜底，读到方案后按真值显示。
+var CFG_FALLBACK = { "contacts.importLimit": 500 };
 
 module.exports = function ImportNarrow(props) {
   var store = state.storeFor(props.api);
   var st = store.state;
   store.useStore(React);
+  var cfg = configClient.useConfig(props.api, "contacts", CFG_FALLBACK, React);
+  var importMax = Number(cfg.values["contacts.importLimit"]) || 500;
   function back() { store.go("pick"); }
   var body;
   if (st.step === "pick") {
@@ -32,7 +38,7 @@ module.exports = function ImportNarrow(props) {
       className: "wbct-body",
       onSubmit: function (e) { if (e && e.preventDefault) e.preventDefault(); store.importText(); },
     },
-      h("p", { className: "wbct-muted" }, "粘贴 vCard 3.0 文本；每张卡片需有 FN 与至少一个 EMAIL/TEL/URL，最多 500 条。"),
+      h("p", { className: "wbct-muted" }, "粘贴 vCard 3.0 文本；每张卡片需有 FN 与至少一个 EMAIL/TEL/URL，最多 " + importMax + " 条。"),
       h("textarea", { className: "wbct-input wbct-code", rows: 12, value: st.text, "aria-label": "vCard 文本", placeholder: "BEGIN:VCARD...", onChange: function (e) { store.setText(e.target.value); } }),
       st.error ? h(statePanel.StatePanel, { h: h, kind: "error", prefix: "wbct", title: "导入失败", description: st.error }) : null,
       h(C.Btn, { h: h, kind: "primary", type: "submit", disabled: st.busy }, st.busy ? "导入中…" : "开始导入"),

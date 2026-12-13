@@ -7,12 +7,15 @@ var S = require("../../shared/session.cjs");
 var P = require("../../shared/parts.cjs");
 var PS = require("../../../../lib/panel-host.cjs");
 var SF = require("../../../../lib/section-fold.cjs");
+var configClient = require("../../../../lib/config-client.cjs");
 
 module.exports = function ConfigNarrow(props) {
   var h = props.h, React = props.React, api = props.api, lang = props.lang || "zh";
   var st = S.useQuery(React, api, "connector.status", {}, []);
   var vaultQ = S.useQuery(React, api, "vault.status", {}, []);
   var srcQ = S.useQuery(React, api, "connector.sourceList", {});
+  // 失败退避上限由宿主配置中心维护；这里只读展示，避免与真实生效值不一致。
+  var cfg = configClient.useConfig(api, "connector", { "connector.maxBackoffHours": 6 });
   var ps = S.panelsOf(api, "config");
   var tick = React.useState(0);
   React.useEffect(function () {
@@ -94,7 +97,8 @@ module.exports = function ConfigNarrow(props) {
         row("due", "当前到期", (Number(d.due) || 0) + " 个来源待运行"),
         row("tick", "检查频率", "宿主每 15 秒检查一次，单次最多运行 3 个到期来源"),
         row("gap", "来源间隔", "每个来源间隔最少 60 秒，最长 7 天；0 表示只手动或推送"),
-        row("back", "失败退避", "按 60/120/240…秒指数退避，上限约 1 小时；连续失败写 last_error"),
+        row("back", "失败退避", "按 60/120/240…秒指数退避，上限 " + cfg.values["connector.maxBackoffHours"] + " 小时；连续失败写 last_error"),
+        row("where", "配置入口", "入库条数上限、退避上限与 Webhook 体积上限已迁移到工作台配置页"),
       ]),
       h(Fold, {
         key: "vault", id: "vault", title: "凭据边界", strategy: "first", index: 1,

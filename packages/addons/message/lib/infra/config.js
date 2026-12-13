@@ -16,10 +16,12 @@
 export const CONFIG_DOMAIN = "wb-addon-message";
 export const SCHEMA_VERSION = 1;
 
-// 分组支持两级以上：parent 指向本级上级的 key，「提醒」「显示」只做容器，不带直属项。
-// 组节点后面紧跟它的直属项，数组顺序就是宿主配置页的渲染顺序。
+// 分组支持三级：parent 指向本级上级的 key，「提醒」「显示」只做容器，不带直属项。
+// 组节点后面紧跟它的直属项，数组顺序就是宿主配置页的渲染顺序；分组只决定展示位置，
+// 配置项的 key 才是覆盖值的存储键，所以分组可以自由拆并。
 export const CONFIG_NODES = [
-  // 提示音与免打扰都只影响收到消息时的提醒，收进同一个顶层容器更好找。
+  // 「提醒」收与收到消息时的声音/安静有关的组：响不响（提示音）、什么时候不响（免打扰）、
+  // 免打扰的时段（免打扰的子组，第三层）。
   { kind: "group", id: "alert", zh: "提醒", en: "Alerts" },
   { kind: "group", id: "sound", zh: "提示音", en: "Sound", parent: "alert" },
   {
@@ -40,24 +42,13 @@ export const CONFIG_NODES = [
     zh: "窗口不在前台也响", en: "Play while hidden",
     hintZh: "关闭时只在工作台可见时发声，避免后台突然响", hintEn: "When off, only sound while the workbench is visible",
   },
-  { kind: "group", id: "quiet", zh: "免打扰", en: "Quiet hours", parent: "alert" },
+  // 总开关与放行级别留在「免打扰」自身，具体时段拆到子组，免得一屏四行混在一起。
+  { kind: "group", id: "quiet", zh: "免打扰", en: "Quiet Hours", parent: "alert" },
   {
     kind: "item",
     id: "quiet.enabled", group: "quiet", type: "bool", surface: "ui", apply: "mount", default: false,
     zh: "启用免打扰", en: "Enable quiet hours",
     hintZh: "开启后时间段内不发声，消息照常入库", hintEn: "Inside the window messages are stored silently",
-  },
-  {
-    kind: "item",
-    id: "quiet.from", condition: { dependent_config_key: "quiet.enabled", condition_value: true }, group: "quiet", type: "time", surface: "ui", apply: "mount", default: "22:00",
-    zh: "免打扰开始", en: "Quiet from",
-    hintZh: "24 小时制 HH:MM；跨零点自动按夜间区间处理", hintEn: "24h HH:MM; windows crossing midnight are handled",
-  },
-  {
-    kind: "item",
-    id: "quiet.to", condition: { dependent_config_key: "quiet.enabled", condition_value: true }, group: "quiet", type: "time", surface: "ui", apply: "mount", default: "08:00",
-    zh: "免打扰结束", en: "Quiet until",
-    hintZh: "等于开始时间表示全天免打扰", hintEn: "Same as start means all day",
   },
   {
     kind: "item",
@@ -71,9 +62,33 @@ export const CONFIG_NODES = [
       { value: "error", zh: "错误", en: "Error" },
     ],
   },
-  // 列表、悬浮入口与页面底色都属于界面呈现，收进同一个顶层容器。
+  // 时段是免打扰的子组（第三层）：只有「免打扰」打开后才看得见这两行。
+  { kind: "group", id: "quiet.window", zh: "免打扰时段", en: "Quiet Window", parent: "quiet" },
+  {
+    kind: "item",
+    id: "quiet.from", condition: { dependent_config_key: "quiet.enabled", condition_value: true }, group: "quiet.window", type: "time", surface: "ui", apply: "mount", default: "22:00",
+    zh: "免打扰开始", en: "Quiet from",
+    hintZh: "24 小时制 HH:MM；跨零点自动按夜间区间处理", hintEn: "24h HH:MM; windows crossing midnight are handled",
+  },
+  {
+    kind: "item",
+    id: "quiet.to", condition: { dependent_config_key: "quiet.enabled", condition_value: true }, group: "quiet.window", type: "time", surface: "ui", apply: "mount", default: "08:00",
+    zh: "免打扰结束", en: "Quiet until",
+    hintZh: "等于开始时间表示全天免打扰", hintEn: "Same as start means all day",
+  },
+  // 页面外观、列表、悬浮入口都属于界面呈现，收进同一个顶层容器。
   { kind: "group", id: "display", zh: "显示", en: "Display" },
-  { kind: "group", id: "list", zh: "列表", en: "List", parent: "display" },
+  // 底色管的是整页外壳，单独成组放在最前：它决定一整页的观感。
+  { kind: "group", id: "display.page", zh: "页面外观", en: "Page Appearance", parent: "display" },
+  {
+    kind: "item",
+    // 底色归属主自己：宿主进消息页时读这一项，true 才把页面外壳换成只剩主题底层。
+    id: "ui.pageTransparent", group: "display.page", type: "bool", surface: "ui", apply: "mount", default: false,
+    zh: "背景透明", en: "Transparent background",
+    hintZh: "打开后消息页只留主题底层，皮肤壁纸透出来；收件列表与卡片仍有自己的底色",
+    hintEn: "When on, the page keeps only the base layer so the skin wallpaper shows through; the inbox and cards keep their own background",
+  },
+  { kind: "group", id: "list", zh: "列表分页", en: "List Pagination", parent: "display" },
   {
     kind: "item",
     id: "list.pageSize", group: "list", type: "enum", surface: "ui", apply: "mount", default: 20,
@@ -85,7 +100,8 @@ export const CONFIG_NODES = [
       { value: 50, zh: "50 条", en: "50" },
     ],
   },
-  { kind: "group", id: "float", zh: "悬浮入口", en: "Floating button", parent: "display" },
+  // 悬浮入口的「怎么显示」与「怎么收起」拆开：位置是常调项，收起行为基本一次调好。
+  { kind: "group", id: "float", zh: "悬浮入口", en: "Floating Button", parent: "display" },
   {
     kind: "item",
     id: "float.enabled", group: "float", type: "bool", surface: "ui", apply: "mount", default: true,
@@ -109,30 +125,21 @@ export const CONFIG_NODES = [
     hintZh: "拖拽后自动写入「rx,ry」归一化中心；清空即回到默认角，一般无需手改",
     hintEn: "Written after a drag as normalized center \"rx,ry\"; clear it to return to the default corner",
   },
+  { kind: "group", id: "float.behavior", zh: "贴边与收起", en: "Edge Behaviour", parent: "float" },
   {
     kind: "item",
-    id: "float.idleSeconds", condition: { dependent_config_key: "float.enabled", condition_value: true }, group: "float", type: "int", surface: "ui", apply: "mount", default: 3, min: 0, max: 60,
+    id: "float.idleSeconds", condition: { dependent_config_key: "float.enabled", condition_value: true }, group: "float.behavior", type: "int", surface: "ui", apply: "mount", default: 3, min: 0, max: 60,
     zh: "空闲多久贴边收起（秒）", en: "Idle seconds before edge collapse",
     hintZh: "0 表示不自动收起；只在按钮靠近左右边缘时生效", hintEn: "0 disables; only applies near the left or right edge",
   },
   {
     kind: "item",
-    id: "float.edgeSnap", condition: { dependent_config_key: "float.enabled", condition_value: true }, group: "float", type: "bool", surface: "ui", apply: "mount", default: true,
+    id: "float.edgeSnap", condition: { dependent_config_key: "float.enabled", condition_value: true }, group: "float.behavior", type: "bool", surface: "ui", apply: "mount", default: true,
     zh: "靠近边缘自动半隐藏", en: "Auto collapse at the edge",
     hintZh: "关闭后空闲也不会贴边，按钮始终完整显示", hintEn: "When off the button never collapses at the edge",
   },
-  // 底色属于页面外壳，不属于某一组业务选项，单独成组放最后。
-  { kind: "group", id: "look", zh: "界面", en: "Interface", parent: "display" },
-  {
-    kind: "item",
-    // 底色归属主自己：宿主进消息页时读这一项，true 才把页面外壳换成只剩主题底层。
-    id: "ui.pageTransparent", group: "look", type: "bool", surface: "ui", apply: "mount", default: false,
-    zh: "背景透明", en: "Transparent background",
-    hintZh: "打开后消息页只留主题底层，皮肤壁纸透出来；收件列表与卡片仍有自己的底色",
-    hintEn: "When on, the page keeps only the base layer so the skin wallpaper shows through; the inbox and cards keep their own background",
-  },
   // 保留期管的是已读消息清理，和提醒、显示都无关，留在顶层。
-  { kind: "group", id: "retention", zh: "保留期", en: "Retention" },
+  { kind: "group", id: "retention", zh: "数据保留", en: "Data Retention" },
   {
     kind: "item",
     id: "retention.readDays", group: "retention", type: "int", surface: "api", apply: "api", default: 30, min: 0, max: 3650,

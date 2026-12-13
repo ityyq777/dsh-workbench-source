@@ -14,6 +14,7 @@ import {
   PRETAX_KEYS,
   SOCIAL_KEYS,
 } from "./model.js";
+import { configValues } from "../infra/config.js";
 
 const PAD = (n) => String(n).padStart(2, "0");
 const MONTH_OF = (date) => Number(String(date).slice(5, 7));
@@ -265,7 +266,10 @@ export function createSalary({ db, host, log }) {
 
   function stats(input = {}) {
     const year = yearNumber(input.year);
-    const basis = input.basis ?? "arrival";
+    // 默认统计口径可由宿主配置中心覆盖；显式传入的 basis 仍优先。
+    // 只认声明里的两个取值，旧方案里的脏值退回按到账月。
+    const configuredBasis = configValues()["salary.defaultBasis"];
+    const basis = input.basis ?? (configuredBasis === "income" ? "income" : "arrival");
     if (basis !== "arrival" && basis !== "income") throw new Error("统计口径须为 arrival 或 income");
     const dateColumn = basis === "income" ? "income_period" : "pay_date";
     const groupDate = (row) => basis === "income" ? row.incomePeriod : row.payDate;
@@ -346,8 +350,9 @@ export function createSalary({ db, host, log }) {
         .map((item) => ({ ...item, netAvg: round2(item.netTotal / item.count), grossAvg: round2(item.grossTotal / item.count) }));
     };
     const yearly = aggregate((date) => String(date).slice(0, 4));
-    // 季度折线默认展示最近 8 个有记录的季度，数据不足时就是实际有几个画几个。
-    const quarterly = aggregate(quarterOf).slice(-8);
+    // 季度折线默认展示最近 8 个有记录的季度（跨度可配置），数据不足时实际有几个画几个。
+    const quarterWindow = Number(configValues()["salary.quarterWindow"]) || 8;
+    const quarterly = aggregate(quarterOf).slice(-quarterWindow);
     // 同比：上一年同期 12 个月的实发/应发，用于「今年 vs 去年」对照线。
     const priorYear = year - 1;
     const priorRows = all(
