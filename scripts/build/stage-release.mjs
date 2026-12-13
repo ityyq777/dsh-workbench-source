@@ -18,6 +18,7 @@ import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { rewriteHostClient, rewriteHostPatch } from "./host-identity.mjs";
+import { findUnresolvedImports, rewriteSharedBackendImports, walkModuleFiles } from "../shared/release-imports.mjs";
 
 const root = join(import.meta.dirname, "..", "..");
 const out = join(root, "dist", "release");
@@ -313,16 +314,18 @@ for (const [key, meta] of Object.entries(ADDON_META)) {
   copyDir(pkgDirs[key], dir);
   // 服务端共享代码（packages/addons/lib/backend/*）不在单个插件目录里，npm 包安装后
   // ../../../lib/backend 会指到 node_modules/lib 而解析失败。发布时复制进 <插件>/lib/backend，
-  // 并把源码里的相对路径改写为包内路径；只有真正引用了共享代码的插件才复制。
+  // 并把源码里的相对路径按文件真实深度改写成包内路径（插件入口在 lib/ 还是 lib/infra/
+  // 不一样，不能只压一层）；只有真正引用了共享代码的插件才复制。
   const sharedBackend = join(addonsRoot, "lib", "backend");
   if (existsSync(sharedBackend)) {
-    let usesShared = false;
-    for (const file of walkJs(join(dir, "lib"))) {
-      const src = readFileSync(file, "utf8");
-      const next = src.replace(/\.\.\/\.\.\/\.\.\/lib\/backend\//g, "../../lib/backend/");
-      if (next !== src) { writeFileSync(file, next); usesShared = true; }
-    }
-    if (usesShared) copyDir(sharedBackend, join(dir, "lib", "backend"));
+    const files = walkModuleFiles(join(dir, "lib"));
+    if (rewriteSharedBackendImports(dir, files) > 0) copyDir(sharedBackend, join(dir, "lib", "backend"));
+  }
+  // 发布包里出现解析不到的相对引用，装到用户机器上就是「加载时报 Cannot find module」。
+  // 这里当场拦下，而不是等发版后从用户那里知道。
+  const unresolved = findUnresolvedImports(dir, walkModuleFiles(join(dir, "lib")));
+  if (unresolved.length > 0) {
+    throw new Error(`发布包 ${key} 存在解析不到的相对引用：\n${unresolved.join("\n")}`);
   }
   const pkg = commonMeta(
     readJson(join(dir, "package.json")),

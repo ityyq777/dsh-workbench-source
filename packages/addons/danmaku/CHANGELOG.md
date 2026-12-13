@@ -1,7 +1,14 @@
 # 弹幕插件 CHANGELOG
 
-> 包名：`dsh-workbench-danmaku`；当前版本：0.4.24（以 `package.json` 为准）。
+> 包名：`dsh-workbench-danmaku`；当前版本：0.4.25（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.4.25 — 2026-12-13
+
+修掉 0.4.24 的打包事故：本插件入口在 `lib/config.js`（不在 `lib/infra/`），发布脚本只把
+`../../../lib/backend/` 压成两层，`../../lib/backend/config-nodes.js` 被原样带出，装到用户机器上解析成
+`node_modules/lib/backend`，整个插件加载失败。发布脚本改为按文件真实深度改写共享后端路径，并在打包后
+校验每个相对引用都能解析到。
 
 ## 0.4.24 — 2026-12-13
 
