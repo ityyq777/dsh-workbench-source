@@ -201,12 +201,14 @@ const foldedState = {
   groups: [
     { id: "backup", label: "备份与同步", title: { zh: "备份与同步", en: "Backup & sync" } },
     { id: "backup.local", parent: "backup", label: "备份页", title: { zh: "备份页", en: "Backup" } },
-    { id: "backup.cloud", parent: "backup", label: "云端同步", title: { zh: "云端同步", en: "Cloud sync" }, view: "cloud" },
+    { id: "cloud.connection", parent: "backup", label: "云端连接", title: { zh: "云端连接", en: "Cloud connection" } },
+    { id: "backup.cloud", parent: "backup", label: "云端同步", title: { zh: "云端同步", en: "Cloud sync" } },
     { id: "audit", label: "审计页", title: { zh: "审计页", en: "Audit" } },
   ],
   items: [
     { id: "audit.recordReads", group: "audit", label: "记录读取", type: "boolean" },
     { id: "backup.exportFormat", group: "backup.local", label: "默认导出格式", type: "select" },
+    { id: "cloud.mode", group: "cloud.connection", label: "云端类型", type: "string", uiType: "select", default: "none", options: [{ value: "none", label: "仅本机" }, { value: "private", label: "私人云端" }] },
     { id: "cloud.syncOnStartup", group: "backup.cloud", label: "启动后补同步", type: "boolean" },
   ],
   values: {}, overrides: {}, schemes: [], scheme: null, error: "",
@@ -217,11 +219,12 @@ assert.ok(
   foldedHtml.includes("备份页") && foldedHtml.includes("审计页") && foldedHtml.includes("云端同步"),
   "三个板块都要在层级树里",
 );
-assert.ok(!foldedHtml.includes("wbh-cloud-block"), "云端卡只在选到「云端」节点时才渲染，不在根视图预加载");
-// 选到「云端」节点：云端同步卡用 bare 模式塞进右栏，避免双层卡片。
-const cloudState = { state: Object.assign({}, foldedState, { schemes: [], scheme: null }), busy: false, toast: "", initialKey: "backup.cloud", onSave: () => {}, onReset: () => {} };
+assert.ok(!foldedHtml.includes("wbh-cloud-block"), "配置页不再整组替换成云端设置卡");
+// 选到「云端连接」节点：类型是普通 select 行，地址/密钥/设备名按条件显示。
+const cloudState = { state: Object.assign({}, foldedState, { schemes: [], scheme: null }), busy: false, toast: "", initialKey: "cloud.connection", onSave: () => {}, onReset: () => {} };
 const cloudHtml = renderToString(HostPages.configBody(realDeps, cloudState));
-assert.ok(cloudHtml.includes("wbh-cloud-block"), "「云端同步」节点应渲染云端同步卡：" + cloudHtml.slice(0, 300));
+assert.ok(cloudHtml.includes("云端类型"), "「云端连接」节点应渲染云端类型行：" + cloudHtml.slice(0, 300));
+assert.ok(!cloudHtml.includes("wbh-cloud-block"), "云端连接不渲染账户页的整张云端卡");
 
 function ConfigPageWrapper() {
   return HostPages.configPage(realDeps);
@@ -284,7 +287,6 @@ try {
 
 // 配置卡读取已保存模式，选择草稿不写入；只有保存按钮提交连接参数。
 const CloudSettings = require("../../../packages/shell/client/pages/account/cloud-settings.cjs");
-assert.ok(cloudHtml.includes("wbh-cloud-block"), "选到「云端」节点必须挂载云端类型编辑器（bare 渲染，避免双层卡片）");
 function mountHooks() {
   const state = [];
   let cursor = 0, first = true;
@@ -313,106 +315,39 @@ for (const saved of [undefined, 'none', 'private', 'shared']) {
   elements(draft, n => n.props?.children === 'cloud_save')[0].onClick();
   assert.deepEqual(writes, [{ url: '/cloud/config', body: { mode: 'private', private: { url: 'https://test.invalid', secret: '', deviceName: '' } } }]);
 }
-// 云端偏好与「云端类型」合并成一张卡：配置页不再单独出「云端」卡，行注入卡内；
-// 循环关闭时间隔锁住并给原因，仅本机时整组策略不可用——合并后仍要能看出「为什么不能改」。
+// 云端连接是普通配置行：类型是 select，地址/密钥/设备名按 cloud.mode 条件显示。
 const cfgState = {
   ready: true, error: "", schemes: [], scheme: null, overrides: {}, toast: "",
-  groups: [{ id: "backup.local", label: "备份页" }, { id: "backup.cloud", label: "云端同步", view: "cloud" }],
-  items: [
-    { id: "backup.exportFormat", type: "select", group: "backup.local", label: "默认导出格式", description: "", default: "zip" },
-    { id: "cloud.conflictLimit", type: "number", group: "backup.cloud", label: "冲突列表条数", description: "", default: 20, min: 1, max: 100 },
-    { id: "cloud.syncOnStartup", type: "boolean", group: "backup.cloud", label: "启动后补同步", description: "", default: false },
-    { id: "cloud.syncLoopEnabled", type: "boolean", group: "backup.cloud", label: "循环同步", description: "", default: false },
-    { id: "cloud.syncIntervalMinutes", type: "number", group: "backup.cloud", label: "循环间隔（分钟）", description: "", default: 1, min: 1, max: 720, condition: { dependent_config_key: "cloud.syncLoopEnabled", condition_value: true } },
+  groups: [
+    { id: "backup", label: "备份与同步" },
+    { id: "cloud.connection", parent: "backup", label: "云端连接" },
+    { id: "backup.cloud", parent: "backup", label: "云端同步" },
   ],
-  values: { "backup.exportFormat": "zip", "cloud.conflictLimit": 20, "cloud.syncOnStartup": false, "cloud.syncLoopEnabled": false, "cloud.syncIntervalMinutes": 1 },
+  items: [
+    { id: "cloud.mode", type: "string", uiType: "select", group: "cloud.connection", label: "云端类型", description: "", default: "none",
+      options: [{ value: "none", label: "仅本机" }, { value: "private", label: "私人云端" }] },
+    { id: "cloud.privateUrl", type: "string", uiType: "input", group: "cloud.connection", label: "私人云端地址", description: "", default: "",
+      condition: { dependent_config_key: "cloud.mode", condition_value: "private" } },
+    { id: "cloud.conflictLimit", type: "number", group: "backup.cloud", label: "冲突列表条数", description: "", default: 20, min: 1, max: 100,
+      condition: { dependent_config_key: "cloud.mode", condition_value: ["private", "shared"] } },
+  ],
+  values: { "cloud.mode": "none", "cloud.privateUrl": "", "cloud.conflictLimit": 20 },
 };
 const cfgView = { state: cfgState, busy: false, toast: "", onSave() {}, onReset() {}, onScheme() {} };
-const cfgTree = HostPages.configBody(deps, cfgView);
-const cfgHost = elements(cfgTree, n => n.type === DomainsMod.DomainsConfig)[0].host;
-const cfgPane = cfgHost.pane;
-// 层级导航下「云端」是树上的一个节点，不再作为顶层卡片出现，卡片由 nodeViews 顶替。
-assert.ok(!elements(cfgPane, n => n.props?.children === "云端同步").length, "「云端同步」分组不应再单独出卡");
-assert.deepEqual(cfgPane.props.groups.map((g) => g.key), ["backup.local", "backup.cloud"], "两个分组都要作为层级节点交给导航");
-const cloudCardEl = elements(cfgPane.props.nodeViews["backup.cloud"](), n => n.type === CloudSettings)[0];
-assert.ok(cloudCardEl && typeof cloudCardEl.preferenceRows === "function", "云端类型卡应接收偏好行");
-// 条件不满足 → 整行不渲染（不是禁用）；条件满足后回来，已保存值仍在。
-const closedRows = cloudCardEl.preferenceRows({});
-assert.equal(elements(closedRows, n => n.props?.label === "循环间隔（分钟）").length, 0, "循环关闭时间隔行必须隐藏");
-cfgState.values["cloud.syncLoopEnabled"] = true;
-const openRows = cloudCardEl.preferenceRows({});
-const intervalCtl = elements(openRows, n => n.props?.label === "循环间隔（分钟）")[0];
-assert.ok(intervalCtl, "循环打开后间隔行出现");
-assert.equal(intervalCtl.disabled, false, "循环打开后间隔可改");
-// 上下文键：cloud.mode 由云端卡注入，条件未满足时按隐藏处理（不闪）。
-const contextRows = HostPages.configRows(deps, cfgView, [
-  { id: "cloud.conflictLimit", type: "number", group: "backup.cloud", label: "冲突列表条数", description: "", default: 20, min: 1, max: 100,
-    condition: { dependent_config_key: "cloud.mode", condition_value: ["private", "shared"] } },
-], { context: { "cloud.mode": "none" } });
-assert.equal(contextRows.length, 0, "上下文键不满足时必须隐藏");
-const ctxOpen = HostPages.configRows(deps, cfgView, [
-  { id: "cloud.conflictLimit", type: "number", group: "backup.cloud", label: "冲突列表条数", description: "", default: 20, min: 1, max: 100,
-    condition: { dependent_config_key: "cloud.mode", condition_value: ["private", "shared"] } },
-], { context: { "cloud.mode": "private" } });
-assert.equal(ctxOpen.length, 1, "上下文键命中后应展示");
+const cfgPane = elements(HostPages.configBody(deps, cfgView), (n) => n.type === DomainsMod.DomainsConfig)[0].host.pane;
+assert.deepEqual(cfgPane.props.groups.map((g) => g.key), ["backup", "cloud.connection", "backup.cloud"], "层级树用稳定 id 组织");
+// 条件依赖真配置值：仅本机时地址行不出现，切到私有云端后出现，不需要外部注入上下文。
+const rowsNoneHtml = renderToString(HostPages.configRows(deps, cfgView, cfgState.items, {}));
+assert.ok(!rowsNoneHtml.includes("私人云端地址"), "仅本机时地址行必须隐藏");
+const privateView = Object.assign({}, cfgView, {
+  state: Object.assign({}, cfgState, { values: Object.assign({}, cfgState.values, { "cloud.mode": "private" }) }),
+});
+const rowsPrivateHtml = renderToString(HostPages.configRows(deps, privateView, cfgState.items, {}));
+assert.ok(rowsPrivateHtml.includes("私人云端地址"), "私人云端后地址行出现");
 // 旧的整组禁用能力保留（插件页等仍可显式禁用）。
-const offRows = HostPages.configRows(deps, cfgView, cfgState.items.filter(i => i.group === "backup.cloud"), { disabled: true });
-assert.equal(elements(offRows, n => n.props?.label === "循环同步")[0].disabled, true, "显式 disabled 时整组禁用");
-
-// 合并卡的条件展示：仅本机时整段「同步策略」隐藏（只留说明），有云端时渲染行并把
-// 模式作为上下文键传下去（cloud.mode 白名单），避免页面再手写一份判断。
-for (const saved of [undefined, 'none', 'private', 'shared']) {
-  const mount = mountHooks();
-  const api = {
-    get: async (path) => path === '/cloud/config'
-      ? { ok: true, mode: saved, private: { url: 'https://test.invalid', has_secret: true } }
-      : { ok: true, schedule: { enabled: false, interval_minutes: 1, skipped_reason: 'loop_disabled' } },
-    post: async () => ({ ok: true }),
-  };
-  const seen = [];
-  const render = () => mount.render(() => CloudSettings({
-    ...deps, api, React: mount.react,
-    preferenceRows: (options) => {
-      seen.push(options || {});
-      return (options && options.context && options.context['cloud.mode'] === 'none')
-        ? [] : [mount.react.createElement('div', { className: 'strategy-row' })];
-    },
-  }));
-  render(); await Promise.resolve(); const loaded = render();
-  const mode = saved || 'none';
-  // 行由声明条件决定：策略段始终问一次表单，仅本机时拿到空数组，只留一句说明。
-  assert.ok(seen.length >= 1, '策略段应始终交给共享表单：' + saved);
-  assert.equal(seen[seen.length - 1].context && seen[seen.length - 1].context['cloud.mode'], mode, '云端模式要作为上下文键传入');
-  assert.equal(elements(loaded, n => n.props?.children === 'cloud_sync_none_hint').length, mode === 'none' ? 1 : 0, '仅本机只留说明');
-  assert.equal(elements(loaded, n => n.props?.className === 'wb-hint wbh-schedule-line').length, mode === 'none' ? 0 : 1, '仅本机不显示调度状态行');
-}
-
-// 切换类型要先于保存生效：已保存 private、草稿切到仅本机时，策略行必须立刻收起（不必等保存）。
-{
-  const mount = mountHooks();
-  const api = {
-    get: async (path) => path === '/cloud/config'
-      ? { ok: true, mode: 'private', private: { url: 'https://test.invalid', has_secret: true } }
-      : { ok: true, schedule: { enabled: true, interval_minutes: 5, next_run_at: Date.now() + 60000 } },
-    post: async () => ({ ok: true }),
-  };
-  const seen = [];
-  const render = () => mount.render(() => CloudSettings({
-    ...deps, api, React: mount.react,
-    preferenceRows: (options) => {
-      seen.push(options || {});
-      return (options && options.context && options.context['cloud.mode'] === 'none')
-        ? [] : [mount.react.createElement('div', { className: 'strategy-row' })];
-    },
-  }));
-  render(); await Promise.resolve();
-  const loaded = render();
-  assert.equal(seen[seen.length - 1].context['cloud.mode'], 'private');
-  elements(loaded, n => n.props?.children === 'cloud_mode_none')[0].onClick();
-  const switched = render();
-  assert.equal(seen[seen.length - 1].context['cloud.mode'], 'none', '切到仅本机后上下文立即变化（草稿即生效）');
-  assert.equal(elements(switched, n => n.props?.children === 'cloud_sync_none_hint').length, 1, '切到仅本机后要给出说明');
-}
+const offRows = HostPages.configRows(deps, cfgView, cfgState.items, { disabled: true });
+const offRowsHtml = renderToString(offRows);
+assert.ok(offRowsHtml.includes("wbh-config-row off"), "显式 disabled 时整组行变灰锁定");
 
 // 账号与同步页：状态在 account-page.cjs 的容器里，壳按屏宽由 host-variants.cjs 裁决。
 // 这里只验证「取数口径」与「三档壳各自画出什么」，不测样式像素（样式在 test:host-narrow-pages）。

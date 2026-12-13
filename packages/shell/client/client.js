@@ -9923,214 +9923,6 @@ var require_data_view = __commonJS({
   }
 });
 
-// packages/shell/client/pages/account/cloud-settings.cjs
-var require_cloud_settings = __commonJS({
-  "packages/shell/client/pages/account/cloud-settings.cjs"(exports2, module2) {
-    "use strict";
-    var MODES = ["none", "private", "shared"];
-    module2.exports = function CloudSettings(props) {
-      var react2 = props.React, jsx2 = props.jsx;
-      var t = props.t;
-      var api = props.api;
-      var st = react2.useState(null);
-      var cfg = st[0];
-      var setCfg = st[1];
-      var st2 = react2.useState("");
-      var draftMode = st2[0];
-      var setDraftMode = st2[1];
-      var st3 = react2.useState({ url: "", secret: "", deviceName: "" });
-      var form = st3[0];
-      var setForm = st3[1];
-      var st4 = react2.useState(false);
-      var saving = st4[0];
-      var setSaving = st4[1];
-      var st5 = react2.useState(false);
-      var testing = st5[0];
-      var setTesting = st5[1];
-      var st6 = react2.useState("");
-      var msg = st6[0];
-      var setMsg = st6[1];
-      var st7 = react2.useState(null);
-      var probe = st7[0];
-      var setProbe = st7[1];
-      var st8 = react2.useState(null);
-      var schedule = st8[0];
-      var setSchedule = st8[1];
-      function load() {
-        api.get("/cloud/config").then(function(r) {
-          if (!r || !r.ok) throw new Error(r && r.error || t("config_read_error"));
-          setCfg(r);
-          setDraftMode(r.mode || "none");
-          setForm({
-            url: r.private && r.private.url || "",
-            secret: "",
-            deviceName: r.private && r.private.device_name || ""
-          });
-        }).catch(function(e) {
-          setMsg(String(e.message || e));
-        });
-      }
-      function loadStatus() {
-        api.get("/sync/status").then(function(r) {
-          if (r && r.ok) setSchedule(r.schedule || null);
-        }).catch(function() {
-        });
-      }
-      react2.useEffect(function() {
-        load();
-        loadStatus();
-      }, []);
-      function savePreference(id, value) {
-        var pending = props.onPreferenceSave ? props.onPreferenceSave(id, value) : null;
-        return Promise.resolve(pending).then(loadStatus, loadStatus);
-      }
-      function scheduleText() {
-        if (!schedule) return "";
-        var every = t("sync_every_minutes").replace("{n}", String(schedule.interval_minutes || 1));
-        if (!schedule.enabled || !schedule.next_run_at) return t("sync_paused") + " \xB7 " + every;
-        return t("sync_next") + " \xB7 " + new Date(schedule.next_run_at).toLocaleTimeString() + " \xB7 " + every;
-      }
-      function skipText() {
-        if (!schedule || !schedule.skipped_reason) return "";
-        var keys = {
-          sync_busy: "sync_skip_busy",
-          not_logged_in: "sync_skip_not_logged_in",
-          loop_disabled: "sync_skip_loop_disabled",
-          startup_no_creds: "sync_skip_startup_no_creds",
-          startup_disabled: "sync_skip_startup_disabled"
-        };
-        var key = keys[schedule.skipped_reason];
-        return key ? t(key) : "";
-      }
-      function save() {
-        setSaving(true);
-        setMsg("");
-        var body = { mode: draftMode };
-        if (draftMode === "private") {
-          body.private = { url: form.url, secret: form.secret, deviceName: form.deviceName };
-        }
-        api.post("/cloud/config", body).then(function(r) {
-          setSaving(false);
-          if (!r || !r.ok) {
-            setMsg(r && r.error || t("cloud_save_failed"));
-            return;
-          }
-          setCfg(r);
-          setDraftMode(r.mode || draftMode);
-          setForm({
-            url: r.private && r.private.url || "",
-            secret: "",
-            deviceName: r.private && r.private.device_name || ""
-          });
-          setMsg(t("cloud_saved"));
-          loadStatus();
-        }).catch(function(e) {
-          setSaving(false);
-          setMsg(String(e.message || e));
-        });
-      }
-      function test() {
-        setTesting(true);
-        setProbe(null);
-        setMsg("");
-        var probeMode = draftMode || cfg && cfg.mode || "none";
-        var body = { mode: probeMode };
-        if (probeMode === "private") body.private = { url: form.url, secret: form.secret, deviceName: form.deviceName };
-        api.post("/cloud/test", body).then(function(r) {
-          setTesting(false);
-          setProbe(r || { reachable: false });
-        }).catch(function(e) {
-          setTesting(false);
-          setMsg(String(e.message || e));
-        });
-      }
-      var mode = draftMode || cfg && cfg.mode || "none";
-      var hasSecret = Boolean(cfg && cfg.private && cfg.private.has_secret);
-      var hintKey = "cloud_mode_" + mode + "_hint";
-      var merged = Boolean(props.preferenceRows);
-      var bare = props.bare === true;
-      var modeSaved = cfg && cfg.mode || "none";
-      var dirty = Boolean(cfg) && mode !== modeSaved;
-      var strategyRows = merged ? props.preferenceRows({ onSave: savePreference, context: { "cloud.mode": mode } }) : [];
-      return jsx2.jsxs("div", { className: bare ? "wbh-cloud-block" : "wb-card", children: [
-        bare ? jsx2.jsx("div", { className: "wb-hint wbh-cloud-hint", children: t("cloud_switch_hint") }) : jsx2.jsxs("div", { className: "wb-sec", children: [
-          jsx2.jsx("h3", { children: merged ? t("cloud_card_title") : t("cloud_settings") }),
-          jsx2.jsx("span", { className: "wb-hint", children: t("cloud_switch_hint") })
-        ] }),
-        merged && !bare ? jsx2.jsx("div", { className: "wbh-sub", children: t("cloud_settings") }) : null,
-        jsx2.jsx("div", { className: "wb-tabs", children: MODES.map(function(m) {
-          return jsx2.jsx("button", {
-            disabled: !cfg || saving || testing,
-            "aria-pressed": mode === m,
-            className: "wb-tab" + (mode === m ? " on" : ""),
-            onClick: function() {
-              setDraftMode(m);
-              setMsg("");
-              setProbe(null);
-            },
-            children: t("cloud_mode_" + m)
-          }, m);
-        }) }),
-        jsx2.jsx("div", { className: "wb-hint", style: { marginTop: 6 }, children: t(hintKey) }),
-        mode === "private" ? jsx2.jsxs("div", { className: "wb-form", style: { marginTop: 10 }, children: [
-          jsx2.jsx("input", {
-            className: "wb-input",
-            placeholder: t("cloud_url_ph"),
-            value: form.url,
-            onChange: function(e) {
-              setForm(Object.assign({}, form, { url: e.target.value }));
-            }
-          }),
-          jsx2.jsx("input", {
-            className: "wb-input",
-            type: "password",
-            placeholder: hasSecret ? t("cloud_secret_keep") : t("cloud_secret_ph"),
-            value: form.secret,
-            onChange: function(e) {
-              setForm(Object.assign({}, form, { secret: e.target.value }));
-            }
-          }),
-          jsx2.jsx("input", {
-            className: "wb-input",
-            placeholder: t("cloud_device_label"),
-            value: form.deviceName,
-            onChange: function(e) {
-              setForm(Object.assign({}, form, { deviceName: e.target.value }));
-            }
-          })
-        ] }) : null,
-        mode === "shared" ? jsx2.jsx("div", { className: "wb-hint", style: { marginTop: 8 }, children: t("cloud_shared_hint") }) : null,
-        jsx2.jsxs("div", { className: "wb-form", style: { marginTop: 10 }, children: [
-          jsx2.jsx("button", { className: "wb-btn", disabled: !cfg || saving || testing, onClick: save, children: saving ? t("cloud_saving") : t("cloud_save") }),
-          jsx2.jsx("button", { className: "wb-btn ghost", disabled: !cfg || saving || testing || mode === "none", onClick: test, children: testing ? t("cloud_testing") : t("cloud_test") })
-        ] }),
-        msg ? jsx2.jsx("div", { className: "wb-msg", style: { marginTop: 8 }, children: msg }) : null,
-        probe ? jsx2.jsxs("div", { className: "wb-hint", style: { marginTop: 8 }, children: [
-          probe.reachable ? jsx2.jsxs("div", { children: [
-            t("cloud_ok"),
-            probe.server_name ? " \xB7 " + t("cloud_server") + " " + probe.server_name : "",
-            " \xB7 " + (probe.latency_ms != null ? probe.latency_ms + "ms" : "")
-          ] }) : jsx2.jsx("div", { children: t("cloud_test_fail") + (probe.error ? " \xB7 " + probe.error : "") }),
-          probe.reachable ? jsx2.jsx("div", { children: probe.unauthorized ? t("cloud_auth_bad") : probe.authorized ? t("cloud_auth_ok") + (probe.devices && probe.devices.length ? " \xB7 " + t("cloud_devices_count") + " " + probe.devices.length : "") : t("cloud_auth_bad") }) : null
-        ] }) : null,
-        merged ? jsx2.jsxs("div", { children: [
-          jsx2.jsxs("div", { className: "wb-sec", style: { marginTop: 18 }, children: [
-            jsx2.jsx("h3", { children: t("cloud_sync_section") }),
-            jsx2.jsx("span", { className: "wb-hint", children: t("cloud_sync_section_hint") })
-          ] }),
-          // 仅本机没有云端可同步：条件不满足时行数组为空，只留一句解释，避免一排灰控件。
-          // 判定跟着「当前选中的类型」走，切到仅本机立刻收起。
-          strategyRows.length ? jsx2.jsxs("div", { children: [
-            schedule ? jsx2.jsx("div", { className: "wb-hint wbh-schedule-line", children: [scheduleText(), skipText() ? " \xB7 " + skipText() : ""].join("") }) : null,
-            dirty ? jsx2.jsx("div", { className: "wb-hint wbh-sync-locked", children: t("cloud_sync_dirty_hint") }) : null,
-            strategyRows
-          ] }) : jsx2.jsx("div", { className: "wb-hint wbh-sync-locked", children: t("cloud_sync_none_hint") })
-        ] }) : null
-      ] });
-    };
-  }
-});
-
 // packages/shell/client/pages/config/config-condition.cjs
 var require_config_condition = __commonJS({
   "packages/shell/client/pages/config/config-condition.cjs"(exports2, module2) {
@@ -10791,8 +10583,7 @@ var require_config_tree = __commonJS({
       function prune(list) {
         return list.filter(function(node) {
           node.children = prune(node.children);
-          var pinned = opts.keepKeys && opts.keepKeys.indexOf(node.key) >= 0;
-          return node.count > 0 || pinned || opts.keepEmpty === true;
+          return node.count > 0 || opts.keepEmpty === true;
         });
       }
       return { roots: prune(roots), nodes: declared.map(function(group) {
@@ -10966,8 +10757,7 @@ var require_config_pane = __commonJS({
       var tree = Tree.buildTree(props.groups, visible, {
         lang: props.lang,
         looseTitle: props.looseTitle,
-        keepEmpty: props.keepEmpty,
-        keepKeys: props.keepKeys
+        keepEmpty: props.keepEmpty
       });
       var selS = React.useState(props.initialKey || "");
       var sel = selS[0];
@@ -11526,7 +11316,6 @@ var require_host_pages = __commonJS({
     var pickTitle2 = require_title_text().pickTitle;
     var React = require("react");
     var createDataView = require_data_view();
-    var CloudSettings = require_cloud_settings();
     var ConfigForm = require_config_form();
     var ConfigPane = require_config_pane();
     var schemes = require_config_scheme_bar();
@@ -11672,29 +11461,6 @@ var require_host_pages = __commonJS({
           view: group.view || ""
         };
       });
-      var cloudGroup = groups.filter(function(group) {
-        return group.view === "cloud";
-      })[0];
-      var cloudItems = cloudGroup ? state.items.filter(function(item) {
-        return item.group === cloudGroup.key;
-      }) : [];
-      var nodeViews = null;
-      if (cloudGroup) {
-        nodeViews = {};
-        nodeViews[cloudGroup.key] = function() {
-          return jsx2.jsx(CloudSettings, {
-            React: deps.React,
-            jsx: jsx2,
-            api: deps.api,
-            t,
-            bare: true,
-            preferenceRows: function(options) {
-              return configRows(deps, view, cloudItems, options);
-            },
-            onPreferenceSave: view.onSave
-          });
-        };
-      }
       return jsx2.jsx(ConfigPane.ConfigGroupedPane, {
         React: deps.React,
         lang: deps.lang,
@@ -11720,8 +11486,6 @@ var require_host_pages = __commonJS({
           metaFormat: t("config_group_meta"),
           empty: t("config_group_empty")
         },
-        nodeViews,
-        keepKeys: nodeViews ? Object.keys(nodeViews) : [],
         header: jsx2.jsx(schemes.SchemeBar, {
           prefix: "wbh",
           lang: deps.lang,

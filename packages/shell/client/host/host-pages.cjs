@@ -12,7 +12,6 @@ var pickTitle = require("../parts/title-text.cjs").pickTitle;
  */
 var React = require("react");
 var createDataView = require("../../../addons/lib/data-view.cjs");
-var CloudSettings = require("../pages/account/cloud-settings.cjs");
 var ConfigForm = require("../pages/config/config-form.cjs");
 var ConfigPane = require("../pages/config/config-pane.cjs");
 var schemes = require("../../../addons/lib/config-scheme-bar.cjs");
@@ -173,8 +172,8 @@ function configRows(deps, view, items, options) {
  * 主从面板里宿主项的内容：方案栏 + 分组层级树 + 当前分组内容。
  *
  * 分组声明由 wb.configGet 的 groups 下发（packages/shell/src/actions/host/host-data.ts 的
- * configState），与业务域的声明同一套形状，所以两边共用 config-pane.cjs；
- * 「云端」节点的内容换成整张 CloudSettings 卡，声明里的云端项作为 preferenceRows 注入。
+ * configState），与业务域的声明同一套形状，所以两边共用 config-pane.cjs。
+ * 云端连接是一个普通分组：类型 / 地址 / 密钥 / 设备名都是配置项，没有任何整组替换。
  */
 function hostConfigPane(deps, view) {
   var jsx = deps.jsx;
@@ -190,23 +189,6 @@ function hostConfigPane(deps, view) {
       view: group.view || "",
     };
   });
-  // 哪一组换成云端设置卡由声明的 view 决定，不再按组名或组键硬编码。
-  var cloudGroup = groups.filter(function (group) { return group.view === "cloud"; })[0];
-  var cloudItems = cloudGroup
-    ? state.items.filter(function (item) { return item.group === cloudGroup.key; })
-    : [];
-  var nodeViews = null;
-  if (cloudGroup) {
-    nodeViews = {};
-    // 条件判断交给声明（configRows 内统一过滤），这里只负责把云端行交出去。
-    nodeViews[cloudGroup.key] = function () {
-      return jsx.jsx(CloudSettings, {
-        React: deps.React, jsx: jsx, api: deps.api, t: t, bare: true,
-        preferenceRows: function (options) { return configRows(deps, view, cloudItems, options); },
-        onPreferenceSave: view.onSave,
-      });
-    };
-  }
   return jsx.jsx(ConfigPane.ConfigGroupedPane, {
     React: deps.React,
     lang: deps.lang,
@@ -230,8 +212,6 @@ function hostConfigPane(deps, view) {
       metaFormat: t("config_group_meta"),
       empty: t("config_group_empty"),
     },
-    nodeViews: nodeViews,
-    keepKeys: nodeViews ? Object.keys(nodeViews) : [],
     header: jsx.jsx(schemes.SchemeBar, {
       prefix: "wbh", lang: deps.lang, schemes: state.schemes, activeId: state.scheme && state.scheme.id, busy: view.busy,
       copy: { none: t("config_scheme_none"), defaultHint: t("config_scheme_default"), syncedHint: t("config_scheme_local"),

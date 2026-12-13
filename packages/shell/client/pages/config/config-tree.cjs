@@ -63,8 +63,7 @@ function entryOrder(entry) {
  * `{ kind: "group", node }` 或 `{ kind: "item", item }`；
  * `count` 是子树里的配置项总数（含自身直属项），面包屑与卡片上的「N 项」直接用它。
  *
- * options: { lang, looseTitle, keepEmpty, keepKeys }；`keepEmpty` 为真时保留没有配置项的分组，
- * `keepKeys` 列出的分组即使一行也没有也保留（它的内容由专用视图渲染，例如云端设置卡）
+ * options: { lang, looseTitle, keepEmpty }；`keepEmpty` 为真时保留没有配置项的分组。
  * （宿主偏好里有些组只在特定条件下有项，保留节点才看得见入口）。
  */
 function buildTree(groups, items, options) {
@@ -169,8 +168,7 @@ function buildTree(groups, items, options) {
   function prune(list) {
     return list.filter(function (node) {
       node.children = prune(node.children);
-      var pinned = opts.keepKeys && opts.keepKeys.indexOf(node.key) >= 0;
-      return node.count > 0 || pinned || opts.keepEmpty === true;
+      return node.count > 0 || opts.keepEmpty === true;
     });
   }
   return { roots: prune(roots), nodes: declared.map(function (group) { return group.node; }) };

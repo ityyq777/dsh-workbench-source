@@ -1,7 +1,23 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.39.1（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.39.2（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.39.2 — 2026-12-13
+
+云端连接改成普通配置项：配置页不再有「整组换成云端设置卡」的特殊渲染。
+
+- `HOST_CONFIG_NODES` 的「备份与同步」下新增 `cloud.connection`「云端连接」分组，含
+  `cloud.mode`（select：仅本机 / 私人云端 / 共享云端）、`cloud.privateUrl`、`cloud.privateSecret`、
+  `cloud.deviceName` 四项，全部声明 `storage: "cloud"`，说明文字写清切换后的影响。
+- 值不落 `meta`，而是 `cloud-config.json`：`host-data.ts` 新增 `setCloudConfigBridge`，
+  `readConfigItem`/`writeValues`/`resetValues` 按 `storage` 分流；宿主启动时在 `index.ts` 注册桥，
+  写走既有的 `applyCloudConfig`（重建凭据、必要时清空同步游标），与账户页的云端设置卡写同一份数据。
+- 删除分组级 `view: "cloud"`、`host-pages.cjs` 里 `CloudSettings` 的整组替换与 `keepKeys` 剪枝豁免；
+  `config-tree.cjs` 回到「没有可见项就剪掉」。`cloud.mode` 现在是真配置值，其它同步项的条件
+  直接依赖它，不再需要页面注入上下文。
+- `coerceHostConfigValue` 支持无 `options` 的字符串项（自由文本，≤512 字符），
+  `hostConfigSchemaProperties` 对应生成 `{ type: "string", maxLength: 512 }`。
 
 ## 0.39.1 — 2026-12-13
 

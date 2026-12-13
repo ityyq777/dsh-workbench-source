@@ -43,7 +43,7 @@ import { createConfigCenter } from "./config/config-center.js";
 import { hostConfigBackupDomain, hostConfigSyncDomain, migrateLegacyForDomain } from "./config/config-host-domain.js";
 import { createHostResources } from "./resources/service.js";
 import { createHostConfigActions } from "./config/host-config-actions.js";
-import { hostConfigValues } from "./actions/host/host-data.js";
+import { hostConfigValues, setCloudConfigBridge } from "./actions/host/host-data.js";
 import { createHostReady } from "./infra/host-ready.js";
 import { createAgentRun } from "./actions/agent-run.js";
 import { installNetwork } from "./infra/network.js";
@@ -79,7 +79,7 @@ const CLOUD_DEFAULT = process.env.WB_CLOUD_URL ?? "http://127.0.0.1:8791";
  * 宿主 API 版本：业务插件用它做兼容判断，也是界面与备份 manifest 里显示的版本。
  * 必须与 packages/shell/package.json 的 version 一致（test:ownership-host 会拦）。
  */
-export const SHELL_VERSION = "0.39.1";
+export const SHELL_VERSION = "0.39.2";
 
 const DOMAIN_ID_RE = /^[a-z][a-z0-9_-]{2,63}$/;
 const ACTION_RE = /^[a-z][a-z0-9_-]*(?:\.[a-z][a-z0-9_-]*)+$/i;
@@ -837,6 +837,30 @@ export function apply(ctx: any): void {
     }
     return publicCloudConfig(next);
   }
+
+  /**
+   * 配置页里「云端连接」四项的值在 cloud-config.json：读走内存副本，写走 applyCloudConfig。
+   * 这样云端类型就是一个普通配置项，配置页不需要再整组换成云端设置卡。
+   */
+  setCloudConfigBridge({
+    read: () => ({
+      "cloud.mode": state.cloudConfig.mode,
+      "cloud.privateUrl": state.cloudConfig.private.url,
+      "cloud.privateSecret": "",
+      "cloud.deviceName": state.cloudConfig.private.deviceName,
+    }),
+    write: (values) => {
+      const patch: { mode?: string; private: Record<string, unknown> } = { private: {} };
+      for (const [id, value] of Object.entries(values)) {
+        if (id === "cloud.mode") patch.mode = String(value);
+        else if (id === "cloud.privateUrl") patch.private.url = String(value);
+        else if (id === "cloud.privateSecret" && String(value)) patch.private.secret = String(value);
+        else if (id === "cloud.deviceName") patch.private.deviceName = String(value);
+      }
+      if (!Object.keys(patch.private).length) delete (patch as { private?: unknown }).private;
+      applyCloudConfig(patch);
+    },
+  });
 
   /**
    * 清空本机数据：业务表、插件配置、同步游标与云端连接全部重置到初始状态。

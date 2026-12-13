@@ -24,6 +24,32 @@ import { declaredCatalog, mergeDiscovered, findCatalogTable, columnDecls, kindOf
 
 import { activeScheme, atomic, loadStore, preferenceItems, preferenceValue, saveStore, schemeActions, syncPreferenceIds, writableScheme } from "../backup-schemes.js";
 
+/**
+ * 云端连接的读写桥：这几项的值在 cloud-config.json，不在本机 meta。宿主启动时注册一次，
+ * 配置读写只按 `item.storage === "cloud"` 分流，这里不认具体是哪几个键。
+ */
+type CloudBridge = {
+  read: () => Record<string, unknown>;
+  write: (values: Record<string, unknown>) => void;
+};
+let cloudBridge: CloudBridge | null = null;
+
+export function setCloudConfigBridge(bridge: CloudBridge | null): void {
+  cloudBridge = bridge;
+}
+
+/**
+ * 读一项配置：本机项走 meta，云端项走桥。桥没注册（例如单元测试直接调）
+ * 时退回声明里的默认值，不抛错。
+ */
+function readConfigItem(db: any, item: (typeof HOST_CONFIG_ITEMS)[number]): { value: any; overridden: boolean } {
+  if (item.storage !== "cloud") return readHostConfigValue(db, item);
+  const values = cloudBridge ? cloudBridge.read() : {};
+  if (!(item.id in values)) return { value: item.defaultValue, overridden: false };
+  const value = coerceHostConfigValue(item, values[item.id]);
+  return { value, overridden: value !== item.defaultValue };
+}
+
 const DOMAIN = "wb";
 const PAGE_SIZES = [10, 25, 50, 100, 200];
 const MAX_SEARCH = 100;
@@ -296,7 +322,7 @@ async function queryPayload(db: any, args: any, ctx: HostDataContext): Promise<a
  */
 export function hostConfigValues(db: any): Record<string, unknown> {
   const values: Record<string, unknown> = {};
-  for (const item of HOST_CONFIG_ITEMS) values[item.id] = readHostConfigValue(db, item).value;
+  for (const item of HOST_CONFIG_ITEMS) values[item.id] = readConfigItem(db, item).value;
   return values;
 }
 
@@ -304,7 +330,7 @@ function configState(db: any): any {
   const values: Record<string, unknown> = {};
   const overrides: Record<string, unknown> = {};
   for (const item of HOST_CONFIG_ITEMS) {
-    const read = readHostConfigValue(db, item);
+    const read = readConfigItem(db, item);
     values[item.id] = read.value;
     if (read.overridden) overrides[item.id] = read.value;
   }
@@ -336,12 +362,17 @@ function writeValues(db: any, values: unknown): any {
   const entries = Object.entries(values as Record<string, unknown>);
   if (!entries.length) throw new Error("没有要保存的配置项");
   const changed: Array<{ id: string; value: unknown }> = [];
+  const cloudValues: Record<string, unknown> = {};
   return atomic(db, () => {
     const store = loadStore(db);
     let preferencesChanged = false;
     for (const [id, raw] of entries) {
       const item = HOST_CONFIG_BY_ID.get(id);
-      if (item) {
+      if (item && item.storage === "cloud") {
+        const value = coerceHostConfigValue(item, raw);
+        cloudValues[id] = value;
+        changed.push({ id, value });
+      } else if (item) {
         const value = coerceHostConfigValue(item, raw);
         writeHostConfigValue(db, item, value);
         changed.push({ id, value });
@@ -354,6 +385,8 @@ function writeValues(db: any, values: unknown): any {
       }
     }
     if (preferencesChanged) saveStore(db, store);
+    // 云端项要重建凭据甚至清空同步游标，交给桥在 meta 事务之后统一应用。
+    if (Object.keys(cloudValues).length && cloudBridge) cloudBridge.write(cloudValues);
     return Object.assign(configState(db), { changed });
   });
 }
@@ -361,15 +394,19 @@ function writeValues(db: any, values: unknown): any {
 function resetValues(db: any, ids: unknown): any {
   if (ids !== undefined && !Array.isArray(ids)) throw new Error("ids 必须是数组");
   const reset = Array.isArray(ids) && ids.length ? ids.map(String) : [...HOST_CONFIG_ITEMS, ...preferenceItems].map(item => item.id);
+  const cloudValues: Record<string, unknown> = {};
   return atomic(db, () => {
     const store = loadStore(db);
     const scheme = activeScheme(store);
     for (const id of reset) {
-      if (HOST_CONFIG_BY_ID.has(id)) resetHostConfigValue(db, HOST_CONFIG_BY_ID.get(id)!);
+      const decl = HOST_CONFIG_BY_ID.get(id);
+      if (decl && decl.storage === "cloud") cloudValues[id] = decl.defaultValue;
+      else if (decl) resetHostConfigValue(db, decl);
       else if (!preferenceItems.some(item => item.id === id)) throw new Error("未知宿主配置项：" + id);
       else if (scheme) delete scheme.overrides[id];
     }
     if (scheme) saveStore(db, store);
+    if (Object.keys(cloudValues).length && cloudBridge) cloudBridge.write(cloudValues);
     return Object.assign(configState(db), { reset });
   });
 }

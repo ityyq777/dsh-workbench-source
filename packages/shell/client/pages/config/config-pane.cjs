@@ -66,7 +66,6 @@ function ConfigGroupedPane(props) {
     lang: props.lang,
     looseTitle: props.looseTitle,
     keepEmpty: props.keepEmpty,
-    keepKeys: props.keepKeys,
   });
   var selS = React.useState(props.initialKey || "");
   var sel = selS[0];

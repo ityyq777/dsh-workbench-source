@@ -34,7 +34,7 @@ export interface HostConfigCondition {
 export interface HostConfigItemDecl {
   id: string;
   type: "boolean" | "number" | "string" | "string[]";
-  uiType: "switch" | "slider" | "select" | "multiselect" | "actions";
+  uiType: "switch" | "slider" | "select" | "multiselect" | "actions" | "input";
   defaultValue: HostConfigValue;
   min: number;
   max: number;
@@ -43,6 +43,8 @@ export interface HostConfigItemDecl {
   description: string;
   options?: HostConfigOption[];
   condition?: HostConfigCondition;
+  /** 值存储位置：缺省写本机 meta；`cloud` 写 cloud-config.json（云端连接三项与设备名） */
+  storage?: "cloud";
 }
 
 /** 扁平后的配置项：`group` 由树上的位置推导，声明里不写。 */
@@ -56,8 +58,8 @@ export interface HostConfigGroup {
   title: { zh: string; en: string };
   /** 上级分组 id；不写即顶层。层级只影响展示，配置项仍挂在叶子分组上 */
   parent?: string;
-  /** 该组的界面形态：`cloud` 用账户页云端设置卡渲染，`store` 进资源页库设置弹层，缺省按配置行渲染 */
-  view?: "cloud" | "store";
+  /** 该组整体搬去别的界面渲染：`store` 进资源页「库设置」弹层，缺省按配置行渲染 */
+  view?: "store";
 }
 
 /**
@@ -69,7 +71,7 @@ export interface HostConfigGroup {
  * 归属由树决定、也照常出现在导航里，但读写走方案存储，不进 meta 白名单。
  */
 export type HostConfigNode =
-  | { kind: "group"; id: string; title: { zh: string; en: string }; view?: "cloud" | "store"; children: HostConfigNode[] }
+  | { kind: "group"; id: string; title: { zh: string; en: string }; view?: "store"; children: HostConfigNode[] }
   | { kind: "item"; item: HostConfigItemDecl }
   | { kind: "pref"; item: PreferenceItem };
 
@@ -468,6 +470,70 @@ const AUTOMATION_ITEMS: HostConfigItemDecl[] = [
   },
 ];
 
+/**
+ * 云端连接的四项：值不在本机 meta，而是 cloud-config.json（`storage: "cloud"`）。
+ * 声明放在同一棵树里，配置页因此不再需要「整组换成云端卡」的特殊渲染——这四项与
+ * 同步策略行一样是普通配置行，条件也只依赖 `cloud.mode` 这个真配置项。
+ */
+const CLOUD_CONNECTION_ITEMS: HostConfigItemDecl[] = [
+  {
+    id: "cloud.mode",
+    type: "string",
+    uiType: "select",
+    storage: "cloud",
+    defaultValue: "none",
+    min: 0,
+    max: 0,
+    step: 0,
+    label: "云端类型",
+    description: "云端连接的类型：仅本机不连云端，数据只留在本机；私人云端连自己部署的服务端，填服务端地址与访问密钥；共享云端走多用户账号登录。切换类型会清空本机同步游标并重新全量同步，业务数据不受影响；选仅本机后与云端相关的同步策略行不再显示。",
+    options: [
+      { value: "none", label: "仅本机" },
+      { value: "private", label: "私人云端" },
+      { value: "shared", label: "共享云端" },
+    ],
+  },
+  {
+    id: "cloud.privateUrl",
+    type: "string",
+    uiType: "input",
+    storage: "cloud",
+    defaultValue: "",
+    min: 0,
+    max: 0,
+    step: 0,
+    label: "私人云端地址",
+    description: "私人云端的服务端地址，例如 http://192.168.1.10:8792，可省略协议（默认按 http 处理）。只支持 http 与 https，结尾多余的斜杠会被去掉；改动地址后会按新地址重建同步凭据，并把本机同步游标清空、重新全量同步一次。",
+    condition: { dependent_config_key: "cloud.mode", condition_value: "private" },
+  },
+  {
+    id: "cloud.privateSecret",
+    type: "string",
+    uiType: "input",
+    storage: "cloud",
+    defaultValue: "",
+    min: 0,
+    max: 0,
+    step: 0,
+    label: "访问密钥",
+    description: "私人云端的访问密钥，必须与服务端配置的密钥一致才能同步。输入框始终为空，留空保存表示沿用已保存的密钥；换密钥时填入新值，保存后立即用新密钥重建凭据，失败会保留旧值并提示。",
+    condition: { dependent_config_key: "cloud.mode", condition_value: "private" },
+  },
+  {
+    id: "cloud.deviceName",
+    type: "string",
+    uiType: "input",
+    storage: "cloud",
+    defaultValue: "",
+    min: 0,
+    max: 0,
+    step: 0,
+    label: "本机设备名",
+    description: "本机在私人云端上显示的设备名，方便同一服务端的多台设备之间区分。留空表示沿用 DSH Web；改名只影响后续同步请求里的展示名，不会改设备 id，也不会让已有数据重新归属。",
+    condition: { dependent_config_key: "cloud.mode", condition_value: "private" },
+  },
+];
+
 /** 宿主配置树：顶层按功能分区，叶分组一张页面，配置项按作者顺序挂在自己的叶子下。 */
 export const HOST_CONFIG_NODES: HostConfigNode[] = [
   {
@@ -541,8 +607,13 @@ export const HOST_CONFIG_NODES: HostConfigNode[] = [
   },
   {
     kind: "group",
+    id: "cloud.connection",
+    title: { zh: "云端连接", en: "Cloud connection" },
+    children: CLOUD_CONNECTION_ITEMS.map((item) => ({ kind: "item", item })),
+  },
+  {
+    kind: "group",
     id: "backup.cloud",
-    view: "cloud",
     title: { zh: "云端同步", en: "Cloud sync" },
     children: preferenceItems.map((item) => ({ kind: "pref", item })),
   },
@@ -612,6 +683,11 @@ export function coerceHostConfigValue(item: HostConfigItem, value: unknown): Hos
   if (item.type === "string[]") return coerceList(item, value);
   if (item.type === "string") {
     const text = String(value === undefined || value === null ? "" : value).trim();
+    // 没有 options 的字符串项是自由文本（云端地址、密钥、设备名），只限长度。
+    if (!optionValues(item).length) {
+      if (text.length > 512) throw new Error("配置项 " + item.id + " 最多 512 个字符");
+      return text;
+    }
     if (!optionValues(item).map(String).includes(text)) {
       throw new Error("配置项 " + item.id + " 只能是 " + optionValues(item).join(" / "));
     }
@@ -650,6 +726,7 @@ export function readHostConfigValue(db: DatabaseSync | any, item: HostConfigItem
     }
   }
   if (item.type === "string") {
+    if (!optionValues(item).length) return { value: raw.trim(), overridden: true };
     return optionValues(item).map(String).includes(raw.trim())
       ? { value: raw.trim(), overridden: true }
       : { value: item.defaultValue, overridden: false };
@@ -693,6 +770,7 @@ export function describeHostConfigItem(item: HostConfigItem): any {
   };
   if (item.options) out.options = item.options;
   if (item.condition) out.condition = item.condition;
+  if (item.storage) out.storage = item.storage;
   return out;
 }
 
@@ -713,8 +791,10 @@ export function hostConfigSchemaProperties(): Record<string, any> {
         items: { type: "string", pattern: "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$" },
         description: item.label + "：空数组表示不额外限制",
       };
-    } else if (item.type === "string") {
+    } else if (item.type === "string" && values.length) {
       props[item.id] = { type: "string", enum: values.map(String), description: item.label };
+    } else if (item.type === "string") {
+      props[item.id] = { type: "string", maxLength: 512, description: item.label };
     } else if (values.length) {
       props[item.id] = { type: "integer", enum: values, description: item.label };
     } else {

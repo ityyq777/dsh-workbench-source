@@ -152,9 +152,9 @@ try {
   // 父分组只做导航、自身不承载配置项，配置项挂在叶分组上，叶子单组最多 6 项。
   const groupById = new Map(config.groups.map((g) => [g.id, g]));
   const PARENTS = ["pages", "storage", "backup"];
-  const LEAVES = ["home", "appearance", "data", "audit", "queue", "store.local", "store.cloud", "backup.local", "backup.cloud", "automation"];
+  const LEAVES = ["home", "appearance", "data", "audit", "queue", "store.local", "store.cloud", "backup.local", "cloud.connection", "backup.cloud", "automation"];
   for (const id of [...PARENTS, ...LEAVES]) assert(groupById.has(id), "缺少配置分组 " + id + "（实际 " + [...groupById.keys()].join(",") + "）");
-  assert(config.groups.length === PARENTS.length + LEAVES.length, "分组总数应为 3 个父分组 + 10 个叶分组");
+  assert(config.groups.length === PARENTS.length + LEAVES.length, "分组总数应为 3 个父分组 + 11 个叶分组（含云端连接）");
   const perGroup = new Map();
   for (const item of config.items) perGroup.set(item.group, (perGroup.get(item.group) || 0) + 1);
   for (const [group, count] of perGroup) assert(count <= 6, "分组「" + group + "」有 " + count + " 项，超过 6 项");
@@ -168,7 +168,16 @@ try {
     assert(children.length >= 2, "父分组「" + parent + "」至少要有两个子分组（实际 " + children.length + "）");
   }
   for (const group of config.groups) if (group.parent) assert(groupById.has(group.parent), "分组「" + group.id + "」的上级 " + group.parent + " 不存在");
-  // 云端同步项的分组键是客户端把它换成账户卡片的匹配依据，必须稳定且唯一。
+  for (const group of config.groups) assert(group.view !== "cloud", "云端不再整组换成专用视图：" + group.id);
+  // 云端连接是普通分组：类型/地址/密钥/设备名都是配置项，值落在 cloud-config.json。
+  const connectionIds = ["cloud.mode", "cloud.privateUrl", "cloud.privateSecret", "cloud.deviceName"];
+  for (const id of connectionIds) {
+    const item = config.items.find((i) => i.id === id);
+    assert(item, "缺少云端连接项 " + id);
+    assert(item.group === "cloud.connection", id + " 应归入云端连接分组（实际 " + item.group + "）");
+    assert(item.storage === "cloud", id + " 的值应存 cloud-config.json（实际 " + item.storage + "）");
+  }
+  // 云端同步项是备份方案偏好，分组键必须稳定。
   const cloudSyncIds = ["cloud.conflictLimit", "cloud.syncOnStartup", "cloud.syncLoopEnabled", "cloud.syncIntervalMinutes"];
   for (const id of cloudSyncIds) {
     const item = config.items.find((i) => i.id === id);
@@ -220,6 +229,24 @@ try {
   config = (await uiCall("wb.configGet", {})).payload.result;
   assert(config.values["ui.homeCardMode"] === "list" && config.overrides["ui.homeCardMode"] === "list", "卡片密度应回读 list");
   await uiCall("wb.configReset", { ids: ["automation.allowedActions", "ui.homeCardMode"] });
+
+  // 7c. 云端连接项走桥：读的是 cloud-config 内存副本，写也交给桥、不进 meta。
+  {
+    const { setCloudConfigBridge } = await import("../../../packages/shell/lib/actions/host/host-data.js");
+    const writes = [];
+    setCloudConfigBridge({
+      read: () => ({ "cloud.mode": "private", "cloud.privateUrl": "http://127.0.0.1:8792", "cloud.privateSecret": "", "cloud.deviceName": "本机" }),
+      write: (values) => writes.push(values),
+    });
+    config = (await uiCall("wb.configGet", {})).payload.result;
+    assert(config.values["cloud.mode"] === "private", "云端类型应读桥上的值：" + JSON.stringify(config.values["cloud.mode"]));
+    assert(config.values["cloud.privateUrl"] === "http://127.0.0.1:8792", "私人云端地址应读桥上的值");
+    await uiCall("wb.configSet", { values: { "cloud.mode": "shared" } });
+    assert(writes.length === 1 && writes[0]["cloud.mode"] === "shared", "云端项写入应交给桥：" + JSON.stringify(writes));
+    const metaText2 = String((await uiCall("wb.dataQuery", { table: "meta", page: 1, pageSize: 20, search: "cloud.mode" })).payload.text);
+    assert(!metaText2.includes("key=cloud.mode"), "云端项不应落 meta：" + metaText2.slice(0, 200));
+    setCloudConfigBridge(null);
+  }
 
   const { verifyBackupSchemes } = await import("./test-host-backup-schemes.mjs");
   await verifyBackupSchemes(async (action, args) => {
