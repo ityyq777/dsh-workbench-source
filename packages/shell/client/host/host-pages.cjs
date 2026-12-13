@@ -231,6 +231,7 @@ function hostConfigPane(deps, view) {
       empty: t("config_group_empty"),
     },
     nodeViews: nodeViews,
+    keepKeys: nodeViews ? Object.keys(nodeViews) : [],
     header: jsx.jsx(schemes.SchemeBar, {
       prefix: "wbh", lang: deps.lang, schemes: state.schemes, activeId: state.scheme && state.scheme.id, busy: view.busy,
       copy: { none: t("config_scheme_none"), defaultHint: t("config_scheme_default"), syncedHint: t("config_scheme_local"),

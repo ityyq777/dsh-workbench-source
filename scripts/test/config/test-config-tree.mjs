@@ -69,6 +69,8 @@ const pruned = Tree.buildTree(emptyGroups, [item("x.y", "b")], { lang: "zh" });
 assert.deepEqual(pruned.roots.map((n) => n.key), ["b"], "没有项也没有子项的子树应整枝剪掉");
 const kept = Tree.buildTree(emptyGroups, [item("x.y", "b")], { lang: "zh", keepEmpty: true });
 assert.deepEqual(kept.roots.map((n) => n.key), ["a", "b"], "keepEmpty 时保留空分组，便于显示「暂无配置」");
+const pinned = Tree.buildTree(emptyGroups, [item("x.y", "b")], { lang: "zh", keepKeys: ["a"] });
+assert.deepEqual(pinned.roots.map((n) => n.key), ["a", "b"], "keepKeys 的分组即使没有可见项也保留，交给专用视图渲染");
 
 /* ---------- 4. 声明坏掉时的兜底：上级不存在 / 自指 / 成环 ---------- */
 const broken = Tree.buildTree([

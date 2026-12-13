@@ -63,7 +63,8 @@ function entryOrder(entry) {
  * `{ kind: "group", node }` 或 `{ kind: "item", item }`；
  * `count` 是子树里的配置项总数（含自身直属项），面包屑与卡片上的「N 项」直接用它。
  *
- * options: { lang, looseTitle, keepEmpty }；`keepEmpty` 为真时保留没有配置项的分组
+ * options: { lang, looseTitle, keepEmpty, keepKeys }；`keepEmpty` 为真时保留没有配置项的分组，
+ * `keepKeys` 列出的分组即使一行也没有也保留（它的内容由专用视图渲染，例如云端设置卡）
  * （宿主偏好里有些组只在特定条件下有项，保留节点才看得见入口）。
  */
 function buildTree(groups, items, options) {
@@ -168,7 +169,8 @@ function buildTree(groups, items, options) {
   function prune(list) {
     return list.filter(function (node) {
       node.children = prune(node.children);
-      return node.count > 0 || opts.keepEmpty === true;
+      var pinned = opts.keepKeys && opts.keepKeys.indexOf(node.key) >= 0;
+      return node.count > 0 || pinned || opts.keepEmpty === true;
     });
   }
   return { roots: prune(roots), nodes: declared.map(function (group) { return group.node; }) };
@@ -239,7 +241,7 @@ function ConfigNodePane(props) {
         onClick: function () { props.onSelect(kid.key); },
       },
       h("span", { key: "name", className: "wbh-cfg-group-name" }, kid.title),
-      h("span", { key: "meta", className: "wbh-cfg-group-meta" }, metaText(kid.count) + (hint ? " · " + hint : ""))));
+      h("span", { key: "meta", className: "wbh-cfg-group-meta" }, (kid.count > 0 ? metaText(kid.count) : "") + (hint ? (kid.count > 0 ? " · " : "") + hint : ""))));
       return;
     }
     if (entry.kind === "item" && renderRow) blocks.push(renderRow(entry.item));
@@ -264,7 +266,8 @@ function ConfigNodePane(props) {
       onClick: function () { props.onSelect(crumb.key); },
     }, crumb.title));
   });
-  var meta = node ? String(copy.metaFormat || "{n}").replace("{n}", String(node.count)) : "";
+  // 分组内容由专用视图渲染时可能一行都没有（云端设置卡自带取数），这时不显示「0 项」。
+  var meta = node && node.count > 0 ? String(copy.metaFormat || "{n}").replace("{n}", String(node.count)) : "";
   // 标题在 normGroups 里已按语言归一成字符串，这里只做「没选中节点时退回根标题」的兜底。
   var headTitle = node ? node.title : "";
   if (!headTitle) headTitle = copy.groups || "";

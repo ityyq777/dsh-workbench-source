@@ -10791,7 +10791,8 @@ var require_config_tree = __commonJS({
       function prune(list) {
         return list.filter(function(node) {
           node.children = prune(node.children);
-          return node.count > 0 || opts.keepEmpty === true;
+          var pinned = opts.keepKeys && opts.keepKeys.indexOf(node.key) >= 0;
+          return node.count > 0 || pinned || opts.keepEmpty === true;
         });
       }
       return { roots: prune(roots), nodes: declared.map(function(group) {
@@ -10861,7 +10862,7 @@ var require_config_tree = __commonJS({
               }
             },
             h2("span", { key: "name", className: "wbh-cfg-group-name" }, kid.title),
-            h2("span", { key: "meta", className: "wbh-cfg-group-meta" }, metaText(kid.count) + (hint ? " \xB7 " + hint : ""))
+            h2("span", { key: "meta", className: "wbh-cfg-group-meta" }, (kid.count > 0 ? metaText(kid.count) : "") + (hint ? (kid.count > 0 ? " \xB7 " : "") + hint : ""))
           ));
           return;
         }
@@ -10891,7 +10892,7 @@ var require_config_tree = __commonJS({
           }
         }, crumb.title));
       });
-      var meta = node ? String(copy.metaFormat || "{n}").replace("{n}", String(node.count)) : "";
+      var meta = node && node.count > 0 ? String(copy.metaFormat || "{n}").replace("{n}", String(node.count)) : "";
       var headTitle = node ? node.title : "";
       if (!headTitle) headTitle = copy.groups || "";
       return h2(
@@ -10965,7 +10966,8 @@ var require_config_pane = __commonJS({
       var tree = Tree.buildTree(props.groups, visible, {
         lang: props.lang,
         looseTitle: props.looseTitle,
-        keepEmpty: props.keepEmpty
+        keepEmpty: props.keepEmpty,
+        keepKeys: props.keepKeys
       });
       var selS = React.useState(props.initialKey || "");
       var sel = selS[0];
@@ -11719,6 +11721,7 @@ var require_host_pages = __commonJS({
           empty: t("config_group_empty")
         },
         nodeViews,
+        keepKeys: nodeViews ? Object.keys(nodeViews) : [],
         header: jsx2.jsx(schemes.SchemeBar, {
           prefix: "wbh",
           lang: deps.lang,
