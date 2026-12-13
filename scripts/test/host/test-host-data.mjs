@@ -149,12 +149,13 @@ try {
   assert(config.values["ui.pageShell"] === "follow", "宿主页面呈现方式默认跟随首页（实际 " + JSON.stringify(config.values["ui.pageShell"]) + "）");
   assert(JSON.stringify(config.values["automation.allowedActions"]) === "[]", "allowedActions 默认空数组");
   const groups = config.groups.map((g) => g.id);
-  for (const id of ["首页", "页面外观", "列表与分页", "数据页", "事件队列", "审计", "数据备份", "同步时机", "云端传输", "分片上传", "云端暂存", "冲突与诊断", "资源库配额", "资源库清理", "资源库巡检", "自动化"])
+  for (const id of ["首页", "页面外观", "数据页", "审计页", "事件队列页", "资源页·本机存储", "资源页·云端字节", "备份页", "云端同步页", "自动化页"])
     assert(groups.includes(id), "缺少配置分组 " + id + "（实际 " + groups.join(",") + "）");
-  // 一个分组只回答一个问题：单组不超过 3 项，且列出的分组都得有项，不能留空壳。
+  // 分组按「配置归哪张页面」切：一张页面的配置进同一组，大页面再按页内区块分（资源页拆本机/云端）。
+  // 单组上限 6 项（一张页面的区块内条目数），列出的分组都得有项，不能留空壳。
   const perGroup = new Map();
   for (const item of config.items) perGroup.set(item.group, (perGroup.get(item.group) || 0) + 1);
-  for (const [group, count] of perGroup) assert(count <= 3, "分组「" + group + "」有 " + count + " 项，超过 3 项");
+  for (const [group, count] of perGroup) assert(count <= 6, "分组「" + group + "」有 " + count + " 项，超过 6 项");
   for (const group of groups) assert(perGroup.has(group), "分组「" + group + "」没有任何配置项");
   const refresh = config.items.find((i) => i.id === "ui.queueRefreshSeconds");
   assert(refresh.condition && refresh.condition.dependent_config_key === "ui.queueAutoRefresh", "刷新间隔应挂在自动刷新开关上：" + JSON.stringify(refresh.condition));
