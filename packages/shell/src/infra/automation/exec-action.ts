@@ -2,6 +2,10 @@
  * execMode=action 的执行：条件、频率、并发三道闸门通过后，把 actionArgs
  * 做模板替换并调用宿主 action（固定 plugin 来源），最后落运行记录。
  *
+ * 频率闸门（每小时次数）只约束用户规则：内置规则由插件在代码里声明，
+ * 周期写在声明里，注册期已经卡了「不得快于 30 秒」的下限，再按用户配额限流
+ * 会让「每分钟一次」的规则正好压在 60 次/小时的线上，一有波动就记 skipped。
+ *
  * 只依赖注入进来的 db / invoke / config / now，不直接 import 宿主模块。
  */
 
@@ -140,14 +144,18 @@ export function createActionExecutor({
       if (trigger === "schedule") setNext(rule);
       return { skipped: true, reason: "condition" };
     }
-    const since = now() - 3600000;
-    const used = db
-      .prepare("SELECT COUNT(*) AS n FROM host_automation_run WHERE rule_id=? AND started_at>=? AND status!='skipped'")
-      .get(rule.id, since).n;
-    if (used >= config().perHour) {
-      record(rule, trigger, "skipped", "", "超过每小时上限", now());
-      if (trigger === "schedule") setNext(rule);
-      return { skipped: true, reason: "rate" };
+    if (rule.origin !== "plugin") {
+      const since = now() - 3600000;
+      const used = db
+        .prepare(
+          "SELECT COUNT(*) AS n FROM host_automation_run WHERE rule_id=? AND started_at>=? AND status!='skipped'",
+        )
+        .get(rule.id, since).n;
+      if (used >= config().perHour) {
+        record(rule, trigger, "skipped", "", "超过每小时上限", now());
+        if (trigger === "schedule") setNext(rule);
+        return { skipped: true, reason: "rate" };
+      }
     }
     if (active >= 2) {
       record(rule, trigger, "skipped", "", "并发已满", now());

@@ -153,20 +153,28 @@ test("三种触发都能到点执行，运行记录落合成 id", async () => {
   assert.ok(calls.length >= 3, "事件触发的内置规则也应执行");
 });
 
-test("秒级间隔：everySeconds 声明能算出 20 秒后的下次时间", () => {
+test("秒级间隔：everySeconds 30 能算出下次时间，低于 30 秒直接拒绝", () => {
   registry.reset();
   const db = openDb(":memory:");
   const { engine } = makeEngine(db);
   const before = Date.now();
-  register(engine, [{ ...DECL, key: "fast-fetch", trigger: { kind: "interval", everySeconds: 20 } }]);
+  register(engine, [{ ...DECL, key: "fast-fetch", trigger: { kind: "interval", everySeconds: 30 } }]);
   const rule = engine.getRule("auto:wb-addon-mail:fast-fetch");
-  assert.ok(rule.nextRunAt >= before + 15000, "下次时间应在 20 秒后");
-  assert.ok(rule.nextRunAt <= before + 25000);
-  // 越界值直接拒绝，不落注册表。
+  assert.ok(rule.nextRunAt >= before + 29000, "下次时间应在 30 秒后");
+  assert.ok(rule.nextRunAt <= before + 35000);
+  // 通用触发器下限（5 秒）先拦一层。
   assert.throws(
     () => register(engine, [{ ...DECL, key: "too-fast", trigger: { kind: "interval", everySeconds: 1 } }]),
     /间隔需为 5–604800 秒/,
   );
+  // 内置规则另有 30 秒下限：比引擎心跳更快的间隔永远不会更早执行。
+  assert.throws(
+    () => register(engine, [{ ...DECL, key: "too-fast", trigger: { kind: "interval", everySeconds: 10 } }]),
+    /内置规则周期不得快于 30 秒/,
+  );
+  // 分钟级间隔（最小 1 分钟）高于下限，照常接受。
+  register(engine, [{ ...DECL, key: "every-min", trigger: { kind: "interval", everyMinutes: 1 } }]);
+  assert.ok(engine.getRule("auto:wb-addon-mail:every-min"), "每分钟一次的内置规则应可注册");
 });
 
 test("云同步面看不到内置规则：自动化表不进任何插件的同步清单", async () => {

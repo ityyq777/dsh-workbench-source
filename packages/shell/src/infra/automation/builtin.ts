@@ -36,6 +36,13 @@ export function actionBelongsTo(domainId: string, action: string): boolean {
 
 const KEY_RE = /^[a-z][a-z0-9_-]{0,40}$/i;
 
+/**
+ * 内置规则的最快周期：与引擎 30 秒心跳同频。
+ * 内置规则豁免每小时次数闸门（见 exec-action），频率就由声明期的下限兜住；
+ * 比心跳更快的间隔既不会被更早执行，也只会把运行历史刷满 skipped / 空跑记录。
+ */
+const MIN_INTERVAL_SEC = 30;
+
 /** 单条声明的规范化结果（内存定义，与 registry.BuiltinDeclRuntime 同形）。 */
 type NormalizedDecl = registry.BuiltinDeclRuntime;
 
@@ -82,6 +89,14 @@ function normalizeDecl(raw: any, domainId: string, subscriptionAction?: string):
     });
     triggerType = normalized.triggerType;
     triggerConfig = normalized.config;
+    if (triggerConfig.kind === "interval") {
+      const everySec = triggerConfig.everySeconds
+        ? Number(triggerConfig.everySeconds)
+        : Number(triggerConfig.everyMinutes) * 60;
+      if (!(everySec >= MIN_INTERVAL_SEC)) {
+        throw bad("内置规则周期不得快于 " + MIN_INTERVAL_SEC + " 秒（与引擎心跳同频）：" + key);
+      }
+    }
   }
   const actionInput = plainObject(raw.action) ? raw.action : {};
   const actionName = String(actionInput.name || "").trim();

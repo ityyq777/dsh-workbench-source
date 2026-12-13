@@ -412,6 +412,30 @@ test("内置规则可手动运行：执行入口只调本域 action", async () =
   assert.equal(ctx.calls[0].args.limit, 20);
 });
 
+test("内置规则不计入每小时次数上限，用户规则照旧受限", async () => {
+  const ctx = make();
+  registerMail(ctx);
+  // 把用户级配额压到 1：用户规则第二次就被拦，内置规则不受影响。
+  ctx.engine.saveConfig({ perHour: 1 });
+  const builtin = ctx.engine.listRules().find((rule) => rule.origin === "plugin");
+  for (let i = 0; i < 3; i += 1) {
+    const out = await ctx.engine.runRule(builtin.id);
+    assert.equal(out.ok, true, "内置规则不应被 rate 闸门拦下");
+  }
+  assert.equal(ctx.calls.length, 3);
+
+  const user = await ctx.engine.createRule({
+    name: "用户规则",
+    triggerType: "manual",
+    actionName: "message.send",
+    actionArgs: { title: "x" },
+  });
+  assert.equal((await ctx.engine.runRule(user.id)).ok, true);
+  const limited = await ctx.engine.runRule(user.id);
+  assert.equal(limited.skipped, true);
+  assert.equal(limited.reason, "rate");
+});
+
 test("声明消失时停用并标「插件已不再声明」，重新声明后恢复原启用状态", () => {
   const ctx = make();
   registerMail(ctx, [MAIL_DECL]);
