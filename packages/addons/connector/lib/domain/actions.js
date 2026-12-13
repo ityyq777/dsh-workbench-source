@@ -170,6 +170,20 @@ export function registerConnectorActions(api, connector) {
     },
   });
 
+  api.action("connector.dueSourcesRun", {
+    description:
+      "跑一轮到期来源：按 next_run_at 取最多 limit 个到期来源抓取；失败按退避重排下次时间。内置规则每 30 秒调用一次，不需要人手动点。",
+    input: {
+      type: "object",
+      properties: { limit: { type: "number", description: "本轮最多抓取几个来源，默认 3，上限 20" } },
+      additionalProperties: false,
+    },
+    execute: (args, ctx) => {
+      gate(ctx, ["ui", "plugin"], "connector.dueSourcesRun");
+      return connector.dueRun(args);
+    },
+  });
+
   api.action("connector.itemList", {
     description: "只读：按来源/关键词列出抓取条目（倒序，上限 200）。",
     input: {

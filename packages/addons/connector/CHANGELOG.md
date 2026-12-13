@@ -1,7 +1,18 @@
 # 连接器插件 CHANGELOG
 
-> 包名：`dsh-workbench-connector`；当前版本：0.2.2（以 `package.json` 为准）。
+> 包名：`dsh-workbench-connector`；当前版本：0.3.0（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.3.0 — 2026-12-13
+
+周期抓取不再由插件自己定时：删掉 15 秒 `setInterval`，改成「本域 action + 内置规则」，交给宿主自动化服务统一调度。
+
+- 新增 action `connector.dueSourcesRun`：跑一轮到期来源（按 `next_run_at` 排序取最多 limit 个，默认 3、上限 20），
+  失败的来源照旧按 `scheduleSec × 2^失败次数` 退避到 `connector.maxBackoffHours` 封顶，不重复打扰。
+- 声明内置规则 `dueSourcesRun`：interval 30 秒，调 `connector.dueSourcesRun`，默认启用，用户可在自动化页停用。
+  来源自己的抓取间隔（`scheduleSec`，最少 60 秒）仍由 action 内部判到期，规则只是「每 30 秒看一眼队列」。
+- `setup` 不再调用 `startSchedule` / `stopSchedule`，`createConnector` 去掉定时器与 `tick`，只留 `dueRun`。
+- 行为差异：来源的实际触发延迟从「≤15 秒」变成「30 秒节拍 + 到期判定」，`scheduleSec` 最小时实际间隔 60–90 秒。
 
 ## 0.2.2 — 2026-12-13
 

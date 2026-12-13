@@ -34,7 +34,6 @@ function resultOf(reply) {
 
 export function createConnector({ db, host, log = () => {}, emit = null }) {
   const inFlight = new Set();
-  let timer = null;
 
   function call(action, args) {
     if (!host || typeof host.call !== "function") throw new Error("宿主版本过旧：缺少 host.call");
@@ -427,34 +426,33 @@ export function createConnector({ db, host, log = () => {}, emit = null }) {
     };
   }
 
-  async function tick() {
+  /**
+   * 跑一轮到期来源。节奏由宿主自动化服务决定：本域声明内置规则 `dueSourcesRun`
+   * （30 秒一次）调这个 action，插件自己不再 setInterval。
+   *
+   * 每轮只抓有限个（默认 3，上限 20），保证单轮不会把 tick 拖长；失败来源的退避
+   * 已经在 sourceRun 里写回 next_run_at，下一轮自然跳过。返回值只用于观测。
+   */
+  async function dueRun(args = {}) {
+    const limit = Math.max(1, Math.min(20, Number(args.limit) || 3));
     const rows = db
       .prepare(
         "SELECT s.* FROM connector_source s JOIN connector_source_state st ON st.source_id=s.id " +
-          "WHERE s.deleted_at IS NULL AND s.enabled=1 AND s.schedule_sec>0 AND st.next_run_at>0 AND st.next_run_at<=? LIMIT 3",
+          "WHERE s.deleted_at IS NULL AND s.enabled=1 AND s.schedule_sec>0 AND st.next_run_at>0 AND st.next_run_at<=? " +
+          "ORDER BY st.next_run_at ASC, s.id ASC LIMIT ?",
       )
-      .all(now());
+      .all(now(), limit);
+    let ran = 0;
     for (const row of rows) {
       if (inFlight.has(row.id)) continue;
+      ran += 1;
       try {
         await sourceRun({ id: row.id }, "schedule");
       } catch (e) {
         log("定时抓取失败", row.name, String(e && e.message));
       }
     }
-  }
-
-  function startSchedule() {
-    if (timer) return;
-    timer = setInterval(() => {
-      tick().catch((e) => log("调度器异常", String(e && e.message)));
-    }, 15000);
-    if (timer.unref) timer.unref();
-  }
-
-  function stopSchedule() {
-    if (timer) clearInterval(timer);
-    timer = null;
+    return { ran, fetched: rows.length, due: dueCount(), limit };
   }
 
   function exportData() {
@@ -538,9 +536,7 @@ export function createConnector({ db, host, log = () => {}, emit = null }) {
     listItems,
     listRuns,
     stats,
-    tick,
-    startSchedule,
-    stopSchedule,
+    dueRun,
     dueCount,
     exportData,
     importData,
