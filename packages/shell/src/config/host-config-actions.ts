@@ -26,8 +26,8 @@ function snapshot(center: ConfigCenter, domain: string) {
   return {
     domain,
     declared: {
-      groups: decl.groups ?? [],
-      items: (decl.items ?? []).map((item) => ({
+      groups: decl.groups,
+      items: decl.items.map((item) => ({
         key: item.key,
         name: item.name,
         description: item.description ?? "",
@@ -45,6 +45,9 @@ function snapshot(center: ConfigCenter, domain: string) {
         options: item.options ?? null,
         condition: item.condition ?? null,
       })),
+      // 树形声明原样回带：agent 与配置页能直接读出作者写的层级与相对顺序；
+      // 扁平声明（老插件、宿主偏好）为 null，按 groups/items + parent 读。
+      nodes: decl.nodes ?? null,
       localOnly: decl.localOnly === true,
     },
     values: center.values(domain),
@@ -68,8 +71,8 @@ function brief(domain: string, center: ConfigCenter) {
   const overrides = center.overrides(domain);
   return {
     domain,
-    itemCount: (decl.items ?? []).length,
-    groupCount: (decl.groups ?? []).length,
+    itemCount: decl.items.length,
+    groupCount: decl.groups.length,
     schemeCount: center.listSchemes(domain).length,
     activeSchemeId: active ? active.id : null,
     activeSchemeName: active ? active.name : null,

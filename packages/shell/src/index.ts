@@ -79,7 +79,7 @@ const CLOUD_DEFAULT = process.env.WB_CLOUD_URL ?? "http://127.0.0.1:8791";
  * 宿主 API 版本：业务插件用它做兼容判断，也是界面与备份 manifest 里显示的版本。
  * 必须与 packages/shell/package.json 的 version 一致（test:ownership-host 会拦）。
  */
-export const SHELL_VERSION = "0.38.5";
+export const SHELL_VERSION = "0.39.0";
 
 const DOMAIN_ID_RE = /^[a-z][a-z0-9_-]{2,63}$/;
 const ACTION_RE = /^[a-z][a-z0-9_-]*(?:\.[a-z][a-z0-9_-]*)+$/i;
@@ -235,8 +235,8 @@ export function apply(ctx: any): void {
       hostConfig: configCenter.has(rec.def.id)
         ? {
             declared: true,
-            groups: (configCenter.decl(rec.def.id)?.groups ?? []).length,
-            items: (configCenter.decl(rec.def.id)?.items ?? []).length,
+            groups: configCenter.decl(rec.def.id)?.groups.length ?? 0,
+            items: configCenter.decl(rec.def.id)?.items.length ?? 0,
             localOnly: configCenter.decl(rec.def.id)?.localOnly === true,
           }
         : undefined,

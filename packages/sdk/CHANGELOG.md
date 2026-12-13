@@ -1,7 +1,14 @@
 # SDK CHANGELOG
 
-> 包名：`@wb/sdk`；当前版本：0.14.0（以 `package.json` 为准）。
+> 包名：`@wb/sdk`；当前版本：0.15.0（以 `package.json` 为准）。
 > 本文件自 0.11.1 起维护；更早的版本史见 git 提交，不回填。
+
+## 0.15.0 — 2026-12-13
+
+配置声明只保留树形写法：`DomainConfigGroupDecl` 新增 `children`，`DomainConfigDecl.nodes` 改为必填。
+
+- 删除 `DomainConfigDecl.groups` / `items` 两个老字段与扁平 `nodes` 兼容分支：声明侧只有一棵树，分组 `parent`、配置项 `group` 与全局 `order` 都由宿主按位置推导，类型注释标明「宿主写入，声明里不要写」。
+- 这是一次破坏性类型收窄：插件必须在升级 SDK 的同时把声明改成 `group.children`。
 
 ## 0.14.0 — 2026-12-12
 

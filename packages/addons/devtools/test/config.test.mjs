@@ -10,9 +10,9 @@ import { CONFIG_NODES, DOMAIN, configDecl } from "../lib/infra/config.js";
 
 test("声明：分组与时间戳单位都在，默认自动识别", () => {
   assert.equal(DOMAIN, "devtools");
-  const groups = CONFIG_NODES.filter((node) => node.kind === "group").map((node) => node.id);
+  const groups = CONFIG_NODES.map((node) => node.id);
   assert.deepEqual(groups, ["timestamp"]);
-  const items = CONFIG_NODES.filter((node) => node.kind === "item");
+  const items = CONFIG_NODES[0].children;
   assert.deepEqual(items.map((node) => node.id), ["devtools.timestampUnit"]);
   const unit = items[0];
   assert.equal(unit.default, "auto");
@@ -22,7 +22,7 @@ test("声明：分组与时间戳单位都在，默认自动识别", () => {
 
 test("configDecl：enum 映射成 string/select，options 与声明一致", () => {
   const decl = configDecl();
-  const item = decl.nodes.find((node) => node.kind === "item");
+  const item = decl.nodes[0].children.find((node) => node.kind === "item");
   assert.equal(item.key, "devtools.timestampUnit");
   assert.equal(item.valueType, "string");
   assert.equal(item.uiType, "select");

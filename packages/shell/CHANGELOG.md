@@ -1,7 +1,16 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.38.5（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.39.0（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.39.0 — 2026-12-13
+
+配置声明改成树：`DomainConfigDecl.nodes` 里分组用 `children` 直接带子分组与配置项，宿主注册时展开。
+
+- `normalizeConfigDecl` 只认树：一次深度优先遍历，按先序写 `order`、按上级写 `parent` / `group`；分组自带 `parent` / `order`、配置项自带 `group` / `order` / `children` 都在注册期报错。旧的 `groups` / `items` 两张表与扁平 `nodes` 写法一并移除，报错信息直接指出节点位置。
+- `wb.configCenterGet` 快照除扁平 `groups` / `items` 外回带 `nodes` 树，agent 与页面能看到作者写的层级。
+- 运行期不变：读值、方案表、同步、备份仍按扁平索引走，本次只换声明结构与展开时机。
+- 宿主「资源」页声明同步改成树（三段式分组），并新增 `tests` 覆盖新树形与越界写法。
 
 ## 0.38.5 — 2026-12-13
 

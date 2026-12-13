@@ -42,10 +42,11 @@ for (const entry of DOMAINS) {
   const mod = await import(join(ROOT, entry.mod));
   assert(typeof mod.configDecl === "function", entry.domain + " 必须导出 configDecl()");
 
-  // 声明可以是 groups/items 两张表，也可以是一条 nodes 序列；统一归一化后再按同一套规则验。
-  const decl = normalizeConfigDecl(entry.domain, mod.configDecl());
+  const declared = mod.configDecl();
   // 1. 宿主校验器是唯一裁判：分组、控件类型、默认值、选项、范围约束都在这里拦。
-  validateConfigDecl(entry.domain, decl);
+  validateConfigDecl(entry.domain, declared);
+  // 2. 归一化后按扁平索引核对：顺序就是声明树的深度优先顺序。
+  const decl = normalizeConfigDecl(entry.domain, declared);
 
   assert(Array.isArray(decl.groups) && decl.groups.length > 0, entry.domain + " 至少一个分组");
   assert(Array.isArray(decl.items) && decl.items.length >= entry.minItems,

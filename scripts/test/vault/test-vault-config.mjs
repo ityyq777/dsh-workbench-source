@@ -19,9 +19,16 @@ assert.equal(CONFIG_ITEMS.length, 2, '应有空闲锁定与明文显示时长两
 const groupKeys = CONFIG_GROUPS.map((group) => group.id);
 assert.deepEqual(groupKeys, ['lock', 'reveal']);
 for (const item of CONFIG_ITEMS) assert.ok(groupKeys.includes(item.group), '配置项分组必须存在：' + item.id);
-const itemNodes = decl.nodes.filter((node) => node.kind === 'item');
+// 声明是树：分组带 children，配置项挂在组下，深度优先收集。
+const itemNodes = [];
+(function walk(list) {
+  for (const node of list) {
+    if (node.kind === 'group') walk(node.children || []);
+    else itemNodes.push(node);
+  }
+})(decl.nodes);
 assert.deepEqual(itemNodes.map((node) => node.key), ['vault.idleMinutes', 'vault.autoHideSeconds']);
-assert.deepEqual(decl.nodes.filter((node) => node.kind === 'group').map((node) => node.key), groupKeys);
+assert.deepEqual(decl.nodes.map((node) => node.key), groupKeys);
 for (const node of itemNodes) {
   assert.equal(node.uiType, 'slider', '整数项应渲染成滑块：' + node.key);
   assert.equal(node.valueType, 'number');

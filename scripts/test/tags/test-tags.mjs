@@ -333,7 +333,15 @@ mod.apply({
 });
 assert(seenDefs.length === 1, "apply 注册了一个域");
 const def = seenDefs[0];
-assert(def.config && Array.isArray(def.config.nodes) && def.config.nodes.length === 24, "registerDomain 带上 config 声明（10 组 14 项 = 24 个节点）");
+const countDecl = (list, acc) => {
+  for (const node of list) {
+    if (node.kind === "group") { acc.groups += 1; countDecl(node.children || [], acc); } else { acc.items += 1; }
+  }
+  return acc;
+};
+const counted = countDecl((def.config && def.config.nodes) || [], { groups: 0, items: 0 });
+assert(def.config && Array.isArray(def.config.nodes) && counted.groups === 10 && counted.items === 14,
+  "registerDomain 带上 config 树（10 组 14 项），实际 " + counted.groups + " 组 " + counted.items + " 项");
 assert(def.views.every(function (v) { return v.id !== "config"; }), "插件不再声明 config 视图");
 assert(def.sync.tables.every(function (t) { return t.name !== "tag_config_scheme"; }), "同步声明不含旧配置表");
 assert(def.tables.indexOf("tag_config_scheme") === -1, "域表清单不含旧配置表");

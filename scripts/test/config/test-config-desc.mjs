@@ -70,10 +70,18 @@ let items = 0;
 for (const { name, file } of pluginFiles) {
   const mod = await import(pathToFileURL(file).href);
   // 各插件导出形状不一：有的给 CONFIG_NODES 全量节点，有的只导 CONFIG_ITEMS。
+  // 声明是树（分组带 children），配置项是叶子；导出 CONFIG_ITEMS 的插件直接用投影。
+  const collectItems = (list, out) => {
+    for (const node of list) {
+      if (node.kind === "group") collectItems(node.children || [], out);
+      else out.push(node);
+    }
+    return out;
+  };
   const rows = Array.isArray(mod.CONFIG_ITEMS)
     ? mod.CONFIG_ITEMS
     : Array.isArray(mod.CONFIG_NODES)
-      ? mod.CONFIG_NODES.filter((node) => node.kind === "item")
+      ? collectItems(mod.CONFIG_NODES, [])
       : null;
   assert.ok(rows, name + " 必须导出 CONFIG_ITEMS 或 CONFIG_NODES");
   plugins += 1;

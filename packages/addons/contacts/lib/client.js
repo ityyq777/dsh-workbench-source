@@ -4619,7 +4619,7 @@ var GLYPHS = require_icons2().ICONS;
   ensureStyles();
   host.registerAddon({
     id: "wb-addon-contacts",
-    version: "0.2.1",
+    version: "0.2.2",
     icon: GLYPHS["users"],
     views: [
       {

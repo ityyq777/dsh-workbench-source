@@ -24,6 +24,7 @@ import {
   unbindHostConfig,
 } from '../lib/infra/config.js';
 import * as configModule from '../lib/infra/config.js';
+import { normalizeConfigDecl } from '../../../shell/lib/config/config-center.js';
 
 const DEFAULTS = {
   // 0.16.4 新增：页面背景透明（显示类偏好），默认不开。
@@ -77,13 +78,18 @@ test('configDecl 是一份能通过宿主校验的声明', () => {
   // 统一节点声明：组与项在同一条数组里，数组顺序就是配置页的渲染顺序。
   assert.ok(Array.isArray(decl.nodes) && decl.nodes.length > 0, 'nodes 不能为空');
   assert.ok(decl.groups === undefined && decl.items === undefined, '不应再同时给 groups/items 两张表');
-  assert.deepEqual(
-    decl.nodes.map((node) => node.kind + ':' + node.key),
-    CONFIG_NODES.map((node) => node.kind + ':' + node.id),
-    'nodes 的顺序与 CONFIG_NODES 一致',
-  );
-  const groups = decl.nodes.filter((node) => node.kind === 'group');
-  const items = decl.nodes.filter((node) => node.kind === 'item');
+  const shapeOf = (list, out) => {
+    for (const node of list) {
+      out.push(node.kind + ':' + (node.kind === 'group' ? node.id || node.key : node.id || node.key));
+      if (node.kind === 'group') shapeOf(node.children || [], out);
+    }
+    return out;
+  };
+  assert.deepEqual(shapeOf(decl.nodes, []), shapeOf(CONFIG_NODES, []), 'nodes 的树形与声明一致');
+  // 归属与顺序由宿主按树位置推导：这里用真宿主实现展开成扁平索引。
+  const flat = normalizeConfigDecl('wb-addon-mail', decl);
+  const groups = flat.groups;
+  const items = flat.items;
   assert.ok(groups.length > 0 && items.length > 0, '组与项都要有');
 
   const groupKeys = groups.map((g) => g.key);
@@ -112,8 +118,7 @@ test('configDecl 是一份能通过宿主校验的声明', () => {
     assert.ok(UI_TYPES.includes(item.uiType), item.key + ' 的 uiType 不受支持：' + item.uiType);
     assert.ok(VALUE_TYPES.includes(item.valueType), item.key + ' 的 valueType 不受支持：' + item.valueType);
     // order 由宿主按 nodes 下标写入，插件声明里不该自己带。
-    assert.equal(item.order, undefined, item.key + ' 不该自带 order');
-    assert.notEqual(item.default, undefined, item.key + ' 需要 default');
+      assert.notEqual(item.default, undefined, item.key + ' 需要 default');
     assert.equal(typeof item.default, item.valueType === 'boolean' ? 'boolean' : item.valueType, item.key + ' 的 default 与 valueType 不一致');
 
     if (item.uiType === 'switch') assert.equal(item.valueType, 'boolean', item.key + ' 的 switch 必须是 boolean');
@@ -148,8 +153,9 @@ test('configDecl 是一份能通过宿主校验的声明', () => {
 
 test('配置分组树：容器只做导航，每组直属项不超过 3，最深两层', () => {
   const decl = configDecl();
-  const groups = decl.nodes.filter((node) => node.kind === 'group');
-  const items = decl.nodes.filter((node) => node.kind === 'item');
+  const flat = normalizeConfigDecl('wb-addon-mail', decl);
+  const groups = flat.groups;
+  const items = flat.items;
   // 逐组锁定 [id, 上级, 直属项数]，顺序即配置页渲染顺序。
   const expected = [
     ['reading', '', 0],

@@ -52,8 +52,15 @@ assert(decl.groups.filter((g) => g.parent).every((g) => g.key.startsWith(g.paren
 const byKey = Object.fromEntries(decl.items.map((item) => [item.key, item]));
 assert(byKey.pauseOnInput.group === "player.pause", "打字时暂停归播放（输入干扰），不再挂在外观");
 assert(byKey["ui.pageTransparent"].group === "look.page", "页面底色独立成组，不再与弹幕外观混在一层");
-// 面板行序跟着声明下标交错：播放面板先列「启用弹幕 / 显示位置」两行，再列两张子组卡片。
-const nodeAt = (id) => configMod.CONFIG_NODES.findIndex((node) => node.id === id);
+// 面板行序跟着声明树的深度优先顺序交错：播放面板先列「启用弹幕 / 显示位置」两行，再列两张子组卡片。
+const flatNodes = [];
+(function walk(list) {
+  for (const node of list) {
+    flatNodes.push(node);
+    if (node.kind === "group") walk(node.children || []);
+  }
+})(configMod.CONFIG_NODES);
+const nodeAt = (id) => flatNodes.findIndex((node) => node.id === id);
 assert(nodeAt("enabled") < nodeAt("player.rotation"), "总开关行排在轮播节奏卡片之前");
 assert(nodeAt("surface") < nodeAt("player.rotation"), "显示位置行排在轮播节奏卡片之前");
 assert(nodeAt("player") < nodeAt("enabled"), "播放组自己的入口在前");
@@ -62,7 +69,7 @@ assert(byKey.intervalMs.uiType === "slider" && byKey.intervalMs.valueType === "n
 assert(byKey.surface.uiType === "select" && byKey.surface.valueType === "string", "enum → select/string");
 assert(Array.isArray(byKey.surface.options) && byKey.surface.options.length === 4, "枚举带 options");
 assert(byKey.opacity.uiType === "input" && byKey.opacity.valueType === "number" && byKey.opacity.step === 0.01, "小数项用 input + step 0.01（避开 slider 取整）");
-center.register(DOMAIN, decl);
+center.register(DOMAIN, declared);
 assert(center.defaults(DOMAIN).opacity === 0.92, "宿主默认值保住 0.92，没有被抹成 1");
 
 // ── 2. setup 绑定宿主句柄：读值来自 api.config ──

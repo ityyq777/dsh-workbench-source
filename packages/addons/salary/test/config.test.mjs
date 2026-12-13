@@ -17,9 +17,11 @@ const DEFAULTS = {
 
 test("声明：域、分组与三项配置都在，默认值等于旧口径", () => {
   assert.equal(DOMAIN, "salary");
-  const groups = CONFIG_NODES.filter((node) => node.kind === "group").map((node) => node.id);
+  // 声明是树：顶层是分组，配置项在 children 里。
+  const groups = CONFIG_NODES.map((node) => node.id);
+  const allItems = CONFIG_NODES.flatMap((node) => node.children || []);
   assert.deepEqual(groups, ["calc", "stats"]);
-  const items = CONFIG_NODES.filter((node) => node.kind === "item");
+  const items = allItems;
   assert.deepEqual(items.map((node) => node.id), Object.keys(DEFAULTS));
   for (const item of items) {
     assert.equal(item.default, DEFAULTS[item.id]);
@@ -31,7 +33,13 @@ test("声明：域、分组与三项配置都在，默认值等于旧口径", ()
 
 test("configDecl：int 走滑块、enum 走下拉且带 options", () => {
   const decl = configDecl();
-  const items = decl.nodes.filter((node) => node.kind === "item");
+  const items = [];
+  (function walk(list) {
+    for (const node of list) {
+      if (node.kind === "group") walk(node.children || []);
+      else items.push(node);
+    }
+  })(decl.nodes);
   const digits = items.find((item) => item.key === "salary.roundDigits");
   assert.equal(digits.valueType, "number");
   assert.equal(digits.uiType, "slider");

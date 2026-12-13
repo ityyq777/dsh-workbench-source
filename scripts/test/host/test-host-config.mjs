@@ -39,71 +39,99 @@ function mustThrow(fn, part, msg) {
 const TASKS = "wb-addon-tasks";
 const MAIL = "wb-addon-mail";
 
+// 声明只写树：分组带 children，配置项是叶子，parent / group / order 由宿主推导。
+const group = (key, title, children) => ({ kind: "group", key, title, children });
+const item = (props) => ({ kind: "item", ...props });
+
 const tasksDecl = {
-  groups: [
-    { key: "list", title: "列表", order: 1 },
-    { key: "stat", title: "统计", order: 2 },
-  ],
-  items: [
-    { key: "listPageSize", name: "每页条数", group: "list", uiType: "slider", valueType: "number", min: 5, max: 100, step: 5, default: 12, order: 1 },
-    { key: "showTimeline", name: "显示时间轴", group: "list", uiType: "switch", valueType: "boolean", default: true, order: 2 },
-    { key: "titlePrefix", name: "标题前缀", group: "list", uiType: "input", valueType: "string", minLength: 0, maxLength: 8, default: "", order: 3 },
-    { key: "statModules", name: "统计模块", group: "stat", uiType: "multiselect", valueType: "string[]", default: ["todo"], options: [{ value: "todo", label: "待办" }, { value: "done", label: "完成" }], order: 1 },
+  nodes: [
+    group("list", "列表", [
+      item({ key: "listPageSize", name: "每页条数", uiType: "slider", valueType: "number", min: 5, max: 100, step: 5, default: 12 }),
+      item({ key: "showTimeline", name: "显示时间轴", uiType: "switch", valueType: "boolean", default: true }),
+      item({ key: "titlePrefix", name: "标题前缀", uiType: "input", valueType: "string", minLength: 0, maxLength: 8, default: "" }),
+    ]),
+    group("stat", "统计", [
+      item({ key: "statModules", name: "统计模块", uiType: "multiselect", valueType: "string[]", default: ["todo"], options: [{ value: "todo", label: "待办" }, { value: "done", label: "完成" }] }),
+    ]),
   ],
 };
 
 const mailDecl = {
-  groups: [{ key: "sync", title: "同步" }],
-  items: [{ key: "autoSync", name: "自动补收", group: "sync", uiType: "switch", valueType: "boolean", default: false }],
+  nodes: [
+    group("sync", "同步", [
+      item({ key: "autoSync", name: "自动补收", uiType: "switch", valueType: "boolean", default: false }),
+    ]),
+  ],
 };
 
 // ── 1. 声明校验 ──
-mustThrow(() => validateConfigDecl(TASKS, { groups: [], items: [] }), "没有任何配置项", "空声明要被拒绝");
+mustThrow(() => validateConfigDecl(TASKS, { nodes: [] }), "没有任何配置项", "空声明要被拒绝");
 mustThrow(
-  () => validateConfigDecl(TASKS, { groups: [], items: [{ key: "a", name: "A", group: "", uiType: "switch", valueType: "boolean", default: true }, { key: "a", name: "A2", group: "", uiType: "switch", valueType: "boolean", default: false }] }),
+  () => validateConfigDecl(TASKS, { nodes: [item({ key: "a", name: "A", uiType: "switch", valueType: "boolean", default: true }), item({ key: "a", name: "A2", uiType: "switch", valueType: "boolean", default: false })] }),
   "key 重复",
   "重复配置项要被拒绝",
 );
 mustThrow(
-  () => validateConfigDecl(TASKS, { groups: [], items: [{ key: "a", name: "A", group: "", uiType: "checkbox", valueType: "boolean", default: true }] }),
+  () => validateConfigDecl(TASKS, { nodes: [item({ key: "a", name: "A", uiType: "checkbox", valueType: "boolean", default: true })] }),
   "未知配置控件类型",
   "未知控件类型要被拒绝",
 );
 mustThrow(
-  () => validateConfigDecl(TASKS, { groups: [], items: [{ key: "a", name: "A", group: "", uiType: "select", valueType: "string", default: "x" }] }),
+  () => validateConfigDecl(TASKS, { nodes: [item({ key: "a", name: "A", uiType: "select", valueType: "string", default: "x" })] }),
   "必须声明 options",
   "枚举控件缺 options 要被拒绝",
 );
 mustThrow(
-  () => validateConfigDecl(TASKS, { groups: [], items: [{ key: "a", name: "A", group: "", uiType: "switch", valueType: "string", default: "x" }] }),
+  () => validateConfigDecl(TASKS, { nodes: [item({ key: "a", name: "A", uiType: "switch", valueType: "string", default: "x" })] }),
   "必须是 boolean",
   "switch 配 string 要被拒绝",
 );
 mustThrow(
-  () => validateConfigDecl(TASKS, { groups: [], items: [{ key: "a", name: "A", group: "", uiType: "slider", valueType: "number", min: 1, max: 10, default: 99 }] }),
+  () => validateConfigDecl(TASKS, { nodes: [item({ key: "a", name: "A", uiType: "slider", valueType: "number", min: 1, max: 10, default: 99 })] }),
   "不能大于",
   "默认值越界要在注册期暴露",
 );
+// 旧结构必须彻底下线：groups / items 两种旧字段与手写的 parent / group / order 都要拒绝。
 mustThrow(
-  () => validateConfigDecl(TASKS, { groups: [{ key: "list", title: "列表" }], items: [{ key: "a", name: "A", group: "nope", uiType: "input", valueType: "string", default: "" }] }),
-  "分组不存在",
-  "引用未声明分组要被拒绝",
+  () => validateConfigDecl(TASKS, { groups: [], items: [] }),
+  "不再支持 groups / items",
+  "旧的两张表声明要被拒绝",
+);
+mustThrow(
+  () => validateConfigDecl(TASKS, { nodes: [{ kind: "group", key: "list", title: "列表", parent: "x", children: [] }] }),
+  "不要写 parent",
+  "树形分组手写 parent 要被拒绝",
+);
+mustThrow(
+  () => validateConfigDecl(TASKS, { nodes: [{ kind: "group", key: "list", title: "列表", order: 1, children: [] }] }),
+  "不要写 order",
+  "树形分组手写 order 要被拒绝",
+);
+mustThrow(
+  () => validateConfigDecl(TASKS, { nodes: [item({ key: "a", name: "A", group: "list", uiType: "switch", valueType: "boolean", default: true })] }),
+  "不要写 group",
+  "树形配置项手写 group 要被拒绝",
+);
+mustThrow(
+  () => validateConfigDecl(TASKS, { nodes: [{ kind: "item", key: "a", name: "A", children: [], uiType: "switch", valueType: "boolean", default: true }] }),
+  "配置项不能有 children",
+  "配置项带 children 要被拒绝",
 );
 // 条件展示：合法声明通过；未知依赖键与自依赖在注册期就被拒绝。
-validateConfigDecl(TASKS, { groups: [], items: [
-  { key: "a", name: "A", group: "", uiType: "switch", valueType: "boolean", default: true },
-  { key: "b", name: "B", group: "", uiType: "switch", valueType: "boolean", default: true, condition: { dependent_config_key: "a", condition_value: true } },
+validateConfigDecl(TASKS, { nodes: [
+  item({ key: "a", name: "A", uiType: "switch", valueType: "boolean", default: true }),
+  item({ key: "b", name: "B", uiType: "switch", valueType: "boolean", default: true, condition: { dependent_config_key: "a", condition_value: true } }),
 ] });
 mustThrow(
-  () => validateConfigDecl(TASKS, { groups: [], items: [
-    { key: "a", name: "A", group: "", uiType: "switch", valueType: "boolean", default: true, condition: { dependent_config_key: "nope", condition_value: true } },
+  () => validateConfigDecl(TASKS, { nodes: [
+    item({ key: "a", name: "A", uiType: "switch", valueType: "boolean", default: true, condition: { dependent_config_key: "nope", condition_value: true } }),
   ] }),
   "未声明的配置项",
   "条件依赖未声明的键要被拒绝",
 );
 mustThrow(
-  () => validateConfigDecl(TASKS, { groups: [], items: [
-    { key: "a", name: "A", group: "", uiType: "switch", valueType: "boolean", default: true, condition: { dependent_config_key: "a", condition_value: true } },
+  () => validateConfigDecl(TASKS, { nodes: [
+    item({ key: "a", name: "A", uiType: "switch", valueType: "boolean", default: true, condition: { dependent_config_key: "a", condition_value: true } }),
   ] }),
   "不能依赖自己",
   "条件自依赖要被拒绝",

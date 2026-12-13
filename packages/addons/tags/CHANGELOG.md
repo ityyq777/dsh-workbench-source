@@ -1,7 +1,11 @@
 # 标签插件 CHANGELOG
 
-> 包名：`dsh-workbench-tags`；当前版本：1.10.20（以 `package.json` 为准）。
+> 包名：`dsh-workbench-tags`；当前版本：1.10.21（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 1.10.21 — 2026-12-13
+
+配置声明改成 `group.children` 树：分组把子分组与配置项按顺序写在 `children` 里，声明本身就能看出层级与相对顺序；`parent` / `group` / `order` 不再手写，由宿主注册时一次深度优先展开推导。`CONFIG_GROUPS` / `CONFIG_ITEMS` 改为这棵树的扁平投影。
 
 ## 1.10.20 — 2026-12-13
 

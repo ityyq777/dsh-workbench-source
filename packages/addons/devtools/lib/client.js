@@ -11785,7 +11785,7 @@ function withHost(Inner) {
 function definition() {
   return {
     id: ADDON_ID,
-    version: "0.6.1",
+    version: "0.6.2",
     icon: ui.ICONS["braces"],
     views: [
       {

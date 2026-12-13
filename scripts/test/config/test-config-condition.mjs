@@ -15,11 +15,11 @@ const ROOT = join(import.meta.dirname, "..", "..", "..");
 const Condition = (await import(pathToFileURL(join(ROOT, "packages/shell/client/pages/config/config-condition.cjs")).href)).default;
 
 function decl(items) {
-  return { groups: [{ key: "g", title: "组", order: 0 }], items };
+  return { nodes: [{ kind: "group", key: "g", title: "组", children: items }] };
 }
 function item(key, extra) {
   return Object.assign({
-    key, name: key, group: "g", uiType: "switch", valueType: "boolean", default: false,
+    kind: "item", key, name: key, uiType: "switch", valueType: "boolean", default: false,
   }, extra || {});
 }
 function expectFail(items, pattern, label) {

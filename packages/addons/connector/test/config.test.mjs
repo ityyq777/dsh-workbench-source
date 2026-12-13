@@ -16,9 +16,11 @@ const DEFAULTS = {
 
 test("声明：域、分组与三项配置都在，默认值等于旧常量", () => {
   assert.equal(DOMAIN, "connector");
-  const groups = CONFIG_NODES.filter((node) => node.kind === "group").map((node) => node.id);
+  // 声明是树：顶层是分组，配置项在 children 里。
+  const groups = CONFIG_NODES.map((node) => node.id);
+  const allItems = CONFIG_NODES.flatMap((node) => node.children || []);
   assert.deepEqual(groups, ["fetch", "schedule", "webhook"]);
-  const items = CONFIG_NODES.filter((node) => node.kind === "item");
+  const items = allItems;
   assert.deepEqual(items.map((node) => node.id), Object.keys(DEFAULTS));
   for (const item of items) {
     assert.equal(item.default, DEFAULTS[item.id]);
@@ -32,7 +34,13 @@ test("声明：域、分组与三项配置都在，默认值等于旧常量", ()
 test("configDecl：int 映射成 number/slider，分组排在条目前", () => {
   const decl = configDecl();
   assert.equal(decl.nodes[0].kind, "group");
-  const items = decl.nodes.filter((node) => node.kind === "item");
+  const items = [];
+  (function walk(list) {
+    for (const node of list) {
+      if (node.kind === "group") walk(node.children || []);
+      else items.push(node);
+    }
+  })(decl.nodes);
   assert.equal(items.length, 3);
   for (const item of items) {
     assert.equal(item.valueType, "number");

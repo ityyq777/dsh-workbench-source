@@ -8,7 +8,7 @@
  * 本模块不依赖 HTTP 与 UI，便于单测直接灌一个内存库。
  */
 import { randomUUID } from "node:crypto";
-import type { DomainConfigApi, DomainConfigDecl, DomainConfigGroupDecl, DomainConfigItemDecl } from "@wb/sdk";
+import type { DomainConfigApi, DomainConfigDecl, DomainConfigGroupDecl, DomainConfigItemDecl, DomainConfigNodeDecl } from "@wb/sdk";
 import { HOST_META_DOMAIN, metaDelete, metaGet, metaSet } from "@wb/core";
 import { CONFIG_POINTER_KEY, clearLegacyPointers, readLegacyPointer } from "./config-pointer.js";
 import { validateConfigConditions } from "./config-condition.js";
@@ -58,37 +58,67 @@ function fail(message: string): never {
   throw new Error(message);
 }
 
+/** 归一化后的声明：扁平索引（配置值、方案表、页面渲染都用它）+ 作者写的树（快照给 agent 看）。 */
+export interface NormalizedConfigDecl {
+  groups: DomainConfigGroupDecl[];
+  items: DomainConfigItemDecl[];
+  /** 作者写的配置树，快照原样回带 */
+  nodes: DomainConfigNodeDecl[];
+  defaultScheme?: DomainConfigDecl["defaultScheme"];
+  localOnly?: boolean;
+}
+
 /**
- * 把统一节点声明拆回 groups / items，并按数组下标写 order。
+ * 把配置树展开成扁平索引，并推导 parent / group / order。
  *
- * 插件用 `nodes` 写一份声明就够：分组与配置项混在同一个数组里，数组顺序就是页面顺序。
- * 拆开之后 order 落在两者身上，同一父级下就能按 order 交错（分组入口卡片与配置行）。
- * 没有 `nodes` 的老声明原样返回，仍按各自的 order 排序。
+ * 声明只有一种写法：分组带 `children`，子分组与配置项按作者顺序混排，深度不限。
+ * 宿主只在这里做一次深度优先展开：访问序号写进 order（同一父级下分组卡片与配置行据此交错），
+ * 上级分组写进子分组的 `parent` 与配置项的 `group`。展开后运行期只认扁平索引，
+ * 读值、方案表、页面渲染都不再碰这棵树。
  */
 export function normalizeConfigDecl(
   domain: string,
   decl: DomainConfigDecl,
-): { groups: DomainConfigGroupDecl[]; items: DomainConfigItemDecl[]; defaultScheme?: DomainConfigDecl["defaultScheme"]; localOnly?: boolean } {
-  const nodes = Array.isArray(decl?.nodes) ? decl.nodes : [];
-  const base = {
-    defaultScheme: decl?.defaultScheme,
-    localOnly: decl?.localOnly,
-  };
-  if (!nodes.length) {
-    return { ...base, groups: Array.isArray(decl?.groups) ? decl.groups : [], items: Array.isArray(decl?.items) ? decl.items : [] };
+): NormalizedConfigDecl {
+  if (!decl || typeof decl !== "object") fail("配置声明必须是对象：" + domain);
+  if ((decl as { groups?: unknown }).groups !== undefined || (decl as { items?: unknown }).items !== undefined) {
+    fail("配置声明不再支持 groups / items，请改用 nodes 树形结构：" + domain);
   }
+  if (!Array.isArray(decl.nodes)) fail("配置声明缺少 nodes（配置树）：" + domain);
   const groups: DomainConfigGroupDecl[] = [];
   const items: DomainConfigItemDecl[] = [];
-  nodes.forEach((node, index) => {
-    if (!node || typeof node !== "object") fail("配置节点必须是对象：" + domain + " / 第 " + index + " 个");
-    const kind = String((node as { kind?: unknown }).kind ?? "");
-    const rest = { ...(node as any) };
-    delete rest.kind;
-    if (kind === "group") groups.push({ ...rest, order: index });
-    else if (kind === "item") items.push({ ...rest, order: index });
-    else fail("配置节点缺少 kind（group 或 item）：" + domain + " / 第 " + index + " 个");
-  });
-  return { ...base, groups, items };
+  let order = 0;
+  const walk = (list: DomainConfigNodeDecl[], parentKey: string, trail: string) => {
+    if (!Array.isArray(list)) fail("配置节点的 children 必须是数组：" + domain + " / " + (parentKey || "根"));
+    list.forEach((node, index) => {
+      const at = trail + "[" + index + "]";
+      if (!node || typeof node !== "object") fail("配置节点必须是对象：" + domain + " / " + at);
+      const kind = String((node as { kind?: unknown }).kind ?? "");
+      const rest = { ...(node as any) };
+      delete rest.kind;
+      if (Object.prototype.hasOwnProperty.call(rest, "children")) {
+        if (kind !== "group") fail("配置项不能有 children：" + domain + " / " + at);
+        delete rest.children;
+      }
+      if (kind === "group") {
+        if (Object.prototype.hasOwnProperty.call(rest, "parent")) fail("配置分组不要写 parent，层级由 children 决定：" + domain + " / " + at);
+        if (Object.prototype.hasOwnProperty.call(rest, "order")) fail("配置分组不要写 order，顺序由声明位置决定：" + domain + " / " + at);
+        const key = String(rest.key ?? "");
+        groups.push({ ...rest, parent: parentKey || undefined, order: order++ });
+        walk((node as { children?: DomainConfigNodeDecl[] }).children ?? [], key, at);
+        return;
+      }
+      if (kind === "item") {
+        if (Object.prototype.hasOwnProperty.call(rest, "group")) fail("配置项不要写 group，归属由 children 位置决定：" + domain + " / " + at);
+        if (Object.prototype.hasOwnProperty.call(rest, "order")) fail("配置项不要写 order，顺序由声明位置决定：" + domain + " / " + at);
+        items.push({ ...rest, group: parentKey || undefined, order: order++ });
+        return;
+      }
+      fail("配置节点缺少 kind（group 或 item）：" + domain + " / " + at);
+    });
+  };
+  walk(decl.nodes, "", "");
+  return { groups, items, nodes: decl.nodes, defaultScheme: decl.defaultScheme, localOnly: decl.localOnly };
 }
 
 /** 校验一份声明；非法声明在注册阶段就失败，而不是等到配置页渲染时。 */
@@ -132,7 +162,8 @@ export function validateConfigDecl(domain: string, decl: DomainConfigDecl): void
     if (seen.has(key)) fail("配置项 key 重复：" + domain + " / " + key);
     seen.add(key);
     if (!String(item.name ?? "").trim()) fail("配置项缺少名称：" + domain + " / " + key);
-    if (groupKeys.size && !groupKeys.has(String(item.group ?? ""))) {
+    // 根层配置项没有归属：页面收进合成叶「其它」，这里不当作非法。
+    if (item.group !== undefined && groupKeys.size && !groupKeys.has(String(item.group))) {
       fail("配置项分组不存在：" + domain + " / " + key + " -> " + String(item.group ?? ""));
     }
     checkItemShape(domain, item);
@@ -223,7 +254,7 @@ export function createConfigCenter(options: ConfigCenterOptions) {
   db.exec(TABLE_SQL);
   db.exec("CREATE INDEX IF NOT EXISTS idx_host_config_scheme_domain ON " + CONFIG_TABLE + "(domain)");
 
-  const decls = new Map<string, DomainConfigDecl>();
+  const decls = new Map<string, NormalizedConfigDecl>();
   const listeners = new Map<string, Set<(change: ConfigChange) => void>>();
 
   /**
@@ -424,9 +455,11 @@ export function createConfigCenter(options: ConfigCenterOptions) {
       decls.set(domain, {
         groups: [...normalized.groups].sort((a, b) => Number(a.order ?? 0) - Number(b.order ?? 0)),
         items: [...normalized.items].sort((a, b) => Number(a.order ?? 0) - Number(b.order ?? 0)),
+        // 保留作者写的树：快照/工具能直接看到层级与相对顺序，运行期仍只认上面的扁平索引。
+        nodes: normalized.nodes,
         ...(normalized.defaultScheme ? { defaultScheme: normalized.defaultScheme } : {}),
         ...(normalized.localOnly === undefined ? {} : { localOnly: normalized.localOnly }),
-      } as DomainConfigDecl);
+      });
     },
 
     has(domain: string) {
