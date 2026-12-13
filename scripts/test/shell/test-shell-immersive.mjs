@@ -95,7 +95,12 @@ assert.match(
   "返回按钮应作为 .wb-page-title 的第一个子节点",
 );
 assert.match(styles, /\.wb-page-desc\{[^}]*margin-left:auto/, "副标题宽屏贴行尾（同一行右侧）");
-assert.match(styles, /@media \(max-width:900px\)\{\.wb-page-desc\{flex-basis:100%/, "窄屏副标题落到第二行");
+assert.doesNotMatch(styles, /@media \(max-width:900px\)\{\.wb-page-desc/, "副标题不得再用视口断点换行");
+assert.match(
+  styles,
+  /\[data-wb-lt900\] \.wb-page-desc\{[^}]*position:absolute[^}]*clip:rect\(0 0 0 0\)/,
+  "容器 <900 时副标题只做 sr-only 视觉隐藏，不占页头高度",
+);
 assert.match(styles, /\.wb-back:focus-visible\{outline:2px solid var\(--wb-accent\);outline-offset:2px\}/, "返回按钮需要可见的聚焦外环");
 
 console.log("SHELL IMMERSIVE PASS: 全屏页从 y=0 覆盖、工具栏 no-drag，返回首页可点击");

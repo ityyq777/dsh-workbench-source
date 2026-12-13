@@ -735,7 +735,7 @@ function WorkbenchPage(props) {
     return off;
   }, [addons]);
   // 页头一行说完：返回按钮、页面图标、标题同处一个 flex 行，副标题宽屏放行尾、
-  // 窄屏（≤900px）自动落到第二行，不再为「只有一颗返回按钮」单独占一行。
+  // 容器 <900 时只留给读屏（sr-only），不再为「只有一颗返回按钮」单独占一行。
   function pageHead(title, desc, iconKey) {
     return jsx.jsx("div", { className: "wb-page-head", children:
       jsx.jsxs("div", { className: "wb-page-title", children: [

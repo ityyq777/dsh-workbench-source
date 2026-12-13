@@ -5950,7 +5950,8 @@ var require_styles3 = __commonJS({
       ".wb-home-card.dim{opacity:.72}",
       ".wb-home-grid.manage{margin-top:2px}",
       ".wb-wide{max-width:1280px}",
-      // 页头只有一行：返回按钮与图标、标题同排；副标题宽屏贴行尾，≤900px 换到第二行。
+      // 页头只有一行：返回按钮与图标、标题同排；副标题宽屏贴行尾，容器 <900 时只留给读屏
+      // （1px 视觉隐藏），不再换行占第二行的高度。
       ".wb-page-head{display:flex;flex-direction:column;gap:6px;padding-bottom:2px}",
       ".wb-back{height:30px;border:1px solid var(--wb-line);background:transparent;color:inherit;border-radius:8px;padding:0 10px;cursor:pointer;font:inherit;font-size:12px;opacity:.75;display:inline-flex;align-items:center;gap:5px;flex:none}",
       ".wb-back:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
@@ -5962,7 +5963,7 @@ var require_styles3 = __commonJS({
       ".wb-page-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}",
       ".wb-page-title h2{margin:0;font-size:19px;font-weight:650;letter-spacing:.2px;min-width:0;overflow-wrap:anywhere}",
       ".wb-page-desc{font-size:12px;opacity:.6;line-height:1.5;margin-left:auto;max-width:min(58ch,62%);text-align:right}",
-      "@media (max-width:900px){.wb-page-desc{flex-basis:100%;margin-left:0;max-width:none;text-align:left}}",
+      "[data-wb-lt900] .wb-page-desc{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}",
       ".wb-page-tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--wb-line)}",
       ".wb-page-loading{display:flex;flex-direction:column;gap:8px;align-items:flex-start}",
       // 「数据」合并页：全宽铺满；页签下面是「浏览」与「数据备份」两个面板，
