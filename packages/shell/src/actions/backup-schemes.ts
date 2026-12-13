@@ -14,18 +14,18 @@ const formats = ["zip", "json", "csv", "txt"];
 const CLOUD_ONLY: DomainConfigCondition = { dependent_config_key: "cloud.mode", condition_value: ["private", "shared"] };
 export const preferenceItems = [
   // uiType 与 labelKey 也写在声明里：表单只按声明取值与取词，不再按 id 写分支。
-  { id: "backup.exportFormat", type: "select", uiType: "select", group: "备份页", label: "默认导出格式", description: "打开备份页时使用的导出格式。", default: "zip", options: formats.map((value) => ({ value, labelKey: "backup_fmt_" + value })) },
+  { id: "backup.exportFormat", type: "select", uiType: "select", group: "备份页", label: "默认导出格式", description: "打开备份页时预选的导出格式，可选 zip、json、csv、txt，默认 zip。只有 zip 是完整备份包、能再导入恢复；json、csv、txt 是按表拆开的只读导出，产物仍打包成 zip 并附 metadata.json，适合用表格软件查看。页内切换只对当次导出有效，不会写回这个默认值。", default: "zip", options: formats.map((value) => ({ value, labelKey: "backup_fmt_" + value })) },
   // 勾选单位是表（v2）：`域.表名`；旧值 backup.moduleIds 仍被读取，备份页按它的模块展开成表。
-  { id: "backup.tableIds", type: "modules", uiType: "tables", group: "备份页", label: "默认备份表", description: "未指定时选中全部可备份的持久表，空列表表示不预选；临时表与未声明表不在此列。", default: null },
-  { id: "backup.moduleIds", type: "modules", uiType: "modules", group: "备份页", label: "默认备份模块（旧）", description: "已由「默认备份表」取代；保留是为了迁移旧方案，新方案请改用表级预选。", default: null },
+  { id: "backup.tableIds", type: "modules", uiType: "tables", group: "备份页", label: "默认备份表", description: "打开备份页时默认勾选的表，元素是「域.表名」，默认 null 表示全部可备份的持久表都选中。显式保存空列表则一张都不预选；临时表、内嵌表和未声明的表不会出现在候选里，页内勾选只对当次导出有效。", default: null },
+  { id: "backup.moduleIds", type: "modules", uiType: "modules", group: "备份页", label: "默认备份模块（旧）", description: "旧版的默认备份模块列表，保留用于迁移。为 null 时不影响预选；是数组时按域名展开成这些模块的全部可备份表，且只在表级预选（backup.tableIds）为 null 时生效。新方案请改用「默认备份表」。", default: null },
   // 云端相关项统一按「当前云端类型」声明：仅本机时整组不渲染（条件由宿主判定，组件不再手写分支）。
-  { id: "cloud.conflictLimit", type: "number", uiType: "slider", group: "云端同步页", label: "冲突列表条数", description: "云端同步页显示的最近冲突记录上限。", default: 20, min: 1, max: 100, step: 1, condition: CLOUD_ONLY },
+  { id: "cloud.conflictLimit", type: "number", uiType: "slider", group: "云端同步页", label: "冲突列表条数", description: "账户页冲突清单一次请求多少条最近记录，范围 1–100 条，默认 20 条。只影响列表展示的条数，不改变冲突的保留与处置；调大能在一屏看到更多待处理冲突，返回的数据也更多。", default: 20, min: 1, max: 100, step: 1, condition: CLOUD_ONLY },
   // 同步调度三项：控制后台自动同步的时机与频率，只落本机方案，不参与云同步。
   // 两个开关默认关闭：升级后行为不变（仍是登录首轮 + 手动），需要自动同步的用户自己打开。
-  { id: "cloud.syncOnStartup", type: "boolean", uiType: "switch", group: "云端同步页", label: "启动后补同步", description: "宿主就绪且已连接云端时，启动后再补跑一轮同步；未登录或「仅本机」时跳过。", default: false, condition: CLOUD_ONLY },
-  { id: "cloud.syncLoopEnabled", type: "boolean", uiType: "switch", group: "云端同步页", label: "循环同步", description: "开启后按间隔自动同步；关闭时只保留登录后首轮、启动补同步与手动同步。", default: false, condition: CLOUD_ONLY },
+  { id: "cloud.syncOnStartup", type: "boolean", uiType: "switch", group: "云端同步页", label: "启动后补同步", description: "宿主启动并就绪后是否补跑一轮同步，默认关闭。开启且已保存云端连接时，每次启动只补一次；未登录或云端类型为「仅本机」时跳过。关闭后启动不自动同步，仍可手动同步或靠循环同步。", default: false, condition: CLOUD_ONLY },
+  { id: "cloud.syncLoopEnabled", type: "boolean", uiType: "switch", group: "云端同步页", label: "循环同步", description: "是否按固定间隔在后台循环同步，默认关闭。打开后只要已登录且类型不是「仅本机」，宿主就按下面的间隔自动跑；关闭时只保留登录后的首轮同步、启动补同步与手动同步，改开关会立即重排定时器。", default: false, condition: CLOUD_ONLY },
   // 循环关闭时改间隔没有意义：条件不满足就整行不渲染（已存值保留）。
-  { id: "cloud.syncIntervalMinutes", type: "number", uiType: "slider", group: "云端同步页", label: "循环间隔（分钟）", description: "循环同步的间隔，" + MIN_INTERVAL_MINUTES + "–" + MAX_INTERVAL_MINUTES + " 分钟。保存后按新间隔重新计时，不会立刻补跑一轮。", default: DEFAULT_INTERVAL_MINUTES, min: MIN_INTERVAL_MINUTES, max: MAX_INTERVAL_MINUTES, step: 1, condition: [{ dependent_config_key: "cloud.syncLoopEnabled", condition_value: true }, CLOUD_ONLY] },
+  { id: "cloud.syncIntervalMinutes", type: "number", uiType: "slider", group: "云端同步页", label: "循环间隔（分钟）", description: "循环同步两轮之间的间隔，范围 " + MIN_INTERVAL_MINUTES + "–" + MAX_INTERVAL_MINUTES + " 分钟，默认 " + DEFAULT_INTERVAL_MINUTES + " 分钟。只有「循环同步」打开且已登录时才生效；保存后按新间隔重新计时，不会立刻补跑一轮，上一轮没结束时到点会被跳过并记下原因。", default: DEFAULT_INTERVAL_MINUTES, min: MIN_INTERVAL_MINUTES, max: MAX_INTERVAL_MINUTES, step: 1, condition: [{ dependent_config_key: "cloud.syncLoopEnabled", condition_value: true }, CLOUD_ONLY] },
 ];
 /** 偏好项的条件同样走统一校验：非法声明在宿主启动时就失败，而不是渲染时静默失效。 */
 validateConfigConditions("host-preferences", preferenceItems.map((item) => {

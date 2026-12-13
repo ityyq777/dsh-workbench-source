@@ -311,8 +311,8 @@
       "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/tags/client/views/records/wide.cjs），补样式前先留在这里，别让新缺口混进豁免。"
     },
     {
-      "class": "wbh-addons",
-      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/addons-compact.cjs、packages/shell/client/addons-narrow.cjs），补样式前先留在这里，别让新缺口混进豁免。"
+      "class": "wbh-cfg-custom",
+      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/pages/config/config-tree.cjs 的自定义插槽外壳），补样式前先留在这里，别让新缺口混进豁免。"
     },
     {
       "class": "wbh-cloud-block",
@@ -321,10 +321,6 @@
     {
       "class": "wbh-cloud-hint",
       "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/pages/account/cloud-settings.cjs），补样式前先留在这里，别让新缺口混进豁免。"
-    },
-    {
-      "class": "wbh-config-group",
-      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/host/host-config-domains.cjs、packages/shell/client/host/host-pages.cjs），补样式前先留在这里，别让新缺口混进豁免。"
     },
     {
       "class": "wbh-data",
@@ -341,10 +337,6 @@
     {
       "class": "wbh-filter-list",
       "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/host/host-data-parts.cjs），补样式前先留在这里，别让新缺口混进豁免。"
-    },
-    {
-      "class": "wbh-pad-view",
-      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/shell/client/addons-pad.cjs），补样式前先留在这里，别让新缺口混进豁免。"
     },
     {
       "class": "wbh-queue",
@@ -1037,8 +1029,7 @@
     {
       "class": "wbv-set-block",
       "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/vault/client/views/groups/parts.cjs），补样式前先留在这里，别让新缺口混进豁免。"
-    }
-,
+    },
     {
       "class": "wbv-sets-of",
       "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/vault/client/views/secrets-dialogs.cjs），补样式前先留在这里，别让新缺口混进豁免。"

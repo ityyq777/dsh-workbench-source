@@ -19,8 +19,8 @@ export const CONFIG_NODES = [
     id: "devtools.timestampUnit", group: "timestamp", type: "enum", surface: "ui", apply: "mount",
     default: "auto",
     zh: "纯数字时间戳单位", en: "Numeric timestamp unit",
-    hintZh: "贴进来的纯数字按什么单位换算；自动按长度判断（≤10 位当秒，更长的当毫秒）",
-    hintEn: "Unit used for bare numbers; auto treats up to 10 digits as seconds and longer values as milliseconds",
+    hintZh: "时间戳工具把纯数字输入当成秒还是毫秒。自动按数值大小判断：小于 1000 亿按秒，否则按毫秒，常见的 10 位秒和 13 位毫秒都不用改；也可以强制全部按秒或全部按毫秒解释。\n如果手里的数值单位固定、又落在自动判断的另一侧（例如把 10 位秒级值按毫秒算会显示成 1970 年），就按来源锁定单位；日期字符串输入不受这一项影响。",
+    hintEn: "Whether bare numeric input in the timestamp tool is read as seconds or milliseconds. Auto decides by magnitude, treating anything under 100 billion as seconds and larger values as milliseconds, which covers the usual 10-digit seconds and 13-digit milliseconds; you can also force seconds or milliseconds.\nPin a unit when a source is fixed but the automatic guess lands on the wrong side, for example a 10-digit seconds value shown as 1970 when forced to milliseconds. Date strings are unaffected.",
     values: [
       { value: "auto", zh: "自动识别", en: "Auto" },
       { value: "s", zh: "按秒", en: "Seconds" },

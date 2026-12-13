@@ -24,8 +24,8 @@ export const CONFIG_NODES = [
     max: 480,
     zh: "默认事件时长（分钟）",
     en: "Default event duration (minutes)",
-    hintZh: "新建事件时预填的时长；接口只给开始时间时也按它补结束时间（5–480 分钟）",
-    hintEn: "Prefilled duration in the create form; also used to fill in a missing end time (5–480 minutes)",
+    hintZh: "新建日程时默认的事件长度，单位分钟（5–480）。快速录入面板把它预填进「时长」输入框；日程页的新建表单不显示时长，直接用它在开始时间上算出结束时间，接口或备份只给了开始时间时也按它补全。\n设 15–30 分钟适合会议、提醒这类碎片安排，设 120–480 分钟适合培训、评审这类占半天的大块安排。",
+    hintEn: "Default length of a new event, in minutes (5–480). The quick-create panel prefills its Minutes field with it; the agenda page form has no duration field and simply adds it to the start time, and server-side creation or import fills a missing end time the same way.\nUse 15–30 minutes for meetings and reminders, or 120–480 for half-day blocks such as training or reviews.",
   },
   { kind: "group", id: "views", zh: "日程视图", en: "Agenda views" },
   {
@@ -40,8 +40,8 @@ export const CONFIG_NODES = [
     max: 60,
     zh: "日程页未来天数",
     en: "Upcoming days on the agenda page",
-    hintZh: "宽屏日程页从今天往后铺多少天（1–60）；另有昨天一行用来接住跨天日程",
-    hintEn: "How many days from today the wide agenda page lists (1–60), plus a yesterday row for multi-day events",
+    hintZh: "日程页从今天起往后铺多少天的日期分栏（1–60），另外固定保留一行「昨天」用来接住仍在进行的跨天日程；日历列表页不受这一项影响。\n设为 1–3 天得到紧凑的近日视图，调到 30–60 天可以一次看完一两个月的安排，代价是页面变得很长，要往下滚动很久。",
+    hintEn: "How many day columns the agenda page lays out from today (1–60); a fixed yesterday row is added to catch multi-day events still running, and the calendar list page is unaffected.\n1–3 days gives a compact near-term view, while 30–60 shows one or two months at once, at the cost of a much longer page to scroll through.",
   },
 ];
 

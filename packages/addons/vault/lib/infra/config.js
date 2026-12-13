@@ -23,8 +23,8 @@ export const CONFIG_NODES = [
     id: "vault.idleMinutes", group: "lock", type: "int", surface: "ui", apply: "mount",
     default: DEFAULT_IDLE_MINUTES, min: 1, max: 120,
     zh: "空闲自动锁定（分钟）", en: "Auto lock (minutes)",
-    hintZh: "解锁后空闲多少分钟自动锁定并清空内存密钥（1–120）",
-    hintEn: "Minutes of inactivity before the vault locks itself and clears the in-memory key (1–120)",
+    hintZh: "解锁后连续多少分钟没有任何操作，保险箱就自动上锁并清掉内存里的密钥（1–120）。查看明文、复制、新建或修改条目都会把倒计时重新计满；到点后下一次操作会先锁定，再要求重新输入主密码。\n设 1 分钟最保守，离开座位片刻即锁；拉到 120 分钟适合长时间连续录入，但在共用电脑上暴露的窗口更长。",
+    hintEn: "Minutes of inactivity (1–120) after which the vault locks itself and drops the in-memory key. Every reveal, copy, create or edit resets the countdown; once it has elapsed, the next action locks the vault and asks for the master passphrase again.\nUse 1 minute when you step away often, or up to 120 minutes for long editing sessions, knowing the vault stays open longer on a shared machine.",
   },
   { kind: "group", id: "reveal", zh: "明文显示", en: "Plaintext" },
   {
@@ -33,8 +33,8 @@ export const CONFIG_NODES = [
     id: "vault.autoHideSeconds", group: "reveal", type: "int", surface: "ui", apply: "mount",
     default: DEFAULT_AUTO_HIDE_SECONDS, min: 5, max: 300,
     zh: "明文显示时长（秒）", en: "Plaintext timeout (seconds)",
-    hintZh: "打开明文后自动收回的倒计时秒数，点「继续显示」重新计满（5–300）",
-    hintEn: "Seconds before an opened plaintext overlay hides itself; Continue restarts the countdown (5–300)",
+    hintZh: "在保险箱里点「显示明文」后，明文在屏幕上停留的秒数（5–300）；倒计时走完就自动收起，如果之前复制过，剪贴板也会一并清空。弹层上的倒计时实时可见，点「继续显示」会重新计满一整轮，而不是无限续期。\n设为 5 秒适合有人可能经过时快速核对，调到 300 秒便于逐条抄录，但屏幕暴露的时间也更长。",
+    hintEn: "Seconds (5–300) a revealed secret stays on screen in the vault before the overlay closes and clears anything it copied to the clipboard. The countdown is visible, and Continue restarts a full round rather than extending indefinitely.\nUse 5 seconds when someone may walk past, or up to 300 seconds to transcribe several entries, accepting that the secret is exposed longer.",
   },
 ];
 

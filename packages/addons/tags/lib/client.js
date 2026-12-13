@@ -4621,7 +4621,7 @@ var TagsRecordsCompact = require_compact2();
 var TagsRecordsNarrow = require_narrow2();
 host.registerAddon({
   id: "wb-addon-tags",
-  version: "1.10.19",
+  version: "1.10.20",
   icon: ICONS.tag,
   views: [
     {

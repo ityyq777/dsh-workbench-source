@@ -199,4 +199,49 @@ const lockedTextHtml = render(React.createElement(ConfigForm.ConfigRows, Object.
 })));
 assert.ok(/class="wb-input"[^>]*\sdisabled/.test(lockedTextHtml), "整组锁定仍禁用文本输入框");
 
+/* ---------- 10. 说明：声明里的多行描述原样透出，默认收起 ---------- */
+// 说明由声明方逐项写成完整多行文字（讲清是什么、什么时候改、改了会怎样），表单只负责收起与展开；
+// 不再用「描述 + 取值范围 + 可选值」的模板拼接——那会把声明方该讲的话摊薄成同一句话。
+const longDesc = "控制审计日志保留多少天。\n超过天数的记录在下一次写入时按批清理，不会立刻删除；改小后旧记录会在下一次写入时消失。";
+const explainItems = [
+  { key: "j.num", uiType: "slider", name: "保留天数", description: longDesc, min: 7, max: 3650 },
+  { key: "j.plain", uiType: "switch", name: "无说明" },
+];
+const collapsed = render(React.createElement(ConfigForm.ConfigRows, Object.assign({}, base, {
+  items: explainItems,
+  values: { "j.num": 30, "j.plain": true },
+})));
+assert.ok(collapsed.includes("wbh-config-note"), "有说明的项出现说明折叠面板");
+assert.ok(!/<details[^>]*\bopen\b/.test(collapsed), "说明默认收起（details 不带 open）");
+assert.ok(!collapsed.includes("wbctl-num-hint"), "范围提示不再挂在控件下方");
+
+const opened = render(React.createElement(ConfigForm.ConfigRows, Object.assign({}, base, {
+  items: explainItems,
+  values: { "j.num": 30, "j.plain": true },
+  explainOpen: true,
+})));
+assert.ok(/<details[^>]*\bopen\b/.test(opened), "explainOpen 时折叠面板展开");
+assert.ok(opened.includes("wbh-config-desc"), "展开后出现说明块");
+assert.ok(opened.includes("超过天数的记录"), "多行说明原样进入说明块");
+assert.ok(!opened.includes("取值范围"), "不再自动拼「取值范围」");
+assert.ok(!opened.includes("wbctl-num-hint"), "展开说明后控件下方仍不重复范围");
+
+// 没有说明就不放按钮，避免一排空按钮。
+const plainRow = render(React.createElement(ConfigForm.ConfigRows, Object.assign({}, base, {
+  items: [explainItems[1]],
+  values: { "j.plain": true },
+})));
+assert.ok(!plainRow.includes("wbh-config-note"), "无可讲内容时不渲染说明面板");
+// 说明入口不是「恢复默认」链接：未改过的项仍不该出现 wb-link。
+assert.ok(!plainRow.includes("wb-link"), "说明入口不冒充恢复默认链接");
+
+// 说明就是声明原文：不追加范围、不列候选值，换行与标点原样保留。
+const verbatim = ConfigForm.explainOf({
+  key: "k.sel", uiType: "select", name: "格式",
+  description: "决定导出文件的封装方式。\n压缩包体积更小，JSON 便于人工核对。",
+  options: [{ value: "zip", label: "压缩包" }, { value: "json", label: "JSON" }],
+});
+assert.equal(verbatim, "决定导出文件的封装方式。\n压缩包体积更小，JSON 便于人工核对。", "说明原样返回，不做拼接");
+assert.equal(ConfigForm.explainOf({ key: "k.none", uiType: "switch", name: "无" }), "", "没有说明时返回空串");
+
 console.log("CONFIG FORM TEST PASS");

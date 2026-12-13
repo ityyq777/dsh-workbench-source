@@ -495,6 +495,17 @@ var CSS = [
   ".wbh-config-row:first-of-type{border-top:0}",
   ".wbh-config-text{min-width:200px;flex:1 1 240px}",
   ".wbh-config-label{font-size:13px;line-height:1.5}",
+  // 名称与「说明」按钮同一行：说明默认收起，点击在名称下方展开一段可多行文字。
+  ".wbh-config-label-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 8px}",
+  // 「说明」是行内折叠面板：收起时贴在名称右侧，展开后占满整行放正文。
+  ".wbh-config-note{display:inline-block;vertical-align:baseline;min-width:0}",
+  ".wbh-config-note[open]{flex:1 1 100%;display:block}",
+  ".wbh-config-note>summary{gap:2px;padding:0 0 1px;margin:0;border-radius:0;border-bottom:1px dashed color-mix(in oklab,currentColor 38%,transparent);background:none;font-size:11.5px;font-weight:400;line-height:1.4;color:var(--wb-muted)}",
+  ".wbh-config-note>summary:hover{background:none;color:var(--wb-accent);border-bottom-color:color-mix(in oklab,var(--wb-accent) 55%,transparent)}",
+  ".wbh-config-note[open]>summary{color:var(--wb-accent);border-bottom-color:color-mix(in oklab,var(--wb-accent) 55%,transparent)}",
+  ".wbh-config-note .wb-disc-chev{width:11px;height:11px}",
+  ".wbh-config-note .wb-disc-body{margin-top:0}",
+  ".wbh-config-desc{margin:5px 0 0;max-width:72ch;font-size:11.5px;line-height:1.65;color:var(--wb-muted);white-space:pre-line}",
   ".wbh-config-ctl{display:flex;align-items:center;gap:10px;margin-left:auto;flex-wrap:wrap}",
   // 宿主统一配置中心：主从布局——左侧域目录（sticky、可滚动），右侧只放当前域，页面高度不随域数增长。
   ".wbh-domains-config{display:flex;flex-direction:column;gap:12px}",

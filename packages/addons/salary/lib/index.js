@@ -1,6 +1,6 @@
 /**
  * wb-addon-salary：按日期记录日结/月结工资、收入项、扣款项与实发统计。
- * 当前版本：0.6.0（以 package.json 为准）。
+ * 当前版本：0.6.1（以 package.json 为准）。
  * 版本历史见 CHANGELOG.md。
  */
 import { bindClock, ensureSchema } from "./db/db.js";

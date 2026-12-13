@@ -38,6 +38,7 @@
     "test:storage-visual": "node scripts/test/storage/test-storage-visual.mjs",
     "test:config-condition": "node scripts/test/config/test-config-condition.mjs",
     "test:config-form": "node scripts/test/config/test-config-form.mjs",
+    "test:config-desc": "node scripts/test/config/test-config-desc.mjs",
     "test:config-draft": "node scripts/test/config/test-config-draft.mjs",
     "test:config-remount": "node scripts/test/host/test-host-config-remount.mjs",
     "test:host-narrow-pages": "node scripts/test/host/test-host-narrow-pages.mjs",

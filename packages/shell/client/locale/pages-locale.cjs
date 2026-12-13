@@ -15,6 +15,7 @@ var PAGE_LOCALE = {
     config_empty_desc: "在 DSH 的插件页安装插件后回到这里",
     config_save_failed: "保存失败",
     config_pane_hint: "改动即存；恢复默认只影响这一项。",
+    config_explain: "说明",
 
     // —— 备份四步（同一个 full 面板） ——
     backup_flow_title: "备份与导入",
@@ -96,6 +97,7 @@ var PAGE_LOCALE = {
     config_empty_desc: "Install add-ons from DSH's plugin page, then come back",
     config_save_failed: "Save failed",
     config_pane_hint: "Changes save on edit; reset affects only this item.",
+    config_explain: "Explain",
 
     backup_flow_title: "Backup & import",
     backup_flow_step_scope: "Scope",

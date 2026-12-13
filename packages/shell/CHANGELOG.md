@@ -1,7 +1,21 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.38.4（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.38.5（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.38.5 — 2026-12-13
+
+配置页的说明改为「一处讲全」：每行只在名称右侧留一个「说明」入口，点开显示多行说明。
+
+- 以前同一件事写两遍——名称下方常驻扩展描述，控件下面再挂一行取值提示（「7–3650，整数」），
+  页面显得拥挤且重复。现在扩展描述收进「说明」折叠面板（原生 `<details>`，Tab 可达、可键盘开合），
+  默认收起；数字控件下面的自动范围提示关掉（`NumberField` 传 `hint: false`）。
+- 说明书改由声明方逐项撰写：范围、各取值的影响都写进正文，表单不再用「描述 + 取值范围 + 可选值」
+  拼模板。说明里带 `\n` 时按段落渲染（`white-space:pre-line`）。
+- 新增 `.wbh-config-label-row` / `.wbh-config-note` / `.wbh-config-desc` 样式，颜色全部取自主题 token；
+  新增 `config_explain` 中英文案；`explainOf()` 只做「声明原文透出」，供测试钉住不做拼接。
+- 新增闸门 `scripts/test/config/test-config-desc.mjs`：逐条校验插件与宿主说明的长度、空话与
+  数字项正文是否写出取值范围。
 
 ## 0.38.4 — 2026-12-13
 

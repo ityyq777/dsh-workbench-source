@@ -738,6 +738,7 @@ var require_pages_locale = __commonJS({
         config_empty_desc: "\u5728 DSH \u7684\u63D2\u4EF6\u9875\u5B89\u88C5\u63D2\u4EF6\u540E\u56DE\u5230\u8FD9\u91CC",
         config_save_failed: "\u4FDD\u5B58\u5931\u8D25",
         config_pane_hint: "\u6539\u52A8\u5373\u5B58\uFF1B\u6062\u590D\u9ED8\u8BA4\u53EA\u5F71\u54CD\u8FD9\u4E00\u9879\u3002",
+        config_explain: "\u8BF4\u660E",
         // —— 备份四步（同一个 full 面板） ——
         backup_flow_title: "\u5907\u4EFD\u4E0E\u5BFC\u5165",
         backup_flow_step_scope: "\u9009\u8303\u56F4",
@@ -816,6 +817,7 @@ var require_pages_locale = __commonJS({
         config_empty_desc: "Install add-ons from DSH's plugin page, then come back",
         config_save_failed: "Save failed",
         config_pane_hint: "Changes save on edit; reset affects only this item.",
+        config_explain: "Explain",
         backup_flow_title: "Backup & import",
         backup_flow_step_scope: "Scope",
         backup_flow_step_check: "Check",
@@ -6345,6 +6347,17 @@ var require_styles3 = __commonJS({
       ".wbh-config-row:first-of-type{border-top:0}",
       ".wbh-config-text{min-width:200px;flex:1 1 240px}",
       ".wbh-config-label{font-size:13px;line-height:1.5}",
+      // 名称与「说明」按钮同一行：说明默认收起，点击在名称下方展开一段可多行文字。
+      ".wbh-config-label-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 8px}",
+      // 「说明」是行内折叠面板：收起时贴在名称右侧，展开后占满整行放正文。
+      ".wbh-config-note{display:inline-block;vertical-align:baseline;min-width:0}",
+      ".wbh-config-note[open]{flex:1 1 100%;display:block}",
+      ".wbh-config-note>summary{gap:2px;padding:0 0 1px;margin:0;border-radius:0;border-bottom:1px dashed color-mix(in oklab,currentColor 38%,transparent);background:none;font-size:11.5px;font-weight:400;line-height:1.4;color:var(--wb-muted)}",
+      ".wbh-config-note>summary:hover{background:none;color:var(--wb-accent);border-bottom-color:color-mix(in oklab,var(--wb-accent) 55%,transparent)}",
+      ".wbh-config-note[open]>summary{color:var(--wb-accent);border-bottom-color:color-mix(in oklab,var(--wb-accent) 55%,transparent)}",
+      ".wbh-config-note .wb-disc-chev{width:11px;height:11px}",
+      ".wbh-config-note .wb-disc-body{margin-top:0}",
+      ".wbh-config-desc{margin:5px 0 0;max-width:72ch;font-size:11.5px;line-height:1.65;color:var(--wb-muted);white-space:pre-line}",
       ".wbh-config-ctl{display:flex;align-items:center;gap:10px;margin-left:auto;flex-wrap:wrap}",
       // 宿主统一配置中心：主从布局——左侧域目录（sticky、可滚动），右侧只放当前域，页面高度不随域数增长。
       ".wbh-domains-config{display:flex;flex-direction:column;gap:12px}",
@@ -10220,6 +10233,7 @@ var require_config_form = __commonJS({
     var NF = require_number_field();
     var DS = require_dropdown_select();
     var Draft = require_config_draft();
+    var Disclosure = require_disclosure().createDisclosure(React).Disclosure;
     var UI_ALIAS = {
       boolean: "switch",
       number: "slider",
@@ -10237,6 +10251,16 @@ var require_config_form = __commonJS({
     }
     function descriptionOf(item) {
       return item.description || "";
+    }
+    function word(t, key, lang, zh, en) {
+      if (typeof t === "function") {
+        var got = t(key);
+        if (got && got !== key) return got;
+      }
+      return lang === "en" ? en : zh;
+    }
+    function explainOf(item) {
+      return descriptionOf(item);
     }
     function optionLabel(option, t) {
       if (option === null || option === void 0) return "";
@@ -10322,6 +10346,7 @@ var require_config_form = __commonJS({
           step: item.step || 1,
           disabled: busy,
           label: labelOf(item),
+          hint: false,
           onCommit: function(next) {
             save(next);
           }
@@ -10499,10 +10524,12 @@ var require_config_form = __commonJS({
       var item = props.item;
       var key = keyOf(item);
       var t = props.t;
+      var lang = props.lang;
       var overridden = Boolean(props.overrides && props.overrides[key] !== void 0);
       var reason = props.disabledIds && props.disabledIds[key] || "";
       var locked = Boolean(props.disabled || reason);
       var disabled = Boolean(props.busy || locked);
+      var explain = explainOf(item);
       var control = itemControl({
         item,
         value: props.values ? props.values[key] : void 0,
@@ -10523,8 +10550,18 @@ var require_config_form = __commonJS({
         h2(
           "div",
           { className: "wbh-config-text" },
-          h2("div", { className: "wbh-config-label" }, labelOf(item)),
-          descriptionOf(item) ? h2("div", { className: "wb-hint" }, descriptionOf(item)) : null,
+          h2(
+            "div",
+            { className: "wbh-config-label-row" },
+            h2("div", { className: "wbh-config-label" }, labelOf(item)),
+            // 没有说明（也没有范围/可选值）的项不渲染按钮，不留空壳。
+            explain ? h2(Disclosure, {
+              className: "wbh-config-note",
+              title: word(t, "config_explain", lang, "\u8BF4\u660E", "Explain"),
+              // 原生 <details> 自带开合、Tab 可达与展开语义；测试与嵌入方可用 explainOpen 指定初始态。
+              defaultOpen: props.explainOpen === true
+            }, h2("div", { className: "wbh-config-desc" }, explain)) : null
+          ),
           reason ? h2("div", { className: "wb-hint wbh-row-lock" }, reason) : null
         ),
         h2(
@@ -10609,7 +10646,9 @@ var require_config_form = __commonJS({
       keyOf,
       labelOf,
       optionLabel,
-      optionValue
+      optionValue,
+      // 说明文字是「描述 + 范围 + 可选值」的合并结果，单独导出便于钉住去重口径。
+      explainOf
     };
   }
 });

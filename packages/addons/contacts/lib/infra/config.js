@@ -24,8 +24,8 @@ export const CONFIG_NODES = [
     max: 5000,
     zh: "一次导出的联系人数",
     en: "Contacts exported at once",
-    hintZh: "导出全部联系人时的条数上限，超出部分不会写进 vCard（1–5000）",
-    hintEn: "How many contacts a full export includes; the rest is left out of the vCard (1–5000)",
+    hintZh: "在「导入导出」页点「导出全部」时最多写出多少张 vCard（1–5000）。联系人列表单页只返回 200 条，把上限设得更大时导出会连续翻页凑满，不再像旧版那样停在第 200 条。\n设 10 左右适合导出一小段做样例，设为 5000 可以把整本通讯录一次带走，代价是一次生成更长的文本。",
+    hintEn: "How many vCards a full export may write (1–5000). The contact list returns 200 per page, so a larger limit makes the export page through until it reaches the cap instead of stopping at 200 as before.\nUse about 10 for a small sample, or 5000 to take the whole address book at once, at the cost of a longer generated text.",
   },
   {
     kind: "item",
@@ -39,8 +39,8 @@ export const CONFIG_NODES = [
     max: 5000,
     zh: "一次导入的联系人数",
     en: "Contacts imported at once",
-    hintZh: "导入一个 vCard 文件时最多读入多少条，超出部分被跳过（1–5000）",
-    hintEn: "How many cards one vCard import reads; the rest is skipped (1–5000)",
+    hintZh: "在「导入导出」页粘贴 vCard 文本时最多读入多少张卡片（1–5000）。超出上限的卡片会被直接丢弃，也不计入结果里的「跳过」；「跳过」只统计姓名或字段不完整、创建失败的那些。\n设 50 左右适合先试导一小批核对字段，设为 5000 可以整本通讯录一次导完。",
+    hintEn: "How many cards one pasted vCard import reads (1–5000). Cards beyond the cap are dropped silently and are not counted as skipped; skipped counts only cards that failed validation or creation.\nUse about 50 to test a small batch, or 5000 to bring a whole address book across in one go.",
   },
 ];
 

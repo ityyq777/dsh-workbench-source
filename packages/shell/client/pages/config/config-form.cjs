@@ -20,6 +20,8 @@ var SW = require("../../../../addons/lib/switch.cjs");
 var NF = require("../../../../addons/lib/number-field.cjs");
 var DS = require("../../../../addons/lib/dropdown-select.cjs");
 var Draft = require("./config-draft.cjs");
+// 「说明」用共享折叠面板（原生 <details>），不在表单里另写展开状态。
+var Disclosure = require("../../../../addons/lib/disclosure.cjs").createDisclosure(React).Disclosure;
 
 /** 宿主偏好用 `type` 描述值类型，插件声明用 `uiType`；这里把旧字段映射成控件类型。 */
 var UI_ALIAS = {
@@ -43,6 +45,29 @@ function labelOf(item) {
 
 function descriptionOf(item) {
   return item.description || "";
+}
+
+function word(t, key, lang, zh, en) {
+  if (typeof t === "function") {
+    var got = t(key);
+    if (got && got !== key) return got;
+  }
+  return lang === "en" ? en : zh;
+}
+
+function colonOf(lang) {
+  return lang === "en" ? ": " : "：";
+}
+
+/**
+ * 一项的说明：原样返回声明里的 description。
+ *
+ * 说明由声明方逐项写成完整多行文字（讲清是什么、什么时候会改、改成不同取值会怎样），
+ * 表单这边不再用拼接的办法补范围与候选值——那只会把声明方该讲的话摊薄成模板。
+ * 文本里的换行由 `.wbh-config-desc` 的 `white-space:pre-line` 原样呈现。
+ */
+function explainOf(item) {
+  return descriptionOf(item);
 }
 
 /** 选项既允许 `{ value, label }`，也允许带 `labelKey`（文案归声明方，表单只负责取词）。 */
@@ -129,6 +154,7 @@ function itemControl(props) {
     });
   }
   if (ui === "slider" || ui === "number") {
+    // 范围改由「说明」按钮里的整段说明承载，控件下面不再单独挂一行提示。
     return h(NF.NumberField, {
       h: h,
       lang: props.lang,
@@ -139,6 +165,7 @@ function itemControl(props) {
       step: item.step || 1,
       disabled: busy,
       label: labelOf(item),
+      hint: false,
       onCommit: function (next) { save(next); },
     });
   }
@@ -277,11 +304,14 @@ function ConfigRow(props) {
   var item = props.item;
   var key = keyOf(item);
   var t = props.t;
+  var lang = props.lang;
   var overridden = Boolean(props.overrides && props.overrides[key] !== undefined);
   var reason = (props.disabledIds && props.disabledIds[key]) || "";
   // 落库期间（busy）不让整行淡化，也不解锁输入框的禁用；只有真锁定才变灰。
   var locked = Boolean(props.disabled || reason);
   var disabled = Boolean(props.busy || locked);
+  // 说明默认收起：常量长文案常驻会把每行撑成两三行，而大多数时候用户只是在改一个数字。
+  var explain = explainOf(item);
   var control = itemControl({
     item: item,
     value: props.values ? props.values[key] : undefined,
@@ -296,8 +326,17 @@ function ConfigRow(props) {
   });
   return h("div", { key: key, className: "wbh-config-row" + (locked ? " off" : "") },
     h("div", { className: "wbh-config-text" },
-      h("div", { className: "wbh-config-label" }, labelOf(item)),
-      descriptionOf(item) ? h("div", { className: "wb-hint" }, descriptionOf(item)) : null,
+      h("div", { className: "wbh-config-label-row" },
+        h("div", { className: "wbh-config-label" }, labelOf(item)),
+        // 没有说明（也没有范围/可选值）的项不渲染按钮，不留空壳。
+        explain
+          ? h(Disclosure, {
+            className: "wbh-config-note",
+            title: word(t, "config_explain", lang, "说明", "Explain"),
+            // 原生 <details> 自带开合、Tab 可达与展开语义；测试与嵌入方可用 explainOpen 指定初始态。
+            defaultOpen: props.explainOpen === true,
+          }, h("div", { className: "wbh-config-desc" }, explain))
+          : null),
       reason ? h("div", { className: "wb-hint wbh-row-lock" }, reason) : null),
     h("div", { className: "wbh-config-ctl" },
       control,
@@ -322,7 +361,8 @@ function visibleItems(props) {
 /** 裸行数组：给「卡片里嵌一段策略」这类场景用，调用方自己决定卡片外壳。 */
 function ConfigRows(props) {
   return visibleItems(props).map(function (item) {
-    // 直接调用而不是再包一层组件：没有 hook，行就是普通 div，假 jsx 树与真渲染都少一层。
+    // 直接调用而不是再包一层组件：展开态交给原生 <details>，行里没有 hook，
+    // 假 jsx 树与真渲染都少一层（宿主配置页与业务域页共用这一条渲染路径）。
     return ConfigRow(Object.assign({}, props, { item: item }));
   });
 }
@@ -382,4 +422,6 @@ module.exports = {
   labelOf: labelOf,
   optionLabel: optionLabel,
   optionValue: optionValue,
+  // 说明文字是「描述 + 范围 + 可选值」的合并结果，单独导出便于钉住去重口径。
+  explainOf: explainOf,
 };

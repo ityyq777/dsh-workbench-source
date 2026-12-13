@@ -75,7 +75,7 @@ const RESOURCE_ITEMS: HostConfigItem[] = [
     step: 1,
     group: "资源页·本机存储",
     label: "本机配额（GB）",
-    description: "本机对象总大小上限，超出后拒绝导入",
+    description: "资源库在本机允许占用的对象总大小，范围 1–1000 GB，默认 10 GB。导入文件或压缩包前会先算已用加本次是否超过配额，超了就整批拒绝并提示超过配额。只统计对象字节，不含数据库与临时文件，磁盘剩余空间另有独立检查。",
   },
   {
     id: "store.trashDays",
@@ -87,7 +87,7 @@ const RESOURCE_ITEMS: HostConfigItem[] = [
     step: 1,
     group: "资源页·本机存储",
     label: "回收站保留天数",
-    description: "0 表示不自动清空回收站；删除只打墓碑，对象宽限期后回收",
+    description: "回收站里的内容保留多少天后永久删除，范围 0–365 天，默认 30 天。大于 0 时每次巡检会把超过天数的批次整批删掉；设为 0 就不再自动清空，只能手动删。删掉的是资源行，对象文件要等「清理无引用」按宽限期回收。",
   },
   {
     id: "store.stagingDays",
@@ -99,7 +99,7 @@ const RESOURCE_ITEMS: HostConfigItem[] = [
     step: 1,
     group: "资源页·本机存储",
     label: "临时文件保留天数",
-    description: "导入或下载中断留下的 .part 超过这个天数会被清理",
+    description: "导入或下载中断后留在 staging 目录的临时文件保留多少天，范围 1–30 天，默认 7 天。每次巡检按文件修改时间删掉超期文件；天数短能尽快回收磁盘，但中断的下载也就失去断点续传的余地。",
   },
   {
     id: "store.blobGraceDays",
@@ -111,7 +111,7 @@ const RESOURCE_ITEMS: HostConfigItem[] = [
     step: 1,
     group: "资源页·本机存储",
     label: "无引用对象宽限期（天）",
-    description: "资源失去最后一个引用后，对象在这段时间内仍保留，便于恢复",
+    description: "资源失去最后一个引用后，对象字节再保留多少天，范围 1–90 天，默认 7 天。点「清理无引用」时，只有超过宽限期且没有任何未删除文件引用的对象才删行删文件，隔离区里的超期文件也按同一宽限期清掉。调大给误删留出更长的恢复窗口，占盘也更久。",
   },
   {
     id: "store.autoScan",
@@ -123,7 +123,7 @@ const RESOURCE_ITEMS: HostConfigItem[] = [
     step: 0,
     group: "资源页·本机存储",
     label: "打开资源页时巡检",
-    description: "进入资源页时检查根、对象与行是否对得上",
+    description: "开关型，默认打开。当前版本进入资源页不会读取这个键，巡检仍由宿主启动时与资源页「巡检一致性」按钮触发；改开或改关都不会改变巡检的时机与范围。",
   },
   {
     id: "cloud.uploadOnImport",
@@ -135,7 +135,7 @@ const RESOURCE_ITEMS: HostConfigItem[] = [
     step: 0,
     group: "资源页·云端字节",
     label: "导入后上传字节",
-    description: "导入成功把新内容传到云端，并负责「本机有、云端缺」的补传；关=纯本地库",
+    description: "导入资源后是否把新字节传到云端，默认打开。开启时导入完成即入队上传，对账时还会补传本机有、云端缺的对象；关闭后资源库退回纯本地，缺的字节不会被自动补上。",
   },
   {
     id: "cloud.pullAllBytes",
@@ -147,7 +147,7 @@ const RESOURCE_ITEMS: HostConfigItem[] = [
     step: 0,
     group: "资源页·云端字节",
     label: "全量拉取字节（仅字节）",
-    description: "开启后同步会把云端有、本机没有的字节全部下载；不影响元数据对账",
+    description: "是否把云端有、本机缺的字节整批下载到本机，默认关闭。打开后每次对账都会为缺字节的未删除文件排队下载，只补对象字节、不动元数据；关闭时这些文件只保留引用，不会自动补齐。",
   },
   {
     id: "cloud.uploadChunked",
@@ -159,7 +159,7 @@ const RESOURCE_ITEMS: HostConfigItem[] = [
     step: 0,
     group: "资源页·云端字节",
     label: "分片上传",
-    description: "关闭则整文件 PUT；分片用于断点与单片重传",
+    description: "上传大文件时是否分片，默认打开。打开时分片发送并在库里记下已完成的分片，中断后重传只补没完成的那几片；关闭后整文件一次 PUT，实现简单，但中断只能从头再来。",
   },
   {
     id: "cloud.chunkMB",
@@ -171,7 +171,7 @@ const RESOURCE_ITEMS: HostConfigItem[] = [
     step: 1,
     group: "资源页·云端字节",
     label: "分片大小（MB）",
-    description: "S3 后端下限 5MB；200MB 文件按 8MB 约 25 片",
+    description: "分片上传时每片的字节数，范围 5–64 MB，默认 8 MB。S3 兼容后端要求每片至少 5 MB，配置低于下限也按 5 MB 发；片数按文件大小除以片长向上取整，200 MB 的文件用 8 MB 约 25 片，片越小重传代价越低、请求越多。",
   },
   {
     id: "cloud.maxConcurrent",
@@ -183,7 +183,7 @@ const RESOURCE_ITEMS: HostConfigItem[] = [
     step: 1,
     group: "资源页·云端字节",
     label: "并发传输数",
-    description: "同一时刻的上传/下载任务数，与导入并发分开",
+    description: "同一时刻允许跑几个传输任务，范围 1–4，默认 2。当前实现里传输队列一次只处理一个任务，改大改小都不会改变实际的并发数，也不会加快导入或云端同步。",
   },
   {
     id: "cloud.stagingDays",
@@ -195,7 +195,7 @@ const RESOURCE_ITEMS: HostConfigItem[] = [
     step: 1,
     group: "资源页·云端字节",
     label: "未完成传输保留天数",
-    description: "未完成上传/下载的 staging 与分片超过这个天数会被清理",
+    description: "未完成上传或下载留下的临时文件保留多少天，范围 1–30 天，默认 7 天。实际清理读的是「临时文件保留天数」（store.stagingDays），这个键目前不参与 staging 清理，改它不会让临时文件提前或延后删除。",
   },
 ];
 
@@ -210,7 +210,7 @@ export const HOST_CONFIG_ITEMS: HostConfigItem[] = [
     step: 0,
     group: "审计页",
     label: "记录只读 action",
-    description: "关闭时只记录写操作与被拦截的调用；打开后审计量会明显变大。",
+    description: "开关型，默认关闭。关闭时只记录写操作与被策略拦下的调用；打开后只读查询（各类 list/get/stats 等）也逐条写入审计，日常浏览量大时审计表会明显变大。",
   },
   {
     id: "audit.retentionDays",
@@ -222,7 +222,7 @@ export const HOST_CONFIG_ITEMS: HostConfigItem[] = [
     step: 1,
     group: "审计页",
     label: "审计保留天数",
-    description: "超出保留期的记录在写入时惰性清理，默认 7 天，最长 3650 天。",
+    description: "审计记录保留多少天，范围 7–3650 天，默认 7 天。写入时每满 200 条顺手删掉早于保留期的记录，没有单独的定时清理；天数越小越省库空间、可回查的历史越短，3650 天相当于十年内不清。",
   },
   {
     id: "ui.homeCardMode",
@@ -234,7 +234,7 @@ export const HOST_CONFIG_ITEMS: HostConfigItem[] = [
     step: 0,
     group: "首页",
     label: "首页卡片密度",
-    description: "标准卡片 / 紧凑卡片 / 列表视图；切换后立即生效，并随方案一起备份。",
+    description: "首页卡片用哪种排布，可选标准卡片、紧凑卡片、列表视图，默认标准卡片。三档只改首页的排版与每屏卡片数量，不影响其它页面；点首页顶部的切换按钮会立即保存，并随配置方案一起备份。",
     options: [
       { value: "standard", label: "标准卡片" },
       { value: "small", label: "紧凑卡片" },
@@ -253,7 +253,7 @@ export const HOST_CONFIG_ITEMS: HostConfigItem[] = [
     step: 0,
     group: "首页",
     label: "首页置顶卡片",
-    description: "最多 3 个插件 id；只影响窄屏与紧凑档的置顶区，宽档仍按栏目展示。",
+    description: "首页置顶卡片的插件 id 列表，默认空，最多 3 个。置顶只在窄屏与紧凑档的置顶区生效，宽档仍按栏目排；超出的 id 会被丢弃，窄屏整理态里的置顶操作会直接写回这里。",
   },
   {
     id: "ui.homeCardOrder",
@@ -265,7 +265,7 @@ export const HOST_CONFIG_ITEMS: HostConfigItem[] = [
     step: 0,
     group: "首页",
     label: "首页卡片顺序",
-    description: "插件 id 的有序列表；未列出的插件排在后面，保持原有栏目顺序。",
+    description: "首页卡片的排列顺序，元素是插件 id，默认空。列出的卡片按数组顺序排在前面，没列出的保持原有栏目顺序跟在后面；窄屏整理态拖拽排序会把完整顺序写回这里，非法或已卸载的 id 会被忽略。",
   },
   {
     // 首页底色开关：皮肤主题会把主题 base 的 alpha 调到 0，此时只写 base 的页面是通透的。
@@ -280,7 +280,7 @@ export const HOST_CONFIG_ITEMS: HostConfigItem[] = [
     step: 0,
     group: "首页",
     label: "首页背景透明",
-    description: "打开时首页只跟主题底层（皮肤主题下透出壁纸）；关掉后与其它页面一致，用主题底色铺满。",
+    description: "首页是否透出主题底层，默认打开。打开时首页不铺不透明底色，皮肤主题下能直接看到壁纸；关闭后首页与其它内建页一样用主题底色铺满，卡片对比更清楚，但壁纸被遮住。",
   },
   {
     // 宿主内建页的呈现方式：默认是历史形态（页面挂在 DSH 主内容槽里，随主区一起滚），
@@ -295,7 +295,7 @@ export const HOST_CONFIG_ITEMS: HostConfigItem[] = [
     step: 0,
     group: "页面外观",
     label: "宿主页面呈现方式",
-    description: "跟随首页 = 页面留在主内容槽里，跟随主区滚动；全屏 = 盖满整个窗口，与子插件点击后的形态一致。切换后立即生效。",
+    description: "宿主内建页的呈现方式，可选跟随首页与全屏，默认跟随首页。跟随首页时页面留在主内容槽里、随主区一起滚动；全屏时套上工作台外壳并盖满窗口，与点开子插件视图后的观感一致。首页与设置页内嵌的页面不受影响。",
     options: [
       { value: "follow", label: "跟随首页" },
       { value: "fullscreen", label: "全屏" },
@@ -311,7 +311,7 @@ export const HOST_CONFIG_ITEMS: HostConfigItem[] = [
     step: 1,
     group: "数据页",
     label: "数据页每页条数",
-    description: "宿主「数据」页浏览表时默认每页多少行。",
+    description: "数据页浏览单表时每页显示多少行，可选 20/50/100/200，默认 50。数值越大单页拉到的行越多、翻页越少，但一次查询与渲染更重；页内工具栏还有临时条数选择，在那里改的只影响当前这次浏览。",
     options: PAGE_SIZE_OPTIONS,
   },
   {
@@ -324,7 +324,7 @@ export const HOST_CONFIG_ITEMS: HostConfigItem[] = [
     step: 0,
     group: "数据页",
     label: "数据页显示系统列",
-    description: "打开后主键、创建与更新时间等系统列也会列出。",
+    description: "行数据表格是否列出主键列，默认关闭。宿主只把主键列算作系统列，关闭时这些列被隐藏；打开后主键也按普通列显示，便于对着 id 排查跨表引用，表格会因此变宽。页内工具栏有同名开关可临时切换。",
   },
   {
     id: "ui.dataIncludeDeleted",
@@ -336,7 +336,7 @@ export const HOST_CONFIG_ITEMS: HostConfigItem[] = [
     step: 0,
     group: "数据页",
     label: "数据页包含已删除行",
-    description: "打开后软删除的行也会出现在只读浏览里。",
+    description: "布尔开关，默认关闭。打开后数据页查询会带上「包含已删除」参数，交给表所属域自己解释；宿主自带的只读查询不过滤软删除行，因此对宿主平台表这个开关没有可见差别，是否生效取决于该域自己的查询实现。",
   },
   {
     id: "ui.auditPageSize",
@@ -348,7 +348,7 @@ export const HOST_CONFIG_ITEMS: HostConfigItem[] = [
     step: 1,
     group: "审计页",
     label: "审计页每页条数",
-    description: "审计日志页的默认分页大小，页内仍可临时切换。",
+    description: "审计页每次加载多少条日志，可选 20/50/100/200，默认 50。条数少翻页快、单次响应轻；条数多一屏能看完更多上下文，查询与渲染也更慢。页内还有独立的每页条数选择，只影响当次浏览。",
     options: PAGE_SIZE_OPTIONS,
   },
   {
@@ -361,7 +361,7 @@ export const HOST_CONFIG_ITEMS: HostConfigItem[] = [
     step: 1,
     group: "事件队列页",
     label: "队列每页条数",
-    description: "事件队列页的默认分页大小。",
+    description: "事件队列页每个页签每页显示多少条，可选 20/50/100/200，默认 50。这是该页唯一的条数入口，页内没有临时切换；调大后一次能看更多事件与投递，调小则单页加载更快。",
     options: PAGE_SIZE_OPTIONS,
   },
   {
@@ -374,7 +374,7 @@ export const HOST_CONFIG_ITEMS: HostConfigItem[] = [
     step: 0,
     group: "事件队列页",
     label: "自动刷新",
-    description: "停在事件队列页时按下面的间隔轮询新事件。",
+    description: "开关型，默认关闭。打开后停留在事件队列页时，按下面的秒数定时重取总览与当前页签，新事件和投递状态会自己更新；关闭后只能手动刷新，离开页面定时器也会停掉。",
   },
   {
     id: "ui.queueRefreshSeconds",
@@ -386,7 +386,7 @@ export const HOST_CONFIG_ITEMS: HostConfigItem[] = [
     step: 1,
     group: "事件队列页",
     label: "刷新间隔（秒）",
-    description: "仅在自动刷新打开时生效，改完立即按新间隔重建定时器。",
+    description: "自动刷新的间隔秒数，范围 2–60 秒，默认 5 秒。只有「自动刷新」打开时才显示并生效，改完立刻按新间隔重建定时器；间隔越短越接近实时，但轮询越频繁，宿主的负担也越大。",
     condition: { dependent_config_key: "ui.queueAutoRefresh", condition_value: true },
   },
   {
@@ -399,7 +399,7 @@ export const HOST_CONFIG_ITEMS: HostConfigItem[] = [
     step: 1,
     group: "事件队列页",
     label: "清理保留天数",
-    description: "「清理已投递」确认框里的默认天数，不会超过 365 天。",
+    description: "「清理已投递」确认框里默认填入的保留天数，范围 1–365 天，默认 7 天。确认后删掉早于这个天数的已终结事件及投递，活动中的事件不受影响；天数越大留档越久，队列占用的库空间也越大。",
   },
   {
     id: "automation.maxRules",
@@ -411,7 +411,7 @@ export const HOST_CONFIG_ITEMS: HostConfigItem[] = [
     step: 1,
     group: "自动化页",
     label: "规则数量上限",
-    description: "保存与运行自动化规则时的硬上限，与自动化页同一份值。",
+    description: "自动化规则总数的上限，范围 1–500 条，默认 50 条。达到上限后再新建会被拒绝并提示规则数量已达上限，已有规则照常运行；调到 500 等于基本不设限，但规则越多调度开销越大。",
   },
   {
     id: "automation.perHour",
@@ -423,7 +423,7 @@ export const HOST_CONFIG_ITEMS: HostConfigItem[] = [
     step: 1,
     group: "自动化页",
     label: "每规则每小时上限",
-    description: "同一条规则一小时内最多运行多少次。",
+    description: "同一条规则一小时内最多运行几次，范围 1–600 次，默认 60 次。统计窗口是最近 60 分钟，被跳过（条件不满足、并发已满等）的运行不计入；超过上限的触发会记一条超出上限的跳过记录，定时规则仍会排下一次。",
   },
   {
     id: "automation.allowedActions",
@@ -435,7 +435,7 @@ export const HOST_CONFIG_ITEMS: HostConfigItem[] = [
     step: 0,
     group: "自动化页",
     label: "允许调用的 action",
-    description: "留空表示不额外限制；选中的 action 才允许被自动化规则调用。",
+    description: "允许被自动化规则调用的 action 列表，默认空。只有列在这里的 action 才会执行，空列表时用户建的规则一条也跑不起来（插件内置规则豁免）；vault、automation、audit 三个域与 delete/backup 类 action 是硬底线，写进列表也会在保存时报错。",
   },
 
 
