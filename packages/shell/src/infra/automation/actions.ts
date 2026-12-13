@@ -265,6 +265,33 @@ export function registerAutomationActions(
     execute: (args: any) => buildUpcoming(engine.listRules() as any[], now(), args || {}),
   });
 
+  action("host.automation.refresh", {
+    origins: ["ui", "agent"],
+    originsDefault: ["ui"],
+    description:
+      "重新拉取插件内置规则清单（插件改了规则或装回插件后对账用）。不传 domain 时刷新所有已登记清单的域；" +
+      "返回每个域的清单 action、拉取状态与规则条数",
+    input: {
+      type: "object",
+      properties: { domain: { type: "string", description: "只刷新某个域（如 wb-addon-connector），省略=全部" } },
+    },
+    execute: async (args: any) => {
+      const domain = String((args && args.domain) || "").trim();
+      if (domain) {
+        await engine.pullManifest(domain);
+        return { items: [Object.assign({ domainId: domain }, engine.manifestState(domain))] };
+      }
+      await engine.pullAll();
+      return { items: engine.manifestList() };
+    },
+  });
+
+  action("host.automation.manifestList", {
+    description: "内置规则清单的拉取状态：每个域登记的清单 action、拉取结果、上次错误与规则条数",
+    input: { type: "object", properties: {} },
+    execute: () => ({ items: engine.manifestList() }),
+  });
+
   action("host.automation.runList", {
     description: "运行记录列表",
     input: { type: "object", properties: { ruleId: { type: "string" }, limit: { type: "number" } } },

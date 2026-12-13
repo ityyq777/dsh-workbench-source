@@ -1,6 +1,6 @@
 /**
  * 邮箱、文件夹、本地邮件、SMTP 发信与 IMAP 抓信。
- * 当前版本：0.16.8（以 package.json 为准）。
+ * 当前版本：0.16.10（以 package.json 为准）。
  * 版本历史见 CHANGELOG.md。
  */
 import { bindClock, ensureSchema } from "./db/db.js";
@@ -88,18 +88,9 @@ export function apply(ctx) {
       // 静态订阅数组已整体移除（破坏性变更，无兼容期）。
       subscriptionAction: "mail.eventSubscriptions",
     },
-    // 内置自动化规则：注册即建规则（声明即授权），用户可启停、可手动运行，但删不掉也改不了触发与 action。
-    automations: [
-      {
-        key: "daily-unread-digest",
-        title: "每天 09:00 汇总未读邮件",
-        description: "把本地已同步的未读邮件按收件箱列一份摘要；只读 mail.messageList，不发信也不改邮件状态。",
-        trigger: { kind: "dailyAt", time: "09:00", tz: "Asia/Shanghai" },
-        action: { name: "mail.messageList", args: { unread: true, limit: 20 } },
-        defaultEnabled: true,
-        editableArgs: true,
-      },
-    ],
+    // 内置自动化规则：只登记清单 action，规则由 `mail.automationRules` 在 setup 落定后返回。
+    // 用户可启停、可手动运行，但删不掉也改不了触发与 action。
+    automations: { manifestAction: "mail.automationRules" },
     // 配置项声明交给宿主统一配置中心：值、方案与迁移都归宿主，插件只保留 ITEMS 事实源。
     config: configDecl(),
     // 参与云同步的只有邮件账户（地址、端口、保险箱引用与软删标记）；邮件正文、文件夹与附件都是

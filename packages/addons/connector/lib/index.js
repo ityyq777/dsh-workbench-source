@@ -1,7 +1,7 @@
 /**
  * wb-addon-connector：把外部内容接入工作台。
  * 只有来源定义参与云同步；cursor、secret_id、条目与运行记录都留在本机。
- * 当前版本：0.2.1（以 package.json 为准）。
+ * 当前版本：0.3.1（以 package.json 为准）。
  * 版本历史见 CHANGELOG.md。
  */
 import { ensureSchema, bindClock } from "./db/db.js";
@@ -37,21 +37,11 @@ export function createDomain(host) {
     // 配置项统一登记到宿主配置中心（含分组与默认值）。
     config: configDecl(),
     /**
-     * 周期性抓取交给宿主自动化服务：本域不再自建 setInterval，只声明一条内置规则，
-     * 到点调本域 action `connector.dueSourcesRun`。来源自己的抓取间隔（scheduleSec，
-     * 最少 60 秒）由 action 内部判到期，规则固定 30 秒看一眼队列。
+     * 周期性抓取交给宿主自动化服务：本域不再自建 setInterval，只登记清单 action，
+     * 由 `connector.automationRules` 在 setup 落定后返回规则。来源自己的抓取间隔
+     * （scheduleSec，最少 60 秒）由 action 内部判到期，规则固定 30 秒看一眼队列。
      */
-    automations: [
-      {
-        key: "dueSourcesRun",
-        title: "抓取到期连接器来源",
-        description:
-          "每 30 秒检查一次到期的来源并抓取（每个来源的间隔由它自己的 scheduleSec 决定，最少 60 秒）；失败按退避重排，不重复打扰。",
-        trigger: { kind: "interval", everySeconds: 30 },
-        action: { name: "connector.dueSourcesRun", args: {} },
-        defaultEnabled: true,
-      },
-    ],
+    automations: { manifestAction: "connector.automationRules" },
     // 只有来源定义随备份与同步；游标状态、条目与运行记录都留在本机。
     tables: [
       { name: "connector_source", persistence: "persistent", backupKey: "sources" },

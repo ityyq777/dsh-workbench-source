@@ -1,7 +1,17 @@
 # SDK CHANGELOG
 
-> 包名：`@wb/sdk`；当前版本：0.15.0（以 `package.json` 为准）。
+> 包名：`@wb/sdk`；当前版本：0.16.0（以 `package.json` 为准）。
 > 本文件自 0.11.1 起维护；更早的版本史见 git 提交，不回填。
+
+## 0.16.0 — 2026-12-13
+
+`DomainDef.automations` 改为规则清单指针（破坏性类型收窄，无兼容期）。
+
+- 新增 `DomainAutomationsDecl { manifestAction: string }`：域的 `automations` 只声明「哪个本域 action
+  能取到规则」，规则本身由该 action 在宿主拉取时返回 `{ rules: [...] }`。
+- `automations?: BuiltinAutomationDecl[]` 的数组写法删除：注册阶段校验时本域 action 还没进表，
+  「只允许调用本域 action」只能靠名字前缀猜；改成运行期拉取后，归属直接查 action 注册表。
+- `BuiltinAutomationDecl` 字段不变，继续描述单条规则；事件触发的 `subscriptionAction` 前置条件不变。
 
 ## 0.15.0 — 2026-12-13
 

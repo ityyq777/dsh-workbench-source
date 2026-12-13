@@ -166,6 +166,9 @@ export interface BuiltinAutomationTrigger {
  * 子插件声明的内置自动化规则。红线：只允许调用**声明方本域**的 action（跨域调用可绕过用户白名单，
  * 等于任何插件都能点燃别的插件），宿主在注册阶段直接报错；用户可启停但不能删，也不能改
  * trigger/action/condition。
+ *
+ * 规则**不在注册阶段送进来**：插件在 setup 里注册一个清单 action（见 DomainAutomationsDecl），
+ * 自动化服务在域 setup 落定后、配置变更后、以及 `host.ready` 兜底时调它取规则。
  */
 export interface BuiltinAutomationDecl {
   /** 域内唯一键，跨版本对齐用；规则 id 由 `auto:{domainId}:{key}` 推导 */
@@ -181,6 +184,18 @@ export interface BuiltinAutomationDecl {
   defaultEnabled?: boolean;
   /** 允许用户覆盖 actionArgs（trigger/action/condition 永远不可改） */
   editableArgs?: boolean;
+}
+
+/**
+ * 规则清单指针：域的 `automations` 只声明「哪个 action 能取到规则」。
+ *
+ * 为什么是指针而不是静态数组：域自己注册的 action 是在 setup 里才进注册表的，
+ * 注册阶段校验静态声明时本域还没有 action，"只允许调用本域 action" 只能靠名字前缀
+ * 猜；改成运行期拉清单后，归属直接查 action 注册表登记的 domainId，判据只有一条。
+ */
+export interface DomainAutomationsDecl {
+  /** 清单 action 的完整名字（如 `connector.automationRules`），必须在 setup 里注册 */
+  manifestAction: string;
 }
 
 /** 域事件的声明与运行对账（宿主「事件队列」页的插件一栏用）。 */
@@ -644,11 +659,13 @@ export interface DomainDef {
     subscriptionAction?: string;
   };
   /**
-   * 内置自动化规则：注册即建规则（声明即授权），用户可启停但不能删。
-   * 只允许调用本域 action；event 触发要求该域声明 subscriptionAction。声明被删除时规则停用并标记
-   * 「插件已不再声明」，运行记录保留。
+   * 内置自动化规则清单：只给指针，不给规则本身。
+   *
+   * 自动化服务在 setup 落定后调 `manifestAction` 取 `{ rules: [...] }`，规则集可以随配置、
+   * 随数据变化；用户可启停但不能删。只允许调用本域 action；event 触发要求该域声明
+   * subscriptionAction。清单里消失的规则停用并标记「插件已不再声明」，运行记录保留。
    */
-  automations?: BuiltinAutomationDecl[];
+  automations?: DomainAutomationsDecl;
   /** 同步声明：tables 为 [] 表示本域不同步（不回退）；表只写策略 id（缺省 row，whole 需 reconcile）；省略 sync 回退同步全部持久表，已 deprecated */
   sync?: DomainSyncDef;
   /** UI 视图贡献点：客户端模块注册同名 view 后出现在工作台首页 */

@@ -1,14 +1,17 @@
 /**
  * 内置自动化规则的内存注册表。
  *
- * 内置规则的定义来自子插件代码（DomainDef.automations），不是用户数据，
- * 因此**不落库、不参与云同步**：注册时写进这张按域组织的 Map，进程重启后
- * 由各域重新注册重建。运行记录（host_automation_run）仍然落库，rule_id 用合成 id
- * `auto:{domainId}:{key}`。
+ * 规则定义不是用户数据，也不在注册阶段随 `DomainDef` 一起送来：域只登记
+ * **一个清单 action 的名字**（`DomainDef.automations.manifestAction`），
+ * 自动化服务在 `setup` 落定后调它，拿回这一版的规则清单。这样定义可以随配置、
+ * 随数据变化，而动作归属校验也能在 action 注册表填满之后**查表**得出，
+ * 不必再靠名字前缀猜（详见 docs/架构文档/21-自动化规则注册解耦方案.md）。
  *
- * 这里只做内存里的数据与调度时间，不认识 SQL、不写 meta：
- *  - 声明校验、用户覆盖（启停/参数）的持久化在 builtin.ts；
- *  - 到点执行在 engine.ts，执行器通过 patchRuntime 回写最近状态与下次时间。
+ * 定义只活在内存（重启后由各域重新拉取），运行记录仍然落库，rule_id 用合成 id
+ * `auto:{domainId}:{key}`。这里只做内存里的数据与调度时间，不认识 SQL：
+ *  - 清单校验、用户覆盖（启停/参数）的持久化在 builtin.ts；
+ *  - 拉取清单的时序与并发在 engine.ts；
+ *  - 到点执行在 exec-action.ts，执行器通过 patchRuntime 回写最近状态与下次时间。
  */
 
 import type { AutomationRule } from "./db.js";
@@ -28,20 +31,29 @@ export interface BuiltinDeclRuntime {
   editableArgs: boolean;
 }
 
+/** 清单拉取状态：域已登记指针，但还没有成功拉过。 */
+export type ManifestPullState = "pending" | "ok" | "failed";
+
 interface DomainEntry {
   domainId: string;
+  /** 清单 action 名（域在注册阶段只声明这一个名字）。 */
+  manifestAction: string;
+  /** 声明方版本（清单返回时核对，用于提示「内置规则已更新」）。 */
   version: string;
-  /** 系统域（宿主自己声明，如 wb-shell）：不参与「插件已卸载」判定。 */
-  system: boolean;
-  /** key → 声明定义；顺序即插件声明顺序。 */
+  /** 声明了订阅查询 action 的域才允许事件触发。 */
+  subscriptionAction: string;
+  /** key → 声明定义；顺序即清单返回顺序。 */
   decls: Map<string, BuiltinDeclRuntime>;
   /** 因声明消失被停用的 key → 原本的启用状态（声明回来时恢复）。 */
   paused: Record<string, boolean>;
-  /** 域已卸载：规则保留在内存里（页面标「插件已卸载」），但不再调度。 */
+  /** 域已注销（dispose 时显式标记）：规则保留在内存里（页面标「插件已卸载」），但不再调度。 */
   uninstalled: boolean;
+  pullState: ManifestPullState;
+  pulledAt: number;
+  lastError: string;
 }
 
-/** 域注册表：domainId → 该域的声明与状态。 */
+/** 域注册表：domainId → 该域的清单指针与声明。 */
 const domains = new Map<string, DomainEntry>();
 
 /** 规则表：合成 id → 规则（含用户覆盖后的启用状态与运行状态）。 */
@@ -75,19 +87,13 @@ export function countRules(domainId: string): number {
   return n;
 }
 
-/** 某域是否已卸载（页面状态判断用）。 */
+/** 某域是否已注销（页面状态判断用）。 */
 export function isUninstalled(domainId: string): boolean {
   const entry = domains.get(String(domainId || ""));
   return Boolean(entry && entry.uninstalled);
 }
 
-/** 该域是不是系统域（宿主自己声明，如 wb-shell）。 */
-export function isSystemDomain(domainId: string): boolean {
-  const entry = domains.get(String(domainId || ""));
-  return Boolean(entry && entry.system);
-}
-
-/** 某域当前登记的 key 清单。 */
+/** 某域当前登记的定义 key 清单。 */
 export function declaredKeys(domainId: string): string[] {
   const entry = domains.get(String(domainId || ""));
   return entry ? [...entry.decls.keys()] : [];
@@ -106,27 +112,127 @@ export function editableArgsOf(domainId: string, key: string): boolean {
   return Boolean(decl && decl.editableArgs);
 }
 
-/** 注册（或热重载）一个域的全部内置规则；幂等，重复注册只刷新定义。 */
-export function registerDomain(input: {
+/**
+ * 登记（或刷新）一个域的清单指针。
+ *
+ * 注册阶段只做这一件事：**不调 action、不校验规则内容**（那一刻本域 action 还没登记）。
+ * 指针变化时把状态打回 pending，旧声明留到新一轮拉取成功再整体替换——
+ * 拉取失败不能让页面上的规则凭空消失。
+ */
+export function setManifestPointer(input: {
+  domainId: string;
+  manifestAction: string;
+  version: string;
+  subscriptionAction?: string;
+}): { domainId: string; action: string; previous: string } {
+  const domainId = String(input.domainId || "");
+  const action = String(input.manifestAction || "");
+  const previous = domains.get(domainId);
+  const changed = Boolean(previous && previous.manifestAction !== action);
+  const entry: DomainEntry = previous
+    ? previous
+    : {
+        domainId,
+        manifestAction: action,
+        version: "",
+        subscriptionAction: "",
+        decls: new Map(),
+        paused: {},
+        uninstalled: false,
+        pullState: "pending",
+        pulledAt: 0,
+        lastError: "",
+      };
+  entry.manifestAction = action;
+  entry.version = String(input.version || "");
+  entry.subscriptionAction = String(input.subscriptionAction || "");
+  // 重新登记等于域又出现了：卸载标记与上一轮错误都要清掉。
+  entry.uninstalled = false;
+  if (changed) {
+    entry.pullState = "pending";
+    entry.lastError = "";
+  }
+  domains.set(domainId, entry);
+  return { domainId, action, previous: previous ? previous.manifestAction : "" };
+}
+
+/** 某域登记的清单指针（没登记返回 null）。 */
+export function manifestOf(domainId: string): { action: string; version: string; subscriptionAction: string } | null {
+  const entry = domains.get(String(domainId || ""));
+  if (!entry) return null;
+  return { action: entry.manifestAction, version: entry.version, subscriptionAction: entry.subscriptionAction };
+}
+
+/** 全部登记了清单的域（host.ready 兜底对账用）。 */
+export function manifestDomains(): string[] {
+  return [...domains.keys()];
+}
+
+/** 某域最近一次清单拉取的状态（诊断与页面用）。 */
+export function pullStateOf(domainId: string): { state: ManifestPullState; pulledAt: number; lastError: string } {
+  const entry = domains.get(String(domainId || ""));
+  if (!entry) return { state: "pending", pulledAt: 0, lastError: "" };
+  return { state: entry.pullState, pulledAt: entry.pulledAt, lastError: entry.lastError };
+}
+
+/** 开始一次拉取（状态先落 pending，失败再落 failed）。 */
+export function markPullStart(domainId: string): void {
+  const entry = domains.get(String(domainId || ""));
+  if (entry) entry.pullState = "pending";
+}
+
+/** 拉取成功：清单已整体替换。 */
+export function markPullOk(domainId: string, at: number): void {
+  const entry = domains.get(String(domainId || ""));
+  if (!entry) return;
+  entry.pullState = "ok";
+  entry.pulledAt = at;
+  entry.lastError = "";
+  entry.uninstalled = false;
+}
+
+/** 拉取失败：保留上一版声明，只记错误（不回退成「已卸载」，也不清空规则）。 */
+export function markPullFailed(domainId: string, error: string, at: number): void {
+  const entry = domains.get(String(domainId || ""));
+  if (!entry) return;
+  entry.pullState = "failed";
+  entry.pulledAt = at;
+  entry.lastError = String(error || "").slice(0, 300);
+}
+
+/**
+ * 用一份新清单整体替换某域的定义；幂等，只写内存。
+ *
+ * 重复拉取只刷新定义与 origin_version，不动 id 与运行计数；清单里消失的旧规则
+ * 停用并记进 paused（同名规则回来时恢复原来的启用状态），不物理删除。
+ */
+export function applyDecls(input: {
   domainId: string;
   version: string;
   decls: BuiltinDeclRuntime[];
-  /** 系统域：声明方是宿主，没有「卸载」状态，hasDomain 里也查不到它。 */
-  system?: boolean;
   /** 用户覆盖：enabled / args（来自本机偏好），有则以覆盖为准。 */
   overrides?: Record<string, { enabled?: boolean; args?: Record<string, unknown> }>;
   now: number;
 }): { registered: string[]; paused: string[] } {
   const domainId = String(input.domainId || "");
   const previous = domains.get(domainId);
-  const entry: DomainEntry = {
-    domainId,
-    version: String(input.version || ""),
-    system: input.system === true || Boolean(previous && previous.system),
-    decls: new Map(),
-    paused: previous ? Object.assign({}, previous.paused) : {},
-    uninstalled: false,
-  };
+  const entry: DomainEntry = previous
+    ? previous
+    : {
+        domainId,
+        manifestAction: "",
+        version: "",
+        subscriptionAction: "",
+        decls: new Map(),
+        paused: {},
+        uninstalled: false,
+        pullState: "pending",
+        pulledAt: 0,
+        lastError: "",
+      };
+  entry.version = String(input.version || "");
+  entry.decls = new Map();
+  entry.uninstalled = false;
   const overrides = input.overrides || {};
   const registered: string[] = [];
   const paused: string[] = [];
@@ -138,7 +244,7 @@ export function registerDomain(input: {
     const id = builtinRuleId(domainId, decl.key);
     const existing = rules.get(id);
     const override = overrides[decl.key] || null;
-    // 启用状态优先级：用户覆盖 > 声明消失前的暂停状态 > 已有状态 > 默认值。
+    // 启用状态优先级：用户覆盖 > 清单里消失前的暂停状态 > 已有状态 > 默认值。
     let enabled: boolean;
     if (override && override.enabled !== undefined) enabled = Boolean(override.enabled);
     else if (Object.prototype.hasOwnProperty.call(entry.paused, decl.key)) enabled = Boolean(entry.paused[decl.key]);
@@ -177,7 +283,7 @@ export function registerDomain(input: {
     registered.push(decl.key);
   }
 
-  // 声明消失：停用并记住原状态，不删（运行记录还要能追溯到规则名）。
+  // 清单里消失：停用并记住原状态，不删（运行记录还要能追溯到规则名）。
   for (const rule of rules.values()) {
     if (rule.ownerDomain !== domainId || seen.has(rule.ruleKey)) continue;
     paused.push(rule.ruleKey);
@@ -191,17 +297,20 @@ export function registerDomain(input: {
   return { registered, paused };
 }
 
-/** 域卸载：停调度并标「插件已卸载」，但保留规则与运行计数（重装后接回）。 */
+/** 域注销：停调度并标「插件已卸载」，但保留规则与运行计数（重装后接回）。 */
 export function unregisterDomain(domainId: string): void {
   const entry = domains.get(String(domainId || ""));
-  if (entry) entry.uninstalled = true;
+  if (entry) {
+    entry.uninstalled = true;
+    entry.pullState = "pending";
+  }
   for (const rule of rules.values()) {
     if (rule.ownerDomain !== domainId) continue;
     rule.nextRunAt = 0;
   }
 }
 
-/** 某域是否允许调度（未卸载、且 key 仍在声明里）。 */
+/** 某域是否允许调度（未注销、且 key 仍在清单里）。 */
 export function schedulable(rule: AutomationRule): boolean {
   const entry = domains.get(rule.ownerDomain);
   if (!entry || entry.uninstalled) return false;

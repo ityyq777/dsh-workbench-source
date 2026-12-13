@@ -9,29 +9,45 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 
 const { openDb } = await import("../../../packages/core/lib/index.js");
-const { createAutomation } = await import("../../../packages/shell/lib/infra/automation/index.js");
+const { createAutomation, setActionOwnerResolver } = await import(
+  "../../../packages/shell/lib/infra/automation/index.js"
+);
 // 内置规则定义只活在内存注册表：测试里直接操作它来模拟「到点」与重启。
 const registry = await import("../../../packages/shell/lib/infra/automation/registry.js");
 
 const DEFAULT_ALLOW = ["message.send", "tasks.create", "tags.create", "sites.create", "connector.sourceRun"];
+
+// 归属表：action → 登记它的域。真实环境由宿主 action 注册表提供，这里只模拟 mail 一个域。
+const OWNERS = { "mail.messageList": "wb-addon-mail", "mail.eventSubscriptions": "wb-addon-mail" };
+setActionOwnerResolver((name) => OWNERS[String(name)] || "");
+
+// 清单 action → 它返回的规则清单。所有测试引擎的 invoke 都从这里取，重建引擎也能拉到同一份。
+const MANIFESTS = {};
+
+/** 建一个测试引擎：invoke 走 MANIFESTS 里登记的清单，其余 action 返回 { ok, action }。 */
+function engineOn(db, options = {}) {
+  return createAutomation({
+    db,
+    invoke: async (action, args) => {
+      // 清单 action 是自动化服务自己的对账调用，不算「规则调用了 action」。
+      if (Object.prototype.hasOwnProperty.call(MANIFESTS, action)) return { result: MANIFESTS[action] };
+      options.calls?.push({ action, args });
+      return { result: { ok: true, action } };
+    },
+    getSchedule: options.getSchedule || (() => null),
+    hasDomain: options.hasDomain || (() => true),
+  });
+}
 
 // 允许清单默认空，测试按需显式启用，避免依赖隐式授权。
 function make(allow = DEFAULT_ALLOW, options = {}) {
   // 宿主平台表由 core schema 建：自动化三张表已内化进 @wb/core。
   // 内置规则注册表是进程级内存，测试之间要清空，否则会互相看到对方的声明。
   registry.reset();
+  for (const key of Object.keys(MANIFESTS)) delete MANIFESTS[key];
   const db = openDb(":memory:");
   const calls = [];
-  const invoke = async (action, args) => {
-    calls.push({ action, args });
-    return { result: { ok: true, action } };
-  };
-  const engine = createAutomation({
-    db,
-    invoke,
-    getSchedule: options.getSchedule || (() => null),
-    hasDomain: options.hasDomain || (() => true),
-  });
+  const engine = engineOn(db, { calls, getSchedule: options.getSchedule, hasDomain: options.hasDomain });
   if (allow.length) engine.saveConfig({ allowedActions: allow });
   return { db, engine, calls };
 }
@@ -308,19 +324,27 @@ function makeBuiltin(options = {}) {
   return Object.assign(ctx, { installed });
 }
 
-/** 注册 mail 域的内置规则（默认带 mail.messages-synced 订阅声明）。 */
-function registerMail(ctx, decls = [MAIL_DECL], version = "0.6.5", subscriptionAction = "mail.eventSubscriptions") {
-  return ctx.engine.registerBuiltin({
+/**
+ * 登记 mail 域的规则清单并立刻拉一次（默认带 mail.messages-synced 订阅声明）。
+ * 等价于宿主 registerDomain 里登记指针 + setup 落定后 pullManifest。
+ */
+async function registerMail(ctx, decls = [MAIL_DECL], version = "0.6.5", subscriptionAction = "mail.eventSubscriptions") {
+  MANIFESTS["mail.automationRules"] = { rules: decls };
+  ctx.engine.registerManifest({
     domainId: "wb-addon-mail",
     domainVersion: version,
-    decls,
+    manifestAction: "mail.automationRules",
     subscriptionAction,
   });
+  const out = await ctx.engine.pullManifest("wb-addon-mail");
+  // 拉取失败要在调用点炸出来（和宿主 registerDomain 的处置一致：坏清单整份拒绝）。
+  if (!out.ok) throw new Error(out.error);
+  return { registered: out.registered || [], paused: out.paused || [] };
 }
 
-test("内置规则注册即建规则：稳定 id、标记来源、重复注册幂等", () => {
+test("内置规则注册即建规则：稳定 id、标记来源、重复注册幂等", async () => {
   const ctx = make();
-  const out = registerMail(ctx);
+  const out = await registerMail(ctx);
   assert.deepEqual(out.registered, ["daily-unread-digest"]);
   const rules = ctx.engine.listRules();
   assert.equal(rules.length, 1);
@@ -335,16 +359,16 @@ test("内置规则注册即建规则：稳定 id、标记来源、重复注册�
   assert.equal(rule.actionName, "mail.messageList");
   assert.equal(rule.originState, "active");
 
-  registerMail(ctx);
+  await registerMail(ctx);
   assert.equal(ctx.engine.listRules().length, 1);
   // 定义在内存，不上表：host_automation_rule 里不应出现内置规则行。
   assert.equal(ctx.db.prepare("SELECT COUNT(*) AS n FROM host_automation_rule").get().n, 0);
   assert.equal(ctx.db.prepare("SELECT COUNT(*) AS n FROM host_automation_meta WHERE key LIKE 'builtin%'").get().n, 0);
 });
 
-test("内置规则只能调用本域 action：跨域声明直接报错且不落库", () => {
+test("内置规则只能调用本域 action：跨域声明整份拒绝且不落库", async () => {
   const ctx = make();
-  assert.throws(
+  await assert.rejects(
     () =>
       registerMail(ctx, [
         { ...MAIL_DECL, key: "cross", action: { name: "tasks.create", args: { title: "x" } } },
@@ -354,10 +378,10 @@ test("内置规则只能调用本域 action：跨域声明直接报错且不落�
   assert.equal(ctx.db.prepare("SELECT COUNT(*) AS n FROM host_automation_rule").get().n, 0);
 });
 
-test("事件触发的内置规则要求域声明 subscriptionAction（事件类型交给运行时集合判定）", () => {
+test("事件触发的内置规则要求域声明 subscriptionAction（事件类型交给运行时集合判定）", async () => {
   const ctx = make();
   // 没有订阅查询入口：注册期直接拒绝，不做静态白名单校验。
-  assert.throws(
+  await assert.rejects(
     () =>
       registerMail(
         ctx,
@@ -368,7 +392,7 @@ test("事件触发的内置规则要求域声明 subscriptionAction（事件类�
     /需要 DomainDef\.events\.subscriptionAction/,
   );
   // 声明了查询入口后，任何事件类型都能注册：能不能收到由运行时集合决定。
-  registerMail(ctx, [
+  await registerMail(ctx, [
     { ...MAIL_DECL, key: "on-sync", trigger: { kind: "event", event: "mail.messages-deleted" } },
   ]);
   const rule = ctx.engine.listRules().find((r) => r.ruleKey === "on-sync");
@@ -378,14 +402,14 @@ test("事件触发的内置规则要求域声明 subscriptionAction（事件类�
 
 test("内置规则可停用，重启后启用状态保持；定义字段不可改、不可删", async () => {
   const ctx = make();
-  registerMail(ctx);
+  await registerMail(ctx);
   const rule = ctx.engine.listRules()[0];
   // 用户停用
   const off = await ctx.engine.updateRule({ id: rule.id, enabled: false });
   assert.equal(off.enabled, false);
   // 重启引擎（同一库）后重新声明：状态保持停用
-  const again = createAutomation({ db: ctx.db, invoke: async () => ({ result: {} }), hasDomain: () => true });
-  registerMail({ engine: again });
+  const again = engineOn(ctx.db);
+  await registerMail({ engine: again });
   assert.equal(again.listRules()[0].enabled, false);
   // 触发方式 / action / 条件不可改
   await assert.rejects(
@@ -403,7 +427,7 @@ test("内置规则可停用，重启后启用状态保持；定义字段不可�
 
 test("内置规则可手动运行：执行入口只调本域 action", async () => {
   const ctx = make();
-  registerMail(ctx);
+  await registerMail(ctx);
   const rule = ctx.engine.listRules()[0];
   const out = await ctx.engine.runRule(rule.id);
   assert.equal(out.ok, true);
@@ -414,7 +438,7 @@ test("内置规则可手动运行：执行入口只调本域 action", async () =
 
 test("内置规则不计入每小时次数上限，用户规则照旧受限", async () => {
   const ctx = make();
-  registerMail(ctx);
+  await registerMail(ctx);
   // 把用户级配额压到 1：用户规则第二次就被拦，内置规则不受影响。
   ctx.engine.saveConfig({ perHour: 1 });
   const builtin = ctx.engine.listRules().find((rule) => rule.origin === "plugin");
@@ -436,21 +460,18 @@ test("内置规则不计入每小时次数上限，用户规则照旧受限", as
   assert.equal(limited.reason, "rate");
 });
 
-test("声明消失时停用并标「插件已不再声明」，重新声明后恢复原启用状态", () => {
+test("声明消失时停用并标「插件已不再声明」，重新声明后恢复原启用状态", async () => {
   const ctx = make();
-  registerMail(ctx, [MAIL_DECL]);
-  const out = ctx.engine.registerBuiltin({
-    domainId: "wb-addon-mail",
-    domainVersion: "0.6.5",
-    decls: [],
-    subscriptions: [],
-  });
+  await registerMail(ctx, [MAIL_DECL]);
+  // 清单里去掉这条规则：拉取后应停用并标记「已不再声明」。
+  MANIFESTS["mail.automationRules"] = { rules: [] };
+  const out = await ctx.engine.pullManifest("wb-addon-mail");
   assert.deepEqual(out.paused, ["daily-unread-digest"]);
   const stale = ctx.engine.listRules()[0];
   assert.equal(stale.enabled, false);
   assert.equal(stale.originState, "stale");
   // 重新声明：恢复停用前的启用状态
-  registerMail(ctx, [MAIL_DECL]);
+  await registerMail(ctx, [MAIL_DECL]);
   const back = ctx.engine.listRules()[0];
   assert.equal(back.enabled, true);
   assert.equal(back.originState, "active");
@@ -459,15 +480,8 @@ test("声明消失时停用并标「插件已不再声明」，重新声明后�
 test("插件卸载后内置规则不再调度并标「插件已卸载」", async () => {
   const ctx = make();
   let installed = true;
-  const engine = createAutomation({
-    db: ctx.db,
-    invoke: async (action, args) => {
-      ctx.calls.push({ action, args });
-      return { result: { ok: true } };
-    },
-    hasDomain: () => installed,
-  });
-  registerMail({ engine });
+  const engine = engineOn(ctx.db, { calls: ctx.calls, hasDomain: () => installed });
+  await registerMail({ engine });
   const rule = engine.listRules()[0];
   // 把下次运行时间改到过去，触发一次 tick（内置规则只在内存里排队）
   registry.patchRuntime(rule.id, { nextRunAt: Date.now() - 1000 });
@@ -483,7 +497,7 @@ test("插件卸载后内置规则不再调度并标「插件已卸载」", async
 
 test("备份只导出内置规则的定义外覆盖：启用状态与参数可导入生效", async () => {
   const ctx = make();
-  registerMail(ctx);
+  await registerMail(ctx);
   const rule = ctx.engine.listRules()[0];
   await ctx.engine.updateRule({ id: rule.id, enabled: false, actionArgs: { unread: true, limit: 3 } });
   const dump = ctx.engine.exportData();
@@ -495,17 +509,17 @@ test("备份只导出内置规则的定义外覆盖：启用状态与参数可�
 
   // 新库：先导入（插件没装时覆盖保留），再注册声明，覆盖自动生效。
   const fresh = openDb(":memory:");
-  const engine2 = createAutomation({ db: fresh, invoke: async () => ({ result: {} }), hasDomain: () => true });
+  const engine2 = engineOn(fresh);
   const result = await engine2.importData({ rules: [], builtin: dump.builtin });
   // 覆盖先记进本机偏好（插件还没注册），注册后自动套上。
   assert.equal(result.builtinApplied, 1);
-  registerMail({ engine: engine2 });
+  await registerMail({ engine: engine2 });
   const restored = engine2.listRules()[0];
   assert.equal(restored.enabled, false);
   assert.deepEqual(restored.actionArgs, { unread: true, limit: 3 });
 });
 
-test("旧库升级后所有规则 origin 回填 user，统计按来源拆分", () => {
+test("旧库升级后所有规则 origin 回填 user，统计按来源拆分", async () => {
   const ctx = make();
   // 模拟历史用户规则：省略 origin，落库走默认值。
   ctx.db
@@ -516,7 +530,7 @@ test("旧库升级后所有规则 origin 回填 user，统计按来源拆分", (
   const old = ctx.engine.listRules().find((r) => r.id === "rule_old");
   assert.equal(old.origin, "user");
   assert.equal(old.ownerDomain, "");
-  registerMail(ctx);
+  await registerMail(ctx);
   const stats = ctx.engine.stats();
   assert.equal(stats.userRules, 1);
   assert.equal(stats.builtinRules, 1);

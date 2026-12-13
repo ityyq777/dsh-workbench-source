@@ -11,7 +11,7 @@
  * 对每个域做三项比对：
  *   1. DomainDef.tables 里的表名，是否都能在插件 lib 的 CREATE TABLE 里找到；
  *   2. DomainDef 里出现的 action 名（capability.records[].primaryAction、
- *      events.subscriptionAction、automations[].action.name），是否都由
+ *      events.subscriptionAction、automations.manifestAction），是否都由
  *      `action(...)` / `api.action(...)` / `registerAction(...)` 真正注册；
  *   3. DomainDef.sync.tables 里按行级策略（缺省 row）启用的表，是否具备
  *      `updated_at` 列——口径与 packages/shell/src/sync/sync.ts 的
@@ -610,19 +610,19 @@ function declaredActionRefs(domainNode, file) {
   }
   const automations = getProp(domainNode, "automations");
   if (automations) {
-    const automationsResolved = resolveNode(automations.initializer, file);
-    if (!automationsResolved || !ts.isArrayLiteralExpression(automationsResolved.node)) unresolved.push("automations");
+    // 规则本身由清单 action 运行期返回，静态只能校验「指针指向的 action 真的注册了」。
+    const automationsResolved = resolveObject(automations.initializer, file);
+    if (!automationsResolved) unresolved.push("automations");
     else {
-      for (const item of automationsResolved.node.elements) {
-        if (!ts.isObjectLiteralExpression(unwrap(item))) continue;
-        const action = getProp(unwrap(item), "action");
-        if (!action || !ts.isPropertyAssignment(action)) continue;
-        const actionObject = unwrap(action.initializer);
-        if (!ts.isObjectLiteralExpression(actionObject)) continue;
-        const name = getProp(actionObject, "name");
-        if (name && ts.isPropertyAssignment(name)) {
-          push(evalValue(name.initializer, automationsResolved.file), name.initializer, automationsResolved.file, "automations[].action.name");
-        }
+      const manifest = getProp(automationsResolved.node, "manifestAction");
+      if (!manifest || !ts.isPropertyAssignment(manifest)) unresolved.push("automations.manifestAction");
+      else {
+        push(
+          evalValue(manifest.initializer, automationsResolved.file),
+          manifest.initializer,
+          automationsResolved.file,
+          "automations.manifestAction",
+        );
       }
     }
   }

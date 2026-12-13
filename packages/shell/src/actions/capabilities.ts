@@ -229,7 +229,7 @@ export function createCapabilities({ domains, SHELL_VERSION, actionEntry, taskTa
         enabled: rec.error === null,
         error: rec.error,
         summary: cap.summary,
-        // 插件在 DomainDef.automations 里声明、由宿主建成的内置规则条数。
+        // 插件登记清单 action、由宿主拉取后建成的内置规则条数。
         builtinRules,
         source: cap.source,
         actionCount:

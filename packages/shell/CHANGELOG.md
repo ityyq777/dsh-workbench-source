@@ -1,7 +1,28 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.39.3（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.40.0（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.40.0 — 2026-12-13
+
+内置自动化规则改成「插件只登记清单 action，宿主在运行期拉取」（破坏性变更，无兼容期）。
+
+- `DomainDef.automations` 从静态规则数组改为指针 `{ manifestAction }`：数组写法在注册时直接报错，
+  错误信息指路新形态。规则由此可以在运行期随配置、随数据变化，不再是注册那一刻的快照。
+- 归属判据统一成一条：`actionOwnerOf` 查 action 登记时的 domainId，
+  `actionBelongsTo` 拿它和声明域比对。删掉名字前缀启发式（`ownDomainPrefixes`）、
+  宿主专用分支（`isSystemDomain` / `setSystemActionChecker` / `SYSTEM_DOMAIN_ID`）与 `DomainEntry.system`，
+  宿主与插件走同一条判据。
+- 拉取通道：`registerManifest` 只登记指针（去抖 50ms 合并），`pullManifest` 单飞、2 秒超时、
+  失败保留上一版定义并记 `manifestState`；触发点是域 setup 落定（同步与异步都算）、
+  配置变更（`host.config-changed`）与 `host.ready` 兜底对账，规则清单从此不会因为一次抖动消失。
+- 新增 action `host.automation.refresh`（按域或全量重拉清单）与 `host.automation.manifestList`
+  （各域清单 action、拉取状态、上次错误与规则条数）。
+- 宿主自己的周期规则不再特殊：`wb-shell.automationRules` 作为普通清单 action 挂在元 action 表上，
+  自动化服务按同一套流程拉取，`hasDomain` 只需认这个域。
+- 修 `host.ready` 空快照：兜底窗口在任何域注册之前到点时不再发 `domains: []` 的事件（线上见过），
+  改为等域注册后重排；payload 新增 `partial` 标志区分「兜底时仍有异步 setup 在飞」。
+- 内置规则手册（`docs/架构文档/14-自动化逻辑盘点.md`）与解耦方案（`21-自动化规则注册解耦方案.md`）同步到已实现状态。
 
 ## 0.39.3 — 2026-12-13
 

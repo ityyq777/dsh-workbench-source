@@ -1,7 +1,16 @@
 # 邮件插件 CHANGELOG
 
-> 包名：`dsh-workbench-mail`；当前版本：0.16.9（以 `package.json` 为准）。
+> 包名：`dsh-workbench-mail`；当前版本：0.16.10（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.16.10 — 2026-12-13
+
+规则声明改成清单指针，跟上宿主 0.40.0 的拉取契约（破坏性，`minShell` 提到 0.40.0）。
+
+- `DomainDef.automations` 从静态数组改为 `{ manifestAction: "mail.automationRules" }`。
+- 新增 action `mail.automationRules`：返回 `{ rules: [daily-unread-digest] }`，只允许 `plugin` 来源调用，
+  并加入免解锁白名单——保险箱锁着时调度对账照样能读到规则。
+- 规则内容不变（每天 09:00 → `mail.messageList`，可改参数），用户已有的启停与参数覆盖不受影响。
 
 ## 0.16.9 — 2026-12-13
 

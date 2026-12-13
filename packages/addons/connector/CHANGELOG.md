@@ -1,7 +1,16 @@
 # 连接器插件 CHANGELOG
 
-> 包名：`dsh-workbench-connector`；当前版本：0.3.0（以 `package.json` 为准）。
+> 包名：`dsh-workbench-connector`；当前版本：0.3.1（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.3.1 — 2026-12-13
+
+规则声明改成清单指针，跟上宿主 0.40.0 的拉取契约（破坏性，`minShell` 提到 0.40.0）。
+
+- `DomainDef.automations` 从静态数组改为 `{ manifestAction: "connector.automationRules" }`。
+- 新增 action `connector.automationRules`：返回 `{ rules: [dueSourcesRun] }`，只允许 `plugin` 来源调用，
+  由宿主自动化服务在域 setup 落定、配置变更与就绪对账时拉取。
+- 规则内容与 0.3.0 完全一致（interval 30 秒 → `connector.dueSourcesRun`），用户已有的启停与参数覆盖不受影响。
 
 ## 0.3.0 — 2026-12-13
 

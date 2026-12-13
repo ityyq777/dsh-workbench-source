@@ -9,7 +9,8 @@ const deny = (origin) => { if (origin && origin !== "ui" && origin !== "agent") 
 // 保险箱锁定门禁：本地缓存里的发件人、主题、正文同样是隐私数据，锁定期间读写一律拒绝。
 // 只有不含邮件内容的动作（服务商预设表、本域 action 清单）放行。
 const VAULT_LOCKED = "VAULT_LOCKED";
-const PUBLIC_ACTIONS = new Set(["mail.providerList"]);
+// 不需要保险箱口令也能读的 action：清单 action 只返回静态规则，别让「保险箱锁着」挡住调度对账。
+const PUBLIC_ACTIONS = new Set(["mail.providerList", "mail.automationRules"]);
 const lockedError = () => {
   const e = new Error("保险箱已锁定，邮件内容不可查看；请先在「保险箱」页解锁后重试");
   e.code = VAULT_LOCKED;
@@ -89,6 +90,27 @@ export function registerMailActions(api, mail) {
   action("mail.status", { description: "只读：账户/邮件/未读/文件夹数量", input: obj({}), execute: () => mail.status() });
   action("mail.accountList", { description: "只读：邮箱账户列表（不含密码，含 lastMessageAt）", input: obj({}), execute: () => mail.listAccounts() });
   action("mail.providerList", { description: "只读：邮箱服务商预设（QQ/网易/微软/Gmail/iCloud/其他）与域名识别规则；客户端选服务商、自动填主机都读这份表", input: obj({}), execute: () => providerTable() });
+  // 规则清单 action：宿主自动化服务在 setup 落定、配置变更与就绪对账时调用；只读、不用解锁保险箱。
+  action("mail.automationRules", {
+    origins: ["plugin"],
+    description: "内部：返回本域内置自动化规则清单（自动化服务调用，供每日未读摘要调度）",
+    input: obj({}),
+    execute: () => {
+      const rules = [
+        {
+          key: "daily-unread-digest",
+          title: "每天 09:00 汇总未读邮件",
+          description: "把本地已同步的未读邮件按收件箱列一份摘要；只读 mail.messageList，不发信也不改邮件状态。",
+          trigger: { kind: "dailyAt", time: "09:00", tz: "Asia/Shanghai" },
+          action: { name: "mail.messageList", args: { unread: true, limit: 20 } },
+          defaultEnabled: true,
+          editableArgs: true,
+        },
+      ];
+      // 配置里关掉定时自动同步时，摘要照旧（它只读本地缓存），规则集不随配置增加条目。
+      return { rules };
+    },
+  });
   action("mail.accountCreate", { origins: ["ui", "agent"],
     originsDefault: ["ui"], description: "新建邮箱账户（仅 UI）：先选保险箱「集合与账号」里的账号集合，邮箱地址由集合账号带出；secretId 必须是该集合里的凭据", input: obj({ name: S("账户名，必填"), email: S("邮箱地址，由所选集合的账号带出，界面不手填"), accountSetId: S("保险箱账号集合 id，必填"), imapHost: S("IMAP 主机"), imapPort: N("IMAP 端口，默认 993"), imapTls: B("IMAP 是否 TLS"), smtpHost: S("SMTP 主机"), smtpPort: N("SMTP 端口，默认 465"), smtpTls: B("SMTP 是否 TLS"), username: S("登录名，默认集合账号"), secretId: S("账号集合内的保险箱凭据 id"), enabled: B("是否启用") }, ["name", "email", "accountSetId"]), execute: async (args, ctx) => { deny(ctx.origin); const set = await readAccountSet(args.accountSetId, args.secretId); return mail.createAccount({ name: args.name, email: set.account, accountSetId: set.id, imapHost: args.imapHost, imapPort: args.imapPort, imapTls: args.imapTls, smtpHost: args.smtpHost, smtpPort: args.smtpPort, smtpTls: args.smtpTls, username: args.username, secretId: args.secretId, enabled: args.enabled }); } });
   action("mail.accountUpdate", { origins: ["ui", "agent"],

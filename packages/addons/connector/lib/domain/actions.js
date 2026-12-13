@@ -184,6 +184,32 @@ export function registerConnectorActions(api, connector) {
     },
   });
 
+  /**
+   * 规则清单 action：宿主自动化服务在 setup 落定、配置变更与就绪对账时调用，
+   * 取本域当前要跑的内置规则。规则集随代码/配置变化时可以在这里增删，
+   * 只要 key 保持稳定，用户对同名规则的启停与参数覆盖就不丢。
+   */
+  api.action("connector.automationRules", {
+    description: "内部：返回本域内置自动化规则清单（自动化服务调用，供周期抓取调度）。",
+    input: { type: "object", properties: {}, additionalProperties: false },
+    execute: (_args, ctx) => {
+      gate(ctx, ["plugin"], "connector.automationRules");
+      return {
+        rules: [
+          {
+            key: "dueSourcesRun",
+            title: "抓取到期连接器来源",
+            description:
+              "每 30 秒检查一次到期的来源并抓取（每个来源的间隔由它自己的 scheduleSec 决定，最少 60 秒）；失败按退避重排，不重复打扰。",
+            trigger: { kind: "interval", everySeconds: 30 },
+            action: { name: "connector.dueSourcesRun", args: {} },
+            defaultEnabled: true,
+          },
+        ],
+      };
+    },
+  });
+
   api.action("connector.itemList", {
     description: "只读：按来源/关键词列出抓取条目（倒序，上限 200）。",
     input: {

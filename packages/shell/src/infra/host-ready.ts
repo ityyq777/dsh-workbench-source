@@ -20,7 +20,8 @@ export interface HostReadyOptions {
   /** 宿主版本，写进载荷。 */
   version: string;
   /** 真正发事件。只调用一次。 */
-  publish: (payload: { domains: string[]; version: string; at: number }) => void;
+  /** partial=true 表示兜底窗口到点时仍有域在异步 setup，域清单可能不全（订阅方需自行对账）。 */
+  publish: (payload: { domains: string[]; version: string; at: number; partial: boolean }) => void;
   /** 注册静默窗口，默认 1500ms。 */
   quietMs?: number;
   /** 启动后的硬上限，默认 8000ms；到点即使还有 setup 没落定也发。 */
@@ -88,7 +89,16 @@ export function createHostReady(options: HostReadyOptions): HostReadyTimer {
       clearTimer(fallbackTimer);
       fallbackTimer = null;
     }
-    const payload = { domains: options.domainIds().slice().sort(), version: options.version, at: now() };
+    const domains = options.domainIds().slice().sort();
+    // 兜底窗口可能在任何域注册之前就到点（线上见过 domains: [] 的空快照）。空快照不是
+    // 「没有插件」，是「还没注册」，发出去只会让订阅方误判——直接不发，等域注册后重排。
+    if (!domains.length) {
+      done = false;
+      options.log?.("宿主就绪事件跳过：此时还没有任何业务域注册，等域注册后再发");
+      armQuiet();
+      return;
+    }
+    const payload = { domains, version: options.version, at: now(), partial: pendingSetups > 0 };
     try {
       options.publish(payload);
     } catch (e) {

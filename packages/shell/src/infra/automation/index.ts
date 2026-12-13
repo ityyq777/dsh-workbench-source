@@ -8,19 +8,24 @@
 import type { BuiltinAutomationDecl } from "@wb/sdk";
 
 /**
- * 宿主自己的周期性内置规则（系统域 wb-shell）。
+ * 宿主自己的周期性内置规则（域 wb-shell）。
  *
  * 宿主也有周期工作：审计日志按保留期清理、资源库按保留期巡检回收站与暂存区。
  * 它们以前写在业务代码里（审计按写入计数触发 prune、资源只在启动时扫一次），
  * 频率既不可见也不可停。按约定，周期工作只有一种表达——**本域 action + 内置规则**，
  * 所以这里把两项声明成规则，交给自动化服务统一定时调度：
  *
- * - 规则只能调用宿主自有 action（元 action / 内置 action），插件 action 一律不算；
- *   归属判定由 index.ts 注入宿主 action 注册表的查询函数（见 builtin.ts 的 setSystemActionChecker）。
+ * - 规则只能调用本域 action；归属按宿主 action 注册表里登记的 domainId 判定，
+ *   宿主与插件走同一条判据（见 builtin.ts 的 setActionOwnerResolver / actionOwnerOf）。
  * - 用户可以在自动化页停用或改参数，宿主不再硬编码频率。
  * - 启动首扫不算周期调度：资源库仍在 start() 里先扫一遍，规则负责「之后每 24 小时」。
+ * - 规则不随注册阶段送进来，而是由清单 action `wb-shell.automationRules` 在
+ *   启动与配置变更时返回（见 docs/架构文档/21-自动化规则注册解耦方案.md）。
  */
 export const HOST_AUTOMATION_DOMAIN = "wb-shell";
+
+/** 宿主的规则清单 action：自动化服务在本域 setup 落定后调它取规则。 */
+export const HOST_AUTOMATION_MANIFEST = "wb-shell.automationRules";
 
 /** 审计清理每小时一次（保留期读 audit.retentionDays），资源巡检每 24 小时一次。 */
 export const HOST_AUTOMATIONS: BuiltinAutomationDecl[] = [
@@ -53,6 +58,8 @@ export {
   type AutomationImportResult,
   type AutomationRuleWithLastRun,
   type AutomationStats,
+  type ManifestPointer,
+  type ManifestPullResult,
   type RunRuleResult,
 } from "./engine.js";
 
@@ -63,7 +70,7 @@ export {
   type AutomationActionMeta,
 } from "./actions.js";
 
-export { SYSTEM_DOMAIN_ID, isSystemDomain, setSystemActionChecker, actionBelongsTo } from "./builtin.js";
+export { setActionOwnerResolver, actionOwnerOf, actionBelongsTo } from "./builtin.js";
 
 export {
   setClock,

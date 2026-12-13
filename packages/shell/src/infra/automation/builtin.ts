@@ -1,12 +1,18 @@
 /**
  * 内置自动化规则：声明校验、用户覆盖持久化与来源状态。
  *
+ * 规则定义由域名下的清单 action 在运行期返回（`DomainDef.automations.manifestAction`），
+ * 不在注册阶段随 `DomainDef` 送来；这一层负责把清单校验成内存定义（registry.ts）
+ * 并把用户覆盖（启停/参数）落到 host_automation_meta。
+ *
  * 规则定义**只活在内存**（registry.ts），不写 host_automation_rule、不参与云同步；
  * 用户对内置规则的启停与参数覆盖属于「本机偏好」，只写 host_automation_meta
  * （宿主域的 sync.tables 已把它排除在同步之外）。
  *
  * 三条红线：
- * 1. 内置规则只允许调用**声明方本域**的 action；跨域声明在注册阶段直接报错、零写入。
+ * 1. 内置规则只允许调用**声明方本域**的 action；归属查宿主 action 注册表、
+ *    按 action 登记的 domainId 判定（不靠名字前缀，也不给任何域开特例），
+ *    跨域声明在清单落地阶段直接报错、零写入。
  *    理由：内置规则可豁免用户白名单，跨域就等于任何插件都能点燃别的插件。
  * 2. trigger.kind=event 只对声明了 events.subscriptionAction 的域开放：事件类型由
  *    运行时订阅集合判定，注册期不做静态白名单校验（静态订阅数组已整体移除）。
@@ -21,41 +27,26 @@ import * as registry from "./registry.js";
 export { builtinRuleId, isBuiltinId } from "./registry.js";
 
 /**
- * 宿主自己的「系统域」：宿主 action 挂在元 action 表里，没有 wb-addon-* 那样的
- * 包名，所以由这个虚拟域代表「声明方是宿主本人」。它没有安装状态，也不进 domains。
+ * action 归属查询：由宿主在装配时注入（查自己的 action 注册表，返回登记它时的 domainId）。
+ * 这是内置规则授权的**唯一**判据——插件 action、元 action、内置 action 一视同仁。
  */
-export const SYSTEM_DOMAIN_ID = "wb-shell";
+let actionOwnerResolver: ((name: string) => string) | null = null;
 
-/**
- * 宿主 action 的归属判定：由宿主在装配时注入（查自己的 action 注册表）。
- * 只看宿主自有 action（元 action / 内置 action），插件 action 一律不算——
- * 系统域规则若被允许调插件 action，等于宿主单方面点燃插件。
- */
-let hostActionCheck: ((name: string) => boolean) | null = null;
-
-export function setSystemActionChecker(fn: (name: string) => boolean): void {
-  hostActionCheck = typeof fn === "function" ? fn : null;
+export function setActionOwnerResolver(fn: ((name: string) => string) | null): void {
+  actionOwnerResolver = typeof fn === "function" ? fn : null;
 }
 
-/** 该域是不是宿主系统域。 */
-export function isSystemDomain(domainId: string): boolean {
-  return String(domainId || "") === SYSTEM_DOMAIN_ID;
-}
-
-/** 声明方的本域前缀：wb-addon-mail → mail.（同时接受带 wb-addon- 的完整前缀）。 */
-function ownDomainPrefixes(domainId: string): string[] {
-  const short = String(domainId || "").replace(/^wb-addon-/, "");
-  const out = [short + "."];
-  if (domainId && domainId !== short) out.push(String(domainId) + ".");
-  return out;
+/** action 登记在哪个域（没有登记返回空串）。 */
+export function actionOwnerOf(action: string): string {
+  const name = String(action || "");
+  if (!name || !actionOwnerResolver) return "";
+  return String(actionOwnerResolver(name) || "");
 }
 
 /** action 是否属于该域（内置规则的唯一授权边界）。 */
 export function actionBelongsTo(domainId: string, action: string): boolean {
-  const name = String(action || "");
-  // 系统域没有名字前缀可言，改用宿主 action 注册表判定（只认宿主自有 action）。
-  if (isSystemDomain(domainId)) return Boolean(hostActionCheck && hostActionCheck(name));
-  return ownDomainPrefixes(domainId).some((prefix) => name.startsWith(prefix) && name.length > prefix.length);
+  const owner = actionOwnerOf(action);
+  return Boolean(owner) && owner === String(domainId || "");
 }
 
 const KEY_RE = /^[a-z][a-z0-9_-]{0,40}$/i;
@@ -126,13 +117,16 @@ function normalizeDecl(raw: any, domainId: string, subscriptionAction?: string):
   const actionName = String(actionInput.name || "").trim();
   if (!validActionName(actionName)) throw bad("内置规则 action.name 不合法：" + key);
   if (!actionBelongsTo(domainId, actionName)) {
+    const owner = actionOwnerOf(actionName);
     throw bad(
-      (isSystemDomain(domainId) ? "系统域内置规则只能调用宿主自有 action：" : "内置规则只能调用声明方本域 action：") +
+      "内置规则只能调用声明方本域 action：" +
         "规则 " +
         key +
         " 声明了 " +
         actionName +
-        "，但它的域是 " +
+        "，但 " +
+        (owner ? "它登记在 " + owner : "它还没有登记在任何域") +
+        "，声明的域是 " +
         domainId +
         "（跨域调用会绕过用户白名单，已拒绝）",
     );
@@ -199,53 +193,58 @@ function patchOverride(db: any, domainId: string, key: string, patch: { enabled?
   writeOverrides(db, domainId, overrides);
 }
 
-/** 注册结果：新建/更新的键与因声明消失被停用的键。 */
+/** 应用结果：新建/更新的键与因声明消失被停用的键。 */
 export interface BuiltinRegisterResult {
   registered: string[];
   paused: string[];
 }
 
 /**
- * 注册一个域的全部内置规则（幂等、只写内存）。
+ * 校验清单 action 的返回值，规范化成内存定义。
  *
- * 重复注册只刷新定义与 origin_version，不动 id 与运行计数；声明消失的旧规则
- * 停用并记进 paused（声明回来时恢复原来的启用状态），不物理删除。
+ * 清单 action 返回 `{ rules: [...] }`（也接受裸数组）。任何一条不合规都整份拒绝：
+ * 清单是域自己写的代码，写错就该在拉取日志里看见，而不是静默丢半份。
  */
-export function registerBuiltinRules(input: {
-  db: any;
-  domainId: string;
-  domainVersion: string;
-  decls: unknown;
-  /** 系统域：声明方是宿主，不参与「插件已卸载」判定。 */
-  system?: boolean;
-  /** 声明了运行时订阅查询入口的域才允许事件触发；事件类型交给运行期集合判定。 */
-  subscriptionAction?: string;
-  log?: (...args: unknown[]) => void;
-  now?: () => number;
-}): BuiltinRegisterResult {
-  const db = input.db;
-  const now = input.now || dbNow;
-  const domainId = String(input.domainId || "");
-  const list = Array.isArray(input.decls) ? input.decls : [];
+export function normalizeManifest(raw: unknown, domainId: string, subscriptionAction?: string): NormalizedDecl[] {
+  const payload: any = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : null;
+  const list = Array.isArray(raw) ? raw : Array.isArray(payload && payload.rules) ? payload.rules : null;
+  if (!list) throw bad("规则清单必须返回 { rules: [...] }（" + domainId + " 的清单 action 返回了 " + typeof raw + "）");
   const decls: NormalizedDecl[] = [];
   const seen = new Set<string>();
-  for (const raw of list) {
-    const decl = normalizeDecl(raw, domainId, input.subscriptionAction);
+  for (const item of list) {
+    const decl = normalizeDecl(item, domainId, subscriptionAction);
     if (seen.has(decl.key)) throw bad("内置规则 key 重复：" + decl.key);
     seen.add(decl.key);
     decls.push(decl);
   }
-  return registry.registerDomain({
+  return decls;
+}
+
+/**
+ * 把一份已校验的清单落地（幂等、只写内存）。
+ *
+ * 重复拉取只刷新定义与 origin_version，不动 id 与运行计数；清单里消失的旧规则
+ * 停用并记进 paused（同名规则回来时恢复原来的启用状态），不物理删除。
+ */
+export function applyManifest(input: {
+  db: any;
+  domainId: string;
+  domainVersion: string;
+  decls: NormalizedDecl[];
+  now?: number;
+}): BuiltinRegisterResult {
+  const db = input.db;
+  const domainId = String(input.domainId || "");
+  return registry.applyDecls({
     domainId,
     version: String(input.domainVersion || ""),
-    decls,
-    system: input.system === true,
+    decls: input.decls,
     overrides: readOverrides(db, domainId),
-    now: now(),
+    now: input.now ?? dbNow(),
   });
 }
 
-/** 域卸载：停调度并标「插件已卸载」，规则与运行计数保留（重装后幂等接回）。 */
+/** 域注销：停调度并标「插件已卸载」，规则与运行计数保留（重装后幂等接回）。 */
 export function unregisterBuiltinRules(_db: any, domainId: string): void {
   registry.unregisterDomain(domainId);
 }
@@ -263,17 +262,18 @@ export const ORIGIN_STATE_TEXT: Record<BuiltinOriginState, string> = {
 
 /**
  * 计算内置规则状态：
- * - uninstalled：声明域已卸载（或还没在本次进程里注册过），停调度；
- * - stale：域在，但本次注册没有这个 key（声明被删除），停调度；
+ * - uninstalled：声明域已注销或不在本次进程的域清单里，停调度；
+ * - stale：域在，但最近一次清单没有这个 key（声明被删除），停调度；
  * - updated：域版本与规则记录的 origin_version 不一致（提示去看变更），照常跑；
  * - active：正常。
+ *
+ * 没有「loading」这一档：规则只有在一份清单成功落地之后才存在，拉取中的新域
+ * 页面上根本看不到规则；拉取失败也保留上一版定义（见 registry.markPullFailed），
+ * 不会把在跑的规则变成幽灵。
  */
 export function builtinStateOf(rule: AutomationRule, hasDomain: (id: string) => boolean): BuiltinOriginState {
   if (rule.origin !== "plugin") return "active";
-  // 系统域是宿主自己，没有安装状态：既不在 domains 里，也不会有卸载事件。
-  if (!isSystemDomain(rule.ownerDomain)) {
-    if (!hasDomain(rule.ownerDomain) || registry.isUninstalled(rule.ownerDomain)) return "uninstalled";
-  }
+  if (registry.isUninstalled(rule.ownerDomain) || !hasDomain(rule.ownerDomain)) return "uninstalled";
   const keys = registry.declaredKeys(rule.ownerDomain);
   if (keys.indexOf(rule.ruleKey) < 0) return "stale";
   const version = registry.declaredVersion(rule.ownerDomain);

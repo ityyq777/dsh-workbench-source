@@ -39,9 +39,10 @@ import { createActions } from "./actions/actions.js";
 import {
   createAutomation,
   registerAutomationActions,
-  setSystemActionChecker,
+  setActionOwnerResolver,
   HOST_AUTOMATIONS,
   HOST_AUTOMATION_DOMAIN,
+  HOST_AUTOMATION_MANIFEST,
 } from "./infra/automation/index.js";
 import { createEventQueue } from "./infra/event-queue.js";
 import { CONFIG_CHANGED_TYPE, HOST_EVENT_DECLS, HOST_READY_TYPE, configChangedDecl, type ConfigChangedPayload } from "./infra/host-events-decl.js";
@@ -85,7 +86,7 @@ const CLOUD_DEFAULT = process.env.WB_CLOUD_URL ?? "http://127.0.0.1:8791";
  * 宿主 API 版本：业务插件用它做兼容判断，也是界面与备份 manifest 里显示的版本。
  * 必须与 packages/shell/package.json 的 version 一致（test:ownership-host 会拦）。
  */
-export const SHELL_VERSION = "0.39.3";
+export const SHELL_VERSION = "0.40.0";
 
 const DOMAIN_ID_RE = /^[a-z][a-z0-9_-]{2,63}$/;
 const ACTION_RE = /^[a-z][a-z0-9_-]*(?:\.[a-z][a-z0-9_-]*)+$/i;
@@ -282,7 +283,8 @@ export function apply(ctx: any): void {
     getSchedule,
     now: () => clock.now(),
     // 内置规则的调度状态依赖「域是否仍安装」；卸载后立刻停跑。
-    hasDomain: (id: string) => domains.has(id),
+    // wb-shell 是宿主的规则域，不在 domains 里；不认它会让宿主的规则一拉就被判「插件已卸载」。
+    hasDomain: (id: string) => id === HOST_AUTOMATION_DOMAIN || domains.has(id),
     // 内置规则豁免白名单，调用另留一条可读日志（正式审计由 invoke 统一记）。
     audit: (entry: { action: string; domain: string; ok: boolean; error?: string }) =>
       log("[automation]", entry.domain, entry.action, entry.ok ? "ok" : "failed", entry.error || ""),
@@ -332,7 +334,7 @@ export function apply(ctx: any): void {
   });
   resources.ensure();
 
-  const { invoke, actionNames, installTool, schemaSnapshot, isHostAction } = createActions({
+  const { invoke, actionNames, installTool, schemaSnapshot, actionOwnerOf } = createActions({
     domains,
     SHELL_VERSION,
     publicInfo,
@@ -344,6 +346,18 @@ export function apply(ctx: any): void {
     sessionRoles,
     extraMetaActions: [
       ["host.agentRun", agentRun],
+      // 宿主的规则清单 action：自动化服务在 setup 落定后调它取规则（与插件的形态完全一致）。
+      [
+        HOST_AUTOMATION_MANIFEST,
+        {
+          description: "宿主自己的内置自动化规则清单（自动化服务内部调用，界面不直接展示）",
+          input: { type: "object", properties: {} },
+          origins: ["plugin"],
+          originsDefault: [],
+          agentVisible: false,
+          execute: () => ({ rules: HOST_AUTOMATIONS, version: SHELL_VERSION }),
+        } as DomainActionDef,
+      ],
       ...automationDefs.entries(),
       ...resources.actions.entries(),
       ...createHostConfigActions(configCenter).entries(),
@@ -355,20 +369,21 @@ export function apply(ctx: any): void {
 
   invokeRef.value = invoke;
 
-  // 宿主自己的周期工作与插件同构：系统域（wb-shell）声明内置规则，交给自动化服务调度。
-  // 授权边界用宿主 action 注册表判定——只认归在 wb-shell 下的元 action / 内置 action，
-  // 插件 action 与界面专用 action 都不算，避免宿主规则点燃插件。
-  setSystemActionChecker(isHostAction);
+  // 内置规则「只允许调用本域 action」的唯一判据：查 action 登记时的 domainId。
+  // 插件、元 action、宿主内置 action 一视同仁，没有名字前缀启发式，也没有域特例。
+  setActionOwnerResolver(actionOwnerOf);
+
+  // 宿主自己的周期工作与插件同构：wb-shell 只登记清单 action，规则由它在拉取时返回。
+  // 登记后去抖拉一次；此时宿主 action 已随 createActions 全部进表，归属校验能查表。
   try {
-    automation.registerBuiltin({
+    automation.registerManifest({
       domainId: HOST_AUTOMATION_DOMAIN,
       domainVersion: SHELL_VERSION,
-      decls: HOST_AUTOMATIONS,
-      system: true,
+      manifestAction: HOST_AUTOMATION_MANIFEST,
     });
   } catch (e) {
-    // 声明写错只废掉这几条宿主规则，宿主本身照常启动（与插件的处置一致）。
-    log("宿主内置自动化规则注册失败（本次未生效）：", (e && (e as Error).message) || e);
+    // 清单拉不到只废掉这几条宿主规则，宿主本身照常启动（与插件的处置一致）。
+    log("宿主内置自动化规则清单登记失败（本次未生效）：", (e && (e as Error).message) || e);
   }
 
   // 宿主事件队列：push 写库即返回，订阅方的消费 action 由后台 drain 异步分发。
@@ -407,6 +422,8 @@ export function apply(ctx: any): void {
       // 该域没有 onEvent 入口时整条事件被拒，配置本身已经保存成功，不能因此回滚。
       log("[config] 配置变更事件未能投递", domain, (error && (error as Error).message) || error);
     }
+    // 规则清单可以跟着配置变（例如「只对启用的来源建规则」），保存后重新拉一份。
+    void automation.pullManifest(domain);
   });
   const hostEvents = {
     // 宿主也是发布方：类型必须先在 HOST_EVENT_DECLS 里声明，否则直接报错，
@@ -429,6 +446,8 @@ export function apply(ctx: any): void {
       } catch (error) {
         log("启动补同步触发失败", error);
       }
+      // 就绪兜底对账：启动期哪一域拉清单失败（setup 外抛、异步段没落定），这里补一轮。
+      void automation.pullAll();
     },
     quietMs: envMs("WB_HOST_READY_QUIET_MS", 1500),
     fallbackMs: envMs("WB_HOST_READY_FALLBACK_MS", 8000),
@@ -444,6 +463,11 @@ export function apply(ctx: any): void {
     const api = rec.setupApi;
     if (!api) return;
     rec.error = null;
+    // 规则清单要等 setup 把自己的 action 注册进表之后才拉得到，所以每个落定点都补一次。
+    const pullManifest = () => {
+      if (!rec.def.automations) return;
+      void automation.pullManifest(rec.def.id);
+    };
     try {
       const result = migrationGuard.run(rec.def.id, "setup", () => rec.def.setup?.(api));
       if (result && typeof (result as Promise<unknown>).then === "function") {
@@ -452,6 +476,7 @@ export function apply(ctx: any): void {
         void (result as Promise<void | (() => void)>)
           .then((dispose) => {
             if (typeof dispose === "function") rec.dispose = dispose;
+            pullManifest();
             hostReady.setupSettled();
             emit("domains-changed", listDomains());
           })
@@ -459,11 +484,16 @@ export function apply(ctx: any): void {
             rec.error = String((e && (e as Error).message) || e);
             migrationGuard.recordFailure(rec.def.id, "setup-async", e);
             log("业务域异步初始化失败", rec.def.id, e);
+            pullManifest();
             hostReady.setupSettled();
             emit("domains-changed", listDomains());
           });
       } else if (typeof result === "function") {
         rec.dispose = result;
+        pullManifest();
+      } else {
+        // 同步 setup 没有返回 dispose：它已经跑完，action 全部在表里了。
+        pullManifest();
       }
     } catch (e) {
       rec.error = String((e && (e as Error).message) || e);
@@ -529,18 +559,29 @@ export function apply(ctx: any): void {
         log("业务域配置声明注册失败（该域配置页不可用）：", def.id, (e && (e as Error).message) || e);
       }
     }
-    // 声明即授权：内置自动化规则在这里落成可调度规则。校验失败的声明整条拒绝且不落库，
-    // 域本身继续注册——坏规则不该让整个插件不可用。
-    if (Array.isArray(def.automations) && def.automations.length) {
+    // 静态规则数组已整体移除（破坏性变更，无兼容期）：声明即报错，避免插件以为规则还在生效。
+    if (Array.isArray(def.automations)) {
+      throw new Error(
+        "DomainDef.automations 已改为规则清单指针（破坏性变更，无兼容期）：" +
+          def.id +
+          " 请改成 { manifestAction: \"<本域查询 action>\" }，由该 action 返回 { rules: [...] }",
+      );
+    }
+    // 声明即登记指针：真正的规则要等 setup 落定后由清单 action 给出（见 runDomainSetup）。
+    if (def.automations && typeof def.automations === "object") {
+      const manifestAction = String((def.automations as { manifestAction?: unknown }).manifestAction || "");
+      if (!manifestAction) {
+        throw new Error("DomainDef.automations.manifestAction 不能为空：" + def.id + " 需要指向本域的规则清单 action");
+      }
       try {
-        automation.registerBuiltin({
+        automation.registerManifest({
           domainId: def.id,
           domainVersion: def.version,
-          decls: def.automations,
+          manifestAction,
           subscriptionAction: def.events?.subscriptionAction,
         });
       } catch (e) {
-        log("内置自动化规则注册失败（该域声明的规则未生效）：", def.id, (e && (e as Error).message) || e);
+        log("内置自动化规则清单登记失败（该域规则未生效）：", def.id, (e && (e as Error).message) || e);
       }
     }
 
@@ -619,7 +660,7 @@ export function apply(ctx: any): void {
         log("业务域清理失败", def.id, e);
       }
       // 内置规则随域卸载停调度（行保留，重装后同 key 幂等接回）。
-      automation.unregisterBuiltin(def.id);
+      automation.unregisterManifest(def.id);
       domains.delete(def.id);
       emit("domains-changed", listDomains());
     };

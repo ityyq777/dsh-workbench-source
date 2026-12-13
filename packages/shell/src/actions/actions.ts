@@ -561,13 +561,15 @@ function schemaSnapshot(domain?: string) {
     installWorkbenchTools(ctx, { findActionDef, actionParams, invoke, policy });
   };
   /**
-   * 宿主自有 action 的判定：系统域内置规则（wb-shell）的授权边界。
-   * 只认归在 wb-shell 下的元 action / 内置 action，且必须是 agent 可见的——
-   * 插件 action 不算，否则宿主规则能点燃任意插件；界面专用的也不算，规则调不动。
+   * action 归属：内置规则「只允许调用本域 action」的唯一判据。
+   *
+   * 返回登记该 action 时的 domainId（元 action 与宿主内置 action 归 wb-shell），
+   * 没有登记返回空串。故意不看 agentVisible：清单 action 可以是 agent 隐藏的，
+   * 规则也不该因为来源开关变化而失去授权——那是两个维度。
    */
-  function isHostAction(name: string): boolean {
+  function actionOwnerOf(name: string): string {
     const found = findActionDef(String(name || ""));
-    return !!found && found.domainId === META_DOMAIN && agentVisible(String(name || ""), found.def);
+    return found ? found.domainId : "";
   }
-  return { invoke, actionNames, installTool, schemaSnapshot, isHostAction };
+  return { invoke, actionNames, installTool, schemaSnapshot, actionOwnerOf };
 }

@@ -138,7 +138,7 @@ CREATE TABLE IF NOT EXISTS host_automation_rule (
   exec_mode TEXT NOT NULL DEFAULT 'action',
   agent_json TEXT NOT NULL DEFAULT '',
   schedule_id TEXT,
-  -- 来源：user=用户在设置页建的；plugin=子插件在 DomainDef.automations 声明后由宿主建的。
+  -- 来源：user=用户在设置页建的；plugin=子插件在 DomainDef.automations 登记清单 action、宿主拉取后建的。
   origin TEXT NOT NULL DEFAULT 'user',
   owner_domain TEXT,
   rule_key TEXT,

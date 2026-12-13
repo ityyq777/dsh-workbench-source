@@ -30,7 +30,7 @@ function registeredNames() {
 
 test("宿主 action 全部带 host 前缀，且没有 automation.* 残留", () => {
   const names = registeredNames();
-  assert.equal(names.length, 20, "宿主应有 20 个自动化 action");
+  assert.equal(names.length, 22, "宿主应有 22 个自动化 action（含规则清单对账 host.automation.refresh / manifestList）");
   for (const name of names) assert.ok(name.startsWith("host.automation."), "应带 host 前缀：" + name);
   assert.equal(
     names.filter((name) => /^automation\./.test(name)).length,

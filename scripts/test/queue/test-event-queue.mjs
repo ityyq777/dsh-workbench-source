@@ -382,16 +382,23 @@ async function main() {
     return { ready, published };
   }
 
-  // 1) 没有任何业务域：静默窗口到点就发，载荷是空集合。
+  // 1) 没有任何业务域：不发空快照，等域注册后再发（线上见过 domains: [] 的假就绪）。
   {
     const clock = fakeClock();
-    const { published } = makeReady(clock, { quietMs: 100, fallbackMs: 300 });
+    const domains = [];
+    const { ready, published } = makeReady(clock, { quietMs: 100, fallbackMs: 300, domains });
     clock.advance(99);
     assert(published.length === 0, "静默窗口内不应提前发");
     clock.advance(2);
-    assert(published.length === 1, "静默窗口到点应发一次");
-    assert(published[0].domains.length === 0 && published[0].version === "9.9.9", "载荷应带域集合与版本");
-    assert(published[0].at === 100, "载荷时间应取发出时刻，实际：" + published[0].at);
+    assert(published.length === 0, "一个域都没注册时不得发空快照");
+    clock.advance(400);
+    assert(published.length === 0, "兜底窗口到点但域仍为空：继续等，不发");
+    domains.push("a");
+    ready.touch();
+    clock.advance(101);
+    assert(published.length === 1, "域注册后静默窗口到点应发一次");
+    assert(published[0].domains.length === 1 && published[0].version === "9.9.9", "载荷应带域集合与版本");
+    assert(published[0].partial === false, "没有异步 setup 在飞时 partial 应为 false");
     clock.advance(1000);
     assert(published.length === 1, "就绪事件一个进程只能发一次");
   }
@@ -434,6 +441,7 @@ async function main() {
     assert(published.length === 0, "兜底窗口前不应发");
     clock.advance(2);
     assert(published.length === 1, "兜底窗口到点必须发");
+    assert(published[0].partial === true, "兜底时仍有 setup 在飞，partial 应为 true");
     ready.setupSettled();
     clock.advance(1000);
     assert(published.length === 1, "兜底发出后不再重复");

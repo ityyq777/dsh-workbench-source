@@ -10,8 +10,26 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 
 const { openDb } = await import("../../../packages/core/lib/index.js");
-const { createAutomation } = await import("../../../packages/shell/lib/infra/automation/index.js");
+const {
+  createAutomation,
+  setActionOwnerResolver,
+  HOST_AUTOMATIONS,
+  HOST_AUTOMATION_DOMAIN,
+  HOST_AUTOMATION_MANIFEST,
+} = await import("../../../packages/shell/lib/infra/automation/index.js");
 const registry = await import("../../../packages/shell/lib/infra/automation/registry.js");
+
+// 归属表：action → 登记它的域，真实环境由宿主 action 注册表提供。
+const OWNERS = {
+  "mail.messageList": "wb-addon-mail",
+  "mail.eventSubscriptions": "wb-addon-mail",
+  "audit.prune": "wb-shell",
+  "resources.scan": "wb-shell",
+};
+setActionOwnerResolver((name) => OWNERS[String(name)] || "");
+
+// 清单 action → 它返回的规则清单；重建引擎时同一份还能再拉一次。
+const MANIFESTS = {};
 
 const DECL = {
   key: "daily-unread-digest",
@@ -27,6 +45,8 @@ function makeEngine(db, domains = ["wb-addon-mail"]) {
   const engine = createAutomation({
     db,
     invoke: async (action, args) => {
+      // 清单 action 是对账调用，不计入「规则执行」的调用记录。
+      if (Object.prototype.hasOwnProperty.call(MANIFESTS, action)) return { result: MANIFESTS[action] };
       calls.push({ action, args });
       return { result: { ok: true } };
     },
@@ -35,25 +55,31 @@ function makeEngine(db, domains = ["wb-addon-mail"]) {
   return { engine, calls };
 }
 
-function register(engine, decls = [DECL]) {
-  return engine.registerBuiltin({
+/** 登记 mail 域清单指针并立刻拉一次（等价于宿主 setup 落定后的那条拉取）。 */
+async function register(engine, decls = [DECL]) {
+  MANIFESTS["mail.automationRules"] = { rules: decls };
+  engine.registerManifest({
     domainId: "wb-addon-mail",
     domainVersion: "0.6.5",
-    decls,
+    manifestAction: "mail.automationRules",
     // caca91ff 起事件订阅改为运行时查询：域声明 subscriptionAction，静态 subscriptions 数组已删除。
     subscriptionAction: "mail.eventSubscriptions",
   });
+  const out = await engine.pullManifest("wb-addon-mail");
+  // 坏清单要抛出来：整份拒绝是这套契约的行为，不是静默跳过。
+  if (!out.ok) throw new Error(out.error);
+  return { registered: out.registered || [], paused: out.paused || [] };
 }
 
 function countRow(db, sql, params = []) {
   return db.prepare(sql).get(...params).n;
 }
 
-test("注册只进内存：规则表与 meta 都不留内置定义", () => {
+test("注册只进内存：规则表与 meta 都不留内置定义", async () => {
   registry.reset();
   const db = openDb(":memory:");
   const { engine } = makeEngine(db);
-  const out = register(engine);
+  const out = await register(engine);
   assert.equal(out.registered.length, 1);
   assert.equal(countRow(db, "SELECT COUNT(*) AS n FROM host_automation_rule WHERE origin='plugin'"), 0);
   assert.equal(countRow(db, "SELECT COUNT(*) AS n FROM host_automation_meta WHERE key LIKE 'builtin%'"), 0);
@@ -69,7 +95,7 @@ test("启停与参数覆盖写成本机偏好，重启后仍生效", async () =>
   registry.reset();
   const db = openDb(":memory:");
   const first = makeEngine(db);
-  register(first.engine);
+  await register(first.engine);
   const id = "auto:wb-addon-mail:daily-unread-digest";
   await first.engine.updateRule({ id, enabled: false, actionArgs: { unread: true, limit: 5 } });
   const meta = db.prepare("SELECT value FROM host_automation_meta WHERE key=?").get("builtin-overrides:wb-addon-mail");
@@ -79,13 +105,13 @@ test("启停与参数覆盖写成本机偏好，重启后仍生效", async () =>
   // 模拟进程重启：内存清空，同一个库上重新注册。
   registry.reset();
   const second = makeEngine(db);
-  register(second.engine);
+  await register(second.engine);
   const rule = second.engine.getRule(id);
   assert.equal(rule.enabled, false, "停用状态重启后保持");
   assert.deepEqual(rule.actionArgs, { unread: true, limit: 5 }, "用户改过的参数重启后保持");
 });
 
-test("老库迁移：内置行迁成偏好后删除，用户规则一条不动", () => {
+test("老库迁移：内置行迁成偏好后删除，用户规则一条不动", async () => {
   registry.reset();
   const db = openDb(":memory:");
   const now = Date.now();
@@ -123,7 +149,7 @@ test("老库迁移：内置行迁成偏好后删除，用户规则一条不动",
   assert.equal(countRow(db, "SELECT COUNT(*) AS n FROM host_automation_meta WHERE key LIKE 'builtin:%'"), 0);
   assert.equal(countRow(db, "SELECT COUNT(*) AS n FROM host_automation_rule WHERE id='rule_user'"), 1, "用户规则不动");
 
-  register(engine);
+  await register(engine);
   const rule = engine.getRule("auto:wb-addon-mail:daily-unread-digest");
   assert.equal(rule.enabled, false, "老库里停用的内置规则迁移后仍停用");
   assert.deepEqual(rule.actionArgs, { unread: true, limit: 3 }, "老库里的参数覆盖应迁成本机偏好");
@@ -134,7 +160,7 @@ test("三种触发都能到点执行，运行记录落合成 id", async () => {
   const db = openDb(":memory:");
   const { engine, calls } = makeEngine(db);
   engine.saveConfig({ allowedActions: ["mail.messageList"] });
-  register(engine, [
+  await register(engine, [
     { ...DECL, key: "interval-rule", trigger: { kind: "interval", everyMinutes: 30 } },
     { ...DECL, key: "daily-rule" },
     { ...DECL, key: "event-rule", trigger: { kind: "event", event: "mail.messages-synced" } },
@@ -153,27 +179,27 @@ test("三种触发都能到点执行，运行记录落合成 id", async () => {
   assert.ok(calls.length >= 3, "事件触发的内置规则也应执行");
 });
 
-test("秒级间隔：everySeconds 30 能算出下次时间，低于 30 秒直接拒绝", () => {
+test("秒级间隔：everySeconds 30 能算出下次时间，低于 30 秒直接拒绝", async () => {
   registry.reset();
   const db = openDb(":memory:");
   const { engine } = makeEngine(db);
   const before = Date.now();
-  register(engine, [{ ...DECL, key: "fast-fetch", trigger: { kind: "interval", everySeconds: 30 } }]);
+  await register(engine, [{ ...DECL, key: "fast-fetch", trigger: { kind: "interval", everySeconds: 30 } }]);
   const rule = engine.getRule("auto:wb-addon-mail:fast-fetch");
   assert.ok(rule.nextRunAt >= before + 29000, "下次时间应在 30 秒后");
   assert.ok(rule.nextRunAt <= before + 35000);
   // 通用触发器下限（5 秒）先拦一层。
-  assert.throws(
+  await assert.rejects(
     () => register(engine, [{ ...DECL, key: "too-fast", trigger: { kind: "interval", everySeconds: 1 } }]),
     /间隔需为 5–604800 秒/,
   );
   // 内置规则另有 30 秒下限：比引擎心跳更快的间隔永远不会更早执行。
-  assert.throws(
+  await assert.rejects(
     () => register(engine, [{ ...DECL, key: "too-fast", trigger: { kind: "interval", everySeconds: 10 } }]),
     /内置规则周期不得快于 30 秒/,
   );
   // 分钟级间隔（最小 1 分钟）高于下限，照常接受。
-  register(engine, [{ ...DECL, key: "every-min", trigger: { kind: "interval", everyMinutes: 1 } }]);
+  await register(engine, [{ ...DECL, key: "every-min", trigger: { kind: "interval", everyMinutes: 1 } }]);
   assert.ok(engine.getRule("auto:wb-addon-mail:every-min"), "每分钟一次的内置规则应可注册");
 });
 
@@ -198,57 +224,42 @@ test("云同步面看不到内置规则：自动化表不进任何插件的同�
   assert.equal(hits, 0, "插件不得把自动化表放进自己的同步清单");
 });
 
-test("系统域 wb-shell：只认宿主自有 action，且不因 hasDomain 缺失判成「已卸载」", async () => {
+test("宿主域 wb-shell：清单只认宿主自有 action，且不因不在 domains 里判成「已卸载」", async () => {
   registry.reset();
-  const { setSystemActionChecker, HOST_AUTOMATIONS, HOST_AUTOMATION_DOMAIN } = await import(
-    "../../../packages/shell/lib/infra/automation/index.js"
-  );
   const db = openDb(":memory:");
-  // 系统域不进 business domains：hasDomain 对 wb-shell 恒为 false。
-  const { engine } = makeEngine(db, []);
-  const hostAction = (name) => ["audit.prune", "resources.scan"].indexOf(name) >= 0;
+  MANIFESTS[HOST_AUTOMATION_MANIFEST] = { rules: HOST_AUTOMATIONS, version: "test" };
+  // 宿主的接线：wb-shell 不进 business domains，只有 hasDomain 认它。
+  const engine = createAutomation({
+    db,
+    invoke: async (action, args) => {
+      if (Object.prototype.hasOwnProperty.call(MANIFESTS, action)) return { result: MANIFESTS[action] };
+      return { result: { ok: true, action, args } };
+    },
+    hasDomain: (id) => id === HOST_AUTOMATION_DOMAIN,
+  });
+  engine.registerManifest({
+    domainId: HOST_AUTOMATION_DOMAIN,
+    domainVersion: "test",
+    manifestAction: HOST_AUTOMATION_MANIFEST,
+  });
+  const out = await engine.pullManifest(HOST_AUTOMATION_DOMAIN);
+  assert.equal(out.ok, true, out.error);
+  assert.deepEqual(out.registered.sort(), ["auditPrune", "resourcesScan"]);
+  // 规则可查、状态是内置规则（不是「插件已卸载」），说明 wb-shell 没被 hasDomain 漏掉。
+  const rule = engine.getRule("auto:" + HOST_AUTOMATION_DOMAIN + ":auditPrune");
+  assert.ok(rule, "审计清理规则应已注册");
+  assert.equal(rule.originState, "active");
+  assert.equal(rule.actionName, "audit.prune");
+  const listed = engine.listRules().filter((item) => item.ownerDomain === HOST_AUTOMATION_DOMAIN);
+  assert.equal(listed.length, 2);
+  assert.ok(listed.every((item) => item.originState === "active"));
 
-  // 没装宿主 action 判定时，系统域规则一律拒绝（宁可废掉声明，也不放行任意 action）。
-  assert.throws(
-    () =>
-      engine.registerBuiltin({
-        domainId: HOST_AUTOMATION_DOMAIN,
-        domainVersion: "test",
-        decls: HOST_AUTOMATIONS,
-        system: true,
-      }),
-    /系统域内置规则只能调用宿主自有 action/,
-  );
-
-  setSystemActionChecker(hostAction);
-  try {
-    const out = engine.registerBuiltin({
-      domainId: HOST_AUTOMATION_DOMAIN,
-      domainVersion: "test",
-      decls: HOST_AUTOMATIONS,
-      system: true,
-    });
-    assert.deepEqual(out.registered.sort(), ["auditPrune", "resourcesScan"]);
-    // 规则可查、状态是内置规则（不是「插件已卸载」），说明系统域跳过了 hasDomain 判定。
-    const rule = engine.getRule("auto:" + HOST_AUTOMATION_DOMAIN + ":auditPrune");
-    assert.ok(rule, "审计清理规则应已注册");
-    assert.equal(rule.originState, "active");
-    assert.equal(rule.actionName, "audit.prune");
-    const listed = engine.listRules().filter((item) => item.ownerDomain === HOST_AUTOMATION_DOMAIN);
-    assert.equal(listed.length, 2);
-    assert.ok(listed.every((item) => item.originState === "active"));
-    // 插件 action 不算宿主自有 action：即便是前缀匹配的老写法也进不来。
-    assert.throws(
-      () =>
-        engine.registerBuiltin({
-          domainId: HOST_AUTOMATION_DOMAIN,
-          domainVersion: "test",
-          decls: [{ ...HOST_AUTOMATIONS[0], key: "bad", action: { name: "tasks.list", args: {} } }],
-          system: true,
-        }),
-      /系统域内置规则只能调用宿主自有 action/,
-    );
-  } finally {
-    setSystemActionChecker(null);
-  }
+  // 插件 action 不属宿主域：清单整份拒绝，已生效的定义保持不变。
+  MANIFESTS[HOST_AUTOMATION_MANIFEST] = {
+    rules: [{ ...HOST_AUTOMATIONS[0], key: "bad", action: { name: "tasks.list", args: {} } }],
+  };
+  const rejected = await engine.pullManifest(HOST_AUTOMATION_DOMAIN);
+  assert.equal(rejected.ok, false);
+  assert.match(rejected.error, /只能调用声明方本域 action/);
+  assert.equal(engine.getRule("auto:" + HOST_AUTOMATION_DOMAIN + ":auditPrune").originState, "active", "拉取失败保留上一版");
 });
