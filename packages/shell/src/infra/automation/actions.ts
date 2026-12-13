@@ -262,7 +262,8 @@ export function registerAutomationActions(
         limit: { type: "integer", minimum: 1, maximum: 500, description: "最多返回条数，默认 120" },
       },
     },
-    execute: (args: any) => buildUpcoming(engine.listRules() as any[], now(), args || {}),
+    execute: (args: any) =>
+      buildUpcoming(engine.listRules() as any[], now(), Object.assign({}, args || {}, { poll: engine.config().pollInTimeline })),
   });
 
   action("host.automation.refresh", {
@@ -319,13 +320,14 @@ export function registerAutomationActions(
   action("host.automation.configSet", {
     origins: ["ui", "agent"],
     originsDefault: ["ui"],
-    description: "修改最大规则数、每小时上限与允许调用的 action；仅 UI",
+    description: "修改最大规则数、每小时上限、允许调用的 action 与排期是否展开秒级轮询；仅 UI",
     input: {
       type: "object",
       properties: {
         maxRules: { type: "number" },
         perHour: { type: "number" },
         allowedActions: { type: "array", items: { type: "string" } },
+        pollInTimeline: { type: "boolean" },
       },
     },
     execute: (args: any, ctx: DomainActionContext) => {
@@ -334,6 +336,7 @@ export function registerAutomationActions(
       if (args && args.maxRules !== undefined) patch.maxRules = args.maxRules;
       if (args && args.perHour !== undefined) patch.perHour = args.perHour;
       if (args && args.allowedActions !== undefined) patch.allowedActions = args.allowedActions;
+      if (args && args.pollInTimeline !== undefined) patch.pollInTimeline = args.pollInTimeline;
       return engine.saveConfig(patch);
     },
   });

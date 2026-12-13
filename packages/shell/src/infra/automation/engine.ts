@@ -52,7 +52,7 @@ import {
 import * as registry from "./registry.js";
 
 /** 本机配置默认值（与源码完全一致）。 */
-const DEFAULT_CONFIG = { maxRules: 50, perHour: 60, allowedActions: [] as string[] };
+const DEFAULT_CONFIG = { maxRules: 50, perHour: 60, allowedActions: [] as string[], pollInTimeline: false };
 
 /** 清单拉取的合并窗口：启动期多个域连续登记时合并成一次。 */
 const PULL_DEBOUNCE_MS = 50;
@@ -67,6 +67,7 @@ const CONFIG_KEYS = {
   maxRules: "automation.maxRules",
   perHour: "automation.perHour",
   allowedActions: "automation.allowedActions",
+  pollInTimeline: "automation.pollInTimeline",
 } as const;
 
 /** 自动化本机配置。 */
@@ -74,6 +75,8 @@ export interface AutomationConfig {
   maxRules: number;
   perHour: number;
   allowedActions: string[];
+  /** 是否把每 30 秒检查到期项的常驻轮询规则也展开进「排期」时间线；默认关闭。 */
+  pollInTimeline: boolean;
 }
 
 /** 规则 + 最近一次运行（列表页口径）。 */
@@ -249,6 +252,7 @@ export function createAutomation({
       [CONFIG_KEYS.maxRules, parsed.maxRules],
       [CONFIG_KEYS.perHour, parsed.perHour],
       [CONFIG_KEYS.allowedActions, parsed.allowedActions],
+      [CONFIG_KEYS.pollInTimeline, parsed.pollInTimeline],
     ];
     for (const [key, value] of pairs) {
       if (value === undefined || hostMetaGet(db, HOST_META_DOMAIN, key) !== null) continue;
@@ -265,6 +269,7 @@ export function createAutomation({
       maxRules: Math.max(1, Math.min(500, Math.floor(hostNumber(CONFIG_KEYS.maxRules, DEFAULT_CONFIG.maxRules)) || DEFAULT_CONFIG.maxRules)),
       perHour: Math.max(1, Math.min(600, Math.floor(hostNumber(CONFIG_KEYS.perHour, DEFAULT_CONFIG.perHour)) || DEFAULT_CONFIG.perHour)),
       allowedActions: normalizeAllowedList(parsedList, false),
+      pollInTimeline: hostMetaGet(db, HOST_META_DOMAIN, CONFIG_KEYS.pollInTimeline) === "1",
     };
     return next as AutomationConfig;
   }
@@ -276,9 +281,13 @@ export function createAutomation({
     if (patch && Object.prototype.hasOwnProperty.call(patch, "allowedActions")) {
       next.allowedActions = normalizeAllowedList(patch.allowedActions, true);
     }
+    if (patch && Object.prototype.hasOwnProperty.call(patch, "pollInTimeline")) {
+      next.pollInTimeline = next.pollInTimeline === true || next.pollInTimeline === "true" || next.pollInTimeline === 1;
+    }
     hostMetaSet(db, HOST_META_DOMAIN, CONFIG_KEYS.maxRules, String(next.maxRules));
     hostMetaSet(db, HOST_META_DOMAIN, CONFIG_KEYS.perHour, String(next.perHour));
     hostMetaSet(db, HOST_META_DOMAIN, CONFIG_KEYS.allowedActions, JSON.stringify(next.allowedActions));
+    hostMetaSet(db, HOST_META_DOMAIN, CONFIG_KEYS.pollInTimeline, next.pollInTimeline ? "1" : "0");
     return next as AutomationConfig;
   }
 

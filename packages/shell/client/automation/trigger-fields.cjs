@@ -24,7 +24,10 @@ function triggerText(rule, t) {
   var c = (rule && rule.triggerConfig) || {};
   var kind = c.kind || (rule && rule.triggerType) || "manual";
   if (kind === "interval") {
-    var n = Number(c.everyMinutes) || 60;
+    // 内置规则用 everySeconds（如每 30 秒扫到期项）：秒级要按秒显示，不能回落成默认 60 分钟。
+    var sec = Number(c.everySeconds) || 0;
+    if (sec > 0 && sec < 60) return t("trigger.interval.textSeconds", { n: sec });
+    var n = Number(c.everyMinutes) || (sec ? Math.round(sec / 60) : 60);
     return n % 60 === 0 && n >= 60 ? t("trigger.interval.textHours", { n: n / 60 }) : t("trigger.interval.text", { n: n });
   }
   if (kind === "dailyAt") return t("trigger.daily.text", { time: c.time || "09:00", tz: c.tz || "UTC" });

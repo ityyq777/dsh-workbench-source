@@ -7,6 +7,7 @@ var React = require("react");
 var C = require("../common.cjs");
 var SB = require("../../../../addons/lib/sticky-bar.cjs");
 var NF = require("../../../../addons/lib/number-field.cjs");
+var SW = require("../../../../addons/lib/switch.cjs");
 var AP = require("../action-picker.cjs");
 /** disclosure 组件需要模块级缓存：每次 createDisclosure 换元素类型会整树重挂。 */
 var D = require("../../../../addons/lib/disclosure.cjs").createDisclosure(React);
@@ -52,6 +53,14 @@ function LimitGroup(ctx) {
         ariaLabel: t("config.limit.perHour"),
         onCommit: function (v) { cfg.onChange("perHour", v); },
       })),
+    h("div", { className: "wba-field" },
+      h("label", { className: "wba-label" }, t("config.limit.poll")),
+      h(SW.Switch, {
+        h: h,
+        checked: cfg.form.pollInTimeline === true,
+        onChange: function (v) { cfg.onChange("pollInTimeline", v); },
+      })),
+    h("p", { className: "wba-hint" }, t("config.limit.pollHint")),
     h("p", { className: "wba-hint" }, t("config.limit.hint")));
 }
 

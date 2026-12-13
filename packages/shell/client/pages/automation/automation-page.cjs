@@ -106,14 +106,16 @@ module.exports = function AutomationView(props) {
         maxRules: String(cfg.data.maxRules),
         perHour: String(cfg.data.perHour),
         allowedActions: (cfg.data.allowedActions || []).slice(),
+        pollInTimeline: cfg.data.pollInTimeline === true,
       });
     }
   }, [cfg.data]);
 
-  var cfgForm = cfgFormS[0] || { maxRules: "", perHour: "", allowedActions: [] };
+  var cfgForm = cfgFormS[0] || { maxRules: "", perHour: "", allowedActions: [], pollInTimeline: false };
   var cfgDirty = String(cfgForm.maxRules) !== String((cfg.data || {}).maxRules) ||
     String(cfgForm.perHour) !== String((cfg.data || {}).perHour) ||
-    JSON.stringify(cfgForm.allowedActions || []) !== JSON.stringify((cfg.data || {}).allowedActions || []);
+    JSON.stringify(cfgForm.allowedActions || []) !== JSON.stringify((cfg.data || {}).allowedActions || []) ||
+    (cfgForm.pollInTimeline === true) !== ((cfg.data || {}).pollInTimeline === true);
 
   function setCfg(key, value) {
     var next = Object.assign({}, cfgFormS[0] || cfgForm);
@@ -127,6 +129,7 @@ module.exports = function AutomationView(props) {
       maxRules: Number(cfgForm.maxRules),
       perHour: Number(cfgForm.perHour),
       allowedActions: cfgForm.allowedActions || [],
+      pollInTimeline: cfgForm.pollInTimeline === true,
     }).then(function () {
       msgS[1]({ kind: "ok", text: t("auto_common_saved") });
       cfg.refresh();

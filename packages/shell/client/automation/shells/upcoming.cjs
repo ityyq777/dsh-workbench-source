@@ -133,7 +133,14 @@ module.exports = function UpcomingView(props) {
                 event: data ? data.eventRules : 0,
                 manual: data ? data.manualRules : 0,
                 disabled: data ? data.disabledRules : 0,
-              }))));
+              })),
+            data && data.pollRules
+              ? h("p", { className: "wba-sub wba-up-note" },
+                  t("auto_upcoming_poll", {
+                    n: data.pollRules,
+                    names: (data.pollNames || []).join(lang === "en" ? ", " : "、"),
+                  }))
+              : null));
 };
 
 /** 摘要卡：与统计页 KPI 同形，三档都可用。 */

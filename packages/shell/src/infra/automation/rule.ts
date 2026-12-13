@@ -238,12 +238,18 @@ export interface UpcomingResult {
   agentRules: number;
   /** 有条目被单规则上限或总条数截断 */
   capped: boolean;
+  /** 秒级轮询规则数：按秒检查到期项，展开会把队列占满，只计数 */
+  pollRules: number;
+  /** 轮询规则名，页面底部列出 */
+  pollNames: string[];
 }
 
 /** 单条规则在一个窗口内最多展开多少次，防止「每 5 分钟」把队列占满。 */
 /** 单条规则在未来窗口内最多展开多少个时刻：48 条足以覆盖 24 小时内的半小时规则。 */
 const PER_RULE_CAP = 48;
 const HOUR_MS = 3600000;
+/** 检查间隔小于 1 分钟的规则视为常驻轮询（如每 30 秒扫到期项），不进时间线。 */
+const POLL_MAX_SECONDS = 60;
 
 /** 入参整数收敛：非数字或越界时用默认值，超上限时截到上限。 */
 function clampInt(value: unknown, min: number, max: number, fallback: number): number {
@@ -264,9 +270,19 @@ function clampInt(value: unknown, min: number, max: number, fallback: number): n
 export function buildUpcoming(rules: UpcomingRule[] | any[], nowMs: number, opts: any = {}): UpcomingResult {
   const hours = clampInt(opts.hours, 1, 720, 24);
   const limit = clampInt(opts.limit, 1, 500, 120);
+  /** 默认关闭：秒级轮询是常驻心跳，展开会挤满时间线；配置打开后按真实时刻展开。 */
+  const pollInTimeline = opts.poll === true;
   const until = nowMs + hours * HOUR_MS;
   const items: UpcomingItem[] = [];
-  const counts = { scheduledRules: 0, disabledRules: 0, eventRules: 0, manualRules: 0, agentRules: 0 };
+  const counts = {
+    scheduledRules: 0,
+    disabledRules: 0,
+    eventRules: 0,
+    manualRules: 0,
+    agentRules: 0,
+    pollRules: 0,
+    pollNames: [] as string[],
+  };
   let capped = false;
   (rules || []).forEach((rule: any) => {
     if (!rule || !rule.id) return;
@@ -274,7 +290,15 @@ export function buildUpcoming(rules: UpcomingRule[] | any[], nowMs: number, opts
       counts.disabledRules++;
       return;
     }
+    const config = plainObject(rule.triggerConfig) ? rule.triggerConfig : {};
     const agent = rule.execMode === "agent";
+    // 秒级轮询是常驻心跳：展开会挤满时间线，用户要看的是真正处理到期项的业务排期。
+    const everySeconds = Number(config.everySeconds) || 0;
+    if (!agent && !pollInTimeline && config.kind === "interval" && everySeconds > 0 && everySeconds < POLL_MAX_SECONDS) {
+      counts.pollRules++;
+      counts.pollNames.push(String(rule.name || rule.id));
+      return;
+    }
     if (agent) counts.agentRules++;
     else if (rule.triggerType === "event") {
       counts.eventRules++;
@@ -284,7 +308,6 @@ export function buildUpcoming(rules: UpcomingRule[] | any[], nowMs: number, opts
       return;
     } else counts.scheduledRules++;
 
-    const config = plainObject(rule.triggerConfig) ? rule.triggerConfig : {};
     const tz = !agent && config.kind === "dailyAt" ? String(config.tz || "") : "";
     const agentTiming = agent && plainObject(config.timing) ? config.timing : null;
     const next = Number(rule.nextRunAt) || 0;

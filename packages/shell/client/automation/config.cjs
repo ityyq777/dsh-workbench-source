@@ -4,6 +4,8 @@ var C = require("./common.cjs");
 var picker = require("./action-picker.cjs");
 // 数字项统一使用共享数字输入控件（范围只作提示，非法红字且不提交）。
 var NF = require("../../../addons/lib/number-field.cjs");
+// 布尔项统一走共享开关控件。
+var SW = require("../../../addons/lib/switch.cjs");
 
 var CONSTRAINTS = ["strategy", "concurrency", "event", "condition", "backup", "safety"];
 
@@ -43,13 +45,21 @@ function ConfigBody(props) {
           ariaLabel: t("config.limit.perHour"),
           onCommit: function (next) { props.onChange("perHour", next); },
         }))),
+    h("label", { className: "wba-field" },
+      h("span", { className: "wba-label" }, t("config.limit.poll")),
+      h(SW.Switch, {
+        h: h,
+        checked: form.pollInTimeline === true,
+        onChange: function (next) { props.onChange("pollInTimeline", next); },
+      })),
+    h("p", { className: "wba-sub" }, t("config.limit.pollHint")),
     h("p", { className: "wba-sub" }, t("config.limit.hint")),
     h("div", { className: "wba-inline" },
       h(C.Btn, {
         h: h,
         kind: "primary",
         disabled: props.busy || !props.dirty,
-        onClick: function () { props.onSave({ maxRules: Number(form.maxRules), perHour: Number(form.perHour), allowedActions: form.allowedActions || [] }); },
+        onClick: function () { props.onSave({ maxRules: Number(form.maxRules), perHour: Number(form.perHour), allowedActions: form.allowedActions || [], pollInTimeline: form.pollInTimeline === true }); },
       }, props.busy ? t("common.loading") : t("common.save")),
       props.dirty ? null : h("span", { className: "wba-hint" }, t("config.limit.unchanged"))),
     h("hr", { className: "wba-sep" }),
@@ -91,15 +101,17 @@ module.exports = function ConfigView(props) {
         maxRules: String(cfg.data.maxRules),
         perHour: String(cfg.data.perHour),
         allowedActions: (cfg.data.allowedActions || []).slice(),
+        pollInTimeline: cfg.data.pollInTimeline === true,
       });
     }
   }, [cfg.data]);
 
-  var form = formS[0] || { maxRules: "", perHour: "", allowedActions: [] };
+  var form = formS[0] || { maxRules: "", perHour: "", allowedActions: [], pollInTimeline: false };
   var base = cfg.data || {};
   var dirty = String(form.maxRules) !== String(base.maxRules) ||
     String(form.perHour) !== String(base.perHour) ||
-    (form.allowedActions || []).join(",") !== (base.allowedActions || []).join(",");
+    (form.allowedActions || []).join(",") !== (base.allowedActions || []).join(",") ||
+    (form.pollInTimeline === true) !== (base.pollInTimeline === true);
 
   function save(payload) {
     busyS[1](true);

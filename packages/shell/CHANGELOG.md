@@ -1,7 +1,18 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.40.0（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.40.1（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.40.1 — 2026-12-14
+
+排期的秒级轮询改为可配置，并修掉触发描述的误显示。
+
+- 新增配置项 `automation.pollInTimeline`（设置 → 限流 →「排期包含秒级轮询」），默认关闭：
+  「每 30 秒检查到期项」的常驻轮询规则只计数、不进「排期」时间线；打开后按真实秒级时刻展开，
+  仍受单规则 48 条上限约束。`host.automation.configGet` / `configSet` 的返回与入参增加 `pollInTimeline`。
+- 规则列表的触发描述支持 `everySeconds`：连接器抓取与邮件自动同步这两条内置规则此前被回落成
+  默认值，界面上误显示为「每 1 小时」，与排期里每 30 秒一次的实际时刻对不上。
+- 排期页底部说明与设置页补 zh/en 文案。
 
 ## 0.40.0 — 2026-12-13
 

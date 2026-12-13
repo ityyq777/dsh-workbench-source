@@ -468,6 +468,18 @@ const AUTOMATION_ITEMS: HostConfigItemDecl[] = [
     label: "允许调用的 action",
     description: "允许被自动化规则调用的 action 列表，默认空。只有列在这里的 action 才会执行，空列表时用户建的规则一条也跑不起来（插件内置规则豁免）；vault、automation、audit 三个域与 delete/backup 类 action 是硬底线，写进列表也会在保存时报错。",
   },
+
+  {
+    id: "automation.pollInTimeline",
+    type: "boolean",
+    uiType: "switch",
+    defaultValue: false,
+    min: 0,
+    max: 0,
+    step: 0,
+    label: "排期包含秒级轮询",
+    description: "默认关闭。连接器抓取、邮件自动同步这类「每 30 秒检查一次到期项」的常驻轮询只计数、不进入「排期」时间线；打开后按实际秒级时刻展开，仍受单规则 48 条上限约束。",
+  },
 ];
 
 /**

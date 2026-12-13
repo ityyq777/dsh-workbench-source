@@ -141,3 +141,39 @@ test("入参收敛：hours/limit 越界截断，缺省用 24 小时与 120 条",
   assert.equal(defaults.hours, 24);
   assert.equal(defaults.items.length, 0);
 });
+
+test("秒级轮询规则只计数、不展开时间线", () => {
+  const now = Date.UTC(2026, 2, 9, 0, 0, 0);
+  const poll = rule({
+    id: "auto:wb-addon-mail:autosyncDue",
+    name: "同步到期的邮件账户",
+    triggerConfig: { kind: "interval", everySeconds: 30 },
+    nextRunAt: now + 30000,
+    origin: "plugin",
+  });
+  const out = buildUpcoming([poll, rule({ id: "r2" })], now, { hours: 2 });
+  assert.equal(out.items.length, 2, "只有非轮询规则进入时间线（每小时 1 条）");
+  assert.equal(out.items[0].ruleId, "r2");
+  assert.equal(out.pollRules, 1);
+  assert.deepEqual(out.pollNames, ["同步到期的邮件账户"]);
+  assert.equal(out.scheduledRules, 1, "轮询规则不计入排期规则数");
+  assert.equal(out.capped, false);
+});
+
+test("打开 poll 配置后秒级轮询按真实时刻展开", () => {
+  const now = Date.UTC(2026, 2, 9, 0, 0, 0);
+  const poll = rule({
+    id: "auto:wb-addon-connector:dueSourcesRun",
+    name: "抓取到期连接器来源",
+    triggerConfig: { kind: "interval", everySeconds: 30 },
+    nextRunAt: now + 30000,
+    origin: "plugin",
+  });
+  const out = buildUpcoming([poll], now, { hours: 1, poll: true });
+  assert.equal(out.pollRules, 0);
+  assert.equal(out.scheduledRules, 1);
+  assert.equal(out.items.length, 48, "仍受单规则 48 条上限约束");
+  assert.equal(out.items[0].at, now + 30000);
+  assert.equal(out.items[1].at - out.items[0].at, 30000);
+  assert.equal(out.capped, true);
+});

@@ -236,6 +236,7 @@ var require_locale = __commonJS({
         "auto_trigger_event": "\u4E8B\u4EF6",
         "auto_trigger_manual": "\u624B\u52A8",
         "auto_trigger_interval_text": "\u6BCF {n} \u5206\u949F",
+        "auto_trigger_interval_textSeconds": "\u6BCF {n} \u79D2",
         "auto_trigger_interval_textHours": "\u6BCF {n} \u5C0F\u65F6",
         "auto_trigger_daily_text": "\u6BCF\u5929 {time}\uFF08{tz}\uFF09",
         "auto_trigger_event_text": "\u4E8B\u4EF6 {domain}/{event}",
@@ -395,6 +396,7 @@ var require_locale = __commonJS({
         "auto_upcoming_badgeAgent": "\u4EA4\u7ED9 AI",
         "auto_upcoming_badgeBuiltin": "\u5185\u7F6E",
         "auto_upcoming_note": "\u53E6\u6709 {event} \u6761\u4E8B\u4EF6\u89C4\u5219\u3001{manual} \u6761\u624B\u52A8\u89C4\u5219\u4E0D\u6309\u65F6\u95F4\u89E6\u53D1\uFF1B{disabled} \u6761\u5DF2\u505C\u7528\u3002AI \u89C4\u5219\u53EA\u663E\u793A\u5BBF\u4E3B\u6392\u7A0B\u7684\u4E0B\u4E00\u6B21\u6295\u9012\u3002",
+        "auto_upcoming_poll": "\u53E6\u6709 {n} \u6761\u5E38\u9A7B\u8F6E\u8BE2\u89C4\u5219\u6309\u79D2\u68C0\u67E5\u5230\u671F\u9879\uFF0C\u4E0D\u5360\u65F6\u95F4\u7EBF\uFF1A{names}\u3002\u53EF\u5728\u300C\u8BBE\u7F6E \u2192 \u9650\u6D41\u300D\u91CC\u6253\u5F00\u300C\u6392\u671F\u5305\u542B\u79D2\u7EA7\u8F6E\u8BE2\u300D\u3002",
         "auto_stats_title": "\u81EA\u52A8\u5316",
         "auto_stats_subtitle": "\u628A\u5B9A\u65F6\u3001\u57DF\u4E8B\u4EF6\u6216\u624B\u52A8\u64CD\u4F5C\u63A5\u5230\u5DF2\u542F\u7528\u7684 action\uFF1A\u6A21\u677F\u3001\u6761\u4EF6\u3001\u9650\u9891\u4E0E\u8FD0\u884C\u8BB0\u5F55\u3002",
         "auto_stats_kpi_total": "\u89C4\u5219\u603B\u6570",
@@ -434,6 +436,8 @@ var require_locale = __commonJS({
         "auto_config_limit_maxRules": "\u89C4\u5219\u6570\u91CF\u4E0A\u9650",
         "auto_config_limit_perHour": "\u6BCF\u89C4\u5219\u6BCF\u5C0F\u65F6\u4E0A\u9650",
         "auto_config_limit_hint": "\u89C4\u5219\u4E0A\u9650 1\u2013500\uFF1B\u6BCF\u5C0F\u65F6\u4E0A\u9650 1\u2013600\u3002\u8D85\u9650\u7684\u521B\u5EFA\u88AB\u62D2\uFF0C\u8D85\u9891\u7684\u8FD0\u884C\u8BB0 skipped\u3002",
+        "auto_config_limit_poll": "\u6392\u671F\u5305\u542B\u79D2\u7EA7\u8F6E\u8BE2",
+        "auto_config_limit_pollHint": "\u9ED8\u8BA4\u5173\u95ED\uFF1A\u6BCF 30 \u79D2\u68C0\u67E5\u5230\u671F\u9879\u7684\u5E38\u9A7B\u8F6E\u8BE2\u89C4\u5219\u53EA\u8BA1\u6570\u3001\u4E0D\u8FDB\u300C\u6392\u671F\u300D\u65F6\u95F4\u7EBF\uFF1B\u6253\u5F00\u540E\u6309\u5B9E\u9645\u79D2\u7EA7\u65F6\u523B\u5C55\u5F00\uFF08\u4ECD\u53D7\u5355\u89C4\u5219 48 \u6761\u4E0A\u9650\u7EA6\u675F\uFF09\u3002",
         "auto_config_limit_unchanged": "\u5F53\u524D\u503C\u4E0E\u5DF2\u4FDD\u5B58\u4E00\u81F4",
         "auto_config_constraints_title": "\u8FD0\u884C\u7EA6\u675F",
         "auto_config_c_strategy": "\u5B9A\u65F6\u5668\u6BCF 30 \u79D2\u68C0\u67E5\u4E00\u6B21\uFF0C\u5355\u6B21\u6700\u591A\u53D6 3 \u6761\u5230\u671F\u89C4\u5219\u3002",
@@ -537,6 +541,7 @@ var require_locale = __commonJS({
         "auto_trigger_event": "Event",
         "auto_trigger_manual": "Manual",
         "auto_trigger_interval_text": "Every {n} min",
+        "auto_trigger_interval_textSeconds": "Every {n} s",
         "auto_trigger_interval_textHours": "Every {n} h",
         "auto_trigger_daily_text": "Daily at {time} ({tz})",
         "auto_trigger_event_text": "Event {domain}/{event}",
@@ -696,6 +701,7 @@ var require_locale = __commonJS({
         "auto_upcoming_badgeAgent": "AI",
         "auto_upcoming_badgeBuiltin": "Built-in",
         "auto_upcoming_note": "{event} event and {manual} manual rules do not run on a clock; {disabled} disabled. AI rules show only the next host delivery.",
+        "auto_upcoming_poll": '{n} polling rules check due items every few seconds and stay off the timeline: {names}. Turn on "Include second-level polling in timeline" in Settings \u2192 Rate limits to show them.',
         "auto_stats_title": "Automation",
         "auto_stats_subtitle": "Connect schedules, domain events or manual actions to whitelisted actions: templates, conditions, limits and history.",
         "auto_stats_kpi_total": "Rules",
@@ -735,6 +741,8 @@ var require_locale = __commonJS({
         "auto_config_limit_maxRules": "Max rules",
         "auto_config_limit_perHour": "Runs per rule per hour",
         "auto_config_limit_hint": "Rules 1\u2013500; runs per hour 1\u2013600. Excess creation is rejected, excess runs are recorded as skipped.",
+        "auto_config_limit_poll": "Include second-level polling in timeline",
+        "auto_config_limit_pollHint": "Off by default: polling rules that check due items every 30 seconds are counted but kept off the timeline; turn this on to show their real times (still capped at 48 per rule).",
         "auto_config_limit_unchanged": "Matches the saved value",
         "auto_config_constraints_title": "Runtime constraints",
         "auto_config_c_strategy": "The timer checks every 30 seconds and picks at most 3 due rules.",
@@ -22234,7 +22242,9 @@ var require_trigger_fields = __commonJS({
       var c = rule && rule.triggerConfig || {};
       var kind = c.kind || rule && rule.triggerType || "manual";
       if (kind === "interval") {
-        var n = Number(c.everyMinutes) || 60;
+        var sec = Number(c.everySeconds) || 0;
+        if (sec > 0 && sec < 60) return t("trigger.interval.textSeconds", { n: sec });
+        var n = Number(c.everyMinutes) || (sec ? Math.round(sec / 60) : 60);
         return n % 60 === 0 && n >= 60 ? t("trigger.interval.textHours", { n: n / 60 }) : t("trigger.interval.text", { n });
       }
       if (kind === "dailyAt") return t("trigger.daily.text", { time: c.time || "09:00", tz: c.tz || "UTC" });
@@ -24449,6 +24459,7 @@ var require_config = __commonJS({
     var C = require_common();
     var picker = require_action_picker();
     var NF = require_number_field();
+    var SW = require_switch();
     var CONSTRAINTS = ["strategy", "concurrency", "event", "condition", "backup", "safety"];
     function ConfigBody(props) {
       var h2 = props.h;
@@ -24506,6 +24517,19 @@ var require_config = __commonJS({
               })
             )
           ),
+          h2(
+            "label",
+            { className: "wba-field" },
+            h2("span", { className: "wba-label" }, t("config.limit.poll")),
+            h2(SW.Switch, {
+              h: h2,
+              checked: form.pollInTimeline === true,
+              onChange: function(next) {
+                props.onChange("pollInTimeline", next);
+              }
+            })
+          ),
+          h2("p", { className: "wba-sub" }, t("config.limit.pollHint")),
           h2("p", { className: "wba-sub" }, t("config.limit.hint")),
           h2(
             "div",
@@ -24515,7 +24539,7 @@ var require_config = __commonJS({
               kind: "primary",
               disabled: props.busy || !props.dirty,
               onClick: function() {
-                props.onSave({ maxRules: Number(form.maxRules), perHour: Number(form.perHour), allowedActions: form.allowedActions || [] });
+                props.onSave({ maxRules: Number(form.maxRules), perHour: Number(form.perHour), allowedActions: form.allowedActions || [], pollInTimeline: form.pollInTimeline === true });
               }
             }, props.busy ? t("common.loading") : t("common.save")),
             props.dirty ? null : h2("span", { className: "wba-hint" }, t("config.limit.unchanged"))
@@ -24563,13 +24587,14 @@ var require_config = __commonJS({
           formS[1]({
             maxRules: String(cfg.data.maxRules),
             perHour: String(cfg.data.perHour),
-            allowedActions: (cfg.data.allowedActions || []).slice()
+            allowedActions: (cfg.data.allowedActions || []).slice(),
+            pollInTimeline: cfg.data.pollInTimeline === true
           });
         }
       }, [cfg.data]);
-      var form = formS[0] || { maxRules: "", perHour: "", allowedActions: [] };
+      var form = formS[0] || { maxRules: "", perHour: "", allowedActions: [], pollInTimeline: false };
       var base = cfg.data || {};
-      var dirty = String(form.maxRules) !== String(base.maxRules) || String(form.perHour) !== String(base.perHour) || (form.allowedActions || []).join(",") !== (base.allowedActions || []).join(",");
+      var dirty = String(form.maxRules) !== String(base.maxRules) || String(form.perHour) !== String(base.perHour) || (form.allowedActions || []).join(",") !== (base.allowedActions || []).join(",") || form.pollInTimeline === true !== (base.pollInTimeline === true);
       function save(payload) {
         busyS[1](true);
         msgS[1](null);
@@ -24637,6 +24662,7 @@ var require_narrow_config = __commonJS({
     var C = require_common();
     var SB = require_sticky_bar();
     var NF = require_number_field();
+    var SW = require_switch();
     var AP = require_action_picker();
     var D = require_disclosure().createDisclosure(React);
     function ConfigTab(ctx) {
@@ -24705,6 +24731,19 @@ var require_narrow_config = __commonJS({
             }
           })
         ),
+        h2(
+          "div",
+          { className: "wba-field" },
+          h2("label", { className: "wba-label" }, t("config.limit.poll")),
+          h2(SW.Switch, {
+            h: h2,
+            checked: cfg.form.pollInTimeline === true,
+            onChange: function(v) {
+              cfg.onChange("pollInTimeline", v);
+            }
+          })
+        ),
+        h2("p", { className: "wba-hint" }, t("config.limit.pollHint")),
         h2("p", { className: "wba-hint" }, t("config.limit.hint"))
       );
     }
@@ -24941,7 +24980,15 @@ var require_upcoming = __commonJS({
               manual: data ? data.manualRules : 0,
               disabled: data ? data.disabledRules : 0
             })
-          )
+          ),
+          data && data.pollRules ? h2(
+            "p",
+            { className: "wba-sub wba-up-note" },
+            t("auto_upcoming_poll", {
+              n: data.pollRules,
+              names: (data.pollNames || []).join(lang === "en" ? ", " : "\u3001")
+            })
+          ) : null
         )
       );
     };
@@ -27121,12 +27168,13 @@ var require_automation_page = __commonJS({
           cfgFormS[1]({
             maxRules: String(cfg.data.maxRules),
             perHour: String(cfg.data.perHour),
-            allowedActions: (cfg.data.allowedActions || []).slice()
+            allowedActions: (cfg.data.allowedActions || []).slice(),
+            pollInTimeline: cfg.data.pollInTimeline === true
           });
         }
       }, [cfg.data]);
-      var cfgForm = cfgFormS[0] || { maxRules: "", perHour: "", allowedActions: [] };
-      var cfgDirty = String(cfgForm.maxRules) !== String((cfg.data || {}).maxRules) || String(cfgForm.perHour) !== String((cfg.data || {}).perHour) || JSON.stringify(cfgForm.allowedActions || []) !== JSON.stringify((cfg.data || {}).allowedActions || []);
+      var cfgForm = cfgFormS[0] || { maxRules: "", perHour: "", allowedActions: [], pollInTimeline: false };
+      var cfgDirty = String(cfgForm.maxRules) !== String((cfg.data || {}).maxRules) || String(cfgForm.perHour) !== String((cfg.data || {}).perHour) || JSON.stringify(cfgForm.allowedActions || []) !== JSON.stringify((cfg.data || {}).allowedActions || []) || cfgForm.pollInTimeline === true !== ((cfg.data || {}).pollInTimeline === true);
       function setCfg(key, value) {
         var next = Object.assign({}, cfgFormS[0] || cfgForm);
         next[key] = value;
@@ -27137,7 +27185,8 @@ var require_automation_page = __commonJS({
         C.call(api, "host.automation.configSet", {
           maxRules: Number(cfgForm.maxRules),
           perHour: Number(cfgForm.perHour),
-          allowedActions: cfgForm.allowedActions || []
+          allowedActions: cfgForm.allowedActions || [],
+          pollInTimeline: cfgForm.pollInTimeline === true
         }).then(function() {
           msgS[1]({ kind: "ok", text: t("auto_common_saved") });
           cfg.refresh();
