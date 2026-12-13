@@ -267,6 +267,25 @@ export const HOST_CONFIG_ITEMS: HostConfigItem[] = [
     description: "打开时首页只跟主题底层（皮肤主题下透出壁纸）；关掉后与其它页面一致，用主题底色铺满。",
   },
   {
+    // 宿主内建页的呈现方式：默认是历史形态（页面挂在 DSH 主内容槽里，随主区一起滚），
+    // 全屏档套既有的 .wb-immersive 外壳，与子插件视图点击后的观感一致。
+    // 首页是「跟随首页」的参照物，两种档位下都不变；v1 只有一个全局开关，不做按页覆盖。
+    id: "ui.pageShell",
+    type: "string",
+    uiType: "select",
+    defaultValue: "follow",
+    min: 0,
+    max: 0,
+    step: 0,
+    group: "界面",
+    label: "宿主页面呈现方式",
+    description: "跟随首页 = 页面留在主内容槽里，跟随主区滚动；全屏 = 盖满整个窗口，与子插件点击后的形态一致。切换后立即生效。",
+    options: [
+      { value: "follow", label: "跟随首页" },
+      { value: "fullscreen", label: "全屏" },
+    ],
+  },
+  {
     id: "ui.dataPageSize",
     type: "number",
     uiType: "select",

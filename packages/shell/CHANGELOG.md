@@ -1,7 +1,23 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.38.1（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.38.2（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.38.2 — 2026-12-13
+
+宿主内建页的呈现方式可配置：跟随首页（默认）或全屏。
+
+- 宿主配置「界面」组新增 `ui.pageShell`（select，`follow` / `fullscreen`）：`follow` 是历史形态，
+  页面直接挂在 DSH 主内容槽里随主区滚；`fullscreen` 由 `client.src.cjs` 的 `hostShell()` 把页面包进
+  既有的 `.wb-immersive` 外壳，盖满整个窗口，与子插件视图同一套观感。切换后立即生效，不动 schema，
+  也不改页面自己的变体裁决。
+- 外壳不叠 `.wb-immersive-bar`：每个内建页变体壳（宽档 `.wb-page-head`、窄档 `.wbh-top`）自带
+  「返回首页 + 标题 + 本页操作」，再叠顶栏会出现两个返回按钮、两份标题；全屏档只用
+  `.wb-host-shell-main{padding:0}` 收掉中间层内边距，内边距仍由页面根节点给，窄档不会多出两侧底色带。
+- 全屏档让页头吸顶（`.wb-host-shell .wb-page-head`），因为壳盖住了 DSH 侧边栏，「返回首页」必须常驻；
+  首页本身是参照物、设置面板里内嵌的那份工作台传 `inline: true`，两者都不套壳。
+- 文档补 `docs/AGENTS规范/UI/01-布局与页面骨架.md` 的「1.5 宿主内建页的呈现方式可配置」与
+  `docs/架构文档/08-数据配置与同步.md` 的配置项表格。
 
 ## 0.38.1 — 2026-12-12
 

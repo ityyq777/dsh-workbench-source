@@ -136,7 +136,7 @@ try {
   assert(config.items.some((i) => i.id === "audit.retentionDays"), "缺少 audit.retentionDays");
   // 本轮新增的 12 项：界面 5、事件队列 4、自动化 3，键名就是 meta 的键，改 id 等于丢用户设置。
   const newIds = [
-    "ui.homeCardMode", "ui.homeCardOrder", "ui.homeCardPins", "ui.homeTransparent", "ui.dataPageSize", "ui.dataShowSystemColumns", "ui.dataIncludeDeleted", "ui.auditPageSize",
+    "ui.homeCardMode", "ui.homeCardOrder", "ui.homeCardPins", "ui.homeTransparent", "ui.pageShell", "ui.dataPageSize", "ui.dataShowSystemColumns", "ui.dataIncludeDeleted", "ui.auditPageSize",
     "ui.queuePageSize", "ui.queueAutoRefresh", "ui.queueRefreshSeconds", "ui.queueRetentionDays",
     "automation.maxRules", "automation.perHour", "automation.allowedActions",
   ];
@@ -146,6 +146,7 @@ try {
   assert(JSON.stringify(config.values["ui.homeCardOrder"]) === "[]", "首页顺序默认空数组");
   assert(JSON.stringify(config.values["ui.homeCardPins"]) === "[]", "首页置顶默认空数组");
   assert(config.values["ui.homeTransparent"] === true, "首页背景透明默认开（实际 " + JSON.stringify(config.values["ui.homeTransparent"]) + "）");
+  assert(config.values["ui.pageShell"] === "follow", "宿主页面呈现方式默认跟随首页（实际 " + JSON.stringify(config.values["ui.pageShell"]) + "）");
   assert(JSON.stringify(config.values["automation.allowedActions"]) === "[]", "allowedActions 默认空数组");
   const groups = config.groups.map((g) => g.id);
   for (const id of ["审计", "界面", "事件队列", "自动化"]) assert(groups.includes(id), "缺少配置分组 " + id + "（实际 " + groups.join(",") + "）");
@@ -179,6 +180,12 @@ try {
   assert(/不合法/.test(String(rejected.payload.text) + String(rejected.payload.error)), "非法 action 名应被拒绝");
   rejected = await uiCall("wb.configSet", { values: { "ui.homeCardMode": "huge" } });
   assert(/standard/.test(String(rejected.payload.text) + String(rejected.payload.error)), "卡片密度只认三档");
+  rejected = await uiCall("wb.configSet", { values: { "ui.pageShell": "windowed" } });
+  assert(/fullscreen/.test(String(rejected.payload.text) + String(rejected.payload.error)), "呈现方式只认 follow / fullscreen");
+  await uiCall("wb.configSet", { values: { "ui.pageShell": "fullscreen" } });
+  config = (await uiCall("wb.configGet", {})).payload.result;
+  assert(config.values["ui.pageShell"] === "fullscreen" && config.overrides["ui.pageShell"] === "fullscreen", "呈现方式应能存成 fullscreen 并回读");
+  await uiCall("wb.configReset", { ids: ["ui.pageShell"] });
   await uiCall("wb.configSet", { values: { "ui.homeCardMode": "list" } });
   config = (await uiCall("wb.configGet", {})).payload.result;
   assert(config.values["ui.homeCardMode"] === "list" && config.overrides["ui.homeCardMode"] === "list", "卡片密度应回读 list");

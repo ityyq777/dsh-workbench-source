@@ -30,7 +30,7 @@ function settingsCompact(props) {
   var t = props.t;
   var lang = props.lang || "zh";
 
-  var model = SM.useSettingsModel({ jsx: jsx, React: React, api: props.api, t: t, lang: lang, addons: props.addons });
+  var model = SM.useSettingsModel({ jsx: jsx, React: React, api: props.api, t: t, lang: lang, addons: props.addons, onHostValues: props.onHostValues });
   var domains = model.entries.filter(function (entry) { return !entry.host; });
   var hostEntry = model.entries.filter(function (entry) { return entry.host; });
 

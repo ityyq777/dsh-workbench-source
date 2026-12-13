@@ -592,6 +592,11 @@ function WorkbenchPage(props) {
   var lang = currentLang();
   var api = useApi();
   var hostValues = (hostConfig && hostConfig.values) || {};
+  // 宿主内建页的呈现方式（配置项 ui.pageShell）：follow = 挂在 DSH 主内容槽里，随主区滚动（历史形态）；
+  // fullscreen = 套既有的 .wb-immersive 外壳盖满窗口，与子插件视图点击后的观感一致。
+  // 首页是「跟随首页」的参照物，两种档位下都不套壳；设置页里内嵌的那份工作台也不套
+  // （它本身就在一个面板里，再盖满窗口会把宿主设置页整片挡住）。
+  var hostFullscreen = hostValues["ui.pageShell"] === "fullscreen" && !props.inline;
   // 首页的置顶与顺序落宿主配置（ui.homeCardPins / ui.homeCardOrder），不放 localStorage：
   // 换设备、重装插件后布局应当还在，localStorage 做不到。
   var homePins = HomeLayout.parseIds(hostValues["ui.homeCardPins"]);
@@ -608,8 +613,12 @@ function WorkbenchPage(props) {
   }
 
   /** 保存一项或多项宿主配置：先本地生效，再落库；失败时下一次读取会回滚显示。 */
-  function saveHostConfig(values) {
+  function applyHostValues(values) {
+    if (!values) return;
     setHostConfig({ values: Object.assign({}, hostValues, values), overrides: Object.assign({}, (hostConfig && hostConfig.overrides) || {}, values) });
+  }
+  function saveHostConfig(values) {
+    applyHostValues(values);
     api.post("/domains/wb-shell/actions/wb.configSet", { values: values }).catch(function () {});
   }
 
@@ -738,34 +747,49 @@ function WorkbenchPage(props) {
     });
   }
 
-  if (route === "roles") return h(require("./conversation/catalog.cjs"), { api: api, lang: lang, head: pageHead });
+  /**
+   * 宿主内建页的外壳：跟随档原样返回页面；全屏档套一层子插件同款的 .wb-immersive。
+   *
+   * 为什么不另起一条 .wb-immersive-bar：宿主页的每一个变体壳（宽档的 .wb-page-head、
+   * 窄档的 .wbh-top）自己就带「返回首页 + 标题 + 本页操作」，再叠一条顶栏必然出现
+   * 两个返回按钮、两份标题。这里只补外层框架（盖满窗口、页面占满剩余高度），
+   * 退出路径交给页面自己的顶栏；.wb-immersive-main 去掉内边距，内边距仍由页面根节点给，
+   * 否则窄档会在窗口两侧多留一条底色带（UI 红线 2）。
+   */
+  function hostShell(node) {
+    if (!hostFullscreen) return node;
+    return jsx.jsx("div", { className: "wb-root wb-immersive wb-host-shell", children:
+      jsx.jsx("div", { className: "wb-immersive-main wb-host-shell-main", children: node }) });
+  }
+
+  if (route === "roles") return hostShell(h(require("./conversation/catalog.cjs"), { api: api, lang: lang, head: pageHead }));
   if (route === "actions") {
     // 与账号、审计两页同一套裁决：页面自己按屏宽落到宽/紧凑/窄三档壳。宽档仍复用共享的
     // Action 视图（左域右 action），窄档把域选择与搜索收进抽屉、action 改成卡片流；
     // 已选域与搜索词在 actions-page.cjs 的容器里，换壳不会把用户勾好的域清回默认。
-    return jsx.jsx(require("./pages/actions/actions-page.cjs").HostActionsPage, {
+    return hostShell(jsx.jsx(require("./pages/actions/actions-page.cjs").HostActionsPage, {
       jsx: jsx, React: react, h: h, api: api, t: t, lang: lang,
       display: display, head: pageHead,
       onBack: function () { go("home"); },
       key: "actions",
-    });
+    }));
   }
   // 「数据」与「数据备份」已合并为同一个入口的两个页签；route==="backup" 保留为兼容入口
   // （旧书签、插件页的「先备份」），落到同一页并默认选中备份页签。
   // 必须按组件挂载（DataPagesView）：合并页工厂内部有 useState，直接调用会把 hook
   // 挂到 WorkbenchPage 上，切路由时 hook 数量变化抛 React #310（整页白屏）。
   if (route === "data" || route === "backup") {
-    return jsx.jsx(DataPages.DataPagesView, {
+    return hostShell(jsx.jsx(DataPages.DataPagesView, {
       jsx: jsx, React: react, api: api, lang: lang, t: t, head: pageHead, addons: addons, display: display,
       initialTab: route === "backup" || (viewParams && viewParams.tab) === "backup" ? "backup" : "data",
       // 窄档顶栏的 leading 槽：宿主页只有「回首页」这一条退出路径。
       onBack: function () { go("home"); },
-    });
+    }));
   }
   if (route === "audit") {
     // 页面自己按屏宽裁决到窄/紧凑/宽三档壳；筛选草稿、翻页与抽屉栈都在 audit-page.cjs 的容器里，
     // 所以换壳（旋转、改窗口）不会把用户筛好的条件与第 5 页翻回默认。
-    return jsx.jsx(HostPages.PreferenceView, {
+    return hostShell(jsx.jsx(HostPages.PreferenceView, {
       React: react,
       component: require("./pages/audit/audit-page.cjs").HostAuditPage,
       jsx: jsx, h: h, api: api, t: t, lang: lang,
@@ -773,10 +797,10 @@ function WorkbenchPage(props) {
       head: pageHead,
       onBack: function () { go("home"); },
       key: "audit",
-    });
+    }));
   }
   if (route === "queue") {
-    return jsx.jsx(require("./pages/queue/queue-host.cjs").QueueHost, {
+    return hostShell(jsx.jsx(require("./pages/queue/queue-host.cjs").QueueHost, {
       jsx: jsx, React: react, h: react.createElement, api: api, lang: lang, t: t, head: pageHead, display: display,
       onBack: function () { go("home"); },
       defaults: {
@@ -785,43 +809,45 @@ function WorkbenchPage(props) {
         refreshSeconds: hostValues["ui.queueRefreshSeconds"],
         retentionDays: hostValues["ui.queueRetentionDays"],
       },
-    });
+    }));
   }
-  if (route === "resources") return jsx.jsx(require("./pages/resources/page.cjs").ResourcesPage, { jsx: jsx, React: react, api: api, lang: lang, t: t, display: display, head: pageHead });
+  if (route === "resources") return hostShell(jsx.jsx(require("./pages/resources/page.cjs").ResourcesPage, { jsx: jsx, React: react, api: api, lang: lang, t: t, display: display, head: pageHead }));
   if (route === "automation") {
-    return jsx.jsx(AutomationPage, { h: h, jsx: jsx, React: react, api: api, lang: lang, t: t, head: pageHead });
+    return hostShell(jsx.jsx(AutomationPage, { h: h, jsx: jsx, React: react, api: api, lang: lang, t: t, head: pageHead }));
   }
   if (route === "views") {
     // 总览页只读，不经过 hostApi：它读的是宿主内存里的注册表快照，不是业务 action。
     // 页面自己按屏宽裁决到窄/紧凑/平板/宽四个壳，外壳不再套一层 wb-inner，避免两套留白叠加。
     var InventoryPage = require("./pages/views/inventory-page.cjs");
-    return jsx.jsx(InventoryPage, {
+    return hostShell(jsx.jsx(InventoryPage, {
       jsx: jsx, React: react, h: h, t: t, lang: lang, display: display,
       head: pageHead, go: go,
       snapshot: inventorySnapshot, storeVersion: getStoreVersion(),
-    });
+    }));
   }
   if (route === "config") {
     // 设置页同样交给宿主变体裁决：宽档仍是既有双栏，窄档走「折叠目录 → 整屏子页」。
-    return h(HostVariants.PageHost, {
+    return hostShell(h(HostVariants.PageHost, {
       h: h, pageId: "config", display: display,
       props: {
         addons: addons, jsx: jsx, React: react, h: h, api: api, lang: lang, t: t, head: pageHead,
         go: go, openAddon: openAddon,
+        // 配置页保存成功后把新值回灌宿主页状态：刚切换的呈现方式当场生效，不用刷新。
+        onHostValues: applyHostValues,
       },
-    });
+    }));
   }
   if (route === "theme") {
     // 主题页只读 token（getComputedStyle），不写任何配置；窄档预览也不落 localStorage。
-    return h(HostVariants.PageHost, {
+    return hostShell(h(HostVariants.PageHost, {
       h: h, pageId: "theme", display: display,
       props: { jsx: jsx, React: react, h: h, api: api, lang: lang, t: t, head: pageHead, go: go },
-    });
+    }));
   }
   if (route === "account") {
     // 页面自己按屏宽裁决到窄/紧凑/宽三档壳；状态与取数在 account-page.cjs 的容器里，
     // 换壳（旋转、改窗口）不会清掉登录表单与抽屉栈。PreferenceView 只补一份配置值。
-    return jsx.jsx(HostPages.PreferenceView, {
+    return hostShell(jsx.jsx(HostPages.PreferenceView, {
       React: react,
       component: require("./pages/account/account-page.cjs").HostAccountPage,
       jsx: jsx, h: h, api: api, t: t, lang: lang,
@@ -830,7 +856,7 @@ function WorkbenchPage(props) {
       openConfig: function () { go("config"); },
       onBack: function () { go("home"); },
       key: "account",
-    });
+    }));
   }
   if (currentAddon) {
     var canRender = activeView && typeof activeView.component === "function";
@@ -939,7 +965,9 @@ var exports_ = {
       ctx.slots.inject("settings.plugins.tab", function () {
         return ctx.slots.register(
           { name: "settings.plugins.tab", id: NS, order: 65, label: function () { return t("nav"); }, locale: NS, inject: function () { return { t: t }; } },
-          function () { return h(WorkbenchPage, { t: t }); }
+          // 设置页里内嵌的这份工作台不套全屏外壳（宿主页呈现方式=全屏时也一样）：
+          // 它本身就在设置面板里，再盖满窗口会把宿主设置页整片挡住。
+          function () { return h(WorkbenchPage, { t: t, inline: true }); }
         );
       });
       ctx.slots.inject("conversation.input.left", function () {

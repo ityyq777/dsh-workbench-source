@@ -6002,6 +6002,12 @@ var require_styles3 = __commonJS({
       ".wb-immersive-main>.wb-inner{max-width:none}",
       // .wb-fill：页面根节点声明“我自己管滚动，请把整块可用高度给我”（三栏/双栏工作区这类应用式布局用）
       ".wb-immersive-main:has(.wb-fill)>.wb-inner{height:100%}",
+      // 宿主内建页全屏档（配置项 ui.pageShell=fullscreen）：页面根节点自带内边距，外壳只负责盖满窗口；
+      // 中间层内边距必须归零，否则窄档会在窗口两侧多出一条底色带（UI 红线 2 的老问题）。
+      ".wb-root.wb-immersive .wb-immersive-main.wb-host-shell-main{padding:0}",
+      // 全屏档盖住了 DSH 侧边栏，页头的「返回首页」必须常驻，所以对全屏壳让页头吸顶；
+      // 跟随档仍随正文滚（那里有侧边栏兜底），不改变既有观感。底色只取主题 token。
+      ".wb-host-shell .wb-page-head{position:sticky;top:0;z-index:3;margin:0;padding:14px 0 10px;background:var(--wb-card);border-bottom:1px solid var(--wb-line)}",
       ".wb-inner>div:has(>.wb-fill){display:flex;flex-direction:column;height:100%;min-height:0}",
       ".wb-fill{flex:1 1 auto;min-height:0}",
       // 窄屏把工作台页的内边距收到 16px；但全屏工作台（.wb-immersive）自己已经 inset:0 铺满，
@@ -11763,6 +11769,7 @@ var require_host_pages = __commonJS({
         try {
           var next = await configAction(api, action, args, deps.t);
           setState(Object.assign({}, next, { actionOptions: state.actionOptions }));
+          if (deps.onHostValues) deps.onHostValues(next.values);
           setToast(deps.t("config_saved"));
         } catch (e) {
           setToast(String(e.message || e));
@@ -17723,6 +17730,7 @@ var require_settings_model = __commonJS({
         setBusy(true);
         return readConfig(call, action, args).then(function(next) {
           setHostState(Object.assign({}, next, { actionOptions: hostState.actionOptions }));
+          if (props.onHostValues) props.onHostValues(next.values);
           setToast(t("config_saved"));
         }).catch(function(e) {
           setToast(String(e.message || e));
@@ -17856,7 +17864,7 @@ var require_settings_narrow = __commonJS({
       var h2 = props.h || React.createElement;
       var t = props.t;
       var lang = props.lang || "zh";
-      var model = SM.useSettingsModel({ jsx: jsx2, React, api: props.api, t, lang, addons: props.addons });
+      var model = SM.useSettingsModel({ jsx: jsx2, React, api: props.api, t, lang, addons: props.addons, onHostValues: props.onHostValues });
       var domains = model.entries.filter(function(entry) {
         return !entry.host;
       });
@@ -17931,7 +17939,7 @@ var require_settings_compact = __commonJS({
       var h2 = props.h || React.createElement;
       var t = props.t;
       var lang = props.lang || "zh";
-      var model = SM.useSettingsModel({ jsx: jsx2, React, api: props.api, t, lang, addons: props.addons });
+      var model = SM.useSettingsModel({ jsx: jsx2, React, api: props.api, t, lang, addons: props.addons, onHostValues: props.onHostValues });
       var domains = model.entries.filter(function(entry) {
         return !entry.host;
       });
@@ -18142,7 +18150,7 @@ var require_settings_pad = __commonJS({
       var h2 = props.h || React.createElement;
       var t = props.t;
       var lang = props.lang || "zh";
-      var model = SM.useSettingsModel({ jsx: jsx2, React, api: props.api, t, lang, addons: props.addons });
+      var model = SM.useSettingsModel({ jsx: jsx2, React, api: props.api, t, lang, addons: props.addons, onHostValues: props.onHostValues });
       var sel = React.useState(model.entries.length ? model.entries[0].key : "");
       var selected = sel[0], setSelected = sel[1];
       var items = model.entries.map(function(entry) {
@@ -28343,9 +28351,13 @@ var require_config_client = __commonJS({
     }
     function callHost(api, action, args) {
       if (api && typeof api.call === "function") {
-        return Promise.resolve(api.call(action, args)).catch(function(error) {
-          return { ok: false, error: String(error && error.message || error) };
-        });
+        try {
+          return Promise.resolve(api.call(action, args)).catch(function(error) {
+            return { ok: false, error: String(error && error.message || error) };
+          });
+        } catch (error) {
+          return Promise.resolve({ ok: false, error: String(error && error.message || error) });
+        }
       }
       if (typeof fetch !== "function") return Promise.reject(new Error("\u5F53\u524D\u73AF\u5883\u6CA1\u6709 fetch\uFF0C\u8BFB\u4E0D\u5230\u5BBF\u4E3B\u914D\u7F6E\u4E2D\u5FC3"));
       return fetchHost(action, args);
@@ -36367,6 +36379,7 @@ function WorkbenchPage(props) {
   var lang = currentLang();
   var api = useApi();
   var hostValues = hostConfig && hostConfig.values || {};
+  var hostFullscreen = hostValues["ui.pageShell"] === "fullscreen" && !props.inline;
   var homePins = HomeLayout.parseIds(hostValues["ui.homeCardPins"]);
   var homeOrder = HomeLayout.parseIds(hostValues["ui.homeCardOrder"]);
   var homeTransparent = hostValues["ui.homeTransparent"] !== false;
@@ -36377,8 +36390,12 @@ function WorkbenchPage(props) {
     var body = reply && reply.result !== void 0 ? reply.result : reply;
     return { values: body && body.values || {}, overrides: body && body.overrides || {} };
   }
-  function saveHostConfig(values) {
+  function applyHostValues(values) {
+    if (!values) return;
     setHostConfig({ values: Object.assign({}, hostValues, values), overrides: Object.assign({}, hostConfig && hostConfig.overrides || {}, values) });
+  }
+  function saveHostConfig(values) {
+    applyHostValues(values);
     api.post("/domains/wb-shell/actions/wb.configSet", { values }).catch(function() {
     });
   }
@@ -36511,9 +36528,13 @@ function WorkbenchPage(props) {
       ] })
     });
   }
-  if (route === "roles") return h(require_catalog(), { api, lang, head: pageHead });
+  function hostShell(node) {
+    if (!hostFullscreen) return node;
+    return jsx.jsx("div", { className: "wb-root wb-immersive wb-host-shell", children: jsx.jsx("div", { className: "wb-immersive-main wb-host-shell-main", children: node }) });
+  }
+  if (route === "roles") return hostShell(h(require_catalog(), { api, lang, head: pageHead }));
   if (route === "actions") {
-    return jsx.jsx(require_actions_page().HostActionsPage, {
+    return hostShell(jsx.jsx(require_actions_page().HostActionsPage, {
       jsx,
       React: react,
       h,
@@ -36526,10 +36547,10 @@ function WorkbenchPage(props) {
         go("home");
       },
       key: "actions"
-    });
+    }));
   }
   if (route === "data" || route === "backup") {
-    return jsx.jsx(DataPages.DataPagesView, {
+    return hostShell(jsx.jsx(DataPages.DataPagesView, {
       jsx,
       React: react,
       api,
@@ -36543,10 +36564,10 @@ function WorkbenchPage(props) {
       onBack: function() {
         go("home");
       }
-    });
+    }));
   }
   if (route === "audit") {
-    return jsx.jsx(HostPages.PreferenceView, {
+    return hostShell(jsx.jsx(HostPages.PreferenceView, {
       React: react,
       component: require_audit_page().HostAuditPage,
       jsx,
@@ -36560,10 +36581,10 @@ function WorkbenchPage(props) {
         go("home");
       },
       key: "audit"
-    });
+    }));
   }
   if (route === "queue") {
-    return jsx.jsx(require_queue_host().QueueHost, {
+    return hostShell(jsx.jsx(require_queue_host().QueueHost, {
       jsx,
       React: react,
       h: react.createElement,
@@ -36581,15 +36602,15 @@ function WorkbenchPage(props) {
         refreshSeconds: hostValues["ui.queueRefreshSeconds"],
         retentionDays: hostValues["ui.queueRetentionDays"]
       }
-    });
+    }));
   }
-  if (route === "resources") return jsx.jsx(require_page().ResourcesPage, { jsx, React: react, api, lang, t, display, head: pageHead });
+  if (route === "resources") return hostShell(jsx.jsx(require_page().ResourcesPage, { jsx, React: react, api, lang, t, display, head: pageHead }));
   if (route === "automation") {
-    return jsx.jsx(AutomationPage, { h, jsx, React: react, api, lang, t, head: pageHead });
+    return hostShell(jsx.jsx(AutomationPage, { h, jsx, React: react, api, lang, t, head: pageHead }));
   }
   if (route === "views") {
     var InventoryPage = require_inventory_page();
-    return jsx.jsx(InventoryPage, {
+    return hostShell(jsx.jsx(InventoryPage, {
       jsx,
       React: react,
       h,
@@ -36600,10 +36621,10 @@ function WorkbenchPage(props) {
       go,
       snapshot: inventorySnapshot,
       storeVersion: getStoreVersion()
-    });
+    }));
   }
   if (route === "config") {
-    return h(HostVariants.PageHost, {
+    return hostShell(h(HostVariants.PageHost, {
       h,
       pageId: "config",
       display,
@@ -36617,20 +36638,22 @@ function WorkbenchPage(props) {
         t,
         head: pageHead,
         go,
-        openAddon
+        openAddon,
+        // 配置页保存成功后把新值回灌宿主页状态：刚切换的呈现方式当场生效，不用刷新。
+        onHostValues: applyHostValues
       }
-    });
+    }));
   }
   if (route === "theme") {
-    return h(HostVariants.PageHost, {
+    return hostShell(h(HostVariants.PageHost, {
       h,
       pageId: "theme",
       display,
       props: { jsx, React: react, h, api, lang, t, head: pageHead, go }
-    });
+    }));
   }
   if (route === "account") {
-    return jsx.jsx(HostPages.PreferenceView, {
+    return hostShell(jsx.jsx(HostPages.PreferenceView, {
       React: react,
       component: require_account_page().HostAccountPage,
       jsx,
@@ -36647,7 +36670,7 @@ function WorkbenchPage(props) {
         go("home");
       },
       key: "account"
-    });
+    }));
   }
   if (currentAddon) {
     var canRender = activeView && typeof activeView.component === "function";
@@ -36782,8 +36805,10 @@ var exports_ = {
           }, locale: NS, inject: function() {
             return { t };
           } },
+          // 设置页里内嵌的这份工作台不套全屏外壳（宿主页呈现方式=全屏时也一样）：
+          // 它本身就在设置面板里，再盖满窗口会把宿主设置页整片挡住。
           function() {
-            return h(WorkbenchPage, { t });
+            return h(WorkbenchPage, { t, inline: true });
           }
         );
       });

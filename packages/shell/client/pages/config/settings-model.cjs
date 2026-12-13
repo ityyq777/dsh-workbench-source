@@ -100,6 +100,7 @@ function useSettingsModel(props) {
     setBusy(true);
     return readConfig(call, action, args).then(function (next) {
       setHostState(Object.assign({}, next, { actionOptions: hostState.actionOptions }));
+      if (props.onHostValues) props.onHostValues(next.values);
       setToast(t("config_saved"));
     }).catch(function (e) {
       setToast(String(e.message || e));

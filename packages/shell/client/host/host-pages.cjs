@@ -301,6 +301,7 @@ function configPage(deps) {
     try {
       var next = await configAction(api, action, args, deps.t);
       setState(Object.assign({}, next, { actionOptions: state.actionOptions }));
+      if (deps.onHostValues) deps.onHostValues(next.values);
       setToast(deps.t("config_saved"));
     } catch (e) { setToast(String(e.message || e)); }
     finally { setBusy(false); }

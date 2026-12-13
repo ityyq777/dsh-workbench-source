@@ -204,9 +204,14 @@ try {
 
   // E. 客户端产物接线
   const clientJs = readFileSync(join(root, "packages/shell/client/client.js"), "utf8");
-  for (const needle of ["ui.homeCardMode", "ui.auditPageSize", "ui.queuePageSize", "ui.queueAutoRefresh", "ui.queueRefreshSeconds", "ui.queueRetentionDays"]) {
+  for (const needle of ["ui.homeCardMode", "ui.pageShell", "ui.auditPageSize", "ui.queuePageSize", "ui.queueAutoRefresh", "ui.queueRefreshSeconds", "ui.queueRetentionDays"]) {
     assert.ok(clientJs.includes(needle), "client.js 应包含 " + needle);
   }
+  // 全屏档的外壳：宿主页在 fullscreen 下要套既有的沉浸式外壳，且不叠第二条第 wb-immersive-bar。
+  assert.ok(clientJs.includes("wb-host-shell"), "client.js 应渲染宿主全屏壳");
+  assert.ok(clientJs.includes("wb-host-shell-main"), "client.js 应渲染宿主全屏壳主区");
+  // 设置面板里内嵌的那份工作台带 inline，不套全屏壳。
+  assert.ok(/inline: true/.test(clientJs), "设置页内嵌工作台应传 inline: true");
   // 审计页大小改由页面容器从配置中心读；原先由路由直接透传 defaultPageSize，
   // 拆出 audit-page.cjs 后这条透传不存在了，改钉住真正的读取点。
   const auditPageSrc = readFileSync(join(root, "packages/shell/client/pages/audit/audit-page.cjs"), "utf8");

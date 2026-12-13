@@ -152,6 +152,12 @@ var CSS = [
   ".wb-immersive-main>.wb-inner{max-width:none}",
   // .wb-fill：页面根节点声明“我自己管滚动，请把整块可用高度给我”（三栏/双栏工作区这类应用式布局用）
   ".wb-immersive-main:has(.wb-fill)>.wb-inner{height:100%}",
+  // 宿主内建页全屏档（配置项 ui.pageShell=fullscreen）：页面根节点自带内边距，外壳只负责盖满窗口；
+  // 中间层内边距必须归零，否则窄档会在窗口两侧多出一条底色带（UI 红线 2 的老问题）。
+  ".wb-root.wb-immersive .wb-immersive-main.wb-host-shell-main{padding:0}",
+  // 全屏档盖住了 DSH 侧边栏，页头的「返回首页」必须常驻，所以对全屏壳让页头吸顶；
+  // 跟随档仍随正文滚（那里有侧边栏兜底），不改变既有观感。底色只取主题 token。
+  ".wb-host-shell .wb-page-head{position:sticky;top:0;z-index:3;margin:0;padding:14px 0 10px;background:var(--wb-card);border-bottom:1px solid var(--wb-line)}",
   ".wb-inner>div:has(>.wb-fill){display:flex;flex-direction:column;height:100%;min-height:0}",
   ".wb-fill{flex:1 1 auto;min-height:0}",
   // 窄屏把工作台页的内边距收到 16px；但全屏工作台（.wb-immersive）自己已经 inset:0 铺满，
