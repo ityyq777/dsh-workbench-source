@@ -36,7 +36,13 @@ import {
 
 import type { WbState, RegisteredDomain } from "./types/host-types.js";
 import { createActions } from "./actions/actions.js";
-import { createAutomation, registerAutomationActions } from "./infra/automation/index.js";
+import {
+  createAutomation,
+  registerAutomationActions,
+  setSystemActionChecker,
+  HOST_AUTOMATIONS,
+  HOST_AUTOMATION_DOMAIN,
+} from "./infra/automation/index.js";
 import { createEventQueue } from "./infra/event-queue.js";
 import { CONFIG_CHANGED_TYPE, HOST_EVENT_DECLS, HOST_READY_TYPE, configChangedDecl, type ConfigChangedPayload } from "./infra/host-events-decl.js";
 import { createConfigCenter } from "./config/config-center.js";
@@ -79,7 +85,7 @@ const CLOUD_DEFAULT = process.env.WB_CLOUD_URL ?? "http://127.0.0.1:8791";
  * 宿主 API 版本：业务插件用它做兼容判断，也是界面与备份 manifest 里显示的版本。
  * 必须与 packages/shell/package.json 的 version 一致（test:ownership-host 会拦）。
  */
-export const SHELL_VERSION = "0.39.2";
+export const SHELL_VERSION = "0.39.3";
 
 const DOMAIN_ID_RE = /^[a-z][a-z0-9_-]{2,63}$/;
 const ACTION_RE = /^[a-z][a-z0-9_-]*(?:\.[a-z][a-z0-9_-]*)+$/i;
@@ -326,7 +332,7 @@ export function apply(ctx: any): void {
   });
   resources.ensure();
 
-  const { invoke, actionNames, installTool, schemaSnapshot } = createActions({
+  const { invoke, actionNames, installTool, schemaSnapshot, isHostAction } = createActions({
     domains,
     SHELL_VERSION,
     publicInfo,
@@ -348,6 +354,22 @@ export function apply(ctx: any): void {
   });
 
   invokeRef.value = invoke;
+
+  // 宿主自己的周期工作与插件同构：系统域（wb-shell）声明内置规则，交给自动化服务调度。
+  // 授权边界用宿主 action 注册表判定——只认归在 wb-shell 下的元 action / 内置 action，
+  // 插件 action 与界面专用 action 都不算，避免宿主规则点燃插件。
+  setSystemActionChecker(isHostAction);
+  try {
+    automation.registerBuiltin({
+      domainId: HOST_AUTOMATION_DOMAIN,
+      domainVersion: SHELL_VERSION,
+      decls: HOST_AUTOMATIONS,
+      system: true,
+    });
+  } catch (e) {
+    // 声明写错只废掉这几条宿主规则，宿主本身照常启动（与插件的处置一致）。
+    log("宿主内置自动化规则注册失败（本次未生效）：", (e && (e as Error).message) || e);
+  }
 
   // 宿主事件队列：push 写库即返回，订阅方的消费 action 由后台 drain 异步分发。
   // 必须在 createActions 之后建，因为分发要用它固定 plugin 来源的 invoke。

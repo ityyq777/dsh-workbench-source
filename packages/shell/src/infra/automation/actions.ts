@@ -1,5 +1,5 @@
 /**
- * automation.* 的 19 个 action 定义：读操作允许 agent，写操作仅 UI。
+ * automation.* 的 20 个 action 定义：读操作允许 agent，写操作仅 UI。
  *
  * 与业务插件源码 actions.js 的 action 名、描述、入参 schema、返回结构逐项一致。
  * 宿主只需提供 api.action / api.call / api.db / api.shellVersion / api.addon，
@@ -10,6 +10,8 @@
 
 import type { ActionOrigin, DomainActionContext, DomainActionDef } from "@wb/sdk";
 import type { AutomationEngine } from "./engine.js";
+import { now } from "./db.js";
+import { buildUpcoming } from "./rule.js";
 import { DENIED_PATTERNS, isDenied } from "./whitelist.js";
 
 /**
@@ -247,6 +249,20 @@ export function registerAutomationActions(
     description: "宿主「自动化任务」能力：能否使用 AI 执行方式、最小间隔、标题上限、以及未纳入工作台的宿主任务",
     input: { type: "object", properties: {} },
     execute: () => engine.agentStatus(),
+  });
+
+  action("host.automation.upcoming", {
+    description:
+      "未来触发排期：按当前时间展开未来 N 小时内将触发的规则时刻（只读）。时间规则按触发器逐个外推，" +
+      "「交给 AI」规则只给宿主排程的下一次投递；事件与手动规则不进入时间线",
+    input: {
+      type: "object",
+      properties: {
+        hours: { type: "integer", minimum: 1, maximum: 720, description: "窗口小时数，默认 24，最大 720（30 天）" },
+        limit: { type: "integer", minimum: 1, maximum: 500, description: "最多返回条数，默认 120" },
+      },
+    },
+    execute: (args: any) => buildUpcoming(engine.listRules() as any[], now(), args || {}),
   });
 
   action("host.automation.runList", {

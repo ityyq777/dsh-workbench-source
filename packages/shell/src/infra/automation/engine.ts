@@ -135,6 +135,8 @@ export interface AutomationEngine {
     domainId: string;
     domainVersion: string;
     decls: unknown;
+    /** 系统域（宿主自己声明，如 wb-shell）：不参与「插件已卸载」判定。 */
+    system?: boolean;
     /** 声明了运行时订阅查询入口的域才允许事件触发；事件类型交给运行期集合判定。 */
     subscriptionAction?: string;
   }): BuiltinRegisterResult;
@@ -551,6 +553,7 @@ export function createAutomation({
     domainId: string;
     domainVersion: string;
     decls: unknown;
+    system?: boolean;
     subscriptionAction?: string;
   }): BuiltinRegisterResult {
     const out = registerBuiltinRules({
@@ -558,6 +561,7 @@ export function createAutomation({
       domainId: input.domainId,
       domainVersion: input.domainVersion,
       decls: input.decls,
+      system: input.system,
       subscriptionAction: input.subscriptionAction,
       log,
       now: nowFn,

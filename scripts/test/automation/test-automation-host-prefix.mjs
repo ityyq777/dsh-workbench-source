@@ -1,8 +1,8 @@
 /**
  * 宿主内置自动化加 host 前缀后的回归测试：两套自动化能互不干扰地共存。
  *
- * 覆盖四件事：
- * 1) 19 个宿主 action 全部叫 host.automation.*，没有残留的 automation.*；
+ * 覆盖五件事：
+ * 1) 20 个宿主 action 全部叫 host.automation.*，没有残留的 automation.*；
  * 2) 宿主只读写 host_automation_*，新建库里不存在 automation_* 表；
  * 3) 旧库升级：老表数据搬进新表 → 老表改名 automation_*_legacy_<版本> → 重复启动不重复搬；
  * 4) 备份模块 id 改成 wb-shell，老备份里的 wb-addon-automation 模块按别名导回；
@@ -30,7 +30,7 @@ function registeredNames() {
 
 test("宿主 action 全部带 host 前缀，且没有 automation.* 残留", () => {
   const names = registeredNames();
-  assert.equal(names.length, 19, "宿主应有 19 个自动化 action");
+  assert.equal(names.length, 20, "宿主应有 20 个自动化 action");
   for (const name of names) assert.ok(name.startsWith("host.automation."), "应带 host 前缀：" + name);
   assert.equal(
     names.filter((name) => /^automation\./.test(name)).length,

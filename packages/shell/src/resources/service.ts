@@ -43,7 +43,11 @@ export function createHostResources(deps: any) {
     }
   }
 
-  /** 启动收尾：库就绪时做一次巡检，并把队列里的在途传输接着跑。 */
+  /**
+   * 启动收尾：库就绪时先做一次巡检（首扫），并把队列里的在途传输接着跑。
+   * 之后的周期性巡检不在这里定时：宿主以系统域内置规则 `auto:wb-shell:resourcesScan`
+   * 每 24 小时调一次 resources.scan（见 infra/automation/index.ts 的 HOST_AUTOMATIONS），可停用、可改参数。
+   */
   let timer: any = null;
 
   function start(): void {

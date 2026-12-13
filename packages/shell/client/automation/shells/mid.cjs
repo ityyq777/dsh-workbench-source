@@ -14,6 +14,7 @@ var React = require("react");
 var C = require("../common.cjs");
 var SB = require("../../../../addons/lib/sticky-bar.cjs");
 var narrow = require("./narrow.cjs");
+var upcomingLib = require("./upcoming.cjs");
 
 module.exports = function MidShell(ctx) {
   var h = ctx.h;
@@ -23,6 +24,7 @@ module.exports = function MidShell(ctx) {
   if (ctx.tab === "rules") body = h(narrow.RulesTab, ctx);
   else if (ctx.tab === "runs") body = h(narrow.RunsTab, ctx);
   else if (ctx.tab === "config") body = h(MidConfig, ctx);
+  else if (ctx.tab === "upcoming") body = h(upcomingLib, ctx);
   else body = h(narrow.OverviewTab, ctx);
   return h("div", { className: "wba-m-shell" },
     h("div", { className: "wb-tabs", role: "tablist" },

@@ -560,5 +560,14 @@ function schemaSnapshot(domain?: string) {
     ctx.inject?.(["planMode"], (scope: any) => policy.setPlan(scope.planMode));
     installWorkbenchTools(ctx, { findActionDef, actionParams, invoke, policy });
   };
-  return { invoke, actionNames, installTool, schemaSnapshot };
+  /**
+   * 宿主自有 action 的判定：系统域内置规则（wb-shell）的授权边界。
+   * 只认归在 wb-shell 下的元 action / 内置 action，且必须是 agent 可见的——
+   * 插件 action 不算，否则宿主规则能点燃任意插件；界面专用的也不算，规则调不动。
+   */
+  function isHostAction(name: string): boolean {
+    const found = findActionDef(String(name || ""));
+    return !!found && found.domainId === META_DOMAIN && agentVisible(String(name || ""), found.def);
+  }
+  return { invoke, actionNames, installTool, schemaSnapshot, isHostAction };
 }

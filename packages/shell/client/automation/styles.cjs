@@ -263,6 +263,26 @@ module.exports = require("../../../addons/lib/client-base-styles.cjs")("wba").jo
   ".wba-m-tl-main{display:flex;flex-direction:column;gap:4px;min-width:0}",
   ".wba-m-page{display:flex;flex-direction:column;gap:10px}",
   // 桌面档（≥760）沿用现有 .wba-wrap/.wba-grid 样式，无需新增。
+  // 「排期」时间线：三档共用；窄档靠 flex-wrap 把徽标换到第二行，不做 JS 分支。
+  ".wba-up-page{display:flex;flex-direction:column;gap:14px;min-width:0}",
+  ".wba-up-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}",
+  ".wba-up-headtext{display:flex;flex-direction:column;gap:4px;min-width:0}",
+  ".wba-up-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
+  ".wba-up-body{display:flex;flex-direction:column;gap:12px;min-width:0}",
+  ".wba-up-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}",
+  ".wba-up-days{display:flex;flex-direction:column;gap:14px;min-width:0}",
+  ".wba-up-day{display:flex;flex-direction:column;gap:6px;min-width:0}",
+  ".wba-up-dayhead{font-size:12px;font-weight:650;color:var(--wb-muted);letter-spacing:.02em}",
+  ".wba-up-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;min-width:0}",
+  ".wba-up-row{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-card);min-width:0}",
+  ".wba-up-time{display:flex;flex-direction:column;gap:2px;flex:none;width:56px;font-variant-numeric:tabular-nums}",
+  ".wba-up-time b{font-size:15px;font-weight:650;line-height:1.2}",
+  ".wba-up-time em{font-size:11px;color:var(--wb-muted);font-style:normal}",
+  ".wba-up-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}",
+  ".wba-up-name{font-size:13px;font-weight:600;overflow-wrap:anywhere}",
+  ".wba-up-sub{font-size:11px;color:var(--wb-muted);overflow-wrap:anywhere}",
+  ".wba-up-side{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:none}",
+  ".wba-up-note{margin:0}",
   // 数据页签删除后的去向说明条
 ].join("\n") +
   "\n" +

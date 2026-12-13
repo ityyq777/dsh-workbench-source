@@ -20,6 +20,28 @@ import * as registry from "./registry.js";
 
 export { builtinRuleId, isBuiltinId } from "./registry.js";
 
+/**
+ * 宿主自己的「系统域」：宿主 action 挂在元 action 表里，没有 wb-addon-* 那样的
+ * 包名，所以由这个虚拟域代表「声明方是宿主本人」。它没有安装状态，也不进 domains。
+ */
+export const SYSTEM_DOMAIN_ID = "wb-shell";
+
+/**
+ * 宿主 action 的归属判定：由宿主在装配时注入（查自己的 action 注册表）。
+ * 只看宿主自有 action（元 action / 内置 action），插件 action 一律不算——
+ * 系统域规则若被允许调插件 action，等于宿主单方面点燃插件。
+ */
+let hostActionCheck: ((name: string) => boolean) | null = null;
+
+export function setSystemActionChecker(fn: (name: string) => boolean): void {
+  hostActionCheck = typeof fn === "function" ? fn : null;
+}
+
+/** 该域是不是宿主系统域。 */
+export function isSystemDomain(domainId: string): boolean {
+  return String(domainId || "") === SYSTEM_DOMAIN_ID;
+}
+
 /** 声明方的本域前缀：wb-addon-mail → mail.（同时接受带 wb-addon- 的完整前缀）。 */
 function ownDomainPrefixes(domainId: string): string[] {
   const short = String(domainId || "").replace(/^wb-addon-/, "");
@@ -31,6 +53,8 @@ function ownDomainPrefixes(domainId: string): string[] {
 /** action 是否属于该域（内置规则的唯一授权边界）。 */
 export function actionBelongsTo(domainId: string, action: string): boolean {
   const name = String(action || "");
+  // 系统域没有名字前缀可言，改用宿主 action 注册表判定（只认宿主自有 action）。
+  if (isSystemDomain(domainId)) return Boolean(hostActionCheck && hostActionCheck(name));
   return ownDomainPrefixes(domainId).some((prefix) => name.startsWith(prefix) && name.length > prefix.length);
 }
 
@@ -103,7 +127,8 @@ function normalizeDecl(raw: any, domainId: string, subscriptionAction?: string):
   if (!validActionName(actionName)) throw bad("内置规则 action.name 不合法：" + key);
   if (!actionBelongsTo(domainId, actionName)) {
     throw bad(
-      "内置规则只能调用声明方本域 action：规则 " +
+      (isSystemDomain(domainId) ? "系统域内置规则只能调用宿主自有 action：" : "内置规则只能调用声明方本域 action：") +
+        "规则 " +
         key +
         " 声明了 " +
         actionName +
@@ -191,6 +216,8 @@ export function registerBuiltinRules(input: {
   domainId: string;
   domainVersion: string;
   decls: unknown;
+  /** 系统域：声明方是宿主，不参与「插件已卸载」判定。 */
+  system?: boolean;
   /** 声明了运行时订阅查询入口的域才允许事件触发；事件类型交给运行期集合判定。 */
   subscriptionAction?: string;
   log?: (...args: unknown[]) => void;
@@ -212,6 +239,7 @@ export function registerBuiltinRules(input: {
     domainId,
     version: String(input.domainVersion || ""),
     decls,
+    system: input.system === true,
     overrides: readOverrides(db, domainId),
     now: now(),
   });
@@ -242,7 +270,10 @@ export const ORIGIN_STATE_TEXT: Record<BuiltinOriginState, string> = {
  */
 export function builtinStateOf(rule: AutomationRule, hasDomain: (id: string) => boolean): BuiltinOriginState {
   if (rule.origin !== "plugin") return "active";
-  if (!hasDomain(rule.ownerDomain) || registry.isUninstalled(rule.ownerDomain)) return "uninstalled";
+  // 系统域是宿主自己，没有安装状态：既不在 domains 里，也不会有卸载事件。
+  if (!isSystemDomain(rule.ownerDomain)) {
+    if (!hasDomain(rule.ownerDomain) || registry.isUninstalled(rule.ownerDomain)) return "uninstalled";
+  }
   const keys = registry.declaredKeys(rule.ownerDomain);
   if (keys.indexOf(rule.ruleKey) < 0) return "stale";
   const version = registry.declaredVersion(rule.ownerDomain);

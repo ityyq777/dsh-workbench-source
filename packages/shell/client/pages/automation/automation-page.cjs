@@ -25,6 +25,7 @@ var PanelHost = require("../../../../addons/lib/panel-host.cjs");
 /** 页签定义（供测试与 wide 壳引用）：[key, 文案键, 图标名]。 */
 var TABS = [
   ["overview", "auto_tab_overview", "activity"],
+  ["upcoming", "auto_tab_upcoming", "calendar-clock"],
   ["rules", "rules.title", "list"],
   ["runs", "runs.title", "history"],
   ["config", "config.title", "sliders-horizontal"],
@@ -333,6 +334,8 @@ module.exports = function AutomationView(props) {
       React: React,
       t: t,
       icon: icons.icon,
+      // 已包装成 call(action,args) 的宿主接口：排期视图自取数据用。
+      api: api,
       lang: lang,
       viewport: {
         width: typeof window !== "undefined" ? window.innerWidth || width : width,

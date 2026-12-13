@@ -31,6 +31,8 @@ export interface BuiltinDeclRuntime {
 interface DomainEntry {
   domainId: string;
   version: string;
+  /** 系统域（宿主自己声明，如 wb-shell）：不参与「插件已卸载」判定。 */
+  system: boolean;
   /** key → 声明定义；顺序即插件声明顺序。 */
   decls: Map<string, BuiltinDeclRuntime>;
   /** 因声明消失被停用的 key → 原本的启用状态（声明回来时恢复）。 */
@@ -79,6 +81,12 @@ export function isUninstalled(domainId: string): boolean {
   return Boolean(entry && entry.uninstalled);
 }
 
+/** 该域是不是系统域（宿主自己声明，如 wb-shell）。 */
+export function isSystemDomain(domainId: string): boolean {
+  const entry = domains.get(String(domainId || ""));
+  return Boolean(entry && entry.system);
+}
+
 /** 某域当前登记的 key 清单。 */
 export function declaredKeys(domainId: string): string[] {
   const entry = domains.get(String(domainId || ""));
@@ -103,6 +111,8 @@ export function registerDomain(input: {
   domainId: string;
   version: string;
   decls: BuiltinDeclRuntime[];
+  /** 系统域：声明方是宿主，没有「卸载」状态，hasDomain 里也查不到它。 */
+  system?: boolean;
   /** 用户覆盖：enabled / args（来自本机偏好），有则以覆盖为准。 */
   overrides?: Record<string, { enabled?: boolean; args?: Record<string, unknown> }>;
   now: number;
@@ -112,6 +122,7 @@ export function registerDomain(input: {
   const entry: DomainEntry = {
     domainId,
     version: String(input.version || ""),
+    system: input.system === true || Boolean(previous && previous.system),
     decls: new Map(),
     paused: previous ? Object.assign({}, previous.paused) : {},
     uninstalled: false,

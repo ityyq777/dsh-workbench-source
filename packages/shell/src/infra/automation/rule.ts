@@ -190,3 +190,146 @@ export function nextAt(triggerType: string, config: any, from: number): number |
   }
   return null;
 }
+
+/** 未来排期展开用到的规则最小形状（只读，页面与测试共用）。 */
+export interface UpcomingRule {
+  id: string;
+  name: string;
+  enabled: boolean;
+  execMode: string;
+  triggerType: string;
+  triggerConfig: any;
+  nextRunAt: number;
+  actionName?: string;
+  origin?: string;
+}
+
+/** 时间线上的一次触发。 */
+export interface UpcomingItem {
+  ruleId: string;
+  name: string;
+  /** 触发时刻（毫秒时间戳） */
+  at: number;
+  /** interval / dailyAt / agent（事件与手动规则不落时间线） */
+  kind: string;
+  execMode: "action" | "agent";
+  origin: "user" | "plugin";
+  actionName: string;
+  /** dailyAt 规则自己的时区；其它类型为空串 */
+  tz: string;
+  /** 原样带上触发配置与 AI 排程快照，页面据此生成描述 */
+  triggerConfig: any;
+  agentTiming: any;
+}
+
+/** 未来排期汇总：items 已按时间升序截断到 limit。 */
+export interface UpcomingResult {
+  now: number;
+  hours: number;
+  until: number;
+  items: UpcomingItem[];
+  /** 展开后的完整条数（items 可能因 limit 被截断） */
+  total: number;
+  /** 参与时间排期的规则数（含 AI 规则） */
+  scheduledRules: number;
+  disabledRules: number;
+  eventRules: number;
+  manualRules: number;
+  agentRules: number;
+  /** 有条目被单规则上限或总条数截断 */
+  capped: boolean;
+}
+
+/** 单条规则在一个窗口内最多展开多少次，防止「每 5 分钟」把队列占满。 */
+/** 单条规则在未来窗口内最多展开多少个时刻：48 条足以覆盖 24 小时内的半小时规则。 */
+const PER_RULE_CAP = 48;
+const HOUR_MS = 3600000;
+
+/** 入参整数收敛：非数字或越界时用默认值，超上限时截到上限。 */
+function clampInt(value: unknown, min: number, max: number, fallback: number): number {
+  const n = Math.floor(Number(value));
+  if (!isFinite(n)) return fallback;
+  if (n < min) return min;
+  if (n > max) return max;
+  return n;
+}
+
+/**
+ * 展开未来 hours 小时内会触发的规则时刻。
+ *
+ * 口径与调度器一致：以规则实际 nextRunAt 为首点（已过期则从 now 重算，
+ * 因为引擎执行后会以执行时刻为锚重新排期），再用 nextAt 逐个外推。
+ * 「交给 AI」规则只给宿主排程的下一次投递，宿主没给时刻就不猜。
+ */
+export function buildUpcoming(rules: UpcomingRule[] | any[], nowMs: number, opts: any = {}): UpcomingResult {
+  const hours = clampInt(opts.hours, 1, 720, 24);
+  const limit = clampInt(opts.limit, 1, 500, 120);
+  const until = nowMs + hours * HOUR_MS;
+  const items: UpcomingItem[] = [];
+  const counts = { scheduledRules: 0, disabledRules: 0, eventRules: 0, manualRules: 0, agentRules: 0 };
+  let capped = false;
+  (rules || []).forEach((rule: any) => {
+    if (!rule || !rule.id) return;
+    if (!rule.enabled) {
+      counts.disabledRules++;
+      return;
+    }
+    const agent = rule.execMode === "agent";
+    if (agent) counts.agentRules++;
+    else if (rule.triggerType === "event") {
+      counts.eventRules++;
+      return;
+    } else if (rule.triggerType === "manual") {
+      counts.manualRules++;
+      return;
+    } else counts.scheduledRules++;
+
+    const config = plainObject(rule.triggerConfig) ? rule.triggerConfig : {};
+    const tz = !agent && config.kind === "dailyAt" ? String(config.tz || "") : "";
+    const agentTiming = agent && plainObject(config.timing) ? config.timing : null;
+    const next = Number(rule.nextRunAt) || 0;
+    let at: number | null = agent
+      ? next > nowMs
+        ? next
+        : null
+      : next > nowMs
+        ? next
+        : nextAt(rule.triggerType, config, nowMs);
+
+    let emitted = 0;
+    while (at != null && at <= until) {
+      if (emitted >= PER_RULE_CAP) {
+        capped = true;
+        break;
+      }
+      items.push({
+        ruleId: String(rule.id),
+        name: String(rule.name || rule.id),
+        at,
+        kind: agent ? "agent" : String(config.kind || "schedule"),
+        execMode: agent ? "agent" : "action",
+        origin: rule.origin === "plugin" ? "plugin" : "user",
+        actionName: String(rule.actionName || ""),
+        tz,
+        triggerConfig: config,
+        agentTiming,
+      });
+      emitted++;
+      // AI 规则后续时刻由宿主排程决定，本地不虚构。
+      if (agent) break;
+      at = nextAt(rule.triggerType, config, at);
+    }
+  });
+  items.sort(
+    (a, b) => a.at - b.at || a.name.localeCompare(b.name) || a.ruleId.localeCompare(b.ruleId),
+  );
+  return {
+    now: nowMs,
+    hours,
+    until,
+    items: items.slice(0, limit),
+    total: items.length,
+    ...counts,
+    capped: capped || items.length > limit,
+  };
+}

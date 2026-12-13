@@ -743,6 +743,7 @@
         "automation/shells/narrow-locale.cjs": "automation/shells/narrow-locale.cjs",
         "automation/shells/narrow.cjs": "automation/shells/narrow.cjs",
         "automation/shells/panels.cjs": "automation/shells/panels.cjs",
+        "automation/shells/upcoming.cjs": "automation/shells/upcoming.cjs",
         "automation/shells/wide.cjs": "automation/shells/wide.cjs",
         "automation/stats.cjs": "automation/stats.cjs",
         "automation/styles.cjs": "automation/styles.cjs",

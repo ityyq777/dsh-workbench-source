@@ -24,8 +24,6 @@ export const AUDIT_LIMITS = {
   /** 默认页大小与上限 */
   pageSize: 50,
   maxPageSize: 200,
-  /** 每写入多少条做一次惰性清理 */
-  pruneEvery: 200,
 };
 
 /** 敏感键名：命中即脱敏。宁可多脱，不可漏脱。 */
@@ -247,7 +245,6 @@ function recordOf(row: AuditRow): Record<string, unknown> {
 export class AuditLog {
   private db: DatabaseSync;
   private now: () => number;
-  private writes = 0;
 
   constructor(db: DatabaseSync, now: () => number) {
     this.db = db;
@@ -323,14 +320,6 @@ export class AuditLog {
           encodeAuditJson(input.result, AUDIT_LIMITS.maxResult),
           Math.max(0, Math.floor(Number(input.durationMs) || 0)),
         );
-      this.writes += 1;
-      if (this.writes % AUDIT_LIMITS.pruneEvery === 0) {
-        try {
-          this.prune(this.retentionDays());
-        } catch {
-          /* 惰性清理失败不影响写入 */
-        }
-      }
       return Number(info.lastInsertRowid);
     } catch {
       return null;
@@ -460,6 +449,11 @@ export class AuditLog {
     };
   }
 
+  /**
+   * 按保留期清理旧审计。定时调度不在这里做：宿主以系统域内置规则
+   * `auto:wb-shell:auditPrune` 每小时调用一次 audit.prune（见 infra/automation/index.ts 的 HOST_AUTOMATIONS），
+   * 用户可在自动化页停用。省略 retentionDays 时读当前配置。
+   */
   prune(retentionDays?: number | string): { deleted: number; retentionDays: number; cutoff: number } {
     const days =
       retentionDays === undefined || retentionDays === null || retentionDays === ""

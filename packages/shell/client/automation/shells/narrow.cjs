@@ -21,21 +21,24 @@ var SW = require("../../../../addons/lib/switch.cjs");
 var SB = require("../../../../addons/lib/sticky-bar.cjs");
 var SP = require("../../../../addons/lib/state-panel.cjs");
 var QM = require("../../../../addons/lib/quick-menu.cjs");
+var upcomingLib = require("./upcoming.cjs");
 
 /** 页签定义与 automation-page.cjs 的 TABS 一致。 */
 var TAB_TITLES = {
   overview: "auto_tab_overview",
+  upcoming: "auto_tab_upcoming",
   rules: "rules.title",
   runs: "runs.title",
   config: "config.title",
 };
 var TAB_ICONS = {
   overview: "activity",
+  upcoming: "calendar-clock",
   rules: "list",
   runs: "history",
   config: "sliders-horizontal",
 };
-var TAB_KEYS = ["overview", "rules", "runs", "config"];
+var TAB_KEYS = ["overview", "upcoming", "rules", "runs", "config"];
 
 
 /* ------------------------------------------------------------------- 壳根 */
@@ -46,6 +49,7 @@ function NarrowShell(ctx) {
   if (ctx.tab === "rules") body = h(RulesTab, ctx);
   else if (ctx.tab === "runs") body = h(RunsTab, ctx);
   else if (ctx.tab === "config") body = h(narrowConfig.ConfigTab, ctx);
+  else if (ctx.tab === "upcoming") body = h(upcomingLib, ctx);
   else body = h(OverviewTab, ctx);
   return h("div", { className: "wba-n-shell" },
     h(TopBar, ctx),

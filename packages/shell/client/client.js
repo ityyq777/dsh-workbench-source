@@ -373,6 +373,28 @@ var require_locale = __commonJS({
         "auto_runs_empty_title": "\u8FD8\u6CA1\u6709\u8FD0\u884C\u8BB0\u5F55",
         "auto_runs_empty_body": "\u89C4\u5219\u8FD0\u884C\u540E\uFF0C\u8FD9\u91CC\u4FDD\u7559\u6700\u8FD1 200 \u6761\u8BB0\u5F55\u4E0E\u9519\u8BEF\u4FE1\u606F\u3002",
         "auto_tab_overview": "\u6982\u89C8",
+        "auto_tab_upcoming": "\u6392\u671F",
+        "auto_upcoming_title": "\u672A\u6765\u6392\u671F",
+        "auto_upcoming_subtitle": "\u6309\u5F53\u524D\u65F6\u95F4\u5C55\u5F00\u672A\u6765\u7A97\u53E3\u5185\u7684\u89E6\u53D1\u65F6\u523B\uFF1B\u4E8B\u4EF6\u4E0E\u624B\u52A8\u89C4\u5219\u4E0D\u5728\u65F6\u95F4\u7EBF\u4E0A\u3002",
+        "auto_upcoming_window": "\u65F6\u95F4\u7A97\u53E3",
+        "auto_upcoming_window24": "24 \u5C0F\u65F6",
+        "auto_upcoming_window7d": "7 \u5929",
+        "auto_upcoming_kpiCount": "\u672A\u6765\u89E6\u53D1",
+        "auto_upcoming_kpiRules": "\u6392\u671F\u89C4\u5219",
+        "auto_upcoming_kpiAgent": "AI \u89C4\u5219",
+        "auto_upcoming_capped": "\u961F\u5217\u5DF2\u622A\u65AD\uFF1A\u90E8\u5206\u89C4\u5219\u89E6\u53D1\u8FC7\u5BC6\uFF0C\u6BCF\u6761\u89C4\u5219\u6700\u591A\u663E\u793A 48 \u4E2A\u65F6\u523B\uFF0C\u53EF\u5207\u5230\u66F4\u957F\u7A97\u53E3\u770B\u540E\u7EED\u3002",
+        "auto_upcoming_emptyTitle": "\u672A\u6765 {hours} \u5C0F\u65F6\u6CA1\u6709\u6392\u671F",
+        "auto_upcoming_emptyBody": "\u542F\u7528\u4E00\u6761\u65F6\u95F4\u89C4\u5219\uFF0C\u6216\u5207\u5230\u300C7 \u5929\u300D\u518D\u770B\u3002",
+        "auto_upcoming_today": "\u4ECA\u5929",
+        "auto_upcoming_tomorrow": "\u660E\u5929",
+        "auto_upcoming_due": "\u5373\u5C06",
+        "auto_upcoming_inMinutes": "{n} \u5206\u949F\u540E",
+        "auto_upcoming_inHours": "{n} \u5C0F\u65F6\u540E",
+        "auto_upcoming_inDays": "{n} \u5929\u540E",
+        "auto_upcoming_badgeAction": "\u52A8\u4F5C",
+        "auto_upcoming_badgeAgent": "\u4EA4\u7ED9 AI",
+        "auto_upcoming_badgeBuiltin": "\u5185\u7F6E",
+        "auto_upcoming_note": "\u53E6\u6709 {event} \u6761\u4E8B\u4EF6\u89C4\u5219\u3001{manual} \u6761\u624B\u52A8\u89C4\u5219\u4E0D\u6309\u65F6\u95F4\u89E6\u53D1\uFF1B{disabled} \u6761\u5DF2\u505C\u7528\u3002AI \u89C4\u5219\u53EA\u663E\u793A\u5BBF\u4E3B\u6392\u7A0B\u7684\u4E0B\u4E00\u6B21\u6295\u9012\u3002",
         "auto_stats_title": "\u81EA\u52A8\u5316",
         "auto_stats_subtitle": "\u628A\u5B9A\u65F6\u3001\u57DF\u4E8B\u4EF6\u6216\u624B\u52A8\u64CD\u4F5C\u63A5\u5230\u5DF2\u542F\u7528\u7684 action\uFF1A\u6A21\u677F\u3001\u6761\u4EF6\u3001\u9650\u9891\u4E0E\u8FD0\u884C\u8BB0\u5F55\u3002",
         "auto_stats_kpi_total": "\u89C4\u5219\u603B\u6570",
@@ -652,6 +674,28 @@ var require_locale = __commonJS({
         "auto_runs_empty_title": "No runs yet",
         "auto_runs_empty_body": "Once rules run, the latest 200 runs and errors are kept here.",
         "auto_tab_overview": "Overview",
+        "auto_tab_upcoming": "Upcoming",
+        "auto_upcoming_title": "Upcoming",
+        "auto_upcoming_subtitle": "Expand the trigger times in the coming window; event and manual rules are not on the timeline.",
+        "auto_upcoming_window": "Window",
+        "auto_upcoming_window24": "24 hours",
+        "auto_upcoming_window7d": "7 days",
+        "auto_upcoming_kpiCount": "Triggers",
+        "auto_upcoming_kpiRules": "Scheduled rules",
+        "auto_upcoming_kpiAgent": "AI rules",
+        "auto_upcoming_capped": "Queue truncated: some rules fire too often; each rule shows at most 48 times. Switch to a longer window for more.",
+        "auto_upcoming_emptyTitle": "No runs scheduled in the next {hours} hours",
+        "auto_upcoming_emptyBody": 'Enable a time rule, or switch to "7 days".',
+        "auto_upcoming_today": "Today",
+        "auto_upcoming_tomorrow": "Tomorrow",
+        "auto_upcoming_due": "soon",
+        "auto_upcoming_inMinutes": "in {n} min",
+        "auto_upcoming_inHours": "in {n} h",
+        "auto_upcoming_inDays": "in {n} d",
+        "auto_upcoming_badgeAction": "Action",
+        "auto_upcoming_badgeAgent": "AI",
+        "auto_upcoming_badgeBuiltin": "Built-in",
+        "auto_upcoming_note": "{event} event and {manual} manual rules do not run on a clock; {disabled} disabled. AI rules show only the next host delivery.",
         "auto_stats_title": "Automation",
         "auto_stats_subtitle": "Connect schedules, domain events or manual actions to whitelisted actions: templates, conditions, limits and history.",
         "auto_stats_kpi_total": "Rules",
@@ -4024,8 +4068,28 @@ var require_styles2 = __commonJS({
       ".wba-m-tl-item{display:grid;grid-template-columns:56px 1fr;gap:8px;padding:10px 12px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-card);min-width:0;cursor:pointer;text-align:left}",
       ".wba-m-tl-time{font-size:11px;color:var(--wb-muted);white-space:nowrap}",
       ".wba-m-tl-main{display:flex;flex-direction:column;gap:4px;min-width:0}",
-      ".wba-m-page{display:flex;flex-direction:column;gap:10px}"
+      ".wba-m-page{display:flex;flex-direction:column;gap:10px}",
       // 桌面档（≥760）沿用现有 .wba-wrap/.wba-grid 样式，无需新增。
+      // 「排期」时间线：三档共用；窄档靠 flex-wrap 把徽标换到第二行，不做 JS 分支。
+      ".wba-up-page{display:flex;flex-direction:column;gap:14px;min-width:0}",
+      ".wba-up-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}",
+      ".wba-up-headtext{display:flex;flex-direction:column;gap:4px;min-width:0}",
+      ".wba-up-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
+      ".wba-up-body{display:flex;flex-direction:column;gap:12px;min-width:0}",
+      ".wba-up-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}",
+      ".wba-up-days{display:flex;flex-direction:column;gap:14px;min-width:0}",
+      ".wba-up-day{display:flex;flex-direction:column;gap:6px;min-width:0}",
+      ".wba-up-dayhead{font-size:12px;font-weight:650;color:var(--wb-muted);letter-spacing:.02em}",
+      ".wba-up-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;min-width:0}",
+      ".wba-up-row{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-card);min-width:0}",
+      ".wba-up-time{display:flex;flex-direction:column;gap:2px;flex:none;width:56px;font-variant-numeric:tabular-nums}",
+      ".wba-up-time b{font-size:15px;font-weight:650;line-height:1.2}",
+      ".wba-up-time em{font-size:11px;color:var(--wb-muted);font-style:normal}",
+      ".wba-up-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}",
+      ".wba-up-name{font-size:13px;font-weight:600;overflow-wrap:anywhere}",
+      ".wba-up-sub{font-size:11px;color:var(--wb-muted);overflow-wrap:anywhere}",
+      ".wba-up-side{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:none}",
+      ".wba-up-note{margin:0}"
       // 数据页签删除后的去向说明条
     ].join("\n") + "\n" + // 分步弹窗外壳：遮罩/焦点环/步骤条样式由共享层提供。
     require_staged_dialog().styles.join("\n");
@@ -24718,6 +24782,271 @@ var require_narrow_config = __commonJS({
   }
 });
 
+// packages/shell/client/automation/shells/upcoming.cjs
+var require_upcoming = __commonJS({
+  "packages/shell/client/automation/shells/upcoming.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var C = require_common();
+    var trig = require_trigger_fields();
+    var agents = require_agent_timing();
+    var SP = require_state_panel();
+    var WINDOWS = [
+      { hours: 24, label: "auto_upcoming_window24" },
+      { hours: 168, label: "auto_upcoming_window7d" }
+    ];
+    module2.exports = function UpcomingView(props) {
+      var h2 = props.h;
+      var t = props.t;
+      var icon = props.icon;
+      var lang = props.lang === "en" ? "en" : "zh";
+      var api = props.api;
+      var hoursS = React.useState(24);
+      var hours = hoursS[0];
+      var dataS = React.useState({ loading: true, data: null, error: "" });
+      var reloadS = React.useState(0);
+      var st = dataS[0];
+      React.useEffect(function() {
+        var alive = true;
+        dataS[1](function(prev) {
+          return { loading: true, data: prev.data, error: "" };
+        });
+        C.call(api, "host.automation.upcoming", { hours, limit: 120 }).then(function(d) {
+          if (alive) dataS[1]({ loading: false, data: d, error: "" });
+        }).catch(function(err) {
+          if (alive) dataS[1]({ loading: false, data: null, error: C.errText(err) });
+        });
+        return function() {
+          alive = false;
+        };
+      }, [hours, reloadS[0]]);
+      var data = st.data;
+      var items = data && data.items || [];
+      var groups = groupByDay(items, lang, t);
+      return h2(
+        "div",
+        { className: "wba-up-page" },
+        h2(
+          "div",
+          { className: "wba-up-head" },
+          h2(
+            "div",
+            { className: "wba-up-headtext" },
+            h2("h2", { className: "wba-panel-title" }, t("auto_upcoming_title")),
+            h2("p", { className: "wba-sub" }, t("auto_upcoming_subtitle"))
+          ),
+          h2(
+            "div",
+            { className: "wba-up-actions" },
+            h2(
+              "div",
+              { className: "wba-pills", role: "group", "aria-label": t("auto_upcoming_window") },
+              WINDOWS.map(function(w) {
+                var on = hours === w.hours;
+                return h2("button", {
+                  key: w.hours,
+                  type: "button",
+                  className: "wba-chip" + (on ? " on" : ""),
+                  "aria-pressed": on ? "true" : "false",
+                  onClick: function() {
+                    hoursS[1](w.hours);
+                  }
+                }, t(w.label));
+              })
+            ),
+            h2("button", {
+              type: "button",
+              className: "wba-chip",
+              onClick: function() {
+                reloadS[1](reloadS[0] + 1);
+              }
+            }, icon("repeat", 13), t("auto_common_refresh"))
+          )
+        ),
+        st.error ? h2(SP.StatePanel, {
+          h: h2,
+          kind: "error",
+          lang,
+          label: t("auto_upcoming_title"),
+          title: st.error,
+          onRetry: function() {
+            reloadS[1](reloadS[0] + 1);
+          },
+          retryLabel: t("auto_common_retry")
+        }) : st.loading && !data ? h2(SP.StatePanel, {
+          h: h2,
+          kind: "skeleton",
+          prefix: "wba",
+          lang,
+          label: t("auto_upcoming_title")
+        }) : h2(
+          "div",
+          { className: "wba-up-body" },
+          h2(
+            "div",
+            { className: "wba-up-kpis" },
+            h2(UpKpi, {
+              h: h2,
+              icon,
+              ico: "calendar-clock",
+              label: t("auto_upcoming_kpiCount"),
+              value: String(data ? data.total : 0)
+            }),
+            h2(UpKpi, {
+              h: h2,
+              icon,
+              ico: "list",
+              label: t("auto_upcoming_kpiRules"),
+              value: String(data ? data.scheduledRules : 0)
+            }),
+            h2(UpKpi, {
+              h: h2,
+              icon,
+              ico: "bot",
+              label: t("auto_upcoming_kpiAgent"),
+              value: String(data ? data.agentRules : 0)
+            })
+          ),
+          data && data.capped ? h2(C.Notice, { h: h2, kind: "warn", text: t("auto_upcoming_capped") }) : null,
+          items.length ? h2(
+            "div",
+            { className: "wba-up-days" },
+            groups.map(function(group) {
+              return h2(
+                "section",
+                { key: group.key, className: "wba-up-day" },
+                h2("div", { className: "wba-up-dayhead" }, group.label),
+                h2(
+                  "ul",
+                  { className: "wba-up-list" },
+                  group.items.map(function(item) {
+                    return h2(UpRow, { key: item.ruleId + "@" + item.at, h: h2, t, lang, item, icon });
+                  })
+                )
+              );
+            })
+          ) : h2(SP.StatePanel, {
+            h: h2,
+            kind: "empty",
+            lang,
+            label: t("auto_upcoming_title"),
+            title: t("auto_upcoming_emptyTitle", { hours }),
+            description: t("auto_upcoming_emptyBody")
+          }),
+          h2(
+            "p",
+            { className: "wba-sub wba-up-note" },
+            t("auto_upcoming_note", {
+              event: data ? data.eventRules : 0,
+              manual: data ? data.manualRules : 0,
+              disabled: data ? data.disabledRules : 0
+            })
+          )
+        )
+      );
+    };
+    function UpKpi(props) {
+      var h2 = props.h;
+      return h2(
+        "div",
+        { className: "wba-card" },
+        h2(
+          "span",
+          { className: "wba-card-top" },
+          props.icon(props.ico, 14),
+          h2("span", { className: "wba-card-label" }, props.label)
+        ),
+        h2("span", { className: "wba-card-num" }, props.value)
+      );
+    }
+    function UpRow(props) {
+      var h2 = props.h;
+      var t = props.t;
+      var item = props.item;
+      var at = new Date(item.at);
+      var time = pad2(at.getHours()) + ":" + pad2(at.getMinutes());
+      var desc = item.execMode === "agent" ? item.agentTiming ? agents.timingText(item.agentTiming, t) : t("auto_upcoming_badgeAgent") : trig.triggerText({ triggerConfig: item.triggerConfig, triggerType: "schedule" }, t);
+      var tzNote = item.tz && item.tz !== localTz() ? " \xB7 " + item.tz : "";
+      return h2(
+        "li",
+        { className: "wba-up-row" },
+        h2(
+          "span",
+          { className: "wba-up-time" },
+          h2("b", null, time),
+          h2("em", null, relText(item.at - Date.now(), t))
+        ),
+        h2(
+          "span",
+          { className: "wba-up-main" },
+          h2("span", { className: "wba-up-name" }, item.name),
+          h2("span", { className: "wba-up-sub" }, desc + tzNote)
+        ),
+        h2(
+          "span",
+          { className: "wba-up-side" },
+          h2(
+            "span",
+            { className: "wba-pill " + (item.execMode === "agent" ? "info" : "") },
+            props.icon(item.execMode === "agent" ? "bot" : "zap", 12),
+            item.execMode === "agent" ? t("auto_upcoming_badgeAgent") : t("auto_upcoming_badgeAction")
+          ),
+          item.origin === "plugin" ? h2("span", { className: "wba-pill" }, t("auto_upcoming_badgeBuiltin")) : null
+        )
+      );
+    }
+    function pad2(n) {
+      return (n < 10 ? "0" : "") + n;
+    }
+    function localTz() {
+      try {
+        return Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+      } catch (e) {
+        return "";
+      }
+    }
+    function relText(diff, t) {
+      var minutes = Math.round(diff / 6e4);
+      if (minutes <= 0) return t("auto_upcoming_due");
+      if (minutes < 60) return t("auto_upcoming_inMinutes", { n: minutes });
+      var hours = Math.round(minutes / 60);
+      if (hours < 24) return t("auto_upcoming_inHours", { n: hours });
+      return t("auto_upcoming_inDays", { n: Math.round(hours / 24) });
+    }
+    function groupByDay(items, lang, t) {
+      var today = startOfDay(/* @__PURE__ */ new Date());
+      var out = [];
+      var index = {};
+      (items || []).forEach(function(item) {
+        var d = startOfDay(new Date(item.at));
+        var key = d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+        if (!index[key]) {
+          index[key] = { key, label: dayLabel(d, today, lang, t), items: [] };
+          out.push(index[key]);
+        }
+        index[key].items.push(item);
+      });
+      return out;
+    }
+    function startOfDay(d) {
+      return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    }
+    function dayLabel(d, today, lang, t) {
+      var diff = Math.round((d.getTime() - today.getTime()) / 864e5);
+      if (diff === 0) return t("auto_upcoming_today");
+      if (diff === 1) return t("auto_upcoming_tomorrow");
+      var weekday = "";
+      try {
+        weekday = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "zh-CN", { weekday: "short" }).format(d);
+      } catch (e) {
+        weekday = "";
+      }
+      var monthDay = d.getMonth() + 1 + "-" + d.getDate();
+      return weekday ? monthDay + " " + weekday : monthDay;
+    }
+  }
+});
+
 // packages/shell/client/automation/shells/narrow.cjs
 var require_narrow = __commonJS({
   "packages/shell/client/automation/shells/narrow.cjs"(exports2, module2) {
@@ -24733,25 +25062,29 @@ var require_narrow = __commonJS({
     var SB = require_sticky_bar();
     var SP = require_state_panel();
     var QM = require_quick_menu();
+    var upcomingLib = require_upcoming();
     var TAB_TITLES = {
       overview: "auto_tab_overview",
+      upcoming: "auto_tab_upcoming",
       rules: "rules.title",
       runs: "runs.title",
       config: "config.title"
     };
     var TAB_ICONS = {
       overview: "activity",
+      upcoming: "calendar-clock",
       rules: "list",
       runs: "history",
       config: "sliders-horizontal"
     };
-    var TAB_KEYS = ["overview", "rules", "runs", "config"];
+    var TAB_KEYS = ["overview", "upcoming", "rules", "runs", "config"];
     function NarrowShell(ctx) {
       var h2 = ctx.h;
       var body = null;
       if (ctx.tab === "rules") body = h2(RulesTab, ctx);
       else if (ctx.tab === "runs") body = h2(RunsTab, ctx);
       else if (ctx.tab === "config") body = h2(narrowConfig.ConfigTab, ctx);
+      else if (ctx.tab === "upcoming") body = h2(upcomingLib, ctx);
       else body = h2(OverviewTab, ctx);
       return h2(
         "div",
@@ -25407,6 +25740,7 @@ var require_mid = __commonJS({
     var C = require_common();
     var SB = require_sticky_bar();
     var narrow = require_narrow();
+    var upcomingLib = require_upcoming();
     module2.exports = function MidShell(ctx) {
       var h2 = ctx.h;
       var t = ctx.t;
@@ -25415,6 +25749,7 @@ var require_mid = __commonJS({
       if (ctx.tab === "rules") body = h2(narrow.RulesTab, ctx);
       else if (ctx.tab === "runs") body = h2(narrow.RunsTab, ctx);
       else if (ctx.tab === "config") body = h2(MidConfig, ctx);
+      else if (ctx.tab === "upcoming") body = h2(upcomingLib, ctx);
       else body = h2(narrow.OverviewTab, ctx);
       return h2(
         "div",
@@ -26570,6 +26905,7 @@ var require_wide = __commonJS({
     var configLib = require_config();
     var statsLib = require_stats();
     var narrow = require_narrow();
+    var upcomingLib = require_upcoming();
     module2.exports = function WideShell(props) {
       var h2 = props.h;
       var t = props.t;
@@ -26590,6 +26926,15 @@ var require_wide = __commonJS({
         body = h2(runsLib, { h: h2, api: props.api, React: props.React, lang: props.lang, t, icon });
       } else if (tab === "config") {
         body = h2(configLib, { h: h2, api: props.api, React: props.React, lang: props.lang, t, icon });
+      } else if (tab === "upcoming") {
+        body = h2(upcomingLib, {
+          h: h2,
+          api: props.api,
+          React: props.React,
+          lang: props.lang,
+          t,
+          icon
+        });
       } else {
         body = h2(statsLib, {
           h: h2,
@@ -26705,6 +27050,7 @@ var require_automation_page = __commonJS({
     var PanelHost = require_panel_host();
     var TABS = [
       ["overview", "auto_tab_overview", "activity"],
+      ["upcoming", "auto_tab_upcoming", "calendar-clock"],
       ["rules", "rules.title", "list"],
       ["runs", "runs.title", "history"],
       ["config", "config.title", "sliders-horizontal"]
@@ -26968,6 +27314,8 @@ var require_automation_page = __commonJS({
           React,
           t,
           icon: icons.icon,
+          // 已包装成 call(action,args) 的宿主接口：排期视图自取数据用。
+          api,
           lang,
           viewport: {
             width: typeof window !== "undefined" ? window.innerWidth || width : width,

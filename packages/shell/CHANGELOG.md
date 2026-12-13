@@ -1,7 +1,19 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.39.2（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.39.3（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.39.3 — 2026-12-13
+
+自动化新增「排期」页签：未来窗口内会触发的规则时刻按天排成时间线。
+
+- 新增只读 action `host.automation.upcoming`：入参 `hours`（1–720，默认 24）与 `limit`（1–500，
+  默认 120），服务端用与调度器同一份 `nextAt` 展开时刻，单规则最多 48 条；`interval` / `dailyAt`
+  按实际 `nextRunAt` 起算再外推，「交给 AI」规则只回宿主排程的下一次投递，事件与手动规则只计数、
+  不进入时间线。
+- 页面新增「排期」页签（三档共用 `automation/upcoming.cjs`）：24 小时 / 7 天窗口切换、按本地日期
+  分组、相对时间与触发描述、内置与执行方式徽标；停用 / 事件 / 手动规则在底部说明里计数。
+- 文案补 zh/en（`auto_upcoming_*`），样式沿用 `wba-up-*` 与主题 token，无新增色值。
 
 ## 0.39.2 — 2026-12-13
 

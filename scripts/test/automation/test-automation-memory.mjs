@@ -197,3 +197,58 @@ test("云同步面看不到内置规则：自动化表不进任何插件的同�
   }
   assert.equal(hits, 0, "插件不得把自动化表放进自己的同步清单");
 });
+
+test("系统域 wb-shell：只认宿主自有 action，且不因 hasDomain 缺失判成「已卸载」", async () => {
+  registry.reset();
+  const { setSystemActionChecker, HOST_AUTOMATIONS, HOST_AUTOMATION_DOMAIN } = await import(
+    "../../../packages/shell/lib/infra/automation/index.js"
+  );
+  const db = openDb(":memory:");
+  // 系统域不进 business domains：hasDomain 对 wb-shell 恒为 false。
+  const { engine } = makeEngine(db, []);
+  const hostAction = (name) => ["audit.prune", "resources.scan"].indexOf(name) >= 0;
+
+  // 没装宿主 action 判定时，系统域规则一律拒绝（宁可废掉声明，也不放行任意 action）。
+  assert.throws(
+    () =>
+      engine.registerBuiltin({
+        domainId: HOST_AUTOMATION_DOMAIN,
+        domainVersion: "test",
+        decls: HOST_AUTOMATIONS,
+        system: true,
+      }),
+    /系统域内置规则只能调用宿主自有 action/,
+  );
+
+  setSystemActionChecker(hostAction);
+  try {
+    const out = engine.registerBuiltin({
+      domainId: HOST_AUTOMATION_DOMAIN,
+      domainVersion: "test",
+      decls: HOST_AUTOMATIONS,
+      system: true,
+    });
+    assert.deepEqual(out.registered.sort(), ["auditPrune", "resourcesScan"]);
+    // 规则可查、状态是内置规则（不是「插件已卸载」），说明系统域跳过了 hasDomain 判定。
+    const rule = engine.getRule("auto:" + HOST_AUTOMATION_DOMAIN + ":auditPrune");
+    assert.ok(rule, "审计清理规则应已注册");
+    assert.equal(rule.originState, "active");
+    assert.equal(rule.actionName, "audit.prune");
+    const listed = engine.listRules().filter((item) => item.ownerDomain === HOST_AUTOMATION_DOMAIN);
+    assert.equal(listed.length, 2);
+    assert.ok(listed.every((item) => item.originState === "active"));
+    // 插件 action 不算宿主自有 action：即便是前缀匹配的老写法也进不来。
+    assert.throws(
+      () =>
+        engine.registerBuiltin({
+          domainId: HOST_AUTOMATION_DOMAIN,
+          domainVersion: "test",
+          decls: [{ ...HOST_AUTOMATIONS[0], key: "bad", action: { name: "tasks.list", args: {} } }],
+          system: true,
+        }),
+      /系统域内置规则只能调用宿主自有 action/,
+    );
+  } finally {
+    setSystemActionChecker(null);
+  }
+});
