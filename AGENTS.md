@@ -94,6 +94,13 @@
   运行时取 DSH 共享模块表）；禁止 `__WB_HOST__.react` / `host.h`，禁止把 react / react-dom
   打进产物——`pnpm build` 会逐个产物断言，内联即失败。测试桩与预览脚本要用同一份 require
   垫片。见 [`07-客户端构建与共享运行时.md`](docs/AGENTS规范/07-客户端构建与共享运行时.md)。
+- **产物里的中文必须是原字符**：插件的 `lib/client.js` 与宿主 `packages/shell/client/client.js`
+  都签入仓库，是要被人读的代码。esbuild 的 `charset` 默认是 `ascii`，会把文案写成
+  `zh: "\u8FD8\u6CA1\u6709\u5185\u5BB9"`，那样改一句界面文案得先手动解码。两处 `build`
+  都固定 `charset: "utf8"`，`assertPlainChinese`（构建期）与 `pnpm test:clients`（产物侧）
+  会在退回转义形态时判红；正则码位区间、控制字符、BOM、双向控制符照旧写转义。
+  见 [`07-客户端构建与共享运行时.md`](docs/AGENTS规范/07-客户端构建与共享运行时.md) 的
+  「产物要能读：中文必须是原字符」。
 - **注册表不导出共享助手**：`lib/index.js` 与 `lib/<域>.js` 只做注册与再导出，行级 IO、notices、
   幂等写下沉到 `lib/<域>/kernel.js`；跨域复用的后端代码放 `packages/addons/lib/backend/` 并用
   hooks 接收域差异。改完跑 `pnpm audit:cycles`（0 环）——`tasks.js↔task-query/task-bulk` 那两条
@@ -160,7 +167,7 @@
 | [`UI/README.md`](docs/AGENTS规范/UI/README.md) | UI 十一维索引：布局骨架、主题配色、共享组件、图标按钮、弹层、查询输入、列表展示、窄屏移动端、跨插件插槽、验证排错、窄屏容器选型 | 改布局、样式、图标、主题、写插件视图、加跨插件入口时 |
 | [`05-发布与插件市场.md`](docs/AGENTS规范/05-发布与插件市场.md)           | 版本升级、构建发布树、npm 发布、GitHub 镜像、市场收录 | 发版、更新市场条目时               |
 | [`06-仓库结构与cloud子模块.md`](docs/AGENTS规范/06-仓库结构与cloud子模块.md) | 宿主与 cloud 子模块的提交、构建、部署关系                        | 改云端代码、更新子模块时           |
-| [`07-客户端构建与共享运行时.md`](docs/AGENTS规范/07-客户端构建与共享运行时.md) | React 取法与 external、构建断言、测试桩、共享层外置的可行边界、客户端查询层 | 改客户端构建、插件入口、查询层时 |
+| [`07-客户端构建与共享运行时.md`](docs/AGENTS规范/07-客户端构建与共享运行时.md) | React 取法与 external、构建断言、产物字符集（中文不转义）、测试桩、共享层外置的可行边界、客户端查询层 | 改客户端构建、插件入口、产物可读性、查询层时 |
 | [`08-后端域模块与迁移.md`](docs/AGENTS规范/08-后端域模块与迁移.md)         | 注册表/kernel 边界、循环审计、共享后端发布复制、结构迁移形状探测与迁移守卫、备份导入列对齐、domain 自检、断言防漂移 | 拆后端模块、加共享后端、改结构迁移或备份导入时 |
 | [`09-内置浏览器调试.md`](docs/AGENTS规范/09-内置浏览器调试.md)             | 测试 profile 的 token 入口、console/network/DOM 取证、截图限制与常见故障排查 | 起测试服务、进真宿主自测、抓浏览器报错时 |
 | [`10-CHANGELOG维护.md`](docs/AGENTS规范/10-CHANGELOG维护.md)              | 版本史的唯一去处、文件头与条目格式、三处版本同步、审计报错与事故 | 升版、发版、补版本史时 |
