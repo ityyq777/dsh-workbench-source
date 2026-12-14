@@ -1,10 +1,9 @@
 "use strict";
-// 资源页的表单弹层：导入、新建目录、改名、移动、回收站、库设置。
+// 资源页的表单弹层：导入、新建目录、改名、移动、库设置。
 // 全部走宿主 action；浮层外壳与控件来自共享组件，不再用 window.prompt 或原生 select。
 var React = require("react");
 var h = React.createElement;
 var D = require("./dialog.cjs");
-var fmt = require("./format.cjs");
 var ConfigPane = require("../config/config-pane.cjs");
 var LOCALE = require("../../locale/locale.cjs");
 
@@ -254,78 +253,11 @@ function ConfirmDialog(props) {
         React.Fragment,
         null,
         h("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose, disabled: busy }, "取消"),
-        h("button", { type: "button", className: "wb-btn danger", onClick: submit, disabled: busy }, busy ? "处理中…" : props.confirmText || "确定"),
+        h("button", { type: "button", className: "wb-btn" + (props.danger === false ? "" : " danger"), onClick: submit, disabled: busy }, busy ? "处理中…" : props.confirmText || "确定"),
       ),
     },
     h("p", { className: "wbrs-quiet" }, props.message),
     error ? h("p", { className: "wb-err" }, error) : null,
-  );
-}
-
-function TrashDialog(props) {
-  var api = props.api;
-  var batchesState = React.useState(null);
-  var batches = batchesState[0];
-  var setBatches = batchesState[1];
-  var errorState = React.useState(null);
-  var error = errorState[0];
-  var setError = errorState[1];
-  var busyState = React.useState(false);
-  var busy = busyState[0];
-  var setBusy = busyState[1];
-
-  function load() {
-    return api
-      .call("resources.trash", {})
-      .then(function (r) {
-        setBatches(r.batches || []);
-      })
-      .catch(function (e) {
-        setError(errorText(e));
-      });
-  }
-
-  React.useEffect(function () {
-    load();
-  }, []);
-
-  function act(action, batch) {
-    setBusy(true);
-    setError(null);
-    api
-      .call(action, { ids: [batch], recursive: true })
-      .then(function () {
-        return load();
-      })
-      .catch(function (e) {
-        setError(errorText(e));
-      })
-      .then(function () {
-        setBusy(false);
-      });
-  }
-
-  return h(
-    D.Modal,
-    { title: "回收站", wide: true, onClose: props.onClose },
-    error ? h("p", { className: "wb-err" }, error) : null,
-    !batches ? h("p", { className: "wbrs-quiet" }, "读取中…") : null,
-    batches && batches.length === 0
-      ? h("div", { className: "wbrs-empty", style: { padding: "24px 12px" } }, h("strong", null, "回收站是空的"), h("p", null, "删除的资源会先停在这里，确认后再彻底清掉。"))
-      : null,
-    (batches || []).map(function (b) {
-      return h(
-        "div",
-        { key: b.batch, className: "wbrs-trash" },
-        h("div", { className: "wbrs-trash-main" }, h("strong", null, b.name), h("span", null, b.path + " · " + String(b.count) + " 项 · " + fmt.bytes(b.bytes))),
-        h(
-          "span",
-          { className: "wbrs-inline" },
-          h("button", { type: "button", className: "wb-btn ghost", disabled: busy, onClick: function () { act("resources.restore", b.batch); } }, "恢复"),
-          h("button", { type: "button", className: "wb-btn danger", disabled: busy, onClick: function () { act("resources.purge", b.batch); } }, "彻底删除"),
-        ),
-      );
-    }),
   );
 }
 
@@ -525,6 +457,5 @@ module.exports = {
   NameDialog: NameDialog,
   MoveDialog: MoveDialog,
   ConfirmDialog: ConfirmDialog,
-  TrashDialog: TrashDialog,
   SettingsDialog: SettingsDialog,
 };

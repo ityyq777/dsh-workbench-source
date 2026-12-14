@@ -119,7 +119,11 @@ var CSS = [
   ".wbrs-path code{font-size:12px;overflow-wrap:anywhere;min-width:0}",
   ".wbrs-quiet{font-size:12px;opacity:.55;line-height:1.6;margin:0}",
   ".wbrs-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px}",
-  ".wbrs-trash{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--wb-line);border-radius:9px;flex-wrap:wrap}",
+  // 回收站页签：批次列表自己滚，页头给出批次/项数/占用汇总
+  ".wbrs-trash-page{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}",
+  ".wbrs-trash-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;opacity:.72;padding:0 2px}",
+  ".wbrs-trash-list{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;overflow:auto}",
+  ".wbrs-trash{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--wb-line);border-radius:9px;flex-wrap:wrap;background:var(--wb-surface)}",
   ".wbrs-trash-main{display:flex;flex-direction:column;gap:2px;flex:1 1 200px;min-width:0}",
   ".wbrs-trash-main strong{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
   ".wbrs-trash-main span{font-size:11.5px;opacity:.55}",
@@ -155,7 +159,7 @@ var CSS = [
   ".wbrs-blank{padding:40px 16px;text-align:center;font-size:12.5px;opacity:.6;line-height:1.7}",
 
   // 窄档：列表只留名字与状态，工具栏压缩
-  "@media (max-width:640px){.wbrs-row-head,.wbrs-row{grid-template-columns:minmax(0,1fr) 84px}.wbrs-row-head .wbrs-c-size,.wbrs-row-head .wbrs-c-time,.wbrs-row .wbrs-c-size,.wbrs-row .wbrs-c-time{display:none}.wbrs-search{flex-basis:100%;max-width:none}}",
+  "@media (max-width:640px){.wbrs-row-head,.wbrs-row{grid-template-columns:minmax(0,1fr) 84px}.wbrs-row-head .wbrs-c-size,.wbrs-row-head .wbrs-c-time,.wbrs-row .wbrs-c-size,.wbrs-row .wbrs-c-time{display:none}.wbrs-search{flex-basis:100%;max-width:none}.wbrs-trash-head{font-size:12px}.wbrs-trash .wbrs-inline{flex:1 1 100%;justify-content:flex-end}}",
 ].concat(SW.styles || [], NF.styles || [], DS.styles || []).join("\n");
 
 module.exports = { CSS: CSS };

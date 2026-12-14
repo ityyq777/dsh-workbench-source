@@ -50,10 +50,6 @@ function SyncView(props) {
   var settingsState = React.useState(false);
   var showSettings = settingsState[0];
   var setShowSettings = settingsState[1];
-  var trashState = React.useState(false);
-  var showTrash = trashState[0];
-  var setShowTrash = trashState[1];
-
   var load = React.useCallback(
     function () {
       return Promise.all([
@@ -328,7 +324,6 @@ function SyncView(props) {
           "清理无引用",
         ),
         h("button", { type: "button", className: "wb-btn ghost", onClick: function () { setShowSettings(true); } }, "库设置"),
-        h("button", { type: "button", className: "wb-btn ghost", onClick: function () { setShowTrash(true); } }, "回收站"),
       ),
       store
         ? h(
@@ -339,7 +334,6 @@ function SyncView(props) {
         : null,
     ),
     showSettings ? h(dialogs.SettingsDialog, { api: api, lang: props.lang, onClose: function () { setShowSettings(false); }, onDone: load }) : null,
-    showTrash ? h(dialogs.TrashDialog, { api: api, onClose: function () { setShowTrash(false); } }) : null,
   );
 }
 

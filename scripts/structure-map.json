@@ -873,7 +873,8 @@
         "pages/resources/dialogs.cjs": "pages/resources/dialogs.cjs",
         "pages/resources/preview.cjs": "pages/resources/preview.cjs",
         "pages/resources/openwith.cjs": "pages/resources/openwith.cjs",
-        "pages/resources/sync.cjs": "pages/resources/sync.cjs"
+        "pages/resources/sync.cjs": "pages/resources/sync.cjs",
+        "pages/resources/trash.cjs": "pages/resources/trash.cjs"
       }
     }
   },

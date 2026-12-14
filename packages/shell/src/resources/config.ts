@@ -75,6 +75,10 @@ const CONFIG_NODES = [
         min: 20, max: 200, step: 1,
         description: "资源列表默认每页显示多少项",
       },
+      {
+        kind: "item", key: "ui.autoDownloadOnOpen", name: "双击打开时自动下载", valueType: "boolean", uiType: "switch", default: false,
+        description: "关闭时双击尚未下载到本机的文件会先询问是否下载；开启后直接加入下载队列",
+      },
     ],
   },
 ];

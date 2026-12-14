@@ -354,6 +354,18 @@ const STORE_LOCAL_ITEMS: HostConfigItemDecl[] = [
     label: "打开资源页时巡检",
     description: "开关型，默认打开。当前版本进入资源页不会读取这个键，巡检仍由宿主启动时与资源页「巡检一致性」按钮触发；改开或改关都不会改变巡检的时机与范围。",
   },
+
+  {
+    id: "ui.autoDownloadOnOpen",
+    type: "boolean",
+    uiType: "switch",
+    defaultValue: false,
+    min: 0,
+    max: 0,
+    step: 0,
+    label: "双击打开时自动下载",
+    description: "开关型，默认关闭。双击尚未下载到本机的文件时，关闭会先弹窗询问是否下载，确认后才加入下载队列；开启则直接加入下载队列。不影响已在本机的文件与目录。",
+  },
 ];
 
 const STORE_CLOUD_ITEMS: HostConfigItemDecl[] = [

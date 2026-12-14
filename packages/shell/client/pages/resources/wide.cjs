@@ -3,8 +3,8 @@
  * 资源管理器：按文件管理器的方式组织页面。
  *
  * - 顶部：返回、面包屑、搜索、列表/网格切换、导入、新建目录、回收站、设置。
- * - 主体：列表（默认）或网格；单击选中、目录单击进入、双击/Enter 打开，右键或底部操作条处理。
- * - 底部：项数、已选数量、本机用量；选中后可同步、上传、移动、删除。
+ * - 主体：列表（默认）或网格；单击选中、目录单击进入、双击/Enter 打开，批量操作统一走右键菜单。
+ * - 底部：项数、已选数量、本机用量；选择模式只给已选数量与清空入口，不再重复批量按钮。
  * 交互只调用 resources.* action，不直接碰数据表；按钮与输入框用宿主全局类。
  */
 var React = require("react");
@@ -69,9 +69,6 @@ function FilesView(props) {
   var previewState = React.useState(null);
   var preview = previewState[0];
   var setPreview = previewState[1];
-  var trashState = React.useState(false);
-  var showTrash = trashState[0];
-  var setShowTrash = trashState[1];
   var settingsState = React.useState(false);
   var showSettings = settingsState[0];
   var setShowSettings = settingsState[1];
@@ -99,12 +96,19 @@ function FilesView(props) {
   var openOptsState = React.useState({ methods: [], prefs: {} });
   var openOpts = openOptsState[0];
   var setOpenOpts = openOptsState[1];
+  var autoDownloadState = React.useState(false);
+  var autoDownload = autoDownloadState[0];
+  var setAutoDownload = autoDownloadState[1];
+  var downloadTargetState = React.useState(null);
+  var downloadTarget = downloadTargetState[0];
+  var setDownloadTarget = downloadTargetState[1];
 
   React.useEffect(function () {
     store.loadStore().then(function (s) {
       if (s.state === "ready") store.loadTree("0", []);
     });
     var alive = true;
+    loadAutoDownload();
     store
       .call("resources.openOptions", {})
       .then(function (r) {
@@ -144,6 +148,17 @@ function FilesView(props) {
     store.loadTree(state.parentId, state.trail);
   }
 
+  function loadAutoDownload() {
+    return store
+      .call("wb.configGet", {})
+      .then(function (r) {
+        setAutoDownload(!!(r && r.values && r.values["ui.autoDownloadOnOpen"]));
+      })
+      .catch(function () {
+        /* 配置读不到时按默认值 false 处理，双击未下载文件先询问 */
+      });
+  }
+
   function goUp() {
     if (!state.trail.length) return;
     var trail = state.trail.slice(0, -1);
@@ -175,7 +190,7 @@ function FilesView(props) {
 
   function open(item) {
     if (item.kind === "dir") return store.open(item);
-    if (item.blobState !== "local") return syncOne(item);
+    if (item.blobState !== "local") return requestDownload(item);
     var dflt = prefOf(item);
     if (dflt) {
       return invokeOpen(item, dflt, false).catch(function (e) {
@@ -188,8 +203,18 @@ function FilesView(props) {
 
   function openWithDialog(item) {
     if (item.kind !== "file") return store.open(item);
-    if (item.blobState !== "local") return syncOne(item);
+    if (item.blobState !== "local") return requestDownload(item);
     setOpenWith(item);
+    return Promise.resolve();
+  }
+
+  // 双击未下载到本机的文件：配置开启时直接入队；默认关闭，先弹窗询问是否下载。
+  function requestDownload(item) {
+    if (autoDownload) {
+      syncOne(item);
+      return Promise.resolve();
+    }
+    setDownloadTarget(item);
     return Promise.resolve();
   }
 
@@ -609,7 +634,6 @@ function FilesView(props) {
         selectionMode ? "退出选择" : "选择",
       ),
       h("button", { type: "button", className: "wb-btn ghost", onClick: function () { setDialog("mkdir"); } }, "新建目录"),
-      h("button", { type: "button", className: "wb-btn ghost", onClick: function () { setShowTrash(true); } }, "回收站"),
       h("button", { type: "button", className: "wb-btn ghost", onClick: function () { setShowSettings(true); } }, "设置"),
     ),
     state.error ? h("div", { className: "wb-err" }, state.error) : null,
@@ -617,16 +641,8 @@ function FilesView(props) {
     selectionMode && selected.length
       ? h(
           "div",
-          { className: "wbrs-selbar", role: "toolbar", "aria-label": "批量操作" },
+          { className: "wbrs-selbar", role: "toolbar", "aria-label": "选择操作" },
           h("b", null, "已选 " + selected.length + " 项"),
-          h("button", { type: "button", className: "wb-btn ghost", onClick: function () { queueSelected("toLocal"); } }, "同步到本机"),
-          h("button", { type: "button", className: "wb-btn ghost", onClick: function () { queueSelected("toCloud"); } }, "上传"),
-          h("button", { type: "button", className: "wb-btn ghost", onClick: function () { setDialog({ move: { ids: selected } }); } }, "移动"),
-          h(
-            "button",
-            { type: "button", className: "wb-btn danger", onClick: function () { setDialog({ del: { ids: selected, label: selected.length + " 项" } }); } },
-            "删除",
-          ),
           h("span", { className: "wbrs-grow" }),
           h("button", { type: "button", className: "wb-btn ghost", onClick: store.clearSelection }, "清空"),
         )
@@ -637,40 +653,7 @@ function FilesView(props) {
       h("span", null, state.items.length + " 项"),
       selected.length ? h("span", null, "已选 " + selected.length + " 项") : null,
       h("span", { className: "wbrs-grow" }),
-      selected.length && !selectionMode
-        ? h(
-            "span",
-            { className: "wbrs-inline" },
-            h(
-              "button",
-              {
-                type: "button",
-                className: "wb-btn ghost",
-                onClick: function () {
-                  queueSelected("toLocal");
-                },
-              },
-              "同步到本机",
-            ),
-            h(
-              "button",
-              {
-                type: "button",
-                className: "wb-btn ghost",
-                onClick: function () {
-                  queueSelected("toCloud");
-                },
-              },
-              "上传",
-            ),
-            h("button", { type: "button", className: "wb-btn ghost", onClick: function () { setDialog({ move: { ids: selected } }); } }, "移动"),
-            h(
-              "button",
-              { type: "button", className: "wb-btn danger", onClick: function () { setDialog({ del: { ids: selected, label: selected.length + " 项" } }); } },
-              "删除",
-            ),
-          )
-        : h("span", null, info ? "本机 " + fmt.bytes(info.usedBytes) + " / " + fmt.bytes(info.quotaBytes) : ""),
+      h("span", null, info ? "本机 " + fmt.bytes(info.usedBytes) + " / " + fmt.bytes(info.quotaBytes) : ""),
     ),
     menu
       ? h(
@@ -756,6 +739,23 @@ function FilesView(props) {
         )
       : null,
     dialogNode,
+    downloadTarget
+      ? h(dialogs.ConfirmDialog, {
+          api: props.api,
+          title: "下载文件",
+          message: "「" + downloadTarget.name + "」还没有下载到本机，是否现在下载？",
+          confirmText: "下载",
+          danger: false,
+          action: "resources.cloud",
+          args: { action: "toLocal", ids: [downloadTarget.id] },
+          onClose: function () {
+            setDownloadTarget(null);
+          },
+          onDone: function (r) {
+            store.setMessage("已加入下载队列" + (r && r.queued ? "（" + r.queued + "）" : "") + "，完成后可打开");
+          },
+        })
+      : null,
     openWith
       ? h(OpenWith.OpenWithDialog, {
           item: openWith,
@@ -791,13 +791,18 @@ function FilesView(props) {
           },
         })
       : null,
-    showTrash ? h(dialogs.TrashDialog, { api: props.api, onClose: function () { setShowTrash(false); }, onRestored: refresh }) : null,
     showSettings
       ? h(dialogs.SettingsDialog, {
           api: props.api,
           lang: props.lang,
-          onClose: function () { setShowSettings(false); },
-          onDone: function () { store.loadStore(); },
+          onClose: function () {
+            setShowSettings(false);
+            loadAutoDownload();
+          },
+          onDone: function () {
+            store.loadStore();
+            loadAutoDownload();
+          },
         })
       : null,
     state.message ? h("div", { className: "wb-toast", role: "status" }, state.message) : null,

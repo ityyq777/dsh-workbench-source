@@ -32957,7 +32957,11 @@ var require_styles4 = __commonJS({
       ".wbrs-path code{font-size:12px;overflow-wrap:anywhere;min-width:0}",
       ".wbrs-quiet{font-size:12px;opacity:.55;line-height:1.6;margin:0}",
       ".wbrs-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px}",
-      ".wbrs-trash{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--wb-line);border-radius:9px;flex-wrap:wrap}",
+      // 回收站页签：批次列表自己滚，页头给出批次/项数/占用汇总
+      ".wbrs-trash-page{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}",
+      ".wbrs-trash-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;opacity:.72;padding:0 2px}",
+      ".wbrs-trash-list{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;overflow:auto}",
+      ".wbrs-trash{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--wb-line);border-radius:9px;flex-wrap:wrap;background:var(--wb-surface)}",
       ".wbrs-trash-main{display:flex;flex-direction:column;gap:2px;flex:1 1 200px;min-width:0}",
       ".wbrs-trash-main strong{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       ".wbrs-trash-main span{font-size:11.5px;opacity:.55}",
@@ -32990,7 +32994,7 @@ var require_styles4 = __commonJS({
       ".wbrs-meta-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11.5px;opacity:.62}",
       ".wbrs-blank{padding:40px 16px;text-align:center;font-size:12.5px;opacity:.6;line-height:1.7}",
       // 窄档：列表只留名字与状态，工具栏压缩
-      "@media (max-width:640px){.wbrs-row-head,.wbrs-row{grid-template-columns:minmax(0,1fr) 84px}.wbrs-row-head .wbrs-c-size,.wbrs-row-head .wbrs-c-time,.wbrs-row .wbrs-c-size,.wbrs-row .wbrs-c-time{display:none}.wbrs-search{flex-basis:100%;max-width:none}}"
+      "@media (max-width:640px){.wbrs-row-head,.wbrs-row{grid-template-columns:minmax(0,1fr) 84px}.wbrs-row-head .wbrs-c-size,.wbrs-row-head .wbrs-c-time,.wbrs-row .wbrs-c-size,.wbrs-row .wbrs-c-time{display:none}.wbrs-search{flex-basis:100%;max-width:none}.wbrs-trash-head{font-size:12px}.wbrs-trash .wbrs-inline{flex:1 1 100%;justify-content:flex-end}}"
     ].concat(SW.styles || [], NF.styles || [], DS.styles || []).join("\n");
     module2.exports = { CSS: CSS2 };
   }
@@ -33490,7 +33494,6 @@ var require_dialogs = __commonJS({
     var React = require("react");
     var h2 = React.createElement;
     var D = require_dialog();
-    var fmt = require_format();
     var ConfigPane = require_config_pane();
     var LOCALE2 = require_locale2();
     function translator(lang) {
@@ -33706,68 +33709,11 @@ var require_dialogs = __commonJS({
             React.Fragment,
             null,
             h2("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose, disabled: busy }, "取消"),
-            h2("button", { type: "button", className: "wb-btn danger", onClick: submit, disabled: busy }, busy ? "处理中…" : props.confirmText || "确定")
+            h2("button", { type: "button", className: "wb-btn" + (props.danger === false ? "" : " danger"), onClick: submit, disabled: busy }, busy ? "处理中…" : props.confirmText || "确定")
           )
         },
         h2("p", { className: "wbrs-quiet" }, props.message),
         error ? h2("p", { className: "wb-err" }, error) : null
-      );
-    }
-    function TrashDialog(props) {
-      var api = props.api;
-      var batchesState = React.useState(null);
-      var batches = batchesState[0];
-      var setBatches = batchesState[1];
-      var errorState = React.useState(null);
-      var error = errorState[0];
-      var setError = errorState[1];
-      var busyState = React.useState(false);
-      var busy = busyState[0];
-      var setBusy = busyState[1];
-      function load() {
-        return api.call("resources.trash", {}).then(function(r) {
-          setBatches(r.batches || []);
-        }).catch(function(e) {
-          setError(errorText(e));
-        });
-      }
-      React.useEffect(function() {
-        load();
-      }, []);
-      function act(action, batch) {
-        setBusy(true);
-        setError(null);
-        api.call(action, { ids: [batch], recursive: true }).then(function() {
-          return load();
-        }).catch(function(e) {
-          setError(errorText(e));
-        }).then(function() {
-          setBusy(false);
-        });
-      }
-      return h2(
-        D.Modal,
-        { title: "回收站", wide: true, onClose: props.onClose },
-        error ? h2("p", { className: "wb-err" }, error) : null,
-        !batches ? h2("p", { className: "wbrs-quiet" }, "读取中…") : null,
-        batches && batches.length === 0 ? h2("div", { className: "wbrs-empty", style: { padding: "24px 12px" } }, h2("strong", null, "回收站是空的"), h2("p", null, "删除的资源会先停在这里，确认后再彻底清掉。")) : null,
-        (batches || []).map(function(b) {
-          return h2(
-            "div",
-            { key: b.batch, className: "wbrs-trash" },
-            h2("div", { className: "wbrs-trash-main" }, h2("strong", null, b.name), h2("span", null, b.path + " · " + String(b.count) + " 项 · " + fmt.bytes(b.bytes))),
-            h2(
-              "span",
-              { className: "wbrs-inline" },
-              h2("button", { type: "button", className: "wb-btn ghost", disabled: busy, onClick: function() {
-                act("resources.restore", b.batch);
-              } }, "恢复"),
-              h2("button", { type: "button", className: "wb-btn danger", disabled: busy, onClick: function() {
-                act("resources.purge", b.batch);
-              } }, "彻底删除")
-            )
-          );
-        })
       );
     }
     function SettingsDialog(props) {
@@ -33940,7 +33886,6 @@ var require_dialogs = __commonJS({
       NameDialog,
       MoveDialog,
       ConfirmDialog,
-      TrashDialog,
       SettingsDialog
     };
   }
@@ -34232,9 +34177,6 @@ var require_wide2 = __commonJS({
       var previewState = React.useState(null);
       var preview = previewState[0];
       var setPreview = previewState[1];
-      var trashState = React.useState(false);
-      var showTrash = trashState[0];
-      var setShowTrash = trashState[1];
       var settingsState = React.useState(false);
       var showSettings = settingsState[0];
       var setShowSettings = settingsState[1];
@@ -34262,11 +34204,18 @@ var require_wide2 = __commonJS({
       var openOptsState = React.useState({ methods: [], prefs: {} });
       var openOpts = openOptsState[0];
       var setOpenOpts = openOptsState[1];
+      var autoDownloadState = React.useState(false);
+      var autoDownload = autoDownloadState[0];
+      var setAutoDownload = autoDownloadState[1];
+      var downloadTargetState = React.useState(null);
+      var downloadTarget = downloadTargetState[0];
+      var setDownloadTarget = downloadTargetState[1];
       React.useEffect(function() {
         store.loadStore().then(function(s) {
           if (s.state === "ready") store.loadTree("0", []);
         });
         var alive = true;
+        loadAutoDownload();
         store.call("resources.openOptions", {}).then(function(r) {
           if (alive) setOpenOpts({ methods: r && r.methods || [], prefs: r && r.prefs || {} });
         }).catch(function() {
@@ -34297,6 +34246,12 @@ var require_wide2 = __commonJS({
       function refresh() {
         store.loadTree(state.parentId, state.trail);
       }
+      function loadAutoDownload() {
+        return store.call("wb.configGet", {}).then(function(r) {
+          setAutoDownload(!!(r && r.values && r.values["ui.autoDownloadOnOpen"]));
+        }).catch(function() {
+        });
+      }
       function goUp() {
         if (!state.trail.length) return;
         var trail = state.trail.slice(0, -1);
@@ -34325,7 +34280,7 @@ var require_wide2 = __commonJS({
       }
       function open(item) {
         if (item.kind === "dir") return store.open(item);
-        if (item.blobState !== "local") return syncOne(item);
+        if (item.blobState !== "local") return requestDownload(item);
         var dflt = prefOf(item);
         if (dflt) {
           return invokeOpen(item, dflt, false).catch(function(e) {
@@ -34337,8 +34292,16 @@ var require_wide2 = __commonJS({
       }
       function openWithDialog(item) {
         if (item.kind !== "file") return store.open(item);
-        if (item.blobState !== "local") return syncOne(item);
+        if (item.blobState !== "local") return requestDownload(item);
         setOpenWith(item);
+        return Promise.resolve();
+      }
+      function requestDownload(item) {
+        if (autoDownload) {
+          syncOne(item);
+          return Promise.resolve();
+        }
+        setDownloadTarget(item);
         return Promise.resolve();
       }
       function toggleSelectionMode() {
@@ -34751,9 +34714,6 @@ var require_wide2 = __commonJS({
             setDialog("mkdir");
           } }, "新建目录"),
           h2("button", { type: "button", className: "wb-btn ghost", onClick: function() {
-            setShowTrash(true);
-          } }, "回收站"),
-          h2("button", { type: "button", className: "wb-btn ghost", onClick: function() {
             setShowSettings(true);
           } }, "设置")
         ),
@@ -34761,24 +34721,8 @@ var require_wide2 = __commonJS({
         body,
         selectionMode && selected.length ? h2(
           "div",
-          { className: "wbrs-selbar", role: "toolbar", "aria-label": "批量操作" },
+          { className: "wbrs-selbar", role: "toolbar", "aria-label": "选择操作" },
           h2("b", null, "已选 " + selected.length + " 项"),
-          h2("button", { type: "button", className: "wb-btn ghost", onClick: function() {
-            queueSelected("toLocal");
-          } }, "同步到本机"),
-          h2("button", { type: "button", className: "wb-btn ghost", onClick: function() {
-            queueSelected("toCloud");
-          } }, "上传"),
-          h2("button", { type: "button", className: "wb-btn ghost", onClick: function() {
-            setDialog({ move: { ids: selected } });
-          } }, "移动"),
-          h2(
-            "button",
-            { type: "button", className: "wb-btn danger", onClick: function() {
-              setDialog({ del: { ids: selected, label: selected.length + " 项" } });
-            } },
-            "删除"
-          ),
           h2("span", { className: "wbrs-grow" }),
           h2("button", { type: "button", className: "wb-btn ghost", onClick: store.clearSelection }, "清空")
         ) : null,
@@ -34788,42 +34732,7 @@ var require_wide2 = __commonJS({
           h2("span", null, state.items.length + " 项"),
           selected.length ? h2("span", null, "已选 " + selected.length + " 项") : null,
           h2("span", { className: "wbrs-grow" }),
-          selected.length && !selectionMode ? h2(
-            "span",
-            { className: "wbrs-inline" },
-            h2(
-              "button",
-              {
-                type: "button",
-                className: "wb-btn ghost",
-                onClick: function() {
-                  queueSelected("toLocal");
-                }
-              },
-              "同步到本机"
-            ),
-            h2(
-              "button",
-              {
-                type: "button",
-                className: "wb-btn ghost",
-                onClick: function() {
-                  queueSelected("toCloud");
-                }
-              },
-              "上传"
-            ),
-            h2("button", { type: "button", className: "wb-btn ghost", onClick: function() {
-              setDialog({ move: { ids: selected } });
-            } }, "移动"),
-            h2(
-              "button",
-              { type: "button", className: "wb-btn danger", onClick: function() {
-                setDialog({ del: { ids: selected, label: selected.length + " 项" } });
-              } },
-              "删除"
-            )
-          ) : h2("span", null, info ? "本机 " + fmt.bytes(info.usedBytes) + " / " + fmt.bytes(info.quotaBytes) : "")
+          h2("span", null, info ? "本机 " + fmt.bytes(info.usedBytes) + " / " + fmt.bytes(info.quotaBytes) : "")
         ),
         menu ? h2(
           "div",
@@ -34910,6 +34819,21 @@ var require_wide2 = __commonJS({
           )
         ) : null,
         dialogNode,
+        downloadTarget ? h2(dialogs.ConfirmDialog, {
+          api: props.api,
+          title: "下载文件",
+          message: "「" + downloadTarget.name + "」还没有下载到本机，是否现在下载？",
+          confirmText: "下载",
+          danger: false,
+          action: "resources.cloud",
+          args: { action: "toLocal", ids: [downloadTarget.id] },
+          onClose: function() {
+            setDownloadTarget(null);
+          },
+          onDone: function(r) {
+            store.setMessage("已加入下载队列" + (r && r.queued ? "（" + r.queued + "）" : "") + "，完成后可打开");
+          }
+        }) : null,
         openWith ? h2(OpenWith.OpenWithDialog, {
           item: openWith,
           methods: openOpts.methods,
@@ -34943,17 +34867,16 @@ var require_wide2 = __commonJS({
             setPreview(null);
           }
         }) : null,
-        showTrash ? h2(dialogs.TrashDialog, { api: props.api, onClose: function() {
-          setShowTrash(false);
-        }, onRestored: refresh }) : null,
         showSettings ? h2(dialogs.SettingsDialog, {
           api: props.api,
           lang: props.lang,
           onClose: function() {
             setShowSettings(false);
+            loadAutoDownload();
           },
           onDone: function() {
             store.loadStore();
+            loadAutoDownload();
           }
         }) : null,
         state.message ? h2("div", { className: "wb-toast", role: "status" }, state.message) : null
@@ -35010,9 +34933,6 @@ var require_sync = __commonJS({
       var settingsState = React.useState(false);
       var showSettings = settingsState[0];
       var setShowSettings = settingsState[1];
-      var trashState = React.useState(false);
-      var showTrash = trashState[0];
-      var setShowTrash = trashState[1];
       var load = React.useCallback(
         function() {
           return Promise.all([
@@ -35273,10 +35193,7 @@ var require_sync = __commonJS({
             ),
             h2("button", { type: "button", className: "wb-btn ghost", onClick: function() {
               setShowSettings(true);
-            } }, "库设置"),
-            h2("button", { type: "button", className: "wb-btn ghost", onClick: function() {
-              setShowTrash(true);
-            } }, "回收站")
+            } }, "库设置")
           ),
           store ? h2(
             "p",
@@ -35286,13 +35203,196 @@ var require_sync = __commonJS({
         ),
         showSettings ? h2(dialogs.SettingsDialog, { api, lang: props.lang, onClose: function() {
           setShowSettings(false);
-        }, onDone: load }) : null,
-        showTrash ? h2(dialogs.TrashDialog, { api, onClose: function() {
-          setShowTrash(false);
-        } }) : null
+        }, onDone: load }) : null
       );
     }
     module2.exports = { SyncView };
+  }
+});
+
+// packages/shell/client/pages/resources/trash.cjs
+var require_trash = __commonJS({
+  "packages/shell/client/pages/resources/trash.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h2 = React.createElement;
+    var fmt = require_format();
+    var dialogs = require_dialogs();
+    function metaOf(b) {
+      var parts = [b.path || "/"];
+      parts.push(String(b.count) + " 项");
+      if (b.bytes) parts.push(fmt.bytes(b.bytes));
+      if (b.deletedAt) parts.push("删除于 " + fmt.time(b.deletedAt));
+      return parts.join(" · ");
+    }
+    function TrashView(props) {
+      var api = props.api;
+      var batchesState = React.useState(null);
+      var batches = batchesState[0];
+      var setBatches = batchesState[1];
+      var errorState = React.useState(null);
+      var error = errorState[0];
+      var setError = errorState[1];
+      var busyState = React.useState(false);
+      var busy = busyState[0];
+      var setBusy = busyState[1];
+      var messageState = React.useState(null);
+      var message = messageState[0];
+      var setMessage = messageState[1];
+      var purgeState = React.useState(null);
+      var purging = purgeState[0];
+      var setPurging = purgeState[1];
+      function load() {
+        return api.call("resources.trash", {}).then(function(r) {
+          setBatches(r.batches || []);
+          setError(null);
+        }).catch(function(e) {
+          setError(e && e.message || "读取回收站失败");
+        });
+      }
+      React.useEffect(function() {
+        load();
+      }, []);
+      function restore(b) {
+        setBusy(true);
+        setError(null);
+        setMessage(null);
+        api.call("resources.restore", { ids: [b.batch], recursive: true }).then(function() {
+          return load();
+        }).then(function() {
+          setMessage("已恢复「" + b.name + "」");
+        }).catch(function(e) {
+          setError(e && e.message || "恢复失败");
+        }).then(function() {
+          setBusy(false);
+        });
+      }
+      var total = (batches || []).reduce(
+        function(acc, b) {
+          acc.count += Number(b.count) || 0;
+          acc.bytes += Number(b.bytes) || 0;
+          return acc;
+        },
+        { count: 0, bytes: 0 }
+      );
+      var head = h2(
+        "div",
+        { className: "wbrs-trash-head" },
+        h2(
+          "span",
+          null,
+          batches === null ? "回收站" : String(batches.length) + " 个批次 · " + String(total.count) + " 项" + (total.bytes ? " · " + fmt.bytes(total.bytes) : "")
+        ),
+        h2("span", { className: "wbrs-grow" }),
+        h2(
+          "button",
+          {
+            type: "button",
+            className: "wb-btn ghost",
+            disabled: busy,
+            onClick: function() {
+              setMessage(null);
+              load();
+            }
+          },
+          "刷新"
+        )
+      );
+      var list;
+      if (error && !batches) {
+        list = null;
+      } else if (!batches) {
+        list = h2("p", { className: "wbrs-quiet" }, "读取中…");
+      } else if (batches.length === 0) {
+        list = h2(
+          "div",
+          { className: "wbrs-empty" },
+          h2("strong", null, "回收站是空的"),
+          h2("p", null, "删除的资源会先停在这里，确认后再彻底清掉。")
+        );
+      } else {
+        list = h2(
+          "div",
+          { className: "wbrs-trash-list" },
+          batches.map(function(b) {
+            return h2(
+              "div",
+              { key: b.batch, className: "wbrs-trash" },
+              h2("div", { className: "wbrs-trash-main" }, h2("strong", null, b.name), h2("span", null, metaOf(b))),
+              h2(
+                "span",
+                { className: "wbrs-inline" },
+                h2(
+                  "button",
+                  {
+                    type: "button",
+                    className: "wb-btn ghost",
+                    disabled: busy,
+                    onClick: function() {
+                      restore(b);
+                    }
+                  },
+                  "恢复"
+                ),
+                h2(
+                  "button",
+                  {
+                    type: "button",
+                    className: "wb-btn danger",
+                    disabled: busy,
+                    onClick: function() {
+                      setMessage(null);
+                      setPurging(b);
+                    }
+                  },
+                  "彻底删除"
+                )
+              )
+            );
+          })
+        );
+      }
+      return h2(
+        "div",
+        { className: "wbrs-trash-page" },
+        head,
+        error ? h2(
+          "div",
+          { className: "wbrs-inline" },
+          h2("span", { className: "wb-err" }, error),
+          h2(
+            "button",
+            {
+              type: "button",
+              className: "wb-btn ghost",
+              onClick: function() {
+                setError(null);
+                load();
+              }
+            },
+            "重试"
+          )
+        ) : null,
+        list,
+        message ? h2("div", { className: "wb-toast", role: "status" }, message) : null,
+        purging ? h2(dialogs.ConfirmDialog, {
+          api,
+          title: "彻底删除",
+          message: "「" + purging.name + "」及其 " + String(purging.count) + " 项将被永久删除，无法恢复。",
+          confirmText: "彻底删除",
+          action: "resources.purge",
+          args: { ids: [purging.batch], recursive: true },
+          onClose: function() {
+            setPurging(null);
+          },
+          onDone: function() {
+            setMessage("已彻底删除「" + purging.name + "」");
+            load();
+          }
+        }) : null
+      );
+    }
+    module2.exports = { TrashView };
   }
 });
 
@@ -35305,6 +35405,7 @@ var require_page = __commonJS({
     var CSS2 = require_styles4().CSS;
     var FilesView = require_wide2().FilesView;
     var SyncView = require_sync().SyncView;
+    var TrashView = require_trash().TrashView;
     var injected = false;
     function ensureStyle() {
       if (injected) return;
@@ -35313,14 +35414,16 @@ var require_page = __commonJS({
     }
     var TABS = [
       { key: "files", label: "资源" },
-      { key: "sync", label: "同步" }
+      { key: "sync", label: "同步" },
+      { key: "trash", label: "回收站" }
     ];
+    var VIEWS = { files: FilesView, sync: SyncView, trash: TrashView };
     function ResourcesPage(props) {
       ensureStyle();
       var tabState = React.useState("files");
       var tab = tabState[0];
       var setTab = tabState[1];
-      var Body = tab === "sync" ? SyncView : FilesView;
+      var Body = VIEWS[tab] || FilesView;
       return h2(
         "div",
         { className: "wb-root wbrs-page" },

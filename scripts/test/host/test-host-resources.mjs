@@ -13,6 +13,8 @@ import { importPath } from "../../../packages/shell/lib/resources/kernel/import.
 import { childrenOf, move, rename, remove, restore, purge, getRow } from "../../../packages/shell/lib/resources/kernel/tree.js";
 import { scan, collectGarbage } from "../../../packages/shell/lib/resources/kernel/scan.js";
 import { defaultMethodOf, openOptionsOf, openResource, setOpenPref } from "../../../packages/shell/lib/resources/kernel/open.js";
+import { configDecl } from "../../../packages/shell/lib/resources/config.js";
+import { HOST_CONFIG_BY_ID } from "../../../packages/shell/lib/actions/host/host-config-items.js";
 
 function sha256Of(path) {
   return createHash("sha256").update(readFileSync(path)).digest("hex");
@@ -285,4 +287,23 @@ test("未同步到本机的文件拒绝打开，目录不能按文件打开", as
   } finally {
     ctx.cleanup();
   }
+});
+
+test("资源配置包含双击未下载自动下载开关且默认关闭", () => {
+  const decl = configDecl();
+  const items = decl.nodes.flatMap((node) => node.children || []);
+  const item = items.find((it) => it.key === "ui.autoDownloadOnOpen");
+  assert.ok(item, "应声明 ui.autoDownloadOnOpen");
+  assert.equal(item.valueType, "boolean");
+  assert.equal(item.uiType, "switch");
+  assert.equal(item.default, false);
+});
+
+test("宿主配置白名单暴露 ui.autoDownloadOnOpen 且默认关闭", () => {
+  const item = HOST_CONFIG_BY_ID.get("ui.autoDownloadOnOpen");
+  assert.ok(item, "宿主配置应声明 ui.autoDownloadOnOpen");
+  assert.equal(item.type, "boolean");
+  assert.equal(item.uiType, "switch");
+  assert.equal(item.defaultValue, false);
+  assert.equal(item.group, "store.local");
 });
