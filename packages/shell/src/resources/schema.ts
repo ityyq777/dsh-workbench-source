@@ -133,6 +133,11 @@ CREATE TABLE IF NOT EXISTS resource_store_local (
   updated_at INTEGER NOT NULL,
   CHECK(id = 'default')
 );
+CREATE TABLE IF NOT EXISTS resource_open_pref (
+  ext TEXT PRIMARY KEY,
+  method TEXT NOT NULL,
+  updated_at INTEGER NOT NULL
+);
 `;
 
 /** 幂等建表：每次宿主启动跑一次。 */
@@ -149,4 +154,5 @@ export const RESOURCE_TABLES = [
   { name: "resource_op", persistence: "ephemeral" as const, label: "在途操作" },
   { name: "resource_origin_local", persistence: "ephemeral" as const, label: "原路径记忆" },
   { name: "resource_store_local", persistence: "ephemeral" as const, label: "本机库状态" },
+  { name: "resource_open_pref", persistence: "ephemeral" as const, label: "后缀默认打开方式" },
 ];

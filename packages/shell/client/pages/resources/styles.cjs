@@ -53,7 +53,7 @@ var CSS = [
 
   // 网格视图
   ".wbrs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;padding:12px;align-content:start;flex:1;min-height:0;overflow:auto}",
-  ".wbrs-tile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 10px;border:1px solid transparent;border-radius:10px;background:transparent;color:inherit;font:inherit;cursor:default;text-align:center;min-width:0}",
+  ".wbrs-tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 10px;border:1px solid transparent;border-radius:10px;background:transparent;color:inherit;font:inherit;cursor:default;text-align:center;min-width:0}",
   ".wbrs-tile:hover{background:color-mix(in oklab,currentColor 5%,transparent)}",
   ".wbrs-tile.sel{background:color-mix(in oklab,var(--wb-accent,#11a89b) 13%,transparent);border-color:color-mix(in oklab,var(--wb-accent,#11a89b) 55%,transparent)}",
   ".wbrs-tile-name{font-size:12.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
@@ -64,6 +64,25 @@ var CSS = [
   ".wbrs-empty strong{font-size:15px;font-weight:600}",
   ".wbrs-empty p{margin:0;font-size:12.5px;opacity:.6;max-width:46ch;line-height:1.6}",
   ".wbrs-status{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;opacity:.72;padding:0 2px}",
+  // 选择模式：工具栏开关、行/磁贴复选框、底部批量条
+  ".wbrs-sel-toggle{display:inline-flex;align-items:center;gap:5px}",
+  ".wbrs-check{flex:none;width:15px;height:15px;margin:0;accent-color:var(--wb-accent,#11a89b);cursor:pointer}",
+  ".wbrs-tile .wbrs-check{position:absolute;top:8px;left:8px}",
+  ".wbrs-selbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 10px;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-card,var(--wb-surface));font-size:12.5px}",
+
+  // 「打开方式」对话框
+  ".wbrs-open-list{display:flex;flex-direction:column;gap:6px}",
+  ".wbrs-open-item{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:1px solid var(--wb-line);border-radius:9px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}",
+  ".wbrs-open-item:hover{background:color-mix(in oklab,currentColor 5%,transparent)}",
+  ".wbrs-open-item.on{border-color:color-mix(in oklab,var(--wb-accent,#11a89b) 55%,transparent);background:color-mix(in oklab,var(--wb-accent,#11a89b) 10%,transparent)}",
+  ".wbrs-open-item:disabled{opacity:.55;cursor:default}",
+  ".wbrs-open-radio{flex:none;box-sizing:border-box;width:14px;height:14px;border-radius:50%;border:1px solid var(--wb-line);display:inline-flex;align-items:center;justify-content:center}",
+  ".wbrs-open-item.on .wbrs-open-radio{border-color:var(--wb-accent,#11a89b)}",
+  ".wbrs-open-item.on .wbrs-open-radio::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--wb-accent,#11a89b)}",
+  ".wbrs-open-text{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}",
+  ".wbrs-open-text strong{font-size:13px;font-weight:600}",
+  ".wbrs-open-hint{font-size:11.5px;opacity:.58;line-height:1.5}",
+  ".wbrs-check-row{display:flex;align-items:center;gap:7px;font-size:12.5px;cursor:pointer}",
 
   // 右键菜单
   ".wbrs-menu{position:fixed;z-index:80;min-width:180px;padding:4px;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-card,var(--wb-surface));box-shadow:0 12px 30px color-mix(in oklab,currentColor 16%,transparent)}",

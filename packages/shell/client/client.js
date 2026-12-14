@@ -32896,7 +32896,7 @@ var require_styles4 = __commonJS({
       ".wbrs-dim{font-size:12px;opacity:.62;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
       // 网格视图
       ".wbrs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;padding:12px;align-content:start;flex:1;min-height:0;overflow:auto}",
-      ".wbrs-tile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 10px;border:1px solid transparent;border-radius:10px;background:transparent;color:inherit;font:inherit;cursor:default;text-align:center;min-width:0}",
+      ".wbrs-tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 10px;border:1px solid transparent;border-radius:10px;background:transparent;color:inherit;font:inherit;cursor:default;text-align:center;min-width:0}",
       ".wbrs-tile:hover{background:color-mix(in oklab,currentColor 5%,transparent)}",
       ".wbrs-tile.sel{background:color-mix(in oklab,var(--wb-accent,#11a89b) 13%,transparent);border-color:color-mix(in oklab,var(--wb-accent,#11a89b) 55%,transparent)}",
       ".wbrs-tile-name{font-size:12.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
@@ -32906,6 +32906,24 @@ var require_styles4 = __commonJS({
       ".wbrs-empty strong{font-size:15px;font-weight:600}",
       ".wbrs-empty p{margin:0;font-size:12.5px;opacity:.6;max-width:46ch;line-height:1.6}",
       ".wbrs-status{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;opacity:.72;padding:0 2px}",
+      // 选择模式：工具栏开关、行/磁贴复选框、底部批量条
+      ".wbrs-sel-toggle{display:inline-flex;align-items:center;gap:5px}",
+      ".wbrs-check{flex:none;width:15px;height:15px;margin:0;accent-color:var(--wb-accent,#11a89b);cursor:pointer}",
+      ".wbrs-tile .wbrs-check{position:absolute;top:8px;left:8px}",
+      ".wbrs-selbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 10px;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-card,var(--wb-surface));font-size:12.5px}",
+      // 「打开方式」对话框
+      ".wbrs-open-list{display:flex;flex-direction:column;gap:6px}",
+      ".wbrs-open-item{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:1px solid var(--wb-line);border-radius:9px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}",
+      ".wbrs-open-item:hover{background:color-mix(in oklab,currentColor 5%,transparent)}",
+      ".wbrs-open-item.on{border-color:color-mix(in oklab,var(--wb-accent,#11a89b) 55%,transparent);background:color-mix(in oklab,var(--wb-accent,#11a89b) 10%,transparent)}",
+      ".wbrs-open-item:disabled{opacity:.55;cursor:default}",
+      ".wbrs-open-radio{flex:none;box-sizing:border-box;width:14px;height:14px;border-radius:50%;border:1px solid var(--wb-line);display:inline-flex;align-items:center;justify-content:center}",
+      ".wbrs-open-item.on .wbrs-open-radio{border-color:var(--wb-accent,#11a89b)}",
+      ".wbrs-open-item.on .wbrs-open-radio::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--wb-accent,#11a89b)}",
+      ".wbrs-open-text{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}",
+      ".wbrs-open-text strong{font-size:13px;font-weight:600}",
+      ".wbrs-open-hint{font-size:11.5px;opacity:.58;line-height:1.5}",
+      ".wbrs-check-row{display:flex;align-items:center;gap:7px;font-size:12.5px;cursor:pointer}",
       // 右键菜单
       ".wbrs-menu{position:fixed;z-index:80;min-width:180px;padding:4px;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-card,var(--wb-surface));box-shadow:0 12px 30px color-mix(in oklab,currentColor 16%,transparent)}",
       ".wbrs-menu-item{display:flex;width:100%;align-items:center;gap:8px;border:0;background:transparent;color:inherit;font:inherit;font-size:12.5px;padding:7px 10px;border-radius:6px;cursor:pointer;text-align:left}",
@@ -33306,6 +33324,33 @@ var init_archive = __esm({
   }
 });
 
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/square-check-big.mjs
+var square_check_big_exports = {};
+__export(square_check_big_exports, {
+  __iconData: () => __iconData69,
+  default: () => SquareCheckBig
+});
+var __iconData69, SquareCheckBig;
+var init_square_check_big = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/square-check-big.mjs"() {
+    init_createLucideIcon();
+    __iconData69 = {
+      name: "square-check-big",
+      size: 24,
+      node: [
+        [
+          "path",
+          { d: "M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344", key: "2acyp4" }
+        ],
+        ["path", { d: "m9 11 3 3L22 4", key: "1pflzl" }]
+      ],
+      aliases: ["check-square"]
+    };
+    __iconData69.node;
+    SquareCheckBig = createLucideIcon(__iconData69);
+  }
+});
+
 // packages/shell/client/pages/resources/icons.cjs
 var require_icons3 = __commonJS({
   "packages/shell/client/pages/resources/icons.cjs"(exports2, module2) {
@@ -33321,7 +33366,8 @@ var require_icons3 = __commonJS({
       sync: (init_refresh_cw(), __toCommonJS(refresh_cw_exports)).default,
       list: (init_list(), __toCommonJS(list_exports)).default,
       grid: (init_layout_grid(), __toCommonJS(layout_grid_exports)).default,
-      "chevron-left": (init_chevron_left(), __toCommonJS(chevron_left_exports)).default
+      "chevron-left": (init_chevron_left(), __toCommonJS(chevron_left_exports)).default,
+      select: (init_square_check_big(), __toCommonJS(square_check_big_exports)).default
     }, { fallback: "file", classNameAppend: true, tabIcon: true });
     module2.exports = { Icon: set.Icon, ICONS: set.ICONS, tabIcon: set.tabIcon };
   }
@@ -33990,6 +34036,142 @@ var require_preview = __commonJS({
   }
 });
 
+// packages/shell/client/pages/resources/openwith.cjs
+var require_openwith = __commonJS({
+  "packages/shell/client/pages/resources/openwith.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h2 = React.createElement;
+    var D = require_dialog();
+    function normExt(ext) {
+      return String(ext || "").toLowerCase().replace(/^\.+/, "");
+    }
+    function extLabel(ext) {
+      return ext ? "后缀 ." + ext + " 的文件" : "没有扩展名的文件";
+    }
+    function OpenWithDialog(props) {
+      var item = props.item || {};
+      var methods = props.methods && props.methods.length ? props.methods : [{ id: "preview", label: "内置预览", hint: "" }];
+      var ext = normExt(item.ext);
+      var current = props.currentDefault || "";
+      var methodState = React.useState(current || methods[0].id);
+      var method = methodState[0];
+      var setMethod = methodState[1];
+      var rememberState = React.useState(false);
+      var remember = rememberState[0];
+      var setRemember = rememberState[1];
+      var busyState = React.useState(false);
+      var busy = busyState[0];
+      var setBusy = busyState[1];
+      var errorState = React.useState(null);
+      var error = errorState[0];
+      var setError = errorState[1];
+      var clearingState = React.useState(false);
+      var clearing = clearingState[0];
+      var setClearing = clearingState[1];
+      function labelOf(id) {
+        var hit = methods.filter(function(m) {
+          return m.id === id;
+        })[0];
+        return hit ? hit.label : id;
+      }
+      function submit() {
+        if (busy || !method) return;
+        setBusy(true);
+        setError(null);
+        Promise.resolve().then(function() {
+          return props.onOpen(method, remember);
+        }).then(function() {
+          props.onClose();
+        }).catch(function(e) {
+          setBusy(false);
+          setError(e && e.message || "打开失败");
+        });
+      }
+      function clearDefault() {
+        if (clearing) return;
+        setClearing(true);
+        setError(null);
+        Promise.resolve().then(function() {
+          return props.onClearDefault && props.onClearDefault();
+        }).catch(function(e) {
+          setError(e && e.message || "清除失败");
+        }).then(function() {
+          setClearing(false);
+        });
+      }
+      var footer = h2(
+        React.Fragment,
+        null,
+        h2("button", { type: "button", className: "wb-btn ghost", disabled: busy, onClick: props.onClose }, "取消"),
+        h2("button", { type: "button", className: "wb-btn", disabled: busy || !method, onClick: submit }, busy ? "打开中…" : "打开")
+      );
+      return h2(
+        D.Modal,
+        { title: "打开方式 · " + (item.name || ""), onClose: props.onClose, busy, footer },
+        h2(
+          "div",
+          { className: "wbrs-stack" },
+          h2(
+            "div",
+            { className: "wbrs-open-list", role: "radiogroup", "aria-label": "打开方式" },
+            methods.map(function(m) {
+              var active = method === m.id;
+              return h2(
+                "button",
+                {
+                  key: m.id,
+                  type: "button",
+                  role: "radio",
+                  "aria-checked": active,
+                  className: "wbrs-open-item" + (active ? " on" : ""),
+                  disabled: busy,
+                  onClick: function() {
+                    setMethod(m.id);
+                  }
+                },
+                h2("span", { className: "wbrs-open-radio", "aria-hidden": "true" }),
+                h2(
+                  "span",
+                  { className: "wbrs-open-text" },
+                  h2("strong", null, m.label),
+                  m.hint ? h2("span", { className: "wbrs-open-hint" }, m.hint) : null
+                ),
+                m.id === current ? h2("span", { className: "wbrs-badge ok" }, "默认") : null
+              );
+            })
+          ),
+          h2(
+            "label",
+            { className: "wbrs-check-row" },
+            h2("input", {
+              type: "checkbox",
+              checked: remember,
+              disabled: busy || method === current,
+              onChange: function(e) {
+                setRemember(e.target.checked);
+              }
+            }),
+            h2("span", null, "以后都用这种方式打开" + extLabel(ext))
+          ),
+          current && current !== method ? h2(
+            "div",
+            { className: "wbrs-inline" },
+            h2("span", { className: "wbrs-quiet" }, "当前默认：" + labelOf(current)),
+            h2(
+              "button",
+              { type: "button", className: "wb-btn ghost", disabled: busy || clearing, onClick: clearDefault },
+              clearing ? "清除中…" : "清除默认"
+            )
+          ) : current && current === method ? h2("span", { className: "wbrs-quiet" }, "当前默认：" + labelOf(current)) : null,
+          error ? h2("div", { className: "wb-err" }, error) : null
+        )
+      );
+    }
+    module2.exports = { OpenWithDialog, normExt };
+  }
+});
+
 // packages/shell/client/pages/resources/wide.cjs
 var require_wide2 = __commonJS({
   "packages/shell/client/pages/resources/wide.cjs"(exports2, module2) {
@@ -34001,6 +34183,7 @@ var require_wide2 = __commonJS({
     var Icon2 = require_icons3().Icon;
     var dialogs = require_dialogs();
     var Preview = require_preview();
+    var OpenWith = require_openwith();
     function badgeOf(item) {
       if (item.kind === "dir") return null;
       if (item.blobState === "local") return { tone: "ok", text: "已同步" };
@@ -34070,10 +34253,27 @@ var require_wide2 = __commonJS({
       var menuState = React.useState(null);
       var menu = menuState[0];
       var setMenu = menuState[1];
+      var selModeState = React.useState(false);
+      var selectionMode = selModeState[0];
+      var setSelectionMode = selModeState[1];
+      var openWithState = React.useState(null);
+      var openWith = openWithState[0];
+      var setOpenWith = openWithState[1];
+      var openOptsState = React.useState({ methods: [], prefs: {} });
+      var openOpts = openOptsState[0];
+      var setOpenOpts = openOptsState[1];
       React.useEffect(function() {
         store.loadStore().then(function(s) {
           if (s.state === "ready") store.loadTree("0", []);
         });
+        var alive = true;
+        store.call("resources.openOptions", {}).then(function(r) {
+          if (alive) setOpenOpts({ methods: r && r.methods || [], prefs: r && r.prefs || {} });
+        }).catch(function() {
+        });
+        return function() {
+          alive = false;
+        };
       }, []);
       React.useEffect(function() {
         if (!menu) return void 0;
@@ -34102,10 +34302,66 @@ var require_wide2 = __commonJS({
         var trail = state.trail.slice(0, -1);
         store.loadTree(trail.length ? trail[trail.length - 1].id : "0", trail);
       }
+      function prefOf(item) {
+        return openOpts.prefs[OpenWith.normExt(item.ext)] || "";
+      }
+      function invokeOpen(item, method, remember) {
+        return store.call("resources.open", { id: item.id, method, remember: !!remember }).then(function(r) {
+          if (remember) {
+            var ext = OpenWith.normExt(r && r.ext != null ? r.ext : item.ext);
+            var used = r && r.method || method;
+            setOpenOpts(function(old) {
+              var prefs = Object.assign({}, old.prefs);
+              if (used) prefs[ext] = used;
+              else delete prefs[ext];
+              return Object.assign({}, old, { prefs });
+            });
+          }
+          if (r && r.method === "preview") setPreview(item);
+          else if (r && r.method === "browser" && r.url) window.open(r.url, "_blank", "noopener");
+          else if (r && r.method === "system") store.setMessage("已用系统应用打开：" + item.name);
+          return r;
+        });
+      }
       function open(item) {
         if (item.kind === "dir") return store.open(item);
-        if (item.blobState === "local") return setPreview(item);
-        return syncOne(item);
+        if (item.blobState !== "local") return syncOne(item);
+        var dflt = prefOf(item);
+        if (dflt) {
+          return invokeOpen(item, dflt, false).catch(function(e) {
+            store.setError(e && e.message || "打开失败");
+          });
+        }
+        setOpenWith(item);
+        return Promise.resolve();
+      }
+      function openWithDialog(item) {
+        if (item.kind !== "file") return store.open(item);
+        if (item.blobState !== "local") return syncOne(item);
+        setOpenWith(item);
+        return Promise.resolve();
+      }
+      function toggleSelectionMode() {
+        if (selectionMode) {
+          setSelectionMode(false);
+          store.clearSelection();
+        } else {
+          setSelectionMode(true);
+        }
+      }
+      function clickItem(item, e) {
+        if (selectionMode) return store.toggle(item.id);
+        if (item.kind === "dir" && !(e.metaKey || e.ctrlKey)) return store.open(item);
+        selectOnly(item, e.metaKey || e.ctrlKey);
+        return void 0;
+      }
+      function queueSelected(action) {
+        return store.call("resources.cloud", { action, ids: store.selectedIds }).then(function(r) {
+          store.setMessage((action === "toLocal" ? "已排队下载 " : "已排队上传 ") + (r.queued || 0) + " 个");
+          store.clearSelection();
+        }).catch(function(e) {
+          store.setError(e && e.message || "操作失败");
+        });
       }
       function syncOne(item) {
         store.call("resources.cloud", { action: "toLocal", ids: [item.id] }).then(function(r) {
@@ -34131,6 +34387,9 @@ var require_wide2 = __commonJS({
       var info = state.store;
       var items = sortItems(state.items, sort);
       var selected = store.selectedIds;
+      var selectedItems = items.filter(function(i) {
+        return state.selected[i.id];
+      });
       if (!state.loading && info && info.state !== "ready") {
         return h2(
           "div",
@@ -34262,24 +34521,47 @@ var require_wide2 = __commonJS({
           "div",
           { className: "wbrs-grid" },
           items.map(function(item) {
-            return h2(
-              "button",
-              {
-                key: item.id,
-                type: "button",
-                className: "wbrs-tile" + (state.selected[item.id] ? " sel" : ""),
-                onClick: function(e) {
-                  if (item.kind === "dir" && !(e.metaKey || e.ctrlKey)) return open(item);
-                  selectOnly(item, e.metaKey || e.ctrlKey);
-                },
-                onDoubleClick: function() {
-                  open(item);
-                },
-                onContextMenu: function(e) {
-                  openMenu(e, item);
-                },
-                title: item.name
+            var tileProps = {
+              key: item.id,
+              className: "wbrs-tile" + (state.selected[item.id] ? " sel" : ""),
+              onClick: function(e) {
+                clickItem(item, e);
               },
+              onDoubleClick: function() {
+                if (!selectionMode) open(item);
+              },
+              onContextMenu: function(e) {
+                openMenu(e, item);
+              },
+              title: item.name
+            };
+            if (selectionMode) {
+              tileProps.role = "button";
+              tileProps.tabIndex = 0;
+              tileProps.onKeyDown = function(e) {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  store.toggle(item.id);
+                }
+              };
+            } else {
+              tileProps.type = "button";
+            }
+            return h2(
+              selectionMode ? "div" : "button",
+              tileProps,
+              selectionMode ? h2("input", {
+                type: "checkbox",
+                className: "wbrs-check",
+                checked: !!state.selected[item.id],
+                "aria-label": "选择 " + item.name,
+                onClick: function(e) {
+                  e.stopPropagation();
+                },
+                onChange: function() {
+                  store.toggle(item.id);
+                }
+              }) : null,
               h2("span", { className: "wbrs-ico" + (item.kind === "dir" ? " dir" : "") }, h2(Icon2, { name: iconOf(item), size: 34 })),
               h2("span", { className: "wbrs-tile-name" }, item.name),
               h2("span", { className: "wbrs-tile-meta" }, item.kind === "dir" ? "目录" : fmt.bytes(item.size)),
@@ -34338,22 +34620,33 @@ var require_wide2 = __commonJS({
                 tabIndex: 0,
                 className: "wbrs-row" + (state.selected[item.id] ? " sel" : ""),
                 onClick: function(e) {
-                  if (item.kind === "dir" && !(e.metaKey || e.ctrlKey)) return open(item);
-                  selectOnly(item, e.metaKey || e.ctrlKey);
+                  clickItem(item, e);
                 },
                 onDoubleClick: function() {
-                  open(item);
+                  if (!selectionMode) open(item);
                 },
                 onContextMenu: function(e) {
                   openMenu(e, item);
                 },
                 onKeyDown: function(e) {
-                  if (e.key === "Enter") open(item);
+                  if (e.key === "Enter" && !selectionMode) open(item);
                 }
               },
               h2(
                 "span",
                 { className: "wbrs-name" },
+                selectionMode ? h2("input", {
+                  type: "checkbox",
+                  className: "wbrs-check",
+                  checked: !!state.selected[item.id],
+                  "aria-label": "选择 " + item.name,
+                  onClick: function(e) {
+                    e.stopPropagation();
+                  },
+                  onChange: function() {
+                    store.toggle(item.id);
+                  }
+                }) : null,
                 h2("span", { className: "wbrs-ico" + (item.kind === "dir" ? " dir" : "") }, h2(Icon2, { name: iconOf(item), size: 17 })),
                 h2("span", { className: "wbrs-text" }, item.name),
                 item.note ? h2("span", { className: "wbrs-sub" }, item.note) : null
@@ -34443,6 +34736,17 @@ var require_wide2 = __commonJS({
           h2("button", { type: "button", className: "wb-btn", onClick: function() {
             setDialog("import");
           } }, "导入"),
+          h2(
+            "button",
+            {
+              type: "button",
+              className: "wb-btn " + (selectionMode ? "wbrs-sel-toggle on" : "wbrs-sel-toggle ghost"),
+              "aria-pressed": selectionMode,
+              onClick: toggleSelectionMode
+            },
+            h2(Icon2, { name: "select", size: 13 }),
+            selectionMode ? "退出选择" : "选择"
+          ),
           h2("button", { type: "button", className: "wb-btn ghost", onClick: function() {
             setDialog("mkdir");
           } }, "新建目录"),
@@ -34455,13 +34759,36 @@ var require_wide2 = __commonJS({
         ),
         state.error ? h2("div", { className: "wb-err" }, state.error) : null,
         body,
+        selectionMode && selected.length ? h2(
+          "div",
+          { className: "wbrs-selbar", role: "toolbar", "aria-label": "批量操作" },
+          h2("b", null, "已选 " + selected.length + " 项"),
+          h2("button", { type: "button", className: "wb-btn ghost", onClick: function() {
+            queueSelected("toLocal");
+          } }, "同步到本机"),
+          h2("button", { type: "button", className: "wb-btn ghost", onClick: function() {
+            queueSelected("toCloud");
+          } }, "上传"),
+          h2("button", { type: "button", className: "wb-btn ghost", onClick: function() {
+            setDialog({ move: { ids: selected } });
+          } }, "移动"),
+          h2(
+            "button",
+            { type: "button", className: "wb-btn danger", onClick: function() {
+              setDialog({ del: { ids: selected, label: selected.length + " 项" } });
+            } },
+            "删除"
+          ),
+          h2("span", { className: "wbrs-grow" }),
+          h2("button", { type: "button", className: "wb-btn ghost", onClick: store.clearSelection }, "清空")
+        ) : null,
         h2(
           "div",
           { className: "wbrs-status" },
           h2("span", null, state.items.length + " 项"),
           selected.length ? h2("span", null, "已选 " + selected.length + " 项") : null,
           h2("span", { className: "wbrs-grow" }),
-          selected.length ? h2(
+          selected.length && !selectionMode ? h2(
             "span",
             { className: "wbrs-inline" },
             h2(
@@ -34470,10 +34797,7 @@ var require_wide2 = __commonJS({
                 type: "button",
                 className: "wb-btn ghost",
                 onClick: function() {
-                  store.call("resources.cloud", { action: "toLocal", ids: selected }).then(function(r) {
-                    store.setMessage("已排队下载 " + (r.queued || 0) + " 个");
-                    store.clearSelection();
-                  });
+                  queueSelected("toLocal");
                 }
               },
               "同步到本机"
@@ -34484,10 +34808,7 @@ var require_wide2 = __commonJS({
                 type: "button",
                 className: "wb-btn ghost",
                 onClick: function() {
-                  store.call("resources.cloud", { action: "toCloud", ids: selected }).then(function(r) {
-                    store.setMessage("已排队上传 " + (r.queued || 0) + " 个");
-                    store.clearSelection();
-                  });
+                  queueSelected("toCloud");
                 }
               },
               "上传"
@@ -34519,14 +34840,23 @@ var require_wide2 = __commonJS({
                 type: "button",
                 className: "wbrs-menu-item",
                 onClick: function() {
-                  var one = items.filter(function(i) {
-                    return state.selected[i.id];
-                  })[0];
+                  var one = selectedItems[0];
                   if (one) open(one);
                 }
               },
               "打开"
             ),
+            selectedItems.length === 1 && selectedItems[0].kind === "file" ? h2(
+              "button",
+              {
+                type: "button",
+                className: "wbrs-menu-item",
+                onClick: function() {
+                  openWithDialog(selectedItems[0]);
+                }
+              },
+              "打开方式…"
+            ) : null,
             h2(
               "button",
               {
@@ -34534,9 +34864,7 @@ var require_wide2 = __commonJS({
                 className: "wbrs-menu-item",
                 onClick: function() {
                   setDialog({
-                    rename: { id: selected[0], name: (items.filter(function(i) {
-                      return i.id === selected[0];
-                    })[0] || {}).name || "" }
+                    rename: { id: selected[0], name: (selectedItems[0] || {}).name || "" }
                   });
                 }
               },
@@ -34551,10 +34879,7 @@ var require_wide2 = __commonJS({
                 type: "button",
                 className: "wbrs-menu-item",
                 onClick: function() {
-                  store.call("resources.cloud", { action: "toLocal", ids: selected }).then(function(r) {
-                    store.setMessage("已排队下载 " + (r.queued || 0) + " 个");
-                    store.clearSelection();
-                  });
+                  queueSelected("toLocal");
                 }
               },
               "同步到本机"
@@ -34565,10 +34890,7 @@ var require_wide2 = __commonJS({
                 type: "button",
                 className: "wbrs-menu-item",
                 onClick: function() {
-                  store.call("resources.cloud", { action: "toCloud", ids: selected }).then(function(r) {
-                    store.setMessage("已排队上传 " + (r.queued || 0) + " 个");
-                    store.clearSelection();
-                  });
+                  queueSelected("toCloud");
                 }
               },
               "上传到云端"
@@ -34588,6 +34910,29 @@ var require_wide2 = __commonJS({
           )
         ) : null,
         dialogNode,
+        openWith ? h2(OpenWith.OpenWithDialog, {
+          item: openWith,
+          methods: openOpts.methods,
+          currentDefault: openOpts.prefs[OpenWith.normExt(openWith.ext)] || "",
+          onOpen: function(method, remember) {
+            return invokeOpen(openWith, method, remember);
+          },
+          onClearDefault: function() {
+            var ext = OpenWith.normExt(openWith.ext);
+            return store.call("resources.setOpenPref", { ext, method: "" }).then(function(r) {
+              setOpenOpts(function(old) {
+                var prefs = Object.assign({}, old.prefs);
+                delete prefs[ext];
+                return Object.assign({}, old, { prefs });
+              });
+              store.setMessage("已清除" + (ext ? " ." + ext : "无扩展名") + " 的默认打开方式");
+              return r;
+            });
+          },
+          onClose: function() {
+            setOpenWith(null);
+          }
+        }) : null,
         preview ? h2(Preview.PreviewDialog, {
           item: preview,
           onClose: function() {

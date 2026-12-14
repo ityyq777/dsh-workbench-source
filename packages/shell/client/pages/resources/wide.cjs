@@ -14,6 +14,7 @@ var fmt = require("./format.cjs");
 var Icon = require("./icons.cjs").Icon;
 var dialogs = require("./dialogs.cjs");
 var Preview = require("./preview.cjs");
+var OpenWith = require("./openwith.cjs");
 
 function badgeOf(item) {
   if (item.kind === "dir") return null;
@@ -89,11 +90,32 @@ function FilesView(props) {
   var menuState = React.useState(null);
   var menu = menuState[0];
   var setMenu = menuState[1];
+  var selModeState = React.useState(false);
+  var selectionMode = selModeState[0];
+  var setSelectionMode = selModeState[1];
+  var openWithState = React.useState(null);
+  var openWith = openWithState[0];
+  var setOpenWith = openWithState[1];
+  var openOptsState = React.useState({ methods: [], prefs: {} });
+  var openOpts = openOptsState[0];
+  var setOpenOpts = openOptsState[1];
 
   React.useEffect(function () {
     store.loadStore().then(function (s) {
       if (s.state === "ready") store.loadTree("0", []);
     });
+    var alive = true;
+    store
+      .call("resources.openOptions", {})
+      .then(function (r) {
+        if (alive) setOpenOpts({ methods: (r && r.methods) || [], prefs: (r && r.prefs) || {} });
+      })
+      .catch(function () {
+        /* 打开方式列表读不到时双击会退回弹窗，由弹窗里再提示错误 */
+      });
+    return function () {
+      alive = false;
+    };
   }, []);
 
   React.useEffect(function () {
@@ -128,10 +150,75 @@ function FilesView(props) {
     store.loadTree(trail.length ? trail[trail.length - 1].id : "0", trail);
   }
 
+  function prefOf(item) {
+    return openOpts.prefs[OpenWith.normExt(item.ext)] || "";
+  }
+
+  function invokeOpen(item, method, remember) {
+    return store.call("resources.open", { id: item.id, method: method, remember: !!remember }).then(function (r) {
+      if (remember) {
+        var ext = OpenWith.normExt(r && r.ext != null ? r.ext : item.ext);
+        var used = (r && r.method) || method;
+        setOpenOpts(function (old) {
+          var prefs = Object.assign({}, old.prefs);
+          if (used) prefs[ext] = used;
+          else delete prefs[ext];
+          return Object.assign({}, old, { prefs: prefs });
+        });
+      }
+      if (r && r.method === "preview") setPreview(item);
+      else if (r && r.method === "browser" && r.url) window.open(r.url, "_blank", "noopener");
+      else if (r && r.method === "system") store.setMessage("已用系统应用打开：" + item.name);
+      return r;
+    });
+  }
+
   function open(item) {
     if (item.kind === "dir") return store.open(item);
-    if (item.blobState === "local") return setPreview(item);
-    return syncOne(item);
+    if (item.blobState !== "local") return syncOne(item);
+    var dflt = prefOf(item);
+    if (dflt) {
+      return invokeOpen(item, dflt, false).catch(function (e) {
+        store.setError((e && e.message) || "打开失败");
+      });
+    }
+    setOpenWith(item);
+    return Promise.resolve();
+  }
+
+  function openWithDialog(item) {
+    if (item.kind !== "file") return store.open(item);
+    if (item.blobState !== "local") return syncOne(item);
+    setOpenWith(item);
+    return Promise.resolve();
+  }
+
+  function toggleSelectionMode() {
+    if (selectionMode) {
+      setSelectionMode(false);
+      store.clearSelection();
+    } else {
+      setSelectionMode(true);
+    }
+  }
+
+  function clickItem(item, e) {
+    if (selectionMode) return store.toggle(item.id);
+    if (item.kind === "dir" && !(e.metaKey || e.ctrlKey)) return store.open(item);
+    selectOnly(item, e.metaKey || e.ctrlKey);
+    return undefined;
+  }
+
+  function queueSelected(action) {
+    return store
+      .call("resources.cloud", { action: action, ids: store.selectedIds })
+      .then(function (r) {
+        store.setMessage((action === "toLocal" ? "已排队下载 " : "已排队上传 ") + (r.queued || 0) + " 个");
+        store.clearSelection();
+      })
+      .catch(function (e) {
+        store.setError((e && e.message) || "操作失败");
+      });
   }
 
   function syncOne(item) {
@@ -164,6 +251,9 @@ function FilesView(props) {
   var info = state.store;
   var items = sortItems(state.items, sort);
   var selected = store.selectedIds;
+  var selectedItems = items.filter(function (i) {
+    return state.selected[i.id];
+  });
 
   // 库不可用（根目录被移走、权限不足、布局不符）时先给恢复入口，不显示空列表。
   if (!state.loading && info && info.state !== "ready") {
@@ -298,24 +388,49 @@ function FilesView(props) {
       "div",
       { className: "wbrs-grid" },
       items.map(function (item) {
-        return h(
-          "button",
-          {
-            key: item.id,
-            type: "button",
-            className: "wbrs-tile" + (state.selected[item.id] ? " sel" : ""),
-            onClick: function (e) {
-              if (item.kind === "dir" && !(e.metaKey || e.ctrlKey)) return open(item);
-              selectOnly(item, e.metaKey || e.ctrlKey);
-            },
-            onDoubleClick: function () {
-              open(item);
-            },
-            onContextMenu: function (e) {
-              openMenu(e, item);
-            },
-            title: item.name,
+        var tileProps = {
+          key: item.id,
+          className: "wbrs-tile" + (state.selected[item.id] ? " sel" : ""),
+          onClick: function (e) {
+            clickItem(item, e);
           },
+          onDoubleClick: function () {
+            if (!selectionMode) open(item);
+          },
+          onContextMenu: function (e) {
+            openMenu(e, item);
+          },
+          title: item.name,
+        };
+        if (selectionMode) {
+          tileProps.role = "button";
+          tileProps.tabIndex = 0;
+          tileProps.onKeyDown = function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              store.toggle(item.id);
+            }
+          };
+        } else {
+          tileProps.type = "button";
+        }
+        return h(
+          selectionMode ? "div" : "button",
+          tileProps,
+          selectionMode
+            ? h("input", {
+                type: "checkbox",
+                className: "wbrs-check",
+                checked: !!state.selected[item.id],
+                "aria-label": "选择 " + item.name,
+                onClick: function (e) {
+                  e.stopPropagation();
+                },
+                onChange: function () {
+                  store.toggle(item.id);
+                },
+              })
+            : null,
           h("span", { className: "wbrs-ico" + (item.kind === "dir" ? " dir" : "") }, h(Icon, { name: iconOf(item), size: 34 })),
           h("span", { className: "wbrs-tile-name" }, item.name),
           h("span", { className: "wbrs-tile-meta" }, item.kind === "dir" ? "目录" : fmt.bytes(item.size)),
@@ -374,22 +489,35 @@ function FilesView(props) {
             tabIndex: 0,
             className: "wbrs-row" + (state.selected[item.id] ? " sel" : ""),
             onClick: function (e) {
-              if (item.kind === "dir" && !(e.metaKey || e.ctrlKey)) return open(item);
-              selectOnly(item, e.metaKey || e.ctrlKey);
+              clickItem(item, e);
             },
             onDoubleClick: function () {
-              open(item);
+              if (!selectionMode) open(item);
             },
             onContextMenu: function (e) {
               openMenu(e, item);
             },
             onKeyDown: function (e) {
-              if (e.key === "Enter") open(item);
+              if (e.key === "Enter" && !selectionMode) open(item);
             },
           },
           h(
             "span",
             { className: "wbrs-name" },
+            selectionMode
+              ? h("input", {
+                  type: "checkbox",
+                  className: "wbrs-check",
+                  checked: !!state.selected[item.id],
+                  "aria-label": "选择 " + item.name,
+                  onClick: function (e) {
+                    e.stopPropagation();
+                  },
+                  onChange: function () {
+                    store.toggle(item.id);
+                  },
+                })
+              : null,
             h("span", { className: "wbrs-ico" + (item.kind === "dir" ? " dir" : "") }, h(Icon, { name: iconOf(item), size: 17 })),
             h("span", { className: "wbrs-text" }, item.name),
             item.note ? h("span", { className: "wbrs-sub" }, item.note) : null,
@@ -469,19 +597,47 @@ function FilesView(props) {
         ),
       ),
       h("button", { type: "button", className: "wb-btn", onClick: function () { setDialog("import"); } }, "导入"),
+      h(
+        "button",
+        {
+          type: "button",
+          className: "wb-btn " + (selectionMode ? "wbrs-sel-toggle on" : "wbrs-sel-toggle ghost"),
+          "aria-pressed": selectionMode,
+          onClick: toggleSelectionMode,
+        },
+        h(Icon, { name: "select", size: 13 }),
+        selectionMode ? "退出选择" : "选择",
+      ),
       h("button", { type: "button", className: "wb-btn ghost", onClick: function () { setDialog("mkdir"); } }, "新建目录"),
       h("button", { type: "button", className: "wb-btn ghost", onClick: function () { setShowTrash(true); } }, "回收站"),
       h("button", { type: "button", className: "wb-btn ghost", onClick: function () { setShowSettings(true); } }, "设置"),
     ),
     state.error ? h("div", { className: "wb-err" }, state.error) : null,
     body,
+    selectionMode && selected.length
+      ? h(
+          "div",
+          { className: "wbrs-selbar", role: "toolbar", "aria-label": "批量操作" },
+          h("b", null, "已选 " + selected.length + " 项"),
+          h("button", { type: "button", className: "wb-btn ghost", onClick: function () { queueSelected("toLocal"); } }, "同步到本机"),
+          h("button", { type: "button", className: "wb-btn ghost", onClick: function () { queueSelected("toCloud"); } }, "上传"),
+          h("button", { type: "button", className: "wb-btn ghost", onClick: function () { setDialog({ move: { ids: selected } }); } }, "移动"),
+          h(
+            "button",
+            { type: "button", className: "wb-btn danger", onClick: function () { setDialog({ del: { ids: selected, label: selected.length + " 项" } }); } },
+            "删除",
+          ),
+          h("span", { className: "wbrs-grow" }),
+          h("button", { type: "button", className: "wb-btn ghost", onClick: store.clearSelection }, "清空"),
+        )
+      : null,
     h(
       "div",
       { className: "wbrs-status" },
       h("span", null, state.items.length + " 项"),
       selected.length ? h("span", null, "已选 " + selected.length + " 项") : null,
       h("span", { className: "wbrs-grow" }),
-      selected.length
+      selected.length && !selectionMode
         ? h(
             "span",
             { className: "wbrs-inline" },
@@ -491,10 +647,7 @@ function FilesView(props) {
                 type: "button",
                 className: "wb-btn ghost",
                 onClick: function () {
-                  store.call("resources.cloud", { action: "toLocal", ids: selected }).then(function (r) {
-                    store.setMessage("已排队下载 " + (r.queued || 0) + " 个");
-                    store.clearSelection();
-                  });
+                  queueSelected("toLocal");
                 },
               },
               "同步到本机",
@@ -505,10 +658,7 @@ function FilesView(props) {
                 type: "button",
                 className: "wb-btn ghost",
                 onClick: function () {
-                  store.call("resources.cloud", { action: "toCloud", ids: selected }).then(function (r) {
-                    store.setMessage("已排队上传 " + (r.queued || 0) + " 个");
-                    store.clearSelection();
-                  });
+                  queueSelected("toCloud");
                 },
               },
               "上传",
@@ -537,12 +687,25 @@ function FilesView(props) {
                     type: "button",
                     className: "wbrs-menu-item",
                     onClick: function () {
-                      var one = items.filter(function (i) { return state.selected[i.id]; })[0];
+                      var one = selectedItems[0];
                       if (one) open(one);
                     },
                   },
                   "打开",
                 ),
+                selectedItems.length === 1 && selectedItems[0].kind === "file"
+                  ? h(
+                      "button",
+                      {
+                        type: "button",
+                        className: "wbrs-menu-item",
+                        onClick: function () {
+                          openWithDialog(selectedItems[0]);
+                        },
+                      },
+                      "打开方式…",
+                    )
+                  : null,
                 h(
                   "button",
                   {
@@ -550,7 +713,7 @@ function FilesView(props) {
                     className: "wbrs-menu-item",
                     onClick: function () {
                       setDialog({
-                        rename: { id: selected[0], name: (items.filter(function (i) { return i.id === selected[0]; })[0] || {}).name || "" },
+                        rename: { id: selected[0], name: (selectedItems[0] || {}).name || "" },
                       });
                     },
                   },
@@ -563,10 +726,7 @@ function FilesView(props) {
                     type: "button",
                     className: "wbrs-menu-item",
                     onClick: function () {
-                      store.call("resources.cloud", { action: "toLocal", ids: selected }).then(function (r) {
-                        store.setMessage("已排队下载 " + (r.queued || 0) + " 个");
-                        store.clearSelection();
-                      });
+                      queueSelected("toLocal");
                     },
                   },
                   "同步到本机",
@@ -577,10 +737,7 @@ function FilesView(props) {
                     type: "button",
                     className: "wbrs-menu-item",
                     onClick: function () {
-                      store.call("resources.cloud", { action: "toCloud", ids: selected }).then(function (r) {
-                        store.setMessage("已排队上传 " + (r.queued || 0) + " 个");
-                        store.clearSelection();
-                      });
+                      queueSelected("toCloud");
                     },
                   },
                   "上传到云端",
@@ -599,6 +756,31 @@ function FilesView(props) {
         )
       : null,
     dialogNode,
+    openWith
+      ? h(OpenWith.OpenWithDialog, {
+          item: openWith,
+          methods: openOpts.methods,
+          currentDefault: openOpts.prefs[OpenWith.normExt(openWith.ext)] || "",
+          onOpen: function (method, remember) {
+            return invokeOpen(openWith, method, remember);
+          },
+          onClearDefault: function () {
+            var ext = OpenWith.normExt(openWith.ext);
+            return store.call("resources.setOpenPref", { ext: ext, method: "" }).then(function (r) {
+              setOpenOpts(function (old) {
+                var prefs = Object.assign({}, old.prefs);
+                delete prefs[ext];
+                return Object.assign({}, old, { prefs: prefs });
+              });
+              store.setMessage("已清除" + (ext ? " ." + ext : "无扩展名") + " 的默认打开方式");
+              return r;
+            });
+          },
+          onClose: function () {
+            setOpenWith(null);
+          },
+        })
+      : null,
     preview
       ? h(Preview.PreviewDialog, {
           item: preview,

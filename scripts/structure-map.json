@@ -435,6 +435,7 @@
         "resources/kernel/cloud.ts": "resources/kernel/cloud.ts",
         "resources/kernel/import.ts": "resources/kernel/import.ts",
         "resources/kernel/names.ts": "resources/kernel/names.ts",
+        "resources/kernel/open.ts": "resources/kernel/open.ts",
         "resources/kernel/origin.ts": "resources/kernel/origin.ts",
         "resources/kernel/scan.ts": "resources/kernel/scan.ts",
         "resources/kernel/store.ts": "resources/kernel/store.ts",
@@ -871,6 +872,7 @@
         "pages/resources/dialog.cjs": "pages/resources/dialog.cjs",
         "pages/resources/dialogs.cjs": "pages/resources/dialogs.cjs",
         "pages/resources/preview.cjs": "pages/resources/preview.cjs",
+        "pages/resources/openwith.cjs": "pages/resources/openwith.cjs",
         "pages/resources/sync.cjs": "pages/resources/sync.cjs"
       }
     }

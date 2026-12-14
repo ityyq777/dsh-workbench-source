@@ -13,6 +13,7 @@ var set = icons.create("wbrs", {
   list: require("lucide-react/icons/list").default,
   grid: require("lucide-react/icons/layout-grid").default,
   "chevron-left": require("lucide-react/icons/chevron-left").default,
+  select: require("lucide-react/icons/square-check-big").default,
 }, { fallback: "file", classNameAppend: true, tabIcon: true });
 
 module.exports = { Icon: set.Icon, ICONS: set.ICONS, tabIcon: set.tabIcon };

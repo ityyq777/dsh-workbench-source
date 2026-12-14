@@ -12,6 +12,7 @@ import { initRoot } from "../../../packages/shell/lib/resources/kernel/store.js"
 import { importPath } from "../../../packages/shell/lib/resources/kernel/import.js";
 import { childrenOf, move, rename, remove, restore, purge, getRow } from "../../../packages/shell/lib/resources/kernel/tree.js";
 import { scan, collectGarbage } from "../../../packages/shell/lib/resources/kernel/scan.js";
+import { defaultMethodOf, openOptionsOf, openResource, setOpenPref } from "../../../packages/shell/lib/resources/kernel/open.js";
 
 function sha256Of(path) {
   return createHash("sha256").update(readFileSync(path)).digest("hex");
@@ -194,6 +195,93 @@ test("列表按关键字与本机状态过滤", async () => {
       .prepare("SELECT COUNT(*) n FROM resource r LEFT JOIN resource_blob b ON b.sha256=r.sha256 WHERE r.deleted_at IS NULL AND b.sha256 IS NULL")
       .get();
     assert.equal(Number(remote.n), 0);
+  } finally {
+    ctx.cleanup();
+  }
+});
+
+test("默认打开方式按后缀保存、清除，open 按默认方式返回", async () => {
+  const ctx = setup();
+  try {
+    await importPath(ctx.api, { sourcePath: makeFile(ctx.sourceDir, "note.txt", "hello"), mode: "copy" });
+    const row = childrenOf(ctx.db, "0")[0];
+    setOpenPref(ctx.api, { ext: ".TXT", method: "preview" });
+    assert.equal(defaultMethodOf(ctx.api, "txt"), "preview");
+    const opts = openOptionsOf(ctx.api, { ext: "txt" });
+    assert.equal(opts.default, "preview");
+    assert.equal(opts.prefs.txt, "preview");
+    assert.deepEqual(opts.methods.map((m) => m.id), ["preview", "browser", "system"]);
+    const preview = await openResource(ctx.api, { id: row.id });
+    assert.equal(preview.method, "preview");
+    setOpenPref(ctx.api, { ext: "txt", method: "browser" });
+    const browser = await openResource(ctx.api, { id: row.id });
+    assert.equal(browser.method, "browser");
+    assert.equal(browser.url, "/workbench/api/resources/content?id=" + encodeURIComponent(row.id));
+    setOpenPref(ctx.api, { ext: "txt", method: "" });
+    assert.equal(defaultMethodOf(ctx.api, "txt"), "");
+    await assert.rejects(
+      () => openResource(ctx.api, { id: row.id }),
+      (e) => e.code === "need_method",
+    );
+    await assert.rejects(
+      () => openResource(ctx.api, { id: row.id, method: "bad" }),
+      (e) => e.code === "bad_method",
+    );
+  } finally {
+    ctx.cleanup();
+  }
+});
+
+test("系统打开物化带原文件名的硬链接，remember 写入默认方式", async () => {
+  const ctx = setup();
+  try {
+    const content = "system open content";
+    await importPath(ctx.api, { sourcePath: makeFile(ctx.sourceDir, "report.v1.txt", content), mode: "copy" });
+    const row = childrenOf(ctx.db, "0")[0];
+    const launched = [];
+    ctx.api.openLauncher = async (file) => launched.push(file);
+    setOpenPref(ctx.api, { ext: "txt", method: "system" });
+    const r = await openResource(ctx.api, { id: row.id });
+    assert.equal(r.method, "system");
+    assert.equal(r.path, join(ctx.root, "open-cache", row.id, "report.v1.txt"));
+    assert.equal(launched[0], r.path);
+    assert.ok(existsSync(r.path), "应物化出带原后缀的临时文件");
+    assert.equal(readFileSync(r.path, "utf8"), content);
+    const objPath = join(ctx.root, "objects", row.sha256.slice(0, 2), row.sha256.slice(2, 4), row.sha256);
+    assert.equal(statSync(r.path).ino, statSync(objPath).ino, "同卷时用硬链接，不复制字节");
+    const remembered = await openResource(ctx.api, { id: row.id, method: "browser", remember: true });
+    assert.equal(remembered.method, "browser");
+    assert.equal(defaultMethodOf(ctx.api, "txt"), "browser");
+  } finally {
+    ctx.cleanup();
+  }
+});
+
+test("未同步到本机的文件拒绝打开，目录不能按文件打开", async () => {
+  const ctx = setup();
+  try {
+    await importPath(ctx.api, { sourcePath: makeFile(ctx.sourceDir, "remote.txt", "r"), mode: "copy" });
+    const row = childrenOf(ctx.db, "0")[0];
+    rmSync(join(ctx.root, "objects", row.sha256.slice(0, 2), row.sha256.slice(2, 4), row.sha256));
+    await scan(ctx.api, { mode: "manual" });
+    await assert.rejects(
+      () => openResource(ctx.api, { id: row.id, method: "preview" }),
+      (e) => e.code === "not_local",
+    );
+    const dir = ctx.db.prepare("SELECT id FROM resource WHERE kind='dir' LIMIT 1").get();
+    let dirId = dir && dir.id;
+    if (!dirId) {
+      ctx.db
+        .prepare(
+          "INSERT INTO resource(id,parent_id,path,sort,depth,name,name_key,kind,ext,size,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+        )
+        .run("dir-1", "0", "/dir-1/", 0, 0, "文件夹", "文件夹", "dir", "", null, Date.now(), Date.now());
+      dirId = "dir-1";
+    }
+    await assert.rejects(
+      () => openResource(ctx.api, { id: dirId, method: "preview" }),
+      (e) => e.code === "not_file",
+    );
   } finally {
     ctx.cleanup();
   }

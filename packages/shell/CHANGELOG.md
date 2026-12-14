@@ -1,7 +1,22 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.40.4（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.41.0（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.41.0 — 2026-12-14
+
+资源页支持类似文件管理器的打开交互与选择模式。
+
+- 后端新增 `resources/kernel/open.ts` 与 `resource_open_pref` 本机表：按文件后缀记住默认打开方式
+  （内置预览 / 浏览器打开 / 系统默认应用）；系统打开把对象硬链接到库根 `open-cache/<id>/<原文件名>`
+  后交给系统应用，跨卷时退回复制。
+- 新增 action：`resources.openOptions`、`resources.setOpenPref`、`resources.open`（`system` 方式可通过
+  注入的 `openLauncher` 测试）；`resources.capabilities` 的表清单与说明同步。
+- 客户端：双击文件按后缀默认方式打开，未设置时弹出新增的 `openwith.cjs`「打开方式」对话框，可记住默认或
+  清除默认；右键菜单新增「打开方式…」入口。工具栏新增「选择」开关，列表与网格显示复选框，选择模式下禁用
+  双击打开，底部批量条提供同步到本机/上传/移动/删除/清空，交互口径参考任务模块。
+- 测试：`scripts/test/host/test-host-resources.mjs` 覆盖后缀偏好的保存/清除、`open` 各方式返回与错误码、
+  system 硬链接物化与 `remember`；结构映射与设计文档同步，宿主版本 0.41.0。
 
 ## 0.40.4 — 2026-12-14
 
