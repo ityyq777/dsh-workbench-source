@@ -28,6 +28,20 @@
  */
 var React = require("react");
 var h = React.createElement;
+// 浮层门户：分阶段弹窗的 `.wbctl-dialog` 带 backdrop-filter，且对话框 overflow:hidden，
+// 固定定位的菜单留在弹窗里时坐标原点是弹窗盒子，还会被弹窗裁掉。挂到最近的 `.wb-root`
+// 既能逃出弹窗的包含块与裁剪，又保留 `--wb-*` 主题 token；取不到或宿主没暴露 react-dom 时
+// 退回内联渲染（功能不丢，只是位置按下面的包含块换算来兜底）。
+var reactDom = null;
+try {
+  // 用变量取 require：写成字面量 require("react-dom") 时，测试里的 esbuild 会把整份
+  // react-dom 打进产物（它们的 external 只有 react）。运行时仍走宿主共享模块表。
+  var req = typeof require === "function" ? require : null;
+  reactDom = req ? req("react-dom") : null;
+} catch (e) {
+  reactDom = null;
+}
+var createPortal = reactDom && typeof reactDom.createPortal === "function" ? reactDom.createPortal : null;
 
 var UID = 0;
 var MENU_MAX_HEIGHT = 280;
@@ -122,6 +136,35 @@ function normalize(options) {
   });
 }
 
+// 固定定位的坐标原点不是视口，而是最近一个会建立「固定定位包含块」的祖先：
+// transform / perspective / filter / backdrop-filter / contain 都会抢走它。
+// 返回该祖先，没有则返回 null（视口为原点）。
+function fixedContainingBlock(node) {
+  if (!node || typeof window === "undefined" || typeof window.getComputedStyle !== "function") return null;
+  var parent = node.parentElement;
+  while (parent && parent.nodeType === 1) {
+    if (parent.tagName === "HTML" || parent.tagName === "BODY") return null;
+    var cs = window.getComputedStyle(parent);
+    var will = cs.willChange || "";
+    if (
+      cs.transform !== "none" ||
+      cs.perspective !== "none" ||
+      cs.filter !== "none" ||
+      (cs.backdropFilter && cs.backdropFilter !== "none") ||
+      (cs.webkitBackdropFilter && cs.webkitBackdropFilter !== "none") ||
+      will.indexOf("transform") >= 0 ||
+      will.indexOf("filter") >= 0 ||
+      will.indexOf("perspective") >= 0 ||
+      (cs.contain && cs.contain !== "none") ||
+      (cs.containerType && cs.containerType !== "normal")
+    ) {
+      return parent;
+    }
+    parent = parent.parentElement;
+  }
+  return null;
+}
+
 function Select(props) {
   ensureStyles();
   var options = props.options !== undefined ? normalize(props.options) : collectOptions(props.children, []);
@@ -171,6 +214,13 @@ function Select(props) {
     var up = below < Math.min(height, 120) && above > below;
     var top = up ? Math.max(8, box.top - gap - height) : Math.min(box.bottom + gap, (window.innerHeight || 0) - height - 8);
     var left = Math.min(Math.max(8, box.left), Math.max(8, (window.innerWidth || 0) - width - 8));
+    // 上面算的是视口坐标；菜单的定位坐标系若被祖先抢走，要换算成包含块本地坐标。
+    var cb = fixedContainingBlock(menuRef.current || el);
+    if (cb && cb.getBoundingClientRect) {
+      var origin = cb.getBoundingClientRect();
+      top -= origin.top;
+      left -= origin.left;
+    }
     setRect({ top: top, left: left, width: width, maxHeight: height });
   }, [options.length, props.menuMinWidth]);
 
@@ -302,6 +352,57 @@ function Select(props) {
     ? { top: rect.top + "px", left: rect.left + "px", width: rect.width + "px", maxHeight: rect.maxHeight + "px" }
     : { top: 0, left: -9999, width: 0, maxHeight: MENU_MAX_HEIGHT };
 
+  // 菜单优先挂到最近的 `.wb-root`（逃出弹窗的 backdrop-filter 包含块与 overflow:hidden 裁剪）；
+  // 找不到或没有 portal 能力时退回内联渲染。
+  var portalHost = null;
+  if (open && triggerRef.current && typeof triggerRef.current.closest === "function") {
+    portalHost = triggerRef.current.closest(".wb-root");
+  }
+  var menu = open
+    ? h(
+        "div",
+        {
+          ref: menuRef,
+          className: "wbdd-menu",
+          role: "listbox",
+          id: idRef.current + "-list",
+          "aria-label": props.ariaLabel || props.label || undefined,
+          style: menuStyle,
+        },
+        options.length === 0
+          ? h("div", { className: "wbdd-empty" }, props.emptyText || "没有可选项")
+          : options.map(function (option, index) {
+              return h(
+                "div",
+                {
+                  key: idRef.current + "-" + index,
+                  id: idRef.current + "-" + index,
+                  role: "option",
+                  "data-value": option.value,
+                  "aria-selected": option.value === value ? "true" : "false",
+                  "aria-disabled": option.disabled ? "true" : undefined,
+                  className:
+                    "wbdd-opt" +
+                    (index === active ? " wbdd-opt--active" : "") +
+                    (option.value === value ? " wbdd-opt--selected" : "") +
+                    (option.disabled ? " wbdd-opt--disabled" : ""),
+                  onMouseDown: function (event) {
+                    event.preventDefault();
+                  },
+                  onMouseEnter: function () {
+                    setActive(index);
+                  },
+                  onClick: function () {
+                    choose(index);
+                  },
+                },
+                option.label
+              );
+            })
+      )
+    : null;
+  var menuNode = menu && portalHost && createPortal ? createPortal(menu, portalHost) : menu;
+
   return h(
     "span",
     { className: "wbdd" },
@@ -332,49 +433,7 @@ function Select(props) {
       selectedLabel || placeholder,
       h("span", { className: "wbdd-chev", "aria-hidden": "true" })
     ),
-    open
-      ? h(
-          "div",
-          {
-            ref: menuRef,
-            className: "wbdd-menu",
-            role: "listbox",
-            id: idRef.current + "-list",
-            "aria-label": props.ariaLabel || props.label || undefined,
-            style: menuStyle,
-          },
-          options.length === 0
-            ? h("div", { className: "wbdd-empty" }, props.emptyText || "没有可选项")
-            : options.map(function (option, index) {
-                return h(
-                  "div",
-                  {
-                    key: idRef.current + "-" + index,
-                    id: idRef.current + "-" + index,
-                    role: "option",
-                    "data-value": option.value,
-                    "aria-selected": option.value === value ? "true" : "false",
-                    "aria-disabled": option.disabled ? "true" : undefined,
-                    className:
-                      "wbdd-opt" +
-                      (index === active ? " wbdd-opt--active" : "") +
-                      (option.value === value ? " wbdd-opt--selected" : "") +
-                      (option.disabled ? " wbdd-opt--disabled" : ""),
-                    onMouseDown: function (event) {
-                      event.preventDefault();
-                    },
-                    onMouseEnter: function () {
-                      setActive(index);
-                    },
-                    onClick: function () {
-                      choose(index);
-                    },
-                  },
-                  option.label
-                );
-              })
-        )
-      : null
+    menuNode
   );
 }
 
