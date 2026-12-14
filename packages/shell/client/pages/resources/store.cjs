@@ -74,17 +74,10 @@ function useStore(api) {
         });
         return loadTree(item.id);
       }
-      if (item.blobState !== "local") {
-        return call("resources.cloud", { action: "toLocal", ids: [item.id] }).then(function () {
-          setState(function (s) {
-            return Object.assign({}, s, { message: "已加入下载队列，完成后可打开" });
-          });
-        });
-      }
-      window.open("/workbench/api/resources/content?id=" + encodeURIComponent(item.id), "_blank");
+      // 文件由资源页的宽档视图按系统应用打开方式处理，这里只负责进入目录。
       return Promise.resolve();
     },
-    [call, loadTree],
+    [loadTree],
   );
 
   var toggle = React.useCallback(function (id) {

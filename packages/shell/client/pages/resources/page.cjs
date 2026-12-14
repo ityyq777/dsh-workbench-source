@@ -1,7 +1,7 @@
 "use strict";
 /**
  * 宿主「资源」页：文件树、字节同步与回收站都是宿主内置能力（与事件队列、自动化同类），
- * 不再是子插件视图。页内三个页签共用宿主页签样式，内容槽自己管滚动。
+ * 不再是子插件视图。页内四个页签共用宿主页签样式，内容槽自己管滚动。
  */
 var React = require("react");
 var h = React.createElement;
@@ -9,6 +9,7 @@ var CSS = require("./styles.cjs").CSS;
 var FilesView = require("./wide.cjs").FilesView;
 var SyncView = require("./sync.cjs").SyncView;
 var TrashView = require("./trash.cjs").TrashView;
+var OpenPrefsView = require("./openprefs.cjs").OpenPrefsView;
 
 var injected = false;
 function ensureStyle() {
@@ -21,11 +22,12 @@ var TABS = [
   { key: "files", label: "资源" },
   { key: "sync", label: "同步" },
   { key: "trash", label: "回收站" },
+  { key: "openprefs", label: "默认打开方式" },
 ];
 
 // 页签与视图一一对应：切换页签即挂载目标视图、卸载旧视图，数据每次进入重取，
 // 因此从回收站恢复或彻底删除后切回「资源」即可看到最新状态。
-var VIEWS = { files: FilesView, sync: SyncView, trash: TrashView };
+var VIEWS = { files: FilesView, sync: SyncView, trash: TrashView, openprefs: OpenPrefsView };
 
 function ResourcesPage(props) {
   ensureStyle();

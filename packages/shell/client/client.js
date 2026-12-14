@@ -5495,7 +5495,7 @@ var require_sticky_bar = __commonJS({
   "packages/addons/lib/sticky-bar.cjs"(exports2, module2) {
     "use strict";
     var quickMenu = require_quick_menu();
-    var keyboard2 = require_keyboard_inset();
+    var keyboard = require_keyboard_inset();
     var BAR_HEIGHT = 56;
     var MAX_VISIBLE = 3;
     var STYLES = [
@@ -5546,7 +5546,7 @@ var require_sticky_bar = __commonJS({
     function LiveBar(props) {
       var h2 = props.h;
       var React = props.React;
-      var inset = keyboard2.useKeyboardInset(React);
+      var inset = keyboard.useKeyboardInset(React);
       var split = splitActions(props.actions, props.maxVisible);
       var anchorState = React.useState(null);
       var anchor = anchorState[0], setAnchor = anchorState[1];
@@ -6699,412 +6699,6 @@ var require_styles3 = __commonJS({
   }
 });
 
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/house.mjs
-var house_exports = {};
-__export(house_exports, {
-  __iconData: () => __iconData2,
-  default: () => House
-});
-var __iconData2, House;
-var init_house = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/house.mjs"() {
-    init_createLucideIcon();
-    __iconData2 = {
-      name: "house",
-      size: 24,
-      node: [
-        ["path", { d: "M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8", key: "5wwlr5" }],
-        [
-          "path",
-          {
-            d: "M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z",
-            key: "r6nss1"
-          }
-        ]
-      ],
-      aliases: ["home"]
-    };
-    __iconData2.node;
-    House = createLucideIcon(__iconData2);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/palette.mjs
-var palette_exports = {};
-__export(palette_exports, {
-  __iconData: () => __iconData3,
-  default: () => Palette
-});
-var __iconData3, Palette;
-var init_palette = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/palette.mjs"() {
-    init_createLucideIcon();
-    __iconData3 = {
-      name: "palette",
-      size: 24,
-      node: [
-        [
-          "path",
-          {
-            d: "M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z",
-            key: "e79jfc"
-          }
-        ],
-        ["circle", { cx: "13.5", cy: "6.5", r: ".5", fill: "currentColor", key: "1okk4w" }],
-        ["circle", { cx: "17.5", cy: "10.5", r: ".5", fill: "currentColor", key: "f64h9f" }],
-        ["circle", { cx: "6.5", cy: "12.5", r: ".5", fill: "currentColor", key: "qy21gx" }],
-        ["circle", { cx: "8.5", cy: "7.5", r: ".5", fill: "currentColor", key: "fotxhn" }]
-      ]
-    };
-    __iconData3.node;
-    Palette = createLucideIcon(__iconData3);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/user-cog.mjs
-var user_cog_exports = {};
-__export(user_cog_exports, {
-  __iconData: () => __iconData4,
-  default: () => UserCog
-});
-var __iconData4, UserCog;
-var init_user_cog = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/user-cog.mjs"() {
-    init_createLucideIcon();
-    __iconData4 = {
-      name: "user-cog",
-      size: 24,
-      node: [
-        ["path", { d: "M10 15H6a4 4 0 0 0-4 4v2", key: "1nfge6" }],
-        ["path", { d: "m14.305 16.53.923-.382", key: "1itpsq" }],
-        ["path", { d: "m15.228 13.852-.923-.383", key: "eplpkm" }],
-        ["path", { d: "m16.852 12.228-.383-.923", key: "13v3q0" }],
-        ["path", { d: "m16.852 17.772-.383.924", key: "1i8mnm" }],
-        ["path", { d: "m19.148 12.228.383-.923", key: "1q8j1v" }],
-        ["path", { d: "m19.53 18.696-.382-.924", key: "vk1qj3" }],
-        ["path", { d: "m20.772 13.852.924-.383", key: "n880s0" }],
-        ["path", { d: "m20.772 16.148.924.383", key: "1g6xey" }],
-        ["circle", { cx: "18", cy: "15", r: "3", key: "gjjjvw" }],
-        ["circle", { cx: "9", cy: "7", r: "4", key: "nufk8" }]
-      ]
-    };
-    __iconData4.node;
-    UserCog = createLucideIcon(__iconData4);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/shield-check.mjs
-var shield_check_exports = {};
-__export(shield_check_exports, {
-  __iconData: () => __iconData5,
-  default: () => ShieldCheck
-});
-var __iconData5, ShieldCheck;
-var init_shield_check = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/shield-check.mjs"() {
-    init_createLucideIcon();
-    __iconData5 = {
-      name: "shield-check",
-      size: 24,
-      node: [
-        [
-          "path",
-          {
-            d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
-            key: "oel41y"
-          }
-        ],
-        ["path", { d: "m9 12 2 2 4-4", key: "dzmm74" }]
-      ]
-    };
-    __iconData5.node;
-    ShieldCheck = createLucideIcon(__iconData5);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/inbox.mjs
-var inbox_exports = {};
-__export(inbox_exports, {
-  __iconData: () => __iconData6,
-  default: () => Inbox
-});
-var __iconData6, Inbox;
-var init_inbox = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/inbox.mjs"() {
-    init_createLucideIcon();
-    __iconData6 = {
-      name: "inbox",
-      size: 24,
-      node: [
-        ["polyline", { points: "22 12 16 12 14 15 10 15 8 12 2 12", key: "o97t9d" }],
-        [
-          "path",
-          {
-            d: "M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z",
-            key: "oot6mr"
-          }
-        ]
-      ]
-    };
-    __iconData6.node;
-    Inbox = createLucideIcon(__iconData6);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/zap.mjs
-var zap_exports = {};
-__export(zap_exports, {
-  __iconData: () => __iconData7,
-  default: () => Zap
-});
-var __iconData7, Zap;
-var init_zap = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/zap.mjs"() {
-    init_createLucideIcon();
-    __iconData7 = {
-      name: "zap",
-      size: 24,
-      node: [
-        [
-          "path",
-          {
-            d: "M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z",
-            key: "1v7up4"
-          }
-        ]
-      ]
-    };
-    __iconData7.node;
-    Zap = createLucideIcon(__iconData7);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hard-drive.mjs
-var hard_drive_exports = {};
-__export(hard_drive_exports, {
-  __iconData: () => __iconData8,
-  default: () => HardDrive
-});
-var __iconData8, HardDrive;
-var init_hard_drive = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hard-drive.mjs"() {
-    init_createLucideIcon();
-    __iconData8 = {
-      name: "hard-drive",
-      size: 24,
-      node: [
-        ["path", { d: "M10 16h.01", key: "1bzywj" }],
-        [
-          "path",
-          {
-            d: "M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z",
-            key: "18tbho"
-          }
-        ],
-        ["path", { d: "M21.946 12.013H2.054", key: "zqlbp7" }],
-        ["path", { d: "M6 16h.01", key: "1pmjb7" }]
-      ]
-    };
-    __iconData8.node;
-    HardDrive = createLucideIcon(__iconData8);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/package.mjs
-var package_exports = {};
-__export(package_exports, {
-  __iconData: () => __iconData9,
-  default: () => Package
-});
-var __iconData9, Package;
-var init_package = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/package.mjs"() {
-    init_createLucideIcon();
-    __iconData9 = {
-      name: "package",
-      size: 24,
-      node: [
-        [
-          "path",
-          {
-            d: "M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z",
-            key: "1a0edw"
-          }
-        ],
-        ["path", { d: "M12 22V12", key: "d0xqtd" }],
-        ["polyline", { points: "3.29 7 12 12 20.71 7", key: "ousv84" }],
-        ["path", { d: "m7.5 4.27 9 5.15", key: "1c824w" }]
-      ]
-    };
-    __iconData9.node;
-    Package = createLucideIcon(__iconData9);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layout-grid.mjs
-var layout_grid_exports = {};
-__export(layout_grid_exports, {
-  __iconData: () => __iconData10,
-  default: () => LayoutGrid
-});
-var __iconData10, LayoutGrid;
-var init_layout_grid = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layout-grid.mjs"() {
-    init_createLucideIcon();
-    __iconData10 = {
-      name: "layout-grid",
-      size: 24,
-      node: [
-        ["rect", { width: "7", height: "7", x: "3", y: "3", rx: "1", key: "1g98yp" }],
-        ["rect", { width: "7", height: "7", x: "14", y: "3", rx: "1", key: "6d4xhi" }],
-        ["rect", { width: "7", height: "7", x: "14", y: "14", rx: "1", key: "nxv5o0" }],
-        ["rect", { width: "7", height: "7", x: "3", y: "14", rx: "1", key: "1bb6yr" }]
-      ]
-    };
-    __iconData10.node;
-    LayoutGrid = createLucideIcon(__iconData10);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/database.mjs
-var database_exports = {};
-__export(database_exports, {
-  __iconData: () => __iconData11,
-  default: () => Database
-});
-var __iconData11, Database;
-var init_database = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/database.mjs"() {
-    init_createLucideIcon();
-    __iconData11 = {
-      name: "database",
-      size: 24,
-      node: [
-        ["ellipse", { cx: "12", cy: "5", rx: "9", ry: "3", key: "msslwz" }],
-        ["path", { d: "M3 5V19A9 3 0 0 0 21 19V5", key: "1wlel7" }],
-        ["path", { d: "M3 12A9 3 0 0 0 21 12", key: "mv7ke4" }]
-      ]
-    };
-    __iconData11.node;
-    Database = createLucideIcon(__iconData11);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/sliders-horizontal.mjs
-var sliders_horizontal_exports = {};
-__export(sliders_horizontal_exports, {
-  __iconData: () => __iconData12,
-  default: () => SlidersHorizontal
-});
-var __iconData12, SlidersHorizontal;
-var init_sliders_horizontal = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/sliders-horizontal.mjs"() {
-    init_createLucideIcon();
-    __iconData12 = {
-      name: "sliders-horizontal",
-      size: 24,
-      node: [
-        ["path", { d: "M10 5H3", key: "1qgfaw" }],
-        ["path", { d: "M12 19H3", key: "yhmn1j" }],
-        ["path", { d: "M14 3v4", key: "1sua03" }],
-        ["path", { d: "M16 17v4", key: "1q0r14" }],
-        ["path", { d: "M21 12h-9", key: "1o4lsq" }],
-        ["path", { d: "M21 19h-5", key: "1rlt1p" }],
-        ["path", { d: "M21 5h-7", key: "1oszz2" }],
-        ["path", { d: "M8 10v4", key: "tgpxqk" }],
-        ["path", { d: "M8 12H3", key: "a7s4jb" }]
-      ]
-    };
-    __iconData12.node;
-    SlidersHorizontal = createLucideIcon(__iconData12);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/scroll-text.mjs
-var scroll_text_exports = {};
-__export(scroll_text_exports, {
-  __iconData: () => __iconData13,
-  default: () => ScrollText
-});
-var __iconData13, ScrollText;
-var init_scroll_text = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/scroll-text.mjs"() {
-    init_createLucideIcon();
-    __iconData13 = {
-      name: "scroll-text",
-      size: 24,
-      node: [
-        ["path", { d: "M15 12h-5", key: "r7krc0" }],
-        ["path", { d: "M15 8h-5", key: "1khuty" }],
-        ["path", { d: "M19 17V5a2 2 0 0 0-2-2H4", key: "zz82l3" }],
-        [
-          "path",
-          {
-            d: "M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3",
-            key: "1ph1d7"
-          }
-        ]
-      ]
-    };
-    __iconData13.node;
-    ScrollText = createLucideIcon(__iconData13);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/refresh-cw.mjs
-var refresh_cw_exports = {};
-__export(refresh_cw_exports, {
-  __iconData: () => __iconData14,
-  default: () => RefreshCw
-});
-var __iconData14, RefreshCw;
-var init_refresh_cw = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/refresh-cw.mjs"() {
-    init_createLucideIcon();
-    __iconData14 = {
-      name: "refresh-cw",
-      size: 24,
-      node: [
-        ["path", { d: "M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8", key: "v9h5vc" }],
-        ["path", { d: "M21 3v5h-5", key: "1q7to0" }],
-        ["path", { d: "M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16", key: "3uifl3" }],
-        ["path", { d: "M8 16H3v5", key: "1cv678" }]
-      ]
-    };
-    __iconData14.node;
-    RefreshCw = createLucideIcon(__iconData14);
-  }
-});
-
-// packages/shell/client/host/host-icons.cjs
-var require_host_icons = __commonJS({
-  "packages/shell/client/host/host-icons.cjs"(exports2, module2) {
-    "use strict";
-    var ICONS = {
-      // 首页与主题页是 内置页里最早进注册表的两页，图标一直缺登记，
-      // 导致视图总览与「工作台管理」卡只看得到标题首字母。这里补齐后，
-      // 两处都按路由 id 取图标，不再有任何一处走首字母兜底。
-      home: (init_house(), __toCommonJS(house_exports)).default,
-      theme: (init_palette(), __toCommonJS(palette_exports)).default,
-      roles: (init_user_cog(), __toCommonJS(user_cog_exports)).default,
-      actions: (init_shield_check(), __toCommonJS(shield_check_exports)).default,
-      queue: (init_inbox(), __toCommonJS(inbox_exports)).default,
-      automation: (init_zap(), __toCommonJS(zap_exports)).default,
-      resources: (init_hard_drive(), __toCommonJS(hard_drive_exports)).default,
-      addons: (init_package(), __toCommonJS(package_exports)).default,
-      views: (init_layout_grid(), __toCommonJS(layout_grid_exports)).default,
-      data: (init_database(), __toCommonJS(database_exports)).default,
-      config: (init_sliders_horizontal(), __toCommonJS(sliders_horizontal_exports)).default,
-      audit: (init_scroll_text(), __toCommonJS(scroll_text_exports)).default,
-      account: (init_refresh_cw(), __toCommonJS(refresh_cw_exports)).default
-    };
-    function hostIcon(key) {
-      return key && ICONS[key] || null;
-    }
-    module2.exports = { ICONS, hostIcon };
-  }
-});
-
 // packages/shell/client/parts/panellist-icon.cjs
 var require_panellist_icon = __commonJS({
   "packages/shell/client/parts/panellist-icon.cjs"(exports2, module2) {
@@ -7170,6 +6764,3361 @@ var require_addon_nav = __commonJS({
           return false;
         }
       };
+    };
+  }
+});
+
+// packages/addons/lib/icon-toggle.cjs
+var require_icon_toggle = __commonJS({
+  "packages/addons/lib/icon-toggle.cjs"(exports2, module2) {
+    "use strict";
+    var ICON_TOGGLE_STYLES = [
+      ".wbctl-icon-toggle{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:26px;height:26px;padding:0;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--wb-muted);font:inherit;line-height:1;cursor:pointer;flex:none;opacity:.72;transition:background .12s ease,color .12s ease,border-color .12s ease,opacity .12s ease}",
+      ".wbctl-icon-toggle:hover:not(:disabled){opacity:1;background:color-mix(in oklab,var(--wb-accent) 12%,transparent);color:var(--wb-accent)}",
+      ".wbctl-icon-toggle[aria-pressed=true]{opacity:1;background:color-mix(in oklab,var(--wb-accent) 18%,transparent);border-color:color-mix(in oklab,var(--wb-accent) 46%,transparent);color:var(--wb-accent)}",
+      ".wbctl-icon-toggle[aria-pressed=true]:hover:not(:disabled){background:color-mix(in oklab,var(--wb-accent) 24%,transparent)}",
+      ".wbctl-icon-toggle:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+      ".wbctl-icon-toggle:disabled{opacity:.4;cursor:not-allowed}",
+      "@media (prefers-reduced-motion:reduce){.wbctl-icon-toggle{transition:none}}"
+    ];
+    function pickIcon(props) {
+      if (props.icon) return props.icon;
+      if (typeof props.Icon === "function" && props.name) {
+        return props.h(props.Icon, { name: props.name, size: props.iconSize || 14 });
+      }
+      return null;
+    }
+    function IconToggle(props) {
+      var h2 = props.h;
+      var on = props.on === true || props.on === "true";
+      var disabled = !!props.disabled;
+      var label = props.label || props.title || "";
+      return h2(
+        "button",
+        {
+          type: "button",
+          role: "button",
+          "aria-pressed": on ? "true" : "false",
+          className: "wbctl-icon-toggle" + (props.className ? " " + props.className : ""),
+          disabled,
+          title: props.title || label || void 0,
+          "aria-label": label || void 0,
+          onClick: function(e) {
+            e.preventDefault();
+            if (disabled) return;
+            if (typeof props.onClick === "function") props.onClick(!on);
+          }
+        },
+        pickIcon(props)
+      );
+    }
+    module2.exports = { IconToggle, styles: ICON_TOGGLE_STYLES };
+  }
+});
+
+// packages/addons/lib/client-common.cjs
+var require_client_common = __commonJS({
+  "packages/addons/lib/client-common.cjs"(exports2, module2) {
+    "use strict";
+    module2.exports = function createCommon(prefix) {
+      var p = String(prefix || "wb");
+      function unwrap(r) {
+        if (r && r.ok === false) {
+          var error = new Error(r.error || r.message || "操作失败");
+          if (r.code !== void 0) error.code = r.code;
+          error.payload = r;
+          throw error;
+        }
+        return r && r.result !== void 0 ? r.result : r;
+      }
+      function call(api, action, args) {
+        return Promise.resolve(api.call(action, args || {})).then(unwrap);
+      }
+      function errText(e) {
+        if (!e) return "操作失败";
+        if (typeof e === "string") return e;
+        return e.message || e.error || String(e);
+      }
+      function fmtTime(ts, lang) {
+        if (!ts) return "—";
+        try {
+          return new Date(ts).toLocaleString(lang === "en" ? "en-US" : "zh-CN", { hour12: false });
+        } catch (e) {
+          return String(ts);
+        }
+      }
+      function Btn(props) {
+        var h2 = props.h;
+        return h2("button", {
+          type: props.type || "button",
+          className: p + "-btn" + (props.kind ? " " + props.kind : "") + (props.className ? " " + props.className : ""),
+          disabled: props.disabled,
+          onClick: props.onClick,
+          title: props.title,
+          "aria-label": props["aria-label"],
+          children: props.children
+        });
+      }
+      function Field(props) {
+        var h2 = props.h;
+        return h2("label", {
+          className: p + "-field",
+          children: [
+            h2("span", { key: "label", className: p + "-label", children: props.label }),
+            props.children,
+            props.hint ? h2("span", { key: "hint", className: p + "-hint", children: props.hint }) : null
+          ]
+        });
+      }
+      function Notice(props) {
+        var h2 = props.h;
+        if (!props.text) return null;
+        return h2("div", { className: p + "-notice " + (props.kind || "info"), children: props.text });
+      }
+      function Empty(props) {
+        var h2 = props.h;
+        return h2("div", { className: p + "-empty", children: props.text || "暂无数据" });
+      }
+      function Pill(props) {
+        var h2 = props.h;
+        return h2("span", { className: p + "-pill " + (props.kind || ""), children: props.children });
+      }
+      function Json(props) {
+        var h2 = props.h;
+        var text;
+        try {
+          text = JSON.stringify(props.value, null, 2);
+        } catch (e) {
+          text = String(props.value);
+        }
+        return h2("pre", { className: p + "-json", children: text });
+      }
+      function useLoad(React, api, action, args, deps) {
+        var s = React.useState({ loading: true, data: null, error: "" });
+        var tick = React.useState(0);
+        var refresh = function() {
+          tick[1](tick[0] + 1);
+        };
+        React.useEffect(
+          function() {
+            var alive = true;
+            s[1]({ loading: true, data: null, error: "" });
+            call(api, action, args).then(function(data) {
+              if (alive) s[1]({ loading: false, data, error: "" });
+            }).catch(function(e) {
+              if (alive) s[1]({ loading: false, data: null, error: errText(e) });
+            });
+            return function() {
+              alive = false;
+            };
+          },
+          (deps || []).concat([tick[0]])
+        );
+        return { loading: s[0].loading, data: s[0].data, error: s[0].error, refresh };
+      }
+      return {
+        unwrap,
+        call,
+        errText,
+        fmtTime,
+        Switch: require_switch().Switch,
+        switchStyles: require_switch().styles,
+        IconToggle: require_icon_toggle().IconToggle,
+        iconToggleStyles: require_icon_toggle().styles,
+        NumberField: require_number_field().NumberField,
+        numberFieldStyles: require_number_field().styles,
+        validateNumber: require_number_field().validateNumber,
+        Btn,
+        Field,
+        Notice,
+        Empty,
+        Pill,
+        Json,
+        useLoad
+      };
+    };
+  }
+});
+
+// packages/shell/client/parts/title-text.cjs
+var require_title_text = __commonJS({
+  "packages/shell/client/parts/title-text.cjs"(exports2, module2) {
+    "use strict";
+    function pickTitle2(title, lang) {
+      if (!title) return "";
+      if (typeof title === "string") return title;
+      if (typeof title !== "object") return "";
+      return title[lang] || title.zh || title.en || "";
+    }
+    module2.exports = { pickTitle: pickTitle2 };
+  }
+});
+
+// packages/shell/client/pages/queue/event-payload-overlay.cjs
+var require_event_payload_overlay = __commonJS({
+  "packages/shell/client/pages/queue/event-payload-overlay.cjs"(exports2, module2) {
+    "use strict";
+    var createOverlay = require_overlay();
+    var createCommon = require_client_common();
+    var COMMON = createCommon("wbq");
+    var MAX_TEXT = 100 * 1024;
+    function formatPayload(raw) {
+      if (raw === null || raw === void 0) return { text: "null", parsed: null, valid: true };
+      if (typeof raw === "object") {
+        try {
+          return { text: JSON.stringify(raw, null, 2), parsed: raw, valid: true };
+        } catch (e) {
+          return { text: String(raw), parsed: null, valid: false };
+        }
+      }
+      var text = String(raw);
+      try {
+        var parsed = JSON.parse(text);
+        var shaped = parsed !== null && typeof parsed === "object";
+        return { text: shaped ? JSON.stringify(parsed, null, 2) : text, parsed: shaped ? parsed : null, valid: true };
+      } catch (e) {
+        return { text, parsed: null, valid: false };
+      }
+    }
+    function clip(text) {
+      if (text.length <= MAX_TEXT) return { text, clipped: false };
+      return { text: text.slice(0, MAX_TEXT), clipped: true };
+    }
+    function copyText(text) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(function() {
+          return true;
+        }, function() {
+          return fallbackCopy(text);
+        });
+        return Promise.resolve(fallbackCopy(text));
+      } catch (e) {
+        return Promise.resolve(false);
+      }
+    }
+    function fallbackCopy(text) {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) {
+        return false;
+      }
+    }
+    var MODALS = /* @__PURE__ */ new Map();
+    function modalFor(React) {
+      if (MODALS.has(React)) return MODALS.get(React);
+      var Modal = createOverlay({
+        React,
+        tag: "div",
+        maskClass: "wbq-pmask",
+        dialogClass: "wbq-pdialog",
+        ariaLabelOf: function(props) {
+          return props.title;
+        }
+      });
+      MODALS.set(React, Modal);
+      return Modal;
+    }
+    function PayloadOverlay(props) {
+      var React = props.React;
+      var jsx2 = props.jsx;
+      var t = props.t;
+      var entry = props.entry || {};
+      var noticeState = React.useState("");
+      var notice = noticeState[0];
+      var setNotice = noticeState[1];
+      var Modal = React.useMemo(function() {
+        return modalFor(React);
+      }, [React]);
+      var remoteState = React.useState({ loading: !!entry.payloadTruncated, text: "", error: "" });
+      var remote = remoteState[0];
+      var setRemote = remoteState[1];
+      React.useEffect(function() {
+        if (!entry.payloadTruncated || typeof props.load !== "function") return void 0;
+        var alive = true;
+        props.load(entry).then(function(text) {
+          if (alive) setRemote({ loading: false, text: String(text == null ? "" : text), error: "" });
+        }, function(error) {
+          if (alive) setRemote({ loading: false, text: "", error: String(error && error.message || error) });
+        });
+        return function() {
+          alive = false;
+        };
+      }, [entry.id]);
+      var raw = remote.text || entry.payload;
+      var formatted = formatPayload(raw);
+      var shown = clip(formatted.text);
+      var body = remote.loading ? jsx2.jsx("div", { className: "wbq-pview-loading", children: t("queue_payload_loading") }) : remote.error ? jsx2.jsx("div", { className: "wbq-pview-warn", children: remote.error }) : formatted.parsed ? jsx2.jsx(COMMON.Json, { h: jsx2.jsx, value: formatted.parsed }) : jsx2.jsx("pre", { className: "wbq-json", children: shown.text || t("queue_payload_empty") });
+      function onCopy() {
+        copyText(shown.text).then(function(ok) {
+          setNotice(ok ? t("queue_payload_copied") : t("queue_payload_copy_failed"));
+        });
+      }
+      return jsx2.jsx(Modal, { title: t("queue_payload_open"), onClose: props.onClose, children: jsx2.jsxs("div", { className: "wbq-pview", children: [
+        jsx2.jsxs("div", { className: "wbq-pview-head", children: [
+          jsx2.jsx("code", { className: "wbq-pview-type", children: entry.type || "—" }),
+          jsx2.jsx("span", { className: "wbq-muted", children: t("queue_payload_source") + " " + (entry.source || "—") }),
+          jsx2.jsx("span", { className: "wbq-muted", children: t("queue_payload_created") + " " + (entry.created_at ? new Date(Number(entry.created_at)).toLocaleString() : "—") })
+        ] }),
+        !remote.loading && !remote.error && !formatted.valid ? jsx2.jsx("div", { className: "wbq-pview-warn", children: t("queue_payload_not_json") }) : null,
+        shown.clipped ? jsx2.jsx("div", { className: "wbq-pview-warn", children: t("queue_payload_clipped").replace("{n}", String(Math.round(MAX_TEXT / 1024))) }) : null,
+        jsx2.jsx("div", { className: "wbq-pview-body", children: body }),
+        jsx2.jsxs("div", { className: "wbq-pview-foot", children: [
+          notice ? jsx2.jsx("span", { className: "wbq-pview-note", role: "status", children: notice }) : null,
+          jsx2.jsx("button", { type: "button", className: "wb-btn ghost", disabled: remote.loading, onClick: onCopy, children: t("queue_payload_copy") }),
+          jsx2.jsx("button", { type: "button", className: "wb-btn", onClick: props.onClose, children: t("queue_payload_close") })
+        ] })
+      ] }) });
+    }
+    module2.exports = { PayloadOverlay, formatPayload, clip };
+  }
+});
+
+// packages/shell/client/pages/queue/event-queue-page.cjs
+var require_event_queue_page = __commonJS({
+  "packages/shell/client/pages/queue/event-queue-page.cjs"(exports2, module2) {
+    "use strict";
+    var pickTitle2 = require_title_text().pickTitle;
+    var PayloadOverlay = require_event_payload_overlay().PayloadOverlay;
+    var PAGE_SIZE = 50;
+    var STATUS_LABEL = {
+      queued: "排队中",
+      pending: "待投递",
+      running: "执行中",
+      done: "已完成",
+      dead: "死信",
+      skipped: "已跳过"
+    };
+    function normalizeQueueDefaults(raw) {
+      var src = raw || {};
+      var size = Number(src.pageSize);
+      var seconds = Number(src.refreshSeconds);
+      var days = Number(src.retentionDays);
+      return {
+        pageSize: [20, 50, 100, 200].indexOf(size) >= 0 ? size : PAGE_SIZE,
+        autoRefresh: src.autoRefresh === true,
+        refreshSeconds: seconds >= 2 && seconds <= 60 ? Math.floor(seconds) : 5,
+        retentionDays: days >= 1 && days <= 365 ? Math.floor(days) : 7
+      };
+    }
+    var MODE_LABEL = { broadcast: "广播", targeted: "定向" };
+    var MODE_LABEL_EN = { broadcast: "broadcast", targeted: "targeted" };
+    var STATUS_LABEL_EN = {
+      queued: "queued",
+      pending: "pending",
+      running: "running",
+      done: "done",
+      dead: "dead",
+      skipped: "skipped"
+    };
+    function statusText(lang, status) {
+      var table = lang === "en" ? STATUS_LABEL_EN : STATUS_LABEL;
+      return table[status] || status;
+    }
+    function modeText(lang, mode) {
+      var table = lang === "en" ? MODE_LABEL_EN : MODE_LABEL;
+      return table[mode] || table.broadcast;
+    }
+    function modeBadge(jsx2, lang, mode) {
+      var m = mode === "targeted" ? "targeted" : "broadcast";
+      return jsx2.jsx("span", { className: "wbq-mode m-" + m, children: modeText(lang, m) });
+    }
+    function pad2(x) {
+      return x < 10 ? "0" + x : String(x);
+    }
+    function timeText(value) {
+      var n = Number(value);
+      if (!n) return "—";
+      var d = new Date(n);
+      if (Number.isNaN(d.getTime())) return "—";
+      return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()) + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes()) + ":" + pad2(d.getSeconds());
+    }
+    function clockText(value) {
+      var d = new Date(Number(value) || 0);
+      if (Number.isNaN(d.getTime())) return "—";
+      return pad2(d.getHours()) + ":" + pad2(d.getMinutes()) + ":" + pad2(d.getSeconds());
+    }
+    function agoText(t, value, now) {
+      var ts = Number(value);
+      if (!ts) return "—";
+      var diff = Math.max(0, Number(now || Date.now()) - ts);
+      var minute = 6e4;
+      var hour = 36e5;
+      var day = 864e5;
+      if (diff < minute) return t("queue_ago_just");
+      if (diff < hour) return t("queue_ago_min").replace("{n}", String(Math.floor(diff / minute)));
+      if (diff < day) return t("queue_ago_hour").replace("{n}", String(Math.floor(diff / hour)));
+      return t("queue_ago_day").replace("{n}", String(Math.floor(diff / day)));
+    }
+    function readResult(res) {
+      if (res && res.ok === false) throw new Error(String(res.error || "请求失败"));
+      if (res && res.result !== void 0) return res.result;
+      return res;
+    }
+    function useLoader(React, api, action, args, deps) {
+      var state = React.useState({ loading: true, error: "", data: null });
+      var value = state[0];
+      var set = state[1];
+      var tick = React.useState(0);
+      var bump = tick[1];
+      React.useEffect(function() {
+        var alive = true;
+        set(function(prev) {
+          return { loading: true, error: prev.error, data: prev.data };
+        });
+        api.post("/domains/wb-shell/actions/" + encodeURIComponent(action), args || {}).then(readResult).then(function(data) {
+          if (alive) set({ loading: false, error: "", data });
+        }).catch(function(e) {
+          if (alive) set({ loading: false, error: String(e && e.message || e), data: null });
+        });
+        return function() {
+          alive = false;
+        };
+      }, deps.concat([tick[0]]));
+      return { state: value, reload: function() {
+        bump(function(n) {
+          return n + 1;
+        });
+      } };
+    }
+    function metricTile(jsx2, label, value, tone) {
+      return jsx2.jsxs("div", { key: label, className: "wbq-metric" + (tone ? " t-" + tone : ""), children: [
+        jsx2.jsx("span", { className: "wbq-metric-label", children: label }),
+        jsx2.jsx("b", { className: "wbq-metric-value", children: String(value || 0) })
+      ] });
+    }
+    function statusBadge(jsx2, lang, status) {
+      return jsx2.jsxs("span", { className: "wbq-badge s-" + status, children: [
+        jsx2.jsx("i", { className: "wbq-badge-dot", "aria-hidden": "true" }),
+        statusText(lang, status)
+      ] });
+    }
+    function typeBars(jsx2, t, types) {
+      if (!types.length) return jsx2.jsx("div", { className: "wbq-hint", children: t("queue_no_types") });
+      var max = Math.max.apply(null, types.map(function(x) {
+        return Number(x.count) || 0;
+      })) || 1;
+      return jsx2.jsx("div", { className: "wbq-bars", children: types.slice(0, 6).map(function(item) {
+        var count = Number(item.count) || 0;
+        var pct = Math.max(4, Math.round(count / max * 100));
+        return jsx2.jsxs("div", { key: item.type, className: "wbq-bar-row", children: [
+          jsx2.jsx("code", { className: "wbq-bar-name", title: item.type, children: item.type }),
+          jsx2.jsx("span", { className: "wbq-bar-track", children: jsx2.jsx("i", { className: "wbq-bar-fill", style: { width: pct + "%" } }) }),
+          jsx2.jsx("b", { className: "wbq-bar-count", children: String(count) })
+        ] }, item.type);
+      }) });
+    }
+    function panel(jsx2, title, extra, body) {
+      return jsx2.jsxs("section", { className: "wbq-panel", children: [
+        jsx2.jsxs("header", { className: "wbq-panel-head", children: [
+          jsx2.jsx("b", { children: title }),
+          extra ? jsx2.jsx("span", { className: "wbq-muted", children: extra }) : null
+        ] }),
+        body
+      ] });
+    }
+    function subhead(jsx2, title, hint) {
+      return jsx2.jsxs("div", { className: "wbq-subhead", children: [
+        jsx2.jsx("b", { children: title }),
+        hint ? jsx2.jsx("span", { className: "wbq-hint", children: hint }) : null
+      ] });
+    }
+    function tableWrap(jsx2, head, rows) {
+      return jsx2.jsx("div", { className: "wbq-table-wrap", children: jsx2.jsxs("table", { className: "wbq-table", children: [
+        jsx2.jsx("thead", { children: jsx2.jsx("tr", { children: head }) }),
+        jsx2.jsx("tbody", { children: rows })
+      ] }) });
+    }
+    function emptyState(jsx2, t, hint, key) {
+      return jsx2.jsxs("div", { key, className: "wbq-empty", children: [
+        jsx2.jsx("span", { className: "wbq-empty-mark", "aria-hidden": "true" }),
+        jsx2.jsx("b", { children: t("queue_empty") }),
+        jsx2.jsx("span", { className: "wbq-empty-hint", children: hint || t("queue_empty_hint") })
+      ] });
+    }
+    function loadingRows(jsx2, t, cols) {
+      return jsx2.jsx("div", { className: "wbq-loading", role: "status", "aria-label": t("queue_loading"), children: [0, 1, 2].map(function(i) {
+        return jsx2.jsx("div", { key: i, className: "wbq-loading-row", "aria-hidden": "true", children: [0, 1, 2, Math.max(1, cols - 3)].map(function(c) {
+          return jsx2.jsx("span", { key: c, className: "wbq-loading-bar" });
+        }) });
+      }) });
+    }
+    function queuePage(deps) {
+      var jsx2 = deps.jsx;
+      var React = deps.React;
+      var api = deps.api;
+      var t = deps.t;
+      var lang = deps.lang;
+      var defaults = normalizeQueueDefaults(deps.defaults);
+      var pageSize = defaults.pageSize;
+      var refreshSeconds = defaults.refreshSeconds;
+      var retentionDays = defaults.retentionDays;
+      var tabState = React.useState("events");
+      var tab = tabState[0];
+      var setTab = tabState[1];
+      var filterState = React.useState("");
+      var filter = filterState[0];
+      var setFilter = filterState[1];
+      var modeState = React.useState("");
+      var modeFilter = modeState[0];
+      var setModeFilter = modeState[1];
+      var pageState = React.useState(1);
+      var page = pageState[0];
+      var setPage = pageState[1];
+      var noteState = React.useState("");
+      var note = noteState[0];
+      var setNote = noteState[1];
+      var autoState = React.useState(defaults.autoRefresh);
+      var auto = autoState[0];
+      var setAuto = autoState[1];
+      var clockState = React.useState(0);
+      var updatedAt = clockState[0];
+      var setUpdatedAt = clockState[1];
+      var payloadState = React.useState(null);
+      var payload = payloadState[0];
+      var setPayload = payloadState[1];
+      var overview = useLoader(React, api, "wb.eventOverview", {}, []);
+      var events = useLoader(React, api, "wb.eventList", { status: filter || void 0, mode: modeFilter || void 0, page, pageSize }, [filter, modeFilter, page, pageSize]);
+      var deliveries = useLoader(React, api, "wb.eventDeliveryList", { status: filter || void 0, mode: modeFilter || void 0, page, pageSize }, [filter, modeFilter, page, pageSize]);
+      var subs = useLoader(React, api, "wb.eventSubscriptionList", {}, []);
+      var domainsView = useLoader(React, api, "wb.eventDomains", {}, []);
+      var active = tab === "events" ? events : tab === "deliveries" ? deliveries : tab === "domains" ? domainsView : subs;
+      React.useEffect(function() {
+        setFilter("");
+        setModeFilter("");
+        setPage(1);
+      }, [tab]);
+      React.useEffect(function() {
+        if (!auto) return void 0;
+        var timer = setInterval(function() {
+          overview.reload();
+          active.reload();
+        }, refreshSeconds * 1e3);
+        return function() {
+          clearInterval(timer);
+        };
+      }, [auto, tab, refreshSeconds]);
+      React.useEffect(function() {
+        if (!active.state.loading && !active.state.error) setUpdatedAt(Date.now());
+      }, [active.state.loading, active.state.error]);
+      function reload() {
+        overview.reload();
+        if (tab === "subscriptions") subs.reload();
+        else if (tab === "deliveries") deliveries.reload();
+        else if (tab === "domains") domainsView.reload();
+        else events.reload();
+      }
+      function replay(delivery) {
+        if (!window.confirm(t("queue_replay_confirm"))) return;
+        api.post("/domains/wb-shell/actions/wb.eventReplay", { deliveryId: delivery.id }).then(readResult).then(function() {
+          setNote(t("queue_replay_ok"));
+          reload();
+        }).catch(function(e) {
+          setNote(String(e && e.message || e));
+        });
+      }
+      function cleanup() {
+        if (!window.confirm(t("queue_cleanup_confirm").replace("{days}", String(retentionDays)))) return;
+        api.post("/domains/wb-shell/actions/wb.eventCleanup", { olderThanDays: retentionDays }).then(readResult).then(function(r) {
+          setNote(t("queue_cleanup_ok") + " " + String(r && r.deleted || 0));
+          reload();
+        }).catch(function(e) {
+          setNote(String(e && e.message || e));
+        });
+      }
+      var stats = overview.state.data || { events: {}, deliveries: {}, queryDomains: 0 };
+      var tabs = [
+        ["domains", t("queue_tab_domains")],
+        ["events", t("queue_tab_events")],
+        ["deliveries", t("queue_tab_deliveries")],
+        ["subscriptions", t("queue_tab_subscriptions")]
+      ];
+      var filters = tab === "events" ? ["queued", "done", "dead"] : tab === "deliveries" ? ["pending", "running", "done", "dead"] : [];
+      var modes = tab === "events" || tab === "deliveries" ? ["", "broadcast", "targeted"] : [];
+      var eventCounts = stats.events || {};
+      var deliveryCounts = stats.deliveries || {};
+      var countOf = function(bucket, key) {
+        var n = bucket[key];
+        return typeof n === "number" ? n : 0;
+      };
+      var queued = countOf(eventCounts, "queued");
+      var pending = countOf(deliveryCounts, "pending") + countOf(deliveryCounts, "running");
+      var done = countOf(eventCounts, "done");
+      var dead = countOf(eventCounts, "dead") + countOf(deliveryCounts, "dead");
+      var queryDomains = typeof stats.queryDomains === "number" ? stats.queryDomains : 0;
+      var types = Array.isArray(stats.types) ? stats.types : [];
+      var typeTotal = types.reduce(function(sum, item) {
+        return sum + (Number(item.count) || 0);
+      }, 0);
+      var health = dead > 0 ? "dead" : queued + pending > 0 ? "busy" : "idle";
+      var healthText = health === "dead" ? t("queue_health_dead") : health === "busy" ? t("queue_health_busy") : t("queue_health_idle");
+      var healthHint = health === "dead" ? t("queue_health_dead_hint") : health === "busy" ? t("queue_health_busy_hint") : t("queue_health_idle_hint");
+      var body = [];
+      body.push(
+        jsx2.jsxs("section", { className: "wbq-hero", children: [
+          jsx2.jsxs("div", { className: "wbq-hero-top", children: [
+            jsx2.jsxs("div", { className: "wbq-health", children: [
+              jsx2.jsx("span", { className: "wbq-dot h-" + health, "aria-hidden": "true" }),
+              jsx2.jsxs("div", { className: "wbq-health-text", children: [
+                jsx2.jsx("b", { children: healthText }),
+                jsx2.jsx("span", { className: "wbq-muted", children: healthHint })
+              ] })
+            ] }),
+            jsx2.jsxs("div", { className: "wbq-hero-actions", children: [
+              updatedAt ? jsx2.jsx("span", { className: "wbq-updated", children: t("queue_updated_at").replace("{t}", clockText(updatedAt)) }) : null,
+              jsx2.jsx("button", {
+                type: "button",
+                className: "wbq-filter" + (auto ? " on" : ""),
+                "aria-pressed": auto,
+                onClick: function() {
+                  setAuto(!auto);
+                },
+                children: t("queue_auto")
+              }),
+              jsx2.jsx("button", { type: "button", className: "wb-btn ghost", onClick: reload, children: t("queue_refresh") }),
+              tab === "events" || tab === "deliveries" ? jsx2.jsx("button", { type: "button", className: "wb-btn danger", onClick: cleanup, children: t("queue_cleanup") }) : null
+            ] })
+          ] }),
+          jsx2.jsxs("div", { className: "wbq-stats", children: [
+            metricTile(jsx2, t("queue_queued"), queued, queued ? "warn" : ""),
+            metricTile(jsx2, t("queue_pending"), pending, pending ? "warn" : ""),
+            metricTile(jsx2, t("queue_done"), done, "ok"),
+            metricTile(jsx2, t("queue_dead"), dead, dead ? "danger" : ""),
+            metricTile(jsx2, t("queue_query_domains"), queryDomains, queryDomains ? "ok" : "")
+          ] })
+        ] })
+      );
+      var recent = (events.state.data && events.state.data.items || []).slice(0, 4);
+      var now = Date.now();
+      body.push(
+        jsx2.jsxs("div", { className: "wbq-insight", children: [
+          panel(jsx2, t("queue_types"), typeTotal ? t("queue_total_events").replace("{n}", String(typeTotal)) : "", typeBars(jsx2, t, types)),
+          panel(
+            jsx2,
+            t("queue_recent"),
+            recent.length ? t("queue_total_events").replace("{n}", String(recent.length)) : "",
+            recent.length ? jsx2.jsx("ul", { className: "wbq-recent", children: recent.map(function(r, i) {
+              return jsx2.jsxs("li", { key: i, className: "wbq-recent-item", children: [
+                jsx2.jsx("code", { className: "wbq-recent-type", title: r.type, children: r.type }),
+                statusBadge(jsx2, lang, r.status),
+                jsx2.jsx("time", { className: "wbq-muted", title: timeText(r.created_at), children: agoText(t, r.created_at, now) })
+              ] });
+            }) }) : jsx2.jsx("div", { className: "wbq-hint", children: t("queue_empty") })
+          )
+        ] })
+      );
+      body.push(
+        jsx2.jsxs("div", { className: "wbq-toolbar", children: [
+          jsx2.jsx("div", { className: "wbq-tabs", role: "tablist", children: tabs.map(function(item) {
+            return jsx2.jsx("button", {
+              key: item[0],
+              type: "button",
+              role: "tab",
+              "aria-selected": tab === item[0],
+              className: "wbq-tab" + (tab === item[0] ? " on" : ""),
+              onClick: function() {
+                setTab(item[0]);
+              },
+              children: item[1]
+            });
+          }) }),
+          filters.length ? jsx2.jsx("div", { className: "wbq-filters", children: [""].concat(filters).map(function(s) {
+            var label = s ? statusText(lang, s) : t("queue_all_status");
+            var on = filter === s;
+            return jsx2.jsx("button", {
+              key: s || "all",
+              type: "button",
+              className: "wbq-filter" + (on ? " on" : "") + (s ? " s-" + s : ""),
+              "aria-pressed": on,
+              onClick: function() {
+                setFilter(s);
+                setPage(1);
+              },
+              children: label
+            });
+          }) }) : null,
+          modes.length ? jsx2.jsx("div", { className: "wbq-filters wbq-mode-filters", children: modes.map(function(m) {
+            var on = modeFilter === m;
+            return jsx2.jsx("button", {
+              key: m || "all",
+              type: "button",
+              className: "wbq-filter kw" + (on ? " on" : ""),
+              "aria-pressed": on,
+              onClick: function() {
+                setModeFilter(m);
+                setPage(1);
+              },
+              children: m ? modeText(lang, m) : t("queue_all_modes")
+            });
+          }) }) : null
+        ] })
+      );
+      if (note) body.push(jsx2.jsx("div", { className: "wbq-note", role: "status", children: note }));
+      if (active.state.error) body.push(jsx2.jsx("div", { className: "wbq-note err", role: "alert", children: active.state.error }));
+      var rows = active.state.data && active.state.data.items || [];
+      var showing = active.state.loading && !rows.length;
+      if (tab === "domains") {
+        var list = active.state.data && active.state.data.domains || [];
+        var bizCount = list.filter(function(d) {
+          return !d.host;
+        }).length;
+        if (showing) body.push(loadingRows(jsx2, t, 2));
+        else if (!list.length) body.push(emptyState(jsx2, t, t("queue_empty_domains")));
+        else body.push(jsx2.jsx("div", { className: "wbq-domains", children: list.map(function(d) {
+          var pub = d.publishes || [];
+          var recv = d.receives || [];
+          var lis = d.listens || [];
+          return jsx2.jsxs("article", { key: d.domain, className: "wbq-domain" + (d.error ? " has-error" : "") + (d.host ? " is-host" : ""), children: [
+            jsx2.jsxs("header", { className: "wbq-domain-head", children: [
+              jsx2.jsx("b", { className: "wbq-domain-title", children: pickTitle2(d.title, lang) }),
+              jsx2.jsx("code", { className: "wbq-domain-id", children: d.domain }),
+              d.host ? jsx2.jsx("span", { className: "wbq-domain-host", children: t("queue_domain_host") }) : null,
+              d.error ? jsx2.jsx("span", { className: "wbq-badge s-dead", children: t("queue_domain_error") }) : null
+            ] }),
+            jsx2.jsxs("div", { className: "wbq-domain-row", children: [
+              jsx2.jsx("span", { className: "wbq-domain-label", children: t("queue_domain_publishes") }),
+              pub.length ? jsx2.jsx("div", { className: "wbq-chips", children: pub.map(function(p) {
+                return jsx2.jsxs("span", { key: p.type, className: "wbq-chip", title: p.description || "", children: [
+                  jsx2.jsx("code", { children: p.type }),
+                  modeBadge(jsx2, lang, p.mode),
+                  p.mode === "targeted" && (p.targets || []).length ? jsx2.jsx("em", { className: "wbq-chip-meta", children: (p.targets || []).join(", ") }) : null,
+                  jsx2.jsx("em", { className: "wbq-chip-meta", children: t("queue_sent") + " " + String(p.sent || 0) })
+                ] });
+              }) }) : jsx2.jsx("span", { className: "wbq-hint", children: t("queue_no_publish") })
+            ] }),
+            jsx2.jsxs("div", { className: "wbq-domain-row", children: [
+              jsx2.jsx("span", { className: "wbq-domain-label", children: t("queue_domain_receives") }),
+              recv.length ? jsx2.jsx("div", { className: "wbq-chips", children: recv.map(function(r) {
+                return jsx2.jsxs("span", { key: r.type + "@" + r.from, className: "wbq-chip", children: [
+                  jsx2.jsx("code", { children: r.type }),
+                  jsx2.jsx("em", { className: "wbq-chip-meta", children: r.from + " · " + String(r.delivered || 0) })
+                ] });
+              }) }) : jsx2.jsx("span", { className: "wbq-hint", children: t("queue_no_receive") })
+            ] }),
+            jsx2.jsxs("div", { className: "wbq-domain-row", children: [
+              jsx2.jsx("span", { className: "wbq-domain-label", children: t("queue_domain_listens") }),
+              lis.length ? jsx2.jsx("div", { className: "wbq-chips", children: lis.map(function(l) {
+                return jsx2.jsxs("span", { key: l.type, className: "wbq-chip" + (l.registered ? "" : " off"), title: l.description || "", children: [
+                  jsx2.jsx("code", { children: l.type }),
+                  jsx2.jsx("em", { className: "wbq-chip-meta", children: l.registered ? (l.actions || []).join(", ") : t("queue_not_registered") })
+                ] });
+              }) }) : jsx2.jsx("span", { className: "wbq-hint", children: t("queue_no_listen") })
+            ] })
+          ] }, d.domain);
+        }).concat(bizCount ? [] : [emptyState(jsx2, t, t("queue_empty_domains"), "domain-empty")]) }));
+      } else if (tab === "subscriptions") {
+        var subsData = active.state.data || {};
+        var queryRows = subsData.queries || subsData.items || [];
+        if (showing) body.push(loadingRows(jsx2, t, 6));
+        else {
+          body.push(subhead(jsx2, t("queue_query_runtime"), t("queue_query_runtime_hint")));
+          body.push(queryRows.length ? tableWrap(jsx2, [
+            jsx2.jsx("th", { key: "d", children: t("queue_domain") }),
+            jsx2.jsx("th", { key: "q", children: t("queue_query_action") }),
+            jsx2.jsx("th", { key: "c", children: t("queue_query_consumer") }),
+            jsx2.jsx("th", { key: "s", children: t("queue_query_types") }),
+            jsx2.jsx("th", { key: "at", children: t("queue_query_queried_at") }),
+            jsx2.jsx("th", { key: "e", children: t("queue_query_state") })
+          ], queryRows.map(function(q, i) {
+            return jsx2.jsxs("tr", { className: q.degraded ? "is-dead" : "", children: [
+              jsx2.jsx("td", { className: "wbq-cell-strong", children: q.domain }),
+              jsx2.jsx("td", { children: jsx2.jsx("code", { children: q.action }) }),
+              jsx2.jsx("td", { children: q.consumer ? jsx2.jsx("code", { children: q.consumer }) : t("queue_query_never") }),
+              jsx2.jsx("td", { children: q.types && q.types.length ? jsx2.jsx("code", { children: q.types.join(", ") }) : t("queue_query_empty_set") }),
+              jsx2.jsx("td", { className: "wbq-cell-time", title: q.queriedAt ? timeText(q.queriedAt) : "", children: q.queriedAt ? agoText(t, q.queriedAt, now) : t("queue_query_never") }),
+              jsx2.jsx("td", { children: q.degraded ? jsx2.jsx("span", { className: "wbq-badge s-dead", title: q.error || "", children: t("queue_query_degraded") }) : jsx2.jsx("span", { className: "wbq-badge " + (q.subscribed ? "s-done" : "s-queued"), children: q.subscribed ? t("queue_query_ok") : t("queue_query_empty_set") }) })
+            ] }, i);
+          })) : emptyState(jsx2, t, t("queue_query_empty")));
+        }
+      } else if (tab === "deliveries") {
+        if (showing) body.push(loadingRows(jsx2, t, 8));
+        else body.push(rows.length ? tableWrap(jsx2, [
+          jsx2.jsx("th", { key: "t", children: t("queue_event_type") }),
+          jsx2.jsx("th", { key: "m", children: t("queue_mode") }),
+          jsx2.jsx("th", { key: "d", children: t("queue_domain") }),
+          jsx2.jsx("th", { key: "a", children: t("queue_action") }),
+          jsx2.jsx("th", { key: "s", children: t("queue_status") }),
+          jsx2.jsx("th", { key: "n", children: t("queue_attempts") }),
+          jsx2.jsx("th", { key: "x", children: t("queue_next_at") }),
+          jsx2.jsx("th", { key: "e", children: t("queue_last_error") }),
+          jsx2.jsx("th", { key: "o", children: "" })
+        ], rows.map(function(r, i) {
+          return jsx2.jsxs("tr", { className: r.status === "dead" ? "is-dead" : "", children: [
+            jsx2.jsx("td", { children: jsx2.jsx("code", { children: r.event_type || "—" }) }),
+            jsx2.jsx("td", { children: modeBadge(jsx2, lang, r.delivery_mode) }),
+            jsx2.jsx("td", { className: "wbq-cell-strong", children: r.domain }),
+            jsx2.jsx("td", { children: jsx2.jsx("code", { children: r.action }) }),
+            jsx2.jsx("td", { children: statusBadge(jsx2, lang, r.status) }),
+            jsx2.jsx("td", { className: "wbq-cell-num", children: String(r.attempts || 0) }),
+            jsx2.jsx("td", { className: "wbq-cell-time", children: r.status === "done" ? "—" : timeText(r.next_at) }),
+            jsx2.jsx("td", { className: "wbq-err", children: r.last_error || "—" }),
+            jsx2.jsx("td", { className: "wbq-cell-action", children: r.status === "dead" || r.status === "pending" && r.last_error ? jsx2.jsx("button", { type: "button", className: "wb-btn ghost wbq-replay", onClick: function() {
+              replay(r);
+            }, children: t("queue_replay") }) : null })
+          ] }, i);
+        })) : emptyState(jsx2, t, t("queue_empty_deliveries")));
+      } else {
+        if (showing) body.push(loadingRows(jsx2, t, 5));
+        else body.push(rows.length ? tableWrap(jsx2, [
+          jsx2.jsx("th", { key: "t", children: t("queue_event_type") }),
+          jsx2.jsx("th", { key: "s", children: t("queue_source") }),
+          jsx2.jsx("th", { key: "m", children: t("queue_mode") }),
+          jsx2.jsx("th", { key: "st", children: t("queue_status") }),
+          jsx2.jsx("th", { key: "c", children: t("queue_created") }),
+          jsx2.jsx("th", { key: "p", children: t("queue_payload") })
+        ], rows.map(function(r, i) {
+          return jsx2.jsxs("tr", { children: [
+            jsx2.jsx("td", { children: jsx2.jsx("code", { children: r.type }) }),
+            jsx2.jsx("td", { className: "wbq-cell-strong", children: r.source }),
+            jsx2.jsx("td", { children: modeBadge(jsx2, lang, r.mode) }),
+            jsx2.jsx("td", { children: statusBadge(jsx2, lang, r.status) }),
+            jsx2.jsx("td", { className: "wbq-cell-time", title: timeText(r.created_at), children: agoText(t, r.created_at, now) }),
+            jsx2.jsx("td", { className: "wbq-payload", children: jsx2.jsx("button", {
+              type: "button",
+              className: "wbq-payload-btn",
+              title: r.payload || "",
+              "aria-label": t("queue_payload_open") + ": " + (r.type || ""),
+              onClick: function() {
+                setPayload(r);
+              },
+              children: jsx2.jsx("code", { children: r.payload || "—" })
+            }) })
+          ] }, i);
+        })) : emptyState(jsx2, t, t("queue_empty_events")));
+      }
+      var meta = (tab === "subscriptions" ? subs : tab === "deliveries" ? deliveries : events).state;
+      var paging = (tab === "events" || tab === "deliveries") && meta.data && meta.data.pages ? meta.data : null;
+      if (paging) {
+        body.push(jsx2.jsxs("div", { className: "wbq-pager", children: [
+          jsx2.jsx("button", { type: "button", className: "wb-btn ghost", disabled: page <= 1, onClick: function() {
+            setPage(page - 1);
+          }, children: t("queue_prev") }),
+          jsx2.jsx("span", { className: "wbq-muted", children: page + " / " + paging.pages + " · " + paging.total }),
+          jsx2.jsx("button", { type: "button", className: "wb-btn ghost", disabled: page >= paging.pages, onClick: function() {
+            setPage(page + 1);
+          }, children: t("queue_next") })
+        ] }));
+      }
+      return jsx2.jsxs("div", { className: "wb-root", children: [
+        jsx2.jsxs("div", { className: "wb-inner wb-wide", children: [
+          deps.head(t("tab_queue"), t("queue_desc")) || null,
+          jsx2.jsx("div", { className: "wbq", children: body })
+        ] }),
+        payload ? jsx2.jsx(PayloadOverlay, {
+          React,
+          jsx: jsx2,
+          t,
+          lang,
+          entry: payload,
+          // payload 在列表里只有 200 字预览，截断时再取一次完整原文。
+          load: function(entry) {
+            return api.post("/domains/wb-shell/actions/wb.eventGet", { id: entry.id }).then(readResult).then(function(r) {
+              return String(r && r.payload || "");
+            });
+          },
+          onClose: function() {
+            setPayload(null);
+          }
+        }) : null
+      ] });
+    }
+    function QueueView(props) {
+      return queuePage(props);
+    }
+    module2.exports = {
+      queuePage,
+      QueueView,
+      normalizeQueueDefaults,
+      readResult,
+      agoText,
+      clockText,
+      statusText
+    };
+  }
+});
+
+// packages/shell/client/chrome/slot-catalog.cjs
+var require_slot_catalog = __commonJS({
+  "packages/shell/client/chrome/slot-catalog.cjs"(exports2, module2) {
+    "use strict";
+    var SLOTS = [
+      {
+        id: "item.actions",
+        title: { zh: "条目操作", en: "Item actions" },
+        description: "列表或详情里针对单条对象的操作按钮，如把一封邮件变成任务。",
+        props: { item: "WbItemRef：{kind,id,title?,subtitle?,url?}，由属主填写；kind 带命名空间，如 mail.message" }
+      },
+      {
+        id: "view.toolbar",
+        title: { zh: "视图工具条", en: "View toolbar" },
+        description: "插件视图顶部工具条上的追加按钮。",
+        props: { view: "{addonId, viewId}：当前正在看的插件视图" }
+      },
+      {
+        id: "settings.sections",
+        title: { zh: "设置分区", en: "Settings sections" },
+        description: "配置页上追加的一段设置块。",
+        props: { owner: "string：落点所属插件 id" }
+      },
+      {
+        id: "home.card.footer",
+        title: { zh: "首页卡片底部", en: "Home card footer" },
+        description: "工作台首页插件卡片底部的一行文字或按钮。",
+        props: { card: "{addonId,title}：卡片对应的插件" }
+      }
+    ];
+    var INDEX = {};
+    SLOTS.forEach(function(slot) {
+      INDEX[slot.id] = slot;
+    });
+    module2.exports = {
+      slots: SLOTS,
+      has: function(id) {
+        return Object.prototype.hasOwnProperty.call(INDEX, String(id || ""));
+      },
+      get: function(id) {
+        return INDEX[String(id || "")] || null;
+      },
+      ids: function() {
+        return SLOTS.map(function(s) {
+          return s.id;
+        });
+      }
+    };
+  }
+});
+
+// packages/shell/client/chrome/slot-registry.cjs
+var require_slot_registry = __commonJS({
+  "packages/shell/client/chrome/slot-registry.cjs"(exports2, module2) {
+    "use strict";
+    var DEFAULT_ORDER = 100;
+    var UNKNOWN_OWNER = "unknown";
+    function idCompare(a, b) {
+      return a < b ? -1 : a > b ? 1 : 0;
+    }
+    module2.exports = function createSlotRegistry(catalog, onChange) {
+      var bySlot = {};
+      var problems = [];
+      function notify() {
+        if (typeof onChange === "function") {
+          try {
+            onChange();
+          } catch (e) {
+            console.error("[dsh-workbench] 插槽变更通知失败", e);
+          }
+        }
+      }
+      function reject(reason, detail) {
+        problems.push(Object.assign({ reason }, detail || {}));
+        console.error("[dsh-workbench] 插槽贡献被拒绝（" + reason + "）", detail && (detail.slot || "") + "/" + (detail && detail.id || ""), detail && detail.addonId || "");
+        return false;
+      }
+      function add(contrib, addonId) {
+        var owner = typeof addonId === "string" && addonId ? addonId : UNKNOWN_OWNER;
+        if (!contrib || typeof contrib !== "object") return reject("invalid-contribution", { addonId: owner });
+        var slotId = String(contrib.slot || "");
+        var id = String(contrib.id || "");
+        if (!id) return reject("invalid-id", { slot: slotId, addonId: owner });
+        if (typeof contrib.component !== "function") return reject("invalid-component", { slot: slotId, id, addonId: owner });
+        if (!catalog.has(slotId)) return reject("unknown-slot", { slot: slotId, id, addonId: owner });
+        var bucket = bySlot[slotId] || (bySlot[slotId] = {});
+        if (Object.prototype.hasOwnProperty.call(bucket, id)) return reject("duplicate-id", { slot: slotId, id, addonId: owner });
+        var order = Number(contrib.order);
+        bucket[id] = {
+          slot: slotId,
+          id,
+          addonId: owner,
+          order: Number.isFinite(order) ? order : DEFAULT_ORDER,
+          title: contrib.title === void 0 ? null : contrib.title,
+          icon: typeof contrib.icon === "function" ? contrib.icon : null,
+          component: contrib.component,
+          error: null
+        };
+        notify();
+        return true;
+      }
+      function addAll(list, addonId) {
+        if (!Array.isArray(list)) return 0;
+        var accepted = 0;
+        for (var i = 0; i < list.length; i += 1) if (add(list[i], addonId)) accepted += 1;
+        return accepted;
+      }
+      function removeAddon(addonId) {
+        var removed = 0;
+        Object.keys(bySlot).forEach(function(slotId) {
+          var bucket = bySlot[slotId];
+          Object.keys(bucket).forEach(function(id) {
+            if (bucket[id].addonId !== addonId) return;
+            delete bucket[id];
+            removed += 1;
+          });
+          if (!Object.keys(bucket).length) delete bySlot[slotId];
+        });
+        if (removed) notify();
+        return removed;
+      }
+      function markError(slotId, id, error) {
+        var bucket = bySlot[slotId];
+        if (!bucket || !bucket[id]) return;
+        bucket[id].error = String(error && error.message || error || "unknown");
+      }
+      function get(slotId) {
+        var bucket = bySlot[String(slotId || "")];
+        if (!bucket) return [];
+        return Object.keys(bucket).map(function(id) {
+          return bucket[id];
+        }).sort(function(a, b) {
+          return a.order === b.order ? idCompare(a.id, b.id) : a.order - b.order;
+        });
+      }
+      function describe(slotId) {
+        return get(slotId).map(function(entry) {
+          return { slot: entry.slot, id: entry.id, addonId: entry.addonId, order: entry.order, title: entry.title, ok: entry.error === null, error: entry.error };
+        });
+      }
+      return {
+        add,
+        addAll,
+        removeAddon,
+        markError,
+        get,
+        describe,
+        problems: function() {
+          return problems.slice();
+        },
+        clearProblems: function() {
+          problems.length = 0;
+        },
+        size: function(slotId) {
+          return get(slotId).length;
+        }
+      };
+    };
+  }
+});
+
+// packages/addons/lib/button.cjs
+var require_button = __commonJS({
+  "packages/addons/lib/button.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h2 = React.createElement;
+    module2.exports = function createButton(options) {
+      var opts = options || {};
+      var prefix = opts.prefix;
+      var Icon2 = opts.Icon;
+      function Button(props) {
+        var attrs = Object.assign({}, props, { type: props.type || "button" });
+        var classes = [prefix + "-btn"];
+        if (props.kind) classes.push(props.kind);
+        if (props.className) classes.push(props.className);
+        if (props.icon) classes.push(props.iconOnly ? prefix + "-icon-only" : prefix + "-icon-text");
+        attrs.className = classes.filter(Boolean).join(" ");
+        delete attrs.icon;
+        delete attrs.iconOnly;
+        delete attrs.kind;
+        if (props.icon) {
+          attrs["aria-label"] = props["aria-label"] || (typeof props.children === "string" ? props.children : void 0);
+          attrs.title = props.title || attrs["aria-label"];
+        }
+        return h2(
+          "button",
+          attrs,
+          props.icon ? h2(Icon2, { name: props.icon }) : null,
+          props.iconOnly ? null : props.icon ? h2("span", { className: prefix + "-btn-label" }, props.children) : props.children
+        );
+      }
+      return Button;
+    };
+  }
+});
+
+// packages/addons/lib/icon-label.cjs
+var require_icon_label = __commonJS({
+  "packages/addons/lib/icon-label.cjs"(exports2, module2) {
+    "use strict";
+    var VISUALLY_HIDDEN = "position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap";
+    module2.exports = function iconLabel(h2, Icon2, text, options) {
+      var opts = options || {};
+      var cls = "wb-icon-label" + (opts.short ? " wb-icon-label-short" : "") + (Icon2 ? "" : " wb-icon-label-fallback");
+      return h2(
+        "span",
+        { className: cls, title: typeof text === "string" ? text : void 0 },
+        Icon2 ? h2(Icon2, { size: 14, strokeWidth: 2, "aria-hidden": true, focusable: false }) : null,
+        h2("span", { className: "wb-icon-label-text" }, text)
+      );
+    };
+    module2.exports.styles = ".wb-icon-label{display:inline-flex;align-items:center;gap:5px;max-width:100%;vertical-align:middle;text-align:start}.wb-icon-label>svg{flex:none}.wb-icon-label>span{min-width:0;overflow-wrap:anywhere}button .wb-icon-label:not(.wb-icon-label-fallback) .wb-icon-label-text{" + VISUALLY_HIDDEN + "}button .wb-icon-label.wb-icon-label-short .wb-icon-label-text{position:static;width:auto;height:auto;margin:0;overflow:visible;clip-path:none;white-space:normal}";
+  }
+});
+
+// packages/addons/lib/icons.cjs
+var require_icons = __commonJS({
+  "packages/addons/lib/icons.cjs"(exports2, module2) {
+    "use strict";
+    var h2 = require("react").createElement;
+    function create(prefix, glyphs, options) {
+      var opts = options || {};
+      var ICONS = Object.assign({}, glyphs);
+      function Icon2(props) {
+        var C = ICONS[props.name] || (opts.fallback ? ICONS[opts.fallback] : null);
+        if (!C) return null;
+        var size = typeof opts.sizeOf === "function" ? opts.sizeOf(props) : props.size || 14;
+        var cls = prefix + "-svg" + (opts.classNameAppend && props.className ? " " + props.className : "");
+        var attrs = {
+          size,
+          strokeWidth: props.strokeWidth || 2,
+          "aria-hidden": "true",
+          className: cls
+        };
+        if (opts.focusable) attrs.focusable = false;
+        return h2(C, attrs);
+      }
+      var set = { ICONS, Icon: Icon2 };
+      set.label = function(name, text, options2) {
+        return require_icon_label()(h2, function NamedIcon(props) {
+          return h2(Icon2, Object.assign({ name }, props));
+        }, text, options2);
+      };
+      if (opts.tabIcon) {
+        set.tabIcon = function(name) {
+          return function TabIcon() {
+            return h2(Icon2, { name, size: 14 });
+          };
+        };
+      }
+      return set;
+    }
+    module2.exports = { create };
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/check.mjs
+var check_exports = {};
+__export(check_exports, {
+  __iconData: () => __iconData2,
+  default: () => Check
+});
+var __iconData2, Check;
+var init_check = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/check.mjs"() {
+    init_createLucideIcon();
+    __iconData2 = {
+      name: "check",
+      size: 24,
+      node: [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]
+    };
+    __iconData2.node;
+    Check = createLucideIcon(__iconData2);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/bot.mjs
+var bot_exports = {};
+__export(bot_exports, {
+  __iconData: () => __iconData3,
+  default: () => Bot
+});
+var __iconData3, Bot;
+var init_bot = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/bot.mjs"() {
+    init_createLucideIcon();
+    __iconData3 = {
+      name: "bot",
+      size: 24,
+      node: [
+        ["path", { d: "M12 8V4H8", key: "hb8ula" }],
+        ["rect", { width: "16", height: "12", x: "4", y: "8", rx: "2", key: "enze0r" }],
+        ["path", { d: "M2 14h2", key: "vft8re" }],
+        ["path", { d: "M20 14h2", key: "4cs60a" }],
+        ["path", { d: "M15 13v2", key: "1xurst" }],
+        ["path", { d: "M9 13v2", key: "rq6x2g" }]
+      ]
+    };
+    __iconData3.node;
+    Bot = createLucideIcon(__iconData3);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/user.mjs
+var user_exports = {};
+__export(user_exports, {
+  __iconData: () => __iconData4,
+  default: () => User
+});
+var __iconData4, User;
+var init_user = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/user.mjs"() {
+    init_createLucideIcon();
+    __iconData4 = {
+      name: "user",
+      size: 24,
+      node: [
+        ["path", { d: "M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2", key: "975kel" }],
+        ["circle", { cx: "12", cy: "7", r: "4", key: "17ys0d" }]
+      ]
+    };
+    __iconData4.node;
+    User = createLucideIcon(__iconData4);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/circle-x.mjs
+var __iconData5, CircleX;
+var init_circle_x = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/circle-x.mjs"() {
+    init_createLucideIcon();
+    __iconData5 = {
+      name: "circle-x",
+      size: 24,
+      node: [
+        ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
+        ["path", { d: "m15 9-6 6", key: "1uzhvr" }],
+        ["path", { d: "m9 9 6 6", key: "z0biqf" }]
+      ],
+      aliases: ["x-circle"]
+    };
+    __iconData5.node;
+    CircleX = createLucideIcon(__iconData5);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/x-circle.mjs
+var x_circle_exports = {};
+__export(x_circle_exports, {
+  default: () => CircleX
+});
+var init_x_circle = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/x-circle.mjs"() {
+    init_circle_x();
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/plus.mjs
+var plus_exports = {};
+__export(plus_exports, {
+  __iconData: () => __iconData6,
+  default: () => Plus
+});
+var __iconData6, Plus;
+var init_plus = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/plus.mjs"() {
+    init_createLucideIcon();
+    __iconData6 = {
+      name: "plus",
+      size: 24,
+      node: [
+        ["path", { d: "M5 12h14", key: "1ays0h" }],
+        ["path", { d: "M12 5v14", key: "s699le" }]
+      ]
+    };
+    __iconData6.node;
+    Plus = createLucideIcon(__iconData6);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/copy.mjs
+var copy_exports = {};
+__export(copy_exports, {
+  __iconData: () => __iconData7,
+  default: () => Copy
+});
+var __iconData7, Copy;
+var init_copy = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/copy.mjs"() {
+    init_createLucideIcon();
+    __iconData7 = {
+      name: "copy",
+      size: 24,
+      node: [
+        ["rect", { width: "14", height: "14", x: "8", y: "8", rx: "2", ry: "2", key: "17jyea" }],
+        ["path", { d: "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2", key: "zix9uf" }]
+      ]
+    };
+    __iconData7.node;
+    Copy = createLucideIcon(__iconData7);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pencil.mjs
+var pencil_exports = {};
+__export(pencil_exports, {
+  __iconData: () => __iconData8,
+  default: () => Pencil
+});
+var __iconData8, Pencil;
+var init_pencil = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pencil.mjs"() {
+    init_createLucideIcon();
+    __iconData8 = {
+      name: "pencil",
+      size: 24,
+      node: [
+        [
+          "path",
+          {
+            d: "M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z",
+            key: "1a8usu"
+          }
+        ],
+        ["path", { d: "m15 5 4 4", key: "1mk7zo" }]
+      ]
+    };
+    __iconData8.node;
+    Pencil = createLucideIcon(__iconData8);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/trash.mjs
+var __iconData9, Trash;
+var init_trash = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/trash.mjs"() {
+    init_createLucideIcon();
+    __iconData9 = {
+      name: "trash",
+      size: 24,
+      node: [
+        ["path", { d: "M10 11v6", key: "nco0om" }],
+        ["path", { d: "M14 11v6", key: "outv1u" }],
+        ["path", { d: "M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6", key: "miytrc" }],
+        ["path", { d: "M3 6h18", key: "d0wm0j" }],
+        ["path", { d: "M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2", key: "e791ji" }]
+      ],
+      aliases: ["trash-2"]
+    };
+    __iconData9.node;
+    Trash = createLucideIcon(__iconData9);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/trash-2.mjs
+var trash_2_exports = {};
+__export(trash_2_exports, {
+  default: () => Trash
+});
+var init_trash_2 = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/trash-2.mjs"() {
+    init_trash();
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eye.mjs
+var eye_exports = {};
+__export(eye_exports, {
+  __iconData: () => __iconData10,
+  default: () => Eye
+});
+var __iconData10, Eye;
+var init_eye = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eye.mjs"() {
+    init_createLucideIcon();
+    __iconData10 = {
+      name: "eye",
+      size: 24,
+      node: [
+        [
+          "path",
+          {
+            d: "M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0",
+            key: "1nclc0"
+          }
+        ],
+        ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
+      ]
+    };
+    __iconData10.node;
+    Eye = createLucideIcon(__iconData10);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/refresh-cw.mjs
+var refresh_cw_exports = {};
+__export(refresh_cw_exports, {
+  __iconData: () => __iconData11,
+  default: () => RefreshCw
+});
+var __iconData11, RefreshCw;
+var init_refresh_cw = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/refresh-cw.mjs"() {
+    init_createLucideIcon();
+    __iconData11 = {
+      name: "refresh-cw",
+      size: 24,
+      node: [
+        ["path", { d: "M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8", key: "v9h5vc" }],
+        ["path", { d: "M21 3v5h-5", key: "1q7to0" }],
+        ["path", { d: "M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16", key: "3uifl3" }],
+        ["path", { d: "M8 16H3v5", key: "1cv678" }]
+      ]
+    };
+    __iconData11.node;
+    RefreshCw = createLucideIcon(__iconData11);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-left.mjs
+var arrow_left_exports = {};
+__export(arrow_left_exports, {
+  __iconData: () => __iconData12,
+  default: () => ArrowLeft
+});
+var __iconData12, ArrowLeft;
+var init_arrow_left = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-left.mjs"() {
+    init_createLucideIcon();
+    __iconData12 = {
+      name: "arrow-left",
+      size: 24,
+      node: [
+        ["path", { d: "m12 19-7-7 7-7", key: "1l729n" }],
+        ["path", { d: "M19 12H5", key: "x3x0zl" }]
+      ]
+    };
+    __iconData12.node;
+    ArrowLeft = createLucideIcon(__iconData12);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-right.mjs
+var arrow_right_exports = {};
+__export(arrow_right_exports, {
+  __iconData: () => __iconData13,
+  default: () => ArrowRight
+});
+var __iconData13, ArrowRight;
+var init_arrow_right = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-right.mjs"() {
+    init_createLucideIcon();
+    __iconData13 = {
+      name: "arrow-right",
+      size: 24,
+      node: [
+        ["path", { d: "M5 12h14", key: "1ays0h" }],
+        ["path", { d: "m12 5 7 7-7 7", key: "xquz4c" }]
+      ]
+    };
+    __iconData13.node;
+    ArrowRight = createLucideIcon(__iconData13);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/x.mjs
+var x_exports = {};
+__export(x_exports, {
+  __iconData: () => __iconData14,
+  default: () => X
+});
+var __iconData14, X;
+var init_x = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/x.mjs"() {
+    init_createLucideIcon();
+    __iconData14 = {
+      name: "x",
+      size: 24,
+      node: [
+        ["path", { d: "M18 6 6 18", key: "1bl5f8" }],
+        ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
+      ]
+    };
+    __iconData14.node;
+    X = createLucideIcon(__iconData14);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/code-xml.mjs
+var __iconData15, CodeXml;
+var init_code_xml = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/code-xml.mjs"() {
+    init_createLucideIcon();
+    __iconData15 = {
+      name: "code-xml",
+      size: 24,
+      node: [
+        ["path", { d: "m18 16 4-4-4-4", key: "1inbqp" }],
+        ["path", { d: "m6 8-4 4 4 4", key: "15zrgr" }],
+        ["path", { d: "m14.5 4-5 16", key: "e7oirm" }]
+      ],
+      aliases: ["code-2"]
+    };
+    __iconData15.node;
+    CodeXml = createLucideIcon(__iconData15);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/code-2.mjs
+var code_2_exports = {};
+__export(code_2_exports, {
+  default: () => CodeXml
+});
+var init_code_2 = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/code-2.mjs"() {
+    init_code_xml();
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pilcrow.mjs
+var pilcrow_exports = {};
+__export(pilcrow_exports, {
+  __iconData: () => __iconData16,
+  default: () => Pilcrow
+});
+var __iconData16, Pilcrow;
+var init_pilcrow = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pilcrow.mjs"() {
+    init_createLucideIcon();
+    __iconData16 = {
+      name: "pilcrow",
+      size: 24,
+      node: [
+        ["path", { d: "M13 4v16", key: "8vvj80" }],
+        ["path", { d: "M17 4v16", key: "7dpous" }],
+        ["path", { d: "M19 4H9.5a4.5 4.5 0 0 0 0 9H13", key: "sh4n9v" }]
+      ]
+    };
+    __iconData16.node;
+    Pilcrow = createLucideIcon(__iconData16);
+  }
+});
+
+// packages/shell/client/conversation/icons.cjs
+var require_icons2 = __commonJS({
+  "packages/shell/client/conversation/icons.cjs"(exports2, module2) {
+    "use strict";
+    var iconsLib = require_icons();
+    module2.exports = iconsLib.create("wb-role", {
+      "check": (init_check(), __toCommonJS(check_exports)).default,
+      "bot": (init_bot(), __toCommonJS(bot_exports)).default,
+      "user": (init_user(), __toCommonJS(user_exports)).default,
+      "x-circle": (init_x_circle(), __toCommonJS(x_circle_exports)).default,
+      "plus": (init_plus(), __toCommonJS(plus_exports)).default,
+      "copy": (init_copy(), __toCommonJS(copy_exports)).default,
+      "pencil": (init_pencil(), __toCommonJS(pencil_exports)).default,
+      "trash-2": (init_trash_2(), __toCommonJS(trash_2_exports)).default,
+      "eye": (init_eye(), __toCommonJS(eye_exports)).default,
+      "refresh-cw": (init_refresh_cw(), __toCommonJS(refresh_cw_exports)).default,
+      "arrow-left": (init_arrow_left(), __toCommonJS(arrow_left_exports)).default,
+      "arrow-right": (init_arrow_right(), __toCommonJS(arrow_right_exports)).default,
+      "x": (init_x(), __toCommonJS(x_exports)).default,
+      "code-2": (init_code_2(), __toCommonJS(code_2_exports)).default,
+      "pilcrow": (init_pilcrow(), __toCommonJS(pilcrow_exports)).default
+    }, { fallback: "bot", classNameAppend: true });
+  }
+});
+
+// packages/shell/client/conversation/session-role.cjs
+var require_session_role = __commonJS({
+  "packages/shell/client/conversation/session-role.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var reactDom = require("react-dom") || {};
+    var createPortal = typeof reactDom.createPortal === "function" ? reactDom.createPortal : (node) => node;
+    var h2 = React.createElement;
+    var Button = require_button()({ prefix: "wb-role" });
+    var { Icon: Icon2 } = require_icons2();
+    var Dialog = require_overlay()({
+      maskClass: "wb-role-mask",
+      dialogClass: "wb-role-dialog",
+      header: (props) => h2(
+        "div",
+        { className: "wb-role-head" },
+        h2("h2", { className: "wb-role-title" }, props.title),
+        props.subtitle ? h2("p", { className: "wb-role-sub" }, props.subtitle) : null
+      )
+    });
+    var endpoint = "/workbench/api/session-role";
+    var listeners2 = /* @__PURE__ */ new Set();
+    var TOKEN_SPLIT = /\s+/;
+    function tokensOf(query) {
+      return String(query || "").toLowerCase().split(TOKEN_SPLIT).filter(Boolean);
+    }
+    function haystackOf(role) {
+      const actions = Array.isArray(role && role.actions) ? role.actions : [];
+      return [role && role.name, role && role.domain, role && role.description, ...actions].filter(Boolean).join(" ").toLowerCase();
+    }
+    function matchRole(role, tokens) {
+      if (!tokens.length) return true;
+      const hay = haystackOf(role);
+      return tokens.every((token) => hay.includes(token));
+    }
+    function filterRoles(roles, query) {
+      const tokens = tokensOf(query);
+      return (roles || []).filter((role) => matchRole(role, tokens));
+    }
+    function splitHits(value, tokens) {
+      const text = String(value == null ? "" : value);
+      if (!text) return [];
+      if (!tokens.length) return [{ text, hit: false }];
+      const lower = text.toLowerCase();
+      const ranges = [];
+      for (const token of tokens) {
+        let from = 0;
+        for (; ; ) {
+          const at = lower.indexOf(token, from);
+          if (at < 0) break;
+          ranges.push([at, at + token.length]);
+          from = at + token.length;
+          if (!token.length) break;
+        }
+      }
+      if (!ranges.length) return [{ text, hit: false }];
+      ranges.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+      const merged = [];
+      for (const range of ranges) {
+        const last = merged[merged.length - 1];
+        if (last && range[0] <= last[1]) last[1] = Math.max(last[1], range[1]);
+        else merged.push([range[0], range[1]]);
+      }
+      const parts = [];
+      let cursor = 0;
+      for (const [start, end] of merged) {
+        if (start > cursor) parts.push({ text: text.slice(cursor, start), hit: false });
+        parts.push({ text: text.slice(start, end), hit: true });
+        cursor = end;
+      }
+      if (cursor < text.length) parts.push({ text: text.slice(cursor), hit: false });
+      return parts;
+    }
+    function attachStream(stream2) {
+      function refresh(event) {
+        try {
+          const sid = JSON.parse(event.data).sessionId;
+          if (sid) listeners2.forEach((listener) => listener(sid));
+        } catch (error) {
+          console.warn(error);
+        }
+      }
+      stream2.addEventListener("session-role", refresh);
+      function refreshAll() {
+        listeners2.forEach((listener) => listener(null));
+      }
+      stream2.addEventListener("role-catalog", refreshAll);
+      stream2.addEventListener("domains-changed", refreshAll);
+      stream2.addEventListener("open", refreshAll);
+    }
+    async function request(sid, patch) {
+      const response = patch ? await fetch(endpoint, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ sessionId: sid, ...patch })
+      }) : await fetch(endpoint + "?sessionId=" + encodeURIComponent(sid));
+      const data = await response.json();
+      if (!response.ok || data.ok === false || data.sessionId !== sid) throw new Error(data.error || "HTTP " + response.status);
+      return data;
+    }
+    function fill(text, values) {
+      return String(text || "").replace(/\{(\w+)\}/g, (all, key) => key in values ? String(values[key]) : all);
+    }
+    function SessionRole({ sessionId: sid, t, ensureStream: ensureStream2 }) {
+      const [state, setState] = React.useState(null);
+      const [open, setOpen] = React.useState(false);
+      const [busy, setBusy] = React.useState(false);
+      const [error, setError] = React.useState("");
+      const [query, setQuery] = React.useState("");
+      const generation = React.useRef(0);
+      const saving = React.useRef(false);
+      const alive = React.useRef(false);
+      const searchRef = React.useRef(null);
+      const listRef = React.useRef(null);
+      const refresh = React.useCallback(async () => {
+        const current2 = ++generation.current;
+        try {
+          const result = await request(sid);
+          if (alive.current && current2 === generation.current) {
+            setState(result);
+            setError("");
+          }
+        } catch (e) {
+          if (alive.current && current2 === generation.current) setError(String(e.message || e));
+        }
+      }, [sid]);
+      React.useEffect(() => {
+        if (!sid) return;
+        alive.current = true;
+        const listener = (changed) => {
+          if (!changed || changed === sid) refresh();
+        };
+        listeners2.add(listener);
+        ensureStream2();
+        refresh();
+        return () => {
+          alive.current = false;
+          generation.current++;
+          listeners2.delete(listener);
+        };
+      }, [sid, refresh, ensureStream2]);
+      async function save(patch) {
+        if (saving.current || !state) return;
+        saving.current = true;
+        ++generation.current;
+        setBusy(true);
+        setError("");
+        try {
+          const result = await request(sid, patch);
+          if (alive.current) {
+            ++generation.current;
+            setState((previous) => ({ ...previous, ...result }));
+            setQuery("");
+            setOpen(false);
+            refresh();
+          }
+        } catch (e) {
+          if (alive.current) setError(String(e.message || e));
+        } finally {
+          saving.current = false;
+          if (alive.current) setBusy(false);
+        }
+      }
+      if (!sid) return null;
+      const roles = state?.roles || [];
+      const selected = roles.find((r) => r.id === state?.roleId);
+      const missing = state?.roleId && !selected;
+      const label = selected?.name || t(missing ? "role_missing" : "role_none");
+      const tokens = tokensOf(query);
+      const matched = filterRoles(roles, query);
+      const searching = tokens.length > 0;
+      const current = state ? state.roleId ?? null : void 0;
+      function clearQuery() {
+        setQuery("");
+        if (searchRef.current && searchRef.current.focus) searchRef.current.focus();
+      }
+      function escape() {
+        if (searching) clearQuery();
+        else setOpen(false);
+      }
+      function focusItem(step) {
+        if (!listRef.current || !listRef.current.querySelectorAll) return;
+        const items = Array.from(listRef.current.querySelectorAll("button:not(:disabled)"));
+        if (!items.length) return;
+        const active = typeof document === "undefined" ? null : document.activeElement;
+        const at = items.indexOf(active);
+        const next = at < 0 ? step > 0 ? 0 : items.length - 1 : Math.min(items.length - 1, Math.max(0, at + step));
+        if (items[next] && items[next].focus) items[next].focus();
+      }
+      function onSearchKeyDown(event) {
+        if (event.key === "ArrowDown") {
+          event.preventDefault();
+          focusItem(1);
+          return;
+        }
+        if (event.key === "ArrowUp") {
+          event.preventDefault();
+          focusItem(-1);
+          return;
+        }
+        if (event.key === "Enter") {
+          if (matched.length === 1) {
+            event.preventDefault();
+            save({ roleId: matched[0].id });
+            return;
+          }
+          if (matched.length) {
+            event.preventDefault();
+            focusItem(1);
+          }
+          return;
+        }
+        if (event.key === "Escape") {
+          event.preventDefault();
+          escape();
+        }
+      }
+      function onItemKeyDown(event) {
+        if (event.key === "ArrowDown") {
+          event.preventDefault();
+          focusItem(1);
+          return;
+        }
+        if (event.key === "ArrowUp") {
+          event.preventDefault();
+          focusItem(-1);
+          return;
+        }
+        if (event.key === "Escape") {
+          event.preventDefault();
+          escape();
+        }
+      }
+      function marked(value) {
+        return splitHits(value, tokens).map((part, index) => part.hit ? h2("mark", { key: "m" + index, className: "wb-role-mark" }, part.text) : part.text);
+      }
+      function glyphOf(role) {
+        return role.source === "user" ? "user" : "bot";
+      }
+      function optionRow(role) {
+        const on = !!state && current === role.id;
+        return h2(
+          Button,
+          {
+            key: role.id,
+            className: "wb-role-option",
+            disabled: busy || !state,
+            "aria-pressed": on,
+            onKeyDown: onItemKeyDown,
+            onClick: () => on ? setOpen(false) : save({ roleId: role.id })
+          },
+          h2(
+            "span",
+            { className: "wb-role-option-icon", "aria-hidden": "true" },
+            h2(Icon2, { name: glyphOf(role), size: 14 })
+          ),
+          h2(
+            "span",
+            { className: "wb-role-option-text" },
+            h2("span", { className: "wb-role-option-name" }, marked(role.name)),
+            // 域与说明拆成两个元素：说明较长时才能各自换行，也不再依赖「·」拼串。
+            (role.domain || role.description) && h2(
+              "span",
+              { className: "wb-role-option-meta" },
+              role.domain ? h2("span", { className: "wb-role-option-domain" }, marked(role.domain)) : null,
+              role.description ? h2("span", { className: "wb-role-option-desc" }, marked(role.description)) : null
+            )
+          ),
+          h2(
+            "span",
+            { className: "wb-role-option-check", "aria-hidden": "true" },
+            on ? h2(Icon2, { name: "check", size: 14, strokeWidth: 2.5 }) : null
+          )
+        );
+      }
+      return h2(
+        React.Fragment,
+        null,
+        // 触发器是「图标 + 文字」的胶囊：图标与弹层选项同源（插件角色 bot、自建角色 user），
+        // 未选或角色不可用时与退出项一致用 x-circle，视觉上也和输入区左侧带图标的权限胶囊对齐。
+        h2(
+          Button,
+          {
+            className: "wb-role-trigger",
+            "aria-haspopup": "dialog",
+            "aria-expanded": open,
+            title: t("role_title"),
+            onClick: () => {
+              setOpen(true);
+              refresh();
+            }
+          },
+          h2(
+            "span",
+            { className: "wb-role-trigger-icon", "aria-hidden": "true" },
+            h2(Icon2, { name: selected ? glyphOf(selected) : "x-circle", size: 14 })
+          ),
+          // 省略号只截文字：文字单独一层可收缩 span，图标固定尺寸不参与收缩，否则角色名一长图标就没了。
+          h2("span", { className: "wb-role-trigger-label" }, state ? label : t("role_title"))
+        ),
+        open && createPortal(h2(
+          Dialog,
+          {
+            title: t("role_title"),
+            subtitle: t("role_next"),
+            onClose: () => {
+              setQuery("");
+              setOpen(false);
+            },
+            closeOnEscape: !busy,
+            closeOnMask: !busy,
+            autoFocus: false
+          },
+          error && h2(
+            "div",
+            { className: "wb-role-error", role: "alert" },
+            t("role_error") + " · " + error,
+            " ",
+            h2(Button, { className: "wb-role-retry", disabled: busy, onClick: refresh }, t("role_retry"))
+          ),
+          missing && h2("p", { className: "wb-role-note", role: "status" }, t("role_missing")),
+          h2("input", {
+            ref: searchRef,
+            className: "wb-role-search",
+            type: "search",
+            value: query,
+            autoFocus: true,
+            "aria-label": t("role_search"),
+            placeholder: t("role_search"),
+            onChange: (event) => setQuery(event.target.value),
+            onKeyDown: onSearchKeyDown
+          }),
+          searching && h2(
+            "small",
+            { className: "wb-role-count", role: "status" },
+            fill(t("role_search_count"), { shown: matched.length, total: roles.length })
+          ),
+          !state && !error && h2("p", { className: "wb-role-note", role: "status" }, t("role_loading")),
+          h2(
+            "div",
+            { ref: listRef, className: "wb-role-list", role: "group", "aria-label": t("role_title") },
+            matched.map(optionRow)
+          ),
+          searching && !matched.length && h2(
+            "div",
+            { className: "wb-role-empty", role: "status" },
+            h2("span", null, t("role_search_empty")),
+            " ",
+            h2(Button, { className: "wb-role-clear", onClick: clearQuery }, t("role_search_clear"))
+          ),
+          // 分隔线之后是退出项：不参与过滤、不混在角色列表里，语义更像「取消选择」。
+          h2("hr", { className: "wb-role-sep" }),
+          h2(
+            Button,
+            {
+              className: "wb-role-none",
+              disabled: busy || !state,
+              "aria-pressed": !!state && current === null,
+              onClick: () => !!state && current === null ? setOpen(false) : save({ roleId: null })
+            },
+            h2("span", { className: "wb-role-none-icon", "aria-hidden": "true" }, h2(Icon2, { name: "x-circle", size: 14 })),
+            h2("span", { className: "wb-role-none-name" }, t("role_none")),
+            h2("small", { className: "wb-role-none-desc" }, t("role_none_desc"))
+          ),
+          h2(
+            "div",
+            { className: "wb-role-foot" },
+            h2("span", { className: "wb-role-hint" }, t("role_hint")),
+            h2(Button, {
+              className: "wb-role-close",
+              disabled: busy,
+              onClick: () => {
+                setQuery("");
+                setOpen(false);
+              }
+            }, t("role_close"))
+          )
+        ), document.body)
+      );
+    }
+    module2.exports = { SessionRole, attachStream, filterRoles, splitHits, tokensOf };
+  }
+});
+
+// packages/shell/client/pages/actions/action-routes.cjs
+var require_action_routes = __commonJS({
+  "packages/shell/client/pages/actions/action-routes.cjs"(exports2, module2) {
+    "use strict";
+    var HOST_DOMAIN = "wb-shell";
+    var ADDON_PREFIX = "wb-addon-";
+    var SCHEMA_PATH = "/workbench/api/schema";
+    var SCHEMA_TTL = 6e4;
+    var SCHEMA_TIMEOUT = 3e3;
+    var FAILURE_COOLDOWN = 5e3;
+    var WARN_LIMIT = 200;
+    module2.exports = function createActionRoutes(options) {
+      var opts = options || {};
+      var fetchImpl = opts.fetch;
+      var registry2 = opts.registry;
+      var warn = typeof opts.warn === "function" ? opts.warn : function() {
+      };
+      var now = typeof opts.now === "function" ? opts.now : function() {
+        return Date.now();
+      };
+      var table = null;
+      var tableAt = 0;
+      var loading = null;
+      var failedAt = 0;
+      var warned = /* @__PURE__ */ new Set();
+      function warnOnce(message, detail) {
+        if (warned.has(message)) return;
+        if (warned.size >= WARN_LIMIT) warned.clear();
+        warned.add(message);
+        warn(message, detail);
+      }
+      function legacyTarget(currentId, name) {
+        if (name.indexOf("wb.") === 0) return HOST_DOMAIN;
+        var dot = name.indexOf(".");
+        if (dot > 0) {
+          var hinted = ADDON_PREFIX + name.slice(0, dot);
+          if (hinted !== currentId && registry2 && typeof registry2.has === "function" && registry2.has(hinted)) return hinted;
+        }
+        return currentId;
+      }
+      function loadTable() {
+        if (table && now() - tableAt < SCHEMA_TTL) return Promise.resolve(table);
+        if (loading) return loading;
+        if (failedAt && now() - failedAt < FAILURE_COOLDOWN) return Promise.resolve(null);
+        var timer = null;
+        var request = Promise.resolve().then(function() {
+          return fetchImpl(SCHEMA_PATH);
+        }).then(function(res) {
+          if (!res || typeof res.json !== "function") throw new Error("schema 响应缺少 json()");
+          return res.json();
+        }).then(function(snapshot) {
+          var next = /* @__PURE__ */ new Map();
+          var actions = snapshot && Array.isArray(snapshot.actions) ? snapshot.actions : [];
+          actions.forEach(function(entry) {
+            if (!entry || !entry.name || !entry.domain) return;
+            next.set(String(entry.name), String(entry.domain));
+          });
+          table = next;
+          tableAt = now();
+          failedAt = 0;
+          return next;
+        }).catch(function(error) {
+          failedAt = now();
+          warn("[dsh-workbench] action→domain 映射读取失败，回退旧前缀路由", error);
+          return null;
+        });
+        var timeout = new Promise(function(resolve) {
+          timer = setTimeout(function() {
+            resolve(null);
+          }, SCHEMA_TIMEOUT);
+        });
+        loading = Promise.race([request, timeout]).then(function(result) {
+          if (timer) clearTimeout(timer);
+          loading = null;
+          if (result) return result;
+          if (table) return table;
+          warnOnce("[dsh-workbench] action→domain 映射读取超时，本次回退旧前缀路由");
+          return null;
+        });
+        return loading;
+      }
+      function targetFor(currentId, action) {
+        var name = String(action || "");
+        if (name.indexOf("wb.") === 0) return Promise.resolve(HOST_DOMAIN);
+        return loadTable().then(function(map) {
+          if (map && map.has(name)) return map.get(name);
+          warnOnce("[dsh-workbench] action 未在宿主注册表中找到归属域，回退旧前缀路由：" + name);
+          return legacyTarget(currentId, name);
+        });
+      }
+      function reset() {
+        table = null;
+        tableAt = 0;
+        loading = null;
+        failedAt = 0;
+      }
+      return {
+        targetFor,
+        reset,
+        legacyTarget,
+        // 测试与诊断用：不暴露给业务代码。
+        _debug: function() {
+          return table ? Array.from(table.entries()) : null;
+        }
+      };
+    };
+    module2.exports.ADDON_PREFIX = ADDON_PREFIX;
+    module2.exports.HOST_DOMAIN = HOST_DOMAIN;
+  }
+});
+
+// packages/shell/client/chrome/slot-outlet.cjs
+var require_slot_outlet = __commonJS({
+  "packages/shell/client/chrome/slot-outlet.cjs"(exports2, module2) {
+    "use strict";
+    module2.exports = function createSlotOutlet(react2, deps) {
+      var h2 = react2.createElement;
+      var Component = react2.Component;
+      function pickLang(value) {
+        return value === "en" ? "en" : "zh";
+      }
+      function payloadOf(props) {
+        var out = {};
+        Object.keys(props || {}).forEach(function(key) {
+          if (key === "slot" || key === "lang" || key === "t" || key === "ownerId" || key === "children" || key === "key") return;
+          out[key] = props[key];
+        });
+        return out;
+      }
+      function makeBoundary() {
+        function Boundary(props) {
+          Component.call(this, props);
+          this.state = { failed: false };
+          this.componentDidCatch = function(error) {
+            this.setState({ failed: true });
+            deps.registry.markError(props.slot, props.contribution.id, error);
+            console.error("[dsh-workbench] 插槽贡献渲染失败：" + props.slot + "/" + props.contribution.id, error);
+          };
+        }
+        Boundary.prototype = Object.create(Component.prototype);
+        Boundary.prototype.constructor = Boundary;
+        Boundary.prototype.render = function() {
+          return this.state.failed ? null : this.props.children;
+        };
+        return Boundary;
+      }
+      var SlotBoundary = makeBoundary();
+      function Slot(props) {
+        var bump = react2.useState(0);
+        react2.useEffect(function() {
+          var off = deps.subscribe(function() {
+            bump[1](function(x) {
+              return x + 1;
+            });
+          });
+          return typeof off === "function" ? off : function() {
+          };
+        }, []);
+        var entries = deps.registry.get(props.slot);
+        if (!entries.length) return null;
+        var lang = pickLang(props.lang);
+        var t = typeof props.t === "function" ? props.t : function(key) {
+          return key;
+        };
+        var payload = payloadOf(props);
+        var ownerId = typeof props.ownerId === "string" ? props.ownerId : null;
+        return h2(
+          "span",
+          { className: "wb-slot", "data-slot": props.slot, style: { display: "contents" } },
+          entries.map(function(entry) {
+            var childProps = Object.assign({}, payload, {
+              slot: props.slot,
+              ownerId,
+              contributorId: entry.addonId,
+              lang,
+              t,
+              api: deps.apiFor(entry.addonId),
+              onNavigate: function(viewId, params) {
+                return deps.navigate(entry.addonId, viewId, params);
+              }
+            });
+            return h2(
+              SlotBoundary,
+              { key: entry.id, slot: props.slot, contribution: entry },
+              h2(entry.component, childProps)
+            );
+          })
+        );
+      }
+      return { Slot, SlotBoundary, payloadOf };
+    };
+  }
+});
+
+// packages/addons/lib/body-copy.cjs
+var require_body_copy = __commonJS({
+  "packages/addons/lib/body-copy.cjs"(exports2, module2) {
+    module2.exports = {
+      zh: { desc: "描述", markdown: "Markdown 渲染", plainText: "纯文本", bodyModeToggle: "{field} · 当前：{current}；切换为{target}" },
+      en: { desc: "Description", markdown: "Rendered Markdown", plainText: "Plain text", bodyModeToggle: "{field} · Current: {current}; switch to {target}" }
+    };
+  }
+});
+
+// packages/addons/lib/body-id.cjs
+var require_body_id = __commonJS({
+  "packages/addons/lib/body-id.cjs"(exports2, module2) {
+    var nextId = 0;
+    module2.exports = function useBodyId(React) {
+      return typeof React.useId === "function" ? React.useId() : React.useState("wb-body-" + ++nextId)[0];
+    };
+  }
+});
+
+// packages/addons/lib/body-toggle.cjs
+var require_body_toggle = __commonJS({
+  "packages/addons/lib/body-toggle.cjs"(exports2, module2) {
+    module2.exports = function(React) {
+      var h2 = React.createElement;
+      return function BodyMode(props) {
+        var plain = props.mode === "text", t = props.t;
+        var label = t.bodyModeToggle.replace("{field}", props.label).replace("{current}", t[plain ? "plainText" : "markdown"]).replace("{target}", t[plain ? "markdown" : "plainText"]);
+        return h2("button", {
+          type: "button",
+          className: "wb-body-toggle" + (props.className ? " " + props.className : ""),
+          title: label,
+          "aria-label": label,
+          "aria-pressed": !plain,
+          onClick: function(e) {
+            e.stopPropagation();
+            props.onChange(plain ? "markdown" : "text");
+          }
+        }, h2("span", { key: props.mode, className: "wb-body-toggle-icon", "aria-hidden": true }, h2(props.Icon, { name: plain ? "pilcrow" : "code-2", size: 14 })));
+      };
+    };
+  }
+});
+
+// packages/addons/lib/clipboard.cjs
+var require_clipboard = __commonJS({
+  "packages/addons/lib/clipboard.cjs"(exports2, module2) {
+    function copyText(text) {
+      var value = String(text == null ? "" : text);
+      if (!value) return Promise.resolve(false);
+      if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(value).then(function() {
+          return true;
+        }, function() {
+          return fallback(value);
+        });
+      }
+      return Promise.resolve(fallback(value));
+    }
+    function fallback(value) {
+      try {
+        if (typeof document === "undefined" || !document.body) return false;
+        var area = document.createElement("textarea");
+        area.value = value;
+        area.setAttribute("readonly", "readonly");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(area);
+        return Boolean(ok);
+      } catch (e) {
+        return false;
+      }
+    }
+    module2.exports = { copyText };
+  }
+});
+
+// packages/addons/lib/config-client.cjs
+var require_config_client = __commonJS({
+  "packages/addons/lib/config-client.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var BASE = "/workbench/api";
+    var HOST_DOMAIN = "wb-shell";
+    var DEFAULT_TTL = 3e4;
+    var cache = /* @__PURE__ */ new Map();
+    var inflight = /* @__PURE__ */ new Map();
+    var listeners2 = /* @__PURE__ */ new Map();
+    var events = null;
+    var eventRefs = 0;
+    function domainId(raw) {
+      var id = String(raw == null ? "" : raw).trim();
+      if (!id) return id;
+      if (id.indexOf("wb-addon-") === 0 || id === "wb-shell" || id.indexOf("wb-shell") === 0) return id;
+      return "wb-addon-" + id;
+    }
+    function mergeValues(fallback, values) {
+      var out = {};
+      var base = fallback && typeof fallback === "object" ? fallback : {};
+      var key;
+      for (key in base) {
+        if (Object.prototype.hasOwnProperty.call(base, key)) out[key] = base[key];
+      }
+      if (values && typeof values === "object") {
+        for (key in values) {
+          if (Object.prototype.hasOwnProperty.call(values, key)) out[key] = values[key];
+        }
+      }
+      return out;
+    }
+    function unwrap(reply) {
+      if (reply && typeof reply === "object" && Object.prototype.hasOwnProperty.call(reply, "result")) return reply.result;
+      return reply;
+    }
+    function fetchHost(action, args) {
+      return fetch(BASE + "/domains/" + HOST_DOMAIN + "/actions/" + encodeURIComponent(action), {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(args || {})
+      }).then(function(res) {
+        return res.json().catch(function() {
+          return { ok: false, error: "HTTP " + res.status };
+        });
+      });
+    }
+    function callHost(api, action, args) {
+      if (api && typeof api.call === "function") {
+        try {
+          return Promise.resolve(api.call(action, args)).catch(function(error) {
+            return { ok: false, error: String(error && error.message || error) };
+          });
+        } catch (error) {
+          return Promise.resolve({ ok: false, error: String(error && error.message || error) });
+        }
+      }
+      if (typeof fetch !== "function") return Promise.reject(new Error("当前环境没有 fetch，读不到宿主配置中心"));
+      return fetchHost(action, args);
+    }
+    function toSnapshot(body) {
+      var reply = unwrap(body);
+      if (!reply || typeof reply !== "object") throw new Error("宿主配置中心没有返回快照");
+      if (reply.error) throw new Error(String(reply.error));
+      var declared = reply.declared && typeof reply.declared === "object" ? reply.declared : {};
+      return {
+        values: reply.values && typeof reply.values === "object" ? reply.values : {},
+        items: Array.isArray(declared.items) ? declared.items : [],
+        groups: Array.isArray(declared.groups) ? declared.groups : [],
+        overrides: reply.overrides && typeof reply.overrides === "object" ? reply.overrides : {},
+        schemes: Array.isArray(reply.schemes) ? reply.schemes : [],
+        activeSchemeId: reply.activeSchemeId || null
+      };
+    }
+    function notify(domain, payload) {
+      var set = listeners2.get(domain);
+      if (!set) return;
+      set.forEach(function(fn) {
+        try {
+          fn(payload);
+        } catch (error) {
+        }
+      });
+    }
+    function storeSnapshot(domain, snapshot) {
+      cache.set(domain, { at: Date.now(), values: snapshot.values, snapshot });
+    }
+    function loadSnapshot(api, domain) {
+      return callHost(api, "wb.configCenterGet", { domain }).then(toSnapshot);
+    }
+    function readConfig(api, domain, fallback, ttlMs) {
+      domain = domainId(domain);
+      var ttl = typeof ttlMs === "number" ? ttlMs : DEFAULT_TTL;
+      var hit = cache.get(domain);
+      if (hit && Date.now() - hit.at < ttl) return Promise.resolve(mergeValues(fallback, hit.values));
+      if (inflight.has(domain)) {
+        return inflight.get(domain).then(
+          function(values) {
+            return mergeValues(fallback, values);
+          },
+          function() {
+            return mergeValues(fallback, hit ? hit.values : null);
+          }
+        );
+      }
+      var pending = loadSnapshot(api, domain).then(function(snapshot) {
+        storeSnapshot(domain, snapshot);
+        notify(domain, { reason: "read", values: snapshot.values });
+        return snapshot.values;
+      });
+      inflight.set(domain, pending);
+      var clear = function() {
+        inflight.delete(domain);
+      };
+      pending.then(clear, clear);
+      return pending.then(
+        function(values) {
+          return mergeValues(fallback, values);
+        },
+        function() {
+          return mergeValues(fallback, hit ? hit.values : null);
+        }
+      );
+    }
+    function writeConfig(api, domain, values) {
+      domain = domainId(domain);
+      return callHost(api, "wb.configCenterSet", { domain, values: values || {} }).then(function(body) {
+        var snapshot = toSnapshot(body);
+        storeSnapshot(domain, snapshot);
+        notify(domain, { reason: "set", values: snapshot.values });
+        return snapshot.values;
+      });
+    }
+    function invalidateConfig(domain) {
+      domain = domainId(domain);
+      cache.delete(domain);
+    }
+    function subscribeConfigChange(api, domain, cb) {
+      domain = domainId(domain);
+      if (typeof window === "undefined" || typeof window.EventSource !== "function") return function() {
+      };
+      var set = listeners2.get(domain);
+      if (!set) {
+        set = /* @__PURE__ */ new Set();
+        listeners2.set(domain, set);
+      }
+      var handler = typeof cb === "function" ? cb : function() {
+      };
+      set.add(handler);
+      if (!events) {
+        events = new window.EventSource(BASE + "/events");
+        events.addEventListener("domain-event", function(event) {
+          var payload;
+          try {
+            payload = JSON.parse(event.data);
+          } catch (error) {
+            return;
+          }
+          if (!payload || payload.event !== "host.config-changed") return;
+          var data = payload.data || {};
+          var target = data.domain || payload.domainId;
+          if (!target) return;
+          invalidateConfig(target);
+          notify(target, data);
+        });
+      }
+      eventRefs += 1;
+      var closed = false;
+      return function() {
+        if (closed) return;
+        closed = true;
+        set.delete(handler);
+        if (!set.size) listeners2.delete(domain);
+        eventRefs -= 1;
+        if (eventRefs <= 0 && events) {
+          try {
+            events.close();
+          } catch (error) {
+          }
+          events = null;
+          eventRefs = 0;
+        }
+      };
+    }
+    function useConfig(api, domain, fallback, ReactImpl) {
+      var R = ReactImpl || React;
+      domain = domainId(domain);
+      var initial = {
+        ready: false,
+        values: mergeValues(fallback, null),
+        items: [],
+        groups: [],
+        overrides: {},
+        schemes: [],
+        activeSchemeId: null,
+        error: ""
+      };
+      var state = R.useState(initial);
+      var current = state[0];
+      var set = state[1];
+      R.useEffect(function() {
+        var alive = true;
+        loadSnapshot(api, domain).then(
+          function(snapshot) {
+            if (!alive) return;
+            storeSnapshot(domain, snapshot);
+            set({
+              ready: true,
+              values: mergeValues(fallback, snapshot.values),
+              items: snapshot.items,
+              groups: snapshot.groups,
+              overrides: snapshot.overrides,
+              schemes: snapshot.schemes,
+              activeSchemeId: snapshot.activeSchemeId,
+              error: ""
+            });
+          },
+          function(error) {
+            if (!alive) return;
+            set(function(prev) {
+              return {
+                ready: true,
+                values: prev.values,
+                items: prev.items,
+                groups: prev.groups,
+                overrides: prev.overrides,
+                schemes: prev.schemes,
+                activeSchemeId: prev.activeSchemeId,
+                error: String(error && error.message || error)
+              };
+            });
+          }
+        );
+        return function() {
+          alive = false;
+        };
+      }, [api, domain]);
+      return current;
+    }
+    module2.exports = {
+      domainId,
+      useConfig,
+      readConfig,
+      writeConfig,
+      invalidateConfig,
+      subscribeConfigChange
+    };
+  }
+});
+
+// packages/addons/lib/date-picker.cjs
+var require_date_picker = __commonJS({
+  "packages/addons/lib/date-picker.cjs"(exports2, module2) {
+    "use strict";
+    var ReactDefault = require("react");
+    var MONTH_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    function pad(n) {
+      return String(n).padStart(2, "0");
+    }
+    function todayISO() {
+      var d = /* @__PURE__ */ new Date();
+      return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+    }
+    function validDate(value) {
+      if (!value) return false;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+      var d = /* @__PURE__ */ new Date(value + "T00:00:00Z");
+      return isFinite(d.getTime()) && d.toISOString().slice(0, 10) === value && value.slice(0, 4) !== "0000";
+    }
+    function toUTC(iso) {
+      return /* @__PURE__ */ new Date(iso + "T00:00:00Z");
+    }
+    function shiftDate(iso, days) {
+      var d = toUTC(iso);
+      d.setUTCDate(d.getUTCDate() + days);
+      return d.toISOString().slice(0, 10);
+    }
+    function shiftMonth(month, delta) {
+      var d = toUTC(month + "-01");
+      d.setUTCMonth(d.getUTCMonth() + delta);
+      return d.toISOString().slice(0, 7);
+    }
+    function monthKey(iso) {
+      return (iso || todayISO()).slice(0, 7);
+    }
+    function monthLabel(month, en) {
+      return en ? month.slice(0, 4) + "-" + month.slice(5) : month.slice(0, 4) + "年" + Number(month.slice(5)) + "月";
+    }
+    function daysInMonth(month) {
+      return new Date(Date.UTC(Number(month.slice(0, 4)), Number(month.slice(5)), 0)).getUTCDate();
+    }
+    function normalizeRange(value) {
+      var from = value && validDate(value.from) ? value.from : "";
+      var to = value && validDate(value.to) ? value.to : "";
+      if (from && to && from > to) return { from: to, to: from, swapped: true };
+      return { from, to, swapped: false };
+    }
+    function clampDay(iso, min, max) {
+      if (min && iso < min) return false;
+      if (max && iso > max) return false;
+      return true;
+    }
+    function ctx(props) {
+      var R = props && props.React || ReactDefault;
+      return { R, h: props && props.h || R.createElement };
+    }
+    function usePopover(R, open, setOpen, root) {
+      R.useEffect(function() {
+        if (!open) return void 0;
+        function onDoc(ev) {
+          if (root.current && !root.current.contains(ev.target)) setOpen(false);
+        }
+        function onKey(ev) {
+          if (ev.key === "Escape") setOpen(false);
+        }
+        if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
+          document.addEventListener("mousedown", onDoc);
+          document.addEventListener("keydown", onKey);
+          return function() {
+            document.removeEventListener("mousedown", onDoc);
+            document.removeEventListener("keydown", onKey);
+          };
+        }
+        return void 0;
+      }, [open]);
+    }
+    function Calendar(props) {
+      var h2 = props.h, p = props.prefix, en = props.lang === "en";
+      var month = props.month, cells = [];
+      var offset = toUTC(month + "-01").getUTCDay();
+      var count = daysInMonth(month);
+      var i;
+      for (i = 0; i < offset; i++) cells.push(h2("span", { key: "e" + i, "aria-hidden": "true" }));
+      for (i = 1; i <= count; i++) {
+        var day = month + "-" + pad(i);
+        var disabled = !clampDay(day, props.min, props.max);
+        var selected = props.isSelected ? props.isSelected(day) : false;
+        var between = props.isBetween ? props.isBetween(day) : false;
+        cells.push(h2("button", {
+          key: day,
+          type: "button",
+          disabled,
+          "data-day": day,
+          "aria-label": day,
+          "aria-pressed": selected,
+          "aria-current": day === todayISO() ? "date" : void 0,
+          className: p + "-dp-day" + (selected ? " is-on" : "") + (between ? " is-between" : "") + (day === todayISO() ? " is-today" : ""),
+          onClick: props.onPick.bind(null, day),
+          onKeyDown: function(ev) {
+            var delta = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[ev.key];
+            if (!delta) return;
+            ev.preventDefault();
+            var next = shiftDate(ev.currentTarget.getAttribute("data-day"), delta);
+            if (clampDay(next, props.min, props.max)) props.onMove(monthKey(next), next);
+          }
+        }, i));
+      }
+      return h2(
+        "div",
+        { className: p + "-dp-cal", role: "group", "aria-label": en ? "Calendar" : "日历" },
+        h2(
+          "div",
+          { className: p + "-dp-head" },
+          h2("button", { type: "button", className: p + "-dp-nav", "aria-label": en ? "Previous month" : "上个月", onClick: function() {
+            props.onMove(shiftMonth(month, -1), "");
+          } }, "‹"),
+          h2("strong", { className: p + "-dp-title", "aria-live": "polite" }, monthLabel(month, en)),
+          h2("button", { type: "button", className: p + "-dp-nav", "aria-label": en ? "Next month" : "下个月", onClick: function() {
+            props.onMove(shiftMonth(month, 1), "");
+          } }, "›")
+        ),
+        h2(
+          "div",
+          { className: p + "-dp-weekdays", "aria-hidden": "true" },
+          (en ? ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"] : ["日", "一", "二", "三", "四", "五", "六"]).map(function(w) {
+            return h2("span", { key: w }, w);
+          })
+        ),
+        h2("div", { className: p + "-dp-grid" }, cells)
+      );
+    }
+    function DatePicker(props) {
+      var c = ctx(props), R = c.R, h2 = c.h;
+      var p = props.prefix, en = props.lang === "en";
+      var value = validDate(props.value) ? props.value : "";
+      var openS = R.useState(!!props.defaultOpen), open = openS[0], setOpen = openS[1];
+      var monthS = R.useState(monthKey(value || props.max || todayISO())), month = monthS[0], setMonth = monthS[1];
+      var root = R.useRef(null);
+      usePopover(R, open, setOpen, root);
+      function pick(day) {
+        if (props.onChange) props.onChange(day);
+        setOpen(false);
+      }
+      function toggle() {
+        setMonth(monthKey(validDate(props.value) ? props.value : props.max || todayISO()));
+        setOpen(!open);
+      }
+      return h2(
+        "div",
+        { className: p + "-dp" + (props.className ? " " + props.className : ""), ref: root },
+        h2(
+          "div",
+          { className: p + "-dp-field" },
+          h2(
+            "button",
+            {
+              type: "button",
+              className: p + "-dp-trigger",
+              disabled: !!props.disabled,
+              "aria-haspopup": "dialog",
+              "aria-expanded": open,
+              "aria-label": (props.label ? props.label + ": " : "") + (value || props.placeholder || (en ? "Pick a date" : "选择日期")),
+              onClick: toggle
+            },
+            h2("span", { className: p + "-dp-glyph", "aria-hidden": "true" }),
+            h2("span", { className: p + "-dp-value" + (value ? "" : " is-empty") }, value || props.placeholder || (en ? "Pick a date" : "选择日期"))
+          ),
+          value && !props.disabled && props.clearable !== false ? h2("button", { type: "button", className: p + "-dp-clear", "aria-label": en ? "Clear date" : "清除日期", onClick: function() {
+            if (props.onChange) props.onChange("");
+          } }, "×") : null
+        ),
+        open ? h2(
+          "div",
+          { className: p + "-dp-pop", role: "dialog", "aria-modal": "false", "aria-label": props.label || (en ? "Pick a date" : "选择日期") },
+          h2(Calendar, { h: h2, prefix: p, lang: props.lang, month, min: props.min, max: props.max, onMove: function(m) {
+            setMonth(m);
+          }, isSelected: function(d) {
+            return d === value;
+          }, onPick: pick }),
+          h2(
+            "div",
+            { className: p + "-dp-foot" },
+            h2("button", { type: "button", className: p + "-dp-link", onClick: function() {
+              pick(todayISO());
+            } }, en ? "Today" : "今天"),
+            props.min || props.max ? h2("span", { className: p + "-dp-hint" }, [props.min, props.max].filter(Boolean).join(" — ")) : null
+          )
+        ) : null
+      );
+    }
+    function RangePicker(props) {
+      var c = ctx(props), R = c.R, h2 = c.h;
+      var p = props.prefix, en = props.lang === "en";
+      var range = normalizeRange(props.value);
+      var from = range.from, to = range.to;
+      var openS = R.useState(!!props.defaultOpen), open = openS[0], setOpen = openS[1];
+      var startS = R.useState(""), start = startS[0], setStart = startS[1];
+      var monthS = R.useState(monthKey(from || to || props.max || todayISO())), month = monthS[0], setMonth = monthS[1];
+      var root = R.useRef(null);
+      usePopover(R, open, setOpen, root);
+      function apply(next) {
+        if (typeof props.onChange === "function") props.onChange(normalizeRange(next));
+        setStart("");
+        setOpen(false);
+      }
+      function pick(day) {
+        if (!start) {
+          setStart(day);
+          return;
+        }
+        apply({ from: start, to: day });
+      }
+      function toggle() {
+        setStart("");
+        setMonth(monthKey(from || to || props.max || todayISO()));
+        setOpen(!open);
+      }
+      var summary = from && to ? from + " — " + to : from ? from + (en ? " onward" : " 起") : to ? (en ? "Until " : "截至 ") + to : props.placeholder || (en ? "Choose date range" : "选择日期范围");
+      return h2(
+        "div",
+        { className: p + "-dr" + (props.className ? " " + props.className : ""), ref: root },
+        h2(
+          "div",
+          { className: p + "-dp-field" },
+          h2(
+            "button",
+            {
+              type: "button",
+              className: p + "-dp-trigger",
+              "aria-haspopup": "dialog",
+              "aria-expanded": open,
+              "aria-label": (props.label || (en ? "Date range" : "日期范围")) + ": " + summary,
+              onClick: toggle
+            },
+            h2("span", { className: p + "-dp-glyph", "aria-hidden": "true" }),
+            h2("span", { className: p + "-dp-value" + (from || to ? "" : " is-empty") }, summary)
+          ),
+          (from || to) && props.clearable !== false ? h2("button", { type: "button", className: p + "-dp-clear", "aria-label": en ? "Clear range" : "清除范围", onClick: function() {
+            apply({ from: "", to: "" });
+          } }, "×") : null
+        ),
+        open ? h2(
+          "div",
+          { className: p + "-dp-pop", role: "dialog", "aria-modal": "false", "aria-label": props.label || (en ? "Date range" : "日期范围") },
+          h2(Calendar, {
+            h: h2,
+            prefix: p,
+            lang: props.lang,
+            month,
+            min: props.min,
+            max: props.max,
+            onMove: function(m) {
+              setMonth(m);
+            },
+            isSelected: function(d) {
+              return start ? d === start : d === from || d === to;
+            },
+            isBetween: function(d) {
+              return start ? start < d && d < (to || "") : !!(from && to && d > from && d < to);
+            },
+            onPick: pick
+          }),
+          h2(
+            "p",
+            { className: p + "-dp-hint", role: "status" },
+            start ? en ? "Start " + start + " · pick the end date" : "起始 " + start + " · 请选择结束日期" : en ? "Pick start, then end date" : "先选开始日期，再选结束日期"
+          ),
+          start ? h2(
+            "div",
+            { className: p + "-dp-acts" },
+            h2("button", { type: "button", className: p + "-dp-link", onClick: function() {
+              apply({ from: start, to: "" });
+            } }, en ? "Only start" : "仅起始日期"),
+            h2("button", { type: "button", className: p + "-dp-link", onClick: function() {
+              apply({ from: "", to: start });
+            } }, en ? "Only end" : "仅截止日期")
+          ) : null,
+          h2(
+            "div",
+            { className: p + "-dp-foot" },
+            h2("button", { type: "button", className: p + "-dp-link", onClick: function() {
+              setOpen(false);
+              setStart("");
+            } }, en ? "Cancel" : "取消")
+          )
+        ) : null
+      );
+    }
+    function MonthPicker(props) {
+      var c = ctx(props), R = c.R, h2 = c.h;
+      var p = props.prefix, en = props.lang === "en";
+      var value = /^\d{4}-\d{2}$/.test(props.value || "") ? props.value : "";
+      var base = value || monthKey(props.max || todayISO());
+      var openS = R.useState(!!props.defaultOpen), open = openS[0], setOpen = openS[1];
+      var yearS = R.useState(Number(base.slice(0, 4))), year = yearS[0], setYear = yearS[1];
+      var root = R.useRef(null);
+      usePopover(R, open, setOpen, root);
+      function pick(month) {
+        if (props.onChange) props.onChange(month);
+        setOpen(false);
+      }
+      var months = [];
+      for (var m = 1; m <= 12; m++) {
+        var key = year + "-" + pad(m);
+        months.push(h2("button", {
+          key,
+          type: "button",
+          "data-month": key,
+          "aria-pressed": key === value,
+          className: p + "-dp-day" + (key === value ? " is-on" : "") + (key === monthKey(todayISO()) ? " is-today" : ""),
+          onClick: pick.bind(null, key)
+        }, en ? MONTH_EN[m - 1] : m + "月"));
+      }
+      return h2(
+        "div",
+        { className: p + "-dp" + (props.className ? " " + props.className : ""), ref: root },
+        h2(
+          "div",
+          { className: p + "-dp-field" },
+          h2(
+            "button",
+            {
+              type: "button",
+              className: p + "-dp-trigger",
+              "aria-haspopup": "dialog",
+              "aria-expanded": open,
+              "aria-label": (props.label || (en ? "Pick a month" : "选择月份")) + ": " + (value ? monthLabel(value, en) : ""),
+              onClick: function() {
+                setYear(Number((value || base).slice(0, 4)));
+                setOpen(!open);
+              }
+            },
+            h2("span", { className: p + "-dp-glyph", "aria-hidden": "true" }),
+            h2("span", { className: p + "-dp-value" + (value ? "" : " is-empty") }, value ? monthLabel(value, en) : props.placeholder || (en ? "Pick a month" : "选择月份"))
+          ),
+          value && props.clearable !== false ? h2("button", { type: "button", className: p + "-dp-clear", "aria-label": en ? "Clear month" : "清除月份", onClick: function() {
+            if (props.onChange) props.onChange("");
+          } }, "×") : null
+        ),
+        open ? h2(
+          "div",
+          { className: p + "-dp-pop is-months", role: "dialog", "aria-modal": "false", "aria-label": props.label || (en ? "Pick a month" : "选择月份") },
+          h2(
+            "div",
+            { className: p + "-dp-head" },
+            h2("button", { type: "button", className: p + "-dp-nav", "aria-label": en ? "Previous year" : "上一年", onClick: function() {
+              setYear(year - 1);
+            } }, "‹"),
+            h2("strong", { className: p + "-dp-title", "aria-live": "polite" }, en ? String(year) : year + "年"),
+            h2("button", { type: "button", className: p + "-dp-nav", "aria-label": en ? "Next year" : "下一年", onClick: function() {
+              setYear(year + 1);
+            } }, "›")
+          ),
+          h2("div", { className: p + "-dp-months" }, months),
+          h2(
+            "div",
+            { className: p + "-dp-foot" },
+            h2("button", { type: "button", className: p + "-dp-link", onClick: function() {
+              pick(monthKey(todayISO()));
+            } }, en ? "This month" : "本月"),
+            h2("button", { type: "button", className: p + "-dp-link", onClick: function() {
+              setOpen(false);
+            } }, en ? "Cancel" : "取消")
+          )
+        ) : null
+      );
+    }
+    function InlineCalendar(props) {
+      var c = ctx(props), R = c.R, h2 = c.h;
+      var p = props.prefix;
+      var value = validDate(props.value) ? props.value : "";
+      var monthS = R.useState(monthKey(props.month || value || props.max || todayISO())), month = monthS[0], setMonth = monthS[1];
+      return h2(
+        "div",
+        { className: p + "-dp is-inline" },
+        h2(Calendar, {
+          h: h2,
+          prefix: p,
+          lang: props.lang,
+          month,
+          min: props.min,
+          max: props.max,
+          onMove: function(m) {
+            setMonth(m);
+            if (props.onMonthChange) props.onMonthChange(m);
+          },
+          isSelected: function(d) {
+            return d === value;
+          },
+          isBetween: props.isBetween,
+          onPick: function(d) {
+            if (props.onChange) props.onChange(d);
+          }
+        }),
+        props.footer ? h2("div", { className: p + "-dp-foot" }, props.footer) : null
+      );
+    }
+    module2.exports = {
+      DatePicker,
+      RangePicker,
+      MonthPicker,
+      InlineCalendar,
+      todayISO,
+      validDate,
+      shiftDate,
+      shiftMonth,
+      normalizeRange,
+      monthLabel,
+      daysInMonth
+    };
+  }
+});
+
+// packages/addons/lib/date-picker-styles.cjs
+var require_date_picker_styles = __commonJS({
+  "packages/addons/lib/date-picker-styles.cjs"(exports2, module2) {
+    "use strict";
+    module2.exports = function datePickerStyles(prefix) {
+      var p = String(prefix || "wb");
+      return [
+        ".{p}-dp,.{p}-dr{position:relative;min-width:0}",
+        ".{p}-dp-field{display:flex;align-items:center;gap:6px;min-width:0}",
+        ".{p}-dp-trigger{display:flex;align-items:center;gap:8px;min-width:0;width:100%;padding:8px 10px;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-surface);color:var(--wb-text,inherit);font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,box-shadow .15s}",
+        ".{p}-dp-trigger:hover{border-color:var(--wb-accent)}",
+        ".{p}-dp-trigger:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+        ".{p}-dp-trigger[disabled]{opacity:.55;cursor:not-allowed}",
+        ".{p}-dp-glyph{width:13px;height:13px;flex:none;border:1.5px solid currentColor;border-radius:3px;position:relative;opacity:.72}",
+        '.{p}-dp-glyph::before{content:"";position:absolute;left:-1.5px;right:-1.5px;top:3px;border-top:1.5px solid currentColor}',
+        '.{p}-dp-glyph::after{content:"";position:absolute;left:3px;top:-3px;width:1.5px;height:3px;background:currentColor;box-shadow:4px 0 currentColor}',
+        ".{p}-dp-value{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}",
+        ".{p}-dp-value.is-empty{color:var(--wb-muted)}",
+        ".{p}-dp-clear{flex:none;width:22px;height:22px;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,var(--wb-muted) 14%,transparent);color:var(--wb-muted);font:inherit;line-height:1;cursor:pointer}",
+        ".{p}-dp-clear:hover{color:var(--wb-danger);background:color-mix(in srgb,var(--wb-danger) 16%,transparent)}",
+        ".{p}-dp-pop{position:absolute;z-index:40;top:calc(100% + 6px);left:0;width:272px;padding:10px;border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-card);box-shadow:0 16px 40px color-mix(in srgb,var(--wb-text,var(--wb-border)) 18%,transparent);animation:{p}-dp-in .14s ease-out}",
+        ".{p}-dp-head{display:flex;align-items:center;gap:6px;margin-bottom:8px}",
+        ".{p}-dp-title{flex:1;text-align:center;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}",
+        ".{p}-dp-nav{width:26px;height:26px;padding:0;border:1px solid var(--wb-border);border-radius:7px;background:transparent;color:inherit;font:inherit;line-height:1;cursor:pointer}",
+        ".{p}-dp-nav:hover{border-color:var(--wb-accent);color:var(--wb-accent)}",
+        ".{p}-dp-weekdays,.{p}-dp-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}",
+        ".{p}-dp-weekdays{margin-bottom:4px;font-size:11px;color:var(--wb-muted);text-align:center}",
+        ".{p}-dp-day{min-width:0;height:30px;padding:0;border:0;border-radius:7px;background:transparent;color:inherit;font:inherit;font-variant-numeric:tabular-nums;cursor:pointer}",
+        ".{p}-dp-day:hover{background:color-mix(in srgb,var(--wb-accent) 12%,transparent)}",
+        ".{p}-dp-day.is-between{background:color-mix(in srgb,var(--wb-accent) 16%,transparent);border-radius:0}",
+        ".{p}-dp-day.is-today{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--wb-accent) 55%,transparent)}",
+        ".{p}-dp-day.is-on{background:var(--wb-accent);color:var(--wb-on-accent,inherit);font-weight:600}",
+        ".{p}-dp-day:disabled{opacity:.35;cursor:not-allowed}",
+        ".{p}-dp-day:focus-visible{outline:2px solid var(--wb-accent);outline-offset:-2px}",
+        ".{p}-dp-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid var(--wb-line)}",
+        ".{p}-dp-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}",
+        ".{p}-dp-link{padding:4px 8px;border:0;border-radius:6px;background:color-mix(in srgb,var(--wb-muted) 12%,transparent);color:inherit;font:inherit;font-size:12px;cursor:pointer}",
+        ".{p}-dp-link:hover{background:color-mix(in srgb,var(--wb-accent) 16%,transparent);color:var(--wb-accent)}",
+        ".{p}-dp-hint{margin:6px 0 0;font-size:11px;color:var(--wb-muted)}",
+        ".{p}-dp-pop.is-months{width:248px}",
+        ".{p}-dp-months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-bottom:6px}",
+        ".{p}-dp-months .{p}-dp-day{height:34px}",
+        "@keyframes {p}-dp-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}"
+      ].join("\n").replace(/\{p\}/g, p);
+    };
+  }
+});
+
+// packages/addons/lib/markdown.cjs
+var require_markdown = __commonJS({
+  "packages/addons/lib/markdown.cjs"(exports2, module2) {
+    "use strict";
+    var cache = /* @__PURE__ */ new Map();
+    var cacheChars = 0;
+    function node(tag, children, props) {
+      return { tag, children, props: props || {} };
+    }
+    function inline(text, depth) {
+      if ((depth || 0) > 8) return [text];
+      var out = [], re = /(\\[\\\x60*\[\]#!_>+-]|!?\[[^\[\]\n]+\]\([^\s)\[\]]*\)|\x60[^\x60\n]+\x60|\*\*[^*\n]+\*\*|\*[^*\n]+\*)/g, at = 0, m;
+      while (m = re.exec(text)) {
+        if (m.index > at) out.push(text.slice(at, m.index));
+        var s = m[0], link = /^\[([^\]]+)\]\(([^)]*)\)$/.exec(s);
+        if (s[0] === "\\") out.push(s.slice(1));
+        else if (link && /^(https?:\/\/|mailto:)[^\s\u0000-\u001f\u007f]+$/i.test(link[2]))
+          out.push(node("a", inline(link[1], (depth || 0) + 1), { href: link[2], target: "_blank", rel: "noopener noreferrer nofollow" }));
+        else if (s[0] === "[" || s[0] === "!") out.push(s);
+        else if (s[0] === "`") out.push(node("code", [s.slice(1, -1)]));
+        else if (s.slice(0, 2) === "**") out.push(node("strong", inline(s.slice(2, -2), (depth || 0) + 1)));
+        else out.push(node("em", inline(s.slice(1, -1), (depth || 0) + 1)));
+        at = re.lastIndex;
+      }
+      if (at < text.length) out.push(text.slice(at));
+      return out;
+    }
+    function blocks(lines, depth) {
+      var out = [], i = 0;
+      function listMatch(s) {
+        return /^( *)([-+*]|\d+\.) +(.+)$/.exec(s);
+      }
+      function special(s) {
+        return /^\s*$|^\x60\x60\x60|^#{1,6} +|^> ?|^\s*(?:---+|\*\*\*+|___+)\s*$/.test(s) || listMatch(s);
+      }
+      while (i < lines.length) {
+        var line = lines[i], m;
+        if (!line.trim()) {
+          i++;
+          continue;
+        }
+        if (/^\x60\x60\x60/.test(line)) {
+          var end = i + 1;
+          while (end < lines.length && !/^\x60\x60\x60\s*$/.test(lines[end])) end++;
+          if (end === lines.length) {
+            out.push(node("p", [lines.slice(i).join("\n")]));
+            break;
+          }
+          out.push(node("pre", [node("code", [lines.slice(i + 1, end).join("\n")])]));
+          i = end + 1;
+          continue;
+        }
+        if (m = /^(#{1,6}) +(.+)$/.exec(line)) {
+          out.push(node("h" + m[1].length, inline(m[2])));
+          i++;
+          continue;
+        }
+        if (/^\s*(?:---+|\*\*\*+|___+)\s*$/.test(line)) {
+          out.push(node("hr", []));
+          i++;
+          continue;
+        }
+        if (/^> ?/.test(line) && depth < 2) {
+          var quote = [];
+          while (i < lines.length && /^> ?/.test(lines[i])) quote.push(lines[i++].replace(/^> ?/, ""));
+          out.push(node("blockquote", blocks(quote, depth + 1)));
+          continue;
+        }
+        if ((m = listMatch(line)) && depth < 2) {
+          var base = m[1].length, ordered = /\d/.test(m[2]), items = [], start = parseInt(m[2], 10);
+          while (i < lines.length) {
+            m = listMatch(lines[i]);
+            if (!m || m[1].length !== base || /\d/.test(m[2]) !== ordered) break;
+            var children = inline(m[3]), nested = [];
+            i++;
+            while (i < lines.length && (m = listMatch(lines[i])) && m[1].length > base) nested.push(lines[i++].slice(base + 2));
+            if (nested.length) children = children.concat(blocks(nested, depth + 1));
+            items.push(node("li", children));
+          }
+          out.push(node(ordered ? "ol" : "ul", items, ordered ? { start } : {}));
+          continue;
+        }
+        var paragraph = [line];
+        i++;
+        while (i < lines.length && !special(lines[i])) paragraph.push(lines[i++]);
+        var parts = [];
+        paragraph.forEach(function(s, j) {
+          if (j) parts.push(node("br", []));
+          var children2 = inline(s);
+          for (var k = 0; k < children2.length; k++) parts.push(children2[k]);
+        });
+        out.push(node("p", parts));
+      }
+      return out;
+    }
+    function parse(text, mode) {
+      text = String(text == null ? "" : text);
+      mode = mode === "text" ? "text" : "markdown";
+      var key = mode + ":" + text;
+      if (cache.has(key)) return cache.get(key);
+      var ast = mode === "text" ? [text] : blocks(text.replace(/\r\n?/g, "\n").split("\n"), 0);
+      if (text.length <= 1e5) {
+        while (cache.size >= 100 || cacheChars + key.length > 1e6) {
+          var first = cache.keys().next().value;
+          cacheChars -= first.length;
+          cache.delete(first);
+        }
+        cache.set(key, ast);
+        cacheChars += key.length;
+      }
+      return ast;
+    }
+    function createBody(React, Highlight) {
+      var h2 = React.createElement;
+      return function Body(props) {
+        function render(items, path) {
+          return items.map(function(item, i) {
+            var key = path + "-" + i;
+            if (typeof item === "string") return Highlight ? h2(Highlight, { key, text: item, keyword: props.keyword }) : item;
+            var attrs = Object.assign({ key }, item.props);
+            if (item.tag === "br" || item.tag === "hr") return h2(item.tag, attrs);
+            return h2(item.tag, attrs, render(item.children, key));
+          });
+        }
+        return h2("div", { className: props.mode === "text" ? "wb-body-text" : "wb-markdown" }, render(parse(props.text, props.mode), "md"));
+      };
+    }
+    module2.exports = { parse, createBody };
+  }
+});
+
+// packages/addons/lib/description.cjs
+var require_description = __commonJS({
+  "packages/addons/lib/description.cjs"(exports2, module2) {
+    var React = require("react");
+    var h2 = React.createElement;
+    var Body = require_markdown().createBody(React);
+    var bodies = typeof WeakMap === "function" ? /* @__PURE__ */ new WeakMap() : null;
+    function bodyFor(Highlight) {
+      if (!Highlight) return Body;
+      if (!bodies) return require_markdown().createBody(React, Highlight);
+      if (!bodies.has(Highlight)) bodies.set(Highlight, require_markdown().createBody(React, Highlight));
+      return bodies.get(Highlight);
+    }
+    var BodyMode = require_body_toggle()(React);
+    var copy = require_body_copy();
+    var Code = (init_code_2(), __toCommonJS(code_2_exports)).default;
+    var Pilcrow2 = (init_pilcrow(), __toCommonJS(pilcrow_exports)).default;
+    function BodyIcon(props) {
+      return h2(props.name === "pilcrow" ? Pilcrow2 : Code, { size: props.size, "aria-hidden": true, focusable: false });
+    }
+    var css = require_body_styles() + `
+.wb-desc{margin-top:4px;font-size:12.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;max-width:100%;min-width:0;box-sizing:border-box;padding:6px 10px;border-radius:0 8px 8px 0;border-left:2px solid color-mix(in oklab,#5b7fd6 34%,transparent);background:color-mix(in oklab,#5b7fd6 7%,transparent);color:inherit}
+.wb-description{margin-top:10px}.wb-description>.wb-desc{margin-top:0}
+.wb-desc-text{display:block}.wb-desc-clamped{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.wb-desc-toggle{display:block;border:1px solid transparent;background:transparent;color:inherit;font:inherit;font-size:12px;min-width:32px;min-height:32px;padding:3px 6px;border-radius:6px;cursor:pointer;white-space:normal}
+.wb-desc-toggle:hover{background:color-mix(in oklab,currentColor 8%,transparent)}.wb-desc-toggle:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}
+`;
+    function Description(props) {
+      var mode = React.useState(props.bodyMode === "text" ? "text" : "markdown");
+      var labelId = require_body_id()(React) + "-desc", t = copy[props.lang === "en" ? "en" : "zh"];
+      var text = props.text == null ? "" : String(props.text);
+      var DescBody = bodyFor(props.Highlight);
+      var expanded = React.useState(false), overflow = React.useState(false), ref = React.useRef(null);
+      React.useEffect(function() {
+        expanded[1](false);
+      }, [text]);
+      React.useEffect(function() {
+        var node = ref.current;
+        if (!node) return;
+        function measure() {
+          if (!expanded[0]) overflow[1](node.scrollHeight > node.clientHeight + 1);
+        }
+        measure();
+        var observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
+        if (observer) observer.observe(node);
+        return function() {
+          if (observer) observer.disconnect();
+        };
+      }, [text, expanded[0], mode[0]]);
+      if (!text.trim()) return null;
+      return h2(
+        "section",
+        { className: "wb-body-section wb-description", "aria-labelledby": labelId },
+        h2(
+          "div",
+          { className: "wb-body-heading" },
+          h2("span", { id: labelId, className: "wb-body-label" }, t.desc),
+          h2(BodyMode, { label: t.desc, mode: mode[0], onChange: mode[1], t, Icon: props.Icon || BodyIcon })
+        ),
+        h2(
+          "div",
+          { className: "wb-desc" },
+          h2(
+            "div",
+            { ref, className: "wb-desc-text" + (expanded[0] ? "" : " wb-desc-clamped") },
+            h2(DescBody, { text, mode: mode[0], keyword: props.keyword })
+          ),
+          overflow[0] || expanded[0] ? h2("button", {
+            type: "button",
+            className: "wb-desc-toggle",
+            "aria-expanded": expanded[0],
+            onClick: function() {
+              expanded[1](!expanded[0]);
+            }
+          }, props.lang === "en" ? expanded[0] ? "Collapse" : "Expand" : expanded[0] ? "收起" : "展开") : null
+        )
+      );
+    }
+    module2.exports = { css, Description };
+  }
+});
+
+// packages/addons/lib/display-variants.cjs
+var require_display_variants = __commonJS({
+  "packages/addons/lib/display-variants.cjs"(exports2, module2) {
+    "use strict";
+    var LEAF_KEYS = [
+      "minWidth",
+      "maxWidth",
+      "minHeight",
+      "maxHeight",
+      "minAspect",
+      "maxAspect",
+      "orientation",
+      "pointer",
+      "hover",
+      "platform"
+    ];
+    var NUMERIC_KEYS = { minWidth: 1, maxWidth: 1, minHeight: 1, maxHeight: 1, minAspect: 1, maxAspect: 1 };
+    var warned = /* @__PURE__ */ Object.create(null);
+    function warnOnce(label, message) {
+      if (warned[label]) return;
+      warned[label] = true;
+      try {
+        if (typeof console !== "undefined" && console && typeof console.warn === "function") console.warn("[display] " + message);
+      } catch (e) {
+      }
+    }
+    function isPlainObject(value) {
+      return value !== null && typeof value === "object" && !Array.isArray(value);
+    }
+    function matchLeaf(key, expected, display) {
+      if (NUMERIC_KEYS[key]) {
+        if (typeof expected !== "number" || !isFinite(expected)) {
+          warnOnce("num:" + key, key + " 必须是有限数字，已忽略该变体");
+          return null;
+        }
+        var actual;
+        if (key === "minAspect" || key === "maxAspect") actual = display.aspect;
+        else if (key === "minHeight" || key === "maxHeight") actual = display.height;
+        else actual = display.width;
+        if (typeof actual !== "number" || !isFinite(actual)) return null;
+        if (key.indexOf("min") === 0) return actual >= expected;
+        return actual <= expected;
+      }
+      if (key === "hover") {
+        if (typeof expected !== "boolean") {
+          warnOnce("hover", "hover 只能是布尔值，已忽略该变体");
+          return null;
+        }
+        return display.hover === expected;
+      }
+      if (key === "platform") {
+        if (Array.isArray(expected)) return expected.indexOf(display.platform) >= 0;
+        if (typeof expected === "string") return display.platform === expected;
+        warnOnce("platform", "platform 只能是字符串或字符串数组，已忽略该变体");
+        return null;
+      }
+      if (typeof expected === "string") return display[key] === expected;
+      warnOnce(key, key + " 只能是字符串，已忽略该变体");
+      return null;
+    }
+    function specificityOnPath(when, display) {
+      if (when === void 0 || when === null) return 0;
+      if (!isPlainObject(when)) {
+        warnOnce("shape", "when 必须是对象");
+        return null;
+      }
+      var keys = Object.keys(when);
+      var total = 0;
+      for (var i = 0; i < keys.length; i++) {
+        var key = keys[i];
+        if (key === "all" || key === "any") continue;
+        if (LEAF_KEYS.indexOf(key) < 0) {
+          warnOnce("key:" + key, "未知谓词键 " + key + "，已忽略该变体");
+          return null;
+        }
+        var hit = matchLeaf(key, when[key], display || {});
+        if (hit === null) return null;
+        if (!hit) return null;
+        total += 1;
+      }
+      if ("all" in when) {
+        if (!Array.isArray(when.all)) {
+          warnOnce("all", "all 必须是数组");
+          return null;
+        }
+        for (var a = 0; a < when.all.length; a++) {
+          var sub = specificityOnPath(when.all[a], display);
+          if (sub === null) return null;
+          total += sub;
+        }
+      }
+      if ("any" in when) {
+        if (!Array.isArray(when.any)) {
+          warnOnce("any", "any 必须是数组");
+          return null;
+        }
+        var best = -1;
+        for (var b = 0; b < when.any.length; b++) {
+          var branch = specificityOnPath(when.any[b], display);
+          if (branch !== null && branch > best) best = branch;
+        }
+        if (best < 0) return null;
+        total += best;
+      }
+      return total;
+    }
+    function matchWhen(when, display) {
+      return specificityOnPath(when, display) !== null;
+    }
+    function specificityOf(when, display) {
+      var score = specificityOnPath(when, display);
+      return score === null ? -1 : score;
+    }
+    function resolveVariant(view, display) {
+      var source = view || {};
+      var component = source.component;
+      var variants = Array.isArray(source.display) ? source.display : null;
+      if (!variants || !variants.length) {
+        return { id: "default", component, variant: null, specificity: 0, index: -1, unsupported: false, reason: "no-variants" };
+      }
+      if (!display) {
+        return { id: "default", component, variant: null, specificity: 0, index: -1, unsupported: false, reason: "no-display" };
+      }
+      var best = null;
+      for (var i = 0; i < variants.length; i++) {
+        var variant = variants[i];
+        if (!isPlainObject(variant)) {
+          warnOnce("variant:" + i, "变体必须是对象，已跳过第 " + i + " 条");
+          continue;
+        }
+        if (!variant.id) {
+          warnOnce("variant-id:" + i, "变体缺少 id，已跳过第 " + i + " 条");
+          continue;
+        }
+        if (typeof variant.component !== "function") {
+          warnOnce("variant-comp:" + i, "变体 " + variant.id + " 没有 component，已跳过");
+          continue;
+        }
+        var score = specificityOnPath(variant.when, display);
+        if (score === null) continue;
+        if (!best || score >= best.specificity) best = { variant, specificity: score, index: i };
+      }
+      if (!best) {
+        return { id: "default", component, variant: null, specificity: 0, index: -1, unsupported: false, reason: "no-match" };
+      }
+      return {
+        id: best.variant.id,
+        component: best.variant.component,
+        variant: best.variant,
+        specificity: best.specificity,
+        index: best.index,
+        unsupported: Boolean(best.variant.unsupported),
+        reason: "matched"
+      };
+    }
+    function whenText(when) {
+      if (when === void 0 || when === null) return "兜底（无条件）";
+      if (!isPlainObject(when)) return "非法谓词";
+      var parts = [];
+      var label = {
+        minWidth: "宽度 ≥",
+        maxWidth: "宽度 ≤",
+        minHeight: "高度 ≥",
+        maxHeight: "高度 ≤",
+        minAspect: "宽高比 ≥",
+        maxAspect: "宽高比 ≤",
+        orientation: "方向 =",
+        pointer: "指针 =",
+        hover: "可悬停 =",
+        platform: "平台 ="
+      };
+      Object.keys(when).forEach(function(key) {
+        if (key === "all" || key === "any") return;
+        var value = when[key];
+        if (Array.isArray(value)) parts.push(label[key] + " " + value.join("/"));
+        else parts.push((label[key] || key) + " " + String(value));
+      });
+      if (Array.isArray(when.all) && when.all.length) parts.push("全部满足（" + when.all.map(whenText).join("；") + "）");
+      if (Array.isArray(when.any) && when.any.length) parts.push("任一满足（" + when.any.map(whenText).join("；") + "）");
+      return parts.length ? parts.join(" 且 ") : "兜底（无条件）";
+    }
+    function displayCacheKey(display) {
+      if (!display) return "";
+      var w = Math.round(Number(display.width) || 0);
+      var h2 = Math.round(Number(display.height) || 0);
+      return w + "x" + h2 + "|" + (display.pointer || "-") + "|" + (display.hover === true ? "hover" : "nohover") + "|" + (display.platform || "-");
+    }
+    function hasVariants(view) {
+      return Boolean(view && Array.isArray(view.display) && view.display.some(function(v) {
+        return v && typeof v.component === "function";
+      }));
+    }
+    function describeFromBox(box, env) {
+      var width = Math.max(0, Math.round(Number(box && box.width || 0)));
+      var height = Math.max(0, Math.round(Number(box && box.height || 0)));
+      var e = env || {};
+      var aspect = height > 0 ? Math.round(width / height * 100) / 100 : 0;
+      var orientation = width > height ? "landscape" : width < height ? "portrait" : "square";
+      return {
+        width,
+        height,
+        aspect,
+        orientation,
+        pointer: e.pointer === "coarse" ? "coarse" : e.pointer === "none" ? "none" : "fine",
+        hover: e.hover === true,
+        platform: typeof e.platform === "string" && e.platform ? e.platform : "web",
+        safe: e.safe && typeof e.safe === "object" ? e.safe : { top: 0, right: 0, bottom: 0, left: 0 }
+      };
+    }
+    function isCompact(display) {
+      if (!display) return false;
+      return display.pointer === "coarse" || Number(display.width) < 760;
+    }
+    module2.exports = {
+      isCompact,
+      LEAF_KEYS,
+      matchWhen,
+      specificityOf,
+      resolveVariant,
+      whenText,
+      displayCacheKey,
+      hasVariants,
+      describeFromBox
     };
   }
 });
@@ -7523,1041 +10472,5123 @@ var require_dropdown_select = __commonJS({
   }
 });
 
-// packages/addons/lib/highlight.cjs
-var require_highlight = __commonJS({
-  "packages/addons/lib/highlight.cjs"(exports2, module2) {
-    "use strict";
-    module2.exports = function(React) {
-      var h2 = React.createElement;
-      function sourceOf(keyword) {
-        var pattern = keyword.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-        return pattern.replace(/[a-zA-Z]/g, function(letter) {
-          return "[" + letter.toLowerCase() + letter.toUpperCase() + "]";
-        });
-      }
-      return function createHighlight(prefix) {
-        var className = String(prefix || "wb") + "-hit";
-        function hit(rawText, rawKeyword) {
-          var text = rawText == null ? "" : String(rawText);
-          var keyword = rawKeyword == null ? "" : String(rawKeyword);
-          if (!keyword) return text;
-          var matcher, match, end = 0, parts = [];
-          try {
-            matcher = new RegExp(sourceOf(keyword), "g");
-          } catch (error) {
-            return text;
-          }
-          while (match = matcher.exec(text)) {
-            if (match.index > end) parts.push(text.slice(end, match.index));
-            parts.push(h2("mark", { className, key: match.index }, match[0]));
-            end = match.index + match[0].length;
-            if (!match[0]) matcher.lastIndex += 1;
-          }
-          if (!parts.length) return text;
-          if (end < text.length) parts.push(text.slice(end));
-          return parts;
-        }
-        function Highlight(props) {
-          return hit(props.text, props.keyword);
-        }
-        Highlight.hit = hit;
-        return Highlight;
-      };
-    };
-  }
-});
-
-// packages/addons/lib/action-schema-params.cjs
-var require_action_schema_params = __commonJS({
-  "packages/addons/lib/action-schema-params.cjs"(exports2, module2) {
-    "use strict";
-    function typeLabel(schema) {
-      if (!schema || typeof schema !== "object") return "";
-      if (Array.isArray(schema.type)) return schema.type.join(" | ");
-      if (typeof schema.type === "string") {
-        if (schema.type === "array" && schema.items) {
-          var inner = typeLabel(schema.items);
-          return inner ? inner + "[]" : "array";
-        }
-        return schema.type;
-      }
-      if (Array.isArray(schema.oneOf)) return schema.oneOf.map(typeLabel).filter(Boolean).join(" | ");
-      if (Array.isArray(schema.anyOf)) return schema.anyOf.map(typeLabel).filter(Boolean).join(" | ");
-      return "";
-    }
-    function typeNames(schema) {
-      var label = typeLabel(schema);
-      if (!label) return [];
-      return label.split("|").map(function(x) {
-        return x.trim().replace(/\[\]$/, "");
-      }).filter(Boolean);
-    }
-    function scalar(value) {
-      if (typeof value === "string") return JSON.stringify(value);
-      return String(value);
-    }
-    function extraText(schema, t) {
-      if (!schema || typeof schema !== "object") return "";
-      var parts = [];
-      if (Object.prototype.hasOwnProperty.call(schema, "default")) {
-        parts.push(t.envelope + " " + scalar(schema.default));
-      }
-      if (Array.isArray(schema.enum)) {
-        parts.push(t.enumLabel + " " + schema.enum.map(scalar).join(" / "));
-      }
-      if (typeof schema.minimum === "number" || typeof schema.maximum === "number") {
-        var lo = typeof schema.minimum === "number" ? schema.minimum : null;
-        var hi = typeof schema.maximum === "number" ? schema.maximum : null;
-        if (lo !== null && hi !== null) parts.push(t.range + " ≥" + lo + " 且 ≤" + hi);
-        else if (lo !== null) parts.push(t.range + " ≥" + lo);
-        else parts.push(t.range + " ≤" + hi);
-      }
-      if (typeof schema.minLength === "number" || typeof schema.maxLength === "number") {
-        parts.push(t.length + " " + (schema.minLength ?? 0) + "–" + (schema.maxLength ?? "∞"));
-      }
-      if (typeof schema.minItems === "number" || typeof schema.maxItems === "number") {
-        parts.push(t.items + " " + (schema.minItems ?? 0) + "–" + (schema.maxItems ?? "∞"));
-      }
-      if (typeof schema.pattern === "string") parts.push(t.pattern + " " + schema.pattern);
-      if (typeof schema.format === "string") parts.push(t.format + " " + schema.format);
-      return parts.join(" · ");
-    }
-    function paramRows(action) {
-      var input = action && action.input && typeof action.input === "object" ? action.input : {};
-      var props = input.properties && typeof input.properties === "object" ? input.properties : {};
-      var required = Array.isArray(input.required) ? input.required : [];
-      return Object.keys(props).map(function(key) {
-        var schema = props[key] && typeof props[key] === "object" ? props[key] : {};
-        return {
-          name: key,
-          schema,
-          type: typeLabel(schema),
-          types: typeNames(schema),
-          required: required.indexOf(key) >= 0,
-          description: typeof schema.description === "string" ? schema.description : ""
-        };
-      });
-    }
-    module2.exports = { typeLabel, typeNames, extraText, paramRows };
-  }
-});
-
-// packages/addons/lib/action-domain-picker.cjs
-var require_action_domain_picker = __commonJS({
-  "packages/addons/lib/action-domain-picker.cjs"(exports2, module2) {
+// packages/addons/lib/filter-checklist.cjs
+var require_filter_checklist = __commonJS({
+  "packages/addons/lib/filter-checklist.cjs"(exports2, module2) {
     "use strict";
     var React = require("react");
     var h2 = React.createElement;
-    var COPY = {
-      zh: {
-        title: "域",
-        selectAll: "全选",
-        count: function(picked, total) {
-          return "已选 " + picked + " / " + total;
-        },
-        empty: "没有可选的域"
-      },
-      en: {
-        title: "Domains",
-        selectAll: "Select all",
-        count: function(picked, total) {
-          return picked + " / " + total + " selected";
-        },
-        empty: "No domain available"
+    var NEAR = 24;
+    function nearBottom(el, threshold) {
+      if (!el) return false;
+      var gap = Number(threshold);
+      if (!isFinite(gap) || gap < 0) gap = NEAR;
+      return el.scrollTop + el.clientHeight >= el.scrollHeight - gap;
+    }
+    function FilterChecklist(props) {
+      var items = props.items || [];
+      var selected = props.selected || [];
+      var disabled = props.disabled === true;
+      var loading = props.loading === true;
+      var hasMore = props.hasMore === true;
+      var query = props.query || "";
+      var total = typeof props.total === "number" ? props.total : items.length;
+      var title = props.title || "全部";
+      var selectedText = props.selectedText || "已选";
+      var clearText = props.clearText || "清空";
+      var searchPlaceholder = props.searchPlaceholder || "搜索";
+      var emptyText = props.emptyText || "暂无数据";
+      var noMatchText = props.noMatchText || "没有匹配项";
+      var loadingText = props.loadingText || "加载中…";
+      var noMoreText = typeof props.noMoreText === "string" ? props.noMoreText : "没有更多";
+      var onToggle = props.onToggle || function() {
+      };
+      var onQuery = props.onQuery || function() {
+      };
+      var onLoadMore = props.onLoadMore;
+      var onClear = props.onClear || function() {
+      };
+      var onSelectAll = typeof props.onSelectAll === "function" ? props.onSelectAll : null;
+      var selectAllText = props.selectAllText || "全选";
+      var single = props.mode === "single";
+      var disabledIds = Array.isArray(props.disabledIds) ? props.disabledIds.map(String) : [];
+      var hideClear = props.hideClear === true;
+      var selectedSuffix = props.selectedSuffix || "";
+      var rowDisabled = function(id) {
+        return disabled || disabledIds.indexOf(String(id)) >= 0;
+      };
+      var onPick = typeof props.onPick === "function" ? props.onPick : onToggle;
+      function toggle(id) {
+        if (disabled) return;
+        onToggle(id);
       }
-    };
-    module2.exports = function createDomainPicker(P) {
-      return function DomainPicker(props) {
-        var t = COPY[props.lang === "en" ? "en" : "zh"];
-        var domains = Array.isArray(props.domains) ? props.domains : [];
-        var picked = Array.isArray(props.picked) ? props.picked : [];
-        var allPicked = domains.length > 0 && domains.every(function(d) {
-          return picked.indexOf(d.id) >= 0;
-        });
-        function emit(next) {
-          if (typeof props.onChange === "function") props.onChange(next);
-        }
-        return h2(
-          "aside",
-          { className: P + "-domains", "data-domain-picker": "1" },
-          h2(
-            "div",
-            { className: P + "-domains-head" },
-            h2("strong", { className: P + "-domains-title" }, t.title),
-            h2("span", { className: P + "-none" }, t.count(picked.length, domains.length))
-          ),
-          domains.length ? h2(
+      function scroll(e) {
+        if (disabled || loading || !hasMore || !onLoadMore) return;
+        if (nearBottom(e.currentTarget)) onLoadMore();
+      }
+      var head = h2(
+        "div",
+        { className: "wbck-head" },
+        h2("span", { className: "wbck-grow" }, title + (total ? " · " + total : "")),
+        !single && selected.length ? h2("span", { className: "wbck-sel" }, selectedText + " " + selected.length + selectedSuffix) : null,
+        !single && onSelectAll ? h2("button", {
+          type: "button",
+          className: "wbck-all",
+          title: selectAllText,
+          disabled,
+          onClick: function() {
+            if (disabled) return;
+            onSelectAll();
+          }
+        }, selectAllText) : null,
+        !single && !hideClear && (selected.length || query) ? h2("button", {
+          type: "button",
+          className: "wbck-clear",
+          title: clearText,
+          disabled,
+          onClick: function() {
+            if (disabled) return;
+            onClear();
+          }
+        }, clearText) : null
+      );
+      var body;
+      if (!items.length) {
+        body = h2("div", { className: "wbck-note", role: "status" }, loading ? loadingText : query ? noMatchText : emptyText);
+      } else {
+        body = items.map(function(x) {
+          var on = selected.indexOf(String(x.id)) >= 0;
+          if (single) {
+            return h2(
+              "button",
+              {
+                key: x.id,
+                type: "button",
+                role: "radio",
+                "aria-checked": on ? "true" : "false",
+                className: "wbck-opt" + (on ? " is-on" : ""),
+                disabled,
+                onClick: function() {
+                  if (disabled) return;
+                  onPick(x.id);
+                }
+              },
+              h2("span", { className: "wbck-nm", title: x.name }, x.name),
+              x.meta ? h2("span", { className: "wbck-meta" }, x.meta) : null
+            );
+          }
+          return h2(
             "label",
-            { className: P + "-domain " + P + "-domain-all" },
+            { key: x.id, className: "wbck-opt" + (on ? " is-on" : "") },
             h2("input", {
               type: "checkbox",
-              checked: allPicked,
-              "data-domain-all": "1",
-              "aria-label": t.selectAll,
+              checked: on,
+              disabled: rowDisabled(x.id),
               onChange: function() {
-                emit(allPicked ? [] : domains.map(function(d) {
-                  return d.id;
-                }));
+                toggle(x.id);
               }
             }),
-            h2("span", { className: P + "-domain-name" }, t.selectAll)
-          ) : h2("div", { className: P + "-none" }, t.empty),
-          domains.map(function(d) {
+            x.dot ? h2("span", {
+              className: "wbck-dot",
+              style: { background: x.dot },
+              "aria-hidden": "true"
+            }) : null,
+            h2("span", { className: "wbck-nm", title: x.name }, x.name),
+            x.meta ? h2("span", { className: "wbck-meta" }, x.meta) : null
+          );
+        });
+        var more = loading ? loadingText : hasMore ? "" : noMoreText;
+        if (more) body = body.concat([h2("div", { key: "__more", className: "wbck-more", role: "status" }, more)]);
+      }
+      return h2(
+        "div",
+        { className: "wbck", "data-role": "checklist" },
+        h2(
+          "div",
+          { className: "wbck-search" },
+          h2("input", {
+            type: "search",
+            autoFocus: props.autoFocus !== false,
+            className: "wbck-input",
+            placeholder: searchPlaceholder,
+            "aria-label": searchPlaceholder,
+            value: query,
+            disabled,
+            onChange: function(e) {
+              onQuery(e.target.value);
+            }
+          })
+        ),
+        props.beforeHead || null,
+        head,
+        h2("div", {
+          className: "wbck-list",
+          onScroll: scroll,
+          role: single ? "radiogroup" : void 0,
+          "aria-label": single ? props.groupLabel || searchPlaceholder : void 0,
+          "aria-busy": loading ? "true" : "false"
+        }, body)
+      );
+    }
+    module2.exports = FilterChecklist;
+    module2.exports.nearBottom = nearBottom;
+  }
+});
+
+// packages/addons/lib/filter-checklist-styles.cjs
+var require_filter_checklist_styles = __commonJS({
+  "packages/addons/lib/filter-checklist-styles.cjs"(exports2, module2) {
+    "use strict";
+    module2.exports = [
+      ".wbck{display:flex;flex-direction:column;min-width:0}",
+      ".wbck-search{padding:0 0 6px}",
+      ".wbck-input{width:100%;box-sizing:border-box;font:inherit;font-size:12.5px;padding:6px 9px;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-surface);color:inherit}",
+      ".wbck-input:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+      ".wbck-input:disabled{opacity:.6;cursor:not-allowed}",
+      ".wbck-head{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--wb-muted);padding:2px 4px 7px}",
+      ".wbck-grow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbck-sel{flex:none;color:var(--wb-accent)}",
+      ".wbck-clear{appearance:none;flex:none;border:0;background:transparent;color:inherit;border-radius:4px;margin:0;padding:3px 5px;font:inherit;font-size:11.5px;line-height:1;cursor:pointer;opacity:.75}",
+      ".wbck-clear:hover:enabled{opacity:1;background:color-mix(in srgb, currentColor 8%, transparent)}",
+      ".wbck-clear:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+      ".wbck-clear:disabled{opacity:.4;cursor:not-allowed}",
+      // 「全选」与「清空」同一外形：两者都是头部的小号文字按钮，只靠位置区分。
+      ".wbck-all{appearance:none;flex:none;border:0;background:transparent;color:inherit;border-radius:4px;margin:0;padding:3px 5px;font:inherit;font-size:11.5px;line-height:1;cursor:pointer;opacity:.75}",
+      ".wbck-all:hover:enabled{opacity:1;background:color-mix(in srgb, currentColor 8%, transparent)}",
+      ".wbck-all:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+      ".wbck-all:disabled{opacity:.4;cursor:not-allowed}",
+      ".wbck-list{max-height:220px;overflow:auto;overscroll-behavior:contain;border:1px solid var(--wb-border);border-radius:10px;padding:2px}",
+      ".wbck-opt{display:flex;align-items:center;gap:7px;padding:6px;border-radius:6px;font-size:12.5px;cursor:pointer}",
+      ".wbck-opt:hover{background:color-mix(in srgb, currentColor 7%, transparent)}",
+      ".wbck-opt.is-on{background:color-mix(in srgb, var(--wb-accent) 10%, transparent)}",
+      ".wbck-opt input{margin:0;flex:none;accent-color:var(--wb-accent)}",
+      // 单选变体用 button 渲染（role="radio"），这里把浏览器默认按钮样式清掉，视觉与多选行一致。
+      '.wbck-opt[role="radio"]{appearance:none;width:100%;box-sizing:border-box;border:0;background:transparent;color:inherit;font:inherit;text-align:left}',
+      '.wbck-opt[role="radio"]:disabled{opacity:.55;cursor:not-allowed}',
+      '.wbck-opt[role="radio"]:focus-visible{outline:2px solid var(--wb-accent);outline-offset:-2px}',
+      ".wbck-dot{flex:none;width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1px color-mix(in srgb, currentColor 18%, transparent)}",
+      ".wbck-nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbck-meta{margin-left:auto;flex:none;font-size:11.5px;color:var(--wb-muted)}",
+      ".wbck-note{font-size:12px;color:var(--wb-muted);padding:8px 6px}",
+      ".wbck-more{font-size:11px;color:var(--wb-muted);text-align:center;padding:6px 0 2px;opacity:.8}",
+      ":where([data-wb-lt760]) .wbck-list{max-height:200px}"
+    ];
+  }
+});
+
+// packages/addons/lib/inject-styles.cjs
+var require_inject_styles = __commonJS({
+  "packages/addons/lib/inject-styles.cjs"(exports2, module2) {
+    "use strict";
+    function toCss(value) {
+      var v = typeof value === "function" ? value() : value;
+      if (Array.isArray(v)) return v.filter(Boolean).join("\n");
+      if (v === null || v === void 0) return "";
+      return String(v);
+    }
+    module2.exports = function injectStyles(options) {
+      var opts = options || {};
+      var css = toCss(opts.css);
+      if (typeof document === "undefined" || !document.head) return "";
+      var id = opts.id;
+      var old = id ? document.getElementById(id) : null;
+      if (old) {
+        if (old.textContent !== css) old.textContent = css;
+        return css;
+      }
+      var style = document.createElement("style");
+      if (id) style.id = id;
+      if (opts.addon) style.setAttribute("data-wb-addon", opts.addon);
+      style.textContent = css;
+      document.head.appendChild(style);
+      return css;
+    };
+    module2.exports.toCss = toCss;
+  }
+});
+
+// packages/addons/lib/list-pager.cjs
+var require_list_pager = __commonJS({
+  "packages/addons/lib/list-pager.cjs"(exports2, module2) {
+    "use strict";
+    function pageCount(total, pageSize) {
+      var size = Math.max(1, Number(pageSize) || 1);
+      var rest = Math.max(0, Number(total) || 0);
+      return Math.max(1, Math.ceil(rest / size));
+    }
+    function clampPage(page, total, pageSize) {
+      var pages = pageCount(total, pageSize);
+      var n = Number(page) || 1;
+      if (n < 1) return 1;
+      if (n > pages) return pages;
+      return n;
+    }
+    function pageSlice(list, page, pageSize) {
+      var rows = list || [];
+      var size = Math.max(1, Number(pageSize) || 1);
+      var p = clampPage(page, rows.length, size);
+      return rows.slice((p - 1) * size, p * size);
+    }
+    function ListPager(props) {
+      var h2 = props.h;
+      var prefix = props.prefix || "wbp";
+      var total = Math.max(0, Number(props.total) || 0);
+      var size = Math.max(1, Number(props.pageSize) || 10);
+      var page = clampPage(props.page, total, size);
+      var pages = pageCount(total, size);
+      var from = total ? (page - 1) * size + 1 : 0;
+      var to = Math.min(total, page * size);
+      var label = props.label || "列表";
+      var info = "第 " + page + "/" + pages + " 页" + (total ? " · " + from + "–" + to + " / " + total : "");
+      function go(next) {
+        var p = clampPage(next, total, size);
+        if (p !== page && props.onChange) props.onChange(p);
+      }
+      return h2(
+        "div",
+        { className: prefix + "-pager" + (props.className ? " " + props.className : "") },
+        h2("button", {
+          type: "button",
+          className: prefix + "-pager-btn",
+          disabled: page <= 1,
+          "aria-label": "上一页",
+          onClick: function() {
+            go(page - 1);
+          }
+        }, props.prevText || "‹ 上一页"),
+        h2("span", { className: prefix + "-pager-info", "aria-live": "polite", "aria-label": label + "分页" }, info),
+        h2("button", {
+          type: "button",
+          className: prefix + "-pager-btn",
+          disabled: page >= pages,
+          "aria-label": "下一页",
+          onClick: function() {
+            go(page + 1);
+          }
+        }, props.nextText || "下一页 ›")
+      );
+    }
+    module2.exports = ListPager;
+    module2.exports.pageCount = pageCount;
+    module2.exports.clampPage = clampPage;
+    module2.exports.pageSlice = pageSlice;
+    module2.exports.styles = ".wbp-pager{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px solid var(--wb-line)}.wbp-pager-btn{appearance:none;border:1px solid var(--wb-border);background:var(--wb-surface);color:inherit;font:inherit;font-size:12px;line-height:1.4;padding:4px 10px;border-radius:8px;cursor:pointer;white-space:nowrap}.wbp-pager-btn:hover:not(:disabled){border-color:color-mix(in srgb,var(--wb-accent) 45%,var(--wb-border));background:color-mix(in srgb,var(--wb-accent) 6%,var(--wb-surface))}.wbp-pager-btn:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}.wbp-pager-btn:disabled{opacity:.45;cursor:not-allowed}.wbp-pager-info{font-size:11.5px;color:var(--wb-muted);white-space:nowrap}";
+  }
+});
+
+// packages/addons/lib/page-surface.cjs
+var require_page_surface = __commonJS({
+  "packages/addons/lib/page-surface.cjs"(exports2, module2) {
+    "use strict";
+    var ATTR = "wbPageTransparent";
+    function docEl() {
+      return typeof document !== "undefined" && document ? document.documentElement : null;
+    }
+    function apply(transparent) {
+      var node = docEl();
+      if (!node) return false;
+      if (transparent) {
+        var data = node.dataset || (node.dataset = {});
+        data[ATTR] = "";
+      } else if (node.dataset) {
+        delete node.dataset[ATTR];
+      } else if (typeof node.removeAttribute === "function") {
+        node.removeAttribute("data-wb-page-transparent");
+      }
+      return Boolean(transparent);
+    }
+    function current() {
+      var node = docEl();
+      if (!node) return false;
+      if (node.dataset && node.dataset[ATTR] !== void 0) return true;
+      return typeof node.hasAttribute === "function" && node.hasAttribute("data-wb-page-transparent");
+    }
+    function mount(transparent) {
+      apply(transparent);
+      return function() {
+        apply(false);
+      };
+    }
+    module2.exports = { ATTR, apply, current, mount };
+  }
+});
+
+// packages/addons/lib/panel-rules.cjs
+var require_panel_rules = __commonJS({
+  "packages/addons/lib/panel-rules.cjs"(exports2, module2) {
+    "use strict";
+    var HEIGHTS = {
+      half: "var(--wb-panel-h-half,62%)",
+      large: "var(--wb-panel-h-max,92%)"
+    };
+    var KIND_LABEL = { bottom: "底部面板", full: "整屏", dialog: "对话框", right: "右侧面板" };
+    function labelOf(kind) {
+      return KIND_LABEL[kind] || String(kind || "面板");
+    }
+    function panelViolation(top, panel) {
+      if (!top || !panel) return null;
+      var topKind = top.kind || "bottom";
+      var nextKind = panel.kind || "bottom";
+      if (topKind === "bottom") {
+        var nested = nextKind === "bottom" || nextKind === "right";
+        return {
+          code: nested ? "PANEL_ON_SHEET" : "PANEL_OVER_SHEET",
+          level: nested ? "error" : "warn",
+          message: "「" + (top.title || top.id || "底部面板") + "」还是底部面板，不能再往上压「" + (panel.title || panel.id || labelOf(nextKind)) + "」：" + labelOf(nextKind) + ' 进不去抽屉里。先关掉它，再 push 一个 kind:"full" 的纵深屏。'
+        };
+      }
+      if (nextKind === "right") {
+        return {
+          code: "RIGHT_ON_LAYER",
+          level: "error",
+          message: "右侧推入面板只能出现在栈底（宽档），当前栈顶是" + labelOf(topKind) + "；窄档请改用 full。"
+        };
+      }
+      return null;
+    }
+    function heightPercent(value) {
+      if (value === void 0 || value === null || value === "") return null;
+      var n = Number(String(value).replace("%", ""));
+      if (!isFinite(n)) return null;
+      return Math.round(Math.max(30, Math.min(92, n))) + "%";
+    }
+    function panelHeight(panel) {
+      if (!panel) return null;
+      var value = panel.height;
+      if (value === void 0 || value === null || value === "") return null;
+      if (value === "half") return HEIGHTS.half;
+      if (value === "large" || value === "max" || value === "full") return HEIGHTS.large;
+      return heightPercent(value);
+    }
+    module2.exports = {
+      HEIGHTS,
+      panelViolation,
+      heightPercent,
+      panelHeight
+    };
+  }
+});
+
+// packages/addons/lib/panel-host.cjs
+var require_panel_host = __commonJS({
+  "packages/addons/lib/panel-host.cjs"(exports2, module2) {
+    "use strict";
+    var gestures = require_gestures();
+    var keyboard = require_keyboard_inset();
+    var rules = require_panel_rules();
+    var PANEL_CLOSE_DISTANCE = 96;
+    var PANEL_CLOSE_VELOCITY = 0.5;
+    var CLOSE_ANIMATION_MS = 160;
+    var STYLES = require_panel_host_styles();
+    function createStore(initial, options) {
+      var opts = options || {};
+      var panels = Array.isArray(initial) ? initial.slice() : [];
+      var listeners2 = [];
+      var seq = 0;
+      var lastViolation = null;
+      function report(violation) {
+        lastViolation = violation;
+        var text = "[panel-stack] " + violation.code + "：" + violation.message;
+        if (opts.strict) throw new Error(text);
+        if (typeof console === "undefined") return;
+        if (violation.level === "error") console.error(text);
+        else console.warn(text);
+      }
+      function snapshot() {
+        return panels;
+      }
+      function emit() {
+        var list = listeners2.slice();
+        for (var i = 0; i < list.length; i += 1) {
+          try {
+            list[i](panels);
+          } catch (error) {
+            if (typeof console !== "undefined") console.error("[panel-stack] 订阅者抛错", error);
+          }
+        }
+      }
+      var store = {
+        /** 当前栈（自底向上）。 */
+        get list() {
+          return panels;
+        },
+        depth: function() {
+          return panels.length;
+        },
+        top: function() {
+          return panels.length ? panels[panels.length - 1] : null;
+        },
+        /** 最近一次被拦下的非法嵌套（层级校验用；没有则 null）。 */
+        lastViolation: function() {
+          return lastViolation;
+        },
+        /** 只问不压：下一个面板能不能开在当前栈顶之上。 */
+        canPush: function(panel) {
+          return rules.panelViolation(store.top(), panel);
+        },
+        subscribe: function(fn) {
+          listeners2.push(fn);
+          return function() {
+            var index = listeners2.indexOf(fn);
+            if (index >= 0) listeners2.splice(index, 1);
+          };
+        },
+        /** 压入一层。缺 id 时自动生成，便于调用方临时开一个匿名面板。 */
+        push: function(panel) {
+          if (!panel) return null;
+          var item = panel;
+          if (!item.id) {
+            seq += 1;
+            item = Object.assign({}, panel, { id: "panel-" + seq });
+          }
+          var violation = rules.panelViolation(store.top(), item);
+          if (violation) report(violation);
+          panels = panels.concat([item]);
+          emit();
+          return item;
+        },
+        /**
+         * 关掉栈顶（或指定 id 的那层）。返回被关掉的面板，栈空时返回 null。
+         * 幂等：重复关闭同一个 id 不会再触发一次关闭回调。
+         */
+        pop: function(id) {
+          if (!panels.length) return null;
+          var index = panels.length - 1;
+          if (id !== void 0 && id !== null) {
+            for (var i = panels.length - 1; i >= 0; i -= 1) {
+              if (panels[i] && panels[i].id === id) {
+                index = i;
+                break;
+              }
+            }
+            if (!panels[index] || panels[index].id !== id) return null;
+          }
+          var removed = panels[index];
+          if (removed && typeof removed.onClose === "function") {
+            try {
+              removed.onClose();
+            } catch (error) {
+              if (typeof console !== "undefined") console.error("[panel-stack] onClose 抛错", error);
+            }
+          }
+          panels = panels.slice(0, index).concat(panels.slice(index + 1));
+          emit();
+          return removed;
+        },
+        /** 关掉全部面板（例如切视图/切插件时统一收口）。 */
+        closeAll: function() {
+          while (panels.length) store.pop();
+        },
+        /** 用新面板替换栈顶（同一层内容变化时避免「关一个再开一个」的闪动）。 */
+        replace: function(panel) {
+          if (!panels.length) return store.push(panel);
+          var item = panel && panel.id ? panel : Object.assign({}, panel, { id: panels[panels.length - 1].id });
+          panels = panels.slice(0, panels.length - 1).concat([item]);
+          emit();
+          return item;
+        },
+        /** 找到指定 id 的面板（详情屏判断「是不是我」时用）。 */
+        find: function(id) {
+          for (var i = panels.length - 1; i >= 0; i -= 1) {
+            if (panels[i] && panels[i].id === id) return panels[i];
+          }
+          return null;
+        }
+      };
+      return store;
+    }
+    function usePanels(React, store) {
+      if (!React || typeof store.subscribe !== "function") return { list: store && store.list ? store.list : [], depth: 0 };
+      var list = typeof React.useSyncExternalStore === "function" ? React.useSyncExternalStore(store.subscribe, function() {
+        return store.list;
+      }, function() {
+        return store.list;
+      }) : (function() {
+        var state = React.useState(store.list);
+        React.useEffect(function() {
+          return store.subscribe(function(next) {
+            state[1](next);
+          });
+        }, [store]);
+        return state[0];
+      })();
+      return { list: list || [], depth: (list || []).length };
+    }
+    function prefersReducedMotion() {
+      if (typeof window === "undefined" || typeof window.matchMedia !== "function") return true;
+      try {
+        return !!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      } catch (error) {
+        return true;
+      }
+    }
+    function PanelHost(props) {
+      var h2 = props.h;
+      var React = props.React;
+      var store = props.store;
+      var state = usePanels(React, store);
+      var list = state.list || [];
+      var doc = typeof document !== "undefined" ? document : null;
+      var lastFocus = React.useRef ? React.useRef(null) : { current: null };
+      var locked = React.useRef ? React.useRef(false) : { current: false };
+      var baseRef = React.useRef ? React.useRef(null) : { current: null };
+      var keyboardInset = keyboard.useKeyboardInset(React);
+      var closingState = React.useState({});
+      var closing = closingState[0], setClosing = closingState[1];
+      var timers = React.useRef ? React.useRef([]) : { current: [] };
+      var boxState = React.useState(null);
+      var box = boxState[0], setBox = boxState[1];
+      React.useEffect(function() {
+        return function() {
+          timers.current.forEach(function(timer) {
+            clearTimeout(timer);
+          });
+          timers.current = [];
+        };
+      }, []);
+      React.useEffect(function() {
+        if (!doc || typeof window === "undefined") return void 0;
+        function containingBlock(el) {
+          var node = el && el.parentElement;
+          while (node && node !== doc.documentElement) {
+            var cs = window.getComputedStyle(node);
+            var will = cs.willChange || "";
+            if (cs.transform !== "none" || cs.perspective !== "none" || cs.filter !== "none" || cs.backdropFilter && cs.backdropFilter !== "none" || will.indexOf("transform") >= 0 || will.indexOf("filter") >= 0 || cs.contain && cs.contain !== "none" || cs.containerType && cs.containerType !== "normal") {
+              return node;
+            }
+            node = node.parentElement;
+          }
+          return null;
+        }
+        function measure() {
+          var pinned = doc.querySelector ? function(sel) {
+            return doc.querySelector(sel);
+          } : function() {
+            return null;
+          };
+          var base2 = baseRef.current || pinned(".wb-immersive") || pinned(".wb-root");
+          if (!base2) return;
+          var frame = base2.closest ? base2.closest(".wb-immersive") : null;
+          var rect = frame ? frame.getBoundingClientRect() : null;
+          if (!rect || rect.width < 1 || rect.height < 1) {
+            rect = { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
+          }
+          var block = containingBlock(base2);
+          var origin = block ? block.getBoundingClientRect() : { left: 0, top: 0 };
+          setBox({
+            left: Math.round(rect.left - origin.left),
+            top: Math.round(rect.top - origin.top),
+            width: Math.round(rect.width),
+            height: Math.round(rect.height)
+          });
+        }
+        measure();
+        window.addEventListener("resize", measure);
+        window.addEventListener("orientationchange", measure);
+        return function() {
+          window.removeEventListener("resize", measure);
+          window.removeEventListener("orientationchange", measure);
+        };
+      }, [doc]);
+      function closePanel(panel) {
+        if (!panel || panel.dismissible === false) return;
+        if (closing[panel.id]) return;
+        if (props.closeAnimation === false || prefersReducedMotion()) {
+          store.pop(panel.id);
+          return;
+        }
+        setClosing(Object.assign({}, closing, (function() {
+          var patch = {};
+          patch[panel.id] = true;
+          return patch;
+        })()));
+        var timer = setTimeout(function() {
+          store.pop(panel.id);
+          setClosing(function(prev) {
+            var next = Object.assign({}, prev);
+            delete next[panel.id];
+            return next;
+          });
+        }, CLOSE_ANIMATION_MS);
+        timers.current.push(timer);
+      }
+      React.useEffect(function() {
+        if (!list.length || !doc) return void 0;
+        function onKey(event) {
+          if (event.key !== "Escape") return;
+          var top = store.top();
+          if (!top) return;
+          if (top.dismissible === false) return;
+          event.stopPropagation();
+          closePanel(top);
+        }
+        doc.addEventListener("keydown", onKey, true);
+        return function() {
+          doc.removeEventListener("keydown", onKey, true);
+        };
+      }, [list.length, store]);
+      React.useEffect(function() {
+        if (!list.length || !doc) return void 0;
+        var top = store.top();
+        if (!top) return void 0;
+        function surfaceOf() {
+          return doc.querySelector('[data-panel-id="' + String(top.id).replace(/["\\]/g, "\\$&") + '"] .wbpanel-body');
+        }
+        function items() {
+          var surface = surfaceOf();
+          if (!surface) return [];
+          var list2 = surface.querySelectorAll('button:not([disabled]),[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])');
+          return Array.prototype.slice.call(list2).filter(function(el) {
+            return el.offsetParent !== null;
+          });
+        }
+        var timer = setTimeout(function() {
+          var surface = surfaceOf();
+          if (!surface) return;
+          if (doc.activeElement && surface.contains(doc.activeElement)) return;
+          var wanted = surface.querySelector("[data-autofocus]");
+          var first = wanted || items()[0];
+          if (first && first.focus) {
+            first.focus();
+            return;
+          }
+          if (surface.focus) {
+            surface.setAttribute("tabindex", "-1");
+            surface.focus();
+          }
+        }, 0);
+        function onTab(event) {
+          if (event.key !== "Tab") return;
+          var surface = surfaceOf();
+          if (!surface) return;
+          var focusables = items();
+          if (!focusables.length) return;
+          var first = focusables[0];
+          var last = focusables[focusables.length - 1];
+          if (!surface.contains(doc.activeElement)) {
+            event.preventDefault();
+            first.focus();
+            return;
+          }
+          if (event.shiftKey && doc.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+            return;
+          }
+          if (!event.shiftKey && doc.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+        doc.addEventListener("keydown", onTab, true);
+        return function() {
+          clearTimeout(timer);
+          doc.removeEventListener("keydown", onTab, true);
+        };
+      }, [list.length, store]);
+      React.useEffect(function() {
+        if (!doc || !doc.body) return void 0;
+        if (list.length && !locked.current) {
+          locked.current = true;
+          lastFocus.current = doc.activeElement || null;
+          doc.body.setAttribute("data-wb-panel-lock", "1");
+          var prev = doc.body.style.overflow;
+          doc.body.style.overflow = "hidden";
+          return function() {
+            doc.body.style.overflow = prev;
+            doc.body.removeAttribute("data-wb-panel-lock");
+            locked.current = false;
+            var back = lastFocus.current;
+            if (back && typeof back.focus === "function") {
+              try {
+                back.focus();
+              } catch (error) {
+              }
+            }
+            lastFocus.current = null;
+          };
+        }
+        return void 0;
+      }, [list.length]);
+      var dragHeights = React.useRef ? React.useRef({}) : { current: {} };
+      function grabProps(panel) {
+        return {
+          className: "wbpanel-grab",
+          role: "separator",
+          "aria-label": "拖动调整高度",
+          onPointerDown: function(event) {
+            var surface = event.currentTarget.parentElement;
+            var layer = surface && surface.parentElement;
+            if (!surface || !layer) return;
+            var box2 = layer.getBoundingClientRect();
+            if (box2.height < 1) return;
+            var saved = dragHeights.current[panel.id];
+            var startH = saved ? saved : box2.height * 0.62;
+            var startY = event.clientY;
+            if (event.currentTarget.setPointerCapture) {
+              try {
+                event.currentTarget.setPointerCapture(event.pointerId);
+              } catch (error) {
+              }
+            }
+            layer.setAttribute("data-resizing", "1");
+            var drag = { dy: 0, velocity: 0, lastY: startY, lastAt: Date.now() };
+            function move(moveEvent) {
+              var now = Date.now();
+              var dt = now - drag.lastAt;
+              if (dt > 0) drag.velocity = (moveEvent.clientY - drag.lastY) / dt;
+              drag.dy = moveEvent.clientY - startY;
+              drag.lastY = moveEvent.clientY;
+              drag.lastAt = now;
+              var next = startH + (startY - moveEvent.clientY);
+              next = Math.max(box2.height * 0.3, Math.min(box2.height * 0.92, next));
+              surface.style.setProperty("--wbpanel-h", Math.round(next / box2.height * 100) + "%");
+            }
+            function end() {
+              layer.removeAttribute("data-resizing");
+              window.removeEventListener("pointermove", move);
+              window.removeEventListener("pointerup", end);
+              window.removeEventListener("pointercancel", end);
+              var closed = drag.dy > PANEL_CLOSE_DISTANCE || drag.velocity > PANEL_CLOSE_VELOCITY;
+              if (closed && panel.dismissible !== false) {
+                closePanel(panel);
+                return;
+              }
+              dragHeights.current[panel.id] = surface.style.getPropertyValue("--wbpanel-h") || void 0;
+            }
+            window.addEventListener("pointermove", move);
+            window.addEventListener("pointerup", end);
+            window.addEventListener("pointercancel", end);
+            event.preventDefault();
+          }
+        };
+      }
+      function swipeBackProps(panel) {
+        if (panel.kind !== "full" && panel.kind !== "right") return {};
+        if (panel.dismissible === false) return {};
+        var start = null;
+        return {
+          onPointerDown: function(event) {
+            if (event.pointerType === "mouse" && event.button !== 0) return;
+            var body = event.currentTarget;
+            var rect = body.getBoundingClientRect();
+            if (event.clientX - rect.left > gestures.SWIPE_BACK_EDGE) return;
+            start = { x: event.clientX, y: event.clientY, lastX: event.clientX, lastAt: Date.now(), width: rect.width, velocity: 0 };
+            body.setAttribute("data-swiping", "1");
+            if (body.setPointerCapture) {
+              try {
+                body.setPointerCapture(event.pointerId);
+              } catch (error) {
+              }
+            }
+          },
+          onPointerMove: function(event) {
+            if (!start) return;
+            var now = Date.now();
+            var dt = now - start.lastAt;
+            if (dt > 0) start.velocity = (event.clientX - start.lastX) / dt;
+            start.lastX = event.clientX;
+            start.lastAt = now;
+            var dx = event.clientX - start.x;
+            event.currentTarget.style.transform = dx > 0 ? "translateX(" + gestures.followOffset(dx, start.width) + "px)" : "none";
+          },
+          onPointerUp: function(event) {
+            if (!start) return;
+            var body = event.currentTarget;
+            var dx = event.clientX - start.x;
+            var dy = event.clientY - start.y;
+            var velocity = start.velocity;
+            start = null;
+            body.removeAttribute("data-swiping");
+            body.style.transform = "none";
+            if (gestures.swipeBackDecision({ dx, dy, velocity })) closePanel(panel);
+          },
+          onPointerCancel: function(event) {
+            start = null;
+            event.currentTarget.removeAttribute("data-swiping");
+            event.currentTarget.style.transform = "none";
+          }
+        };
+      }
+      function renderPanel(panel) {
+        var kind = panel.kind || "bottom";
+        var dismissible = panel.dismissible !== false;
+        var style = box ? {
+          left: box.left + "px",
+          top: box.top + "px",
+          width: box.width + "px",
+          height: kind === "bottom" ? "calc(" + box.height + "px - var(--wb-kb,0px))" : box.height + "px"
+        } : {};
+        var wanted = rules.panelHeight(panel);
+        var savedH = dragHeights.current[panel.id];
+        if (savedH) style["--wbpanel-h"] = savedH;
+        else if (wanted) style["--wbpanel-h"] = wanted;
+        var backSpec = panel.back;
+        var closeNode = dismissible ? h2("button", {
+          type: "button",
+          className: "wbpanel-close",
+          key: "close",
+          "aria-label": "关闭",
+          onClick: function() {
+            closePanel(panel);
+          }
+        }, "×") : null;
+        var titleNode = h2("div", { className: "wbpanel-title", key: "title" }, panel.title || "");
+        if (panel.subtitle) {
+          titleNode = h2("div", { className: "wbpanel-titles", key: "titles" }, [
+            titleNode,
+            h2("div", { className: "wbpanel-sub", key: "sub" }, panel.subtitle)
+          ]);
+        }
+        var head = [
+          backSpec ? h2("button", {
+            type: "button",
+            className: "wbpanel-back",
+            key: "back",
+            "aria-label": typeof backSpec === "object" && backSpec.label || panel.backLabel || "返回",
+            onClick: function(event) {
+              if (typeof backSpec === "object" && typeof backSpec.onClick === "function") {
+                backSpec.onClick({ close: function() {
+                  closePanel(panel);
+                }, store, panel, event });
+                return;
+              }
+              closePanel(panel);
+            }
+          }, "←") : null,
+          titleNode,
+          panel.headExtra || null,
+          closeNode
+        ].filter(Boolean);
+        return h2("div", {
+          className: "wbpanel",
+          "data-kind": kind,
+          "data-panel-id": panel.id,
+          "data-closing": closing[panel.id] ? "1" : void 0,
+          "data-keyboard": keyboardInset ? "1" : void 0,
+          key: panel.id,
+          style
+        }, [
+          dismissible && panel.mask !== false ? h2("button", { type: "button", className: "wbpanel-mask", key: "mask", "aria-label": panel.maskLabel || "关闭", onClick: function() {
+            closePanel(panel);
+          } }) : h2("div", { className: "wbpanel-mask", key: "mask", "aria-hidden": "true" }),
+          h2("section", Object.assign({
+            className: "wbpanel-body",
+            key: "body",
+            // 有遮罩的面板都是模态的：role 必须是 dialog、aria-modal 必须是 true，否则读屏软件
+            // 会把焦点跳到被遮住的列表上（§9 的无障碍判据）。
+            role: dismissible && panel.mask !== false ? "dialog" : "region",
+            "aria-modal": dismissible && panel.mask !== false ? "true" : void 0,
+            "aria-label": typeof panel.title === "string" ? panel.title : void 0
+          }, swipeBackProps(panel)), [
+            kind === "bottom" ? h2("div", { key: "grab", ...grabProps(panel) }) : null,
+            head.length > 1 || panel.title || backSpec || dismissible ? h2("div", { className: "wbpanel-head", key: "head" }, head) : null,
+            h2("div", { className: "wbpanel-content", key: "content" }, typeof panel.render === "function" ? panel.render({ close: function() {
+              closePanel(panel);
+            }, store, panel }) : panel.children || null),
+            panel.footer ? h2("div", { className: "wbpanel-foot", key: "foot" }, typeof panel.footer === "function" ? panel.footer({ close: function() {
+              closePanel(panel);
+            }, store, panel }) : panel.footer) : null
+          ])
+        ]);
+      }
+      var children = props.children;
+      var hasChildren = children !== void 0 && children !== null && children !== false && !(Array.isArray(children) && children.length === 0) && !(typeof children === "string" && children.trim() === "");
+      var base = hasChildren ? [h2("div", {
+        className: "wbpanel-base",
+        key: "base",
+        ref: baseRef,
+        "data-veiled": list.some(function(panel) {
+          return panel.kind === "full" || panel.hideBase;
+        }) ? "true" : void 0,
+        "aria-hidden": list.some(function(panel) {
+          return panel.kind === "full" || panel.hideBase;
+        }) ? "true" : void 0
+      }, children)] : [];
+      return h2("div", { className: "wbpanel-host", style: { display: "contents" } }, base.concat(list.map(renderPanel)));
+    }
+    module2.exports = {
+      styles: STYLES,
+      CLOSE_ANIMATION_MS,
+      createStore,
+      usePanels,
+      PanelHost
+    };
+  }
+});
+
+// packages/addons/lib/scroll-strip.cjs
+var require_scroll_strip = __commonJS({
+  "packages/addons/lib/scroll-strip.cjs"(exports2, module2) {
+    "use strict";
+    var STYLES = [
+      ".wbstrip{position:relative;min-width:0}",
+      ".wbstrip-inner{display:flex;gap:6px;align-items:center;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth;padding:2px 0;overscroll-behavior-x:contain}",
+      ".wbstrip-inner::-webkit-scrollbar{display:none}",
+      ".wbstrip-inner>*{flex:none}",
+      // 吸附：只在显式传 snap 时生效（分段切换要「一屏一段」，日期条则是自由滑）。
+      '.wbstrip[data-snap="1"] .wbstrip-inner{scroll-snap-type:x proximity}',
+      '.wbstrip[data-snap="1"] .wbstrip-chip,.wbstrip[data-snap="1"] .wbstrip-group{scroll-snap-align:start}',
+      ".wbstrip[data-edge=start] .wbstrip-inner,.wbstrip[data-edge=both] .wbstrip-inner{mask-image:linear-gradient(to right,transparent,currentColor 18px)}",
+      ".wbstrip[data-edge=end] .wbstrip-inner,.wbstrip[data-edge=both] .wbstrip-inner{mask-image:linear-gradient(to left,transparent,currentColor 18px)}",
+      ".wbstrip[data-edge=both] .wbstrip-inner{mask-image:linear-gradient(to right,transparent,currentColor 18px,currentColor calc(100% - 18px),transparent)}",
+      ".wbstrip-inner:focus-visible{outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent);border-radius:8px}",
+      // 分组：组名是弱化小字，chips 跟在后面；组与组之间用一条竖线断开，不靠间距猜。
+      ".wbstrip-group{display:flex;align-items:center;gap:6px;min-width:0}",
+      ".wbstrip-group+.wbstrip-group{padding-left:8px;border-left:1px solid var(--wb-line)}",
+      ".wbstrip-group-label{font-size:12px;color:var(--wb-muted);white-space:nowrap}",
+      // chip：视觉 28px、命中 40px（§7 命中区），选中态用强调色描边而不是整块填色。
+      ".wbstrip-chip{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-text);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}",
+      '.wbstrip-chip::after{content:"";position:absolute;inset:-6px -2px;border-radius:999px}',
+      ".wbstrip-chip:hover,.wbstrip-chip:focus-visible{border-color:var(--wb-border);outline:0}",
+      '.wbstrip-chip[data-active="1"]{border-color:var(--wb-accent);color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 12%,var(--wb-surface))}',
+      ".wbstrip-chip[disabled]{opacity:.5;cursor:default}",
+      "@media (prefers-reduced-motion: reduce){.wbstrip-inner{scroll-behavior:auto}}"
+    ].join("\n");
+    function wheelDelta(input) {
+      var deltaX = Number(input && input.deltaX) || 0;
+      var deltaY = Number(input && input.deltaY) || 0;
+      if (Math.abs(deltaX) >= Math.abs(deltaY)) return deltaX;
+      return deltaY;
+    }
+    function edgeState(input) {
+      var scrollLeft = Number(input && input.scrollLeft) || 0;
+      var scrollWidth = Number(input && input.scrollWidth) || 0;
+      var clientWidth = Number(input && input.clientWidth) || 0;
+      var overflow = scrollWidth - clientWidth > 1;
+      if (!overflow) return { scrollable: false, edge: "none" };
+      var atStart = scrollLeft <= 1;
+      var atEnd = scrollLeft + clientWidth >= scrollWidth - 1;
+      if (atStart && atEnd) return { scrollable: false, edge: "none" };
+      if (atStart) return { scrollable: true, edge: "end" };
+      if (atEnd) return { scrollable: true, edge: "start" };
+      return { scrollable: true, edge: "both" };
+    }
+    function Chip(props) {
+      var h2 = props.h;
+      var label = props.children !== void 0 ? props.children : props.label;
+      return h2("button", {
+        type: "button",
+        className: "wbstrip-chip" + (props.className ? " " + props.className : ""),
+        "data-active": props.active ? "1" : "0",
+        role: props.role,
+        "aria-pressed": props.role ? void 0 : props.active ? "true" : "false",
+        "aria-selected": props.role === "tab" ? props.active ? "true" : "false" : void 0,
+        disabled: props.disabled ? true : void 0,
+        onClick: props.onClick
+      }, label);
+    }
+    function ScrollStrip(props) {
+      var h2 = props.h;
+      var React = props.React;
+      var ref = React.useRef ? React.useRef(null) : { current: null };
+      var state = React.useState("none");
+      var edge = state[0];
+      var setEdge = state[1];
+      function refresh() {
+        var node = ref.current;
+        if (!node) return;
+        var next = edgeState({ scrollLeft: node.scrollLeft, scrollWidth: node.scrollWidth, clientWidth: node.clientWidth });
+        setEdge(next.edge);
+      }
+      React.useEffect(function() {
+        refresh();
+        var node = ref.current;
+        if (!node) return void 0;
+        node.addEventListener("scroll", refresh, { passive: true });
+        var observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(refresh) : null;
+        if (observer) observer.observe(node);
+        return function() {
+          node.removeEventListener("scroll", refresh);
+          if (observer) observer.disconnect();
+        };
+      }, []);
+      function onWheel(event) {
+        var node = ref.current;
+        if (!node) return;
+        var delta = wheelDelta({ deltaX: event.deltaX, deltaY: event.deltaY });
+        if (!delta) return;
+        var max = node.scrollWidth - node.clientWidth;
+        if (max <= 0) return;
+        event.preventDefault();
+        node.scrollLeft = Math.max(0, Math.min(max, node.scrollLeft + delta));
+      }
+      function onKeyDown(event) {
+        var node = ref.current;
+        if (!node) return;
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        node.scrollLeft += event.key === "ArrowLeft" ? -120 : 120;
+      }
+      var groups = Array.isArray(props.groups) ? props.groups : [];
+      var content = groups.length ? groups.map(function(group, groupIndex) {
+        var key = String(group && group.key || groupIndex);
+        var items = group && Array.isArray(group.items) ? group.items : [];
+        return h2("div", { className: "wbstrip-group", key: "g-" + key, "data-group": key }, [
+          group && group.label ? h2("span", { className: "wbstrip-group-label", key: "label" }, group.label) : null
+        ].concat(items.map(function(item, index) {
+          var chip = typeof item === "object" && item ? item : { label: String(item) };
+          return h2(Chip, {
+            key: chip.key || String(index),
+            h: h2,
+            label: chip.label,
+            active: chip.active || props.activeKey !== void 0 && chip.key === props.activeKey,
+            role: chip.role || props.chipRole,
+            disabled: chip.disabled,
+            onClick: chip.onClick || (typeof props.onSelect === "function" ? function() {
+              props.onSelect(chip.key, chip);
+            } : void 0)
+          });
+        })));
+      }) : props.children;
+      return h2("div", {
+        className: "wbstrip" + (props.className ? " " + props.className : ""),
+        "data-edge": props.edge === false ? "none" : edge,
+        "data-snap": props.snap ? "1" : void 0
+      }, [
+        h2("div", {
+          className: "wbstrip-inner",
+          key: "inner",
+          ref,
+          tabIndex: 0,
+          role: props.role || "group",
+          "aria-label": props.label,
+          onWheel,
+          onKeyDown
+        }, content)
+      ]);
+    }
+    module2.exports = {
+      styles: STYLES,
+      wheelDelta,
+      edgeState,
+      Chip,
+      ScrollStrip
+    };
+  }
+});
+
+// packages/addons/lib/search-picker.cjs
+var require_search_picker = __commonJS({
+  "packages/addons/lib/search-picker.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h2 = React.createElement;
+    var FilterChecklist = require_filter_checklist();
+    var DEFAULT_TEXTS = {
+      all: "全部",
+      selected: "已选",
+      clear: "清空",
+      searchPlaceholder: "搜索",
+      empty: "暂无数据",
+      noMatch: "没有匹配项",
+      loading: "加载中…",
+      noMore: "没有更多",
+      selectAll: "全选"
+    };
+    function asText(x) {
+      return String(x == null ? "" : x).toLowerCase();
+    }
+    function filterLocal(items, query) {
+      var q = String(query || "").trim();
+      if (!q) return items;
+      var needle = asText(q);
+      return items.filter(function(x) {
+        return asText(x.name).indexOf(needle) >= 0 || asText(x.meta).indexOf(needle) >= 0;
+      });
+    }
+    function useRemoteSource(conf) {
+      var RT = conf.React || React;
+      var open = conf.open;
+      var query = conf.query;
+      var fetchPage = conf.fetchPage;
+      var pageSize = conf.pageSize;
+      var debounce = conf.debounce;
+      var dedupe = conf.dedupe;
+      var mapPage = conf.mapPage;
+      var reloadKey = conf.reloadKey;
+      var rowsS = RT.useState([]);
+      var totalS = RT.useState(0);
+      var pageS = RT.useState(0);
+      var moreS = RT.useState(false);
+      var loadS = RT.useState(false);
+      var seq = RT.useRef ? RT.useRef(0) : { current: 0 };
+      function load(q, pageNumber, append) {
+        var mine = ++seq.current;
+        loadS[1](true);
+        return Promise.resolve(fetchPage(q, pageNumber)).then(function(raw) {
+          if (mine !== seq.current) return;
+          loadS[1](false);
+          var next = mapPage ? mapPage(raw, pageNumber) : raw || {};
+          var list = next.rows || [];
+          rowsS[1](function(prev) {
+            if (!append) return list;
+            var joined = dedupe === false ? prev.concat(list) : prev.concat(list);
+            if (dedupe === false) return joined;
+            var seen = {};
+            return joined.filter(function(x) {
+              var key = String(x.id);
+              if (seen[key]) return false;
+              seen[key] = true;
+              return true;
+            });
+          });
+          totalS[1](typeof next.total === "number" ? next.total : list.length);
+          pageS[1](next.page || pageNumber);
+          moreS[1](!!next.hasMore);
+        }).catch(function() {
+          if (mine === seq.current) loadS[1](false);
+        });
+      }
+      RT.useEffect(
+        function() {
+          if (!open) return void 0;
+          var timer = setTimeout(
+            function() {
+              load(query, 1, false);
+            },
+            query ? debounce : 0
+          );
+          return function() {
+            clearTimeout(timer);
+          };
+        },
+        [open, query, reloadKey]
+      );
+      return {
+        rows: rowsS[0],
+        total: totalS[0],
+        page: pageS[0],
+        hasMore: moreS[0],
+        loading: loadS[0],
+        loadQuery: load,
+        reset: function() {
+          seq.current += 1;
+          rowsS[1]([]);
+          totalS[1](0);
+          pageS[1](0);
+          moreS[1](false);
+          loadS[1](false);
+        }
+      };
+    }
+    function SearchPicker(props) {
+      var RT = props.React || React;
+      var texts = Object.assign({}, DEFAULT_TEXTS, props.texts || {});
+      var classes = props.classes || {};
+      var mode = props.mode === "single" ? "single" : "multi";
+      var disabled = props.disabled === true;
+      var selected = (props.selected || []).map(String);
+      var items = props.items || null;
+      var fetchPage = props.fetchPage || null;
+      var pageSize = props.pageSize || 20;
+      var debounce = props.debounce === void 0 ? 200 : props.debounce;
+      var allItems = items || [];
+      var openS = RT.useState(false);
+      var open = openS[0];
+      var queryS = RT.useState("");
+      var query = queryS[0];
+      var boxRef = RT.useRef ? RT.useRef(null) : { current: null };
+      var remote = fetchPage ? useRemoteSource({
+        React: RT,
+        open,
+        query,
+        fetchPage,
+        pageSize,
+        debounce,
+        dedupe: props.dedupe,
+        mapPage: props.mapPage,
+        reloadKey: props.reloadKey
+      }) : null;
+      var rows = remote ? remote.rows : filterLocal(allItems, query);
+      var loading = remote ? remote.loading : false;
+      var total = remote ? remote.total : rows.length;
+      var hasMore = remote ? remote.hasMore : false;
+      RT.useEffect(function() {
+        if (!open || typeof document === "undefined") return void 0;
+        function onDown(e) {
+          var box = boxRef.current;
+          if (box && !box.contains(e.target)) openS[1](false);
+        }
+        function onKey(e) {
+          if (e.key === "Escape") openS[1](false);
+        }
+        document.addEventListener("mousedown", onDown);
+        document.addEventListener("keydown", onKey);
+        return function() {
+          document.removeEventListener("mousedown", onDown);
+          document.removeEventListener("keydown", onKey);
+        };
+      }, [open]);
+      function commit(next) {
+        if (props.onChange) props.onChange(next);
+      }
+      function toggle(id) {
+        if (disabled) return;
+        var key = String(id);
+        if (mode === "single") {
+          openS[1](false);
+          if (props.onPick) props.onPick(key, rowOf(key));
+          commit([key]);
+          return;
+        }
+        var next = selected.slice();
+        var i = next.indexOf(key);
+        if (i >= 0) next.splice(i, 1);
+        else next.push(key);
+        commit(next);
+      }
+      function rowOf(id) {
+        var hit = rows.filter(function(x) {
+          return String(x.id) === String(id);
+        })[0];
+        if (hit) return hit;
+        return (allItems || []).filter(function(x) {
+          return String(x.id) === String(id);
+        })[0] || null;
+      }
+      var label = props.label || texts.all;
+      var caret = props.caret === void 0 ? "▾" : props.caret;
+      var count = selected.length;
+      var chips = props.renderSelected ? props.renderSelected({ ids: selected, toggle, nameOf: props.nameOf || rowOf, texts }) : null;
+      return h2(
+        "div",
+        { className: classes.root, ref: boxRef },
+        h2(
+          "button",
+          {
+            type: "button",
+            className: classes.btn + (count ? " " + (classes.btnOn || "is-on") : ""),
+            "aria-haspopup": "dialog",
+            "aria-expanded": open ? "true" : "false",
+            disabled,
+            onClick: function(e) {
+              if (props.stopPropagation) e.stopPropagation();
+              openS[1](!open);
+            }
+          },
+          props.icon ? props.icon : null,
+          label + (count ? " · " + count : ""),
+          typeof caret === "function" ? caret : caret
+        ),
+        chips,
+        open ? h2(
+          "div",
+          {
+            className: classes.menu,
+            role: props.menuRole,
+            style: props.menuStyle,
+            onClick: props.stopPropagation ? function(e) {
+              e.stopPropagation();
+            } : void 0
+          },
+          h2(FilterChecklist, {
+            mode,
+            items: rows,
+            selected,
+            onToggle: toggle,
+            onPick: toggle,
+            query,
+            onQuery: queryS[1],
+            title: props.title || label,
+            total,
+            selectedText: texts.selected,
+            clearText: texts.clear,
+            onClear: function() {
+              commit([]);
+              queryS[1]("");
+            },
+            onSelectAll: props.selectAll ? function() {
+              var pool = remote ? rows : allItems;
+              commit(pool.map(function(x) {
+                return String(x.id);
+              }));
+            } : null,
+            selectAllText: texts.selectAll,
+            searchPlaceholder: texts.searchPlaceholder,
+            loading,
+            hasMore,
+            onLoadMore: remote ? function() {
+              remote.loadQuery(query, (remote.page || 1) + 1, true);
+            } : void 0,
+            emptyText: texts.empty,
+            noMatchText: texts.noMatch,
+            loadingText: texts.loading,
+            noMoreText: texts.noMore,
+            groupLabel: props.title || label,
+            autoFocus: props.autoFocus,
+            beforeHead: props.beforeHead || null
+          }),
+          props.footer || null
+        ) : null
+      );
+    }
+    module2.exports = SearchPicker;
+    module2.exports.filterLocal = filterLocal;
+    module2.exports.DEFAULT_TEXTS = DEFAULT_TEXTS;
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eye-off.mjs
+var eye_off_exports = {};
+__export(eye_off_exports, {
+  __iconData: () => __iconData17,
+  default: () => EyeOff
+});
+var __iconData17, EyeOff;
+var init_eye_off = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eye-off.mjs"() {
+    init_createLucideIcon();
+    __iconData17 = {
+      name: "eye-off",
+      size: 24,
+      node: [
+        [
+          "path",
+          {
+            d: "M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49",
+            key: "ct8e1f"
+          }
+        ],
+        ["path", { d: "M14.084 14.158a3 3 0 0 1-4.242-4.242", key: "151rxh" }],
+        [
+          "path",
+          {
+            d: "M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143",
+            key: "13bj9a"
+          }
+        ],
+        ["path", { d: "m2 2 20 20", key: "1ooewy" }]
+      ]
+    };
+    __iconData17.node;
+    EyeOff = createLucideIcon(__iconData17);
+  }
+});
+
+// packages/addons/lib/secret-field.cjs
+var require_secret_field = __commonJS({
+  "packages/addons/lib/secret-field.cjs"(exports2, module2) {
+    "use strict";
+    var Eye2 = (init_eye(), __toCommonJS(eye_exports)).default;
+    var EyeOff2 = (init_eye_off(), __toCommonJS(eye_off_exports)).default;
+    function SecretField(props) {
+      var h2 = props.h;
+      var show = Boolean(props.show);
+      var label = show ? props.hideLabel || "隐藏明文" : props.showLabel || "显示明文";
+      var Ico = show ? EyeOff2 : Eye2;
+      function toggle(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var box = e.currentTarget && e.currentTarget.parentNode;
+        if (props.onToggle) props.onToggle();
+        var input = box && box.querySelector ? box.querySelector("input, textarea") : null;
+        if (!input || !input.focus) return;
+        input.focus();
+        var end = String(input.value == null ? "" : input.value).length;
+        if (input.setSelectionRange) {
+          try {
+            input.setSelectionRange(end, end);
+          } catch (err) {
+          }
+        }
+      }
+      var shared = {
+        className: props.inputClassName || void 0,
+        id: props.id || void 0,
+        name: props.name || void 0,
+        autoComplete: props.autoComplete || "new-password",
+        autoFocus: props.autoFocus ? true : void 0,
+        spellCheck: false,
+        disabled: props.disabled ? true : void 0,
+        readOnly: props.readOnly ? true : void 0,
+        "aria-label": props.ariaLabel || void 0,
+        value: props.value == null ? "" : props.value,
+        placeholder: props.placeholder || void 0,
+        onChange: function(e) {
+          if (props.onChange) props.onChange(e.target.value);
+        },
+        onKeyDown: props.onKeyDown || void 0
+      };
+      var control = props.multiline ? h2("textarea", Object.assign({ rows: props.rows || 6 }, shared)) : h2("input", Object.assign({ type: show ? "text" : "password" }, shared));
+      return h2(
+        "div",
+        { className: "wb-secret-field" + (props.className ? " " + props.className : "") },
+        control,
+        h2("button", {
+          type: "button",
+          className: "wb-eye",
+          title: label,
+          "aria-label": label,
+          "aria-pressed": show ? "true" : "false",
+          tabIndex: props.disabled ? -1 : void 0,
+          onClick: toggle
+        }, h2(Ico, { size: 15, strokeWidth: 2, "aria-hidden": "true" }))
+      );
+    }
+    module2.exports = SecretField;
+  }
+});
+
+// packages/addons/lib/sheet.cjs
+var require_sheet = __commonJS({
+  "packages/addons/lib/sheet.cjs"(exports2, module2) {
+    "use strict";
+    var CLOSE_DISTANCE = 96;
+    var CLOSE_VELOCITY = 0.5;
+    var EXPAND_DISTANCE = 48;
+    var SNAP_COLLAPSED = "50dvh";
+    var SNAP_EXPANDED = "92dvh";
+    var STYLES = [
+      ".wbsheet{position:relative;display:flex;flex-direction:column;min-height:0;width:100%;background:var(--wb-card);color:var(--wb-text);border-radius:14px 14px 0 0;box-shadow:0 -6px 24px color-mix(in oklab,var(--wb-text,currentColor) 16%,transparent);transition:height .16s ease}",
+      '.wbsheet[data-dragging="1"]{transition:none}',
+      ".wbsheet-grip{flex:none;display:flex;justify-content:center;align-items:center;height:22px;cursor:grab;touch-action:none;background:transparent;border:0;padding:0;width:100%}",
+      ".wbsheet-grip::before{content:'';width:36px;height:4px;border-radius:2px;background:var(--wb-line)}",
+      ".wbsheet-grip:focus-visible{outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent)}",
+      ".wbsheet-head{flex:none;display:flex;align-items:center;gap:8px;padding:0 14px 8px}",
+      ".wbsheet-title{flex:1;min-width:0;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbsheet-close{flex:none;width:32px;height:32px;border-radius:8px;border:0;background:transparent;color:var(--wb-muted);font:inherit;font-size:17px;cursor:pointer}",
+      ".wbsheet-close:hover,.wbsheet-close:focus-visible{background:var(--wb-surface);color:var(--wb-text);outline:0}",
+      ".wbsheet-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 14px}",
+      ".wbsheet-foot{flex:none;display:flex;gap:8px;align-items:center;padding:10px 14px calc(10px + var(--wb-safe-bottom,0px));border-top:1px solid var(--wb-line)}",
+      "@media (prefers-reduced-motion: reduce){.wbsheet{transition:none}}"
+    ].join("\n");
+    function sheetDrag(input) {
+      var dy = Number(input && input.dy) || 0;
+      var velocity = Number(input && input.velocity) || 0;
+      var expanded = !!(input && input.expanded);
+      var closeDistance = Number(input && input.closeDistance) > 0 ? Number(input.closeDistance) : CLOSE_DISTANCE;
+      var closeVelocity = Number(input && input.closeVelocity) > 0 ? Number(input.closeVelocity) : CLOSE_VELOCITY;
+      var expandDistance = Number(input && input.expandDistance) > 0 ? Number(input.expandDistance) : EXPAND_DISTANCE;
+      if (dy > closeDistance || velocity > closeVelocity) return { action: "close", expanded: false };
+      if (dy < -expandDistance && !expanded) return { action: "expand", expanded: true };
+      if (dy > expandDistance && expanded) return { action: "collapse", expanded: false };
+      return { action: "none", expanded };
+    }
+    function sheetHeight(expanded) {
+      return expanded ? SNAP_EXPANDED : SNAP_COLLAPSED;
+    }
+    function SheetSurface(props) {
+      var h2 = props.h;
+      var React = props.React;
+      var state = React.useState(!!props.expanded);
+      var expanded = state[0];
+      var setExpanded = state[1];
+      var startRef = React.useRef ? React.useRef(null) : { current: null };
+      var dragState = React.useState(null);
+      var drag = dragState[0];
+      var setDrag = dragState[1];
+      React.useEffect(function() {
+        if (props.expanded !== void 0 && props.expanded !== expanded) setExpanded(!!props.expanded);
+      }, [props.expanded]);
+      function onPointerDown(event) {
+        if (props.draggable === false) return;
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        event.preventDefault();
+        startRef.current = { y: event.clientY, lastY: event.clientY, lastAt: Date.now() };
+        setDrag({ dy: 0, velocity: 0 });
+        var target = event.currentTarget;
+        if (target && typeof target.setPointerCapture === "function") {
+          try {
+            target.setPointerCapture(event.pointerId);
+          } catch (error) {
+          }
+        }
+      }
+      function onPointerMove(event) {
+        var st = startRef.current;
+        if (!st || !drag) return;
+        var now = Date.now();
+        var dt = now - st.lastAt;
+        var velocity = dt > 0 ? (event.clientY - st.lastY) / dt : 0;
+        st.lastY = event.clientY;
+        st.lastAt = now;
+        var dy = event.clientY - st.y;
+        setDrag({ dy, velocity });
+      }
+      function onPointerUp() {
+        if (!drag) return;
+        var outcome = sheetDrag({ dy: drag.dy, velocity: drag.velocity, expanded });
+        startRef.current = null;
+        setDrag(null);
+        if (outcome.action === "close") {
+          if (typeof props.onClose === "function") props.onClose();
+          return;
+        }
+        if (outcome.action === "expand" || outcome.action === "collapse") {
+          setExpanded(outcome.expanded);
+          if (typeof props.onExpanded === "function") props.onExpanded(outcome.expanded);
+        }
+      }
+      var offset = drag ? drag.dy > 0 ? Math.min(drag.dy, 320) : Math.max(drag.dy, -24) : 0;
+      return h2("section", {
+        className: "wbsheet",
+        "data-dragging": drag ? "1" : "0",
+        style: Object.assign({ height: sheetHeight(expanded), maxHeight: SNAP_EXPANDED, transform: offset ? "translateY(" + Math.round(offset) + "px)" : "none" }, props.style)
+      }, [
+        h2("button", {
+          key: "grip",
+          type: "button",
+          className: "wbsheet-grip",
+          "aria-label": expanded ? "收起抽屉" : "撑开抽屉",
+          onPointerDown,
+          onPointerMove,
+          onPointerUp,
+          onPointerCancel: onPointerUp,
+          onKeyDown: function(event) {
+            if (event.key !== "Enter" && event.key !== " ") return;
+            event.preventDefault();
+            setExpanded(!expanded);
+          },
+          onClick: props.draggable === false ? function() {
+            setExpanded(!expanded);
+          } : void 0
+        }),
+        props.title || props.onClose ? h2("div", { className: "wbsheet-head", key: "head" }, [
+          h2("div", { className: "wbsheet-title", key: "title" }, props.title || ""),
+          props.headExtra || null,
+          typeof props.onClose === "function" ? h2("button", { key: "close", type: "button", className: "wbsheet-close", "aria-label": "关闭", onClick: props.onClose }, "×") : null
+        ]) : null,
+        h2("div", { className: "wbsheet-body", key: "body" }, props.children),
+        props.footer ? h2("div", { className: "wbsheet-foot", key: "foot" }, props.footer) : null
+      ]);
+    }
+    module2.exports = {
+      styles: STYLES,
+      CLOSE_DISTANCE,
+      CLOSE_VELOCITY,
+      EXPAND_DISTANCE,
+      sheetDrag,
+      sheetHeight,
+      SheetSurface
+    };
+  }
+});
+
+// packages/addons/lib/split-panel.cjs
+var require_split_panel = __commonJS({
+  "packages/addons/lib/split-panel.cjs"(exports2, module2) {
+    "use strict";
+    var SPLIT_STYLES = [
+      ".wbsplit{display:flex;align-items:stretch;flex:1;min-height:0;min-width:0}",
+      ".wbsplit-side{flex:none;min-width:0;min-height:0;display:flex;flex-direction:column}",
+      ".wbsplit-handle{flex:none;width:15px;margin:0 1px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--wb-muted,currentColor);cursor:col-resize;display:flex;align-items:center;justify-content:center;opacity:.5;touch-action:none;font:inherit}",
+      ".wbsplit-handle::before{content:'';width:2px;height:30px;border-radius:2px;background:currentColor;opacity:.55}",
+      ".wbsplit-handle:hover,.wbsplit-handle:focus-visible{opacity:1;background:var(--wb-soft,color-mix(in srgb,currentColor 8%,transparent));outline:0}",
+      ".wbsplit-handle:focus-visible{box-shadow:inset 0 0 0 2px var(--wb-accent,currentColor)}",
+      ".wbsplit-main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}"
+    ];
+    function SplitPanel(props) {
+      var h2 = props.h;
+      var min = Number(props.minWidth) > 0 ? Number(props.minWidth) : 180;
+      var max = Number(props.maxWidth) > 0 ? Number(props.maxWidth) : 560;
+      var width = Math.round(Math.max(min, Math.min(max, Number(props.width) > 0 ? Number(props.width) : min)));
+      var collapsed = !!props.collapsed;
+      function setWidth(next) {
+        if (typeof props.onWidth !== "function") return;
+        props.onWidth(Math.round(Math.max(min, Math.min(max, next))));
+      }
+      function onPointerDown(e) {
+        if (e.button !== void 0 && e.button !== 0) return;
+        e.preventDefault();
+        var startX = e.clientX;
+        var startWidth = width;
+        var win = typeof window !== "undefined" ? window : null;
+        if (!win) return;
+        function move(ev) {
+          setWidth(startWidth + (ev.clientX - startX));
+        }
+        function up() {
+          win.removeEventListener("pointermove", move);
+          win.removeEventListener("pointerup", up);
+          win.removeEventListener("pointercancel", up);
+          if (typeof document !== "undefined" && document.body) document.body.style.cursor = "";
+        }
+        if (typeof document !== "undefined" && document.body) document.body.style.cursor = "col-resize";
+        win.addEventListener("pointermove", move);
+        win.addEventListener("pointerup", up);
+        win.addEventListener("pointercancel", up);
+      }
+      function onKeyDown(e) {
+        var step = e.shiftKey ? 48 : 16;
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          setWidth(width - step);
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          setWidth(width + step);
+        } else if (e.key === "Home") {
+          e.preventDefault();
+          setWidth(min);
+        } else if (e.key === "End") {
+          e.preventDefault();
+          setWidth(max);
+        }
+      }
+      return h2(
+        "div",
+        { className: "wbsplit" + (collapsed ? " collapsed" : "") },
+        collapsed ? null : h2("div", { className: "wbsplit-side", style: { width: width + "px" } }, props.left),
+        collapsed ? null : h2("div", {
+          className: "wbsplit-handle",
+          role: "separator",
+          tabIndex: 0,
+          "aria-orientation": "vertical",
+          "aria-valuenow": width,
+          "aria-valuemin": min,
+          "aria-valuemax": max,
+          title: props.label || "",
+          onPointerDown,
+          onKeyDown
+        }),
+        h2("div", { className: "wbsplit-main" }, props.right)
+      );
+    }
+    module2.exports = { SplitPanel, styles: SPLIT_STYLES };
+  }
+});
+
+// packages/addons/lib/stats-charts.cjs
+var require_stats_charts = __commonJS({
+  "packages/addons/lib/stats-charts.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h2 = React.createElement;
+    var DP = require_date_picker();
+    var COLORS = [
+      "var(--dsw-alias-state-business-primary)",
+      "var(--dsw-alias-state-success-primary)",
+      "var(--dsw-alias-state-warn-primary)",
+      "var(--dsw-alias-state-error-primary)",
+      "var(--dsw-alias-state-done-primary)",
+      "var(--dsw-alias-state-idle-primary)"
+    ];
+    function css(prefix, extra) {
+      return [
+        ".@-stats{display:flex;flex-direction:column;gap:14px;padding:4px 2px 24px;color:var(--dsw-alias-label-primary)}",
+        ".@-stoolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
+        ".@-seg{display:inline-flex;border:1px solid var(--dsw-alias-border-l2);border-radius:9px;overflow:hidden;background:var(--dsw-alias-bg-layer-1)}",
+        ".@-seg button{appearance:none;border:0;background:transparent;color:var(--dsw-alias-label-secondary);font-size:12px;padding:6px 10px;cursor:pointer;white-space:nowrap}",
+        ".@-seg button.@-on{background:var(--dsw-alias-brand-primary);color:var(--dsw-alias-label-primary-inverted)}",
+        ".@-range{display:inline-flex;align-items:center;gap:4px}",
+        ".@-date{appearance:none;border:0;background:transparent;color:var(--dsw-alias-label-secondary);font-family:inherit;font-size:12px;padding:4px 2px;width:116px;outline:none}",
+        ".@-date::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}",
+        ".@-dash{color:var(--dsw-alias-label-tertiary);font-size:12px}",
+        ".@-clear{appearance:none;border:0;background:transparent;color:var(--dsw-alias-label-tertiary);font-size:14px;line-height:1;padding:2px 4px;cursor:pointer;border-radius:4px}",
+        ".@-clear:hover{color:var(--dsw-alias-state-error-primary);background:var(--dsw-alias-bg-skeleton)}",
+        ".@-hint{font-size:11px;color:var(--dsw-alias-state-error-primary);white-space:nowrap}",
+        ".@-ghost{appearance:none;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary);border-radius:8px;font-size:12px;padding:6px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font-family:inherit}",
+        ".@-ghost:disabled{opacity:.6;cursor:progress}",
+        ".@-ico{display:block;flex:none}",
+        // 12px×1.35 行高约 16px，14px 图标抬 1px 与文字中线对齐；标签折行时图标停在首行。
+        ".@-kpi-l .@-ico{opacity:.7;margin-top:1px}",
+        ".@-ghost:hover{border-color:var(--dsw-alias-brand-primary);color:var(--dsw-alias-brand-primary)}",
+        ".@-muted{color:var(--dsw-alias-label-tertiary);font-size:12px}",
+        ".@-sgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}",
+        ".@-scard{grid-column:span 6;min-width:0;background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);border-radius:12px;padding:14px 16px}",
+        ".@-span-3{grid-column:span 3}.@-span-4{grid-column:span 4}.@-span-6{grid-column:span 6}.@-span-8{grid-column:span 8}.@-span-12{grid-column:span 12}",
+        ".@-chead{display:flex;align-items:baseline;gap:8px;margin-bottom:10px;flex-wrap:wrap}",
+        ".@-ctitle{font-size:13px;font-weight:600;color:var(--dsw-alias-label-primary)}",
+        ".@-cnote{font-size:11px;color:var(--dsw-alias-label-tertiary)}",
+        ".@-kpis{grid-column:span 12;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}",
+        ".@-kpi{background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);border-radius:12px;padding:12px 14px;min-width:0}",
+        // 图标与 label 首行对齐：align-items:flex-start 让标签折行时图标停在首行，
+        // 不再浮在两行中间（窄档 320/390 两列、三列时最常见的「错位」）。
+        ".@-kpi-l{font-size:12px;color:var(--dsw-alias-label-tertiary);display:flex;align-items:flex-start;gap:6px;min-width:0;line-height:1.35}",
+        ".@-kpi-v{font-size:26px;line-height:1.25;font-weight:650;margin-top:4px;font-variant-numeric:tabular-nums}",
+        ".@-kpi-u{font-size:12px;font-weight:400;color:var(--dsw-alias-label-tertiary);margin-left:3px}",
+        ".@-kpi-h{font-size:11px;color:var(--dsw-alias-label-tertiary);margin-top:3px}",
+        // tone 用独立命名空间（@-kpi-tone-*）：早先直接拼成 .@-warn / .@-ok，
+        // 与「警示条」.@-warn 的 grid-column:span 12 撞名，KPI 卡在网格里被撑成整行并造出隐式列。
+        ".@-kpi.@-kpi-tone-danger .@-kpi-v{color:var(--dsw-alias-state-error-primary)}",
+        ".@-kpi.@-kpi-tone-warn .@-kpi-v{color:var(--dsw-alias-state-warn-primary)}",
+        ".@-kpi.@-kpi-tone-ok .@-kpi-v{color:var(--dsw-alias-state-success-primary)}",
+        ".@-donut{display:flex;align-items:center;gap:16px;flex-wrap:wrap}",
+        ".@-donut svg{flex:0 0 auto}",
+        // legendBottom 变体：圆环居中、图例移到下方（仅排布细节，不含结构开关语义）
+        ".@-donut.@-donut-bottom{flex-direction:column;align-items:center}",
+        ".@-donut.@-donut-bottom .@-legend{width:100%;min-width:0}",
+        ".@-legend{display:flex;flex-direction:column;gap:7px;min-width:120px;flex:1}",
+        ".@-leg{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--dsw-alias-label-secondary)}",
+        ".@-dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}",
+        ".@-leg b{margin-left:auto;font-weight:600;color:var(--dsw-alias-label-primary);font-variant-numeric:tabular-nums}",
+        ".@-bars{display:flex;flex-direction:column;gap:9px}",
+        ".@-bar{display:grid;grid-template-columns:minmax(72px,1.2fr) 3fr auto;gap:8px;align-items:center;font-size:12px}",
+        ".@-bar-l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dsw-alias-label-secondary)}",
+        ".@-bar-t{display:block;height:8px;border-radius:6px;background:var(--dsw-alias-bg-skeleton);overflow:hidden}",
+        ".@-bar-f{display:block;height:100%;border-radius:6px;background:var(--dsw-alias-state-business-primary);min-width:2px}",
+        ".@-bar-v{font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-primary);font-weight:600;min-width:34px;text-align:right}",
+        ".@-stack{display:flex;flex-direction:column;gap:10px}",
+        ".@-srow-l{font-size:12px;color:var(--dsw-alias-label-secondary);margin-bottom:4px;display:flex}",
+        ".@-srow-l b{margin-left:auto;color:var(--dsw-alias-label-primary);font-variant-numeric:tabular-nums}",
+        ".@-strack{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--dsw-alias-bg-skeleton)}",
+        ".@-seg-f{height:100%}",
+        // 高度含顶部留白，统一按 border-box 计算，柱形像素高度与样式表里的 58px 文字/间距口径一致。
+        ".@-hist{display:flex;align-items:flex-end;gap:8px;height:150px;padding-top:16px;box-sizing:border-box}",
+        ".@-hbar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;min-width:0;height:100%}",
+        // 数值行与标签行固定 16px 行高：柱形高度按「总高 - 16 顶部留白 - 42 文字与间距」换算，避免两端对不上。
+        ".@-hbar-v{font-size:11px;line-height:16px;color:var(--dsw-alias-label-secondary);font-variant-numeric:tabular-nums}",
+        ".@-hbar-f{width:100%;max-width:44px;border-radius:5px 5px 0 0;background:var(--dsw-alias-state-business-primary);min-height:2px}",
+        ".@-hbar-l{font-size:11px;line-height:16px;color:var(--dsw-alias-label-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}",
+        ".@-trend{width:100%;height:auto;display:block}",
+        ".@-tlegend{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-size:11px;color:var(--dsw-alias-label-tertiary)}",
+        ".@-trend-wrap{position:relative}",
+        ".@-trend-hit{fill:transparent}",
+        ".@-trend-slot{fill:transparent;cursor:crosshair}",
+        ".@-trend-cross{stroke:var(--dsw-alias-border-l2);stroke-width:1;stroke-dasharray:3 3}",
+        ".@-tlegend{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:11px;color:var(--dsw-alias-label-tertiary)}",
+        ".@-tleg-item{appearance:none;border:0;background:transparent;color:inherit;font:inherit;display:inline-flex;align-items:center;gap:5px;padding:2px 4px;border-radius:5px;cursor:pointer}",
+        ".@-tleg-item.off{opacity:.45;text-decoration:line-through}",
+        ".@-tleg-item:hover{background:var(--dsw-alias-bg-skeleton)}",
+        ".@-table-scroll{max-width:100%;overflow-x:auto}.@-table{width:100%;border-collapse:collapse;font-size:12px}",
+        ".@-table th{text-align:left;font-weight:500;color:var(--dsw-alias-label-tertiary);padding:6px 8px;border-bottom:1px solid var(--dsw-alias-border-l2);white-space:nowrap}",
+        ".@-table td{padding:7px 8px;border-bottom:1px solid var(--dsw-alias-border-l1);color:var(--dsw-alias-label-secondary);vertical-align:top}",
+        ".@-table tr:last-child td{border-bottom:0}",
+        ".@-table th.@-num,.@-table td.@-num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}",
+        ".@-empty{padding:26px 8px;text-align:center;color:var(--dsw-alias-label-tertiary);font-size:12px}",
+        ".@-err{display:flex;align-items:center;gap:10px;background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 8%,transparent);border:1px solid color-mix(in srgb,var(--dsw-alias-state-error-primary) 30%,transparent);color:var(--dsw-alias-state-error-primary);border-radius:10px;padding:10px 12px;font-size:12px}",
+        ".@-warn{grid-column:span 12;border:1px dashed var(--dsw-alias-state-warn-primary);border-radius:10px;padding:9px 12px;font-size:12px;color:var(--dsw-alias-state-warn-primary);background:color-mix(in srgb,var(--dsw-alias-state-warn-primary) 6%,transparent)}",
+        ".@-sk{height:14px;border-radius:6px;background:var(--dsw-alias-bg-skeleton);margin:7px 0;animation:@-pulse 1.2s ease-in-out infinite}",
+        "@keyframes @-pulse{0%,100%{opacity:.55}50%{opacity:1}}",
+        ":where([data-wb-lt900]) .@-scard{grid-column:span 12}:where([data-wb-lt900]) .@-span-3, :where([data-wb-lt900]) .@-span-4, :where([data-wb-lt900]) .@-span-6, :where([data-wb-lt900]) .@-span-8{grid-column:span 12}:where([data-wb-lt900]) .@-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}",
+        ":where([data-wb-lt600]) .@-stats{padding-bottom:16px}:where([data-wb-lt600]) .@-hist{height:130px}:where([data-wb-lt600]) .@-kpi-v{font-size:22px}:where([data-wb-lt600]) .@-kpi-l{gap:4px}",
+        // 圆环图在 320 档的卡片里等比缩到可用宽度，不横向溢出卡片（短屏档半宽卡只有 ~150px）。
+        ":where([data-wb-lt600]) .@-donut svg{max-width:100%;height:auto}",
+        "@media (prefers-reduced-motion:reduce){.@-sk{animation:none}}"
+      ].concat(extra || []).concat([require_date_picker_styles()(prefix)]).join("\n").replace(/@-/g, prefix + "-");
+    }
+    function primitives(prefix, options) {
+      var opts = options || {};
+      var ICONS = opts.icons || {};
+      var ICO_SIZE = opts.icoSize || 14;
+      var showNote = !!opts.showNote;
+      function ico(name, size) {
+        var C = ICONS[name];
+        if (!C) return null;
+        return h2(C, { size: size || ICO_SIZE, strokeWidth: 2, "aria-hidden": "true", className: prefix + "-ico" });
+      }
+      function num(lang, n) {
+        var v = Number(n);
+        if (!isFinite(v)) return "—";
+        try {
+          return new Intl.NumberFormat(lang === "en" ? "en-US" : "zh-CN").format(v);
+        } catch (e) {
+          return String(v);
+        }
+      }
+      function pct(v, digits) {
+        if (v === null || v === void 0 || !isFinite(Number(v))) return "—";
+        return (Number(v) * 100).toFixed(digits === void 0 ? 1 : digits) + "%";
+      }
+      function timeText(ms) {
+        if (!ms) return "";
+        var d = new Date(Number(ms));
+        function p(n) {
+          return String(n).padStart(2, "0");
+        }
+        return p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds());
+      }
+      function dateText(ms) {
+        if (!ms) return "—";
+        var d = new Date(Number(ms));
+        function p(n) {
+          return String(n).padStart(2, "0");
+        }
+        return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+      }
+      function Card(props) {
+        var cls = prefix + "-scard" + (props.span ? " " + prefix + "-span-" + props.span : "");
+        return h2(
+          "section",
+          { className: cls },
+          props.title || props.right ? h2(
+            "div",
+            { className: prefix + "-chead" },
+            h2("span", { className: prefix + "-ctitle" }, props.title),
+            props.note ? h2("span", { className: prefix + "-cnote" }, props.note) : null,
+            props.right ? h2("span", { style: { marginLeft: "auto" } }, props.right) : null
+          ) : null,
+          props.children
+        );
+      }
+      function Kpi(props) {
+        var tone = props.tone ? " " + prefix + "-kpi-tone-" + props.tone : "";
+        return h2(
+          "div",
+          { className: prefix + "-kpi" + tone },
+          h2("div", { className: prefix + "-kpi-l" }, ico(props.icon, ICO_SIZE), props.label),
+          h2(
+            "div",
+            { className: prefix + "-kpi-v" },
+            props.value === null || props.value === void 0 ? "—" : typeof props.value === "number" ? num(props.lang, props.value) : props.value,
+            props.unit ? h2("span", { className: prefix + "-kpi-u" }, props.unit) : null
+          ),
+          props.hint ? h2("div", { className: prefix + "-kpi-h" }, props.hint) : null
+        );
+      }
+      function Donut(props) {
+        var data = (props.data || []).filter(function(d) {
+          return Number(d.count) > 0;
+        });
+        var total = Number(props.total || 0);
+        var size = props.size || 168;
+        var r = size / 2 - 16;
+        var c = 2 * Math.PI * r;
+        var offset = 0;
+        var aria = props.aria || data.map(function(d) {
+          return d.label + " " + d.count;
+        }).join("，");
+        return h2(
+          "div",
+          { className: prefix + "-donut" + (props.legendBottom ? " " + prefix + "-donut-bottom" : "") },
+          h2(
+            "svg",
+            { width: size, height: size, viewBox: "0 0 " + size + " " + size, role: "img", "aria-label": aria },
+            h2("circle", { cx: size / 2, cy: size / 2, r, fill: "none", stroke: "var(--dsw-alias-bg-skeleton)", strokeWidth: 18 }),
+            total > 0 ? data.map(function(d, i) {
+              var len = Number(d.count) / total * c;
+              var seg = h2("circle", {
+                key: d.key || d.label || i,
+                cx: size / 2,
+                cy: size / 2,
+                r,
+                fill: "none",
+                stroke: d.color || COLORS[i % COLORS.length],
+                strokeWidth: 18,
+                strokeDasharray: len + " " + (c - len),
+                strokeDashoffset: -offset,
+                transform: "rotate(-90 " + size / 2 + " " + size / 2 + ")",
+                strokeLinecap: "butt"
+              }, h2("title", null, d.label + "：" + d.count + (showNote && d.note ? "（" + d.note + "）" : "")));
+              offset += len;
+              return seg;
+            }) : null,
+            h2("text", { x: size / 2, y: size / 2 - 2, textAnchor: "middle", fill: "var(--dsw-alias-label-primary)", fontSize: 24, fontWeight: 650 }, num(props.lang, total)),
+            h2("text", { x: size / 2, y: size / 2 + 18, textAnchor: "middle", fill: "var(--dsw-alias-label-tertiary)", fontSize: 11 }, props.centerLabel || "")
+          ),
+          h2("div", { className: prefix + "-legend" }, (props.data || []).map(function(d, i) {
             return h2(
-              "label",
-              { className: P + "-domain", key: d.id, title: d.id },
-              h2("input", {
-                type: "checkbox",
-                checked: picked.indexOf(d.id) >= 0,
-                "data-domain": d.id,
-                onChange: function() {
-                  emit(picked.indexOf(d.id) >= 0 ? picked.filter(function(id) {
-                    return id !== d.id;
-                  }) : picked.concat([d.id]));
-                }
-              }),
-              h2("span", { className: P + "-domain-name" }, d.title || d.id),
-              typeof d.actionCount === "number" ? h2("span", { className: P + "-domain-count" }, String(d.actionCount)) : null
+              "div",
+              { key: d.key || d.label || i, className: prefix + "-leg" },
+              h2("span", { className: prefix + "-dot", style: { background: d.color || COLORS[i % COLORS.length] } }),
+              h2("span", null, d.label, showNote && d.note ? h2("i", { className: prefix + "-leg-note" }, "· " + d.note) : null),
+              h2("b", null, num(props.lang, d.count))
+            );
+          }))
+        );
+      }
+      function BarList(props) {
+        var data = props.data || [];
+        var max = Number(props.max || 0) || data.reduce(function(m, d) {
+          return Math.max(m, Number(d.value || 0));
+        }, 0) || 1;
+        return h2("div", { className: prefix + "-bars" }, data.map(function(d, i) {
+          var v = Number(d.value || 0);
+          return h2(
+            "div",
+            { key: d.key || d.label || i, className: prefix + "-bar" },
+            h2("span", { className: prefix + "-bar-l", title: d.title || d.label }, d.label),
+            h2("span", { className: prefix + "-bar-t" }, h2("span", { className: prefix + "-bar-f", style: { width: Math.max(2, v / max * 100) + "%", background: d.color || props.color || COLORS[0] } })),
+            h2("span", { className: prefix + "-bar-v" }, props.format ? props.format(v) : num(props.lang, v))
+          );
+        }));
+      }
+      function StackedRows(props) {
+        var rows = props.rows || [];
+        var keys = props.keys || [];
+        return h2("div", { className: prefix + "-stack" }, rows.map(function(row, ri) {
+          var total = Number(row.total || 0) || 1;
+          return h2(
+            "div",
+            { key: row.key || ri },
+            h2("div", { className: prefix + "-srow-l" }, h2("span", null, row.label), h2("b", null, num(props.lang, row.total))),
+            h2("div", { className: prefix + "-strack" }, keys.map(function(k, i) {
+              var v = Number(row.parts && row.parts[k.key] || 0);
+              if (v <= 0) return null;
+              return h2("span", {
+                key: k.key,
+                className: prefix + "-seg-f",
+                title: k.label + " " + v,
+                style: { width: v / total * 100 + "%", background: k.color || COLORS[i % COLORS.length] }
+              });
+            }))
+          );
+        }));
+      }
+      function useWidth() {
+        if (typeof React.useRef !== "function" || typeof React.useEffect !== "function") return [null, 0];
+        var state = React.useState(0);
+        var ref = React.useRef(null);
+        var setWidth = state[1];
+        var useIso = React.useLayoutEffect || React.useEffect;
+        useIso(function() {
+          var node = ref.current;
+          if (!node) return void 0;
+          function read() {
+            var w = node.clientWidth || 0;
+            if (w > 0) setWidth(w);
+          }
+          read();
+          if (typeof ResizeObserver === "undefined") return void 0;
+          var ro = new ResizeObserver(read);
+          ro.observe(node);
+          return function() {
+            ro.disconnect();
+          };
+        }, []);
+        return [ref, state[0]];
+      }
+      function Trend(props) {
+        var data = props.data || [];
+        var series = props.series || [];
+        var lang = props.lang;
+        var fmt = typeof props.format === "function" ? props.format : function(v) {
+          return num(lang, v);
+        };
+        var visible = props.visible || null;
+        var shown = series.filter(function(s) {
+          return !visible || visible[s.key] !== false;
+        });
+        if (!data.length) return h2("div", { className: prefix + "-empty" }, props.emptyText || "暂无数据");
+        var size = useWidth();
+        var width = Math.max(260, size[1] || props.width || 640);
+        var height = props.height || 200;
+        var left = props.left || 60, right = 12, top = 14, bottom = 26;
+        var pw = width - left - right, ph = height - top - bottom;
+        var max = 0;
+        data.forEach(function(d) {
+          shown.forEach(function(s) {
+            max = Math.max(max, Math.abs(Number(d[s.key] || 0)));
+          });
+        });
+        var raw = Math.max(max, 1) / 4;
+        var exp = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
+        var norm = raw / exp;
+        var mult = norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 2.5 ? 2.5 : norm <= 5 ? 5 : 10;
+        var step = mult * exp;
+        var axisMax = step * 4;
+        function x(i2) {
+          return left + (data.length <= 1 ? pw / 2 : i2 / (data.length - 1) * pw);
+        }
+        function y(v) {
+          return top + ph - Math.max(0, Number(v) || 0) / axisMax * ph;
+        }
+        var active = typeof props.active === "number" ? props.active : null;
+        var band = data.length > 1 ? pw / (data.length - 1) : pw;
+        var labelIdx = [];
+        var labelStep = Math.max(1, Math.ceil(data.length / 8));
+        for (var i = 0; i < data.length; i += labelStep) labelIdx.push(i);
+        if (labelIdx[labelIdx.length - 1] !== data.length - 1) labelIdx.push(data.length - 1);
+        var aria = props.aria || shown.map(function(s) {
+          return s.label + " " + data.reduce(function(n, d) {
+            return n + Number(d[s.key] || 0);
+          }, 0);
+        }).join("，");
+        var ticks = [];
+        for (var t = 0; t <= 4; t++) ticks.push(step * t);
+        var children = [];
+        if (typeof props.onHover === "function") {
+          children.push(h2("rect", {
+            key: "hit-area",
+            x: left,
+            y: top,
+            width: pw,
+            height: ph,
+            className: prefix + "-trend-hit",
+            onMouseLeave: function() {
+              props.onHover(null);
+            }
+          }));
+          data.forEach(function(d, di) {
+            children.push(h2("rect", {
+              key: "hit" + di,
+              x: x(di) - band / 2,
+              y: top,
+              width: band,
+              height: ph,
+              className: prefix + "-trend-slot",
+              onMouseEnter: function() {
+                props.onHover(di);
+              }
+            }));
+          });
+        }
+        ticks.forEach(function(v, ti) {
+          children.push(h2(
+            "g",
+            { key: "t" + ti },
+            h2("line", { x1: left, x2: width - right, y1: y(v), y2: y(v), stroke: "var(--dsw-alias-border-l1)", strokeWidth: 1 }),
+            h2("text", { x: left - 8, y: y(v) + 3, textAnchor: "end", fontSize: 11, fill: "var(--dsw-alias-label-tertiary)" }, fmt(v))
+          ));
+        });
+        if (active !== null && data[active]) {
+          children.push(h2("line", {
+            key: "cross",
+            x1: x(active),
+            y1: top,
+            x2: x(active),
+            y2: top + ph,
+            className: prefix + "-trend-cross"
+          }));
+        }
+        shown.forEach(function(s, si) {
+          var color = s.color || COLORS[series.indexOf(s) % COLORS.length];
+          var pts = data.map(function(d, di) {
+            return x(di) + "," + y(d[s.key]);
+          }).join(" ");
+          if (data.length > 1) {
+            children.push(h2("polyline", {
+              key: "line" + s.key,
+              points: pts,
+              fill: "none",
+              stroke: color,
+              strokeWidth: 2,
+              strokeLinejoin: "round",
+              strokeLinecap: "round",
+              // className 供插件用自有色调样式挂靠，也方便测试按系列归类
+              className: prefix + "-trend-line" + (s.className ? " " + s.className : "")
+            }));
+          }
+          data.forEach(function(d, di) {
+            children.push(h2("circle", {
+              key: "dot" + s.key + di,
+              cx: x(di),
+              cy: y(d[s.key]),
+              fill: color,
+              r: di === active ? 5 : 3,
+              className: prefix + "-trend-dot" + (di === active ? " is-hot" : "")
+            }, h2("title", null, labelOf(d, di) + " · " + s.label + " " + fmt(d[s.key]) + (props.note ? " · " + props.note(d) : ""))));
+          });
+        });
+        function labelOf(d, di) {
+          if (typeof props.label === "function") return props.label(d, di);
+          return String(d.bucket === void 0 ? di + 1 : d.bucket).slice(5);
+        }
+        labelIdx.forEach(function(di) {
+          children.push(h2("text", { key: "x" + di, x: x(di), y: height - 8, textAnchor: "middle", fontSize: 11, fill: "var(--dsw-alias-label-tertiary)" }, labelOf(data[di], di)));
+        });
+        var legend = props.showLegend === false ? null : h2("div", { className: prefix + "-tlegend" }, series.map(function(s, si) {
+          var off = !!(visible && visible[s.key] === false);
+          var color = s.color || COLORS[si % COLORS.length];
+          var inner = [h2("span", { key: "d", className: prefix + "-dot", style: { background: color } }), s.label];
+          if (typeof props.onToggle !== "function") {
+            return h2("span", { key: s.key, className: prefix + "-tleg-item" + (off ? " off" : "") }, inner);
+          }
+          return h2("button", {
+            key: s.key,
+            type: "button",
+            className: prefix + "-tleg-item" + (off ? " off" : ""),
+            "aria-pressed": !off,
+            title: (off ? "显示" : "隐藏") + s.label,
+            onClick: function() {
+              props.onToggle(s.key);
+            }
+          }, inner);
+        }));
+        return h2(
+          "div",
+          { className: prefix + "-trend-wrap", ref: size[0] },
+          h2("svg", { className: prefix + "-trend", viewBox: "0 0 " + width + " " + height, width, height, role: "img", "aria-label": aria }, children),
+          legend
+        );
+      }
+      function Histogram(props) {
+        var data = props.data || [];
+        var max = data.reduce(function(m, d) {
+          return Math.max(m, Number(d.count || 0));
+        }, 0) || 1;
+        var interactive = typeof props.onSelect === "function";
+        var hint = props.selectHint || "";
+        var totalHeight = Number(props.height) || 0;
+        var plotHeight = totalHeight ? Math.max(24, totalHeight - 58) : 0;
+        return h2(
+          "div",
+          { className: prefix + "-hist", style: props.height ? { height: props.height } : void 0, role: interactive ? "group" : "img", "aria-label": props.aria || data.map(function(d) {
+            return d.label + " " + d.count;
+          }).join("，") },
+          data.map(function(d, i) {
+            var count = Number(d.count || 0), canPick = interactive && count > 0;
+            return h2(
+              "div",
+              {
+                key: d.key || d.label || i,
+                className: prefix + "-hbar" + (canPick ? " " + prefix + "-hbar-link" : ""),
+                title: canPick && hint ? d.label + "：" + count + " · " + hint : d.label + "：" + count,
+                role: canPick ? "button" : void 0,
+                tabIndex: canPick ? 0 : void 0,
+                "aria-label": canPick ? d.label + "：" + count + (hint ? "，" + hint : "") : void 0,
+                onClick: canPick ? function() {
+                  props.onSelect(d);
+                } : void 0,
+                onKeyDown: canPick ? function(e) {
+                  if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+                    e.preventDefault();
+                    props.onSelect(d);
+                  }
+                } : void 0
+              },
+              h2("span", { className: prefix + "-hbar-v" }, num(props.lang, d.count)),
+              h2("span", { className: prefix + "-hbar-f", style: { height: totalHeight ? Math.max(2, Math.round(count / max * plotHeight)) + "px" : Math.max(2, count / max * 100) + "%", background: d.color || props.color || COLORS[0] } }),
+              h2("span", { className: prefix + "-hbar-l" }, d.label)
             );
           })
         );
-      };
-    };
-  }
-});
-
-// packages/addons/lib/action-schema-style.cjs
-var require_action_schema_style = __commonJS({
-  "packages/addons/lib/action-schema-style.cjs"(exports2, module2) {
-    "use strict";
-    module2.exports = function(PREFIX, DOMAIN) {
-      var P = PREFIX + "-as";
-      var hairline = "1px solid color-mix(in oklab,currentColor 8%,transparent)";
-      var CSS2 = [
-        "." + P + "{display:flex;flex-direction:column;gap:12px;width:100%;min-width:0;font-size:13px;color:inherit}",
-        "." + P + "-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
-        "." + P + "-title{font-size:15px;font-weight:660;margin:0}",
-        "." + P + "-badge{display:inline-flex;align-items:center;gap:4px;max-width:100%;border:1px solid var(--wb-border,#e3e5e9);border-radius:999px;padding:1px 8px;font-size:11px;color:var(--dsw-alias-label-secondary,currentColor);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}",
-        "." + P + "-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px}",
-        "." + P + "-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
-        "." + P + "-search{position:relative;flex:1 1 220px;min-width:0;display:flex;align-items:center}",
-        "." + P + "-search input{width:100%;border:1px solid var(--wb-border,#e3e5e9);border-radius:8px;background:var(--wb-surface,var(--dsw-alias-bg-layer-1,transparent));color:inherit;font:inherit;padding:6px 10px 6px 30px}",
-        "." + P + "-search input:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#4f6ef7);outline-offset:1px}",
-        "." + P + "-search .wbi-svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--dsw-alias-label-tertiary,inherit)}",
-        "." + P + " select{border:1px solid var(--wb-border,#e3e5e9);border-radius:8px;background:var(--wb-surface,var(--dsw-alias-bg-layer-1,transparent));color:inherit;font:inherit;padding:6px 8px;max-width:100%}",
-        "." + P + " select:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#4f6ef7);outline-offset:1px}",
-        // 多域布局（宿主「Action 权限」页）：左侧域清单 + 右侧所选域的 action 清单。
-        "." + P + "-split{display:grid;grid-template-columns:minmax(0,212px) minmax(0,1fr);gap:14px;align-items:start;width:100%;min-width:0}",
-        "." + P + "-main{display:flex;flex-direction:column;gap:10px;min-width:0}",
-        "." + P + "-domains{display:flex;flex-direction:column;gap:1px;border:1px solid var(--wb-border,#e3e5e9);border-radius:10px;background:var(--wb-surface,var(--dsw-alias-bg-layer-1,transparent));padding:6px;min-width:0;position:sticky;top:12px}",
-        "." + P + "-domains-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:4px 6px 6px}",
-        "." + P + "-domains-title{font-size:11px;font-weight:620;letter-spacing:.4px;text-transform:uppercase;color:var(--dsw-alias-label-tertiary,inherit)}",
-        "." + P + "-domain{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:7px;font-size:12.5px;color:inherit;cursor:pointer;min-width:0}",
-        "." + P + "-domain:hover{background:var(--dsw-alias-interactive-bg-hover,color-mix(in oklab,currentColor 5%,transparent))}",
-        "." + P + "-domain input[type=checkbox]{width:13px;height:13px;margin:0;flex:none;accent-color:var(--wb-accent);cursor:inherit}",
-        "." + P + "-domain input[type=checkbox]:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
-        "." + P + "-domain-name{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}",
-        "." + P + "-domain-count{flex:none;color:var(--dsw-alias-label-tertiary,inherit);font-size:11px;font-variant-numeric:tabular-nums}",
-        "." + P + "-domain-all{font-weight:620;border-bottom:" + hairline + ";border-radius:7px 7px 0 0;margin-bottom:3px;padding-bottom:7px}",
-        "." + P + "-list{display:flex;flex-direction:column;gap:8px}",
-        "." + P + "-card{border:1px solid var(--wb-border,#e3e5e9);border-radius:10px;padding:10px 12px;background:var(--wb-surface,var(--dsw-alias-bg-layer-1,transparent));display:flex;flex-direction:column;gap:8px;min-width:0}",
-        "." + P + "-cardhead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px}",
-        "." + P + "-cardmeta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0;min-height:24px}",
-        "." + P + "-cardhead code{font-weight:640;overflow-wrap:anywhere;min-width:0}",
-        "." + P + "-hintline{margin:0;color:var(--dsw-alias-label-tertiary,inherit);font-size:11.5px;line-height:1.5}",
-        "." + P + "-origins{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;min-width:0}",
-        "." + P + "-origins-label{font-size:11px;color:var(--wb-muted);white-space:nowrap}",
-        "." + P + "-origin{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--wb-muted);cursor:pointer;user-select:none}",
-        // 该 action 本身不支持的来源：整项置灰、不可点，示意「不是没开，是开不了」。
-        "." + P + "-origin-off{opacity:.55;cursor:not-allowed}",
-        "." + P + "-origin input[type=checkbox]{width:13px;height:13px;margin:0;accent-color:var(--wb-accent);cursor:inherit}",
-        "." + P + "-origin input[type=checkbox]:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
-        "." + P + "-locked{border-color:var(--wb-warn,#b7791f);color:var(--wb-warn,#b7791f)}",
-        "." + P + "-desc{margin:0;color:var(--dsw-alias-label-secondary,inherit);line-height:1.55;font-size:12.5px;overflow-wrap:anywhere}",
-        // 搜索命中：用品牌色透明度叠加而不是写死浅色，深浅主题都可读；继承文字颜色、不覆盖 ::selection。
-        "." + P + " mark." + P + "-hit{background:color-mix(in oklab,var(--dsw-alias-brand-primary,#4f6ef7) 22%,transparent);color:inherit;border-radius:2px;padding:0;font:inherit;box-decoration-break:clone;-webkit-box-decoration-break:clone}",
-        "." + P + "-table{width:100%;border-collapse:collapse;font-size:12px;table-layout:auto}",
-        "." + P + "-table th{text-align:left;font-weight:620;font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:var(--dsw-alias-label-tertiary,inherit);padding:4px 8px 4px 0;white-space:nowrap}",
-        "." + P + "-table td{padding:4px 8px 4px 0;vertical-align:top;border-top:" + hairline + ";line-height:1.5;overflow-wrap:anywhere}",
-        "." + P + "-req{color:var(--dsw-alias-state-error-primary,#d9534f);font-weight:620}",
-        "." + P + "-opt{color:var(--dsw-alias-label-tertiary,inherit)}",
-        "." + P + "-none{color:var(--dsw-alias-label-tertiary,inherit);font-size:12px}",
-        "." + P + "-example{position:relative;display:flex;flex-direction:column;gap:4px;min-width:0}",
-        "." + P + "-examplehead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}",
-        "." + P + "-pre{margin:0;padding:8px 10px;border-radius:8px;background:var(--dsw-alias-bg-skeleton,#f2f3f5);color:inherit;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:1.5;overflow:auto;max-height:280px;white-space:pre-wrap;word-break:break-word}",
-        "." + P + "-copy{border:1px solid var(--wb-border,#e3e5e9);border-radius:7px;background:transparent;color:inherit;font:inherit;font-size:11.5px;padding:2px 8px;cursor:pointer}",
-        "." + P + "-copy:hover{background:var(--dsw-alias-interactive-bg-hover,color-mix(in oklab,currentColor 5%,transparent))}",
-        "." + P + "-copy:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#4f6ef7);outline-offset:2px}",
-        // 折叠头观感已收口到共享控件 disclosure-styles.cjs（.wb-disc），这里不再重复定义 details>summary。
-        "." + P + "-params{min-width:0}",
-        "." + P + "-empty{padding:24px;text-align:center;border:1px dashed var(--wb-border,#e3e5e9);border-radius:10px;color:var(--dsw-alias-label-tertiary,inherit)}",
-        "." + P + "-error{padding:12px;border:1px solid var(--dsw-alias-state-error-primary,#d9534f);border-radius:10px;color:var(--dsw-alias-state-error-primary,#d9534f);display:flex;gap:10px;align-items:center;flex-wrap:wrap;overflow-wrap:anywhere}",
-        "." + P + "-toast{position:sticky;bottom:8px;align-self:flex-start;border-radius:999px;padding:3px 10px;background:var(--dsw-alias-bg-skeleton,#f2f3f5);font-size:11.5px;max-width:100%}",
-        // 窄屏：五列参数表压成一列会丢失列名、且 table 布局按最小内容宽度撑破容器，
-        // 这里整体改成块级网格：每行 = 名称 / 类型 / 必填 + 约束行 + 说明行，行间用细线分隔。
-        ":where([data-wb-lt760]) ." + P + "-split{grid-template-columns:minmax(0,1fr)}:where([data-wb-lt760]) ." + P + "-domains{position:static;max-height:180px}:where([data-wb-lt760]) ." + P + "-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}:where([data-wb-lt760]) ." + P + "-search{grid-column:1/-1}:where([data-wb-lt760]) ." + P + "-toolbar>label{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:0}:where([data-wb-lt760]) ." + P + "-toolbar select{width:100%;min-width:0}:where([data-wb-lt760]) ." + P + "-cardhead{grid-template-columns:minmax(0,1fr);row-gap:6px}:where([data-wb-lt760]) ." + P + "-origins{justify-content:flex-start}:where([data-wb-lt760]) ." + P + "-table{display:block}:where([data-wb-lt760]) ." + P + "-table thead{display:none}:where([data-wb-lt760]) ." + P + "-table tbody{display:block}:where([data-wb-lt760]) ." + P + '-table tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"name type need" "extra extra extra" "desc desc desc";column-gap:8px;padding:9px 0;border-top:' + hairline + "}:where([data-wb-lt760]) ." + P + "-table tr:first-child{border-top:0;padding-top:2px}:where([data-wb-lt760]) ." + P + "-table tr:last-child{padding-bottom:2px}:where([data-wb-lt760]) ." + P + "-table td{display:block;border:0;padding:0;min-width:0}:where([data-wb-lt760]) ." + P + "-table td:empty{display:none}:where([data-wb-lt760]) ." + P + "-pname{grid-area:name;font-weight:640}:where([data-wb-lt760]) ." + P + "-ptype{grid-area:type;justify-self:start;align-self:center;color:var(--dsw-alias-label-tertiary,inherit)}:where([data-wb-lt760]) ." + P + "-pneed{grid-area:need;justify-self:end;align-self:center;font-size:11px;line-height:1.6;white-space:nowrap}:where([data-wb-lt760]) ." + P + "-pextra{grid-area:extra;margin-top:3px;color:var(--dsw-alias-label-secondary,inherit);line-height:1.55}:where([data-wb-lt760]) ." + P + "-pdesc{grid-area:desc;margin-top:3px;color:var(--dsw-alias-label-secondary,inherit);line-height:1.55}",
-        // 中等宽度（521–760px）三个筛选项正好排成一行，避免第三项独占一行显得参差。
-        ":where([data-wb-lt760]:not([data-wb-lt480])){." + P + "-toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}}",
-        ":where([data-wb-lt420]) ." + P + "-toolbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}:where([data-wb-lt420]) ." + P + "-card{padding:10px}:where([data-wb-lt420]) ." + P + "-table tr{padding:8px 0}"
-      ].join("\n") + "\n" + require_disclosure_styles();
-      return function injectCss() {
-        if (typeof document === "undefined") return;
-        var id = "wb-addon-" + DOMAIN + "-actions-css";
-        var old = document.getElementById(id);
-        if (old) {
-          old.textContent = CSS2;
-          return;
-        }
-        var style = document.createElement("style");
-        style.id = id;
-        style.setAttribute("data-wb-addon", "wb-addon-" + DOMAIN);
-        style.textContent = CSS2;
-        document.head.appendChild(style);
-      };
-    };
-  }
-});
-
-// packages/addons/lib/action-schema-view.cjs
-var require_action_schema_view = __commonJS({
-  "packages/addons/lib/action-schema-view.cjs"(exports2, module2) {
-    "use strict";
-    var DS = require_dropdown_select();
-    var React = require("react");
-    var createHighlight = require_highlight()(React);
-    var Disclosure = require_disclosure().createDisclosure(React).Disclosure;
-    var schemaParams = require_action_schema_params();
-    var typeLabel = schemaParams.typeLabel;
-    var paramRows = schemaParams.paramRows;
-    var createDomainPicker = require_action_domain_picker();
-    var h2 = React.createElement;
-    var COPY = {
-      zh: {
-        title: "Action",
-        hint: "运行时注册 · 只读",
-        switchHint: "允许来源落本机、即改即生效：勾上的来源才能调用该 action，其余会被 ACTION_ORIGIN_DENIED 拦下。",
-        hostHint: "宿主 action 的允许来源；标「来源固定」的不可修改。",
-        originsLabel: "允许来源",
-        originUi: "界面",
-        originPlugin: "插件",
-        originAgent: "agent",
-        originSync: "同步",
-        originsSaving: "保存中…",
-        originsToast: "已更新允许来源",
-        originsFail: "更新允许来源失败",
-        originsEmpty: "至少要保留一个来源",
-        originsUnsupported: "该 action 本身不支持这个来源",
-        originsPinned: "来源固定",
-        originsPinnedHint: "该 action 的允许来源被固定（安全约束），不能修改",
-        domain: "域",
-        versionLabel: "版本",
-        shell: "宿主",
-        count: function(shown, total) {
-          return shown + " / " + total + " 个 action";
-        },
-        pickCount: function(n) {
-          return "已选 " + n + " 个域";
-        },
-        pickDomain: "先在左侧勾选要查看的域",
-        search: "搜索名称、描述、参数（命中处高亮）",
-        filterReq: "必填筛选",
-        all: "全部",
-        onlyRequired: "含必填项",
-        onlyOptional: "无必填项",
-        filterType: "参数类型",
-        allTypes: "全部类型",
-        filterOrigin: "允许来源",
-        allOrigins: "全部来源",
-        colName: "参数",
-        colType: "类型",
-        colReq: "必填",
-        colExtra: "默认 / 枚举 / 约束",
-        colDesc: "说明",
-        required: "必填",
-        optional: "可选",
-        noParams: "无参数",
-        paramCount: function(n) {
-          return n + " 个参数";
-        },
-        params: "参数",
-        requiredCount: function(n) {
-          return "必填 " + n;
-        },
-        examples: "示例",
-        noExamples: "无示例",
-        copy: "复制",
-        copied: "已复制",
-        raw: "原始 JSON Schema",
-        loading: "载入中…",
-        loadFail: "读取 action schema 失败",
-        retry: "重试",
-        empty: "没有匹配的 action",
-        emptyRegistry: "该域没有注册 action",
-        envelope: "默认",
-        enumLabel: "枚举",
-        range: "范围",
-        length: "长度",
-        pattern: "正则",
-        format: "格式",
-        items: "元素数"
-      },
-      en: {
-        title: "Actions",
-        hint: "runtime registry · read-only",
-        switchHint: "Allowed origins are stored locally and apply immediately: only checked origins may call the action; others get ACTION_ORIGIN_DENIED.",
-        hostHint: "Allowed origins for host actions; items marked pinned cannot be changed.",
-        originsLabel: "Origins",
-        originUi: "UI",
-        originPlugin: "Plugin",
-        originAgent: "Agent",
-        originSync: "Sync",
-        originsSaving: "Saving…",
-        originsToast: "Allowed origins updated",
-        originsFail: "Failed to update allowed origins",
-        originsEmpty: "Keep at least one origin",
-        originsUnsupported: "This action does not support this origin",
-        originsPinned: "Pinned",
-        originsPinnedHint: "Allowed origins are pinned for this action (security constraint) and cannot be changed",
-        originsDefaultOn: "Allowed by default",
-        originsDefaultOff: "Off by default, can be enabled",
-        domain: "Domain",
-        versionLabel: "Version",
-        shell: "Host",
-        count: function(shown, total) {
-          return shown + " / " + total + " actions";
-        },
-        pickCount: function(n) {
-          return n === 1 ? "1 domain selected" : n + " domains selected";
-        },
-        pickDomain: "Tick a domain on the left to see its actions",
-        search: "Search name, description, params (matches highlighted)",
-        filterReq: "Required",
-        all: "All",
-        onlyRequired: "Has required",
-        onlyOptional: "No required",
-        filterType: "Param type",
-        allTypes: "All types",
-        filterOrigin: "Origins",
-        allOrigins: "All origins",
-        colName: "Param",
-        colType: "Type",
-        colReq: "Required",
-        colExtra: "Default / enum / constraints",
-        colDesc: "Description",
-        required: "required",
-        optional: "optional",
-        noParams: "No parameters",
-        paramCount: function(n) {
-          return n + " params";
-        },
-        params: "Parameters",
-        requiredCount: function(n) {
-          return n + " required";
-        },
-        examples: "Examples",
-        noExamples: "No examples",
-        copy: "Copy",
-        copied: "Copied",
-        raw: "Raw JSON Schema",
-        loading: "Loading…",
-        loadFail: "Failed to read action schema",
-        retry: "Retry",
-        empty: "No matching action",
-        emptyRegistry: "This domain has no registered action",
-        envelope: "Default",
-        enumLabel: "Enum",
-        range: "Range",
-        length: "Length",
-        pattern: "Pattern",
-        format: "Format",
-        items: "Items"
       }
-    };
-    module2.exports = function createActionSchemaView(options) {
-      var raw = String(options.domain || "");
-      var MULTI = options.multiDomain === true;
-      var DOMAIN = MULTI ? raw || "wb-shell" : raw.indexOf("wb-addon-") === 0 ? raw : "wb-addon-" + raw;
-      var LIST_DOMAIN = MULTI ? "" : options.listDomain ? String(options.listDomain) : DOMAIN;
-      var prefix = options.prefix;
-      var P = prefix + "-as";
-      var Icon2 = options.Icon || null;
-      var injectCss = require_action_schema_style()(prefix, DOMAIN);
-      var DomainPicker = MULTI ? createDomainPicker(P) : null;
-      var Highlight = createHighlight(P);
-      function icon(name, size) {
-        return Icon2 ? h2(Icon2, { name, size: size || 14 }) : null;
+      function DataTable(props) {
+        var cols = props.columns || [];
+        var rows = props.rows || [];
+        if (props.missing) return h2(Missing, { text: props.missingText });
+        if (!rows.length) return h2("div", { className: prefix + "-empty" }, props.empty || "暂无数据");
+        function clsOf(c) {
+          return [c.num ? prefix + "-num" : "", c.className || ""].filter(Boolean).join(" ");
+        }
+        return h2("div", { className: prefix + "-table-scroll", tabIndex: 0, role: "region", "aria-label": props.lang === "en" ? "Data table" : "数据表格" }, h2(
+          "table",
+          { className: prefix + "-table" },
+          h2("thead", null, h2("tr", null, cols.map(function(c) {
+            return h2("th", { key: c.key, className: clsOf(c) }, c.label);
+          }))),
+          h2("tbody", null, rows.map(function(row, ri) {
+            return h2("tr", { key: row.id || row.key || ri }, cols.map(function(c) {
+              return h2("td", { key: c.key, className: clsOf(c) }, c.render ? c.render(row) : row[c.key]);
+            }));
+          }))
+        ));
       }
-      function plainCopy(text) {
-        if (typeof document === "undefined") return;
-        var area = document.createElement("textarea");
-        area.value = text;
-        area.setAttribute("readonly", "readonly");
-        area.style.position = "fixed";
-        area.style.opacity = "0";
-        document.body.appendChild(area);
-        area.select();
-        try {
-          document.execCommand("copy");
-        } catch (e) {
-        }
-        document.body.removeChild(area);
-      }
-      function ActionSchemaView(props) {
-        var lang = props.lang === "en" ? "en" : "zh";
-        var t = COPY[lang];
-        var api = props.api;
-        var snapState = React.useState(null);
-        var snap = snapState[0], setSnap = snapState[1];
-        var errState = React.useState("");
-        var err = errState[0], setErr = errState[1];
-        var loadingState = React.useState(true);
-        var loading = loadingState[0], setLoading = loadingState[1];
-        var reloadState = React.useState(0);
-        var reload = reloadState[0], setReload = reloadState[1];
-        var queryState = React.useState("");
-        var query = queryState[0], setQuery = queryState[1];
-        var reqState = React.useState("all");
-        var reqMode = reqState[0], setReqMode = reqState[1];
-        var typeState = React.useState("");
-        var typePick = typeState[0], setTypePick = typeState[1];
-        var originFilterState = React.useState("");
-        var originPick = originFilterState[0], setOriginPick = originFilterState[1];
-        var toastState = React.useState("");
-        var toast = toastState[0], setToast = toastState[1];
-        var savingState = React.useState("");
-        var saving = savingState[0], setSaving = savingState[1];
-        var foldsState = React.useState({});
-        var folds = foldsState[0], setFolds = foldsState[1];
-        var pickedState = React.useState([DOMAIN]);
-        var picked = pickedState[0], setPicked = pickedState[1];
-        React.useEffect(function() {
-          injectCss();
-        }, []);
-        React.useEffect(function() {
-          var alive = true;
-          setLoading(true);
-          setErr("");
-          var pending;
-          var actionName = "actions.list";
-          var callArgs = LIST_DOMAIN ? { detail: true, domain: LIST_DOMAIN } : { detail: true };
-          if (api && typeof api.call === "function") {
-            pending = Promise.resolve(api.call(actionName, callArgs)).then(function(r) {
-              if (r && r.ok === false) return r;
-              return r && r.result || r;
-            });
-          } else {
-            pending = Promise.reject(new Error("no call api"));
-          }
-          Promise.resolve(pending).then(function(r) {
-            if (!alive) return;
-            if (!r || r.ok === false) {
-              setSnap(null);
-              setErr(String(r && (r.error || r.text) || t.loadFail));
-            } else {
-              setSnap(r);
-            }
-            setLoading(false);
-          }, function(e) {
-            if (!alive) return;
-            setSnap(null);
-            setErr(String(e && e.message || e || t.loadFail));
-            setLoading(false);
-          });
-          return function() {
-            alive = false;
-          };
-        }, [reload]);
-        function copy(text) {
-          var done = function() {
-            setToast(t.copied);
-          };
-          if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-            navigator.clipboard.writeText(text).then(done, function() {
-              plainCopy(text);
-              done();
-            });
-            return;
-          }
-          plainCopy(text);
-          done();
-        }
-        var ORIGINS = ["ui", "plugin", "agent", "sync"];
-        var originText = { ui: t.originUi, plugin: t.originPlugin, agent: t.originAgent, sync: t.originSync };
-        function setOrigins(action, origin) {
-          var name = action.name;
-          var current = Array.isArray(action.origins) ? action.origins.slice() : [];
-          var index = current.indexOf(origin);
-          var next = index >= 0 ? current.filter(function(o) {
-            return o !== origin;
-          }) : current.concat([origin]);
-          if (next.length === 0) {
-            setToast(t.originsEmpty);
-            return;
-          }
-          next = ORIGINS.filter(function(o) {
-            return next.indexOf(o) >= 0;
-          });
-          setSaving(name);
-          setToast("");
-          var fail = function(e) {
-            setSaving("");
-            setToast(t.originsFail + "：" + String(e && e.message || e || ""));
-          };
-          var done = function(r) {
-            setSaving("");
-            var payload = r && typeof r === "object" && Object.prototype.hasOwnProperty.call(r, "result") ? r.result : r;
-            if (r && r.ok === false) {
-              setToast(t.originsFail + "：" + String(r.error || r.text || ""));
-              return;
-            }
-            var value = payload && Array.isArray(payload.origins) ? payload.origins : next;
-            var source = payload && typeof payload.source === "string" ? payload.source : action.originsSource;
-            setSnap(function(prev) {
-              if (!prev || !Array.isArray(prev.actions)) return prev;
-              return Object.assign({}, prev, {
-                actions: prev.actions.map(function(a) {
-                  if (!a || a.name !== name) return a;
-                  return Object.assign({}, a, { origins: value, originsSource: source });
-                })
-              });
-            });
-            setToast(t.originsToast);
-          };
-          if (!api || typeof api.call !== "function") {
-            fail(new Error("no call api"));
-            return;
-          }
-          Promise.resolve(api.call("actions.setActionOrigins", { action: name, origins: next })).then(done, fail);
-        }
-        function paramsOpen(action) {
-          if (Object.prototype.hasOwnProperty.call(folds, action.name)) return folds[action.name] === true;
-          return Boolean(String(query || "").trim()) || reqMode !== "all" || Boolean(typePick);
-        }
-        function resetFolds() {
-          setFolds(function(prev) {
-            return Object.keys(prev).length ? {} : prev;
-          });
-        }
-        var all = snap && Array.isArray(snap.actions) ? snap.actions.filter(function(a) {
-          if (!a) return false;
-          return MULTI ? picked.indexOf(a.domain) >= 0 : a.domain === DOMAIN;
-        }) : [];
-        var infoDomain = MULTI && picked.length !== 1 ? "" : DOMAIN;
-        var info = snap && Array.isArray(snap.domains) && infoDomain ? snap.domains.filter(function(d) {
-          return d && d.id === infoDomain;
-        })[0] || null : null;
-        var domainRows = snap && Array.isArray(snap.domains) ? snap.domains.filter(function(d) {
-          return d && d.id;
-        }).map(function(d) {
-          return { id: d.id, title: d.title || d.id, actionCount: d.actionCount };
-        }).sort(function(a, b) {
-          if (a.id === DOMAIN) return -1;
-          if (b.id === DOMAIN) return 1;
-          return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
-        }) : [];
-        var typeOptions = [];
-        all.forEach(function(a) {
-          paramRows(a).forEach(function(row) {
-            row.types.forEach(function(name) {
-              if (typeOptions.indexOf(name) < 0) typeOptions.push(name);
-            });
-          });
-        });
-        typeOptions.sort();
-        var kw = String(query || "").trim();
-        var q = kw.toLowerCase();
-        var visible = all.filter(function(a) {
-          var rows = paramRows(a);
-          if (q) {
-            var hay = [a.name || "", a.description || ""].concat(rows.map(function(row) {
-              return row.name + " " + row.type + " " + row.description;
-            })).join(" ").toLowerCase();
-            if (hay.indexOf(q) < 0) return false;
-          }
-          var hasRequired = rows.some(function(row) {
-            return row.required;
-          });
-          if (reqMode === "required" && !hasRequired) return false;
-          if (reqMode === "optional" && hasRequired) return false;
-          if (typePick && !rows.some(function(row) {
-            return row.types.indexOf(typePick) >= 0;
-          })) return false;
-          if (originPick && (!Array.isArray(a.origins) || a.origins.indexOf(originPick) < 0)) return false;
-          return true;
-        });
-        function paramRow(row) {
-          var extra = schemaParams.extraText(row.schema, t);
-          return h2(
-            "tr",
-            { key: row.name },
-            h2("td", { className: P + "-mono " + P + "-pname" }, Highlight.hit(row.name, kw)),
-            h2("td", { className: P + "-mono " + P + "-ptype" }, Highlight.hit(row.type, kw)),
-            h2(
-              "td",
-              { className: row.required ? P + "-req " + P + "-pneed" : P + "-opt " + P + "-pneed" },
-              row.required ? t.required : t.optional
-            ),
-            // extra（默认 / 枚举 / 约束）不在过滤 haystack 里，因此也不高亮，保持「显示即命中」口径。
-            h2("td", { className: P + "-mono " + P + "-pextra" }, extra),
-            h2("td", { className: P + "-pdesc" }, Highlight.hit(row.description, kw))
-          );
-        }
-        function originsChips(action) {
-          if (!Array.isArray(action.origins)) return null;
-          if (action.originsSource === "invalid") {
-            return h2("span", { className: P + "-badge " + P + "-locked", title: t.originsPinnedHint, "data-origins-invalid": action.name }, t.originsPinned);
-          }
-          var busy = saving === action.name;
-          var pinned = action.name === "actions.setActionOrigins";
-          var supported = Array.isArray(action.originsDeclared) ? action.originsDeclared : action.origins;
-          return h2(
-            "div",
-            { className: P + "-origins", "data-origins-row": action.name },
-            h2("span", { className: P + "-origins-label" }, t.originsLabel),
-            ORIGINS.map(function(origin) {
-              var on = action.origins.indexOf(origin) >= 0;
-              var allowed = supported.indexOf(origin) >= 0;
-              var preset = Array.isArray(action.originsDefault) ? action.originsDefault : supported;
-              var byDefault = preset.indexOf(origin) >= 0;
-              return h2(
-                "label",
-                {
-                  key: origin,
-                  className: P + "-origin" + (allowed ? "" : " " + P + "-origin-off"),
-                  title: pinned ? t.originsPinnedHint : !allowed ? t.originsUnsupported : originText[origin] + " · " + action.name + " · " + (byDefault ? t.originsDefaultOn : t.originsDefaultOff)
-                },
-                h2("input", {
-                  type: "checkbox",
-                  checked: on,
-                  disabled: busy || pinned || !allowed,
-                  "data-origin": origin,
-                  "data-origin-row": action.name,
-                  "data-origin-supported": allowed ? "1" : "0",
-                  onChange: function() {
-                    setOrigins(action, origin);
-                  }
-                }),
-                h2("span", null, originText[origin])
-              );
-            }),
-            busy ? h2("span", { className: P + "-origins-label" }, t.originsSaving) : null
-          );
-        }
-        function card(action) {
-          var rows = paramRows(action);
-          var required = rows.filter(function(row) {
-            return row.required;
-          }).length;
-          var open = paramsOpen(action);
-          var examples = Array.isArray(action.examples) ? action.examples : [];
-          return h2(
-            "div",
-            { className: P + "-card", key: action.name },
-            h2(
-              "div",
-              { className: P + "-cardhead" },
-              h2(
-                "div",
-                { className: P + "-cardmeta" },
-                h2("code", { className: P + "-mono" }, Highlight.hit(action.name, kw)),
-                h2("span", { className: P + "-badge" }, rows.length ? t.paramCount(rows.length) : t.noParams),
-                rows.some(function(row) {
-                  return row.required;
-                }) ? h2("span", { className: P + "-badge " + P + "-req" }, t.required) : null
-              ),
-              originsChips(action)
-            ),
-            action.description ? h2("p", { className: P + "-desc" }, Highlight.hit(action.description, kw)) : null,
-            rows.length ? h2(
-              Disclosure,
-              {
-                className: P + "-params",
-                title: t.params,
-                meta: required ? t.requiredCount(required) : "",
-                attrs: { "data-params-fold": action.name },
-                open,
-                // 原生 details 自带键盘与无障碍语义，这里只记下用户的开合；
-                // 筛选变化引起的程序性开合也会触发 toggle，记下的值与当次默认一致，随后由 resetFolds 清掉。
-                onToggle: function(e) {
-                  var next = !!(e && e.currentTarget && e.currentTarget.open);
-                  setFolds(function(prev) {
-                    if (prev[action.name] === next) return prev;
-                    var out = Object.assign({}, prev);
-                    out[action.name] = next;
-                    return out;
-                  });
-                }
-              },
-              h2(
-                "table",
-                { className: P + "-table" },
-                h2("thead", null, h2(
-                  "tr",
-                  null,
-                  h2("th", null, t.colName),
-                  h2("th", null, t.colType),
-                  h2("th", null, t.colReq),
-                  h2("th", null, t.colExtra),
-                  h2("th", null, t.colDesc)
-                )),
-                h2("tbody", null, rows.map(paramRow))
-              )
-            ) : h2("div", { className: P + "-none" }, t.noParams),
-            h2(
-              "div",
-              { className: P + "-example" },
-              h2(
-                "div",
-                { className: P + "-examplehead" },
-                h2("span", { className: P + "-none" }, t.examples),
-                examples.length ? h2("button", {
-                  type: "button",
-                  className: P + "-copy",
-                  "data-copy-example": action.name,
-                  onClick: function() {
-                    copy(JSON.stringify(examples.length === 1 ? examples[0] : examples, null, 2));
-                  }
-                }, t.copy) : null
-              ),
-              examples.length ? examples.map(function(example, index) {
-                return h2("pre", { className: P + "-pre", key: index }, JSON.stringify(example, null, 2));
-              }) : h2("div", { className: P + "-none" }, t.noExamples)
-            ),
-            h2(
-              Disclosure,
-              { title: t.raw },
-              h2("pre", { className: P + "-pre" }, JSON.stringify(action.input || {}, null, 2))
-            )
-          );
-        }
-        var body;
-        if (loading) {
-          body = h2("div", { className: P + "-empty", role: "status" }, t.loading);
-        } else if (err) {
-          body = h2(
-            "div",
-            { className: P + "-error", role: "alert" },
-            h2("span", null, t.loadFail + "：" + err),
-            h2("button", { type: "button", className: P + "-copy", onClick: function() {
-              setReload(reload + 1);
-            } }, t.retry)
-          );
-        } else if (MULTI && !picked.length) {
-          body = h2("div", { className: P + "-empty" }, t.pickDomain);
-        } else if (!all.length) {
-          body = h2("div", { className: P + "-empty" }, t.emptyRegistry);
-        } else if (!visible.length) {
-          body = h2("div", { className: P + "-empty" }, t.empty);
-        } else {
-          body = h2("div", { className: P + "-list" }, visible.map(card));
-        }
-        var head = h2(
-          "div",
-          { className: P + "-head" },
-          h2("h3", { className: P + "-title" }, t.title),
-          h2(
-            "span",
-            { className: P + "-badge", "data-domain-badge": "1" },
-            MULTI ? picked.length === 1 ? t.domain + " " + picked[0] : t.pickCount(picked.length) : t.domain + " " + DOMAIN
-          ),
-          info && info.version ? h2("span", { className: P + "-badge" }, t.versionLabel + " v" + info.version) : null,
-          snap && snap.shellVersion ? h2("span", { className: P + "-badge" }, t.shell + " v" + snap.shellVersion) : null,
-          h2("span", { className: P + "-badge" }, t.count(visible.length, all.length)),
-          h2("span", { className: P + "-none" }, t.hint)
-        );
-        var hintline = h2("p", { className: P + "-hintline" }, MULTI ? t.hostHint : t.switchHint);
-        var toolbar = h2(
-          "div",
-          { className: P + "-toolbar" },
-          h2(
-            "label",
-            { className: P + "-search" },
-            icon("search", 14),
-            h2("input", {
-              type: "search",
-              value: query,
-              placeholder: t.search,
-              "aria-label": t.search,
-              onChange: function(e) {
-                setQuery(e.target.value);
-                resetFolds();
-              }
-            })
-          ),
-          h2(
-            "label",
-            { className: P + "-none" },
-            t.filterReq + " ",
-            h2(
-              DS.Select,
-              { value: reqMode, "aria-label": t.filterReq, onChange: function(e) {
-                setReqMode(e.target.value);
-                resetFolds();
-              } },
-              h2("option", { value: "all" }, t.all),
-              h2("option", { value: "required" }, t.onlyRequired),
-              h2("option", { value: "optional" }, t.onlyOptional)
-            )
-          ),
-          h2(
-            "label",
-            { className: P + "-none" },
-            t.filterType + " ",
-            h2(
-              DS.Select,
-              { value: typePick, "aria-label": t.filterType, onChange: function(e) {
-                setTypePick(e.target.value);
-                resetFolds();
-              } },
-              h2("option", { value: "" }, t.allTypes),
-              typeOptions.map(function(name) {
-                return h2("option", { value: name, key: name }, name);
-              })
-            )
-          ),
-          h2(
-            "label",
-            { className: P + "-none" },
-            t.filterOrigin + " ",
-            h2(
-              DS.Select,
-              { value: originPick, "aria-label": t.filterOrigin, "data-origin-filter": "", onChange: function(e) {
-                setOriginPick(e.target.value);
-              } },
-              h2("option", { value: "" }, t.allOrigins),
-              ORIGINS.map(function(origin) {
-                return h2("option", { value: origin, key: origin }, originText[origin]);
-              })
-            )
-          )
-        );
-        if (!MULTI) {
-          return h2(
-            "div",
-            { className: P },
-            head,
-            hintline,
-            toolbar,
-            body,
-            toast ? h2("div", { className: P + "-toast", role: "status" }, toast) : null
-          );
+      function RangeSwitch(props) {
+        var custom = props.custom || null;
+        var from = custom && custom.from ? custom.from : "";
+        var to = custom && custom.to ? custom.to : "";
+        function setDate(key, value) {
+          if (typeof props.onCustomChange !== "function") return;
+          var next = { from, to };
+          next[key] = value;
+          props.onCustomChange(next);
         }
         return h2(
           "div",
-          { className: P },
-          head,
-          hintline,
-          snap ? h2(
+          { className: prefix + "-stoolbar" },
+          h2("div", { className: prefix + "-seg", role: "group", "aria-label": props.aria || "时间范围" }, (props.options || []).map(function(o) {
+            return h2("button", {
+              key: o.key,
+              type: "button",
+              className: o.key === props.value ? prefix + "-on" : "",
+              "aria-pressed": !!props.value && o.key === props.value,
+              onClick: function() {
+                props.onChange(o.key);
+              }
+            }, o.label);
+          })),
+          h2(
             "div",
-            { className: P + "-split" },
-            h2(DomainPicker, {
-              domains: domainRows,
-              picked,
-              lang,
+            { className: prefix + "-range", role: "group", "aria-label": props.customAria || "自定义日期范围" },
+            h2(DP.RangePicker, {
+              React,
+              h: h2,
+              prefix,
+              lang: props.lang,
+              label: props.customAria || "自定义日期范围",
+              value: { from, to },
+              max: props.today || void 0,
+              clearable: false,
               onChange: function(next) {
-                setPicked(next.length ? next : []);
+                if (typeof props.onCustomChange !== "function") return;
+                props.onCustomChange({ from: next.from, to: next.to });
               }
             }),
-            h2("div", { className: P + "-main" }, toolbar, body)
-          ) : body,
-          toast ? h2("div", { className: P + "-toast", role: "status" }, toast) : null
+            from || to ? h2("button", {
+              type: "button",
+              className: prefix + "-clear",
+              "aria-label": props.clearLabel || "清除自定义范围",
+              title: props.clearLabel || "清除自定义范围",
+              onClick: function() {
+                if (props.onCustomClear) props.onCustomClear();
+              }
+            }, "×") : null
+          ),
+          props.customHint ? h2("span", { className: prefix + "-hint", role: "status" }, props.customHint) : null,
+          h2("button", { type: "button", className: prefix + "-ghost", disabled: !!props.loading, onClick: props.onRefresh }, ico("refresh", 13), props.refreshLabel || "刷新"),
+          h2("span", { className: prefix + "-muted" }, props.generatedAt ? (props.timeLabel || "截至") + " " + timeText(props.generatedAt) : ""),
+          props.right ? h2("span", { style: { marginLeft: "auto" } }, props.right) : null
         );
       }
-      return { ActionSchemaView, DOMAIN, typeLabel, paramRows };
+      function Empty(props) {
+        return h2("div", { className: prefix + "-empty" }, props.text || "暂无数据");
+      }
+      function Missing(props) {
+        return h2("div", { className: prefix + "-empty " + prefix + "-missing", role: "status" }, props.text || "暂无数据");
+      }
+      function Skeleton() {
+        return h2(
+          "div",
+          { className: prefix + "-sgrid" },
+          h2("div", { className: prefix + "-kpis" }, [0, 1, 2, 3].map(function(i) {
+            return h2(
+              "div",
+              { key: i, className: prefix + "-kpi" },
+              h2("div", { className: prefix + "-sk", style: { width: "40%" } }),
+              h2("div", { className: prefix + "-sk", style: { width: "65%", height: 26 } })
+            );
+          })),
+          [0, 1].map(function(i) {
+            return h2(
+              "div",
+              { key: "c" + i, className: prefix + "-scard " + prefix + "-span-6" },
+              h2("div", { className: prefix + "-sk", style: { width: "30%" } }),
+              h2("div", { className: prefix + "-sk", style: { height: 120 } })
+            );
+          })
+        );
+      }
+      function ErrorBar(props) {
+        return h2(
+          "div",
+          { className: prefix + "-err", role: "alert" },
+          h2("span", null, props.message),
+          props.onRetry ? h2("button", { type: "button", className: prefix + "-ghost", onClick: props.onRetry }, props.retryLabel || "重试") : null
+        );
+      }
+      function Warnings(props) {
+        var items = props.items || [];
+        if (!items.length) return null;
+        return h2("div", { className: prefix + "-warn", role: "status" }, items.map(function(w) {
+          return w.message;
+        }).join("；"));
+      }
+      return {
+        Card,
+        Kpi,
+        Donut,
+        BarList,
+        StackedRows,
+        Trend,
+        Histogram,
+        DataTable,
+        RangeSwitch,
+        Empty,
+        Missing,
+        Skeleton,
+        ErrorBar,
+        Warnings,
+        num,
+        pct,
+        timeText,
+        dateText,
+        colors: COLORS,
+        useWidth
+      };
+    }
+    function makeCharts(prefix, options) {
+      var opts = options || {};
+      if (typeof document !== "undefined" && !document.getElementById(prefix + "-charts-css")) {
+        var el = document.createElement("style");
+        el.id = prefix + "-charts-css";
+        el.textContent = css(prefix, opts.styles);
+        document.head.appendChild(el);
+      }
+      return primitives(prefix, opts);
+    }
+    module2.exports = { makeCharts, primitives, css, colors: COLORS };
+  }
+});
+
+// packages/addons/lib/tag-filter.cjs
+var require_tag_filter = __commonJS({
+  "packages/addons/lib/tag-filter.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h2 = React.createElement;
+    var SearchPicker = require_search_picker();
+    module2.exports = function createTagFilter(options) {
+      var conf = options || {};
+      var classes = conf.classes || {};
+      var pageSize = conf.pageSize || 20;
+      var debounce = conf.debounce === void 0 ? 200 : conf.debounce;
+      var dedupe = conf.dedupe !== false;
+      var mapPage = conf.mapPage || function(out, pageNumber) {
+        return {
+          rows: out.records || [],
+          total: out.total || 0,
+          page: out.current || pageNumber,
+          hasMore: !!out.hasNext
+        };
+      };
+      var items = conf.items || function(rows) {
+        return rows.map(function(x) {
+          return { id: x.id, name: x.name };
+        });
+      };
+      var text = conf.text || function() {
+        return {};
+      };
+      var icon = conf.icon || function() {
+        return null;
+      };
+      var caret = conf.caret === void 0 ? "▾" : conf.caret;
+      var enabled = conf.enabled || function() {
+        return true;
+      };
+      var renderSelected = conf.renderSelected || null;
+      return function TagFilter(props) {
+        var api = props.api;
+        var ids = props.ids || [];
+        var onChange = props.onChange || function() {
+        };
+        var tx = text(props);
+        var namesS = React.useState({});
+        var names = namesS[0];
+        function mergeNames(rows) {
+          if (!rows || !rows.length) return;
+          namesS[1](function(prev) {
+            var next = Object.assign({}, prev);
+            var changed = false;
+            rows.forEach(function(x) {
+              if (next[String(x.id)] !== x.name) {
+                next[String(x.id)] = x.name;
+                changed = true;
+              }
+            });
+            return changed ? next : prev;
+          });
+        }
+        React.useEffect(
+          function() {
+            if (!ids.length || !conf.names) return;
+            var wanted = ids.filter(function(id) {
+              return !names[String(id)];
+            });
+            if (!wanted.length) return;
+            var args = conf.names.args ? conf.names.args(wanted) : { ids: wanted };
+            api.call(conf.names.action, args).then(function(r) {
+              if (!r || !r.ok) return;
+              mergeNames(r.result && r.result.records || []);
+            }).catch(function() {
+            });
+          },
+          [ids.join(",")]
+        );
+        function fetchPage(q, pageNumber) {
+          return api.call(conf.action, { text: q || "", pageNumber, pageSize }).then(function(r) {
+            if (!r || !r.ok) return { rows: [], total: 0, page: pageNumber, hasMore: false };
+            var next = mapPage(r.result || {}, pageNumber);
+            mergeNames(next.rows);
+            return { rows: items(next.rows), total: next.total, page: next.page, hasMore: next.hasMore };
+          });
+        }
+        function nameOf(id) {
+          return names[String(id)] || String(id).slice(0, 6);
+        }
+        if (!enabled(props)) return null;
+        return h2(SearchPicker, {
+          h: h2,
+          React,
+          mode: "multi",
+          label: tx.label,
+          title: tx.all,
+          fetchPage,
+          pageSize,
+          debounce,
+          dedupe,
+          classes,
+          menuRole: conf.menuRole,
+          menuStyle: conf.menuStyle,
+          stopPropagation: conf.stopPropagation,
+          reloadKey: props.reloadKey,
+          texts: {
+            all: tx.all,
+            selected: tx.selected,
+            clear: tx.clear,
+            searchPlaceholder: tx.searchPlaceholder,
+            empty: tx.empty,
+            noMatch: tx.noMatch,
+            loading: tx.loading,
+            noMore: tx.noMore
+          },
+          icon: icon(props, "tag", 13),
+          caret: typeof caret === "function" ? caret(props) : caret,
+          selected: ids,
+          onChange,
+          nameOf,
+          renderSelected: renderSelected ? function(ctx) {
+            return renderSelected({
+              ids: ctx.ids,
+              names,
+              toggle: ctx.toggle,
+              text: tx,
+              classes,
+              h: h2
+            });
+          } : null
+        });
+      };
     };
   }
 });
 
-// packages/shell/client/pages/actions/actions-wide.cjs
-var require_actions_wide = __commonJS({
-  "packages/shell/client/pages/actions/actions-wide.cjs"(exports2, module2) {
+// packages/addons/lib/vault-lock.cjs
+var require_vault_lock = __commonJS({
+  "packages/addons/lib/vault-lock.cjs"(exports2, module2) {
     "use strict";
-    var createActionSchemaView = require_action_schema_view();
-    var ACTION_SCHEMA_VIEW = null;
-    function actionSchemaView() {
-      if (!ACTION_SCHEMA_VIEW) {
-        ACTION_SCHEMA_VIEW = createActionSchemaView({
-          domain: "wb-shell",
-          source: "actions.list",
-          multiDomain: true,
-          prefix: "wb"
-        }).ActionSchemaView;
-      }
-      return ACTION_SCHEMA_VIEW;
-    }
-    function hostApiOf(api) {
-      return {
-        call: function(action, args) {
-          return api.post("/domains/wb-shell/actions/" + encodeURIComponent(action), args || {});
-        }
+    var POLL_MS = 4e3;
+    function create(options) {
+      var cfg = options || {};
+      var prefix = String(cfg.prefix || "wb");
+      var wrapClass = String(cfg.wrapClass || prefix);
+      var lock = {
+        POLL_MS: Number(cfg.pollMs) > 0 ? Number(cfg.pollMs) : POLL_MS,
+        prefix,
+        use,
+        Panel,
+        styles
       };
+      function use(opts) {
+        var React = opts.React;
+        var api = opts.api;
+        var C = opts.C;
+        var every = Number(opts.pollMs) > 0 ? Number(opts.pollMs) : Number(lock.POLL_MS) || POLL_MS;
+        var action = opts.action || "vault.status";
+        var st = React.useState({ ready: false, locked: true, initialized: false, error: "" });
+        var tick = React.useState(0);
+        function read() {
+          return C.call(api, action).then(function(data) {
+            st[1](function(old) {
+              var next = {
+                ready: true,
+                locked: !(data && data.locked === false),
+                initialized: !!(data && data.initialized),
+                error: ""
+              };
+              if (old.ready === next.ready && old.locked === next.locked && old.initialized === next.initialized && !old.error) return old;
+              return next;
+            });
+          }).catch(function(e) {
+            st[1](function(old) {
+              return Object.assign({}, old, { ready: true, locked: true, error: C.errText(e) });
+            });
+          });
+        }
+        React.useEffect(function() {
+          var alive = true;
+          function poll() {
+            if (alive) read();
+          }
+          poll();
+          var timer = setInterval(poll, every);
+          if (timer && typeof timer.unref === "function") timer.unref();
+          return function() {
+            alive = false;
+            clearInterval(timer);
+          };
+        }, [tick[0]]);
+        return {
+          ready: st[0].ready,
+          locked: st[0].locked,
+          initialized: st[0].initialized,
+          error: st[0].error,
+          refresh: function() {
+            tick[1](tick[0] + 1);
+          }
+        };
+      }
+      function Panel(props) {
+        var h2 = props.h;
+        var C = props.C;
+        var lang = props.lang === "en" ? "en" : "zh";
+        var Icon2 = props.Icon || cfg.Icon || null;
+        function pick(custom, fallback) {
+          var v = custom !== void 0 ? custom : fallback;
+          if (v && typeof v === "object") return v[lang] || v.zh || v.en || "";
+          return v || "";
+        }
+        return h2(
+          "div",
+          { className: props.wrapClass || wrapClass },
+          h2(
+            "div",
+            { className: prefix + "-lock-card", role: "status", "aria-live": "polite" },
+            Icon2 ? h2(Icon2, { size: 22, strokeWidth: 2, "aria-hidden": "true", className: prefix + "-lock-ico" }) : null,
+            h2("div", { className: prefix + "-lock-title" }, pick(props.title, cfg.title)),
+            h2("div", { className: prefix + "-muted" }, pick(props.hint, cfg.hint)),
+            props.error ? h2(C.Notice, { h: h2, kind: "error", text: props.error }) : null
+          )
+        );
+      }
+      function styles() {
+        return [
+          "." + prefix + "-lock-card{max-width:560px;margin:28px auto;padding:26px 24px;border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-card);display:flex;flex-direction:column;gap:8px;align-items:flex-start}",
+          "." + prefix + "-lock-ico{color:var(--wb-muted)}",
+          "." + prefix + "-lock-title{font-size:15px;font-weight:600}"
+        ];
+      }
+      return lock;
     }
-    function actionsWide(deps) {
-      var jsx2 = deps.jsx;
-      var t = deps.t;
-      var View = actionSchemaView();
-      var hostApi = deps.hostApi || hostApiOf(deps.api);
-      if (deps.embedded) {
-        return jsx2.jsx("div", {
-          className: "wb-action-panel",
-          "data-wb-variant": deps.variant || "actions.wide",
-          children: jsx2.jsx(View, { api: hostApi, lang: deps.lang })
+    module2.exports = { create, POLL_MS };
+  }
+});
+
+// packages/shell/client/host/shared-runtime.cjs
+var require_shared_runtime = __commonJS({
+  "packages/shell/client/host/shared-runtime.cjs"(exports2, module2) {
+    "use strict";
+    var MODULES = {
+      "body-copy": require_body_copy(),
+      "body-id": require_body_id(),
+      "body-toggle": require_body_toggle(),
+      "button": require_button(),
+      "card-list": require_card_list(),
+      "client-base-styles": require_client_base_styles(),
+      "client-common": require_client_common(),
+      "clipboard": require_clipboard(),
+      "config-client": require_config_client(),
+      "date-picker": require_date_picker(),
+      "date-picker-styles": require_date_picker_styles(),
+      "description": require_description(),
+      "disclosure": require_disclosure(),
+      "disclosure-styles": require_disclosure_styles(),
+      "display-variants": require_display_variants(),
+      "dropdown-select": require_dropdown_select(),
+      "filter-checklist": require_filter_checklist(),
+      "filter-checklist-styles": require_filter_checklist_styles(),
+      "gestures": require_gestures(),
+      "icon-label": require_icon_label(),
+      "icon-toggle": require_icon_toggle(),
+      "inject-styles": require_inject_styles(),
+      "list-pager": require_list_pager(),
+      "markdown": require_markdown(),
+      "number-field": require_number_field(),
+      "overlay": require_overlay(),
+      "page-surface": require_page_surface(),
+      "panel-host": require_panel_host(),
+      "quick-menu": require_quick_menu(),
+      "scroll-strip": require_scroll_strip(),
+      "search-picker": require_search_picker(),
+      "secret-field": require_secret_field(),
+      "sheet": require_sheet(),
+      "skeleton": require_skeleton(),
+      "split-panel": require_split_panel(),
+      "staged-dialog": require_staged_dialog(),
+      "stats-charts": require_stats_charts(),
+      "stepper": require_stepper(),
+      "sticky-bar": require_sticky_bar(),
+      "switch": require_switch(),
+      "tag-filter": require_tag_filter(),
+      "vault-lock": require_vault_lock(),
+      "visual-tokens": require_visual_tokens()
+    };
+    var VERSION = 3;
+    function install() {
+      var modules = {};
+      Object.keys(MODULES).forEach(function(name) {
+        modules[name] = MODULES[name];
+      });
+      window.__WB_SHARED__ = {
+        version: VERSION,
+        host: "dsh-workbench",
+        modules,
+        // 排查用：什么时候挂上的。插件侧 shim 缺表时会把这个时间一起打出来对照。
+        installedAt: typeof performance !== "undefined" && performance.now ? performance.now() : Date.now()
+      };
+      return window.__WB_SHARED__;
+    }
+    module2.exports = { install, VERSION, MODULES };
+  }
+});
+
+// packages/shell/client/pages/data/backup-tab.cjs
+var require_backup_tab = __commonJS({
+  "packages/shell/client/pages/data/backup-tab.cjs"(exports2, module2) {
+    "use strict";
+    var DS = require_dropdown_select();
+    module2.exports = function createBackupTab(react2, jsx2) {
+      var pickTitle2 = require_title_text().pickTitle;
+      var FORMATS = [
+        { value: "zip", name: "backup_fmt_zip", hint: "backup_fmt_zip_hint" },
+        { value: "json", name: "backup_fmt_json", hint: "backup_fmt_json_hint" },
+        { value: "csv", name: "backup_fmt_csv", hint: "backup_fmt_csv_hint" },
+        { value: "txt", name: "backup_fmt_txt", hint: "backup_fmt_txt_hint" }
+      ];
+      function icon(name) {
+        var paths = {
+          gear: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm7.4 0a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.56-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9c.2.63.75 1.08 1.41 1.14H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z",
+          download: "M12 3v11m0 0 4.2-4.2M12 14 7.8 9.8M4 16.5V18a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 18v-1.5",
+          upload: "M12 16V5m0 0 4.2 4.2M12 5 7.8 9.2M4 16.5V18a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 18v-1.5"
+        };
+        return jsx2.jsx("svg", {
+          className: "wb-backup-icon",
+          viewBox: "0 0 24 24",
+          width: 16,
+          height: 16,
+          fill: "none",
+          stroke: "currentColor",
+          strokeWidth: 1.7,
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+          "aria-hidden": "true",
+          children: jsx2.jsx("path", { d: paths[name] || paths.gear })
         });
       }
-      return jsx2.jsxs("div", {
-        className: "wb-root",
-        "data-wb-variant": deps.variant || "actions.wide",
-        children: [jsx2.jsxs("div", { className: "wb-inner wb-wide", children: [
-          deps.head(t("tab_actions"), t("actions_desc")),
-          jsx2.jsx(View, { api: hostApi, lang: deps.lang })
-        ] })]
+      function tableEntriesOf(addon, lang) {
+        var defs = addon.tableDefs || [];
+        var declared = defs.length ? defs : (addon.tables || []).map(function(name) {
+          return { name };
+        });
+        return declared.map(function(def) {
+          var persistence = def.persistence === "persistent" || def.persistence === "ephemeral" ? def.persistence : "undeclared";
+          var embedded = def.backupKey === null;
+          return {
+            ref: addon.id + "." + def.name,
+            domain: addon.id,
+            moduleTitle: pickTitle2(addon.title, lang) || addon.id,
+            moduleVersion: addon.version,
+            name: def.name,
+            label: def.label || def.name,
+            persistence,
+            embedded,
+            backupable: persistence === "persistent" && !embedded,
+            reason: persistence !== "persistent" ? persistence : embedded ? "embedded" : ""
+          };
+        });
+      }
+      function BackupTab2(props) {
+        var t = props.t;
+        var addons = props.addons || [];
+        var exportable = addons.filter(function(a) {
+          return a && a.backup && a.backup.export;
+        });
+        var groups = exportable.map(function(a) {
+          var entries = tableEntriesOf(a, props.lang);
+          return { addon: a, entries, backupable: entries.filter(function(x) {
+            return x.backupable;
+          }) };
+        });
+        var allTables = [];
+        groups.forEach(function(g) {
+          g.entries.forEach(function(x) {
+            allTables.push(x);
+          });
+        });
+        var backupable = allTables.filter(function(x) {
+          return x.backupable;
+        });
+        var preferences = props.preferences || {};
+        var preferred = preferences["backup.tableIds"];
+        var legacyModules = preferences["backup.moduleIds"];
+        var stSel = react2.useState({});
+        var selected = stSel[0];
+        var setSelected = stSel[1];
+        var stBusy = react2.useState("");
+        var busy = stBusy[0];
+        var setBusy = stBusy[1];
+        var stMsg = react2.useState(null);
+        var msg = stMsg[0];
+        var setMsg = stMsg[1];
+        var stReport = react2.useState(null);
+        var report = stReport[0];
+        var setReport = stReport[1];
+        var stExported = react2.useState(null);
+        var exported = stExported[0];
+        var setExported = stExported[1];
+        var stPolicies = react2.useState({});
+        var policies = stPolicies[0];
+        var setPolicies = stPolicies[1];
+        var stOpen = react2.useState({});
+        var openConfig = stOpen[0];
+        var setOpenConfig = stOpen[1];
+        var stFormat = react2.useState(preferences["backup.exportFormat"] || "zip");
+        var format = stFormat[0];
+        var setFormat = stFormat[1];
+        var stDrag = react2.useState(false);
+        var dragging = stDrag[0];
+        var setDragging = stDrag[1];
+        var stClearPhrase = react2.useState("");
+        var clearPhrase = stClearPhrase[0];
+        var setClearPhrase = stClearPhrase[1];
+        var stClearMsg = react2.useState(null);
+        var clearMsg = stClearMsg[0];
+        var setClearMsg = stClearMsg[1];
+        var stClearDone = react2.useState(null);
+        var clearDone = stClearDone[0];
+        var setClearDone = stClearDone[1];
+        var fileRef = react2.useRef(null);
+        function isSelected(ref) {
+          if (Object.hasOwn(selected, ref)) return selected[ref];
+          if (Array.isArray(preferred)) return preferred.indexOf(ref) >= 0;
+          if (Array.isArray(legacyModules)) {
+            var domain = ref.split(".")[0];
+            return legacyModules.indexOf(domain) >= 0;
+          }
+          return true;
+        }
+        var chosen = backupable.filter(function(x) {
+          return isSelected(x.ref);
+        });
+        var allSelected = backupable.length > 0 && chosen.length === backupable.length;
+        function toggle(ref) {
+          var next = Object.assign({}, selected);
+          next[ref] = !isSelected(ref);
+          setSelected(next);
+        }
+        function moduleSelected(group) {
+          var on = group.backupable.filter(function(x) {
+            return isSelected(x.ref);
+          }).length;
+          if (!group.backupable.length) return false;
+          return on === group.backupable.length ? true : on ? "mixed" : false;
+        }
+        function selectModule(group, flag) {
+          var next = Object.assign({}, selected);
+          group.backupable.forEach(function(x) {
+            next[x.ref] = flag;
+          });
+          setSelected(next);
+        }
+        function selectAll(flag) {
+          var next = {};
+          backupable.forEach(function(x) {
+            next[x.ref] = flag;
+          });
+          setSelected(next);
+        }
+        function policyOf(ref) {
+          return policies[ref] || "newest";
+        }
+        function policyLabel(policy) {
+          if (policy === "skip") return t("backup_dup_skip");
+          if (policy === "overwrite") return t("backup_dup_overwrite");
+          return t("backup_dup_newest");
+        }
+        function setPolicy(group, value) {
+          setPolicies(function(prev) {
+            var next = Object.assign({}, prev);
+            group.backupable.forEach(function(x) {
+              next[x.ref] = value;
+            });
+            return next;
+          });
+        }
+        function toggleConfig(id) {
+          setOpenConfig(function(prev) {
+            var next = Object.assign({}, prev);
+            next[id] = !next[id];
+            return next;
+          });
+        }
+        function tableBadge(x) {
+          if (x.persistence !== "persistent") {
+            return jsx2.jsx("span", { className: "wb-backup-tag is-" + x.persistence, children: t(x.persistence === "ephemeral" ? "backup_table_ephemeral" : "backup_table_undeclared") });
+          }
+          if (x.embedded) return jsx2.jsx("span", { className: "wb-backup-tag is-embedded", children: t("backup_table_embedded") });
+          return null;
+        }
+        function tableHint(x) {
+          if (x.persistence === "ephemeral") return t("backup_table_ephemeral_hint");
+          if (x.persistence === "undeclared") return t("backup_table_undeclared_hint");
+          if (x.embedded) return t("backup_table_embedded_hint");
+          return "";
+        }
+        var CLEAR_PHRASE = "清空全部数据";
+        var clearArmed = clearPhrase.trim() === CLEAR_PHRASE;
+        function doClear() {
+          if (!clearArmed || busy) return;
+          setBusy("clear");
+          setClearMsg(null);
+          fetch("/workbench/api/data/clear", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ confirm: clearPhrase.trim() })
+          }).then(function(res) {
+            return res.json().catch(function() {
+              return null;
+            }).then(function(data) {
+              return { status: res.status, data };
+            });
+          }).then(function(r) {
+            setBusy("");
+            var d = r.data || {};
+            if (r.status === 200 && d.ok) {
+              setClearDone(d);
+              setClearPhrase("");
+              return;
+            }
+            var text = d.code === "sync_running" ? t("clear_sync_busy") : d.error || t("clear_failed");
+            setClearMsg(text);
+          }).catch(function(e) {
+            setBusy("");
+            setClearMsg(String(e && e.message || e));
+          });
+        }
+        function statusLabel(status) {
+          if (status === "ok") return t("backup_ok");
+          if (status === "partial") return t("backup_partial");
+          if (status === "skipped") return t("backup_skipped_status");
+          return t("backup_failed_status");
+        }
+        function formatName(value) {
+          var hit = FORMATS.filter(function(f) {
+            return f.value === value;
+          })[0];
+          return hit ? t(hit.name) : value;
+        }
+        function doExport() {
+          if (busy) return;
+          var refs = chosen.map(function(x) {
+            return x.ref;
+          });
+          if (!refs.length) {
+            setMsg({ kind: "err", text: t("backup_export_pick_tables") });
+            return;
+          }
+          setBusy("export");
+          setMsg(null);
+          setReport(null);
+          setExported(null);
+          var url = "/workbench/api/backup/export?tables=" + refs.map(encodeURIComponent).join(",") + "&format=" + encodeURIComponent(format);
+          fetch(url).then(function(r) {
+            if (!r.ok) {
+              return r.json().catch(function() {
+                return {};
+              }).then(function(j) {
+                throw new Error(j && j.error || "HTTP " + r.status);
+              });
+            }
+            var cd = r.headers.get("content-disposition") || "";
+            var m = /filename="?([^";]+)"?/.exec(cd);
+            var name = m ? m[1] : "dsh-workbench-export." + format;
+            return r.blob().then(function(blob) {
+              var href = URL.createObjectURL(blob);
+              var a = document.createElement("a");
+              a.href = href;
+              a.download = name;
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              setTimeout(function() {
+                URL.revokeObjectURL(href);
+              }, 1500);
+              setMsg({ kind: "ok", text: t("backup_download_started") });
+              var rows = chosen.map(function(x) {
+                return { id: x.ref, table: x.label, name: x.name, module: x.moduleTitle, version: x.moduleVersion };
+              });
+              setExported({ format, filename: name, size: blob.size, rows, moduleCount: groups.filter(function(g) {
+                return g.backupable.some(function(x) {
+                  return isSelected(x.ref);
+                });
+              }).length });
+            });
+          }).catch(function(e) {
+            setMsg({ kind: "err", text: t("backup_export_failed") + "：" + String(e && e.message || e) });
+          }).then(function() {
+            setBusy("");
+          });
+        }
+        function doImportFile(file) {
+          if (!file || busy) return;
+          setBusy("import");
+          setMsg(null);
+          setReport(null);
+          var policyMap = {};
+          backupable.forEach(function(x) {
+            policyMap[x.ref] = policyOf(x.ref);
+          });
+          fetch("/workbench/api/backup/import", { method: "POST", headers: { "content-type": "application/zip", "x-wb-backup-policy": JSON.stringify(policyMap) }, body: file }).then(function(r) {
+            if (r.status === 422) {
+              return r.json().catch(function() {
+                return {};
+              }).then(function() {
+                setMsg({ kind: "err", text: t("backup_incompatible") });
+                return null;
+              });
+            }
+            return r.json().catch(function() {
+              return null;
+            }).then(function(j) {
+              if (!r.ok) throw new Error(j && j.error || "HTTP " + r.status);
+              if (!j) throw new Error(t("backup_invalid"));
+              setReport(j);
+              setMsg({ kind: j.ok ? "ok" : "err", text: j.ok ? t("backup_import_done") : t("backup_import_result") });
+              return j;
+            });
+          }).catch(function(e) {
+            var text = String(e && e.message || e);
+            if (/非持久表|临时表/.test(text)) text = t("backup_import_reject");
+            setMsg({ kind: "err", text: t("backup_import_failed") + "：" + text });
+          }).then(function() {
+            setBusy("");
+          });
+        }
+        function doImport(ev) {
+          var file = ev.target.files && ev.target.files[0];
+          ev.target.value = "";
+          doImportFile(file);
+        }
+        function onDrop(ev) {
+          ev.preventDefault();
+          setDragging(false);
+          var file = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
+          doImportFile(file);
+        }
+        function moduleCaps(a) {
+          var caps = [];
+          if (a.backup && a.backup.export) caps.push(t("backup_cap_export"));
+          if (a.backup && a.backup.import) caps.push(t("backup_cap_import"));
+          return caps.join(" · ");
+        }
+        return jsx2.jsxs("div", { className: "wb-backup", children: [
+          jsx2.jsxs("div", { className: "wb-card wb-backup-overview", children: [
+            jsx2.jsxs("div", { className: "wb-backup-overview-main", children: [
+              jsx2.jsx("div", { className: "wb-backup-overview-title", children: t("backup_tables_title") }),
+              jsx2.jsx("div", { className: "wb-backup-overview-sub", children: t("backup_selected_tables").replace("{n}", String(chosen.length)).replace("{all}", String(backupable.length)) })
+            ] }),
+            jsx2.jsxs("div", { className: "wb-backup-toolbar", children: [
+              jsx2.jsx("button", { type: "button", className: "wb-btn ghost", disabled: !backupable.length || allSelected, onClick: function() {
+                selectAll(true);
+              }, children: t("backup_select_all") }),
+              jsx2.jsx("button", { type: "button", className: "wb-btn ghost", disabled: !chosen.length, onClick: function() {
+                selectAll(false);
+              }, children: t("backup_clear") })
+            ] })
+          ] }),
+          jsx2.jsxs("div", { className: "wb-backup-layout", children: [
+            jsx2.jsxs("section", { className: "wb-card wb-backup-modules", children: [
+              jsx2.jsxs("div", { className: "wb-sec", children: [
+                jsx2.jsx("h3", { children: t("backup_modules_title") }),
+                jsx2.jsx("span", { className: "wb-hint", children: t("backup_tables_hint") })
+              ] }),
+              groups.length ? jsx2.jsx("div", { className: "wb-backup-list", children: groups.map(function(g) {
+                var a = g.addon;
+                var open = !!openConfig[a.id];
+                var sel = moduleSelected(g);
+                var picked = g.backupable.filter(function(x) {
+                  return isSelected(x.ref);
+                }).length;
+                return jsx2.jsxs("div", { className: "wb-backup-item" + (picked ? " on" : ""), children: [
+                  jsx2.jsxs("div", { className: "wb-backup-row" + (open ? " open" : ""), children: [
+                    jsx2.jsxs("label", { className: "wb-backup-row-main", children: [
+                      jsx2.jsx("input", {
+                        type: "checkbox",
+                        checked: sel === true,
+                        disabled: !g.backupable.length,
+                        ref: function(node) {
+                          if (node) node.indeterminate = sel === "mixed";
+                        },
+                        onChange: function() {
+                          selectModule(g, sel !== true);
+                        }
+                      }),
+                      jsx2.jsxs("span", { className: "wb-backup-main", children: [
+                        jsx2.jsxs("span", { className: "wb-backup-name", children: [pickTitle2(a.title, props.lang) || a.id, jsx2.jsx("span", { className: "wb-badge", children: "v" + (a.version || "?") })] }),
+                        jsx2.jsx("span", { className: "wb-backup-meta", children: moduleCaps(a) }),
+                        jsx2.jsx("span", { className: "wb-backup-meta", children: t("backup_table_count").replace("{n}", String(g.entries.length)).replace("{m}", String(picked)) })
+                      ] })
+                    ] }),
+                    jsx2.jsx("button", {
+                      type: "button",
+                      className: "wb-backup-gear" + (open ? " active" : ""),
+                      title: t("backup_dup_policy"),
+                      "aria-label": t("backup_dup_policy"),
+                      "aria-expanded": open,
+                      onClick: function() {
+                        toggleConfig(a.id);
+                      },
+                      children: icon("gear")
+                    })
+                  ] }),
+                  open ? jsx2.jsxs("div", { className: "wb-backup-config", children: [
+                    jsx2.jsx("span", { className: "wb-backup-config-label", children: t("backup_dup_policy") }),
+                    jsx2.jsx(DS.Select, {
+                      className: "wb-select",
+                      "aria-label": t("backup_dup_policy"),
+                      value: policyOf(g.backupable.length ? g.backupable[0].ref : a.id),
+                      disabled: !g.backupable.length,
+                      onChange: function(e) {
+                        setPolicy(g, e.target.value);
+                      },
+                      children: [
+                        jsx2.jsx("option", { value: "newest", children: t("backup_dup_newest") }),
+                        jsx2.jsx("option", { value: "skip", children: t("backup_dup_skip") }),
+                        jsx2.jsx("option", { value: "overwrite", children: t("backup_dup_overwrite") })
+                      ]
+                    }),
+                    jsx2.jsx("span", { className: "wb-backup-note", children: t("backup_dup_hint") })
+                  ] }) : null,
+                  jsx2.jsx("div", { className: "wb-backup-tablelist", children: g.entries.map(function(x) {
+                    var on = x.backupable && isSelected(x.ref);
+                    return jsx2.jsxs("div", {
+                      className: "wb-backup-tablerow" + (on ? " on" : "") + (x.backupable ? "" : " off"),
+                      "data-table": x.ref,
+                      "data-persistence": x.persistence,
+                      children: [
+                        jsx2.jsx("label", { className: "wb-backup-tablerow-main", title: tableHint(x), children: [
+                          jsx2.jsx("input", {
+                            type: "checkbox",
+                            checked: on,
+                            disabled: !x.backupable,
+                            onChange: function() {
+                              toggle(x.ref);
+                            }
+                          }),
+                          jsx2.jsx("span", { className: "wb-backup-tablelabel", children: x.label }),
+                          jsx2.jsx("code", { className: "wb-backup-tablename", children: x.name })
+                        ] }),
+                        tableBadge(x),
+                        tableHint(x) ? jsx2.jsx("span", { className: "wb-backup-note", children: tableHint(x) }) : null
+                      ]
+                    }, x.ref);
+                  }) })
+                ] }, a.id);
+              }) }) : jsx2.jsx("div", { className: "wb-msg", children: t("backup_no_modules") })
+            ] }),
+            jsx2.jsxs("aside", { className: "wb-backup-side", children: [
+              jsx2.jsxs("section", { className: "wb-card wb-backup-panel", children: [
+                jsx2.jsxs("div", { className: "wb-sec", children: [
+                  jsx2.jsx("h3", { children: t("backup_export_title") }),
+                  jsx2.jsx("span", { className: "wb-hint", children: formatName(format) })
+                ] }),
+                jsx2.jsx("div", { className: "wb-backup-formats", role: "radiogroup", "aria-label": t("backup_export_format"), children: FORMATS.map(function(f) {
+                  var on = format === f.value;
+                  return jsx2.jsxs("button", {
+                    type: "button",
+                    role: "radio",
+                    "aria-checked": on,
+                    className: "wb-backup-format" + (on ? " on" : ""),
+                    onClick: function() {
+                      setFormat(f.value);
+                    },
+                    children: [
+                      jsx2.jsxs("span", { className: "wb-backup-format-head", children: [
+                        jsx2.jsx("span", { className: "wb-backup-format-name", children: t(f.name) }),
+                        on ? jsx2.jsx("span", { className: "wb-backup-format-check", children: "✓" }) : null
+                      ] }),
+                      jsx2.jsx("span", { className: "wb-backup-format-desc", children: t(f.hint) })
+                    ]
+                  }, f.value);
+                }) }),
+                jsx2.jsxs("button", { type: "button", className: "wb-btn wb-backup-go", disabled: !!busy || !backupable.length, onClick: doExport, children: [
+                  icon("download"),
+                  jsx2.jsx("span", { children: busy === "export" ? t("backup_exporting") : t("backup_export") })
+                ] }),
+                jsx2.jsx("p", { className: "wb-backup-note", children: t("backup_readonly_hint") })
+              ] }),
+              jsx2.jsxs("section", { className: "wb-card wb-backup-panel", children: [
+                jsx2.jsx("div", { className: "wb-sec", children: jsx2.jsx("h3", { children: t("backup_import_title") }) }),
+                jsx2.jsxs("p", { className: "wb-backup-note", children: [
+                  t("backup_dup_policy"),
+                  " · ",
+                  policyLabel("newest"),
+                  backupable.filter(function(x) {
+                    return policyOf(x.ref) !== "newest";
+                  }).map(function(x) {
+                    return jsx2.jsx("span", { children: " · " + x.moduleTitle + " / " + x.label + "：" + policyLabel(policyOf(x.ref)) }, x.ref);
+                  })
+                ] }),
+                jsx2.jsxs("label", {
+                  className: "wb-backup-drop" + (dragging ? " drag" : ""),
+                  onDragOver: function(ev) {
+                    ev.preventDefault();
+                    setDragging(true);
+                  },
+                  onDragLeave: function() {
+                    setDragging(false);
+                  },
+                  onDrop,
+                  children: [
+                    jsx2.jsx("input", { ref: fileRef, type: "file", accept: ".zip,application/zip", className: "wb-backup-file", onChange: doImport }),
+                    icon("upload"),
+                    jsx2.jsx("span", { className: "wb-backup-drop-title", children: busy === "import" ? t("backup_importing") : t("backup_import_drop") }),
+                    jsx2.jsx("span", { className: "wb-backup-drop-sub", children: t("backup_import_drop_sub") })
+                  ]
+                }),
+                jsx2.jsx("p", { className: "wb-backup-note", children: t("backup_import_hint") })
+              ] })
+            ] })
+          ] }),
+          msg ? jsx2.jsx("div", { className: "wb-backup-msg " + msg.kind, role: "status", "aria-live": "polite", children: msg.text }) : null,
+          exported ? jsx2.jsxs("div", { className: "wb-card wb-backup-report", children: [
+            jsx2.jsxs("div", { className: "wb-sec", children: [
+              jsx2.jsx("h3", { children: t("backup_export_result") }),
+              jsx2.jsx("span", { className: "wb-hint", children: formatName(exported.format) })
+            ] }),
+            jsx2.jsxs("div", { className: "wb-backup-file-line", children: [
+              jsx2.jsx("span", { className: "wb-backup-file-name", children: exported.filename }),
+              jsx2.jsx("span", { className: "wb-backup-meta", children: Math.max(1, Math.round(exported.size / 1024)) + " KB · " + exported.rows.length + " " + t("backup_table_unit") })
+            ] }),
+            jsx2.jsx("div", { className: "wb-backup-stack", children: exported.rows.map(function(a) {
+              return jsx2.jsxs("div", { className: "wb-backup-result-row", children: [
+                jsx2.jsx("span", { className: "wb-backup-table", children: a.table }),
+                jsx2.jsxs("span", { className: "wb-backup-meta", children: [a.name + " · ", a.module, jsx2.jsx("span", { className: "wb-badge", children: "v" + (a.version || "?") })] })
+              ] }, a.id);
+            }) })
+          ] }) : null,
+          report ? jsx2.jsxs("div", { className: "wb-card wb-backup-report", children: [
+            jsx2.jsxs("div", { className: "wb-sec", children: [
+              jsx2.jsx("h3", { children: t("backup_import_result") }),
+              jsx2.jsxs("span", { className: "wb-hint", children: [
+                t("backup_summary"),
+                "：",
+                t("backup_ok") + " " + report.summary.ok + " · ",
+                t("backup_partial") + " " + report.summary.partial + " · ",
+                t("backup_failed") + " " + report.summary.failed + " · ",
+                t("backup_skipped") + " " + report.summary.skipped
+              ] })
+            ] }),
+            jsx2.jsxs("div", { className: "wb-backup-meta", children: [
+              t("backup_exported_at") + "：" + (report.exportedAt || "?"),
+              " · " + t("backup_shell_version") + "：" + (report.shellVersion || "?"),
+              " · " + t("backup_format") + "：v" + report.formatVersion
+            ] }),
+            jsx2.jsx("div", { className: "wb-backup-table-wrap", children: jsx2.jsx("table", { className: "wb-backup-table", children: [
+              jsx2.jsxs("thead", { children: [
+                jsx2.jsxs("tr", { children: [
+                  jsx2.jsx("th", { children: t("backup_detail") }),
+                  jsx2.jsx("th", { children: t("backup_tables_title") }),
+                  jsx2.jsx("th", { children: t("backup_status") }),
+                  jsx2.jsx("th", { children: t("backup_policy") }),
+                  jsx2.jsx("th", { children: t("backup_imported") }),
+                  jsx2.jsx("th", { children: t("backup_skipped") }),
+                  jsx2.jsx("th", { children: t("backup_failed") })
+                ] })
+              ] }),
+              jsx2.jsxs("tbody", { children: (report.results || []).map(function(r) {
+                return jsx2.jsxs("tr", { children: [
+                  jsx2.jsxs("td", { children: [
+                    jsx2.jsx("div", { children: pickTitle2(r.title, props && props.lang || "zh") || r.id }),
+                    r.message ? jsx2.jsx("div", { className: "wb-backup-meta", children: r.message }) : null
+                  ] }),
+                  jsx2.jsx("td", { className: "wb-backup-meta", children: (r.tables || []).join(" · ") || "—" }),
+                  jsx2.jsx("td", { children: jsx2.jsx("span", { className: "wb-backup-status " + r.status, children: statusLabel(r.status) }) }),
+                  jsx2.jsx("td", { className: "wb-backup-meta", children: policyLabel(r.policy) }),
+                  jsx2.jsx("td", { className: "num", children: r.imported || 0 }),
+                  jsx2.jsx("td", { className: "num", children: r.skipped || 0 }),
+                  jsx2.jsx("td", { className: "num", children: r.failed || 0 })
+                ] }, r.id);
+              }) })
+            ] }) })
+          ] }) : null,
+          jsx2.jsxs("section", { className: "wb-card wb-danger", children: [
+            jsx2.jsxs("div", { className: "wb-sec", children: [
+              jsx2.jsx("h3", { children: t("clear_title") }),
+              jsx2.jsx("span", { className: "wb-hint", children: t("clear_scope_hint") })
+            ] }),
+            jsx2.jsx("p", { className: "wb-danger-desc", children: t("clear_desc") }),
+            jsx2.jsx("ul", { className: "wb-danger-scope", children: [
+              jsx2.jsx("li", { children: t("clear_scope_data") }),
+              jsx2.jsx("li", { children: t("clear_scope_config") }),
+              jsx2.jsx("li", { children: t("clear_scope_sync") }),
+              jsx2.jsx("li", { children: t("clear_scope_cloud") })
+            ] }),
+            clearDone ? jsx2.jsxs("div", { className: "wb-danger-done", role: "status", "aria-live": "polite", children: [
+              jsx2.jsxs("div", { className: "wb-danger-done-text", children: [
+                t("clear_done") + "：" + t("clear_done_counts").replace("{tables}", String(clearDone.tables || 0)).replace("{rows}", String(clearDone.rows || 0))
+              ] }),
+              jsx2.jsx("div", { className: "wb-danger-done-sub", children: t("clear_done_sub") }),
+              jsx2.jsx("button", { type: "button", className: "wb-btn", onClick: function() {
+                window.location.reload();
+              }, children: t("clear_reload") })
+            ] }) : jsx2.jsxs("div", { className: "wb-danger-action", children: [
+              jsx2.jsxs("label", { className: "wb-danger-label", children: [
+                t("clear_confirm_label"),
+                jsx2.jsx("code", { className: "wb-danger-phrase", children: CLEAR_PHRASE })
+              ] }),
+              jsx2.jsxs("div", { className: "wb-danger-row", children: [
+                jsx2.jsx("input", {
+                  className: "wb-input",
+                  value: clearPhrase,
+                  placeholder: t("clear_phrase_placeholder"),
+                  autoComplete: "off",
+                  onChange: function(e) {
+                    setClearPhrase(e.target.value);
+                    if (clearMsg) setClearMsg(null);
+                  },
+                  onKeyDown: function(e) {
+                    if (e.key === "Enter") doClear();
+                  }
+                }),
+                jsx2.jsxs("button", {
+                  type: "button",
+                  className: "wb-btn danger",
+                  disabled: !clearArmed || busy === "clear",
+                  onClick: doClear,
+                  children: busy === "clear" ? t("clear_running") : t("clear_action")
+                })
+              ] }),
+              clearMsg ? jsx2.jsx("div", { className: "wb-danger-msg", role: "alert", children: clearMsg }) : null,
+              jsx2.jsx("p", { className: "wb-danger-note", children: t("clear_note") })
+            ] })
+          ] })
+        ] });
+      }
+      return { BackupTab: BackupTab2 };
+    };
+  }
+});
+
+// packages/shell/client/pages/data/conflict-diff.cjs
+var require_conflict_diff = __commonJS({
+  "packages/shell/client/pages/data/conflict-diff.cjs"(exports2, module2) {
+    "use strict";
+    var FIELD_LABELS = {
+      id: { zh: "ID", en: "ID" },
+      title: { zh: "标题", en: "Title" },
+      name: { zh: "名称", en: "Name" },
+      description: { zh: "说明", en: "Description" },
+      status: { zh: "状态", en: "Status" },
+      priority: { zh: "优先级", en: "Priority" },
+      difficulty: { zh: "难度", en: "Difficulty" },
+      owner: { zh: "负责人", en: "Owner" },
+      tags: { zh: "标签", en: "Tags" },
+      target_date: { zh: "目标日期", en: "Target date" },
+      publish_date: { zh: "发布日期", en: "Published" },
+      done_date: { zh: "完成日期", en: "Done date" },
+      shutdown_date: { zh: "关闭日期", en: "Closed date" },
+      created_at: { zh: "创建时间", en: "Created" },
+      updated_at: { zh: "更新时间", en: "Updated" },
+      deleted_at: { zh: "删除时间", en: "Deleted" },
+      claimed_at: { zh: "接取时间", en: "Claimed" },
+      claim_token: { zh: "接取令牌", en: "Claim token" },
+      rev: { zh: "版本号", en: "Rev" },
+      table_id: { zh: "任务表", en: "Table" },
+      timeline_key: { zh: "时间线", en: "Timeline" },
+      path: { zh: "路径", en: "Path" },
+      parent_id: { zh: "上级节点", en: "Parent" },
+      sort: { zh: "排序", en: "Sort" },
+      item_type: { zh: "对象类型", en: "Item type" },
+      item_id: { zh: "对象 ID", en: "Item ID" },
+      tag_id: { zh: "标签 ID", en: "Tag ID" }
+    };
+    function stringify(value) {
+      if (value === void 0 || value === null) return "";
+      if (typeof value === "string") return value;
+      try {
+        return JSON.stringify(value);
+      } catch (e) {
+        return String(value);
+      }
+    }
+    function parsePayload(value) {
+      if (value === void 0 || value === null || value === "") return null;
+      if (typeof value === "object") return value;
+      try {
+        var parsed = JSON.parse(String(value));
+        return parsed && typeof parsed === "object" ? parsed : null;
+      } catch (e) {
+        return null;
+      }
+    }
+    function isTimestampKey(key) {
+      return /(^|_)(at|time)$/i.test(key);
+    }
+    function formatValue(key, value, lang) {
+      if (value === void 0 || value === null || value === "") return "—";
+      if (isTimestampKey(key) && typeof value === "number" && value > 0) {
+        var date = new Date(value);
+        if (!isNaN(date.getTime())) return date.toLocaleString(lang === "en" ? "en-US" : "zh-CN");
+      }
+      if (typeof value === "boolean") return lang === "en" ? value ? "yes" : "no" : value ? "是" : "否";
+      return stringify(value);
+    }
+    function diffPayload(localRaw, serverRaw, lang) {
+      var local = parsePayload(localRaw);
+      var server = parsePayload(serverRaw);
+      var keys = {};
+      Object.keys(local || {}).forEach(function(key) {
+        keys[key] = true;
+      });
+      Object.keys(server || {}).forEach(function(key) {
+        keys[key] = true;
+      });
+      var fields = Object.keys(keys).sort().map(function(key) {
+        var left = local ? local[key] : void 0;
+        var right = server ? server[key] : void 0;
+        return {
+          key,
+          label: FIELD_LABELS[key] ? lang === "en" ? FIELD_LABELS[key].en : FIELD_LABELS[key].zh : key,
+          localText: local ? formatValue(key, left, lang) : "—",
+          serverText: server ? formatValue(key, right, lang) : "—",
+          same: stringify(left) === stringify(right)
+        };
+      });
+      var changed = fields.filter(function(field) {
+        return !field.same;
+      });
+      return {
+        fields,
+        changed,
+        same: fields.length - changed.length,
+        localMissing: !local,
+        serverMissing: !server
+      };
+    }
+    function kindLabel(kind, lang) {
+      var en = lang === "en";
+      if (kind === "push") return en ? "local push rejected" : "本机推送被拒";
+      if (kind === "pull") return en ? "cloud newer on pull" : "拉取时发现本机也改过";
+      if (!kind) return en ? "unknown" : "未知来源";
+      return String(kind);
+    }
+    module2.exports = {
+      FIELD_LABELS,
+      parsePayload,
+      formatValue,
+      diffPayload,
+      kindLabel
+    };
+  }
+});
+
+// packages/shell/client/pages/account/sync-panel.cjs
+var require_sync_panel = __commonJS({
+  "packages/shell/client/pages/account/sync-panel.cjs"(exports2, module2) {
+    "use strict";
+    var ConflictDiff = require_conflict_diff();
+    var createDisclosure = require_disclosure().createDisclosure;
+    function fill(template, values) {
+      if (typeof template !== "string") return "";
+      return template.replace(/\{(\w+)\}/g, function(match, key) {
+        return values && values[key] !== void 0 ? String(values[key]) : match;
       });
     }
-    module2.exports = { actionsWide, hostApiOf, actionSchemaView };
+    function tableKey(name) {
+      return String(name || "").trim().toLowerCase().replace(/[-.\s]+/g, "_");
+    }
+    function deltaSum(delta) {
+      if (!delta) return 0;
+      return (Number(delta.inserted) || 0) + (Number(delta.updated) || 0) + (Number(delta.deleted) || 0);
+    }
+    function entryKind(entry) {
+      if (!entry) return null;
+      if (entry.kind) return entry.kind === "whole" ? "whole" : "rows";
+      return entry.mode === "tree" ? "whole" : "rows";
+    }
+    function strategyLabel(t, entry) {
+      if (!entry) return "";
+      if (entry.label) return String(entry.label);
+      if (entryKind(entry) === "whole") return t("sync_mode_tree");
+      if (entry.strategy && entry.strategy !== "row") return String(entry.strategy);
+      return t("sync_mode_row");
+    }
+    function deltaCell(jsx2, t, delta, kind) {
+      var text = delta ? delta.inserted + "/" + delta.updated + "/" + delta.deleted : "—";
+      var title = delta ? t("sync_added") + " " + delta.inserted + " · " + t("sync_updated") + " " + delta.updated + " · " + t("sync_deleted") + " " + delta.deleted : "";
+      if (delta && kind === "whole") title = t("sync_tree_delta") + (title ? "\n" + title : "");
+      return jsx2.jsx("span", { className: "wb-sync-delta", title, children: text });
+    }
+    function numChip(jsx2, t, kind, value, side) {
+      var n = value === null || value === void 0 ? null : Number(value) || 0;
+      var rule = t(side ? "sync_" + side + "_" + kind + "_hint" : "sync_" + kind + "_hint");
+      return jsx2.jsx("span", {
+        className: "wb-sync-num " + kind + (n ? "" : " zero"),
+        title: rule + " " + (n === null ? "—" : n),
+        children: n === null ? "—" : String(n)
+      });
+    }
+    function deltaChips(jsx2, t, delta, kind, side) {
+      if (!delta) return jsx2.jsx("span", { className: "wb-sync-nums empty", children: "—" });
+      var title = t("sync_added") + " " + delta.inserted + " · " + t("sync_updated") + " " + delta.updated + " · " + t("sync_deleted") + " " + delta.deleted;
+      if (kind === "whole") title = t("sync_tree_delta") + "\n" + title;
+      return jsx2.jsxs("span", { className: "wb-sync-nums", title, children: [
+        numChip(jsx2, t, "ins", delta.inserted, side),
+        numChip(jsx2, t, "upd", delta.updated, side),
+        numChip(jsx2, t, "del", delta.deleted, side)
+      ] });
+    }
+    function deltaTotals(pg) {
+      var local = pg.local, remote = pg.remote;
+      if (local && remote) return { local, remote };
+      local = { inserted: 0, updated: 0, deleted: 0 };
+      remote = { inserted: 0, updated: 0, deleted: 0 };
+      (pg.tables || []).forEach(function(x) {
+        if (!x.ok || !x.local || !x.remote) return;
+        local.inserted += x.local.inserted;
+        local.updated += x.local.updated;
+        local.deleted += x.local.deleted;
+        remote.inserted += x.remote.inserted;
+        remote.updated += x.remote.updated;
+        remote.deleted += x.remote.deleted;
+      });
+      return { local, remote };
+    }
+    function deltaText(delta) {
+      return delta.inserted + "/" + delta.updated + "/" + delta.deleted;
+    }
+    function mergeSyncRows(progress, conflicts) {
+      var rows = [];
+      var byKey = {};
+      function ensure(name) {
+        var key = tableKey(name);
+        if (!byKey[key]) {
+          byKey[key] = { key, name: String(name || ""), progress: null, conflicts: [] };
+          rows.push(byKey[key]);
+        }
+        return byKey[key];
+      }
+      var tables = progress && Array.isArray(progress.tables) ? progress.tables : [];
+      tables.forEach(function(entry) {
+        if (!entry || !entry.name) return;
+        var row = ensure(entry.name);
+        row.progress = entry;
+        row.name = String(entry.name);
+      });
+      (Array.isArray(conflicts) ? conflicts : []).forEach(function(conflict) {
+        if (!conflict) return;
+        ensure(conflict.table_name).conflicts.push(conflict);
+      });
+      rows.forEach(function(row) {
+        var entry = row.progress;
+        row.failed = !!(entry && entry.ok === false);
+        row.changed = !!(entry && deltaSum(entry.local) + deltaSum(entry.remote) > 0);
+        row.rank = row.failed ? 0 : row.conflicts.length ? 1 : row.changed ? 2 : 3;
+      });
+      rows.sort(function(a, b) {
+        return a.rank - b.rank || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+      });
+      return rows;
+    }
+    function createConflictRow(react2, jsx2) {
+      return function ConflictRow(props) {
+        var c = props.conflict || {};
+        var t = props.t;
+        var diff = ConflictDiff.diffPayload(c.local_payload, c.server_payload, props.lang);
+        var openState = react2.useState(props.defaultOpen !== false);
+        var open = openState[0];
+        var setOpen = openState[1];
+        var allState = react2.useState(false);
+        var showAll = allState[0];
+        var setShowAll = allState[1];
+        var fields = showAll ? diff.fields : diff.changed;
+        var summary = diff.changed.length ? fill(t("conflict_diff_count"), { n: diff.changed.length, same: diff.same }) : t("conflict_same_all");
+        var head = jsx2.jsxs("div", { className: "wb-conflict-head", children: [
+          jsx2.jsxs("div", { className: "wb-conflict-main", children: [
+            jsx2.jsxs("div", { className: "wb-conflict-id", children: [jsx2.jsx("b", { children: c.table_name || "" }), " · ", c.row_id || ""] }),
+            jsx2.jsxs("div", { className: "wb-conflict-meta", children: [
+              jsx2.jsx("span", { className: "wb-conflict-kind", children: ConflictDiff.kindLabel(c.kind, props.lang) }),
+              c.resolved_at ? jsx2.jsx("span", { className: "wb-conflict-done", children: t("conflict_auto_resolved") + " " + new Date(c.resolved_at).toLocaleString() }) : jsx2.jsx("span", { className: "wb-conflict-pending", children: t("conflict_pending") }),
+              c.local_updated_at ? " · " + t("conflict_local_time") + " " + new Date(c.local_updated_at).toLocaleString() : "",
+              c.server_updated_at ? " · " + t("conflict_server_time") + " " + new Date(c.server_updated_at).toLocaleString() : ""
+            ] })
+          ] }),
+          jsx2.jsxs("div", { className: "wb-conflict-actions", children: [
+            jsx2.jsx("button", { className: "wb-btn ghost", onClick: function() {
+              props.onResolve(c.id, "keep_local");
+            }, children: t("sync_keep_local") }),
+            jsx2.jsx("button", { className: "wb-btn ghost", onClick: function() {
+              props.onResolve(c.id, "keep_server");
+            }, children: t("sync_keep_server") }),
+            jsx2.jsx("button", { className: "wb-btn ghost", onClick: function() {
+              props.onResolve(c.id, "dismiss");
+            }, children: t("sync_dismiss") })
+          ] })
+        ] });
+        var toggle = jsx2.jsx("button", {
+          type: "button",
+          className: "wb-conflict-toggle",
+          "aria-expanded": open ? "true" : "false",
+          onClick: function() {
+            setOpen(!open);
+          },
+          children: [
+            jsx2.jsx("span", { className: "wb-conflict-caret", children: open ? "▾" : "▸" }),
+            jsx2.jsx("span", { children: summary }),
+            jsx2.jsx("span", { className: "wb-conflict-toggle-hint", children: open ? t("conflict_hide_diff") : t("conflict_show_diff") })
+          ]
+        });
+        var body = null;
+        if (open) {
+          var banner = null;
+          if (diff.localMissing) banner = jsx2.jsx("div", { className: "wb-conflict-note", children: t("conflict_local_missing") });
+          else if (diff.serverMissing) banner = jsx2.jsx("div", { className: "wb-conflict-note", children: t("conflict_server_missing") });
+          var table = fields.length ? jsx2.jsxs("div", { className: "wb-conflict-diff", role: "table", "aria-label": t("conflict_diff_table"), children: [
+            jsx2.jsxs("div", { className: "wb-conflict-row wb-conflict-tr", role: "row", children: [
+              jsx2.jsx("span", { role: "columnheader", children: t("conflict_field") }),
+              jsx2.jsx("span", { role: "columnheader", children: t("conflict_local_value") }),
+              jsx2.jsx("span", { role: "columnheader", children: t("conflict_server_value") })
+            ] }),
+            fields.map(function(field) {
+              return jsx2.jsxs("div", { className: "wb-conflict-row" + (field.same ? " same" : ""), role: "row", children: [
+                jsx2.jsx("span", { className: "wb-conflict-field", role: "cell", title: field.key, children: field.label }),
+                jsx2.jsx("span", { className: "wb-conflict-val" + (diff.localMissing ? " muted" : ""), role: "cell", children: field.localText }),
+                jsx2.jsx("span", { className: "wb-conflict-val" + (diff.serverMissing ? " muted" : ""), role: "cell", children: field.serverText })
+              ] }, field.key);
+            })
+          ] }) : null;
+          var foot = diff.changed.length ? null : jsx2.jsx("div", { className: "wb-conflict-note", children: t("conflict_no_diff") });
+          body = jsx2.jsxs("div", { className: "wb-conflict-body", children: [
+            banner,
+            diff.changed.length === 0 && !diff.localMissing && !diff.serverMissing ? foot : null,
+            table,
+            diff.changed.length ? jsx2.jsx("button", { type: "button", className: "wb-conflict-more", onClick: function() {
+              setShowAll(!showAll);
+            }, children: showAll ? t("conflict_only_changed") : fill(t("conflict_all_fields"), { n: diff.fields.length }) }) : null
+          ] });
+        }
+        return jsx2.jsxs("div", { className: "wb-conflict" + (open ? " open" : ""), children: [head, toggle, body] }, c.id);
+      };
+    }
+    function scheduleText(t, schedule) {
+      if (!schedule) return t("sync_paused");
+      var skipText = {
+        sync_busy: t("sync_skip_busy"),
+        not_logged_in: t("sync_skip_not_logged_in"),
+        loop_disabled: t("sync_skip_loop_disabled"),
+        startup_no_creds: t("sync_skip_startup_no_creds"),
+        startup_disabled: t("sync_skip_startup_disabled")
+      }[schedule.skipped_reason];
+      var head = schedule.enabled && schedule.next_run_at ? new Date(schedule.next_run_at).toLocaleTimeString() : t("sync_paused");
+      var text = head + " · " + fill(t("sync_every_minutes"), { n: schedule.interval_minutes || 1 });
+      return skipText ? text + " · " + skipText : text;
+    }
+    module2.exports = function createSyncPanel(react2, jsx2) {
+      var Disclosure = createDisclosure(react2).Disclosure;
+      var ConflictRow = createConflictRow(react2, jsx2);
+      function metric(label, value, tone, title) {
+        return jsx2.jsxs("div", { className: "wb-sync-metric" + (tone ? " " + tone : ""), title: title || "", children: [
+          jsx2.jsx("span", { className: "wb-sync-metric-k", children: label }),
+          jsx2.jsx("span", { className: "wb-sync-metric-v", children: value })
+        ] });
+      }
+      function SyncPanel(props) {
+        var t = props.t;
+        var lang = props.lang;
+        var ss = props.syncStatus || null;
+        var pg = ss && ss.progress ? ss.progress : null;
+        var conflicts = Array.isArray(props.conflicts) ? props.conflicts : [];
+        var excluded = ss && Array.isArray(ss.excluded) ? ss.excluded : [];
+        var fallbackDomains = ss && Array.isArray(ss.fallback_domains) ? ss.fallback_domains : [];
+        var rows = mergeSyncRows(pg, conflicts);
+        var openState = react2.useState({});
+        var openRows = openState[0];
+        var setOpenRows = openState[1];
+        var failed = rows.filter(function(row) {
+          return row.failed;
+        });
+        var conflicted = rows.filter(function(row) {
+          return row.conflicts.length > 0;
+        });
+        var rowFailures = ss && Array.isArray(ss.row_failures) ? ss.row_failures : [];
+        var rowFailuresTotal = Number(ss && ss.row_failures_total) || rowFailures.length;
+        var busyRows = rows.filter(function(row) {
+          return row.rank <= 2;
+        });
+        var quietRows = rows.filter(function(row) {
+          return row.rank === 3;
+        });
+        var totals = pg ? deltaTotals(pg) : null;
+        var done = pg && pg.total ? Math.min(pg.index || 0, pg.total) : 0;
+        var pct = pg && pg.total ? Math.round(done / pg.total * 100) : 0;
+        var running = !!(pg && pg.running);
+        var statusText = running ? t("cloud_syncing") : !pg ? t("sync_never") : pg.ok ? t("sync_ok") : t("sync_partial");
+        var conflictCount = ss && typeof ss.conflicts === "number" ? ss.conflicts : conflicts.length;
+        function rowOpen(row) {
+          return openRows[row.key] !== void 0 ? openRows[row.key] : row.conflicts.length > 0;
+        }
+        function toggleRow(row) {
+          var next = Object.assign({}, openRows);
+          next[row.key] = !rowOpen(row);
+          setOpenRows(next);
+        }
+        function rowNode(row) {
+          var entry = row.progress;
+          var open = rowOpen(row);
+          var details = row.conflicts.length > 0 || !!(entry && entry.ok === false);
+          var state = !entry ? "—" : entry.ok ? "✓ " + strategyLabel(t, entry) : "✗ " + (entry.error || "");
+          return jsx2.jsxs("div", { className: "wb-sync-trow" + (row.failed ? " fail" : "") + (row.conflicts.length ? " conflict" : ""), children: [
+            jsx2.jsxs("div", { className: "wb-sync-tcells", children: [
+              jsx2.jsx("span", { className: "wb-sync-tname", children: row.name }),
+              deltaChips(jsx2, t, entry ? entry.remote : null, entryKind(entry), "device"),
+              deltaChips(jsx2, t, entry ? entry.local : null, entryKind(entry), "cloud"),
+              jsx2.jsx("span", { className: "wb-sync-tstate", title: state, children: state }),
+              row.conflicts.length ? jsx2.jsx("span", { className: "wb-sync-badge", children: fill(t("sync_row_conflicts"), { n: row.conflicts.length }) }) : jsx2.jsx("span", { className: "wb-sync-badge none", children: "" }),
+              details ? jsx2.jsx("button", {
+                type: "button",
+                className: "wb-btn ghost wb-sync-row-toggle",
+                "aria-expanded": open ? "true" : "false",
+                onClick: function() {
+                  toggleRow(row);
+                },
+                children: open ? t("sync_row_collapse") : t("sync_row_details")
+              }) : jsx2.jsx("span", {})
+            ] }),
+            open ? jsx2.jsxs("div", { className: "wb-sync-row-body", children: [
+              entry && entry.ok === false ? jsx2.jsx("div", { className: "wb-err wb-sync-row-error", children: entry.error || t("sync_partial") }) : null,
+              row.conflicts.map(function(conflict) {
+                return jsx2.jsx(ConflictRow, { conflict, t, lang, onResolve: props.onResolve }, conflict.id);
+              })
+            ] }) : null
+          ] }, row.key);
+        }
+        var head = jsx2.jsxs("div", { className: "wb-sync-panel-head", children: [
+          jsx2.jsx("b", { children: t("sync_panel_title") }),
+          jsx2.jsx("span", { className: "wb-hint", children: statusText }),
+          pg ? jsx2.jsx("span", { className: "wb-sync-count", children: done + "/" + (pg.total || 0) }) : null,
+          jsx2.jsx("button", { type: "button", className: "wb-btn", disabled: props.syncing, onClick: props.onSync, children: props.syncing ? "…" : t("sync_now") })
+        ] });
+        return jsx2.jsxs("div", { className: "wb-card wb-sync-panel", id: "wb-conflicts", children: [
+          head,
+          pg ? jsx2.jsx("div", { className: "wb-sync-bar", children: jsx2.jsx("span", { style: { width: pct + "%" } }) }) : null,
+          pg && pg.current ? jsx2.jsx("div", { className: "wb-hint wb-sync-current", children: t("sync_current_table") + "：" + pg.current }) : null,
+          props.msg ? jsx2.jsx("div", { className: "wb-msg wb-sync-msg", children: props.msg }) : null,
+          // 汇总：本机变更与云端变更各一组彩色数字，与下表两列的胶囊一一对应。
+          // 与逐表行同一套映射：本机变更 = 引擎 remote（落到本机），云端变更 = 引擎 local（进云端）。
+          jsx2.jsx("div", {
+            className: "wb-sync-deltas",
+            children: jsx2.jsxs("div", { className: "wb-sync-delta-sum", title: t("sync_delta_hint"), children: [
+              jsx2.jsx("b", { children: t("sync_delta_summary") }),
+              totals ? jsx2.jsxs("span", { className: "wb-sync-sum-group", children: [
+                jsx2.jsx("span", { className: "wb-sync-sum-label", children: t("sync_col_device") }),
+                deltaChips(jsx2, t, totals.remote, null, "device")
+              ] }) : null,
+              totals ? jsx2.jsxs("span", { className: "wb-sync-sum-group", children: [
+                jsx2.jsx("span", { className: "wb-sync-sum-label", children: t("sync_col_cloud") }),
+                deltaChips(jsx2, t, totals.local, null, "cloud")
+              ] }) : jsx2.jsx("span", { children: "—" })
+            ] })
+          }),
+          // 口径写成可见的一行：两列按「变更落在哪一侧」读，逐项条件挂在列头的 title 上。
+          // 只在有进度时显示，空态不必解释一张不存在的表。
+          pg ? jsx2.jsx("div", { className: "wb-hint wb-sync-delta-note", children: t("sync_delta_hint") }) : null,
+          jsx2.jsxs("div", { className: "wb-sync-metrics", children: [
+            metric(t("sync_last"), ss && ss.last_sync_at ? new Date(ss.last_sync_at).toLocaleString() : t("sync_never")),
+            metric(t("sync_conflicts"), String(conflictCount), conflictCount ? "bad" : ""),
+            metric(t("sync_failed_tables"), String(failed.length), failed.length ? "bad" : "", failed.length ? failed.map(function(row) {
+              return row.name;
+            }).join(", ") : ""),
+            rowFailuresTotal ? metric(t("sync_partial_rows"), String(rowFailuresTotal), "bad", t("sync_partial_hint")) : null,
+            metric(t("sync_next"), scheduleText(t, ss && ss.schedule)),
+            ss && ss.clock_offset ? metric(t("sync_clock"), ss.clock_offset + "ms") : null
+          ] }),
+          // 行级失败清单：表 + 行 id + 方向 + 错误平铺，后端最多给 20 条，总数在指标里单独显示。
+          // 带 title 让超长错误能在悬停时看全，不再只留一句「同步成功」。
+          rowFailuresTotal ? jsx2.jsxs("div", { className: "wb-sync-rowfail", children: [
+            jsx2.jsx("div", { className: "wb-hint", children: t("sync_partial_hint") }),
+            jsx2.jsx("div", { className: "wb-sync-rowfail-list", children: rowFailures.map(function(it, i) {
+              return jsx2.jsxs("div", { className: "wb-sync-rowfail-item", title: String(it.error || ""), children: [
+                jsx2.jsx("b", { children: String(it.table || "") }),
+                jsx2.jsx("span", { className: "wb-sync-rowfail-id", children: "#" + String(it.row_id || "") }),
+                jsx2.jsx("span", { className: "wb-sync-rowfail-dir", children: "→ " + t(it.phase === "push" ? "sync_col_cloud" : "sync_col_device") }),
+                jsx2.jsx("i", { children: String(it.error || "") })
+              ] }, String(it.table) + "-" + String(it.row_id) + "-" + i);
+            }) })
+          ] }) : null,
+          fallbackDomains.length ? jsx2.jsx("div", { className: "wb-hint wb-sync-fallback", children: fill(t("sync_fallback_notice"), { domains: fallbackDomains.join(", ") }) }) : null,
+          conflicted.length ? jsx2.jsxs("div", { className: "wb-sync-conflict-note", children: [
+            jsx2.jsx("span", { className: "wb-hint", children: t("sync_conflict_hint") }),
+            jsx2.jsx("span", { className: "wb-hint", children: ss && ss.conflicts_refreshed_at ? fill(t("conflict_refreshed_at"), { time: new Date(ss.conflicts_refreshed_at).toLocaleString() }) : t("conflict_never_refreshed") }),
+            jsx2.jsx("button", { type: "button", className: "wb-btn ghost wb-conflict-prune", onClick: props.onPrune, children: t("conflict_prune") })
+          ] }) : null,
+          // 表头固定列：表 / 本机变更三连 / 云端变更三连 / 状态 / 冲突 / 详情。
+          busyRows.length ? jsx2.jsxs("div", { className: "wb-sync-rows", children: [
+            jsx2.jsxs("div", { className: "wb-sync-thead", children: [
+              jsx2.jsx("span", { children: t("sync_col_table") }),
+              jsx2.jsxs("span", { title: t("sync_col_device_hint"), children: [t("sync_col_device"), jsx2.jsx("i", { className: "wb-sync-legend", children: t("sync_col_legend") })] }),
+              jsx2.jsxs("span", { title: t("sync_col_cloud_hint"), children: [t("sync_col_cloud"), jsx2.jsx("i", { className: "wb-sync-legend", children: t("sync_col_legend") })] }),
+              jsx2.jsx("span", { children: t("sync_col_state") }),
+              jsx2.jsx("span", { children: t("sync_conflicts") }),
+              jsx2.jsx("span", {})
+            ] }),
+            busyRows.map(rowNode)
+          ] }) : null,
+          quietRows.length ? jsx2.jsx(Disclosure, {
+            className: "wb-sync-quiet-disc",
+            attrs: { "data-sync-quiet": "1" },
+            title: fill(t("sync_other_tables"), { n: quietRows.length }),
+            meta: t("sync_quiet_meta"),
+            // 无变更的表也按上面的表名走等宽字体、同一套状态标记，排成自适应网格，
+            // 不再是从表格掉回一串裸文本列表；它们全是 0/0/0，再铺三列数字只会更吵。
+            children: jsx2.jsx("div", { className: "wb-sync-quiet", children: quietRows.map(function(row) {
+              var entry = row.progress;
+              var state = !entry ? "—" : entry.ok ? "✓ " + strategyLabel(t, entry) : "✗ " + (entry.error || t("sync_partial"));
+              return jsx2.jsxs("div", { className: "wb-sync-quiet-item" + (entry && entry.ok === false ? " fail" : ""), title: state, children: [
+                jsx2.jsx("span", { className: "wb-sync-quiet-name", children: row.name }),
+                jsx2.jsx("span", { className: "wb-sync-quiet-state", children: state })
+              ] }, row.key);
+            }) })
+          }) : null,
+          // 临时表与未声明表：可见、置灰、不可勾选，并直接给出补齐办法。
+          excluded.length ? jsx2.jsx(Disclosure, {
+            className: "wb-sync-excluded-disc",
+            attrs: { "data-sync-excluded": "1" },
+            title: fill(t("sync_excluded_tables"), { n: excluded.length }),
+            meta: t("sync_excluded_meta"),
+            children: jsx2.jsx("div", { className: "wb-sync-excluded", children: excluded.map(function(item) {
+              var kind = item.reason === "empty_list" ? t("sync_excluded_kind_empty_list") : item.reason === "missing_updated_at" ? t("sync_excluded_kind_missing_updated_at") : item.persistence === "ephemeral" ? t("sync_excluded_kind_ephemeral") : t("sync_excluded_kind_undeclared");
+              var warn = item.reason === "missing_updated_at" || item.reason === "empty_list" || item.persistence === "undeclared";
+              return jsx2.jsxs("div", {
+                className: "wb-sync-excluded-item" + (warn ? " is-warn" : ""),
+                title: fill(t("sync_excluded_hint"), { kind }),
+                children: [
+                  jsx2.jsx("span", { className: "wb-sync-excluded-name", children: item.name }),
+                  jsx2.jsx("span", { className: "wb-sync-excluded-badge", children: kind })
+                ]
+              }, (item.domainId || "") + "/" + item.name);
+            }) })
+          }) : null,
+          !rows.length ? jsx2.jsx("div", { className: "wb-msg", children: t("sync_no_conflicts") }) : null
+        ] });
+      }
+      return { SyncPanel, ConflictRow, deltaCell, deltaTotals, deltaText, mergeSyncRows, scheduleText };
+    };
   }
 });
 
-// packages/shell/client/chrome/system-pages.cjs
-var require_system_pages = __commonJS({
-  "packages/shell/client/chrome/system-pages.cjs"(exports2, module2) {
+// packages/shell/client/chrome/system-tabs.cjs
+var require_system_tabs = __commonJS({
+  "packages/shell/client/chrome/system-tabs.cjs"(exports2, module2) {
     "use strict";
-    function actionsPage(deps) {
-      return require_actions_wide().actionsWide(deps);
+    module2.exports = function createSystemTabs(react2, jsx2, useApi2) {
+      var BackupTab2 = require_backup_tab()(react2, jsx2).BackupTab;
+      var SyncPanelMod = require_sync_panel()(react2, jsx2);
+      return { BackupTab: BackupTab2, ConflictRow: SyncPanelMod.ConflictRow, deltaCell: SyncPanelMod.deltaCell, deltaTotals: SyncPanelMod.deltaTotals, deltaText: SyncPanelMod.deltaText };
+    };
+  }
+});
+
+// packages/shell/client/host/keyboard.cjs
+var require_keyboard = __commonJS({
+  "packages/shell/client/host/keyboard.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var VAR = "--wb-kb";
+    var MIN_INSET = 80;
+    var FOCUS_DELAY = 90;
+    var state = { inset: 0 };
+    function current() {
+      return state.inset;
     }
-    function manageCards(deps) {
-      var t = deps.t;
-      var card = deps.systemCard;
-      return [
-        card("roles", "角", t("tab_roles"), t("roles_desc")),
-        // 「列表」「审计」两个页签共用一张卡：路由仍是 actions（旧书签有效），默认落在「列表」。
-        card("actions", "A", t("tab_action"), t("action_desc")),
-        card("queue", "队", t("tab_queue"), t("queue_desc")),
-        card("automation", "自", t("tab_automation"), t("automation_desc")),
-        card("resources", "资", t("tab_resources"), t("resources_desc")),
-        card("views", "视", t("tab_views"), t("views_desc")),
-        // 「数据」一张卡里含「浏览」「数据备份」两个页签，不再单独出备份入口。
-        card("data", "数", t("tab_data"), t("data_desc")),
-        card("config", "配", t("tab_config"), t("config_desc")),
-        // 主题页是新页：只读当前生效 token + 页内预览，仓库暂无主题切换代码（设计稿 R3）。
-        card("theme", "题", t("tab_theme"), t("theme_desc")),
-        card("account", "账", t("tab_account"), t("account_desc"))
+    function measureInset(view) {
+      if (!view) return 0;
+      var vv = view.visualViewport;
+      if (!vv) return 0;
+      var layout = Number(view.innerHeight) || 0;
+      var visible = Number(vv.height) || 0;
+      if (!layout || !visible) return 0;
+      var gap = Math.round(layout - visible - (Number(vv.offsetTop) || 0));
+      return gap >= MIN_INSET ? gap : 0;
+    }
+    function isTextField(node) {
+      if (!node || typeof node !== "object") return false;
+      if (node.isContentEditable === true) return true;
+      var tag = String(node.tagName || "").toUpperCase();
+      if (tag === "TEXTAREA" || tag === "SELECT") return true;
+      if (tag !== "INPUT") return false;
+      var type = String(node.type || "text").toLowerCase();
+      return ["text", "search", "email", "url", "tel", "password", "number", "date", "datetime-local", "month", "week", "time"].indexOf(type) >= 0;
+    }
+    function writeVar(doc, px) {
+      try {
+        var root = doc && doc.documentElement;
+        if (!root || !root.style) return false;
+        if (px > 0) root.style.setProperty(VAR, px + "px");
+        else root.style.removeProperty(VAR);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+    function setInset(px, doc) {
+      var next = Math.max(0, Math.round(Number(px) || 0));
+      state.inset = next;
+      writeVar(doc || (typeof document === "undefined" ? null : document), next);
+      return next;
+    }
+    function scrollableAncestors(node) {
+      var out = [];
+      var cur = node && node.parentElement;
+      while (cur) {
+        var style = null;
+        try {
+          style = typeof window !== "undefined" && window.getComputedStyle ? window.getComputedStyle(cur) : null;
+        } catch (e) {
+          style = null;
+        }
+        var overflow = style ? style.overflowY : "";
+        if ((overflow === "auto" || overflow === "scroll" || overflow === "overlay") && cur.scrollHeight > cur.clientHeight + 1) out.push(cur);
+        cur = cur.parentElement;
+      }
+      return out;
+    }
+    function useKeyboardAvoidance() {
+      React.useEffect(function() {
+        var doc = typeof document === "undefined" ? null : document;
+        var view = typeof window === "undefined" ? null : window;
+        if (!doc || !view) return void 0;
+        var saved = null;
+        var timer = null;
+        var frame = null;
+        var vv = view.visualViewport || null;
+        function focusedField() {
+          var el = doc.activeElement;
+          return isTextField(el) ? el : null;
+        }
+        function remember(field) {
+          if (saved || !field) return;
+          saved = scrollableAncestors(field).map(function(node) {
+            return { node, top: node.scrollTop, left: node.scrollLeft };
+          });
+        }
+        function restore() {
+          var list = saved || [];
+          saved = null;
+          list.forEach(function(item) {
+            if (!item.node || item.node.isConnected === false) return;
+            item.node.scrollTop = item.top;
+            item.node.scrollLeft = item.left;
+          });
+        }
+        function reveal(field) {
+          if (!field || typeof field.scrollIntoView !== "function") return;
+          try {
+            field.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+          } catch (e) {
+            try {
+              field.scrollIntoView();
+            } catch (e2) {
+            }
+          }
+        }
+        function apply() {
+          var next = measureInset(view);
+          if (next === state.inset) return;
+          var wasOpen = state.inset > 0;
+          setInset(next, doc);
+          if (next > 0 && !wasOpen) remember(focusedField());
+          if (next === 0 && wasOpen) restore();
+          var field = next > 0 ? focusedField() : null;
+          if (!field) return;
+          if (frame !== null) {
+            if (typeof view.cancelAnimationFrame === "function") view.cancelAnimationFrame(frame);
+            else clearTimeout(frame);
+          }
+          var run = function() {
+            frame = null;
+            reveal(field);
+          };
+          frame = typeof view.requestAnimationFrame === "function" ? view.requestAnimationFrame(run) : setTimeout(run, 16);
+        }
+        function onFocusIn(event) {
+          var field = isTextField(event && event.target) ? event.target : null;
+          if (!field) return;
+          if (state.inset === 0) saved = null;
+          remember(field);
+          if (timer !== null) clearTimeout(timer);
+          timer = setTimeout(function() {
+            timer = null;
+            if (state.inset > 0) reveal(field);
+          }, FOCUS_DELAY);
+        }
+        var canListen = function(target, method) {
+          return Boolean(target) && typeof target[method] === "function";
+        };
+        var listen = function(target, type, handler, capture) {
+          if (canListen(target, "addEventListener")) target.addEventListener(type, handler, capture);
+        };
+        var unlisten = function(target, type, handler, capture) {
+          if (canListen(target, "removeEventListener")) target.removeEventListener(type, handler, capture);
+        };
+        var watchDoc = canListen(doc, "addEventListener");
+        listen(doc, "focusin", onFocusIn, true);
+        listen(vv, "resize", apply);
+        listen(vv, "scroll", apply);
+        listen(view, "resize", apply);
+        listen(view, "orientationchange", apply);
+        apply();
+        return function() {
+          if (watchDoc) unlisten(doc, "focusin", onFocusIn, true);
+          unlisten(vv, "resize", apply);
+          unlisten(vv, "scroll", apply);
+          unlisten(view, "resize", apply);
+          unlisten(view, "orientationchange", apply);
+          if (timer !== null) clearTimeout(timer);
+          if (frame !== null) {
+            if (typeof view.cancelAnimationFrame === "function") view.cancelAnimationFrame(frame);
+            else clearTimeout(frame);
+          }
+          setInset(0, doc);
+        };
+      }, []);
+    }
+    module2.exports = {
+      VAR,
+      MIN_INSET,
+      current,
+      measureInset,
+      isTextField,
+      scrollableAncestors,
+      setInset,
+      useKeyboardAvoidance
+    };
+  }
+});
+
+// packages/shell/client/host/display.cjs
+var require_display = __commonJS({
+  "packages/shell/client/host/display.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var variants = require_display_variants();
+    var keyboard = require_keyboard();
+    var latest = null;
+    var QUERIES = null;
+    function queries() {
+      if (QUERIES) return QUERIES;
+      var create = function(text) {
+        try {
+          return typeof window.matchMedia === "function" ? window.matchMedia(text) : null;
+        } catch (e) {
+          return null;
+        }
+      };
+      QUERIES = {
+        coarse: create("(pointer: coarse)"),
+        none: create("(pointer: none)"),
+        hover: create("(hover: hover)")
+      };
+      return QUERIES;
+    }
+    function platformOf() {
+      try {
+        var marked = document.documentElement && document.documentElement.dataset && document.documentElement.dataset.platform;
+        if (marked) return marked;
+      } catch (e) {
+      }
+      var ua = "";
+      try {
+        ua = String(navigator && navigator.userAgent || "");
+      } catch (e) {
+        return "web";
+      }
+      if (/Android/i.test(ua)) return "android";
+      if (/iPhone|iPad|iPod/i.test(ua)) return "ios";
+      if (/Macintosh/i.test(ua)) return "darwin";
+      if (/Windows/i.test(ua)) return "win32";
+      if (/Linux/i.test(ua)) return "linux";
+      return "web";
+    }
+    var safeProbe = null;
+    function readSafeArea() {
+      var zero = { top: 0, right: 0, bottom: 0, left: 0 };
+      try {
+        if (!safeProbe) {
+          safeProbe = document.createElement("div");
+          safeProbe.setAttribute("aria-hidden", "true");
+          safeProbe.style.cssText = "position:fixed;top:0;left:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)";
+          document.body.appendChild(safeProbe);
+        }
+        var style = window.getComputedStyle(safeProbe);
+        var pick = function(name) {
+          return Math.round(parseFloat(style[name]) || 0);
+        };
+        return { top: pick("paddingTop"), right: pick("paddingRight"), bottom: pick("paddingBottom"), left: pick("paddingLeft") };
+      } catch (e) {
+        return zero;
+      }
+    }
+    function envFacts() {
+      var q = queries();
+      var pointer = q.coarse && q.coarse.matches ? "coarse" : q.none && q.none.matches ? "none" : "fine";
+      return {
+        pointer,
+        hover: Boolean(q.hover && q.hover.matches),
+        platform: platformOf(),
+        safe: readSafeArea()
+      };
+    }
+    function boxOf(element) {
+      if (!element) {
+        var doc = document.documentElement;
+        return { width: doc ? doc.clientWidth : 0, height: doc ? doc.clientHeight : 0 };
+      }
+      if (typeof element.getBoundingClientRect === "function") {
+        var rect = element.getBoundingClientRect();
+        if (rect.width || rect.height) return { width: rect.width, height: rect.height };
+      }
+      return { width: element.clientWidth || 0, height: element.clientHeight || 0 };
+    }
+    function applyVars(node, display, inset) {
+      if (!node || !node.style || typeof node.style.setProperty !== "function") return;
+      var visible = Math.max(0, Math.round(display.height - (inset || 0)));
+      node.style.setProperty("--wb-vw", display.width + "px");
+      node.style.setProperty("--wb-vh", visible + "px");
+      node.style.setProperty("--wb-ar", String(display.aspect));
+      node.style.setProperty("--wb-safe-top", (display.safe.top || 0) + "px");
+      node.style.setProperty("--wb-safe-right", (display.safe.right || 0) + "px");
+      node.style.setProperty("--wb-safe-bottom", (display.safe.bottom || 0) + "px");
+      node.style.setProperty("--wb-safe-left", (display.safe.left || 0) + "px");
+    }
+    function paint(element, display, viewport) {
+      if (!display) return;
+      var density = densityOf(display);
+      var inset = viewport && typeof viewport.keyboard === "number" ? viewport.keyboard : keyboard.current();
+      try {
+        if (element) {
+          applyVars(element, display, inset);
+          writeFacts(element, display, density);
+        }
+        if (typeof document !== "undefined" && document.documentElement && document.documentElement !== element) {
+          applyVars(document.documentElement, display, inset);
+          writeFacts(document.documentElement, display, density);
+        }
+      } catch (e) {
+      }
+    }
+    var LT_BREAKS = [420, 480, 600, 640, 720, 760, 860, 900, 1024, 1100, 1180, 1440];
+    function writeFacts(element, display, density) {
+      var data = element.dataset || (element.dataset = {});
+      data.wbPointer = display.pointer;
+      data.wbHover = display.hover ? "hover" : "none";
+      data.wbOrient = display.orientation === "landscape" ? "landscape" : display.orientation === "square" ? "square" : "portrait";
+      data.wbW = String(display.width);
+      data.wbDensity = density;
+      if (variants.isCompact(display)) data.wbCompact = "";
+      else delete data.wbCompact;
+      for (var i = 0; i < LT_BREAKS.length; i++) {
+        var br = LT_BREAKS[i];
+        if (display.width < br) data["wbLt" + br] = "";
+        else delete data["wbLt" + br];
+      }
+    }
+    function useDisplay(elementRef, fallbackRef) {
+      var initial = React.useState(function() {
+        return variants.describeFromBox(
+          boxOf(
+            elementRef && elementRef.current || fallbackRef && fallbackRef.current || (typeof document !== "undefined" && document.querySelector ? document.querySelector(".wb-root") : null)
+          ),
+          envFacts()
+        );
+      });
+      var display = initial[0], setDisplay = initial[1];
+      React.useEffect(function() {
+        var observed = null;
+        var retry = null;
+        var pending = null;
+        var tries = 0;
+        var MAX_TRIES = 120;
+        function current() {
+          return elementRef && elementRef.current || fallbackRef && fallbackRef.current || (typeof document !== "undefined" && document.querySelector ? document.querySelector(".wb-root") : null) || null;
+        }
+        function remeasure() {
+          var element = current();
+          var box = boxOf(element);
+          box = padBox(box, keyboard.current());
+          var next = variants.describeFromBox(box, envFacts());
+          var changed = !latest || variants.displayCacheKey(latest) !== variants.displayCacheKey(next);
+          latest = next;
+          paint(element, next);
+          if (changed) setDisplay(next);
+          if (element && element !== observed && observer) {
+            observed = element;
+            observer.observe(element);
+          }
+        }
+        function schedule() {
+          if (pending !== null) return;
+          pending = setTimeout(function() {
+            pending = null;
+            remeasure();
+          }, 16);
+        }
+        function retryUntilObserved() {
+          if (observed || tries >= MAX_TRIES) {
+            retry = null;
+            return;
+          }
+          tries += 1;
+          remeasure();
+          retry = setTimeout(retryUntilObserved, 16);
+        }
+        remeasure();
+        var observer = null;
+        if (typeof ResizeObserver === "function") {
+          observer = new ResizeObserver(schedule);
+        }
+        if (!observed) retry = setTimeout(retryUntilObserved, 16);
+        var list = queries();
+        var media = [list.coarse, list.none, list.hover].filter(Boolean);
+        media.forEach(function(mq) {
+          if (mq.addEventListener) mq.addEventListener("change", schedule);
+          else if (mq.addListener) mq.addListener(schedule);
+        });
+        window.addEventListener("resize", schedule);
+        window.addEventListener("orientationchange", schedule);
+        return function() {
+          if (observer) observer.disconnect();
+          if (retry !== null) clearTimeout(retry);
+          media.forEach(function(mq) {
+            if (mq.removeEventListener) mq.removeEventListener("change", schedule);
+            else if (mq.removeListener) mq.removeListener(schedule);
+          });
+          window.removeEventListener("resize", schedule);
+          window.removeEventListener("orientationchange", schedule);
+        };
+      }, [elementRef]);
+      return display;
+    }
+    function padBox(box, inset) {
+      if (!box || !inset) return box;
+      if (!box.height) return box;
+      return Object.assign({}, box, { height: box.height + inset });
+    }
+    function snapshot() {
+      if (latest) return latest;
+      return variants.describeFromBox(boxOf(null), envFacts());
+    }
+    function densityOf(display) {
+      var d = display || {};
+      if (d.pointer === "coarse") return "comfortable";
+      if (typeof d.width === "number" && d.width >= 1024 && typeof d.height === "number" && d.height >= 700) return "compact";
+      return "comfortable";
+    }
+    module2.exports = {
+      LT_BREAKS,
+      useDisplay,
+      snapshot,
+      densityOf,
+      envFacts,
+      boxOf,
+      padBox,
+      paint
+    };
+  }
+});
+
+// packages/shell/client/pages/workbench/search.cjs
+var require_search = __commonJS({
+  "packages/shell/client/pages/workbench/search.cjs"(exports2, module2) {
+    "use strict";
+    module2.exports = function createSearchPanel(deps) {
+      var react2 = deps.react;
+      var jsx2 = deps.jsx;
+      var pickTitle2 = deps.pickTitle;
+      function SearchPanel2(props) {
+        var api = props.api;
+        var st = react2.useState("");
+        var rs = react2.useState([]);
+        var bs = react2.useState(false);
+        var es = react2.useState("");
+        var os = react2.useState(false);
+        var inputRef = react2.useRef(null);
+        var q = st[0];
+        var results = rs[0];
+        var loading = bs[0];
+        var error = es[0];
+        var open = os[0];
+        var t = props.t;
+        var lang = props.lang || "zh";
+        react2.useEffect(function() {
+          function onKey(e) {
+            if ((e.metaKey || e.ctrlKey) && String(e.key).toLowerCase() === "k") {
+              e.preventDefault();
+              os[1](true);
+              setTimeout(function() {
+                if (inputRef.current) inputRef.current.focus();
+              }, 0);
+            }
+            if (e.key === "Escape") os[1](false);
+          }
+          document.addEventListener("keydown", onKey);
+          return function() {
+            document.removeEventListener("keydown", onKey);
+          };
+        }, []);
+        react2.useEffect(function() {
+          var text = String(q || "").trim();
+          if (!text) {
+            rs[1]([]);
+            es[1]("");
+            return;
+          }
+          var alive = true;
+          bs[1](true);
+          es[1]("");
+          var timer = setTimeout(function() {
+            api.post("/domains/wb-shell/actions/search.query", { q: text, limit: 20 }).then(function(j) {
+              if (!alive) return;
+              var data = j && j.result || j || {};
+              rs[1](data.items || []);
+              if (data.partial) es[1](t("search_partial") + ": " + (data.failed || []).join("、"));
+            }).catch(function(e) {
+              if (alive) es[1](String(e && e.message || e));
+            }).then(function() {
+              if (alive) bs[1](false);
+            });
+          }, 220);
+          return function() {
+            alive = false;
+            clearTimeout(timer);
+          };
+        }, [q]);
+        function pick(hit) {
+          os[1](false);
+          st[1]("");
+          if (hit.url) {
+            window.open(hit.url, "_blank", "noopener,noreferrer");
+            return;
+          }
+          var addon = (props.addons || []).filter(function(a) {
+            return a.id === hit.domainId;
+          })[0];
+          if (addon) props.go("addon:" + addon.id + ":" + (hit.view || ""));
+        }
+        return jsx2.jsxs("div", { className: "wb-search-wrap", children: [
+          jsx2.jsxs("div", { className: "wb-search-bar", children: [
+            jsx2.jsx("span", { className: "wb-search-icon", children: "⌕" }),
+            jsx2.jsx("input", {
+              ref: inputRef,
+              className: "wb-search-input",
+              value: q,
+              placeholder: t("search_placeholder"),
+              onFocus: function() {
+                os[1](true);
+              },
+              onChange: function(e) {
+                st[1](e.target.value);
+                os[1](true);
+              },
+              onKeyDown: function(e) {
+                if (e.key === "Enter" && results.length) pick(results[0]);
+              }
+            }),
+            jsx2.jsx("kbd", { className: "wb-search-kbd", children: "⌘K" })
+          ] }),
+          open && String(q || "").trim() ? jsx2.jsxs("div", { className: "wb-search-panel", children: [
+            loading ? jsx2.jsx("div", { className: "wb-search-empty", children: t("searching") }) : null,
+            error ? jsx2.jsx("div", { className: "wb-search-empty", children: error }) : null,
+            !loading && !error && results.length === 0 ? jsx2.jsx("div", { className: "wb-search-empty", children: t("search_none") }) : null,
+            results.map(function(hit) {
+              var addon = (props.addons || []).filter(function(a) {
+                return a.id === hit.domainId;
+              })[0];
+              var title = addon ? pickTitle2(addon.title, lang) || addon.id : hit.domainId;
+              return jsx2.jsxs("button", { type: "button", className: "wb-search-hit", onClick: function() {
+                pick(hit);
+              }, children: [
+                jsx2.jsx("span", { className: "wb-search-domain", children: title }),
+                jsx2.jsxs("span", { className: "wb-search-hit-main", children: [
+                  jsx2.jsx("span", { className: "wb-search-hit-title", children: pickTitle2(hit.title, lang) }),
+                  hit.snippet ? jsx2.jsx("span", { className: "wb-search-hit-snippet", children: hit.snippet }) : null
+                ] })
+              ] }, hit.domainId + ":" + hit.id);
+            })
+          ] }) : null
+        ] });
+      }
+      return SearchPanel2;
+    };
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/house.mjs
+var house_exports = {};
+__export(house_exports, {
+  __iconData: () => __iconData18,
+  default: () => House
+});
+var __iconData18, House;
+var init_house = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/house.mjs"() {
+    init_createLucideIcon();
+    __iconData18 = {
+      name: "house",
+      size: 24,
+      node: [
+        ["path", { d: "M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8", key: "5wwlr5" }],
+        [
+          "path",
+          {
+            d: "M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z",
+            key: "r6nss1"
+          }
+        ]
+      ],
+      aliases: ["home"]
+    };
+    __iconData18.node;
+    House = createLucideIcon(__iconData18);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/palette.mjs
+var palette_exports = {};
+__export(palette_exports, {
+  __iconData: () => __iconData19,
+  default: () => Palette
+});
+var __iconData19, Palette;
+var init_palette = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/palette.mjs"() {
+    init_createLucideIcon();
+    __iconData19 = {
+      name: "palette",
+      size: 24,
+      node: [
+        [
+          "path",
+          {
+            d: "M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z",
+            key: "e79jfc"
+          }
+        ],
+        ["circle", { cx: "13.5", cy: "6.5", r: ".5", fill: "currentColor", key: "1okk4w" }],
+        ["circle", { cx: "17.5", cy: "10.5", r: ".5", fill: "currentColor", key: "f64h9f" }],
+        ["circle", { cx: "6.5", cy: "12.5", r: ".5", fill: "currentColor", key: "qy21gx" }],
+        ["circle", { cx: "8.5", cy: "7.5", r: ".5", fill: "currentColor", key: "fotxhn" }]
+      ]
+    };
+    __iconData19.node;
+    Palette = createLucideIcon(__iconData19);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/user-cog.mjs
+var user_cog_exports = {};
+__export(user_cog_exports, {
+  __iconData: () => __iconData20,
+  default: () => UserCog
+});
+var __iconData20, UserCog;
+var init_user_cog = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/user-cog.mjs"() {
+    init_createLucideIcon();
+    __iconData20 = {
+      name: "user-cog",
+      size: 24,
+      node: [
+        ["path", { d: "M10 15H6a4 4 0 0 0-4 4v2", key: "1nfge6" }],
+        ["path", { d: "m14.305 16.53.923-.382", key: "1itpsq" }],
+        ["path", { d: "m15.228 13.852-.923-.383", key: "eplpkm" }],
+        ["path", { d: "m16.852 12.228-.383-.923", key: "13v3q0" }],
+        ["path", { d: "m16.852 17.772-.383.924", key: "1i8mnm" }],
+        ["path", { d: "m19.148 12.228.383-.923", key: "1q8j1v" }],
+        ["path", { d: "m19.53 18.696-.382-.924", key: "vk1qj3" }],
+        ["path", { d: "m20.772 13.852.924-.383", key: "n880s0" }],
+        ["path", { d: "m20.772 16.148.924.383", key: "1g6xey" }],
+        ["circle", { cx: "18", cy: "15", r: "3", key: "gjjjvw" }],
+        ["circle", { cx: "9", cy: "7", r: "4", key: "nufk8" }]
+      ]
+    };
+    __iconData20.node;
+    UserCog = createLucideIcon(__iconData20);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/shield-check.mjs
+var shield_check_exports = {};
+__export(shield_check_exports, {
+  __iconData: () => __iconData21,
+  default: () => ShieldCheck
+});
+var __iconData21, ShieldCheck;
+var init_shield_check = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/shield-check.mjs"() {
+    init_createLucideIcon();
+    __iconData21 = {
+      name: "shield-check",
+      size: 24,
+      node: [
+        [
+          "path",
+          {
+            d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
+            key: "oel41y"
+          }
+        ],
+        ["path", { d: "m9 12 2 2 4-4", key: "dzmm74" }]
+      ]
+    };
+    __iconData21.node;
+    ShieldCheck = createLucideIcon(__iconData21);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/inbox.mjs
+var inbox_exports = {};
+__export(inbox_exports, {
+  __iconData: () => __iconData22,
+  default: () => Inbox
+});
+var __iconData22, Inbox;
+var init_inbox = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/inbox.mjs"() {
+    init_createLucideIcon();
+    __iconData22 = {
+      name: "inbox",
+      size: 24,
+      node: [
+        ["polyline", { points: "22 12 16 12 14 15 10 15 8 12 2 12", key: "o97t9d" }],
+        [
+          "path",
+          {
+            d: "M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z",
+            key: "oot6mr"
+          }
+        ]
+      ]
+    };
+    __iconData22.node;
+    Inbox = createLucideIcon(__iconData22);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/zap.mjs
+var zap_exports = {};
+__export(zap_exports, {
+  __iconData: () => __iconData23,
+  default: () => Zap
+});
+var __iconData23, Zap;
+var init_zap = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/zap.mjs"() {
+    init_createLucideIcon();
+    __iconData23 = {
+      name: "zap",
+      size: 24,
+      node: [
+        [
+          "path",
+          {
+            d: "M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z",
+            key: "1v7up4"
+          }
+        ]
+      ]
+    };
+    __iconData23.node;
+    Zap = createLucideIcon(__iconData23);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hard-drive.mjs
+var hard_drive_exports = {};
+__export(hard_drive_exports, {
+  __iconData: () => __iconData24,
+  default: () => HardDrive
+});
+var __iconData24, HardDrive;
+var init_hard_drive = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hard-drive.mjs"() {
+    init_createLucideIcon();
+    __iconData24 = {
+      name: "hard-drive",
+      size: 24,
+      node: [
+        ["path", { d: "M10 16h.01", key: "1bzywj" }],
+        [
+          "path",
+          {
+            d: "M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z",
+            key: "18tbho"
+          }
+        ],
+        ["path", { d: "M21.946 12.013H2.054", key: "zqlbp7" }],
+        ["path", { d: "M6 16h.01", key: "1pmjb7" }]
+      ]
+    };
+    __iconData24.node;
+    HardDrive = createLucideIcon(__iconData24);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/package.mjs
+var package_exports = {};
+__export(package_exports, {
+  __iconData: () => __iconData25,
+  default: () => Package
+});
+var __iconData25, Package;
+var init_package = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/package.mjs"() {
+    init_createLucideIcon();
+    __iconData25 = {
+      name: "package",
+      size: 24,
+      node: [
+        [
+          "path",
+          {
+            d: "M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z",
+            key: "1a0edw"
+          }
+        ],
+        ["path", { d: "M12 22V12", key: "d0xqtd" }],
+        ["polyline", { points: "3.29 7 12 12 20.71 7", key: "ousv84" }],
+        ["path", { d: "m7.5 4.27 9 5.15", key: "1c824w" }]
+      ]
+    };
+    __iconData25.node;
+    Package = createLucideIcon(__iconData25);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layout-grid.mjs
+var layout_grid_exports = {};
+__export(layout_grid_exports, {
+  __iconData: () => __iconData26,
+  default: () => LayoutGrid
+});
+var __iconData26, LayoutGrid;
+var init_layout_grid = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layout-grid.mjs"() {
+    init_createLucideIcon();
+    __iconData26 = {
+      name: "layout-grid",
+      size: 24,
+      node: [
+        ["rect", { width: "7", height: "7", x: "3", y: "3", rx: "1", key: "1g98yp" }],
+        ["rect", { width: "7", height: "7", x: "14", y: "3", rx: "1", key: "6d4xhi" }],
+        ["rect", { width: "7", height: "7", x: "14", y: "14", rx: "1", key: "nxv5o0" }],
+        ["rect", { width: "7", height: "7", x: "3", y: "14", rx: "1", key: "1bb6yr" }]
+      ]
+    };
+    __iconData26.node;
+    LayoutGrid = createLucideIcon(__iconData26);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/database.mjs
+var database_exports = {};
+__export(database_exports, {
+  __iconData: () => __iconData27,
+  default: () => Database
+});
+var __iconData27, Database;
+var init_database = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/database.mjs"() {
+    init_createLucideIcon();
+    __iconData27 = {
+      name: "database",
+      size: 24,
+      node: [
+        ["ellipse", { cx: "12", cy: "5", rx: "9", ry: "3", key: "msslwz" }],
+        ["path", { d: "M3 5V19A9 3 0 0 0 21 19V5", key: "1wlel7" }],
+        ["path", { d: "M3 12A9 3 0 0 0 21 12", key: "mv7ke4" }]
+      ]
+    };
+    __iconData27.node;
+    Database = createLucideIcon(__iconData27);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/sliders-horizontal.mjs
+var sliders_horizontal_exports = {};
+__export(sliders_horizontal_exports, {
+  __iconData: () => __iconData28,
+  default: () => SlidersHorizontal
+});
+var __iconData28, SlidersHorizontal;
+var init_sliders_horizontal = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/sliders-horizontal.mjs"() {
+    init_createLucideIcon();
+    __iconData28 = {
+      name: "sliders-horizontal",
+      size: 24,
+      node: [
+        ["path", { d: "M10 5H3", key: "1qgfaw" }],
+        ["path", { d: "M12 19H3", key: "yhmn1j" }],
+        ["path", { d: "M14 3v4", key: "1sua03" }],
+        ["path", { d: "M16 17v4", key: "1q0r14" }],
+        ["path", { d: "M21 12h-9", key: "1o4lsq" }],
+        ["path", { d: "M21 19h-5", key: "1rlt1p" }],
+        ["path", { d: "M21 5h-7", key: "1oszz2" }],
+        ["path", { d: "M8 10v4", key: "tgpxqk" }],
+        ["path", { d: "M8 12H3", key: "a7s4jb" }]
+      ]
+    };
+    __iconData28.node;
+    SlidersHorizontal = createLucideIcon(__iconData28);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/scroll-text.mjs
+var scroll_text_exports = {};
+__export(scroll_text_exports, {
+  __iconData: () => __iconData29,
+  default: () => ScrollText
+});
+var __iconData29, ScrollText;
+var init_scroll_text = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/scroll-text.mjs"() {
+    init_createLucideIcon();
+    __iconData29 = {
+      name: "scroll-text",
+      size: 24,
+      node: [
+        ["path", { d: "M15 12h-5", key: "r7krc0" }],
+        ["path", { d: "M15 8h-5", key: "1khuty" }],
+        ["path", { d: "M19 17V5a2 2 0 0 0-2-2H4", key: "zz82l3" }],
+        [
+          "path",
+          {
+            d: "M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3",
+            key: "1ph1d7"
+          }
+        ]
+      ]
+    };
+    __iconData29.node;
+    ScrollText = createLucideIcon(__iconData29);
+  }
+});
+
+// packages/shell/client/host/host-icons.cjs
+var require_host_icons = __commonJS({
+  "packages/shell/client/host/host-icons.cjs"(exports2, module2) {
+    "use strict";
+    var ICONS = {
+      // 首页与主题页是 内置页里最早进注册表的两页，图标一直缺登记，
+      // 导致视图总览与「工作台管理」卡只看得到标题首字母。这里补齐后，
+      // 两处都按路由 id 取图标，不再有任何一处走首字母兜底。
+      home: (init_house(), __toCommonJS(house_exports)).default,
+      theme: (init_palette(), __toCommonJS(palette_exports)).default,
+      roles: (init_user_cog(), __toCommonJS(user_cog_exports)).default,
+      actions: (init_shield_check(), __toCommonJS(shield_check_exports)).default,
+      queue: (init_inbox(), __toCommonJS(inbox_exports)).default,
+      automation: (init_zap(), __toCommonJS(zap_exports)).default,
+      resources: (init_hard_drive(), __toCommonJS(hard_drive_exports)).default,
+      addons: (init_package(), __toCommonJS(package_exports)).default,
+      views: (init_layout_grid(), __toCommonJS(layout_grid_exports)).default,
+      data: (init_database(), __toCommonJS(database_exports)).default,
+      config: (init_sliders_horizontal(), __toCommonJS(sliders_horizontal_exports)).default,
+      audit: (init_scroll_text(), __toCommonJS(scroll_text_exports)).default,
+      account: (init_refresh_cw(), __toCommonJS(refresh_cw_exports)).default
+    };
+    function hostIcon(key) {
+      return key && ICONS[key] || null;
+    }
+    module2.exports = { ICONS, hostIcon };
+  }
+});
+
+// packages/shell/client/pages/home/home-categories.cjs
+var require_home_categories = __commonJS({
+  "packages/shell/client/pages/home/home-categories.cjs"(exports2, module2) {
+    "use strict";
+    var pickTitle2 = require_title_text().pickTitle;
+    function categoryTitle(cat, t, lang) {
+      var key = "cat_" + String(cat && cat.id);
+      var text = typeof t === "function" ? t(key) : key;
+      if (text && text !== key) return text;
+      return pickTitle2(cat && cat.title, lang) || String(cat && cat.id || "");
+    }
+    function homeGroups(categories, list, t, lang) {
+      var cats = Array.isArray(categories) ? categories : null;
+      if (!cats || !cats.length) return null;
+      var known = {};
+      var fallbackId = "";
+      cats.forEach(function(c) {
+        if (!c || !c.id) return;
+        known[c.id] = true;
+        if (c.fallback && !fallbackId) fallbackId = c.id;
+      });
+      if (!fallbackId) fallbackId = cats[cats.length - 1].id;
+      var bucket = {};
+      cats.forEach(function(c) {
+        if (c && c.id) bucket[c.id] = [];
+      });
+      (Array.isArray(list) ? list : []).forEach(function(a) {
+        var id = a && typeof a.category === "string" && known[a.category] ? a.category : fallbackId;
+        (bucket[id] || (bucket[id] = [])).push(a);
+      });
+      var groups = [];
+      cats.forEach(function(c) {
+        var items = bucket[c.id] || [];
+        if (!items.length) return;
+        groups.push({ id: c.id, title: categoryTitle(c, t, lang), count: items.length, items });
+      });
+      return groups;
+    }
+    function homeSection(jsx2, categories, list, opts) {
+      var groups = homeGroups(categories, list, opts.t, opts.lang);
+      if (!groups) return jsx2.jsx("div", { className: "wb-home-grid", children: list.map(opts.addonCard) });
+      return jsx2.jsx("div", {
+        className: "wb-home-cats",
+        children: groups.map(function(g) {
+          return jsx2.jsxs("section", {
+            className: "wb-home-cat",
+            children: [
+              jsx2.jsxs("div", {
+                className: "wb-home-cat-head",
+                children: [
+                  jsx2.jsx("h3", { children: pickTitle2(g.title, opts.lang) }),
+                  jsx2.jsx("span", { className: "wb-home-cat-count", children: g.count })
+                ]
+              }),
+              jsx2.jsx("div", { className: "wb-home-grid", children: g.items.map(opts.addonCard) })
+            ]
+          }, g.id);
+        })
+      });
+    }
+    module2.exports = {
+      homeGroups,
+      categoryTitle,
+      pickTitle: pickTitle2,
+      homeSection
+    };
+  }
+});
+
+// packages/shell/client/pages/home/home-layout.cjs
+var require_home_layout = __commonJS({
+  "packages/shell/client/pages/home/home-layout.cjs"(exports2, module2) {
+    "use strict";
+    var homeCategories = require_home_categories();
+    var MAX_PINS = 3;
+    function densityOfMode(mode) {
+      return mode === "list" || mode === "small" ? "D1" : "D2";
+    }
+    function rootClass(base, transparent) {
+      return transparent === false ? base : base + " wb-home-transparent";
+    }
+    function parseIds(value) {
+      var raw = value;
+      if (typeof raw === "string") {
+        try {
+          raw = JSON.parse(raw);
+        } catch (e) {
+          raw = [];
+        }
+      }
+      if (!Array.isArray(raw)) return [];
+      var seen = {};
+      var out = [];
+      raw.forEach(function(item) {
+        var id = typeof item === "string" ? item : "";
+        if (!id || seen[id]) return;
+        seen[id] = true;
+        out.push(id);
+      });
+      return out;
+    }
+    function keyOf(item) {
+      return String(item && item.id || "");
+    }
+    function sortByOrder(list, order) {
+      var index = {};
+      parseIds(order).forEach(function(id, position) {
+        index[id] = position;
+      });
+      return list.map(function(item, position) {
+        return { item, position, rank: index[keyOf(item)] };
+      }).sort(function(a, b) {
+        var ra = a.rank === void 0 ? Infinity : a.rank;
+        var rb = b.rank === void 0 ? Infinity : b.rank;
+        return ra === rb ? a.position - b.position : ra - rb;
+      }).map(function(entry) {
+        return entry.item;
+      });
+    }
+    function moveKey(order, from, to) {
+      var list = parseIds(order);
+      if (from < 0 || to < 0 || from >= list.length || to >= list.length || from === to) return list;
+      var next = list.slice();
+      var moved = next.splice(from, 1)[0];
+      next.splice(to, 0, moved);
+      return next;
+    }
+    function togglePin(pins, id) {
+      var list = parseIds(pins);
+      var at = list.indexOf(id);
+      if (at >= 0) {
+        list.splice(at, 1);
+        return list;
+      }
+      if (list.length >= MAX_PINS) return list;
+      return list.concat([id]);
+    }
+    function applyLayout(addons, categories, options, t, lang) {
+      var list = Array.isArray(addons) ? addons.slice() : [];
+      var pins = parseIds(options && options.pins);
+      var order = parseIds(options && options.order);
+      var sorted = sortByOrder(list, order);
+      var byId = {};
+      sorted.forEach(function(item) {
+        byId[keyOf(item)] = item;
+      });
+      var pinned = pins.map(function(id) {
+        return byId[id];
+      }).filter(Boolean).slice(0, MAX_PINS);
+      var pinnedIds = {};
+      pinned.forEach(function(item) {
+        pinnedIds[keyOf(item)] = true;
+      });
+      var rest = sorted.filter(function(item) {
+        return !pinnedIds[keyOf(item)];
+      });
+      var groups = homeCategories.homeGroups(categories, rest, t, lang);
+      return {
+        pinned,
+        // 无栏目定义（或栏目全空）时给一个兜底组：CardList 只认 groups，不能再退回平铺。
+        groups: groups && groups.length ? groups : rest.length ? [{ id: "all", key: "all", title: t("title"), count: rest.length, items: rest }] : [],
+        items: rest,
+        pins: pinned.map(keyOf)
+      };
+    }
+    module2.exports = {
+      MAX_PINS,
+      densityOfMode,
+      rootClass,
+      parseIds,
+      sortByOrder,
+      moveKey,
+      togglePin,
+      applyLayout
+    };
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/grid-3x3.mjs
+var grid_3x3_exports = {};
+__export(grid_3x3_exports, {
+  __iconData: () => __iconData30,
+  default: () => Grid3x3
+});
+var __iconData30, Grid3x3;
+var init_grid_3x3 = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/grid-3x3.mjs"() {
+    init_createLucideIcon();
+    __iconData30 = {
+      name: "grid-3x3",
+      size: 24,
+      node: [
+        ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", key: "afitv7" }],
+        ["path", { d: "M3 9h18", key: "1pudct" }],
+        ["path", { d: "M3 15h18", key: "5xshup" }],
+        ["path", { d: "M9 3v18", key: "fh3hqa" }],
+        ["path", { d: "M15 3v18", key: "14nvp0" }]
+      ],
+      aliases: ["grid", "grid-3-x-3"]
+    };
+    __iconData30.node;
+    Grid3x3 = createLucideIcon(__iconData30);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layout-list.mjs
+var layout_list_exports = {};
+__export(layout_list_exports, {
+  __iconData: () => __iconData31,
+  default: () => LayoutList
+});
+var __iconData31, LayoutList;
+var init_layout_list = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layout-list.mjs"() {
+    init_createLucideIcon();
+    __iconData31 = {
+      name: "layout-list",
+      size: 24,
+      node: [
+        ["rect", { width: "7", height: "7", x: "3", y: "3", rx: "1", key: "1g98yp" }],
+        ["rect", { width: "7", height: "7", x: "3", y: "14", rx: "1", key: "1bb6yr" }],
+        ["path", { d: "M14 4h7", key: "3xa0d5" }],
+        ["path", { d: "M14 9h7", key: "1icrd9" }],
+        ["path", { d: "M14 15h7", key: "1mj8o2" }],
+        ["path", { d: "M14 20h7", key: "11slyb" }]
+      ]
+    };
+    __iconData31.node;
+    LayoutList = createLucideIcon(__iconData31);
+  }
+});
+
+// packages/shell/client/pages/home/home-cards.cjs
+var require_home_cards = __commonJS({
+  "packages/shell/client/pages/home/home-cards.cjs"(exports2, module2) {
+    "use strict";
+    var HomeLayout = require_home_layout();
+    var MODES = ["standard", "small", "list"];
+    var STORE_KEY = "wb.home.cardMode";
+    var ICONS = {
+      standard: (init_layout_grid(), __toCommonJS(layout_grid_exports)).default,
+      small: (init_grid_3x3(), __toCommonJS(grid_3x3_exports)).default,
+      list: (init_layout_list(), __toCommonJS(layout_list_exports)).default
+    };
+    var LABELS = { standard: "mode_standard", small: "mode_small", list: "mode_list" };
+    function storageOf() {
+      return typeof window !== "undefined" && window ? window.localStorage : null;
+    }
+    function normalizeMode(raw) {
+      return MODES.indexOf(raw) >= 0 ? raw : "standard";
+    }
+    function readStoredMode() {
+      var storage = storageOf();
+      if (!storage) return null;
+      try {
+        var raw = storage.getItem(STORE_KEY);
+        return MODES.indexOf(raw) >= 0 ? raw : null;
+      } catch (e) {
+        return null;
+      }
+    }
+    var MIGRATED_KEY = "wb.home.cardModeMigrated";
+    function needsMigration() {
+      var storage = storageOf();
+      if (!storage) return false;
+      try {
+        return storage.getItem(MIGRATED_KEY) !== "1";
+      } catch (e) {
+        return false;
+      }
+    }
+    function markMigrated() {
+      var storage = storageOf();
+      if (!storage) return;
+      try {
+        storage.setItem(MIGRATED_KEY, "1");
+      } catch (e) {
+      }
+    }
+    function readMode() {
+      try {
+        var store = typeof window !== "undefined" && window ? window.localStorage : null;
+        return normalizeMode(store ? store.getItem(STORE_KEY) : null);
+      } catch (e) {
+        return "standard";
+      }
+    }
+    function writeMode(mode) {
+      try {
+        var store = typeof window !== "undefined" && window ? window.localStorage : null;
+        if (store) store.setItem(STORE_KEY, normalizeMode(mode));
+      } catch (e) {
+      }
+    }
+    function modeSwitch(props) {
+      var jsx2 = props.jsx;
+      var t = props.t;
+      return jsx2.jsx("div", {
+        className: "wb-hero-modes",
+        role: "group",
+        "aria-label": t("card_mode"),
+        children: MODES.map(function(id) {
+          var Icon2 = ICONS[id];
+          var on = id === props.mode;
+          return jsx2.jsx("button", {
+            key: id,
+            type: "button",
+            // 选中态用 aria-pressed 表达，不再加 .on：.wb-tab.on 是视图页签的语义，
+            // 复用会让「当前视图页签」这类选择器误判到这个控件上。
+            className: "wb-tab wb-hero-mode",
+            "aria-pressed": on,
+            title: t(LABELS[id]),
+            "aria-label": t(LABELS[id]),
+            onClick: function() {
+              props.onPick(id);
+            },
+            children: jsx2.jsx(Icon2, { size: 15, strokeWidth: 1.9, "aria-hidden": "true" })
+          }, id);
+        })
+      });
+    }
+    function addonCard(props, a) {
+      var jsx2 = props.jsx;
+      var m = props.registry.get(a.id);
+      var v = m && m.views && m.views[0] || a.views && a.views[0] || null;
+      var title = props.pickTitle(a.title, props.lang) || props.pickTitle(v && v.title, props.lang) || a.id;
+      return jsx2.jsxs("button", {
+        type: "button",
+        key: a.id,
+        className: "wb-home-card" + (a.error ? " dim" : ""),
+        // small 态只剩名称，说明与被隐藏的版本另放进 title，保证悬停/读屏仍能拿到
+        title: a.description ? title + " · " + a.description : title,
+        onClick: function() {
+          props.openAddon(a);
+        },
+        children: [
+          jsx2.jsxs("div", { className: "wb-home-top", children: [
+            jsx2.jsx("span", { className: "wb-home-icon", children: props.cardIcon(a.id, props.pickTitle(a.title, props.lang) || title) }),
+            props.dense ? null : jsx2.jsx("span", { className: "wb-badge", children: "v" + (a.version || "?") })
+          ] }),
+          jsx2.jsx("div", { className: "wb-home-title", children: title }),
+          a.description && !props.dense ? jsx2.jsx("div", { className: "wb-home-desc", children: a.description }) : null,
+          a.error ? jsx2.jsx("div", { className: "wb-err", children: props.t("addon_error") + ": " + a.error }) : null
+        ]
+      }, a.id);
+    }
+    function systemCard(props, key, icon, title, desc) {
+      var jsx2 = props.jsx;
+      return jsx2.jsxs("button", {
+        type: "button",
+        key,
+        className: "wb-home-card",
+        title: desc ? title + " · " + desc : title,
+        onClick: function() {
+          props.go(key);
+        },
+        children: [
+          jsx2.jsxs("div", { className: "wb-home-top", children: [
+            jsx2.jsx("span", { className: "wb-home-icon", children: props.cardIcon(key, icon) })
+          ] }),
+          jsx2.jsx("div", { className: "wb-home-title", children: title }),
+          props.dense ? null : jsx2.jsx("div", { className: "wb-home-desc", children: desc })
+        ]
+      }, key);
+    }
+    function homeCards(props) {
+      var jsx2 = props.jsx;
+      var t = props.t;
+      var mode = normalizeMode(props.mode);
+      var pick = props.onPick;
+      var cardDeps = {
+        jsx: jsx2,
+        t,
+        lang: props.lang,
+        registry: props.registry,
+        pickTitle: props.pickTitle,
+        cardIcon: props.cardIcon,
+        openAddon: props.openAddon,
+        go: props.go,
+        // 紧凑态只留 icon + 名称：版本徽标与说明连节点都不渲染，读屏也不会念出来
+        dense: mode === "small"
+      };
+      var children = [
+        jsx2.jsxs("div", { className: "wb-hero", children: [
+          jsx2.jsxs("div", { children: [
+            jsx2.jsx("h2", { children: t("title") }),
+            jsx2.jsx("span", { className: "wb-tag", children: t("tagline") })
+          ] }),
+          jsx2.jsxs("div", { className: "wb-hero-right", children: [
+            modeSwitch({ jsx: jsx2, t, mode, onPick: pick }),
+            jsx2.jsx(props.CloudPill, { t, onOpen: function() {
+              props.go("account");
+            } })
+          ] })
+        ] }),
+        jsx2.jsx(props.Search, { api: props.api, addons: props.addons, go: props.go, t }),
+        props.addons.length ? props.homeSection(jsx2, props.categories, props.addons, {
+          t,
+          lang: props.lang,
+          addonCard: function(a) {
+            return addonCard(cardDeps, a);
+          }
+        }) : jsx2.jsx("div", { className: "wb-card", children: jsx2.jsx("div", { className: "wb-msg wb-empty-cta", children: t("no_installed") }) }),
+        jsx2.jsxs("div", { className: "wb-sec", children: [
+          jsx2.jsx("h3", { children: t("manage") }),
+          jsx2.jsx("span", { className: "wb-hint", children: t("home_hint") })
+        ] }),
+        jsx2.jsx("div", { className: "wb-home-grid manage", children: props.manageCards({
+          t,
+          systemCard: function(key, icon, title, desc) {
+            return systemCard(cardDeps, key, icon, title, desc);
+          }
+        }) })
       ];
+      return jsx2.jsx("div", {
+        className: HomeLayout.rootClass("wb-root wb-home mode-" + mode, props.transparent),
+        "data-card-mode": mode,
+        // 变体 id 由外壳裁决后传进来；宽档也写上，便于「当前命中哪一档」在本页可核对。
+        "data-wb-variant": props.variant || void 0,
+        children: jsx2.jsx("div", { className: "wb-inner", children })
+      });
     }
-    module2.exports = { actionsPage, manageCards };
-  }
-});
-
-// packages/shell/client/parts/title-text.cjs
-var require_title_text = __commonJS({
-  "packages/shell/client/parts/title-text.cjs"(exports2, module2) {
-    "use strict";
-    function pickTitle2(title, lang) {
-      if (!title) return "";
-      if (typeof title === "string") return title;
-      if (typeof title !== "object") return "";
-      return title[lang] || title.zh || title.en || "";
-    }
-    module2.exports = { pickTitle: pickTitle2 };
+    module2.exports = {
+      homeCards,
+      normalizeMode,
+      readMode,
+      writeMode,
+      readStoredMode,
+      needsMigration,
+      markMigrated,
+      MODES,
+      STORE_KEY
+    };
   }
 });
 
@@ -10801,178 +17832,6 @@ var require_config_pane = __commonJS({
   }
 });
 
-// packages/addons/lib/icon-toggle.cjs
-var require_icon_toggle = __commonJS({
-  "packages/addons/lib/icon-toggle.cjs"(exports2, module2) {
-    "use strict";
-    var ICON_TOGGLE_STYLES = [
-      ".wbctl-icon-toggle{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:26px;height:26px;padding:0;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--wb-muted);font:inherit;line-height:1;cursor:pointer;flex:none;opacity:.72;transition:background .12s ease,color .12s ease,border-color .12s ease,opacity .12s ease}",
-      ".wbctl-icon-toggle:hover:not(:disabled){opacity:1;background:color-mix(in oklab,var(--wb-accent) 12%,transparent);color:var(--wb-accent)}",
-      ".wbctl-icon-toggle[aria-pressed=true]{opacity:1;background:color-mix(in oklab,var(--wb-accent) 18%,transparent);border-color:color-mix(in oklab,var(--wb-accent) 46%,transparent);color:var(--wb-accent)}",
-      ".wbctl-icon-toggle[aria-pressed=true]:hover:not(:disabled){background:color-mix(in oklab,var(--wb-accent) 24%,transparent)}",
-      ".wbctl-icon-toggle:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
-      ".wbctl-icon-toggle:disabled{opacity:.4;cursor:not-allowed}",
-      "@media (prefers-reduced-motion:reduce){.wbctl-icon-toggle{transition:none}}"
-    ];
-    function pickIcon(props) {
-      if (props.icon) return props.icon;
-      if (typeof props.Icon === "function" && props.name) {
-        return props.h(props.Icon, { name: props.name, size: props.iconSize || 14 });
-      }
-      return null;
-    }
-    function IconToggle(props) {
-      var h2 = props.h;
-      var on = props.on === true || props.on === "true";
-      var disabled = !!props.disabled;
-      var label = props.label || props.title || "";
-      return h2(
-        "button",
-        {
-          type: "button",
-          role: "button",
-          "aria-pressed": on ? "true" : "false",
-          className: "wbctl-icon-toggle" + (props.className ? " " + props.className : ""),
-          disabled,
-          title: props.title || label || void 0,
-          "aria-label": label || void 0,
-          onClick: function(e) {
-            e.preventDefault();
-            if (disabled) return;
-            if (typeof props.onClick === "function") props.onClick(!on);
-          }
-        },
-        pickIcon(props)
-      );
-    }
-    module2.exports = { IconToggle, styles: ICON_TOGGLE_STYLES };
-  }
-});
-
-// packages/addons/lib/client-common.cjs
-var require_client_common = __commonJS({
-  "packages/addons/lib/client-common.cjs"(exports2, module2) {
-    "use strict";
-    module2.exports = function createCommon(prefix) {
-      var p = String(prefix || "wb");
-      function unwrap(r) {
-        if (r && r.ok === false) {
-          var error = new Error(r.error || r.message || "操作失败");
-          if (r.code !== void 0) error.code = r.code;
-          error.payload = r;
-          throw error;
-        }
-        return r && r.result !== void 0 ? r.result : r;
-      }
-      function call(api, action, args) {
-        return Promise.resolve(api.call(action, args || {})).then(unwrap);
-      }
-      function errText(e) {
-        if (!e) return "操作失败";
-        if (typeof e === "string") return e;
-        return e.message || e.error || String(e);
-      }
-      function fmtTime(ts, lang) {
-        if (!ts) return "—";
-        try {
-          return new Date(ts).toLocaleString(lang === "en" ? "en-US" : "zh-CN", { hour12: false });
-        } catch (e) {
-          return String(ts);
-        }
-      }
-      function Btn(props) {
-        var h2 = props.h;
-        return h2("button", {
-          type: props.type || "button",
-          className: p + "-btn" + (props.kind ? " " + props.kind : "") + (props.className ? " " + props.className : ""),
-          disabled: props.disabled,
-          onClick: props.onClick,
-          title: props.title,
-          "aria-label": props["aria-label"],
-          children: props.children
-        });
-      }
-      function Field(props) {
-        var h2 = props.h;
-        return h2("label", {
-          className: p + "-field",
-          children: [
-            h2("span", { key: "label", className: p + "-label", children: props.label }),
-            props.children,
-            props.hint ? h2("span", { key: "hint", className: p + "-hint", children: props.hint }) : null
-          ]
-        });
-      }
-      function Notice(props) {
-        var h2 = props.h;
-        if (!props.text) return null;
-        return h2("div", { className: p + "-notice " + (props.kind || "info"), children: props.text });
-      }
-      function Empty(props) {
-        var h2 = props.h;
-        return h2("div", { className: p + "-empty", children: props.text || "暂无数据" });
-      }
-      function Pill(props) {
-        var h2 = props.h;
-        return h2("span", { className: p + "-pill " + (props.kind || ""), children: props.children });
-      }
-      function Json(props) {
-        var h2 = props.h;
-        var text;
-        try {
-          text = JSON.stringify(props.value, null, 2);
-        } catch (e) {
-          text = String(props.value);
-        }
-        return h2("pre", { className: p + "-json", children: text });
-      }
-      function useLoad(React, api, action, args, deps) {
-        var s = React.useState({ loading: true, data: null, error: "" });
-        var tick = React.useState(0);
-        var refresh = function() {
-          tick[1](tick[0] + 1);
-        };
-        React.useEffect(
-          function() {
-            var alive = true;
-            s[1]({ loading: true, data: null, error: "" });
-            call(api, action, args).then(function(data) {
-              if (alive) s[1]({ loading: false, data, error: "" });
-            }).catch(function(e) {
-              if (alive) s[1]({ loading: false, data: null, error: errText(e) });
-            });
-            return function() {
-              alive = false;
-            };
-          },
-          (deps || []).concat([tick[0]])
-        );
-        return { loading: s[0].loading, data: s[0].data, error: s[0].error, refresh };
-      }
-      return {
-        unwrap,
-        call,
-        errText,
-        fmtTime,
-        Switch: require_switch().Switch,
-        switchStyles: require_switch().styles,
-        IconToggle: require_icon_toggle().IconToggle,
-        iconToggleStyles: require_icon_toggle().styles,
-        NumberField: require_number_field().NumberField,
-        numberFieldStyles: require_number_field().styles,
-        validateNumber: require_number_field().validateNumber,
-        Btn,
-        Field,
-        Notice,
-        Empty,
-        Pill,
-        Json,
-        useLoad
-      };
-    };
-  }
-});
-
 // packages/shell/client/host/host-config-domains.cjs
 var require_host_config_domains = __commonJS({
   "packages/shell/client/host/host-config-domains.cjs"(exports2, module2) {
@@ -11608,694 +18467,17 @@ var require_host_pages = __commonJS({
   }
 });
 
-// packages/addons/lib/page-surface.cjs
-var require_page_surface = __commonJS({
-  "packages/addons/lib/page-surface.cjs"(exports2, module2) {
-    "use strict";
-    var ATTR = "wbPageTransparent";
-    function docEl() {
-      return typeof document !== "undefined" && document ? document.documentElement : null;
-    }
-    function apply(transparent) {
-      var node = docEl();
-      if (!node) return false;
-      if (transparent) {
-        var data = node.dataset || (node.dataset = {});
-        data[ATTR] = "";
-      } else if (node.dataset) {
-        delete node.dataset[ATTR];
-      } else if (typeof node.removeAttribute === "function") {
-        node.removeAttribute("data-wb-page-transparent");
-      }
-      return Boolean(transparent);
-    }
-    function current() {
-      var node = docEl();
-      if (!node) return false;
-      if (node.dataset && node.dataset[ATTR] !== void 0) return true;
-      return typeof node.hasAttribute === "function" && node.hasAttribute("data-wb-page-transparent");
-    }
-    function mount(transparent) {
-      apply(transparent);
-      return function() {
-        apply(false);
-      };
-    }
-    module2.exports = { ATTR, apply, current, mount };
-  }
-});
-
-// packages/addons/lib/panel-rules.cjs
-var require_panel_rules = __commonJS({
-  "packages/addons/lib/panel-rules.cjs"(exports2, module2) {
-    "use strict";
-    var HEIGHTS = {
-      half: "var(--wb-panel-h-half,62%)",
-      large: "var(--wb-panel-h-max,92%)"
-    };
-    var KIND_LABEL = { bottom: "底部面板", full: "整屏", dialog: "对话框", right: "右侧面板" };
-    function labelOf(kind) {
-      return KIND_LABEL[kind] || String(kind || "面板");
-    }
-    function panelViolation(top, panel) {
-      if (!top || !panel) return null;
-      var topKind = top.kind || "bottom";
-      var nextKind = panel.kind || "bottom";
-      if (topKind === "bottom") {
-        var nested = nextKind === "bottom" || nextKind === "right";
-        return {
-          code: nested ? "PANEL_ON_SHEET" : "PANEL_OVER_SHEET",
-          level: nested ? "error" : "warn",
-          message: "「" + (top.title || top.id || "底部面板") + "」还是底部面板，不能再往上压「" + (panel.title || panel.id || labelOf(nextKind)) + "」：" + labelOf(nextKind) + ' 进不去抽屉里。先关掉它，再 push 一个 kind:"full" 的纵深屏。'
-        };
-      }
-      if (nextKind === "right") {
-        return {
-          code: "RIGHT_ON_LAYER",
-          level: "error",
-          message: "右侧推入面板只能出现在栈底（宽档），当前栈顶是" + labelOf(topKind) + "；窄档请改用 full。"
-        };
-      }
-      return null;
-    }
-    function heightPercent(value) {
-      if (value === void 0 || value === null || value === "") return null;
-      var n = Number(String(value).replace("%", ""));
-      if (!isFinite(n)) return null;
-      return Math.round(Math.max(30, Math.min(92, n))) + "%";
-    }
-    function panelHeight(panel) {
-      if (!panel) return null;
-      var value = panel.height;
-      if (value === void 0 || value === null || value === "") return null;
-      if (value === "half") return HEIGHTS.half;
-      if (value === "large" || value === "max" || value === "full") return HEIGHTS.large;
-      return heightPercent(value);
-    }
-    module2.exports = {
-      HEIGHTS,
-      panelViolation,
-      heightPercent,
-      panelHeight
-    };
-  }
-});
-
-// packages/addons/lib/panel-host.cjs
-var require_panel_host = __commonJS({
-  "packages/addons/lib/panel-host.cjs"(exports2, module2) {
-    "use strict";
-    var gestures = require_gestures();
-    var keyboard2 = require_keyboard_inset();
-    var rules = require_panel_rules();
-    var PANEL_CLOSE_DISTANCE = 96;
-    var PANEL_CLOSE_VELOCITY = 0.5;
-    var CLOSE_ANIMATION_MS = 160;
-    var STYLES = require_panel_host_styles();
-    function createStore(initial, options) {
-      var opts = options || {};
-      var panels = Array.isArray(initial) ? initial.slice() : [];
-      var listeners2 = [];
-      var seq = 0;
-      var lastViolation = null;
-      function report(violation) {
-        lastViolation = violation;
-        var text = "[panel-stack] " + violation.code + "：" + violation.message;
-        if (opts.strict) throw new Error(text);
-        if (typeof console === "undefined") return;
-        if (violation.level === "error") console.error(text);
-        else console.warn(text);
-      }
-      function snapshot() {
-        return panels;
-      }
-      function emit() {
-        var list = listeners2.slice();
-        for (var i = 0; i < list.length; i += 1) {
-          try {
-            list[i](panels);
-          } catch (error) {
-            if (typeof console !== "undefined") console.error("[panel-stack] 订阅者抛错", error);
-          }
-        }
-      }
-      var store = {
-        /** 当前栈（自底向上）。 */
-        get list() {
-          return panels;
-        },
-        depth: function() {
-          return panels.length;
-        },
-        top: function() {
-          return panels.length ? panels[panels.length - 1] : null;
-        },
-        /** 最近一次被拦下的非法嵌套（层级校验用；没有则 null）。 */
-        lastViolation: function() {
-          return lastViolation;
-        },
-        /** 只问不压：下一个面板能不能开在当前栈顶之上。 */
-        canPush: function(panel) {
-          return rules.panelViolation(store.top(), panel);
-        },
-        subscribe: function(fn) {
-          listeners2.push(fn);
-          return function() {
-            var index = listeners2.indexOf(fn);
-            if (index >= 0) listeners2.splice(index, 1);
-          };
-        },
-        /** 压入一层。缺 id 时自动生成，便于调用方临时开一个匿名面板。 */
-        push: function(panel) {
-          if (!panel) return null;
-          var item = panel;
-          if (!item.id) {
-            seq += 1;
-            item = Object.assign({}, panel, { id: "panel-" + seq });
-          }
-          var violation = rules.panelViolation(store.top(), item);
-          if (violation) report(violation);
-          panels = panels.concat([item]);
-          emit();
-          return item;
-        },
-        /**
-         * 关掉栈顶（或指定 id 的那层）。返回被关掉的面板，栈空时返回 null。
-         * 幂等：重复关闭同一个 id 不会再触发一次关闭回调。
-         */
-        pop: function(id) {
-          if (!panels.length) return null;
-          var index = panels.length - 1;
-          if (id !== void 0 && id !== null) {
-            for (var i = panels.length - 1; i >= 0; i -= 1) {
-              if (panels[i] && panels[i].id === id) {
-                index = i;
-                break;
-              }
-            }
-            if (!panels[index] || panels[index].id !== id) return null;
-          }
-          var removed = panels[index];
-          if (removed && typeof removed.onClose === "function") {
-            try {
-              removed.onClose();
-            } catch (error) {
-              if (typeof console !== "undefined") console.error("[panel-stack] onClose 抛错", error);
-            }
-          }
-          panels = panels.slice(0, index).concat(panels.slice(index + 1));
-          emit();
-          return removed;
-        },
-        /** 关掉全部面板（例如切视图/切插件时统一收口）。 */
-        closeAll: function() {
-          while (panels.length) store.pop();
-        },
-        /** 用新面板替换栈顶（同一层内容变化时避免「关一个再开一个」的闪动）。 */
-        replace: function(panel) {
-          if (!panels.length) return store.push(panel);
-          var item = panel && panel.id ? panel : Object.assign({}, panel, { id: panels[panels.length - 1].id });
-          panels = panels.slice(0, panels.length - 1).concat([item]);
-          emit();
-          return item;
-        },
-        /** 找到指定 id 的面板（详情屏判断「是不是我」时用）。 */
-        find: function(id) {
-          for (var i = panels.length - 1; i >= 0; i -= 1) {
-            if (panels[i] && panels[i].id === id) return panels[i];
-          }
-          return null;
-        }
-      };
-      return store;
-    }
-    function usePanels(React, store) {
-      if (!React || typeof store.subscribe !== "function") return { list: store && store.list ? store.list : [], depth: 0 };
-      var list = typeof React.useSyncExternalStore === "function" ? React.useSyncExternalStore(store.subscribe, function() {
-        return store.list;
-      }, function() {
-        return store.list;
-      }) : (function() {
-        var state = React.useState(store.list);
-        React.useEffect(function() {
-          return store.subscribe(function(next) {
-            state[1](next);
-          });
-        }, [store]);
-        return state[0];
-      })();
-      return { list: list || [], depth: (list || []).length };
-    }
-    function prefersReducedMotion() {
-      if (typeof window === "undefined" || typeof window.matchMedia !== "function") return true;
-      try {
-        return !!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      } catch (error) {
-        return true;
-      }
-    }
-    function PanelHost(props) {
-      var h2 = props.h;
-      var React = props.React;
-      var store = props.store;
-      var state = usePanels(React, store);
-      var list = state.list || [];
-      var doc = typeof document !== "undefined" ? document : null;
-      var lastFocus = React.useRef ? React.useRef(null) : { current: null };
-      var locked = React.useRef ? React.useRef(false) : { current: false };
-      var baseRef = React.useRef ? React.useRef(null) : { current: null };
-      var keyboardInset = keyboard2.useKeyboardInset(React);
-      var closingState = React.useState({});
-      var closing = closingState[0], setClosing = closingState[1];
-      var timers = React.useRef ? React.useRef([]) : { current: [] };
-      var boxState = React.useState(null);
-      var box = boxState[0], setBox = boxState[1];
-      React.useEffect(function() {
-        return function() {
-          timers.current.forEach(function(timer) {
-            clearTimeout(timer);
-          });
-          timers.current = [];
-        };
-      }, []);
-      React.useEffect(function() {
-        if (!doc || typeof window === "undefined") return void 0;
-        function containingBlock(el) {
-          var node = el && el.parentElement;
-          while (node && node !== doc.documentElement) {
-            var cs = window.getComputedStyle(node);
-            var will = cs.willChange || "";
-            if (cs.transform !== "none" || cs.perspective !== "none" || cs.filter !== "none" || cs.backdropFilter && cs.backdropFilter !== "none" || will.indexOf("transform") >= 0 || will.indexOf("filter") >= 0 || cs.contain && cs.contain !== "none" || cs.containerType && cs.containerType !== "normal") {
-              return node;
-            }
-            node = node.parentElement;
-          }
-          return null;
-        }
-        function measure() {
-          var pinned = doc.querySelector ? function(sel) {
-            return doc.querySelector(sel);
-          } : function() {
-            return null;
-          };
-          var base2 = baseRef.current || pinned(".wb-immersive") || pinned(".wb-root");
-          if (!base2) return;
-          var frame = base2.closest ? base2.closest(".wb-immersive") : null;
-          var rect = frame ? frame.getBoundingClientRect() : null;
-          if (!rect || rect.width < 1 || rect.height < 1) {
-            rect = { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
-          }
-          var block = containingBlock(base2);
-          var origin = block ? block.getBoundingClientRect() : { left: 0, top: 0 };
-          setBox({
-            left: Math.round(rect.left - origin.left),
-            top: Math.round(rect.top - origin.top),
-            width: Math.round(rect.width),
-            height: Math.round(rect.height)
-          });
-        }
-        measure();
-        window.addEventListener("resize", measure);
-        window.addEventListener("orientationchange", measure);
-        return function() {
-          window.removeEventListener("resize", measure);
-          window.removeEventListener("orientationchange", measure);
-        };
-      }, [doc]);
-      function closePanel(panel) {
-        if (!panel || panel.dismissible === false) return;
-        if (closing[panel.id]) return;
-        if (props.closeAnimation === false || prefersReducedMotion()) {
-          store.pop(panel.id);
-          return;
-        }
-        setClosing(Object.assign({}, closing, (function() {
-          var patch = {};
-          patch[panel.id] = true;
-          return patch;
-        })()));
-        var timer = setTimeout(function() {
-          store.pop(panel.id);
-          setClosing(function(prev) {
-            var next = Object.assign({}, prev);
-            delete next[panel.id];
-            return next;
-          });
-        }, CLOSE_ANIMATION_MS);
-        timers.current.push(timer);
-      }
-      React.useEffect(function() {
-        if (!list.length || !doc) return void 0;
-        function onKey(event) {
-          if (event.key !== "Escape") return;
-          var top = store.top();
-          if (!top) return;
-          if (top.dismissible === false) return;
-          event.stopPropagation();
-          closePanel(top);
-        }
-        doc.addEventListener("keydown", onKey, true);
-        return function() {
-          doc.removeEventListener("keydown", onKey, true);
-        };
-      }, [list.length, store]);
-      React.useEffect(function() {
-        if (!list.length || !doc) return void 0;
-        var top = store.top();
-        if (!top) return void 0;
-        function surfaceOf() {
-          return doc.querySelector('[data-panel-id="' + String(top.id).replace(/["\\]/g, "\\$&") + '"] .wbpanel-body');
-        }
-        function items() {
-          var surface = surfaceOf();
-          if (!surface) return [];
-          var list2 = surface.querySelectorAll('button:not([disabled]),[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])');
-          return Array.prototype.slice.call(list2).filter(function(el) {
-            return el.offsetParent !== null;
-          });
-        }
-        var timer = setTimeout(function() {
-          var surface = surfaceOf();
-          if (!surface) return;
-          if (doc.activeElement && surface.contains(doc.activeElement)) return;
-          var wanted = surface.querySelector("[data-autofocus]");
-          var first = wanted || items()[0];
-          if (first && first.focus) {
-            first.focus();
-            return;
-          }
-          if (surface.focus) {
-            surface.setAttribute("tabindex", "-1");
-            surface.focus();
-          }
-        }, 0);
-        function onTab(event) {
-          if (event.key !== "Tab") return;
-          var surface = surfaceOf();
-          if (!surface) return;
-          var focusables = items();
-          if (!focusables.length) return;
-          var first = focusables[0];
-          var last = focusables[focusables.length - 1];
-          if (!surface.contains(doc.activeElement)) {
-            event.preventDefault();
-            first.focus();
-            return;
-          }
-          if (event.shiftKey && doc.activeElement === first) {
-            event.preventDefault();
-            last.focus();
-            return;
-          }
-          if (!event.shiftKey && doc.activeElement === last) {
-            event.preventDefault();
-            first.focus();
-          }
-        }
-        doc.addEventListener("keydown", onTab, true);
-        return function() {
-          clearTimeout(timer);
-          doc.removeEventListener("keydown", onTab, true);
-        };
-      }, [list.length, store]);
-      React.useEffect(function() {
-        if (!doc || !doc.body) return void 0;
-        if (list.length && !locked.current) {
-          locked.current = true;
-          lastFocus.current = doc.activeElement || null;
-          doc.body.setAttribute("data-wb-panel-lock", "1");
-          var prev = doc.body.style.overflow;
-          doc.body.style.overflow = "hidden";
-          return function() {
-            doc.body.style.overflow = prev;
-            doc.body.removeAttribute("data-wb-panel-lock");
-            locked.current = false;
-            var back = lastFocus.current;
-            if (back && typeof back.focus === "function") {
-              try {
-                back.focus();
-              } catch (error) {
-              }
-            }
-            lastFocus.current = null;
-          };
-        }
-        return void 0;
-      }, [list.length]);
-      var dragHeights = React.useRef ? React.useRef({}) : { current: {} };
-      function grabProps(panel) {
-        return {
-          className: "wbpanel-grab",
-          role: "separator",
-          "aria-label": "拖动调整高度",
-          onPointerDown: function(event) {
-            var surface = event.currentTarget.parentElement;
-            var layer = surface && surface.parentElement;
-            if (!surface || !layer) return;
-            var box2 = layer.getBoundingClientRect();
-            if (box2.height < 1) return;
-            var saved = dragHeights.current[panel.id];
-            var startH = saved ? saved : box2.height * 0.62;
-            var startY = event.clientY;
-            if (event.currentTarget.setPointerCapture) {
-              try {
-                event.currentTarget.setPointerCapture(event.pointerId);
-              } catch (error) {
-              }
-            }
-            layer.setAttribute("data-resizing", "1");
-            var drag = { dy: 0, velocity: 0, lastY: startY, lastAt: Date.now() };
-            function move(moveEvent) {
-              var now = Date.now();
-              var dt = now - drag.lastAt;
-              if (dt > 0) drag.velocity = (moveEvent.clientY - drag.lastY) / dt;
-              drag.dy = moveEvent.clientY - startY;
-              drag.lastY = moveEvent.clientY;
-              drag.lastAt = now;
-              var next = startH + (startY - moveEvent.clientY);
-              next = Math.max(box2.height * 0.3, Math.min(box2.height * 0.92, next));
-              surface.style.setProperty("--wbpanel-h", Math.round(next / box2.height * 100) + "%");
-            }
-            function end() {
-              layer.removeAttribute("data-resizing");
-              window.removeEventListener("pointermove", move);
-              window.removeEventListener("pointerup", end);
-              window.removeEventListener("pointercancel", end);
-              var closed = drag.dy > PANEL_CLOSE_DISTANCE || drag.velocity > PANEL_CLOSE_VELOCITY;
-              if (closed && panel.dismissible !== false) {
-                closePanel(panel);
-                return;
-              }
-              dragHeights.current[panel.id] = surface.style.getPropertyValue("--wbpanel-h") || void 0;
-            }
-            window.addEventListener("pointermove", move);
-            window.addEventListener("pointerup", end);
-            window.addEventListener("pointercancel", end);
-            event.preventDefault();
-          }
-        };
-      }
-      function swipeBackProps(panel) {
-        if (panel.kind !== "full" && panel.kind !== "right") return {};
-        if (panel.dismissible === false) return {};
-        var start = null;
-        return {
-          onPointerDown: function(event) {
-            if (event.pointerType === "mouse" && event.button !== 0) return;
-            var body = event.currentTarget;
-            var rect = body.getBoundingClientRect();
-            if (event.clientX - rect.left > gestures.SWIPE_BACK_EDGE) return;
-            start = { x: event.clientX, y: event.clientY, lastX: event.clientX, lastAt: Date.now(), width: rect.width, velocity: 0 };
-            body.setAttribute("data-swiping", "1");
-            if (body.setPointerCapture) {
-              try {
-                body.setPointerCapture(event.pointerId);
-              } catch (error) {
-              }
-            }
-          },
-          onPointerMove: function(event) {
-            if (!start) return;
-            var now = Date.now();
-            var dt = now - start.lastAt;
-            if (dt > 0) start.velocity = (event.clientX - start.lastX) / dt;
-            start.lastX = event.clientX;
-            start.lastAt = now;
-            var dx = event.clientX - start.x;
-            event.currentTarget.style.transform = dx > 0 ? "translateX(" + gestures.followOffset(dx, start.width) + "px)" : "none";
-          },
-          onPointerUp: function(event) {
-            if (!start) return;
-            var body = event.currentTarget;
-            var dx = event.clientX - start.x;
-            var dy = event.clientY - start.y;
-            var velocity = start.velocity;
-            start = null;
-            body.removeAttribute("data-swiping");
-            body.style.transform = "none";
-            if (gestures.swipeBackDecision({ dx, dy, velocity })) closePanel(panel);
-          },
-          onPointerCancel: function(event) {
-            start = null;
-            event.currentTarget.removeAttribute("data-swiping");
-            event.currentTarget.style.transform = "none";
-          }
-        };
-      }
-      function renderPanel(panel) {
-        var kind = panel.kind || "bottom";
-        var dismissible = panel.dismissible !== false;
-        var style = box ? {
-          left: box.left + "px",
-          top: box.top + "px",
-          width: box.width + "px",
-          height: kind === "bottom" ? "calc(" + box.height + "px - var(--wb-kb,0px))" : box.height + "px"
-        } : {};
-        var wanted = rules.panelHeight(panel);
-        var savedH = dragHeights.current[panel.id];
-        if (savedH) style["--wbpanel-h"] = savedH;
-        else if (wanted) style["--wbpanel-h"] = wanted;
-        var backSpec = panel.back;
-        var closeNode = dismissible ? h2("button", {
-          type: "button",
-          className: "wbpanel-close",
-          key: "close",
-          "aria-label": "关闭",
-          onClick: function() {
-            closePanel(panel);
-          }
-        }, "×") : null;
-        var titleNode = h2("div", { className: "wbpanel-title", key: "title" }, panel.title || "");
-        if (panel.subtitle) {
-          titleNode = h2("div", { className: "wbpanel-titles", key: "titles" }, [
-            titleNode,
-            h2("div", { className: "wbpanel-sub", key: "sub" }, panel.subtitle)
-          ]);
-        }
-        var head = [
-          backSpec ? h2("button", {
-            type: "button",
-            className: "wbpanel-back",
-            key: "back",
-            "aria-label": typeof backSpec === "object" && backSpec.label || panel.backLabel || "返回",
-            onClick: function(event) {
-              if (typeof backSpec === "object" && typeof backSpec.onClick === "function") {
-                backSpec.onClick({ close: function() {
-                  closePanel(panel);
-                }, store, panel, event });
-                return;
-              }
-              closePanel(panel);
-            }
-          }, "←") : null,
-          titleNode,
-          panel.headExtra || null,
-          closeNode
-        ].filter(Boolean);
-        return h2("div", {
-          className: "wbpanel",
-          "data-kind": kind,
-          "data-panel-id": panel.id,
-          "data-closing": closing[panel.id] ? "1" : void 0,
-          "data-keyboard": keyboardInset ? "1" : void 0,
-          key: panel.id,
-          style
-        }, [
-          dismissible && panel.mask !== false ? h2("button", { type: "button", className: "wbpanel-mask", key: "mask", "aria-label": panel.maskLabel || "关闭", onClick: function() {
-            closePanel(panel);
-          } }) : h2("div", { className: "wbpanel-mask", key: "mask", "aria-hidden": "true" }),
-          h2("section", Object.assign({
-            className: "wbpanel-body",
-            key: "body",
-            // 有遮罩的面板都是模态的：role 必须是 dialog、aria-modal 必须是 true，否则读屏软件
-            // 会把焦点跳到被遮住的列表上（§9 的无障碍判据）。
-            role: dismissible && panel.mask !== false ? "dialog" : "region",
-            "aria-modal": dismissible && panel.mask !== false ? "true" : void 0,
-            "aria-label": typeof panel.title === "string" ? panel.title : void 0
-          }, swipeBackProps(panel)), [
-            kind === "bottom" ? h2("div", { key: "grab", ...grabProps(panel) }) : null,
-            head.length > 1 || panel.title || backSpec || dismissible ? h2("div", { className: "wbpanel-head", key: "head" }, head) : null,
-            h2("div", { className: "wbpanel-content", key: "content" }, typeof panel.render === "function" ? panel.render({ close: function() {
-              closePanel(panel);
-            }, store, panel }) : panel.children || null),
-            panel.footer ? h2("div", { className: "wbpanel-foot", key: "foot" }, typeof panel.footer === "function" ? panel.footer({ close: function() {
-              closePanel(panel);
-            }, store, panel }) : panel.footer) : null
-          ])
-        ]);
-      }
-      var children = props.children;
-      var hasChildren = children !== void 0 && children !== null && children !== false && !(Array.isArray(children) && children.length === 0) && !(typeof children === "string" && children.trim() === "");
-      var base = hasChildren ? [h2("div", {
-        className: "wbpanel-base",
-        key: "base",
-        ref: baseRef,
-        "data-veiled": list.some(function(panel) {
-          return panel.kind === "full" || panel.hideBase;
-        }) ? "true" : void 0,
-        "aria-hidden": list.some(function(panel) {
-          return panel.kind === "full" || panel.hideBase;
-        }) ? "true" : void 0
-      }, children)] : [];
-      return h2("div", { className: "wbpanel-host", style: { display: "contents" } }, base.concat(list.map(renderPanel)));
-    }
-    module2.exports = {
-      styles: STYLES,
-      CLOSE_ANIMATION_MS,
-      createStore,
-      usePanels,
-      PanelHost
-    };
-  }
-});
-
-// packages/addons/lib/clipboard.cjs
-var require_clipboard = __commonJS({
-  "packages/addons/lib/clipboard.cjs"(exports2, module2) {
-    function copyText(text) {
-      var value = String(text == null ? "" : text);
-      if (!value) return Promise.resolve(false);
-      if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
-        return navigator.clipboard.writeText(value).then(function() {
-          return true;
-        }, function() {
-          return fallback(value);
-        });
-      }
-      return Promise.resolve(fallback(value));
-    }
-    function fallback(value) {
-      try {
-        if (typeof document === "undefined" || !document.body) return false;
-        var area = document.createElement("textarea");
-        area.value = value;
-        area.setAttribute("readonly", "readonly");
-        area.style.position = "fixed";
-        area.style.opacity = "0";
-        document.body.appendChild(area);
-        area.select();
-        var ok = document.execCommand("copy");
-        document.body.removeChild(area);
-        return Boolean(ok);
-      } catch (e) {
-        return false;
-      }
-    }
-    module2.exports = { copyText };
-  }
-});
-
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/list-filter.mjs
 var list_filter_exports = {};
 __export(list_filter_exports, {
-  __iconData: () => __iconData15,
+  __iconData: () => __iconData32,
   default: () => ListFilter
 });
-var __iconData15, ListFilter;
+var __iconData32, ListFilter;
 var init_list_filter = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/list-filter.mjs"() {
     init_createLucideIcon();
-    __iconData15 = {
+    __iconData32 = {
       name: "list-filter",
       size: 24,
       node: [
@@ -12304,31 +18486,8 @@ var init_list_filter = __esm({
         ["path", { d: "M9 19h6", key: "456am0" }]
       ]
     };
-    __iconData15.node;
-    ListFilter = createLucideIcon(__iconData15);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-left.mjs
-var arrow_left_exports = {};
-__export(arrow_left_exports, {
-  __iconData: () => __iconData16,
-  default: () => ArrowLeft
-});
-var __iconData16, ArrowLeft;
-var init_arrow_left = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-left.mjs"() {
-    init_createLucideIcon();
-    __iconData16 = {
-      name: "arrow-left",
-      size: 24,
-      node: [
-        ["path", { d: "m12 19-7-7 7-7", key: "1l729n" }],
-        ["path", { d: "M19 12H5", key: "x3x0zl" }]
-      ]
-    };
-    __iconData16.node;
-    ArrowLeft = createLucideIcon(__iconData16);
+    __iconData32.node;
+    ListFilter = createLucideIcon(__iconData32);
   }
 });
 
@@ -12579,676 +18738,13 @@ var require_host_data_parts = __commonJS({
   }
 });
 
-// packages/addons/lib/display-variants.cjs
-var require_display_variants = __commonJS({
-  "packages/addons/lib/display-variants.cjs"(exports2, module2) {
-    "use strict";
-    var LEAF_KEYS = [
-      "minWidth",
-      "maxWidth",
-      "minHeight",
-      "maxHeight",
-      "minAspect",
-      "maxAspect",
-      "orientation",
-      "pointer",
-      "hover",
-      "platform"
-    ];
-    var NUMERIC_KEYS = { minWidth: 1, maxWidth: 1, minHeight: 1, maxHeight: 1, minAspect: 1, maxAspect: 1 };
-    var warned = /* @__PURE__ */ Object.create(null);
-    function warnOnce(label, message) {
-      if (warned[label]) return;
-      warned[label] = true;
-      try {
-        if (typeof console !== "undefined" && console && typeof console.warn === "function") console.warn("[display] " + message);
-      } catch (e) {
-      }
-    }
-    function isPlainObject(value) {
-      return value !== null && typeof value === "object" && !Array.isArray(value);
-    }
-    function matchLeaf(key, expected, display) {
-      if (NUMERIC_KEYS[key]) {
-        if (typeof expected !== "number" || !isFinite(expected)) {
-          warnOnce("num:" + key, key + " 必须是有限数字，已忽略该变体");
-          return null;
-        }
-        var actual;
-        if (key === "minAspect" || key === "maxAspect") actual = display.aspect;
-        else if (key === "minHeight" || key === "maxHeight") actual = display.height;
-        else actual = display.width;
-        if (typeof actual !== "number" || !isFinite(actual)) return null;
-        if (key.indexOf("min") === 0) return actual >= expected;
-        return actual <= expected;
-      }
-      if (key === "hover") {
-        if (typeof expected !== "boolean") {
-          warnOnce("hover", "hover 只能是布尔值，已忽略该变体");
-          return null;
-        }
-        return display.hover === expected;
-      }
-      if (key === "platform") {
-        if (Array.isArray(expected)) return expected.indexOf(display.platform) >= 0;
-        if (typeof expected === "string") return display.platform === expected;
-        warnOnce("platform", "platform 只能是字符串或字符串数组，已忽略该变体");
-        return null;
-      }
-      if (typeof expected === "string") return display[key] === expected;
-      warnOnce(key, key + " 只能是字符串，已忽略该变体");
-      return null;
-    }
-    function specificityOnPath(when, display) {
-      if (when === void 0 || when === null) return 0;
-      if (!isPlainObject(when)) {
-        warnOnce("shape", "when 必须是对象");
-        return null;
-      }
-      var keys = Object.keys(when);
-      var total = 0;
-      for (var i = 0; i < keys.length; i++) {
-        var key = keys[i];
-        if (key === "all" || key === "any") continue;
-        if (LEAF_KEYS.indexOf(key) < 0) {
-          warnOnce("key:" + key, "未知谓词键 " + key + "，已忽略该变体");
-          return null;
-        }
-        var hit = matchLeaf(key, when[key], display || {});
-        if (hit === null) return null;
-        if (!hit) return null;
-        total += 1;
-      }
-      if ("all" in when) {
-        if (!Array.isArray(when.all)) {
-          warnOnce("all", "all 必须是数组");
-          return null;
-        }
-        for (var a = 0; a < when.all.length; a++) {
-          var sub = specificityOnPath(when.all[a], display);
-          if (sub === null) return null;
-          total += sub;
-        }
-      }
-      if ("any" in when) {
-        if (!Array.isArray(when.any)) {
-          warnOnce("any", "any 必须是数组");
-          return null;
-        }
-        var best = -1;
-        for (var b = 0; b < when.any.length; b++) {
-          var branch = specificityOnPath(when.any[b], display);
-          if (branch !== null && branch > best) best = branch;
-        }
-        if (best < 0) return null;
-        total += best;
-      }
-      return total;
-    }
-    function matchWhen(when, display) {
-      return specificityOnPath(when, display) !== null;
-    }
-    function specificityOf(when, display) {
-      var score = specificityOnPath(when, display);
-      return score === null ? -1 : score;
-    }
-    function resolveVariant(view, display) {
-      var source = view || {};
-      var component = source.component;
-      var variants = Array.isArray(source.display) ? source.display : null;
-      if (!variants || !variants.length) {
-        return { id: "default", component, variant: null, specificity: 0, index: -1, unsupported: false, reason: "no-variants" };
-      }
-      if (!display) {
-        return { id: "default", component, variant: null, specificity: 0, index: -1, unsupported: false, reason: "no-display" };
-      }
-      var best = null;
-      for (var i = 0; i < variants.length; i++) {
-        var variant = variants[i];
-        if (!isPlainObject(variant)) {
-          warnOnce("variant:" + i, "变体必须是对象，已跳过第 " + i + " 条");
-          continue;
-        }
-        if (!variant.id) {
-          warnOnce("variant-id:" + i, "变体缺少 id，已跳过第 " + i + " 条");
-          continue;
-        }
-        if (typeof variant.component !== "function") {
-          warnOnce("variant-comp:" + i, "变体 " + variant.id + " 没有 component，已跳过");
-          continue;
-        }
-        var score = specificityOnPath(variant.when, display);
-        if (score === null) continue;
-        if (!best || score >= best.specificity) best = { variant, specificity: score, index: i };
-      }
-      if (!best) {
-        return { id: "default", component, variant: null, specificity: 0, index: -1, unsupported: false, reason: "no-match" };
-      }
-      return {
-        id: best.variant.id,
-        component: best.variant.component,
-        variant: best.variant,
-        specificity: best.specificity,
-        index: best.index,
-        unsupported: Boolean(best.variant.unsupported),
-        reason: "matched"
-      };
-    }
-    function whenText(when) {
-      if (when === void 0 || when === null) return "兜底（无条件）";
-      if (!isPlainObject(when)) return "非法谓词";
-      var parts = [];
-      var label = {
-        minWidth: "宽度 ≥",
-        maxWidth: "宽度 ≤",
-        minHeight: "高度 ≥",
-        maxHeight: "高度 ≤",
-        minAspect: "宽高比 ≥",
-        maxAspect: "宽高比 ≤",
-        orientation: "方向 =",
-        pointer: "指针 =",
-        hover: "可悬停 =",
-        platform: "平台 ="
-      };
-      Object.keys(when).forEach(function(key) {
-        if (key === "all" || key === "any") return;
-        var value = when[key];
-        if (Array.isArray(value)) parts.push(label[key] + " " + value.join("/"));
-        else parts.push((label[key] || key) + " " + String(value));
-      });
-      if (Array.isArray(when.all) && when.all.length) parts.push("全部满足（" + when.all.map(whenText).join("；") + "）");
-      if (Array.isArray(when.any) && when.any.length) parts.push("任一满足（" + when.any.map(whenText).join("；") + "）");
-      return parts.length ? parts.join(" 且 ") : "兜底（无条件）";
-    }
-    function displayCacheKey(display) {
-      if (!display) return "";
-      var w = Math.round(Number(display.width) || 0);
-      var h2 = Math.round(Number(display.height) || 0);
-      return w + "x" + h2 + "|" + (display.pointer || "-") + "|" + (display.hover === true ? "hover" : "nohover") + "|" + (display.platform || "-");
-    }
-    function hasVariants(view) {
-      return Boolean(view && Array.isArray(view.display) && view.display.some(function(v) {
-        return v && typeof v.component === "function";
-      }));
-    }
-    function describeFromBox(box, env) {
-      var width = Math.max(0, Math.round(Number(box && box.width || 0)));
-      var height = Math.max(0, Math.round(Number(box && box.height || 0)));
-      var e = env || {};
-      var aspect = height > 0 ? Math.round(width / height * 100) / 100 : 0;
-      var orientation = width > height ? "landscape" : width < height ? "portrait" : "square";
-      return {
-        width,
-        height,
-        aspect,
-        orientation,
-        pointer: e.pointer === "coarse" ? "coarse" : e.pointer === "none" ? "none" : "fine",
-        hover: e.hover === true,
-        platform: typeof e.platform === "string" && e.platform ? e.platform : "web",
-        safe: e.safe && typeof e.safe === "object" ? e.safe : { top: 0, right: 0, bottom: 0, left: 0 }
-      };
-    }
-    function isCompact(display) {
-      if (!display) return false;
-      return display.pointer === "coarse" || Number(display.width) < 760;
-    }
-    module2.exports = {
-      isCompact,
-      LEAF_KEYS,
-      matchWhen,
-      specificityOf,
-      resolveVariant,
-      whenText,
-      displayCacheKey,
-      hasVariants,
-      describeFromBox
-    };
-  }
-});
-
-// packages/shell/client/pages/home/home-categories.cjs
-var require_home_categories = __commonJS({
-  "packages/shell/client/pages/home/home-categories.cjs"(exports2, module2) {
-    "use strict";
-    var pickTitle2 = require_title_text().pickTitle;
-    function categoryTitle(cat, t, lang) {
-      var key = "cat_" + String(cat && cat.id);
-      var text = typeof t === "function" ? t(key) : key;
-      if (text && text !== key) return text;
-      return pickTitle2(cat && cat.title, lang) || String(cat && cat.id || "");
-    }
-    function homeGroups(categories, list, t, lang) {
-      var cats = Array.isArray(categories) ? categories : null;
-      if (!cats || !cats.length) return null;
-      var known = {};
-      var fallbackId = "";
-      cats.forEach(function(c) {
-        if (!c || !c.id) return;
-        known[c.id] = true;
-        if (c.fallback && !fallbackId) fallbackId = c.id;
-      });
-      if (!fallbackId) fallbackId = cats[cats.length - 1].id;
-      var bucket = {};
-      cats.forEach(function(c) {
-        if (c && c.id) bucket[c.id] = [];
-      });
-      (Array.isArray(list) ? list : []).forEach(function(a) {
-        var id = a && typeof a.category === "string" && known[a.category] ? a.category : fallbackId;
-        (bucket[id] || (bucket[id] = [])).push(a);
-      });
-      var groups = [];
-      cats.forEach(function(c) {
-        var items = bucket[c.id] || [];
-        if (!items.length) return;
-        groups.push({ id: c.id, title: categoryTitle(c, t, lang), count: items.length, items });
-      });
-      return groups;
-    }
-    function homeSection(jsx2, categories, list, opts) {
-      var groups = homeGroups(categories, list, opts.t, opts.lang);
-      if (!groups) return jsx2.jsx("div", { className: "wb-home-grid", children: list.map(opts.addonCard) });
-      return jsx2.jsx("div", {
-        className: "wb-home-cats",
-        children: groups.map(function(g) {
-          return jsx2.jsxs("section", {
-            className: "wb-home-cat",
-            children: [
-              jsx2.jsxs("div", {
-                className: "wb-home-cat-head",
-                children: [
-                  jsx2.jsx("h3", { children: pickTitle2(g.title, opts.lang) }),
-                  jsx2.jsx("span", { className: "wb-home-cat-count", children: g.count })
-                ]
-              }),
-              jsx2.jsx("div", { className: "wb-home-grid", children: g.items.map(opts.addonCard) })
-            ]
-          }, g.id);
-        })
-      });
-    }
-    module2.exports = {
-      homeGroups,
-      categoryTitle,
-      pickTitle: pickTitle2,
-      homeSection
-    };
-  }
-});
-
-// packages/shell/client/pages/home/home-layout.cjs
-var require_home_layout = __commonJS({
-  "packages/shell/client/pages/home/home-layout.cjs"(exports2, module2) {
-    "use strict";
-    var homeCategories = require_home_categories();
-    var MAX_PINS = 3;
-    function densityOfMode(mode) {
-      return mode === "list" || mode === "small" ? "D1" : "D2";
-    }
-    function rootClass(base, transparent) {
-      return transparent === false ? base : base + " wb-home-transparent";
-    }
-    function parseIds(value) {
-      var raw = value;
-      if (typeof raw === "string") {
-        try {
-          raw = JSON.parse(raw);
-        } catch (e) {
-          raw = [];
-        }
-      }
-      if (!Array.isArray(raw)) return [];
-      var seen = {};
-      var out = [];
-      raw.forEach(function(item) {
-        var id = typeof item === "string" ? item : "";
-        if (!id || seen[id]) return;
-        seen[id] = true;
-        out.push(id);
-      });
-      return out;
-    }
-    function keyOf(item) {
-      return String(item && item.id || "");
-    }
-    function sortByOrder(list, order) {
-      var index = {};
-      parseIds(order).forEach(function(id, position) {
-        index[id] = position;
-      });
-      return list.map(function(item, position) {
-        return { item, position, rank: index[keyOf(item)] };
-      }).sort(function(a, b) {
-        var ra = a.rank === void 0 ? Infinity : a.rank;
-        var rb = b.rank === void 0 ? Infinity : b.rank;
-        return ra === rb ? a.position - b.position : ra - rb;
-      }).map(function(entry) {
-        return entry.item;
-      });
-    }
-    function moveKey(order, from, to) {
-      var list = parseIds(order);
-      if (from < 0 || to < 0 || from >= list.length || to >= list.length || from === to) return list;
-      var next = list.slice();
-      var moved = next.splice(from, 1)[0];
-      next.splice(to, 0, moved);
-      return next;
-    }
-    function togglePin(pins, id) {
-      var list = parseIds(pins);
-      var at = list.indexOf(id);
-      if (at >= 0) {
-        list.splice(at, 1);
-        return list;
-      }
-      if (list.length >= MAX_PINS) return list;
-      return list.concat([id]);
-    }
-    function applyLayout(addons, categories, options, t, lang) {
-      var list = Array.isArray(addons) ? addons.slice() : [];
-      var pins = parseIds(options && options.pins);
-      var order = parseIds(options && options.order);
-      var sorted = sortByOrder(list, order);
-      var byId = {};
-      sorted.forEach(function(item) {
-        byId[keyOf(item)] = item;
-      });
-      var pinned = pins.map(function(id) {
-        return byId[id];
-      }).filter(Boolean).slice(0, MAX_PINS);
-      var pinnedIds = {};
-      pinned.forEach(function(item) {
-        pinnedIds[keyOf(item)] = true;
-      });
-      var rest = sorted.filter(function(item) {
-        return !pinnedIds[keyOf(item)];
-      });
-      var groups = homeCategories.homeGroups(categories, rest, t, lang);
-      return {
-        pinned,
-        // 无栏目定义（或栏目全空）时给一个兜底组：CardList 只认 groups，不能再退回平铺。
-        groups: groups && groups.length ? groups : rest.length ? [{ id: "all", key: "all", title: t("title"), count: rest.length, items: rest }] : [],
-        items: rest,
-        pins: pinned.map(keyOf)
-      };
-    }
-    module2.exports = {
-      MAX_PINS,
-      densityOfMode,
-      rootClass,
-      parseIds,
-      sortByOrder,
-      moveKey,
-      togglePin,
-      applyLayout
-    };
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/grid-3x3.mjs
-var grid_3x3_exports = {};
-__export(grid_3x3_exports, {
-  __iconData: () => __iconData17,
-  default: () => Grid3x3
-});
-var __iconData17, Grid3x3;
-var init_grid_3x3 = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/grid-3x3.mjs"() {
-    init_createLucideIcon();
-    __iconData17 = {
-      name: "grid-3x3",
-      size: 24,
-      node: [
-        ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", key: "afitv7" }],
-        ["path", { d: "M3 9h18", key: "1pudct" }],
-        ["path", { d: "M3 15h18", key: "5xshup" }],
-        ["path", { d: "M9 3v18", key: "fh3hqa" }],
-        ["path", { d: "M15 3v18", key: "14nvp0" }]
-      ],
-      aliases: ["grid", "grid-3-x-3"]
-    };
-    __iconData17.node;
-    Grid3x3 = createLucideIcon(__iconData17);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layout-list.mjs
-var layout_list_exports = {};
-__export(layout_list_exports, {
-  __iconData: () => __iconData18,
-  default: () => LayoutList
-});
-var __iconData18, LayoutList;
-var init_layout_list = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layout-list.mjs"() {
-    init_createLucideIcon();
-    __iconData18 = {
-      name: "layout-list",
-      size: 24,
-      node: [
-        ["rect", { width: "7", height: "7", x: "3", y: "3", rx: "1", key: "1g98yp" }],
-        ["rect", { width: "7", height: "7", x: "3", y: "14", rx: "1", key: "1bb6yr" }],
-        ["path", { d: "M14 4h7", key: "3xa0d5" }],
-        ["path", { d: "M14 9h7", key: "1icrd9" }],
-        ["path", { d: "M14 15h7", key: "1mj8o2" }],
-        ["path", { d: "M14 20h7", key: "11slyb" }]
-      ]
-    };
-    __iconData18.node;
-    LayoutList = createLucideIcon(__iconData18);
-  }
-});
-
-// packages/shell/client/pages/home/home-cards.cjs
-var require_home_cards = __commonJS({
-  "packages/shell/client/pages/home/home-cards.cjs"(exports2, module2) {
-    "use strict";
-    var HomeLayout2 = require_home_layout();
-    var MODES = ["standard", "small", "list"];
-    var STORE_KEY = "wb.home.cardMode";
-    var ICONS = {
-      standard: (init_layout_grid(), __toCommonJS(layout_grid_exports)).default,
-      small: (init_grid_3x3(), __toCommonJS(grid_3x3_exports)).default,
-      list: (init_layout_list(), __toCommonJS(layout_list_exports)).default
-    };
-    var LABELS = { standard: "mode_standard", small: "mode_small", list: "mode_list" };
-    function storageOf() {
-      return typeof window !== "undefined" && window ? window.localStorage : null;
-    }
-    function normalizeMode(raw) {
-      return MODES.indexOf(raw) >= 0 ? raw : "standard";
-    }
-    function readStoredMode() {
-      var storage = storageOf();
-      if (!storage) return null;
-      try {
-        var raw = storage.getItem(STORE_KEY);
-        return MODES.indexOf(raw) >= 0 ? raw : null;
-      } catch (e) {
-        return null;
-      }
-    }
-    var MIGRATED_KEY = "wb.home.cardModeMigrated";
-    function needsMigration() {
-      var storage = storageOf();
-      if (!storage) return false;
-      try {
-        return storage.getItem(MIGRATED_KEY) !== "1";
-      } catch (e) {
-        return false;
-      }
-    }
-    function markMigrated() {
-      var storage = storageOf();
-      if (!storage) return;
-      try {
-        storage.setItem(MIGRATED_KEY, "1");
-      } catch (e) {
-      }
-    }
-    function readMode() {
-      try {
-        var store = typeof window !== "undefined" && window ? window.localStorage : null;
-        return normalizeMode(store ? store.getItem(STORE_KEY) : null);
-      } catch (e) {
-        return "standard";
-      }
-    }
-    function writeMode(mode) {
-      try {
-        var store = typeof window !== "undefined" && window ? window.localStorage : null;
-        if (store) store.setItem(STORE_KEY, normalizeMode(mode));
-      } catch (e) {
-      }
-    }
-    function modeSwitch(props) {
-      var jsx2 = props.jsx;
-      var t = props.t;
-      return jsx2.jsx("div", {
-        className: "wb-hero-modes",
-        role: "group",
-        "aria-label": t("card_mode"),
-        children: MODES.map(function(id) {
-          var Icon2 = ICONS[id];
-          var on = id === props.mode;
-          return jsx2.jsx("button", {
-            key: id,
-            type: "button",
-            // 选中态用 aria-pressed 表达，不再加 .on：.wb-tab.on 是视图页签的语义，
-            // 复用会让「当前视图页签」这类选择器误判到这个控件上。
-            className: "wb-tab wb-hero-mode",
-            "aria-pressed": on,
-            title: t(LABELS[id]),
-            "aria-label": t(LABELS[id]),
-            onClick: function() {
-              props.onPick(id);
-            },
-            children: jsx2.jsx(Icon2, { size: 15, strokeWidth: 1.9, "aria-hidden": "true" })
-          }, id);
-        })
-      });
-    }
-    function addonCard(props, a) {
-      var jsx2 = props.jsx;
-      var m = props.registry.get(a.id);
-      var v = m && m.views && m.views[0] || a.views && a.views[0] || null;
-      var title = props.pickTitle(a.title, props.lang) || props.pickTitle(v && v.title, props.lang) || a.id;
-      return jsx2.jsxs("button", {
-        type: "button",
-        key: a.id,
-        className: "wb-home-card" + (a.error ? " dim" : ""),
-        // small 态只剩名称，说明与被隐藏的版本另放进 title，保证悬停/读屏仍能拿到
-        title: a.description ? title + " · " + a.description : title,
-        onClick: function() {
-          props.openAddon(a);
-        },
-        children: [
-          jsx2.jsxs("div", { className: "wb-home-top", children: [
-            jsx2.jsx("span", { className: "wb-home-icon", children: props.cardIcon(a.id, props.pickTitle(a.title, props.lang) || title) }),
-            props.dense ? null : jsx2.jsx("span", { className: "wb-badge", children: "v" + (a.version || "?") })
-          ] }),
-          jsx2.jsx("div", { className: "wb-home-title", children: title }),
-          a.description && !props.dense ? jsx2.jsx("div", { className: "wb-home-desc", children: a.description }) : null,
-          a.error ? jsx2.jsx("div", { className: "wb-err", children: props.t("addon_error") + ": " + a.error }) : null
-        ]
-      }, a.id);
-    }
-    function systemCard(props, key, icon, title, desc) {
-      var jsx2 = props.jsx;
-      return jsx2.jsxs("button", {
-        type: "button",
-        key,
-        className: "wb-home-card",
-        title: desc ? title + " · " + desc : title,
-        onClick: function() {
-          props.go(key);
-        },
-        children: [
-          jsx2.jsxs("div", { className: "wb-home-top", children: [
-            jsx2.jsx("span", { className: "wb-home-icon", children: props.cardIcon(key, icon) })
-          ] }),
-          jsx2.jsx("div", { className: "wb-home-title", children: title }),
-          props.dense ? null : jsx2.jsx("div", { className: "wb-home-desc", children: desc })
-        ]
-      }, key);
-    }
-    function homeCards(props) {
-      var jsx2 = props.jsx;
-      var t = props.t;
-      var mode = normalizeMode(props.mode);
-      var pick = props.onPick;
-      var cardDeps = {
-        jsx: jsx2,
-        t,
-        lang: props.lang,
-        registry: props.registry,
-        pickTitle: props.pickTitle,
-        cardIcon: props.cardIcon,
-        openAddon: props.openAddon,
-        go: props.go,
-        // 紧凑态只留 icon + 名称：版本徽标与说明连节点都不渲染，读屏也不会念出来
-        dense: mode === "small"
-      };
-      var children = [
-        jsx2.jsxs("div", { className: "wb-hero", children: [
-          jsx2.jsxs("div", { children: [
-            jsx2.jsx("h2", { children: t("title") }),
-            jsx2.jsx("span", { className: "wb-tag", children: t("tagline") })
-          ] }),
-          jsx2.jsxs("div", { className: "wb-hero-right", children: [
-            modeSwitch({ jsx: jsx2, t, mode, onPick: pick }),
-            jsx2.jsx(props.CloudPill, { t, onOpen: function() {
-              props.go("account");
-            } })
-          ] })
-        ] }),
-        jsx2.jsx(props.Search, { api: props.api, addons: props.addons, go: props.go, t }),
-        props.addons.length ? props.homeSection(jsx2, props.categories, props.addons, {
-          t,
-          lang: props.lang,
-          addonCard: function(a) {
-            return addonCard(cardDeps, a);
-          }
-        }) : jsx2.jsx("div", { className: "wb-card", children: jsx2.jsx("div", { className: "wb-msg wb-empty-cta", children: t("no_installed") }) }),
-        jsx2.jsxs("div", { className: "wb-sec", children: [
-          jsx2.jsx("h3", { children: t("manage") }),
-          jsx2.jsx("span", { className: "wb-hint", children: t("home_hint") })
-        ] }),
-        jsx2.jsx("div", { className: "wb-home-grid manage", children: props.manageCards({
-          t,
-          systemCard: function(key, icon, title, desc) {
-            return systemCard(cardDeps, key, icon, title, desc);
-          }
-        }) })
-      ];
-      return jsx2.jsx("div", {
-        className: HomeLayout2.rootClass("wb-root wb-home mode-" + mode, props.transparent),
-        "data-card-mode": mode,
-        // 变体 id 由外壳裁决后传进来；宽档也写上，便于「当前命中哪一档」在本页可核对。
-        "data-wb-variant": props.variant || void 0,
-        children: jsx2.jsx("div", { className: "wb-inner", children })
-      });
-    }
-    module2.exports = {
-      homeCards,
-      normalizeMode,
-      readMode,
-      writeMode,
-      readStoredMode,
-      needsMigration,
-      markMigrated,
-      MODES,
-      STORE_KEY
-    };
-  }
-});
-
 // packages/shell/client/pages/home/home-wide.cjs
 var require_home_wide = __commonJS({
   "packages/shell/client/pages/home/home-wide.cjs"(exports2, module2) {
     "use strict";
-    var HomeCards2 = require_home_cards();
+    var HomeCards = require_home_cards();
     function homeWide(props) {
-      return HomeCards2.homeCards(props);
+      return HomeCards.homeCards(props);
     }
     module2.exports = { homeWide };
   }
@@ -13257,14 +18753,14 @@ var require_home_wide = __commonJS({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/search.mjs
 var search_exports = {};
 __export(search_exports, {
-  __iconData: () => __iconData19,
+  __iconData: () => __iconData33,
   default: () => Search
 });
-var __iconData19, Search;
+var __iconData33, Search;
 var init_search = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/search.mjs"() {
     init_createLucideIcon();
-    __iconData19 = {
+    __iconData33 = {
       name: "search",
       size: 24,
       node: [
@@ -13272,17 +18768,17 @@ var init_search = __esm({
         ["circle", { cx: "11", cy: "11", r: "8", key: "4ej97u" }]
       ]
     };
-    __iconData19.node;
-    Search = createLucideIcon(__iconData19);
+    __iconData33.node;
+    Search = createLucideIcon(__iconData33);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/ellipsis.mjs
-var __iconData20, Ellipsis;
+var __iconData34, Ellipsis;
 var init_ellipsis = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/ellipsis.mjs"() {
     init_createLucideIcon();
-    __iconData20 = {
+    __iconData34 = {
       name: "ellipsis",
       size: 24,
       node: [
@@ -13292,8 +18788,8 @@ var init_ellipsis = __esm({
       ],
       aliases: ["more-horizontal"]
     };
-    __iconData20.node;
-    Ellipsis = createLucideIcon(__iconData20);
+    __iconData34.node;
+    Ellipsis = createLucideIcon(__iconData34);
   }
 });
 
@@ -13311,14 +18807,14 @@ var init_more_horizontal = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pin.mjs
 var pin_exports = {};
 __export(pin_exports, {
-  __iconData: () => __iconData21,
+  __iconData: () => __iconData35,
   default: () => Pin
 });
-var __iconData21, Pin;
+var __iconData35, Pin;
 var init_pin = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pin.mjs"() {
     init_createLucideIcon();
-    __iconData21 = {
+    __iconData35 = {
       name: "pin",
       size: 24,
       node: [
@@ -13332,42 +18828,22 @@ var init_pin = __esm({
         ]
       ]
     };
-    __iconData21.node;
-    Pin = createLucideIcon(__iconData21);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/check.mjs
-var check_exports = {};
-__export(check_exports, {
-  __iconData: () => __iconData22,
-  default: () => Check
-});
-var __iconData22, Check;
-var init_check = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/check.mjs"() {
-    init_createLucideIcon();
-    __iconData22 = {
-      name: "check",
-      size: 24,
-      node: [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]
-    };
-    __iconData22.node;
-    Check = createLucideIcon(__iconData22);
+    __iconData35.node;
+    Pin = createLucideIcon(__iconData35);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/grip-vertical.mjs
 var grip_vertical_exports = {};
 __export(grip_vertical_exports, {
-  __iconData: () => __iconData23,
+  __iconData: () => __iconData36,
   default: () => GripVertical
 });
-var __iconData23, GripVertical;
+var __iconData36, GripVertical;
 var init_grip_vertical = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/grip-vertical.mjs"() {
     init_createLucideIcon();
-    __iconData23 = {
+    __iconData36 = {
       name: "grip-vertical",
       size: 24,
       node: [
@@ -13379,68 +18855,22 @@ var init_grip_vertical = __esm({
         ["circle", { cx: "15", cy: "19", r: "1", key: "f4zoj3" }]
       ]
     };
-    __iconData23.node;
-    GripVertical = createLucideIcon(__iconData23);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/copy.mjs
-var copy_exports = {};
-__export(copy_exports, {
-  __iconData: () => __iconData24,
-  default: () => Copy
-});
-var __iconData24, Copy;
-var init_copy = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/copy.mjs"() {
-    init_createLucideIcon();
-    __iconData24 = {
-      name: "copy",
-      size: 24,
-      node: [
-        ["rect", { width: "14", height: "14", x: "8", y: "8", rx: "2", ry: "2", key: "17jyea" }],
-        ["path", { d: "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2", key: "zix9uf" }]
-      ]
-    };
-    __iconData24.node;
-    Copy = createLucideIcon(__iconData24);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/x.mjs
-var x_exports = {};
-__export(x_exports, {
-  __iconData: () => __iconData25,
-  default: () => X
-});
-var __iconData25, X;
-var init_x = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/x.mjs"() {
-    init_createLucideIcon();
-    __iconData25 = {
-      name: "x",
-      size: 24,
-      node: [
-        ["path", { d: "M18 6 6 18", key: "1bl5f8" }],
-        ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
-      ]
-    };
-    __iconData25.node;
-    X = createLucideIcon(__iconData25);
+    __iconData36.node;
+    GripVertical = createLucideIcon(__iconData36);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/download.mjs
 var download_exports = {};
 __export(download_exports, {
-  __iconData: () => __iconData26,
+  __iconData: () => __iconData37,
   default: () => Download
 });
-var __iconData26, Download;
+var __iconData37, Download;
 var init_download = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/download.mjs"() {
     init_createLucideIcon();
-    __iconData26 = {
+    __iconData37 = {
       name: "download",
       size: 24,
       node: [
@@ -13449,22 +18879,22 @@ var init_download = __esm({
         ["path", { d: "m7 10 5 5 5-5", key: "brsn70" }]
       ]
     };
-    __iconData26.node;
-    Download = createLucideIcon(__iconData26);
+    __iconData37.node;
+    Download = createLucideIcon(__iconData37);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/contrast.mjs
 var contrast_exports = {};
 __export(contrast_exports, {
-  __iconData: () => __iconData27,
+  __iconData: () => __iconData38,
   default: () => Contrast
 });
-var __iconData27, Contrast;
+var __iconData38, Contrast;
 var init_contrast = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/contrast.mjs"() {
     init_createLucideIcon();
-    __iconData27 = {
+    __iconData38 = {
       name: "contrast",
       size: 24,
       node: [
@@ -13472,8 +18902,8 @@ var init_contrast = __esm({
         ["path", { d: "M12 18a6 6 0 0 0 0-12v12z", key: "j4l70d" }]
       ]
     };
-    __iconData27.node;
-    Contrast = createLucideIcon(__iconData27);
+    __iconData38.node;
+    Contrast = createLucideIcon(__iconData38);
   }
 });
 
@@ -13615,7 +19045,7 @@ var require_home_parts = __commonJS({
 var require_home_narrow = __commonJS({
   "packages/shell/client/pages/home/home-narrow.cjs"(exports2, module2) {
     "use strict";
-    var HomeLayout2 = require_home_layout();
+    var HomeLayout = require_home_layout();
     var HomeParts = require_home_parts();
     var CL = require_card_list();
     var SP = require_state_panel();
@@ -13628,19 +19058,19 @@ var require_home_narrow = __commonJS({
       var h2 = typeof props.h === "function" ? props.h : require("react").createElement;
       var t = props.t;
       var lang = props.lang;
-      var layout = HomeLayout2.applyLayout(
+      var layout = HomeLayout.applyLayout(
         props.addons,
         props.categories,
         { pins: props.pins, order: props.order },
         t,
         lang
       );
-      var density = HomeLayout2.densityOfMode(props.mode);
+      var density = HomeLayout.densityOfMode(props.mode);
       var arrangeS = React.useState(false);
       var arranging = arrangeS[0], setArranging = arrangeS[1];
       var draftS = React.useState([]);
       var draft = draftS[0], setDraft = draftS[1];
-      var pinsS = React.useState(HomeLayout2.parseIds(props.pins));
+      var pinsS = React.useState(HomeLayout.parseIds(props.pins));
       var pinSet = pinsS[0], setPinSet = pinsS[1];
       var grabbedS = React.useState(-1);
       var grabbed = grabbedS[0], setGrabbed = grabbedS[1];
@@ -13685,7 +19115,7 @@ var require_home_narrow = __commonJS({
       function commitArrange() {
         var pins = draft.filter(function(id) {
           return pinSet.indexOf(id) >= 0;
-        }).slice(0, HomeLayout2.MAX_PINS);
+        }).slice(0, HomeLayout.MAX_PINS);
         setArranging(false);
         setGrabbed(-1);
         props.onLayoutChange({ order: draft.slice(), pins });
@@ -13749,7 +19179,7 @@ var require_home_narrow = __commonJS({
             var from = dragFrom.current;
             dragFrom.current = -1;
             if (from < 0 || from === index) return;
-            setDraft(HomeLayout2.moveKey(draft, from, index));
+            setDraft(HomeLayout.moveKey(draft, from, index));
             setGrabbed(index);
           },
           onDragEnd: function() {
@@ -13763,13 +19193,13 @@ var require_home_narrow = __commonJS({
             }
             if (event.key === "ArrowUp" && index > 0) {
               event.preventDefault();
-              setDraft(HomeLayout2.moveKey(draft, index, index - 1));
+              setDraft(HomeLayout.moveKey(draft, index, index - 1));
               setGrabbed(index - 1);
               return;
             }
             if (event.key === "ArrowDown" && index < draft.length - 1) {
               event.preventDefault();
-              setDraft(HomeLayout2.moveKey(draft, index, index + 1));
+              setDraft(HomeLayout.moveKey(draft, index, index + 1));
               setGrabbed(index + 1);
             }
           }
@@ -13793,7 +19223,7 @@ var require_home_narrow = __commonJS({
             "aria-label": pinned ? t("host_unpin") : t("host_pin"),
             title: pinned ? t("host_unpin") : t("host_pin"),
             onClick: function() {
-              if (!pinned && pinSet.length >= HomeLayout2.MAX_PINS) {
+              if (!pinned && pinSet.length >= HomeLayout.MAX_PINS) {
                 say(t("host_pin_limit"));
                 return;
               }
@@ -13896,7 +19326,7 @@ var require_home_narrow = __commonJS({
         ]
       });
       return jsx2.jsxs("div", {
-        className: HomeLayout2.rootClass("wb-root wbh-page wbh-home", props.transparent),
+        className: HomeLayout.rootClass("wb-root wbh-page wbh-home", props.transparent),
         "data-wb-variant": props.variant,
         children: [
           header,
@@ -13924,7 +19354,7 @@ var require_home_narrow = __commonJS({
 var require_home_compact = __commonJS({
   "packages/shell/client/pages/home/home-compact.cjs"(exports2, module2) {
     "use strict";
-    var HomeLayout2 = require_home_layout();
+    var HomeLayout = require_home_layout();
     var HomeParts = require_home_parts();
     var SF = require_section_fold();
     var SP = require_state_panel();
@@ -13935,7 +19365,7 @@ var require_home_compact = __commonJS({
       var h2 = typeof props.h === "function" ? props.h : require("react").createElement;
       var t = props.t;
       var lang = props.lang;
-      var layout = HomeLayout2.applyLayout(
+      var layout = HomeLayout.applyLayout(
         props.addons,
         props.categories,
         { pins: props.pins, order: props.order },
@@ -14007,7 +19437,7 @@ var require_home_compact = __commonJS({
         ]
       });
       return jsx2.jsxs("div", {
-        className: HomeLayout2.rootClass("wb-root wbh-page wbh-home wbh-compact", props.transparent),
+        className: HomeLayout.rootClass("wb-root wbh-page wbh-home wbh-compact", props.transparent),
         "data-wb-variant": props.variant,
         children: [
           header,
@@ -14659,89 +20089,6 @@ var require_views_parts = __commonJS({
       slotsList,
       pathOf
     };
-  }
-});
-
-// packages/addons/lib/split-panel.cjs
-var require_split_panel = __commonJS({
-  "packages/addons/lib/split-panel.cjs"(exports2, module2) {
-    "use strict";
-    var SPLIT_STYLES = [
-      ".wbsplit{display:flex;align-items:stretch;flex:1;min-height:0;min-width:0}",
-      ".wbsplit-side{flex:none;min-width:0;min-height:0;display:flex;flex-direction:column}",
-      ".wbsplit-handle{flex:none;width:15px;margin:0 1px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--wb-muted,currentColor);cursor:col-resize;display:flex;align-items:center;justify-content:center;opacity:.5;touch-action:none;font:inherit}",
-      ".wbsplit-handle::before{content:'';width:2px;height:30px;border-radius:2px;background:currentColor;opacity:.55}",
-      ".wbsplit-handle:hover,.wbsplit-handle:focus-visible{opacity:1;background:var(--wb-soft,color-mix(in srgb,currentColor 8%,transparent));outline:0}",
-      ".wbsplit-handle:focus-visible{box-shadow:inset 0 0 0 2px var(--wb-accent,currentColor)}",
-      ".wbsplit-main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}"
-    ];
-    function SplitPanel(props) {
-      var h2 = props.h;
-      var min = Number(props.minWidth) > 0 ? Number(props.minWidth) : 180;
-      var max = Number(props.maxWidth) > 0 ? Number(props.maxWidth) : 560;
-      var width = Math.round(Math.max(min, Math.min(max, Number(props.width) > 0 ? Number(props.width) : min)));
-      var collapsed = !!props.collapsed;
-      function setWidth(next) {
-        if (typeof props.onWidth !== "function") return;
-        props.onWidth(Math.round(Math.max(min, Math.min(max, next))));
-      }
-      function onPointerDown(e) {
-        if (e.button !== void 0 && e.button !== 0) return;
-        e.preventDefault();
-        var startX = e.clientX;
-        var startWidth = width;
-        var win = typeof window !== "undefined" ? window : null;
-        if (!win) return;
-        function move(ev) {
-          setWidth(startWidth + (ev.clientX - startX));
-        }
-        function up() {
-          win.removeEventListener("pointermove", move);
-          win.removeEventListener("pointerup", up);
-          win.removeEventListener("pointercancel", up);
-          if (typeof document !== "undefined" && document.body) document.body.style.cursor = "";
-        }
-        if (typeof document !== "undefined" && document.body) document.body.style.cursor = "col-resize";
-        win.addEventListener("pointermove", move);
-        win.addEventListener("pointerup", up);
-        win.addEventListener("pointercancel", up);
-      }
-      function onKeyDown(e) {
-        var step = e.shiftKey ? 48 : 16;
-        if (e.key === "ArrowLeft") {
-          e.preventDefault();
-          setWidth(width - step);
-        } else if (e.key === "ArrowRight") {
-          e.preventDefault();
-          setWidth(width + step);
-        } else if (e.key === "Home") {
-          e.preventDefault();
-          setWidth(min);
-        } else if (e.key === "End") {
-          e.preventDefault();
-          setWidth(max);
-        }
-      }
-      return h2(
-        "div",
-        { className: "wbsplit" + (collapsed ? " collapsed" : "") },
-        collapsed ? null : h2("div", { className: "wbsplit-side", style: { width: width + "px" } }, props.left),
-        collapsed ? null : h2("div", {
-          className: "wbsplit-handle",
-          role: "separator",
-          tabIndex: 0,
-          "aria-orientation": "vertical",
-          "aria-valuenow": width,
-          "aria-valuemin": min,
-          "aria-valuemax": max,
-          title: props.label || "",
-          onPointerDown,
-          onKeyDown
-        }),
-        h2("div", { className: "wbsplit-main" }, props.right)
-      );
-    }
-    module2.exports = { SplitPanel, styles: SPLIT_STYLES };
   }
 });
 
@@ -15574,13 +20921,13 @@ var require_views_pad = __commonJS({
 var require_data_wide = __commonJS({
   "packages/shell/client/pages/data/data-wide.cjs"(exports2, module2) {
     "use strict";
-    var HostPages2 = require_host_pages();
+    var HostPages = require_host_pages();
     function dataWide(props) {
       var h2 = typeof props.h === "function" ? props.h : require("react").createElement;
       var React = props.React;
       return h2("div", { className: "wbh-data-wide", "data-wb-variant": props.variant || "data.wide" }, h2(
-        HostPages2.DataView,
-        { api: HostPages2.hostApi(props.api), lang: props.lang }
+        HostPages.DataView,
+        { api: HostPages.hostApi(props.api), lang: props.lang }
       ));
     }
     module2.exports = { dataWide };
@@ -15869,696 +21216,6 @@ var require_data_pad = __commonJS({
       ]);
     }
     module2.exports = { dataPad };
-  }
-});
-
-// packages/shell/client/pages/queue/event-payload-overlay.cjs
-var require_event_payload_overlay = __commonJS({
-  "packages/shell/client/pages/queue/event-payload-overlay.cjs"(exports2, module2) {
-    "use strict";
-    var createOverlay = require_overlay();
-    var createCommon = require_client_common();
-    var COMMON = createCommon("wbq");
-    var MAX_TEXT = 100 * 1024;
-    function formatPayload(raw) {
-      if (raw === null || raw === void 0) return { text: "null", parsed: null, valid: true };
-      if (typeof raw === "object") {
-        try {
-          return { text: JSON.stringify(raw, null, 2), parsed: raw, valid: true };
-        } catch (e) {
-          return { text: String(raw), parsed: null, valid: false };
-        }
-      }
-      var text = String(raw);
-      try {
-        var parsed = JSON.parse(text);
-        var shaped = parsed !== null && typeof parsed === "object";
-        return { text: shaped ? JSON.stringify(parsed, null, 2) : text, parsed: shaped ? parsed : null, valid: true };
-      } catch (e) {
-        return { text, parsed: null, valid: false };
-      }
-    }
-    function clip(text) {
-      if (text.length <= MAX_TEXT) return { text, clipped: false };
-      return { text: text.slice(0, MAX_TEXT), clipped: true };
-    }
-    function copyText(text) {
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(function() {
-          return true;
-        }, function() {
-          return fallbackCopy(text);
-        });
-        return Promise.resolve(fallbackCopy(text));
-      } catch (e) {
-        return Promise.resolve(false);
-      }
-    }
-    function fallbackCopy(text) {
-      try {
-        var ta = document.createElement("textarea");
-        ta.value = text;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        var ok = document.execCommand("copy");
-        document.body.removeChild(ta);
-        return ok;
-      } catch (e) {
-        return false;
-      }
-    }
-    var MODALS = /* @__PURE__ */ new Map();
-    function modalFor(React) {
-      if (MODALS.has(React)) return MODALS.get(React);
-      var Modal = createOverlay({
-        React,
-        tag: "div",
-        maskClass: "wbq-pmask",
-        dialogClass: "wbq-pdialog",
-        ariaLabelOf: function(props) {
-          return props.title;
-        }
-      });
-      MODALS.set(React, Modal);
-      return Modal;
-    }
-    function PayloadOverlay(props) {
-      var React = props.React;
-      var jsx2 = props.jsx;
-      var t = props.t;
-      var entry = props.entry || {};
-      var noticeState = React.useState("");
-      var notice = noticeState[0];
-      var setNotice = noticeState[1];
-      var Modal = React.useMemo(function() {
-        return modalFor(React);
-      }, [React]);
-      var remoteState = React.useState({ loading: !!entry.payloadTruncated, text: "", error: "" });
-      var remote = remoteState[0];
-      var setRemote = remoteState[1];
-      React.useEffect(function() {
-        if (!entry.payloadTruncated || typeof props.load !== "function") return void 0;
-        var alive = true;
-        props.load(entry).then(function(text) {
-          if (alive) setRemote({ loading: false, text: String(text == null ? "" : text), error: "" });
-        }, function(error) {
-          if (alive) setRemote({ loading: false, text: "", error: String(error && error.message || error) });
-        });
-        return function() {
-          alive = false;
-        };
-      }, [entry.id]);
-      var raw = remote.text || entry.payload;
-      var formatted = formatPayload(raw);
-      var shown = clip(formatted.text);
-      var body = remote.loading ? jsx2.jsx("div", { className: "wbq-pview-loading", children: t("queue_payload_loading") }) : remote.error ? jsx2.jsx("div", { className: "wbq-pview-warn", children: remote.error }) : formatted.parsed ? jsx2.jsx(COMMON.Json, { h: jsx2.jsx, value: formatted.parsed }) : jsx2.jsx("pre", { className: "wbq-json", children: shown.text || t("queue_payload_empty") });
-      function onCopy() {
-        copyText(shown.text).then(function(ok) {
-          setNotice(ok ? t("queue_payload_copied") : t("queue_payload_copy_failed"));
-        });
-      }
-      return jsx2.jsx(Modal, { title: t("queue_payload_open"), onClose: props.onClose, children: jsx2.jsxs("div", { className: "wbq-pview", children: [
-        jsx2.jsxs("div", { className: "wbq-pview-head", children: [
-          jsx2.jsx("code", { className: "wbq-pview-type", children: entry.type || "—" }),
-          jsx2.jsx("span", { className: "wbq-muted", children: t("queue_payload_source") + " " + (entry.source || "—") }),
-          jsx2.jsx("span", { className: "wbq-muted", children: t("queue_payload_created") + " " + (entry.created_at ? new Date(Number(entry.created_at)).toLocaleString() : "—") })
-        ] }),
-        !remote.loading && !remote.error && !formatted.valid ? jsx2.jsx("div", { className: "wbq-pview-warn", children: t("queue_payload_not_json") }) : null,
-        shown.clipped ? jsx2.jsx("div", { className: "wbq-pview-warn", children: t("queue_payload_clipped").replace("{n}", String(Math.round(MAX_TEXT / 1024))) }) : null,
-        jsx2.jsx("div", { className: "wbq-pview-body", children: body }),
-        jsx2.jsxs("div", { className: "wbq-pview-foot", children: [
-          notice ? jsx2.jsx("span", { className: "wbq-pview-note", role: "status", children: notice }) : null,
-          jsx2.jsx("button", { type: "button", className: "wb-btn ghost", disabled: remote.loading, onClick: onCopy, children: t("queue_payload_copy") }),
-          jsx2.jsx("button", { type: "button", className: "wb-btn", onClick: props.onClose, children: t("queue_payload_close") })
-        ] })
-      ] }) });
-    }
-    module2.exports = { PayloadOverlay, formatPayload, clip };
-  }
-});
-
-// packages/shell/client/pages/queue/event-queue-page.cjs
-var require_event_queue_page = __commonJS({
-  "packages/shell/client/pages/queue/event-queue-page.cjs"(exports2, module2) {
-    "use strict";
-    var pickTitle2 = require_title_text().pickTitle;
-    var PayloadOverlay = require_event_payload_overlay().PayloadOverlay;
-    var PAGE_SIZE = 50;
-    var STATUS_LABEL = {
-      queued: "排队中",
-      pending: "待投递",
-      running: "执行中",
-      done: "已完成",
-      dead: "死信",
-      skipped: "已跳过"
-    };
-    function normalizeQueueDefaults(raw) {
-      var src = raw || {};
-      var size = Number(src.pageSize);
-      var seconds = Number(src.refreshSeconds);
-      var days = Number(src.retentionDays);
-      return {
-        pageSize: [20, 50, 100, 200].indexOf(size) >= 0 ? size : PAGE_SIZE,
-        autoRefresh: src.autoRefresh === true,
-        refreshSeconds: seconds >= 2 && seconds <= 60 ? Math.floor(seconds) : 5,
-        retentionDays: days >= 1 && days <= 365 ? Math.floor(days) : 7
-      };
-    }
-    var MODE_LABEL = { broadcast: "广播", targeted: "定向" };
-    var MODE_LABEL_EN = { broadcast: "broadcast", targeted: "targeted" };
-    var STATUS_LABEL_EN = {
-      queued: "queued",
-      pending: "pending",
-      running: "running",
-      done: "done",
-      dead: "dead",
-      skipped: "skipped"
-    };
-    function statusText(lang, status) {
-      var table = lang === "en" ? STATUS_LABEL_EN : STATUS_LABEL;
-      return table[status] || status;
-    }
-    function modeText(lang, mode) {
-      var table = lang === "en" ? MODE_LABEL_EN : MODE_LABEL;
-      return table[mode] || table.broadcast;
-    }
-    function modeBadge(jsx2, lang, mode) {
-      var m = mode === "targeted" ? "targeted" : "broadcast";
-      return jsx2.jsx("span", { className: "wbq-mode m-" + m, children: modeText(lang, m) });
-    }
-    function pad2(x) {
-      return x < 10 ? "0" + x : String(x);
-    }
-    function timeText(value) {
-      var n = Number(value);
-      if (!n) return "—";
-      var d = new Date(n);
-      if (Number.isNaN(d.getTime())) return "—";
-      return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()) + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes()) + ":" + pad2(d.getSeconds());
-    }
-    function clockText(value) {
-      var d = new Date(Number(value) || 0);
-      if (Number.isNaN(d.getTime())) return "—";
-      return pad2(d.getHours()) + ":" + pad2(d.getMinutes()) + ":" + pad2(d.getSeconds());
-    }
-    function agoText(t, value, now) {
-      var ts = Number(value);
-      if (!ts) return "—";
-      var diff = Math.max(0, Number(now || Date.now()) - ts);
-      var minute = 6e4;
-      var hour = 36e5;
-      var day = 864e5;
-      if (diff < minute) return t("queue_ago_just");
-      if (diff < hour) return t("queue_ago_min").replace("{n}", String(Math.floor(diff / minute)));
-      if (diff < day) return t("queue_ago_hour").replace("{n}", String(Math.floor(diff / hour)));
-      return t("queue_ago_day").replace("{n}", String(Math.floor(diff / day)));
-    }
-    function readResult(res) {
-      if (res && res.ok === false) throw new Error(String(res.error || "请求失败"));
-      if (res && res.result !== void 0) return res.result;
-      return res;
-    }
-    function useLoader(React, api, action, args, deps) {
-      var state = React.useState({ loading: true, error: "", data: null });
-      var value = state[0];
-      var set = state[1];
-      var tick = React.useState(0);
-      var bump = tick[1];
-      React.useEffect(function() {
-        var alive = true;
-        set(function(prev) {
-          return { loading: true, error: prev.error, data: prev.data };
-        });
-        api.post("/domains/wb-shell/actions/" + encodeURIComponent(action), args || {}).then(readResult).then(function(data) {
-          if (alive) set({ loading: false, error: "", data });
-        }).catch(function(e) {
-          if (alive) set({ loading: false, error: String(e && e.message || e), data: null });
-        });
-        return function() {
-          alive = false;
-        };
-      }, deps.concat([tick[0]]));
-      return { state: value, reload: function() {
-        bump(function(n) {
-          return n + 1;
-        });
-      } };
-    }
-    function metricTile(jsx2, label, value, tone) {
-      return jsx2.jsxs("div", { key: label, className: "wbq-metric" + (tone ? " t-" + tone : ""), children: [
-        jsx2.jsx("span", { className: "wbq-metric-label", children: label }),
-        jsx2.jsx("b", { className: "wbq-metric-value", children: String(value || 0) })
-      ] });
-    }
-    function statusBadge(jsx2, lang, status) {
-      return jsx2.jsxs("span", { className: "wbq-badge s-" + status, children: [
-        jsx2.jsx("i", { className: "wbq-badge-dot", "aria-hidden": "true" }),
-        statusText(lang, status)
-      ] });
-    }
-    function typeBars(jsx2, t, types) {
-      if (!types.length) return jsx2.jsx("div", { className: "wbq-hint", children: t("queue_no_types") });
-      var max = Math.max.apply(null, types.map(function(x) {
-        return Number(x.count) || 0;
-      })) || 1;
-      return jsx2.jsx("div", { className: "wbq-bars", children: types.slice(0, 6).map(function(item) {
-        var count = Number(item.count) || 0;
-        var pct = Math.max(4, Math.round(count / max * 100));
-        return jsx2.jsxs("div", { key: item.type, className: "wbq-bar-row", children: [
-          jsx2.jsx("code", { className: "wbq-bar-name", title: item.type, children: item.type }),
-          jsx2.jsx("span", { className: "wbq-bar-track", children: jsx2.jsx("i", { className: "wbq-bar-fill", style: { width: pct + "%" } }) }),
-          jsx2.jsx("b", { className: "wbq-bar-count", children: String(count) })
-        ] }, item.type);
-      }) });
-    }
-    function panel(jsx2, title, extra, body) {
-      return jsx2.jsxs("section", { className: "wbq-panel", children: [
-        jsx2.jsxs("header", { className: "wbq-panel-head", children: [
-          jsx2.jsx("b", { children: title }),
-          extra ? jsx2.jsx("span", { className: "wbq-muted", children: extra }) : null
-        ] }),
-        body
-      ] });
-    }
-    function subhead(jsx2, title, hint) {
-      return jsx2.jsxs("div", { className: "wbq-subhead", children: [
-        jsx2.jsx("b", { children: title }),
-        hint ? jsx2.jsx("span", { className: "wbq-hint", children: hint }) : null
-      ] });
-    }
-    function tableWrap(jsx2, head, rows) {
-      return jsx2.jsx("div", { className: "wbq-table-wrap", children: jsx2.jsxs("table", { className: "wbq-table", children: [
-        jsx2.jsx("thead", { children: jsx2.jsx("tr", { children: head }) }),
-        jsx2.jsx("tbody", { children: rows })
-      ] }) });
-    }
-    function emptyState(jsx2, t, hint, key) {
-      return jsx2.jsxs("div", { key, className: "wbq-empty", children: [
-        jsx2.jsx("span", { className: "wbq-empty-mark", "aria-hidden": "true" }),
-        jsx2.jsx("b", { children: t("queue_empty") }),
-        jsx2.jsx("span", { className: "wbq-empty-hint", children: hint || t("queue_empty_hint") })
-      ] });
-    }
-    function loadingRows(jsx2, t, cols) {
-      return jsx2.jsx("div", { className: "wbq-loading", role: "status", "aria-label": t("queue_loading"), children: [0, 1, 2].map(function(i) {
-        return jsx2.jsx("div", { key: i, className: "wbq-loading-row", "aria-hidden": "true", children: [0, 1, 2, Math.max(1, cols - 3)].map(function(c) {
-          return jsx2.jsx("span", { key: c, className: "wbq-loading-bar" });
-        }) });
-      }) });
-    }
-    function queuePage(deps) {
-      var jsx2 = deps.jsx;
-      var React = deps.React;
-      var api = deps.api;
-      var t = deps.t;
-      var lang = deps.lang;
-      var defaults = normalizeQueueDefaults(deps.defaults);
-      var pageSize = defaults.pageSize;
-      var refreshSeconds = defaults.refreshSeconds;
-      var retentionDays = defaults.retentionDays;
-      var tabState = React.useState("events");
-      var tab = tabState[0];
-      var setTab = tabState[1];
-      var filterState = React.useState("");
-      var filter = filterState[0];
-      var setFilter = filterState[1];
-      var modeState = React.useState("");
-      var modeFilter = modeState[0];
-      var setModeFilter = modeState[1];
-      var pageState = React.useState(1);
-      var page = pageState[0];
-      var setPage = pageState[1];
-      var noteState = React.useState("");
-      var note = noteState[0];
-      var setNote = noteState[1];
-      var autoState = React.useState(defaults.autoRefresh);
-      var auto = autoState[0];
-      var setAuto = autoState[1];
-      var clockState = React.useState(0);
-      var updatedAt = clockState[0];
-      var setUpdatedAt = clockState[1];
-      var payloadState = React.useState(null);
-      var payload = payloadState[0];
-      var setPayload = payloadState[1];
-      var overview = useLoader(React, api, "wb.eventOverview", {}, []);
-      var events = useLoader(React, api, "wb.eventList", { status: filter || void 0, mode: modeFilter || void 0, page, pageSize }, [filter, modeFilter, page, pageSize]);
-      var deliveries = useLoader(React, api, "wb.eventDeliveryList", { status: filter || void 0, mode: modeFilter || void 0, page, pageSize }, [filter, modeFilter, page, pageSize]);
-      var subs = useLoader(React, api, "wb.eventSubscriptionList", {}, []);
-      var domainsView = useLoader(React, api, "wb.eventDomains", {}, []);
-      var active = tab === "events" ? events : tab === "deliveries" ? deliveries : tab === "domains" ? domainsView : subs;
-      React.useEffect(function() {
-        setFilter("");
-        setModeFilter("");
-        setPage(1);
-      }, [tab]);
-      React.useEffect(function() {
-        if (!auto) return void 0;
-        var timer = setInterval(function() {
-          overview.reload();
-          active.reload();
-        }, refreshSeconds * 1e3);
-        return function() {
-          clearInterval(timer);
-        };
-      }, [auto, tab, refreshSeconds]);
-      React.useEffect(function() {
-        if (!active.state.loading && !active.state.error) setUpdatedAt(Date.now());
-      }, [active.state.loading, active.state.error]);
-      function reload() {
-        overview.reload();
-        if (tab === "subscriptions") subs.reload();
-        else if (tab === "deliveries") deliveries.reload();
-        else if (tab === "domains") domainsView.reload();
-        else events.reload();
-      }
-      function replay(delivery) {
-        if (!window.confirm(t("queue_replay_confirm"))) return;
-        api.post("/domains/wb-shell/actions/wb.eventReplay", { deliveryId: delivery.id }).then(readResult).then(function() {
-          setNote(t("queue_replay_ok"));
-          reload();
-        }).catch(function(e) {
-          setNote(String(e && e.message || e));
-        });
-      }
-      function cleanup() {
-        if (!window.confirm(t("queue_cleanup_confirm").replace("{days}", String(retentionDays)))) return;
-        api.post("/domains/wb-shell/actions/wb.eventCleanup", { olderThanDays: retentionDays }).then(readResult).then(function(r) {
-          setNote(t("queue_cleanup_ok") + " " + String(r && r.deleted || 0));
-          reload();
-        }).catch(function(e) {
-          setNote(String(e && e.message || e));
-        });
-      }
-      var stats = overview.state.data || { events: {}, deliveries: {}, queryDomains: 0 };
-      var tabs = [
-        ["domains", t("queue_tab_domains")],
-        ["events", t("queue_tab_events")],
-        ["deliveries", t("queue_tab_deliveries")],
-        ["subscriptions", t("queue_tab_subscriptions")]
-      ];
-      var filters = tab === "events" ? ["queued", "done", "dead"] : tab === "deliveries" ? ["pending", "running", "done", "dead"] : [];
-      var modes = tab === "events" || tab === "deliveries" ? ["", "broadcast", "targeted"] : [];
-      var eventCounts = stats.events || {};
-      var deliveryCounts = stats.deliveries || {};
-      var countOf = function(bucket, key) {
-        var n = bucket[key];
-        return typeof n === "number" ? n : 0;
-      };
-      var queued = countOf(eventCounts, "queued");
-      var pending = countOf(deliveryCounts, "pending") + countOf(deliveryCounts, "running");
-      var done = countOf(eventCounts, "done");
-      var dead = countOf(eventCounts, "dead") + countOf(deliveryCounts, "dead");
-      var queryDomains = typeof stats.queryDomains === "number" ? stats.queryDomains : 0;
-      var types = Array.isArray(stats.types) ? stats.types : [];
-      var typeTotal = types.reduce(function(sum, item) {
-        return sum + (Number(item.count) || 0);
-      }, 0);
-      var health = dead > 0 ? "dead" : queued + pending > 0 ? "busy" : "idle";
-      var healthText = health === "dead" ? t("queue_health_dead") : health === "busy" ? t("queue_health_busy") : t("queue_health_idle");
-      var healthHint = health === "dead" ? t("queue_health_dead_hint") : health === "busy" ? t("queue_health_busy_hint") : t("queue_health_idle_hint");
-      var body = [];
-      body.push(
-        jsx2.jsxs("section", { className: "wbq-hero", children: [
-          jsx2.jsxs("div", { className: "wbq-hero-top", children: [
-            jsx2.jsxs("div", { className: "wbq-health", children: [
-              jsx2.jsx("span", { className: "wbq-dot h-" + health, "aria-hidden": "true" }),
-              jsx2.jsxs("div", { className: "wbq-health-text", children: [
-                jsx2.jsx("b", { children: healthText }),
-                jsx2.jsx("span", { className: "wbq-muted", children: healthHint })
-              ] })
-            ] }),
-            jsx2.jsxs("div", { className: "wbq-hero-actions", children: [
-              updatedAt ? jsx2.jsx("span", { className: "wbq-updated", children: t("queue_updated_at").replace("{t}", clockText(updatedAt)) }) : null,
-              jsx2.jsx("button", {
-                type: "button",
-                className: "wbq-filter" + (auto ? " on" : ""),
-                "aria-pressed": auto,
-                onClick: function() {
-                  setAuto(!auto);
-                },
-                children: t("queue_auto")
-              }),
-              jsx2.jsx("button", { type: "button", className: "wb-btn ghost", onClick: reload, children: t("queue_refresh") }),
-              tab === "events" || tab === "deliveries" ? jsx2.jsx("button", { type: "button", className: "wb-btn danger", onClick: cleanup, children: t("queue_cleanup") }) : null
-            ] })
-          ] }),
-          jsx2.jsxs("div", { className: "wbq-stats", children: [
-            metricTile(jsx2, t("queue_queued"), queued, queued ? "warn" : ""),
-            metricTile(jsx2, t("queue_pending"), pending, pending ? "warn" : ""),
-            metricTile(jsx2, t("queue_done"), done, "ok"),
-            metricTile(jsx2, t("queue_dead"), dead, dead ? "danger" : ""),
-            metricTile(jsx2, t("queue_query_domains"), queryDomains, queryDomains ? "ok" : "")
-          ] })
-        ] })
-      );
-      var recent = (events.state.data && events.state.data.items || []).slice(0, 4);
-      var now = Date.now();
-      body.push(
-        jsx2.jsxs("div", { className: "wbq-insight", children: [
-          panel(jsx2, t("queue_types"), typeTotal ? t("queue_total_events").replace("{n}", String(typeTotal)) : "", typeBars(jsx2, t, types)),
-          panel(
-            jsx2,
-            t("queue_recent"),
-            recent.length ? t("queue_total_events").replace("{n}", String(recent.length)) : "",
-            recent.length ? jsx2.jsx("ul", { className: "wbq-recent", children: recent.map(function(r, i) {
-              return jsx2.jsxs("li", { key: i, className: "wbq-recent-item", children: [
-                jsx2.jsx("code", { className: "wbq-recent-type", title: r.type, children: r.type }),
-                statusBadge(jsx2, lang, r.status),
-                jsx2.jsx("time", { className: "wbq-muted", title: timeText(r.created_at), children: agoText(t, r.created_at, now) })
-              ] });
-            }) }) : jsx2.jsx("div", { className: "wbq-hint", children: t("queue_empty") })
-          )
-        ] })
-      );
-      body.push(
-        jsx2.jsxs("div", { className: "wbq-toolbar", children: [
-          jsx2.jsx("div", { className: "wbq-tabs", role: "tablist", children: tabs.map(function(item) {
-            return jsx2.jsx("button", {
-              key: item[0],
-              type: "button",
-              role: "tab",
-              "aria-selected": tab === item[0],
-              className: "wbq-tab" + (tab === item[0] ? " on" : ""),
-              onClick: function() {
-                setTab(item[0]);
-              },
-              children: item[1]
-            });
-          }) }),
-          filters.length ? jsx2.jsx("div", { className: "wbq-filters", children: [""].concat(filters).map(function(s) {
-            var label = s ? statusText(lang, s) : t("queue_all_status");
-            var on = filter === s;
-            return jsx2.jsx("button", {
-              key: s || "all",
-              type: "button",
-              className: "wbq-filter" + (on ? " on" : "") + (s ? " s-" + s : ""),
-              "aria-pressed": on,
-              onClick: function() {
-                setFilter(s);
-                setPage(1);
-              },
-              children: label
-            });
-          }) }) : null,
-          modes.length ? jsx2.jsx("div", { className: "wbq-filters wbq-mode-filters", children: modes.map(function(m) {
-            var on = modeFilter === m;
-            return jsx2.jsx("button", {
-              key: m || "all",
-              type: "button",
-              className: "wbq-filter kw" + (on ? " on" : ""),
-              "aria-pressed": on,
-              onClick: function() {
-                setModeFilter(m);
-                setPage(1);
-              },
-              children: m ? modeText(lang, m) : t("queue_all_modes")
-            });
-          }) }) : null
-        ] })
-      );
-      if (note) body.push(jsx2.jsx("div", { className: "wbq-note", role: "status", children: note }));
-      if (active.state.error) body.push(jsx2.jsx("div", { className: "wbq-note err", role: "alert", children: active.state.error }));
-      var rows = active.state.data && active.state.data.items || [];
-      var showing = active.state.loading && !rows.length;
-      if (tab === "domains") {
-        var list = active.state.data && active.state.data.domains || [];
-        var bizCount = list.filter(function(d) {
-          return !d.host;
-        }).length;
-        if (showing) body.push(loadingRows(jsx2, t, 2));
-        else if (!list.length) body.push(emptyState(jsx2, t, t("queue_empty_domains")));
-        else body.push(jsx2.jsx("div", { className: "wbq-domains", children: list.map(function(d) {
-          var pub = d.publishes || [];
-          var recv = d.receives || [];
-          var lis = d.listens || [];
-          return jsx2.jsxs("article", { key: d.domain, className: "wbq-domain" + (d.error ? " has-error" : "") + (d.host ? " is-host" : ""), children: [
-            jsx2.jsxs("header", { className: "wbq-domain-head", children: [
-              jsx2.jsx("b", { className: "wbq-domain-title", children: pickTitle2(d.title, lang) }),
-              jsx2.jsx("code", { className: "wbq-domain-id", children: d.domain }),
-              d.host ? jsx2.jsx("span", { className: "wbq-domain-host", children: t("queue_domain_host") }) : null,
-              d.error ? jsx2.jsx("span", { className: "wbq-badge s-dead", children: t("queue_domain_error") }) : null
-            ] }),
-            jsx2.jsxs("div", { className: "wbq-domain-row", children: [
-              jsx2.jsx("span", { className: "wbq-domain-label", children: t("queue_domain_publishes") }),
-              pub.length ? jsx2.jsx("div", { className: "wbq-chips", children: pub.map(function(p) {
-                return jsx2.jsxs("span", { key: p.type, className: "wbq-chip", title: p.description || "", children: [
-                  jsx2.jsx("code", { children: p.type }),
-                  modeBadge(jsx2, lang, p.mode),
-                  p.mode === "targeted" && (p.targets || []).length ? jsx2.jsx("em", { className: "wbq-chip-meta", children: (p.targets || []).join(", ") }) : null,
-                  jsx2.jsx("em", { className: "wbq-chip-meta", children: t("queue_sent") + " " + String(p.sent || 0) })
-                ] });
-              }) }) : jsx2.jsx("span", { className: "wbq-hint", children: t("queue_no_publish") })
-            ] }),
-            jsx2.jsxs("div", { className: "wbq-domain-row", children: [
-              jsx2.jsx("span", { className: "wbq-domain-label", children: t("queue_domain_receives") }),
-              recv.length ? jsx2.jsx("div", { className: "wbq-chips", children: recv.map(function(r) {
-                return jsx2.jsxs("span", { key: r.type + "@" + r.from, className: "wbq-chip", children: [
-                  jsx2.jsx("code", { children: r.type }),
-                  jsx2.jsx("em", { className: "wbq-chip-meta", children: r.from + " · " + String(r.delivered || 0) })
-                ] });
-              }) }) : jsx2.jsx("span", { className: "wbq-hint", children: t("queue_no_receive") })
-            ] }),
-            jsx2.jsxs("div", { className: "wbq-domain-row", children: [
-              jsx2.jsx("span", { className: "wbq-domain-label", children: t("queue_domain_listens") }),
-              lis.length ? jsx2.jsx("div", { className: "wbq-chips", children: lis.map(function(l) {
-                return jsx2.jsxs("span", { key: l.type, className: "wbq-chip" + (l.registered ? "" : " off"), title: l.description || "", children: [
-                  jsx2.jsx("code", { children: l.type }),
-                  jsx2.jsx("em", { className: "wbq-chip-meta", children: l.registered ? (l.actions || []).join(", ") : t("queue_not_registered") })
-                ] });
-              }) }) : jsx2.jsx("span", { className: "wbq-hint", children: t("queue_no_listen") })
-            ] })
-          ] }, d.domain);
-        }).concat(bizCount ? [] : [emptyState(jsx2, t, t("queue_empty_domains"), "domain-empty")]) }));
-      } else if (tab === "subscriptions") {
-        var subsData = active.state.data || {};
-        var queryRows = subsData.queries || subsData.items || [];
-        if (showing) body.push(loadingRows(jsx2, t, 6));
-        else {
-          body.push(subhead(jsx2, t("queue_query_runtime"), t("queue_query_runtime_hint")));
-          body.push(queryRows.length ? tableWrap(jsx2, [
-            jsx2.jsx("th", { key: "d", children: t("queue_domain") }),
-            jsx2.jsx("th", { key: "q", children: t("queue_query_action") }),
-            jsx2.jsx("th", { key: "c", children: t("queue_query_consumer") }),
-            jsx2.jsx("th", { key: "s", children: t("queue_query_types") }),
-            jsx2.jsx("th", { key: "at", children: t("queue_query_queried_at") }),
-            jsx2.jsx("th", { key: "e", children: t("queue_query_state") })
-          ], queryRows.map(function(q, i) {
-            return jsx2.jsxs("tr", { className: q.degraded ? "is-dead" : "", children: [
-              jsx2.jsx("td", { className: "wbq-cell-strong", children: q.domain }),
-              jsx2.jsx("td", { children: jsx2.jsx("code", { children: q.action }) }),
-              jsx2.jsx("td", { children: q.consumer ? jsx2.jsx("code", { children: q.consumer }) : t("queue_query_never") }),
-              jsx2.jsx("td", { children: q.types && q.types.length ? jsx2.jsx("code", { children: q.types.join(", ") }) : t("queue_query_empty_set") }),
-              jsx2.jsx("td", { className: "wbq-cell-time", title: q.queriedAt ? timeText(q.queriedAt) : "", children: q.queriedAt ? agoText(t, q.queriedAt, now) : t("queue_query_never") }),
-              jsx2.jsx("td", { children: q.degraded ? jsx2.jsx("span", { className: "wbq-badge s-dead", title: q.error || "", children: t("queue_query_degraded") }) : jsx2.jsx("span", { className: "wbq-badge " + (q.subscribed ? "s-done" : "s-queued"), children: q.subscribed ? t("queue_query_ok") : t("queue_query_empty_set") }) })
-            ] }, i);
-          })) : emptyState(jsx2, t, t("queue_query_empty")));
-        }
-      } else if (tab === "deliveries") {
-        if (showing) body.push(loadingRows(jsx2, t, 8));
-        else body.push(rows.length ? tableWrap(jsx2, [
-          jsx2.jsx("th", { key: "t", children: t("queue_event_type") }),
-          jsx2.jsx("th", { key: "m", children: t("queue_mode") }),
-          jsx2.jsx("th", { key: "d", children: t("queue_domain") }),
-          jsx2.jsx("th", { key: "a", children: t("queue_action") }),
-          jsx2.jsx("th", { key: "s", children: t("queue_status") }),
-          jsx2.jsx("th", { key: "n", children: t("queue_attempts") }),
-          jsx2.jsx("th", { key: "x", children: t("queue_next_at") }),
-          jsx2.jsx("th", { key: "e", children: t("queue_last_error") }),
-          jsx2.jsx("th", { key: "o", children: "" })
-        ], rows.map(function(r, i) {
-          return jsx2.jsxs("tr", { className: r.status === "dead" ? "is-dead" : "", children: [
-            jsx2.jsx("td", { children: jsx2.jsx("code", { children: r.event_type || "—" }) }),
-            jsx2.jsx("td", { children: modeBadge(jsx2, lang, r.delivery_mode) }),
-            jsx2.jsx("td", { className: "wbq-cell-strong", children: r.domain }),
-            jsx2.jsx("td", { children: jsx2.jsx("code", { children: r.action }) }),
-            jsx2.jsx("td", { children: statusBadge(jsx2, lang, r.status) }),
-            jsx2.jsx("td", { className: "wbq-cell-num", children: String(r.attempts || 0) }),
-            jsx2.jsx("td", { className: "wbq-cell-time", children: r.status === "done" ? "—" : timeText(r.next_at) }),
-            jsx2.jsx("td", { className: "wbq-err", children: r.last_error || "—" }),
-            jsx2.jsx("td", { className: "wbq-cell-action", children: r.status === "dead" || r.status === "pending" && r.last_error ? jsx2.jsx("button", { type: "button", className: "wb-btn ghost wbq-replay", onClick: function() {
-              replay(r);
-            }, children: t("queue_replay") }) : null })
-          ] }, i);
-        })) : emptyState(jsx2, t, t("queue_empty_deliveries")));
-      } else {
-        if (showing) body.push(loadingRows(jsx2, t, 5));
-        else body.push(rows.length ? tableWrap(jsx2, [
-          jsx2.jsx("th", { key: "t", children: t("queue_event_type") }),
-          jsx2.jsx("th", { key: "s", children: t("queue_source") }),
-          jsx2.jsx("th", { key: "m", children: t("queue_mode") }),
-          jsx2.jsx("th", { key: "st", children: t("queue_status") }),
-          jsx2.jsx("th", { key: "c", children: t("queue_created") }),
-          jsx2.jsx("th", { key: "p", children: t("queue_payload") })
-        ], rows.map(function(r, i) {
-          return jsx2.jsxs("tr", { children: [
-            jsx2.jsx("td", { children: jsx2.jsx("code", { children: r.type }) }),
-            jsx2.jsx("td", { className: "wbq-cell-strong", children: r.source }),
-            jsx2.jsx("td", { children: modeBadge(jsx2, lang, r.mode) }),
-            jsx2.jsx("td", { children: statusBadge(jsx2, lang, r.status) }),
-            jsx2.jsx("td", { className: "wbq-cell-time", title: timeText(r.created_at), children: agoText(t, r.created_at, now) }),
-            jsx2.jsx("td", { className: "wbq-payload", children: jsx2.jsx("button", {
-              type: "button",
-              className: "wbq-payload-btn",
-              title: r.payload || "",
-              "aria-label": t("queue_payload_open") + ": " + (r.type || ""),
-              onClick: function() {
-                setPayload(r);
-              },
-              children: jsx2.jsx("code", { children: r.payload || "—" })
-            }) })
-          ] }, i);
-        })) : emptyState(jsx2, t, t("queue_empty_events")));
-      }
-      var meta = (tab === "subscriptions" ? subs : tab === "deliveries" ? deliveries : events).state;
-      var paging = (tab === "events" || tab === "deliveries") && meta.data && meta.data.pages ? meta.data : null;
-      if (paging) {
-        body.push(jsx2.jsxs("div", { className: "wbq-pager", children: [
-          jsx2.jsx("button", { type: "button", className: "wb-btn ghost", disabled: page <= 1, onClick: function() {
-            setPage(page - 1);
-          }, children: t("queue_prev") }),
-          jsx2.jsx("span", { className: "wbq-muted", children: page + " / " + paging.pages + " · " + paging.total }),
-          jsx2.jsx("button", { type: "button", className: "wb-btn ghost", disabled: page >= paging.pages, onClick: function() {
-            setPage(page + 1);
-          }, children: t("queue_next") })
-        ] }));
-      }
-      return jsx2.jsxs("div", { className: "wb-root", children: [
-        jsx2.jsxs("div", { className: "wb-inner wb-wide", children: [
-          deps.head(t("tab_queue"), t("queue_desc")) || null,
-          jsx2.jsx("div", { className: "wbq", children: body })
-        ] }),
-        payload ? jsx2.jsx(PayloadOverlay, {
-          React,
-          jsx: jsx2,
-          t,
-          lang,
-          entry: payload,
-          // payload 在列表里只有 200 字预览，截断时再取一次完整原文。
-          load: function(entry) {
-            return api.post("/domains/wb-shell/actions/wb.eventGet", { id: entry.id }).then(readResult).then(function(r) {
-              return String(r && r.payload || "");
-            });
-          },
-          onClose: function() {
-            setPayload(null);
-          }
-        }) : null
-      ] });
-    }
-    function QueueView(props) {
-      return queuePage(props);
-    }
-    module2.exports = {
-      queuePage,
-      QueueView,
-      normalizeQueueDefaults,
-      readResult,
-      agoText,
-      clockText,
-      statusText
-    };
   }
 });
 
@@ -16998,9 +21655,9 @@ var require_queue_short = __commonJS({
 var require_settings_wide = __commonJS({
   "packages/shell/client/pages/config/settings-wide.cjs"(exports2, module2) {
     "use strict";
-    var HostPages2 = require_host_pages();
+    var HostPages = require_host_pages();
     function settingsWide(props) {
-      return HostPages2.configPage(props);
+      return HostPages.configPage(props);
     }
     module2.exports = { settingsWide };
   }
@@ -17465,7 +22122,7 @@ var require_settings_model = __commonJS({
     "use strict";
     var React = require("react");
     var PM = require_panel_host();
-    var HostPages2 = require_host_pages();
+    var HostPages = require_host_pages();
     var DomainsMod = require_host_config_domains();
     var pickTitle2 = require_title_text().pickTitle;
     var SettingsParts = require_settings_parts();
@@ -17493,7 +22150,7 @@ var require_settings_model = __commonJS({
       var lang = props.lang || "zh";
       var addons = props.addons || [];
       var jsx2 = props.jsx;
-      var call = HostPages2.hostApi(api).call;
+      var call = HostPages.hostApi(api).call;
       var hostS = React.useState({ ready: false, items: [], values: {}, overrides: {}, error: "" });
       var hostState = hostS[0], setHostState = hostS[1];
       var busyS = React.useState(false);
@@ -17577,7 +22234,7 @@ var require_settings_model = __commonJS({
           subtitle: entry.host ? t("config_host_hint") : String(entry.key),
           render: function(ctx) {
             if (entry.host) {
-              return SettingsParts.paneBody(jsx2, jsx2.jsx("div", { className: "wbh-settings-pane", children: HostPages2.hostConfigPane(deps, hostView) }));
+              return SettingsParts.paneBody(jsx2, jsx2.jsx("div", { className: "wbh-settings-pane", children: HostPages.hostConfigPane(deps, hostView) }));
             }
             return SettingsParts.paneBody(jsx2, jsx2.jsx(SettingsParts.DomainPaneView, {
               React,
@@ -17780,164 +22437,13 @@ var require_settings_compact = __commonJS({
   }
 });
 
-// packages/addons/lib/scroll-strip.cjs
-var require_scroll_strip = __commonJS({
-  "packages/addons/lib/scroll-strip.cjs"(exports2, module2) {
-    "use strict";
-    var STYLES = [
-      ".wbstrip{position:relative;min-width:0}",
-      ".wbstrip-inner{display:flex;gap:6px;align-items:center;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth;padding:2px 0;overscroll-behavior-x:contain}",
-      ".wbstrip-inner::-webkit-scrollbar{display:none}",
-      ".wbstrip-inner>*{flex:none}",
-      // 吸附：只在显式传 snap 时生效（分段切换要「一屏一段」，日期条则是自由滑）。
-      '.wbstrip[data-snap="1"] .wbstrip-inner{scroll-snap-type:x proximity}',
-      '.wbstrip[data-snap="1"] .wbstrip-chip,.wbstrip[data-snap="1"] .wbstrip-group{scroll-snap-align:start}',
-      ".wbstrip[data-edge=start] .wbstrip-inner,.wbstrip[data-edge=both] .wbstrip-inner{mask-image:linear-gradient(to right,transparent,currentColor 18px)}",
-      ".wbstrip[data-edge=end] .wbstrip-inner,.wbstrip[data-edge=both] .wbstrip-inner{mask-image:linear-gradient(to left,transparent,currentColor 18px)}",
-      ".wbstrip[data-edge=both] .wbstrip-inner{mask-image:linear-gradient(to right,transparent,currentColor 18px,currentColor calc(100% - 18px),transparent)}",
-      ".wbstrip-inner:focus-visible{outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent);border-radius:8px}",
-      // 分组：组名是弱化小字，chips 跟在后面；组与组之间用一条竖线断开，不靠间距猜。
-      ".wbstrip-group{display:flex;align-items:center;gap:6px;min-width:0}",
-      ".wbstrip-group+.wbstrip-group{padding-left:8px;border-left:1px solid var(--wb-line)}",
-      ".wbstrip-group-label{font-size:12px;color:var(--wb-muted);white-space:nowrap}",
-      // chip：视觉 28px、命中 40px（§7 命中区），选中态用强调色描边而不是整块填色。
-      ".wbstrip-chip{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-text);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}",
-      '.wbstrip-chip::after{content:"";position:absolute;inset:-6px -2px;border-radius:999px}',
-      ".wbstrip-chip:hover,.wbstrip-chip:focus-visible{border-color:var(--wb-border);outline:0}",
-      '.wbstrip-chip[data-active="1"]{border-color:var(--wb-accent);color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 12%,var(--wb-surface))}',
-      ".wbstrip-chip[disabled]{opacity:.5;cursor:default}",
-      "@media (prefers-reduced-motion: reduce){.wbstrip-inner{scroll-behavior:auto}}"
-    ].join("\n");
-    function wheelDelta(input) {
-      var deltaX = Number(input && input.deltaX) || 0;
-      var deltaY = Number(input && input.deltaY) || 0;
-      if (Math.abs(deltaX) >= Math.abs(deltaY)) return deltaX;
-      return deltaY;
-    }
-    function edgeState(input) {
-      var scrollLeft = Number(input && input.scrollLeft) || 0;
-      var scrollWidth = Number(input && input.scrollWidth) || 0;
-      var clientWidth = Number(input && input.clientWidth) || 0;
-      var overflow = scrollWidth - clientWidth > 1;
-      if (!overflow) return { scrollable: false, edge: "none" };
-      var atStart = scrollLeft <= 1;
-      var atEnd = scrollLeft + clientWidth >= scrollWidth - 1;
-      if (atStart && atEnd) return { scrollable: false, edge: "none" };
-      if (atStart) return { scrollable: true, edge: "end" };
-      if (atEnd) return { scrollable: true, edge: "start" };
-      return { scrollable: true, edge: "both" };
-    }
-    function Chip(props) {
-      var h2 = props.h;
-      var label = props.children !== void 0 ? props.children : props.label;
-      return h2("button", {
-        type: "button",
-        className: "wbstrip-chip" + (props.className ? " " + props.className : ""),
-        "data-active": props.active ? "1" : "0",
-        role: props.role,
-        "aria-pressed": props.role ? void 0 : props.active ? "true" : "false",
-        "aria-selected": props.role === "tab" ? props.active ? "true" : "false" : void 0,
-        disabled: props.disabled ? true : void 0,
-        onClick: props.onClick
-      }, label);
-    }
-    function ScrollStrip(props) {
-      var h2 = props.h;
-      var React = props.React;
-      var ref = React.useRef ? React.useRef(null) : { current: null };
-      var state = React.useState("none");
-      var edge = state[0];
-      var setEdge = state[1];
-      function refresh() {
-        var node = ref.current;
-        if (!node) return;
-        var next = edgeState({ scrollLeft: node.scrollLeft, scrollWidth: node.scrollWidth, clientWidth: node.clientWidth });
-        setEdge(next.edge);
-      }
-      React.useEffect(function() {
-        refresh();
-        var node = ref.current;
-        if (!node) return void 0;
-        node.addEventListener("scroll", refresh, { passive: true });
-        var observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(refresh) : null;
-        if (observer) observer.observe(node);
-        return function() {
-          node.removeEventListener("scroll", refresh);
-          if (observer) observer.disconnect();
-        };
-      }, []);
-      function onWheel(event) {
-        var node = ref.current;
-        if (!node) return;
-        var delta = wheelDelta({ deltaX: event.deltaX, deltaY: event.deltaY });
-        if (!delta) return;
-        var max = node.scrollWidth - node.clientWidth;
-        if (max <= 0) return;
-        event.preventDefault();
-        node.scrollLeft = Math.max(0, Math.min(max, node.scrollLeft + delta));
-      }
-      function onKeyDown(event) {
-        var node = ref.current;
-        if (!node) return;
-        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-        event.preventDefault();
-        node.scrollLeft += event.key === "ArrowLeft" ? -120 : 120;
-      }
-      var groups = Array.isArray(props.groups) ? props.groups : [];
-      var content = groups.length ? groups.map(function(group, groupIndex) {
-        var key = String(group && group.key || groupIndex);
-        var items = group && Array.isArray(group.items) ? group.items : [];
-        return h2("div", { className: "wbstrip-group", key: "g-" + key, "data-group": key }, [
-          group && group.label ? h2("span", { className: "wbstrip-group-label", key: "label" }, group.label) : null
-        ].concat(items.map(function(item, index) {
-          var chip = typeof item === "object" && item ? item : { label: String(item) };
-          return h2(Chip, {
-            key: chip.key || String(index),
-            h: h2,
-            label: chip.label,
-            active: chip.active || props.activeKey !== void 0 && chip.key === props.activeKey,
-            role: chip.role || props.chipRole,
-            disabled: chip.disabled,
-            onClick: chip.onClick || (typeof props.onSelect === "function" ? function() {
-              props.onSelect(chip.key, chip);
-            } : void 0)
-          });
-        })));
-      }) : props.children;
-      return h2("div", {
-        className: "wbstrip" + (props.className ? " " + props.className : ""),
-        "data-edge": props.edge === false ? "none" : edge,
-        "data-snap": props.snap ? "1" : void 0
-      }, [
-        h2("div", {
-          className: "wbstrip-inner",
-          key: "inner",
-          ref,
-          tabIndex: 0,
-          role: props.role || "group",
-          "aria-label": props.label,
-          onWheel,
-          onKeyDown
-        }, content)
-      ]);
-    }
-    module2.exports = {
-      styles: STYLES,
-      wheelDelta,
-      edgeState,
-      Chip,
-      ScrollStrip
-    };
-  }
-});
-
 // packages/shell/client/pages/config/settings-pad.cjs
 var require_settings_pad = __commonJS({
   "packages/shell/client/pages/config/settings-pad.cjs"(exports2, module2) {
     "use strict";
     var SS = require_scroll_strip();
     var PM = require_panel_host();
-    var HostPages2 = require_host_pages();
+    var HostPages = require_host_pages();
     var HP = require_home_parts();
     var SM = require_settings_model();
     var SP = require_settings_parts();
@@ -17970,7 +22476,7 @@ var require_settings_pad = __commonJS({
           jsx2.jsx("div", { className: "wbh-hint", children: t("config_empty_desc") })
         ] });
       } else if (current.host) {
-        detail = jsx2.jsx("div", { className: "wbh-settings-pane", children: HostPages2.hostConfigPane(model.deps, model.hostView) });
+        detail = jsx2.jsx("div", { className: "wbh-settings-pane", children: HostPages.hostConfigPane(model.deps, model.hostView) });
       } else {
         detail = jsx2.jsx(SP.DomainPaneView, {
           key: current.key,
@@ -18650,513 +23156,6 @@ var require_device_card = __commonJS({
   }
 });
 
-// packages/shell/client/pages/data/conflict-diff.cjs
-var require_conflict_diff = __commonJS({
-  "packages/shell/client/pages/data/conflict-diff.cjs"(exports2, module2) {
-    "use strict";
-    var FIELD_LABELS = {
-      id: { zh: "ID", en: "ID" },
-      title: { zh: "标题", en: "Title" },
-      name: { zh: "名称", en: "Name" },
-      description: { zh: "说明", en: "Description" },
-      status: { zh: "状态", en: "Status" },
-      priority: { zh: "优先级", en: "Priority" },
-      difficulty: { zh: "难度", en: "Difficulty" },
-      owner: { zh: "负责人", en: "Owner" },
-      tags: { zh: "标签", en: "Tags" },
-      target_date: { zh: "目标日期", en: "Target date" },
-      publish_date: { zh: "发布日期", en: "Published" },
-      done_date: { zh: "完成日期", en: "Done date" },
-      shutdown_date: { zh: "关闭日期", en: "Closed date" },
-      created_at: { zh: "创建时间", en: "Created" },
-      updated_at: { zh: "更新时间", en: "Updated" },
-      deleted_at: { zh: "删除时间", en: "Deleted" },
-      claimed_at: { zh: "接取时间", en: "Claimed" },
-      claim_token: { zh: "接取令牌", en: "Claim token" },
-      rev: { zh: "版本号", en: "Rev" },
-      table_id: { zh: "任务表", en: "Table" },
-      timeline_key: { zh: "时间线", en: "Timeline" },
-      path: { zh: "路径", en: "Path" },
-      parent_id: { zh: "上级节点", en: "Parent" },
-      sort: { zh: "排序", en: "Sort" },
-      item_type: { zh: "对象类型", en: "Item type" },
-      item_id: { zh: "对象 ID", en: "Item ID" },
-      tag_id: { zh: "标签 ID", en: "Tag ID" }
-    };
-    function stringify(value) {
-      if (value === void 0 || value === null) return "";
-      if (typeof value === "string") return value;
-      try {
-        return JSON.stringify(value);
-      } catch (e) {
-        return String(value);
-      }
-    }
-    function parsePayload(value) {
-      if (value === void 0 || value === null || value === "") return null;
-      if (typeof value === "object") return value;
-      try {
-        var parsed = JSON.parse(String(value));
-        return parsed && typeof parsed === "object" ? parsed : null;
-      } catch (e) {
-        return null;
-      }
-    }
-    function isTimestampKey(key) {
-      return /(^|_)(at|time)$/i.test(key);
-    }
-    function formatValue(key, value, lang) {
-      if (value === void 0 || value === null || value === "") return "—";
-      if (isTimestampKey(key) && typeof value === "number" && value > 0) {
-        var date = new Date(value);
-        if (!isNaN(date.getTime())) return date.toLocaleString(lang === "en" ? "en-US" : "zh-CN");
-      }
-      if (typeof value === "boolean") return lang === "en" ? value ? "yes" : "no" : value ? "是" : "否";
-      return stringify(value);
-    }
-    function diffPayload(localRaw, serverRaw, lang) {
-      var local = parsePayload(localRaw);
-      var server = parsePayload(serverRaw);
-      var keys = {};
-      Object.keys(local || {}).forEach(function(key) {
-        keys[key] = true;
-      });
-      Object.keys(server || {}).forEach(function(key) {
-        keys[key] = true;
-      });
-      var fields = Object.keys(keys).sort().map(function(key) {
-        var left = local ? local[key] : void 0;
-        var right = server ? server[key] : void 0;
-        return {
-          key,
-          label: FIELD_LABELS[key] ? lang === "en" ? FIELD_LABELS[key].en : FIELD_LABELS[key].zh : key,
-          localText: local ? formatValue(key, left, lang) : "—",
-          serverText: server ? formatValue(key, right, lang) : "—",
-          same: stringify(left) === stringify(right)
-        };
-      });
-      var changed = fields.filter(function(field) {
-        return !field.same;
-      });
-      return {
-        fields,
-        changed,
-        same: fields.length - changed.length,
-        localMissing: !local,
-        serverMissing: !server
-      };
-    }
-    function kindLabel(kind, lang) {
-      var en = lang === "en";
-      if (kind === "push") return en ? "local push rejected" : "本机推送被拒";
-      if (kind === "pull") return en ? "cloud newer on pull" : "拉取时发现本机也改过";
-      if (!kind) return en ? "unknown" : "未知来源";
-      return String(kind);
-    }
-    module2.exports = {
-      FIELD_LABELS,
-      parsePayload,
-      formatValue,
-      diffPayload,
-      kindLabel
-    };
-  }
-});
-
-// packages/shell/client/pages/account/sync-panel.cjs
-var require_sync_panel = __commonJS({
-  "packages/shell/client/pages/account/sync-panel.cjs"(exports2, module2) {
-    "use strict";
-    var ConflictDiff = require_conflict_diff();
-    var createDisclosure = require_disclosure().createDisclosure;
-    function fill(template, values) {
-      if (typeof template !== "string") return "";
-      return template.replace(/\{(\w+)\}/g, function(match, key) {
-        return values && values[key] !== void 0 ? String(values[key]) : match;
-      });
-    }
-    function tableKey(name) {
-      return String(name || "").trim().toLowerCase().replace(/[-.\s]+/g, "_");
-    }
-    function deltaSum(delta) {
-      if (!delta) return 0;
-      return (Number(delta.inserted) || 0) + (Number(delta.updated) || 0) + (Number(delta.deleted) || 0);
-    }
-    function entryKind(entry) {
-      if (!entry) return null;
-      if (entry.kind) return entry.kind === "whole" ? "whole" : "rows";
-      return entry.mode === "tree" ? "whole" : "rows";
-    }
-    function strategyLabel(t, entry) {
-      if (!entry) return "";
-      if (entry.label) return String(entry.label);
-      if (entryKind(entry) === "whole") return t("sync_mode_tree");
-      if (entry.strategy && entry.strategy !== "row") return String(entry.strategy);
-      return t("sync_mode_row");
-    }
-    function deltaCell(jsx2, t, delta, kind) {
-      var text = delta ? delta.inserted + "/" + delta.updated + "/" + delta.deleted : "—";
-      var title = delta ? t("sync_added") + " " + delta.inserted + " · " + t("sync_updated") + " " + delta.updated + " · " + t("sync_deleted") + " " + delta.deleted : "";
-      if (delta && kind === "whole") title = t("sync_tree_delta") + (title ? "\n" + title : "");
-      return jsx2.jsx("span", { className: "wb-sync-delta", title, children: text });
-    }
-    function numChip(jsx2, t, kind, value, side) {
-      var n = value === null || value === void 0 ? null : Number(value) || 0;
-      var rule = t(side ? "sync_" + side + "_" + kind + "_hint" : "sync_" + kind + "_hint");
-      return jsx2.jsx("span", {
-        className: "wb-sync-num " + kind + (n ? "" : " zero"),
-        title: rule + " " + (n === null ? "—" : n),
-        children: n === null ? "—" : String(n)
-      });
-    }
-    function deltaChips(jsx2, t, delta, kind, side) {
-      if (!delta) return jsx2.jsx("span", { className: "wb-sync-nums empty", children: "—" });
-      var title = t("sync_added") + " " + delta.inserted + " · " + t("sync_updated") + " " + delta.updated + " · " + t("sync_deleted") + " " + delta.deleted;
-      if (kind === "whole") title = t("sync_tree_delta") + "\n" + title;
-      return jsx2.jsxs("span", { className: "wb-sync-nums", title, children: [
-        numChip(jsx2, t, "ins", delta.inserted, side),
-        numChip(jsx2, t, "upd", delta.updated, side),
-        numChip(jsx2, t, "del", delta.deleted, side)
-      ] });
-    }
-    function deltaTotals(pg) {
-      var local = pg.local, remote = pg.remote;
-      if (local && remote) return { local, remote };
-      local = { inserted: 0, updated: 0, deleted: 0 };
-      remote = { inserted: 0, updated: 0, deleted: 0 };
-      (pg.tables || []).forEach(function(x) {
-        if (!x.ok || !x.local || !x.remote) return;
-        local.inserted += x.local.inserted;
-        local.updated += x.local.updated;
-        local.deleted += x.local.deleted;
-        remote.inserted += x.remote.inserted;
-        remote.updated += x.remote.updated;
-        remote.deleted += x.remote.deleted;
-      });
-      return { local, remote };
-    }
-    function deltaText(delta) {
-      return delta.inserted + "/" + delta.updated + "/" + delta.deleted;
-    }
-    function mergeSyncRows(progress, conflicts) {
-      var rows = [];
-      var byKey = {};
-      function ensure(name) {
-        var key = tableKey(name);
-        if (!byKey[key]) {
-          byKey[key] = { key, name: String(name || ""), progress: null, conflicts: [] };
-          rows.push(byKey[key]);
-        }
-        return byKey[key];
-      }
-      var tables = progress && Array.isArray(progress.tables) ? progress.tables : [];
-      tables.forEach(function(entry) {
-        if (!entry || !entry.name) return;
-        var row = ensure(entry.name);
-        row.progress = entry;
-        row.name = String(entry.name);
-      });
-      (Array.isArray(conflicts) ? conflicts : []).forEach(function(conflict) {
-        if (!conflict) return;
-        ensure(conflict.table_name).conflicts.push(conflict);
-      });
-      rows.forEach(function(row) {
-        var entry = row.progress;
-        row.failed = !!(entry && entry.ok === false);
-        row.changed = !!(entry && deltaSum(entry.local) + deltaSum(entry.remote) > 0);
-        row.rank = row.failed ? 0 : row.conflicts.length ? 1 : row.changed ? 2 : 3;
-      });
-      rows.sort(function(a, b) {
-        return a.rank - b.rank || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
-      });
-      return rows;
-    }
-    function createConflictRow(react2, jsx2) {
-      return function ConflictRow(props) {
-        var c = props.conflict || {};
-        var t = props.t;
-        var diff = ConflictDiff.diffPayload(c.local_payload, c.server_payload, props.lang);
-        var openState = react2.useState(props.defaultOpen !== false);
-        var open = openState[0];
-        var setOpen = openState[1];
-        var allState = react2.useState(false);
-        var showAll = allState[0];
-        var setShowAll = allState[1];
-        var fields = showAll ? diff.fields : diff.changed;
-        var summary = diff.changed.length ? fill(t("conflict_diff_count"), { n: diff.changed.length, same: diff.same }) : t("conflict_same_all");
-        var head = jsx2.jsxs("div", { className: "wb-conflict-head", children: [
-          jsx2.jsxs("div", { className: "wb-conflict-main", children: [
-            jsx2.jsxs("div", { className: "wb-conflict-id", children: [jsx2.jsx("b", { children: c.table_name || "" }), " · ", c.row_id || ""] }),
-            jsx2.jsxs("div", { className: "wb-conflict-meta", children: [
-              jsx2.jsx("span", { className: "wb-conflict-kind", children: ConflictDiff.kindLabel(c.kind, props.lang) }),
-              c.resolved_at ? jsx2.jsx("span", { className: "wb-conflict-done", children: t("conflict_auto_resolved") + " " + new Date(c.resolved_at).toLocaleString() }) : jsx2.jsx("span", { className: "wb-conflict-pending", children: t("conflict_pending") }),
-              c.local_updated_at ? " · " + t("conflict_local_time") + " " + new Date(c.local_updated_at).toLocaleString() : "",
-              c.server_updated_at ? " · " + t("conflict_server_time") + " " + new Date(c.server_updated_at).toLocaleString() : ""
-            ] })
-          ] }),
-          jsx2.jsxs("div", { className: "wb-conflict-actions", children: [
-            jsx2.jsx("button", { className: "wb-btn ghost", onClick: function() {
-              props.onResolve(c.id, "keep_local");
-            }, children: t("sync_keep_local") }),
-            jsx2.jsx("button", { className: "wb-btn ghost", onClick: function() {
-              props.onResolve(c.id, "keep_server");
-            }, children: t("sync_keep_server") }),
-            jsx2.jsx("button", { className: "wb-btn ghost", onClick: function() {
-              props.onResolve(c.id, "dismiss");
-            }, children: t("sync_dismiss") })
-          ] })
-        ] });
-        var toggle = jsx2.jsx("button", {
-          type: "button",
-          className: "wb-conflict-toggle",
-          "aria-expanded": open ? "true" : "false",
-          onClick: function() {
-            setOpen(!open);
-          },
-          children: [
-            jsx2.jsx("span", { className: "wb-conflict-caret", children: open ? "▾" : "▸" }),
-            jsx2.jsx("span", { children: summary }),
-            jsx2.jsx("span", { className: "wb-conflict-toggle-hint", children: open ? t("conflict_hide_diff") : t("conflict_show_diff") })
-          ]
-        });
-        var body = null;
-        if (open) {
-          var banner = null;
-          if (diff.localMissing) banner = jsx2.jsx("div", { className: "wb-conflict-note", children: t("conflict_local_missing") });
-          else if (diff.serverMissing) banner = jsx2.jsx("div", { className: "wb-conflict-note", children: t("conflict_server_missing") });
-          var table = fields.length ? jsx2.jsxs("div", { className: "wb-conflict-diff", role: "table", "aria-label": t("conflict_diff_table"), children: [
-            jsx2.jsxs("div", { className: "wb-conflict-row wb-conflict-tr", role: "row", children: [
-              jsx2.jsx("span", { role: "columnheader", children: t("conflict_field") }),
-              jsx2.jsx("span", { role: "columnheader", children: t("conflict_local_value") }),
-              jsx2.jsx("span", { role: "columnheader", children: t("conflict_server_value") })
-            ] }),
-            fields.map(function(field) {
-              return jsx2.jsxs("div", { className: "wb-conflict-row" + (field.same ? " same" : ""), role: "row", children: [
-                jsx2.jsx("span", { className: "wb-conflict-field", role: "cell", title: field.key, children: field.label }),
-                jsx2.jsx("span", { className: "wb-conflict-val" + (diff.localMissing ? " muted" : ""), role: "cell", children: field.localText }),
-                jsx2.jsx("span", { className: "wb-conflict-val" + (diff.serverMissing ? " muted" : ""), role: "cell", children: field.serverText })
-              ] }, field.key);
-            })
-          ] }) : null;
-          var foot = diff.changed.length ? null : jsx2.jsx("div", { className: "wb-conflict-note", children: t("conflict_no_diff") });
-          body = jsx2.jsxs("div", { className: "wb-conflict-body", children: [
-            banner,
-            diff.changed.length === 0 && !diff.localMissing && !diff.serverMissing ? foot : null,
-            table,
-            diff.changed.length ? jsx2.jsx("button", { type: "button", className: "wb-conflict-more", onClick: function() {
-              setShowAll(!showAll);
-            }, children: showAll ? t("conflict_only_changed") : fill(t("conflict_all_fields"), { n: diff.fields.length }) }) : null
-          ] });
-        }
-        return jsx2.jsxs("div", { className: "wb-conflict" + (open ? " open" : ""), children: [head, toggle, body] }, c.id);
-      };
-    }
-    function scheduleText(t, schedule) {
-      if (!schedule) return t("sync_paused");
-      var skipText = {
-        sync_busy: t("sync_skip_busy"),
-        not_logged_in: t("sync_skip_not_logged_in"),
-        loop_disabled: t("sync_skip_loop_disabled"),
-        startup_no_creds: t("sync_skip_startup_no_creds"),
-        startup_disabled: t("sync_skip_startup_disabled")
-      }[schedule.skipped_reason];
-      var head = schedule.enabled && schedule.next_run_at ? new Date(schedule.next_run_at).toLocaleTimeString() : t("sync_paused");
-      var text = head + " · " + fill(t("sync_every_minutes"), { n: schedule.interval_minutes || 1 });
-      return skipText ? text + " · " + skipText : text;
-    }
-    module2.exports = function createSyncPanel(react2, jsx2) {
-      var Disclosure = createDisclosure(react2).Disclosure;
-      var ConflictRow = createConflictRow(react2, jsx2);
-      function metric(label, value, tone, title) {
-        return jsx2.jsxs("div", { className: "wb-sync-metric" + (tone ? " " + tone : ""), title: title || "", children: [
-          jsx2.jsx("span", { className: "wb-sync-metric-k", children: label }),
-          jsx2.jsx("span", { className: "wb-sync-metric-v", children: value })
-        ] });
-      }
-      function SyncPanel(props) {
-        var t = props.t;
-        var lang = props.lang;
-        var ss = props.syncStatus || null;
-        var pg = ss && ss.progress ? ss.progress : null;
-        var conflicts = Array.isArray(props.conflicts) ? props.conflicts : [];
-        var excluded = ss && Array.isArray(ss.excluded) ? ss.excluded : [];
-        var fallbackDomains = ss && Array.isArray(ss.fallback_domains) ? ss.fallback_domains : [];
-        var rows = mergeSyncRows(pg, conflicts);
-        var openState = react2.useState({});
-        var openRows = openState[0];
-        var setOpenRows = openState[1];
-        var failed = rows.filter(function(row) {
-          return row.failed;
-        });
-        var conflicted = rows.filter(function(row) {
-          return row.conflicts.length > 0;
-        });
-        var rowFailures = ss && Array.isArray(ss.row_failures) ? ss.row_failures : [];
-        var rowFailuresTotal = Number(ss && ss.row_failures_total) || rowFailures.length;
-        var busyRows = rows.filter(function(row) {
-          return row.rank <= 2;
-        });
-        var quietRows = rows.filter(function(row) {
-          return row.rank === 3;
-        });
-        var totals = pg ? deltaTotals(pg) : null;
-        var done = pg && pg.total ? Math.min(pg.index || 0, pg.total) : 0;
-        var pct = pg && pg.total ? Math.round(done / pg.total * 100) : 0;
-        var running = !!(pg && pg.running);
-        var statusText = running ? t("cloud_syncing") : !pg ? t("sync_never") : pg.ok ? t("sync_ok") : t("sync_partial");
-        var conflictCount = ss && typeof ss.conflicts === "number" ? ss.conflicts : conflicts.length;
-        function rowOpen(row) {
-          return openRows[row.key] !== void 0 ? openRows[row.key] : row.conflicts.length > 0;
-        }
-        function toggleRow(row) {
-          var next = Object.assign({}, openRows);
-          next[row.key] = !rowOpen(row);
-          setOpenRows(next);
-        }
-        function rowNode(row) {
-          var entry = row.progress;
-          var open = rowOpen(row);
-          var details = row.conflicts.length > 0 || !!(entry && entry.ok === false);
-          var state = !entry ? "—" : entry.ok ? "✓ " + strategyLabel(t, entry) : "✗ " + (entry.error || "");
-          return jsx2.jsxs("div", { className: "wb-sync-trow" + (row.failed ? " fail" : "") + (row.conflicts.length ? " conflict" : ""), children: [
-            jsx2.jsxs("div", { className: "wb-sync-tcells", children: [
-              jsx2.jsx("span", { className: "wb-sync-tname", children: row.name }),
-              deltaChips(jsx2, t, entry ? entry.remote : null, entryKind(entry), "device"),
-              deltaChips(jsx2, t, entry ? entry.local : null, entryKind(entry), "cloud"),
-              jsx2.jsx("span", { className: "wb-sync-tstate", title: state, children: state }),
-              row.conflicts.length ? jsx2.jsx("span", { className: "wb-sync-badge", children: fill(t("sync_row_conflicts"), { n: row.conflicts.length }) }) : jsx2.jsx("span", { className: "wb-sync-badge none", children: "" }),
-              details ? jsx2.jsx("button", {
-                type: "button",
-                className: "wb-btn ghost wb-sync-row-toggle",
-                "aria-expanded": open ? "true" : "false",
-                onClick: function() {
-                  toggleRow(row);
-                },
-                children: open ? t("sync_row_collapse") : t("sync_row_details")
-              }) : jsx2.jsx("span", {})
-            ] }),
-            open ? jsx2.jsxs("div", { className: "wb-sync-row-body", children: [
-              entry && entry.ok === false ? jsx2.jsx("div", { className: "wb-err wb-sync-row-error", children: entry.error || t("sync_partial") }) : null,
-              row.conflicts.map(function(conflict) {
-                return jsx2.jsx(ConflictRow, { conflict, t, lang, onResolve: props.onResolve }, conflict.id);
-              })
-            ] }) : null
-          ] }, row.key);
-        }
-        var head = jsx2.jsxs("div", { className: "wb-sync-panel-head", children: [
-          jsx2.jsx("b", { children: t("sync_panel_title") }),
-          jsx2.jsx("span", { className: "wb-hint", children: statusText }),
-          pg ? jsx2.jsx("span", { className: "wb-sync-count", children: done + "/" + (pg.total || 0) }) : null,
-          jsx2.jsx("button", { type: "button", className: "wb-btn", disabled: props.syncing, onClick: props.onSync, children: props.syncing ? "…" : t("sync_now") })
-        ] });
-        return jsx2.jsxs("div", { className: "wb-card wb-sync-panel", id: "wb-conflicts", children: [
-          head,
-          pg ? jsx2.jsx("div", { className: "wb-sync-bar", children: jsx2.jsx("span", { style: { width: pct + "%" } }) }) : null,
-          pg && pg.current ? jsx2.jsx("div", { className: "wb-hint wb-sync-current", children: t("sync_current_table") + "：" + pg.current }) : null,
-          props.msg ? jsx2.jsx("div", { className: "wb-msg wb-sync-msg", children: props.msg }) : null,
-          // 汇总：本机变更与云端变更各一组彩色数字，与下表两列的胶囊一一对应。
-          // 与逐表行同一套映射：本机变更 = 引擎 remote（落到本机），云端变更 = 引擎 local（进云端）。
-          jsx2.jsx("div", {
-            className: "wb-sync-deltas",
-            children: jsx2.jsxs("div", { className: "wb-sync-delta-sum", title: t("sync_delta_hint"), children: [
-              jsx2.jsx("b", { children: t("sync_delta_summary") }),
-              totals ? jsx2.jsxs("span", { className: "wb-sync-sum-group", children: [
-                jsx2.jsx("span", { className: "wb-sync-sum-label", children: t("sync_col_device") }),
-                deltaChips(jsx2, t, totals.remote, null, "device")
-              ] }) : null,
-              totals ? jsx2.jsxs("span", { className: "wb-sync-sum-group", children: [
-                jsx2.jsx("span", { className: "wb-sync-sum-label", children: t("sync_col_cloud") }),
-                deltaChips(jsx2, t, totals.local, null, "cloud")
-              ] }) : jsx2.jsx("span", { children: "—" })
-            ] })
-          }),
-          // 口径写成可见的一行：两列按「变更落在哪一侧」读，逐项条件挂在列头的 title 上。
-          // 只在有进度时显示，空态不必解释一张不存在的表。
-          pg ? jsx2.jsx("div", { className: "wb-hint wb-sync-delta-note", children: t("sync_delta_hint") }) : null,
-          jsx2.jsxs("div", { className: "wb-sync-metrics", children: [
-            metric(t("sync_last"), ss && ss.last_sync_at ? new Date(ss.last_sync_at).toLocaleString() : t("sync_never")),
-            metric(t("sync_conflicts"), String(conflictCount), conflictCount ? "bad" : ""),
-            metric(t("sync_failed_tables"), String(failed.length), failed.length ? "bad" : "", failed.length ? failed.map(function(row) {
-              return row.name;
-            }).join(", ") : ""),
-            rowFailuresTotal ? metric(t("sync_partial_rows"), String(rowFailuresTotal), "bad", t("sync_partial_hint")) : null,
-            metric(t("sync_next"), scheduleText(t, ss && ss.schedule)),
-            ss && ss.clock_offset ? metric(t("sync_clock"), ss.clock_offset + "ms") : null
-          ] }),
-          // 行级失败清单：表 + 行 id + 方向 + 错误平铺，后端最多给 20 条，总数在指标里单独显示。
-          // 带 title 让超长错误能在悬停时看全，不再只留一句「同步成功」。
-          rowFailuresTotal ? jsx2.jsxs("div", { className: "wb-sync-rowfail", children: [
-            jsx2.jsx("div", { className: "wb-hint", children: t("sync_partial_hint") }),
-            jsx2.jsx("div", { className: "wb-sync-rowfail-list", children: rowFailures.map(function(it, i) {
-              return jsx2.jsxs("div", { className: "wb-sync-rowfail-item", title: String(it.error || ""), children: [
-                jsx2.jsx("b", { children: String(it.table || "") }),
-                jsx2.jsx("span", { className: "wb-sync-rowfail-id", children: "#" + String(it.row_id || "") }),
-                jsx2.jsx("span", { className: "wb-sync-rowfail-dir", children: "→ " + t(it.phase === "push" ? "sync_col_cloud" : "sync_col_device") }),
-                jsx2.jsx("i", { children: String(it.error || "") })
-              ] }, String(it.table) + "-" + String(it.row_id) + "-" + i);
-            }) })
-          ] }) : null,
-          fallbackDomains.length ? jsx2.jsx("div", { className: "wb-hint wb-sync-fallback", children: fill(t("sync_fallback_notice"), { domains: fallbackDomains.join(", ") }) }) : null,
-          conflicted.length ? jsx2.jsxs("div", { className: "wb-sync-conflict-note", children: [
-            jsx2.jsx("span", { className: "wb-hint", children: t("sync_conflict_hint") }),
-            jsx2.jsx("span", { className: "wb-hint", children: ss && ss.conflicts_refreshed_at ? fill(t("conflict_refreshed_at"), { time: new Date(ss.conflicts_refreshed_at).toLocaleString() }) : t("conflict_never_refreshed") }),
-            jsx2.jsx("button", { type: "button", className: "wb-btn ghost wb-conflict-prune", onClick: props.onPrune, children: t("conflict_prune") })
-          ] }) : null,
-          // 表头固定列：表 / 本机变更三连 / 云端变更三连 / 状态 / 冲突 / 详情。
-          busyRows.length ? jsx2.jsxs("div", { className: "wb-sync-rows", children: [
-            jsx2.jsxs("div", { className: "wb-sync-thead", children: [
-              jsx2.jsx("span", { children: t("sync_col_table") }),
-              jsx2.jsxs("span", { title: t("sync_col_device_hint"), children: [t("sync_col_device"), jsx2.jsx("i", { className: "wb-sync-legend", children: t("sync_col_legend") })] }),
-              jsx2.jsxs("span", { title: t("sync_col_cloud_hint"), children: [t("sync_col_cloud"), jsx2.jsx("i", { className: "wb-sync-legend", children: t("sync_col_legend") })] }),
-              jsx2.jsx("span", { children: t("sync_col_state") }),
-              jsx2.jsx("span", { children: t("sync_conflicts") }),
-              jsx2.jsx("span", {})
-            ] }),
-            busyRows.map(rowNode)
-          ] }) : null,
-          quietRows.length ? jsx2.jsx(Disclosure, {
-            className: "wb-sync-quiet-disc",
-            attrs: { "data-sync-quiet": "1" },
-            title: fill(t("sync_other_tables"), { n: quietRows.length }),
-            meta: t("sync_quiet_meta"),
-            // 无变更的表也按上面的表名走等宽字体、同一套状态标记，排成自适应网格，
-            // 不再是从表格掉回一串裸文本列表；它们全是 0/0/0，再铺三列数字只会更吵。
-            children: jsx2.jsx("div", { className: "wb-sync-quiet", children: quietRows.map(function(row) {
-              var entry = row.progress;
-              var state = !entry ? "—" : entry.ok ? "✓ " + strategyLabel(t, entry) : "✗ " + (entry.error || t("sync_partial"));
-              return jsx2.jsxs("div", { className: "wb-sync-quiet-item" + (entry && entry.ok === false ? " fail" : ""), title: state, children: [
-                jsx2.jsx("span", { className: "wb-sync-quiet-name", children: row.name }),
-                jsx2.jsx("span", { className: "wb-sync-quiet-state", children: state })
-              ] }, row.key);
-            }) })
-          }) : null,
-          // 临时表与未声明表：可见、置灰、不可勾选，并直接给出补齐办法。
-          excluded.length ? jsx2.jsx(Disclosure, {
-            className: "wb-sync-excluded-disc",
-            attrs: { "data-sync-excluded": "1" },
-            title: fill(t("sync_excluded_tables"), { n: excluded.length }),
-            meta: t("sync_excluded_meta"),
-            children: jsx2.jsx("div", { className: "wb-sync-excluded", children: excluded.map(function(item) {
-              var kind = item.reason === "empty_list" ? t("sync_excluded_kind_empty_list") : item.reason === "missing_updated_at" ? t("sync_excluded_kind_missing_updated_at") : item.persistence === "ephemeral" ? t("sync_excluded_kind_ephemeral") : t("sync_excluded_kind_undeclared");
-              var warn = item.reason === "missing_updated_at" || item.reason === "empty_list" || item.persistence === "undeclared";
-              return jsx2.jsxs("div", {
-                className: "wb-sync-excluded-item" + (warn ? " is-warn" : ""),
-                title: fill(t("sync_excluded_hint"), { kind }),
-                children: [
-                  jsx2.jsx("span", { className: "wb-sync-excluded-name", children: item.name }),
-                  jsx2.jsx("span", { className: "wb-sync-excluded-badge", children: kind })
-                ]
-              }, (item.domainId || "") + "/" + item.name);
-            }) })
-          }) : null,
-          !rows.length ? jsx2.jsx("div", { className: "wb-msg", children: t("sync_no_conflicts") }) : null
-        ] });
-      }
-      return { SyncPanel, ConflictRow, deltaCell, deltaTotals, deltaText, mergeSyncRows, scheduleText };
-    };
-  }
-});
-
 // packages/shell/client/pages/account/account-wide.cjs
 var require_account_wide = __commonJS({
   "packages/shell/client/pages/account/account-wide.cjs"(exports2, module2) {
@@ -19824,6 +23823,1000 @@ var require_audit_compact = __commonJS({
   }
 });
 
+// packages/addons/lib/highlight.cjs
+var require_highlight = __commonJS({
+  "packages/addons/lib/highlight.cjs"(exports2, module2) {
+    "use strict";
+    module2.exports = function(React) {
+      var h2 = React.createElement;
+      function sourceOf(keyword) {
+        var pattern = keyword.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        return pattern.replace(/[a-zA-Z]/g, function(letter) {
+          return "[" + letter.toLowerCase() + letter.toUpperCase() + "]";
+        });
+      }
+      return function createHighlight(prefix) {
+        var className = String(prefix || "wb") + "-hit";
+        function hit(rawText, rawKeyword) {
+          var text = rawText == null ? "" : String(rawText);
+          var keyword = rawKeyword == null ? "" : String(rawKeyword);
+          if (!keyword) return text;
+          var matcher, match, end = 0, parts = [];
+          try {
+            matcher = new RegExp(sourceOf(keyword), "g");
+          } catch (error) {
+            return text;
+          }
+          while (match = matcher.exec(text)) {
+            if (match.index > end) parts.push(text.slice(end, match.index));
+            parts.push(h2("mark", { className, key: match.index }, match[0]));
+            end = match.index + match[0].length;
+            if (!match[0]) matcher.lastIndex += 1;
+          }
+          if (!parts.length) return text;
+          if (end < text.length) parts.push(text.slice(end));
+          return parts;
+        }
+        function Highlight(props) {
+          return hit(props.text, props.keyword);
+        }
+        Highlight.hit = hit;
+        return Highlight;
+      };
+    };
+  }
+});
+
+// packages/addons/lib/action-schema-params.cjs
+var require_action_schema_params = __commonJS({
+  "packages/addons/lib/action-schema-params.cjs"(exports2, module2) {
+    "use strict";
+    function typeLabel(schema) {
+      if (!schema || typeof schema !== "object") return "";
+      if (Array.isArray(schema.type)) return schema.type.join(" | ");
+      if (typeof schema.type === "string") {
+        if (schema.type === "array" && schema.items) {
+          var inner = typeLabel(schema.items);
+          return inner ? inner + "[]" : "array";
+        }
+        return schema.type;
+      }
+      if (Array.isArray(schema.oneOf)) return schema.oneOf.map(typeLabel).filter(Boolean).join(" | ");
+      if (Array.isArray(schema.anyOf)) return schema.anyOf.map(typeLabel).filter(Boolean).join(" | ");
+      return "";
+    }
+    function typeNames(schema) {
+      var label = typeLabel(schema);
+      if (!label) return [];
+      return label.split("|").map(function(x) {
+        return x.trim().replace(/\[\]$/, "");
+      }).filter(Boolean);
+    }
+    function scalar(value) {
+      if (typeof value === "string") return JSON.stringify(value);
+      return String(value);
+    }
+    function extraText(schema, t) {
+      if (!schema || typeof schema !== "object") return "";
+      var parts = [];
+      if (Object.prototype.hasOwnProperty.call(schema, "default")) {
+        parts.push(t.envelope + " " + scalar(schema.default));
+      }
+      if (Array.isArray(schema.enum)) {
+        parts.push(t.enumLabel + " " + schema.enum.map(scalar).join(" / "));
+      }
+      if (typeof schema.minimum === "number" || typeof schema.maximum === "number") {
+        var lo = typeof schema.minimum === "number" ? schema.minimum : null;
+        var hi = typeof schema.maximum === "number" ? schema.maximum : null;
+        if (lo !== null && hi !== null) parts.push(t.range + " ≥" + lo + " 且 ≤" + hi);
+        else if (lo !== null) parts.push(t.range + " ≥" + lo);
+        else parts.push(t.range + " ≤" + hi);
+      }
+      if (typeof schema.minLength === "number" || typeof schema.maxLength === "number") {
+        parts.push(t.length + " " + (schema.minLength ?? 0) + "–" + (schema.maxLength ?? "∞"));
+      }
+      if (typeof schema.minItems === "number" || typeof schema.maxItems === "number") {
+        parts.push(t.items + " " + (schema.minItems ?? 0) + "–" + (schema.maxItems ?? "∞"));
+      }
+      if (typeof schema.pattern === "string") parts.push(t.pattern + " " + schema.pattern);
+      if (typeof schema.format === "string") parts.push(t.format + " " + schema.format);
+      return parts.join(" · ");
+    }
+    function paramRows(action) {
+      var input = action && action.input && typeof action.input === "object" ? action.input : {};
+      var props = input.properties && typeof input.properties === "object" ? input.properties : {};
+      var required = Array.isArray(input.required) ? input.required : [];
+      return Object.keys(props).map(function(key) {
+        var schema = props[key] && typeof props[key] === "object" ? props[key] : {};
+        return {
+          name: key,
+          schema,
+          type: typeLabel(schema),
+          types: typeNames(schema),
+          required: required.indexOf(key) >= 0,
+          description: typeof schema.description === "string" ? schema.description : ""
+        };
+      });
+    }
+    module2.exports = { typeLabel, typeNames, extraText, paramRows };
+  }
+});
+
+// packages/addons/lib/action-domain-picker.cjs
+var require_action_domain_picker = __commonJS({
+  "packages/addons/lib/action-domain-picker.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h2 = React.createElement;
+    var COPY = {
+      zh: {
+        title: "域",
+        selectAll: "全选",
+        count: function(picked, total) {
+          return "已选 " + picked + " / " + total;
+        },
+        empty: "没有可选的域"
+      },
+      en: {
+        title: "Domains",
+        selectAll: "Select all",
+        count: function(picked, total) {
+          return picked + " / " + total + " selected";
+        },
+        empty: "No domain available"
+      }
+    };
+    module2.exports = function createDomainPicker(P) {
+      return function DomainPicker(props) {
+        var t = COPY[props.lang === "en" ? "en" : "zh"];
+        var domains = Array.isArray(props.domains) ? props.domains : [];
+        var picked = Array.isArray(props.picked) ? props.picked : [];
+        var allPicked = domains.length > 0 && domains.every(function(d) {
+          return picked.indexOf(d.id) >= 0;
+        });
+        function emit(next) {
+          if (typeof props.onChange === "function") props.onChange(next);
+        }
+        return h2(
+          "aside",
+          { className: P + "-domains", "data-domain-picker": "1" },
+          h2(
+            "div",
+            { className: P + "-domains-head" },
+            h2("strong", { className: P + "-domains-title" }, t.title),
+            h2("span", { className: P + "-none" }, t.count(picked.length, domains.length))
+          ),
+          domains.length ? h2(
+            "label",
+            { className: P + "-domain " + P + "-domain-all" },
+            h2("input", {
+              type: "checkbox",
+              checked: allPicked,
+              "data-domain-all": "1",
+              "aria-label": t.selectAll,
+              onChange: function() {
+                emit(allPicked ? [] : domains.map(function(d) {
+                  return d.id;
+                }));
+              }
+            }),
+            h2("span", { className: P + "-domain-name" }, t.selectAll)
+          ) : h2("div", { className: P + "-none" }, t.empty),
+          domains.map(function(d) {
+            return h2(
+              "label",
+              { className: P + "-domain", key: d.id, title: d.id },
+              h2("input", {
+                type: "checkbox",
+                checked: picked.indexOf(d.id) >= 0,
+                "data-domain": d.id,
+                onChange: function() {
+                  emit(picked.indexOf(d.id) >= 0 ? picked.filter(function(id) {
+                    return id !== d.id;
+                  }) : picked.concat([d.id]));
+                }
+              }),
+              h2("span", { className: P + "-domain-name" }, d.title || d.id),
+              typeof d.actionCount === "number" ? h2("span", { className: P + "-domain-count" }, String(d.actionCount)) : null
+            );
+          })
+        );
+      };
+    };
+  }
+});
+
+// packages/addons/lib/action-schema-style.cjs
+var require_action_schema_style = __commonJS({
+  "packages/addons/lib/action-schema-style.cjs"(exports2, module2) {
+    "use strict";
+    module2.exports = function(PREFIX, DOMAIN) {
+      var P = PREFIX + "-as";
+      var hairline = "1px solid color-mix(in oklab,currentColor 8%,transparent)";
+      var CSS2 = [
+        "." + P + "{display:flex;flex-direction:column;gap:12px;width:100%;min-width:0;font-size:13px;color:inherit}",
+        "." + P + "-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
+        "." + P + "-title{font-size:15px;font-weight:660;margin:0}",
+        "." + P + "-badge{display:inline-flex;align-items:center;gap:4px;max-width:100%;border:1px solid var(--wb-border,#e3e5e9);border-radius:999px;padding:1px 8px;font-size:11px;color:var(--dsw-alias-label-secondary,currentColor);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}",
+        "." + P + "-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px}",
+        "." + P + "-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
+        "." + P + "-search{position:relative;flex:1 1 220px;min-width:0;display:flex;align-items:center}",
+        "." + P + "-search input{width:100%;border:1px solid var(--wb-border,#e3e5e9);border-radius:8px;background:var(--wb-surface,var(--dsw-alias-bg-layer-1,transparent));color:inherit;font:inherit;padding:6px 10px 6px 30px}",
+        "." + P + "-search input:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#4f6ef7);outline-offset:1px}",
+        "." + P + "-search .wbi-svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--dsw-alias-label-tertiary,inherit)}",
+        "." + P + " select{border:1px solid var(--wb-border,#e3e5e9);border-radius:8px;background:var(--wb-surface,var(--dsw-alias-bg-layer-1,transparent));color:inherit;font:inherit;padding:6px 8px;max-width:100%}",
+        "." + P + " select:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#4f6ef7);outline-offset:1px}",
+        // 多域布局（宿主「Action 权限」页）：左侧域清单 + 右侧所选域的 action 清单。
+        "." + P + "-split{display:grid;grid-template-columns:minmax(0,212px) minmax(0,1fr);gap:14px;align-items:start;width:100%;min-width:0}",
+        "." + P + "-main{display:flex;flex-direction:column;gap:10px;min-width:0}",
+        "." + P + "-domains{display:flex;flex-direction:column;gap:1px;border:1px solid var(--wb-border,#e3e5e9);border-radius:10px;background:var(--wb-surface,var(--dsw-alias-bg-layer-1,transparent));padding:6px;min-width:0;position:sticky;top:12px}",
+        "." + P + "-domains-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:4px 6px 6px}",
+        "." + P + "-domains-title{font-size:11px;font-weight:620;letter-spacing:.4px;text-transform:uppercase;color:var(--dsw-alias-label-tertiary,inherit)}",
+        "." + P + "-domain{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:7px;font-size:12.5px;color:inherit;cursor:pointer;min-width:0}",
+        "." + P + "-domain:hover{background:var(--dsw-alias-interactive-bg-hover,color-mix(in oklab,currentColor 5%,transparent))}",
+        "." + P + "-domain input[type=checkbox]{width:13px;height:13px;margin:0;flex:none;accent-color:var(--wb-accent);cursor:inherit}",
+        "." + P + "-domain input[type=checkbox]:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
+        "." + P + "-domain-name{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}",
+        "." + P + "-domain-count{flex:none;color:var(--dsw-alias-label-tertiary,inherit);font-size:11px;font-variant-numeric:tabular-nums}",
+        "." + P + "-domain-all{font-weight:620;border-bottom:" + hairline + ";border-radius:7px 7px 0 0;margin-bottom:3px;padding-bottom:7px}",
+        "." + P + "-list{display:flex;flex-direction:column;gap:8px}",
+        "." + P + "-card{border:1px solid var(--wb-border,#e3e5e9);border-radius:10px;padding:10px 12px;background:var(--wb-surface,var(--dsw-alias-bg-layer-1,transparent));display:flex;flex-direction:column;gap:8px;min-width:0}",
+        "." + P + "-cardhead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px}",
+        "." + P + "-cardmeta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0;min-height:24px}",
+        "." + P + "-cardhead code{font-weight:640;overflow-wrap:anywhere;min-width:0}",
+        "." + P + "-hintline{margin:0;color:var(--dsw-alias-label-tertiary,inherit);font-size:11.5px;line-height:1.5}",
+        "." + P + "-origins{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;min-width:0}",
+        "." + P + "-origins-label{font-size:11px;color:var(--wb-muted);white-space:nowrap}",
+        "." + P + "-origin{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--wb-muted);cursor:pointer;user-select:none}",
+        // 该 action 本身不支持的来源：整项置灰、不可点，示意「不是没开，是开不了」。
+        "." + P + "-origin-off{opacity:.55;cursor:not-allowed}",
+        "." + P + "-origin input[type=checkbox]{width:13px;height:13px;margin:0;accent-color:var(--wb-accent);cursor:inherit}",
+        "." + P + "-origin input[type=checkbox]:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
+        "." + P + "-locked{border-color:var(--wb-warn,#b7791f);color:var(--wb-warn,#b7791f)}",
+        "." + P + "-desc{margin:0;color:var(--dsw-alias-label-secondary,inherit);line-height:1.55;font-size:12.5px;overflow-wrap:anywhere}",
+        // 搜索命中：用品牌色透明度叠加而不是写死浅色，深浅主题都可读；继承文字颜色、不覆盖 ::selection。
+        "." + P + " mark." + P + "-hit{background:color-mix(in oklab,var(--dsw-alias-brand-primary,#4f6ef7) 22%,transparent);color:inherit;border-radius:2px;padding:0;font:inherit;box-decoration-break:clone;-webkit-box-decoration-break:clone}",
+        "." + P + "-table{width:100%;border-collapse:collapse;font-size:12px;table-layout:auto}",
+        "." + P + "-table th{text-align:left;font-weight:620;font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:var(--dsw-alias-label-tertiary,inherit);padding:4px 8px 4px 0;white-space:nowrap}",
+        "." + P + "-table td{padding:4px 8px 4px 0;vertical-align:top;border-top:" + hairline + ";line-height:1.5;overflow-wrap:anywhere}",
+        "." + P + "-req{color:var(--dsw-alias-state-error-primary,#d9534f);font-weight:620}",
+        "." + P + "-opt{color:var(--dsw-alias-label-tertiary,inherit)}",
+        "." + P + "-none{color:var(--dsw-alias-label-tertiary,inherit);font-size:12px}",
+        "." + P + "-example{position:relative;display:flex;flex-direction:column;gap:4px;min-width:0}",
+        "." + P + "-examplehead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}",
+        "." + P + "-pre{margin:0;padding:8px 10px;border-radius:8px;background:var(--dsw-alias-bg-skeleton,#f2f3f5);color:inherit;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:1.5;overflow:auto;max-height:280px;white-space:pre-wrap;word-break:break-word}",
+        "." + P + "-copy{border:1px solid var(--wb-border,#e3e5e9);border-radius:7px;background:transparent;color:inherit;font:inherit;font-size:11.5px;padding:2px 8px;cursor:pointer}",
+        "." + P + "-copy:hover{background:var(--dsw-alias-interactive-bg-hover,color-mix(in oklab,currentColor 5%,transparent))}",
+        "." + P + "-copy:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#4f6ef7);outline-offset:2px}",
+        // 折叠头观感已收口到共享控件 disclosure-styles.cjs（.wb-disc），这里不再重复定义 details>summary。
+        "." + P + "-params{min-width:0}",
+        "." + P + "-empty{padding:24px;text-align:center;border:1px dashed var(--wb-border,#e3e5e9);border-radius:10px;color:var(--dsw-alias-label-tertiary,inherit)}",
+        "." + P + "-error{padding:12px;border:1px solid var(--dsw-alias-state-error-primary,#d9534f);border-radius:10px;color:var(--dsw-alias-state-error-primary,#d9534f);display:flex;gap:10px;align-items:center;flex-wrap:wrap;overflow-wrap:anywhere}",
+        "." + P + "-toast{position:sticky;bottom:8px;align-self:flex-start;border-radius:999px;padding:3px 10px;background:var(--dsw-alias-bg-skeleton,#f2f3f5);font-size:11.5px;max-width:100%}",
+        // 窄屏：五列参数表压成一列会丢失列名、且 table 布局按最小内容宽度撑破容器，
+        // 这里整体改成块级网格：每行 = 名称 / 类型 / 必填 + 约束行 + 说明行，行间用细线分隔。
+        ":where([data-wb-lt760]) ." + P + "-split{grid-template-columns:minmax(0,1fr)}:where([data-wb-lt760]) ." + P + "-domains{position:static;max-height:180px}:where([data-wb-lt760]) ." + P + "-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}:where([data-wb-lt760]) ." + P + "-search{grid-column:1/-1}:where([data-wb-lt760]) ." + P + "-toolbar>label{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:0}:where([data-wb-lt760]) ." + P + "-toolbar select{width:100%;min-width:0}:where([data-wb-lt760]) ." + P + "-cardhead{grid-template-columns:minmax(0,1fr);row-gap:6px}:where([data-wb-lt760]) ." + P + "-origins{justify-content:flex-start}:where([data-wb-lt760]) ." + P + "-table{display:block}:where([data-wb-lt760]) ." + P + "-table thead{display:none}:where([data-wb-lt760]) ." + P + "-table tbody{display:block}:where([data-wb-lt760]) ." + P + '-table tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"name type need" "extra extra extra" "desc desc desc";column-gap:8px;padding:9px 0;border-top:' + hairline + "}:where([data-wb-lt760]) ." + P + "-table tr:first-child{border-top:0;padding-top:2px}:where([data-wb-lt760]) ." + P + "-table tr:last-child{padding-bottom:2px}:where([data-wb-lt760]) ." + P + "-table td{display:block;border:0;padding:0;min-width:0}:where([data-wb-lt760]) ." + P + "-table td:empty{display:none}:where([data-wb-lt760]) ." + P + "-pname{grid-area:name;font-weight:640}:where([data-wb-lt760]) ." + P + "-ptype{grid-area:type;justify-self:start;align-self:center;color:var(--dsw-alias-label-tertiary,inherit)}:where([data-wb-lt760]) ." + P + "-pneed{grid-area:need;justify-self:end;align-self:center;font-size:11px;line-height:1.6;white-space:nowrap}:where([data-wb-lt760]) ." + P + "-pextra{grid-area:extra;margin-top:3px;color:var(--dsw-alias-label-secondary,inherit);line-height:1.55}:where([data-wb-lt760]) ." + P + "-pdesc{grid-area:desc;margin-top:3px;color:var(--dsw-alias-label-secondary,inherit);line-height:1.55}",
+        // 中等宽度（521–760px）三个筛选项正好排成一行，避免第三项独占一行显得参差。
+        ":where([data-wb-lt760]:not([data-wb-lt480])){." + P + "-toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}}",
+        ":where([data-wb-lt420]) ." + P + "-toolbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}:where([data-wb-lt420]) ." + P + "-card{padding:10px}:where([data-wb-lt420]) ." + P + "-table tr{padding:8px 0}"
+      ].join("\n") + "\n" + require_disclosure_styles();
+      return function injectCss() {
+        if (typeof document === "undefined") return;
+        var id = "wb-addon-" + DOMAIN + "-actions-css";
+        var old = document.getElementById(id);
+        if (old) {
+          old.textContent = CSS2;
+          return;
+        }
+        var style = document.createElement("style");
+        style.id = id;
+        style.setAttribute("data-wb-addon", "wb-addon-" + DOMAIN);
+        style.textContent = CSS2;
+        document.head.appendChild(style);
+      };
+    };
+  }
+});
+
+// packages/addons/lib/action-schema-view.cjs
+var require_action_schema_view = __commonJS({
+  "packages/addons/lib/action-schema-view.cjs"(exports2, module2) {
+    "use strict";
+    var DS = require_dropdown_select();
+    var React = require("react");
+    var createHighlight = require_highlight()(React);
+    var Disclosure = require_disclosure().createDisclosure(React).Disclosure;
+    var schemaParams = require_action_schema_params();
+    var typeLabel = schemaParams.typeLabel;
+    var paramRows = schemaParams.paramRows;
+    var createDomainPicker = require_action_domain_picker();
+    var h2 = React.createElement;
+    var COPY = {
+      zh: {
+        title: "Action",
+        hint: "运行时注册 · 只读",
+        switchHint: "允许来源落本机、即改即生效：勾上的来源才能调用该 action，其余会被 ACTION_ORIGIN_DENIED 拦下。",
+        hostHint: "宿主 action 的允许来源；标「来源固定」的不可修改。",
+        originsLabel: "允许来源",
+        originUi: "界面",
+        originPlugin: "插件",
+        originAgent: "agent",
+        originSync: "同步",
+        originsSaving: "保存中…",
+        originsToast: "已更新允许来源",
+        originsFail: "更新允许来源失败",
+        originsEmpty: "至少要保留一个来源",
+        originsUnsupported: "该 action 本身不支持这个来源",
+        originsPinned: "来源固定",
+        originsPinnedHint: "该 action 的允许来源被固定（安全约束），不能修改",
+        domain: "域",
+        versionLabel: "版本",
+        shell: "宿主",
+        count: function(shown, total) {
+          return shown + " / " + total + " 个 action";
+        },
+        pickCount: function(n) {
+          return "已选 " + n + " 个域";
+        },
+        pickDomain: "先在左侧勾选要查看的域",
+        search: "搜索名称、描述、参数（命中处高亮）",
+        filterReq: "必填筛选",
+        all: "全部",
+        onlyRequired: "含必填项",
+        onlyOptional: "无必填项",
+        filterType: "参数类型",
+        allTypes: "全部类型",
+        filterOrigin: "允许来源",
+        allOrigins: "全部来源",
+        colName: "参数",
+        colType: "类型",
+        colReq: "必填",
+        colExtra: "默认 / 枚举 / 约束",
+        colDesc: "说明",
+        required: "必填",
+        optional: "可选",
+        noParams: "无参数",
+        paramCount: function(n) {
+          return n + " 个参数";
+        },
+        params: "参数",
+        requiredCount: function(n) {
+          return "必填 " + n;
+        },
+        examples: "示例",
+        noExamples: "无示例",
+        copy: "复制",
+        copied: "已复制",
+        raw: "原始 JSON Schema",
+        loading: "载入中…",
+        loadFail: "读取 action schema 失败",
+        retry: "重试",
+        empty: "没有匹配的 action",
+        emptyRegistry: "该域没有注册 action",
+        envelope: "默认",
+        enumLabel: "枚举",
+        range: "范围",
+        length: "长度",
+        pattern: "正则",
+        format: "格式",
+        items: "元素数"
+      },
+      en: {
+        title: "Actions",
+        hint: "runtime registry · read-only",
+        switchHint: "Allowed origins are stored locally and apply immediately: only checked origins may call the action; others get ACTION_ORIGIN_DENIED.",
+        hostHint: "Allowed origins for host actions; items marked pinned cannot be changed.",
+        originsLabel: "Origins",
+        originUi: "UI",
+        originPlugin: "Plugin",
+        originAgent: "Agent",
+        originSync: "Sync",
+        originsSaving: "Saving…",
+        originsToast: "Allowed origins updated",
+        originsFail: "Failed to update allowed origins",
+        originsEmpty: "Keep at least one origin",
+        originsUnsupported: "This action does not support this origin",
+        originsPinned: "Pinned",
+        originsPinnedHint: "Allowed origins are pinned for this action (security constraint) and cannot be changed",
+        originsDefaultOn: "Allowed by default",
+        originsDefaultOff: "Off by default, can be enabled",
+        domain: "Domain",
+        versionLabel: "Version",
+        shell: "Host",
+        count: function(shown, total) {
+          return shown + " / " + total + " actions";
+        },
+        pickCount: function(n) {
+          return n === 1 ? "1 domain selected" : n + " domains selected";
+        },
+        pickDomain: "Tick a domain on the left to see its actions",
+        search: "Search name, description, params (matches highlighted)",
+        filterReq: "Required",
+        all: "All",
+        onlyRequired: "Has required",
+        onlyOptional: "No required",
+        filterType: "Param type",
+        allTypes: "All types",
+        filterOrigin: "Origins",
+        allOrigins: "All origins",
+        colName: "Param",
+        colType: "Type",
+        colReq: "Required",
+        colExtra: "Default / enum / constraints",
+        colDesc: "Description",
+        required: "required",
+        optional: "optional",
+        noParams: "No parameters",
+        paramCount: function(n) {
+          return n + " params";
+        },
+        params: "Parameters",
+        requiredCount: function(n) {
+          return n + " required";
+        },
+        examples: "Examples",
+        noExamples: "No examples",
+        copy: "Copy",
+        copied: "Copied",
+        raw: "Raw JSON Schema",
+        loading: "Loading…",
+        loadFail: "Failed to read action schema",
+        retry: "Retry",
+        empty: "No matching action",
+        emptyRegistry: "This domain has no registered action",
+        envelope: "Default",
+        enumLabel: "Enum",
+        range: "Range",
+        length: "Length",
+        pattern: "Pattern",
+        format: "Format",
+        items: "Items"
+      }
+    };
+    module2.exports = function createActionSchemaView(options) {
+      var raw = String(options.domain || "");
+      var MULTI = options.multiDomain === true;
+      var DOMAIN = MULTI ? raw || "wb-shell" : raw.indexOf("wb-addon-") === 0 ? raw : "wb-addon-" + raw;
+      var LIST_DOMAIN = MULTI ? "" : options.listDomain ? String(options.listDomain) : DOMAIN;
+      var prefix = options.prefix;
+      var P = prefix + "-as";
+      var Icon2 = options.Icon || null;
+      var injectCss = require_action_schema_style()(prefix, DOMAIN);
+      var DomainPicker = MULTI ? createDomainPicker(P) : null;
+      var Highlight = createHighlight(P);
+      function icon(name, size) {
+        return Icon2 ? h2(Icon2, { name, size: size || 14 }) : null;
+      }
+      function plainCopy(text) {
+        if (typeof document === "undefined") return;
+        var area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "readonly");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        try {
+          document.execCommand("copy");
+        } catch (e) {
+        }
+        document.body.removeChild(area);
+      }
+      function ActionSchemaView(props) {
+        var lang = props.lang === "en" ? "en" : "zh";
+        var t = COPY[lang];
+        var api = props.api;
+        var snapState = React.useState(null);
+        var snap = snapState[0], setSnap = snapState[1];
+        var errState = React.useState("");
+        var err = errState[0], setErr = errState[1];
+        var loadingState = React.useState(true);
+        var loading = loadingState[0], setLoading = loadingState[1];
+        var reloadState = React.useState(0);
+        var reload = reloadState[0], setReload = reloadState[1];
+        var queryState = React.useState("");
+        var query = queryState[0], setQuery = queryState[1];
+        var reqState = React.useState("all");
+        var reqMode = reqState[0], setReqMode = reqState[1];
+        var typeState = React.useState("");
+        var typePick = typeState[0], setTypePick = typeState[1];
+        var originFilterState = React.useState("");
+        var originPick = originFilterState[0], setOriginPick = originFilterState[1];
+        var toastState = React.useState("");
+        var toast = toastState[0], setToast = toastState[1];
+        var savingState = React.useState("");
+        var saving = savingState[0], setSaving = savingState[1];
+        var foldsState = React.useState({});
+        var folds = foldsState[0], setFolds = foldsState[1];
+        var pickedState = React.useState([DOMAIN]);
+        var picked = pickedState[0], setPicked = pickedState[1];
+        React.useEffect(function() {
+          injectCss();
+        }, []);
+        React.useEffect(function() {
+          var alive = true;
+          setLoading(true);
+          setErr("");
+          var pending;
+          var actionName = "actions.list";
+          var callArgs = LIST_DOMAIN ? { detail: true, domain: LIST_DOMAIN } : { detail: true };
+          if (api && typeof api.call === "function") {
+            pending = Promise.resolve(api.call(actionName, callArgs)).then(function(r) {
+              if (r && r.ok === false) return r;
+              return r && r.result || r;
+            });
+          } else {
+            pending = Promise.reject(new Error("no call api"));
+          }
+          Promise.resolve(pending).then(function(r) {
+            if (!alive) return;
+            if (!r || r.ok === false) {
+              setSnap(null);
+              setErr(String(r && (r.error || r.text) || t.loadFail));
+            } else {
+              setSnap(r);
+            }
+            setLoading(false);
+          }, function(e) {
+            if (!alive) return;
+            setSnap(null);
+            setErr(String(e && e.message || e || t.loadFail));
+            setLoading(false);
+          });
+          return function() {
+            alive = false;
+          };
+        }, [reload]);
+        function copy(text) {
+          var done = function() {
+            setToast(t.copied);
+          };
+          if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            navigator.clipboard.writeText(text).then(done, function() {
+              plainCopy(text);
+              done();
+            });
+            return;
+          }
+          plainCopy(text);
+          done();
+        }
+        var ORIGINS = ["ui", "plugin", "agent", "sync"];
+        var originText = { ui: t.originUi, plugin: t.originPlugin, agent: t.originAgent, sync: t.originSync };
+        function setOrigins(action, origin) {
+          var name = action.name;
+          var current = Array.isArray(action.origins) ? action.origins.slice() : [];
+          var index = current.indexOf(origin);
+          var next = index >= 0 ? current.filter(function(o) {
+            return o !== origin;
+          }) : current.concat([origin]);
+          if (next.length === 0) {
+            setToast(t.originsEmpty);
+            return;
+          }
+          next = ORIGINS.filter(function(o) {
+            return next.indexOf(o) >= 0;
+          });
+          setSaving(name);
+          setToast("");
+          var fail = function(e) {
+            setSaving("");
+            setToast(t.originsFail + "：" + String(e && e.message || e || ""));
+          };
+          var done = function(r) {
+            setSaving("");
+            var payload = r && typeof r === "object" && Object.prototype.hasOwnProperty.call(r, "result") ? r.result : r;
+            if (r && r.ok === false) {
+              setToast(t.originsFail + "：" + String(r.error || r.text || ""));
+              return;
+            }
+            var value = payload && Array.isArray(payload.origins) ? payload.origins : next;
+            var source = payload && typeof payload.source === "string" ? payload.source : action.originsSource;
+            setSnap(function(prev) {
+              if (!prev || !Array.isArray(prev.actions)) return prev;
+              return Object.assign({}, prev, {
+                actions: prev.actions.map(function(a) {
+                  if (!a || a.name !== name) return a;
+                  return Object.assign({}, a, { origins: value, originsSource: source });
+                })
+              });
+            });
+            setToast(t.originsToast);
+          };
+          if (!api || typeof api.call !== "function") {
+            fail(new Error("no call api"));
+            return;
+          }
+          Promise.resolve(api.call("actions.setActionOrigins", { action: name, origins: next })).then(done, fail);
+        }
+        function paramsOpen(action) {
+          if (Object.prototype.hasOwnProperty.call(folds, action.name)) return folds[action.name] === true;
+          return Boolean(String(query || "").trim()) || reqMode !== "all" || Boolean(typePick);
+        }
+        function resetFolds() {
+          setFolds(function(prev) {
+            return Object.keys(prev).length ? {} : prev;
+          });
+        }
+        var all = snap && Array.isArray(snap.actions) ? snap.actions.filter(function(a) {
+          if (!a) return false;
+          return MULTI ? picked.indexOf(a.domain) >= 0 : a.domain === DOMAIN;
+        }) : [];
+        var infoDomain = MULTI && picked.length !== 1 ? "" : DOMAIN;
+        var info = snap && Array.isArray(snap.domains) && infoDomain ? snap.domains.filter(function(d) {
+          return d && d.id === infoDomain;
+        })[0] || null : null;
+        var domainRows = snap && Array.isArray(snap.domains) ? snap.domains.filter(function(d) {
+          return d && d.id;
+        }).map(function(d) {
+          return { id: d.id, title: d.title || d.id, actionCount: d.actionCount };
+        }).sort(function(a, b) {
+          if (a.id === DOMAIN) return -1;
+          if (b.id === DOMAIN) return 1;
+          return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+        }) : [];
+        var typeOptions = [];
+        all.forEach(function(a) {
+          paramRows(a).forEach(function(row) {
+            row.types.forEach(function(name) {
+              if (typeOptions.indexOf(name) < 0) typeOptions.push(name);
+            });
+          });
+        });
+        typeOptions.sort();
+        var kw = String(query || "").trim();
+        var q = kw.toLowerCase();
+        var visible = all.filter(function(a) {
+          var rows = paramRows(a);
+          if (q) {
+            var hay = [a.name || "", a.description || ""].concat(rows.map(function(row) {
+              return row.name + " " + row.type + " " + row.description;
+            })).join(" ").toLowerCase();
+            if (hay.indexOf(q) < 0) return false;
+          }
+          var hasRequired = rows.some(function(row) {
+            return row.required;
+          });
+          if (reqMode === "required" && !hasRequired) return false;
+          if (reqMode === "optional" && hasRequired) return false;
+          if (typePick && !rows.some(function(row) {
+            return row.types.indexOf(typePick) >= 0;
+          })) return false;
+          if (originPick && (!Array.isArray(a.origins) || a.origins.indexOf(originPick) < 0)) return false;
+          return true;
+        });
+        function paramRow(row) {
+          var extra = schemaParams.extraText(row.schema, t);
+          return h2(
+            "tr",
+            { key: row.name },
+            h2("td", { className: P + "-mono " + P + "-pname" }, Highlight.hit(row.name, kw)),
+            h2("td", { className: P + "-mono " + P + "-ptype" }, Highlight.hit(row.type, kw)),
+            h2(
+              "td",
+              { className: row.required ? P + "-req " + P + "-pneed" : P + "-opt " + P + "-pneed" },
+              row.required ? t.required : t.optional
+            ),
+            // extra（默认 / 枚举 / 约束）不在过滤 haystack 里，因此也不高亮，保持「显示即命中」口径。
+            h2("td", { className: P + "-mono " + P + "-pextra" }, extra),
+            h2("td", { className: P + "-pdesc" }, Highlight.hit(row.description, kw))
+          );
+        }
+        function originsChips(action) {
+          if (!Array.isArray(action.origins)) return null;
+          if (action.originsSource === "invalid") {
+            return h2("span", { className: P + "-badge " + P + "-locked", title: t.originsPinnedHint, "data-origins-invalid": action.name }, t.originsPinned);
+          }
+          var busy = saving === action.name;
+          var pinned = action.name === "actions.setActionOrigins";
+          var supported = Array.isArray(action.originsDeclared) ? action.originsDeclared : action.origins;
+          return h2(
+            "div",
+            { className: P + "-origins", "data-origins-row": action.name },
+            h2("span", { className: P + "-origins-label" }, t.originsLabel),
+            ORIGINS.map(function(origin) {
+              var on = action.origins.indexOf(origin) >= 0;
+              var allowed = supported.indexOf(origin) >= 0;
+              var preset = Array.isArray(action.originsDefault) ? action.originsDefault : supported;
+              var byDefault = preset.indexOf(origin) >= 0;
+              return h2(
+                "label",
+                {
+                  key: origin,
+                  className: P + "-origin" + (allowed ? "" : " " + P + "-origin-off"),
+                  title: pinned ? t.originsPinnedHint : !allowed ? t.originsUnsupported : originText[origin] + " · " + action.name + " · " + (byDefault ? t.originsDefaultOn : t.originsDefaultOff)
+                },
+                h2("input", {
+                  type: "checkbox",
+                  checked: on,
+                  disabled: busy || pinned || !allowed,
+                  "data-origin": origin,
+                  "data-origin-row": action.name,
+                  "data-origin-supported": allowed ? "1" : "0",
+                  onChange: function() {
+                    setOrigins(action, origin);
+                  }
+                }),
+                h2("span", null, originText[origin])
+              );
+            }),
+            busy ? h2("span", { className: P + "-origins-label" }, t.originsSaving) : null
+          );
+        }
+        function card(action) {
+          var rows = paramRows(action);
+          var required = rows.filter(function(row) {
+            return row.required;
+          }).length;
+          var open = paramsOpen(action);
+          var examples = Array.isArray(action.examples) ? action.examples : [];
+          return h2(
+            "div",
+            { className: P + "-card", key: action.name },
+            h2(
+              "div",
+              { className: P + "-cardhead" },
+              h2(
+                "div",
+                { className: P + "-cardmeta" },
+                h2("code", { className: P + "-mono" }, Highlight.hit(action.name, kw)),
+                h2("span", { className: P + "-badge" }, rows.length ? t.paramCount(rows.length) : t.noParams),
+                rows.some(function(row) {
+                  return row.required;
+                }) ? h2("span", { className: P + "-badge " + P + "-req" }, t.required) : null
+              ),
+              originsChips(action)
+            ),
+            action.description ? h2("p", { className: P + "-desc" }, Highlight.hit(action.description, kw)) : null,
+            rows.length ? h2(
+              Disclosure,
+              {
+                className: P + "-params",
+                title: t.params,
+                meta: required ? t.requiredCount(required) : "",
+                attrs: { "data-params-fold": action.name },
+                open,
+                // 原生 details 自带键盘与无障碍语义，这里只记下用户的开合；
+                // 筛选变化引起的程序性开合也会触发 toggle，记下的值与当次默认一致，随后由 resetFolds 清掉。
+                onToggle: function(e) {
+                  var next = !!(e && e.currentTarget && e.currentTarget.open);
+                  setFolds(function(prev) {
+                    if (prev[action.name] === next) return prev;
+                    var out = Object.assign({}, prev);
+                    out[action.name] = next;
+                    return out;
+                  });
+                }
+              },
+              h2(
+                "table",
+                { className: P + "-table" },
+                h2("thead", null, h2(
+                  "tr",
+                  null,
+                  h2("th", null, t.colName),
+                  h2("th", null, t.colType),
+                  h2("th", null, t.colReq),
+                  h2("th", null, t.colExtra),
+                  h2("th", null, t.colDesc)
+                )),
+                h2("tbody", null, rows.map(paramRow))
+              )
+            ) : h2("div", { className: P + "-none" }, t.noParams),
+            h2(
+              "div",
+              { className: P + "-example" },
+              h2(
+                "div",
+                { className: P + "-examplehead" },
+                h2("span", { className: P + "-none" }, t.examples),
+                examples.length ? h2("button", {
+                  type: "button",
+                  className: P + "-copy",
+                  "data-copy-example": action.name,
+                  onClick: function() {
+                    copy(JSON.stringify(examples.length === 1 ? examples[0] : examples, null, 2));
+                  }
+                }, t.copy) : null
+              ),
+              examples.length ? examples.map(function(example, index) {
+                return h2("pre", { className: P + "-pre", key: index }, JSON.stringify(example, null, 2));
+              }) : h2("div", { className: P + "-none" }, t.noExamples)
+            ),
+            h2(
+              Disclosure,
+              { title: t.raw },
+              h2("pre", { className: P + "-pre" }, JSON.stringify(action.input || {}, null, 2))
+            )
+          );
+        }
+        var body;
+        if (loading) {
+          body = h2("div", { className: P + "-empty", role: "status" }, t.loading);
+        } else if (err) {
+          body = h2(
+            "div",
+            { className: P + "-error", role: "alert" },
+            h2("span", null, t.loadFail + "：" + err),
+            h2("button", { type: "button", className: P + "-copy", onClick: function() {
+              setReload(reload + 1);
+            } }, t.retry)
+          );
+        } else if (MULTI && !picked.length) {
+          body = h2("div", { className: P + "-empty" }, t.pickDomain);
+        } else if (!all.length) {
+          body = h2("div", { className: P + "-empty" }, t.emptyRegistry);
+        } else if (!visible.length) {
+          body = h2("div", { className: P + "-empty" }, t.empty);
+        } else {
+          body = h2("div", { className: P + "-list" }, visible.map(card));
+        }
+        var head = h2(
+          "div",
+          { className: P + "-head" },
+          h2("h3", { className: P + "-title" }, t.title),
+          h2(
+            "span",
+            { className: P + "-badge", "data-domain-badge": "1" },
+            MULTI ? picked.length === 1 ? t.domain + " " + picked[0] : t.pickCount(picked.length) : t.domain + " " + DOMAIN
+          ),
+          info && info.version ? h2("span", { className: P + "-badge" }, t.versionLabel + " v" + info.version) : null,
+          snap && snap.shellVersion ? h2("span", { className: P + "-badge" }, t.shell + " v" + snap.shellVersion) : null,
+          h2("span", { className: P + "-badge" }, t.count(visible.length, all.length)),
+          h2("span", { className: P + "-none" }, t.hint)
+        );
+        var hintline = h2("p", { className: P + "-hintline" }, MULTI ? t.hostHint : t.switchHint);
+        var toolbar = h2(
+          "div",
+          { className: P + "-toolbar" },
+          h2(
+            "label",
+            { className: P + "-search" },
+            icon("search", 14),
+            h2("input", {
+              type: "search",
+              value: query,
+              placeholder: t.search,
+              "aria-label": t.search,
+              onChange: function(e) {
+                setQuery(e.target.value);
+                resetFolds();
+              }
+            })
+          ),
+          h2(
+            "label",
+            { className: P + "-none" },
+            t.filterReq + " ",
+            h2(
+              DS.Select,
+              { value: reqMode, "aria-label": t.filterReq, onChange: function(e) {
+                setReqMode(e.target.value);
+                resetFolds();
+              } },
+              h2("option", { value: "all" }, t.all),
+              h2("option", { value: "required" }, t.onlyRequired),
+              h2("option", { value: "optional" }, t.onlyOptional)
+            )
+          ),
+          h2(
+            "label",
+            { className: P + "-none" },
+            t.filterType + " ",
+            h2(
+              DS.Select,
+              { value: typePick, "aria-label": t.filterType, onChange: function(e) {
+                setTypePick(e.target.value);
+                resetFolds();
+              } },
+              h2("option", { value: "" }, t.allTypes),
+              typeOptions.map(function(name) {
+                return h2("option", { value: name, key: name }, name);
+              })
+            )
+          ),
+          h2(
+            "label",
+            { className: P + "-none" },
+            t.filterOrigin + " ",
+            h2(
+              DS.Select,
+              { value: originPick, "aria-label": t.filterOrigin, "data-origin-filter": "", onChange: function(e) {
+                setOriginPick(e.target.value);
+              } },
+              h2("option", { value: "" }, t.allOrigins),
+              ORIGINS.map(function(origin) {
+                return h2("option", { value: origin, key: origin }, originText[origin]);
+              })
+            )
+          )
+        );
+        if (!MULTI) {
+          return h2(
+            "div",
+            { className: P },
+            head,
+            hintline,
+            toolbar,
+            body,
+            toast ? h2("div", { className: P + "-toast", role: "status" }, toast) : null
+          );
+        }
+        return h2(
+          "div",
+          { className: P },
+          head,
+          hintline,
+          snap ? h2(
+            "div",
+            { className: P + "-split" },
+            h2(DomainPicker, {
+              domains: domainRows,
+              picked,
+              lang,
+              onChange: function(next) {
+                setPicked(next.length ? next : []);
+              }
+            }),
+            h2("div", { className: P + "-main" }, toolbar, body)
+          ) : body,
+          toast ? h2("div", { className: P + "-toast", role: "status" }, toast) : null
+        );
+      }
+      return { ActionSchemaView, DOMAIN, typeLabel, paramRows };
+    };
+  }
+});
+
+// packages/shell/client/pages/actions/actions-wide.cjs
+var require_actions_wide = __commonJS({
+  "packages/shell/client/pages/actions/actions-wide.cjs"(exports2, module2) {
+    "use strict";
+    var createActionSchemaView = require_action_schema_view();
+    var ACTION_SCHEMA_VIEW = null;
+    function actionSchemaView() {
+      if (!ACTION_SCHEMA_VIEW) {
+        ACTION_SCHEMA_VIEW = createActionSchemaView({
+          domain: "wb-shell",
+          source: "actions.list",
+          multiDomain: true,
+          prefix: "wb"
+        }).ActionSchemaView;
+      }
+      return ACTION_SCHEMA_VIEW;
+    }
+    function hostApiOf(api) {
+      return {
+        call: function(action, args) {
+          return api.post("/domains/wb-shell/actions/" + encodeURIComponent(action), args || {});
+        }
+      };
+    }
+    function actionsWide(deps) {
+      var jsx2 = deps.jsx;
+      var t = deps.t;
+      var View = actionSchemaView();
+      var hostApi = deps.hostApi || hostApiOf(deps.api);
+      if (deps.embedded) {
+        return jsx2.jsx("div", {
+          className: "wb-action-panel",
+          "data-wb-variant": deps.variant || "actions.wide",
+          children: jsx2.jsx(View, { api: hostApi, lang: deps.lang })
+        });
+      }
+      return jsx2.jsxs("div", {
+        className: "wb-root",
+        "data-wb-variant": deps.variant || "actions.wide",
+        children: [jsx2.jsxs("div", { className: "wb-inner wb-wide", children: [
+          deps.head(t("tab_actions"), t("actions_desc")),
+          jsx2.jsx(View, { api: hostApi, lang: deps.lang })
+        ] })]
+      });
+    }
+    module2.exports = { actionsWide, hostApiOf, actionSchemaView };
+  }
+});
+
 // packages/shell/client/pages/actions/actions-cards.cjs
 var require_actions_cards = __commonJS({
   "packages/shell/client/pages/actions/actions-cards.cjs"(exports2, module2) {
@@ -20305,7 +25298,7 @@ var require_data_page = __commonJS({
     var PM = require_panel_host();
     var SP = require_state_panel();
     var Parts = require_host_data_parts();
-    var HostVariants2 = require_host_variants();
+    var HostVariants = require_host_variants();
     function errorText(error) {
       if (!error) return "";
       return String(error.message || error.error || error);
@@ -20586,7 +25579,7 @@ var require_data_page = __commonJS({
           });
         }
       };
-      return h2(HostVariants2.PageHost, {
+      return h2(HostVariants.PageHost, {
         pageId: "data",
         display,
         props: Object.assign({}, props, {
@@ -20602,639 +25595,11 @@ var require_data_page = __commonJS({
   }
 });
 
-// packages/shell/client/pages/data/backup-tab.cjs
-var require_backup_tab = __commonJS({
-  "packages/shell/client/pages/data/backup-tab.cjs"(exports2, module2) {
-    "use strict";
-    var DS = require_dropdown_select();
-    module2.exports = function createBackupTab(react2, jsx2) {
-      var pickTitle2 = require_title_text().pickTitle;
-      var FORMATS = [
-        { value: "zip", name: "backup_fmt_zip", hint: "backup_fmt_zip_hint" },
-        { value: "json", name: "backup_fmt_json", hint: "backup_fmt_json_hint" },
-        { value: "csv", name: "backup_fmt_csv", hint: "backup_fmt_csv_hint" },
-        { value: "txt", name: "backup_fmt_txt", hint: "backup_fmt_txt_hint" }
-      ];
-      function icon(name) {
-        var paths = {
-          gear: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm7.4 0a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.56-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9c.2.63.75 1.08 1.41 1.14H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z",
-          download: "M12 3v11m0 0 4.2-4.2M12 14 7.8 9.8M4 16.5V18a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 18v-1.5",
-          upload: "M12 16V5m0 0 4.2 4.2M12 5 7.8 9.2M4 16.5V18a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 18v-1.5"
-        };
-        return jsx2.jsx("svg", {
-          className: "wb-backup-icon",
-          viewBox: "0 0 24 24",
-          width: 16,
-          height: 16,
-          fill: "none",
-          stroke: "currentColor",
-          strokeWidth: 1.7,
-          strokeLinecap: "round",
-          strokeLinejoin: "round",
-          "aria-hidden": "true",
-          children: jsx2.jsx("path", { d: paths[name] || paths.gear })
-        });
-      }
-      function tableEntriesOf(addon, lang) {
-        var defs = addon.tableDefs || [];
-        var declared = defs.length ? defs : (addon.tables || []).map(function(name) {
-          return { name };
-        });
-        return declared.map(function(def) {
-          var persistence = def.persistence === "persistent" || def.persistence === "ephemeral" ? def.persistence : "undeclared";
-          var embedded = def.backupKey === null;
-          return {
-            ref: addon.id + "." + def.name,
-            domain: addon.id,
-            moduleTitle: pickTitle2(addon.title, lang) || addon.id,
-            moduleVersion: addon.version,
-            name: def.name,
-            label: def.label || def.name,
-            persistence,
-            embedded,
-            backupable: persistence === "persistent" && !embedded,
-            reason: persistence !== "persistent" ? persistence : embedded ? "embedded" : ""
-          };
-        });
-      }
-      function BackupTab2(props) {
-        var t = props.t;
-        var addons = props.addons || [];
-        var exportable = addons.filter(function(a) {
-          return a && a.backup && a.backup.export;
-        });
-        var groups = exportable.map(function(a) {
-          var entries = tableEntriesOf(a, props.lang);
-          return { addon: a, entries, backupable: entries.filter(function(x) {
-            return x.backupable;
-          }) };
-        });
-        var allTables = [];
-        groups.forEach(function(g) {
-          g.entries.forEach(function(x) {
-            allTables.push(x);
-          });
-        });
-        var backupable = allTables.filter(function(x) {
-          return x.backupable;
-        });
-        var preferences = props.preferences || {};
-        var preferred = preferences["backup.tableIds"];
-        var legacyModules = preferences["backup.moduleIds"];
-        var stSel = react2.useState({});
-        var selected = stSel[0];
-        var setSelected = stSel[1];
-        var stBusy = react2.useState("");
-        var busy = stBusy[0];
-        var setBusy = stBusy[1];
-        var stMsg = react2.useState(null);
-        var msg = stMsg[0];
-        var setMsg = stMsg[1];
-        var stReport = react2.useState(null);
-        var report = stReport[0];
-        var setReport = stReport[1];
-        var stExported = react2.useState(null);
-        var exported = stExported[0];
-        var setExported = stExported[1];
-        var stPolicies = react2.useState({});
-        var policies = stPolicies[0];
-        var setPolicies = stPolicies[1];
-        var stOpen = react2.useState({});
-        var openConfig = stOpen[0];
-        var setOpenConfig = stOpen[1];
-        var stFormat = react2.useState(preferences["backup.exportFormat"] || "zip");
-        var format = stFormat[0];
-        var setFormat = stFormat[1];
-        var stDrag = react2.useState(false);
-        var dragging = stDrag[0];
-        var setDragging = stDrag[1];
-        var stClearPhrase = react2.useState("");
-        var clearPhrase = stClearPhrase[0];
-        var setClearPhrase = stClearPhrase[1];
-        var stClearMsg = react2.useState(null);
-        var clearMsg = stClearMsg[0];
-        var setClearMsg = stClearMsg[1];
-        var stClearDone = react2.useState(null);
-        var clearDone = stClearDone[0];
-        var setClearDone = stClearDone[1];
-        var fileRef = react2.useRef(null);
-        function isSelected(ref) {
-          if (Object.hasOwn(selected, ref)) return selected[ref];
-          if (Array.isArray(preferred)) return preferred.indexOf(ref) >= 0;
-          if (Array.isArray(legacyModules)) {
-            var domain = ref.split(".")[0];
-            return legacyModules.indexOf(domain) >= 0;
-          }
-          return true;
-        }
-        var chosen = backupable.filter(function(x) {
-          return isSelected(x.ref);
-        });
-        var allSelected = backupable.length > 0 && chosen.length === backupable.length;
-        function toggle(ref) {
-          var next = Object.assign({}, selected);
-          next[ref] = !isSelected(ref);
-          setSelected(next);
-        }
-        function moduleSelected(group) {
-          var on = group.backupable.filter(function(x) {
-            return isSelected(x.ref);
-          }).length;
-          if (!group.backupable.length) return false;
-          return on === group.backupable.length ? true : on ? "mixed" : false;
-        }
-        function selectModule(group, flag) {
-          var next = Object.assign({}, selected);
-          group.backupable.forEach(function(x) {
-            next[x.ref] = flag;
-          });
-          setSelected(next);
-        }
-        function selectAll(flag) {
-          var next = {};
-          backupable.forEach(function(x) {
-            next[x.ref] = flag;
-          });
-          setSelected(next);
-        }
-        function policyOf(ref) {
-          return policies[ref] || "newest";
-        }
-        function policyLabel(policy) {
-          if (policy === "skip") return t("backup_dup_skip");
-          if (policy === "overwrite") return t("backup_dup_overwrite");
-          return t("backup_dup_newest");
-        }
-        function setPolicy(group, value) {
-          setPolicies(function(prev) {
-            var next = Object.assign({}, prev);
-            group.backupable.forEach(function(x) {
-              next[x.ref] = value;
-            });
-            return next;
-          });
-        }
-        function toggleConfig(id) {
-          setOpenConfig(function(prev) {
-            var next = Object.assign({}, prev);
-            next[id] = !next[id];
-            return next;
-          });
-        }
-        function tableBadge(x) {
-          if (x.persistence !== "persistent") {
-            return jsx2.jsx("span", { className: "wb-backup-tag is-" + x.persistence, children: t(x.persistence === "ephemeral" ? "backup_table_ephemeral" : "backup_table_undeclared") });
-          }
-          if (x.embedded) return jsx2.jsx("span", { className: "wb-backup-tag is-embedded", children: t("backup_table_embedded") });
-          return null;
-        }
-        function tableHint(x) {
-          if (x.persistence === "ephemeral") return t("backup_table_ephemeral_hint");
-          if (x.persistence === "undeclared") return t("backup_table_undeclared_hint");
-          if (x.embedded) return t("backup_table_embedded_hint");
-          return "";
-        }
-        var CLEAR_PHRASE = "清空全部数据";
-        var clearArmed = clearPhrase.trim() === CLEAR_PHRASE;
-        function doClear() {
-          if (!clearArmed || busy) return;
-          setBusy("clear");
-          setClearMsg(null);
-          fetch("/workbench/api/data/clear", {
-            method: "POST",
-            headers: { "content-type": "application/json" },
-            body: JSON.stringify({ confirm: clearPhrase.trim() })
-          }).then(function(res) {
-            return res.json().catch(function() {
-              return null;
-            }).then(function(data) {
-              return { status: res.status, data };
-            });
-          }).then(function(r) {
-            setBusy("");
-            var d = r.data || {};
-            if (r.status === 200 && d.ok) {
-              setClearDone(d);
-              setClearPhrase("");
-              return;
-            }
-            var text = d.code === "sync_running" ? t("clear_sync_busy") : d.error || t("clear_failed");
-            setClearMsg(text);
-          }).catch(function(e) {
-            setBusy("");
-            setClearMsg(String(e && e.message || e));
-          });
-        }
-        function statusLabel(status) {
-          if (status === "ok") return t("backup_ok");
-          if (status === "partial") return t("backup_partial");
-          if (status === "skipped") return t("backup_skipped_status");
-          return t("backup_failed_status");
-        }
-        function formatName(value) {
-          var hit = FORMATS.filter(function(f) {
-            return f.value === value;
-          })[0];
-          return hit ? t(hit.name) : value;
-        }
-        function doExport() {
-          if (busy) return;
-          var refs = chosen.map(function(x) {
-            return x.ref;
-          });
-          if (!refs.length) {
-            setMsg({ kind: "err", text: t("backup_export_pick_tables") });
-            return;
-          }
-          setBusy("export");
-          setMsg(null);
-          setReport(null);
-          setExported(null);
-          var url = "/workbench/api/backup/export?tables=" + refs.map(encodeURIComponent).join(",") + "&format=" + encodeURIComponent(format);
-          fetch(url).then(function(r) {
-            if (!r.ok) {
-              return r.json().catch(function() {
-                return {};
-              }).then(function(j) {
-                throw new Error(j && j.error || "HTTP " + r.status);
-              });
-            }
-            var cd = r.headers.get("content-disposition") || "";
-            var m = /filename="?([^";]+)"?/.exec(cd);
-            var name = m ? m[1] : "dsh-workbench-export." + format;
-            return r.blob().then(function(blob) {
-              var href = URL.createObjectURL(blob);
-              var a = document.createElement("a");
-              a.href = href;
-              a.download = name;
-              document.body.appendChild(a);
-              a.click();
-              a.remove();
-              setTimeout(function() {
-                URL.revokeObjectURL(href);
-              }, 1500);
-              setMsg({ kind: "ok", text: t("backup_download_started") });
-              var rows = chosen.map(function(x) {
-                return { id: x.ref, table: x.label, name: x.name, module: x.moduleTitle, version: x.moduleVersion };
-              });
-              setExported({ format, filename: name, size: blob.size, rows, moduleCount: groups.filter(function(g) {
-                return g.backupable.some(function(x) {
-                  return isSelected(x.ref);
-                });
-              }).length });
-            });
-          }).catch(function(e) {
-            setMsg({ kind: "err", text: t("backup_export_failed") + "：" + String(e && e.message || e) });
-          }).then(function() {
-            setBusy("");
-          });
-        }
-        function doImportFile(file) {
-          if (!file || busy) return;
-          setBusy("import");
-          setMsg(null);
-          setReport(null);
-          var policyMap = {};
-          backupable.forEach(function(x) {
-            policyMap[x.ref] = policyOf(x.ref);
-          });
-          fetch("/workbench/api/backup/import", { method: "POST", headers: { "content-type": "application/zip", "x-wb-backup-policy": JSON.stringify(policyMap) }, body: file }).then(function(r) {
-            if (r.status === 422) {
-              return r.json().catch(function() {
-                return {};
-              }).then(function() {
-                setMsg({ kind: "err", text: t("backup_incompatible") });
-                return null;
-              });
-            }
-            return r.json().catch(function() {
-              return null;
-            }).then(function(j) {
-              if (!r.ok) throw new Error(j && j.error || "HTTP " + r.status);
-              if (!j) throw new Error(t("backup_invalid"));
-              setReport(j);
-              setMsg({ kind: j.ok ? "ok" : "err", text: j.ok ? t("backup_import_done") : t("backup_import_result") });
-              return j;
-            });
-          }).catch(function(e) {
-            var text = String(e && e.message || e);
-            if (/非持久表|临时表/.test(text)) text = t("backup_import_reject");
-            setMsg({ kind: "err", text: t("backup_import_failed") + "：" + text });
-          }).then(function() {
-            setBusy("");
-          });
-        }
-        function doImport(ev) {
-          var file = ev.target.files && ev.target.files[0];
-          ev.target.value = "";
-          doImportFile(file);
-        }
-        function onDrop(ev) {
-          ev.preventDefault();
-          setDragging(false);
-          var file = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
-          doImportFile(file);
-        }
-        function moduleCaps(a) {
-          var caps = [];
-          if (a.backup && a.backup.export) caps.push(t("backup_cap_export"));
-          if (a.backup && a.backup.import) caps.push(t("backup_cap_import"));
-          return caps.join(" · ");
-        }
-        return jsx2.jsxs("div", { className: "wb-backup", children: [
-          jsx2.jsxs("div", { className: "wb-card wb-backup-overview", children: [
-            jsx2.jsxs("div", { className: "wb-backup-overview-main", children: [
-              jsx2.jsx("div", { className: "wb-backup-overview-title", children: t("backup_tables_title") }),
-              jsx2.jsx("div", { className: "wb-backup-overview-sub", children: t("backup_selected_tables").replace("{n}", String(chosen.length)).replace("{all}", String(backupable.length)) })
-            ] }),
-            jsx2.jsxs("div", { className: "wb-backup-toolbar", children: [
-              jsx2.jsx("button", { type: "button", className: "wb-btn ghost", disabled: !backupable.length || allSelected, onClick: function() {
-                selectAll(true);
-              }, children: t("backup_select_all") }),
-              jsx2.jsx("button", { type: "button", className: "wb-btn ghost", disabled: !chosen.length, onClick: function() {
-                selectAll(false);
-              }, children: t("backup_clear") })
-            ] })
-          ] }),
-          jsx2.jsxs("div", { className: "wb-backup-layout", children: [
-            jsx2.jsxs("section", { className: "wb-card wb-backup-modules", children: [
-              jsx2.jsxs("div", { className: "wb-sec", children: [
-                jsx2.jsx("h3", { children: t("backup_modules_title") }),
-                jsx2.jsx("span", { className: "wb-hint", children: t("backup_tables_hint") })
-              ] }),
-              groups.length ? jsx2.jsx("div", { className: "wb-backup-list", children: groups.map(function(g) {
-                var a = g.addon;
-                var open = !!openConfig[a.id];
-                var sel = moduleSelected(g);
-                var picked = g.backupable.filter(function(x) {
-                  return isSelected(x.ref);
-                }).length;
-                return jsx2.jsxs("div", { className: "wb-backup-item" + (picked ? " on" : ""), children: [
-                  jsx2.jsxs("div", { className: "wb-backup-row" + (open ? " open" : ""), children: [
-                    jsx2.jsxs("label", { className: "wb-backup-row-main", children: [
-                      jsx2.jsx("input", {
-                        type: "checkbox",
-                        checked: sel === true,
-                        disabled: !g.backupable.length,
-                        ref: function(node) {
-                          if (node) node.indeterminate = sel === "mixed";
-                        },
-                        onChange: function() {
-                          selectModule(g, sel !== true);
-                        }
-                      }),
-                      jsx2.jsxs("span", { className: "wb-backup-main", children: [
-                        jsx2.jsxs("span", { className: "wb-backup-name", children: [pickTitle2(a.title, props.lang) || a.id, jsx2.jsx("span", { className: "wb-badge", children: "v" + (a.version || "?") })] }),
-                        jsx2.jsx("span", { className: "wb-backup-meta", children: moduleCaps(a) }),
-                        jsx2.jsx("span", { className: "wb-backup-meta", children: t("backup_table_count").replace("{n}", String(g.entries.length)).replace("{m}", String(picked)) })
-                      ] })
-                    ] }),
-                    jsx2.jsx("button", {
-                      type: "button",
-                      className: "wb-backup-gear" + (open ? " active" : ""),
-                      title: t("backup_dup_policy"),
-                      "aria-label": t("backup_dup_policy"),
-                      "aria-expanded": open,
-                      onClick: function() {
-                        toggleConfig(a.id);
-                      },
-                      children: icon("gear")
-                    })
-                  ] }),
-                  open ? jsx2.jsxs("div", { className: "wb-backup-config", children: [
-                    jsx2.jsx("span", { className: "wb-backup-config-label", children: t("backup_dup_policy") }),
-                    jsx2.jsx(DS.Select, {
-                      className: "wb-select",
-                      "aria-label": t("backup_dup_policy"),
-                      value: policyOf(g.backupable.length ? g.backupable[0].ref : a.id),
-                      disabled: !g.backupable.length,
-                      onChange: function(e) {
-                        setPolicy(g, e.target.value);
-                      },
-                      children: [
-                        jsx2.jsx("option", { value: "newest", children: t("backup_dup_newest") }),
-                        jsx2.jsx("option", { value: "skip", children: t("backup_dup_skip") }),
-                        jsx2.jsx("option", { value: "overwrite", children: t("backup_dup_overwrite") })
-                      ]
-                    }),
-                    jsx2.jsx("span", { className: "wb-backup-note", children: t("backup_dup_hint") })
-                  ] }) : null,
-                  jsx2.jsx("div", { className: "wb-backup-tablelist", children: g.entries.map(function(x) {
-                    var on = x.backupable && isSelected(x.ref);
-                    return jsx2.jsxs("div", {
-                      className: "wb-backup-tablerow" + (on ? " on" : "") + (x.backupable ? "" : " off"),
-                      "data-table": x.ref,
-                      "data-persistence": x.persistence,
-                      children: [
-                        jsx2.jsx("label", { className: "wb-backup-tablerow-main", title: tableHint(x), children: [
-                          jsx2.jsx("input", {
-                            type: "checkbox",
-                            checked: on,
-                            disabled: !x.backupable,
-                            onChange: function() {
-                              toggle(x.ref);
-                            }
-                          }),
-                          jsx2.jsx("span", { className: "wb-backup-tablelabel", children: x.label }),
-                          jsx2.jsx("code", { className: "wb-backup-tablename", children: x.name })
-                        ] }),
-                        tableBadge(x),
-                        tableHint(x) ? jsx2.jsx("span", { className: "wb-backup-note", children: tableHint(x) }) : null
-                      ]
-                    }, x.ref);
-                  }) })
-                ] }, a.id);
-              }) }) : jsx2.jsx("div", { className: "wb-msg", children: t("backup_no_modules") })
-            ] }),
-            jsx2.jsxs("aside", { className: "wb-backup-side", children: [
-              jsx2.jsxs("section", { className: "wb-card wb-backup-panel", children: [
-                jsx2.jsxs("div", { className: "wb-sec", children: [
-                  jsx2.jsx("h3", { children: t("backup_export_title") }),
-                  jsx2.jsx("span", { className: "wb-hint", children: formatName(format) })
-                ] }),
-                jsx2.jsx("div", { className: "wb-backup-formats", role: "radiogroup", "aria-label": t("backup_export_format"), children: FORMATS.map(function(f) {
-                  var on = format === f.value;
-                  return jsx2.jsxs("button", {
-                    type: "button",
-                    role: "radio",
-                    "aria-checked": on,
-                    className: "wb-backup-format" + (on ? " on" : ""),
-                    onClick: function() {
-                      setFormat(f.value);
-                    },
-                    children: [
-                      jsx2.jsxs("span", { className: "wb-backup-format-head", children: [
-                        jsx2.jsx("span", { className: "wb-backup-format-name", children: t(f.name) }),
-                        on ? jsx2.jsx("span", { className: "wb-backup-format-check", children: "✓" }) : null
-                      ] }),
-                      jsx2.jsx("span", { className: "wb-backup-format-desc", children: t(f.hint) })
-                    ]
-                  }, f.value);
-                }) }),
-                jsx2.jsxs("button", { type: "button", className: "wb-btn wb-backup-go", disabled: !!busy || !backupable.length, onClick: doExport, children: [
-                  icon("download"),
-                  jsx2.jsx("span", { children: busy === "export" ? t("backup_exporting") : t("backup_export") })
-                ] }),
-                jsx2.jsx("p", { className: "wb-backup-note", children: t("backup_readonly_hint") })
-              ] }),
-              jsx2.jsxs("section", { className: "wb-card wb-backup-panel", children: [
-                jsx2.jsx("div", { className: "wb-sec", children: jsx2.jsx("h3", { children: t("backup_import_title") }) }),
-                jsx2.jsxs("p", { className: "wb-backup-note", children: [
-                  t("backup_dup_policy"),
-                  " · ",
-                  policyLabel("newest"),
-                  backupable.filter(function(x) {
-                    return policyOf(x.ref) !== "newest";
-                  }).map(function(x) {
-                    return jsx2.jsx("span", { children: " · " + x.moduleTitle + " / " + x.label + "：" + policyLabel(policyOf(x.ref)) }, x.ref);
-                  })
-                ] }),
-                jsx2.jsxs("label", {
-                  className: "wb-backup-drop" + (dragging ? " drag" : ""),
-                  onDragOver: function(ev) {
-                    ev.preventDefault();
-                    setDragging(true);
-                  },
-                  onDragLeave: function() {
-                    setDragging(false);
-                  },
-                  onDrop,
-                  children: [
-                    jsx2.jsx("input", { ref: fileRef, type: "file", accept: ".zip,application/zip", className: "wb-backup-file", onChange: doImport }),
-                    icon("upload"),
-                    jsx2.jsx("span", { className: "wb-backup-drop-title", children: busy === "import" ? t("backup_importing") : t("backup_import_drop") }),
-                    jsx2.jsx("span", { className: "wb-backup-drop-sub", children: t("backup_import_drop_sub") })
-                  ]
-                }),
-                jsx2.jsx("p", { className: "wb-backup-note", children: t("backup_import_hint") })
-              ] })
-            ] })
-          ] }),
-          msg ? jsx2.jsx("div", { className: "wb-backup-msg " + msg.kind, role: "status", "aria-live": "polite", children: msg.text }) : null,
-          exported ? jsx2.jsxs("div", { className: "wb-card wb-backup-report", children: [
-            jsx2.jsxs("div", { className: "wb-sec", children: [
-              jsx2.jsx("h3", { children: t("backup_export_result") }),
-              jsx2.jsx("span", { className: "wb-hint", children: formatName(exported.format) })
-            ] }),
-            jsx2.jsxs("div", { className: "wb-backup-file-line", children: [
-              jsx2.jsx("span", { className: "wb-backup-file-name", children: exported.filename }),
-              jsx2.jsx("span", { className: "wb-backup-meta", children: Math.max(1, Math.round(exported.size / 1024)) + " KB · " + exported.rows.length + " " + t("backup_table_unit") })
-            ] }),
-            jsx2.jsx("div", { className: "wb-backup-stack", children: exported.rows.map(function(a) {
-              return jsx2.jsxs("div", { className: "wb-backup-result-row", children: [
-                jsx2.jsx("span", { className: "wb-backup-table", children: a.table }),
-                jsx2.jsxs("span", { className: "wb-backup-meta", children: [a.name + " · ", a.module, jsx2.jsx("span", { className: "wb-badge", children: "v" + (a.version || "?") })] })
-              ] }, a.id);
-            }) })
-          ] }) : null,
-          report ? jsx2.jsxs("div", { className: "wb-card wb-backup-report", children: [
-            jsx2.jsxs("div", { className: "wb-sec", children: [
-              jsx2.jsx("h3", { children: t("backup_import_result") }),
-              jsx2.jsxs("span", { className: "wb-hint", children: [
-                t("backup_summary"),
-                "：",
-                t("backup_ok") + " " + report.summary.ok + " · ",
-                t("backup_partial") + " " + report.summary.partial + " · ",
-                t("backup_failed") + " " + report.summary.failed + " · ",
-                t("backup_skipped") + " " + report.summary.skipped
-              ] })
-            ] }),
-            jsx2.jsxs("div", { className: "wb-backup-meta", children: [
-              t("backup_exported_at") + "：" + (report.exportedAt || "?"),
-              " · " + t("backup_shell_version") + "：" + (report.shellVersion || "?"),
-              " · " + t("backup_format") + "：v" + report.formatVersion
-            ] }),
-            jsx2.jsx("div", { className: "wb-backup-table-wrap", children: jsx2.jsx("table", { className: "wb-backup-table", children: [
-              jsx2.jsxs("thead", { children: [
-                jsx2.jsxs("tr", { children: [
-                  jsx2.jsx("th", { children: t("backup_detail") }),
-                  jsx2.jsx("th", { children: t("backup_tables_title") }),
-                  jsx2.jsx("th", { children: t("backup_status") }),
-                  jsx2.jsx("th", { children: t("backup_policy") }),
-                  jsx2.jsx("th", { children: t("backup_imported") }),
-                  jsx2.jsx("th", { children: t("backup_skipped") }),
-                  jsx2.jsx("th", { children: t("backup_failed") })
-                ] })
-              ] }),
-              jsx2.jsxs("tbody", { children: (report.results || []).map(function(r) {
-                return jsx2.jsxs("tr", { children: [
-                  jsx2.jsxs("td", { children: [
-                    jsx2.jsx("div", { children: pickTitle2(r.title, props && props.lang || "zh") || r.id }),
-                    r.message ? jsx2.jsx("div", { className: "wb-backup-meta", children: r.message }) : null
-                  ] }),
-                  jsx2.jsx("td", { className: "wb-backup-meta", children: (r.tables || []).join(" · ") || "—" }),
-                  jsx2.jsx("td", { children: jsx2.jsx("span", { className: "wb-backup-status " + r.status, children: statusLabel(r.status) }) }),
-                  jsx2.jsx("td", { className: "wb-backup-meta", children: policyLabel(r.policy) }),
-                  jsx2.jsx("td", { className: "num", children: r.imported || 0 }),
-                  jsx2.jsx("td", { className: "num", children: r.skipped || 0 }),
-                  jsx2.jsx("td", { className: "num", children: r.failed || 0 })
-                ] }, r.id);
-              }) })
-            ] }) })
-          ] }) : null,
-          jsx2.jsxs("section", { className: "wb-card wb-danger", children: [
-            jsx2.jsxs("div", { className: "wb-sec", children: [
-              jsx2.jsx("h3", { children: t("clear_title") }),
-              jsx2.jsx("span", { className: "wb-hint", children: t("clear_scope_hint") })
-            ] }),
-            jsx2.jsx("p", { className: "wb-danger-desc", children: t("clear_desc") }),
-            jsx2.jsx("ul", { className: "wb-danger-scope", children: [
-              jsx2.jsx("li", { children: t("clear_scope_data") }),
-              jsx2.jsx("li", { children: t("clear_scope_config") }),
-              jsx2.jsx("li", { children: t("clear_scope_sync") }),
-              jsx2.jsx("li", { children: t("clear_scope_cloud") })
-            ] }),
-            clearDone ? jsx2.jsxs("div", { className: "wb-danger-done", role: "status", "aria-live": "polite", children: [
-              jsx2.jsxs("div", { className: "wb-danger-done-text", children: [
-                t("clear_done") + "：" + t("clear_done_counts").replace("{tables}", String(clearDone.tables || 0)).replace("{rows}", String(clearDone.rows || 0))
-              ] }),
-              jsx2.jsx("div", { className: "wb-danger-done-sub", children: t("clear_done_sub") }),
-              jsx2.jsx("button", { type: "button", className: "wb-btn", onClick: function() {
-                window.location.reload();
-              }, children: t("clear_reload") })
-            ] }) : jsx2.jsxs("div", { className: "wb-danger-action", children: [
-              jsx2.jsxs("label", { className: "wb-danger-label", children: [
-                t("clear_confirm_label"),
-                jsx2.jsx("code", { className: "wb-danger-phrase", children: CLEAR_PHRASE })
-              ] }),
-              jsx2.jsxs("div", { className: "wb-danger-row", children: [
-                jsx2.jsx("input", {
-                  className: "wb-input",
-                  value: clearPhrase,
-                  placeholder: t("clear_phrase_placeholder"),
-                  autoComplete: "off",
-                  onChange: function(e) {
-                    setClearPhrase(e.target.value);
-                    if (clearMsg) setClearMsg(null);
-                  },
-                  onKeyDown: function(e) {
-                    if (e.key === "Enter") doClear();
-                  }
-                }),
-                jsx2.jsxs("button", {
-                  type: "button",
-                  className: "wb-btn danger",
-                  disabled: !clearArmed || busy === "clear",
-                  onClick: doClear,
-                  children: busy === "clear" ? t("clear_running") : t("clear_action")
-                })
-              ] }),
-              clearMsg ? jsx2.jsx("div", { className: "wb-danger-msg", role: "alert", children: clearMsg }) : null,
-              jsx2.jsx("p", { className: "wb-danger-note", children: t("clear_note") })
-            ] })
-          ] })
-        ] });
-      }
-      return { BackupTab: BackupTab2 };
-    };
-  }
-});
-
 // packages/shell/client/pages/data/data-pages.cjs
 var require_data_pages = __commonJS({
   "packages/shell/client/pages/data/data-pages.cjs"(exports2, module2) {
     "use strict";
-    var HostPages2 = require_host_pages();
+    var HostPages = require_host_pages();
     var DataPage = require_data_page();
     var createBackupTab = require_backup_tab();
     var TABS = ["data", "backup"];
@@ -21307,7 +25672,7 @@ var require_data_pages = __commonJS({
         id: "wb-data-panel-backup",
         "aria-labelledby": "wb-data-tab-backup",
         hidden: tab !== "backup",
-        children: jsx2.jsx(HostPages2.PreferenceView, {
+        children: jsx2.jsx(HostPages.PreferenceView, {
           React,
           component: BackupTab2,
           api: deps.api,
@@ -21345,77 +25710,17 @@ var require_data_pages = __commonJS({
   }
 });
 
-// packages/addons/lib/icon-label.cjs
-var require_icon_label = __commonJS({
-  "packages/addons/lib/icon-label.cjs"(exports2, module2) {
-    "use strict";
-    var VISUALLY_HIDDEN = "position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap";
-    module2.exports = function iconLabel(h2, Icon2, text, options) {
-      var opts = options || {};
-      var cls = "wb-icon-label" + (opts.short ? " wb-icon-label-short" : "") + (Icon2 ? "" : " wb-icon-label-fallback");
-      return h2(
-        "span",
-        { className: cls, title: typeof text === "string" ? text : void 0 },
-        Icon2 ? h2(Icon2, { size: 14, strokeWidth: 2, "aria-hidden": true, focusable: false }) : null,
-        h2("span", { className: "wb-icon-label-text" }, text)
-      );
-    };
-    module2.exports.styles = ".wb-icon-label{display:inline-flex;align-items:center;gap:5px;max-width:100%;vertical-align:middle;text-align:start}.wb-icon-label>svg{flex:none}.wb-icon-label>span{min-width:0;overflow-wrap:anywhere}button .wb-icon-label:not(.wb-icon-label-fallback) .wb-icon-label-text{" + VISUALLY_HIDDEN + "}button .wb-icon-label.wb-icon-label-short .wb-icon-label-text{position:static;width:auto;height:auto;margin:0;overflow:visible;clip-path:none;white-space:normal}";
-  }
-});
-
-// packages/addons/lib/icons.cjs
-var require_icons = __commonJS({
-  "packages/addons/lib/icons.cjs"(exports2, module2) {
-    "use strict";
-    var h2 = require("react").createElement;
-    function create(prefix, glyphs, options) {
-      var opts = options || {};
-      var ICONS = Object.assign({}, glyphs);
-      function Icon2(props) {
-        var C = ICONS[props.name] || (opts.fallback ? ICONS[opts.fallback] : null);
-        if (!C) return null;
-        var size = typeof opts.sizeOf === "function" ? opts.sizeOf(props) : props.size || 14;
-        var cls = prefix + "-svg" + (opts.classNameAppend && props.className ? " " + props.className : "");
-        var attrs = {
-          size,
-          strokeWidth: props.strokeWidth || 2,
-          "aria-hidden": "true",
-          className: cls
-        };
-        if (opts.focusable) attrs.focusable = false;
-        return h2(C, attrs);
-      }
-      var set = { ICONS, Icon: Icon2 };
-      set.label = function(name, text, options2) {
-        return require_icon_label()(h2, function NamedIcon(props) {
-          return h2(Icon2, Object.assign({ name }, props));
-        }, text, options2);
-      };
-      if (opts.tabIcon) {
-        set.tabIcon = function(name) {
-          return function TabIcon() {
-            return h2(Icon2, { name, size: 14 });
-          };
-        };
-      }
-      return set;
-    }
-    module2.exports = { create };
-  }
-});
-
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/activity.mjs
 var activity_exports = {};
 __export(activity_exports, {
-  __iconData: () => __iconData28,
+  __iconData: () => __iconData39,
   default: () => Activity
 });
-var __iconData28, Activity;
+var __iconData39, Activity;
 var init_activity = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/activity.mjs"() {
     init_createLucideIcon();
-    __iconData28 = {
+    __iconData39 = {
       name: "activity",
       size: 24,
       node: [
@@ -21428,37 +25733,37 @@ var init_activity = __esm({
         ]
       ]
     };
-    __iconData28.node;
-    Activity = createLucideIcon(__iconData28);
+    __iconData39.node;
+    Activity = createLucideIcon(__iconData39);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/chevron-left.mjs
 var chevron_left_exports = {};
 __export(chevron_left_exports, {
-  __iconData: () => __iconData29,
+  __iconData: () => __iconData40,
   default: () => ChevronLeft
 });
-var __iconData29, ChevronLeft;
+var __iconData40, ChevronLeft;
 var init_chevron_left = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/chevron-left.mjs"() {
     init_createLucideIcon();
-    __iconData29 = {
+    __iconData40 = {
       name: "chevron-left",
       size: 24,
       node: [["path", { d: "m15 18-6-6 6-6", key: "1wnfg3" }]]
     };
-    __iconData29.node;
-    ChevronLeft = createLucideIcon(__iconData29);
+    __iconData40.node;
+    ChevronLeft = createLucideIcon(__iconData40);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/funnel.mjs
-var __iconData30, Funnel;
+var __iconData41, Funnel;
 var init_funnel = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/funnel.mjs"() {
     init_createLucideIcon();
-    __iconData30 = {
+    __iconData41 = {
       name: "funnel",
       size: 24,
       node: [
@@ -21472,8 +25777,8 @@ var init_funnel = __esm({
       ],
       aliases: ["filter"]
     };
-    __iconData30.node;
-    Funnel = createLucideIcon(__iconData30);
+    __iconData41.node;
+    Funnel = createLucideIcon(__iconData41);
   }
 });
 
@@ -21491,14 +25796,14 @@ var init_filter = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/shield-off.mjs
 var shield_off_exports = {};
 __export(shield_off_exports, {
-  __iconData: () => __iconData31,
+  __iconData: () => __iconData42,
   default: () => ShieldOff
 });
-var __iconData31, ShieldOff;
+var __iconData42, ShieldOff;
 var init_shield_off = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/shield-off.mjs"() {
     init_createLucideIcon();
-    __iconData31 = {
+    __iconData42 = {
       name: "shield-off",
       size: 24,
       node: [
@@ -21519,17 +25824,17 @@ var init_shield_off = __esm({
         ]
       ]
     };
-    __iconData31.node;
-    ShieldOff = createLucideIcon(__iconData31);
+    __iconData42.node;
+    ShieldOff = createLucideIcon(__iconData42);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/wand-sparkles.mjs
-var __iconData32, WandSparkles;
+var __iconData43, WandSparkles;
 var init_wand_sparkles = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/wand-sparkles.mjs"() {
     init_createLucideIcon();
-    __iconData32 = {
+    __iconData43 = {
       name: "wand-sparkles",
       size: 24,
       node: [
@@ -21550,8 +25855,8 @@ var init_wand_sparkles = __esm({
       ],
       aliases: ["wand-2"]
     };
-    __iconData32.node;
-    WandSparkles = createLucideIcon(__iconData32);
+    __iconData43.node;
+    WandSparkles = createLucideIcon(__iconData43);
   }
 });
 
@@ -21566,44 +25871,17 @@ var init_wand_2 = __esm({
   }
 });
 
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/bot.mjs
-var bot_exports = {};
-__export(bot_exports, {
-  __iconData: () => __iconData33,
-  default: () => Bot
-});
-var __iconData33, Bot;
-var init_bot = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/bot.mjs"() {
-    init_createLucideIcon();
-    __iconData33 = {
-      name: "bot",
-      size: 24,
-      node: [
-        ["path", { d: "M12 8V4H8", key: "hb8ula" }],
-        ["rect", { width: "16", height: "12", x: "4", y: "8", rx: "2", key: "enze0r" }],
-        ["path", { d: "M2 14h2", key: "vft8re" }],
-        ["path", { d: "M20 14h2", key: "4cs60a" }],
-        ["path", { d: "M15 13v2", key: "1xurst" }],
-        ["path", { d: "M9 13v2", key: "rq6x2g" }]
-      ]
-    };
-    __iconData33.node;
-    Bot = createLucideIcon(__iconData33);
-  }
-});
-
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/calendar-clock.mjs
 var calendar_clock_exports = {};
 __export(calendar_clock_exports, {
-  __iconData: () => __iconData34,
+  __iconData: () => __iconData44,
   default: () => CalendarClock
 });
-var __iconData34, CalendarClock;
+var __iconData44, CalendarClock;
 var init_calendar_clock = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/calendar-clock.mjs"() {
     init_createLucideIcon();
-    __iconData34 = {
+    __iconData44 = {
       name: "calendar-clock",
       size: 24,
       node: [
@@ -21615,22 +25893,22 @@ var init_calendar_clock = __esm({
         ["circle", { cx: "16", cy: "16", r: "6", key: "qoo3c4" }]
       ]
     };
-    __iconData34.node;
-    CalendarClock = createLucideIcon(__iconData34);
+    __iconData44.node;
+    CalendarClock = createLucideIcon(__iconData44);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/clock.mjs
 var clock_exports = {};
 __export(clock_exports, {
-  __iconData: () => __iconData35,
+  __iconData: () => __iconData45,
   default: () => Clock
 });
-var __iconData35, Clock;
+var __iconData45, Clock;
 var init_clock = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/clock.mjs"() {
     init_createLucideIcon();
-    __iconData35 = {
+    __iconData45 = {
       name: "clock",
       size: 24,
       node: [
@@ -21638,22 +25916,22 @@ var init_clock = __esm({
         ["path", { d: "M12 6v6l4 2", key: "mmk7yg" }]
       ]
     };
-    __iconData35.node;
-    Clock = createLucideIcon(__iconData35);
+    __iconData45.node;
+    Clock = createLucideIcon(__iconData45);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hourglass.mjs
 var hourglass_exports = {};
 __export(hourglass_exports, {
-  __iconData: () => __iconData36,
+  __iconData: () => __iconData46,
   default: () => Hourglass
 });
-var __iconData36, Hourglass;
+var __iconData46, Hourglass;
 var init_hourglass = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hourglass.mjs"() {
     init_createLucideIcon();
-    __iconData36 = {
+    __iconData46 = {
       name: "hourglass",
       size: 24,
       node: [
@@ -21675,22 +25953,22 @@ var init_hourglass = __esm({
         ]
       ]
     };
-    __iconData36.node;
-    Hourglass = createLucideIcon(__iconData36);
+    __iconData46.node;
+    Hourglass = createLucideIcon(__iconData46);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/repeat.mjs
 var repeat_exports = {};
 __export(repeat_exports, {
-  __iconData: () => __iconData37,
+  __iconData: () => __iconData47,
   default: () => Repeat
 });
-var __iconData37, Repeat;
+var __iconData47, Repeat;
 var init_repeat = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/repeat.mjs"() {
     init_createLucideIcon();
-    __iconData37 = {
+    __iconData47 = {
       name: "repeat",
       size: 24,
       node: [
@@ -21700,22 +25978,22 @@ var init_repeat = __esm({
         ["path", { d: "M21 13v1a4 4 0 0 1-4 4H3", key: "1rx37r" }]
       ]
     };
-    __iconData37.node;
-    Repeat = createLucideIcon(__iconData37);
+    __iconData47.node;
+    Repeat = createLucideIcon(__iconData47);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/send.mjs
 var send_exports = {};
 __export(send_exports, {
-  __iconData: () => __iconData38,
+  __iconData: () => __iconData48,
   default: () => Send
 });
-var __iconData38, Send;
+var __iconData48, Send;
 var init_send = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/send.mjs"() {
     init_createLucideIcon();
-    __iconData38 = {
+    __iconData48 = {
       name: "send",
       size: 24,
       node: [
@@ -21729,22 +26007,22 @@ var init_send = __esm({
         ["path", { d: "m21.854 2.147-10.94 10.939", key: "12cjpa" }]
       ]
     };
-    __iconData38.node;
-    Send = createLucideIcon(__iconData38);
+    __iconData48.node;
+    Send = createLucideIcon(__iconData48);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/sparkles.mjs
 var sparkles_exports = {};
 __export(sparkles_exports, {
-  __iconData: () => __iconData39,
+  __iconData: () => __iconData49,
   default: () => Sparkles
 });
-var __iconData39, Sparkles;
+var __iconData49, Sparkles;
 var init_sparkles = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/sparkles.mjs"() {
     init_createLucideIcon();
-    __iconData39 = {
+    __iconData49 = {
       name: "sparkles",
       size: 24,
       node: [
@@ -21761,22 +26039,22 @@ var init_sparkles = __esm({
       ],
       aliases: ["stars"]
     };
-    __iconData39.node;
-    Sparkles = createLucideIcon(__iconData39);
+    __iconData49.node;
+    Sparkles = createLucideIcon(__iconData49);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/alarm-clock.mjs
 var alarm_clock_exports = {};
 __export(alarm_clock_exports, {
-  __iconData: () => __iconData40,
+  __iconData: () => __iconData50,
   default: () => AlarmClock
 });
-var __iconData40, AlarmClock;
+var __iconData50, AlarmClock;
 var init_alarm_clock = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/alarm-clock.mjs"() {
     init_createLucideIcon();
-    __iconData40 = {
+    __iconData50 = {
       name: "alarm-clock",
       size: 24,
       node: [
@@ -21788,17 +26066,17 @@ var init_alarm_clock = __esm({
         ["path", { d: "M17.64 18.67 20 21", key: "kv2oe2" }]
       ]
     };
-    __iconData40.node;
-    AlarmClock = createLucideIcon(__iconData40);
+    __iconData50.node;
+    AlarmClock = createLucideIcon(__iconData50);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/triangle-exclamation-point.mjs
-var __iconData41, TriangleExclamationPoint;
+var __iconData51, TriangleExclamationPoint;
 var init_triangle_exclamation_point = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/triangle-exclamation-point.mjs"() {
     init_createLucideIcon();
-    __iconData41 = {
+    __iconData51 = {
       name: "triangle-exclamation-point",
       size: 24,
       node: [
@@ -21814,8 +26092,8 @@ var init_triangle_exclamation_point = __esm({
       ],
       aliases: ["alert-triangle", "triangle-alert"]
     };
-    __iconData41.node;
-    TriangleExclamationPoint = createLucideIcon(__iconData41);
+    __iconData51.node;
+    TriangleExclamationPoint = createLucideIcon(__iconData51);
   }
 });
 
@@ -21831,11 +26109,11 @@ var init_alert_triangle = __esm({
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/circle-check-big.mjs
-var __iconData42, CircleCheckBig;
+var __iconData52, CircleCheckBig;
 var init_circle_check_big = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/circle-check-big.mjs"() {
     init_createLucideIcon();
-    __iconData42 = {
+    __iconData52 = {
       name: "circle-check-big",
       size: 24,
       node: [
@@ -21844,8 +26122,8 @@ var init_circle_check_big = __esm({
       ],
       aliases: ["check-circle"]
     };
-    __iconData42.node;
-    CircleCheckBig = createLucideIcon(__iconData42);
+    __iconData52.node;
+    CircleCheckBig = createLucideIcon(__iconData52);
   }
 });
 
@@ -21863,14 +26141,14 @@ var init_check_circle = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hand.mjs
 var hand_exports = {};
 __export(hand_exports, {
-  __iconData: () => __iconData43,
+  __iconData: () => __iconData53,
   default: () => Hand
 });
-var __iconData43, Hand;
+var __iconData53, Hand;
 var init_hand = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hand.mjs"() {
     init_createLucideIcon();
-    __iconData43 = {
+    __iconData53 = {
       name: "hand",
       size: 24,
       node: [
@@ -21886,17 +26164,17 @@ var init_hand = __esm({
         ]
       ]
     };
-    __iconData43.node;
-    Hand = createLucideIcon(__iconData43);
+    __iconData53.node;
+    Hand = createLucideIcon(__iconData53);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/rotate-ccw-clock.mjs
-var __iconData44, RotateCcwClock;
+var __iconData54, RotateCcwClock;
 var init_rotate_ccw_clock = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/rotate-ccw-clock.mjs"() {
     init_createLucideIcon();
-    __iconData44 = {
+    __iconData54 = {
       name: "rotate-ccw-clock",
       size: 24,
       node: [
@@ -21906,8 +26184,8 @@ var init_rotate_ccw_clock = __esm({
       ],
       aliases: ["history"]
     };
-    __iconData44.node;
-    RotateCcwClock = createLucideIcon(__iconData44);
+    __iconData54.node;
+    RotateCcwClock = createLucideIcon(__iconData54);
   }
 });
 
@@ -21925,14 +26203,14 @@ var init_history = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layers.mjs
 var layers_exports = {};
 __export(layers_exports, {
-  __iconData: () => __iconData45,
+  __iconData: () => __iconData55,
   default: () => Layers
 });
-var __iconData45, Layers;
+var __iconData55, Layers;
 var init_layers = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layers.mjs"() {
     init_createLucideIcon();
-    __iconData45 = {
+    __iconData55 = {
       name: "layers",
       size: 24,
       node: [
@@ -21960,22 +26238,22 @@ var init_layers = __esm({
       ],
       aliases: ["layers-3"]
     };
-    __iconData45.node;
-    Layers = createLucideIcon(__iconData45);
+    __iconData55.node;
+    Layers = createLucideIcon(__iconData55);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/list.mjs
 var list_exports = {};
 __export(list_exports, {
-  __iconData: () => __iconData46,
+  __iconData: () => __iconData56,
   default: () => List
 });
-var __iconData46, List;
+var __iconData56, List;
 var init_list = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/list.mjs"() {
     init_createLucideIcon();
-    __iconData46 = {
+    __iconData56 = {
       name: "list",
       size: 24,
       node: [
@@ -21987,74 +26265,22 @@ var init_list = __esm({
         ["path", { d: "M8 19h13", key: "m83p4d" }]
       ]
     };
-    __iconData46.node;
-    List = createLucideIcon(__iconData46);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pencil.mjs
-var pencil_exports = {};
-__export(pencil_exports, {
-  __iconData: () => __iconData47,
-  default: () => Pencil
-});
-var __iconData47, Pencil;
-var init_pencil = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pencil.mjs"() {
-    init_createLucideIcon();
-    __iconData47 = {
-      name: "pencil",
-      size: 24,
-      node: [
-        [
-          "path",
-          {
-            d: "M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z",
-            key: "1a8usu"
-          }
-        ],
-        ["path", { d: "m15 5 4 4", key: "1mk7zo" }]
-      ]
-    };
-    __iconData47.node;
-    Pencil = createLucideIcon(__iconData47);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/plus.mjs
-var plus_exports = {};
-__export(plus_exports, {
-  __iconData: () => __iconData48,
-  default: () => Plus
-});
-var __iconData48, Plus;
-var init_plus = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/plus.mjs"() {
-    init_createLucideIcon();
-    __iconData48 = {
-      name: "plus",
-      size: 24,
-      node: [
-        ["path", { d: "M5 12h14", key: "1ays0h" }],
-        ["path", { d: "M12 5v14", key: "s699le" }]
-      ]
-    };
-    __iconData48.node;
-    Plus = createLucideIcon(__iconData48);
+    __iconData56.node;
+    List = createLucideIcon(__iconData56);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/play.mjs
 var play_exports = {};
 __export(play_exports, {
-  __iconData: () => __iconData49,
+  __iconData: () => __iconData57,
   default: () => Play
 });
-var __iconData49, Play;
+var __iconData57, Play;
 var init_play = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/play.mjs"() {
     init_createLucideIcon();
-    __iconData49 = {
+    __iconData57 = {
       name: "play",
       size: 24,
       node: [
@@ -22067,22 +26293,22 @@ var init_play = __esm({
         ]
       ]
     };
-    __iconData49.node;
-    Play = createLucideIcon(__iconData49);
+    __iconData57.node;
+    Play = createLucideIcon(__iconData57);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/power.mjs
 var power_exports = {};
 __export(power_exports, {
-  __iconData: () => __iconData50,
+  __iconData: () => __iconData58,
   default: () => Power
 });
-var __iconData50, Power;
+var __iconData58, Power;
 var init_power = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/power.mjs"() {
     init_createLucideIcon();
-    __iconData50 = {
+    __iconData58 = {
       name: "power",
       size: 24,
       node: [
@@ -22090,22 +26316,22 @@ var init_power = __esm({
         ["path", { d: "M18.4 6.6a9 9 0 1 1-12.77.04", key: "obofu9" }]
       ]
     };
-    __iconData50.node;
-    Power = createLucideIcon(__iconData50);
+    __iconData58.node;
+    Power = createLucideIcon(__iconData58);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/power-off.mjs
 var power_off_exports = {};
 __export(power_off_exports, {
-  __iconData: () => __iconData51,
+  __iconData: () => __iconData59,
   default: () => PowerOff
 });
-var __iconData51, PowerOff;
+var __iconData59, PowerOff;
 var init_power_off = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/power-off.mjs"() {
     init_createLucideIcon();
-    __iconData51 = {
+    __iconData59 = {
       name: "power-off",
       size: 24,
       node: [
@@ -22115,22 +26341,22 @@ var init_power_off = __esm({
         ["path", { d: "m2 2 20 20", key: "1ooewy" }]
       ]
     };
-    __iconData51.node;
-    PowerOff = createLucideIcon(__iconData51);
+    __iconData59.node;
+    PowerOff = createLucideIcon(__iconData59);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/radio.mjs
 var radio_exports = {};
 __export(radio_exports, {
-  __iconData: () => __iconData52,
+  __iconData: () => __iconData60,
   default: () => Radio
 });
-var __iconData52, Radio;
+var __iconData60, Radio;
 var init_radio = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/radio.mjs"() {
     init_createLucideIcon();
-    __iconData52 = {
+    __iconData60 = {
       name: "radio",
       size: 24,
       node: [
@@ -22141,22 +26367,22 @@ var init_radio = __esm({
         ["circle", { cx: "12", cy: "12", r: "2", key: "1c9p78" }]
       ]
     };
-    __iconData52.node;
-    Radio = createLucideIcon(__iconData52);
+    __iconData60.node;
+    Radio = createLucideIcon(__iconData60);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/skip-forward.mjs
 var skip_forward_exports = {};
 __export(skip_forward_exports, {
-  __iconData: () => __iconData53,
+  __iconData: () => __iconData61,
   default: () => SkipForward
 });
-var __iconData53, SkipForward;
+var __iconData61, SkipForward;
 var init_skip_forward = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/skip-forward.mjs"() {
     init_createLucideIcon();
-    __iconData53 = {
+    __iconData61 = {
       name: "skip-forward",
       size: 24,
       node: [
@@ -22170,22 +26396,22 @@ var init_skip_forward = __esm({
         ]
       ]
     };
-    __iconData53.node;
-    SkipForward = createLucideIcon(__iconData53);
+    __iconData61.node;
+    SkipForward = createLucideIcon(__iconData61);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/timer.mjs
 var timer_exports = {};
 __export(timer_exports, {
-  __iconData: () => __iconData54,
+  __iconData: () => __iconData62,
   default: () => Timer
 });
-var __iconData54, Timer;
+var __iconData62, Timer;
 var init_timer = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/timer.mjs"() {
     init_createLucideIcon();
-    __iconData54 = {
+    __iconData62 = {
       name: "timer",
       size: 24,
       node: [
@@ -22194,41 +26420,8 @@ var init_timer = __esm({
         ["circle", { cx: "12", cy: "14", r: "8", key: "1e1u0o" }]
       ]
     };
-    __iconData54.node;
-    Timer = createLucideIcon(__iconData54);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/trash.mjs
-var __iconData55, Trash;
-var init_trash = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/trash.mjs"() {
-    init_createLucideIcon();
-    __iconData55 = {
-      name: "trash",
-      size: 24,
-      node: [
-        ["path", { d: "M10 11v6", key: "nco0om" }],
-        ["path", { d: "M14 11v6", key: "outv1u" }],
-        ["path", { d: "M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6", key: "miytrc" }],
-        ["path", { d: "M3 6h18", key: "d0wm0j" }],
-        ["path", { d: "M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2", key: "e791ji" }]
-      ],
-      aliases: ["trash-2"]
-    };
-    __iconData55.node;
-    Trash = createLucideIcon(__iconData55);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/trash-2.mjs
-var trash_2_exports = {};
-__export(trash_2_exports, {
-  default: () => Trash
-});
-var init_trash_2 = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/trash-2.mjs"() {
-    init_trash();
+    __iconData62.node;
+    Timer = createLucideIcon(__iconData62);
   }
 });
 
@@ -26967,3692 +31160,33 @@ var require_automation_page = __commonJS({
   }
 });
 
-// packages/shell/client/chrome/slot-catalog.cjs
-var require_slot_catalog = __commonJS({
-  "packages/shell/client/chrome/slot-catalog.cjs"(exports2, module2) {
+// packages/shell/client/chrome/system-pages.cjs
+var require_system_pages = __commonJS({
+  "packages/shell/client/chrome/system-pages.cjs"(exports2, module2) {
     "use strict";
-    var SLOTS = [
-      {
-        id: "item.actions",
-        title: { zh: "条目操作", en: "Item actions" },
-        description: "列表或详情里针对单条对象的操作按钮，如把一封邮件变成任务。",
-        props: { item: "WbItemRef：{kind,id,title?,subtitle?,url?}，由属主填写；kind 带命名空间，如 mail.message" }
-      },
-      {
-        id: "view.toolbar",
-        title: { zh: "视图工具条", en: "View toolbar" },
-        description: "插件视图顶部工具条上的追加按钮。",
-        props: { view: "{addonId, viewId}：当前正在看的插件视图" }
-      },
-      {
-        id: "settings.sections",
-        title: { zh: "设置分区", en: "Settings sections" },
-        description: "配置页上追加的一段设置块。",
-        props: { owner: "string：落点所属插件 id" }
-      },
-      {
-        id: "home.card.footer",
-        title: { zh: "首页卡片底部", en: "Home card footer" },
-        description: "工作台首页插件卡片底部的一行文字或按钮。",
-        props: { card: "{addonId,title}：卡片对应的插件" }
-      }
-    ];
-    var INDEX = {};
-    SLOTS.forEach(function(slot) {
-      INDEX[slot.id] = slot;
-    });
-    module2.exports = {
-      slots: SLOTS,
-      has: function(id) {
-        return Object.prototype.hasOwnProperty.call(INDEX, String(id || ""));
-      },
-      get: function(id) {
-        return INDEX[String(id || "")] || null;
-      },
-      ids: function() {
-        return SLOTS.map(function(s) {
-          return s.id;
-        });
-      }
-    };
-  }
-});
-
-// packages/shell/client/chrome/slot-registry.cjs
-var require_slot_registry = __commonJS({
-  "packages/shell/client/chrome/slot-registry.cjs"(exports2, module2) {
-    "use strict";
-    var DEFAULT_ORDER = 100;
-    var UNKNOWN_OWNER = "unknown";
-    function idCompare(a, b) {
-      return a < b ? -1 : a > b ? 1 : 0;
+    function actionsPage(deps) {
+      return require_actions_wide().actionsWide(deps);
     }
-    module2.exports = function createSlotRegistry(catalog, onChange) {
-      var bySlot = {};
-      var problems = [];
-      function notify() {
-        if (typeof onChange === "function") {
-          try {
-            onChange();
-          } catch (e) {
-            console.error("[dsh-workbench] 插槽变更通知失败", e);
-          }
-        }
-      }
-      function reject(reason, detail) {
-        problems.push(Object.assign({ reason }, detail || {}));
-        console.error("[dsh-workbench] 插槽贡献被拒绝（" + reason + "）", detail && (detail.slot || "") + "/" + (detail && detail.id || ""), detail && detail.addonId || "");
-        return false;
-      }
-      function add(contrib, addonId) {
-        var owner = typeof addonId === "string" && addonId ? addonId : UNKNOWN_OWNER;
-        if (!contrib || typeof contrib !== "object") return reject("invalid-contribution", { addonId: owner });
-        var slotId = String(contrib.slot || "");
-        var id = String(contrib.id || "");
-        if (!id) return reject("invalid-id", { slot: slotId, addonId: owner });
-        if (typeof contrib.component !== "function") return reject("invalid-component", { slot: slotId, id, addonId: owner });
-        if (!catalog.has(slotId)) return reject("unknown-slot", { slot: slotId, id, addonId: owner });
-        var bucket = bySlot[slotId] || (bySlot[slotId] = {});
-        if (Object.prototype.hasOwnProperty.call(bucket, id)) return reject("duplicate-id", { slot: slotId, id, addonId: owner });
-        var order = Number(contrib.order);
-        bucket[id] = {
-          slot: slotId,
-          id,
-          addonId: owner,
-          order: Number.isFinite(order) ? order : DEFAULT_ORDER,
-          title: contrib.title === void 0 ? null : contrib.title,
-          icon: typeof contrib.icon === "function" ? contrib.icon : null,
-          component: contrib.component,
-          error: null
-        };
-        notify();
-        return true;
-      }
-      function addAll(list, addonId) {
-        if (!Array.isArray(list)) return 0;
-        var accepted = 0;
-        for (var i = 0; i < list.length; i += 1) if (add(list[i], addonId)) accepted += 1;
-        return accepted;
-      }
-      function removeAddon(addonId) {
-        var removed = 0;
-        Object.keys(bySlot).forEach(function(slotId) {
-          var bucket = bySlot[slotId];
-          Object.keys(bucket).forEach(function(id) {
-            if (bucket[id].addonId !== addonId) return;
-            delete bucket[id];
-            removed += 1;
-          });
-          if (!Object.keys(bucket).length) delete bySlot[slotId];
-        });
-        if (removed) notify();
-        return removed;
-      }
-      function markError(slotId, id, error) {
-        var bucket = bySlot[slotId];
-        if (!bucket || !bucket[id]) return;
-        bucket[id].error = String(error && error.message || error || "unknown");
-      }
-      function get(slotId) {
-        var bucket = bySlot[String(slotId || "")];
-        if (!bucket) return [];
-        return Object.keys(bucket).map(function(id) {
-          return bucket[id];
-        }).sort(function(a, b) {
-          return a.order === b.order ? idCompare(a.id, b.id) : a.order - b.order;
-        });
-      }
-      function describe(slotId) {
-        return get(slotId).map(function(entry) {
-          return { slot: entry.slot, id: entry.id, addonId: entry.addonId, order: entry.order, title: entry.title, ok: entry.error === null, error: entry.error };
-        });
-      }
-      return {
-        add,
-        addAll,
-        removeAddon,
-        markError,
-        get,
-        describe,
-        problems: function() {
-          return problems.slice();
-        },
-        clearProblems: function() {
-          problems.length = 0;
-        },
-        size: function(slotId) {
-          return get(slotId).length;
-        }
-      };
-    };
-  }
-});
-
-// packages/addons/lib/button.cjs
-var require_button = __commonJS({
-  "packages/addons/lib/button.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var h2 = React.createElement;
-    module2.exports = function createButton(options) {
-      var opts = options || {};
-      var prefix = opts.prefix;
-      var Icon2 = opts.Icon;
-      function Button(props) {
-        var attrs = Object.assign({}, props, { type: props.type || "button" });
-        var classes = [prefix + "-btn"];
-        if (props.kind) classes.push(props.kind);
-        if (props.className) classes.push(props.className);
-        if (props.icon) classes.push(props.iconOnly ? prefix + "-icon-only" : prefix + "-icon-text");
-        attrs.className = classes.filter(Boolean).join(" ");
-        delete attrs.icon;
-        delete attrs.iconOnly;
-        delete attrs.kind;
-        if (props.icon) {
-          attrs["aria-label"] = props["aria-label"] || (typeof props.children === "string" ? props.children : void 0);
-          attrs.title = props.title || attrs["aria-label"];
-        }
-        return h2(
-          "button",
-          attrs,
-          props.icon ? h2(Icon2, { name: props.icon }) : null,
-          props.iconOnly ? null : props.icon ? h2("span", { className: prefix + "-btn-label" }, props.children) : props.children
-        );
-      }
-      return Button;
-    };
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/user.mjs
-var user_exports = {};
-__export(user_exports, {
-  __iconData: () => __iconData56,
-  default: () => User
-});
-var __iconData56, User;
-var init_user = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/user.mjs"() {
-    init_createLucideIcon();
-    __iconData56 = {
-      name: "user",
-      size: 24,
-      node: [
-        ["path", { d: "M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2", key: "975kel" }],
-        ["circle", { cx: "12", cy: "7", r: "4", key: "17ys0d" }]
-      ]
-    };
-    __iconData56.node;
-    User = createLucideIcon(__iconData56);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/circle-x.mjs
-var __iconData57, CircleX;
-var init_circle_x = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/circle-x.mjs"() {
-    init_createLucideIcon();
-    __iconData57 = {
-      name: "circle-x",
-      size: 24,
-      node: [
-        ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
-        ["path", { d: "m15 9-6 6", key: "1uzhvr" }],
-        ["path", { d: "m9 9 6 6", key: "z0biqf" }]
-      ],
-      aliases: ["x-circle"]
-    };
-    __iconData57.node;
-    CircleX = createLucideIcon(__iconData57);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/x-circle.mjs
-var x_circle_exports = {};
-__export(x_circle_exports, {
-  default: () => CircleX
-});
-var init_x_circle = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/x-circle.mjs"() {
-    init_circle_x();
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eye.mjs
-var eye_exports = {};
-__export(eye_exports, {
-  __iconData: () => __iconData58,
-  default: () => Eye
-});
-var __iconData58, Eye;
-var init_eye = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eye.mjs"() {
-    init_createLucideIcon();
-    __iconData58 = {
-      name: "eye",
-      size: 24,
-      node: [
-        [
-          "path",
-          {
-            d: "M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0",
-            key: "1nclc0"
-          }
-        ],
-        ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
-      ]
-    };
-    __iconData58.node;
-    Eye = createLucideIcon(__iconData58);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-right.mjs
-var arrow_right_exports = {};
-__export(arrow_right_exports, {
-  __iconData: () => __iconData59,
-  default: () => ArrowRight
-});
-var __iconData59, ArrowRight;
-var init_arrow_right = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/arrow-right.mjs"() {
-    init_createLucideIcon();
-    __iconData59 = {
-      name: "arrow-right",
-      size: 24,
-      node: [
-        ["path", { d: "M5 12h14", key: "1ays0h" }],
-        ["path", { d: "m12 5 7 7-7 7", key: "xquz4c" }]
-      ]
-    };
-    __iconData59.node;
-    ArrowRight = createLucideIcon(__iconData59);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/code-xml.mjs
-var __iconData60, CodeXml;
-var init_code_xml = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/code-xml.mjs"() {
-    init_createLucideIcon();
-    __iconData60 = {
-      name: "code-xml",
-      size: 24,
-      node: [
-        ["path", { d: "m18 16 4-4-4-4", key: "1inbqp" }],
-        ["path", { d: "m6 8-4 4 4 4", key: "15zrgr" }],
-        ["path", { d: "m14.5 4-5 16", key: "e7oirm" }]
-      ],
-      aliases: ["code-2"]
-    };
-    __iconData60.node;
-    CodeXml = createLucideIcon(__iconData60);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/code-2.mjs
-var code_2_exports = {};
-__export(code_2_exports, {
-  default: () => CodeXml
-});
-var init_code_2 = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/code-2.mjs"() {
-    init_code_xml();
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pilcrow.mjs
-var pilcrow_exports = {};
-__export(pilcrow_exports, {
-  __iconData: () => __iconData61,
-  default: () => Pilcrow
-});
-var __iconData61, Pilcrow;
-var init_pilcrow = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/pilcrow.mjs"() {
-    init_createLucideIcon();
-    __iconData61 = {
-      name: "pilcrow",
-      size: 24,
-      node: [
-        ["path", { d: "M13 4v16", key: "8vvj80" }],
-        ["path", { d: "M17 4v16", key: "7dpous" }],
-        ["path", { d: "M19 4H9.5a4.5 4.5 0 0 0 0 9H13", key: "sh4n9v" }]
-      ]
-    };
-    __iconData61.node;
-    Pilcrow = createLucideIcon(__iconData61);
-  }
-});
-
-// packages/shell/client/conversation/icons.cjs
-var require_icons2 = __commonJS({
-  "packages/shell/client/conversation/icons.cjs"(exports2, module2) {
-    "use strict";
-    var iconsLib = require_icons();
-    module2.exports = iconsLib.create("wb-role", {
-      "check": (init_check(), __toCommonJS(check_exports)).default,
-      "bot": (init_bot(), __toCommonJS(bot_exports)).default,
-      "user": (init_user(), __toCommonJS(user_exports)).default,
-      "x-circle": (init_x_circle(), __toCommonJS(x_circle_exports)).default,
-      "plus": (init_plus(), __toCommonJS(plus_exports)).default,
-      "copy": (init_copy(), __toCommonJS(copy_exports)).default,
-      "pencil": (init_pencil(), __toCommonJS(pencil_exports)).default,
-      "trash-2": (init_trash_2(), __toCommonJS(trash_2_exports)).default,
-      "eye": (init_eye(), __toCommonJS(eye_exports)).default,
-      "refresh-cw": (init_refresh_cw(), __toCommonJS(refresh_cw_exports)).default,
-      "arrow-left": (init_arrow_left(), __toCommonJS(arrow_left_exports)).default,
-      "arrow-right": (init_arrow_right(), __toCommonJS(arrow_right_exports)).default,
-      "x": (init_x(), __toCommonJS(x_exports)).default,
-      "code-2": (init_code_2(), __toCommonJS(code_2_exports)).default,
-      "pilcrow": (init_pilcrow(), __toCommonJS(pilcrow_exports)).default
-    }, { fallback: "bot", classNameAppend: true });
-  }
-});
-
-// packages/shell/client/conversation/session-role.cjs
-var require_session_role = __commonJS({
-  "packages/shell/client/conversation/session-role.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var reactDom = require("react-dom") || {};
-    var createPortal = typeof reactDom.createPortal === "function" ? reactDom.createPortal : (node) => node;
-    var h2 = React.createElement;
-    var Button = require_button()({ prefix: "wb-role" });
-    var { Icon: Icon2 } = require_icons2();
-    var Dialog = require_overlay()({
-      maskClass: "wb-role-mask",
-      dialogClass: "wb-role-dialog",
-      header: (props) => h2(
-        "div",
-        { className: "wb-role-head" },
-        h2("h2", { className: "wb-role-title" }, props.title),
-        props.subtitle ? h2("p", { className: "wb-role-sub" }, props.subtitle) : null
-      )
-    });
-    var endpoint = "/workbench/api/session-role";
-    var listeners2 = /* @__PURE__ */ new Set();
-    var TOKEN_SPLIT = /\s+/;
-    function tokensOf(query) {
-      return String(query || "").toLowerCase().split(TOKEN_SPLIT).filter(Boolean);
-    }
-    function haystackOf(role) {
-      const actions = Array.isArray(role && role.actions) ? role.actions : [];
-      return [role && role.name, role && role.domain, role && role.description, ...actions].filter(Boolean).join(" ").toLowerCase();
-    }
-    function matchRole(role, tokens) {
-      if (!tokens.length) return true;
-      const hay = haystackOf(role);
-      return tokens.every((token) => hay.includes(token));
-    }
-    function filterRoles(roles, query) {
-      const tokens = tokensOf(query);
-      return (roles || []).filter((role) => matchRole(role, tokens));
-    }
-    function splitHits(value, tokens) {
-      const text = String(value == null ? "" : value);
-      if (!text) return [];
-      if (!tokens.length) return [{ text, hit: false }];
-      const lower = text.toLowerCase();
-      const ranges = [];
-      for (const token of tokens) {
-        let from = 0;
-        for (; ; ) {
-          const at = lower.indexOf(token, from);
-          if (at < 0) break;
-          ranges.push([at, at + token.length]);
-          from = at + token.length;
-          if (!token.length) break;
-        }
-      }
-      if (!ranges.length) return [{ text, hit: false }];
-      ranges.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
-      const merged = [];
-      for (const range of ranges) {
-        const last = merged[merged.length - 1];
-        if (last && range[0] <= last[1]) last[1] = Math.max(last[1], range[1]);
-        else merged.push([range[0], range[1]]);
-      }
-      const parts = [];
-      let cursor = 0;
-      for (const [start, end] of merged) {
-        if (start > cursor) parts.push({ text: text.slice(cursor, start), hit: false });
-        parts.push({ text: text.slice(start, end), hit: true });
-        cursor = end;
-      }
-      if (cursor < text.length) parts.push({ text: text.slice(cursor), hit: false });
-      return parts;
-    }
-    function attachStream(stream2) {
-      function refresh(event) {
-        try {
-          const sid = JSON.parse(event.data).sessionId;
-          if (sid) listeners2.forEach((listener) => listener(sid));
-        } catch (error) {
-          console.warn(error);
-        }
-      }
-      stream2.addEventListener("session-role", refresh);
-      function refreshAll() {
-        listeners2.forEach((listener) => listener(null));
-      }
-      stream2.addEventListener("role-catalog", refreshAll);
-      stream2.addEventListener("domains-changed", refreshAll);
-      stream2.addEventListener("open", refreshAll);
-    }
-    async function request(sid, patch) {
-      const response = patch ? await fetch(endpoint, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ sessionId: sid, ...patch })
-      }) : await fetch(endpoint + "?sessionId=" + encodeURIComponent(sid));
-      const data = await response.json();
-      if (!response.ok || data.ok === false || data.sessionId !== sid) throw new Error(data.error || "HTTP " + response.status);
-      return data;
-    }
-    function fill(text, values) {
-      return String(text || "").replace(/\{(\w+)\}/g, (all, key) => key in values ? String(values[key]) : all);
-    }
-    function SessionRole({ sessionId: sid, t, ensureStream: ensureStream2 }) {
-      const [state, setState] = React.useState(null);
-      const [open, setOpen] = React.useState(false);
-      const [busy, setBusy] = React.useState(false);
-      const [error, setError] = React.useState("");
-      const [query, setQuery] = React.useState("");
-      const generation = React.useRef(0);
-      const saving = React.useRef(false);
-      const alive = React.useRef(false);
-      const searchRef = React.useRef(null);
-      const listRef = React.useRef(null);
-      const refresh = React.useCallback(async () => {
-        const current2 = ++generation.current;
-        try {
-          const result = await request(sid);
-          if (alive.current && current2 === generation.current) {
-            setState(result);
-            setError("");
-          }
-        } catch (e) {
-          if (alive.current && current2 === generation.current) setError(String(e.message || e));
-        }
-      }, [sid]);
-      React.useEffect(() => {
-        if (!sid) return;
-        alive.current = true;
-        const listener = (changed) => {
-          if (!changed || changed === sid) refresh();
-        };
-        listeners2.add(listener);
-        ensureStream2();
-        refresh();
-        return () => {
-          alive.current = false;
-          generation.current++;
-          listeners2.delete(listener);
-        };
-      }, [sid, refresh, ensureStream2]);
-      async function save(patch) {
-        if (saving.current || !state) return;
-        saving.current = true;
-        ++generation.current;
-        setBusy(true);
-        setError("");
-        try {
-          const result = await request(sid, patch);
-          if (alive.current) {
-            ++generation.current;
-            setState((previous) => ({ ...previous, ...result }));
-            setQuery("");
-            setOpen(false);
-            refresh();
-          }
-        } catch (e) {
-          if (alive.current) setError(String(e.message || e));
-        } finally {
-          saving.current = false;
-          if (alive.current) setBusy(false);
-        }
-      }
-      if (!sid) return null;
-      const roles = state?.roles || [];
-      const selected = roles.find((r) => r.id === state?.roleId);
-      const missing = state?.roleId && !selected;
-      const label = selected?.name || t(missing ? "role_missing" : "role_none");
-      const tokens = tokensOf(query);
-      const matched = filterRoles(roles, query);
-      const searching = tokens.length > 0;
-      const current = state ? state.roleId ?? null : void 0;
-      function clearQuery() {
-        setQuery("");
-        if (searchRef.current && searchRef.current.focus) searchRef.current.focus();
-      }
-      function escape() {
-        if (searching) clearQuery();
-        else setOpen(false);
-      }
-      function focusItem(step) {
-        if (!listRef.current || !listRef.current.querySelectorAll) return;
-        const items = Array.from(listRef.current.querySelectorAll("button:not(:disabled)"));
-        if (!items.length) return;
-        const active = typeof document === "undefined" ? null : document.activeElement;
-        const at = items.indexOf(active);
-        const next = at < 0 ? step > 0 ? 0 : items.length - 1 : Math.min(items.length - 1, Math.max(0, at + step));
-        if (items[next] && items[next].focus) items[next].focus();
-      }
-      function onSearchKeyDown(event) {
-        if (event.key === "ArrowDown") {
-          event.preventDefault();
-          focusItem(1);
-          return;
-        }
-        if (event.key === "ArrowUp") {
-          event.preventDefault();
-          focusItem(-1);
-          return;
-        }
-        if (event.key === "Enter") {
-          if (matched.length === 1) {
-            event.preventDefault();
-            save({ roleId: matched[0].id });
-            return;
-          }
-          if (matched.length) {
-            event.preventDefault();
-            focusItem(1);
-          }
-          return;
-        }
-        if (event.key === "Escape") {
-          event.preventDefault();
-          escape();
-        }
-      }
-      function onItemKeyDown(event) {
-        if (event.key === "ArrowDown") {
-          event.preventDefault();
-          focusItem(1);
-          return;
-        }
-        if (event.key === "ArrowUp") {
-          event.preventDefault();
-          focusItem(-1);
-          return;
-        }
-        if (event.key === "Escape") {
-          event.preventDefault();
-          escape();
-        }
-      }
-      function marked(value) {
-        return splitHits(value, tokens).map((part, index) => part.hit ? h2("mark", { key: "m" + index, className: "wb-role-mark" }, part.text) : part.text);
-      }
-      function glyphOf(role) {
-        return role.source === "user" ? "user" : "bot";
-      }
-      function optionRow(role) {
-        const on = !!state && current === role.id;
-        return h2(
-          Button,
-          {
-            key: role.id,
-            className: "wb-role-option",
-            disabled: busy || !state,
-            "aria-pressed": on,
-            onKeyDown: onItemKeyDown,
-            onClick: () => on ? setOpen(false) : save({ roleId: role.id })
-          },
-          h2(
-            "span",
-            { className: "wb-role-option-icon", "aria-hidden": "true" },
-            h2(Icon2, { name: glyphOf(role), size: 14 })
-          ),
-          h2(
-            "span",
-            { className: "wb-role-option-text" },
-            h2("span", { className: "wb-role-option-name" }, marked(role.name)),
-            // 域与说明拆成两个元素：说明较长时才能各自换行，也不再依赖「·」拼串。
-            (role.domain || role.description) && h2(
-              "span",
-              { className: "wb-role-option-meta" },
-              role.domain ? h2("span", { className: "wb-role-option-domain" }, marked(role.domain)) : null,
-              role.description ? h2("span", { className: "wb-role-option-desc" }, marked(role.description)) : null
-            )
-          ),
-          h2(
-            "span",
-            { className: "wb-role-option-check", "aria-hidden": "true" },
-            on ? h2(Icon2, { name: "check", size: 14, strokeWidth: 2.5 }) : null
-          )
-        );
-      }
-      return h2(
-        React.Fragment,
-        null,
-        // 触发器是「图标 + 文字」的胶囊：图标与弹层选项同源（插件角色 bot、自建角色 user），
-        // 未选或角色不可用时与退出项一致用 x-circle，视觉上也和输入区左侧带图标的权限胶囊对齐。
-        h2(
-          Button,
-          {
-            className: "wb-role-trigger",
-            "aria-haspopup": "dialog",
-            "aria-expanded": open,
-            title: t("role_title"),
-            onClick: () => {
-              setOpen(true);
-              refresh();
-            }
-          },
-          h2(
-            "span",
-            { className: "wb-role-trigger-icon", "aria-hidden": "true" },
-            h2(Icon2, { name: selected ? glyphOf(selected) : "x-circle", size: 14 })
-          ),
-          // 省略号只截文字：文字单独一层可收缩 span，图标固定尺寸不参与收缩，否则角色名一长图标就没了。
-          h2("span", { className: "wb-role-trigger-label" }, state ? label : t("role_title"))
-        ),
-        open && createPortal(h2(
-          Dialog,
-          {
-            title: t("role_title"),
-            subtitle: t("role_next"),
-            onClose: () => {
-              setQuery("");
-              setOpen(false);
-            },
-            closeOnEscape: !busy,
-            closeOnMask: !busy,
-            autoFocus: false
-          },
-          error && h2(
-            "div",
-            { className: "wb-role-error", role: "alert" },
-            t("role_error") + " · " + error,
-            " ",
-            h2(Button, { className: "wb-role-retry", disabled: busy, onClick: refresh }, t("role_retry"))
-          ),
-          missing && h2("p", { className: "wb-role-note", role: "status" }, t("role_missing")),
-          h2("input", {
-            ref: searchRef,
-            className: "wb-role-search",
-            type: "search",
-            value: query,
-            autoFocus: true,
-            "aria-label": t("role_search"),
-            placeholder: t("role_search"),
-            onChange: (event) => setQuery(event.target.value),
-            onKeyDown: onSearchKeyDown
-          }),
-          searching && h2(
-            "small",
-            { className: "wb-role-count", role: "status" },
-            fill(t("role_search_count"), { shown: matched.length, total: roles.length })
-          ),
-          !state && !error && h2("p", { className: "wb-role-note", role: "status" }, t("role_loading")),
-          h2(
-            "div",
-            { ref: listRef, className: "wb-role-list", role: "group", "aria-label": t("role_title") },
-            matched.map(optionRow)
-          ),
-          searching && !matched.length && h2(
-            "div",
-            { className: "wb-role-empty", role: "status" },
-            h2("span", null, t("role_search_empty")),
-            " ",
-            h2(Button, { className: "wb-role-clear", onClick: clearQuery }, t("role_search_clear"))
-          ),
-          // 分隔线之后是退出项：不参与过滤、不混在角色列表里，语义更像「取消选择」。
-          h2("hr", { className: "wb-role-sep" }),
-          h2(
-            Button,
-            {
-              className: "wb-role-none",
-              disabled: busy || !state,
-              "aria-pressed": !!state && current === null,
-              onClick: () => !!state && current === null ? setOpen(false) : save({ roleId: null })
-            },
-            h2("span", { className: "wb-role-none-icon", "aria-hidden": "true" }, h2(Icon2, { name: "x-circle", size: 14 })),
-            h2("span", { className: "wb-role-none-name" }, t("role_none")),
-            h2("small", { className: "wb-role-none-desc" }, t("role_none_desc"))
-          ),
-          h2(
-            "div",
-            { className: "wb-role-foot" },
-            h2("span", { className: "wb-role-hint" }, t("role_hint")),
-            h2(Button, {
-              className: "wb-role-close",
-              disabled: busy,
-              onClick: () => {
-                setQuery("");
-                setOpen(false);
-              }
-            }, t("role_close"))
-          )
-        ), document.body)
-      );
-    }
-    module2.exports = { SessionRole, attachStream, filterRoles, splitHits, tokensOf };
-  }
-});
-
-// packages/shell/client/pages/actions/action-routes.cjs
-var require_action_routes = __commonJS({
-  "packages/shell/client/pages/actions/action-routes.cjs"(exports2, module2) {
-    "use strict";
-    var HOST_DOMAIN = "wb-shell";
-    var ADDON_PREFIX = "wb-addon-";
-    var SCHEMA_PATH = "/workbench/api/schema";
-    var SCHEMA_TTL = 6e4;
-    var SCHEMA_TIMEOUT = 3e3;
-    var FAILURE_COOLDOWN = 5e3;
-    var WARN_LIMIT = 200;
-    module2.exports = function createActionRoutes(options) {
-      var opts = options || {};
-      var fetchImpl = opts.fetch;
-      var registry2 = opts.registry;
-      var warn = typeof opts.warn === "function" ? opts.warn : function() {
-      };
-      var now = typeof opts.now === "function" ? opts.now : function() {
-        return Date.now();
-      };
-      var table = null;
-      var tableAt = 0;
-      var loading = null;
-      var failedAt = 0;
-      var warned = /* @__PURE__ */ new Set();
-      function warnOnce(message, detail) {
-        if (warned.has(message)) return;
-        if (warned.size >= WARN_LIMIT) warned.clear();
-        warned.add(message);
-        warn(message, detail);
-      }
-      function legacyTarget(currentId, name) {
-        if (name.indexOf("wb.") === 0) return HOST_DOMAIN;
-        var dot = name.indexOf(".");
-        if (dot > 0) {
-          var hinted = ADDON_PREFIX + name.slice(0, dot);
-          if (hinted !== currentId && registry2 && typeof registry2.has === "function" && registry2.has(hinted)) return hinted;
-        }
-        return currentId;
-      }
-      function loadTable() {
-        if (table && now() - tableAt < SCHEMA_TTL) return Promise.resolve(table);
-        if (loading) return loading;
-        if (failedAt && now() - failedAt < FAILURE_COOLDOWN) return Promise.resolve(null);
-        var timer = null;
-        var request = Promise.resolve().then(function() {
-          return fetchImpl(SCHEMA_PATH);
-        }).then(function(res) {
-          if (!res || typeof res.json !== "function") throw new Error("schema 响应缺少 json()");
-          return res.json();
-        }).then(function(snapshot) {
-          var next = /* @__PURE__ */ new Map();
-          var actions = snapshot && Array.isArray(snapshot.actions) ? snapshot.actions : [];
-          actions.forEach(function(entry) {
-            if (!entry || !entry.name || !entry.domain) return;
-            next.set(String(entry.name), String(entry.domain));
-          });
-          table = next;
-          tableAt = now();
-          failedAt = 0;
-          return next;
-        }).catch(function(error) {
-          failedAt = now();
-          warn("[dsh-workbench] action→domain 映射读取失败，回退旧前缀路由", error);
-          return null;
-        });
-        var timeout = new Promise(function(resolve) {
-          timer = setTimeout(function() {
-            resolve(null);
-          }, SCHEMA_TIMEOUT);
-        });
-        loading = Promise.race([request, timeout]).then(function(result) {
-          if (timer) clearTimeout(timer);
-          loading = null;
-          if (result) return result;
-          if (table) return table;
-          warnOnce("[dsh-workbench] action→domain 映射读取超时，本次回退旧前缀路由");
-          return null;
-        });
-        return loading;
-      }
-      function targetFor(currentId, action) {
-        var name = String(action || "");
-        if (name.indexOf("wb.") === 0) return Promise.resolve(HOST_DOMAIN);
-        return loadTable().then(function(map) {
-          if (map && map.has(name)) return map.get(name);
-          warnOnce("[dsh-workbench] action 未在宿主注册表中找到归属域，回退旧前缀路由：" + name);
-          return legacyTarget(currentId, name);
-        });
-      }
-      function reset() {
-        table = null;
-        tableAt = 0;
-        loading = null;
-        failedAt = 0;
-      }
-      return {
-        targetFor,
-        reset,
-        legacyTarget,
-        // 测试与诊断用：不暴露给业务代码。
-        _debug: function() {
-          return table ? Array.from(table.entries()) : null;
-        }
-      };
-    };
-    module2.exports.ADDON_PREFIX = ADDON_PREFIX;
-    module2.exports.HOST_DOMAIN = HOST_DOMAIN;
-  }
-});
-
-// packages/shell/client/chrome/slot-outlet.cjs
-var require_slot_outlet = __commonJS({
-  "packages/shell/client/chrome/slot-outlet.cjs"(exports2, module2) {
-    "use strict";
-    module2.exports = function createSlotOutlet(react2, deps) {
-      var h2 = react2.createElement;
-      var Component = react2.Component;
-      function pickLang(value) {
-        return value === "en" ? "en" : "zh";
-      }
-      function payloadOf(props) {
-        var out = {};
-        Object.keys(props || {}).forEach(function(key) {
-          if (key === "slot" || key === "lang" || key === "t" || key === "ownerId" || key === "children" || key === "key") return;
-          out[key] = props[key];
-        });
-        return out;
-      }
-      function makeBoundary() {
-        function Boundary(props) {
-          Component.call(this, props);
-          this.state = { failed: false };
-          this.componentDidCatch = function(error) {
-            this.setState({ failed: true });
-            deps.registry.markError(props.slot, props.contribution.id, error);
-            console.error("[dsh-workbench] 插槽贡献渲染失败：" + props.slot + "/" + props.contribution.id, error);
-          };
-        }
-        Boundary.prototype = Object.create(Component.prototype);
-        Boundary.prototype.constructor = Boundary;
-        Boundary.prototype.render = function() {
-          return this.state.failed ? null : this.props.children;
-        };
-        return Boundary;
-      }
-      var SlotBoundary = makeBoundary();
-      function Slot(props) {
-        var bump = react2.useState(0);
-        react2.useEffect(function() {
-          var off = deps.subscribe(function() {
-            bump[1](function(x) {
-              return x + 1;
-            });
-          });
-          return typeof off === "function" ? off : function() {
-          };
-        }, []);
-        var entries = deps.registry.get(props.slot);
-        if (!entries.length) return null;
-        var lang = pickLang(props.lang);
-        var t = typeof props.t === "function" ? props.t : function(key) {
-          return key;
-        };
-        var payload = payloadOf(props);
-        var ownerId = typeof props.ownerId === "string" ? props.ownerId : null;
-        return h2(
-          "span",
-          { className: "wb-slot", "data-slot": props.slot, style: { display: "contents" } },
-          entries.map(function(entry) {
-            var childProps = Object.assign({}, payload, {
-              slot: props.slot,
-              ownerId,
-              contributorId: entry.addonId,
-              lang,
-              t,
-              api: deps.apiFor(entry.addonId),
-              onNavigate: function(viewId, params) {
-                return deps.navigate(entry.addonId, viewId, params);
-              }
-            });
-            return h2(
-              SlotBoundary,
-              { key: entry.id, slot: props.slot, contribution: entry },
-              h2(entry.component, childProps)
-            );
-          })
-        );
-      }
-      return { Slot, SlotBoundary, payloadOf };
-    };
-  }
-});
-
-// packages/addons/lib/body-copy.cjs
-var require_body_copy = __commonJS({
-  "packages/addons/lib/body-copy.cjs"(exports2, module2) {
-    module2.exports = {
-      zh: { desc: "描述", markdown: "Markdown 渲染", plainText: "纯文本", bodyModeToggle: "{field} · 当前：{current}；切换为{target}" },
-      en: { desc: "Description", markdown: "Rendered Markdown", plainText: "Plain text", bodyModeToggle: "{field} · Current: {current}; switch to {target}" }
-    };
-  }
-});
-
-// packages/addons/lib/body-id.cjs
-var require_body_id = __commonJS({
-  "packages/addons/lib/body-id.cjs"(exports2, module2) {
-    var nextId = 0;
-    module2.exports = function useBodyId(React) {
-      return typeof React.useId === "function" ? React.useId() : React.useState("wb-body-" + ++nextId)[0];
-    };
-  }
-});
-
-// packages/addons/lib/body-toggle.cjs
-var require_body_toggle = __commonJS({
-  "packages/addons/lib/body-toggle.cjs"(exports2, module2) {
-    module2.exports = function(React) {
-      var h2 = React.createElement;
-      return function BodyMode(props) {
-        var plain = props.mode === "text", t = props.t;
-        var label = t.bodyModeToggle.replace("{field}", props.label).replace("{current}", t[plain ? "plainText" : "markdown"]).replace("{target}", t[plain ? "markdown" : "plainText"]);
-        return h2("button", {
-          type: "button",
-          className: "wb-body-toggle" + (props.className ? " " + props.className : ""),
-          title: label,
-          "aria-label": label,
-          "aria-pressed": !plain,
-          onClick: function(e) {
-            e.stopPropagation();
-            props.onChange(plain ? "markdown" : "text");
-          }
-        }, h2("span", { key: props.mode, className: "wb-body-toggle-icon", "aria-hidden": true }, h2(props.Icon, { name: plain ? "pilcrow" : "code-2", size: 14 })));
-      };
-    };
-  }
-});
-
-// packages/addons/lib/config-client.cjs
-var require_config_client = __commonJS({
-  "packages/addons/lib/config-client.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var BASE = "/workbench/api";
-    var HOST_DOMAIN = "wb-shell";
-    var DEFAULT_TTL = 3e4;
-    var cache = /* @__PURE__ */ new Map();
-    var inflight = /* @__PURE__ */ new Map();
-    var listeners2 = /* @__PURE__ */ new Map();
-    var events = null;
-    var eventRefs = 0;
-    function domainId(raw) {
-      var id = String(raw == null ? "" : raw).trim();
-      if (!id) return id;
-      if (id.indexOf("wb-addon-") === 0 || id === "wb-shell" || id.indexOf("wb-shell") === 0) return id;
-      return "wb-addon-" + id;
-    }
-    function mergeValues(fallback, values) {
-      var out = {};
-      var base = fallback && typeof fallback === "object" ? fallback : {};
-      var key;
-      for (key in base) {
-        if (Object.prototype.hasOwnProperty.call(base, key)) out[key] = base[key];
-      }
-      if (values && typeof values === "object") {
-        for (key in values) {
-          if (Object.prototype.hasOwnProperty.call(values, key)) out[key] = values[key];
-        }
-      }
-      return out;
-    }
-    function unwrap(reply) {
-      if (reply && typeof reply === "object" && Object.prototype.hasOwnProperty.call(reply, "result")) return reply.result;
-      return reply;
-    }
-    function fetchHost(action, args) {
-      return fetch(BASE + "/domains/" + HOST_DOMAIN + "/actions/" + encodeURIComponent(action), {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(args || {})
-      }).then(function(res) {
-        return res.json().catch(function() {
-          return { ok: false, error: "HTTP " + res.status };
-        });
-      });
-    }
-    function callHost(api, action, args) {
-      if (api && typeof api.call === "function") {
-        try {
-          return Promise.resolve(api.call(action, args)).catch(function(error) {
-            return { ok: false, error: String(error && error.message || error) };
-          });
-        } catch (error) {
-          return Promise.resolve({ ok: false, error: String(error && error.message || error) });
-        }
-      }
-      if (typeof fetch !== "function") return Promise.reject(new Error("当前环境没有 fetch，读不到宿主配置中心"));
-      return fetchHost(action, args);
-    }
-    function toSnapshot(body) {
-      var reply = unwrap(body);
-      if (!reply || typeof reply !== "object") throw new Error("宿主配置中心没有返回快照");
-      if (reply.error) throw new Error(String(reply.error));
-      var declared = reply.declared && typeof reply.declared === "object" ? reply.declared : {};
-      return {
-        values: reply.values && typeof reply.values === "object" ? reply.values : {},
-        items: Array.isArray(declared.items) ? declared.items : [],
-        groups: Array.isArray(declared.groups) ? declared.groups : [],
-        overrides: reply.overrides && typeof reply.overrides === "object" ? reply.overrides : {},
-        schemes: Array.isArray(reply.schemes) ? reply.schemes : [],
-        activeSchemeId: reply.activeSchemeId || null
-      };
-    }
-    function notify(domain, payload) {
-      var set = listeners2.get(domain);
-      if (!set) return;
-      set.forEach(function(fn) {
-        try {
-          fn(payload);
-        } catch (error) {
-        }
-      });
-    }
-    function storeSnapshot(domain, snapshot) {
-      cache.set(domain, { at: Date.now(), values: snapshot.values, snapshot });
-    }
-    function loadSnapshot(api, domain) {
-      return callHost(api, "wb.configCenterGet", { domain }).then(toSnapshot);
-    }
-    function readConfig(api, domain, fallback, ttlMs) {
-      domain = domainId(domain);
-      var ttl = typeof ttlMs === "number" ? ttlMs : DEFAULT_TTL;
-      var hit = cache.get(domain);
-      if (hit && Date.now() - hit.at < ttl) return Promise.resolve(mergeValues(fallback, hit.values));
-      if (inflight.has(domain)) {
-        return inflight.get(domain).then(
-          function(values) {
-            return mergeValues(fallback, values);
-          },
-          function() {
-            return mergeValues(fallback, hit ? hit.values : null);
-          }
-        );
-      }
-      var pending = loadSnapshot(api, domain).then(function(snapshot) {
-        storeSnapshot(domain, snapshot);
-        notify(domain, { reason: "read", values: snapshot.values });
-        return snapshot.values;
-      });
-      inflight.set(domain, pending);
-      var clear = function() {
-        inflight.delete(domain);
-      };
-      pending.then(clear, clear);
-      return pending.then(
-        function(values) {
-          return mergeValues(fallback, values);
-        },
-        function() {
-          return mergeValues(fallback, hit ? hit.values : null);
-        }
-      );
-    }
-    function writeConfig(api, domain, values) {
-      domain = domainId(domain);
-      return callHost(api, "wb.configCenterSet", { domain, values: values || {} }).then(function(body) {
-        var snapshot = toSnapshot(body);
-        storeSnapshot(domain, snapshot);
-        notify(domain, { reason: "set", values: snapshot.values });
-        return snapshot.values;
-      });
-    }
-    function invalidateConfig(domain) {
-      domain = domainId(domain);
-      cache.delete(domain);
-    }
-    function subscribeConfigChange(api, domain, cb) {
-      domain = domainId(domain);
-      if (typeof window === "undefined" || typeof window.EventSource !== "function") return function() {
-      };
-      var set = listeners2.get(domain);
-      if (!set) {
-        set = /* @__PURE__ */ new Set();
-        listeners2.set(domain, set);
-      }
-      var handler = typeof cb === "function" ? cb : function() {
-      };
-      set.add(handler);
-      if (!events) {
-        events = new window.EventSource(BASE + "/events");
-        events.addEventListener("domain-event", function(event) {
-          var payload;
-          try {
-            payload = JSON.parse(event.data);
-          } catch (error) {
-            return;
-          }
-          if (!payload || payload.event !== "host.config-changed") return;
-          var data = payload.data || {};
-          var target = data.domain || payload.domainId;
-          if (!target) return;
-          invalidateConfig(target);
-          notify(target, data);
-        });
-      }
-      eventRefs += 1;
-      var closed = false;
-      return function() {
-        if (closed) return;
-        closed = true;
-        set.delete(handler);
-        if (!set.size) listeners2.delete(domain);
-        eventRefs -= 1;
-        if (eventRefs <= 0 && events) {
-          try {
-            events.close();
-          } catch (error) {
-          }
-          events = null;
-          eventRefs = 0;
-        }
-      };
-    }
-    function useConfig(api, domain, fallback, ReactImpl) {
-      var R = ReactImpl || React;
-      domain = domainId(domain);
-      var initial = {
-        ready: false,
-        values: mergeValues(fallback, null),
-        items: [],
-        groups: [],
-        overrides: {},
-        schemes: [],
-        activeSchemeId: null,
-        error: ""
-      };
-      var state = R.useState(initial);
-      var current = state[0];
-      var set = state[1];
-      R.useEffect(function() {
-        var alive = true;
-        loadSnapshot(api, domain).then(
-          function(snapshot) {
-            if (!alive) return;
-            storeSnapshot(domain, snapshot);
-            set({
-              ready: true,
-              values: mergeValues(fallback, snapshot.values),
-              items: snapshot.items,
-              groups: snapshot.groups,
-              overrides: snapshot.overrides,
-              schemes: snapshot.schemes,
-              activeSchemeId: snapshot.activeSchemeId,
-              error: ""
-            });
-          },
-          function(error) {
-            if (!alive) return;
-            set(function(prev) {
-              return {
-                ready: true,
-                values: prev.values,
-                items: prev.items,
-                groups: prev.groups,
-                overrides: prev.overrides,
-                schemes: prev.schemes,
-                activeSchemeId: prev.activeSchemeId,
-                error: String(error && error.message || error)
-              };
-            });
-          }
-        );
-        return function() {
-          alive = false;
-        };
-      }, [api, domain]);
-      return current;
-    }
-    module2.exports = {
-      domainId,
-      useConfig,
-      readConfig,
-      writeConfig,
-      invalidateConfig,
-      subscribeConfigChange
-    };
-  }
-});
-
-// packages/addons/lib/date-picker.cjs
-var require_date_picker = __commonJS({
-  "packages/addons/lib/date-picker.cjs"(exports2, module2) {
-    "use strict";
-    var ReactDefault = require("react");
-    var MONTH_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-    function pad(n) {
-      return String(n).padStart(2, "0");
-    }
-    function todayISO() {
-      var d = /* @__PURE__ */ new Date();
-      return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
-    }
-    function validDate(value) {
-      if (!value) return false;
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-      var d = /* @__PURE__ */ new Date(value + "T00:00:00Z");
-      return isFinite(d.getTime()) && d.toISOString().slice(0, 10) === value && value.slice(0, 4) !== "0000";
-    }
-    function toUTC(iso) {
-      return /* @__PURE__ */ new Date(iso + "T00:00:00Z");
-    }
-    function shiftDate(iso, days) {
-      var d = toUTC(iso);
-      d.setUTCDate(d.getUTCDate() + days);
-      return d.toISOString().slice(0, 10);
-    }
-    function shiftMonth(month, delta) {
-      var d = toUTC(month + "-01");
-      d.setUTCMonth(d.getUTCMonth() + delta);
-      return d.toISOString().slice(0, 7);
-    }
-    function monthKey(iso) {
-      return (iso || todayISO()).slice(0, 7);
-    }
-    function monthLabel(month, en) {
-      return en ? month.slice(0, 4) + "-" + month.slice(5) : month.slice(0, 4) + "年" + Number(month.slice(5)) + "月";
-    }
-    function daysInMonth(month) {
-      return new Date(Date.UTC(Number(month.slice(0, 4)), Number(month.slice(5)), 0)).getUTCDate();
-    }
-    function normalizeRange(value) {
-      var from = value && validDate(value.from) ? value.from : "";
-      var to = value && validDate(value.to) ? value.to : "";
-      if (from && to && from > to) return { from: to, to: from, swapped: true };
-      return { from, to, swapped: false };
-    }
-    function clampDay(iso, min, max) {
-      if (min && iso < min) return false;
-      if (max && iso > max) return false;
-      return true;
-    }
-    function ctx(props) {
-      var R = props && props.React || ReactDefault;
-      return { R, h: props && props.h || R.createElement };
-    }
-    function usePopover(R, open, setOpen, root) {
-      R.useEffect(function() {
-        if (!open) return void 0;
-        function onDoc(ev) {
-          if (root.current && !root.current.contains(ev.target)) setOpen(false);
-        }
-        function onKey(ev) {
-          if (ev.key === "Escape") setOpen(false);
-        }
-        if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
-          document.addEventListener("mousedown", onDoc);
-          document.addEventListener("keydown", onKey);
-          return function() {
-            document.removeEventListener("mousedown", onDoc);
-            document.removeEventListener("keydown", onKey);
-          };
-        }
-        return void 0;
-      }, [open]);
-    }
-    function Calendar(props) {
-      var h2 = props.h, p = props.prefix, en = props.lang === "en";
-      var month = props.month, cells = [];
-      var offset = toUTC(month + "-01").getUTCDay();
-      var count = daysInMonth(month);
-      var i;
-      for (i = 0; i < offset; i++) cells.push(h2("span", { key: "e" + i, "aria-hidden": "true" }));
-      for (i = 1; i <= count; i++) {
-        var day = month + "-" + pad(i);
-        var disabled = !clampDay(day, props.min, props.max);
-        var selected = props.isSelected ? props.isSelected(day) : false;
-        var between = props.isBetween ? props.isBetween(day) : false;
-        cells.push(h2("button", {
-          key: day,
-          type: "button",
-          disabled,
-          "data-day": day,
-          "aria-label": day,
-          "aria-pressed": selected,
-          "aria-current": day === todayISO() ? "date" : void 0,
-          className: p + "-dp-day" + (selected ? " is-on" : "") + (between ? " is-between" : "") + (day === todayISO() ? " is-today" : ""),
-          onClick: props.onPick.bind(null, day),
-          onKeyDown: function(ev) {
-            var delta = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[ev.key];
-            if (!delta) return;
-            ev.preventDefault();
-            var next = shiftDate(ev.currentTarget.getAttribute("data-day"), delta);
-            if (clampDay(next, props.min, props.max)) props.onMove(monthKey(next), next);
-          }
-        }, i));
-      }
-      return h2(
-        "div",
-        { className: p + "-dp-cal", role: "group", "aria-label": en ? "Calendar" : "日历" },
-        h2(
-          "div",
-          { className: p + "-dp-head" },
-          h2("button", { type: "button", className: p + "-dp-nav", "aria-label": en ? "Previous month" : "上个月", onClick: function() {
-            props.onMove(shiftMonth(month, -1), "");
-          } }, "‹"),
-          h2("strong", { className: p + "-dp-title", "aria-live": "polite" }, monthLabel(month, en)),
-          h2("button", { type: "button", className: p + "-dp-nav", "aria-label": en ? "Next month" : "下个月", onClick: function() {
-            props.onMove(shiftMonth(month, 1), "");
-          } }, "›")
-        ),
-        h2(
-          "div",
-          { className: p + "-dp-weekdays", "aria-hidden": "true" },
-          (en ? ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"] : ["日", "一", "二", "三", "四", "五", "六"]).map(function(w) {
-            return h2("span", { key: w }, w);
-          })
-        ),
-        h2("div", { className: p + "-dp-grid" }, cells)
-      );
-    }
-    function DatePicker(props) {
-      var c = ctx(props), R = c.R, h2 = c.h;
-      var p = props.prefix, en = props.lang === "en";
-      var value = validDate(props.value) ? props.value : "";
-      var openS = R.useState(!!props.defaultOpen), open = openS[0], setOpen = openS[1];
-      var monthS = R.useState(monthKey(value || props.max || todayISO())), month = monthS[0], setMonth = monthS[1];
-      var root = R.useRef(null);
-      usePopover(R, open, setOpen, root);
-      function pick(day) {
-        if (props.onChange) props.onChange(day);
-        setOpen(false);
-      }
-      function toggle() {
-        setMonth(monthKey(validDate(props.value) ? props.value : props.max || todayISO()));
-        setOpen(!open);
-      }
-      return h2(
-        "div",
-        { className: p + "-dp" + (props.className ? " " + props.className : ""), ref: root },
-        h2(
-          "div",
-          { className: p + "-dp-field" },
-          h2(
-            "button",
-            {
-              type: "button",
-              className: p + "-dp-trigger",
-              disabled: !!props.disabled,
-              "aria-haspopup": "dialog",
-              "aria-expanded": open,
-              "aria-label": (props.label ? props.label + ": " : "") + (value || props.placeholder || (en ? "Pick a date" : "选择日期")),
-              onClick: toggle
-            },
-            h2("span", { className: p + "-dp-glyph", "aria-hidden": "true" }),
-            h2("span", { className: p + "-dp-value" + (value ? "" : " is-empty") }, value || props.placeholder || (en ? "Pick a date" : "选择日期"))
-          ),
-          value && !props.disabled && props.clearable !== false ? h2("button", { type: "button", className: p + "-dp-clear", "aria-label": en ? "Clear date" : "清除日期", onClick: function() {
-            if (props.onChange) props.onChange("");
-          } }, "×") : null
-        ),
-        open ? h2(
-          "div",
-          { className: p + "-dp-pop", role: "dialog", "aria-modal": "false", "aria-label": props.label || (en ? "Pick a date" : "选择日期") },
-          h2(Calendar, { h: h2, prefix: p, lang: props.lang, month, min: props.min, max: props.max, onMove: function(m) {
-            setMonth(m);
-          }, isSelected: function(d) {
-            return d === value;
-          }, onPick: pick }),
-          h2(
-            "div",
-            { className: p + "-dp-foot" },
-            h2("button", { type: "button", className: p + "-dp-link", onClick: function() {
-              pick(todayISO());
-            } }, en ? "Today" : "今天"),
-            props.min || props.max ? h2("span", { className: p + "-dp-hint" }, [props.min, props.max].filter(Boolean).join(" — ")) : null
-          )
-        ) : null
-      );
-    }
-    function RangePicker(props) {
-      var c = ctx(props), R = c.R, h2 = c.h;
-      var p = props.prefix, en = props.lang === "en";
-      var range = normalizeRange(props.value);
-      var from = range.from, to = range.to;
-      var openS = R.useState(!!props.defaultOpen), open = openS[0], setOpen = openS[1];
-      var startS = R.useState(""), start = startS[0], setStart = startS[1];
-      var monthS = R.useState(monthKey(from || to || props.max || todayISO())), month = monthS[0], setMonth = monthS[1];
-      var root = R.useRef(null);
-      usePopover(R, open, setOpen, root);
-      function apply(next) {
-        if (typeof props.onChange === "function") props.onChange(normalizeRange(next));
-        setStart("");
-        setOpen(false);
-      }
-      function pick(day) {
-        if (!start) {
-          setStart(day);
-          return;
-        }
-        apply({ from: start, to: day });
-      }
-      function toggle() {
-        setStart("");
-        setMonth(monthKey(from || to || props.max || todayISO()));
-        setOpen(!open);
-      }
-      var summary = from && to ? from + " — " + to : from ? from + (en ? " onward" : " 起") : to ? (en ? "Until " : "截至 ") + to : props.placeholder || (en ? "Choose date range" : "选择日期范围");
-      return h2(
-        "div",
-        { className: p + "-dr" + (props.className ? " " + props.className : ""), ref: root },
-        h2(
-          "div",
-          { className: p + "-dp-field" },
-          h2(
-            "button",
-            {
-              type: "button",
-              className: p + "-dp-trigger",
-              "aria-haspopup": "dialog",
-              "aria-expanded": open,
-              "aria-label": (props.label || (en ? "Date range" : "日期范围")) + ": " + summary,
-              onClick: toggle
-            },
-            h2("span", { className: p + "-dp-glyph", "aria-hidden": "true" }),
-            h2("span", { className: p + "-dp-value" + (from || to ? "" : " is-empty") }, summary)
-          ),
-          (from || to) && props.clearable !== false ? h2("button", { type: "button", className: p + "-dp-clear", "aria-label": en ? "Clear range" : "清除范围", onClick: function() {
-            apply({ from: "", to: "" });
-          } }, "×") : null
-        ),
-        open ? h2(
-          "div",
-          { className: p + "-dp-pop", role: "dialog", "aria-modal": "false", "aria-label": props.label || (en ? "Date range" : "日期范围") },
-          h2(Calendar, {
-            h: h2,
-            prefix: p,
-            lang: props.lang,
-            month,
-            min: props.min,
-            max: props.max,
-            onMove: function(m) {
-              setMonth(m);
-            },
-            isSelected: function(d) {
-              return start ? d === start : d === from || d === to;
-            },
-            isBetween: function(d) {
-              return start ? start < d && d < (to || "") : !!(from && to && d > from && d < to);
-            },
-            onPick: pick
-          }),
-          h2(
-            "p",
-            { className: p + "-dp-hint", role: "status" },
-            start ? en ? "Start " + start + " · pick the end date" : "起始 " + start + " · 请选择结束日期" : en ? "Pick start, then end date" : "先选开始日期，再选结束日期"
-          ),
-          start ? h2(
-            "div",
-            { className: p + "-dp-acts" },
-            h2("button", { type: "button", className: p + "-dp-link", onClick: function() {
-              apply({ from: start, to: "" });
-            } }, en ? "Only start" : "仅起始日期"),
-            h2("button", { type: "button", className: p + "-dp-link", onClick: function() {
-              apply({ from: "", to: start });
-            } }, en ? "Only end" : "仅截止日期")
-          ) : null,
-          h2(
-            "div",
-            { className: p + "-dp-foot" },
-            h2("button", { type: "button", className: p + "-dp-link", onClick: function() {
-              setOpen(false);
-              setStart("");
-            } }, en ? "Cancel" : "取消")
-          )
-        ) : null
-      );
-    }
-    function MonthPicker(props) {
-      var c = ctx(props), R = c.R, h2 = c.h;
-      var p = props.prefix, en = props.lang === "en";
-      var value = /^\d{4}-\d{2}$/.test(props.value || "") ? props.value : "";
-      var base = value || monthKey(props.max || todayISO());
-      var openS = R.useState(!!props.defaultOpen), open = openS[0], setOpen = openS[1];
-      var yearS = R.useState(Number(base.slice(0, 4))), year = yearS[0], setYear = yearS[1];
-      var root = R.useRef(null);
-      usePopover(R, open, setOpen, root);
-      function pick(month) {
-        if (props.onChange) props.onChange(month);
-        setOpen(false);
-      }
-      var months = [];
-      for (var m = 1; m <= 12; m++) {
-        var key = year + "-" + pad(m);
-        months.push(h2("button", {
-          key,
-          type: "button",
-          "data-month": key,
-          "aria-pressed": key === value,
-          className: p + "-dp-day" + (key === value ? " is-on" : "") + (key === monthKey(todayISO()) ? " is-today" : ""),
-          onClick: pick.bind(null, key)
-        }, en ? MONTH_EN[m - 1] : m + "月"));
-      }
-      return h2(
-        "div",
-        { className: p + "-dp" + (props.className ? " " + props.className : ""), ref: root },
-        h2(
-          "div",
-          { className: p + "-dp-field" },
-          h2(
-            "button",
-            {
-              type: "button",
-              className: p + "-dp-trigger",
-              "aria-haspopup": "dialog",
-              "aria-expanded": open,
-              "aria-label": (props.label || (en ? "Pick a month" : "选择月份")) + ": " + (value ? monthLabel(value, en) : ""),
-              onClick: function() {
-                setYear(Number((value || base).slice(0, 4)));
-                setOpen(!open);
-              }
-            },
-            h2("span", { className: p + "-dp-glyph", "aria-hidden": "true" }),
-            h2("span", { className: p + "-dp-value" + (value ? "" : " is-empty") }, value ? monthLabel(value, en) : props.placeholder || (en ? "Pick a month" : "选择月份"))
-          ),
-          value && props.clearable !== false ? h2("button", { type: "button", className: p + "-dp-clear", "aria-label": en ? "Clear month" : "清除月份", onClick: function() {
-            if (props.onChange) props.onChange("");
-          } }, "×") : null
-        ),
-        open ? h2(
-          "div",
-          { className: p + "-dp-pop is-months", role: "dialog", "aria-modal": "false", "aria-label": props.label || (en ? "Pick a month" : "选择月份") },
-          h2(
-            "div",
-            { className: p + "-dp-head" },
-            h2("button", { type: "button", className: p + "-dp-nav", "aria-label": en ? "Previous year" : "上一年", onClick: function() {
-              setYear(year - 1);
-            } }, "‹"),
-            h2("strong", { className: p + "-dp-title", "aria-live": "polite" }, en ? String(year) : year + "年"),
-            h2("button", { type: "button", className: p + "-dp-nav", "aria-label": en ? "Next year" : "下一年", onClick: function() {
-              setYear(year + 1);
-            } }, "›")
-          ),
-          h2("div", { className: p + "-dp-months" }, months),
-          h2(
-            "div",
-            { className: p + "-dp-foot" },
-            h2("button", { type: "button", className: p + "-dp-link", onClick: function() {
-              pick(monthKey(todayISO()));
-            } }, en ? "This month" : "本月"),
-            h2("button", { type: "button", className: p + "-dp-link", onClick: function() {
-              setOpen(false);
-            } }, en ? "Cancel" : "取消")
-          )
-        ) : null
-      );
-    }
-    function InlineCalendar(props) {
-      var c = ctx(props), R = c.R, h2 = c.h;
-      var p = props.prefix;
-      var value = validDate(props.value) ? props.value : "";
-      var monthS = R.useState(monthKey(props.month || value || props.max || todayISO())), month = monthS[0], setMonth = monthS[1];
-      return h2(
-        "div",
-        { className: p + "-dp is-inline" },
-        h2(Calendar, {
-          h: h2,
-          prefix: p,
-          lang: props.lang,
-          month,
-          min: props.min,
-          max: props.max,
-          onMove: function(m) {
-            setMonth(m);
-            if (props.onMonthChange) props.onMonthChange(m);
-          },
-          isSelected: function(d) {
-            return d === value;
-          },
-          isBetween: props.isBetween,
-          onPick: function(d) {
-            if (props.onChange) props.onChange(d);
-          }
-        }),
-        props.footer ? h2("div", { className: p + "-dp-foot" }, props.footer) : null
-      );
-    }
-    module2.exports = {
-      DatePicker,
-      RangePicker,
-      MonthPicker,
-      InlineCalendar,
-      todayISO,
-      validDate,
-      shiftDate,
-      shiftMonth,
-      normalizeRange,
-      monthLabel,
-      daysInMonth
-    };
-  }
-});
-
-// packages/addons/lib/date-picker-styles.cjs
-var require_date_picker_styles = __commonJS({
-  "packages/addons/lib/date-picker-styles.cjs"(exports2, module2) {
-    "use strict";
-    module2.exports = function datePickerStyles(prefix) {
-      var p = String(prefix || "wb");
+    function manageCards(deps) {
+      var t = deps.t;
+      var card = deps.systemCard;
       return [
-        ".{p}-dp,.{p}-dr{position:relative;min-width:0}",
-        ".{p}-dp-field{display:flex;align-items:center;gap:6px;min-width:0}",
-        ".{p}-dp-trigger{display:flex;align-items:center;gap:8px;min-width:0;width:100%;padding:8px 10px;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-surface);color:var(--wb-text,inherit);font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,box-shadow .15s}",
-        ".{p}-dp-trigger:hover{border-color:var(--wb-accent)}",
-        ".{p}-dp-trigger:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
-        ".{p}-dp-trigger[disabled]{opacity:.55;cursor:not-allowed}",
-        ".{p}-dp-glyph{width:13px;height:13px;flex:none;border:1.5px solid currentColor;border-radius:3px;position:relative;opacity:.72}",
-        '.{p}-dp-glyph::before{content:"";position:absolute;left:-1.5px;right:-1.5px;top:3px;border-top:1.5px solid currentColor}',
-        '.{p}-dp-glyph::after{content:"";position:absolute;left:3px;top:-3px;width:1.5px;height:3px;background:currentColor;box-shadow:4px 0 currentColor}',
-        ".{p}-dp-value{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}",
-        ".{p}-dp-value.is-empty{color:var(--wb-muted)}",
-        ".{p}-dp-clear{flex:none;width:22px;height:22px;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,var(--wb-muted) 14%,transparent);color:var(--wb-muted);font:inherit;line-height:1;cursor:pointer}",
-        ".{p}-dp-clear:hover{color:var(--wb-danger);background:color-mix(in srgb,var(--wb-danger) 16%,transparent)}",
-        ".{p}-dp-pop{position:absolute;z-index:40;top:calc(100% + 6px);left:0;width:272px;padding:10px;border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-card);box-shadow:0 16px 40px color-mix(in srgb,var(--wb-text,var(--wb-border)) 18%,transparent);animation:{p}-dp-in .14s ease-out}",
-        ".{p}-dp-head{display:flex;align-items:center;gap:6px;margin-bottom:8px}",
-        ".{p}-dp-title{flex:1;text-align:center;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}",
-        ".{p}-dp-nav{width:26px;height:26px;padding:0;border:1px solid var(--wb-border);border-radius:7px;background:transparent;color:inherit;font:inherit;line-height:1;cursor:pointer}",
-        ".{p}-dp-nav:hover{border-color:var(--wb-accent);color:var(--wb-accent)}",
-        ".{p}-dp-weekdays,.{p}-dp-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}",
-        ".{p}-dp-weekdays{margin-bottom:4px;font-size:11px;color:var(--wb-muted);text-align:center}",
-        ".{p}-dp-day{min-width:0;height:30px;padding:0;border:0;border-radius:7px;background:transparent;color:inherit;font:inherit;font-variant-numeric:tabular-nums;cursor:pointer}",
-        ".{p}-dp-day:hover{background:color-mix(in srgb,var(--wb-accent) 12%,transparent)}",
-        ".{p}-dp-day.is-between{background:color-mix(in srgb,var(--wb-accent) 16%,transparent);border-radius:0}",
-        ".{p}-dp-day.is-today{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--wb-accent) 55%,transparent)}",
-        ".{p}-dp-day.is-on{background:var(--wb-accent);color:var(--wb-on-accent,inherit);font-weight:600}",
-        ".{p}-dp-day:disabled{opacity:.35;cursor:not-allowed}",
-        ".{p}-dp-day:focus-visible{outline:2px solid var(--wb-accent);outline-offset:-2px}",
-        ".{p}-dp-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid var(--wb-line)}",
-        ".{p}-dp-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}",
-        ".{p}-dp-link{padding:4px 8px;border:0;border-radius:6px;background:color-mix(in srgb,var(--wb-muted) 12%,transparent);color:inherit;font:inherit;font-size:12px;cursor:pointer}",
-        ".{p}-dp-link:hover{background:color-mix(in srgb,var(--wb-accent) 16%,transparent);color:var(--wb-accent)}",
-        ".{p}-dp-hint{margin:6px 0 0;font-size:11px;color:var(--wb-muted)}",
-        ".{p}-dp-pop.is-months{width:248px}",
-        ".{p}-dp-months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-bottom:6px}",
-        ".{p}-dp-months .{p}-dp-day{height:34px}",
-        "@keyframes {p}-dp-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}"
-      ].join("\n").replace(/\{p\}/g, p);
-    };
-  }
-});
-
-// packages/addons/lib/markdown.cjs
-var require_markdown = __commonJS({
-  "packages/addons/lib/markdown.cjs"(exports2, module2) {
-    "use strict";
-    var cache = /* @__PURE__ */ new Map();
-    var cacheChars = 0;
-    function node(tag, children, props) {
-      return { tag, children, props: props || {} };
+        card("roles", "角", t("tab_roles"), t("roles_desc")),
+        // 「列表」「审计」两个页签共用一张卡：路由仍是 actions（旧书签有效），默认落在「列表」。
+        card("actions", "A", t("tab_action"), t("action_desc")),
+        card("queue", "队", t("tab_queue"), t("queue_desc")),
+        card("automation", "自", t("tab_automation"), t("automation_desc")),
+        card("resources", "资", t("tab_resources"), t("resources_desc")),
+        card("views", "视", t("tab_views"), t("views_desc")),
+        // 「数据」一张卡里含「浏览」「数据备份」两个页签，不再单独出备份入口。
+        card("data", "数", t("tab_data"), t("data_desc")),
+        card("config", "配", t("tab_config"), t("config_desc")),
+        // 主题页是新页：只读当前生效 token + 页内预览，仓库暂无主题切换代码（设计稿 R3）。
+        card("theme", "题", t("tab_theme"), t("theme_desc")),
+        card("account", "账", t("tab_account"), t("account_desc"))
+      ];
     }
-    function inline(text, depth) {
-      if ((depth || 0) > 8) return [text];
-      var out = [], re = /(\\[\\\x60*\[\]#!_>+-]|!?\[[^\[\]\n]+\]\([^\s)\[\]]*\)|\x60[^\x60\n]+\x60|\*\*[^*\n]+\*\*|\*[^*\n]+\*)/g, at = 0, m;
-      while (m = re.exec(text)) {
-        if (m.index > at) out.push(text.slice(at, m.index));
-        var s = m[0], link = /^\[([^\]]+)\]\(([^)]*)\)$/.exec(s);
-        if (s[0] === "\\") out.push(s.slice(1));
-        else if (link && /^(https?:\/\/|mailto:)[^\s\u0000-\u001f\u007f]+$/i.test(link[2]))
-          out.push(node("a", inline(link[1], (depth || 0) + 1), { href: link[2], target: "_blank", rel: "noopener noreferrer nofollow" }));
-        else if (s[0] === "[" || s[0] === "!") out.push(s);
-        else if (s[0] === "`") out.push(node("code", [s.slice(1, -1)]));
-        else if (s.slice(0, 2) === "**") out.push(node("strong", inline(s.slice(2, -2), (depth || 0) + 1)));
-        else out.push(node("em", inline(s.slice(1, -1), (depth || 0) + 1)));
-        at = re.lastIndex;
-      }
-      if (at < text.length) out.push(text.slice(at));
-      return out;
-    }
-    function blocks(lines, depth) {
-      var out = [], i = 0;
-      function listMatch(s) {
-        return /^( *)([-+*]|\d+\.) +(.+)$/.exec(s);
-      }
-      function special(s) {
-        return /^\s*$|^\x60\x60\x60|^#{1,6} +|^> ?|^\s*(?:---+|\*\*\*+|___+)\s*$/.test(s) || listMatch(s);
-      }
-      while (i < lines.length) {
-        var line = lines[i], m;
-        if (!line.trim()) {
-          i++;
-          continue;
-        }
-        if (/^\x60\x60\x60/.test(line)) {
-          var end = i + 1;
-          while (end < lines.length && !/^\x60\x60\x60\s*$/.test(lines[end])) end++;
-          if (end === lines.length) {
-            out.push(node("p", [lines.slice(i).join("\n")]));
-            break;
-          }
-          out.push(node("pre", [node("code", [lines.slice(i + 1, end).join("\n")])]));
-          i = end + 1;
-          continue;
-        }
-        if (m = /^(#{1,6}) +(.+)$/.exec(line)) {
-          out.push(node("h" + m[1].length, inline(m[2])));
-          i++;
-          continue;
-        }
-        if (/^\s*(?:---+|\*\*\*+|___+)\s*$/.test(line)) {
-          out.push(node("hr", []));
-          i++;
-          continue;
-        }
-        if (/^> ?/.test(line) && depth < 2) {
-          var quote = [];
-          while (i < lines.length && /^> ?/.test(lines[i])) quote.push(lines[i++].replace(/^> ?/, ""));
-          out.push(node("blockquote", blocks(quote, depth + 1)));
-          continue;
-        }
-        if ((m = listMatch(line)) && depth < 2) {
-          var base = m[1].length, ordered = /\d/.test(m[2]), items = [], start = parseInt(m[2], 10);
-          while (i < lines.length) {
-            m = listMatch(lines[i]);
-            if (!m || m[1].length !== base || /\d/.test(m[2]) !== ordered) break;
-            var children = inline(m[3]), nested = [];
-            i++;
-            while (i < lines.length && (m = listMatch(lines[i])) && m[1].length > base) nested.push(lines[i++].slice(base + 2));
-            if (nested.length) children = children.concat(blocks(nested, depth + 1));
-            items.push(node("li", children));
-          }
-          out.push(node(ordered ? "ol" : "ul", items, ordered ? { start } : {}));
-          continue;
-        }
-        var paragraph = [line];
-        i++;
-        while (i < lines.length && !special(lines[i])) paragraph.push(lines[i++]);
-        var parts = [];
-        paragraph.forEach(function(s, j) {
-          if (j) parts.push(node("br", []));
-          var children2 = inline(s);
-          for (var k = 0; k < children2.length; k++) parts.push(children2[k]);
-        });
-        out.push(node("p", parts));
-      }
-      return out;
-    }
-    function parse(text, mode) {
-      text = String(text == null ? "" : text);
-      mode = mode === "text" ? "text" : "markdown";
-      var key = mode + ":" + text;
-      if (cache.has(key)) return cache.get(key);
-      var ast = mode === "text" ? [text] : blocks(text.replace(/\r\n?/g, "\n").split("\n"), 0);
-      if (text.length <= 1e5) {
-        while (cache.size >= 100 || cacheChars + key.length > 1e6) {
-          var first = cache.keys().next().value;
-          cacheChars -= first.length;
-          cache.delete(first);
-        }
-        cache.set(key, ast);
-        cacheChars += key.length;
-      }
-      return ast;
-    }
-    function createBody(React, Highlight) {
-      var h2 = React.createElement;
-      return function Body(props) {
-        function render(items, path) {
-          return items.map(function(item, i) {
-            var key = path + "-" + i;
-            if (typeof item === "string") return Highlight ? h2(Highlight, { key, text: item, keyword: props.keyword }) : item;
-            var attrs = Object.assign({ key }, item.props);
-            if (item.tag === "br" || item.tag === "hr") return h2(item.tag, attrs);
-            return h2(item.tag, attrs, render(item.children, key));
-          });
-        }
-        return h2("div", { className: props.mode === "text" ? "wb-body-text" : "wb-markdown" }, render(parse(props.text, props.mode), "md"));
-      };
-    }
-    module2.exports = { parse, createBody };
-  }
-});
-
-// packages/addons/lib/description.cjs
-var require_description = __commonJS({
-  "packages/addons/lib/description.cjs"(exports2, module2) {
-    var React = require("react");
-    var h2 = React.createElement;
-    var Body = require_markdown().createBody(React);
-    var bodies = typeof WeakMap === "function" ? /* @__PURE__ */ new WeakMap() : null;
-    function bodyFor(Highlight) {
-      if (!Highlight) return Body;
-      if (!bodies) return require_markdown().createBody(React, Highlight);
-      if (!bodies.has(Highlight)) bodies.set(Highlight, require_markdown().createBody(React, Highlight));
-      return bodies.get(Highlight);
-    }
-    var BodyMode = require_body_toggle()(React);
-    var copy = require_body_copy();
-    var Code = (init_code_2(), __toCommonJS(code_2_exports)).default;
-    var Pilcrow2 = (init_pilcrow(), __toCommonJS(pilcrow_exports)).default;
-    function BodyIcon(props) {
-      return h2(props.name === "pilcrow" ? Pilcrow2 : Code, { size: props.size, "aria-hidden": true, focusable: false });
-    }
-    var css = require_body_styles() + `
-.wb-desc{margin-top:4px;font-size:12.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;max-width:100%;min-width:0;box-sizing:border-box;padding:6px 10px;border-radius:0 8px 8px 0;border-left:2px solid color-mix(in oklab,#5b7fd6 34%,transparent);background:color-mix(in oklab,#5b7fd6 7%,transparent);color:inherit}
-.wb-description{margin-top:10px}.wb-description>.wb-desc{margin-top:0}
-.wb-desc-text{display:block}.wb-desc-clamped{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
-.wb-desc-toggle{display:block;border:1px solid transparent;background:transparent;color:inherit;font:inherit;font-size:12px;min-width:32px;min-height:32px;padding:3px 6px;border-radius:6px;cursor:pointer;white-space:normal}
-.wb-desc-toggle:hover{background:color-mix(in oklab,currentColor 8%,transparent)}.wb-desc-toggle:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}
-`;
-    function Description(props) {
-      var mode = React.useState(props.bodyMode === "text" ? "text" : "markdown");
-      var labelId = require_body_id()(React) + "-desc", t = copy[props.lang === "en" ? "en" : "zh"];
-      var text = props.text == null ? "" : String(props.text);
-      var DescBody = bodyFor(props.Highlight);
-      var expanded = React.useState(false), overflow = React.useState(false), ref = React.useRef(null);
-      React.useEffect(function() {
-        expanded[1](false);
-      }, [text]);
-      React.useEffect(function() {
-        var node = ref.current;
-        if (!node) return;
-        function measure() {
-          if (!expanded[0]) overflow[1](node.scrollHeight > node.clientHeight + 1);
-        }
-        measure();
-        var observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
-        if (observer) observer.observe(node);
-        return function() {
-          if (observer) observer.disconnect();
-        };
-      }, [text, expanded[0], mode[0]]);
-      if (!text.trim()) return null;
-      return h2(
-        "section",
-        { className: "wb-body-section wb-description", "aria-labelledby": labelId },
-        h2(
-          "div",
-          { className: "wb-body-heading" },
-          h2("span", { id: labelId, className: "wb-body-label" }, t.desc),
-          h2(BodyMode, { label: t.desc, mode: mode[0], onChange: mode[1], t, Icon: props.Icon || BodyIcon })
-        ),
-        h2(
-          "div",
-          { className: "wb-desc" },
-          h2(
-            "div",
-            { ref, className: "wb-desc-text" + (expanded[0] ? "" : " wb-desc-clamped") },
-            h2(DescBody, { text, mode: mode[0], keyword: props.keyword })
-          ),
-          overflow[0] || expanded[0] ? h2("button", {
-            type: "button",
-            className: "wb-desc-toggle",
-            "aria-expanded": expanded[0],
-            onClick: function() {
-              expanded[1](!expanded[0]);
-            }
-          }, props.lang === "en" ? expanded[0] ? "Collapse" : "Expand" : expanded[0] ? "收起" : "展开") : null
-        )
-      );
-    }
-    module2.exports = { css, Description };
-  }
-});
-
-// packages/addons/lib/filter-checklist.cjs
-var require_filter_checklist = __commonJS({
-  "packages/addons/lib/filter-checklist.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var h2 = React.createElement;
-    var NEAR = 24;
-    function nearBottom(el, threshold) {
-      if (!el) return false;
-      var gap = Number(threshold);
-      if (!isFinite(gap) || gap < 0) gap = NEAR;
-      return el.scrollTop + el.clientHeight >= el.scrollHeight - gap;
-    }
-    function FilterChecklist(props) {
-      var items = props.items || [];
-      var selected = props.selected || [];
-      var disabled = props.disabled === true;
-      var loading = props.loading === true;
-      var hasMore = props.hasMore === true;
-      var query = props.query || "";
-      var total = typeof props.total === "number" ? props.total : items.length;
-      var title = props.title || "全部";
-      var selectedText = props.selectedText || "已选";
-      var clearText = props.clearText || "清空";
-      var searchPlaceholder = props.searchPlaceholder || "搜索";
-      var emptyText = props.emptyText || "暂无数据";
-      var noMatchText = props.noMatchText || "没有匹配项";
-      var loadingText = props.loadingText || "加载中…";
-      var noMoreText = typeof props.noMoreText === "string" ? props.noMoreText : "没有更多";
-      var onToggle = props.onToggle || function() {
-      };
-      var onQuery = props.onQuery || function() {
-      };
-      var onLoadMore = props.onLoadMore;
-      var onClear = props.onClear || function() {
-      };
-      var onSelectAll = typeof props.onSelectAll === "function" ? props.onSelectAll : null;
-      var selectAllText = props.selectAllText || "全选";
-      var single = props.mode === "single";
-      var disabledIds = Array.isArray(props.disabledIds) ? props.disabledIds.map(String) : [];
-      var hideClear = props.hideClear === true;
-      var selectedSuffix = props.selectedSuffix || "";
-      var rowDisabled = function(id) {
-        return disabled || disabledIds.indexOf(String(id)) >= 0;
-      };
-      var onPick = typeof props.onPick === "function" ? props.onPick : onToggle;
-      function toggle(id) {
-        if (disabled) return;
-        onToggle(id);
-      }
-      function scroll(e) {
-        if (disabled || loading || !hasMore || !onLoadMore) return;
-        if (nearBottom(e.currentTarget)) onLoadMore();
-      }
-      var head = h2(
-        "div",
-        { className: "wbck-head" },
-        h2("span", { className: "wbck-grow" }, title + (total ? " · " + total : "")),
-        !single && selected.length ? h2("span", { className: "wbck-sel" }, selectedText + " " + selected.length + selectedSuffix) : null,
-        !single && onSelectAll ? h2("button", {
-          type: "button",
-          className: "wbck-all",
-          title: selectAllText,
-          disabled,
-          onClick: function() {
-            if (disabled) return;
-            onSelectAll();
-          }
-        }, selectAllText) : null,
-        !single && !hideClear && (selected.length || query) ? h2("button", {
-          type: "button",
-          className: "wbck-clear",
-          title: clearText,
-          disabled,
-          onClick: function() {
-            if (disabled) return;
-            onClear();
-          }
-        }, clearText) : null
-      );
-      var body;
-      if (!items.length) {
-        body = h2("div", { className: "wbck-note", role: "status" }, loading ? loadingText : query ? noMatchText : emptyText);
-      } else {
-        body = items.map(function(x) {
-          var on = selected.indexOf(String(x.id)) >= 0;
-          if (single) {
-            return h2(
-              "button",
-              {
-                key: x.id,
-                type: "button",
-                role: "radio",
-                "aria-checked": on ? "true" : "false",
-                className: "wbck-opt" + (on ? " is-on" : ""),
-                disabled,
-                onClick: function() {
-                  if (disabled) return;
-                  onPick(x.id);
-                }
-              },
-              h2("span", { className: "wbck-nm", title: x.name }, x.name),
-              x.meta ? h2("span", { className: "wbck-meta" }, x.meta) : null
-            );
-          }
-          return h2(
-            "label",
-            { key: x.id, className: "wbck-opt" + (on ? " is-on" : "") },
-            h2("input", {
-              type: "checkbox",
-              checked: on,
-              disabled: rowDisabled(x.id),
-              onChange: function() {
-                toggle(x.id);
-              }
-            }),
-            x.dot ? h2("span", {
-              className: "wbck-dot",
-              style: { background: x.dot },
-              "aria-hidden": "true"
-            }) : null,
-            h2("span", { className: "wbck-nm", title: x.name }, x.name),
-            x.meta ? h2("span", { className: "wbck-meta" }, x.meta) : null
-          );
-        });
-        var more = loading ? loadingText : hasMore ? "" : noMoreText;
-        if (more) body = body.concat([h2("div", { key: "__more", className: "wbck-more", role: "status" }, more)]);
-      }
-      return h2(
-        "div",
-        { className: "wbck", "data-role": "checklist" },
-        h2(
-          "div",
-          { className: "wbck-search" },
-          h2("input", {
-            type: "search",
-            autoFocus: props.autoFocus !== false,
-            className: "wbck-input",
-            placeholder: searchPlaceholder,
-            "aria-label": searchPlaceholder,
-            value: query,
-            disabled,
-            onChange: function(e) {
-              onQuery(e.target.value);
-            }
-          })
-        ),
-        props.beforeHead || null,
-        head,
-        h2("div", {
-          className: "wbck-list",
-          onScroll: scroll,
-          role: single ? "radiogroup" : void 0,
-          "aria-label": single ? props.groupLabel || searchPlaceholder : void 0,
-          "aria-busy": loading ? "true" : "false"
-        }, body)
-      );
-    }
-    module2.exports = FilterChecklist;
-    module2.exports.nearBottom = nearBottom;
-  }
-});
-
-// packages/addons/lib/filter-checklist-styles.cjs
-var require_filter_checklist_styles = __commonJS({
-  "packages/addons/lib/filter-checklist-styles.cjs"(exports2, module2) {
-    "use strict";
-    module2.exports = [
-      ".wbck{display:flex;flex-direction:column;min-width:0}",
-      ".wbck-search{padding:0 0 6px}",
-      ".wbck-input{width:100%;box-sizing:border-box;font:inherit;font-size:12.5px;padding:6px 9px;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-surface);color:inherit}",
-      ".wbck-input:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
-      ".wbck-input:disabled{opacity:.6;cursor:not-allowed}",
-      ".wbck-head{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--wb-muted);padding:2px 4px 7px}",
-      ".wbck-grow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      ".wbck-sel{flex:none;color:var(--wb-accent)}",
-      ".wbck-clear{appearance:none;flex:none;border:0;background:transparent;color:inherit;border-radius:4px;margin:0;padding:3px 5px;font:inherit;font-size:11.5px;line-height:1;cursor:pointer;opacity:.75}",
-      ".wbck-clear:hover:enabled{opacity:1;background:color-mix(in srgb, currentColor 8%, transparent)}",
-      ".wbck-clear:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
-      ".wbck-clear:disabled{opacity:.4;cursor:not-allowed}",
-      // 「全选」与「清空」同一外形：两者都是头部的小号文字按钮，只靠位置区分。
-      ".wbck-all{appearance:none;flex:none;border:0;background:transparent;color:inherit;border-radius:4px;margin:0;padding:3px 5px;font:inherit;font-size:11.5px;line-height:1;cursor:pointer;opacity:.75}",
-      ".wbck-all:hover:enabled{opacity:1;background:color-mix(in srgb, currentColor 8%, transparent)}",
-      ".wbck-all:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
-      ".wbck-all:disabled{opacity:.4;cursor:not-allowed}",
-      ".wbck-list{max-height:220px;overflow:auto;overscroll-behavior:contain;border:1px solid var(--wb-border);border-radius:10px;padding:2px}",
-      ".wbck-opt{display:flex;align-items:center;gap:7px;padding:6px;border-radius:6px;font-size:12.5px;cursor:pointer}",
-      ".wbck-opt:hover{background:color-mix(in srgb, currentColor 7%, transparent)}",
-      ".wbck-opt.is-on{background:color-mix(in srgb, var(--wb-accent) 10%, transparent)}",
-      ".wbck-opt input{margin:0;flex:none;accent-color:var(--wb-accent)}",
-      // 单选变体用 button 渲染（role="radio"），这里把浏览器默认按钮样式清掉，视觉与多选行一致。
-      '.wbck-opt[role="radio"]{appearance:none;width:100%;box-sizing:border-box;border:0;background:transparent;color:inherit;font:inherit;text-align:left}',
-      '.wbck-opt[role="radio"]:disabled{opacity:.55;cursor:not-allowed}',
-      '.wbck-opt[role="radio"]:focus-visible{outline:2px solid var(--wb-accent);outline-offset:-2px}',
-      ".wbck-dot{flex:none;width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1px color-mix(in srgb, currentColor 18%, transparent)}",
-      ".wbck-nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      ".wbck-meta{margin-left:auto;flex:none;font-size:11.5px;color:var(--wb-muted)}",
-      ".wbck-note{font-size:12px;color:var(--wb-muted);padding:8px 6px}",
-      ".wbck-more{font-size:11px;color:var(--wb-muted);text-align:center;padding:6px 0 2px;opacity:.8}",
-      ":where([data-wb-lt760]) .wbck-list{max-height:200px}"
-    ];
-  }
-});
-
-// packages/addons/lib/inject-styles.cjs
-var require_inject_styles = __commonJS({
-  "packages/addons/lib/inject-styles.cjs"(exports2, module2) {
-    "use strict";
-    function toCss(value) {
-      var v = typeof value === "function" ? value() : value;
-      if (Array.isArray(v)) return v.filter(Boolean).join("\n");
-      if (v === null || v === void 0) return "";
-      return String(v);
-    }
-    module2.exports = function injectStyles(options) {
-      var opts = options || {};
-      var css = toCss(opts.css);
-      if (typeof document === "undefined" || !document.head) return "";
-      var id = opts.id;
-      var old = id ? document.getElementById(id) : null;
-      if (old) {
-        if (old.textContent !== css) old.textContent = css;
-        return css;
-      }
-      var style = document.createElement("style");
-      if (id) style.id = id;
-      if (opts.addon) style.setAttribute("data-wb-addon", opts.addon);
-      style.textContent = css;
-      document.head.appendChild(style);
-      return css;
-    };
-    module2.exports.toCss = toCss;
-  }
-});
-
-// packages/addons/lib/list-pager.cjs
-var require_list_pager = __commonJS({
-  "packages/addons/lib/list-pager.cjs"(exports2, module2) {
-    "use strict";
-    function pageCount(total, pageSize) {
-      var size = Math.max(1, Number(pageSize) || 1);
-      var rest = Math.max(0, Number(total) || 0);
-      return Math.max(1, Math.ceil(rest / size));
-    }
-    function clampPage(page, total, pageSize) {
-      var pages = pageCount(total, pageSize);
-      var n = Number(page) || 1;
-      if (n < 1) return 1;
-      if (n > pages) return pages;
-      return n;
-    }
-    function pageSlice(list, page, pageSize) {
-      var rows = list || [];
-      var size = Math.max(1, Number(pageSize) || 1);
-      var p = clampPage(page, rows.length, size);
-      return rows.slice((p - 1) * size, p * size);
-    }
-    function ListPager(props) {
-      var h2 = props.h;
-      var prefix = props.prefix || "wbp";
-      var total = Math.max(0, Number(props.total) || 0);
-      var size = Math.max(1, Number(props.pageSize) || 10);
-      var page = clampPage(props.page, total, size);
-      var pages = pageCount(total, size);
-      var from = total ? (page - 1) * size + 1 : 0;
-      var to = Math.min(total, page * size);
-      var label = props.label || "列表";
-      var info = "第 " + page + "/" + pages + " 页" + (total ? " · " + from + "–" + to + " / " + total : "");
-      function go(next) {
-        var p = clampPage(next, total, size);
-        if (p !== page && props.onChange) props.onChange(p);
-      }
-      return h2(
-        "div",
-        { className: prefix + "-pager" + (props.className ? " " + props.className : "") },
-        h2("button", {
-          type: "button",
-          className: prefix + "-pager-btn",
-          disabled: page <= 1,
-          "aria-label": "上一页",
-          onClick: function() {
-            go(page - 1);
-          }
-        }, props.prevText || "‹ 上一页"),
-        h2("span", { className: prefix + "-pager-info", "aria-live": "polite", "aria-label": label + "分页" }, info),
-        h2("button", {
-          type: "button",
-          className: prefix + "-pager-btn",
-          disabled: page >= pages,
-          "aria-label": "下一页",
-          onClick: function() {
-            go(page + 1);
-          }
-        }, props.nextText || "下一页 ›")
-      );
-    }
-    module2.exports = ListPager;
-    module2.exports.pageCount = pageCount;
-    module2.exports.clampPage = clampPage;
-    module2.exports.pageSlice = pageSlice;
-    module2.exports.styles = ".wbp-pager{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px solid var(--wb-line)}.wbp-pager-btn{appearance:none;border:1px solid var(--wb-border);background:var(--wb-surface);color:inherit;font:inherit;font-size:12px;line-height:1.4;padding:4px 10px;border-radius:8px;cursor:pointer;white-space:nowrap}.wbp-pager-btn:hover:not(:disabled){border-color:color-mix(in srgb,var(--wb-accent) 45%,var(--wb-border));background:color-mix(in srgb,var(--wb-accent) 6%,var(--wb-surface))}.wbp-pager-btn:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}.wbp-pager-btn:disabled{opacity:.45;cursor:not-allowed}.wbp-pager-info{font-size:11.5px;color:var(--wb-muted);white-space:nowrap}";
-  }
-});
-
-// packages/addons/lib/search-picker.cjs
-var require_search_picker = __commonJS({
-  "packages/addons/lib/search-picker.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var h2 = React.createElement;
-    var FilterChecklist = require_filter_checklist();
-    var DEFAULT_TEXTS = {
-      all: "全部",
-      selected: "已选",
-      clear: "清空",
-      searchPlaceholder: "搜索",
-      empty: "暂无数据",
-      noMatch: "没有匹配项",
-      loading: "加载中…",
-      noMore: "没有更多",
-      selectAll: "全选"
-    };
-    function asText(x) {
-      return String(x == null ? "" : x).toLowerCase();
-    }
-    function filterLocal(items, query) {
-      var q = String(query || "").trim();
-      if (!q) return items;
-      var needle = asText(q);
-      return items.filter(function(x) {
-        return asText(x.name).indexOf(needle) >= 0 || asText(x.meta).indexOf(needle) >= 0;
-      });
-    }
-    function useRemoteSource(conf) {
-      var RT = conf.React || React;
-      var open = conf.open;
-      var query = conf.query;
-      var fetchPage = conf.fetchPage;
-      var pageSize = conf.pageSize;
-      var debounce = conf.debounce;
-      var dedupe = conf.dedupe;
-      var mapPage = conf.mapPage;
-      var reloadKey = conf.reloadKey;
-      var rowsS = RT.useState([]);
-      var totalS = RT.useState(0);
-      var pageS = RT.useState(0);
-      var moreS = RT.useState(false);
-      var loadS = RT.useState(false);
-      var seq = RT.useRef ? RT.useRef(0) : { current: 0 };
-      function load(q, pageNumber, append) {
-        var mine = ++seq.current;
-        loadS[1](true);
-        return Promise.resolve(fetchPage(q, pageNumber)).then(function(raw) {
-          if (mine !== seq.current) return;
-          loadS[1](false);
-          var next = mapPage ? mapPage(raw, pageNumber) : raw || {};
-          var list = next.rows || [];
-          rowsS[1](function(prev) {
-            if (!append) return list;
-            var joined = dedupe === false ? prev.concat(list) : prev.concat(list);
-            if (dedupe === false) return joined;
-            var seen = {};
-            return joined.filter(function(x) {
-              var key = String(x.id);
-              if (seen[key]) return false;
-              seen[key] = true;
-              return true;
-            });
-          });
-          totalS[1](typeof next.total === "number" ? next.total : list.length);
-          pageS[1](next.page || pageNumber);
-          moreS[1](!!next.hasMore);
-        }).catch(function() {
-          if (mine === seq.current) loadS[1](false);
-        });
-      }
-      RT.useEffect(
-        function() {
-          if (!open) return void 0;
-          var timer = setTimeout(
-            function() {
-              load(query, 1, false);
-            },
-            query ? debounce : 0
-          );
-          return function() {
-            clearTimeout(timer);
-          };
-        },
-        [open, query, reloadKey]
-      );
-      return {
-        rows: rowsS[0],
-        total: totalS[0],
-        page: pageS[0],
-        hasMore: moreS[0],
-        loading: loadS[0],
-        loadQuery: load,
-        reset: function() {
-          seq.current += 1;
-          rowsS[1]([]);
-          totalS[1](0);
-          pageS[1](0);
-          moreS[1](false);
-          loadS[1](false);
-        }
-      };
-    }
-    function SearchPicker(props) {
-      var RT = props.React || React;
-      var texts = Object.assign({}, DEFAULT_TEXTS, props.texts || {});
-      var classes = props.classes || {};
-      var mode = props.mode === "single" ? "single" : "multi";
-      var disabled = props.disabled === true;
-      var selected = (props.selected || []).map(String);
-      var items = props.items || null;
-      var fetchPage = props.fetchPage || null;
-      var pageSize = props.pageSize || 20;
-      var debounce = props.debounce === void 0 ? 200 : props.debounce;
-      var allItems = items || [];
-      var openS = RT.useState(false);
-      var open = openS[0];
-      var queryS = RT.useState("");
-      var query = queryS[0];
-      var boxRef = RT.useRef ? RT.useRef(null) : { current: null };
-      var remote = fetchPage ? useRemoteSource({
-        React: RT,
-        open,
-        query,
-        fetchPage,
-        pageSize,
-        debounce,
-        dedupe: props.dedupe,
-        mapPage: props.mapPage,
-        reloadKey: props.reloadKey
-      }) : null;
-      var rows = remote ? remote.rows : filterLocal(allItems, query);
-      var loading = remote ? remote.loading : false;
-      var total = remote ? remote.total : rows.length;
-      var hasMore = remote ? remote.hasMore : false;
-      RT.useEffect(function() {
-        if (!open || typeof document === "undefined") return void 0;
-        function onDown(e) {
-          var box = boxRef.current;
-          if (box && !box.contains(e.target)) openS[1](false);
-        }
-        function onKey(e) {
-          if (e.key === "Escape") openS[1](false);
-        }
-        document.addEventListener("mousedown", onDown);
-        document.addEventListener("keydown", onKey);
-        return function() {
-          document.removeEventListener("mousedown", onDown);
-          document.removeEventListener("keydown", onKey);
-        };
-      }, [open]);
-      function commit(next) {
-        if (props.onChange) props.onChange(next);
-      }
-      function toggle(id) {
-        if (disabled) return;
-        var key = String(id);
-        if (mode === "single") {
-          openS[1](false);
-          if (props.onPick) props.onPick(key, rowOf(key));
-          commit([key]);
-          return;
-        }
-        var next = selected.slice();
-        var i = next.indexOf(key);
-        if (i >= 0) next.splice(i, 1);
-        else next.push(key);
-        commit(next);
-      }
-      function rowOf(id) {
-        var hit = rows.filter(function(x) {
-          return String(x.id) === String(id);
-        })[0];
-        if (hit) return hit;
-        return (allItems || []).filter(function(x) {
-          return String(x.id) === String(id);
-        })[0] || null;
-      }
-      var label = props.label || texts.all;
-      var caret = props.caret === void 0 ? "▾" : props.caret;
-      var count = selected.length;
-      var chips = props.renderSelected ? props.renderSelected({ ids: selected, toggle, nameOf: props.nameOf || rowOf, texts }) : null;
-      return h2(
-        "div",
-        { className: classes.root, ref: boxRef },
-        h2(
-          "button",
-          {
-            type: "button",
-            className: classes.btn + (count ? " " + (classes.btnOn || "is-on") : ""),
-            "aria-haspopup": "dialog",
-            "aria-expanded": open ? "true" : "false",
-            disabled,
-            onClick: function(e) {
-              if (props.stopPropagation) e.stopPropagation();
-              openS[1](!open);
-            }
-          },
-          props.icon ? props.icon : null,
-          label + (count ? " · " + count : ""),
-          typeof caret === "function" ? caret : caret
-        ),
-        chips,
-        open ? h2(
-          "div",
-          {
-            className: classes.menu,
-            role: props.menuRole,
-            style: props.menuStyle,
-            onClick: props.stopPropagation ? function(e) {
-              e.stopPropagation();
-            } : void 0
-          },
-          h2(FilterChecklist, {
-            mode,
-            items: rows,
-            selected,
-            onToggle: toggle,
-            onPick: toggle,
-            query,
-            onQuery: queryS[1],
-            title: props.title || label,
-            total,
-            selectedText: texts.selected,
-            clearText: texts.clear,
-            onClear: function() {
-              commit([]);
-              queryS[1]("");
-            },
-            onSelectAll: props.selectAll ? function() {
-              var pool = remote ? rows : allItems;
-              commit(pool.map(function(x) {
-                return String(x.id);
-              }));
-            } : null,
-            selectAllText: texts.selectAll,
-            searchPlaceholder: texts.searchPlaceholder,
-            loading,
-            hasMore,
-            onLoadMore: remote ? function() {
-              remote.loadQuery(query, (remote.page || 1) + 1, true);
-            } : void 0,
-            emptyText: texts.empty,
-            noMatchText: texts.noMatch,
-            loadingText: texts.loading,
-            noMoreText: texts.noMore,
-            groupLabel: props.title || label,
-            autoFocus: props.autoFocus,
-            beforeHead: props.beforeHead || null
-          }),
-          props.footer || null
-        ) : null
-      );
-    }
-    module2.exports = SearchPicker;
-    module2.exports.filterLocal = filterLocal;
-    module2.exports.DEFAULT_TEXTS = DEFAULT_TEXTS;
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eye-off.mjs
-var eye_off_exports = {};
-__export(eye_off_exports, {
-  __iconData: () => __iconData62,
-  default: () => EyeOff
-});
-var __iconData62, EyeOff;
-var init_eye_off = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eye-off.mjs"() {
-    init_createLucideIcon();
-    __iconData62 = {
-      name: "eye-off",
-      size: 24,
-      node: [
-        [
-          "path",
-          {
-            d: "M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49",
-            key: "ct8e1f"
-          }
-        ],
-        ["path", { d: "M14.084 14.158a3 3 0 0 1-4.242-4.242", key: "151rxh" }],
-        [
-          "path",
-          {
-            d: "M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143",
-            key: "13bj9a"
-          }
-        ],
-        ["path", { d: "m2 2 20 20", key: "1ooewy" }]
-      ]
-    };
-    __iconData62.node;
-    EyeOff = createLucideIcon(__iconData62);
-  }
-});
-
-// packages/addons/lib/secret-field.cjs
-var require_secret_field = __commonJS({
-  "packages/addons/lib/secret-field.cjs"(exports2, module2) {
-    "use strict";
-    var Eye2 = (init_eye(), __toCommonJS(eye_exports)).default;
-    var EyeOff2 = (init_eye_off(), __toCommonJS(eye_off_exports)).default;
-    function SecretField(props) {
-      var h2 = props.h;
-      var show = Boolean(props.show);
-      var label = show ? props.hideLabel || "隐藏明文" : props.showLabel || "显示明文";
-      var Ico = show ? EyeOff2 : Eye2;
-      function toggle(e) {
-        e.preventDefault();
-        e.stopPropagation();
-        var box = e.currentTarget && e.currentTarget.parentNode;
-        if (props.onToggle) props.onToggle();
-        var input = box && box.querySelector ? box.querySelector("input, textarea") : null;
-        if (!input || !input.focus) return;
-        input.focus();
-        var end = String(input.value == null ? "" : input.value).length;
-        if (input.setSelectionRange) {
-          try {
-            input.setSelectionRange(end, end);
-          } catch (err) {
-          }
-        }
-      }
-      var shared = {
-        className: props.inputClassName || void 0,
-        id: props.id || void 0,
-        name: props.name || void 0,
-        autoComplete: props.autoComplete || "new-password",
-        autoFocus: props.autoFocus ? true : void 0,
-        spellCheck: false,
-        disabled: props.disabled ? true : void 0,
-        readOnly: props.readOnly ? true : void 0,
-        "aria-label": props.ariaLabel || void 0,
-        value: props.value == null ? "" : props.value,
-        placeholder: props.placeholder || void 0,
-        onChange: function(e) {
-          if (props.onChange) props.onChange(e.target.value);
-        },
-        onKeyDown: props.onKeyDown || void 0
-      };
-      var control = props.multiline ? h2("textarea", Object.assign({ rows: props.rows || 6 }, shared)) : h2("input", Object.assign({ type: show ? "text" : "password" }, shared));
-      return h2(
-        "div",
-        { className: "wb-secret-field" + (props.className ? " " + props.className : "") },
-        control,
-        h2("button", {
-          type: "button",
-          className: "wb-eye",
-          title: label,
-          "aria-label": label,
-          "aria-pressed": show ? "true" : "false",
-          tabIndex: props.disabled ? -1 : void 0,
-          onClick: toggle
-        }, h2(Ico, { size: 15, strokeWidth: 2, "aria-hidden": "true" }))
-      );
-    }
-    module2.exports = SecretField;
-  }
-});
-
-// packages/addons/lib/sheet.cjs
-var require_sheet = __commonJS({
-  "packages/addons/lib/sheet.cjs"(exports2, module2) {
-    "use strict";
-    var CLOSE_DISTANCE = 96;
-    var CLOSE_VELOCITY = 0.5;
-    var EXPAND_DISTANCE = 48;
-    var SNAP_COLLAPSED = "50dvh";
-    var SNAP_EXPANDED = "92dvh";
-    var STYLES = [
-      ".wbsheet{position:relative;display:flex;flex-direction:column;min-height:0;width:100%;background:var(--wb-card);color:var(--wb-text);border-radius:14px 14px 0 0;box-shadow:0 -6px 24px color-mix(in oklab,var(--wb-text,currentColor) 16%,transparent);transition:height .16s ease}",
-      '.wbsheet[data-dragging="1"]{transition:none}',
-      ".wbsheet-grip{flex:none;display:flex;justify-content:center;align-items:center;height:22px;cursor:grab;touch-action:none;background:transparent;border:0;padding:0;width:100%}",
-      ".wbsheet-grip::before{content:'';width:36px;height:4px;border-radius:2px;background:var(--wb-line)}",
-      ".wbsheet-grip:focus-visible{outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent)}",
-      ".wbsheet-head{flex:none;display:flex;align-items:center;gap:8px;padding:0 14px 8px}",
-      ".wbsheet-title{flex:1;min-width:0;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      ".wbsheet-close{flex:none;width:32px;height:32px;border-radius:8px;border:0;background:transparent;color:var(--wb-muted);font:inherit;font-size:17px;cursor:pointer}",
-      ".wbsheet-close:hover,.wbsheet-close:focus-visible{background:var(--wb-surface);color:var(--wb-text);outline:0}",
-      ".wbsheet-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 14px}",
-      ".wbsheet-foot{flex:none;display:flex;gap:8px;align-items:center;padding:10px 14px calc(10px + var(--wb-safe-bottom,0px));border-top:1px solid var(--wb-line)}",
-      "@media (prefers-reduced-motion: reduce){.wbsheet{transition:none}}"
-    ].join("\n");
-    function sheetDrag(input) {
-      var dy = Number(input && input.dy) || 0;
-      var velocity = Number(input && input.velocity) || 0;
-      var expanded = !!(input && input.expanded);
-      var closeDistance = Number(input && input.closeDistance) > 0 ? Number(input.closeDistance) : CLOSE_DISTANCE;
-      var closeVelocity = Number(input && input.closeVelocity) > 0 ? Number(input.closeVelocity) : CLOSE_VELOCITY;
-      var expandDistance = Number(input && input.expandDistance) > 0 ? Number(input.expandDistance) : EXPAND_DISTANCE;
-      if (dy > closeDistance || velocity > closeVelocity) return { action: "close", expanded: false };
-      if (dy < -expandDistance && !expanded) return { action: "expand", expanded: true };
-      if (dy > expandDistance && expanded) return { action: "collapse", expanded: false };
-      return { action: "none", expanded };
-    }
-    function sheetHeight(expanded) {
-      return expanded ? SNAP_EXPANDED : SNAP_COLLAPSED;
-    }
-    function SheetSurface(props) {
-      var h2 = props.h;
-      var React = props.React;
-      var state = React.useState(!!props.expanded);
-      var expanded = state[0];
-      var setExpanded = state[1];
-      var startRef = React.useRef ? React.useRef(null) : { current: null };
-      var dragState = React.useState(null);
-      var drag = dragState[0];
-      var setDrag = dragState[1];
-      React.useEffect(function() {
-        if (props.expanded !== void 0 && props.expanded !== expanded) setExpanded(!!props.expanded);
-      }, [props.expanded]);
-      function onPointerDown(event) {
-        if (props.draggable === false) return;
-        if (event.pointerType === "mouse" && event.button !== 0) return;
-        event.preventDefault();
-        startRef.current = { y: event.clientY, lastY: event.clientY, lastAt: Date.now() };
-        setDrag({ dy: 0, velocity: 0 });
-        var target = event.currentTarget;
-        if (target && typeof target.setPointerCapture === "function") {
-          try {
-            target.setPointerCapture(event.pointerId);
-          } catch (error) {
-          }
-        }
-      }
-      function onPointerMove(event) {
-        var st = startRef.current;
-        if (!st || !drag) return;
-        var now = Date.now();
-        var dt = now - st.lastAt;
-        var velocity = dt > 0 ? (event.clientY - st.lastY) / dt : 0;
-        st.lastY = event.clientY;
-        st.lastAt = now;
-        var dy = event.clientY - st.y;
-        setDrag({ dy, velocity });
-      }
-      function onPointerUp() {
-        if (!drag) return;
-        var outcome = sheetDrag({ dy: drag.dy, velocity: drag.velocity, expanded });
-        startRef.current = null;
-        setDrag(null);
-        if (outcome.action === "close") {
-          if (typeof props.onClose === "function") props.onClose();
-          return;
-        }
-        if (outcome.action === "expand" || outcome.action === "collapse") {
-          setExpanded(outcome.expanded);
-          if (typeof props.onExpanded === "function") props.onExpanded(outcome.expanded);
-        }
-      }
-      var offset = drag ? drag.dy > 0 ? Math.min(drag.dy, 320) : Math.max(drag.dy, -24) : 0;
-      return h2("section", {
-        className: "wbsheet",
-        "data-dragging": drag ? "1" : "0",
-        style: Object.assign({ height: sheetHeight(expanded), maxHeight: SNAP_EXPANDED, transform: offset ? "translateY(" + Math.round(offset) + "px)" : "none" }, props.style)
-      }, [
-        h2("button", {
-          key: "grip",
-          type: "button",
-          className: "wbsheet-grip",
-          "aria-label": expanded ? "收起抽屉" : "撑开抽屉",
-          onPointerDown,
-          onPointerMove,
-          onPointerUp,
-          onPointerCancel: onPointerUp,
-          onKeyDown: function(event) {
-            if (event.key !== "Enter" && event.key !== " ") return;
-            event.preventDefault();
-            setExpanded(!expanded);
-          },
-          onClick: props.draggable === false ? function() {
-            setExpanded(!expanded);
-          } : void 0
-        }),
-        props.title || props.onClose ? h2("div", { className: "wbsheet-head", key: "head" }, [
-          h2("div", { className: "wbsheet-title", key: "title" }, props.title || ""),
-          props.headExtra || null,
-          typeof props.onClose === "function" ? h2("button", { key: "close", type: "button", className: "wbsheet-close", "aria-label": "关闭", onClick: props.onClose }, "×") : null
-        ]) : null,
-        h2("div", { className: "wbsheet-body", key: "body" }, props.children),
-        props.footer ? h2("div", { className: "wbsheet-foot", key: "foot" }, props.footer) : null
-      ]);
-    }
-    module2.exports = {
-      styles: STYLES,
-      CLOSE_DISTANCE,
-      CLOSE_VELOCITY,
-      EXPAND_DISTANCE,
-      sheetDrag,
-      sheetHeight,
-      SheetSurface
-    };
-  }
-});
-
-// packages/addons/lib/stats-charts.cjs
-var require_stats_charts = __commonJS({
-  "packages/addons/lib/stats-charts.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var h2 = React.createElement;
-    var DP = require_date_picker();
-    var COLORS = [
-      "var(--dsw-alias-state-business-primary)",
-      "var(--dsw-alias-state-success-primary)",
-      "var(--dsw-alias-state-warn-primary)",
-      "var(--dsw-alias-state-error-primary)",
-      "var(--dsw-alias-state-done-primary)",
-      "var(--dsw-alias-state-idle-primary)"
-    ];
-    function css(prefix, extra) {
-      return [
-        ".@-stats{display:flex;flex-direction:column;gap:14px;padding:4px 2px 24px;color:var(--dsw-alias-label-primary)}",
-        ".@-stoolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
-        ".@-seg{display:inline-flex;border:1px solid var(--dsw-alias-border-l2);border-radius:9px;overflow:hidden;background:var(--dsw-alias-bg-layer-1)}",
-        ".@-seg button{appearance:none;border:0;background:transparent;color:var(--dsw-alias-label-secondary);font-size:12px;padding:6px 10px;cursor:pointer;white-space:nowrap}",
-        ".@-seg button.@-on{background:var(--dsw-alias-brand-primary);color:var(--dsw-alias-label-primary-inverted)}",
-        ".@-range{display:inline-flex;align-items:center;gap:4px}",
-        ".@-date{appearance:none;border:0;background:transparent;color:var(--dsw-alias-label-secondary);font-family:inherit;font-size:12px;padding:4px 2px;width:116px;outline:none}",
-        ".@-date::-webkit-calendar-picker-indicator{opacity:.55;cursor:pointer}",
-        ".@-dash{color:var(--dsw-alias-label-tertiary);font-size:12px}",
-        ".@-clear{appearance:none;border:0;background:transparent;color:var(--dsw-alias-label-tertiary);font-size:14px;line-height:1;padding:2px 4px;cursor:pointer;border-radius:4px}",
-        ".@-clear:hover{color:var(--dsw-alias-state-error-primary);background:var(--dsw-alias-bg-skeleton)}",
-        ".@-hint{font-size:11px;color:var(--dsw-alias-state-error-primary);white-space:nowrap}",
-        ".@-ghost{appearance:none;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary);border-radius:8px;font-size:12px;padding:6px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font-family:inherit}",
-        ".@-ghost:disabled{opacity:.6;cursor:progress}",
-        ".@-ico{display:block;flex:none}",
-        // 12px×1.35 行高约 16px，14px 图标抬 1px 与文字中线对齐；标签折行时图标停在首行。
-        ".@-kpi-l .@-ico{opacity:.7;margin-top:1px}",
-        ".@-ghost:hover{border-color:var(--dsw-alias-brand-primary);color:var(--dsw-alias-brand-primary)}",
-        ".@-muted{color:var(--dsw-alias-label-tertiary);font-size:12px}",
-        ".@-sgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}",
-        ".@-scard{grid-column:span 6;min-width:0;background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);border-radius:12px;padding:14px 16px}",
-        ".@-span-3{grid-column:span 3}.@-span-4{grid-column:span 4}.@-span-6{grid-column:span 6}.@-span-8{grid-column:span 8}.@-span-12{grid-column:span 12}",
-        ".@-chead{display:flex;align-items:baseline;gap:8px;margin-bottom:10px;flex-wrap:wrap}",
-        ".@-ctitle{font-size:13px;font-weight:600;color:var(--dsw-alias-label-primary)}",
-        ".@-cnote{font-size:11px;color:var(--dsw-alias-label-tertiary)}",
-        ".@-kpis{grid-column:span 12;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}",
-        ".@-kpi{background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);border-radius:12px;padding:12px 14px;min-width:0}",
-        // 图标与 label 首行对齐：align-items:flex-start 让标签折行时图标停在首行，
-        // 不再浮在两行中间（窄档 320/390 两列、三列时最常见的「错位」）。
-        ".@-kpi-l{font-size:12px;color:var(--dsw-alias-label-tertiary);display:flex;align-items:flex-start;gap:6px;min-width:0;line-height:1.35}",
-        ".@-kpi-v{font-size:26px;line-height:1.25;font-weight:650;margin-top:4px;font-variant-numeric:tabular-nums}",
-        ".@-kpi-u{font-size:12px;font-weight:400;color:var(--dsw-alias-label-tertiary);margin-left:3px}",
-        ".@-kpi-h{font-size:11px;color:var(--dsw-alias-label-tertiary);margin-top:3px}",
-        // tone 用独立命名空间（@-kpi-tone-*）：早先直接拼成 .@-warn / .@-ok，
-        // 与「警示条」.@-warn 的 grid-column:span 12 撞名，KPI 卡在网格里被撑成整行并造出隐式列。
-        ".@-kpi.@-kpi-tone-danger .@-kpi-v{color:var(--dsw-alias-state-error-primary)}",
-        ".@-kpi.@-kpi-tone-warn .@-kpi-v{color:var(--dsw-alias-state-warn-primary)}",
-        ".@-kpi.@-kpi-tone-ok .@-kpi-v{color:var(--dsw-alias-state-success-primary)}",
-        ".@-donut{display:flex;align-items:center;gap:16px;flex-wrap:wrap}",
-        ".@-donut svg{flex:0 0 auto}",
-        // legendBottom 变体：圆环居中、图例移到下方（仅排布细节，不含结构开关语义）
-        ".@-donut.@-donut-bottom{flex-direction:column;align-items:center}",
-        ".@-donut.@-donut-bottom .@-legend{width:100%;min-width:0}",
-        ".@-legend{display:flex;flex-direction:column;gap:7px;min-width:120px;flex:1}",
-        ".@-leg{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--dsw-alias-label-secondary)}",
-        ".@-dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}",
-        ".@-leg b{margin-left:auto;font-weight:600;color:var(--dsw-alias-label-primary);font-variant-numeric:tabular-nums}",
-        ".@-bars{display:flex;flex-direction:column;gap:9px}",
-        ".@-bar{display:grid;grid-template-columns:minmax(72px,1.2fr) 3fr auto;gap:8px;align-items:center;font-size:12px}",
-        ".@-bar-l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dsw-alias-label-secondary)}",
-        ".@-bar-t{display:block;height:8px;border-radius:6px;background:var(--dsw-alias-bg-skeleton);overflow:hidden}",
-        ".@-bar-f{display:block;height:100%;border-radius:6px;background:var(--dsw-alias-state-business-primary);min-width:2px}",
-        ".@-bar-v{font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-primary);font-weight:600;min-width:34px;text-align:right}",
-        ".@-stack{display:flex;flex-direction:column;gap:10px}",
-        ".@-srow-l{font-size:12px;color:var(--dsw-alias-label-secondary);margin-bottom:4px;display:flex}",
-        ".@-srow-l b{margin-left:auto;color:var(--dsw-alias-label-primary);font-variant-numeric:tabular-nums}",
-        ".@-strack{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--dsw-alias-bg-skeleton)}",
-        ".@-seg-f{height:100%}",
-        // 高度含顶部留白，统一按 border-box 计算，柱形像素高度与样式表里的 58px 文字/间距口径一致。
-        ".@-hist{display:flex;align-items:flex-end;gap:8px;height:150px;padding-top:16px;box-sizing:border-box}",
-        ".@-hbar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;min-width:0;height:100%}",
-        // 数值行与标签行固定 16px 行高：柱形高度按「总高 - 16 顶部留白 - 42 文字与间距」换算，避免两端对不上。
-        ".@-hbar-v{font-size:11px;line-height:16px;color:var(--dsw-alias-label-secondary);font-variant-numeric:tabular-nums}",
-        ".@-hbar-f{width:100%;max-width:44px;border-radius:5px 5px 0 0;background:var(--dsw-alias-state-business-primary);min-height:2px}",
-        ".@-hbar-l{font-size:11px;line-height:16px;color:var(--dsw-alias-label-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}",
-        ".@-trend{width:100%;height:auto;display:block}",
-        ".@-tlegend{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-size:11px;color:var(--dsw-alias-label-tertiary)}",
-        ".@-trend-wrap{position:relative}",
-        ".@-trend-hit{fill:transparent}",
-        ".@-trend-slot{fill:transparent;cursor:crosshair}",
-        ".@-trend-cross{stroke:var(--dsw-alias-border-l2);stroke-width:1;stroke-dasharray:3 3}",
-        ".@-tlegend{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:11px;color:var(--dsw-alias-label-tertiary)}",
-        ".@-tleg-item{appearance:none;border:0;background:transparent;color:inherit;font:inherit;display:inline-flex;align-items:center;gap:5px;padding:2px 4px;border-radius:5px;cursor:pointer}",
-        ".@-tleg-item.off{opacity:.45;text-decoration:line-through}",
-        ".@-tleg-item:hover{background:var(--dsw-alias-bg-skeleton)}",
-        ".@-table-scroll{max-width:100%;overflow-x:auto}.@-table{width:100%;border-collapse:collapse;font-size:12px}",
-        ".@-table th{text-align:left;font-weight:500;color:var(--dsw-alias-label-tertiary);padding:6px 8px;border-bottom:1px solid var(--dsw-alias-border-l2);white-space:nowrap}",
-        ".@-table td{padding:7px 8px;border-bottom:1px solid var(--dsw-alias-border-l1);color:var(--dsw-alias-label-secondary);vertical-align:top}",
-        ".@-table tr:last-child td{border-bottom:0}",
-        ".@-table th.@-num,.@-table td.@-num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}",
-        ".@-empty{padding:26px 8px;text-align:center;color:var(--dsw-alias-label-tertiary);font-size:12px}",
-        ".@-err{display:flex;align-items:center;gap:10px;background:color-mix(in srgb,var(--dsw-alias-state-error-primary) 8%,transparent);border:1px solid color-mix(in srgb,var(--dsw-alias-state-error-primary) 30%,transparent);color:var(--dsw-alias-state-error-primary);border-radius:10px;padding:10px 12px;font-size:12px}",
-        ".@-warn{grid-column:span 12;border:1px dashed var(--dsw-alias-state-warn-primary);border-radius:10px;padding:9px 12px;font-size:12px;color:var(--dsw-alias-state-warn-primary);background:color-mix(in srgb,var(--dsw-alias-state-warn-primary) 6%,transparent)}",
-        ".@-sk{height:14px;border-radius:6px;background:var(--dsw-alias-bg-skeleton);margin:7px 0;animation:@-pulse 1.2s ease-in-out infinite}",
-        "@keyframes @-pulse{0%,100%{opacity:.55}50%{opacity:1}}",
-        ":where([data-wb-lt900]) .@-scard{grid-column:span 12}:where([data-wb-lt900]) .@-span-3, :where([data-wb-lt900]) .@-span-4, :where([data-wb-lt900]) .@-span-6, :where([data-wb-lt900]) .@-span-8{grid-column:span 12}:where([data-wb-lt900]) .@-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}",
-        ":where([data-wb-lt600]) .@-stats{padding-bottom:16px}:where([data-wb-lt600]) .@-hist{height:130px}:where([data-wb-lt600]) .@-kpi-v{font-size:22px}:where([data-wb-lt600]) .@-kpi-l{gap:4px}",
-        // 圆环图在 320 档的卡片里等比缩到可用宽度，不横向溢出卡片（短屏档半宽卡只有 ~150px）。
-        ":where([data-wb-lt600]) .@-donut svg{max-width:100%;height:auto}",
-        "@media (prefers-reduced-motion:reduce){.@-sk{animation:none}}"
-      ].concat(extra || []).concat([require_date_picker_styles()(prefix)]).join("\n").replace(/@-/g, prefix + "-");
-    }
-    function primitives(prefix, options) {
-      var opts = options || {};
-      var ICONS = opts.icons || {};
-      var ICO_SIZE = opts.icoSize || 14;
-      var showNote = !!opts.showNote;
-      function ico(name, size) {
-        var C = ICONS[name];
-        if (!C) return null;
-        return h2(C, { size: size || ICO_SIZE, strokeWidth: 2, "aria-hidden": "true", className: prefix + "-ico" });
-      }
-      function num(lang, n) {
-        var v = Number(n);
-        if (!isFinite(v)) return "—";
-        try {
-          return new Intl.NumberFormat(lang === "en" ? "en-US" : "zh-CN").format(v);
-        } catch (e) {
-          return String(v);
-        }
-      }
-      function pct(v, digits) {
-        if (v === null || v === void 0 || !isFinite(Number(v))) return "—";
-        return (Number(v) * 100).toFixed(digits === void 0 ? 1 : digits) + "%";
-      }
-      function timeText(ms) {
-        if (!ms) return "";
-        var d = new Date(Number(ms));
-        function p(n) {
-          return String(n).padStart(2, "0");
-        }
-        return p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds());
-      }
-      function dateText(ms) {
-        if (!ms) return "—";
-        var d = new Date(Number(ms));
-        function p(n) {
-          return String(n).padStart(2, "0");
-        }
-        return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
-      }
-      function Card(props) {
-        var cls = prefix + "-scard" + (props.span ? " " + prefix + "-span-" + props.span : "");
-        return h2(
-          "section",
-          { className: cls },
-          props.title || props.right ? h2(
-            "div",
-            { className: prefix + "-chead" },
-            h2("span", { className: prefix + "-ctitle" }, props.title),
-            props.note ? h2("span", { className: prefix + "-cnote" }, props.note) : null,
-            props.right ? h2("span", { style: { marginLeft: "auto" } }, props.right) : null
-          ) : null,
-          props.children
-        );
-      }
-      function Kpi(props) {
-        var tone = props.tone ? " " + prefix + "-kpi-tone-" + props.tone : "";
-        return h2(
-          "div",
-          { className: prefix + "-kpi" + tone },
-          h2("div", { className: prefix + "-kpi-l" }, ico(props.icon, ICO_SIZE), props.label),
-          h2(
-            "div",
-            { className: prefix + "-kpi-v" },
-            props.value === null || props.value === void 0 ? "—" : typeof props.value === "number" ? num(props.lang, props.value) : props.value,
-            props.unit ? h2("span", { className: prefix + "-kpi-u" }, props.unit) : null
-          ),
-          props.hint ? h2("div", { className: prefix + "-kpi-h" }, props.hint) : null
-        );
-      }
-      function Donut(props) {
-        var data = (props.data || []).filter(function(d) {
-          return Number(d.count) > 0;
-        });
-        var total = Number(props.total || 0);
-        var size = props.size || 168;
-        var r = size / 2 - 16;
-        var c = 2 * Math.PI * r;
-        var offset = 0;
-        var aria = props.aria || data.map(function(d) {
-          return d.label + " " + d.count;
-        }).join("，");
-        return h2(
-          "div",
-          { className: prefix + "-donut" + (props.legendBottom ? " " + prefix + "-donut-bottom" : "") },
-          h2(
-            "svg",
-            { width: size, height: size, viewBox: "0 0 " + size + " " + size, role: "img", "aria-label": aria },
-            h2("circle", { cx: size / 2, cy: size / 2, r, fill: "none", stroke: "var(--dsw-alias-bg-skeleton)", strokeWidth: 18 }),
-            total > 0 ? data.map(function(d, i) {
-              var len = Number(d.count) / total * c;
-              var seg = h2("circle", {
-                key: d.key || d.label || i,
-                cx: size / 2,
-                cy: size / 2,
-                r,
-                fill: "none",
-                stroke: d.color || COLORS[i % COLORS.length],
-                strokeWidth: 18,
-                strokeDasharray: len + " " + (c - len),
-                strokeDashoffset: -offset,
-                transform: "rotate(-90 " + size / 2 + " " + size / 2 + ")",
-                strokeLinecap: "butt"
-              }, h2("title", null, d.label + "：" + d.count + (showNote && d.note ? "（" + d.note + "）" : "")));
-              offset += len;
-              return seg;
-            }) : null,
-            h2("text", { x: size / 2, y: size / 2 - 2, textAnchor: "middle", fill: "var(--dsw-alias-label-primary)", fontSize: 24, fontWeight: 650 }, num(props.lang, total)),
-            h2("text", { x: size / 2, y: size / 2 + 18, textAnchor: "middle", fill: "var(--dsw-alias-label-tertiary)", fontSize: 11 }, props.centerLabel || "")
-          ),
-          h2("div", { className: prefix + "-legend" }, (props.data || []).map(function(d, i) {
-            return h2(
-              "div",
-              { key: d.key || d.label || i, className: prefix + "-leg" },
-              h2("span", { className: prefix + "-dot", style: { background: d.color || COLORS[i % COLORS.length] } }),
-              h2("span", null, d.label, showNote && d.note ? h2("i", { className: prefix + "-leg-note" }, "· " + d.note) : null),
-              h2("b", null, num(props.lang, d.count))
-            );
-          }))
-        );
-      }
-      function BarList(props) {
-        var data = props.data || [];
-        var max = Number(props.max || 0) || data.reduce(function(m, d) {
-          return Math.max(m, Number(d.value || 0));
-        }, 0) || 1;
-        return h2("div", { className: prefix + "-bars" }, data.map(function(d, i) {
-          var v = Number(d.value || 0);
-          return h2(
-            "div",
-            { key: d.key || d.label || i, className: prefix + "-bar" },
-            h2("span", { className: prefix + "-bar-l", title: d.title || d.label }, d.label),
-            h2("span", { className: prefix + "-bar-t" }, h2("span", { className: prefix + "-bar-f", style: { width: Math.max(2, v / max * 100) + "%", background: d.color || props.color || COLORS[0] } })),
-            h2("span", { className: prefix + "-bar-v" }, props.format ? props.format(v) : num(props.lang, v))
-          );
-        }));
-      }
-      function StackedRows(props) {
-        var rows = props.rows || [];
-        var keys = props.keys || [];
-        return h2("div", { className: prefix + "-stack" }, rows.map(function(row, ri) {
-          var total = Number(row.total || 0) || 1;
-          return h2(
-            "div",
-            { key: row.key || ri },
-            h2("div", { className: prefix + "-srow-l" }, h2("span", null, row.label), h2("b", null, num(props.lang, row.total))),
-            h2("div", { className: prefix + "-strack" }, keys.map(function(k, i) {
-              var v = Number(row.parts && row.parts[k.key] || 0);
-              if (v <= 0) return null;
-              return h2("span", {
-                key: k.key,
-                className: prefix + "-seg-f",
-                title: k.label + " " + v,
-                style: { width: v / total * 100 + "%", background: k.color || COLORS[i % COLORS.length] }
-              });
-            }))
-          );
-        }));
-      }
-      function useWidth() {
-        if (typeof React.useRef !== "function" || typeof React.useEffect !== "function") return [null, 0];
-        var state = React.useState(0);
-        var ref = React.useRef(null);
-        var setWidth = state[1];
-        var useIso = React.useLayoutEffect || React.useEffect;
-        useIso(function() {
-          var node = ref.current;
-          if (!node) return void 0;
-          function read() {
-            var w = node.clientWidth || 0;
-            if (w > 0) setWidth(w);
-          }
-          read();
-          if (typeof ResizeObserver === "undefined") return void 0;
-          var ro = new ResizeObserver(read);
-          ro.observe(node);
-          return function() {
-            ro.disconnect();
-          };
-        }, []);
-        return [ref, state[0]];
-      }
-      function Trend(props) {
-        var data = props.data || [];
-        var series = props.series || [];
-        var lang = props.lang;
-        var fmt = typeof props.format === "function" ? props.format : function(v) {
-          return num(lang, v);
-        };
-        var visible = props.visible || null;
-        var shown = series.filter(function(s) {
-          return !visible || visible[s.key] !== false;
-        });
-        if (!data.length) return h2("div", { className: prefix + "-empty" }, props.emptyText || "暂无数据");
-        var size = useWidth();
-        var width = Math.max(260, size[1] || props.width || 640);
-        var height = props.height || 200;
-        var left = props.left || 60, right = 12, top = 14, bottom = 26;
-        var pw = width - left - right, ph = height - top - bottom;
-        var max = 0;
-        data.forEach(function(d) {
-          shown.forEach(function(s) {
-            max = Math.max(max, Math.abs(Number(d[s.key] || 0)));
-          });
-        });
-        var raw = Math.max(max, 1) / 4;
-        var exp = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
-        var norm = raw / exp;
-        var mult = norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 2.5 ? 2.5 : norm <= 5 ? 5 : 10;
-        var step = mult * exp;
-        var axisMax = step * 4;
-        function x(i2) {
-          return left + (data.length <= 1 ? pw / 2 : i2 / (data.length - 1) * pw);
-        }
-        function y(v) {
-          return top + ph - Math.max(0, Number(v) || 0) / axisMax * ph;
-        }
-        var active = typeof props.active === "number" ? props.active : null;
-        var band = data.length > 1 ? pw / (data.length - 1) : pw;
-        var labelIdx = [];
-        var labelStep = Math.max(1, Math.ceil(data.length / 8));
-        for (var i = 0; i < data.length; i += labelStep) labelIdx.push(i);
-        if (labelIdx[labelIdx.length - 1] !== data.length - 1) labelIdx.push(data.length - 1);
-        var aria = props.aria || shown.map(function(s) {
-          return s.label + " " + data.reduce(function(n, d) {
-            return n + Number(d[s.key] || 0);
-          }, 0);
-        }).join("，");
-        var ticks = [];
-        for (var t = 0; t <= 4; t++) ticks.push(step * t);
-        var children = [];
-        if (typeof props.onHover === "function") {
-          children.push(h2("rect", {
-            key: "hit-area",
-            x: left,
-            y: top,
-            width: pw,
-            height: ph,
-            className: prefix + "-trend-hit",
-            onMouseLeave: function() {
-              props.onHover(null);
-            }
-          }));
-          data.forEach(function(d, di) {
-            children.push(h2("rect", {
-              key: "hit" + di,
-              x: x(di) - band / 2,
-              y: top,
-              width: band,
-              height: ph,
-              className: prefix + "-trend-slot",
-              onMouseEnter: function() {
-                props.onHover(di);
-              }
-            }));
-          });
-        }
-        ticks.forEach(function(v, ti) {
-          children.push(h2(
-            "g",
-            { key: "t" + ti },
-            h2("line", { x1: left, x2: width - right, y1: y(v), y2: y(v), stroke: "var(--dsw-alias-border-l1)", strokeWidth: 1 }),
-            h2("text", { x: left - 8, y: y(v) + 3, textAnchor: "end", fontSize: 11, fill: "var(--dsw-alias-label-tertiary)" }, fmt(v))
-          ));
-        });
-        if (active !== null && data[active]) {
-          children.push(h2("line", {
-            key: "cross",
-            x1: x(active),
-            y1: top,
-            x2: x(active),
-            y2: top + ph,
-            className: prefix + "-trend-cross"
-          }));
-        }
-        shown.forEach(function(s, si) {
-          var color = s.color || COLORS[series.indexOf(s) % COLORS.length];
-          var pts = data.map(function(d, di) {
-            return x(di) + "," + y(d[s.key]);
-          }).join(" ");
-          if (data.length > 1) {
-            children.push(h2("polyline", {
-              key: "line" + s.key,
-              points: pts,
-              fill: "none",
-              stroke: color,
-              strokeWidth: 2,
-              strokeLinejoin: "round",
-              strokeLinecap: "round",
-              // className 供插件用自有色调样式挂靠，也方便测试按系列归类
-              className: prefix + "-trend-line" + (s.className ? " " + s.className : "")
-            }));
-          }
-          data.forEach(function(d, di) {
-            children.push(h2("circle", {
-              key: "dot" + s.key + di,
-              cx: x(di),
-              cy: y(d[s.key]),
-              fill: color,
-              r: di === active ? 5 : 3,
-              className: prefix + "-trend-dot" + (di === active ? " is-hot" : "")
-            }, h2("title", null, labelOf(d, di) + " · " + s.label + " " + fmt(d[s.key]) + (props.note ? " · " + props.note(d) : ""))));
-          });
-        });
-        function labelOf(d, di) {
-          if (typeof props.label === "function") return props.label(d, di);
-          return String(d.bucket === void 0 ? di + 1 : d.bucket).slice(5);
-        }
-        labelIdx.forEach(function(di) {
-          children.push(h2("text", { key: "x" + di, x: x(di), y: height - 8, textAnchor: "middle", fontSize: 11, fill: "var(--dsw-alias-label-tertiary)" }, labelOf(data[di], di)));
-        });
-        var legend = props.showLegend === false ? null : h2("div", { className: prefix + "-tlegend" }, series.map(function(s, si) {
-          var off = !!(visible && visible[s.key] === false);
-          var color = s.color || COLORS[si % COLORS.length];
-          var inner = [h2("span", { key: "d", className: prefix + "-dot", style: { background: color } }), s.label];
-          if (typeof props.onToggle !== "function") {
-            return h2("span", { key: s.key, className: prefix + "-tleg-item" + (off ? " off" : "") }, inner);
-          }
-          return h2("button", {
-            key: s.key,
-            type: "button",
-            className: prefix + "-tleg-item" + (off ? " off" : ""),
-            "aria-pressed": !off,
-            title: (off ? "显示" : "隐藏") + s.label,
-            onClick: function() {
-              props.onToggle(s.key);
-            }
-          }, inner);
-        }));
-        return h2(
-          "div",
-          { className: prefix + "-trend-wrap", ref: size[0] },
-          h2("svg", { className: prefix + "-trend", viewBox: "0 0 " + width + " " + height, width, height, role: "img", "aria-label": aria }, children),
-          legend
-        );
-      }
-      function Histogram(props) {
-        var data = props.data || [];
-        var max = data.reduce(function(m, d) {
-          return Math.max(m, Number(d.count || 0));
-        }, 0) || 1;
-        var interactive = typeof props.onSelect === "function";
-        var hint = props.selectHint || "";
-        var totalHeight = Number(props.height) || 0;
-        var plotHeight = totalHeight ? Math.max(24, totalHeight - 58) : 0;
-        return h2(
-          "div",
-          { className: prefix + "-hist", style: props.height ? { height: props.height } : void 0, role: interactive ? "group" : "img", "aria-label": props.aria || data.map(function(d) {
-            return d.label + " " + d.count;
-          }).join("，") },
-          data.map(function(d, i) {
-            var count = Number(d.count || 0), canPick = interactive && count > 0;
-            return h2(
-              "div",
-              {
-                key: d.key || d.label || i,
-                className: prefix + "-hbar" + (canPick ? " " + prefix + "-hbar-link" : ""),
-                title: canPick && hint ? d.label + "：" + count + " · " + hint : d.label + "：" + count,
-                role: canPick ? "button" : void 0,
-                tabIndex: canPick ? 0 : void 0,
-                "aria-label": canPick ? d.label + "：" + count + (hint ? "，" + hint : "") : void 0,
-                onClick: canPick ? function() {
-                  props.onSelect(d);
-                } : void 0,
-                onKeyDown: canPick ? function(e) {
-                  if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
-                    e.preventDefault();
-                    props.onSelect(d);
-                  }
-                } : void 0
-              },
-              h2("span", { className: prefix + "-hbar-v" }, num(props.lang, d.count)),
-              h2("span", { className: prefix + "-hbar-f", style: { height: totalHeight ? Math.max(2, Math.round(count / max * plotHeight)) + "px" : Math.max(2, count / max * 100) + "%", background: d.color || props.color || COLORS[0] } }),
-              h2("span", { className: prefix + "-hbar-l" }, d.label)
-            );
-          })
-        );
-      }
-      function DataTable(props) {
-        var cols = props.columns || [];
-        var rows = props.rows || [];
-        if (props.missing) return h2(Missing, { text: props.missingText });
-        if (!rows.length) return h2("div", { className: prefix + "-empty" }, props.empty || "暂无数据");
-        function clsOf(c) {
-          return [c.num ? prefix + "-num" : "", c.className || ""].filter(Boolean).join(" ");
-        }
-        return h2("div", { className: prefix + "-table-scroll", tabIndex: 0, role: "region", "aria-label": props.lang === "en" ? "Data table" : "数据表格" }, h2(
-          "table",
-          { className: prefix + "-table" },
-          h2("thead", null, h2("tr", null, cols.map(function(c) {
-            return h2("th", { key: c.key, className: clsOf(c) }, c.label);
-          }))),
-          h2("tbody", null, rows.map(function(row, ri) {
-            return h2("tr", { key: row.id || row.key || ri }, cols.map(function(c) {
-              return h2("td", { key: c.key, className: clsOf(c) }, c.render ? c.render(row) : row[c.key]);
-            }));
-          }))
-        ));
-      }
-      function RangeSwitch(props) {
-        var custom = props.custom || null;
-        var from = custom && custom.from ? custom.from : "";
-        var to = custom && custom.to ? custom.to : "";
-        function setDate(key, value) {
-          if (typeof props.onCustomChange !== "function") return;
-          var next = { from, to };
-          next[key] = value;
-          props.onCustomChange(next);
-        }
-        return h2(
-          "div",
-          { className: prefix + "-stoolbar" },
-          h2("div", { className: prefix + "-seg", role: "group", "aria-label": props.aria || "时间范围" }, (props.options || []).map(function(o) {
-            return h2("button", {
-              key: o.key,
-              type: "button",
-              className: o.key === props.value ? prefix + "-on" : "",
-              "aria-pressed": !!props.value && o.key === props.value,
-              onClick: function() {
-                props.onChange(o.key);
-              }
-            }, o.label);
-          })),
-          h2(
-            "div",
-            { className: prefix + "-range", role: "group", "aria-label": props.customAria || "自定义日期范围" },
-            h2(DP.RangePicker, {
-              React,
-              h: h2,
-              prefix,
-              lang: props.lang,
-              label: props.customAria || "自定义日期范围",
-              value: { from, to },
-              max: props.today || void 0,
-              clearable: false,
-              onChange: function(next) {
-                if (typeof props.onCustomChange !== "function") return;
-                props.onCustomChange({ from: next.from, to: next.to });
-              }
-            }),
-            from || to ? h2("button", {
-              type: "button",
-              className: prefix + "-clear",
-              "aria-label": props.clearLabel || "清除自定义范围",
-              title: props.clearLabel || "清除自定义范围",
-              onClick: function() {
-                if (props.onCustomClear) props.onCustomClear();
-              }
-            }, "×") : null
-          ),
-          props.customHint ? h2("span", { className: prefix + "-hint", role: "status" }, props.customHint) : null,
-          h2("button", { type: "button", className: prefix + "-ghost", disabled: !!props.loading, onClick: props.onRefresh }, ico("refresh", 13), props.refreshLabel || "刷新"),
-          h2("span", { className: prefix + "-muted" }, props.generatedAt ? (props.timeLabel || "截至") + " " + timeText(props.generatedAt) : ""),
-          props.right ? h2("span", { style: { marginLeft: "auto" } }, props.right) : null
-        );
-      }
-      function Empty(props) {
-        return h2("div", { className: prefix + "-empty" }, props.text || "暂无数据");
-      }
-      function Missing(props) {
-        return h2("div", { className: prefix + "-empty " + prefix + "-missing", role: "status" }, props.text || "暂无数据");
-      }
-      function Skeleton() {
-        return h2(
-          "div",
-          { className: prefix + "-sgrid" },
-          h2("div", { className: prefix + "-kpis" }, [0, 1, 2, 3].map(function(i) {
-            return h2(
-              "div",
-              { key: i, className: prefix + "-kpi" },
-              h2("div", { className: prefix + "-sk", style: { width: "40%" } }),
-              h2("div", { className: prefix + "-sk", style: { width: "65%", height: 26 } })
-            );
-          })),
-          [0, 1].map(function(i) {
-            return h2(
-              "div",
-              { key: "c" + i, className: prefix + "-scard " + prefix + "-span-6" },
-              h2("div", { className: prefix + "-sk", style: { width: "30%" } }),
-              h2("div", { className: prefix + "-sk", style: { height: 120 } })
-            );
-          })
-        );
-      }
-      function ErrorBar(props) {
-        return h2(
-          "div",
-          { className: prefix + "-err", role: "alert" },
-          h2("span", null, props.message),
-          props.onRetry ? h2("button", { type: "button", className: prefix + "-ghost", onClick: props.onRetry }, props.retryLabel || "重试") : null
-        );
-      }
-      function Warnings(props) {
-        var items = props.items || [];
-        if (!items.length) return null;
-        return h2("div", { className: prefix + "-warn", role: "status" }, items.map(function(w) {
-          return w.message;
-        }).join("；"));
-      }
-      return {
-        Card,
-        Kpi,
-        Donut,
-        BarList,
-        StackedRows,
-        Trend,
-        Histogram,
-        DataTable,
-        RangeSwitch,
-        Empty,
-        Missing,
-        Skeleton,
-        ErrorBar,
-        Warnings,
-        num,
-        pct,
-        timeText,
-        dateText,
-        colors: COLORS,
-        useWidth
-      };
-    }
-    function makeCharts(prefix, options) {
-      var opts = options || {};
-      if (typeof document !== "undefined" && !document.getElementById(prefix + "-charts-css")) {
-        var el = document.createElement("style");
-        el.id = prefix + "-charts-css";
-        el.textContent = css(prefix, opts.styles);
-        document.head.appendChild(el);
-      }
-      return primitives(prefix, opts);
-    }
-    module2.exports = { makeCharts, primitives, css, colors: COLORS };
-  }
-});
-
-// packages/addons/lib/tag-filter.cjs
-var require_tag_filter = __commonJS({
-  "packages/addons/lib/tag-filter.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var h2 = React.createElement;
-    var SearchPicker = require_search_picker();
-    module2.exports = function createTagFilter(options) {
-      var conf = options || {};
-      var classes = conf.classes || {};
-      var pageSize = conf.pageSize || 20;
-      var debounce = conf.debounce === void 0 ? 200 : conf.debounce;
-      var dedupe = conf.dedupe !== false;
-      var mapPage = conf.mapPage || function(out, pageNumber) {
-        return {
-          rows: out.records || [],
-          total: out.total || 0,
-          page: out.current || pageNumber,
-          hasMore: !!out.hasNext
-        };
-      };
-      var items = conf.items || function(rows) {
-        return rows.map(function(x) {
-          return { id: x.id, name: x.name };
-        });
-      };
-      var text = conf.text || function() {
-        return {};
-      };
-      var icon = conf.icon || function() {
-        return null;
-      };
-      var caret = conf.caret === void 0 ? "▾" : conf.caret;
-      var enabled = conf.enabled || function() {
-        return true;
-      };
-      var renderSelected = conf.renderSelected || null;
-      return function TagFilter(props) {
-        var api = props.api;
-        var ids = props.ids || [];
-        var onChange = props.onChange || function() {
-        };
-        var tx = text(props);
-        var namesS = React.useState({});
-        var names = namesS[0];
-        function mergeNames(rows) {
-          if (!rows || !rows.length) return;
-          namesS[1](function(prev) {
-            var next = Object.assign({}, prev);
-            var changed = false;
-            rows.forEach(function(x) {
-              if (next[String(x.id)] !== x.name) {
-                next[String(x.id)] = x.name;
-                changed = true;
-              }
-            });
-            return changed ? next : prev;
-          });
-        }
-        React.useEffect(
-          function() {
-            if (!ids.length || !conf.names) return;
-            var wanted = ids.filter(function(id) {
-              return !names[String(id)];
-            });
-            if (!wanted.length) return;
-            var args = conf.names.args ? conf.names.args(wanted) : { ids: wanted };
-            api.call(conf.names.action, args).then(function(r) {
-              if (!r || !r.ok) return;
-              mergeNames(r.result && r.result.records || []);
-            }).catch(function() {
-            });
-          },
-          [ids.join(",")]
-        );
-        function fetchPage(q, pageNumber) {
-          return api.call(conf.action, { text: q || "", pageNumber, pageSize }).then(function(r) {
-            if (!r || !r.ok) return { rows: [], total: 0, page: pageNumber, hasMore: false };
-            var next = mapPage(r.result || {}, pageNumber);
-            mergeNames(next.rows);
-            return { rows: items(next.rows), total: next.total, page: next.page, hasMore: next.hasMore };
-          });
-        }
-        function nameOf(id) {
-          return names[String(id)] || String(id).slice(0, 6);
-        }
-        if (!enabled(props)) return null;
-        return h2(SearchPicker, {
-          h: h2,
-          React,
-          mode: "multi",
-          label: tx.label,
-          title: tx.all,
-          fetchPage,
-          pageSize,
-          debounce,
-          dedupe,
-          classes,
-          menuRole: conf.menuRole,
-          menuStyle: conf.menuStyle,
-          stopPropagation: conf.stopPropagation,
-          reloadKey: props.reloadKey,
-          texts: {
-            all: tx.all,
-            selected: tx.selected,
-            clear: tx.clear,
-            searchPlaceholder: tx.searchPlaceholder,
-            empty: tx.empty,
-            noMatch: tx.noMatch,
-            loading: tx.loading,
-            noMore: tx.noMore
-          },
-          icon: icon(props, "tag", 13),
-          caret: typeof caret === "function" ? caret(props) : caret,
-          selected: ids,
-          onChange,
-          nameOf,
-          renderSelected: renderSelected ? function(ctx) {
-            return renderSelected({
-              ids: ctx.ids,
-              names,
-              toggle: ctx.toggle,
-              text: tx,
-              classes,
-              h: h2
-            });
-          } : null
-        });
-      };
-    };
-  }
-});
-
-// packages/addons/lib/vault-lock.cjs
-var require_vault_lock = __commonJS({
-  "packages/addons/lib/vault-lock.cjs"(exports2, module2) {
-    "use strict";
-    var POLL_MS = 4e3;
-    function create(options) {
-      var cfg = options || {};
-      var prefix = String(cfg.prefix || "wb");
-      var wrapClass = String(cfg.wrapClass || prefix);
-      var lock = {
-        POLL_MS: Number(cfg.pollMs) > 0 ? Number(cfg.pollMs) : POLL_MS,
-        prefix,
-        use,
-        Panel,
-        styles
-      };
-      function use(opts) {
-        var React = opts.React;
-        var api = opts.api;
-        var C = opts.C;
-        var every = Number(opts.pollMs) > 0 ? Number(opts.pollMs) : Number(lock.POLL_MS) || POLL_MS;
-        var action = opts.action || "vault.status";
-        var st = React.useState({ ready: false, locked: true, initialized: false, error: "" });
-        var tick = React.useState(0);
-        function read() {
-          return C.call(api, action).then(function(data) {
-            st[1](function(old) {
-              var next = {
-                ready: true,
-                locked: !(data && data.locked === false),
-                initialized: !!(data && data.initialized),
-                error: ""
-              };
-              if (old.ready === next.ready && old.locked === next.locked && old.initialized === next.initialized && !old.error) return old;
-              return next;
-            });
-          }).catch(function(e) {
-            st[1](function(old) {
-              return Object.assign({}, old, { ready: true, locked: true, error: C.errText(e) });
-            });
-          });
-        }
-        React.useEffect(function() {
-          var alive = true;
-          function poll() {
-            if (alive) read();
-          }
-          poll();
-          var timer = setInterval(poll, every);
-          if (timer && typeof timer.unref === "function") timer.unref();
-          return function() {
-            alive = false;
-            clearInterval(timer);
-          };
-        }, [tick[0]]);
-        return {
-          ready: st[0].ready,
-          locked: st[0].locked,
-          initialized: st[0].initialized,
-          error: st[0].error,
-          refresh: function() {
-            tick[1](tick[0] + 1);
-          }
-        };
-      }
-      function Panel(props) {
-        var h2 = props.h;
-        var C = props.C;
-        var lang = props.lang === "en" ? "en" : "zh";
-        var Icon2 = props.Icon || cfg.Icon || null;
-        function pick(custom, fallback) {
-          var v = custom !== void 0 ? custom : fallback;
-          if (v && typeof v === "object") return v[lang] || v.zh || v.en || "";
-          return v || "";
-        }
-        return h2(
-          "div",
-          { className: props.wrapClass || wrapClass },
-          h2(
-            "div",
-            { className: prefix + "-lock-card", role: "status", "aria-live": "polite" },
-            Icon2 ? h2(Icon2, { size: 22, strokeWidth: 2, "aria-hidden": "true", className: prefix + "-lock-ico" }) : null,
-            h2("div", { className: prefix + "-lock-title" }, pick(props.title, cfg.title)),
-            h2("div", { className: prefix + "-muted" }, pick(props.hint, cfg.hint)),
-            props.error ? h2(C.Notice, { h: h2, kind: "error", text: props.error }) : null
-          )
-        );
-      }
-      function styles() {
-        return [
-          "." + prefix + "-lock-card{max-width:560px;margin:28px auto;padding:26px 24px;border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-card);display:flex;flex-direction:column;gap:8px;align-items:flex-start}",
-          "." + prefix + "-lock-ico{color:var(--wb-muted)}",
-          "." + prefix + "-lock-title{font-size:15px;font-weight:600}"
-        ];
-      }
-      return lock;
-    }
-    module2.exports = { create, POLL_MS };
-  }
-});
-
-// packages/shell/client/host/shared-runtime.cjs
-var require_shared_runtime = __commonJS({
-  "packages/shell/client/host/shared-runtime.cjs"(exports2, module2) {
-    "use strict";
-    var MODULES = {
-      "body-copy": require_body_copy(),
-      "body-id": require_body_id(),
-      "body-toggle": require_body_toggle(),
-      "button": require_button(),
-      "card-list": require_card_list(),
-      "client-base-styles": require_client_base_styles(),
-      "client-common": require_client_common(),
-      "clipboard": require_clipboard(),
-      "config-client": require_config_client(),
-      "date-picker": require_date_picker(),
-      "date-picker-styles": require_date_picker_styles(),
-      "description": require_description(),
-      "disclosure": require_disclosure(),
-      "disclosure-styles": require_disclosure_styles(),
-      "display-variants": require_display_variants(),
-      "dropdown-select": require_dropdown_select(),
-      "filter-checklist": require_filter_checklist(),
-      "filter-checklist-styles": require_filter_checklist_styles(),
-      "gestures": require_gestures(),
-      "icon-label": require_icon_label(),
-      "icon-toggle": require_icon_toggle(),
-      "inject-styles": require_inject_styles(),
-      "list-pager": require_list_pager(),
-      "markdown": require_markdown(),
-      "number-field": require_number_field(),
-      "overlay": require_overlay(),
-      "page-surface": require_page_surface(),
-      "panel-host": require_panel_host(),
-      "quick-menu": require_quick_menu(),
-      "scroll-strip": require_scroll_strip(),
-      "search-picker": require_search_picker(),
-      "secret-field": require_secret_field(),
-      "sheet": require_sheet(),
-      "skeleton": require_skeleton(),
-      "split-panel": require_split_panel(),
-      "staged-dialog": require_staged_dialog(),
-      "stats-charts": require_stats_charts(),
-      "stepper": require_stepper(),
-      "sticky-bar": require_sticky_bar(),
-      "switch": require_switch(),
-      "tag-filter": require_tag_filter(),
-      "vault-lock": require_vault_lock(),
-      "visual-tokens": require_visual_tokens()
-    };
-    var VERSION = 3;
-    function install() {
-      var modules = {};
-      Object.keys(MODULES).forEach(function(name) {
-        modules[name] = MODULES[name];
-      });
-      window.__WB_SHARED__ = {
-        version: VERSION,
-        host: "dsh-workbench",
-        modules,
-        // 排查用：什么时候挂上的。插件侧 shim 缺表时会把这个时间一起打出来对照。
-        installedAt: typeof performance !== "undefined" && performance.now ? performance.now() : Date.now()
-      };
-      return window.__WB_SHARED__;
-    }
-    module2.exports = { install, VERSION, MODULES };
-  }
-});
-
-// packages/shell/client/chrome/system-tabs.cjs
-var require_system_tabs = __commonJS({
-  "packages/shell/client/chrome/system-tabs.cjs"(exports2, module2) {
-    "use strict";
-    module2.exports = function createSystemTabs(react2, jsx2, useApi2) {
-      var BackupTab2 = require_backup_tab()(react2, jsx2).BackupTab;
-      var SyncPanelMod = require_sync_panel()(react2, jsx2);
-      return { BackupTab: BackupTab2, ConflictRow: SyncPanelMod.ConflictRow, deltaCell: SyncPanelMod.deltaCell, deltaTotals: SyncPanelMod.deltaTotals, deltaText: SyncPanelMod.deltaText };
-    };
+    module2.exports = { actionsPage, manageCards };
   }
 });
 
@@ -30662,7 +31196,7 @@ var require_view_tabs = __commonJS({
     "use strict";
     module2.exports = function createViewTabs(react2, pickTitle2) {
       var h2 = react2.createElement;
-      return function ViewTabs2(props) {
+      return function ViewTabs(props) {
         if (props.views.length < 2) return null;
         return h2("div", { className: "wb-page-tabs" }, props.views.map(function(view) {
           var title = pickTitle2(view.title, props.lang) || view.id;
@@ -30682,6 +31216,87 @@ var require_view_tabs = __commonJS({
           }, h2(Icon2, { size: 14, strokeWidth: 2, "aria-hidden": true })) : null, title);
         }));
       };
+    };
+  }
+});
+
+// packages/shell/client/chrome/view-outlet.cjs
+var require_view_outlet = __commonJS({
+  "packages/shell/client/chrome/view-outlet.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h2 = React.createElement;
+    var variants = require_display_variants();
+    var displayFacts2 = require_display();
+    function Slot(props) {
+      var root = React.useRef(null), scroll = React.useRef([]);
+      var reshell = props.resolved && props.resolved.id || "default";
+      React.useLayoutEffect(function() {
+        if (!props.active) return;
+        var positions = scroll.current.slice();
+        function restore() {
+          positions.forEach(function(p) {
+            p.node.scrollTop = p.top;
+            p.node.scrollLeft = p.left;
+          });
+        }
+        restore();
+        var frame = typeof requestAnimationFrame === "function" ? requestAnimationFrame(restore) : null;
+        function remember() {
+          var positions2 = [], node = root.current;
+          while (node) {
+            positions2.push({ node, top: node.scrollTop, left: node.scrollLeft });
+            node = node.parentElement;
+          }
+          scroll.current = positions2;
+        }
+        document.addEventListener("scroll", remember, true);
+        return function() {
+          if (frame !== null) cancelAnimationFrame(frame);
+          document.removeEventListener("scroll", remember, true);
+        };
+      }, [props.active, reshell]);
+      var resolved = props.resolved || { id: "default", component: props.view.component };
+      var component = typeof resolved.component === "function" ? resolved.component : props.view.component;
+      var density = props.view.density || displayFacts2.densityOf(props.display);
+      var payload = Object.assign({}, props.viewProps, {
+        active: props.active,
+        display: props.display,
+        density,
+        variant: resolved.id
+      });
+      return h2("div", {
+        ref: root,
+        hidden: !props.active,
+        // wb-view-host：只做「填满剩余高度、不滚动」的测量与定位层，
+        // 滚动交给视图内部的叶子槽位（见 docs/specs/61 的 §5.1 页面范围链）。
+        className: "wb-view-host",
+        "data-view-id": props.view.id,
+        // 总览页的验收断言读这个属性：模拟器算出的结果必须与它一致。
+        "data-wb-variant": props.view.id + "." + resolved.id,
+        "data-wb-density": density
+      }, h2(component, payload));
+    }
+    module2.exports = function ViewOutlet(props) {
+      var boxRef = React.useRef(null);
+      var display = displayFacts2.useDisplay(boxRef, props.hostRef);
+      var kept = React.useRef({});
+      if (props.view.keepAlive) kept.current[props.view.id] = props;
+      var entries = Object.keys(kept.current).map(function(id) {
+        return kept.current[id];
+      });
+      if (!props.view.keepAlive) entries.push(props);
+      return h2("div", { ref: boxRef, className: "wb-view-outlet" }, entries.map(function(entry) {
+        var resolved = variants.resolveVariant(entry.view, display);
+        return h2(Slot, {
+          key: entry.view.id,
+          view: entry.view,
+          viewProps: entry.viewProps,
+          active: entry.view.id === props.view.id,
+          resolved,
+          display
+        });
+      }));
     };
   }
 });
@@ -30745,7 +31360,7 @@ var require_view_menu = __commonJS({
           };
         });
       }
-      function ViewMenu2(props) {
+      function ViewMenu(props) {
         var openState = react2.useState(false);
         var open = openState[0], setOpen = openState[1];
         var button = react2.useRef(null);
@@ -30795,7 +31410,7 @@ var require_view_menu = __commonJS({
           menu && menuHost && createPortal ? createPortal(menu, menuHost) : menu
         ]);
       }
-      return ViewMenu2;
+      return ViewMenu;
     }
     module2.exports = {
       createViewMenu,
@@ -30803,495 +31418,6 @@ var require_view_menu = __commonJS({
       anchorFor,
       menuHostFor,
       MENU_WIDTH
-    };
-  }
-});
-
-// packages/shell/client/host/keyboard.cjs
-var require_keyboard = __commonJS({
-  "packages/shell/client/host/keyboard.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var VAR = "--wb-kb";
-    var MIN_INSET = 80;
-    var FOCUS_DELAY = 90;
-    var state = { inset: 0 };
-    function current() {
-      return state.inset;
-    }
-    function measureInset(view) {
-      if (!view) return 0;
-      var vv = view.visualViewport;
-      if (!vv) return 0;
-      var layout = Number(view.innerHeight) || 0;
-      var visible = Number(vv.height) || 0;
-      if (!layout || !visible) return 0;
-      var gap = Math.round(layout - visible - (Number(vv.offsetTop) || 0));
-      return gap >= MIN_INSET ? gap : 0;
-    }
-    function isTextField(node) {
-      if (!node || typeof node !== "object") return false;
-      if (node.isContentEditable === true) return true;
-      var tag = String(node.tagName || "").toUpperCase();
-      if (tag === "TEXTAREA" || tag === "SELECT") return true;
-      if (tag !== "INPUT") return false;
-      var type = String(node.type || "text").toLowerCase();
-      return ["text", "search", "email", "url", "tel", "password", "number", "date", "datetime-local", "month", "week", "time"].indexOf(type) >= 0;
-    }
-    function writeVar(doc, px) {
-      try {
-        var root = doc && doc.documentElement;
-        if (!root || !root.style) return false;
-        if (px > 0) root.style.setProperty(VAR, px + "px");
-        else root.style.removeProperty(VAR);
-        return true;
-      } catch (e) {
-        return false;
-      }
-    }
-    function setInset(px, doc) {
-      var next = Math.max(0, Math.round(Number(px) || 0));
-      state.inset = next;
-      writeVar(doc || (typeof document === "undefined" ? null : document), next);
-      return next;
-    }
-    function scrollableAncestors(node) {
-      var out = [];
-      var cur = node && node.parentElement;
-      while (cur) {
-        var style = null;
-        try {
-          style = typeof window !== "undefined" && window.getComputedStyle ? window.getComputedStyle(cur) : null;
-        } catch (e) {
-          style = null;
-        }
-        var overflow = style ? style.overflowY : "";
-        if ((overflow === "auto" || overflow === "scroll" || overflow === "overlay") && cur.scrollHeight > cur.clientHeight + 1) out.push(cur);
-        cur = cur.parentElement;
-      }
-      return out;
-    }
-    function useKeyboardAvoidance() {
-      React.useEffect(function() {
-        var doc = typeof document === "undefined" ? null : document;
-        var view = typeof window === "undefined" ? null : window;
-        if (!doc || !view) return void 0;
-        var saved = null;
-        var timer = null;
-        var frame = null;
-        var vv = view.visualViewport || null;
-        function focusedField() {
-          var el = doc.activeElement;
-          return isTextField(el) ? el : null;
-        }
-        function remember(field) {
-          if (saved || !field) return;
-          saved = scrollableAncestors(field).map(function(node) {
-            return { node, top: node.scrollTop, left: node.scrollLeft };
-          });
-        }
-        function restore() {
-          var list = saved || [];
-          saved = null;
-          list.forEach(function(item) {
-            if (!item.node || item.node.isConnected === false) return;
-            item.node.scrollTop = item.top;
-            item.node.scrollLeft = item.left;
-          });
-        }
-        function reveal(field) {
-          if (!field || typeof field.scrollIntoView !== "function") return;
-          try {
-            field.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
-          } catch (e) {
-            try {
-              field.scrollIntoView();
-            } catch (e2) {
-            }
-          }
-        }
-        function apply() {
-          var next = measureInset(view);
-          if (next === state.inset) return;
-          var wasOpen = state.inset > 0;
-          setInset(next, doc);
-          if (next > 0 && !wasOpen) remember(focusedField());
-          if (next === 0 && wasOpen) restore();
-          var field = next > 0 ? focusedField() : null;
-          if (!field) return;
-          if (frame !== null) {
-            if (typeof view.cancelAnimationFrame === "function") view.cancelAnimationFrame(frame);
-            else clearTimeout(frame);
-          }
-          var run = function() {
-            frame = null;
-            reveal(field);
-          };
-          frame = typeof view.requestAnimationFrame === "function" ? view.requestAnimationFrame(run) : setTimeout(run, 16);
-        }
-        function onFocusIn(event) {
-          var field = isTextField(event && event.target) ? event.target : null;
-          if (!field) return;
-          if (state.inset === 0) saved = null;
-          remember(field);
-          if (timer !== null) clearTimeout(timer);
-          timer = setTimeout(function() {
-            timer = null;
-            if (state.inset > 0) reveal(field);
-          }, FOCUS_DELAY);
-        }
-        var canListen = function(target, method) {
-          return Boolean(target) && typeof target[method] === "function";
-        };
-        var listen = function(target, type, handler, capture) {
-          if (canListen(target, "addEventListener")) target.addEventListener(type, handler, capture);
-        };
-        var unlisten = function(target, type, handler, capture) {
-          if (canListen(target, "removeEventListener")) target.removeEventListener(type, handler, capture);
-        };
-        var watchDoc = canListen(doc, "addEventListener");
-        listen(doc, "focusin", onFocusIn, true);
-        listen(vv, "resize", apply);
-        listen(vv, "scroll", apply);
-        listen(view, "resize", apply);
-        listen(view, "orientationchange", apply);
-        apply();
-        return function() {
-          if (watchDoc) unlisten(doc, "focusin", onFocusIn, true);
-          unlisten(vv, "resize", apply);
-          unlisten(vv, "scroll", apply);
-          unlisten(view, "resize", apply);
-          unlisten(view, "orientationchange", apply);
-          if (timer !== null) clearTimeout(timer);
-          if (frame !== null) {
-            if (typeof view.cancelAnimationFrame === "function") view.cancelAnimationFrame(frame);
-            else clearTimeout(frame);
-          }
-          setInset(0, doc);
-        };
-      }, []);
-    }
-    module2.exports = {
-      VAR,
-      MIN_INSET,
-      current,
-      measureInset,
-      isTextField,
-      scrollableAncestors,
-      setInset,
-      useKeyboardAvoidance
-    };
-  }
-});
-
-// packages/shell/client/host/display.cjs
-var require_display = __commonJS({
-  "packages/shell/client/host/display.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var variants = require_display_variants();
-    var keyboard2 = require_keyboard();
-    var latest = null;
-    var QUERIES = null;
-    function queries() {
-      if (QUERIES) return QUERIES;
-      var create = function(text) {
-        try {
-          return typeof window.matchMedia === "function" ? window.matchMedia(text) : null;
-        } catch (e) {
-          return null;
-        }
-      };
-      QUERIES = {
-        coarse: create("(pointer: coarse)"),
-        none: create("(pointer: none)"),
-        hover: create("(hover: hover)")
-      };
-      return QUERIES;
-    }
-    function platformOf() {
-      try {
-        var marked = document.documentElement && document.documentElement.dataset && document.documentElement.dataset.platform;
-        if (marked) return marked;
-      } catch (e) {
-      }
-      var ua = "";
-      try {
-        ua = String(navigator && navigator.userAgent || "");
-      } catch (e) {
-        return "web";
-      }
-      if (/Android/i.test(ua)) return "android";
-      if (/iPhone|iPad|iPod/i.test(ua)) return "ios";
-      if (/Macintosh/i.test(ua)) return "darwin";
-      if (/Windows/i.test(ua)) return "win32";
-      if (/Linux/i.test(ua)) return "linux";
-      return "web";
-    }
-    var safeProbe = null;
-    function readSafeArea() {
-      var zero = { top: 0, right: 0, bottom: 0, left: 0 };
-      try {
-        if (!safeProbe) {
-          safeProbe = document.createElement("div");
-          safeProbe.setAttribute("aria-hidden", "true");
-          safeProbe.style.cssText = "position:fixed;top:0;left:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)";
-          document.body.appendChild(safeProbe);
-        }
-        var style = window.getComputedStyle(safeProbe);
-        var pick = function(name) {
-          return Math.round(parseFloat(style[name]) || 0);
-        };
-        return { top: pick("paddingTop"), right: pick("paddingRight"), bottom: pick("paddingBottom"), left: pick("paddingLeft") };
-      } catch (e) {
-        return zero;
-      }
-    }
-    function envFacts() {
-      var q = queries();
-      var pointer = q.coarse && q.coarse.matches ? "coarse" : q.none && q.none.matches ? "none" : "fine";
-      return {
-        pointer,
-        hover: Boolean(q.hover && q.hover.matches),
-        platform: platformOf(),
-        safe: readSafeArea()
-      };
-    }
-    function boxOf(element) {
-      if (!element) {
-        var doc = document.documentElement;
-        return { width: doc ? doc.clientWidth : 0, height: doc ? doc.clientHeight : 0 };
-      }
-      if (typeof element.getBoundingClientRect === "function") {
-        var rect = element.getBoundingClientRect();
-        if (rect.width || rect.height) return { width: rect.width, height: rect.height };
-      }
-      return { width: element.clientWidth || 0, height: element.clientHeight || 0 };
-    }
-    function applyVars(node, display, inset) {
-      if (!node || !node.style || typeof node.style.setProperty !== "function") return;
-      var visible = Math.max(0, Math.round(display.height - (inset || 0)));
-      node.style.setProperty("--wb-vw", display.width + "px");
-      node.style.setProperty("--wb-vh", visible + "px");
-      node.style.setProperty("--wb-ar", String(display.aspect));
-      node.style.setProperty("--wb-safe-top", (display.safe.top || 0) + "px");
-      node.style.setProperty("--wb-safe-right", (display.safe.right || 0) + "px");
-      node.style.setProperty("--wb-safe-bottom", (display.safe.bottom || 0) + "px");
-      node.style.setProperty("--wb-safe-left", (display.safe.left || 0) + "px");
-    }
-    function paint(element, display, viewport) {
-      if (!display) return;
-      var density = densityOf(display);
-      var inset = viewport && typeof viewport.keyboard === "number" ? viewport.keyboard : keyboard2.current();
-      try {
-        if (element) {
-          applyVars(element, display, inset);
-          writeFacts(element, display, density);
-        }
-        if (typeof document !== "undefined" && document.documentElement && document.documentElement !== element) {
-          applyVars(document.documentElement, display, inset);
-          writeFacts(document.documentElement, display, density);
-        }
-      } catch (e) {
-      }
-    }
-    var LT_BREAKS = [420, 480, 600, 640, 720, 760, 860, 900, 1024, 1100, 1180, 1440];
-    function writeFacts(element, display, density) {
-      var data = element.dataset || (element.dataset = {});
-      data.wbPointer = display.pointer;
-      data.wbHover = display.hover ? "hover" : "none";
-      data.wbOrient = display.orientation === "landscape" ? "landscape" : display.orientation === "square" ? "square" : "portrait";
-      data.wbW = String(display.width);
-      data.wbDensity = density;
-      if (variants.isCompact(display)) data.wbCompact = "";
-      else delete data.wbCompact;
-      for (var i = 0; i < LT_BREAKS.length; i++) {
-        var br = LT_BREAKS[i];
-        if (display.width < br) data["wbLt" + br] = "";
-        else delete data["wbLt" + br];
-      }
-    }
-    function useDisplay(elementRef, fallbackRef) {
-      var initial = React.useState(function() {
-        return variants.describeFromBox(
-          boxOf(
-            elementRef && elementRef.current || fallbackRef && fallbackRef.current || (typeof document !== "undefined" && document.querySelector ? document.querySelector(".wb-root") : null)
-          ),
-          envFacts()
-        );
-      });
-      var display = initial[0], setDisplay = initial[1];
-      React.useEffect(function() {
-        var observed = null;
-        var retry = null;
-        var pending = null;
-        var tries = 0;
-        var MAX_TRIES = 120;
-        function current() {
-          return elementRef && elementRef.current || fallbackRef && fallbackRef.current || (typeof document !== "undefined" && document.querySelector ? document.querySelector(".wb-root") : null) || null;
-        }
-        function remeasure() {
-          var element = current();
-          var box = boxOf(element);
-          box = padBox(box, keyboard2.current());
-          var next = variants.describeFromBox(box, envFacts());
-          var changed = !latest || variants.displayCacheKey(latest) !== variants.displayCacheKey(next);
-          latest = next;
-          paint(element, next);
-          if (changed) setDisplay(next);
-          if (element && element !== observed && observer) {
-            observed = element;
-            observer.observe(element);
-          }
-        }
-        function schedule() {
-          if (pending !== null) return;
-          pending = setTimeout(function() {
-            pending = null;
-            remeasure();
-          }, 16);
-        }
-        function retryUntilObserved() {
-          if (observed || tries >= MAX_TRIES) {
-            retry = null;
-            return;
-          }
-          tries += 1;
-          remeasure();
-          retry = setTimeout(retryUntilObserved, 16);
-        }
-        remeasure();
-        var observer = null;
-        if (typeof ResizeObserver === "function") {
-          observer = new ResizeObserver(schedule);
-        }
-        if (!observed) retry = setTimeout(retryUntilObserved, 16);
-        var list = queries();
-        var media = [list.coarse, list.none, list.hover].filter(Boolean);
-        media.forEach(function(mq) {
-          if (mq.addEventListener) mq.addEventListener("change", schedule);
-          else if (mq.addListener) mq.addListener(schedule);
-        });
-        window.addEventListener("resize", schedule);
-        window.addEventListener("orientationchange", schedule);
-        return function() {
-          if (observer) observer.disconnect();
-          if (retry !== null) clearTimeout(retry);
-          media.forEach(function(mq) {
-            if (mq.removeEventListener) mq.removeEventListener("change", schedule);
-            else if (mq.removeListener) mq.removeListener(schedule);
-          });
-          window.removeEventListener("resize", schedule);
-          window.removeEventListener("orientationchange", schedule);
-        };
-      }, [elementRef]);
-      return display;
-    }
-    function padBox(box, inset) {
-      if (!box || !inset) return box;
-      if (!box.height) return box;
-      return Object.assign({}, box, { height: box.height + inset });
-    }
-    function snapshot() {
-      if (latest) return latest;
-      return variants.describeFromBox(boxOf(null), envFacts());
-    }
-    function densityOf(display) {
-      var d = display || {};
-      if (d.pointer === "coarse") return "comfortable";
-      if (typeof d.width === "number" && d.width >= 1024 && typeof d.height === "number" && d.height >= 700) return "compact";
-      return "comfortable";
-    }
-    module2.exports = {
-      LT_BREAKS,
-      useDisplay,
-      snapshot,
-      densityOf,
-      envFacts,
-      boxOf,
-      padBox,
-      paint
-    };
-  }
-});
-
-// packages/shell/client/chrome/view-outlet.cjs
-var require_view_outlet = __commonJS({
-  "packages/shell/client/chrome/view-outlet.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var h2 = React.createElement;
-    var variants = require_display_variants();
-    var displayFacts2 = require_display();
-    function Slot(props) {
-      var root = React.useRef(null), scroll = React.useRef([]);
-      var reshell = props.resolved && props.resolved.id || "default";
-      React.useLayoutEffect(function() {
-        if (!props.active) return;
-        var positions = scroll.current.slice();
-        function restore() {
-          positions.forEach(function(p) {
-            p.node.scrollTop = p.top;
-            p.node.scrollLeft = p.left;
-          });
-        }
-        restore();
-        var frame = typeof requestAnimationFrame === "function" ? requestAnimationFrame(restore) : null;
-        function remember() {
-          var positions2 = [], node = root.current;
-          while (node) {
-            positions2.push({ node, top: node.scrollTop, left: node.scrollLeft });
-            node = node.parentElement;
-          }
-          scroll.current = positions2;
-        }
-        document.addEventListener("scroll", remember, true);
-        return function() {
-          if (frame !== null) cancelAnimationFrame(frame);
-          document.removeEventListener("scroll", remember, true);
-        };
-      }, [props.active, reshell]);
-      var resolved = props.resolved || { id: "default", component: props.view.component };
-      var component = typeof resolved.component === "function" ? resolved.component : props.view.component;
-      var density = props.view.density || displayFacts2.densityOf(props.display);
-      var payload = Object.assign({}, props.viewProps, {
-        active: props.active,
-        display: props.display,
-        density,
-        variant: resolved.id
-      });
-      return h2("div", {
-        ref: root,
-        hidden: !props.active,
-        // wb-view-host：只做「填满剩余高度、不滚动」的测量与定位层，
-        // 滚动交给视图内部的叶子槽位（见 docs/specs/61 的 §5.1 页面范围链）。
-        className: "wb-view-host",
-        "data-view-id": props.view.id,
-        // 总览页的验收断言读这个属性：模拟器算出的结果必须与它一致。
-        "data-wb-variant": props.view.id + "." + resolved.id,
-        "data-wb-density": density
-      }, h2(component, payload));
-    }
-    module2.exports = function ViewOutlet2(props) {
-      var boxRef = React.useRef(null);
-      var display = displayFacts2.useDisplay(boxRef, props.hostRef);
-      var kept = React.useRef({});
-      if (props.view.keepAlive) kept.current[props.view.id] = props;
-      var entries = Object.keys(kept.current).map(function(id) {
-        return kept.current[id];
-      });
-      if (!props.view.keepAlive) entries.push(props);
-      return h2("div", { ref: boxRef, className: "wb-view-outlet" }, entries.map(function(entry) {
-        var resolved = variants.resolveVariant(entry.view, display);
-        return h2(Slot, {
-          key: entry.view.id,
-          view: entry.view,
-          viewProps: entry.viewProps,
-          active: entry.view.id === props.view.id,
-          resolved,
-          display
-        });
-      }));
     };
   }
 });
@@ -31880,7 +32006,7 @@ var require_actions_page = __commonJS({
     var React = require("react");
     var h2 = React.createElement;
     var PM = require_panel_host();
-    var HostVariants2 = require_host_variants();
+    var HostVariants = require_host_variants();
     var schemaParams = require_action_schema_params();
     var Drawer = require_drawer_sheet();
     var ORIGINS = ["ui", "plugin", "agent", "sync"];
@@ -32212,7 +32338,7 @@ var require_actions_page = __commonJS({
         fill,
         originLabel: originName
       };
-      var resolved = HostVariants2.resolvePanelVariant("actions", props.display);
+      var resolved = HostVariants.resolvePanelVariant("actions", props.display);
       var variantId = resolved.id === "default" ? "wide" : resolved.id;
       return h2(resolved.component, Object.assign({}, props, {
         React: react2,
@@ -32236,7 +32362,7 @@ var require_audit_page = __commonJS({
     var React = require("react");
     var h2 = React.createElement;
     var PM = require_panel_host();
-    var HostVariants2 = require_host_variants();
+    var HostVariants = require_host_variants();
     var DS = require_dropdown_select();
     var Drawer = require_drawer_sheet();
     var PAGE_SIZES = [20, 50, 100, 200];
@@ -32485,7 +32611,7 @@ var require_audit_page = __commonJS({
         openFilters,
         openRecord
       };
-      var resolved = HostVariants2.resolvePanelVariant("audit", props.display);
+      var resolved = HostVariants.resolvePanelVariant("audit", props.display);
       var variantId = resolved.id === "default" ? "wide" : resolved.id;
       return h2(resolved.component, Object.assign({}, props, {
         React: react2,
@@ -32505,8 +32631,8 @@ var require_audit_page = __commonJS({
 var require_action_page = __commonJS({
   "packages/shell/client/pages/action/action-page.cjs"(exports2, module2) {
     "use strict";
-    var HostPages2 = require_host_pages();
-    var HostVariants2 = require_host_variants();
+    var HostPages = require_host_pages();
+    var HostVariants = require_host_variants();
     var HostActionsPage = require_actions_page().HostActionsPage;
     var HostAuditPage = require_audit_page().HostAuditPage;
     var TAB_IDS = ["list", "audit"];
@@ -32546,7 +32672,7 @@ var require_action_page = __commonJS({
         embedded: true
       };
       var listPane = jsx2.jsx(HostActionsPage, Object.assign({}, common2, { key: "actions" }));
-      var auditPane = visited ? jsx2.jsx(HostPages2.PreferenceView, Object.assign({}, common2, {
+      var auditPane = visited ? jsx2.jsx(HostPages.PreferenceView, Object.assign({}, common2, {
         key: "audit",
         component: HostAuditPage
       })) : null;
@@ -32564,7 +32690,7 @@ var require_action_page = __commonJS({
         onKeyDown,
         panes: { list: listPane, audit: auditPane }
       };
-      return jsx2.jsx(HostVariants2.PageHost, { pageId: "action", display: deps.display, h: deps.h, props: shellProps });
+      return jsx2.jsx(HostVariants.PageHost, { pageId: "action", display: deps.display, h: deps.h, props: shellProps });
     }
     function ActionPagesView(props) {
       return actionPages(props);
@@ -32833,10 +32959,10 @@ var require_queue_host = __commonJS({
     "use strict";
     var React = require("react");
     var Queue = require_queue_controller();
-    var HostVariants2 = require_host_variants();
+    var HostVariants = require_host_variants();
     function QueueHost(props) {
       var q = Queue.useQueue(Object.assign({}, props, { h: props.h || React.createElement }));
-      return React.createElement(HostVariants2.PageHost, {
+      return React.createElement(HostVariants.PageHost, {
         h: React.createElement,
         pageId: "queue",
         display: props.display,
@@ -32965,6 +33091,16 @@ var require_styles4 = __commonJS({
       ".wbrs-trash-main{display:flex;flex-direction:column;gap:2px;flex:1 1 200px;min-width:0}",
       ".wbrs-trash-main strong{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       ".wbrs-trash-main span{font-size:11.5px;opacity:.55}",
+      // 默认打开方式页签：按后缀列出本机记住的系统应用
+      ".wbrs-prefs-page{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}",
+      ".wbrs-prefs-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;opacity:.72;padding:0 2px}",
+      ".wbrs-prefs-list{display:flex;flex-direction:column;flex:1;min-height:0;overflow:auto;border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-surface)}",
+      ".wbrs-pref-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--wb-line)}",
+      ".wbrs-pref-row:last-child{border-bottom:0}",
+      ".wbrs-pref-ext{flex:none;min-width:84px;font-size:13px;font-weight:600}",
+      ".wbrs-pref-main{display:flex;flex-direction:column;gap:2px;flex:1 1 180px;min-width:0}",
+      ".wbrs-pref-main strong{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbrs-pref-main span{font-size:11.5px;opacity:.55;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       ".wbrs-badge{display:inline-flex;align-items:center;padding:1px 7px;border:1px solid var(--wb-line);border-radius:999px;font-size:10.5px;opacity:.75}",
       ".wbrs-badge.ok{color:var(--wb-ok,#2f9e6e);border-color:color-mix(in oklab,var(--wb-ok,#2f9e6e) 42%,transparent)}",
       ".wbrs-badge.warn{color:var(--wb-warn,#b7791f);border-color:color-mix(in oklab,var(--wb-warn,#b7791f) 42%,transparent)}",
@@ -32985,16 +33121,9 @@ var require_styles4 = __commonJS({
       ".wbrs-table tr:last-child td{border-bottom:0}",
       ".wbrs-progress{position:relative;display:inline-block;width:88px;height:6px;border-radius:3px;background:color-mix(in oklab,currentColor 14%,transparent);overflow:hidden;vertical-align:middle}",
       ".wbrs-progress i{position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--wb-accent,#11a89b)}",
-      // 预览
-      ".wbrs-preview{display:flex;align-items:center;justify-content:center;min-height:160px;max-height:60vh;overflow:auto;border-radius:10px;background:color-mix(in oklab,currentColor 4%,transparent);min-width:0}",
-      ".wbrs-preview img{max-width:100%;max-height:60vh;display:block}",
-      ".wbrs-preview audio,.wbrs-preview video{width:100%;max-height:60vh}",
-      ".wbrs-preview iframe{width:100%;height:56vh;border:0;background:var(--wb-card,var(--wb-surface))}",
-      ".wbrs-pre{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.6;margin:0;padding:12px;max-height:56vh;overflow:auto;width:100%}",
-      ".wbrs-meta-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11.5px;opacity:.62}",
-      ".wbrs-blank{padding:40px 16px;text-align:center;font-size:12.5px;opacity:.6;line-height:1.7}",
+      ".wbrs-blank{padding:26px 14px;text-align:center;font-size:12.5px;opacity:.6;line-height:1.7}",
       // 窄档：列表只留名字与状态，工具栏压缩
-      "@media (max-width:640px){.wbrs-row-head,.wbrs-row{grid-template-columns:minmax(0,1fr) 84px}.wbrs-row-head .wbrs-c-size,.wbrs-row-head .wbrs-c-time,.wbrs-row .wbrs-c-size,.wbrs-row .wbrs-c-time{display:none}.wbrs-search{flex-basis:100%;max-width:none}.wbrs-trash-head{font-size:12px}.wbrs-trash .wbrs-inline{flex:1 1 100%;justify-content:flex-end}}"
+      "@media (max-width:640px){.wbrs-row-head,.wbrs-row{grid-template-columns:minmax(0,1fr) 84px}.wbrs-row-head .wbrs-c-size,.wbrs-row-head .wbrs-c-time,.wbrs-row .wbrs-c-size,.wbrs-row .wbrs-c-time{display:none}.wbrs-search{flex-basis:100%;max-width:none}.wbrs-trash-head,.wbrs-prefs-head{font-size:12px}.wbrs-trash .wbrs-inline,.wbrs-pref-row .wbrs-inline{flex:1 1 100%;justify-content:flex-end}}"
     ].concat(SW.styles || [], NF.styles || [], DS.styles || []).join("\n");
     module2.exports = { CSS: CSS2 };
   }
@@ -33073,17 +33202,9 @@ var require_store = __commonJS({
             });
             return loadTree(item.id);
           }
-          if (item.blobState !== "local") {
-            return call("resources.cloud", { action: "toLocal", ids: [item.id] }).then(function() {
-              setState(function(s) {
-                return Object.assign({}, s, { message: "已加入下载队列，完成后可打开" });
-              });
-            });
-          }
-          window.open("/workbench/api/resources/content?id=" + encodeURIComponent(item.id), "_blank");
           return Promise.resolve();
         },
-        [call, loadTree]
+        [loadTree]
       );
       var toggle = React.useCallback(function(id) {
         setState(function(s) {
@@ -33891,96 +34012,6 @@ var require_dialogs = __commonJS({
   }
 });
 
-// packages/shell/client/pages/resources/preview.cjs
-var require_preview = __commonJS({
-  "packages/shell/client/pages/resources/preview.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var h2 = React.createElement;
-    var D = require_dialog();
-    var fmt = require_format();
-    function kindOf(ext) {
-      var e = String(ext || "").toLowerCase();
-      if (["png", "jpg", "jpeg", "gif", "webp", "svg", "bmp", "avif"].indexOf(e) >= 0) return "image";
-      if (["mp3", "wav", "m4a", "aac", "flac", "ogg"].indexOf(e) >= 0) return "audio";
-      if (["mp4", "webm", "mov", "m4v"].indexOf(e) >= 0) return "video";
-      if (["pdf"].indexOf(e) >= 0) return "pdf";
-      if (["txt", "md", "json", "log", "csv", "yaml", "yml", "js", "ts", "css", "html", "xml"].indexOf(e) >= 0) return "text";
-      return "other";
-    }
-    function PreviewDialog(props) {
-      var item = props.item;
-      var url = "/workbench/api/resources/content?id=" + encodeURIComponent(item.id);
-      var kind = kindOf(item.ext);
-      var textState = React.useState(null);
-      var text = textState[0];
-      var setText = textState[1];
-      var errorState = React.useState(null);
-      var error = errorState[0];
-      var setError = errorState[1];
-      React.useEffect(function() {
-        if (kind !== "text" || item.blobState !== "local") return void 0;
-        var alive = true;
-        fetch(url, { headers: { Range: "bytes=0-65535" } }).then(function(r) {
-          if (!r.ok) throw new Error("HTTP " + r.status);
-          return r.text();
-        }).then(function(t) {
-          if (alive) setText(t);
-        }).catch(function(e) {
-          if (alive) setError(e.message);
-        });
-        return function() {
-          alive = false;
-        };
-      }, [kind, item.id, item.blobState]);
-      var remote = item.blobState !== "local";
-      var body;
-      if (remote) {
-        body = h2("div", { className: "wbrs-blank" }, "这份字节还没同步到本机，先点下面的「同步到本机」。");
-      } else if (kind === "image") {
-        body = h2("div", { className: "wbrs-preview" }, h2("img", { src: url, alt: item.name }));
-      } else if (kind === "audio") {
-        body = h2("div", { className: "wbrs-preview" }, h2("audio", { controls: true, src: url }));
-      } else if (kind === "video") {
-        body = h2("div", { className: "wbrs-preview" }, h2("video", { controls: true, src: url }));
-      } else if (kind === "pdf") {
-        body = h2("div", { className: "wbrs-preview" }, h2("iframe", { src: url, title: item.name }));
-      } else if (kind === "text") {
-        body = error ? h2("p", { className: "wb-err" }, error) : h2("div", { className: "wbrs-preview" }, h2("pre", { className: "wbrs-pre" }, text === null ? "读取中…" : text));
-      } else {
-        body = h2("div", { className: "wbrs-blank" }, "这种格式没有内嵌预览，可以用「下载」保存到本机再打开。");
-      }
-      return h2(
-        D.Modal,
-        {
-          title: item.name,
-          wide: true,
-          onClose: props.onClose,
-          footer: h2(
-            React.Fragment,
-            null,
-            remote ? h2("button", { type: "button", className: "wb-btn", onClick: function() {
-              if (props.onSync) props.onSync(item);
-            } }, "同步到本机") : h2("a", { className: "wb-btn ghost", href: url, download: item.name }, "下载"),
-            h2("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose }, "关闭")
-          )
-        },
-        h2(
-          "div",
-          { className: "wbrs-meta-row" },
-          h2("span", { className: "wb-badge wbrs-badge" + (item.blobState === "local" ? " ok" : "") }, item.blobState === "local" ? "本机已有" : "仅元数据"),
-          h2("span", null, item.ext ? item.ext.toUpperCase() : "未知格式"),
-          h2("span", null, fmt.bytes(item.size)),
-          h2("span", { className: "wbrs-mono" }, "SHA " + String(item.sha256 || "").slice(0, 12) + "…")
-        ),
-        body,
-        h2("p", { className: "wbrs-quiet" }, "存放位置：" + (item.parentPath || "/"))
-      );
-    }
-    module2.exports = { PreviewDialog };
-  }
-});
-
 // packages/shell/client/pages/resources/openwith.cjs
 var require_openwith = __commonJS({
   "packages/shell/client/pages/resources/openwith.cjs"(exports2, module2) {
@@ -33988,6 +34019,7 @@ var require_openwith = __commonJS({
     var React = require("react");
     var h2 = React.createElement;
     var D = require_dialog();
+    var pickTitle2 = require_title_text().pickTitle;
     function normExt(ext) {
       return String(ext || "").toLowerCase().replace(/^\.+/, "");
     }
@@ -33996,120 +34028,149 @@ var require_openwith = __commonJS({
     }
     function OpenWithDialog(props) {
       var item = props.item || {};
-      var methods = props.methods && props.methods.length ? props.methods : [{ id: "preview", label: "内置预览", hint: "" }];
+      var apps = props.apps || [];
+      var loading = !!props.loading;
+      var error = props.error || "";
+      var currentDefault = props.currentDefault || null;
+      var currentId = currentDefault ? currentDefault.id : "";
       var ext = normExt(item.ext);
-      var current = props.currentDefault || "";
-      var methodState = React.useState(current || methods[0].id);
-      var method = methodState[0];
-      var setMethod = methodState[1];
+      var selectedState = React.useState(currentId);
+      var selected = selectedState[0];
+      var setSelected = selectedState[1];
       var rememberState = React.useState(false);
       var remember = rememberState[0];
       var setRemember = rememberState[1];
       var busyState = React.useState(false);
       var busy = busyState[0];
       var setBusy = busyState[1];
-      var errorState = React.useState(null);
-      var error = errorState[0];
-      var setError = errorState[1];
+      var localErrorState = React.useState(null);
+      var localError = localErrorState[0];
+      var setLocalError = localErrorState[1];
       var clearingState = React.useState(false);
       var clearing = clearingState[0];
       var setClearing = clearingState[1];
-      function labelOf(id) {
-        var hit = methods.filter(function(m) {
-          return m.id === id;
-        })[0];
-        return hit ? hit.label : id;
-      }
+      React.useEffect(
+        function() {
+          setSelected(function(prev) {
+            if (prev && apps.some(function(a) {
+              return a.id === prev;
+            })) return prev;
+            if (currentId && apps.some(function(a) {
+              return a.id === currentId;
+            })) return currentId;
+            return apps.length ? apps[0].id : "";
+          });
+        },
+        [currentId, apps]
+      );
+      var active = apps.filter(function(a) {
+        return a.id === selected;
+      })[0] || null;
       function submit() {
-        if (busy || !method) return;
+        if (busy || loading || !selected || !active) return;
         setBusy(true);
-        setError(null);
+        setLocalError(null);
         Promise.resolve().then(function() {
-          return props.onOpen(method, remember);
+          return props.onOpen(selected, remember);
         }).then(function() {
           props.onClose();
         }).catch(function(e) {
           setBusy(false);
-          setError(e && e.message || "打开失败");
+          setLocalError(e && e.message || "打开失败");
         });
       }
       function clearDefault() {
-        if (clearing) return;
+        if (clearing || !props.onClearDefault) return;
         setClearing(true);
-        setError(null);
+        setLocalError(null);
         Promise.resolve().then(function() {
-          return props.onClearDefault && props.onClearDefault();
+          return props.onClearDefault();
         }).catch(function(e) {
-          setError(e && e.message || "清除失败");
+          setLocalError(e && e.message || "清除失败");
         }).then(function() {
           setClearing(false);
         });
       }
+      var confirmLabel = props.confirmLabel || "打开";
       var footer = h2(
         React.Fragment,
         null,
         h2("button", { type: "button", className: "wb-btn ghost", disabled: busy, onClick: props.onClose }, "取消"),
-        h2("button", { type: "button", className: "wb-btn", disabled: busy || !method, onClick: submit }, busy ? "打开中…" : "打开")
+        h2(
+          "button",
+          { type: "button", className: "wb-btn", disabled: busy || loading || !active, onClick: submit },
+          busy ? confirmLabel + "中…" : confirmLabel
+        )
       );
+      var shownError = localError || error;
+      var title = pickTitle2(props.title, "zh") || "打开方式 · " + (item.name || "");
       return h2(
         D.Modal,
-        { title: "打开方式 · " + (item.name || ""), onClose: props.onClose, busy, footer },
+        { title, onClose: props.onClose, busy, footer },
         h2(
           "div",
           { className: "wbrs-stack" },
-          h2(
+          h2("div", { className: "wbrs-quiet" }, props.hint || (ext ? "选择用哪个应用打开 ." + ext + " 文件" : "选择用哪个应用打开没有扩展名的文件")),
+          loading ? h2("div", { className: "wbrs-blank" }, "正在读取系统里可用的应用…") : apps.length ? h2(
             "div",
             { className: "wbrs-open-list", role: "radiogroup", "aria-label": "打开方式" },
-            methods.map(function(m) {
-              var active = method === m.id;
+            apps.map(function(app) {
+              var on = selected === app.id;
+              var isDefault = currentId && currentId === app.id;
               return h2(
                 "button",
                 {
-                  key: m.id,
+                  key: app.id,
                   type: "button",
                   role: "radio",
-                  "aria-checked": active,
-                  className: "wbrs-open-item" + (active ? " on" : ""),
+                  "aria-checked": on,
+                  className: "wbrs-open-item" + (on ? " on" : ""),
                   disabled: busy,
+                  title: app.path || app.name,
                   onClick: function() {
-                    setMethod(m.id);
+                    setSelected(app.id);
                   }
                 },
                 h2("span", { className: "wbrs-open-radio", "aria-hidden": "true" }),
                 h2(
                   "span",
                   { className: "wbrs-open-text" },
-                  h2("strong", null, m.label),
-                  m.hint ? h2("span", { className: "wbrs-open-hint" }, m.hint) : null
+                  h2("strong", null, app.name),
+                  app.path ? h2("span", { className: "wbrs-open-hint" }, app.path) : null
                 ),
-                m.id === current ? h2("span", { className: "wbrs-badge ok" }, "默认") : null
+                isDefault ? h2("span", { className: "wbrs-badge ok" }, "默认") : null
               );
             })
-          ),
-          h2(
+          ) : h2("div", { className: "wbrs-blank" }, shownError || "系统里没有找到可打开这种文件的应用。"),
+          loading || apps.length ? null : props.onReload ? h2(
+            "div",
+            { className: "wbrs-inline" },
+            h2("button", { type: "button", className: "wb-btn ghost", disabled: busy, onClick: props.onReload }, "重新读取")
+          ) : null,
+          loading ? null : shownError && apps.length ? h2("div", { className: "wb-err" }, shownError) : null,
+          apps.length && !props.hideRemember ? h2(
             "label",
             { className: "wbrs-check-row" },
             h2("input", {
               type: "checkbox",
               checked: remember,
-              disabled: busy || method === current,
+              disabled: busy || selected === currentId,
               onChange: function(e) {
                 setRemember(e.target.checked);
               }
             }),
             h2("span", null, "以后都用这种方式打开" + extLabel(ext))
-          ),
-          current && current !== method ? h2(
+          ) : null,
+          currentDefault ? h2(
             "div",
             { className: "wbrs-inline" },
-            h2("span", { className: "wbrs-quiet" }, "当前默认：" + labelOf(current)),
+            h2("span", { className: "wbrs-quiet" }, "当前默认：" + currentDefault.name),
             h2(
               "button",
               { type: "button", className: "wb-btn ghost", disabled: busy || clearing, onClick: clearDefault },
               clearing ? "清除中…" : "清除默认"
             )
-          ) : current && current === method ? h2("span", { className: "wbrs-quiet" }, "当前默认：" + labelOf(current)) : null,
-          error ? h2("div", { className: "wb-err" }, error) : null
+          ) : null
         )
       );
     }
@@ -34127,7 +34188,6 @@ var require_wide2 = __commonJS({
     var fmt = require_format();
     var Icon2 = require_icons3().Icon;
     var dialogs = require_dialogs();
-    var Preview = require_preview();
     var OpenWith = require_openwith();
     function badgeOf(item) {
       if (item.kind === "dir") return null;
@@ -34174,9 +34234,6 @@ var require_wide2 = __commonJS({
       var dialogState = React.useState(null);
       var dialog = dialogState[0];
       var setDialog = dialogState[1];
-      var previewState = React.useState(null);
-      var preview = previewState[0];
-      var setPreview = previewState[1];
       var settingsState = React.useState(false);
       var showSettings = settingsState[0];
       var setShowSettings = settingsState[1];
@@ -34201,9 +34258,12 @@ var require_wide2 = __commonJS({
       var openWithState = React.useState(null);
       var openWith = openWithState[0];
       var setOpenWith = openWithState[1];
-      var openOptsState = React.useState({ methods: [], prefs: {} });
+      var openOptsState = React.useState({ prefs: {} });
       var openOpts = openOptsState[0];
       var setOpenOpts = openOptsState[1];
+      var openAppsState = React.useState({ loading: false, apps: [], error: "", default: null });
+      var openApps = openAppsState[0];
+      var setOpenApps = openAppsState[1];
       var autoDownloadState = React.useState(false);
       var autoDownload = autoDownloadState[0];
       var setAutoDownload = autoDownloadState[1];
@@ -34217,7 +34277,7 @@ var require_wide2 = __commonJS({
         var alive = true;
         loadAutoDownload();
         store.call("resources.openOptions", {}).then(function(r) {
-          if (alive) setOpenOpts({ methods: r && r.methods || [], prefs: r && r.prefs || {} });
+          if (alive) setOpenOpts({ prefs: r && r.prefs || {} });
         }).catch(function() {
         });
         return function() {
@@ -34258,42 +34318,69 @@ var require_wide2 = __commonJS({
         store.loadTree(trail.length ? trail[trail.length - 1].id : "0", trail);
       }
       function prefOf(item) {
-        return openOpts.prefs[OpenWith.normExt(item.ext)] || "";
+        return openOpts.prefs[OpenWith.normExt(item.ext)] || null;
       }
-      function invokeOpen(item, method, remember) {
-        return store.call("resources.open", { id: item.id, method, remember: !!remember }).then(function(r) {
+      function invokeOpen(item, appId, remember) {
+        return store.call("resources.open", { id: item.id, appId, remember: !!remember }).then(function(r) {
+          var ext = OpenWith.normExt(r && r.ext != null ? r.ext : item.ext);
           if (remember) {
-            var ext = OpenWith.normExt(r && r.ext != null ? r.ext : item.ext);
-            var used = r && r.method || method;
             setOpenOpts(function(old) {
               var prefs = Object.assign({}, old.prefs);
-              if (used) prefs[ext] = used;
-              else delete prefs[ext];
+              prefs[ext] = { id: r.appId, name: r.appName || appId };
               return Object.assign({}, old, { prefs });
             });
           }
-          if (r && r.method === "preview") setPreview(item);
-          else if (r && r.method === "browser" && r.url) window.open(r.url, "_blank", "noopener");
-          else if (r && r.method === "system") store.setMessage("已用系统应用打开：" + item.name);
+          store.setMessage("已用 " + (r && r.appName || "系统应用") + " 打开：" + item.name);
           return r;
         });
+      }
+      function openErrorCode(e) {
+        if (!e) return "";
+        if (e.code) return String(e.code);
+        var m = /^([a-z][a-z0-9_]*)[：:]/.exec(String(e.message || ""));
+        return m ? m[1] : "";
       }
       function open(item) {
         if (item.kind === "dir") return store.open(item);
         if (item.blobState !== "local") return requestDownload(item);
-        var dflt = prefOf(item);
-        if (dflt) {
-          return invokeOpen(item, dflt, false).catch(function(e) {
-            store.setError(e && e.message || "打开失败");
-          });
-        }
-        setOpenWith(item);
-        return Promise.resolve();
+        return store.call("resources.open", { id: item.id, remember: false }).then(function(r) {
+          store.setMessage("已用 " + (r && r.appName || "系统应用") + " 打开：" + item.name);
+          return r;
+        }).catch(function(e) {
+          var code = openErrorCode(e);
+          if (code === "need_app" || code === "bad_app" || code === "no_apps") {
+            openWithDialog(item, code === "need_app" ? "" : e && e.message || "");
+            return;
+          }
+          store.setError(e && e.message || "打开失败");
+        });
       }
-      function openWithDialog(item) {
+      function loadOpenApps(item, errorHint) {
+        var ext = OpenWith.normExt(item.ext);
+        setOpenApps({ loading: true, apps: [], error: errorHint || "", default: prefOf(item) });
+        return store.call("resources.openOptions", { id: item.id }).then(function(r) {
+          if (r && r.prefs) {
+            setOpenOpts(function(old) {
+              return Object.assign({}, old, { prefs: r.prefs });
+            });
+          }
+          setOpenApps({
+            loading: false,
+            apps: r && r.apps || [],
+            error: r && r.error || errorHint || "",
+            default: r && r.default || null
+          });
+        }).catch(function(e) {
+          setOpenApps(function(old) {
+            return Object.assign({}, old, { loading: false, error: e && e.message || "读取系统应用失败" });
+          });
+        });
+      }
+      function openWithDialog(item, errorHint) {
         if (item.kind !== "file") return store.open(item);
         if (item.blobState !== "local") return requestDownload(item);
         setOpenWith(item);
+        loadOpenApps(item, errorHint || "");
         return Promise.resolve();
       }
       function requestDownload(item) {
@@ -34836,35 +34923,33 @@ var require_wide2 = __commonJS({
         }) : null,
         openWith ? h2(OpenWith.OpenWithDialog, {
           item: openWith,
-          methods: openOpts.methods,
-          currentDefault: openOpts.prefs[OpenWith.normExt(openWith.ext)] || "",
-          onOpen: function(method, remember) {
-            return invokeOpen(openWith, method, remember);
+          apps: openApps.apps,
+          loading: openApps.loading,
+          error: openApps.error,
+          currentDefault: openApps.default,
+          onReload: function() {
+            loadOpenApps(openWith, "");
+          },
+          onOpen: function(appId, remember) {
+            return invokeOpen(openWith, appId, remember);
           },
           onClearDefault: function() {
             var ext = OpenWith.normExt(openWith.ext);
-            return store.call("resources.setOpenPref", { ext, method: "" }).then(function(r) {
+            return store.call("resources.setOpenPref", { ext, appId: "" }).then(function(r) {
               setOpenOpts(function(old) {
                 var prefs = Object.assign({}, old.prefs);
                 delete prefs[ext];
                 return Object.assign({}, old, { prefs });
               });
-              store.setMessage("已清除" + (ext ? " ." + ext : "无扩展名") + " 的默认打开方式");
+              setOpenApps(function(old) {
+                return Object.assign({}, old, { default: null });
+              });
+              store.setMessage("已清除" + (ext ? " ." + ext : "无扩展名") + " 的默认打开应用");
               return r;
             });
           },
           onClose: function() {
             setOpenWith(null);
-          }
-        }) : null,
-        preview ? h2(Preview.PreviewDialog, {
-          item: preview,
-          onClose: function() {
-            setPreview(null);
-          },
-          onSync: function(it) {
-            syncOne(it);
-            setPreview(null);
           }
         }) : null,
         showSettings ? h2(dialogs.SettingsDialog, {
@@ -35396,6 +35481,258 @@ var require_trash = __commonJS({
   }
 });
 
+// packages/shell/client/pages/resources/openprefs.cjs
+var require_openprefs = __commonJS({
+  "packages/shell/client/pages/resources/openprefs.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h2 = React.createElement;
+    var OpenWith = require_openwith();
+    function extLabel(ext) {
+      return ext ? "." + ext : "无扩展名";
+    }
+    function OpenPrefsView(props) {
+      var api = props.api;
+      var prefsState = React.useState(null);
+      var prefs = prefsState[0];
+      var setPrefs = prefsState[1];
+      var errorState = React.useState(null);
+      var error = errorState[0];
+      var setError = errorState[1];
+      var messageState = React.useState(null);
+      var message = messageState[0];
+      var setMessage = messageState[1];
+      var busyExtState = React.useState("");
+      var busyExt = busyExtState[0];
+      var setBusyExt = busyExtState[1];
+      var pickerState = React.useState(null);
+      var picker = pickerState[0];
+      var setPicker = pickerState[1];
+      function load() {
+        return api.call("resources.openOptions", {}).then(function(r) {
+          setPrefs(r && r.prefs || {});
+          setError(null);
+        }).catch(function(e) {
+          setError(e && e.message || "读取默认打开方式失败");
+        });
+      }
+      React.useEffect(function() {
+        load();
+      }, []);
+      function loadApps(ext) {
+        setPicker(function(cur) {
+          return cur && cur.ext === ext ? Object.assign({}, cur, { loading: true, error: "" }) : cur;
+        });
+        return api.call("resources.openOptions", { ext }).then(function(r) {
+          if (r && r.prefs) setPrefs(r.prefs);
+          setPicker(function(cur) {
+            if (!cur || cur.ext !== ext) return cur;
+            return {
+              ext,
+              loading: false,
+              apps: r && r.apps || [],
+              error: r && r.error || "",
+              default: r && r.default || null
+            };
+          });
+        }).catch(function(e) {
+          setPicker(function(cur) {
+            if (!cur || cur.ext !== ext) return cur;
+            return Object.assign({}, cur, { loading: false, error: e && e.message || "读取系统应用失败" });
+          });
+        });
+      }
+      function openPicker(ext) {
+        setError(null);
+        setMessage(null);
+        var current = prefs && prefs[ext];
+        setPicker({ ext, loading: true, apps: [], error: "", default: current ? { id: current.id, name: current.name } : null });
+        loadApps(ext);
+      }
+      function clearPref(ext) {
+        if (busyExt) return Promise.resolve();
+        setBusyExt(ext);
+        setError(null);
+        setMessage(null);
+        return api.call("resources.setOpenPref", { ext, appId: "" }).then(function() {
+          setPrefs(function(old) {
+            var next = Object.assign({}, old);
+            delete next[ext];
+            return next;
+          });
+          setMessage("已清除 " + extLabel(ext) + " 的默认打开应用");
+        }).catch(function(e) {
+          setError(e && e.message || "清除默认打开应用失败");
+        }).then(function() {
+          setBusyExt("");
+        });
+      }
+      function savePickerPref(appId) {
+        var info = picker;
+        if (!info) return Promise.resolve();
+        var app = (info.apps || []).filter(function(a) {
+          return a.id === appId;
+        })[0] || {};
+        setBusyExt(info.ext);
+        setError(null);
+        return api.call("resources.setOpenPref", { ext: info.ext, appId, appName: app.name || "" }).then(function(r) {
+          setPrefs(function(old) {
+            var next = Object.assign({}, old);
+            next[info.ext] = { id: r.appId, name: r.appName };
+            return next;
+          });
+          setMessage("已将 " + extLabel(info.ext) + " 的默认打开应用设为：" + r.appName);
+          setBusyExt("");
+          return r;
+        }).catch(function(e) {
+          setBusyExt("");
+          throw e;
+        });
+      }
+      function clearPickerPref() {
+        var info = picker;
+        if (!info) return Promise.resolve();
+        return api.call("resources.setOpenPref", { ext: info.ext, appId: "" }).then(function() {
+          setPrefs(function(old) {
+            var next = Object.assign({}, old);
+            delete next[info.ext];
+            return next;
+          });
+          setPicker(function(cur) {
+            return cur && cur.ext === info.ext ? Object.assign({}, cur, { default: null }) : cur;
+          });
+          setMessage("已清除 " + extLabel(info.ext) + " 的默认打开应用");
+        });
+      }
+      var exts = prefs ? Object.keys(prefs).sort(function(a, b) {
+        return a.localeCompare(b);
+      }) : [];
+      var head = h2(
+        "div",
+        { className: "wbrs-prefs-head" },
+        h2("span", null, prefs === null ? "默认打开方式" : String(exts.length) + " 个后缀已设置默认应用"),
+        h2("span", { className: "wbrs-grow" }),
+        h2(
+          "button",
+          {
+            type: "button",
+            className: "wb-btn ghost",
+            disabled: !!busyExt,
+            onClick: function() {
+              setMessage(null);
+              load();
+            }
+          },
+          "刷新"
+        )
+      );
+      var list;
+      if (prefs === null) {
+        list = h2("p", { className: "wbrs-quiet" }, "读取中…");
+      } else if (exts.length === 0) {
+        list = h2(
+          "div",
+          { className: "wbrs-empty" },
+          h2("strong", null, "还没有设置默认打开应用"),
+          h2("p", null, "在「资源」页双击文件或右键选择「打开方式…」，选定应用并勾选「以后都用这种方式打开」，这里就会列出每个后缀的默认应用。")
+        );
+      } else {
+        list = h2(
+          "div",
+          { className: "wbrs-prefs-list", role: "list" },
+          exts.map(function(ext) {
+            var pref = prefs[ext] || {};
+            var busy = busyExt === ext;
+            return h2(
+              "div",
+              { key: ext || "noext", className: "wbrs-pref-row", role: "listitem" },
+              h2("span", { className: "wbrs-pref-ext" }, h2("code", { className: "wbrs-mono" }, extLabel(ext))),
+              h2(
+                "span",
+                { className: "wbrs-pref-main" },
+                h2("strong", null, pref.name || pref.id || "未知应用"),
+                h2("span", { className: "wbrs-mono" }, pref.id || "")
+              ),
+              h2(
+                "span",
+                { className: "wbrs-inline" },
+                h2(
+                  "button",
+                  {
+                    type: "button",
+                    className: "wb-btn ghost",
+                    disabled: busy,
+                    onClick: function() {
+                      openPicker(ext);
+                    }
+                  },
+                  "更改"
+                ),
+                h2(
+                  "button",
+                  {
+                    type: "button",
+                    className: "wb-btn ghost",
+                    disabled: busy,
+                    onClick: function() {
+                      clearPref(ext);
+                    }
+                  },
+                  busy ? "清除中…" : "清除"
+                )
+              )
+            );
+          })
+        );
+      }
+      return h2(
+        "div",
+        { className: "wbrs-prefs-page" },
+        head,
+        error ? h2(
+          "div",
+          { className: "wbrs-inline" },
+          h2("span", { className: "wb-err" }, error),
+          h2(
+            "button",
+            {
+              type: "button",
+              className: "wb-btn ghost",
+              onClick: function() {
+                setError(null);
+                load();
+              }
+            },
+            "重试"
+          )
+        ) : null,
+        list,
+        message ? h2("div", { className: "wb-toast", role: "status" }, message) : null,
+        picker ? h2(OpenWith.OpenWithDialog, {
+          title: "更改默认打开方式 · " + extLabel(picker.ext),
+          hint: "选择用于打开 " + extLabel(picker.ext) + " 文件的默认系统应用",
+          item: { name: extLabel(picker.ext), ext: picker.ext },
+          apps: picker.apps,
+          loading: picker.loading,
+          error: picker.error,
+          currentDefault: picker.default,
+          confirmLabel: "设为默认",
+          hideRemember: true,
+          onReload: function() {
+            loadApps(picker.ext);
+          },
+          onOpen: savePickerPref,
+          onClearDefault: clearPickerPref,
+          onClose: function() {
+            setPicker(null);
+          }
+        }) : null
+      );
+    }
+    module2.exports = { OpenPrefsView };
+  }
+});
+
 // packages/shell/client/pages/resources/page.cjs
 var require_page = __commonJS({
   "packages/shell/client/pages/resources/page.cjs"(exports2, module2) {
@@ -35406,6 +35743,7 @@ var require_page = __commonJS({
     var FilesView = require_wide2().FilesView;
     var SyncView = require_sync().SyncView;
     var TrashView = require_trash().TrashView;
+    var OpenPrefsView = require_openprefs().OpenPrefsView;
     var injected = false;
     function ensureStyle() {
       if (injected) return;
@@ -35415,9 +35753,10 @@ var require_page = __commonJS({
     var TABS = [
       { key: "files", label: "资源" },
       { key: "sync", label: "同步" },
-      { key: "trash", label: "回收站" }
+      { key: "trash", label: "回收站" },
+      { key: "openprefs", label: "默认打开方式" }
     ];
-    var VIEWS = { files: FilesView, sync: SyncView, trash: TrashView };
+    var VIEWS = { files: FilesView, sync: SyncView, trash: TrashView, openprefs: OpenPrefsView };
     function ResourcesPage(props) {
       ensureStyle();
       var tabState = React.useState("files");
@@ -35554,7 +35893,7 @@ var require_inventory_page = __commonJS({
     var inventory = require_views_inventory();
     var injectStyles = require_inject_styles();
     var PS = require_panel_host();
-    var HostVariants2 = require_host_variants();
+    var HostVariants = require_host_variants();
     var ViewsStyles = require_views_styles();
     var STYLE_ID = "wb-inventory-style";
     module2.exports = function InventoryPage(deps) {
@@ -35567,7 +35906,7 @@ var require_inventory_page = __commonJS({
         return snapshot ? snapshot() : {};
       }, [snapshot, storeVersion2]);
       var model = React.useMemo(function() {
-        var hostPages = inventory.hostPagesOf(HostVariants2.PAGES, { t });
+        var hostPages = inventory.hostPagesOf(HostVariants.PAGES, { t });
         return inventory.buildInventory(Object.assign({
           lang,
           hostPages,
@@ -35607,7 +35946,7 @@ var require_inventory_page = __commonJS({
       });
       var fact = device || model.current;
       var display = deps.display || raw.display || null;
-      return h2(HostVariants2.PageHost, {
+      return h2(HostVariants.PageHost, {
         h: h2,
         pageId: "views",
         display,
@@ -35646,7 +35985,7 @@ var require_account_page = __commonJS({
     var React = require("react");
     var h2 = React.createElement;
     var PM = require_panel_host();
-    var HostVariants2 = require_host_variants();
+    var HostVariants = require_host_variants();
     var DeviceCards = require_device_card();
     var createSyncPanel = require_sync_panel();
     var SW = require_switch();
@@ -35920,7 +36259,7 @@ var require_account_page = __commonJS({
           else openSyncPanel();
         }
       };
-      return h2(HostVariants2.PageHost, {
+      return h2(HostVariants.PageHost, {
         pageId: "account",
         display: props.display,
         h: h2,
@@ -35936,6 +36275,420 @@ var require_account_page = __commonJS({
   }
 });
 
+// packages/shell/client/pages/workbench/page.cjs
+var require_page2 = __commonJS({
+  "packages/shell/client/pages/workbench/page.cjs"(exports2, module2) {
+    "use strict";
+    module2.exports = function createWorkbenchPage(deps) {
+      var react2 = deps.react;
+      var jsx2 = deps.jsx;
+      var h2 = deps.h;
+      var HOST_ICONS = require_host_icons();
+      var HomeCards = require_home_cards();
+      var HomeLayout = require_home_layout();
+      var PageSurface = require_page_surface();
+      var DataPages = require_data_pages();
+      var AutomationPage = require_automation_page();
+      var HostVariants = require_host_variants();
+      var HostPages = require_host_pages();
+      var SystemPages = require_system_pages();
+      var homeCategory = require_home_categories();
+      var pickTitle2 = require_title_text().pickTitle;
+      var ViewTabs = require_view_tabs()(react2, pickTitle2);
+      var ViewOutlet = require_view_outlet();
+      var ViewMenu = require_view_menu().createViewMenu(react2, pickTitle2);
+      var displayFacts2 = require_display();
+      var keyboard = require_keyboard();
+      var shellBox = require_shell_box();
+      var addonNav2 = deps.addonNav;
+      var addonState2 = deps.addonState;
+      var registry2 = deps.registry;
+      var getLastAddonError = deps.getLastAddonError;
+      var slotOutlet2 = deps.slotOutlet;
+      var AddonErrorPanel2 = deps.AddonErrorPanel;
+      var hostBoxRef2 = deps.hostBoxRef;
+      var shellBoxRef2 = deps.shellBoxRef;
+      var ensureCss2 = deps.ensureCss;
+      var apiFor2 = deps.apiFor;
+      var useApi2 = deps.useApi;
+      var useAddonStore2 = deps.useAddonStore;
+      var currentLang2 = deps.currentLang;
+      var getStoreVersion2 = deps.getStoreVersion;
+      var inventorySnapshot2 = deps.inventorySnapshot;
+      var SearchPanel2 = deps.SearchPanel;
+      var CloudStatusPill2 = deps.CloudStatusPill;
+      function WorkbenchPage2(props) {
+        var t = props.t;
+        var display = displayFacts2.useDisplay(hostBoxRef2);
+        keyboard.useKeyboardAvoidance();
+        var shellWidth = shellBox.useShellWidth(shellBoxRef2);
+        var store = useAddonStore2();
+        var rs = react2.useState("home");
+        var route = rs[0];
+        var setRoute = rs[1];
+        var navigation = react2.useState({});
+        var viewParams = navigation[0];
+        var hostConfigState = react2.useState(null);
+        var hostConfig = hostConfigState[0], setHostConfig = hostConfigState[1];
+        var cardMode = HomeCards.normalizeMode(hostConfig && hostConfig.values && hostConfig.values["ui.homeCardMode"]);
+        var lang = currentLang2();
+        var api = useApi2();
+        var hostValues = hostConfig && hostConfig.values || {};
+        var hostFullscreen = hostValues["ui.pageShell"] === "fullscreen" && !props.inline;
+        var homePins = HomeLayout.parseIds(hostValues["ui.homeCardPins"]);
+        var homeOrder = HomeLayout.parseIds(hostValues["ui.homeCardOrder"]);
+        var homeTransparent = hostValues["ui.homeTransparent"] !== false;
+        react2.useEffect(function() {
+          ensureCss2();
+        }, []);
+        function configBodyOf(reply) {
+          var body = reply && reply.result !== void 0 ? reply.result : reply;
+          return { values: body && body.values || {}, overrides: body && body.overrides || {} };
+        }
+        function applyHostValues(values) {
+          if (!values) return;
+          setHostConfig({ values: Object.assign({}, hostValues, values), overrides: Object.assign({}, hostConfig && hostConfig.overrides || {}, values) });
+        }
+        function saveHostConfig(values) {
+          applyHostValues(values);
+          api.post("/domains/wb-shell/actions/wb.configSet", { values }).catch(function() {
+          });
+        }
+        react2.useEffect(function() {
+          var active = true;
+          api.post("/domains/wb-shell/actions/wb.configGet", {}).then(function(reply) {
+            var cfg = configBodyOf(reply);
+            if (!active) return;
+            var legacy = HomeCards.readStoredMode();
+            if (legacy && HomeCards.needsMigration() && cfg.overrides["ui.homeCardMode"] === void 0) {
+              saveHostConfig({ "ui.homeCardMode": legacy });
+              cfg = { values: Object.assign({}, cfg.values, { "ui.homeCardMode": legacy }), overrides: Object.assign({}, cfg.overrides, { "ui.homeCardMode": legacy }) };
+            }
+            if (HomeCards.needsMigration()) HomeCards.markMigrated();
+            setHostConfig(cfg);
+          }).catch(function() {
+            if (active) setHostConfig({ values: {}, overrides: {} });
+          });
+          return function() {
+            active = false;
+          };
+        }, []);
+        var addons = (store.addons || []).filter(function(a) {
+          return a && a.enabled;
+        });
+        var currentAddon = null;
+        if (route.indexOf("addon:") === 0) {
+          var parts = route.split(":");
+          var wanted = parts[1] || "";
+          addons.forEach(function(a) {
+            if (a.id === wanted) currentAddon = a;
+          });
+        }
+        var mod = currentAddon ? registry2.get(currentAddon.id) : null;
+        var clientViews = mod && Array.isArray(mod.views) ? mod.views : [];
+        var manifestViews = currentAddon && Array.isArray(currentAddon.views) ? currentAddon.views : [];
+        var viewList = clientViews.length ? clientViews : manifestViews;
+        if (currentAddon && currentAddon.hostConfig && currentAddon.hostConfig.declared) {
+          viewList = viewList.filter(function(v) {
+            return v && v.id !== "config";
+          });
+        }
+        var wantedView = route.indexOf("addon:") === 0 ? route.split(":")[2] || "" : "";
+        var activeView = null;
+        viewList.forEach(function(v) {
+          if (v.id === wantedView) activeView = v;
+        });
+        if (!activeView && viewList.length) activeView = viewList[0];
+        var viewAddonId = currentAddon ? currentAddon.id : "";
+        var stableViewProps = react2.useMemo(function() {
+          if (!viewAddonId) return null;
+          return { api: apiFor2(viewAddonId), lang, addonId: viewAddonId, t, viewParams, onNavigate: navigateView };
+        }, [viewAddonId, lang, t, viewParams, navigateView]);
+        var go = react2.useCallback(function(next, params) {
+          navigation[1](params || {});
+          setRoute(next);
+        }, []);
+        var navRef = react2.useRef({ addonId: "", views: [] });
+        var navigateView = react2.useCallback(function(viewId, params) {
+          var current = navRef.current;
+          if (current.addonId && current.views.some(function(v) {
+            return v.id === viewId;
+          })) {
+            navigation[1](params || {});
+            setRoute("addon:" + current.addonId + ":" + viewId);
+          }
+        }, []);
+        navRef.current = { addonId: currentAddon ? currentAddon.id : "", views: viewList };
+        var surfaceAddonId = currentAddon ? String(currentAddon.id || "").replace(/^wb-addon-/, "") : "";
+        react2.useEffect(function() {
+          PageSurface.apply(false);
+          if (!surfaceAddonId) return void 0;
+          var alive = true;
+          api.call("wb.configCenterGet", { domain: "wb-addon-" + surfaceAddonId }).then(function(reply) {
+            var body = reply && reply.result !== void 0 ? reply.result : reply;
+            var values = body && body.values ? body.values : {};
+            if (alive) PageSurface.apply(values["ui.pageTransparent"] === true);
+          }).catch(function() {
+            if (alive) PageSurface.apply(false);
+          });
+          return function() {
+            alive = false;
+            PageSurface.apply(false);
+          };
+        }, [surfaceAddonId, api]);
+        function cardIcon(id, title) {
+          var HostIcon = HOST_ICONS.hostIcon(id);
+          if (HostIcon) return h2(HostIcon, { size: 18, strokeWidth: 1.9, "aria-hidden": "true" });
+          var m = registry2.get(id) || registry2.get("wb-addon-" + id);
+          if (m && m.icon) return h2(m.icon, { size: 18, strokeWidth: 1.9, "aria-hidden": "true" });
+          return String(title || "?").slice(0, 1);
+        }
+        function openAddon(a, viewId, params) {
+          var m = registry2.get(a.id);
+          var list = m && m.views || a.views || [];
+          if (a.hostConfig && a.hostConfig.declared) list = list.filter(function(v2) {
+            return v2 && v2.id !== "config";
+          });
+          var hit = viewId ? list.filter(function(v2) {
+            return v2 && v2.id === viewId;
+          })[0] : null;
+          var v = hit || list[0] || null;
+          go("addon:" + a.id + ":" + (v && v.id ? v.id : ""), params);
+        }
+        react2.useEffect(function() {
+          var off = addonNav2.setHook(function(addonId, viewId, params) {
+            var t2 = addons.filter(function(a) {
+              return a && a.id === addonId;
+            })[0];
+            if (t2) openAddon(t2, viewId, params);
+            return !!t2;
+          });
+          var want = addons.length ? addonNav2.takePending() : null;
+          var hit = want ? addons.filter(function(a) {
+            return a && a.id === want.addonId;
+          })[0] : null;
+          if (hit) openAddon(hit, want.viewId, want.params);
+          return off;
+        }, [addons]);
+        function pageHead(title, desc, iconKey) {
+          return jsx2.jsx("div", {
+            className: "wb-page-head",
+            children: jsx2.jsxs("div", { className: "wb-page-title", children: [
+              jsx2.jsx("button", { className: "wb-back", type: "button", "aria-label": t("back_home"), title: t("back_home"), onClick: function() {
+                go("home");
+              }, children: [jsx2.jsx("span", { className: "wb-back-icon", "aria-hidden": "true", children: "←" }), jsx2.jsx("span", { className: "wb-back-label", children: t("back_home") })] }),
+              jsx2.jsx("span", { className: "wb-home-icon", children: cardIcon(iconKey || route, title) }),
+              jsx2.jsx("h2", { children: title }),
+              desc ? jsx2.jsx("span", { className: "wb-page-desc", children: desc }) : null
+            ] })
+          });
+        }
+        function hostShell(node) {
+          if (!hostFullscreen) return node;
+          return jsx2.jsx("div", { className: "wb-root wb-immersive wb-host-shell", children: jsx2.jsx("div", { className: "wb-immersive-main wb-host-shell-main", children: node }) });
+        }
+        if (route === "roles") return hostShell(h2(require_catalog(), { api, lang, head: pageHead }));
+        if (route === "actions" || route === "audit") {
+          return hostShell(jsx2.jsx(require_action_page().ActionPagesView, {
+            jsx: jsx2,
+            React: react2,
+            h: h2,
+            api,
+            t,
+            lang,
+            display,
+            head: pageHead,
+            initialTab: route === "audit" ? "audit" : "list",
+            onBack: function() {
+              go("home");
+            },
+            key: "action:" + route
+          }));
+        }
+        if (route === "data" || route === "backup") {
+          return hostShell(jsx2.jsx(DataPages.DataPagesView, {
+            jsx: jsx2,
+            React: react2,
+            api,
+            lang,
+            t,
+            head: pageHead,
+            addons,
+            display,
+            initialTab: route === "backup" || (viewParams && viewParams.tab) === "backup" ? "backup" : "data",
+            // 窄档顶栏的 leading 槽：宿主页只有「回首页」这一条退出路径。
+            onBack: function() {
+              go("home");
+            }
+          }));
+        }
+        if (route === "queue") {
+          return hostShell(jsx2.jsx(require_queue_host().QueueHost, {
+            jsx: jsx2,
+            React: react2,
+            h: react2.createElement,
+            api,
+            lang,
+            t,
+            head: pageHead,
+            display,
+            onBack: function() {
+              go("home");
+            },
+            defaults: {
+              pageSize: hostValues["ui.queuePageSize"],
+              autoRefresh: hostValues["ui.queueAutoRefresh"],
+              refreshSeconds: hostValues["ui.queueRefreshSeconds"],
+              retentionDays: hostValues["ui.queueRetentionDays"]
+            }
+          }));
+        }
+        if (route === "resources") return hostShell(jsx2.jsx(require_page().ResourcesPage, { jsx: jsx2, React: react2, api, lang, t, display, head: pageHead }));
+        if (route === "automation") {
+          return hostShell(jsx2.jsx(AutomationPage, { h: h2, jsx: jsx2, React: react2, api, lang, t, head: pageHead }));
+        }
+        if (route === "views") {
+          var InventoryPage = require_inventory_page();
+          return hostShell(jsx2.jsx(InventoryPage, {
+            jsx: jsx2,
+            React: react2,
+            h: h2,
+            t,
+            lang,
+            display,
+            head: pageHead,
+            go,
+            snapshot: inventorySnapshot2,
+            storeVersion: getStoreVersion2()
+          }));
+        }
+        if (route === "config") {
+          return hostShell(h2(HostVariants.PageHost, {
+            h: h2,
+            pageId: "config",
+            display,
+            props: {
+              addons,
+              jsx: jsx2,
+              React: react2,
+              h: h2,
+              api,
+              lang,
+              t,
+              head: pageHead,
+              go,
+              openAddon,
+              // 配置页保存成功后把新值回灌宿主页状态：刚切换的呈现方式当场生效，不用刷新。
+              onHostValues: applyHostValues
+            }
+          }));
+        }
+        if (route === "theme") {
+          return hostShell(h2(HostVariants.PageHost, {
+            h: h2,
+            pageId: "theme",
+            display,
+            props: { jsx: jsx2, React: react2, h: h2, api, lang, t, head: pageHead, go }
+          }));
+        }
+        if (route === "account") {
+          return hostShell(jsx2.jsx(HostPages.PreferenceView, {
+            React: react2,
+            component: require_account_page().HostAccountPage,
+            jsx: jsx2,
+            h: h2,
+            api,
+            t,
+            lang,
+            display,
+            head: pageHead,
+            openConfig: function() {
+              go("config");
+            },
+            onBack: function() {
+              go("home");
+            },
+            key: "account"
+          }));
+        }
+        if (currentAddon) {
+          var canRender = activeView && typeof activeView.component === "function";
+          var addonTitle = pickTitle2(currentAddon.title, lang) || pickTitle2(activeView && activeView.title, lang) || currentAddon.id;
+          var narrowBar = shellWidth > 0 && shellWidth < shellBox.NARROW_BAR;
+          var titleShown = narrowBar || shellWidth === 0 || shellWidth >= 760;
+          var barClass = "wb-immersive-bar" + (narrowBar ? " wb-bar-narrow" : "");
+          return jsx2.jsxs("div", { className: "wb-root wb-immersive", ref: function(node) {
+            shellBoxRef2.current = node;
+          }, children: [
+            jsx2.jsxs("div", { className: barClass, children: [
+              jsx2.jsxs("div", { className: "wb-immersive-left", children: [
+                narrowBar ? null : jsx2.jsx("span", { className: "wb-immersive-icon", children: cardIcon(currentAddon.id, addonTitle) }),
+                jsx2.jsx("button", { className: "wb-back", type: "button", "aria-label": t("back_home"), title: t("back_home"), onClick: function() {
+                  go("home");
+                }, children: [jsx2.jsx("span", { className: "wb-back-icon", "aria-hidden": "true", children: "←" }), jsx2.jsx("span", { className: "wb-back-label", children: t("back_home") })] }),
+                narrowBar ? null : jsx2.jsx(ViewTabs, { views: viewList, activeView, addonId: currentAddon.id, lang, go })
+              ] }),
+              titleShown ? jsx2.jsxs("div", { className: "wb-immersive-title", children: [
+                jsx2.jsx("span", { children: addonTitle }),
+                // 版本徽标在窄档让位：顶栏四项预算是硬约束，版本号不是操作。
+                narrowBar ? null : jsx2.jsx("span", { className: "wb-badge", children: "v" + (currentAddon.version || "?") })
+              ] }) : null,
+              // 顶栏主操作位：插件向 view.toolbar 插槽贡献的按钮渲染在这里，宿主不内建业务动作；
+              // 没有贡献者时渲染 null，容器宽度为 0，不占顶栏预算。
+              jsx2.jsx("div", { className: "wb-bar-actions", children: jsx2.jsx(slotOutlet2.Slot, { slot: "view.toolbar", view: { addonId: currentAddon.id, viewId: activeView ? activeView.id : "" }, lang, t, ownerId: currentAddon.id }) }),
+              narrowBar ? jsx2.jsx(ViewMenu, { views: viewList, activeView, addonId: currentAddon.id, lang, t, go }) : null
+            ] }),
+            jsx2.jsxs("div", { className: "wb-immersive-main", ref: function(node) {
+              hostBoxRef2.current = node;
+            }, children: [
+              jsx2.jsxs("div", { className: "wb-inner wb-wide wb-view", children: [
+                currentAddon.error ? jsx2.jsx(AddonErrorPanel2, { api, addon: currentAddon, t }) : canRender ? jsx2.jsx(ViewOutlet, { view: activeView, hostRef: hostBoxRef2, viewProps: stableViewProps || { api: apiFor2(currentAddon.id), lang, addonId: currentAddon.id, t, viewParams, onNavigate: navigateView } }, currentAddon.id) : !viewList.length ? jsx2.jsx("div", { className: "wb-card", children: jsx2.jsx("div", { className: "wb-msg", children: t("no_views") }) }) : jsx2.jsx("div", { className: "wb-card", children: jsx2.jsx("div", { className: "wb-page-loading", children: jsx2.jsx("div", { className: "wb-msg", style: { padding: "4px 0" }, children: getLastAddonError() ? t("addon_unavailable") + " · " + getLastAddonError() : t("addon_loading") }) }) })
+              ] })
+            ] })
+          ] });
+        }
+        return h2(HostVariants.PageHost, {
+          h: h2,
+          pageId: "home",
+          display,
+          props: {
+            jsx: jsx2,
+            React: react2,
+            api,
+            t,
+            lang,
+            addons,
+            categories: addonState2.categories,
+            go,
+            openAddon,
+            cardIcon,
+            pickTitle: pickTitle2,
+            registry: registry2,
+            Search: SearchPanel2,
+            CloudPill: CloudStatusPill2,
+            homeSection: homeCategory.homeSection,
+            manageCards: SystemPages.manageCards,
+            mode: cardMode,
+            pins: homePins,
+            order: homeOrder,
+            transparent: homeTransparent,
+            onLayoutChange: function(layout) {
+              saveHostConfig({
+                "ui.homeCardOrder": layout.order,
+                "ui.homeCardPins": layout.pins
+              });
+            },
+            onPick: function(next) {
+              saveHostConfig({ "ui.homeCardMode": HomeCards.normalizeMode(next) });
+            }
+          }
+        });
+      }
+      return WorkbenchPage2;
+    };
+  }
+});
+
 // packages/shell/client/client.src.cjs
 var react = require("react");
 var jsx = require("react/jsx-runtime");
@@ -35943,19 +36696,10 @@ var h = react.createElement;
 var NS = "workbench";
 var LOCALE = require_locale2();
 var CSS = require_styles3();
-var HOST_ICONS = require_host_icons();
 var createPanellistIcon = require_panellist_icon();
 var addonNav = require_addon_nav()();
-var SystemPages = require_system_pages();
-var HostPages = require_host_pages();
 var common = require_client_common()("wb");
-var PageSurface = require_page_surface();
-var DataPages = require_data_pages();
-var HomeCards = require_home_cards();
-var HomeLayout = require_home_layout();
-var HostVariants = require_host_variants();
 var QueuePage = require_event_queue_page();
-var AutomationPage = require_automation_page();
 var slotCatalog = require_slot_catalog();
 var slotRegistry = require_slot_registry()(slotCatalog, function() {
   notifyStore();
@@ -36410,12 +37154,6 @@ function currentLang() {
 }
 var systemTabs = require_system_tabs()(react, jsx, useApi);
 var BackupTab = systemTabs.BackupTab;
-var homeCategory = require_home_categories();
-var ViewTabs = require_view_tabs()(react, pickTitle);
-var ViewMenu = require_view_menu().createViewMenu(react, pickTitle);
-var keyboard = require_keyboard();
-var shellBox = require_shell_box();
-var ViewOutlet = require_view_outlet();
 var displayFacts = require_display();
 var hostBoxRef = { current: null };
 var shellBoxRef = { current: null };
@@ -36447,486 +37185,31 @@ function ensureCss() {
   s.textContent = CSS;
   document.head.appendChild(s);
 }
-function SearchPanel(props) {
-  var api = props.api;
-  var st = react.useState("");
-  var rs = react.useState([]);
-  var bs = react.useState(false);
-  var es = react.useState("");
-  var os = react.useState(false);
-  var inputRef = react.useRef(null);
-  var q = st[0];
-  var results = rs[0];
-  var loading = bs[0];
-  var error = es[0];
-  var open = os[0];
-  var t = props.t;
-  var lang = props.lang || "zh";
-  react.useEffect(function() {
-    function onKey(e) {
-      if ((e.metaKey || e.ctrlKey) && String(e.key).toLowerCase() === "k") {
-        e.preventDefault();
-        os[1](true);
-        setTimeout(function() {
-          if (inputRef.current) inputRef.current.focus();
-        }, 0);
-      }
-      if (e.key === "Escape") os[1](false);
-    }
-    document.addEventListener("keydown", onKey);
-    return function() {
-      document.removeEventListener("keydown", onKey);
-    };
-  }, []);
-  react.useEffect(function() {
-    var text = String(q || "").trim();
-    if (!text) {
-      rs[1]([]);
-      es[1]("");
-      return;
-    }
-    var alive = true;
-    bs[1](true);
-    es[1]("");
-    var timer = setTimeout(function() {
-      api.post("/domains/wb-shell/actions/search.query", { q: text, limit: 20 }).then(function(j) {
-        if (!alive) return;
-        var data = j && j.result || j || {};
-        rs[1](data.items || []);
-        if (data.partial) es[1](t("search_partial") + ": " + (data.failed || []).join("、"));
-      }).catch(function(e) {
-        if (alive) es[1](String(e && e.message || e));
-      }).then(function() {
-        if (alive) bs[1](false);
-      });
-    }, 220);
-    return function() {
-      alive = false;
-      clearTimeout(timer);
-    };
-  }, [q]);
-  function pick(hit) {
-    os[1](false);
-    st[1]("");
-    if (hit.url) {
-      window.open(hit.url, "_blank", "noopener,noreferrer");
-      return;
-    }
-    var addon = (props.addons || []).filter(function(a) {
-      return a.id === hit.domainId;
-    })[0];
-    if (addon) props.go("addon:" + addon.id + ":" + (hit.view || ""));
-  }
-  return jsx.jsxs("div", { className: "wb-search-wrap", children: [
-    jsx.jsxs("div", { className: "wb-search-bar", children: [
-      jsx.jsx("span", { className: "wb-search-icon", children: "⌕" }),
-      jsx.jsx("input", {
-        ref: inputRef,
-        className: "wb-search-input",
-        value: q,
-        placeholder: t("search_placeholder"),
-        onFocus: function() {
-          os[1](true);
-        },
-        onChange: function(e) {
-          st[1](e.target.value);
-          os[1](true);
-        },
-        onKeyDown: function(e) {
-          if (e.key === "Enter" && results.length) pick(results[0]);
-        }
-      }),
-      jsx.jsx("kbd", { className: "wb-search-kbd", children: "⌘K" })
-    ] }),
-    open && String(q || "").trim() ? jsx.jsxs("div", { className: "wb-search-panel", children: [
-      loading ? jsx.jsx("div", { className: "wb-search-empty", children: t("searching") }) : null,
-      error ? jsx.jsx("div", { className: "wb-search-empty", children: error }) : null,
-      !loading && !error && results.length === 0 ? jsx.jsx("div", { className: "wb-search-empty", children: t("search_none") }) : null,
-      results.map(function(hit) {
-        var addon = (props.addons || []).filter(function(a) {
-          return a.id === hit.domainId;
-        })[0];
-        var title = addon ? pickTitle(addon.title, lang) || addon.id : hit.domainId;
-        return jsx.jsxs("button", { type: "button", className: "wb-search-hit", onClick: function() {
-          pick(hit);
-        }, children: [
-          jsx.jsx("span", { className: "wb-search-domain", children: title }),
-          jsx.jsxs("span", { className: "wb-search-hit-main", children: [
-            jsx.jsx("span", { className: "wb-search-hit-title", children: pickTitle(hit.title, lang) }),
-            hit.snippet ? jsx.jsx("span", { className: "wb-search-hit-snippet", children: hit.snippet }) : null
-          ] })
-        ] }, hit.domainId + ":" + hit.id);
-      })
-    ] }) : null
-  ] });
-}
-function WorkbenchPage(props) {
-  var t = props.t;
-  var display = displayFacts.useDisplay(hostBoxRef);
-  keyboard.useKeyboardAvoidance();
-  var shellWidth = shellBox.useShellWidth(shellBoxRef);
-  var store = useAddonStore();
-  var rs = react.useState("home");
-  var route = rs[0];
-  var setRoute = rs[1];
-  var navigation = react.useState({});
-  var viewParams = navigation[0];
-  var hostConfigState = react.useState(null);
-  var hostConfig = hostConfigState[0], setHostConfig = hostConfigState[1];
-  var cardMode = HomeCards.normalizeMode(hostConfig && hostConfig.values && hostConfig.values["ui.homeCardMode"]);
-  var lang = currentLang();
-  var api = useApi();
-  var hostValues = hostConfig && hostConfig.values || {};
-  var hostFullscreen = hostValues["ui.pageShell"] === "fullscreen" && !props.inline;
-  var homePins = HomeLayout.parseIds(hostValues["ui.homeCardPins"]);
-  var homeOrder = HomeLayout.parseIds(hostValues["ui.homeCardOrder"]);
-  var homeTransparent = hostValues["ui.homeTransparent"] !== false;
-  react.useEffect(function() {
-    ensureCss();
-  }, []);
-  function configBodyOf(reply) {
-    var body = reply && reply.result !== void 0 ? reply.result : reply;
-    return { values: body && body.values || {}, overrides: body && body.overrides || {} };
-  }
-  function applyHostValues(values) {
-    if (!values) return;
-    setHostConfig({ values: Object.assign({}, hostValues, values), overrides: Object.assign({}, hostConfig && hostConfig.overrides || {}, values) });
-  }
-  function saveHostConfig(values) {
-    applyHostValues(values);
-    api.post("/domains/wb-shell/actions/wb.configSet", { values }).catch(function() {
-    });
-  }
-  react.useEffect(function() {
-    var active = true;
-    api.post("/domains/wb-shell/actions/wb.configGet", {}).then(function(reply) {
-      var cfg = configBodyOf(reply);
-      if (!active) return;
-      var legacy = HomeCards.readStoredMode();
-      if (legacy && HomeCards.needsMigration() && cfg.overrides["ui.homeCardMode"] === void 0) {
-        saveHostConfig({ "ui.homeCardMode": legacy });
-        cfg = { values: Object.assign({}, cfg.values, { "ui.homeCardMode": legacy }), overrides: Object.assign({}, cfg.overrides, { "ui.homeCardMode": legacy }) };
-      }
-      if (HomeCards.needsMigration()) HomeCards.markMigrated();
-      setHostConfig(cfg);
-    }).catch(function() {
-      if (active) setHostConfig({ values: {}, overrides: {} });
-    });
-    return function() {
-      active = false;
-    };
-  }, []);
-  var addons = (store.addons || []).filter(function(a) {
-    return a && a.enabled;
-  });
-  var currentAddon = null;
-  if (route.indexOf("addon:") === 0) {
-    var parts = route.split(":");
-    var wanted = parts[1] || "";
-    addons.forEach(function(a) {
-      if (a.id === wanted) currentAddon = a;
-    });
-  }
-  var mod = currentAddon ? registry.get(currentAddon.id) : null;
-  var clientViews = mod && Array.isArray(mod.views) ? mod.views : [];
-  var manifestViews = currentAddon && Array.isArray(currentAddon.views) ? currentAddon.views : [];
-  var viewList = clientViews.length ? clientViews : manifestViews;
-  if (currentAddon && currentAddon.hostConfig && currentAddon.hostConfig.declared) {
-    viewList = viewList.filter(function(v) {
-      return v && v.id !== "config";
-    });
-  }
-  var wantedView = route.indexOf("addon:") === 0 ? route.split(":")[2] || "" : "";
-  var activeView = null;
-  viewList.forEach(function(v) {
-    if (v.id === wantedView) activeView = v;
-  });
-  if (!activeView && viewList.length) activeView = viewList[0];
-  var viewAddonId = currentAddon ? currentAddon.id : "";
-  var stableViewProps = react.useMemo(function() {
-    if (!viewAddonId) return null;
-    return { api: apiFor(viewAddonId), lang, addonId: viewAddonId, t, viewParams, onNavigate: navigateView };
-  }, [viewAddonId, lang, t, viewParams, navigateView]);
-  var go = react.useCallback(function(next, params) {
-    navigation[1](params || {});
-    setRoute(next);
-  }, []);
-  var navRef = react.useRef({ addonId: "", views: [] });
-  var navigateView = react.useCallback(function(viewId, params) {
-    var current = navRef.current;
-    if (current.addonId && current.views.some(function(v) {
-      return v.id === viewId;
-    })) {
-      navigation[1](params || {});
-      setRoute("addon:" + current.addonId + ":" + viewId);
-    }
-  }, []);
-  navRef.current = { addonId: currentAddon ? currentAddon.id : "", views: viewList };
-  var surfaceAddonId = currentAddon ? String(currentAddon.id || "").replace(/^wb-addon-/, "") : "";
-  react.useEffect(function() {
-    PageSurface.apply(false);
-    if (!surfaceAddonId) return void 0;
-    var alive = true;
-    api.call("wb.configCenterGet", { domain: "wb-addon-" + surfaceAddonId }).then(function(reply) {
-      var body = reply && reply.result !== void 0 ? reply.result : reply;
-      var values = body && body.values ? body.values : {};
-      if (alive) PageSurface.apply(values["ui.pageTransparent"] === true);
-    }).catch(function() {
-      if (alive) PageSurface.apply(false);
-    });
-    return function() {
-      alive = false;
-      PageSurface.apply(false);
-    };
-  }, [surfaceAddonId, api]);
-  function cardIcon(id, title) {
-    var HostIcon = HOST_ICONS.hostIcon(id);
-    if (HostIcon) return h(HostIcon, { size: 18, strokeWidth: 1.9, "aria-hidden": "true" });
-    var m = registry.get(id) || registry.get("wb-addon-" + id);
-    if (m && m.icon) return h(m.icon, { size: 18, strokeWidth: 1.9, "aria-hidden": "true" });
-    return String(title || "?").slice(0, 1);
-  }
-  function openAddon(a, viewId, params) {
-    var m = registry.get(a.id);
-    var list = m && m.views || a.views || [];
-    if (a.hostConfig && a.hostConfig.declared) list = list.filter(function(v2) {
-      return v2 && v2.id !== "config";
-    });
-    var hit = viewId ? list.filter(function(v2) {
-      return v2 && v2.id === viewId;
-    })[0] : null;
-    var v = hit || list[0] || null;
-    go("addon:" + a.id + ":" + (v && v.id ? v.id : ""), params);
-  }
-  react.useEffect(function() {
-    var off = addonNav.setHook(function(addonId, viewId, params) {
-      var t2 = addons.filter(function(a) {
-        return a && a.id === addonId;
-      })[0];
-      if (t2) openAddon(t2, viewId, params);
-      return !!t2;
-    });
-    var want = addons.length ? addonNav.takePending() : null;
-    var hit = want ? addons.filter(function(a) {
-      return a && a.id === want.addonId;
-    })[0] : null;
-    if (hit) openAddon(hit, want.viewId, want.params);
-    return off;
-  }, [addons]);
-  function pageHead(title, desc, iconKey) {
-    return jsx.jsx("div", {
-      className: "wb-page-head",
-      children: jsx.jsxs("div", { className: "wb-page-title", children: [
-        jsx.jsx("button", { className: "wb-back", type: "button", "aria-label": t("back_home"), title: t("back_home"), onClick: function() {
-          go("home");
-        }, children: [jsx.jsx("span", { className: "wb-back-icon", "aria-hidden": "true", children: "←" }), jsx.jsx("span", { className: "wb-back-label", children: t("back_home") })] }),
-        jsx.jsx("span", { className: "wb-home-icon", children: cardIcon(iconKey || route, title) }),
-        jsx.jsx("h2", { children: title }),
-        desc ? jsx.jsx("span", { className: "wb-page-desc", children: desc }) : null
-      ] })
-    });
-  }
-  function hostShell(node) {
-    if (!hostFullscreen) return node;
-    return jsx.jsx("div", { className: "wb-root wb-immersive wb-host-shell", children: jsx.jsx("div", { className: "wb-immersive-main wb-host-shell-main", children: node }) });
-  }
-  if (route === "roles") return hostShell(h(require_catalog(), { api, lang, head: pageHead }));
-  if (route === "actions" || route === "audit") {
-    return hostShell(jsx.jsx(require_action_page().ActionPagesView, {
-      jsx,
-      React: react,
-      h,
-      api,
-      t,
-      lang,
-      display,
-      head: pageHead,
-      initialTab: route === "audit" ? "audit" : "list",
-      onBack: function() {
-        go("home");
-      },
-      key: "action:" + route
-    }));
-  }
-  if (route === "data" || route === "backup") {
-    return hostShell(jsx.jsx(DataPages.DataPagesView, {
-      jsx,
-      React: react,
-      api,
-      lang,
-      t,
-      head: pageHead,
-      addons,
-      display,
-      initialTab: route === "backup" || (viewParams && viewParams.tab) === "backup" ? "backup" : "data",
-      // 窄档顶栏的 leading 槽：宿主页只有「回首页」这一条退出路径。
-      onBack: function() {
-        go("home");
-      }
-    }));
-  }
-  if (route === "queue") {
-    return hostShell(jsx.jsx(require_queue_host().QueueHost, {
-      jsx,
-      React: react,
-      h: react.createElement,
-      api,
-      lang,
-      t,
-      head: pageHead,
-      display,
-      onBack: function() {
-        go("home");
-      },
-      defaults: {
-        pageSize: hostValues["ui.queuePageSize"],
-        autoRefresh: hostValues["ui.queueAutoRefresh"],
-        refreshSeconds: hostValues["ui.queueRefreshSeconds"],
-        retentionDays: hostValues["ui.queueRetentionDays"]
-      }
-    }));
-  }
-  if (route === "resources") return hostShell(jsx.jsx(require_page().ResourcesPage, { jsx, React: react, api, lang, t, display, head: pageHead }));
-  if (route === "automation") {
-    return hostShell(jsx.jsx(AutomationPage, { h, jsx, React: react, api, lang, t, head: pageHead }));
-  }
-  if (route === "views") {
-    var InventoryPage = require_inventory_page();
-    return hostShell(jsx.jsx(InventoryPage, {
-      jsx,
-      React: react,
-      h,
-      t,
-      lang,
-      display,
-      head: pageHead,
-      go,
-      snapshot: inventorySnapshot,
-      storeVersion: getStoreVersion()
-    }));
-  }
-  if (route === "config") {
-    return hostShell(h(HostVariants.PageHost, {
-      h,
-      pageId: "config",
-      display,
-      props: {
-        addons,
-        jsx,
-        React: react,
-        h,
-        api,
-        lang,
-        t,
-        head: pageHead,
-        go,
-        openAddon,
-        // 配置页保存成功后把新值回灌宿主页状态：刚切换的呈现方式当场生效，不用刷新。
-        onHostValues: applyHostValues
-      }
-    }));
-  }
-  if (route === "theme") {
-    return hostShell(h(HostVariants.PageHost, {
-      h,
-      pageId: "theme",
-      display,
-      props: { jsx, React: react, h, api, lang, t, head: pageHead, go }
-    }));
-  }
-  if (route === "account") {
-    return hostShell(jsx.jsx(HostPages.PreferenceView, {
-      React: react,
-      component: require_account_page().HostAccountPage,
-      jsx,
-      h,
-      api,
-      t,
-      lang,
-      display,
-      head: pageHead,
-      openConfig: function() {
-        go("config");
-      },
-      onBack: function() {
-        go("home");
-      },
-      key: "account"
-    }));
-  }
-  if (currentAddon) {
-    var canRender = activeView && typeof activeView.component === "function";
-    var addonTitle = pickTitle(currentAddon.title, lang) || pickTitle(activeView && activeView.title, lang) || currentAddon.id;
-    var narrowBar = shellWidth > 0 && shellWidth < shellBox.NARROW_BAR;
-    var titleShown = narrowBar || shellWidth === 0 || shellWidth >= 760;
-    var barClass = "wb-immersive-bar" + (narrowBar ? " wb-bar-narrow" : "");
-    return jsx.jsxs("div", { className: "wb-root wb-immersive", ref: function(node) {
-      shellBoxRef.current = node;
-    }, children: [
-      jsx.jsxs("div", { className: barClass, children: [
-        jsx.jsxs("div", { className: "wb-immersive-left", children: [
-          narrowBar ? null : jsx.jsx("span", { className: "wb-immersive-icon", children: cardIcon(currentAddon.id, addonTitle) }),
-          jsx.jsx("button", { className: "wb-back", type: "button", "aria-label": t("back_home"), title: t("back_home"), onClick: function() {
-            go("home");
-          }, children: [jsx.jsx("span", { className: "wb-back-icon", "aria-hidden": "true", children: "←" }), jsx.jsx("span", { className: "wb-back-label", children: t("back_home") })] }),
-          narrowBar ? null : jsx.jsx(ViewTabs, { views: viewList, activeView, addonId: currentAddon.id, lang, go })
-        ] }),
-        titleShown ? jsx.jsxs("div", { className: "wb-immersive-title", children: [
-          jsx.jsx("span", { children: addonTitle }),
-          // 版本徽标在窄档让位：顶栏四项预算是硬约束，版本号不是操作。
-          narrowBar ? null : jsx.jsx("span", { className: "wb-badge", children: "v" + (currentAddon.version || "?") })
-        ] }) : null,
-        // 顶栏主操作位：插件向 view.toolbar 插槽贡献的按钮渲染在这里，宿主不内建业务动作；
-        // 没有贡献者时渲染 null，容器宽度为 0，不占顶栏预算。
-        jsx.jsx("div", { className: "wb-bar-actions", children: jsx.jsx(slotOutlet.Slot, { slot: "view.toolbar", view: { addonId: currentAddon.id, viewId: activeView ? activeView.id : "" }, lang, t, ownerId: currentAddon.id }) }),
-        narrowBar ? jsx.jsx(ViewMenu, { views: viewList, activeView, addonId: currentAddon.id, lang, t, go }) : null
-      ] }),
-      jsx.jsxs("div", { className: "wb-immersive-main", ref: function(node) {
-        hostBoxRef.current = node;
-      }, children: [
-        jsx.jsxs("div", { className: "wb-inner wb-wide wb-view", children: [
-          currentAddon.error ? jsx.jsx(AddonErrorPanel, { api, addon: currentAddon, t }) : canRender ? jsx.jsx(ViewOutlet, { view: activeView, hostRef: hostBoxRef, viewProps: stableViewProps || { api: apiFor(currentAddon.id), lang, addonId: currentAddon.id, t, viewParams, onNavigate: navigateView } }, currentAddon.id) : !viewList.length ? jsx.jsx("div", { className: "wb-card", children: jsx.jsx("div", { className: "wb-msg", children: t("no_views") }) }) : jsx.jsx("div", { className: "wb-card", children: jsx.jsx("div", { className: "wb-page-loading", children: jsx.jsx("div", { className: "wb-msg", style: { padding: "4px 0" }, children: lastAddonError ? t("addon_unavailable") + " · " + lastAddonError : t("addon_loading") }) }) })
-        ] })
-      ] })
-    ] });
-  }
-  return h(HostVariants.PageHost, {
-    h,
-    pageId: "home",
-    display,
-    props: {
-      jsx,
-      React: react,
-      api,
-      t,
-      lang,
-      addons,
-      categories: addonState.categories,
-      go,
-      openAddon,
-      cardIcon,
-      pickTitle,
-      registry,
-      Search: SearchPanel,
-      CloudPill: CloudStatusPill,
-      homeSection: homeCategory.homeSection,
-      manageCards: SystemPages.manageCards,
-      mode: cardMode,
-      pins: homePins,
-      order: homeOrder,
-      transparent: homeTransparent,
-      onLayoutChange: function(layout) {
-        saveHostConfig({
-          "ui.homeCardOrder": layout.order,
-          "ui.homeCardPins": layout.pins
-        });
-      },
-      onPick: function(next) {
-        saveHostConfig({ "ui.homeCardMode": HomeCards.normalizeMode(next) });
-      }
-    }
-  });
-}
+var SearchPanel = require_search()({ react, jsx, pickTitle });
+var WorkbenchPage = require_page2()({
+  react,
+  jsx,
+  h,
+  addonNav,
+  addonState,
+  registry,
+  getLastAddonError: function() {
+    return lastAddonError;
+  },
+  slotOutlet,
+  AddonErrorPanel,
+  hostBoxRef,
+  shellBoxRef,
+  ensureCss,
+  apiFor,
+  useApi,
+  useAddonStore,
+  currentLang,
+  getStoreVersion,
+  inventorySnapshot,
+  SearchPanel,
+  CloudStatusPill
+});
 var exports_ = {
   name: NS,
   // layout：跨页跳转需要把工作台面板切到前台（见 __WB_HOST__.navigateAddon 的第 2 条分支）。

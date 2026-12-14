@@ -1,25 +1,30 @@
 // @ts-nocheck
 /**
- * 打开方式：按文件后缀记住默认打开方式（preview / browser / system），
- * 并在系统打开时把库内对象硬链接到库根 open-cache/<资源 id>/<原文件名>，
- * 既保留扩展名让系统按类型关联应用，又不暴露内容寻址路径。
+ * 打开方式：按文件后缀记住用户选择的系统应用。
+ * 可选应用来自本机系统登记（macOS LaunchServices、Linux .desktop 关联、Windows 注册表），
+ * 打开时把库内对象硬链接到库根 open-cache/<资源 id>/<原文件名>，再交给所选应用。
  */
-import { spawn } from "node:child_process";
-import { copyFileSync, existsSync, linkSync, mkdirSync, readdirSync, rmSync, statSync } from "node:fs";
+import { execFile, spawn } from "node:child_process";
+import {
+  copyFileSync,
+  existsSync,
+  linkSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
+import { homedir } from "node:os";
 import { basename, join } from "node:path";
 import { now } from "../db.js";
 import { blobState, objectAbs, rootPathOf } from "./store.js";
 import { getRow } from "./tree.js";
 import { domainError } from "./names.js";
 
-export const OPEN_METHODS = [
-  { id: "preview", label: "内置预览", hint: "在资源页内预览图片、音视频、PDF 与文本" },
-  { id: "browser", label: "浏览器打开", hint: "在新标签页中查看或播放内容" },
-  { id: "system", label: "系统默认应用", hint: "把文件交给本机系统关联的应用打开" },
-];
-
-const METHOD_IDS = new Set(OPEN_METHODS.map((m) => m.id));
 const EXT_MAX = 32;
+const APP_ID_MAX = 2048;
 
 /** 后缀归一：小写、去掉前导点；空字符串表示「无扩展名」这一档。 */
 export function normalizeExt(raw) {
@@ -28,50 +33,288 @@ export function normalizeExt(raw) {
   return ext;
 }
 
-function normalizeMethod(raw) {
-  const method = String(raw || "").trim().toLowerCase();
-  return METHOD_IDS.has(method) ? method : "";
+function normalizeAppId(raw) {
+  const appId = String(raw == null ? "" : raw).trim();
+  if (!appId) return "";
+  if (appId.length > APP_ID_MAX || /[\0\r\n]/.test(appId)) throw domainError("bad_app", "应用标识不合法");
+  return appId;
 }
 
-export function defaultMethodOf(api, rawExt) {
+function normalizeAppName(raw) {
+  return String(raw == null ? "" : raw)
+    .trim()
+    .replace(/\.app$/i, "")
+    .slice(0, 200);
+}
+
+function appNameOf(id, name) {
+  const clean = normalizeAppName(name);
+  if (clean) return clean;
+  const base = basename(String(id || "")).replace(/\.app$/i, "");
+  return base || String(id || "");
+}
+
+function normalizeApps(raw) {
+  const out = [];
+  const seen = new Set();
+  for (const item of Array.isArray(raw) ? raw : []) {
+    const rawId = item && (item.id != null ? item.id : item.appId);
+    const id = String(rawId == null ? "" : rawId).trim();
+    if (!id || id.length > APP_ID_MAX || /[\0\r\n]/.test(id) || seen.has(id)) continue;
+    seen.add(id);
+    out.push({
+      id,
+      name: appNameOf(id, item && item.name),
+      path: item && typeof item.path === "string" ? item.path : "",
+    });
+  }
+  return out;
+}
+
+export function defaultAppOf(api, rawExt) {
   const ext = normalizeExt(rawExt);
-  const row = api.db.prepare("SELECT method FROM resource_open_pref WHERE ext=?").get(ext);
-  return row && METHOD_IDS.has(row.method) ? row.method : "";
+  const row = api.db.prepare("SELECT app_id, app_name FROM resource_open_pref WHERE ext=?").get(ext);
+  if (!row || !row.app_id) return null;
+  return { id: row.app_id, name: appNameOf(row.app_id, row.app_name) };
 }
 
 export function listOpenPrefs(api) {
   const prefs = {};
-  for (const row of api.db.prepare("SELECT ext, method FROM resource_open_pref ORDER BY ext").all()) {
-    if (METHOD_IDS.has(row.method)) prefs[row.ext] = row.method;
-  }
+  const rows = api.db.prepare("SELECT ext, app_id, app_name FROM resource_open_pref WHERE app_id<>'' ORDER BY ext").all();
+  for (const row of rows) prefs[row.ext] = { id: row.app_id, name: appNameOf(row.app_id, row.app_name) };
   return prefs;
 }
 
-export function openOptionsOf(api, args = {}) {
-  return {
-    platform: process.platform,
-    methods: OPEN_METHODS.map((m) => ({ id: m.id, label: m.label, hint: m.hint })),
-    prefs: listOpenPrefs(api),
-    default: defaultMethodOf(api, args.ext),
-  };
-}
-
-/** 设置或清除某后缀的默认打开方式；method 为空表示清除。 */
+/** 设置或清除某后缀的默认应用；appId 为空表示清除。 */
 export function setOpenPref(api, args = {}) {
   const ext = normalizeExt(args.ext);
-  const rawMethod = args.method == null ? "" : String(args.method).trim().toLowerCase();
-  if (rawMethod && !METHOD_IDS.has(rawMethod)) throw domainError("bad_method", "不支持的打开方式：" + args.method);
-  if (!rawMethod) {
+  const appId = normalizeAppId(args.appId);
+  if (!appId) {
     api.db.prepare("DELETE FROM resource_open_pref WHERE ext=?").run(ext);
-    return { ext, method: "" };
+    return { ext, appId: "", appName: "" };
   }
+  const appName = appNameOf(appId, args.appName);
   const ts = now();
   api.db
     .prepare(
-      "INSERT INTO resource_open_pref(ext, method, updated_at) VALUES(?,?,?) ON CONFLICT(ext) DO UPDATE SET method=excluded.method, updated_at=excluded.updated_at",
+      "INSERT INTO resource_open_pref(ext, method, app_id, app_name, updated_at) VALUES(?,'',?,?,?) ON CONFLICT(ext) DO UPDATE SET method='', app_id=excluded.app_id, app_name=excluded.app_name, updated_at=excluded.updated_at",
     )
-    .run(ext, rawMethod, ts);
-  return { ext, method: rawMethod };
+    .run(ext, appId, appName, ts);
+  return { ext, appId, appName };
+}
+
+function execText(command, args, timeout = 8000) {
+  return new Promise((resolve, reject) => {
+    execFile(command, args, { timeout, maxBuffer: 2 * 1024 * 1024, windowsHide: true }, (err, stdout, stderr) => {
+      if (err) {
+        const detail = String(stderr || "").trim() || (err && err.message) || "命令执行失败";
+        reject(new Error(detail));
+        return;
+      }
+      resolve(String(stdout || ""));
+    });
+  });
+}
+
+/** 生成一个带目标后缀的探测文件，供系统按文件类型枚举可用应用。 */
+function probeFilePath(api, ext) {
+  const root = rootPathOf(api);
+  const dir = join(root, "open-cache", "probe");
+  mkdirSync(dir, { recursive: true, mode: 0o700 });
+  const file = join(dir, "probe" + (ext ? "." + ext : ""));
+  if (!existsSync(file)) writeFileSync(file, "");
+  return file;
+}
+
+const MAC_APPS_JXA = [
+  'ObjC.import("AppKit");',
+  "function run(argv) {",
+  "  var url = $.NSURL.fileURLWithPath(argv[0]);",
+  "  var apps = $.NSWorkspace.sharedWorkspace.URLsForApplicationsToOpenURL(url);",
+  "  var out = [];",
+  "  if (apps) {",
+  "    var fm = $.NSFileManager.defaultManager;",
+  "    for (var i = 0; i < apps.count; i++) {",
+  "      var path = ObjC.unwrap(apps.objectAtIndex(i).path);",
+  "      if (!path) continue;",
+  "      var bundle = $.NSBundle.bundleWithPath(path);",
+  "      var id = bundle ? ObjC.unwrap(bundle.bundleIdentifier) : null;",
+  "      var name = ObjC.unwrap(fm.displayNameAtPath(path));",
+  '      out.push({ path: path, id: id || path, name: name || "" });',
+  "    }",
+  "  }",
+  "  return JSON.stringify(out);",
+  "}",
+].join("\n");
+
+function usableMacAppPath(path) {
+  if (/\/Library\/Caches\//.test(path) || /\/\.cache\//.test(path) || /\/node_modules\//.test(path)) return false;
+  if (/\/Application Support\/[^/]+\/updates\//.test(path)) return false;
+  return existsSync(path);
+}
+
+async function appsOnMac(probe) {
+  const out = await execText("osascript", ["-l", "JavaScript", "-e", MAC_APPS_JXA, probe], 12000);
+  let parsed;
+  try {
+    parsed = JSON.parse(out.trim() || "[]");
+  } catch {
+    throw new Error("无法解析系统返回的应用列表");
+  }
+  const apps = [];
+  const seenPath = new Set();
+  const seenId = new Set();
+  for (const item of Array.isArray(parsed) ? parsed : []) {
+    const path = String((item && item.path) || "");
+    if (!path || seenPath.has(path) || !usableMacAppPath(path)) continue;
+    seenPath.add(path);
+    const id = String((item && item.id) || path);
+    if (seenId.has(id)) continue;
+    seenId.add(id);
+    apps.push({ id, name: appNameOf(id, item && item.name), path });
+  }
+  apps.sort((a, b) => a.name.localeCompare(b.name, "zh-Hans-CN"));
+  return apps;
+}
+
+async function appsOnLinux(probe) {
+  let mime = "";
+  try {
+    mime = (await execText("xdg-mime", ["query", "filetype", probe], 4000)).trim();
+  } catch {
+    mime = "";
+  }
+  if (!mime) {
+    try {
+      mime = (await execText("file", ["-b", "--mime-type", probe], 4000)).trim();
+    } catch {
+      mime = "";
+    }
+  }
+  if (!mime) return [];
+  const dirs = ["/usr/share/applications", "/usr/local/share/applications", join(homedir(), ".local/share/applications")];
+  const apps = [];
+  const seen = new Set();
+  for (const dir of dirs) {
+    let names = [];
+    try {
+      names = readdirSync(dir).filter((n) => n.endsWith(".desktop"));
+    } catch {
+      continue;
+    }
+    for (const name of names) {
+      const id = join(dir, name);
+      if (seen.has(id)) continue;
+      let text = "";
+      try {
+        text = readFileSync(id, "utf8");
+      } catch {
+        continue;
+      }
+      if (/^NoDisplay=true$/m.test(text) || /^Hidden=true$/m.test(text)) continue;
+      if (!/^Type=Application$/m.test(text)) continue;
+      const m = /^MimeType=(.*)$/m.exec(text);
+      const types = m ? m[1].split(";").map((s) => s.trim()).filter(Boolean) : [];
+      if (!types.includes(mime)) continue;
+      const label = /^Name=(.*)$/m.exec(text);
+      seen.add(id);
+      apps.push({ id, name: appNameOf(name, label ? label[1] : name), path: id });
+    }
+  }
+  apps.sort((a, b) => a.name.localeCompare(b.name));
+  return apps;
+}
+
+async function appsOnWindows(ext) {
+  if (!ext) return [];
+  const safe = ext.replace(/'/g, "''");
+  const script = [
+    "$ErrorActionPreference='SilentlyContinue'",
+    `$ext='.${safe}'`,
+    "$root='Registry::HKEY_CLASSES_ROOT'",
+    "$out=@()",
+    "$seen=@{}",
+    "function Add-App($exe) {",
+    "  if (-not $exe) { return }",
+    "  $exe=$exe.Trim().Trim('\"')",
+    "  $p=$exe",
+    "  if (-not (Test-Path -LiteralPath $p)) {",
+    "    $c=Get-Command $exe -ErrorAction SilentlyContinue",
+    "    if ($c) { $p=$c.Source }",
+    "  }",
+    "  if (-not $p) { return }",
+    "  $name=[System.IO.Path]::GetFileNameWithoutExtension($p)",
+    "  if (-not $seen.ContainsKey($p)) { $seen[$p]=$true; $out += [pscustomobject]@{ id=$p; name=$name; path=$p } }",
+    "}",
+    "$progids=@()",
+    "foreach ($sub in @('OpenWithProgids','OpenWithList')) {",
+    "  $key=Join-Path $root ($ext + '\\' + $sub)",
+    "  if (Test-Path $key) {",
+    "    $props=Get-ItemProperty $key",
+    "    foreach ($n in $props.PSObject.Properties) {",
+    "      if ($n.Name -like 'PS*' -or $n.Name -eq '(default)' -or $n.Name -eq 'MRUList') { continue }",
+    "      if ($sub -eq 'OpenWithList') {",
+    "        $c=Get-Command $n.Name -ErrorAction SilentlyContinue; if ($c) { Add-App $c.Source }",
+    "      } else { $progids += $n.Name }",
+    "    }",
+    "  }",
+    "}",
+    "foreach ($id in $progids) {",
+    "  $k=Join-Path $root ($id + '\\shell\\open\\command')",
+    "  if (Test-Path $k) {",
+    "    $cmd=(Get-ItemProperty $k).'(default)'",
+    "    if ($cmd -match '^\"([^\"]+)\"') { Add-App $Matches[1] } elseif ($cmd -match '^(\\S+)') { Add-App $Matches[1] }",
+    "  }",
+    "}",
+    "if ($out.Count -eq 0) { '[]' } else { $out | ConvertTo-Json -Compress }",
+  ].join("\n");
+  const out = await execText("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", script], 15000);
+  let parsed;
+  try {
+    parsed = JSON.parse(out.trim() || "[]");
+  } catch {
+    return [];
+  }
+  return normalizeApps(Array.isArray(parsed) ? parsed : [parsed]);
+}
+
+/** 枚举系统里能打开该后缀的应用；测试可通过 api.listOpenApps 注入。 */
+export async function listOpenApps(api, args = {}) {
+  const ext = normalizeExt(args.ext != null ? args.ext : "");
+  if (typeof api.listOpenApps === "function") {
+    const raw = await api.listOpenApps({ ext, probe: probeFilePath(api, ext) });
+    return normalizeApps(raw);
+  }
+  let apps;
+  try {
+    if (process.platform === "darwin") apps = await appsOnMac(probeFilePath(api, ext));
+    else if (process.platform === "win32") apps = await appsOnWindows(ext);
+    else apps = await appsOnLinux(probeFilePath(api, ext));
+  } catch (e) {
+    throw domainError("no_apps", "读取系统打开方式失败：" + (e && e.message ? e.message : String(e)));
+  }
+  return normalizeApps(apps);
+}
+
+export async function openOptionsOf(api, args = {}) {
+  const row = args.id ? getRow(api.db, args.id) : null;
+  const ext = normalizeExt(row ? row.ext : args.ext != null ? args.ext : "");
+  let apps = [];
+  let error = "";
+  if (row || args.ext != null) {
+    try {
+      apps = await listOpenApps(api, { ext });
+    } catch (e) {
+      error = (e && e.message) || "读取系统打开方式失败";
+    }
+  }
+  return {
+    platform: process.platform,
+    apps,
+    prefs: listOpenPrefs(api),
+    default: ext ? defaultAppOf(api, ext) : null,
+    error,
+  };
 }
 
 /** 把对象链接成带原后缀的临时副本，供系统应用打开。 */
@@ -139,35 +382,53 @@ function spawnLaunch(command, args) {
   });
 }
 
-function defaultLaunch(filePath) {
-  if (process.platform === "darwin") return spawnLaunch("open", [filePath]);
-  if (process.platform === "win32") return spawnLaunch("cmd", ["/c", "start", "", filePath]);
-  return spawnLaunch("xdg-open", [filePath]);
+async function launchApp(api, filePath, app) {
+  if (typeof api.openLauncher === "function") {
+    await api.openLauncher(filePath, app);
+    return;
+  }
+  if (process.platform === "darwin") {
+    const target = app.path && existsSync(app.path) ? app.path : /[\/]/.test(app.id) && existsSync(app.id) ? app.id : "";
+    if (target) return spawnLaunch("open", ["-a", target, filePath]);
+    if (app.id && !/[\/]/.test(app.id)) return spawnLaunch("open", ["-b", app.id, filePath]);
+    return spawnLaunch("open", [filePath]);
+  }
+  if (process.platform === "win32") {
+    const exe = app.path && existsSync(app.path) ? app.path : existsSync(app.id) ? app.id : "";
+    if (exe) return spawnLaunch(exe, [filePath]);
+    return spawnLaunch("cmd", ["/c", "start", "", filePath]);
+  }
+  if (app.path && app.path.endsWith(".desktop")) return spawnLaunch("gio", ["launch", app.path, filePath]);
+  if (app.path && existsSync(app.path)) return spawnLaunch(app.path, [filePath]);
+  return spawnLaunch("gio", ["launch", app.id, filePath]);
 }
 
 /**
- * 打开一个资源：未指定 method 时按后缀默认方式；两者都没有时抛 need_method
- * 交给前端弹出「打开方式」。remember=true 时同时把本次方式记为后缀默认。
+ * 打开一个资源：未指定 appId 时按后缀默认应用；都没有时抛 need_app
+ * 交给前端弹出「打开方式」。remember=true 时同时把本次应用记为后缀默认。
  */
 export async function openResource(api, args = {}) {
   const row = getRow(api.db, args.id);
   if (row.kind !== "file") throw domainError("not_file", "目录请直接进入");
   if (!row.sha256) throw domainError("no_content", "这个资源还没有内容");
   if (blobState(api.db, row.sha256) !== "local") throw domainError("not_local", "内容还没同步到本机，请先同步到本机");
-  let method = "";
-  if (args.method != null && String(args.method) !== "") {
-    method = normalizeMethod(args.method);
-    if (!method) throw domainError("bad_method", "不支持的打开方式：" + args.method);
-  } else {
-    method = defaultMethodOf(api, row.ext);
+  let appId = normalizeAppId(args.appId);
+  const pref = defaultAppOf(api, row.ext);
+  if (!appId && pref) appId = pref.id;
+  if (!appId) throw domainError("need_app", "还没有为该格式选择系统应用");
+  let apps = [];
+  try {
+    apps = await listOpenApps(api, { ext: row.ext });
+  } catch (e) {
+    if (!pref || pref.id !== appId) throw domainError("no_apps", (e && e.message) || "读取系统打开方式失败");
   }
-  if (!method) throw domainError("need_method", "还没有为该格式设置默认打开方式");
-  if (args.remember) setOpenPref(api, { ext: row.ext, method });
-  const base = { id: row.id, name: row.name, ext: row.ext || "", method };
-  if (method === "preview") return base;
-  if (method === "browser") return { ...base, url: "/workbench/api/resources/content?id=" + encodeURIComponent(row.id) };
+  let app = apps.find((it) => it.id === appId) || null;
+  if (!app && pref && pref.id === appId) {
+    app = { id: pref.id, name: pref.name, path: /[\/]/.test(pref.id) ? pref.id : "" };
+  }
+  if (!app) throw domainError("bad_app", "所选应用不可用或不能打开该类型的文件");
+  if (args.remember) setOpenPref(api, { ext: row.ext, appId: app.id, appName: app.name });
   const target = materializeOpenFile(api, row);
-  const launcher = typeof api.openLauncher === "function" ? api.openLauncher : defaultLaunch;
-  await launcher(target);
-  return { ...base, path: target };
+  await launchApp(api, target, app);
+  return { id: row.id, name: row.name, ext: row.ext || "", appId: app.id, appName: app.name, path: target };
 }

@@ -391,31 +391,35 @@ export function registerResourceActions(api) {
   });
 
   def("resources.openOptions", {
-    description: "读取可用的打开方式与各后缀保存的默认打开方式",
-    input: object({ ext: str("要查询默认方式的后缀，可带点，可空") }),
-    execute: (args) => openOptionsOf(api, args || {}),
+    description: "读取系统里可打开该后缀的应用、各后缀已保存的默认应用与默认项；传 id 或 ext 会枚举应用",
+    input: object({
+      id: str("资源 id；传入时按该资源的文件类型枚举系统应用"),
+      ext: str("文件后缀，可带点，可空"),
+    }),
+    execute: async (args) => openOptionsOf(api, args || {}),
   });
 
   def("resources.setOpenPref", {
-    description: "设置或清除某后缀的默认打开方式（method 传空字符串表示清除；本机偏好，不参与同步）",
+    description: "设置或清除某后缀的默认系统应用（appId 传空字符串表示清除；本机偏好，不参与同步）",
     input: object(
       {
         ext: str("文件后缀，可带点；空字符串表示无扩展名"),
-        method: { type: "string", enum: ["", "preview", "browser", "system"], description: "打开方式；空字符串清除默认" },
+        appId: str("系统应用标识；空字符串清除默认"),
+        appName: str("系统应用显示名，可省略"),
       },
-      ["ext", "method"],
+      ["ext", "appId"],
     ),
     execute: (args) => setOpenPref(api, args || {}),
   });
 
   def("resources.open", {
     description:
-      "按指定方式或后缀默认方式打开文件：preview 返回前端预览所需的元数据，browser 返回内容 URL，system 在本机用关联应用打开；remember=true 时同时记为该后缀默认方式",
+      "用指定的系统应用或该后缀已保存的默认应用打开文件；remember=true 时同时记为该后缀默认应用",
     input: object(
       {
         id: str("资源 id"),
-        method: { type: "string", enum: ["preview", "browser", "system"], description: "打开方式；省略时用该后缀的默认方式" },
-        remember: bool("是否把本次方式记为该后缀的默认打开方式"),
+        appId: str("系统应用标识；省略时用该后缀的默认应用"),
+        remember: bool("是否把本次应用记为该后缀的默认打开应用"),
       },
       ["id"],
     ),

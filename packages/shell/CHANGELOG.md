@@ -1,7 +1,25 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.43.0（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.44.0（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.44.0 — 2026-12-14
+
+资源页打开方式改为枚举具体系统应用，移除内置预览与浏览器打开。
+
+- 后端 `resources/kernel/open.ts` 按平台枚举系统里能打开该后缀的应用（macOS LaunchServices、Linux `.desktop`
+  关联、Windows 注册表），`resources.openOptions` 返回 `{ platform, apps, prefs, default, error }`；
+  `resources.setOpenPref` 与 `resources.open` 改以 `appId`/`appName` 记住并使用所选应用，错误码改为
+  `need_app`/`bad_app`/`no_apps`。
+- `resource_open_pref` 新增 `app_id`/`app_name` 列，并按 PRAGMA 形状为老库幂等补列；打开时仍把对象硬链接到
+  `open-cache/<资源 id>/<原文件名>` 后交给所选应用。
+- 前端「打开方式」对话框列出系统应用供选择并显示当前默认，可更换或清除；双击有默认应用直接打开，
+  没有则弹出应用列表。删除 `preview.cjs` 内置预览与 `store.open` 的浏览器打开分支，样式移除预览相关类。
+- 资源页新增「默认打开方式」页签（`pages/resources/openprefs.cjs`）：按后缀列出本机记住的系统应用与
+  应用标识，可逐项「更改」（复用打开方式对话框的「设为默认」模式）或「清除」；空态给出设置入口说明，
+  数据来自 `resources.openOptions` 的 `prefs`，不参与云同步。
+- 测试覆盖应用偏好的保存/清除、指定应用打开、硬链接与 `remember`、错误码及老库补列；设计文档同步表结构、
+  Action 清单、错误码与主视图交互说明。
 
 ## 0.43.0 — 2026-12-14
 

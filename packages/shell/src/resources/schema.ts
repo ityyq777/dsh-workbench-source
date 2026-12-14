@@ -135,7 +135,9 @@ CREATE TABLE IF NOT EXISTS resource_store_local (
 );
 CREATE TABLE IF NOT EXISTS resource_open_pref (
   ext TEXT PRIMARY KEY,
-  method TEXT NOT NULL,
+  method TEXT NOT NULL DEFAULT '',
+  app_id TEXT NOT NULL DEFAULT '',
+  app_name TEXT NOT NULL DEFAULT '',
   updated_at INTEGER NOT NULL
 );
 `;
@@ -143,16 +145,20 @@ CREATE TABLE IF NOT EXISTS resource_open_pref (
 /** 幂等建表：每次宿主启动跑一次。 */
 export function ensureResourceSchema(db: any): void {
   db.exec(RESOURCE_SCHEMA);
+  // 老库的 resource_open_pref 只有 ext/method，按 PRAGMA 形状补齐应用列；method 仅作兼容保留。
+  const cols = new Set(db.prepare("PRAGMA table_info(resource_open_pref)").all().map((c: any) => String(c.name)));
+  if (!cols.has("app_id")) db.exec("ALTER TABLE resource_open_pref ADD COLUMN app_id TEXT NOT NULL DEFAULT ''");
+  if (!cols.has("app_name")) db.exec("ALTER TABLE resource_open_pref ADD COLUMN app_name TEXT NOT NULL DEFAULT ''");
 }
 
 export const RESOURCE_TABLES = [
-  { name: "resource", persistence: "persistent" as const, backupKey: "resources", label: "资源与目录" },
-  { name: "resource_link", persistence: "persistent" as const, backupKey: "links", label: "资源引用" },
-  { name: "resource_blob", persistence: "ephemeral" as const, label: "本机字节索引" },
-  { name: "resource_transfer", persistence: "ephemeral" as const, label: "传输队列" },
-  { name: "resource_transfer_part", persistence: "ephemeral" as const, label: "分片进度" },
-  { name: "resource_op", persistence: "ephemeral" as const, label: "在途操作" },
-  { name: "resource_origin_local", persistence: "ephemeral" as const, label: "原路径记忆" },
-  { name: "resource_store_local", persistence: "ephemeral" as const, label: "本机库状态" },
-  { name: "resource_open_pref", persistence: "ephemeral" as const, label: "后缀默认打开方式" },
+  { name: "resource", persistence: "persistent" as const, backupKey: "resources", label: "资源与目录", sort: "updated_at", desc: "资源目录树：节点、路径、大小与 sha256；随云同步与备份" },
+  { name: "resource_link", persistence: "persistent" as const, backupKey: "links", label: "资源引用", sort: "created_at", desc: "资源被谁引用（owner_type / owner_id）；随云同步与备份" },
+  { name: "resource_blob", persistence: "ephemeral" as const, label: "本机字节索引", sort: "updated_at", desc: "按 sha256 记录本机字节状态与最近访问时间" },
+  { name: "resource_transfer", persistence: "ephemeral" as const, label: "传输队列", sort: "updated_at", desc: "上/下行传输的进度、分片参数与错误，仅本机" },
+  { name: "resource_transfer_part", persistence: "ephemeral" as const, label: "分片进度", sort: "updated_at", desc: "分片上传的每片字节数、etag 与状态，仅本机" },
+  { name: "resource_op", persistence: "ephemeral" as const, label: "在途操作", sort: "updated_at", desc: "导入/移动/复制/删除的阶段与文件进度，仅本机" },
+  { name: "resource_origin_local", persistence: "ephemeral" as const, label: "原路径记忆", sort: "created_at", desc: "资源在本机的来源路径与文件指纹，仅本机" },
+  { name: "resource_store_local", persistence: "ephemeral" as const, label: "本机库状态", sort: "updated_at", desc: "本机资源库根目录、布局与最近扫描结果，仅本机" },
+  { name: "resource_open_pref", persistence: "ephemeral" as const, label: "后缀默认打开方式", sort: "updated_at", desc: "按后缀记住的默认打开应用，仅本机" },
 ];

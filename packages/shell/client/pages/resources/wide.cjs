@@ -13,7 +13,6 @@ var useStore = require("./store.cjs").useStore;
 var fmt = require("./format.cjs");
 var Icon = require("./icons.cjs").Icon;
 var dialogs = require("./dialogs.cjs");
-var Preview = require("./preview.cjs");
 var OpenWith = require("./openwith.cjs");
 
 function badgeOf(item) {
@@ -66,9 +65,6 @@ function FilesView(props) {
   var dialogState = React.useState(null);
   var dialog = dialogState[0];
   var setDialog = dialogState[1];
-  var previewState = React.useState(null);
-  var preview = previewState[0];
-  var setPreview = previewState[1];
   var settingsState = React.useState(false);
   var showSettings = settingsState[0];
   var setShowSettings = settingsState[1];
@@ -93,9 +89,12 @@ function FilesView(props) {
   var openWithState = React.useState(null);
   var openWith = openWithState[0];
   var setOpenWith = openWithState[1];
-  var openOptsState = React.useState({ methods: [], prefs: {} });
+  var openOptsState = React.useState({ prefs: {} });
   var openOpts = openOptsState[0];
   var setOpenOpts = openOptsState[1];
+  var openAppsState = React.useState({ loading: false, apps: [], error: "", default: null });
+  var openApps = openAppsState[0];
+  var setOpenApps = openAppsState[1];
   var autoDownloadState = React.useState(false);
   var autoDownload = autoDownloadState[0];
   var setAutoDownload = autoDownloadState[1];
@@ -112,7 +111,7 @@ function FilesView(props) {
     store
       .call("resources.openOptions", {})
       .then(function (r) {
-        if (alive) setOpenOpts({ methods: (r && r.methods) || [], prefs: (r && r.prefs) || {} });
+        if (alive) setOpenOpts({ prefs: (r && r.prefs) || {} });
       })
       .catch(function () {
         /* 打开方式列表读不到时双击会退回弹窗，由弹窗里再提示错误 */
@@ -166,45 +165,81 @@ function FilesView(props) {
   }
 
   function prefOf(item) {
-    return openOpts.prefs[OpenWith.normExt(item.ext)] || "";
+    return openOpts.prefs[OpenWith.normExt(item.ext)] || null;
   }
 
-  function invokeOpen(item, method, remember) {
-    return store.call("resources.open", { id: item.id, method: method, remember: !!remember }).then(function (r) {
+  function invokeOpen(item, appId, remember) {
+    return store.call("resources.open", { id: item.id, appId: appId, remember: !!remember }).then(function (r) {
+      var ext = OpenWith.normExt(r && r.ext != null ? r.ext : item.ext);
       if (remember) {
-        var ext = OpenWith.normExt(r && r.ext != null ? r.ext : item.ext);
-        var used = (r && r.method) || method;
         setOpenOpts(function (old) {
           var prefs = Object.assign({}, old.prefs);
-          if (used) prefs[ext] = used;
-          else delete prefs[ext];
+          prefs[ext] = { id: r.appId, name: r.appName || appId };
           return Object.assign({}, old, { prefs: prefs });
         });
       }
-      if (r && r.method === "preview") setPreview(item);
-      else if (r && r.method === "browser" && r.url) window.open(r.url, "_blank", "noopener");
-      else if (r && r.method === "system") store.setMessage("已用系统应用打开：" + item.name);
+      store.setMessage("已用 " + ((r && r.appName) || "系统应用") + " 打开：" + item.name);
       return r;
     });
+  }
+
+  // 宿主 action 把业务错误码拼在 message 开头（如 "need_app：..."），这里统一取回码值。
+  function openErrorCode(e) {
+    if (!e) return "";
+    if (e.code) return String(e.code);
+    var m = /^([a-z][a-z0-9_]*)[：:]/.exec(String(e.message || ""));
+    return m ? m[1] : "";
   }
 
   function open(item) {
     if (item.kind === "dir") return store.open(item);
     if (item.blobState !== "local") return requestDownload(item);
-    var dflt = prefOf(item);
-    if (dflt) {
-      return invokeOpen(item, dflt, false).catch(function (e) {
+    return store
+      .call("resources.open", { id: item.id, remember: false })
+      .then(function (r) {
+        store.setMessage("已用 " + ((r && r.appName) || "系统应用") + " 打开：" + item.name);
+        return r;
+      })
+      .catch(function (e) {
+        var code = openErrorCode(e);
+        if (code === "need_app" || code === "bad_app" || code === "no_apps") {
+          openWithDialog(item, code === "need_app" ? "" : (e && e.message) || "");
+          return;
+        }
         store.setError((e && e.message) || "打开失败");
       });
-    }
-    setOpenWith(item);
-    return Promise.resolve();
   }
 
-  function openWithDialog(item) {
+  function loadOpenApps(item, errorHint) {
+    var ext = OpenWith.normExt(item.ext);
+    setOpenApps({ loading: true, apps: [], error: errorHint || "", default: prefOf(item) });
+    return store
+      .call("resources.openOptions", { id: item.id })
+      .then(function (r) {
+        if (r && r.prefs) {
+          setOpenOpts(function (old) {
+            return Object.assign({}, old, { prefs: r.prefs });
+          });
+        }
+        setOpenApps({
+          loading: false,
+          apps: (r && r.apps) || [],
+          error: (r && r.error) || errorHint || "",
+          default: (r && r.default) || null,
+        });
+      })
+      .catch(function (e) {
+        setOpenApps(function (old) {
+          return Object.assign({}, old, { loading: false, error: (e && e.message) || "读取系统应用失败" });
+        });
+      });
+  }
+
+  function openWithDialog(item, errorHint) {
     if (item.kind !== "file") return store.open(item);
     if (item.blobState !== "local") return requestDownload(item);
     setOpenWith(item);
+    loadOpenApps(item, errorHint || "");
     return Promise.resolve();
   }
 
@@ -759,35 +794,33 @@ function FilesView(props) {
     openWith
       ? h(OpenWith.OpenWithDialog, {
           item: openWith,
-          methods: openOpts.methods,
-          currentDefault: openOpts.prefs[OpenWith.normExt(openWith.ext)] || "",
-          onOpen: function (method, remember) {
-            return invokeOpen(openWith, method, remember);
+          apps: openApps.apps,
+          loading: openApps.loading,
+          error: openApps.error,
+          currentDefault: openApps.default,
+          onReload: function () {
+            loadOpenApps(openWith, "");
+          },
+          onOpen: function (appId, remember) {
+            return invokeOpen(openWith, appId, remember);
           },
           onClearDefault: function () {
             var ext = OpenWith.normExt(openWith.ext);
-            return store.call("resources.setOpenPref", { ext: ext, method: "" }).then(function (r) {
+            return store.call("resources.setOpenPref", { ext: ext, appId: "" }).then(function (r) {
               setOpenOpts(function (old) {
                 var prefs = Object.assign({}, old.prefs);
                 delete prefs[ext];
                 return Object.assign({}, old, { prefs: prefs });
               });
-              store.setMessage("已清除" + (ext ? " ." + ext : "无扩展名") + " 的默认打开方式");
+              setOpenApps(function (old) {
+                return Object.assign({}, old, { default: null });
+              });
+              store.setMessage("已清除" + (ext ? " ." + ext : "无扩展名") + " 的默认打开应用");
               return r;
             });
           },
           onClose: function () {
             setOpenWith(null);
-          },
-        })
-      : null,
-    preview
-      ? h(Preview.PreviewDialog, {
-          item: preview,
-          onClose: function () { setPreview(null); },
-          onSync: function (it) {
-            syncOne(it);
-            setPreview(null);
           },
         })
       : null,

@@ -12,7 +12,7 @@ import { initRoot } from "../../../packages/shell/lib/resources/kernel/store.js"
 import { importPath } from "../../../packages/shell/lib/resources/kernel/import.js";
 import { childrenOf, move, rename, remove, restore, purge, getRow } from "../../../packages/shell/lib/resources/kernel/tree.js";
 import { scan, collectGarbage } from "../../../packages/shell/lib/resources/kernel/scan.js";
-import { defaultMethodOf, openOptionsOf, openResource, setOpenPref } from "../../../packages/shell/lib/resources/kernel/open.js";
+import { defaultAppOf, openOptionsOf, openResource, setOpenPref } from "../../../packages/shell/lib/resources/kernel/open.js";
 import { configDecl } from "../../../packages/shell/lib/resources/config.js";
 import { HOST_CONFIG_BY_ID } from "../../../packages/shell/lib/actions/host/host-config-items.js";
 
@@ -202,58 +202,91 @@ test("列表按关键字与本机状态过滤", async () => {
   }
 });
 
-test("默认打开方式按后缀保存、清除，open 按默认方式返回", async () => {
+test("默认打开应用按后缀保存、清除，open 使用指定系统应用", async () => {
   const ctx = setup();
   try {
     await importPath(ctx.api, { sourcePath: makeFile(ctx.sourceDir, "note.txt", "hello"), mode: "copy" });
     const row = childrenOf(ctx.db, "0")[0];
-    setOpenPref(ctx.api, { ext: ".TXT", method: "preview" });
-    assert.equal(defaultMethodOf(ctx.api, "txt"), "preview");
-    const opts = openOptionsOf(ctx.api, { ext: "txt" });
-    assert.equal(opts.default, "preview");
-    assert.equal(opts.prefs.txt, "preview");
-    assert.deepEqual(opts.methods.map((m) => m.id), ["preview", "browser", "system"]);
-    const preview = await openResource(ctx.api, { id: row.id });
-    assert.equal(preview.method, "preview");
-    setOpenPref(ctx.api, { ext: "txt", method: "browser" });
-    const browser = await openResource(ctx.api, { id: row.id });
-    assert.equal(browser.method, "browser");
-    assert.equal(browser.url, "/workbench/api/resources/content?id=" + encodeURIComponent(row.id));
-    setOpenPref(ctx.api, { ext: "txt", method: "" });
-    assert.equal(defaultMethodOf(ctx.api, "txt"), "");
+    const apps = [
+      { id: "com.apple.TextEdit", name: "TextEdit", path: "/System/Applications/TextEdit.app" },
+      { id: "com.microsoft.VSCode", name: "Visual Studio Code", path: "/Applications/Visual Studio Code.app" },
+    ];
+    const seenExts = [];
+    ctx.api.listOpenApps = async ({ ext }) => {
+      seenExts.push(ext);
+      return apps;
+    };
+    const launched = [];
+    ctx.api.openLauncher = async (file, app) => launched.push({ file, app });
+    setOpenPref(ctx.api, { ext: ".TXT", appId: apps[0].id, appName: apps[0].name });
+    assert.deepEqual(defaultAppOf(ctx.api, "txt"), { id: apps[0].id, name: "TextEdit" });
+    const opts = await openOptionsOf(ctx.api, { ext: "txt" });
+    assert.equal(opts.default.id, apps[0].id);
+    assert.deepEqual(opts.prefs.txt, { id: apps[0].id, name: "TextEdit" });
+    assert.deepEqual(opts.apps.map((m) => m.id), apps.map((m) => m.id));
+    assert.equal(seenExts[0], "txt");
+    const first = await openResource(ctx.api, { id: row.id });
+    assert.equal(first.appId, apps[0].id);
+    assert.equal(first.appName, "TextEdit");
+    assert.equal(launched.length, 1);
+    assert.equal(launched[0].app.id, apps[0].id);
+    setOpenPref(ctx.api, { ext: "txt", appId: "" });
+    assert.equal(defaultAppOf(ctx.api, "txt"), null);
     await assert.rejects(
       () => openResource(ctx.api, { id: row.id }),
-      (e) => e.code === "need_method",
+      (e) => e.code === "need_app",
     );
     await assert.rejects(
-      () => openResource(ctx.api, { id: row.id, method: "bad" }),
-      (e) => e.code === "bad_method",
+      () => openResource(ctx.api, { id: row.id, appId: "missing.app" }),
+      (e) => e.code === "bad_app",
     );
+    // 系统枚举失败时仍可用已记住的应用打开，并在 openOptions 里带出错误说明。
+    setOpenPref(ctx.api, { ext: "txt", appId: apps[0].id, appName: apps[0].name });
+    ctx.api.listOpenApps = async () => {
+      throw new Error("枚举失败");
+    };
+    const fallback = await openResource(ctx.api, { id: row.id });
+    assert.equal(fallback.appId, apps[0].id);
+    assert.equal((await openOptionsOf(ctx.api, { ext: "txt" })).error, "枚举失败");
   } finally {
     ctx.cleanup();
   }
 });
 
-test("系统打开物化带原文件名的硬链接，remember 写入默认方式", async () => {
+test("系统打开物化带原文件名的硬链接，remember 写入默认应用", async () => {
   const ctx = setup();
   try {
     const content = "system open content";
     await importPath(ctx.api, { sourcePath: makeFile(ctx.sourceDir, "report.v1.txt", content), mode: "copy" });
     const row = childrenOf(ctx.db, "0")[0];
+    const apps = [
+      { id: "test.editor", name: "Test Editor", path: "/Applications/Test Editor.app" },
+      { id: "test.other", name: "Other", path: "/Applications/Other.app" },
+    ];
+    ctx.api.listOpenApps = async ({ ext }) => {
+      assert.equal(ext, "txt");
+      return apps;
+    };
     const launched = [];
-    ctx.api.openLauncher = async (file) => launched.push(file);
-    setOpenPref(ctx.api, { ext: "txt", method: "system" });
-    const r = await openResource(ctx.api, { id: row.id });
-    assert.equal(r.method, "system");
+    ctx.api.openLauncher = async (file, app) => launched.push({ file, app });
+    await assert.rejects(
+      () => openResource(ctx.api, { id: row.id }),
+      (e) => e.code === "need_app",
+    );
+    const r = await openResource(ctx.api, { id: row.id, appId: "test.editor", remember: true });
+    assert.equal(r.appId, "test.editor");
+    assert.equal(r.appName, "Test Editor");
     assert.equal(r.path, join(ctx.root, "open-cache", row.id, "report.v1.txt"));
-    assert.equal(launched[0], r.path);
+    assert.equal(launched[0].file, r.path);
+    assert.equal(launched[0].app.id, "test.editor");
     assert.ok(existsSync(r.path), "应物化出带原后缀的临时文件");
     assert.equal(readFileSync(r.path, "utf8"), content);
     const objPath = join(ctx.root, "objects", row.sha256.slice(0, 2), row.sha256.slice(2, 4), row.sha256);
     assert.equal(statSync(r.path).ino, statSync(objPath).ino, "同卷时用硬链接，不复制字节");
-    const remembered = await openResource(ctx.api, { id: row.id, method: "browser", remember: true });
-    assert.equal(remembered.method, "browser");
-    assert.equal(defaultMethodOf(ctx.api, "txt"), "browser");
+    assert.equal(defaultAppOf(ctx.api, "txt").id, "test.editor");
+    const second = await openResource(ctx.api, { id: row.id, appId: "test.other", remember: false });
+    assert.equal(second.appId, "test.other");
+    assert.equal(defaultAppOf(ctx.api, "txt").id, "test.editor");
   } finally {
     ctx.cleanup();
   }
@@ -267,7 +300,7 @@ test("未同步到本机的文件拒绝打开，目录不能按文件打开", as
     rmSync(join(ctx.root, "objects", row.sha256.slice(0, 2), row.sha256.slice(2, 4), row.sha256));
     await scan(ctx.api, { mode: "manual" });
     await assert.rejects(
-      () => openResource(ctx.api, { id: row.id, method: "preview" }),
+      () => openResource(ctx.api, { id: row.id }),
       (e) => e.code === "not_local",
     );
     const dir = ctx.db.prepare("SELECT id FROM resource WHERE kind='dir' LIMIT 1").get();
@@ -281,12 +314,22 @@ test("未同步到本机的文件拒绝打开，目录不能按文件打开", as
       dirId = "dir-1";
     }
     await assert.rejects(
-      () => openResource(ctx.api, { id: dirId, method: "preview" }),
+      () => openResource(ctx.api, { id: dirId }),
       (e) => e.code === "not_file",
     );
   } finally {
     ctx.cleanup();
   }
+});
+
+test("老库 resource_open_pref 只有 method 列时按形状补齐应用列", () => {
+  const db = new DatabaseSync(":memory:");
+  db.exec("CREATE TABLE resource_open_pref (ext TEXT PRIMARY KEY, method TEXT NOT NULL, updated_at INTEGER NOT NULL)");
+  ensureSchema(db);
+  const cols = db.prepare("PRAGMA table_info(resource_open_pref)").all().map((c) => c.name);
+  assert.ok(cols.includes("app_id"), "应补齐 app_id 列");
+  assert.ok(cols.includes("app_name"), "应补齐 app_name 列");
+  db.close();
 });
 
 test("资源配置包含双击未下载自动下载开关且默认关闭", () => {

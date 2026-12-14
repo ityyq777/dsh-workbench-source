@@ -127,6 +127,16 @@ var CSS = [
   ".wbrs-trash-main{display:flex;flex-direction:column;gap:2px;flex:1 1 200px;min-width:0}",
   ".wbrs-trash-main strong{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
   ".wbrs-trash-main span{font-size:11.5px;opacity:.55}",
+  // 默认打开方式页签：按后缀列出本机记住的系统应用
+  ".wbrs-prefs-page{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}",
+  ".wbrs-prefs-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;opacity:.72;padding:0 2px}",
+  ".wbrs-prefs-list{display:flex;flex-direction:column;flex:1;min-height:0;overflow:auto;border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-surface)}",
+  ".wbrs-pref-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--wb-line)}",
+  ".wbrs-pref-row:last-child{border-bottom:0}",
+  ".wbrs-pref-ext{flex:none;min-width:84px;font-size:13px;font-weight:600}",
+  ".wbrs-pref-main{display:flex;flex-direction:column;gap:2px;flex:1 1 180px;min-width:0}",
+  ".wbrs-pref-main strong{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+  ".wbrs-pref-main span{font-size:11.5px;opacity:.55;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
   ".wbrs-badge{display:inline-flex;align-items:center;padding:1px 7px;border:1px solid var(--wb-line);border-radius:999px;font-size:10.5px;opacity:.75}",
   ".wbrs-badge.ok{color:var(--wb-ok,#2f9e6e);border-color:color-mix(in oklab,var(--wb-ok,#2f9e6e) 42%,transparent)}",
   ".wbrs-badge.warn{color:var(--wb-warn,#b7791f);border-color:color-mix(in oklab,var(--wb-warn,#b7791f) 42%,transparent)}",
@@ -148,18 +158,10 @@ var CSS = [
   ".wbrs-table tr:last-child td{border-bottom:0}",
   ".wbrs-progress{position:relative;display:inline-block;width:88px;height:6px;border-radius:3px;background:color-mix(in oklab,currentColor 14%,transparent);overflow:hidden;vertical-align:middle}",
   ".wbrs-progress i{position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--wb-accent,#11a89b)}",
-
-  // 预览
-  ".wbrs-preview{display:flex;align-items:center;justify-content:center;min-height:160px;max-height:60vh;overflow:auto;border-radius:10px;background:color-mix(in oklab,currentColor 4%,transparent);min-width:0}",
-  ".wbrs-preview img{max-width:100%;max-height:60vh;display:block}",
-  ".wbrs-preview audio,.wbrs-preview video{width:100%;max-height:60vh}",
-  ".wbrs-preview iframe{width:100%;height:56vh;border:0;background:var(--wb-card,var(--wb-surface))}",
-  ".wbrs-pre{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.6;margin:0;padding:12px;max-height:56vh;overflow:auto;width:100%}",
-  ".wbrs-meta-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11.5px;opacity:.62}",
-  ".wbrs-blank{padding:40px 16px;text-align:center;font-size:12.5px;opacity:.6;line-height:1.7}",
+  ".wbrs-blank{padding:26px 14px;text-align:center;font-size:12.5px;opacity:.6;line-height:1.7}",
 
   // 窄档：列表只留名字与状态，工具栏压缩
-  "@media (max-width:640px){.wbrs-row-head,.wbrs-row{grid-template-columns:minmax(0,1fr) 84px}.wbrs-row-head .wbrs-c-size,.wbrs-row-head .wbrs-c-time,.wbrs-row .wbrs-c-size,.wbrs-row .wbrs-c-time{display:none}.wbrs-search{flex-basis:100%;max-width:none}.wbrs-trash-head{font-size:12px}.wbrs-trash .wbrs-inline{flex:1 1 100%;justify-content:flex-end}}",
+  "@media (max-width:640px){.wbrs-row-head,.wbrs-row{grid-template-columns:minmax(0,1fr) 84px}.wbrs-row-head .wbrs-c-size,.wbrs-row-head .wbrs-c-time,.wbrs-row .wbrs-c-size,.wbrs-row .wbrs-c-time{display:none}.wbrs-search{flex-basis:100%;max-width:none}.wbrs-trash-head,.wbrs-prefs-head{font-size:12px}.wbrs-trash .wbrs-inline,.wbrs-pref-row .wbrs-inline{flex:1 1 100%;justify-content:flex-end}}",
 ].concat(SW.styles || [], NF.styles || [], DS.styles || []).join("\n");
 
 module.exports = { CSS: CSS };
