@@ -106,6 +106,15 @@ function auditWide(props) {
     ] }),
   ] });
 
+  // 嵌在合并页的「审计」页签里时：页头与页签由合并页的壳统一给，这里只画筛选卡与表格卡。
+  if (props.embedded) {
+    return jsx.jsx("div", {
+      className: "wb-action-panel",
+      "data-wb-variant": props.variant || "audit.wide",
+      children: jsx.jsxs("div", { className: "wb-stack", children: [filtersCard, tableCard] }),
+    });
+  }
+
   return jsx.jsxs("div", {
     className: "wb-root",
     "data-wb-variant": props.variant || "audit.wide",

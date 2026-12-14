@@ -212,14 +212,15 @@ function HostAuditPage(props) {
     openFilters: openFilters, openRecord: openRecord,
   };
 
-  return h(HostVariants.PageHost, {
-    pageId: "audit",
-    display: props.display,
-    h: h,
-    props: Object.assign({}, props, {
-      React: react, h: h, model: model, panels: panels.current,
-    }),
-  });
+  // 「审计」只是合并页里的一个页签：页头、页签与返回按钮由合并页的壳统一给，这里只画内容。
+  var resolved = HostVariants.resolvePanelVariant("audit", props.display);
+  var variantId = resolved.id === "default" ? "wide" : resolved.id;
+  return h(resolved.component, Object.assign({}, props, {
+    React: react, h: h, model: model, panels: panels.current,
+    variant: "audit." + variantId,
+    variantId: variantId,
+    embedded: props.embedded === true,
+  }));
 }
 
 module.exports = { HostAuditPage: HostAuditPage, fmtTime: fmtTime, shortJson: shortJson, PAGE_SIZES: PAGE_SIZES };

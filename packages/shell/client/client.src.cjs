@@ -763,15 +763,17 @@ function WorkbenchPage(props) {
   }
 
   if (route === "roles") return hostShell(h(require("./conversation/catalog.cjs"), { api: api, lang: lang, head: pageHead }));
-  if (route === "actions") {
-    // 与账号、审计两页同一套裁决：页面自己按屏宽落到宽/紧凑/窄三档壳。宽档仍复用共享的
-    // Action 视图（左域右 action），窄档把域选择与搜索收进抽屉、action 改成卡片流；
-    // 已选域与搜索词在 actions-page.cjs 的容器里，换壳不会把用户勾好的域清回默认。
-    return hostShell(jsx.jsx(require("./pages/actions/actions-page.cjs").HostActionsPage, {
+  // Action 权限与审计日志已合并成同一个「Action」页的两个页签：route==="audit" 保留为
+  // 兼容入口（route 标识为 audit 的进入路径），落到同一页并默认选中「审计」页签。
+  // 必须按组件挂载（ActionPagesView）：合并页工厂内部有 useState，直接调用会把 hook
+  // 挂到 WorkbenchPage 上，切路由时 hook 数量变化抛 React #310（整页白屏）。
+  if (route === "actions" || route === "audit") {
+    return hostShell(jsx.jsx(require("./pages/action/action-page.cjs").ActionPagesView, {
       jsx: jsx, React: react, h: h, api: api, t: t, lang: lang,
       display: display, head: pageHead,
+      initialTab: route === "audit" ? "audit" : "list",
       onBack: function () { go("home"); },
-      key: "actions",
+      key: "action:" + route,
     }));
   }
   // 「数据」与「数据备份」已合并为同一个入口的两个页签；route==="backup" 保留为兼容入口
@@ -784,19 +786,6 @@ function WorkbenchPage(props) {
       initialTab: route === "backup" || (viewParams && viewParams.tab) === "backup" ? "backup" : "data",
       // 窄档顶栏的 leading 槽：宿主页只有「回首页」这一条退出路径。
       onBack: function () { go("home"); },
-    }));
-  }
-  if (route === "audit") {
-    // 页面自己按屏宽裁决到窄/紧凑/宽三档壳；筛选草稿、翻页与抽屉栈都在 audit-page.cjs 的容器里，
-    // 所以换壳（旋转、改窗口）不会把用户筛好的条件与第 5 页翻回默认。
-    return hostShell(jsx.jsx(HostPages.PreferenceView, {
-      React: react,
-      component: require("./pages/audit/audit-page.cjs").HostAuditPage,
-      jsx: jsx, h: h, api: api, t: t, lang: lang,
-      display: display,
-      head: pageHead,
-      onBack: function () { go("home"); },
-      key: "audit",
     }));
   }
   if (route === "queue") {

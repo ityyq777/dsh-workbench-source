@@ -170,7 +170,7 @@ function createStore(initial, options) {
 function usePanels(React, store) {
   if (!React || typeof store.subscribe !== "function") return { list: store && store.list ? store.list : [], depth: 0 };
   var list = typeof React.useSyncExternalStore === "function"
-    ? React.useSyncExternalStore(store.subscribe, function () { return store.list; })
+    ? React.useSyncExternalStore(store.subscribe, function () { return store.list; }, function () { return store.list; })
     : (function () {
       var state = React.useState(store.list);
       React.useEffect(function () {

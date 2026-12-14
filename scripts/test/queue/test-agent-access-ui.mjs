@@ -292,7 +292,7 @@ const roster = {
       return Promise.resolve({ ok: true, result: hostRoster });
     },
   };
-  const t = (key) => ({ tab_actions: "Action 权限", actions_desc: "按域查看 action，逐个选择允许的来源" }[key] || key);
+  const t = (key) => ({ tab_action: "Action", tab_action_list: "列表", tab_action_audit: "审计", tab_actions: "Action 权限", actions_desc: "按域查看 action", action_desc: "Action 页" }[key] || key);
   const jsxJsx = (type, props) => {
     const p = Object.assign({}, props);
     const kidsIn = p.children;
@@ -312,10 +312,11 @@ const roster = {
   const cards = pages.manageCards({ t, systemCard: (key, icon, title) => rt.React.createElement("b", { "data-card": key }, title) });
   // 「数据」与「数据备份」合并成一个入口后少一张卡：备份页签收进数据页里；
   // 0.35.41 下线工作台自己的插件页后，「插件」卡也不再有。
-  assert.equal(cards.length, 11, "合并备份页签、下线插件页、0.36.0 起加资源卡后共十一张卡");
+  assert.equal(cards.length, 10, "Action 与审计合卡、合并备份页签、下线插件页、加资源卡后共十张卡");
   assert.equal(
     JSON.stringify(cards.map((c) => c.props["data-card"])),
-    JSON.stringify(["roles", "actions", "queue", "automation", "resources", "views", "data", "config", "theme", "audit", "account"]),
+    JSON.stringify(["roles", "actions", "queue", "automation", "resources", "views", "data", "config", "theme", "account"]),
+    "首页管理卡只剩一张 Action 卡，不再有独立审计卡",
   );
 }
 
@@ -324,13 +325,17 @@ const roster = {
   const shellClient = readFileSync(resolve(ROOT, "packages/shell/client/client.src.cjs"), "utf8");
   const systemPages = readFileSync(resolve(ROOT, "packages/shell/client/chrome/system-pages.cjs"), "utf8");
   // 页面按屏宽裁决到三档壳：路由挂容器，容器再交给变体表，宽档兜底仍是共享双栏视图。
-  assert.match(shellClient, /require\("\.\/pages\/actions\/actions-page\.cjs"\)\.HostActionsPage/, "宿主路由应挂到 Action 权限页容器");
+  assert.match(shellClient, /require\("\.\/pages\/action\/action-page\.cjs"\)\.ActionPagesView/, "宿主路由应挂到 Action 合并页容器");
+  assert.match(shellClient, /route === "actions" \|\| route === "audit"/, "旧 audit 深链保留为兼容入口");
   const actionsWideSrc = readFileSync(resolve(ROOT, "packages/shell/client/pages/actions/actions-wide.cjs"), "utf8");
   assert.match(actionsWideSrc, /createActionSchemaView\(\{\s*domain: "wb-shell",\s*source: "actions\.list",\s*multiDomain: true/, "宽档复用共享 Action 页的多域模式");
   assert.match(actionsWideSrc, /actions\/" \+ encodeURIComponent\(action\)/, "宿主页应直接打 wb-shell 的 action 端点");
   const variantsSrc = readFileSync(resolve(ROOT, "packages/shell/client/host/host-variants.cjs"), "utf8");
-  // 注册表条目现在还会带 titleKey/icon（视图总览要用），断言只关心「actions 页用宽档兜底」这件事。
-  assert.match(variantsSrc, /id: "actions",[\s\S]{0,160}?component: ActionsWide\.actionsWide/, "变体表要把 actions 页注册成三档");
+  // Action 权限与审计日志合并后：PAGES 里只有一条 action（合并页自己三档），
+  // 两页面板在 PANEL_VARIANTS 里各自三档（不进 PAGES，免得视图总览多出两条页面）。
+  assert.match(variantsSrc, /action: \{[\s\S]{0,200}?component: ActionShells\.actionWide/, "PAGES 里要有合并后的 action 页");
+  assert.match(variantsSrc, /PANEL_VARIANTS = \{[\s\S]{0,200}?id: "actions",[\s\S]{0,200}?component: ActionsWide\.actionsWide/, "面板变体表保留 Action 权限三档");
+  assert.match(variantsSrc, /id: "audit",[\s\S]{0,200}?component: AuditWide\.auditWide/, "面板变体表保留审计三档");
   // 首页卡片区已拆到 home-cards.cjs：壳只负责把 manageCards 传进去，渲染在 home-cards 里。
   const homeCards = readFileSync(resolve(ROOT, "packages/shell/client/pages/home/home-cards.cjs"), "utf8");
   assert.match(shellClient, /manageCards: SystemPages\.manageCards/, "首页管理区应有 Action 权限等入口");

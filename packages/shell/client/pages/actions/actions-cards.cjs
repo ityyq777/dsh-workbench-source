@@ -78,6 +78,22 @@ function createActionsCards(config) {
       list,
     ] });
 
+    // 嵌在合并页的「列表」页签里时：页头、页签与返回按钮由合并页的壳统一给，
+    // 这里不再画第二层 .wb-root / .wbh-top，只保留滚动内容区 + 贴底条 + 抽屉栈。
+    // 域清单入口由贴底条承担（原来的顶栏入口会让窄档出现两行顶栏）。
+    var bar = jsx.jsx(SB.StickyBar, {
+      key: "bar", h: h, React: React, maxVisible: 1,
+      actions: [{ key: "domains", label: domainsLabel, primary: true, onClick: m.openDomains, dataAction: "actions-open-domains" }],
+    });
+    var panelStack = jsx.jsx(PM.PanelHost, { key: "panels", h: h, React: React, store: props.panels });
+    if (props.embedded) {
+      return jsx.jsxs(jsx.Fragment, { children: [
+        jsx.jsx("div", { key: "main", className: "wbh-main", style: SB.spacerStyle(), children: body }),
+        bar,
+        panelStack,
+      ] });
+    }
+
     return jsx.jsxs("div", {
       className: "wb-root wbh-page wbh-actions" + (cfg.className ? " " + cfg.className : ""),
       "data-wb-variant": props.variant || "actions.narrow",
@@ -107,11 +123,8 @@ function createActionsCards(config) {
           ] }),
         ] }),
         jsx.jsx("div", { key: "main", className: "wbh-main", style: SB.spacerStyle(), children: body }),
-        jsx.jsx(SB.StickyBar, {
-          key: "bar", h: h, React: React, maxVisible: 1,
-          actions: [{ key: "domains", label: domainsLabel, primary: true, onClick: m.openDomains }],
-        }),
-        jsx.jsx(PM.PanelHost, { key: "panels", h: h, React: React, store: props.panels }),
+        bar,
+        panelStack,
       ],
     });
   }

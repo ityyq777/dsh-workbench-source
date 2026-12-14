@@ -99,6 +99,7 @@ function LiveBar(props) {
       type: "button",
       className: "wbbar-act",
       "data-primary": item.primary ? "1" : undefined,
+      "data-wb-action": item.dataAction || undefined,
       "data-tone": item.tone,
       disabled: item.disabled ? true : undefined,
       onClick: item.onClick,

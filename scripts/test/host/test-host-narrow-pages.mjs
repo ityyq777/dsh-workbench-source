@@ -149,9 +149,12 @@ for (const [name, comp] of [["narrow", auditNarrow], ["compact", auditCompact], 
   assert.equal(typeof comp, "function", name + " 档壳必须是组件");
 assert.notEqual(auditNarrow, auditCompact, "窄档与紧凑档不能是同一个组件");
 assert.notEqual(auditCompact, auditWide, "紧凑档与宽档不能是同一个组件");
-const auditPage = require("../../../packages/shell/client/host/host-variants.cjs").PAGES.audit;
-assert.deepEqual(auditPage.display.map(d => [d.id, d.when.maxWidth]), [["compact", 759], ["narrow", 519]], "审计页的变体表必须声明紧凑与窄两档");
+// Action 权限与审计日志已合并成「Action」页的两个页签：两页面板的变体表在 PANEL_VARIANTS，
+// 不进 PAGES（它们不是独立入口，视图总览的内置页清单不该多出两条）。
+const auditPage = require("../../../packages/shell/client/host/host-variants.cjs").PANEL_VARIANTS.audit;
+assert.deepEqual(auditPage.display.map(d => [d.id, d.when.maxWidth]), [["compact", 759], ["narrow", 519]], "审页面板的变体表必须声明紧凑与窄两档");
 assert.equal(auditPage.component, auditWide, "宽档兜底壳");
+assert.equal(require("../../../packages/shell/client/host/host-variants.cjs").PAGES.audit, undefined, "审计不再单列成一页");
 
 // —— 10. 账号页：形态切换必须是独立壳，样式里不许再用宽度藏结构 ——
 // UI/08 红线 6：结构切换写在 CSS 里，换壳时抽屉栈与登录表单会一起清零；这里钉住两件事：
@@ -180,9 +183,20 @@ for (const [name, comp] of [["narrow", actionsNarrow], ["compact", actionsCompac
   assert.equal(typeof comp, "function", name + " 档壳必须是组件");
 assert.notEqual(actionsNarrow, actionsCompact, "窄档与紧凑档不能是同一个组件");
 assert.notEqual(actionsCompact, actionsWide, "紧凑档与宽档不能是同一个组件");
-const actionsPage = require("../../../packages/shell/client/host/host-variants.cjs").PAGES.actions;
-assert.deepEqual(actionsPage.display.map(d => [d.id, d.when.maxWidth]), [["compact", 759], ["narrow", 519]], "Action 权限页的变体表必须声明紧凑与窄两档");
+const actionsPage = require("../../../packages/shell/client/host/host-variants.cjs").PANEL_VARIANTS.actions;
+assert.deepEqual(actionsPage.display.map(d => [d.id, d.when.maxWidth]), [["compact", 759], ["narrow", 519]], "Action 权限面板的变体表必须声明紧凑与窄两档");
 assert.equal(actionsPage.component, actionsWide, "宽档兜底壳");
+assert.equal(require("../../../packages/shell/client/host/host-variants.cjs").PAGES.actions, undefined, "Action 权限不再单列成一页");
+// 合并页自己的三档壳：宽/紧凑/窄必须是三个互不相同的组件，页签与面板在壳里。
+const ActionShells = require("../../../packages/shell/client/pages/action/action-shells.cjs");
+for (const [name, comp] of [["narrow", ActionShells.actionNarrow], ["compact", ActionShells.actionCompact], ["wide", ActionShells.actionWide]])
+  assert.equal(typeof comp, "function", "Action 合并页 " + name + " 档壳必须是组件");
+assert.notEqual(ActionShells.actionNarrow, ActionShells.actionCompact, "Action 合并页窄档与紧凑档不能是同一个组件");
+assert.notEqual(ActionShells.actionCompact, ActionShells.actionWide, "Action 合并页紧凑档与宽档不能是同一个组件");
+const mergedAction = require("../../../packages/shell/client/host/host-variants.cjs").PAGES.action;
+assert.deepEqual(mergedAction.display.map(d => [d.id, d.when.maxWidth]), [["compact", 759], ["narrow", 519]], "Action 合并页的变体表必须声明紧凑与窄两档");
+assert.equal(mergedAction.component, ActionShells.actionWide, "Action 合并页宽档兜底壳");
+assert.deepEqual(ActionShells.TABS, ["list", "audit"], "合并页只有「列表」「审计」两个页签");
 // 兼容入口只转发：老调用点仍然拿到宽档壳，不允许在 system-pages 里再写一份渲染。
 const systemPages = require("../../../packages/shell/client/chrome/system-pages.cjs");
 assert.equal(typeof systemPages.actionsPage, "function", "actionsPage 兼容入口保留");

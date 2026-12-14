@@ -310,15 +310,17 @@ function HostActionsPage(props) {
     fill: fill, originLabel: originName,
   };
 
-  return h(HostVariants.PageHost, {
-    pageId: "actions",
-    display: props.display,
-    h: h,
-    props: Object.assign({}, props, {
-      React: react, h: h, model: model, panels: panels.current,
-      hostApi: hostApi(),
-    }),
-  });
+  // 「列表」只是合并页里的一个页签：壳由合并页统一给（页头、页签、返回按钮），这里只画内容。
+  // 仍是「容器持状态 + 每档一个独立壳」：裁决结果决定用宽档共享视图还是卡片流。
+  var resolved = HostVariants.resolvePanelVariant("actions", props.display);
+  var variantId = resolved.id === "default" ? "wide" : resolved.id;
+  return h(resolved.component, Object.assign({}, props, {
+    React: react, h: h, model: model, panels: panels.current,
+    hostApi: hostApi(),
+    variant: "actions." + variantId,
+    variantId: variantId,
+    embedded: props.embedded === true,
+  }));
 }
 
 module.exports = { HostActionsPage: HostActionsPage, ORIGINS: ORIGINS, PINNED: PINNED };

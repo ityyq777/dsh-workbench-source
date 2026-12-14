@@ -125,6 +125,13 @@ var CSS = [
   ".wb-data-pane[hidden]{display:none}",
   // 窄屏页签横向滚动，不折行把正文顶下去。
   "@media (max-width:760px){.wb-data-page .wb-page-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.wb-data-page .wb-tab{flex:none;white-space:nowrap}}",
+  // 「Action」合并页：「列表」（Action 权限）与「审计」（审计日志）两个页签，与数据合并页同构。
+  // 面板隐藏时只 display:none、不卸载：两条面板各自的勾选、筛选与翻页都留在各自容器里。
+  ".wb-action-page{display:flex;flex-direction:column;gap:14px;width:100%;min-width:0}",
+  ".wb-action-page .wb-tab{white-space:nowrap}",
+  ".wb-action-pane{min-width:0}",
+  ".wb-action-pane[hidden]{display:none}",
+  "@media (max-width:760px){.wb-action-page .wb-page-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.wb-action-page .wb-tab{flex:none;white-space:nowrap}}",
   ".wb-grow{flex:1;min-width:0}",
   // 全屏页铺满整个窗口（inset:0），但根节点必须声明 -webkit-app-region:no-drag：
   // macOS 的宿主 chrome 把顶部条带标成 drag 区，Electron 按图层几何计算拖拽区，

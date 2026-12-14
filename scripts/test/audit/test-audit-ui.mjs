@@ -17,10 +17,10 @@ globalThis.fetch = url => new Promise((resolve, reject) => queue.push({ url: new
 const t = key => locale[key] || key;
 const walk = node => Array.isArray(node) ? node.flatMap(walk) : node && typeof node === 'object' ? [node, ...walk(node.props && node.props.children)] : [];
 const text = node => Array.isArray(node) ? node.map(text).join('') : node && typeof node === 'object' ? text(node.props && node.props.children) : String(node ?? '');
-// 容器只产出「变体入口」，这里照 PageHost 的两步把它展开成具体壳：先裁决变体，再画元素树。
+// 容器自己裁决变体并产出具体壳的组件元素（「审计」面板），展开一层就是元素树。
 const draw = (opts = {}) => {
   cursor = 0;
-  const page = HostAuditPage({
+  const shell = HostAuditPage({
     jsx, React: react, h: jsx.jsx, t, lang: 'zh',
     display: opts.display || { width: 1280 },
     preferences: opts.preferences || {},
@@ -28,7 +28,6 @@ const draw = (opts = {}) => {
     head: (title, desc) => jsx.jsxs('div', { className: 'wb-head', children: [title, desc] }),
     onBack() {},
   });
-  const shell = HostVariants.PageHost(page.props);
   return { shell, tree: shell.type(shell.props) };
 };
 const tree = () => draw().tree;

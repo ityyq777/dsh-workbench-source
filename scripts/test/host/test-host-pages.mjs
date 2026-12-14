@@ -481,9 +481,9 @@ function actionsTree(mount, api, extra) {
   // 整条「容器 → 变体裁决 → 壳」都在 render 里走完：壳的 useEffect 只在首帧触发，
   // 放到 render 外调用会看到 first=false，卡片流就永远停在空态。
   return mount.render(() => {
+    // 面板容器直接产出具体变体壳的组件元素（变体裁决在容器里），展开一层就是页面树。
     const root = ActionsPageMod.HostActionsPage(props);
-    const shellEl = root.type(root.props);
-    return { shellEl, tree: shellEl.type(shellEl.props) };
+    return { shellEl: root, tree: root.type(root.props) };
   });
 }
 const ACTION_ROSTER = {
@@ -513,7 +513,7 @@ const ACTION_ROSTER = {
   const panelHost = elements(page, n => n.props && n.props.store && typeof n.props.store.push === "function")[0];
   assert.ok(panelHost, "窄档要挂 panel-host 面板栈");
   const domainBtn = elements(page, n => n.props?.["data-wb-action"] === "actions-open-domains")[0];
-  assert.ok(domainBtn, "顶栏要有「已选 N 个域」的入口");
+  assert.ok(domainBtn, "贴底条要有「已选 N 个域」的入口（嵌在合并页里不再有独立顶栏）");
   domainBtn.onClick();
   const list = panelHost.store.list;
   assert.equal(list.length, 1, "点一次压一层抽屉");

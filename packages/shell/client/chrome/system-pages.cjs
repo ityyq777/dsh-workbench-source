@@ -2,10 +2,9 @@
 /**
  * 宿主系统页里与「Action 权限」有关的零散渲染逻辑（兼容入口 + 首页「工作台管理」卡片）。
  *
- * 1. 「Action 权限」页的渲染已搬到 `packages/shell/client/actions-wide.cjs`：页面现在按屏宽
- *    落到宽/紧凑/窄三档壳（变体表 `host-variants.cjs` 的 `PAGES.actions`），宽档兜底就是
- *    `actionsWide`。本文件只留一个转发入口 `actionsPage`，给老调用点与静态接线测试用，
- *    避免同一页在两处各写一份渲染。
+ * 1. 「Action 权限」与「审计日志」已合并成 `pages/action/action-page.cjs` 的「Action」页
+ *    （页签「列表 / 审计」，变体表 `host-variants.cjs` 的 `PAGES.action`）。本文件只留一个
+ *    转发入口 `actionsPage`，给老调用点与静态接线测试用，避免同一页在两处各写一份渲染。
  * 2. 原先的「Agent 权限清单」页已删除：按域切换后，勾几个域就能看清 agent 现在能动什么，
  *    再单开一页只读清单只是重复入口。
  *
@@ -31,7 +30,8 @@ function manageCards(deps) {
   var card = deps.systemCard;
   return [
     card("roles", "角", t("tab_roles"), t("roles_desc")),
-    card("actions", "权", t("tab_actions"), t("actions_desc")),
+    // 「列表」「审计」两个页签共用一张卡：路由仍是 actions（旧书签有效），默认落在「列表」。
+    card("actions", "A", t("tab_action"), t("action_desc")),
     card("queue", "队", t("tab_queue"), t("queue_desc")),
     card("automation", "自", t("tab_automation"), t("automation_desc")),
     card("resources", "资", t("tab_resources"), t("resources_desc")),
@@ -41,7 +41,6 @@ function manageCards(deps) {
     card("config", "配", t("tab_config"), t("config_desc")),
     // 主题页是新页：只读当前生效 token + 页内预览，仓库暂无主题切换代码（设计稿 R3）。
     card("theme", "题", t("tab_theme"), t("theme_desc")),
-    card("audit", "审", t("tab_audit"), t("audit_desc")),
     card("account", "账", t("tab_account"), t("account_desc")),
   ];
 }

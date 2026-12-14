@@ -1293,6 +1293,10 @@ var require_locale2 = __commonJS({
         search_none: "没有命中",
         search_partial: "部分域搜索失败",
         account_desc: "登录云端账号，备份与同步数据",
+        tab_action: "Action",
+        tab_action_list: "列表",
+        tab_action_audit: "审计",
+        action_desc: "一个页面装两件事：「列表」按域查看已注册的 action，逐个选择允许的调用来源（界面 / 插件 / agent / 同步）；「审计」是本机行为账本，记录谁在何时调用了哪个 action、成功与否，参数已脱敏",
         tab_actions: "Action 权限",
         action_domains: "域",
         action_domains_pick: "已选 {n} 个域",
@@ -1350,7 +1354,7 @@ var require_locale2 = __commonJS({
         views_no_views: "这个插件没有注册视图",
         views_pick_plugin: "先选左边一个插件",
         host_pages_group: "宿主内置页",
-        host_pages_group_desc: "宿主自己的 10 个页面；它们不是插件域，变体由 host-variants 的 PAGES 声明",
+        host_pages_group_desc: "宿主自己的 8 个页面；它们不是插件域，变体由 host-variants 的 PAGES 声明",
         views_pick_view: "先选一个视图",
         views_pick_view_desc: "中栏点一行，右栏给这套视图的变体、模拟与插槽。",
         views_errors_only: "只看错误与警告",
@@ -2015,6 +2019,10 @@ var require_locale2 = __commonJS({
         search_none: "No matches",
         search_partial: "Some domains failed",
         account_desc: "Sign in to back up and sync your data",
+        tab_action: "Action",
+        tab_action_list: "List",
+        tab_action_audit: "Audit",
+        action_desc: "One page for two things: the List tab browses actions by domain and picks which origins may call each one (UI / plugin / agent / sync); the Audit tab is the local ledger of who called which action and how it went, with arguments redacted",
         tab_actions: "Action permissions",
         action_domains: "Domains",
         action_domains_pick: "{n} domains selected",
@@ -2072,7 +2080,7 @@ var require_locale2 = __commonJS({
         views_no_views: "This addon registered no views",
         views_pick_plugin: "Pick an addon on the left",
         host_pages_group: "Host pages",
-        host_pages_group_desc: "The host's own 10 pages; they are not addon domains, their variants are declared in host-variants PAGES",
+        host_pages_group_desc: "The host's own 8 pages; they are not addon domains, their variants are declared in host-variants PAGES",
         views_pick_view: "Pick a view first",
         views_pick_view_desc: "Pick a row in the middle column to see its variants, simulator and slots.",
         views_errors_only: "Errors and warnings only",
@@ -5548,6 +5556,7 @@ var require_sticky_bar = __commonJS({
           type: "button",
           className: "wbbar-act",
           "data-primary": item.primary ? "1" : void 0,
+          "data-wb-action": item.dataAction || void 0,
           "data-tone": item.tone,
           disabled: item.disabled ? true : void 0,
           onClick: item.onClick
@@ -5717,6 +5726,14 @@ var require_narrow_shell_styles = __commonJS({
       ".wbh-icon-btn:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
       ".wbh-icon-btn.primary{border-color:var(--wb-accent);color:var(--wb-accent)}",
       ".wbh-main{flex:1;min-height:0;overflow:auto;overscroll-behavior-y:contain;display:flex;flex-direction:column;gap:10px;padding:10px 10px calc(16px + var(--wb-safe-bottom,0px))}",
+      // 「Action」合并页的紧凑档与窄档：顶栏一行（返回 + 标题），页签单独一行，面板各自滚动。
+      // 页签不折行（沿用 .wb-tab 的 nowrap），面板隐藏用 display:none 时不卸载内容。
+      ".wbh-action .wbh-action-tabs{flex:none;padding:0 10px;background:var(--wb-surface)}",
+      ".wbh-action .wbh-action-tabs .wb-page-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}",
+      ".wbh-action .wbh-action-tabs .wb-tab{flex:none;white-space:nowrap}",
+      ".wbh-action .wbh-action-body{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}",
+      ".wbh-action .wb-action-pane{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}",
+      ".wbh-action .wb-action-pane[hidden]{display:none}",
       // 首页窄档/紧凑档只装了一两个插件时，主区会剩下一大段没有内容的高度，卡片看着「浮在上面」。
       // 这里让尾部那一节（管理入口网格，[data-section=manage]）吃掉剩余空间，页面以
       // 「插件卡 → 管理入口」收尾贴住安全区，而不是留一段空背景。
@@ -5987,6 +6004,13 @@ var require_styles3 = __commonJS({
       ".wb-data-pane[hidden]{display:none}",
       // 窄屏页签横向滚动，不折行把正文顶下去。
       "@media (max-width:760px){.wb-data-page .wb-page-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.wb-data-page .wb-tab{flex:none;white-space:nowrap}}",
+      // 「Action」合并页：「列表」（Action 权限）与「审计」（审计日志）两个页签，与数据合并页同构。
+      // 面板隐藏时只 display:none、不卸载：两条面板各自的勾选、筛选与翻页都留在各自容器里。
+      ".wb-action-page{display:flex;flex-direction:column;gap:14px;width:100%;min-width:0}",
+      ".wb-action-page .wb-tab{white-space:nowrap}",
+      ".wb-action-pane{min-width:0}",
+      ".wb-action-pane[hidden]{display:none}",
+      "@media (max-width:760px){.wb-action-page .wb-page-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.wb-action-page .wb-tab{flex:none;white-space:nowrap}}",
       ".wb-grow{flex:1;min-width:0}",
       // 全屏页铺满整个窗口（inset:0），但根节点必须声明 -webkit-app-region:no-drag：
       // macOS 的宿主 chrome 把顶部条带标成 drag 区，Electron 按图层几何计算拖拽区，
@@ -7057,7 +7081,7 @@ var require_host_icons = __commonJS({
   "packages/shell/client/host/host-icons.cjs"(exports2, module2) {
     "use strict";
     var ICONS = {
-      // 首页与主题页是 10 个内置页里最早进注册表的两页，图标一直缺登记，
+      // 首页与主题页是 内置页里最早进注册表的两页，图标一直缺登记，
       // 导致视图总览与「工作台管理」卡只看得到标题首字母。这里补齐后，
       // 两处都按路由 id 取图标，不再有任何一处走首字母兜底。
       home: (init_house(), __toCommonJS(house_exports)).default,
@@ -7156,6 +7180,15 @@ var require_dropdown_select = __commonJS({
     "use strict";
     var React = require("react");
     var h2 = React.createElement;
+    var reactDom = null;
+    try {
+      req = typeof require === "function" ? require : null;
+      reactDom = req ? req("react-dom") : null;
+    } catch (e) {
+      reactDom = null;
+    }
+    var req;
+    var createPortal = reactDom && typeof reactDom.createPortal === "function" ? reactDom.createPortal : null;
     var UID = 0;
     var MENU_MAX_HEIGHT = 280;
     var OPTION_HEIGHT = 29;
@@ -7236,6 +7269,20 @@ var require_dropdown_select = __commonJS({
         };
       });
     }
+    function fixedContainingBlock(node) {
+      if (!node || typeof window === "undefined" || typeof window.getComputedStyle !== "function") return null;
+      var parent = node.parentElement;
+      while (parent && parent.nodeType === 1) {
+        if (parent.tagName === "HTML" || parent.tagName === "BODY") return null;
+        var cs = window.getComputedStyle(parent);
+        var will = cs.willChange || "";
+        if (cs.transform !== "none" || cs.perspective !== "none" || cs.filter !== "none" || cs.backdropFilter && cs.backdropFilter !== "none" || cs.webkitBackdropFilter && cs.webkitBackdropFilter !== "none" || will.indexOf("transform") >= 0 || will.indexOf("filter") >= 0 || will.indexOf("perspective") >= 0 || cs.contain && cs.contain !== "none" || cs.containerType && cs.containerType !== "normal") {
+          return parent;
+        }
+        parent = parent.parentElement;
+      }
+      return null;
+    }
     function Select(props) {
       ensureStyles();
       var options = props.options !== void 0 ? normalize(props.options) : collectOptions(props.children, []);
@@ -7281,6 +7328,12 @@ var require_dropdown_select = __commonJS({
         var up = below < Math.min(height, 120) && above > below;
         var top = up ? Math.max(8, box.top - gap - height) : Math.min(box.bottom + gap, (window.innerHeight || 0) - height - 8);
         var left = Math.min(Math.max(8, box.left), Math.max(8, (window.innerWidth || 0) - width - 8));
+        var cb = fixedContainingBlock(menuRef.current || el);
+        if (cb && cb.getBoundingClientRect) {
+          var origin = cb.getBoundingClientRect();
+          top -= origin.top;
+          left -= origin.left;
+        }
         setRect({ top, left, width, maxHeight: height });
       }, [options.length, props.menuMinWidth]);
       function openMenu(startIndex) {
@@ -7312,10 +7365,10 @@ var require_dropdown_select = __commonJS({
         }
         function onDown(event) {
           var el = triggerRef.current;
-          var menu = menuRef.current;
+          var menu2 = menuRef.current;
           var target = event.target;
           if (el && el.contains && el.contains(target)) return;
-          if (menu && menu.contains && menu.contains(target)) return;
+          if (menu2 && menu2.contains && menu2.contains(target)) return;
           closeMenu(false);
         }
         window.addEventListener("resize", onMove);
@@ -7393,6 +7446,46 @@ var require_dropdown_select = __commonJS({
         if (key.indexOf("data-") === 0 || key.indexOf("aria-") === 0) passthrough[key] = props[key];
       }
       var menuStyle = rect ? { top: rect.top + "px", left: rect.left + "px", width: rect.width + "px", maxHeight: rect.maxHeight + "px" } : { top: 0, left: -9999, width: 0, maxHeight: MENU_MAX_HEIGHT };
+      var portalHost = null;
+      if (open && triggerRef.current && typeof triggerRef.current.closest === "function") {
+        portalHost = triggerRef.current.closest(".wb-root");
+      }
+      var menu = open ? h2(
+        "div",
+        {
+          ref: menuRef,
+          className: "wbdd-menu",
+          role: "listbox",
+          id: idRef.current + "-list",
+          "aria-label": props.ariaLabel || props.label || void 0,
+          style: menuStyle
+        },
+        options.length === 0 ? h2("div", { className: "wbdd-empty" }, props.emptyText || "没有可选项") : options.map(function(option, index) {
+          return h2(
+            "div",
+            {
+              key: idRef.current + "-" + index,
+              id: idRef.current + "-" + index,
+              role: "option",
+              "data-value": option.value,
+              "aria-selected": option.value === value ? "true" : "false",
+              "aria-disabled": option.disabled ? "true" : void 0,
+              className: "wbdd-opt" + (index === active ? " wbdd-opt--active" : "") + (option.value === value ? " wbdd-opt--selected" : "") + (option.disabled ? " wbdd-opt--disabled" : ""),
+              onMouseDown: function(event) {
+                event.preventDefault();
+              },
+              onMouseEnter: function() {
+                setActive(index);
+              },
+              onClick: function() {
+                choose(index);
+              }
+            },
+            option.label
+          );
+        })
+      ) : null;
+      var menuNode = menu && portalHost && createPortal ? createPortal(menu, portalHost) : menu;
       return h2(
         "span",
         { className: "wbdd" },
@@ -7423,41 +7516,7 @@ var require_dropdown_select = __commonJS({
           selectedLabel || placeholder,
           h2("span", { className: "wbdd-chev", "aria-hidden": "true" })
         ),
-        open ? h2(
-          "div",
-          {
-            ref: menuRef,
-            className: "wbdd-menu",
-            role: "listbox",
-            id: idRef.current + "-list",
-            "aria-label": props.ariaLabel || props.label || void 0,
-            style: menuStyle
-          },
-          options.length === 0 ? h2("div", { className: "wbdd-empty" }, props.emptyText || "没有可选项") : options.map(function(option, index) {
-            return h2(
-              "div",
-              {
-                key: idRef.current + "-" + index,
-                id: idRef.current + "-" + index,
-                role: "option",
-                "data-value": option.value,
-                "aria-selected": option.value === value ? "true" : "false",
-                "aria-disabled": option.disabled ? "true" : void 0,
-                className: "wbdd-opt" + (index === active ? " wbdd-opt--active" : "") + (option.value === value ? " wbdd-opt--selected" : "") + (option.disabled ? " wbdd-opt--disabled" : ""),
-                onMouseDown: function(event) {
-                  event.preventDefault();
-                },
-                onMouseEnter: function() {
-                  setActive(index);
-                },
-                onClick: function() {
-                  choose(index);
-                }
-              },
-              option.label
-            );
-          })
-        ) : null
+        menuNode
       );
     }
     module2.exports = { Select, styles: STYLES, ensureStyles, normalize, collectOptions };
@@ -8438,6 +8497,13 @@ var require_actions_wide = __commonJS({
       var t = deps.t;
       var View = actionSchemaView();
       var hostApi = deps.hostApi || hostApiOf(deps.api);
+      if (deps.embedded) {
+        return jsx2.jsx("div", {
+          className: "wb-action-panel",
+          "data-wb-variant": deps.variant || "actions.wide",
+          children: jsx2.jsx(View, { api: hostApi, lang: deps.lang })
+        });
+      }
       return jsx2.jsxs("div", {
         className: "wb-root",
         "data-wb-variant": deps.variant || "actions.wide",
@@ -8463,7 +8529,8 @@ var require_system_pages = __commonJS({
       var card = deps.systemCard;
       return [
         card("roles", "角", t("tab_roles"), t("roles_desc")),
-        card("actions", "权", t("tab_actions"), t("actions_desc")),
+        // 「列表」「审计」两个页签共用一张卡：路由仍是 actions（旧书签有效），默认落在「列表」。
+        card("actions", "A", t("tab_action"), t("action_desc")),
         card("queue", "队", t("tab_queue"), t("queue_desc")),
         card("automation", "自", t("tab_automation"), t("automation_desc")),
         card("resources", "资", t("tab_resources"), t("resources_desc")),
@@ -8473,7 +8540,6 @@ var require_system_pages = __commonJS({
         card("config", "配", t("tab_config"), t("config_desc")),
         // 主题页是新页：只读当前生效 token + 页内预览，仓库暂无主题切换代码（设计稿 R3）。
         card("theme", "题", t("tab_theme"), t("theme_desc")),
-        card("audit", "审", t("tab_audit"), t("audit_desc")),
         card("account", "账", t("tab_account"), t("account_desc"))
       ];
     }
@@ -11766,6 +11832,8 @@ var require_panel_host = __commonJS({
     function usePanels(React, store) {
       if (!React || typeof store.subscribe !== "function") return { list: store && store.list ? store.list : [], depth: 0 };
       var list = typeof React.useSyncExternalStore === "function" ? React.useSyncExternalStore(store.subscribe, function() {
+        return store.list;
+      }, function() {
         return store.list;
       }) : (function() {
         var state = React.useState(store.list);
@@ -19519,6 +19587,13 @@ var require_audit_wide = __commonJS({
           }) })
         ] })
       ] });
+      if (props.embedded) {
+        return jsx2.jsx("div", {
+          className: "wb-action-panel",
+          "data-wb-variant": props.variant || "audit.wide",
+          children: jsx2.jsxs("div", { className: "wb-stack", children: [filtersCard, tableCard] })
+        });
+      }
       return jsx2.jsxs("div", {
         className: "wb-root",
         "data-wb-variant": props.variant || "audit.wide",
@@ -19651,6 +19726,28 @@ var require_audit_cards = __commonJS({
             })
           })
         ] });
+        var main = jsx2.jsx("div", {
+          key: "main",
+          className: "wbh-main",
+          style: SB.spacerStyle(),
+          children: jsx2.jsxs(jsx2.Fragment, { children: [list, pager] })
+        });
+        var bar = jsx2.jsx(SB.StickyBar, {
+          key: "bar",
+          h: h2,
+          React,
+          maxVisible: 2,
+          actions: [
+            { key: "filters", label: m.active.length ? t("audit_filters") + " · " + m.active.length : t("audit_filters"), primary: true, onClick: m.openFilters, dataAction: "audit-open-filters" },
+            { key: "refresh", label: t("audit_refresh"), onClick: function() {
+              m.load(m.page);
+            }, dataAction: "audit-refresh" }
+          ]
+        });
+        var panelStack = jsx2.jsx(PM.PanelHost, { key: "panels", h: h2, React, store: props.panels });
+        if (props.embedded) {
+          return jsx2.jsxs(jsx2.Fragment, { children: [main, bar, panelStack] });
+        }
         return jsx2.jsxs("div", {
           className: "wb-root wbh-page wbh-audit" + (cfg.className ? " " + cfg.className : ""),
           "data-wb-variant": props.variant || "audit.narrow",
@@ -19695,20 +19792,9 @@ var require_audit_cards = __commonJS({
                 })
               ] })
             ] }),
-            jsx2.jsx("div", { key: "main", className: "wbh-main", style: SB.spacerStyle(), children: jsx2.jsxs(jsx2.Fragment, { children: [list, pager] }) }),
-            jsx2.jsx(SB.StickyBar, {
-              key: "bar",
-              h: h2,
-              React,
-              maxVisible: 2,
-              actions: [
-                { key: "filters", label: m.active.length ? t("audit_filters") + " · " + m.active.length : t("audit_filters"), primary: true, onClick: m.openFilters },
-                { key: "refresh", label: t("audit_refresh"), onClick: function() {
-                  m.load(m.page);
-                } }
-              ]
-            }),
-            jsx2.jsx(PM.PanelHost, { key: "panels", h: h2, React, store: props.panels })
+            main,
+            bar,
+            panelStack
           ]
         });
       }
@@ -19812,6 +19898,21 @@ var require_actions_cards = __commonJS({
           m.toast ? jsx2.jsx("div", { key: "toast", className: "wbh-note", role: "status", children: m.toast }) : null,
           list
         ] });
+        var bar = jsx2.jsx(SB.StickyBar, {
+          key: "bar",
+          h: h2,
+          React,
+          maxVisible: 1,
+          actions: [{ key: "domains", label: domainsLabel, primary: true, onClick: m.openDomains, dataAction: "actions-open-domains" }]
+        });
+        var panelStack = jsx2.jsx(PM.PanelHost, { key: "panels", h: h2, React, store: props.panels });
+        if (props.embedded) {
+          return jsx2.jsxs(jsx2.Fragment, { children: [
+            jsx2.jsx("div", { key: "main", className: "wbh-main", style: SB.spacerStyle(), children: body }),
+            bar,
+            panelStack
+          ] });
+        }
         return jsx2.jsxs("div", {
           className: "wb-root wbh-page wbh-actions" + (cfg.className ? " " + cfg.className : ""),
           "data-wb-variant": props.variant || "actions.narrow",
@@ -19853,14 +19954,8 @@ var require_actions_cards = __commonJS({
               ] })
             ] }),
             jsx2.jsx("div", { key: "main", className: "wbh-main", style: SB.spacerStyle(), children: body }),
-            jsx2.jsx(SB.StickyBar, {
-              key: "bar",
-              h: h2,
-              React,
-              maxVisible: 1,
-              actions: [{ key: "domains", label: domainsLabel, primary: true, onClick: m.openDomains }]
-            }),
-            jsx2.jsx(PM.PanelHost, { key: "panels", h: h2, React, store: props.panels })
+            bar,
+            panelStack
           ]
         });
       }
@@ -19887,6 +19982,134 @@ var require_actions_compact = __commonJS({
     var Cards = require_actions_cards();
     var actionsCompact = Cards.createActionsCards({ className: "wbh-actions-compact" });
     module2.exports = { actionsCompact };
+  }
+});
+
+// packages/shell/client/pages/action/action-shells.cjs
+var require_action_shells = __commonJS({
+  "packages/shell/client/pages/action/action-shells.cjs"(exports2, module2) {
+    "use strict";
+    var backIcon = (init_arrow_left(), __toCommonJS(arrow_left_exports)).default;
+    var TABS = ["list", "audit"];
+    function tabButton(jsx2, id, label, active, onPick) {
+      return jsx2.jsx("button", {
+        type: "button",
+        role: "tab",
+        id: "wb-action-tab-" + id,
+        className: "wb-tab" + (active ? " on" : ""),
+        "aria-selected": active,
+        "aria-controls": "wb-action-panel-" + id,
+        tabIndex: active ? 0 : -1,
+        onClick: function() {
+          onPick(id);
+        },
+        children: label
+      });
+    }
+    function tabList(jsx2, props) {
+      var t = props.t;
+      return jsx2.jsxs("div", {
+        className: "wb-page-tabs",
+        role: "tablist",
+        "aria-label": t("tab_action"),
+        onKeyDown: props.onKeyDown,
+        children: [
+          tabButton(jsx2, "list", t("tab_action_list"), props.tab === "list", props.onPick),
+          tabButton(jsx2, "audit", t("tab_action_audit"), props.tab === "audit", props.onPick)
+        ]
+      });
+    }
+    function pane(jsx2, props, id, node) {
+      if (!node) return null;
+      return jsx2.jsx("div", {
+        className: "wb-action-pane",
+        role: "tabpanel",
+        id: "wb-action-panel-" + id,
+        "aria-labelledby": "wb-action-tab-" + id,
+        hidden: props.tab !== id,
+        children: node
+      });
+    }
+    function actionSection(jsx2, props) {
+      return jsx2.jsxs(jsx2.Fragment, {
+        children: [
+          tabList(jsx2, props),
+          pane(jsx2, props, "list", props.panes.list),
+          pane(jsx2, props, "audit", props.panes.audit)
+        ]
+      });
+    }
+    function actionWide(props) {
+      var jsx2 = props.jsx;
+      var t = props.t;
+      return jsx2.jsx("div", {
+        className: "wb-root",
+        "data-wb-variant": props.variant || "action.wide",
+        children: jsx2.jsx("div", {
+          className: "wb-inner wb-wide",
+          children: jsx2.jsxs("div", {
+            className: "wb-action-page",
+            children: [
+              props.head(t("tab_action"), t("action_desc"), "actions"),
+              actionSection(jsx2, props)
+            ]
+          })
+        })
+      });
+    }
+    function actionCards(props, className, variant) {
+      var jsx2 = props.jsx;
+      var t = props.t;
+      return jsx2.jsxs("div", {
+        className: "wb-root wbh-page wbh-action" + (className ? " " + className : ""),
+        "data-wb-variant": variant,
+        children: [
+          jsx2.jsxs("header", {
+            className: "wbh-top",
+            children: [
+              props.onBack ? jsx2.jsx("button", {
+                className: "wbh-icon-btn",
+                type: "button",
+                "aria-label": t("back_home"),
+                title: t("back_home"),
+                onClick: props.onBack,
+                children: jsx2.jsx(backIcon, { size: 16, strokeWidth: 2, "aria-hidden": "true" })
+              }) : null,
+              jsx2.jsx("div", {
+                className: "wbh-top-text",
+                children: jsx2.jsx("div", { className: "wbh-top-title", children: t("tab_action") })
+              })
+            ]
+          }),
+          jsx2.jsx("div", {
+            className: "wbh-action-tabs",
+            children: tabList(jsx2, props)
+          }),
+          jsx2.jsxs("div", {
+            className: "wbh-action-body",
+            children: [
+              pane(jsx2, props, "list", props.panes.list),
+              pane(jsx2, props, "audit", props.panes.audit)
+            ]
+          })
+        ]
+      });
+    }
+    function actionCompact(props) {
+      return actionCards(props, "", props.variant || "action.compact");
+    }
+    function actionNarrow(props) {
+      return actionCards(props, "wbh-action-narrow", props.variant || "action.narrow");
+    }
+    module2.exports = {
+      TABS,
+      actionWide,
+      actionCompact,
+      actionNarrow,
+      actionSection,
+      tabList,
+      tabButton
+    };
   }
 });
 
@@ -19927,6 +20150,7 @@ var require_host_variants = __commonJS({
     var ActionsWide = require_actions_wide();
     var ActionsNarrow = require_actions_narrow();
     var ActionsCompact = require_actions_compact();
+    var ActionShells = require_action_shells();
     var PAGES = {
       home: {
         id: "home",
@@ -19992,24 +20216,14 @@ var require_host_variants = __commonJS({
           { id: "narrow", when: { maxWidth: 519 }, component: AccountNarrow.accountNarrow }
         ]
       },
-      audit: {
-        id: "audit",
-        titleKey: "tab_audit",
-        icon: "audit",
-        component: AuditWide.auditWide,
-        display: [
-          { id: "compact", when: { maxWidth: 759 }, component: AuditCompact.auditCompact },
-          { id: "narrow", when: { maxWidth: 519 }, component: AuditNarrow.auditNarrow }
-        ]
-      },
-      actions: {
-        id: "actions",
-        titleKey: "tab_actions",
+      action: {
+        id: "action",
+        titleKey: "tab_action",
         icon: "actions",
-        component: ActionsWide.actionsWide,
+        component: ActionShells.actionWide,
         display: [
-          { id: "compact", when: { maxWidth: 759 }, component: ActionsCompact.actionsCompact },
-          { id: "narrow", when: { maxWidth: 519 }, component: ActionsNarrow.actionsNarrow }
+          { id: "compact", when: { maxWidth: 759 }, component: ActionShells.actionCompact },
+          { id: "narrow", when: { maxWidth: 519 }, component: ActionShells.actionNarrow }
         ]
       },
       views: {
@@ -20025,6 +20239,24 @@ var require_host_variants = __commonJS({
       }
     };
     var PAGE_IDS = Object.keys(PAGES);
+    var PANEL_VARIANTS = {
+      actions: {
+        id: "actions",
+        component: ActionsWide.actionsWide,
+        display: [
+          { id: "compact", when: { maxWidth: 759 }, component: ActionsCompact.actionsCompact },
+          { id: "narrow", when: { maxWidth: 519 }, component: ActionsNarrow.actionsNarrow }
+        ]
+      },
+      audit: {
+        id: "audit",
+        component: AuditWide.auditWide,
+        display: [
+          { id: "compact", when: { maxWidth: 759 }, component: AuditCompact.auditCompact },
+          { id: "narrow", when: { maxWidth: 519 }, component: AuditNarrow.auditNarrow }
+        ]
+      }
+    };
     function resolveHostVariant(pageId, display) {
       var page = PAGES[pageId];
       if (!page) return null;
@@ -20033,6 +20265,15 @@ var require_host_variants = __commonJS({
       }
       var result = variants.resolveVariant(page, display);
       return Object.assign({}, result, { pageId });
+    }
+    function resolvePanelVariant(panelId, display) {
+      var panel = PANEL_VARIANTS[panelId];
+      if (!panel) return null;
+      if (!display || !(Number(display.width) > 0)) {
+        return { id: "default", component: panel.component, variant: null, specificity: 0, reason: "no-display", panelId };
+      }
+      var result = variants.resolveVariant(panel, display);
+      return Object.assign({}, result, { panelId });
     }
     function PageHost(props) {
       var resolved = resolveHostVariant(props.pageId, props.display);
@@ -20047,7 +20288,9 @@ var require_host_variants = __commonJS({
     module2.exports = {
       PAGES,
       PAGE_IDS,
+      PANEL_VARIANTS,
       resolveHostVariant,
+      resolvePanelVariant,
       PageHost
     };
   }
@@ -31969,18 +32212,18 @@ var require_actions_page = __commonJS({
         fill,
         originLabel: originName
       };
-      return h2(HostVariants2.PageHost, {
-        pageId: "actions",
-        display: props.display,
+      var resolved = HostVariants2.resolvePanelVariant("actions", props.display);
+      var variantId = resolved.id === "default" ? "wide" : resolved.id;
+      return h2(resolved.component, Object.assign({}, props, {
+        React: react2,
         h: h2,
-        props: Object.assign({}, props, {
-          React: react2,
-          h: h2,
-          model,
-          panels: panels.current,
-          hostApi: hostApi()
-        })
-      });
+        model,
+        panels: panels.current,
+        hostApi: hostApi(),
+        variant: "actions." + variantId,
+        variantId,
+        embedded: props.embedded === true
+      }));
     }
     module2.exports = { HostActionsPage, ORIGINS, PINNED };
   }
@@ -32242,19 +32485,91 @@ var require_audit_page = __commonJS({
         openFilters,
         openRecord
       };
-      return h2(HostVariants2.PageHost, {
-        pageId: "audit",
-        display: props.display,
+      var resolved = HostVariants2.resolvePanelVariant("audit", props.display);
+      var variantId = resolved.id === "default" ? "wide" : resolved.id;
+      return h2(resolved.component, Object.assign({}, props, {
+        React: react2,
         h: h2,
-        props: Object.assign({}, props, {
-          React: react2,
-          h: h2,
-          model,
-          panels: panels.current
-        })
-      });
+        model,
+        panels: panels.current,
+        variant: "audit." + variantId,
+        variantId,
+        embedded: props.embedded === true
+      }));
     }
     module2.exports = { HostAuditPage, fmtTime, shortJson, PAGE_SIZES };
+  }
+});
+
+// packages/shell/client/pages/action/action-page.cjs
+var require_action_page = __commonJS({
+  "packages/shell/client/pages/action/action-page.cjs"(exports2, module2) {
+    "use strict";
+    var HostPages2 = require_host_pages();
+    var HostVariants2 = require_host_variants();
+    var HostActionsPage = require_actions_page().HostActionsPage;
+    var HostAuditPage = require_audit_page().HostAuditPage;
+    var TAB_IDS = ["list", "audit"];
+    function actionPages(deps) {
+      var jsx2 = deps.jsx;
+      var React = deps.React;
+      var t = deps.t;
+      var initial = deps.initialTab === "audit" ? "audit" : "list";
+      var tabState = React.useState(initial);
+      var tab = tabState[0], setTab = tabState[1];
+      var visitedState = React.useState(initial === "audit");
+      var visited = visitedState[0], setVisited = visitedState[1];
+      function pick(id) {
+        setTab(id);
+        if (id === "audit" && !visited) setVisited(true);
+      }
+      function onKeyDown(e) {
+        var key = e && e.key;
+        if (key !== "ArrowLeft" && key !== "ArrowRight") return;
+        if (e.preventDefault) e.preventDefault();
+        var next = tab === "list" ? "audit" : "list";
+        pick(next);
+        var node = typeof document !== "undefined" && document.getElementById("wb-action-tab-" + next);
+        if (node && node.focus) node.focus();
+      }
+      var common2 = {
+        jsx: jsx2,
+        React,
+        h: deps.h,
+        api: deps.api,
+        t,
+        lang: deps.lang,
+        display: deps.display,
+        head: deps.head,
+        onBack: deps.onBack,
+        // 面板只画自己的内容：页头、页签与返回按钮由合并页的三档壳统一给。
+        embedded: true
+      };
+      var listPane = jsx2.jsx(HostActionsPage, Object.assign({}, common2, { key: "actions" }));
+      var auditPane = visited ? jsx2.jsx(HostPages2.PreferenceView, Object.assign({}, common2, {
+        key: "audit",
+        component: HostAuditPage
+      })) : null;
+      var shellProps = {
+        jsx: jsx2,
+        React,
+        h: deps.h,
+        t,
+        lang: deps.lang,
+        head: deps.head,
+        onBack: deps.onBack,
+        display: deps.display,
+        tab,
+        onPick: pick,
+        onKeyDown,
+        panes: { list: listPane, audit: auditPane }
+      };
+      return jsx2.jsx(HostVariants2.PageHost, { pageId: "action", display: deps.display, h: deps.h, props: shellProps });
+    }
+    function ActionPagesView(props) {
+      return actionPages(props);
+    }
+    module2.exports = { actionPages, ActionPagesView, TAB_IDS };
   }
 });
 
@@ -35968,8 +36283,8 @@ function WorkbenchPage(props) {
     return jsx.jsx("div", { className: "wb-root wb-immersive wb-host-shell", children: jsx.jsx("div", { className: "wb-immersive-main wb-host-shell-main", children: node }) });
   }
   if (route === "roles") return hostShell(h(require_catalog(), { api, lang, head: pageHead }));
-  if (route === "actions") {
-    return hostShell(jsx.jsx(require_actions_page().HostActionsPage, {
+  if (route === "actions" || route === "audit") {
+    return hostShell(jsx.jsx(require_action_page().ActionPagesView, {
       jsx,
       React: react,
       h,
@@ -35978,10 +36293,11 @@ function WorkbenchPage(props) {
       lang,
       display,
       head: pageHead,
+      initialTab: route === "audit" ? "audit" : "list",
       onBack: function() {
         go("home");
       },
-      key: "actions"
+      key: "action:" + route
     }));
   }
   if (route === "data" || route === "backup") {
@@ -35999,23 +36315,6 @@ function WorkbenchPage(props) {
       onBack: function() {
         go("home");
       }
-    }));
-  }
-  if (route === "audit") {
-    return hostShell(jsx.jsx(HostPages.PreferenceView, {
-      React: react,
-      component: require_audit_page().HostAuditPage,
-      jsx,
-      h,
-      api,
-      t,
-      lang,
-      display,
-      head: pageHead,
-      onBack: function() {
-        go("home");
-      },
-      key: "audit"
     }));
   }
   if (route === "queue") {

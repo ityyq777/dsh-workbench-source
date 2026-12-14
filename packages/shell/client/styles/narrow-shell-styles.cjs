@@ -29,6 +29,14 @@ var CSS = [
   ".wbh-icon-btn:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
   ".wbh-icon-btn.primary{border-color:var(--wb-accent);color:var(--wb-accent)}",
   ".wbh-main{flex:1;min-height:0;overflow:auto;overscroll-behavior-y:contain;display:flex;flex-direction:column;gap:10px;padding:10px 10px calc(16px + var(--wb-safe-bottom,0px))}",
+  // 「Action」合并页的紧凑档与窄档：顶栏一行（返回 + 标题），页签单独一行，面板各自滚动。
+  // 页签不折行（沿用 .wb-tab 的 nowrap），面板隐藏用 display:none 时不卸载内容。
+  ".wbh-action .wbh-action-tabs{flex:none;padding:0 10px;background:var(--wb-surface)}",
+  ".wbh-action .wbh-action-tabs .wb-page-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}",
+  ".wbh-action .wbh-action-tabs .wb-tab{flex:none;white-space:nowrap}",
+  ".wbh-action .wbh-action-body{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}",
+  ".wbh-action .wb-action-pane{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}",
+  ".wbh-action .wb-action-pane[hidden]{display:none}",
   // 首页窄档/紧凑档只装了一两个插件时，主区会剩下一大段没有内容的高度，卡片看着「浮在上面」。
   // 这里让尾部那一节（管理入口网格，[data-section=manage]）吃掉剩余空间，页面以
   // 「插件卡 → 管理入口」收尾贴住安全区，而不是留一段空背景。

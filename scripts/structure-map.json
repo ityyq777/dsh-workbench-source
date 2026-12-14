@@ -792,6 +792,8 @@
         "pages/account/cloud-settings.cjs": "pages/account/cloud-settings.cjs",
         "pages/account/device-card.cjs": "pages/account/device-card.cjs",
         "pages/account/sync-panel.cjs": "pages/account/sync-panel.cjs",
+        "pages/action/action-page.cjs": "pages/action/action-page.cjs",
+        "pages/action/action-shells.cjs": "pages/action/action-shells.cjs",
         "pages/actions/action-routes.cjs": "pages/actions/action-routes.cjs",
         "pages/actions/actions-cards.cjs": "pages/actions/actions-cards.cjs",
         "pages/actions/actions-compact.cjs": "pages/actions/actions-compact.cjs",

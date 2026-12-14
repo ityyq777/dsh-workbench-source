@@ -561,8 +561,11 @@ export const HOST_CONFIG_NODES: HostConfigNode[] = [
   },
   {
     kind: "group",
-    id: "audit",
-    title: { zh: "审计页", en: "Audit" },
+    // Action 权限与审计日志合并成「Action」页（页签：列表 / 审计）后，配置分组跟着用同一名字；
+    // 三个配置项的键名（audit.recordReads / audit.retentionDays / ui.auditPageSize）保持不动，
+    // 移动分组不丢已有覆盖值。
+    id: "action",
+    title: { zh: "Action 页", en: "Action" },
     children: AUDIT_ITEMS.map((item) => ({ kind: "item", item })),
   },
   {

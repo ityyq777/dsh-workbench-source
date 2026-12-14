@@ -44,6 +44,7 @@ var AuditCompact = require("../pages/audit/audit-compact.cjs");
 var ActionsWide = require("../pages/actions/actions-wide.cjs");
 var ActionsNarrow = require("../pages/actions/actions-narrow.cjs");
 var ActionsCompact = require("../pages/actions/actions-compact.cjs");
+var ActionShells = require("../pages/action/action-shells.cjs");
 
 /**
  * 页面 id → 变体声明。`id` 同时是页面标识（写进 `data-wb-variant` 的前缀），
@@ -114,24 +115,14 @@ var PAGES = {
       { id: "narrow", when: { maxWidth: 519 }, component: AccountNarrow.accountNarrow },
     ],
   },
-  audit: {
-    id: "audit",
-    titleKey: "tab_audit",
-    icon: "audit",
-    component: AuditWide.auditWide,
-    display: [
-      { id: "compact", when: { maxWidth: 759 }, component: AuditCompact.auditCompact },
-      { id: "narrow", when: { maxWidth: 519 }, component: AuditNarrow.auditNarrow },
-    ],
-  },
-  actions: {
-    id: "actions",
-    titleKey: "tab_actions",
+  action: {
+    id: "action",
+    titleKey: "tab_action",
     icon: "actions",
-    component: ActionsWide.actionsWide,
+    component: ActionShells.actionWide,
     display: [
-      { id: "compact", when: { maxWidth: 759 }, component: ActionsCompact.actionsCompact },
-      { id: "narrow", when: { maxWidth: 519 }, component: ActionsNarrow.actionsNarrow },
+      { id: "compact", when: { maxWidth: 759 }, component: ActionShells.actionCompact },
+      { id: "narrow", when: { maxWidth: 519 }, component: ActionShells.actionNarrow },
     ],
   },
   views: {
@@ -150,6 +141,32 @@ var PAGES = {
 var PAGE_IDS = Object.keys(PAGES);
 
 /**
+ * 合并页内部两个面板的变体表。
+ *
+ * 为什么不放进 PAGES：PAGES 是「宿主内置页」的唯一清单，视图总览页与变体审计都按它逐条核对；
+ * 面板只是合并页的内容块，不是独立入口，写进 PAGES 会让总览多出两条不存在的页面。
+ * 裁决规则与 PAGES 完全一致（同一份 resolveVariant），面板壳只画内容、不画页头。
+ */
+var PANEL_VARIANTS = {
+  actions: {
+    id: "actions",
+    component: ActionsWide.actionsWide,
+    display: [
+      { id: "compact", when: { maxWidth: 759 }, component: ActionsCompact.actionsCompact },
+      { id: "narrow", when: { maxWidth: 519 }, component: ActionsNarrow.actionsNarrow },
+    ],
+  },
+  audit: {
+    id: "audit",
+    component: AuditWide.auditWide,
+    display: [
+      { id: "compact", when: { maxWidth: 759 }, component: AuditCompact.auditCompact },
+      { id: "narrow", when: { maxWidth: 519 }, component: AuditNarrow.auditNarrow },
+    ],
+  },
+};
+
+/**
  * 缺 display（首帧尚未量到、单测桩里宽度为 0）一律按宽档处理。
  * 不能因为「量不到」就默认窄档——那会让桌面端在首帧闪一下单列，也会让单测全落到窄档。
  */
@@ -161,6 +178,20 @@ function resolveHostVariant(pageId, display) {
   }
   var result = variants.resolveVariant(page, display);
   return Object.assign({}, result, { pageId: pageId });
+}
+
+/**
+ * 合并页面板的变体裁决：与 resolveHostVariant 同一套规则，只是查的是 PANEL_VARIANTS。
+ * 缺 display 时同样回落宽档——单测桩与首帧量不到宽度，不能因此闪一下卡片流。
+ */
+function resolvePanelVariant(panelId, display) {
+  var panel = PANEL_VARIANTS[panelId];
+  if (!panel) return null;
+  if (!display || !(Number(display.width) > 0)) {
+    return { id: "default", component: panel.component, variant: null, specificity: 0, reason: "no-display", panelId: panelId };
+  }
+  var result = variants.resolveVariant(panel, display);
+  return Object.assign({}, result, { panelId: panelId });
 }
 
 /** 壳的入口：解析出组件后，把 `variant` 一起传下去，壳只负责把值写到根节点。 */
@@ -179,6 +210,8 @@ function PageHost(props) {
 module.exports = {
   PAGES: PAGES,
   PAGE_IDS: PAGE_IDS,
+  PANEL_VARIANTS: PANEL_VARIANTS,
   resolveHostVariant: resolveHostVariant,
+  resolvePanelVariant: resolvePanelVariant,
   PageHost: PageHost,
 };

@@ -1721,7 +1721,7 @@
       "variant": "narrow"
     }
   ],
-  "host/audit": [
+  "host/action": [
     {
       "device": "phone-portrait",
       "variant": "narrow"
@@ -1737,6 +1737,48 @@
     {
       "device": "tablet-portrait",
       "variant": "default"
+    },
+    {
+      "device": "tablet-landscape",
+      "variant": "default"
+    },
+    {
+      "device": "split-half",
+      "variant": "narrow"
+    },
+    {
+      "device": "desktop",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-ultrawide",
+      "variant": "default"
+    },
+    {
+      "device": "desktop-short",
+      "variant": "default"
+    },
+    {
+      "device": "phone-small",
+      "variant": "narrow"
+    }
+  ],
+  "host/views": [
+    {
+      "device": "phone-portrait",
+      "variant": "narrow"
+    },
+    {
+      "device": "phone-landscape",
+      "variant": "pad"
+    },
+    {
+      "device": "tablet-small-portrait",
+      "variant": "compact"
+    },
+    {
+      "device": "tablet-portrait",
+      "variant": "pad"
     },
     {
       "device": "tablet-landscape",
@@ -1805,14 +1847,14 @@
       "variant": "narrow"
     }
   ],
-  "host/views": [
+  "host/audit": [
     {
       "device": "phone-portrait",
       "variant": "narrow"
     },
     {
       "device": "phone-landscape",
-      "variant": "pad"
+      "variant": "default"
     },
     {
       "device": "tablet-small-portrait",
@@ -1820,7 +1862,7 @@
     },
     {
       "device": "tablet-portrait",
-      "variant": "pad"
+      "variant": "default"
     },
     {
       "device": "tablet-landscape",

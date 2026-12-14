@@ -94,6 +94,24 @@ function createAuditCards(config) {
       }),
     ] });
 
+    var main = jsx.jsx("div", {
+      key: "main", className: "wbh-main", style: SB.spacerStyle(),
+      children: jsx.jsxs(jsx.Fragment, { children: [list, pager] }),
+    });
+    var bar = jsx.jsx(SB.StickyBar, {
+      key: "bar", h: h, React: React, maxVisible: 2,
+      actions: [
+        { key: "filters", label: m.active.length ? t("audit_filters") + " · " + m.active.length : t("audit_filters"), primary: true, onClick: m.openFilters, dataAction: "audit-open-filters" },
+        { key: "refresh", label: t("audit_refresh"), onClick: function () { m.load(m.page); }, dataAction: "audit-refresh" },
+      ],
+    });
+    var panelStack = jsx.jsx(PM.PanelHost, { key: "panels", h: h, React: React, store: props.panels });
+    // 嵌在合并页的「审计」页签里时：页头、页签与返回按钮由合并页的壳统一给，
+    // 这里不再画第二层 .wb-root / .wbh-top，筛选与刷新入口由贴底条承担。
+    if (props.embedded) {
+      return jsx.jsxs(jsx.Fragment, { children: [main, bar, panelStack] });
+    }
+
     return jsx.jsxs("div", {
       className: "wb-root wbh-page wbh-audit" + (cfg.className ? " " + cfg.className : ""),
       "data-wb-variant": props.variant || "audit.narrow",
@@ -124,15 +142,9 @@ function createAuditCards(config) {
             }),
           ] }),
         ] }),
-        jsx.jsx("div", { key: "main", className: "wbh-main", style: SB.spacerStyle(), children: jsx.jsxs(jsx.Fragment, { children: [list, pager] }) }),
-        jsx.jsx(SB.StickyBar, {
-          key: "bar", h: h, React: React, maxVisible: 2,
-          actions: [
-            { key: "filters", label: m.active.length ? t("audit_filters") + " · " + m.active.length : t("audit_filters"), primary: true, onClick: m.openFilters },
-            { key: "refresh", label: t("audit_refresh"), onClick: function () { m.load(m.page); } },
-          ],
-        }),
-        jsx.jsx(PM.PanelHost, { key: "panels", h: h, React: React, store: props.panels }),
+        main,
+        bar,
+        panelStack,
       ],
     });
   }

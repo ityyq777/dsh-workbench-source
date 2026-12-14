@@ -103,7 +103,7 @@ try {
   // 直接把已知的 preferences 交给它的 component，断言仍落在真实的页面组件输出上。
     // Action 权限页多一层状态容器（actions-page.cjs 的 HostActionsPage）：它持有所选域与抽屉栈，
   // 桩里没有宽度，展开后落到宽档壳 actionsWide，页头仍由 deps.head 渲染。
-  const HOST_SHELLS = new Set(["PageHost", "homeWide", "viewsWide", "dataWide", "queueWide", "auditWide", "accountWide", "actionsWide"]);
+  const HOST_SHELLS = new Set(["PageHost", "homeWide", "viewsWide", "dataWide", "queueWide", "auditWide", "accountWide", "actionsWide", "actionWide"]);
   // 页面状态容器（actions-page.cjs 的 HostActionsPage、audit-page.cjs 的 HostAuditPage）各有
   // 自己的 useState 序列：与首页共用一个槽数组会把「已选域」「筛选条件」读到路由 state 上，
   // 所以给每次展开配一份独立状态池，只让路由 state 继续用宿主那份。
@@ -124,6 +124,7 @@ try {
     let page = el.type(el.props);
     while (page && typeof page.type === "function") {
       const name = page.type.name;
+      if (name === "ActionPagesView") { page = callWithOwnState(page.type, page.props); continue; }
       if (name === "HostActionsPage") { page = callWithOwnState(page.type, page.props); continue; }
       if (HOST_SHELLS.has(name)) { page = page.type(page.props); continue; }
       if (name === "PreferenceView" && typeof page.props.component === "function") {
@@ -139,7 +140,7 @@ try {
     yield node;
     for (const child of [node.props?.children].flat(Infinity)) yield* nodes(child);
   }
-  for (const tab of ["tab_actions", "tab_audit", "tab_account"]) {
+  for (const tab of ["tab_action", "tab_account"]) {
     const entry = [...nodes(renderPage())].find(n => n.type === "button" && [...nodes(n)].some(c => c.props?.children === tab));
     if (!entry) throw new Error("missing home entry: " + tab);
     entry.props.onClick();

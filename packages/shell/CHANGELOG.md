@@ -1,7 +1,32 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.40.3（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.40.4（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.40.4 — 2026-12-14
+
+Action 权限与审计日志本质都围绕 Action，合并成一个「Action」页：页签「列表」= 原 Action 权限，
+「审计」= 原审计日志；首页管理入口只留一张 Action 卡，配置页的审计分组改名「Action 页」。
+
+- 新增合并页 `pages/action/action-page.cjs` 与 `pages/action/action-shells.cjs`：宽档页签栏、
+  窄档顶栏下页签行（`wbh-action-tabs`）与卡片面板（`wbh-action-body`），紧凑档复用同一套壳；
+  审计面板首次切过去才挂载，挂上后常驻，两页各自的筛选与翻页状态切换时不丢。
+- `host-variants.cjs` 的 `PAGES` 去掉 `actions`/`audit` 两条（宿主内置页 9 → 8），新增 `action`；
+  两个面板的变体改登记在 `PANEL_VARIANTS`（`resolvePanelVariant` 裁决），不再算宿主内置页，
+  也不影响视图总览与既有模拟器口径。
+- `client.src.cjs`：`route === "actions"` 与 `route === "audit"` 收敛为同一个路由分支，
+  旧的 route 标识仍落到对应页签（`audit` → 审计，其余 → 列表）。
+- `host-config-items.ts`：`pages` 下的 `audit` 配置分组改为 `action`（标题「Action 页」），
+  三个配置键名不变，已保存的覆盖值不受影响。
+- `locale.cjs`：新增 `tab_action` / `tab_action_list` / `tab_action_audit` / `action_desc`，
+  `host_pages_group_desc` 的页面数 10 → 8；页面标题沿用 `tab_actions` / `tab_audit`。
+- 面板壳支持 `embedded`：嵌入合并页时不再自画 `wb-root`、宽档页头与窄档 `wbh-top`，
+  只保留各自的内容区与贴底操作条。
+- 共享件：`sticky-bar.cjs` 的按钮接受 `dataAction`（落到 `data-wb-action`），
+  `panel-host.cjs` 的 `useSyncExternalStore` 补 `getServerSnapshot`，面板栈可服务端渲染。
+- 测试：新增 `scripts/test/action/test-action-pages.mjs`；同步更新 `test-host-narrow-pages`、
+  `test-host-pages`、`test-audit-ui`、`test-agent-access-ui`、`test-clients`、`test-host-data`、
+  `test-home-categories` 与 `scripts/fixtures/display-baseline.json`；`docs/specs/64-视图总览页设计.md` 页面数改为 8。
 
 ## 0.40.3 — 2026-12-14
 

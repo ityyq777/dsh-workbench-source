@@ -41,6 +41,14 @@ function actionsWide(deps) {
   var t = deps.t;
   var View = actionSchemaView();
   var hostApi = deps.hostApi || hostApiOf(deps.api);
+  // 嵌在合并页的「列表」页签里时：页头与页签由合并页的壳统一给，这里只画共享视图。
+  if (deps.embedded) {
+    return jsx.jsx("div", {
+      className: "wb-action-panel",
+      "data-wb-variant": deps.variant || "actions.wide",
+      children: jsx.jsx(View, { api: hostApi, lang: deps.lang }),
+    });
+  }
   return jsx.jsxs("div", {
     className: "wb-root",
     "data-wb-variant": deps.variant || "actions.wide",

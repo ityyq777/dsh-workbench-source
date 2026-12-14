@@ -151,7 +151,7 @@ try {
   // 父分组只做导航、自身不承载配置项，配置项挂在叶分组上，叶子单组最多 6 项。
   const groupById = new Map(config.groups.map((g) => [g.id, g]));
   const PARENTS = ["pages", "storage", "backup"];
-  const LEAVES = ["home", "appearance", "data", "audit", "queue", "store.local", "store.cloud", "backup.local", "cloud.connection", "backup.cloud", "automation"];
+  const LEAVES = ["home", "appearance", "data", "action", "queue", "store.local", "store.cloud", "backup.local", "cloud.connection", "backup.cloud", "automation"];
   for (const id of [...PARENTS, ...LEAVES]) assert(groupById.has(id), "缺少配置分组 " + id + "（实际 " + [...groupById.keys()].join(",") + "）");
   assert(config.groups.length === PARENTS.length + LEAVES.length, "分组总数应为 3 个父分组 + 11 个叶分组（含云端连接）");
   const perGroup = new Map();
