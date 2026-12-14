@@ -50,12 +50,12 @@ var require_limits = __commonJS({
 var require_tag_filter = __commonJS({
   "wb-shared:tag-filter"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Atag-filter \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：tag-filter 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "tag-filter")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 tag-filter\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 tag-filter，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["tag-filter"];
@@ -141,7 +141,7 @@ var require_tagfilter = __commonJS({
                   }
                 },
                 h("span", { className: "wbt-tagnm" }, ctx.names[String(id)] || "#" + id),
-                h("span", { className: "wbt-tagx" }, "\xD7")
+                h("span", { className: "wbt-tagx" }, "×")
               );
             })
           )
@@ -209,7 +209,7 @@ var require_workspacefilter = __commonJS({
       function name(id) {
         return names[String(id)] || String(id);
       }
-      var caption = t.workspaceFilter + (ids.length ? " \xB7 " + ids.length : "") + (noWorkspace && !ids.length ? " \xB7 " + t.noWorkspace : "");
+      var caption = t.workspaceFilter + (ids.length ? " · " + ids.length : "") + (noWorkspace && !ids.length ? " · " + t.noWorkspace : "");
       var head = h(
         "button",
         {
@@ -254,7 +254,7 @@ var require_workspacefilter = __commonJS({
                 props.onToggle(String(id));
               } },
               h("span", { className: "wbt-tagnm" }, name(id)),
-              h("span", { className: "wbt-tagx" }, "\xD7")
+              h("span", { className: "wbt-tagx" }, "×")
             );
           }))
         ) : null,
@@ -300,12 +300,12 @@ var require_workspacefilter = __commonJS({
 var require_date_picker = __commonJS({
   "wb-shared:date-picker"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adate-picker \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：date-picker 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "date-picker")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 date-picker\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 date-picker，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["date-picker"];
@@ -316,12 +316,12 @@ var require_date_picker = __commonJS({
 var require_stats_charts = __commonJS({
   "wb-shared:stats-charts"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Astats-charts \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：stats-charts 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "stats-charts")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 stats-charts\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 stats-charts，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["stats-charts"];
@@ -332,12 +332,12 @@ var require_stats_charts = __commonJS({
 var require_date_picker_styles = __commonJS({
   "wb-shared:date-picker-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adate-picker-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：date-picker-styles 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "date-picker-styles")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 date-picker-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 date-picker-styles，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["date-picker-styles"];
@@ -411,7 +411,7 @@ var require_trend_interaction = __commonJS({
         return s.label + " " + (data || []).reduce(function(n, d) {
           return n + Number(d[s.key] || 0);
         }, 0);
-      }).join(sep || "\uFF0C");
+      }).join(sep || "，");
     }
     module2.exports = {
       isVisible,
@@ -696,7 +696,7 @@ var require_charts = __commonJS({
           h(
             "div",
             { className: prefix + "-kpi-v" },
-            props.value === null || props.value === void 0 ? "\u2014" : typeof props.value === "number" ? num(props.lang, props.value) : props.value,
+            props.value === null || props.value === void 0 ? "—" : typeof props.value === "number" ? num(props.lang, props.value) : props.value,
             props.unit ? h("span", { className: prefix + "-kpi-u" }, props.unit) : null
           ),
           props.hint ? h("div", { className: prefix + "-kpi-h" }, props.hint) : null
@@ -731,7 +731,7 @@ var require_charts = __commonJS({
           for (var i = 0; i < data.length; i += step) labelIdx.push(i);
           if (labelIdx[labelIdx.length - 1] !== data.length - 1) labelIdx.push(data.length - 1);
         }
-        var aria = ix.summaryText(data, series, hidden, "\uFF0C");
+        var aria = ix.summaryText(data, series, hidden, "，");
         var band = data.length > 1 ? pw / (data.length - 1) : pw;
         function bandBox(i2) {
           var bx = Math.max(left, x(i2) - band / 2);
@@ -853,7 +853,7 @@ var require_charts = __commonJS({
                 className: prefix + "-tlegend-item",
                 "aria-pressed": on ? "true" : "false",
                 disabled: last,
-                title: last ? props.lang === "en" ? "At least one series stays visible" : "\u81F3\u5C11\u8981\u4FDD\u7559\u4E00\u6761\u66F2\u7EBF" : void 0,
+                title: last ? props.lang === "en" ? "At least one series stays visible" : "至少要保留一条曲线" : void 0,
                 onClick: function() {
                   var r = ix.toggle(hidden, series, s.key);
                   if (!r.blocked) hiddenS[1](r.hidden);
@@ -872,7 +872,7 @@ var require_charts = __commonJS({
         return h(
           "div",
           { className: prefix + "-stoolbar" },
-          (props.options || []).length ? h("div", { className: prefix + "-seg", role: "group", "aria-label": props.aria || "\u65F6\u95F4\u8303\u56F4" }, (props.options || []).map(function(o) {
+          (props.options || []).length ? h("div", { className: prefix + "-seg", role: "group", "aria-label": props.aria || "时间范围" }, (props.options || []).map(function(o) {
             return h("button", {
               key: o.key,
               type: "button",
@@ -885,13 +885,13 @@ var require_charts = __commonJS({
           })) : null,
           h(
             "div",
-            { className: prefix + "-range", role: "group", "aria-label": props.customAria || "\u81EA\u5B9A\u4E49\u65E5\u671F\u8303\u56F4" },
+            { className: prefix + "-range", role: "group", "aria-label": props.customAria || "自定义日期范围" },
             h(DP.RangePicker, {
               React,
               h,
               prefix,
               lang: props.lang,
-              label: props.customAria || "\u81EA\u5B9A\u4E49\u65E5\u671F\u8303\u56F4",
+              label: props.customAria || "自定义日期范围",
               value: { from, to },
               max: props.today || void 0,
               clearable: false,
@@ -903,12 +903,12 @@ var require_charts = __commonJS({
             from || to ? h("button", {
               type: "button",
               className: prefix + "-clear",
-              "aria-label": props.clearLabel || "\u6E05\u9664\u81EA\u5B9A\u4E49\u8303\u56F4",
-              title: props.clearLabel || "\u6E05\u9664\u81EA\u5B9A\u4E49\u8303\u56F4",
+              "aria-label": props.clearLabel || "清除自定义范围",
+              title: props.clearLabel || "清除自定义范围",
               onClick: function() {
                 if (props.onCustomClear) props.onCustomClear();
               }
-            }, "\xD7") : null
+            }, "×") : null
           ),
           props.customHint ? h("span", { className: prefix + "-hint", role: "status" }, props.customHint) : null
         );
@@ -918,8 +918,8 @@ var require_charts = __commonJS({
           "div",
           { className: prefix + "-stoolbar" },
           h(DateRangePicker, props),
-          h("button", { type: "button", className: prefix + "-ghost", disabled: !!props.loading, onClick: props.onRefresh }, props.refreshLabel || "\u5237\u65B0"),
-          h("span", { className: prefix + "-muted" }, props.generatedAt ? (props.timeLabel || "\u622A\u81F3") + " " + timeText(props.generatedAt) : ""),
+          h("button", { type: "button", className: prefix + "-ghost", disabled: !!props.loading, onClick: props.onRefresh }, props.refreshLabel || "刷新"),
+          h("span", { className: prefix + "-muted" }, props.generatedAt ? (props.timeLabel || "截至") + " " + timeText(props.generatedAt) : ""),
           props.right ? h("span", { style: { marginLeft: "auto" } }, props.right) : null
         );
       }
@@ -928,7 +928,7 @@ var require_charts = __commonJS({
         if (!items.length) return null;
         return h("div", { className: prefix + "-warnbar", role: "status" }, items.map(function(w) {
           return w.message;
-        }).join("\uFF1B"));
+        }).join("；"));
       }
       return {
         Section,
@@ -978,7 +978,7 @@ var require_bus = __commonJS({
           try {
             list[i]();
           } catch (error) {
-            if (typeof console !== "undefined") console.error("[tasks-stats-store] \u8BA2\u9605\u8005\u629B\u9519", error);
+            if (typeof console !== "undefined") console.error("[tasks-stats-store] 订阅者抛错", error);
           }
         }
       }
@@ -1141,12 +1141,12 @@ var require_store = __commonJS({
 var require_config_client = __commonJS({
   "wb-shared:config-client"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aconfig-client \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：config-client 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "config-client")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 config-client\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 config-client，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["config-client"];
@@ -1168,8 +1168,8 @@ var require_task_link = __commonJS({
           type: "button",
           className: "wbt-table-link",
           "data-task-id": id,
-          "aria-label": (en ? "Search by task ID: " : "\u6309\u4EFB\u52A1 ID \u68C0\u7D22\uFF1A") + id,
-          title: en ? "Search by task ID: " + id : "\u6309\u4EFB\u52A1 ID \u68C0\u7D22\uFF1A" + id,
+          "aria-label": (en ? "Search by task ID: " : "按任务 ID 检索：") + id,
+          title: en ? "Search by task ID: " + id : "按任务 ID 检索：" + id,
           onClick: function() {
             onNavigate("tasks", { taskId: id });
           }
@@ -1189,41 +1189,41 @@ var require_recent_columns = __commonJS({
       var en = lang === "en";
       var cols = [
         { key: "title", label: t.colTitle, render: taskTitle(lang, onNavigate) },
-        { key: "difficulty", label: en ? "Difficulty" : "\u96BE\u5EA6", className: "wbt-c-difficulty", render: function(row) {
+        { key: "difficulty", label: en ? "Difficulty" : "难度", className: "wbt-c-difficulty", render: function(row) {
           var n = Number(row.difficulty);
-          if (!(n > 0)) return "\u2014";
+          if (!(n > 0)) return "—";
           var bounded = Math.min(5, n), full = Math.floor(bounded), half = bounded - full >= 0.5;
           return h(
             "span",
-            { className: "wbt-recent-difficulty", "aria-label": (en ? "Difficulty: " : "\u96BE\u5EA6\uFF1A") + n },
-            h("span", { "aria-hidden": true }, "\u2605".repeat(full) + (half ? "\u2BEA" : "") + "\u2606".repeat(5 - full - (half ? 1 : 0))),
+            { className: "wbt-recent-difficulty", "aria-label": (en ? "Difficulty: " : "难度：") + n },
+            h("span", { "aria-hidden": true }, "★".repeat(full) + (half ? "⯪" : "") + "☆".repeat(5 - full - (half ? 1 : 0))),
             " " + n
           );
         } },
         { key: "tableTitle", label: t.colTable, className: "wbt-c-tabletitle", render: function(row) {
-          if (row.tableDeleted || !row.tableId) return h("span", { title: en ? "Task table deleted; cannot open" : "\u4EFB\u52A1\u8868\u5DF2\u5220\u9664\uFF0C\u65E0\u6CD5\u6253\u5F00" }, row.tableTitle || (en ? "Deleted task table" : "\u5DF2\u5220\u9664\u4EFB\u52A1\u8868"));
+          if (row.tableDeleted || !row.tableId) return h("span", { title: en ? "Task table deleted; cannot open" : "任务表已删除，无法打开" }, row.tableTitle || (en ? "Deleted task table" : "已删除任务表"));
           if (typeof onNavigate !== "function") return row.tableTitle;
           return h("button", {
             type: "button",
             className: "wbt-table-link",
-            "aria-label": (en ? "Open task table: " : "\u6253\u5F00\u4EFB\u52A1\u8868\uFF1A") + row.tableTitle,
+            "aria-label": (en ? "Open task table: " : "打开任务表：") + row.tableTitle,
             onClick: function() {
               onNavigate("tasks", { tableId: String(row.tableId), groupId: row.groupId == null ? null : String(row.groupId), allTableTasks: true });
             }
           }, row.tableTitle);
         } },
         { key: "date", label: t.colDate, render: function(row) {
-          return row.date || "\u2014";
+          return row.date || "—";
         } }
       ];
       if (options && options.owner) {
         cols.splice(2, 0, {
           key: "owner",
-          label: t.colOwner || (en ? "Claimed by" : "\u63A5\u53D6\u4EBA"),
+          label: t.colOwner || (en ? "Claimed by" : "接取人"),
           className: "wbt-c-owner",
           render: function(row) {
             var who = row.owner === null || row.owner === void 0 ? "" : String(row.owner).trim();
-            return who || "\u2014";
+            return who || "—";
           }
         });
       }
@@ -1242,10 +1242,10 @@ var require_ranking_name = __commonJS({
       return { key: "title", label: t.colName, render: function(row) {
         var none = workspace && row.id === "__none__";
         if (!row.id || row.id === "__missing__" || row.id === "__ungrouped__") {
-          return h("span", { title: en ? "Deleted task table / unfiled; cannot open" : "\u5DF2\u5220\u9664\u4EFB\u52A1\u8868/\u672A\u5F52\u6863\uFF0C\u65E0\u6CD5\u6253\u5F00" }, row.title);
+          return h("span", { title: en ? "Deleted task table / unfiled; cannot open" : "已删除任务表/未归档，无法打开" }, row.title);
         }
         if (typeof onNavigate !== "function") return row.title;
-        var base = none ? en ? "Open tasks without workspace: " : "\u6253\u5F00\u672A\u5173\u8054\u5DE5\u4F5C\u533A\u7684\u4EFB\u52A1\uFF1A" : en ? table ? "Open task table: " : workspace ? "Open tasks in workspace: " : "Open task group: " : table ? "\u6253\u5F00\u4EFB\u52A1\u8868\uFF1A" : workspace ? "\u6253\u5F00\u5DE5\u4F5C\u533A\u4EFB\u52A1\uFF1A" : "\u6253\u5F00\u4EFB\u52A1\u7EC4\uFF1A";
+        var base = none ? en ? "Open tasks without workspace: " : "打开未关联工作区的任务：" : en ? table ? "Open task table: " : workspace ? "Open tasks in workspace: " : "Open task group: " : table ? "打开任务表：" : workspace ? "打开工作区任务：" : "打开任务组：";
         return h("button", {
           type: "button",
           className: "wbt-table-link" + (none ? " wbt-muted-link" : ""),
@@ -1269,9 +1269,9 @@ var require_heatmap_model = __commonJS({
   "packages/addons/tasks/client/stats/heatmap-model.cjs"(exports2, module2) {
     var FILTER_TYPES = ["done", "publish", "shutdown", "claimed"];
     var TYPES = FILTER_TYPES.concat(["target"]);
-    var LEVELS = [{ min: 1, max: 1, label: "1" }, { min: 2, max: 3, label: "2\u20133" }, { min: 4, max: 6, label: "4\u20136" }, { min: 7, max: null, label: "7+" }];
+    var LEVELS = [{ min: 1, max: 1, label: "1" }, { min: 2, max: 3, label: "2–3" }, { min: 4, max: 6, label: "4–6" }, { min: 7, max: null, label: "7+" }];
     var COPY = {
-      zh: { title: "\u5E74\u5EA6\u6D3B\u52A8", previous: "\u4E0A\u4E00\u5E74", next: "\u4E0B\u4E00\u5E74", done: "\u5B8C\u6210", publish: "\u53D1\u5E03", shutdown: "\u5173\u95ED", claimed: "\u63A5\u53D6", target: "\u76EE\u6807", empty: { done: "\u672C\u5E74\u5EA6\u6CA1\u6709\u5B8C\u6210\u8BB0\u5F55", publish: "\u672C\u5E74\u5EA6\u6CA1\u6709\u53D1\u5E03\u8BB0\u5F55", shutdown: "\u672C\u5E74\u5EA6\u6CA1\u6709\u5173\u95ED\u8BB0\u5F55", claimed: "\u672C\u5E74\u5EA6\u6CA1\u6709\u63A5\u53D6\u8BB0\u5F55", target: "\u672C\u5E74\u5EA6\u6CA1\u6709\u76EE\u6807\u8BA1\u5212" }, loading: "\u6B63\u5728\u52A0\u8F7D\u5E74\u5EA6\u6D3B\u52A8", error: "\u5E74\u5EA6\u6D3B\u52A8\u52A0\u8F7D\u5931\u8D25", retry: "\u91CD\u8BD5", future: "\u672A\u6765\u65E5\u671F", none: "\u65E0\u6D3B\u52A8", nonePlan: "\u65E0\u8BA1\u5212", clear: "\u6E05\u9664\u6D3B\u52A8\u7B5B\u9009", filter: "\u6D3B\u52A8\u7B5B\u9009", total: "\u6D3B\u52A8\u603B\u6570", dailyCount: "\u6BCF\u65E5\u6B21\u6570", weekdays: ["\u4E00", "\u4E8C", "\u4E09", "\u56DB", "\u4E94", "\u516D", "\u65E5"], claimedNote: "\u5DF2\u63A5\u53D6/\u5DF2\u5B8C\u6210\u4EFB\u52A1\uFF1B\u5386\u53F2\u4EFB\u52A1\u672A\u8BB0\u5F55\u63A5\u53D6\u65F6\u95F4\uFF0C\u6309\u53D1\u5E03\u65E5\u671F\u8BA1", targetNote: "\u6309\u76EE\u6807\u8BA1\u5212\u65E5\u671F\u7EDF\u8BA1\uFF0C\u5C5E\u4E8E\u8BA1\u5212\u53E3\u5F84\uFF0C\u4E0D\u8BA1\u5165\u6D3B\u52A8\u603B\u6570", targetTotal: "\u76EE\u6807\u603B\u6570" },
+      zh: { title: "年度活动", previous: "上一年", next: "下一年", done: "完成", publish: "发布", shutdown: "关闭", claimed: "接取", target: "目标", empty: { done: "本年度没有完成记录", publish: "本年度没有发布记录", shutdown: "本年度没有关闭记录", claimed: "本年度没有接取记录", target: "本年度没有目标计划" }, loading: "正在加载年度活动", error: "年度活动加载失败", retry: "重试", future: "未来日期", none: "无活动", nonePlan: "无计划", clear: "清除活动筛选", filter: "活动筛选", total: "活动总数", dailyCount: "每日次数", weekdays: ["一", "二", "三", "四", "五", "六", "日"], claimedNote: "已接取/已完成任务；历史任务未记录接取时间，按发布日期计", targetNote: "按目标计划日期统计，属于计划口径，不计入活动总数", targetTotal: "目标总数" },
       en: { title: "Annual task activity", previous: "Previous year", next: "Next year", done: "Done", publish: "Published", shutdown: "Closed", claimed: "Claimed", target: "Target", empty: { done: "No completed tasks this year", publish: "No published tasks this year", shutdown: "No closed tasks this year", claimed: "No claimed tasks this year", target: "No target dates this year" }, loading: "Loading annual activity", error: "Could not load annual activity", retry: "Retry", future: "Future date", none: "No activity", nonePlan: "No plan", clear: "Clear activity filter", filter: "Activity filter", total: "Total events", dailyCount: "Daily count", weekdays: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], claimedNote: "claimed or completed tasks; historical tasks without a claim time use the publish date", targetNote: "counted by target plan date; planning scope, not included in total events", targetTotal: "Planned" }
     };
     function localDay(d) {
@@ -1291,10 +1291,10 @@ var require_heatmap_model = __commonJS({
       }, 1);
     }
     function legendLabel(lang) {
-      return COPY[lang].dailyCount + (lang === "en" ? ": " : "\uFF1A") + LEVELS.map(function(entry) {
+      return COPY[lang].dailyCount + (lang === "en" ? ": " : "：") + LEVELS.map(function(entry) {
         if (lang === "en") return entry.max === null ? entry.min + " or more events" : entry.min === entry.max ? entry.min + " event" : entry.min + " to " + entry.max + " events";
-        return entry.max === null ? entry.min + " \u6B21\u4EE5\u4E0A" : entry.min === entry.max ? entry.min + " \u6B21" : entry.min + " \u5230 " + entry.max + " \u6B21";
-      }).join(lang === "en" ? "; " : "\uFF1B");
+        return entry.max === null ? entry.min + " 次以上" : entry.min === entry.max ? entry.min + " 次" : entry.min + " 到 " + entry.max + " 次";
+      }).join(lang === "en" ? "; " : "；");
     }
     function count(day, type) {
       return Number(day[type]) || 0;
@@ -1309,7 +1309,7 @@ var require_heatmap_model = __commonJS({
       return count(day, type) ? "var(--hm-" + type + "-" + level(count(day, type)) + ")" : "var(--hm-empty)";
     }
     function label(date, day, t, type) {
-      return date + " \xB7 " + t[type] + " " + count(day, type);
+      return date + " · " + t[type] + " " + count(day, type);
     }
     function activityParams(params) {
       if (!params || !/^\d{4}-\d{2}-\d{2}$/.test(params.activityDate || "")) return null;
@@ -1474,7 +1474,7 @@ var require_heatmap = __commonJS({
         return n + model.count(d, type);
       }, 0) : 0;
       var content;
-      if (error) content = h("div", { className: "wbt-hm-state", role: "alert" }, t.error, " \xB7 ", h("button", { className: "wbt-hm-control", onClick: function() {
+      if (error) content = h("div", { className: "wbt-hm-state", role: "alert" }, t.error, " · ", h("button", { className: "wbt-hm-control", onClick: function() {
         cache.delete(key);
         setRefresh(function(n) {
           return n + 1;
@@ -1503,7 +1503,7 @@ var require_heatmap = __commonJS({
               var day = byDate[d.date] || {}, future = model.isFuture(d.date, today, type), n = future ? 0 : model.count(day, type), enabled = !future && n > 0;
               var clickable = enabled && type !== "target";
               var text = !future && n > 0 ? n >= 100 ? "99+" : String(n) : "";
-              var title = model.label(d.date, day, t, type) + (future ? " \xB7 " + t.future : !n ? " \xB7 " + (type === "target" ? t.nonePlan : t.none) : "");
+              var title = model.label(d.date, day, t, type) + (future ? " · " + t.future : !n ? " · " + (type === "target" ? t.nonePlan : t.none) : "");
               return h("button", {
                 key: d.date,
                 type: "button",
@@ -1544,11 +1544,11 @@ var require_heatmap = __commonJS({
           { className: "wbt-hm-years" },
           h("button", { type: "button", className: "wbt-hm-control", "aria-label": t.previous, disabled: year <= 1900, onClick: function() {
             setYear(year - 1);
-          } }, "\u2039"),
+          } }, "‹"),
           h("strong", { "aria-live": "polite" }, year),
           h("button", { type: "button", className: "wbt-hm-control", "aria-label": t.next, disabled: year >= 9999, onClick: function() {
             setYear(year + 1);
-          } }, "\u203A")
+          } }, "›")
         )),
         content,
         h(
@@ -1560,7 +1560,7 @@ var require_heatmap = __commonJS({
               setTip("");
             } }, h("span", { className: "wbt-hm-swatch", style: { background: "var(--hm-" + k + "-4)" }, "aria-hidden": true }), t[k]);
           })),
-          ready && h("span", { className: "wbt-hm-summary", "aria-live": "polite" }, tip || (type === "target" ? t.targetTotal : t.total) + " \xB7 " + total),
+          ready && h("span", { className: "wbt-hm-summary", "aria-live": "polite" }, tip || (type === "target" ? t.targetTotal : t.total) + " · " + total),
           type === "claimed" && h("span", { className: "wbt-hm-intensity-label" }, t.claimedNote),
           type === "target" && h("span", { className: "wbt-hm-intensity-label" }, t.targetNote),
           h(
@@ -1589,7 +1589,7 @@ var require_today = __commonJS({
     var React = require("react");
     var h = React.createElement;
     var COPY = {
-      zh: { title: "\u4ECA\u65E5", published: "\u4ECA\u65E5\u53D1\u5E03", claimed: "\u4ECA\u65E5\u63A5\u53D6", done: "\u4ECA\u65E5\u5B8C\u6210", shutdown: "\u4ECA\u65E5\u5173\u95ED", average: "\u5E73\u5747\u96BE\u5EA6", sample: "\u6837\u672C\u6570", noSample: "\u65E0\u6837\u672C", clock: "\u4EE5\u670D\u52A1\u7AEF\u5F53\u524D\u65F6\u95F4\u4E3A\u51C6" },
+      zh: { title: "今日", published: "今日发布", claimed: "今日接取", done: "今日完成", shutdown: "今日关闭", average: "平均难度", sample: "样本数", noSample: "无样本", clock: "以服务端当前时间为准" },
       en: { title: "Today", published: "Published today", claimed: "Claimed today", done: "Completed today", shutdown: "Closed today", average: "Avg difficulty", sample: "samples", noSample: "No samples", clock: "Based on the server's current time" }
     };
     var css = ".wbt-today{margin:12px 0;grid-column:span 12}";
@@ -1598,10 +1598,10 @@ var require_today = __commonJS({
       if (!data || typeof data !== "object") return null;
       var lang = props.lang === "en" ? "en" : "zh", t = COPY[lang];
       var sample = Number.isFinite(data.avgSample) && data.avgSample > 0 ? data.avgSample : 0;
-      var average = sample && Number.isFinite(data.avgDifficultyDone) ? data.avgDifficultyDone.toFixed(1) : "\u2014";
+      var average = sample && Number.isFinite(data.avgDifficultyDone) ? data.avgDifficultyDone.toFixed(1) : "—";
       var metrics = ["published", "claimed", "done", "shutdown"].map(function(key) {
         var value = Number.isFinite(data[key]) ? data[key] : 0;
-        return { key, label: t[key], value, aria: lang === "zh" ? t[key] + value + "\u6761" : t[key] + ": " + value + " tasks" };
+        return { key, label: t[key], value, aria: lang === "zh" ? t[key] + value + "条" : t[key] + ": " + value + " tasks" };
       });
       metrics.push({
         key: "average",
@@ -1623,7 +1623,7 @@ var require_today = __commonJS({
               "div",
               { className: "wbt-kpi-v", "aria-hidden": true },
               metric.value,
-              metric.sample !== void 0 ? h("span", { className: "wbt-kpi-u" }, "\xB1" + metric.sample) : null
+              metric.sample !== void 0 ? h("span", { className: "wbt-kpi-u" }, "±" + metric.sample) : null
             )
           );
         }))
@@ -1637,12 +1637,12 @@ var require_today = __commonJS({
 var require_dropdown_select = __commonJS({
   "wb-shared:dropdown-select"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adropdown-select \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：dropdown-select 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "dropdown-select")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 dropdown-select\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 dropdown-select，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["dropdown-select"];
@@ -3050,49 +3050,49 @@ var require_timeline_section = __commonJS({
     var MEMBER_CHIP_LIMIT = 10;
     var COPY = {
       zh: {
-        title: "\u65F6\u95F4\u7EBF",
-        note: "\u5F53\u524D\u5B58\u91CF\uFF1B\u5DF2\u91CD\u542F\u4EFB\u52A1\u4E0D\u8BA1\u5165\uFF0C\u65E0\u65F6\u95F4\u7EBF\u4E0D\u662F\u9519\u8BEF",
-        lines: "\u65F6\u95F4\u7EBF",
-        withTasks: "\u6709\u4EFB\u52A1",
-        empty: "\u7A7A\u7EBF",
-        emptyRatio: "\u7A7A\u7EBF\u5360\u6BD4",
-        tasks: "\u6709\u6548\u4EFB\u52A1",
-        coverage: "\u5F52\u5C5E\u8986\u76D6\u7387",
-        unassigned: "\u672A\u5F52\u5C5E {n} \u6761",
-        distribution: "\u89C4\u6A21\u5206\u5E03",
-        distributionNote: "\u6309\u6BCF\u6761\u7EBF\u6709\u6548\u4EFB\u52A1\u6570",
-        ranking: "\u65F6\u95F4\u7EBF\u6392\u884C",
-        rankingNote: "\u6309\u6709\u6548\u4EFB\u52A1\u6570\u964D\u5E8F\uFF0C\u540C\u6570\u6309 id \u5347\u5E8F",
-        limitLabel: "\u663E\u793A",
-        limitUnit: "\u6761",
-        limitAria: "\u6392\u884C\u663E\u793A\u6761\u6570",
-        countAll: "\u5171 {n} \u6761\u6709\u4EFB\u52A1\u7684\u65F6\u95F4\u7EBF",
-        countShown: "\u663E\u793A\u524D {m} \u6761",
-        hintWithTasks: "\u6709\u4EFB\u52A1 {n}",
-        overdue: "\u903E\u671F\u65F6\u95F4\u7EBF",
-        overdueNote: "\u6309\u903E\u671F\u4EFB\u52A1\u6570\u964D\u5E8F\uFF0C\u6700\u591A 20 \u6761",
-        trend: "\u8303\u56F4\u5185\u8D8B\u52BF",
-        trendNote: "\u53EA\u7EDF\u8BA1\u8303\u56F4\u5185\u4E8B\u4EF6\uFF0C\u4E0D\u6539\u53D8\u5B58\u91CF",
-        colName: "\u65F6\u95F4\u7EBF",
-        colTotal: "\u4EFB\u52A1",
-        colOpen: "\u5DF2\u5F00\u542F",
-        colDone: "\u5DF2\u5B8C\u6210",
-        colShutdown: "\u5DF2\u5173\u95ED",
-        colRate: "\u5B8C\u6210\u7387",
-        colOverdue: "\u903E\u671F",
-        colActivity: "\u6700\u8FD1\u6D3B\u52A8",
-        openLabel: "\u5C55\u5F00\u6210\u5458",
-        closeLabel: "\u6536\u8D77\u6210\u5458",
-        members: "\u6210\u5458",
-        memberCount: "\u6210\u5458 {n}",
-        moreMembers: "\u8FD8\u6709 {n} \u6761",
-        memberEmpty: "\u6CA1\u6709\u6709\u6548\u6210\u5458",
-        loadFail: "\u65F6\u95F4\u7EBF\u7EDF\u8BA1\u6682\u4E0D\u53EF\u7528",
-        noData: "\u8FD8\u6CA1\u6709\u65F6\u95F4\u7EBF\u3002\u5728\u300C\u65F6\u95F4\u7EBF\u300D\u91CC\u521B\u5EFA\u540E\u4F1A\u51FA\u73B0\u5728\u8FD9\u91CC",
-        noOverdue: "\u6CA1\u6709\u903E\u671F\u65F6\u95F4\u7EBF",
-        newLines: "\u65B0\u589E\u65F6\u95F4\u7EBF",
-        newTasks: "\u65B0\u589E\u4EFB\u52A1",
-        doneTasks: "\u5B8C\u6210\u4EFB\u52A1"
+        title: "时间线",
+        note: "当前存量；已重启任务不计入，无时间线不是错误",
+        lines: "时间线",
+        withTasks: "有任务",
+        empty: "空线",
+        emptyRatio: "空线占比",
+        tasks: "有效任务",
+        coverage: "归属覆盖率",
+        unassigned: "未归属 {n} 条",
+        distribution: "规模分布",
+        distributionNote: "按每条线有效任务数",
+        ranking: "时间线排行",
+        rankingNote: "按有效任务数降序，同数按 id 升序",
+        limitLabel: "显示",
+        limitUnit: "条",
+        limitAria: "排行显示条数",
+        countAll: "共 {n} 条有任务的时间线",
+        countShown: "显示前 {m} 条",
+        hintWithTasks: "有任务 {n}",
+        overdue: "逾期时间线",
+        overdueNote: "按逾期任务数降序，最多 20 条",
+        trend: "范围内趋势",
+        trendNote: "只统计范围内事件，不改变存量",
+        colName: "时间线",
+        colTotal: "任务",
+        colOpen: "已开启",
+        colDone: "已完成",
+        colShutdown: "已关闭",
+        colRate: "完成率",
+        colOverdue: "逾期",
+        colActivity: "最近活动",
+        openLabel: "展开成员",
+        closeLabel: "收起成员",
+        members: "成员",
+        memberCount: "成员 {n}",
+        moreMembers: "还有 {n} 条",
+        memberEmpty: "没有有效成员",
+        loadFail: "时间线统计暂不可用",
+        noData: "还没有时间线。在「时间线」里创建后会出现在这里",
+        noOverdue: "没有逾期时间线",
+        newLines: "新增时间线",
+        newTasks: "新增任务",
+        doneTasks: "完成任务"
       },
       en: {
         title: "Timelines",
@@ -3144,7 +3144,7 @@ var require_timeline_section = __commonJS({
       return COPY[lang === "en" ? "en" : "zh"];
     }
     function fmt(v) {
-      return v === null || v === void 0 ? "\u2014" : v;
+      return v === null || v === void 0 ? "—" : v;
     }
     function fill(template, key, value) {
       return String(template).replace("{" + key + "}", String(value));
@@ -3155,7 +3155,7 @@ var require_timeline_section = __commonJS({
     }
     function rateCell(ch, line) {
       if (line.doneRate === null || line.doneRate === void 0) {
-        return h("td", { className: "num wbt-tl-zero" }, "\u2014");
+        return h("td", { className: "num wbt-tl-zero" }, "—");
       }
       var pct = Math.max(0, Math.min(100, Number(line.doneRate)));
       var tone = pct >= 100 ? " full" : pct >= 60 ? " ok" : " low";
@@ -3179,7 +3179,7 @@ var require_timeline_section = __commonJS({
       return h("td", { className: "num" }, h("span", { className: "wbt-tl-badge" }, count));
     }
     function memberBlock(ch, t, line, memberRows) {
-      if (memberRows === void 0) return h("div", { className: "wbt-tl-members" }, h("span", { className: "wbt-tl-mem-hint" }, "\u2026"));
+      if (memberRows === void 0) return h("div", { className: "wbt-tl-members" }, h("span", { className: "wbt-tl-mem-hint" }, "…"));
       if (!memberRows.length) return h("div", { className: "wbt-tl-members" }, h("span", { className: "wbt-tl-mem-hint" }, t.memberEmpty));
       var shown = memberRows.slice(0, MEMBER_CHIP_LIMIT);
       var rest = memberRows.length - shown.length;
@@ -3191,7 +3191,7 @@ var require_timeline_section = __commonJS({
           return h(
             "span",
             { key: task && task.id || i, className: "wbt-tl-chip", title: task && task.title ? String(task.title) : "" },
-            task && task.title || "\u2014"
+            task && task.title || "—"
           );
         })),
         rest > 0 ? h("span", { className: "wbt-tl-mem-more" }, fill(t.moreMembers, "n", rest)) : null
@@ -3239,14 +3239,14 @@ var require_timeline_section = __commonJS({
           h(ch.Kpi, { label: t.lines, value: fmt(totals.timelines), hint: t.emptyRatio + " " + fmt(totals.emptyRatio) + (totals.emptyRatio === null ? "" : "%"), lang }),
           h(ch.Kpi, { label: t.withTasks, value: fmt(totals.timelinesWithTasks), hint: t.empty + " " + fmt(totals.emptyTimelines), lang }),
           h(ch.Kpi, { label: t.empty, value: fmt(totals.emptyTimelines), tone: totals.emptyTimelines > 0 ? "warn" : "", hint: fill(t.hintWithTasks, "n", fmt(totals.timelinesWithTasks)), lang }),
-          h(ch.Kpi, { label: t.coverage, value: totals.coverage === null || totals.coverage === void 0 ? "\u2014" : ch.pct(totals.coverage / 100), hint: fill(t.unassigned, "n", fmt(totals.unassignedTasks)) + " / " + fmt(totals.tasks), lang })
+          h(ch.Kpi, { label: t.coverage, value: totals.coverage === null || totals.coverage === void 0 ? "—" : ch.pct(totals.coverage / 100), hint: fill(t.unassigned, "n", fmt(totals.unassignedTasks)) + " / " + fmt(totals.tasks), lang })
         ),
         totals.timelines === 0 ? h(ch.Empty, { text: t.noData }) : null,
         totals.timelines > 0 ? h(
           "div",
           { className: "wbt-tl-count" },
           h("span", null, fill(t.countAll, "n", withTasks)),
-          truncated ? h("span", { className: "wbt-tl-trunc" }, "\xB7 " + fill(t.countShown, "m", rows.length)) : null
+          truncated ? h("span", { className: "wbt-tl-trunc" }, "· " + fill(t.countShown, "m", rows.length)) : null
         ) : null,
         totals.timelines > 0 ? h(
           "div",
@@ -3280,7 +3280,7 @@ var require_timeline_section = __commonJS({
                       type: "button",
                       className: "wbt-tl-toggle",
                       "aria-expanded": expanded,
-                      "aria-label": (expanded ? t.closeLabel : t.openLabel) + "\uFF1A" + (line.title || line.id),
+                      "aria-label": (expanded ? t.closeLabel : t.openLabel) + "：" + (line.title || line.id),
                       onClick: function() {
                         toggle(line);
                       }
@@ -3294,7 +3294,7 @@ var require_timeline_section = __commonJS({
                   numCell(line.shutdownCount),
                   rateCell(ch, line),
                   overdueCell(line.overdueCount),
-                  h("td", { className: "wbt-tl-act" }, line.lastActivityDate || h("span", { className: "wbt-tl-zero" }, "\u2014"))
+                  h("td", { className: "wbt-tl-act" }, line.lastActivityDate || h("span", { className: "wbt-tl-zero" }, "—"))
                 ),
                 expanded ? h(
                   "tr",
@@ -3432,7 +3432,7 @@ var require_list_state = __commonJS({
   "packages/addons/tasks/client/stats/list-state.cjs"(exports2, module2) {
     var LISTS = ["overdue", "recentPublish", "recentDone", "recentShutdown", "recentClaimed"];
     var COPY = {
-      zh: "\u7EDF\u8BA1\u63A5\u53E3\u672A\u8FD4\u56DE\u300C{key}\u300D\u6E05\u5355\uFF0C\u524D\u540E\u7AEF\u7248\u672C\u53EF\u80FD\u4E0D\u4E00\u81F4\uFF1B\u8BF7\u91CD\u542F\u63D2\u4EF6\u670D\u52A1\u540E\u91CD\u8BD5",
+      zh: "统计接口未返回「{key}」清单，前后端版本可能不一致；请重启插件服务后重试",
       en: 'Stats API did not return the "{key}" list; frontend and backend versions may differ. Restart the plugin service and retry.'
     };
     function listState(data, key) {
@@ -3502,7 +3502,7 @@ var require_node_scope_picker = __commonJS({
     module2.exports = function NodeScopePicker(props) {
       var labels = props.labels || {};
       var rows = React.useMemo(function() {
-        return flatten(props.tree, labels.all || "\u5168\u90E8");
+        return flatten(props.tree, labels.all || "全部");
       }, [props.tree, labels.all]);
       var openPair = React.useState(false);
       var open = openPair[0], setOpen = openPair[1];
@@ -3576,16 +3576,16 @@ var require_node_scope_picker = __commonJS({
           className: "wbt-nsp-trigger" + (open ? " on" : ""),
           "aria-haspopup": "listbox",
           "aria-expanded": open,
-          "aria-label": (labels.trigger || "\u4EFB\u52A1\u8282\u70B9") + "\uFF1A" + current.path,
+          "aria-label": (labels.trigger || "任务节点") + "：" + current.path,
           title: current.path,
           onClick: function() {
             setOpen(!open);
             if (open) setQuery("");
           }
         },
-        h("span", { className: "wbt-nsp-trigger-label" }, labels.trigger || "\u4EFB\u52A1\u8282\u70B9"),
+        h("span", { className: "wbt-nsp-trigger-label" }, labels.trigger || "任务节点"),
         h("span", { className: "wbt-nsp-trigger-value" }, current.name),
-        h("span", { className: "wbt-nsp-caret", "aria-hidden": true }, "\u25BE")
+        h("span", { className: "wbt-nsp-caret", "aria-hidden": true }, "▾")
       );
       if (!open) return h("div", { className: "wbt-nsp" }, trigger);
       return h(
@@ -3600,8 +3600,8 @@ var require_node_scope_picker = __commonJS({
             className: "wbt-nsp-search",
             type: "text",
             value: query,
-            placeholder: labels.search || "\u641C\u7D22\u4EFB\u52A1\u7EC4\u6216\u4EFB\u52A1\u8868",
-            "aria-label": labels.search || "\u641C\u7D22\u4EFB\u52A1\u7EC4\u6216\u4EFB\u52A1\u8868",
+            placeholder: labels.search || "搜索任务组或任务表",
+            "aria-label": labels.search || "搜索任务组或任务表",
             onChange: function(e) {
               setQuery(e.target.value);
               setActive("");
@@ -3611,7 +3611,7 @@ var require_node_scope_picker = __commonJS({
             ref: list,
             className: "wbt-nsp-list",
             role: "listbox",
-            "aria-label": labels.trigger || "\u4EFB\u52A1\u8282\u70B9",
+            "aria-label": labels.trigger || "任务节点",
             tabIndex: 0,
             "aria-activedescendant": shown.length && active ? optionId({ id: active }) : void 0
           }, shown.map(function(row) {
@@ -3639,7 +3639,7 @@ var require_node_scope_picker = __commonJS({
               h("span", { className: "wbt-nsp-name" }, row.name),
               selected ? h("span", { className: "wbt-nsp-check" }, h(Icon2, { name: "check" })) : null
             );
-          }), !shown.length ? h("div", { className: "wbt-nsp-empty", role: "status" }, labels.empty || "\u6CA1\u6709\u5339\u914D\u7684\u4EFB\u52A1\u8282\u70B9") : null)
+          }), !shown.length ? h("div", { className: "wbt-nsp-empty", role: "status" }, labels.empty || "没有匹配的任务节点") : null)
         )
       );
     };
@@ -3653,12 +3653,12 @@ var require_node_scope_picker = __commonJS({
 var require_panel_host = __commonJS({
   "wb-shared:panel-host"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Apanel-host \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：panel-host 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "panel-host")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 panel-host\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 panel-host，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["panel-host"];
@@ -3681,7 +3681,7 @@ var require_narrow_shell = __commonJS({
         stack.push({
           id: "stats-filters",
           kind: "bottom",
-          title: props.lang === "en" ? "Filters" : "\u7EDF\u8BA1\u8303\u56F4",
+          title: props.lang === "en" ? "Filters" : "统计范围",
           render: function() {
             return h("div", { className: "wbt-stats-panel", style: { display: "flex", flexDirection: "column", gap: "12px", padding: "12px" } }, parts.picker, parts.nodePicker);
           }
@@ -3746,12 +3746,12 @@ var require_wide_shell = __commonJS({
 var require_disclosure = __commonJS({
   "wb-shared:disclosure"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adisclosure \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：disclosure 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "disclosure")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 disclosure\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 disclosure，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["disclosure"];
@@ -3780,127 +3780,127 @@ var require_stats = __commonJS({
     var NodeScopePicker = require_node_scope_picker();
     var COPY = {
       zh: {
-        title: "\u4EFB\u52A1\u7EDF\u8BA1",
-        range7: "\u8FD1 7 \u5929",
-        range30: "\u8FD1 30 \u5929",
-        range90: "\u8FD1 90 \u5929",
-        range365: "\u8FD1 1 \u5E74",
-        rangeAll: "\u5168\u90E8",
-        secToday: "\u4ECA\u65E5",
-        secTodayNote: "\u670D\u52A1\u7AEF\u5F53\u65E5\u5FEB\u7167\uFF0C\u4E0D\u968F\u4E0A\u65B9\u65F6\u95F4\u8303\u56F4\u53D8\u5316\uFF1B\u8DDF\u968F\u4E0A\u65B9\u4EFB\u52A1\u8282\u70B9\u8303\u56F4",
-        secHealth: "\u603B\u4F53\u5065\u5EB7\u5EA6",
-        secHealthNote: "\u5B58\u91CF\u53E3\u5F84\uFF1B\u300C\u8303\u56F4\u5185\u300D\u4E24\u9879\u8DDF\u968F\u65F6\u95F4\u8303\u56F4",
-        secActivity: "\u6D3B\u52A8\u4E0E\u8D8B\u52BF",
-        secActivityNote: "\u4E8B\u4EF6\u8D8B\u52BF\u8DDF\u968F\u65F6\u95F4\u8303\u56F4\uFF0C\u5E74\u5EA6\u6D3B\u52A8\u8986\u76D6\u6574\u5E74\uFF1B\u4E24\u8005\u90FD\u8DDF\u968F\u4EFB\u52A1\u8282\u70B9\u8303\u56F4",
-        secDist: "\u5206\u5E03",
-        secDistNote: "\u5F53\u524D\u5B58\u91CF\u7ED3\u6784\uFF0C\u70B9\u67F1\u5F62\u53EF\u4E0B\u94BB\u5230\u8BB0\u5F55\u9875",
-        secRisk: "\u98CE\u9669",
-        secRiskNote: "\u5F53\u524D\u5B58\u91CF\uFF1B\u8D26\u9F84\u4E0E\u6E05\u5355\u540C\u4E00\u53E3\u5F84",
-        secRank: "\u6392\u884C",
-        secRankNote: "\u6309\u4EFB\u52A1\u8868 / \u4EFB\u52A1\u7EC4 / \u5DE5\u4F5C\u533A\u805A\u5408",
-        refresh: "\u5237\u65B0",
-        asOf: "\u622A\u81F3",
-        retry: "\u91CD\u8BD5",
-        loadFail: "\u7EDF\u8BA1\u670D\u52A1\u672A\u5C31\u7EEA\uFF0C\u8BF7\u5347\u7EA7\u63D2\u4EF6\u540E\u91CD\u8BD5",
-        rangeFrom: "\u8D77\u59CB\u65E5\u671F",
-        rangeTo: "\u7EC8\u6B62\u65E5\u671F",
-        rangeClear: "\u6E05\u9664\u81EA\u5B9A\u4E49\u8303\u56F4",
-        rangeCustom: "\u81EA\u5B9A\u4E49\u65E5\u671F\u8303\u56F4",
-        rangeIncomplete: "\u8BF7\u9009\u62E9\u5B8C\u6574\u7684\u8D77\u59CB\u4E0E\u7EC8\u6B62\u65E5\u671F",
-        rangeInvalid: "\u8D77\u59CB\u65E5\u671F\u4E0D\u80FD\u665A\u4E8E\u7EC8\u6B62\u65E5\u671F",
-        nodeScope: "\u4EFB\u52A1\u8282\u70B9",
-        nodeScopeAll: "\u5168\u90E8",
-        nodeScopeSearch: "\u641C\u7D22\u4EFB\u52A1\u7EC4\u6216\u4EFB\u52A1\u8868",
-        nodeScopeEmpty: "\u6CA1\u6709\u5339\u914D\u7684\u4EFB\u52A1\u8282\u70B9",
-        nodeScopeAria: "\u4EFB\u52A1\u8282\u70B9\u8303\u56F4\uFF1A\u4F5C\u7528\u4E8E\u672C\u9875\u5168\u90E8\u7EDF\u8BA1",
-        nodeScopeTables: "{n} \u5F20\u4EFB\u52A1\u8868",
-        nodeScopeTreeFail: "\u8282\u70B9\u6811\u8BFB\u53D6\u5931\u8D25\uFF0C\u5DF2\u6309\u300C\u5168\u90E8\u300D\u7EDF\u8BA1",
-        noDataScope: "\u6240\u9009\u4EFB\u52A1\u8282\u70B9\u4E0B\u8FD8\u6CA1\u6709\u4EFB\u52A1\u3002\u6362\u4E00\u4E2A\u8282\u70B9\uFF0C\u6216\u5728\u300C\u8BB0\u5F55\u300D\u91CC\u521B\u5EFA\u4EFB\u52A1",
-        total: "\u603B\u4EFB\u52A1",
-        active: "\u5DF2\u5F00\u542F",
-        overdue: "\u903E\u671F",
-        completion: "\u5B8C\u6210\u7387",
-        dueToday: "\u4ECA\u65E5\u5230\u671F",
-        dueNext7: "\u672A\u6765 7 \u5929\u5230\u671F",
-        newInRange: "\u8303\u56F4\u5185\u65B0\u589E",
-        avgCycle: "\u5E73\u5747\u5B8C\u6210\u5468\u671F",
-        days: "\u5929",
-        current: "\u5F53\u524D",
-        inRange: "\u8303\u56F4\u5185",
-        ofTotal: "\u5360\u603B\u91CF",
-        ofActive: "\u5360\u5DF2\u5F00\u542F",
-        eventTrend: "\u4E8B\u4EF6\u8D8B\u52BF",
-        eventTrendNote: "\u4E0E\u5E74\u5EA6\u6D3B\u52A8\u540C\u53E3\u5F84\uFF1B\u6309\u65E5 / \u5468 / \u6708\u5206\u6876\uFF0C\u76EE\u6807\u6309\u8BA1\u5212\u5B8C\u6210\u65E5\u671F\u7EDF\u8BA1",
-        publish: "\u53D1\u5E03",
-        target: "\u76EE\u6807",
-        evShutdown: "\u5173\u95ED",
-        evClaimed: "\u63A5\u53D6",
-        created: "\u65B0\u589E",
-        done: "\u5B8C\u6210",
-        due: "\u5230\u671F",
-        status: "\u72B6\u6001\u6784\u6210",
-        statusNote: "\u5F53\u524D\u5B58\u91CF",
-        priority: "\u4F18\u5148\u7EA7\u5206\u5E03",
-        priorityNote: "\u5F53\u524D\u5B58\u91CF\uFF1B\u4E0D\u542B\u5DF2\u5173\u95ED/\u5DF2\u5B8C\u6210\uFF1B\u70B9\u67F1\u5F62\u67E5\u770B\u4EFB\u52A1",
-        pickHint: "\u70B9\u51FB\u67F1\u5F62\u67E5\u770B\u5BF9\u5E94\u4EFB\u52A1",
-        difficulty: "\u96BE\u5EA6\u5206\u5E03",
-        difficultyNote: "\u5F53\u524D\u5B58\u91CF\uFF1B\u5305\u542B\u672A\u8BBE\u7F6E",
-        difficultyMissing: "\u672A\u586B\u96BE\u5EA6 {n} \u6761",
-        difficultyMissingLink: "\u67E5\u770B\u5E76\u8865\u9F50\u96BE\u5EA6",
-        difficultyDimension: "\u96BE\u5EA6\u5206\u5E03\u53E3\u5F84",
-        dimAll: "\u5168\u90E8",
-        dimDone: "\u5B8C\u6210",
-        dimPublish: "\u53D1\u5E03",
-        dimClaimed: "\u63A5\u53D6",
-        dimShutdown: "\u5173\u95ED",
-        difficultyNoteRange: "\u5E74\u5EA6\u6D3B\u52A8\u53E3\u5F84 {from} ~ {to}\uFF1B\u5305\u542B\u672A\u8BBE\u7F6E",
-        aging: "\u903E\u671F\u8D26\u9F84",
-        agingNote: "\u5F53\u524D\u903E\u671F\u4EFB\u52A1",
-        overdueList: "\u903E\u671F\u6E05\u5355",
-        overdueNote: "\u6309\u8D26\u9F84\u964D\u5E8F",
-        tables: "\u4EFB\u52A1\u8868\u6392\u884C",
-        tablesNote: "\u6309\u5DF2\u5F00\u542F + \u903E\u671F\u6743\u91CD",
-        groups: "\u4EFB\u52A1\u7EC4\u6392\u884C",
-        groupsNote: "\u4E00\u7EA7\u4EFB\u52A1\u7EC4",
-        workspaces: "\u5DE5\u4F5C\u533A\u6392\u884C",
-        workspacesNote: "\u5B58\u91CF\u53E3\u5F84\uFF1B\u4EFB\u52A1\u53EF\u6302\u591A\u4E2A\u5DE5\u4F5C\u533A\uFF0C\u5404\u884C\u5408\u8BA1\u53EF\u80FD\u5927\u4E8E\u4EFB\u52A1\u603B\u6570",
-        noWorkspaceRow: "\u672A\u5173\u8054\u5DE5\u4F5C\u533A",
-        noWorkspaceNote: "\u6B63\u5E38\u72B6\u6001\uFF1A\u8FD9\u4E9B\u4EFB\u52A1\u6CA1\u6709\u5F52\u5C5E\u4EFB\u4F55\u5DE5\u4F5C\u533A",
-        noWorkspacesEmpty: "\u8FD8\u6CA1\u6709\u5DE5\u4F5C\u533A\uFF0C\u4E5F\u6CA1\u6709\u672A\u5173\u8054\u5DE5\u4F5C\u533A\u7684\u4EFB\u52A1",
-        colName: "\u540D\u79F0",
-        colTotal: "\u603B\u6570",
-        colOpen: "\u5DF2\u5F00\u542F",
-        colOverdue: "\u903E\u671F",
-        colDone: "\u5DF2\u5B8C\u6210",
-        colRate: "\u5B8C\u6210\u7387",
-        colTitle: "\u4EFB\u52A1",
-        colTarget: "\u8BA1\u5212\u5B8C\u6210",
-        colAge: "\u903E\u671F\u5929\u6570",
-        colTable: "\u4EFB\u52A1\u8868",
-        recentTasks: "\u6700\u8FD1\u4EFB\u52A1",
-        recentTasksNote: "\u5207\u6362\u7EF4\u5EA6\u67E5\u770B\u6700\u8FD1\u53D1\u5E03 / \u5B8C\u6210 / \u5173\u95ED / \u63A5\u53D6\u7684\u4EFB\u52A1\uFF1B\u63A5\u53D6\u7EF4\u5EA6\u4E5F\u542B\u5DF2\u5B8C\u6210\u3001\u5DF2\u5173\u95ED\u4EFB\u52A1\u7684\u771F\u5B9E\u63A5\u53D6\u65F6\u95F4",
-        recentTabPublish: "\u6700\u8FD1\u53D1\u5E03",
-        recentTabDone: "\u6700\u8FD1\u5B8C\u6210",
-        recentTabShutdown: "\u6700\u8FD1\u5173\u95ED",
-        recentTabClaimed: "\u6700\u8FD1\u63A5\u53D6",
-        recentPublish: "\u6700\u8FD1\u53D1\u5E03",
-        recentPublishNote: "\u6309\u53D1\u5E03\u65E5\u671F\u5012\u5E8F",
-        noRecentPublish: "\u8FD8\u6CA1\u6709\u53D1\u5E03\u7684\u4EFB\u52A1",
-        recentDone: "\u6700\u8FD1\u5B8C\u6210",
-        recentDoneNote: "\u6309\u5B8C\u6210\u65E5\u671F\u5012\u5E8F",
-        recentShutdown: "\u6700\u8FD1\u5173\u95ED",
-        recentShutdownNote: "\u6309\u5173\u95ED\u65E5\u671F\u5012\u5E8F",
-        colDate: "\u65E5\u671F",
-        colOwner: "\u63A5\u53D6\u4EBA\xB7\u529E\u7ED3\u4EBA",
-        noRecentDone: "\u8FD8\u6CA1\u6709\u5DF2\u5B8C\u6210\u7684\u4EFB\u52A1",
-        noRecentShutdown: "\u8FD8\u6CA1\u6709\u5DF2\u5173\u95ED\u7684\u4EFB\u52A1",
-        noRecentClaimed: "\u8FD8\u6CA1\u6709\u53EF\u67E5\u7684\u63A5\u53D6\u8BB0\u5F55\uFF085.8.0 \u524D\u5B8C\u6210\u6216\u5173\u95ED\u7684\u4EFB\u52A1\uFF0C\u63A5\u53D6\u65F6\u95F4\u66FE\u88AB\u6E05\u7A7A\uFF0C\u53EF\u7528\u5237\u65B0\u811A\u672C\u6309\u53D1\u5E03\u65E5\u671F\u56DE\u586B\uFF09",
-        noOverdue: "\u6CA1\u6709\u903E\u671F\u4EFB\u52A1",
-        noData: "\u8FD8\u6CA1\u6709\u4EFB\u52A1\u3002\u5728\u300C\u8BB0\u5F55\u300D\u91CC\u521B\u5EFA\u540E\uFF0C\u8FD9\u91CC\u4F1A\u81EA\u52A8\u6C47\u603B",
-        open: "\u5DF2\u5F00\u542F",
-        claimed: "\u5DF2\u63A5\u53D6",
-        shutdown: "\u5DF2\u5173\u95ED",
-        restarted: "\u5DF2\u91CD\u542F"
+        title: "任务统计",
+        range7: "近 7 天",
+        range30: "近 30 天",
+        range90: "近 90 天",
+        range365: "近 1 年",
+        rangeAll: "全部",
+        secToday: "今日",
+        secTodayNote: "服务端当日快照，不随上方时间范围变化；跟随上方任务节点范围",
+        secHealth: "总体健康度",
+        secHealthNote: "存量口径；「范围内」两项跟随时间范围",
+        secActivity: "活动与趋势",
+        secActivityNote: "事件趋势跟随时间范围，年度活动覆盖整年；两者都跟随任务节点范围",
+        secDist: "分布",
+        secDistNote: "当前存量结构，点柱形可下钻到记录页",
+        secRisk: "风险",
+        secRiskNote: "当前存量；账龄与清单同一口径",
+        secRank: "排行",
+        secRankNote: "按任务表 / 任务组 / 工作区聚合",
+        refresh: "刷新",
+        asOf: "截至",
+        retry: "重试",
+        loadFail: "统计服务未就绪，请升级插件后重试",
+        rangeFrom: "起始日期",
+        rangeTo: "终止日期",
+        rangeClear: "清除自定义范围",
+        rangeCustom: "自定义日期范围",
+        rangeIncomplete: "请选择完整的起始与终止日期",
+        rangeInvalid: "起始日期不能晚于终止日期",
+        nodeScope: "任务节点",
+        nodeScopeAll: "全部",
+        nodeScopeSearch: "搜索任务组或任务表",
+        nodeScopeEmpty: "没有匹配的任务节点",
+        nodeScopeAria: "任务节点范围：作用于本页全部统计",
+        nodeScopeTables: "{n} 张任务表",
+        nodeScopeTreeFail: "节点树读取失败，已按「全部」统计",
+        noDataScope: "所选任务节点下还没有任务。换一个节点，或在「记录」里创建任务",
+        total: "总任务",
+        active: "已开启",
+        overdue: "逾期",
+        completion: "完成率",
+        dueToday: "今日到期",
+        dueNext7: "未来 7 天到期",
+        newInRange: "范围内新增",
+        avgCycle: "平均完成周期",
+        days: "天",
+        current: "当前",
+        inRange: "范围内",
+        ofTotal: "占总量",
+        ofActive: "占已开启",
+        eventTrend: "事件趋势",
+        eventTrendNote: "与年度活动同口径；按日 / 周 / 月分桶，目标按计划完成日期统计",
+        publish: "发布",
+        target: "目标",
+        evShutdown: "关闭",
+        evClaimed: "接取",
+        created: "新增",
+        done: "完成",
+        due: "到期",
+        status: "状态构成",
+        statusNote: "当前存量",
+        priority: "优先级分布",
+        priorityNote: "当前存量；不含已关闭/已完成；点柱形查看任务",
+        pickHint: "点击柱形查看对应任务",
+        difficulty: "难度分布",
+        difficultyNote: "当前存量；包含未设置",
+        difficultyMissing: "未填难度 {n} 条",
+        difficultyMissingLink: "查看并补齐难度",
+        difficultyDimension: "难度分布口径",
+        dimAll: "全部",
+        dimDone: "完成",
+        dimPublish: "发布",
+        dimClaimed: "接取",
+        dimShutdown: "关闭",
+        difficultyNoteRange: "年度活动口径 {from} ~ {to}；包含未设置",
+        aging: "逾期账龄",
+        agingNote: "当前逾期任务",
+        overdueList: "逾期清单",
+        overdueNote: "按账龄降序",
+        tables: "任务表排行",
+        tablesNote: "按已开启 + 逾期权重",
+        groups: "任务组排行",
+        groupsNote: "一级任务组",
+        workspaces: "工作区排行",
+        workspacesNote: "存量口径；任务可挂多个工作区，各行合计可能大于任务总数",
+        noWorkspaceRow: "未关联工作区",
+        noWorkspaceNote: "正常状态：这些任务没有归属任何工作区",
+        noWorkspacesEmpty: "还没有工作区，也没有未关联工作区的任务",
+        colName: "名称",
+        colTotal: "总数",
+        colOpen: "已开启",
+        colOverdue: "逾期",
+        colDone: "已完成",
+        colRate: "完成率",
+        colTitle: "任务",
+        colTarget: "计划完成",
+        colAge: "逾期天数",
+        colTable: "任务表",
+        recentTasks: "最近任务",
+        recentTasksNote: "切换维度查看最近发布 / 完成 / 关闭 / 接取的任务；接取维度也含已完成、已关闭任务的真实接取时间",
+        recentTabPublish: "最近发布",
+        recentTabDone: "最近完成",
+        recentTabShutdown: "最近关闭",
+        recentTabClaimed: "最近接取",
+        recentPublish: "最近发布",
+        recentPublishNote: "按发布日期倒序",
+        noRecentPublish: "还没有发布的任务",
+        recentDone: "最近完成",
+        recentDoneNote: "按完成日期倒序",
+        recentShutdown: "最近关闭",
+        recentShutdownNote: "按关闭日期倒序",
+        colDate: "日期",
+        colOwner: "接取人·办结人",
+        noRecentDone: "还没有已完成的任务",
+        noRecentShutdown: "还没有已关闭的任务",
+        noRecentClaimed: "还没有可查的接取记录（5.8.0 前完成或关闭的任务，接取时间曾被清空，可用刷新脚本按发布日期回填）",
+        noOverdue: "没有逾期任务",
+        noData: "还没有任务。在「记录」里创建后，这里会自动汇总",
+        open: "已开启",
+        claimed: "已接取",
+        shutdown: "已关闭",
+        restarted: "已重启"
       },
       en: {
         title: "Task stats",
@@ -4070,7 +4070,7 @@ var require_stats = __commonJS({
       var lang = props.lang === "en" ? "en" : "zh";
       var cfg = configClient.useConfig(props.api, "tasks", CFG_FALLBACK);
       if (!cfg.ready) {
-        return h("div", { style: { padding: "48px", textAlign: "center", fontSize: "12.5px", opacity: 0.6 } }, lang === "en" ? "Loading\u2026" : "\u8F7D\u5165\u4E2D\u2026");
+        return h("div", { style: { padding: "48px", textAlign: "center", fontSize: "12.5px", opacity: 0.6 } }, lang === "en" ? "Loading…" : "载入中…");
       }
       var injectedReact = props.React && typeof props.React.useState === "function" ? props.React : null;
       if (typeof document === "undefined" || !injectedReact) {
@@ -4234,7 +4234,7 @@ var require_stats = __commonJS({
               h(ch.Kpi, { label: t.dueToday, value: totals.dueToday, hint: t.current, tone: totals.dueToday > 0 ? "warn" : "", size: "sm", lang }),
               h(ch.Kpi, { label: t.dueNext7, value: totals.dueNext7, hint: t.current, size: "sm", lang }),
               h(ch.Kpi, { label: t.newInRange, value: totals.newInRange, hint: t.inRange, size: "sm", lang }),
-              h(ch.Kpi, { label: t.avgCycle, value: rates.avgCycleDays === null || rates.avgCycleDays === void 0 ? "\u2014" : rates.avgCycleDays, unit: t.days, hint: t.inRange, size: "sm", lang })
+              h(ch.Kpi, { label: t.avgCycle, value: rates.avgCycleDays === null || rates.avgCycleDays === void 0 ? "—" : rates.avgCycleDays, unit: t.days, hint: t.inRange, size: "sm", lang })
             )
           ]));
         }
@@ -4289,7 +4289,7 @@ var require_stats = __commonJS({
           dist.push(h(
             ch.Card,
             { key: "priority", span: 4, title: t.priority, note: t.priorityNote },
-            h(ch.Histogram, { data: visibleBins(b.priority), lang, height: opts.histHeight, color: ch.colors[0], onSelect: priorityPicker(props.onNavigate), selectHint: lang === "en" ? "click to list" : "\u70B9\u51FB\u67E5\u770B\u4EFB\u52A1" })
+            h(ch.Histogram, { data: visibleBins(b.priority), lang, height: opts.histHeight, color: ch.colors[0], onSelect: priorityPicker(props.onNavigate), selectHint: lang === "en" ? "click to list" : "点击查看任务" })
           ));
         }
         if (sectionOn("difficulty")) {
@@ -4319,8 +4319,8 @@ var require_stats = __commonJS({
               })
             ),
             h(ch.Histogram, { height: opts.histHeight, data: (b.difficulty || []).map(function(bin) {
-              return bin.key === "unset" ? Object.assign({}, bin, { label: lang === "en" ? "Unset" : "\u672A\u8BBE\u7F6E" }) : bin;
-            }), lang, color: ch.colors[4], onSelect: difficultyPicker(props.onNavigate, dimension, dims.length ? data.range || null : null), selectHint: lang === "en" ? "click to list" : "\u70B9\u51FB\u67E5\u770B\u4EFB\u52A1" }),
+              return bin.key === "unset" ? Object.assign({}, bin, { label: lang === "en" ? "Unset" : "未设置" }) : bin;
+            }), lang, color: ch.colors[4], onSelect: difficultyPicker(props.onNavigate, dimension, dims.length ? data.range || null : null), selectHint: lang === "en" ? "click to list" : "点击查看任务" }),
             h(
               "p",
               null,
@@ -4552,7 +4552,7 @@ var require_stats = __commonJS({
         data && data.scope && !data.scope.isRoot ? h(
           "div",
           { className: "wbt-nsp-scope", role: "status" },
-          t.nodeScope + "\uFF1A" + (data.scope.nodePath || data.scope.nodeTitle) + " \xB7 " + t.nodeScopeTables.replace("{n}", String(data.scope.tableCount))
+          t.nodeScope + "：" + (data.scope.nodePath || data.scope.nodeTitle) + " · " + t.nodeScopeTables.replace("{n}", String(data.scope.tableCount))
         ) : null,
         treeFail ? h("div", { className: "wbt-nsp-scope", role: "status" }, t.nodeScopeTreeFail) : null,
         err && data ? h(ch.ErrorBar, { message: err, onRetry: function() {
@@ -4569,12 +4569,12 @@ var require_stats = __commonJS({
 var require_body_copy = __commonJS({
   "wb-shared:body-copy"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Abody-copy \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：body-copy 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "body-copy")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 body-copy\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 body-copy，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["body-copy"];
@@ -4588,220 +4588,220 @@ var require_copy = __commonJS({
     var bodyCopy = require_body_copy();
     module2.exports = {
       zh: {
-        timelineTasks: "\u4EFB\u52A1\u6570",
-        timelineActivity: "\u6700\u8FD1\u6D3B\u52A8",
-        timelineMerge: "\u5408\u5E76",
-        timelineSingletons: "\u5305\u542B\u7A7A\u7EBF\u548C\u5355\u4EFB\u52A1\u65F6\u95F4\u7EBF",
-        timelineSearch: "\u641C\u7D22\u65F6\u95F4\u7EBF\u6807\u9898\u6216\u63CF\u8FF0",
-        timelineSearchButton: "\u641C\u7D22",
-        timelineMembers: "\u6210\u5458\u4EFB\u52A1",
-        timelineOrder: "\u6309\u53D1\u5E03\u65F6\u95F4\u6B63\u5E8F\u6392\u5217\uFF0C\u70B9\u51FB\u4EFB\u52A1\u6253\u5F00\u9884\u89C8",
-        timelineSearchEmpty: "\u6CA1\u6709\u627E\u5230\u5305\u542B \u201C{query}\u201D \u7684\u65F6\u95F4\u7EBF",
-        timelineEmpty: "\u6682\u65E0\u65F6\u95F4\u7EBF\uFF0C\u53EF\u70B9\u51FB\u201C\u65B0\u5EFA\u65F6\u95F4\u7EBF\u201D\u624B\u52A8\u5EFA\u7ACB\u3002",
-        timelineOpen: "\u5F00\u542F",
-        timelineDone: "\u5B8C\u6210",
-        timelinePrevious: "\u4E0A\u4E00\u9875",
-        timelineNext: "\u4E0B\u4E00\u9875",
-        timelineTarget: "\u5408\u5E76\u5230\u65F6\u95F4\u7EBF",
-        timelineMergeHint: "\u9009\u4E2D\u65F6\u95F4\u7EBF\u7684\u5168\u90E8\u6709\u6548\u4EFB\u52A1\u5C06\u5F52\u5E76\u5230\u76EE\u6807\u65F6\u95F4\u7EBF\uFF0C\u5305\u542B\u5F53\u524D\u9875\u5916\u7684\u4EFB\u52A1\uFF0C\u6392\u9664\u5DF2\u91CD\u542F\u548C\u5DF2\u5220\u9664\u4EFB\u52A1\u3002\u8BF7\u5148\u9884\u89C8\u518D\u786E\u8BA4\u3002",
-        timelinePreview: "\u9884\u89C8\u5408\u5E76",
-        timelinePreviewCount: "\u5C06\u79FB\u52A8 {n} \u6761\u4EFB\u52A1\u5230\u76EE\u6807\u65F6\u95F4\u7EBF\u3002",
-        timelineConfirm: "\u786E\u8BA4\u5408\u5E76",
-        previewLabel: "\u4EFB\u52A1\u9884\u89C8",
-        previewUntitled: "\u672A\u547D\u540D\u4EFB\u52A1",
-        previewOpen: "\u70B9\u51FB\u9884\u89C8\u4EFB\u52A1",
-        previewHint: "\u53EA\u8BFB\u9884\u89C8\uFF1B\u9700\u8981\u4FEE\u6539\u8BF7\u70B9\u4E0B\u65B9\u300C\u7F16\u8F91\u4EFB\u52A1\u300D\u3002",
+        timelineTasks: "任务数",
+        timelineActivity: "最近活动",
+        timelineMerge: "合并",
+        timelineSingletons: "包含空线和单任务时间线",
+        timelineSearch: "搜索时间线标题或描述",
+        timelineSearchButton: "搜索",
+        timelineMembers: "成员任务",
+        timelineOrder: "按发布时间正序排列，点击任务打开预览",
+        timelineSearchEmpty: "没有找到包含 “{query}” 的时间线",
+        timelineEmpty: "暂无时间线，可点击“新建时间线”手动建立。",
+        timelineOpen: "开启",
+        timelineDone: "完成",
+        timelinePrevious: "上一页",
+        timelineNext: "下一页",
+        timelineTarget: "合并到时间线",
+        timelineMergeHint: "选中时间线的全部有效任务将归并到目标时间线，包含当前页外的任务，排除已重启和已删除任务。请先预览再确认。",
+        timelinePreview: "预览合并",
+        timelinePreviewCount: "将移动 {n} 条任务到目标时间线。",
+        timelineConfirm: "确认合并",
+        previewLabel: "任务预览",
+        previewUntitled: "未命名任务",
+        previewOpen: "点击预览任务",
+        previewHint: "只读预览；需要修改请点下方「编辑任务」。",
         bodyModeToggle: bodyCopy.zh.bodyModeToggle,
-        bodyMode: "\u63CF\u8FF0\u4E0E\u611F\u53D7\u663E\u793A\u6A21\u5F0F",
-        markdown: "Markdown \u6E32\u67D3",
-        plainText: "\u7EAF\u6587\u672C",
-        bodyModeLocal: "\u5DF2\u5728\u5F53\u524D\u6D4F\u89C8\u5668\u5207\u6362\uFF0C\u914D\u7F6E\u4FDD\u5B58\u5931\u8D25\uFF1A",
-        title: "\u4EFB\u52A1",
-        search: "\u641C\u7D22\u6807\u9898 / \u63CF\u8FF0 / \u611F\u53D7 / \u4EFB\u52A1 ID",
-        newTask: "\u65B0\u5EFA\u4EFB\u52A1",
-        tree: "\u4EFB\u52A1\u6811",
-        filter: "\u7B5B\u9009",
-        selectAll: "\u5168\u9009",
-        detail: "\u4EFB\u52A1\u8BE6\u60C5",
-        select: "\u9009\u62E9",
-        cancelSelect: "\u9000\u51FA\u9009\u62E9",
-        all: "\u5168\u90E8",
-        empty: "\u8FD9\u4E2A\u89C6\u56FE\u8FD8\u6CA1\u6709\u4EFB\u52A1",
-        loading: "\u52A0\u8F7D\u4E2D\u2026",
+        bodyMode: "描述与感受显示模式",
+        markdown: "Markdown 渲染",
+        plainText: "纯文本",
+        bodyModeLocal: "已在当前浏览器切换，配置保存失败：",
+        title: "任务",
+        search: "搜索标题 / 描述 / 感受 / 任务 ID",
+        newTask: "新建任务",
+        tree: "任务树",
+        filter: "筛选",
+        selectAll: "全选",
+        detail: "任务详情",
+        select: "选择",
+        cancelSelect: "退出选择",
+        all: "全部",
+        empty: "这个视图还没有任务",
+        loading: "加载中…",
         // 窄屏（屏 + 面板栈）专用文案：顶栏、作用域行、底条与选择模式各占一组。
-        records: "\u8BB0\u5F55",
-        dueToday: "\u4ECA\u5929\u5230\u671F",
-        dueTomorrow: "\u660E\u5929\u5230\u671F",
-        back: "\u8FD4\u56DE",
-        more: "\u66F4\u591A",
-        actions: "\u64CD\u4F5C",
-        catalog: "\u76EE\u5F55",
-        perPage: "\u6BCF\u9875",
-        reset: "\u91CD\u7F6E",
-        results: "\u663E\u793A {n} \u6761\u7ED3\u679C",
-        emptyDir: "\u8FD9\u4E2A\u76EE\u5F55\u8FD8\u6CA1\u6709\u4EFB\u52A1",
-        emptySearch: "\u6CA1\u6709\u5339\u914D\u7684\u4EFB\u52A1",
-        pickTask: "\u4ECE\u5DE6\u4FA7\u9009\u4E00\u6761\u4EFB\u52A1\u67E5\u770B\u8BE6\u60C5",
-        daysLeft: "\u8FD8\u5269 {n} \u5929",
-        overdue: "\u5DF2\u903E\u671F {n} \u5929",
-        selectedCount: "\u5DF2\u9009 {n} \u9879",
-        searchCount: "\u641C\u7D22 \xB7 {n} \u6761",
-        viewAll: "\u67E5\u770B\u5168\u90E8",
-        pageOf: "\u7B2C {n} / {total} \u9875",
-        error: "\u64CD\u4F5C\u5931\u8D25\uFF1A",
-        save: "\u4FDD\u5B58",
-        cancel: "\u53D6\u6D88",
-        create: "\u521B\u5EFA",
-        close: "\u5173\u95ED",
-        taskId: "\u4EFB\u52A1 ID",
-        stepContent: "\u5185\u5BB9",
-        stepContentHint: "\u6807\u9898\u3001\u63CF\u8FF0\u4E0E\u8BA1\u5212",
-        stepTags: "\u6807\u7B7E",
-        stepTagsHint: "\u641C\u7D22\u5DF2\u6709\u6807\u7B7E\uFF0C\u6216\u8F93\u5165\u65B0\u6807\u7B7E\u56DE\u8F66\u6DFB\u52A0",
-        stepTable: "\u4EFB\u52A1\u8868",
-        stepTableHint: "\u9009\u62E9\u4EFB\u52A1\u5F52\u5230\u54EA\u5F20\u8868",
-        stepTimeline: "\u65F6\u95F4\u7EBF",
-        stepTimelineHint: "\u5173\u8054\u73B0\u6709\u65F6\u95F4\u7EBF\u6216\u65B0\u5EFA",
-        stepWorkspace: "\u5DE5\u4F5C\u533A",
-        stepWorkspaceHint: "\u5173\u8054\u5230\u5DE5\u4F5C\u533A\uFF08\u53EF\u9009\uFF09",
-        stepConfirm: "\u786E\u8BA4",
-        stepConfirmHint: "\u6838\u5BF9\u540E\u521B\u5EFA",
-        stepBelong: "\u5F52\u5C5E",
-        stepBelongHint: "\u65F6\u95F4\u7EBF\u3001\u5DE5\u4F5C\u533A\u4E0E\u4EFB\u52A1\u8868",
-        stepPlan: "\u8BA1\u5212",
-        stepPlanHint: "\u72B6\u6001\u3001\u4F18\u5148\u7EA7\u4E0E\u65E5\u671F",
-        confirmHint: "\u786E\u8BA4\u65E0\u8BEF\u540E\u70B9\u300C\u521B\u5EFA\u300D\uFF1B\u521B\u5EFA\u540E\u4ECD\u53EF\u7F16\u8F91\u6807\u9898\u3001\u63CF\u8FF0\u4E0E\u5F52\u5C5E\u3002",
-        createSteps: "\u521B\u5EFA\u6B65\u9AA4",
-        nextStep: "\u4E0B\u4E00\u6B65",
-        prevStep: "\u4E0A\u4E00\u6B65",
-        workspace: "\u5DE5\u4F5C\u533A",
-        addGroup: "\u65B0\u5EFA\u7EC4",
-        addTable: "\u65B0\u5EFA\u8868",
-        rename: "\u91CD\u547D\u540D",
-        del: "\u5220\u9664",
-        editGroup: "\u7F16\u8F91\u4EFB\u52A1\u7EC4",
-        editTable: "\u7F16\u8F91\u4EFB\u52A1\u8868",
-        nodeName: "\u540D\u79F0",
-        nodeDesc: "\u63CF\u8FF0\uFF08\u53EF\u9009\uFF09",
-        nodeDescPh: "\u5199\u6E05\u8FD9\u5F20\u8868\u662F\u505A\u4EC0\u4E48\u7684\uFF0C\u4EE5\u540E\u53EF\u6309\u63CF\u8FF0\u5173\u952E\u8BCD\u68C0\u7D22\u5B9A\u4F4D",
-        needName: "\u540D\u79F0\u4E0D\u80FD\u4E3A\u7A7A",
-        nodeDescSave: "\u63CF\u8FF0\u5DF2\u4FDD\u5B58",
-        deleteConfirm: "\u786E\u5B9A\u5220\u9664\u8FD9\u4E2A\u8282\u70B9\u53CA\u5176\u5B50\u6811\uFF1F\u5B50\u6811\u4E2D\u7684\u4EFB\u52A1\u4F1A\u88AB\u8F6F\u5220\u9664\u3002",
-        deleteTaskConfirm: "\u786E\u5B9A\u5220\u9664\u8FD9\u6761\u4EFB\u52A1\u5417\uFF1F\u5220\u9664\u540E\u4E0D\u53EF\u6062\u590D\u3002",
-        batchDelete: "\u6279\u91CF\u5220\u9664",
-        batchDeleteConfirm: "\u786E\u5B9A\u5220\u9664\u9009\u4E2D\u7684 {n} \u6761\u4EFB\u52A1\u5417\uFF1F\u5220\u9664\u540E\u4E0D\u53EF\u6062\u590D\u3002",
-        deletePartial: "\u90E8\u5206\u5220\u9664\u5931\u8D25",
-        claimSelected: "\u63A5\u53D6\u9009\u4E2D",
-        claimSummary: "\u6210\u529F {ok} \u6761\uFF1B\u5931\u8D25 {fail} \u6761\uFF1A\u5DF2\u88AB\u63A5\u53D6 {already}\u3001\u72B6\u6001\u4E0D\u652F\u6301 {notClaimable}\u3001\u4E0D\u5B58\u5728 {missing}",
-        claimedCount: "\u5DF2\u63A5\u53D6 {n} \u6761\u4EFB\u52A1",
-        root: "\u5168\u90E8\u4EFB\u52A1\u7EC4",
-        manager: "\u7BA1\u7406\u6A21\u5F0F",
-        treeSearch: "\u641C\u7D22\u4EFB\u52A1\u7EC4 / \u4EFB\u52A1\u8868",
-        treeHint: "\u70B9\u4EFB\u52A1\u8868\u7B5B\u9009\u4EFB\u52A1\uFF1B\u7BA1\u7406\u6A21\u5F0F\u53EF\u62D6\u62FD\u6392\u5E8F\u3001\u6539\u540D\u6216\u5220\u9664",
-        groups: "\u4E2A\u4EFB\u52A1\u7EC4",
-        tables: "\u5F20\u4EFB\u52A1\u8868",
-        treeNoMatch: "\u6CA1\u6709\u5339\u914D\u7684\u8282\u70B9",
-        tags: "\u6807\u7B7E",
-        tagsHint: "\u7528\u6807\u7B7E\u5F52\u7C7B\uFF08\u5DE5\u4F5C/\u751F\u6D3B/\u5B66\u4E60/\u5F00\u53D1 \u5DF2\u662F\u6807\u7B7E\uFF09",
-        tagPlaceholder: "\u591A\u4E2A\u6807\u7B7E\u7528\u9017\u53F7\u5206\u9694\uFF0C\u4F8B\u5982\uFF1A\u5DE5\u4F5C, \u5F00\u53D1",
-        tagFilter: "\u6807\u7B7E\u7B5B\u9009",
-        allTags: "\u5168\u90E8\u6807\u7B7E",
-        noTags: "\u6682\u65E0\u6807\u7B7E",
-        tagSearchPlaceholder: "\u641C\u7D22\u6807\u7B7E\u540D\u79F0",
-        tagNoMatch: "\u6CA1\u6709\u5339\u914D\u7684\u6807\u7B7E",
-        loadingMore: "\u52A0\u8F7D\u4E2D\u2026",
-        noMore: "\u6CA1\u6709\u66F4\u591A",
-        tagSelected: "\u5DF2\u9009",
-        tagRemove: "\u79FB\u9664",
-        tagSearchExisting: "\u641C\u7D22\u5DF2\u6709\u6807\u7B7E",
-        tagNewPlaceholder: "\u65B0\u5EFA\u6807\u7B7E\uFF0C\u56DE\u8F66\u6DFB\u52A0\uFF0C\u591A\u4E2A\u7528\u9017\u53F7\u5206\u9694",
-        tagAdd: "\u6DFB\u52A0",
-        tagNoPick: "\u8FD8\u6CA1\u6709\u9009\u6807\u7B7E\uFF0C\u4ECE\u4E0B\u9762\u70B9\u4E00\u4E2A\u6216\u76F4\u63A5\u8F93\u5165\u65B0\u6807\u7B7E\u540D",
-        workspaceFilter: "\u5DE5\u4F5C\u533A\u7B5B\u9009",
-        allWorkspaces: "\u5168\u90E8\u5DE5\u4F5C\u533A",
-        noWorkspaces: "\u6682\u65E0\u5DE5\u4F5C\u533A",
-        noWorkspace: "\u672A\u5173\u8054\u5DE5\u4F5C\u533A",
-        workspaceSearchPlaceholder: "\u641C\u7D22\u5DE5\u4F5C\u533A\u540D\u79F0",
-        workspaceNoMatch: "\u6CA1\u6709\u5339\u914D\u7684\u5DE5\u4F5C\u533A",
-        workspaceSelected: "\u5DF2\u9009\u5DE5\u4F5C\u533A",
-        workspaceRemove: "\u79FB\u9664",
-        untagged: "\u672A\u6253\u6807\u7B7E",
-        publish: "\u53D1\u5E03",
-        target: "\u8BA1\u5212\u5B8C\u6210",
-        done: "\u5B9E\u9645\u5B8C\u6210",
-        shutdown: "\u5173\u95ED\u65F6\u95F4",
-        priority: "\u4F18\u5148\u7EA7",
-        difficulty: "\u96BE\u5EA6",
-        desc: "\u63CF\u8FF0",
-        difficultyUnset: "\u672A\u8BBE\u7F6E",
-        difficultyMissing: "\u4EC5\u672A\u586B\u96BE\u5EA6",
-        difficultyUnsetHint: "\u4E0D\u586B=\u672A\u8BBE\u7F6E\uFF080\uFF09\uFF0C\u4E0D\u662F\u6700\u7B80\u5355\uFF1B\u5EFA\u8BAE\u586B\u5199 1\u20135",
-        difficultyGuideTitle: "\u5982\u4F55\u5224\u65AD\u96BE\u5EA6",
-        difficultyGuide: "1\uFF1A\u6587\u6848/\u6837\u5F0F\u7B49\u5355\u70B9\u5C0F\u6539\uFF1B2\uFF1A\u5355\u6A21\u5757\u5185\u5C40\u90E8\u529F\u80FD\uFF1B3\uFF1A\u8DE8 2\u20133 \u4E2A\u6A21\u5757\u6216\u6570\u636E\u8BFB\u53D6\u53D8\u66F4\uFF1B4\uFF1A\u5B58\u50A8\u3001\u8FC1\u79FB\u3001\u540C\u6B65\u6216\u6784\u5EFA\u94FE\u8DEF\uFF1B5\uFF1A\u8DE8\u8FDB\u7A0B\u67B6\u6784\u91CD\u6784\u6216\u591A\u9636\u6BB5\u9A8C\u8BC1\u3002\u7ED3\u5408\u6539\u52A8\u6587\u4EF6\u6570\u3001\u662F\u5426\u6D89\u53CA\u6570\u636E\u8FC1\u79FB\u548C\u6D4B\u8BD5\u9762\u5224\u65AD\u3002",
-        review: "\u611F\u53D7",
-        reviewHint: "\u4EFB\u4F55\u72B6\u6001\u90FD\u53EF\u8BB0\u5F55\u611F\u53D7\uFF08\u53EF\u9009\uFF09",
-        reviewPlaceholder: "\u4F8B\u5982\uFF1A\u601D\u8DEF\u5F88\u987A / \u5361\u5728\u63A5\u53E3\u8C03\u8BD5 / \u6BD4\u9884\u60F3\u8F7B\u677E",
-        reviewAdd: "\u8BB0\u5F55\u611F\u53D7",
-        status: "\u72B6\u6001",
-        publishDate: "\u53D1\u5E03\u65E5\u671F",
-        targetDate: "\u8BA1\u5212\u5B8C\u6210\u65E5\u671F",
-        doneDate: "\u5B8C\u6210\u65E5\u671F",
-        shutdownDate: "\u5173\u95ED\u65E5\u671F",
-        table: "\u4EFB\u52A1\u8868",
-        titleField: "\u6807\u9898",
-        timeline: "\u65F6\u95F4\u7EBF",
-        restart: "\u91CD\u542F",
-        complete: "\u5B8C\u6210",
-        shutdownOp: "\u5173\u95ED",
-        refreshing: "\u5237\u65B0\u4E2D\u2026",
-        releaseRefresh: "\u677E\u5F00\u5237\u65B0",
-        selected: "\u5DF2\u9009",
-        selectedTasks: "\u9009\u4E2D\u4EFB\u52A1",
-        batchTimeline: "\u5F52\u5E76\u65F6\u95F4\u7EBF",
-        batchMigrate: "\u8FC1\u79FB\u4EFB\u52A1\u8868",
-        refresh: "\u5237\u65B0",
-        clear: "\u6E05\u7A7A",
-        chooseBase: "\u9009\u62E9\u57FA\u51C6\u4EFB\u52A1\uFF08\u4F7F\u7528\u5B83\u7684\u65F6\u95F4\u7EBF\uFF09",
-        chooseTable: "\u9009\u62E9\u76EE\u6807\u4EFB\u52A1\u8868",
-        searchTable: "\u641C\u7D22\u4EFB\u52A1\u8868",
-        noTable: "\u6CA1\u6709\u5339\u914D\u7684\u4EFB\u52A1\u8868",
-        baseLabel: "\u57FA\u51C6\u4EFB\u52A1",
-        targetLabel: "\u76EE\u6807\u4EFB\u52A1\u8868",
-        batchCount: "\u5DF2\u9009",
-        hasTimeline: "\u6709\u65F6\u95F4\u7EBF",
-        noTimelineTag: "\u65E0\u65F6\u95F4\u7EBF",
-        group: "\u4EFB\u52A1\u7EC4",
-        timelineTitle: "\u4EFB\u52A1\u65F6\u95F4\u7EBF",
-        newTimeline: "\u65B0\u5EFA\u65F6\u95F4\u7EBF\u4EFB\u52A1",
-        restartTitle: "\u91CD\u542F\u4EFB\u52A1",
-        noTimeline: "\u6CA1\u6709\u5173\u8054\u65F6\u95F4\u7EBF",
-        restartPriorityHint: "\u91CD\u542F\u4EFB\u52A1\u9700\u8981\u4F18\u5148\u7EA7 1\u201310\uFF0C0 \u4EC5\u7528\u4E8E\u5DF2\u5B8C\u6210/\u5DF2\u5173\u95ED",
-        restartPriorityError: "\u91CD\u542F\u4EFB\u52A1\u7684\u4F18\u5148\u7EA7\u5FC5\u987B\u586B\u5199 1\u201310\uFF1B0 \u4EC5\u7528\u4E8E\u5DF2\u5B8C\u6210/\u5DF2\u5173\u95ED",
-        activePriorityError: "\u5DF2\u5F00\u542F\u4EFB\u52A1\u7684\u4F18\u5148\u7EA7\u5FC5\u987B\u586B\u5199 1\u201310\uFF1B0 \u4EC5\u7528\u4E8E\u5DF2\u5B8C\u6210/\u5DF2\u5173\u95ED",
-        confirm: "\u786E\u5B9A",
-        difficultyHint: "\u5EFA\u8BAE\u5B8C\u6210\u524D\u586B\u5199 1\u20135 \u96BE\u5EA6\uFF1B0 \u4F1A\u7EDF\u8BA1\u4E3A\u672A\u8BBE\u7F6E",
-        emptyTree: "\u4EFB\u52A1\u6811\u8FD8\u6CA1\u6709\u6570\u636E",
-        appear: "\u663E\u793A",
-        hide: "\u9690\u85CF",
-        move: "\u79FB\u52A8\u5230",
-        source: "\u6765\u6E90",
-        page: "\u9875",
-        total: "\u5171",
-        items: "\u6761",
-        doneSuccess: "\u5DF2\u5B8C\u6210",
-        saved: "\u5DF2\u4FDD\u5B58",
-        created: "\u5DF2\u521B\u5EFA",
-        updated: "\u5DF2\u66F4\u65B0",
-        edit: "\u7F16\u8F91",
-        editTitle: "\u7F16\u8F91\u4EFB\u52A1",
-        editHintDone: "\u5DF2\u5B8C\u6210\uFF1A\u6807\u9898\u3001\u63CF\u8FF0\u3001\u611F\u53D7\u3001\u96BE\u5EA6\u53EF\u6539\uFF1B\u4F18\u5148\u7EA7\u5728\u5B8C\u6210\u65F6\u5DF2\u6E05\u96F6\u3002",
-        editHintOpen: "\u672A\u5B8C\u6210\uFF1A\u6807\u9898\u3001\u63CF\u8FF0\u3001\u4F18\u5148\u7EA7\u3001\u611F\u53D7\u548C\u96BE\u5EA6\u53EF\u6539\u3002",
-        deleted: "\u5DF2\u5220\u9664",
-        needTitle: "\u6807\u9898\u4E0D\u80FD\u4E3A\u7A7A",
-        needTable: "\u8BF7\u9009\u62E9\u4EFB\u52A1\u8868",
-        needDate: "\u65E5\u671F\u4E0D\u80FD\u4E3A\u7A7A",
-        needBase: "\u8BF7\u9009\u62E9\u57FA\u51C6\u4EFB\u52A1",
-        needDifficulty: "\u8BF7\u9009\u62E9\u96BE\u5EA6"
+        records: "记录",
+        dueToday: "今天到期",
+        dueTomorrow: "明天到期",
+        back: "返回",
+        more: "更多",
+        actions: "操作",
+        catalog: "目录",
+        perPage: "每页",
+        reset: "重置",
+        results: "显示 {n} 条结果",
+        emptyDir: "这个目录还没有任务",
+        emptySearch: "没有匹配的任务",
+        pickTask: "从左侧选一条任务查看详情",
+        daysLeft: "还剩 {n} 天",
+        overdue: "已逾期 {n} 天",
+        selectedCount: "已选 {n} 项",
+        searchCount: "搜索 · {n} 条",
+        viewAll: "查看全部",
+        pageOf: "第 {n} / {total} 页",
+        error: "操作失败：",
+        save: "保存",
+        cancel: "取消",
+        create: "创建",
+        close: "关闭",
+        taskId: "任务 ID",
+        stepContent: "内容",
+        stepContentHint: "标题、描述与计划",
+        stepTags: "标签",
+        stepTagsHint: "搜索已有标签，或输入新标签回车添加",
+        stepTable: "任务表",
+        stepTableHint: "选择任务归到哪张表",
+        stepTimeline: "时间线",
+        stepTimelineHint: "关联现有时间线或新建",
+        stepWorkspace: "工作区",
+        stepWorkspaceHint: "关联到工作区（可选）",
+        stepConfirm: "确认",
+        stepConfirmHint: "核对后创建",
+        stepBelong: "归属",
+        stepBelongHint: "时间线、工作区与任务表",
+        stepPlan: "计划",
+        stepPlanHint: "状态、优先级与日期",
+        confirmHint: "确认无误后点「创建」；创建后仍可编辑标题、描述与归属。",
+        createSteps: "创建步骤",
+        nextStep: "下一步",
+        prevStep: "上一步",
+        workspace: "工作区",
+        addGroup: "新建组",
+        addTable: "新建表",
+        rename: "重命名",
+        del: "删除",
+        editGroup: "编辑任务组",
+        editTable: "编辑任务表",
+        nodeName: "名称",
+        nodeDesc: "描述（可选）",
+        nodeDescPh: "写清这张表是做什么的，以后可按描述关键词检索定位",
+        needName: "名称不能为空",
+        nodeDescSave: "描述已保存",
+        deleteConfirm: "确定删除这个节点及其子树？子树中的任务会被软删除。",
+        deleteTaskConfirm: "确定删除这条任务吗？删除后不可恢复。",
+        batchDelete: "批量删除",
+        batchDeleteConfirm: "确定删除选中的 {n} 条任务吗？删除后不可恢复。",
+        deletePartial: "部分删除失败",
+        claimSelected: "接取选中",
+        claimSummary: "成功 {ok} 条；失败 {fail} 条：已被接取 {already}、状态不支持 {notClaimable}、不存在 {missing}",
+        claimedCount: "已接取 {n} 条任务",
+        root: "全部任务组",
+        manager: "管理模式",
+        treeSearch: "搜索任务组 / 任务表",
+        treeHint: "点任务表筛选任务；管理模式可拖拽排序、改名或删除",
+        groups: "个任务组",
+        tables: "张任务表",
+        treeNoMatch: "没有匹配的节点",
+        tags: "标签",
+        tagsHint: "用标签归类（工作/生活/学习/开发 已是标签）",
+        tagPlaceholder: "多个标签用逗号分隔，例如：工作, 开发",
+        tagFilter: "标签筛选",
+        allTags: "全部标签",
+        noTags: "暂无标签",
+        tagSearchPlaceholder: "搜索标签名称",
+        tagNoMatch: "没有匹配的标签",
+        loadingMore: "加载中…",
+        noMore: "没有更多",
+        tagSelected: "已选",
+        tagRemove: "移除",
+        tagSearchExisting: "搜索已有标签",
+        tagNewPlaceholder: "新建标签，回车添加，多个用逗号分隔",
+        tagAdd: "添加",
+        tagNoPick: "还没有选标签，从下面点一个或直接输入新标签名",
+        workspaceFilter: "工作区筛选",
+        allWorkspaces: "全部工作区",
+        noWorkspaces: "暂无工作区",
+        noWorkspace: "未关联工作区",
+        workspaceSearchPlaceholder: "搜索工作区名称",
+        workspaceNoMatch: "没有匹配的工作区",
+        workspaceSelected: "已选工作区",
+        workspaceRemove: "移除",
+        untagged: "未打标签",
+        publish: "发布",
+        target: "计划完成",
+        done: "实际完成",
+        shutdown: "关闭时间",
+        priority: "优先级",
+        difficulty: "难度",
+        desc: "描述",
+        difficultyUnset: "未设置",
+        difficultyMissing: "仅未填难度",
+        difficultyUnsetHint: "不填=未设置（0），不是最简单；建议填写 1–5",
+        difficultyGuideTitle: "如何判断难度",
+        difficultyGuide: "1：文案/样式等单点小改；2：单模块内局部功能；3：跨 2–3 个模块或数据读取变更；4：存储、迁移、同步或构建链路；5：跨进程架构重构或多阶段验证。结合改动文件数、是否涉及数据迁移和测试面判断。",
+        review: "感受",
+        reviewHint: "任何状态都可记录感受（可选）",
+        reviewPlaceholder: "例如：思路很顺 / 卡在接口调试 / 比预想轻松",
+        reviewAdd: "记录感受",
+        status: "状态",
+        publishDate: "发布日期",
+        targetDate: "计划完成日期",
+        doneDate: "完成日期",
+        shutdownDate: "关闭日期",
+        table: "任务表",
+        titleField: "标题",
+        timeline: "时间线",
+        restart: "重启",
+        complete: "完成",
+        shutdownOp: "关闭",
+        refreshing: "刷新中…",
+        releaseRefresh: "松开刷新",
+        selected: "已选",
+        selectedTasks: "选中任务",
+        batchTimeline: "归并时间线",
+        batchMigrate: "迁移任务表",
+        refresh: "刷新",
+        clear: "清空",
+        chooseBase: "选择基准任务（使用它的时间线）",
+        chooseTable: "选择目标任务表",
+        searchTable: "搜索任务表",
+        noTable: "没有匹配的任务表",
+        baseLabel: "基准任务",
+        targetLabel: "目标任务表",
+        batchCount: "已选",
+        hasTimeline: "有时间线",
+        noTimelineTag: "无时间线",
+        group: "任务组",
+        timelineTitle: "任务时间线",
+        newTimeline: "新建时间线任务",
+        restartTitle: "重启任务",
+        noTimeline: "没有关联时间线",
+        restartPriorityHint: "重启任务需要优先级 1–10，0 仅用于已完成/已关闭",
+        restartPriorityError: "重启任务的优先级必须填写 1–10；0 仅用于已完成/已关闭",
+        activePriorityError: "已开启任务的优先级必须填写 1–10；0 仅用于已完成/已关闭",
+        confirm: "确定",
+        difficultyHint: "建议完成前填写 1–5 难度；0 会统计为未设置",
+        emptyTree: "任务树还没有数据",
+        appear: "显示",
+        hide: "隐藏",
+        move: "移动到",
+        source: "来源",
+        page: "页",
+        total: "共",
+        items: "条",
+        doneSuccess: "已完成",
+        saved: "已保存",
+        created: "已创建",
+        updated: "已更新",
+        edit: "编辑",
+        editTitle: "编辑任务",
+        editHintDone: "已完成：标题、描述、感受、难度可改；优先级在完成时已清零。",
+        editHintOpen: "未完成：标题、描述、优先级、感受和难度可改。",
+        deleted: "已删除",
+        needTitle: "标题不能为空",
+        needTable: "请选择任务表",
+        needDate: "日期不能为空",
+        needBase: "请选择基准任务",
+        needDifficulty: "请选择难度"
       },
       en: {
         timelineTasks: "Tasks",
@@ -4812,7 +4812,7 @@ var require_copy = __commonJS({
         timelineSearchButton: "Search",
         timelineMembers: "Member tasks",
         timelineOrder: "Oldest publication first. Click a task to open a preview.",
-        timelineSearchEmpty: "No timelines contain \u201C{query}\u201D.",
+        timelineSearchEmpty: "No timelines contain “{query}”.",
         timelineEmpty: "No timelines yet. Use New timeline to create one manually.",
         timelineOpen: "Open",
         timelineDone: "Done",
@@ -4843,7 +4843,7 @@ var require_copy = __commonJS({
         cancelSelect: "Exit select",
         all: "All",
         empty: "No tasks in this view",
-        loading: "Loading\u2026",
+        loading: "Loading…",
         // Narrow (screen + panel stack) copy: top bar, scope row, bottom bar, selection mode.
         records: "Records",
         dueToday: "Due today",
@@ -4861,7 +4861,7 @@ var require_copy = __commonJS({
         daysLeft: "{n} days left",
         overdue: "{n} days overdue",
         selectedCount: "{n} selected",
-        searchCount: "Search \xB7 {n}",
+        searchCount: "Search · {n}",
         viewAll: "View all",
         pageOf: "Page {n} / {total}",
         error: "Failed: ",
@@ -4925,14 +4925,14 @@ var require_copy = __commonJS({
         noTags: "No tags",
         tagSearchPlaceholder: "Search tag name",
         tagNoMatch: "No matching tag",
-        loadingMore: "Loading\u2026",
+        loadingMore: "Loading…",
         noMore: "No more",
         tagSelected: "Selected",
         tagRemove: "Remove",
         tagSearchExisting: "Search existing tags",
-        tagNewPlaceholder: "New tag \u2014 press Enter to add, comma for several",
+        tagNewPlaceholder: "New tag — press Enter to add, comma for several",
         tagAdd: "Add",
-        tagNoPick: "No tags picked yet \u2014 click one below or type a new name",
+        tagNoPick: "No tags picked yet — click one below or type a new name",
         workspaceFilter: "Filter by workspace",
         allWorkspaces: "All workspaces",
         noWorkspaces: "No workspaces",
@@ -4951,9 +4951,9 @@ var require_copy = __commonJS({
         desc: "Description",
         difficultyUnset: "Unset",
         difficultyMissing: "Missing difficulty only",
-        difficultyUnsetHint: "Blank = unset (0), not easiest; choose 1\u20135",
+        difficultyUnsetHint: "Blank = unset (0), not easiest; choose 1–5",
         difficultyGuideTitle: "How to rate difficulty",
-        difficultyGuide: "1: a small copy/style change; 2: a local feature in one module; 3: 2\u20133 modules or data-reading changes; 4: storage, migrations, sync or build pipelines; 5: cross-process architecture changes or multi-stage validation. Consider changed file count, data migrations and test scope.",
+        difficultyGuide: "1: a small copy/style change; 2: a local feature in one module; 3: 2–3 modules or data-reading changes; 4: storage, migrations, sync or build pipelines; 5: cross-process architecture changes or multi-stage validation. Consider changed file count, data migrations and test scope.",
         review: "Reflection",
         reviewHint: "Record a feeling in any status (optional)",
         reviewPlaceholder: "e.g. smooth, stuck on the API, easier than expected",
@@ -4969,7 +4969,7 @@ var require_copy = __commonJS({
         restart: "Restart",
         complete: "Complete",
         shutdownOp: "Close",
-        refreshing: "Refreshing\u2026",
+        refreshing: "Refreshing…",
         releaseRefresh: "Release to refresh",
         selected: "Selected",
         selectedTasks: "Selected tasks",
@@ -4991,11 +4991,11 @@ var require_copy = __commonJS({
         newTimeline: "New timeline task",
         restartTitle: "Restart task",
         noTimeline: "No associated timeline",
-        restartPriorityHint: "Restarted tasks require priority 1\u201310; 0 is only for completed or closed tasks.",
+        restartPriorityHint: "Restarted tasks require priority 1–10; 0 is only for completed or closed tasks.",
         restartPriorityError: "Enter a priority from 1 to 10 to restart; 0 is only for completed or closed tasks.",
         activePriorityError: "Active tasks require a priority from 1 to 10; 0 is only for completed or closed tasks.",
         confirm: "OK",
-        difficultyHint: "Set difficulty 1\u20135 before completing; 0 is counted as unset",
+        difficultyHint: "Set difficulty 1–5 before completing; 0 is counted as unset",
         emptyTree: "Task tree is empty",
         appear: "Show",
         hide: "Hide",
@@ -5027,12 +5027,12 @@ var require_copy = __commonJS({
 var require_overlay = __commonJS({
   "wb-shared:overlay"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aoverlay \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：overlay 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "overlay")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 overlay\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 overlay，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["overlay"];
@@ -5045,49 +5045,49 @@ var require_copy2 = __commonJS({
     "use strict";
     var COPY = {
       zh: {
-        title: "\u5DE5\u4F5C\u533A",
-        hint: "\u76EE\u5F55\u53EA\u4FDD\u5B58\u4E0E\u56DE\u663E\uFF0C\u4E0D\u6821\u9A8C\u662F\u5426\u5B58\u5728\uFF1B\u4EFB\u52A1\u6570\u53EF\u70B9\u5F00\u8BB0\u5F55\u9875",
-        create: "\u65B0\u5EFA\u5DE5\u4F5C\u533A",
-        search: "\u641C\u7D22\u6807\u9898\u3001\u6807\u8BC6\u3001\u76EE\u5F55\u4E0E\u63CF\u8FF0",
-        refresh: "\u5237\u65B0",
+        title: "工作区",
+        hint: "目录只保存与回显，不校验是否存在；任务数可点开记录页",
+        create: "新建工作区",
+        search: "搜索标题、标识、目录与描述",
+        refresh: "刷新",
         count: function(n) {
-          return "\u5171 " + n + " \u4E2A";
+          return "共 " + n + " 个";
         },
         match: function(n) {
-          return "\u5339\u914D " + n + " \u4E2A";
+          return "匹配 " + n + " 个";
         },
         tasks: function(n) {
-          return n + " \u4E2A\u4EFB\u52A1";
+          return n + " 个任务";
         },
-        noDir: "\u672A\u8BBE\u7F6E\u76EE\u5F55",
-        edit: "\u7F16\u8F91",
-        del: "\u5220\u9664",
-        cancel: "\u53D6\u6D88",
-        confirm: "\u786E\u8BA4\u5220\u9664",
-        empty: "\u8FD8\u6CA1\u6709\u5DE5\u4F5C\u533A\u3002\u65B0\u5EFA\u4E00\u4E2A\uFF0C\u5C31\u80FD\u5728\u4EFB\u52A1\u91CC\u5173\u8054\u672C\u673A\u4F1A\u8BDD\u76EE\u5F55\u3002",
-        noMatch: "\u6CA1\u6709\u5339\u914D\u7684\u5DE5\u4F5C\u533A\u3002",
-        loading: "\u6B63\u5728\u8BFB\u53D6\u5DE5\u4F5C\u533A\u2026",
-        error: "\u5DE5\u4F5C\u533A\u52A0\u8F7D\u5931\u8D25",
-        retry: "\u91CD\u8BD5",
-        formCreate: "\u65B0\u5EFA\u5DE5\u4F5C\u533A",
-        formEdit: "\u7F16\u8F91\u5DE5\u4F5C\u533A",
-        fTitle: "\u6807\u9898 *",
-        fName: "\u6807\u8BC6\uFF08\u53EF\u7A7A\uFF09",
-        fDir: "\u76EE\u5F55\uFF08\u672C\u673A\u7EDD\u5BF9\u8DEF\u5F84\uFF0C\u53EF\u7A7A\uFF09",
-        fDesc: "\u63CF\u8FF0\uFF08\u53EF\u7A7A\uFF09",
-        save: "\u4FDD\u5B58",
-        titleRequired: "\u6807\u9898\u4E0D\u80FD\u4E3A\u7A7A",
-        dirInvalid: "\u76EE\u5F55\u5FC5\u987B\u662F\u672C\u673A\u7EDD\u5BF9\u8DEF\u5F84\uFF08/ \u6216 X:\\\uFF09",
-        created: "\u5DF2\u521B\u5EFA\u5DE5\u4F5C\u533A",
-        updated: "\u5DF2\u66F4\u65B0\u5DE5\u4F5C\u533A",
-        removed: "\u5DF2\u5220\u9664\u5DE5\u4F5C\u533A",
+        noDir: "未设置目录",
+        edit: "编辑",
+        del: "删除",
+        cancel: "取消",
+        confirm: "确认删除",
+        empty: "还没有工作区。新建一个，就能在任务里关联本机会话目录。",
+        noMatch: "没有匹配的工作区。",
+        loading: "正在读取工作区…",
+        error: "工作区加载失败",
+        retry: "重试",
+        formCreate: "新建工作区",
+        formEdit: "编辑工作区",
+        fTitle: "标题 *",
+        fName: "标识（可空）",
+        fDir: "目录（本机绝对路径，可空）",
+        fDesc: "描述（可空）",
+        save: "保存",
+        titleRequired: "标题不能为空",
+        dirInvalid: "目录必须是本机绝对路径（/ 或 X:\\）",
+        created: "已创建工作区",
+        updated: "已更新工作区",
+        removed: "已删除工作区",
         deleteWithTasks: function(title, n) {
-          return "\u5220\u9664\u300C" + title + "\u300D\uFF1F\u5B83\u5173\u8054\u4E86 " + n + " \u4E2A\u4EFB\u52A1\uFF0C\u5220\u9664\u540E\u8FD9\u4E9B\u4EFB\u52A1\u4F1A\u89E3\u9664\u5173\u8054\uFF0C\u4EFB\u52A1\u672C\u8EAB\u4E0D\u4F1A\u88AB\u5220\u9664\u3002";
+          return "删除「" + title + "」？它关联了 " + n + " 个任务，删除后这些任务会解除关联，任务本身不会被删除。";
         },
         deletePlain: function(title) {
-          return "\u5220\u9664\u300C" + title + "\u300D\uFF1F\u6B64\u64CD\u4F5C\u4E0D\u53EF\u64A4\u9500\u3002";
+          return "删除「" + title + "」？此操作不可撤销。";
         },
-        openTasks: "\u5728\u8BB0\u5F55\u9875\u67E5\u770B\u8BE5\u5DE5\u4F5C\u533A\u7684\u4EFB\u52A1"
+        openTasks: "在记录页查看该工作区的任务"
       },
       en: {
         title: "Workspaces",
@@ -5111,7 +5111,7 @@ var require_copy2 = __commonJS({
         confirm: "Confirm delete",
         empty: "No workspaces yet. Create one to link local session directories to tasks.",
         noMatch: "No matching workspaces.",
-        loading: "Loading workspaces\u2026",
+        loading: "Loading workspaces…",
         error: "Failed to load workspaces",
         retry: "Retry",
         formCreate: "New workspace",
@@ -5143,12 +5143,12 @@ var require_copy2 = __commonJS({
 var require_display_variants = __commonJS({
   "wb-shared:display-variants"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adisplay-variants \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：display-variants 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "display-variants")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 display-variants\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 display-variants，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["display-variants"];
@@ -5421,7 +5421,7 @@ var require_workspace_view = __commonJS({
           body = h(
             "div",
             { className: "wbt-err", role: "alert" },
-            h("div", null, t.error + "\uFF1A" + error),
+            h("div", null, t.error + "：" + error),
             h("button", { className: "wbt-btn", type: "button", onClick: reload }, icon("refresh"), t.retry)
           );
         } else if (!list.length) body = h("p", { className: "wbt-empty", role: "status" }, t.empty);
@@ -5463,7 +5463,7 @@ var require_workspace_view = __commonJS({
                 setQuery(e.target.value);
               }
             }),
-            busy ? null : h("span", { className: "wbt-ws-count", role: "status" }, keyword ? t.count(list.length) + " \xB7 " + t.match(shown.length) : t.count(list.length))
+            busy ? null : h("span", { className: "wbt-ws-count", role: "status" }, keyword ? t.count(list.length) + " · " + t.match(shown.length) : t.count(list.length))
           ),
           h(
             "div",
@@ -5495,12 +5495,12 @@ var require_workspace_view = __commonJS({
 var require_description = __commonJS({
   "wb-shared:description"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adescription \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：description 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "description")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 description\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 description，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["description"];
@@ -5511,12 +5511,12 @@ var require_description = __commonJS({
 var require_visual_tokens = __commonJS({
   "wb-shared:visual-tokens"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Avisual-tokens \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：visual-tokens 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "visual-tokens")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 visual-tokens\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 visual-tokens，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["visual-tokens"];
@@ -5527,12 +5527,12 @@ var require_visual_tokens = __commonJS({
 var require_scroll_strip = __commonJS({
   "wb-shared:scroll-strip"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Ascroll-strip \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：scroll-strip 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "scroll-strip")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 scroll-strip\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 scroll-strip，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["scroll-strip"];
@@ -5710,12 +5710,12 @@ var require_narrow_v2_styles = __commonJS({
 var require_filter_checklist_styles = __commonJS({
   "wb-shared:filter-checklist-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Afilter-checklist-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：filter-checklist-styles 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "filter-checklist-styles")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 filter-checklist-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 filter-checklist-styles，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["filter-checklist-styles"];
@@ -5726,12 +5726,12 @@ var require_filter_checklist_styles = __commonJS({
 var require_switch = __commonJS({
   "wb-shared:switch"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aswitch \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：switch 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "switch")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 switch\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 switch，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["switch"];
@@ -5742,12 +5742,12 @@ var require_switch = __commonJS({
 var require_icon_toggle = __commonJS({
   "wb-shared:icon-toggle"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aicon-toggle \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：icon-toggle 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "icon-toggle")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 icon-toggle\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 icon-toggle，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["icon-toggle"];
@@ -5758,12 +5758,12 @@ var require_icon_toggle = __commonJS({
 var require_number_field = __commonJS({
   "wb-shared:number-field"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Anumber-field \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：number-field 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "number-field")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 number-field\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 number-field，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["number-field"];
@@ -5774,12 +5774,12 @@ var require_number_field = __commonJS({
 var require_stepper = __commonJS({
   "wb-shared:stepper"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Astepper \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：stepper 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "stepper")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 stepper\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 stepper，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["stepper"];
@@ -5790,12 +5790,12 @@ var require_stepper = __commonJS({
 var require_staged_dialog = __commonJS({
   "wb-shared:staged-dialog"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Astaged-dialog \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：staged-dialog 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "staged-dialog")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 staged-dialog\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 staged-dialog，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["staged-dialog"];
@@ -5806,12 +5806,12 @@ var require_staged_dialog = __commonJS({
 var require_disclosure_styles = __commonJS({
   "wb-shared:disclosure-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adisclosure-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：disclosure-styles 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "disclosure-styles")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 disclosure-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 disclosure-styles，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["disclosure-styles"];
@@ -5822,12 +5822,12 @@ var require_disclosure_styles = __commonJS({
 var require_sheet = __commonJS({
   "wb-shared:sheet"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Asheet \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：sheet 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "sheet")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 sheet\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 sheet，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["sheet"];
@@ -5838,12 +5838,12 @@ var require_sheet = __commonJS({
 var require_card_list = __commonJS({
   "wb-shared:card-list"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Acard-list \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：card-list 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "card-list")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 card-list\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 card-list，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["card-list"];
@@ -5854,12 +5854,12 @@ var require_card_list = __commonJS({
 var require_sticky_bar = __commonJS({
   "wb-shared:sticky-bar"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Asticky-bar \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：sticky-bar 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "sticky-bar")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 sticky-bar\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 sticky-bar，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["sticky-bar"];
@@ -6616,12 +6616,12 @@ var require_highlight2 = __commonJS({
 var require_markdown = __commonJS({
   "wb-shared:markdown"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Amarkdown \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：markdown 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "markdown")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 markdown\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 markdown，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["markdown"];
@@ -6632,12 +6632,12 @@ var require_markdown = __commonJS({
 var require_body_toggle = __commonJS({
   "wb-shared:body-toggle"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Abody-toggle \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：body-toggle 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "body-toggle")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 body-toggle\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 body-toggle，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["body-toggle"];
@@ -6655,12 +6655,12 @@ var require_body_mode = __commonJS({
 var require_body_id = __commonJS({
   "wb-shared:body-id"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Abody-id \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：body-id 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "body-id")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 body-id\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 body-id，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["body-id"];
@@ -6789,7 +6789,7 @@ var require_task_item = __commonJS({
         var line1 = h(
           "div",
           { className: "wbt-line1" },
-          openLike ? h("span", { className: "wbt-prio " + pClass(task.priority), children: "P" + task.priority }) : h("span", { className: "wbt-prio low", title: t.priority + " 0", children: "\u2014" }),
+          openLike ? h("span", { className: "wbt-prio " + pClass(task.priority), children: "P" + task.priority }) : h("span", { className: "wbt-prio low", title: t.priority + " 0", children: "—" }),
           h("span", { className: "wbt-badge " + st.cls, children: stName }),
           titleNode
         );
@@ -6809,7 +6809,7 @@ var require_task_item = __commonJS({
         });
         var wsList = Array.isArray(task.workspaces) ? task.workspaces : [];
         var wsBlock = wsList.length ? h("div", { className: "wbt-wschips", key: "workspaces" }, wsList.map(function(w) {
-          return h("span", { className: "wbt-wschip wbt-wschip-ro", key: String(w.id), title: w.dir || "" }, (w.dir ? "" : "\u25E6 ") + (w.title || w.id));
+          return h("span", { className: "wbt-wschip wbt-wschip-ro", key: String(w.id), title: w.dir || "" }, (w.dir ? "" : "◦ ") + (w.title || w.id));
         })) : null;
         var metaBlock = meta.length ? h("div", { className: "wbt-foot", key: "meta" }, h("div", { className: "wbt-meta" }, meta)) : null;
         var pathBlock = task.path && task.path.length ? h("div", { className: "wbt-taskpath", key: "path" }, h(PathCrumbs, { path: task.path, t, onPick: props.onPathPick })) : null;
@@ -6821,7 +6821,7 @@ var require_task_item = __commonJS({
           onClick: function(e) {
             e.stopPropagation();
           }
-        }, t.taskId + " \xB7 " + String(task.id)) : null;
+        }, t.taskId + " · " + String(task.id)) : null;
         return h(
           "div",
           { className: cx("wbt-item", String(task.status) === "1" && "closed") },
@@ -6848,12 +6848,12 @@ var require_task_item = __commonJS({
 var require_filter_checklist = __commonJS({
   "wb-shared:filter-checklist"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Afilter-checklist \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：filter-checklist 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "filter-checklist")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 filter-checklist\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 filter-checklist，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["filter-checklist"];
@@ -6865,57 +6865,57 @@ var require_timeline_copy = __commonJS({
   "packages/addons/tasks/client/timeline/timeline-copy.cjs"(exports2, module2) {
     "use strict";
     var english = {
-      "\u5173\u95ED": "Close",
-      "\u6210\u5458": "Members",
-      "\u79FB\u51FA\u5F53\u524D\u4EFB\u52A1": "Remove current task",
-      "\u786E\u8BA4\u79FB\u51FA\u4EFB\u52A1\uFF1F": "Remove this task from the timeline?",
-      "\u4EC5\u89E3\u9664\u5173\u8054\uFF0C\u4EFB\u52A1\u4ECD\u4FDD\u7559\u3002": "Only the association is removed. The task is kept.",
-      "\u786E\u8BA4\u79FB\u51FA": "Confirm removal",
-      "\u5C55\u5F00\u63CF\u8FF0": "Expand description",
-      "\u6536\u8D77\u63CF\u8FF0": "Collapse description",
-      "\u6309\u53D1\u5E03\u65F6\u95F4\u6B63\u5E8F\u6392\u5217": "Oldest publication first",
-      "\u6309\u53D1\u5E03\u65F6\u95F4\u6B63\u5E8F\u6392\u5217\uFF0C\u70B9\u51FB\u4EFB\u52A1\u6253\u5F00\u9884\u89C8": "Oldest publication first. Click a task to open a preview.",
-      "\u65B0\u5EFA\u65F6\u95F4\u7EBF\u6216\u9009\u62E9\u5DF2\u6709\u65F6\u95F4\u7EBF\uFF0C\u5C06\u76F8\u5173\u4EFB\u52A1\u96C6\u4E2D\u67E5\u770B\u3002": "Create or choose a timeline to view related tasks together.",
-      "\u5176\u4ED6\u65F6\u95F4\u7EBF": "Other timelines",
-      "\u8BF7\u9009\u62E9\u5DF2\u6709\u65F6\u95F4\u7EBF\uFF1B\u65E0\u5339\u914D\u65F6\u53EF\u65B0\u5EFA": "Choose a timeline, or create one if there is no match",
-      "\u641C\u7D22\u5DF2\u6709\u65F6\u95F4\u7EBF": "Search existing timelines",
-      "\u9009\u62E9\u5DF2\u6709\u65F6\u95F4\u7EBF": "Choose an existing timeline",
-      "\u4E0D\u5173\u8054\u65F6\u95F4\u7EBF": "No timeline",
-      "\u5DF2\u9009\u65F6\u95F4\u7EBF": "Selected timeline",
-      "\u672A\u547D\u540D\u65F6\u95F4\u7EBF": "Untitled timeline",
-      " \u4E2A\u4EFB\u52A1": " tasks",
-      "\u4E0A\u4E00\u9875": "Previous page",
-      "\u4E0B\u4E00\u9875": "Next page",
-      "\u91CD\u8BD5": "Retry",
-      "\u7F16\u8F91\u65F6\u95F4\u7EBF": "Edit timeline",
-      "\u65B0\u5EFA\u65F6\u95F4\u7EBF": "New timeline",
-      "\u65F6\u95F4\u7EBF\u6807\u9898": "Timeline title",
-      "\u65F6\u95F4\u7EBF\u63CF\u8FF0": "Timeline description",
-      "\u53D6\u6D88": "Cancel",
-      "\u4FDD\u5B58\u4E2D\u2026": "Saving\u2026",
-      "\u4FDD\u5B58\u65F6\u95F4\u7EBF": "Save timeline",
-      "\u4EFB\u52A1\u65F6\u95F4\u7EBF": "Task timeline",
-      "\u52A0\u8F7D\u4E2D\u2026": "Loading\u2026",
-      "\u6682\u65E0\u63CF\u8FF0": "No description",
-      "\u79FB\u51FA\u65F6\u95F4\u7EBF": "Remove from timeline",
-      "\u6DFB\u52A0\u65B0\u4EFB\u52A1": "Add a new task",
-      "\u6682\u65E0\u53EF\u663E\u793A\u6210\u5458": "No visible members",
-      "\u6CA1\u6709\u5173\u8054\u65F6\u95F4\u7EBF": "No associated timeline",
-      "\u5173\u8054\u6240\u9009\u65F6\u95F4\u7EBF": "Associate selected timeline",
-      "\u6DFB\u52A0\u5DF2\u6709\u4EFB\u52A1": "Add existing tasks",
-      "\u9009\u4E2D\u7684\u4EFB\u52A1\u5C06\u5173\u8054\u5230\u6B64\u65F6\u95F4\u7EBF\uFF1B\u539F\u6709\u5173\u8054\u4F1A\u88AB\u66FF\u6362\u3002": "Selected tasks will join this timeline, replacing any existing association.",
-      "\u641C\u7D22\u5DF2\u6709\u4EFB\u52A1": "Search existing tasks",
-      "\u5173\u8054\u4EFB\u52A1 (": "Associate tasks (",
-      "\u590D\u5236 ID": "Copy ID",
-      "\u5220\u9664\u65F6\u95F4\u7EBF": "Delete timeline",
-      "\u5220\u9664\u65F6\u95F4\u7EBF\u5C06\u79FB\u51FA\u5168\u90E8\u6210\u5458\uFF0C\u4FDD\u7559\u4EFB\u52A1\u53CA\u91CD\u542F\u94FE\u3002": "Deleting this timeline detaches all members. Tasks and restart chains are preserved.",
-      "\u53D6\u6D88\u5220\u9664": "Cancel deletion",
-      "\u786E\u8BA4\u5220\u9664\u65F6\u95F4\u7EBF": "Confirm timeline deletion",
-      "\u8BF7\u5148\u624B\u52A8\u5EFA\u7ACB\u5E76\u5173\u8054\u65F6\u95F4\u7EBF\uFF0C\u518D\u91CD\u542F": "Manually create and associate a timeline before restarting",
-      "\u8BF7\u9009\u62E9\u5DF2\u6709\u65F6\u95F4\u7EBF": "Choose an existing timeline",
-      "\u5411\u5DF2\u6709\u65F6\u95F4\u7EBF\u6DFB\u52A0\u4EFB\u52A1": "Add a task to an existing timeline",
-      " \xB7 \u81EA\u52A8\u7EE7\u627F\u539F\u65F6\u95F4\u7EBF": " \xB7 Inherits the original timeline",
-      "\u9009\u62E9\u5DF2\u6709\u65F6\u95F4\u7EBF\uFF08\u542B\u7A7A\u7EBF\u548C\u5355\u6210\u5458\u7EBF\uFF09": "Choose an existing timeline (including empty and single-task timelines)"
+      "关闭": "Close",
+      "成员": "Members",
+      "移出当前任务": "Remove current task",
+      "确认移出任务？": "Remove this task from the timeline?",
+      "仅解除关联，任务仍保留。": "Only the association is removed. The task is kept.",
+      "确认移出": "Confirm removal",
+      "展开描述": "Expand description",
+      "收起描述": "Collapse description",
+      "按发布时间正序排列": "Oldest publication first",
+      "按发布时间正序排列，点击任务打开预览": "Oldest publication first. Click a task to open a preview.",
+      "新建时间线或选择已有时间线，将相关任务集中查看。": "Create or choose a timeline to view related tasks together.",
+      "其他时间线": "Other timelines",
+      "请选择已有时间线；无匹配时可新建": "Choose a timeline, or create one if there is no match",
+      "搜索已有时间线": "Search existing timelines",
+      "选择已有时间线": "Choose an existing timeline",
+      "不关联时间线": "No timeline",
+      "已选时间线": "Selected timeline",
+      "未命名时间线": "Untitled timeline",
+      " 个任务": " tasks",
+      "上一页": "Previous page",
+      "下一页": "Next page",
+      "重试": "Retry",
+      "编辑时间线": "Edit timeline",
+      "新建时间线": "New timeline",
+      "时间线标题": "Timeline title",
+      "时间线描述": "Timeline description",
+      "取消": "Cancel",
+      "保存中…": "Saving…",
+      "保存时间线": "Save timeline",
+      "任务时间线": "Task timeline",
+      "加载中…": "Loading…",
+      "暂无描述": "No description",
+      "移出时间线": "Remove from timeline",
+      "添加新任务": "Add a new task",
+      "暂无可显示成员": "No visible members",
+      "没有关联时间线": "No associated timeline",
+      "关联所选时间线": "Associate selected timeline",
+      "添加已有任务": "Add existing tasks",
+      "选中的任务将关联到此时间线；原有关联会被替换。": "Selected tasks will join this timeline, replacing any existing association.",
+      "搜索已有任务": "Search existing tasks",
+      "关联任务 (": "Associate tasks (",
+      "复制 ID": "Copy ID",
+      "删除时间线": "Delete timeline",
+      "删除时间线将移出全部成员，保留任务及重启链。": "Deleting this timeline detaches all members. Tasks and restart chains are preserved.",
+      "取消删除": "Cancel deletion",
+      "确认删除时间线": "Confirm timeline deletion",
+      "请先手动建立并关联时间线，再重启": "Manually create and associate a timeline before restarting",
+      "请选择已有时间线": "Choose an existing timeline",
+      "向已有时间线添加任务": "Add a task to an existing timeline",
+      " · 自动继承原时间线": " · Inherits the original timeline",
+      "选择已有时间线（含空线和单成员线）": "Choose an existing timeline (including empty and single-task timelines)"
     };
     module2.exports = function(t) {
       return function(text) {
@@ -6931,7 +6931,7 @@ var require_timeline_controls = __commonJS({
     "use strict";
     var createOverlay = require_overlay();
     function result(r) {
-      if (!r || !r.ok) throw Error(r && r.error || "\u8BF7\u6C42\u5931\u8D25");
+      if (!r || !r.ok) throw Error(r && r.error || "请求失败");
       return r.result;
     }
     module2.exports = function(React) {
@@ -6941,7 +6941,7 @@ var require_timeline_controls = __commonJS({
         dialogClass: "wbt-modal",
         ariaLabelOf: function(p) {
           var tr = require_timeline_copy()(p.t);
-          return p.item ? tr("\u7F16\u8F91\u65F6\u95F4\u7EBF") : tr("\u65B0\u5EFA\u65F6\u95F4\u7EBF");
+          return p.item ? tr("编辑时间线") : tr("新建时间线");
         },
         // 表单弹窗点遮罩容易误关，保持原有行为：只有 Esc 与取消按钮关闭。
         closeOnMask: false
@@ -7042,10 +7042,10 @@ var require_timeline_controls = __commonJS({
           h(
             "label",
             { className: "wbt-field" },
-            tr("\u641C\u7D22\u5DF2\u6709\u65F6\u95F4\u7EBF"),
+            tr("搜索已有时间线"),
             h("input", {
               className: "wbt-input",
-              "aria-label": tr("\u641C\u7D22\u5DF2\u6709\u65F6\u95F4\u7EBF"),
+              "aria-label": tr("搜索已有时间线"),
               value: query,
               onChange: function(e) {
                 setQuery(e.target.value);
@@ -7053,30 +7053,30 @@ var require_timeline_controls = __commonJS({
               }
             })
           ),
-          h("div", { className: "wbt-picker-selected", role: "status" }, p.value ? tr("\u5DF2\u9009\u65F6\u95F4\u7EBF") + "\uFF1A" + (p.title || p.value) : tr("\u5C1A\u672A\u9009\u62E9\u65F6\u95F4\u7EBF")),
+          h("div", { className: "wbt-picker-selected", role: "status" }, p.value ? tr("已选时间线") + "：" + (p.title || p.value) : tr("尚未选择时间线")),
           h(
             "div",
-            { ref: list, className: "wbt-picker-list", role: "listbox", "aria-label": tr("\u9009\u62E9\u5DF2\u6709\u65F6\u95F4\u7EBF"), "aria-busy": busy ? "true" : "false", onKeyDown, onScroll },
-            busy ? h("p", { className: "wbt-picker-note" }, tr("\u52A0\u8F7D\u4E2D\u2026")) : null,
+            { ref: list, className: "wbt-picker-list", role: "listbox", "aria-label": tr("选择已有时间线"), "aria-busy": busy ? "true" : "false", onKeyDown, onScroll },
+            busy ? h("p", { className: "wbt-picker-note" }, tr("加载中…")) : null,
             error ? h("div", { className: "wbt-picker-note wbt-err", role: "alert" }, error, h("button", { type: "button", className: "wbt-btn", onClick: function() {
               setRetry(retry + 1);
-            } }, tr("\u91CD\u8BD5"))) : null,
-            !busy && !error && !rows.length ? h("p", { className: "wbt-picker-note" }, query ? tr("\u6CA1\u6709\u5339\u914D\u7684\u65F6\u95F4\u7EBF\uFF0C\u53EF\u5728\u4E0B\u65B9\u65B0\u5EFA\u3002") : tr("\u6682\u65E0\u65F6\u95F4\u7EBF\uFF0C\u53EF\u5728\u4E0B\u65B9\u65B0\u5EFA\u3002")) : null,
+            } }, tr("重试"))) : null,
+            !busy && !error && !rows.length ? h("p", { className: "wbt-picker-note" }, query ? tr("没有匹配的时间线，可在下方新建。") : tr("暂无时间线，可在下方新建。")) : null,
             !busy && !error ? rows.map(function(row, index) {
               var id = row.timelineId || row.timelineKey, selected = id === p.value;
               return h(
                 "button",
-                { key: id, type: "button", role: "option", "aria-selected": selected ? "true" : "false", "data-id": id, title: row.title || tr("\u672A\u547D\u540D\u65F6\u95F4\u7EBF"), tabIndex: index === active ? 0 : -1, className: "wbt-picker-opt" + (selected ? " selected" : ""), onMouseEnter: function() {
+                { key: id, type: "button", role: "option", "aria-selected": selected ? "true" : "false", "data-id": id, title: row.title || tr("未命名时间线"), tabIndex: index === active ? 0 : -1, className: "wbt-picker-opt" + (selected ? " selected" : ""), onMouseEnter: function() {
                   setActive(index);
                 }, onClick: function() {
                   choose(row);
                 } },
-                h("span", { className: "wbt-picker-opt-title" }, row.title || tr("\u672A\u547D\u540D\u65F6\u95F4\u7EBF")),
-                h("span", { className: "wbt-picker-opt-count" }, row.taskCount + tr(" \u4E2A\u4EFB\u52A1"))
+                h("span", { className: "wbt-picker-opt-title" }, row.title || tr("未命名时间线")),
+                h("span", { className: "wbt-picker-opt-count" }, row.taskCount + tr(" 个任务"))
               );
             }) : null,
-            more ? h("p", { className: "wbt-picker-note" }, tr("\u52A0\u8F7D\u66F4\u591A\u2026")) : null,
-            !busy && !error && rows.length && page >= pages ? h("p", { className: "wbt-picker-note" }, tr("\u5DF2\u5230\u6700\u540E\u4E00\u6761")) : null
+            more ? h("p", { className: "wbt-picker-note" }, tr("加载更多…")) : null,
+            !busy && !error && rows.length && page >= pages ? h("p", { className: "wbt-picker-note" }, tr("已到最后一条")) : null
           )
         );
       }
@@ -7105,15 +7105,15 @@ var require_timeline_controls = __commonJS({
         return h(
           EditorOverlay,
           { onClose: p.onClose, closeOnEscape: !busy, closeOnMask: false, autoFocus: false },
-          h("div", { className: "wbt-modal-head" }, h("h3", null, item ? tr("\u7F16\u8F91\u65F6\u95F4\u7EBF") : tr("\u65B0\u5EFA\u65F6\u95F4\u7EBF"))),
-          h("label", { className: "wbt-field" }, tr("\u65F6\u95F4\u7EBF\u6807\u9898"), h("input", { className: "wbt-input", autoFocus: true, value: title, placeholder: tr("\u672A\u547D\u540D\u65F6\u95F4\u7EBF"), onChange: function(e) {
+          h("div", { className: "wbt-modal-head" }, h("h3", null, item ? tr("编辑时间线") : tr("新建时间线"))),
+          h("label", { className: "wbt-field" }, tr("时间线标题"), h("input", { className: "wbt-input", autoFocus: true, value: title, placeholder: tr("未命名时间线"), onChange: function(e) {
             setTitle(e.target.value);
           } })),
-          h("label", { className: "wbt-field" }, tr("\u65F6\u95F4\u7EBF\u63CF\u8FF0"), h("textarea", { className: "wbt-textarea", value: description, onChange: function(e) {
+          h("label", { className: "wbt-field" }, tr("时间线描述"), h("textarea", { className: "wbt-textarea", value: description, onChange: function(e) {
             setDescription(e.target.value);
           } })),
           error ? h("p", { role: "alert", className: "wbt-err" }, error) : null,
-          h("div", { className: "wbt-modal-foot" }, h("button", { className: "wbt-btn", disabled: busy, onClick: p.onClose }, tr("\u53D6\u6D88")), h("button", { className: "wbt-btn primary", disabled: busy, onClick: save }, busy ? tr("\u4FDD\u5B58\u4E2D\u2026") : tr("\u4FDD\u5B58\u65F6\u95F4\u7EBF")))
+          h("div", { className: "wbt-modal-foot" }, h("button", { className: "wbt-btn", disabled: busy, onClick: p.onClose }, tr("取消")), h("button", { className: "wbt-btn primary", disabled: busy, onClick: save }, busy ? tr("保存中…") : tr("保存时间线")))
         );
       }
       return { Picker, Editor, result };
@@ -7127,8 +7127,8 @@ var require_workspace_select = __commonJS({
     module2.exports = function createWorkspaceSelect(React) {
       var h = React.createElement;
       var COPY = {
-        zh: { label: "\u5DE5\u4F5C\u533A", empty: "\u672A\u5173\u8054\u5DE5\u4F5C\u533A", search: "\u641C\u7D22\u5DE5\u4F5C\u533A", none: "\u6CA1\u6709\u5339\u914D\u7684\u5DE5\u4F5C\u533A", createHint: "\u65B0\u5EFA\u5DE5\u4F5C\u533A", title: "\u6807\u9898", dir: "\u76EE\u5F55\uFF08\u672C\u673A\u7EDD\u5BF9\u8DEF\u5F84\uFF0C\u53EF\u7A7A\uFF09", desc: "\u63CF\u8FF0\uFF08\u53EF\u7A7A\uFF09", create: "\u521B\u5EFA\u5E76\u5173\u8054", cancel: "\u53D6\u6D88", loading: "\u52A0\u8F7D\u4E2D\u2026", fail: "\u5DE5\u4F5C\u533A\u5217\u8868\u52A0\u8F7D\u5931\u8D25", remove: "\u79FB\u9664", dirInvalid: "\u76EE\u5F55\u5FC5\u987B\u662F\u672C\u673A\u7EDD\u5BF9\u8DEF\u5F84\uFF08/ \u6216 X:\\\uFF09" },
-        en: { label: "Workspaces", empty: "No workspace", search: "Search workspaces", none: "No matching workspace", createHint: "New workspace", title: "Title", dir: "Directory (absolute local path, optional)", desc: "Description (optional)", create: "Create and link", cancel: "Cancel", loading: "Loading\u2026", fail: "Failed to load workspaces", remove: "Remove", dirInvalid: "Directory must be an absolute local path (/ or X:\\)" }
+        zh: { label: "工作区", empty: "未关联工作区", search: "搜索工作区", none: "没有匹配的工作区", createHint: "新建工作区", title: "标题", dir: "目录（本机绝对路径，可空）", desc: "描述（可空）", create: "创建并关联", cancel: "取消", loading: "加载中…", fail: "工作区列表加载失败", remove: "移除", dirInvalid: "目录必须是本机绝对路径（/ 或 X:\\）" },
+        en: { label: "Workspaces", empty: "No workspace", search: "Search workspaces", none: "No matching workspace", createHint: "New workspace", title: "Title", dir: "Directory (absolute local path, optional)", desc: "Description (optional)", create: "Create and link", cancel: "Cancel", loading: "Loading…", fail: "Failed to load workspaces", remove: "Remove", dirInvalid: "Directory must be an absolute local path (/ or X:\\)" }
       };
       function text(lang, key) {
         return (COPY[lang] || COPY.zh)[key];
@@ -7221,7 +7221,7 @@ var require_workspace_select = __commonJS({
                 h("span", null, w.title || id),
                 h("button", { type: "button", className: "wbt-icon", "aria-label": t("remove") + " " + (w.title || id), onClick: function() {
                   toggle(id);
-                } }, "\xD7")
+                } }, "×")
               );
             }) : h("span", { className: "wbt-hint" }, t("empty"))
           ),
@@ -7252,13 +7252,13 @@ var require_workspace_select = __commonJS({
                   "span",
                   { className: "wbt-wsopt-title" },
                   h("span", { className: "wbt-wsopt-name" }, w.title || id),
-                  on ? h("span", { className: "wbt-wsopt-check", "aria-hidden": true }, "\u2713") : null
+                  on ? h("span", { className: "wbt-wsopt-check", "aria-hidden": true }, "✓") : null
                 ),
                 h(
                   "span",
                   { className: "wbt-wsopt-meta" },
                   h("span", { className: "wbt-wsopt-count" }, String(w.taskCount || 0)),
-                  w.dir ? h("code", { title: w.dir }, w.dir) : h("span", null, "\u2014")
+                  w.dir ? h("code", { title: w.dir }, w.dir) : h("span", null, "—")
                 )
               );
             })
@@ -7310,11 +7310,11 @@ var require_difficulty_field = __commonJS({
       var Disclosure = require_disclosure().createDisclosure(React).Disclosure;
       return function difficultyField(t, value, onChange, id, lang) {
         var n = Number(value) || 0, full = Math.floor(n), half = n - full >= 0.5;
-        var stars = "\u2605".repeat(full) + (half ? "\u2BEA" : "") + "\u2606".repeat(Math.max(0, 5 - full - (half ? 1 : 0)));
+        var stars = "★".repeat(full) + (half ? "⯪" : "") + "☆".repeat(Math.max(0, 5 - full - (half ? 1 : 0)));
         return h(
           "div",
           { className: "wbt-field full" },
-          h("span", { className: "wbt-field-label" }, t.difficulty + " (0\u20135)"),
+          h("span", { className: "wbt-field-label" }, t.difficulty + " (0–5)"),
           h(
             "div",
             { className: "wbt-row" },
@@ -7370,21 +7370,21 @@ var require_ownership = __commonJS({
       });
       if (!path || path.length > limits.PATH_LEN_MAX || parts.length > limits.PATH_MAX || parts.some(function(s) {
         return !s || s === "." || s === ".." || s.length > limits.NAME_MAX;
-      })) return { error: "\u8BF7\u8F93\u5165\u76F8\u5BF9\u4E8E\u6839\u7684\u6709\u6548\u8DEF\u5F84\uFF1B\u6BCF\u6BB5 1\u2013" + limits.NAME_MAX + " \u5B57\u7B26\uFF0C\u6700\u591A " + limits.PATH_MAX + " \u6BB5\u3001\u603B\u957F " + limits.PATH_LEN_MAX + " \u5B57\u7B26\uFF0C\u4E0D\u542B\u9996\u5C3E\u659C\u6760\u3002", nodes: [] };
+      })) return { error: "请输入相对于根的有效路径；每段 1–" + limits.NAME_MAX + " 字符，最多 " + limits.PATH_MAX + " 段、总长 " + limits.PATH_LEN_MAX + " 字符，不含首尾斜杠。", nodes: [] };
       var roots = (tree || []).filter(function(n) {
         return String(n.type) === "2" && !n.deletedAt && !n.deleted_at;
       });
-      if (roots.length !== 1) return { error: "\u4EFB\u52A1\u6811\u7F3A\u5C11\u552F\u4E00\u6709\u6548\u6839\uFF0C\u8BF7\u5237\u65B0\u6216\u4FEE\u590D\u4EFB\u52A1\u6811\u540E\u91CD\u8BD5\u3002", nodes: [] };
+      if (roots.length !== 1) return { error: "任务树缺少唯一有效根，请刷新或修复任务树后重试。", nodes: [] };
       var level = roots[0].children || [], nodes = [], error = "";
       parts.forEach(function(name, i) {
         var matches = level.filter(function(n) {
           return n.name === name && !n.deletedAt && !n.deleted_at;
         });
         var type = i === parts.length - 1 ? "1" : "0", existing = matches[0];
-        if (matches.length > 1) error = "\u540C\u7EA7\u540D\u79F0\u5B58\u5728\u6B67\u4E49\uFF0C\u8BF7\u9009\u62E9\u5DF2\u6709\u4EFB\u52A1\u8868\u6216\u4FEE\u6B63\u8DEF\u5F84\u3002";
-        if (existing && String(existing.type) !== type) error = "\u8DEF\u5F84\u7C7B\u578B\u51B2\u7A81\uFF1A\u4E2D\u95F4\u8282\u70B9\u5FC5\u987B\u4E3A\u7EC4\uFF0C\u672B\u6BB5\u5FC5\u987B\u4E3A\u8868\uFF0C\u4E0D\u80FD\u5728\u8868\u4E0B\u5EFA\u8282\u70B9\u3002";
-        if (!existing && !String(descriptions[i] || "").trim()) error = error || "\u8BF7\u586B\u5199\u6BCF\u4E2A\u65B0\u8282\u70B9\u7684\u804C\u8D23\u63CF\u8FF0\u3002";
-        if (String(descriptions[i] || "").length > 2e3) error = "\u804C\u8D23\u63CF\u8FF0\u6700\u591A 2000 \u5B57\u3002";
+        if (matches.length > 1) error = "同级名称存在歧义，请选择已有任务表或修正路径。";
+        if (existing && String(existing.type) !== type) error = "路径类型冲突：中间节点必须为组，末段必须为表，不能在表下建节点。";
+        if (!existing && !String(descriptions[i] || "").trim()) error = error || "请填写每个新节点的职责描述。";
+        if (String(descriptions[i] || "").length > 2e3) error = "职责描述最多 2000 字。";
         nodes.push({ name, type, existing: !!existing });
         level = existing ? existing.children || [] : [];
       });
@@ -7397,7 +7397,7 @@ var require_ownership = __commonJS({
         return p.name || p;
       }).join(" / ") : "";
       if (!text) text = Array.isArray(task.tablePath) ? task.tablePath.join(" / ") : task.tablePath || task.tableName || "";
-      return (task.deduped || result && result.deduped ? "\u5DF2\u5B58\u5728" : "\u5DF2\u4FDD\u5B58") + (text ? " \xB7 \u5DF2\u653E\u5165 " + text : "") + "\uFF1B\u53EF\u5728\u7F16\u8F91\u4E2D\u7EA0\u6B63\u5F52\u5C5E";
+      return (task.deduped || result && result.deduped ? "已存在" : "已保存") + (text ? " · 已放入 " + text : "") + "；可在编辑中纠正归属";
     }
     module2.exports = { tables, preview, receipt };
   }
@@ -7491,8 +7491,8 @@ var require_table_picker = __commonJS({
           h("input", {
             ref: input,
             className: "wbt-input",
-            "aria-label": "\u641C\u7D22\u4EFB\u52A1\u8868\u540D\u79F0\u6216\u5B8C\u6574\u8DEF\u5F84",
-            placeholder: "\u641C\u7D22\u4EFB\u52A1\u8868\u540D\u79F0\u6216\u5B8C\u6574\u8DEF\u5F84",
+            "aria-label": "搜索任务表名称或完整路径",
+            placeholder: "搜索任务表名称或完整路径",
             value: query,
             role: "combobox",
             "aria-expanded": true,
@@ -7510,7 +7510,7 @@ var require_table_picker = __commonJS({
               ref: list,
               id: uid,
               role: "listbox",
-              "aria-label": "\u76EE\u6807\u4EFB\u52A1\u8868",
+              "aria-label": "目标任务表",
               tabIndex: 0,
               "aria-activedescendant": current ? optionId(current) : void 0,
               className: "wbt-batch-body"
@@ -7524,7 +7524,7 @@ var require_table_picker = __commonJS({
                   title: n.path,
                   id: table ? optionId(n) : void 0,
                   role: table ? "option" : "presentation",
-                  "aria-label": table ? n.name + "\uFF0C" + n.groupPath : void 0,
+                  "aria-label": table ? n.name + "，" + n.groupPath : void 0,
                   "aria-selected": table ? selected : void 0,
                   className: "wbt-bpick" + (!table ? " wbt-bgroup" : "") + (selected ? " on" : "") + (table && current && current.id === n.id ? " keyboard" : ""),
                   style: { paddingLeft: 2 + n.depth * 15 + "px", cursor: table ? "pointer" : "default" },
@@ -7533,25 +7533,25 @@ var require_table_picker = __commonJS({
                     props.onChange(n.id);
                   } : void 0
                 },
-                !table ? h("span", { "aria-hidden": true }, "\u25B8") : null,
+                !table ? h("span", { "aria-hidden": true }, "▸") : null,
                 h(
                   "span",
                   { className: "wbt-bpick-main" },
                   h("span", { className: "wbt-bpick-name" }, n.name),
-                  table && n.id === String(props.recommended) ? h("span", { className: "wbt-mhint" }, "\u5F53\u524D\u4E0A\u4E0B\u6587\u5EFA\u8BAE") : null
+                  table && n.id === String(props.recommended) ? h("span", { className: "wbt-mhint" }, "当前上下文建议") : null
                 ),
-                table ? h("span", { className: "wbt-bpick-check", "aria-hidden": true }, selected ? "\u2713" : "") : null
+                table ? h("span", { className: "wbt-bpick-check", "aria-hidden": true }, selected ? "✓" : "") : null
               );
             }),
-            !shown.length ? h("div", { className: "wbt-batch-empty" }, "\u6CA1\u6709\u5339\u914D\u7684\u4EFB\u52A1\u8868") : null
+            !shown.length ? h("div", { className: "wbt-batch-empty" }, "没有匹配的任务表") : null
           )),
           h("div", { className: "wbt-picker-detail", role: "status" }, picked ? h(
             React.Fragment,
             null,
-            h("div", null, "\u76EE\u6807\u4EFB\u52A1\u8868\uFF1A" + picked.path),
-            h("div", null, "\u804C\u8D23\uFF1A" + (picked.description || "\u6682\u65E0\u804C\u8D23\u63CF\u8FF0"))
-          ) : "\u8BF7\u5148\u9009\u62E9\u76EE\u6807\u4EFB\u52A1\u8868\uFF0C\u518D\u786E\u8BA4\u63D0\u4EA4\u3002"),
-          props.onClose ? h("button", { type: "button", className: "wbt-btn ghost", onClick: props.onClose }, "\u6536\u8D77\u9009\u62E9\u5668") : null
+            h("div", null, "目标任务表：" + picked.path),
+            h("div", null, "职责：" + (picked.description || "暂无职责描述"))
+          ) : "请先选择目标任务表，再确认提交。"),
+          props.onClose ? h("button", { type: "button", className: "wbt-btn ghost", onClick: props.onClose }, "收起选择器") : null
         );
       };
     };
@@ -7577,7 +7577,7 @@ var require_ownership_fields = __commonJS({
         return h(
           "div",
           null,
-          h("div", { className: "wbt-picker-detail" }, props.edit ? "\u5F53\u524D\u5F52\u5C5E\uFF1A" + props.current : "\u76EE\u6807\u4EFB\u52A1\u8868 *"),
+          h("div", { className: "wbt-picker-detail" }, props.edit ? "当前归属：" + props.current : "目标任务表 *"),
           props.form.newPath ? null : h(Picker, {
             tree: props.tree,
             value: props.form.tableId,
@@ -7590,11 +7590,11 @@ var require_ownership_fields = __commonJS({
           chosen ? h(
             "div",
             { className: "wbt-picker-detail", role: "status" },
-            (props.edit ? "\u5C06\u79FB\u52A8\u5230\uFF1A" : "\u5DF2\u9009\u62E9\uFF1A") + chosen.path,
+            (props.edit ? "将移动到：" : "已选择：") + chosen.path,
             props.edit ? h("button", { type: "button", className: "wbt-btn ghost", onClick: function() {
               props.set("tableId", "");
-            } }, "\u64A4\u9500\uFF0C\u4FDD\u7559\u539F\u4F4D") : null
-          ) : h("div", { className: "wbt-mhint" }, props.edit ? "\u672A\u66F4\u6362\uFF0C\u4FDD\u7559\u5F53\u524D\u5F52\u5C5E\u3002" : props.form.newPath ? "\u8BF7\u786E\u8BA4\u65B0\u5EFA\u8DEF\u5F84\u3002" : "\u8BF7\u5148\u9009\u62E9\u76EE\u6807\u4EFB\u52A1\u8868\uFF0C\u518D\u786E\u8BA4\u63D0\u4EA4\u3002")
+            } }, "撤销，保留原位") : null
+          ) : h("div", { className: "wbt-mhint" }, props.edit ? "未更换，保留当前归属。" : props.form.newPath ? "请确认新建路径。" : "请先选择目标任务表，再确认提交。")
         );
       }
       return function fields(props) {
@@ -7607,7 +7607,7 @@ var require_ownership_fields = __commonJS({
           !props.edit ? h(SW.Switch, {
             h,
             checked: !!form.newPath,
-            label: "\u6CA1\u6709\u5408\u9002\u7684\u8868\uFF1F\u65B0\u5EFA\u8282\u70B9",
+            label: "没有合适的表？新建节点",
             onChange: function(next) {
               props.setMany({ newPath: next, tableId: "", confirmed: false });
             }
@@ -7615,24 +7615,24 @@ var require_ownership_fields = __commonJS({
           form.newPath ? h(
             "div",
             null,
-            h("label", { className: "wbt-field full" }, "\u65B0\u8DEF\u5F84\uFF08\u76F8\u5BF9\u4E8E\u6839\uFF1B\u4EE5 / \u5206\u9694\uFF09", h("input", {
+            h("label", { className: "wbt-field full" }, "新路径（相对于根；以 / 分隔）", h("input", {
               className: "wbt-input",
-              "aria-label": "\u65B0\u8DEF\u5F84",
+              "aria-label": "新路径",
               value: form.tablePath,
               maxLength: limits.PATH_LEN_MAX,
               onChange: function(e) {
                 props.setMany({ tablePath: e.target.value, pathDescriptions: [], confirmed: false });
               }
             })),
-            h("div", { className: "wbt-mhint wbt-ownership-preview", title: plan.path }, "\u9884\u89C8\uFF1A" + (plan.path || "\u8BF7\u8F93\u5165\u8DEF\u5F84") + "\u3002\u5DF2\u6709\u8282\u70B9\u4F1A\u590D\u7528\uFF0C\u63D0\u4EA4\u524D\u4E0D\u4F1A\u5199\u5165\u3002"),
+            h("div", { className: "wbt-mhint wbt-ownership-preview", title: plan.path }, "预览：" + (plan.path || "请输入路径") + "。已有节点会复用，提交前不会写入。"),
             plan.nodes.map(function(node, i) {
               return h(
                 "label",
                 { key: i, className: "wbt-field full" },
-                h("span", { title: node.name }, (node.existing ? "\u590D\u7528" : "\u65B0\u5EFA") + (node.type === "1" ? "\u8868\uFF1A" : "\u7EC4\uFF1A") + node.name),
+                h("span", { title: node.name }, (node.existing ? "复用" : "新建") + (node.type === "1" ? "表：" : "组：") + node.name),
                 !node.existing ? h("textarea", {
                   className: "wbt-textarea",
-                  "aria-label": "\u8282\u70B9\u804C\u8D23 " + (i + 1),
+                  "aria-label": "节点职责 " + (i + 1),
                   maxLength: 2e3,
                   value: form.pathDescriptions[i] || "",
                   onChange: function(e) {
@@ -7648,7 +7648,7 @@ var require_ownership_fields = __commonJS({
               h,
               checked: !!form.confirmed,
               disabled: !!plan.error,
-              label: "\u786E\u8BA4\u4EE5\u4E0A\u8DEF\u5F84\u4E0E\u804C\u8D23\uFF0C\u968F\u4EFB\u52A1\u4E00\u8D77\u63D0\u4EA4",
+              label: "确认以上路径与职责，随任务一起提交",
               onChange: function(next) {
                 set("confirmed", next);
               }
@@ -7697,7 +7697,7 @@ var require_create_modal = __commonJS({
             "div",
             { className: "wbt-modal-head" },
             h("h3", null, p.title),
-            h("button", { type: "button", className: "wbt-icon", disabled: !!p.submitting, onClick: p.onClose, "aria-label": p.closeLabel }, "\xD7")
+            h("button", { type: "button", className: "wbt-icon", disabled: !!p.submitting, onClick: p.onClose, "aria-label": p.closeLabel }, "×")
           );
         },
         closeOnEscape: function(p) {
@@ -7768,7 +7768,7 @@ var require_create_modal = __commonJS({
             setForm(function(prev) {
               return Object.assign({}, prev, { tableId: "" });
             });
-            setError("\u76EE\u6807\u4EFB\u52A1\u8868\u5DF2\u5931\u6548\uFF0C\u8BF7\u91CD\u65B0\u9009\u62E9\uFF1B\u5DF2\u586B\u5199\u5185\u5BB9\u5DF2\u4FDD\u7559\u3002");
+            setError("目标任务表已失效，请重新选择；已填写内容已保留。");
           }
         }, [props.tree, form.tableId]);
         function setMany(patch) {
@@ -7789,9 +7789,9 @@ var require_create_modal = __commonJS({
           setBusy(false);
         }
         function capabilityError(message) {
-          var reason = String(message || "\u5F52\u5C5E\u80FD\u529B\u68C0\u67E5\u5931\u8D25");
+          var reason = String(message || "归属能力检查失败");
           var upgrade = /unknown.*action|action.*not.*found|未注册|不存在.*action|未知.*action/i.test(reason);
-          return new Error((upgrade ? "\u5F52\u5C5E\u80FD\u529B\u4E0D\u53EF\u7528\uFF0C\u8BF7\u5B8C\u6574\u5347\u7EA7\u4EFB\u52A1\u63D2\u4EF6\u4E0E\u5BBF\u4E3B\u5E76\u91CD\u542F\uFF1B\u5DF2\u4FDD\u7559\u8868\u5355\u3002" : "\u5F52\u5C5E\u80FD\u529B\u68C0\u67E5\u5931\u8D25\uFF0C\u5DF2\u4FDD\u7559\u8868\u5355\uFF1A") + reason);
+          return new Error((upgrade ? "归属能力不可用，请完整升级任务插件与宿主并重启；已保留表单。" : "归属能力检查失败，已保留表单：") + reason);
         }
         function submit() {
           if (priorityError || isBusy || submission.pending) return;
@@ -7800,11 +7800,11 @@ var require_create_modal = __commonJS({
             return;
           }
           if (source === "2" && !(origin && origin.timelineId)) {
-            setError(tr("\u8BF7\u5148\u624B\u52A8\u5EFA\u7ACB\u5E76\u5173\u8054\u65F6\u95F4\u7EBF\uFF0C\u518D\u91CD\u542F"));
+            setError(tr("请先手动建立并关联时间线，再重启"));
             return;
           }
           if (source === "1" && !form.timelineId) {
-            setError(tr("\u8BF7\u9009\u62E9\u5DF2\u6709\u65F6\u95F4\u7EBF"));
+            setError(tr("请选择已有时间线"));
             return;
           }
           if (!String(form.title).trim()) {
@@ -7812,7 +7812,7 @@ var require_create_modal = __commonJS({
             return;
           }
           if (!targetValid) {
-            setError(form.newPath ? plan.error || "\u8BF7\u786E\u8BA4\u65B0\u5EFA\u8DEF\u5F84" : t.needTable);
+            setError(form.newPath ? plan.error || "请确认新建路径" : t.needTable);
             return;
           }
           if (!form.publishDate || !form.targetDate) {
@@ -7859,7 +7859,7 @@ var require_create_modal = __commonJS({
             failed(e && e.message || e);
           });
         }
-        var title = source === "2" ? t.restartTitle : source === "1" ? tr("\u5411\u5DF2\u6709\u65F6\u95F4\u7EBF\u6DFB\u52A0\u4EFB\u52A1") : t.newTask;
+        var title = source === "2" ? t.restartTitle : source === "1" ? tr("向已有时间线添加任务") : t.newTask;
         var timelineSection = h(
           "div",
           { className: "wbt-create-tl full" },
@@ -7867,7 +7867,7 @@ var require_create_modal = __commonJS({
             "div",
             { className: "wbt-create-tl-head" },
             h("span", null, t.timeline),
-            source === "1" ? h("span", { className: "wbt-create-tl-hint" }, tr("\u5411\u5DF2\u6709\u65F6\u95F4\u7EBF\u6DFB\u52A0\u4EFB\u52A1")) : null
+            source === "1" ? h("span", { className: "wbt-create-tl-hint" }, tr("向已有时间线添加任务")) : null
           ),
           h(TimelinePicker, { api: props.api, t, value: form.timelineId, onChange: function(value) {
             set("timelineId", value);
@@ -7880,7 +7880,7 @@ var require_create_modal = __commonJS({
             origin ? h2(
               "div",
               { className: "wbt-mhint full" },
-              "\u6765\u6E90\uFF1A" + (origin.title || origin.id) + (source === "2" ? tr(" \xB7 \u81EA\u52A8\u7EE7\u627F\u539F\u65F6\u95F4\u7EBF") : "")
+              "来源：" + (origin.title || origin.id) + (source === "2" ? tr(" · 自动继承原时间线") : "")
             ) : null,
             h2(
               "label",
@@ -7908,15 +7908,15 @@ var require_create_modal = __commonJS({
                 { className: "wbt-select", value: source === "2" ? "0" : form.status, disabled: source === "2", onChange: function(e) {
                   set("status", e.target.value);
                 } },
-                h2("option", { value: "0" }, "\u5DF2\u5F00\u542F"),
-                h2("option", { value: "2" }, "\u5DF2\u5B8C\u6210"),
-                h2("option", { value: "1" }, "\u5DF2\u5173\u95ED")
+                h2("option", { value: "0" }, "已开启"),
+                h2("option", { value: "2" }, "已完成"),
+                h2("option", { value: "1" }, "已关闭")
               )
             ),
             h2(
               "div",
               { className: "wbt-field" },
-              h2("span", { className: "wbt-field-label" }, t.priority + "\uFF081\u201310\uFF09"),
+              h2("span", { className: "wbt-field-label" }, t.priority + "（1–10）"),
               h2(NF.NumberField, {
                 h: h2,
                 lang: props.lang,
@@ -8064,7 +8064,7 @@ var require_create_modal = __commonJS({
                   toggle(name2);
                 } },
                 h2("span", null, name2),
-                h2("span", { className: "wbt-tagchip-x", "aria-hidden": true }, "\xD7")
+                h2("span", { className: "wbt-tagchip-x", "aria-hidden": true }, "×")
               );
             })) : h2("p", { className: "wbctl-note" }, t.tagNoPick),
             h2(FilterChecklist, {
@@ -8082,14 +8082,14 @@ var require_create_modal = __commonJS({
               hasMore,
               onLoadMore: loadMore,
               total,
-              title: t.allTags || "\u5168\u90E8\u6807\u7B7E",
-              selectedText: t.tagSelected || "\u5DF2\u9009",
-              clearText: t.clear || "\u6E05\u7A7A",
-              searchPlaceholder: t.tagSearchExisting || "\u641C\u7D22\u5DF2\u6709\u6807\u7B7E",
-              emptyText: t.noTags || "\u6682\u65E0\u6807\u7B7E",
-              noMatchText: t.tagNoMatch || "\u6CA1\u6709\u5339\u914D\u7684\u6807\u7B7E",
-              loadingText: t.loadingMore || "\u52A0\u8F7D\u4E2D\u2026",
-              noMoreText: t.noMore || "\u6CA1\u6709\u66F4\u591A",
+              title: t.allTags || "全部标签",
+              selectedText: t.tagSelected || "已选",
+              clearText: t.clear || "清空",
+              searchPlaceholder: t.tagSearchExisting || "搜索已有标签",
+              emptyText: t.noTags || "暂无标签",
+              noMatchText: t.tagNoMatch || "没有匹配的标签",
+              loadingText: t.loadingMore || "加载中…",
+              noMoreText: t.noMore || "没有更多",
               autoFocus: false
             }),
             h2(
@@ -8110,7 +8110,7 @@ var require_create_modal = __commonJS({
                   }
                 }
               }),
-              h2("button", { type: "button", className: "wbt-btn", disabled: !splitTags(draft).length, onClick: addDraft }, t.tagAdd || "\u6DFB\u52A0")
+              h2("button", { type: "button", className: "wbt-btn", disabled: !splitTags(draft).length, onClick: addDraft }, t.tagAdd || "添加")
             )
           );
         }
@@ -8139,8 +8139,8 @@ var require_create_modal = __commonJS({
             return h2(
               "div",
               { className: "wbctl-form" },
-              h2("p", { className: "wbt-mhint full" }, tr("\u7EE7\u627F\u6765\u6E90\u4EFB\u52A1\u7684\u65F6\u95F4\u7EBF")),
-              !(origin && origin.timelineId) ? h2("p", { className: "wbt-err full", role: "alert" }, tr("\u8BF7\u5148\u624B\u52A8\u5EFA\u7ACB\u5E76\u5173\u8054\u65F6\u95F4\u7EBF\uFF0C\u518D\u91CD\u542F")) : null
+              h2("p", { className: "wbt-mhint full" }, tr("继承来源任务的时间线")),
+              !(origin && origin.timelineId) ? h2("p", { className: "wbt-err full", role: "alert" }, tr("请先手动建立并关联时间线，再重启")) : null
             );
           }
           return h2("div", { className: "wbctl-form" }, timelineSection);
@@ -8178,7 +8178,7 @@ var require_create_modal = __commonJS({
           hint: t.stepTableHint,
           render: stepTable,
           validate: function() {
-            return targetValid ? "" : form.newPath ? plan.error || "\u8BF7\u786E\u8BA4\u65B0\u5EFA\u8DEF\u5F84" : t.needTable;
+            return targetValid ? "" : form.newPath ? plan.error || "请确认新建路径" : t.needTable;
           }
         });
         steps.push({
@@ -8187,8 +8187,8 @@ var require_create_modal = __commonJS({
           hint: t.stepTimelineHint,
           render: stepTimeline,
           validate: function() {
-            if (source === "2" && !(origin && origin.timelineId)) return tr("\u8BF7\u5148\u624B\u52A8\u5EFA\u7ACB\u5E76\u5173\u8054\u65F6\u95F4\u7EBF\uFF0C\u518D\u91CD\u542F");
-            if (source === "1" && !form.timelineId) return tr("\u8BF7\u9009\u62E9\u5DF2\u6709\u65F6\u95F4\u7EBF");
+            if (source === "2" && !(origin && origin.timelineId)) return tr("请先手动建立并关联时间线，再重启");
+            if (source === "1" && !form.timelineId) return tr("请选择已有时间线");
             return "";
           }
         });
@@ -8203,9 +8203,9 @@ var require_create_modal = __commonJS({
           onSubmit: submit,
           submitText: t.create,
           cancelText: t.cancel,
-          nextText: t.nextStep || "\u4E0B\u4E00\u6B65",
-          backText: t.prevStep || "\u4E0A\u4E00\u6B65",
-          stepsLabel: t.createSteps || "\u521B\u5EFA\u6B65\u9AA4"
+          nextText: t.nextStep || "下一步",
+          backText: t.prevStep || "上一步",
+          stepsLabel: t.createSteps || "创建步骤"
         });
       }
       return CreateModal;
@@ -8236,13 +8236,13 @@ var require_slot_task_from_message = __commonJS({
       function defaultTitle(item, en) {
         var subject = String(item && item.title || "").trim();
         if (subject) return subject;
-        return en ? "Follow up: (no subject)" : "\u8DDF\u8FDB\uFF1A\uFF08\u65E0\u4E3B\u9898\uFF09";
+        return en ? "Follow up: (no subject)" : "跟进：（无主题）";
       }
       function buildDescription(item, en) {
-        var lines = [en ? "Created from a mail message." : "\u7531\u90AE\u4EF6\u521B\u5EFA\u3002"];
-        if (item.subtitle) lines.push((en ? "From: " : "\u53D1\u4EF6\u4EBA\uFF1A") + item.subtitle);
-        if (item.title) lines.push((en ? "Subject: " : "\u4E3B\u9898\uFF1A") + item.title);
-        lines.push((en ? "Source mail: " : "\u6765\u6E90\u90AE\u4EF6\uFF1A") + "wb-mail:" + item.id);
+        var lines = [en ? "Created from a mail message." : "由邮件创建。"];
+        if (item.subtitle) lines.push((en ? "From: " : "发件人：") + item.subtitle);
+        if (item.title) lines.push((en ? "Subject: " : "主题：") + item.title);
+        lines.push((en ? "Source mail: " : "来源邮件：") + "wb-mail:" + item.id);
         return lines.join("\n");
       }
       return function TaskFromMessage(props) {
@@ -8284,11 +8284,11 @@ var require_slot_task_from_message = __commonJS({
           if (busy[0]) return;
           var name = String(title[0] || "").trim();
           if (!name) {
-            error[1](en ? "Title is required" : "\u6807\u9898\u4E0D\u80FD\u4E3A\u7A7A");
+            error[1](en ? "Title is required" : "标题不能为空");
             return;
           }
           if (!tableId[0]) {
-            error[1](en ? "Pick a target table" : "\u8BF7\u9009\u62E9\u76EE\u6807\u8868");
+            error[1](en ? "Pick a target table" : "请选择目标表");
             return;
           }
           busy[1](true);
@@ -8314,7 +8314,7 @@ var require_slot_task_from_message = __commonJS({
           return h(
             "span",
             { className: "wbtx-slot-done" },
-            h("span", { className: "wbtx-slot-note" }, (en ? "Task created" : "\u5DF2\u5EFA\u4EFB\u52A1") + (shortId ? " \xB7 " + shortId : "")),
+            h("span", { className: "wbtx-slot-note" }, (en ? "Task created" : "已建任务") + (shortId ? " · " + shortId : "")),
             h("button", {
               type: "button",
               className: "wbtx-slot-link",
@@ -8322,7 +8322,7 @@ var require_slot_task_from_message = __commonJS({
                 e.stopPropagation();
                 props.onNavigate("tasks");
               }
-            }, en ? "Open tasks" : "\u53BB\u4EFB\u52A1\u9875")
+            }, en ? "Open tasks" : "去任务页")
           );
         }
         var loading = tables[0] === void 0;
@@ -8335,19 +8335,19 @@ var require_slot_task_from_message = __commonJS({
             className: "wbt-btn wbtx-slot-btn",
             "aria-expanded": !!open[0],
             disabled: busy[0],
-            title: en ? "Create a task from this message" : "\u628A\u8FD9\u5C01\u90AE\u4EF6\u53D8\u6210\u4EFB\u52A1",
+            title: en ? "Create a task from this message" : "把这封邮件变成任务",
             onClick: function(e) {
               e.stopPropagation();
               toggle();
             }
-          }, h(Icon2, { name: "plus", size: 13 }), en ? "New task" : "\u5EFA\u4EFB\u52A1"),
+          }, h(Icon2, { name: "plus", size: 13 }), en ? "New task" : "建任务"),
           open[0] ? h(
             "span",
             { className: "wbtx-slot-panel" },
             h(
               "label",
               { className: "wbtx-slot-row" },
-              h("span", null, en ? "Title" : "\u6807\u9898"),
+              h("span", null, en ? "Title" : "标题"),
               h("input", {
                 className: "wbt-input wbtx-slot-input",
                 value: title[0],
@@ -8367,18 +8367,18 @@ var require_slot_task_from_message = __commonJS({
             h(
               "label",
               { className: "wbtx-slot-row" },
-              h("span", null, en ? "Table" : "\u76EE\u6807\u8868"),
-              loading ? h("span", { className: "wbtx-slot-muted" }, en ? "Loading\u2026" : "\u8BFB\u53D6\u4E2D\u2026") : options.length ? h(DS.Select, {
+              h("span", null, en ? "Table" : "目标表"),
+              loading ? h("span", { className: "wbtx-slot-muted" }, en ? "Loading…" : "读取中…") : options.length ? h(DS.Select, {
                 className: "wbt-input wbtx-slot-input",
                 value: tableId[0],
                 onChange: function(e) {
                   tableId[1](e.target.value);
                 }
-              }, [h("option", { key: "", value: "" }, en ? "Pick a table" : "\u9009\u62E9\u76EE\u6807\u8868")].concat(
+              }, [h("option", { key: "", value: "" }, en ? "Pick a table" : "选择目标表")].concat(
                 options.map(function(o) {
                   return h("option", { key: o.id, value: o.id }, o.name);
                 })
-              )) : h("span", { className: "wbtx-slot-muted" }, en ? "No task table yet" : "\u8FD8\u6CA1\u6709\u4EFB\u52A1\u8868")
+              )) : h("span", { className: "wbtx-slot-muted" }, en ? "No task table yet" : "还没有任务表")
             ),
             error[0] ? h("span", { className: "wbt-err", role: "alert" }, error[0]) : null,
             h(
@@ -8387,7 +8387,7 @@ var require_slot_task_from_message = __commonJS({
               h("button", { type: "button", className: "wbt-btn ghost", onClick: function(e) {
                 e.stopPropagation();
                 open[1](false);
-              } }, en ? "Cancel" : "\u53D6\u6D88"),
+              } }, en ? "Cancel" : "取消"),
               h("button", {
                 type: "button",
                 className: "wbt-btn primary",
@@ -8396,7 +8396,7 @@ var require_slot_task_from_message = __commonJS({
                   e.stopPropagation();
                   submit();
                 }
-              }, busy[0] ? "\u2026" : en ? "Create" : "\u521B\u5EFA")
+              }, busy[0] ? "…" : en ? "Create" : "创建")
             )
           ) : null
         );
@@ -8414,15 +8414,15 @@ var require_timeline_member_rows = __commonJS({
       return function MemberRows(props) {
         var lang = props.lang === "en" ? "en" : "zh";
         return h("ol", { className: "wbt-timeline-members" }, (props.rows || []).map(function(task) {
-          var status = statusInfo(task.status), title = task.title || (lang === "en" ? "Untitled task" : "\u672A\u547D\u540D\u4EFB\u52A1");
-          var remove = lang === "en" ? "Remove from timeline: " + title : "\u4ECE\u65F6\u95F4\u7EBF\u79FB\u51FA\uFF1A" + title;
-          var open = lang === "en" ? "Click to preview task: " : "\u70B9\u51FB\u9884\u89C8\u4EFB\u52A1\uFF1A";
+          var status = statusInfo(task.status), title = task.title || (lang === "en" ? "Untitled task" : "未命名任务");
+          var remove = lang === "en" ? "Remove from timeline: " + title : "从时间线移出：" + title;
+          var open = lang === "en" ? "Click to preview task: " : "点击预览任务：";
           return h(
             "li",
             { key: task.id, className: "wbt-timeline-member-row" },
-            h("time", { className: "wbt-timeline-date", dateTime: task.publishDate || void 0 }, task.publishDate || "\u2014"),
+            h("time", { className: "wbt-timeline-date", dateTime: task.publishDate || void 0 }, task.publishDate || "—"),
             h("span", { className: "wbt-timeline-node", "aria-hidden": true }),
-            h("button", { type: "button", className: "wbt-timeline-member", title, "aria-label": open + title + " \xB7 " + (task.publishDate || "") + " \xB7 " + status[lang], onClick: function(event) {
+            h("button", { type: "button", className: "wbt-timeline-member", title, "aria-label": open + title + " · " + (task.publishDate || "") + " · " + status[lang], onClick: function(event) {
               if (props.onOpen) props.onOpen(task, event);
             } }, title),
             h("span", { className: "wbt-badge " + status.cls }, status[lang]),
@@ -8441,7 +8441,7 @@ var require_timeline_title = __commonJS({
   "packages/addons/tasks/client/timeline/timeline-title.cjs"(exports2, module2) {
     "use strict";
     module2.exports = function splitTitle(value) {
-      var text = String(value || "").trim(), at = Math.max(text.lastIndexOf("|"), text.lastIndexOf("\uFF5C"));
+      var text = String(value || "").trim(), at = Math.max(text.lastIndexOf("|"), text.lastIndexOf("｜"));
       return at > 0 && text.slice(at + 1).trim() ? { eyebrow: text.slice(0, at).trim(), title: text.slice(at + 1).trim() } : { eyebrow: "", title: text };
     };
   }
@@ -8569,92 +8569,92 @@ var require_task_timeline_modal = __commonJS({
             first.focus();
           }
         }
-        var title = splitTitle(task.timelineTitle || tr("\u672A\u547D\u540D\u65F6\u95F4\u7EBF"));
+        var title = splitTitle(task.timelineTitle || tr("未命名时间线"));
         var pages = Math.max(1, Math.ceil(members.length / 20));
         var linked = !!task.timelineId;
         var showPicker = !linked || picking;
         var newButton = h("button", { type: "button", className: "wbt-btn", disabled: busy, onClick: function() {
           setCreating(true);
-        } }, tr("\u65B0\u5EFA\u65F6\u95F4\u7EBF"));
+        } }, tr("新建时间线"));
         var summaryBlock = h(
           "header",
           { className: "wbt-timeline-summary" },
           title.eyebrow ? h("div", { className: "wbt-timeline-eyebrow" }, title.eyebrow) : null,
           h("h4", null, title.title),
-          h("div", { className: "wbt-desc wbt-timeline-desc" + (expanded ? " expanded" : "") }, task.timelineDescription || tr("\u6682\u65E0\u63CF\u8FF0")),
+          h("div", { className: "wbt-desc wbt-timeline-desc" + (expanded ? " expanded" : "") }, task.timelineDescription || tr("暂无描述")),
           task.timelineDescription ? h("button", { type: "button", className: "wbt-btn ghost", "aria-expanded": expanded, onClick: function() {
             setExpanded(!expanded);
-          } }, tr(expanded ? "\u6536\u8D77\u63CF\u8FF0" : "\u5C55\u5F00\u63CF\u8FF0")) : null
+          } }, tr(expanded ? "收起描述" : "展开描述")) : null
         );
         var membersBlock = h(
           "section",
-          { className: "wbt-timeline-member-section", "aria-label": tr("\u6210\u5458") },
+          { className: "wbt-timeline-member-section", "aria-label": tr("成员") },
           h(
             "div",
             { className: "wbt-timeline-actions" },
-            h("strong", null, tr("\u6210\u5458"), " ", members.length),
+            h("strong", null, tr("成员"), " ", members.length),
             h("button", { type: "button", className: "wbt-btn ghost", "aria-expanded": picking, disabled: busy, onClick: function() {
               setPicking(!picking);
-            } }, tr(picking ? "\u6536\u8D77\u66F4\u6362" : "\u66F4\u6362\u65F6\u95F4\u7EBF")),
+            } }, tr(picking ? "收起更换" : "更换时间线")),
             h("button", { type: "button", className: "wbt-btn ghost", disabled: busy, onClick: function() {
               setRemoving(task);
-            } }, tr("\u79FB\u51FA\u5F53\u524D\u4EFB\u52A1")),
+            } }, tr("移出当前任务")),
             h("button", { type: "button", className: "wbt-btn", disabled: busy, onClick: function() {
               p.onCreateTimeline(task);
-            } }, tr("\u6DFB\u52A0\u65B0\u4EFB\u52A1"))
+            } }, tr("添加新任务"))
           ),
           removing ? h(
             "div",
             { className: "wbt-timeline-confirm", role: "alert" },
-            h("p", null, tr("\u786E\u8BA4\u79FB\u51FA\u4EFB\u52A1\uFF1F"), " ", removing.title, " \xB7 ", tr("\u4EC5\u89E3\u9664\u5173\u8054\uFF0C\u4EFB\u52A1\u4ECD\u4FDD\u7559\u3002")),
+            h("p", null, tr("确认移出任务？"), " ", removing.title, " · ", tr("仅解除关联，任务仍保留。")),
             h(
               "div",
               { className: "wbt-timeline-actions" },
               h("button", { type: "button", className: "wbt-btn", disabled: busy, onClick: function() {
                 setRemoving(null);
-              } }, tr("\u53D6\u6D88")),
+              } }, tr("取消")),
               h("button", { type: "button", className: "wbt-btn wbt-act-del", disabled: busy, onClick: function() {
                 change("taskTimelines.detach", { taskId: removing.id });
-              } }, tr("\u786E\u8BA4\u79FB\u51FA"))
+              } }, tr("确认移出"))
             )
           ) : null,
-          h("div", { className: "wbt-timeline-member-scroll" }, members.length ? h(MemberRows, { rows: members.slice((page - 1) * 20, page * 20), lang, disabled: busy, onOpen: p.onOpen, onRemove: setRemoving }) : h("p", { className: "wbt-empty" }, tr("\u6682\u65E0\u53EF\u663E\u793A\u6210\u5458"))),
+          h("div", { className: "wbt-timeline-member-scroll" }, members.length ? h(MemberRows, { rows: members.slice((page - 1) * 20, page * 20), lang, disabled: busy, onOpen: p.onOpen, onRemove: setRemoving }) : h("p", { className: "wbt-empty" }, tr("暂无可显示成员"))),
           h(
             "div",
             { className: "wbt-timeline-pager" },
-            h("span", null, tr("\u6309\u53D1\u5E03\u65F6\u95F4\u6B63\u5E8F\u6392\u5217\uFF0C\u70B9\u51FB\u4EFB\u52A1\u6253\u5F00\u9884\u89C8")),
+            h("span", null, tr("按发布时间正序排列，点击任务打开预览")),
             h("button", { type: "button", className: "wbt-btn", disabled: busy || page <= 1, onClick: function() {
               setPage(page - 1);
-            } }, tr("\u4E0A\u4E00\u9875")),
+            } }, tr("上一页")),
             h("span", null, page + " / " + pages),
             h("button", { type: "button", className: "wbt-btn", disabled: busy || page >= pages, onClick: function() {
               setPage(page + 1);
-            } }, tr("\u4E0B\u4E00\u9875"))
+            } }, tr("下一页"))
           )
         );
         var linkedBody = h(React.Fragment, null, summaryBlock, membersBlock);
-        var unlinkedBody = h("div", { className: "wbt-timeline-empty" }, h("strong", null, tr("\u5F53\u524D\u672A\u5173\u8054\u65F6\u95F4\u7EBF")), h("p", null, tr("\u9009\u62E9\u5DF2\u6709\u65F6\u95F4\u7EBF\uFF0C\u6216\u65B0\u5EFA\u4E00\u6761\uFF1B\u5173\u95ED\u5F39\u7A97\u4E0D\u4F1A\u81EA\u52A8\u5173\u8054\u3002")));
-        var attachButton = h("button", { type: "button", className: "wbt-btn primary", disabled: busy || !value, title: busy ? tr("\u52A0\u8F7D\u4E2D\u2026") : !value ? tr("\u8BF7\u9009\u62E9\u5DF2\u6709\u65F6\u95F4\u7EBF\uFF1B\u65E0\u5339\u914D\u65F6\u53EF\u65B0\u5EFA") : selectedTitle, onClick: function() {
+        var unlinkedBody = h("div", { className: "wbt-timeline-empty" }, h("strong", null, tr("当前未关联时间线")), h("p", null, tr("选择已有时间线，或新建一条；关闭弹窗不会自动关联。")));
+        var attachButton = h("button", { type: "button", className: "wbt-btn primary", disabled: busy || !value, title: busy ? tr("加载中…") : !value ? tr("请选择已有时间线；无匹配时可新建") : selectedTitle, onClick: function() {
           change("taskTimelines.attach", { taskId: task.id, timelineId: value });
-        } }, tr("\u5173\u8054\u6240\u9009\u65F6\u95F4\u7EBF"));
+        } }, tr("关联所选时间线"));
         return h(
           "div",
           { className: "wbt-modal-mask", onKeyDown },
           h(
             "div",
-            { ref: dialog, tabIndex: -1, className: "wbt-modal wide wbt-timeline-modal", role: "dialog", "aria-modal": true, "aria-label": tr("\u4EFB\u52A1\u65F6\u95F4\u7EBF") },
-            h("div", { className: "wbt-modal-head" }, h("h3", null, tr("\u4EFB\u52A1\u65F6\u95F4\u7EBF")), h("button", { type: "button", className: "wbt-icon", "aria-label": tr("\u5173\u95ED"), onClick: p.onClose }, "\xD7")),
+            { ref: dialog, tabIndex: -1, className: "wbt-modal wide wbt-timeline-modal", role: "dialog", "aria-modal": true, "aria-label": tr("任务时间线") },
+            h("div", { className: "wbt-modal-head" }, h("h3", null, tr("任务时间线")), h("button", { type: "button", className: "wbt-icon", "aria-label": tr("关闭"), onClick: p.onClose }, "×")),
             h(
               "div",
               { className: "wbt-timeline-modal-body", "aria-busy": busy },
               error ? h("p", { className: "wbt-err", role: "alert" }, error, h("button", { type: "button", className: "wbt-btn", onClick: function() {
                 setRevision(revision + 1);
-              } }, tr("\u91CD\u8BD5"))) : null,
-              busy && !members.length ? h("p", { role: "status" }, tr("\u52A0\u8F7D\u4E2D\u2026")) : null,
+              } }, tr("重试"))) : null,
+              busy && !members.length ? h("p", { role: "status" }, tr("加载中…")) : null,
               linked ? linkedBody : unlinkedBody,
               showPicker ? h(
                 "section",
-                { className: "wbt-timeline-pick", "aria-label": tr("\u9009\u62E9\u5DF2\u6709\u65F6\u95F4\u7EBF") },
+                { className: "wbt-timeline-pick", "aria-label": tr("选择已有时间线") },
                 h(controls.Picker, { api: p.api, t: p.t, value, title: selectedTitle, onChange: function(id, label) {
                   setValue(id);
                   setSelectedTitle(label || "");
@@ -8664,7 +8664,7 @@ var require_task_timeline_modal = __commonJS({
             h(
               "div",
               { className: "wbt-modal-foot wbt-timeline-actions" },
-              h("span", { className: "wbt-timeline-selected", role: "status" }, value ? tr("\u5DF2\u9009\u65F6\u95F4\u7EBF") + "\uFF1A" + (selectedTitle || value) : linked ? tr("\u66F4\u6362\u6216\u79FB\u51FA\u65F6\u95F4\u7EBF") : tr("\u5C1A\u672A\u9009\u62E9\u65F6\u95F4\u7EBF")),
+              h("span", { className: "wbt-timeline-selected", role: "status" }, value ? tr("已选时间线") + "：" + (selectedTitle || value) : linked ? tr("更换或移出时间线") : tr("尚未选择时间线")),
               newButton,
               showPicker ? attachButton : null
             )
@@ -8741,7 +8741,7 @@ var require_edit_modal = __commonJS({
             setForm(function(prev) {
               return Object.assign({}, prev, { tableId: "" });
             });
-            setErr("\u6240\u9009\u76EE\u6807\u5DF2\u5931\u6548\uFF0C\u5DF2\u6E05\u7A7A\uFF1B\u8BF7\u91CD\u65B0\u9009\u62E9\u7EA0\u6B63\u76EE\u6807\u3002");
+            setErr("所选目标已失效，已清空；请重新选择纠正目标。");
           }
         }, [props.tree, form.tableId]);
         function set(k, v) {
@@ -8773,7 +8773,7 @@ var require_edit_modal = __commonJS({
             if (!ownership.tables(props.tree).some(function(x) {
               return x.id === form.tableId;
             })) {
-              setErr("\u76EE\u6807\u5DF2\u5931\u6548\uFF0C\u8BF7\u91CD\u65B0\u9009\u62E9");
+              setErr("目标已失效，请重新选择");
               return;
             }
             patch.tableId = form.tableId;
@@ -8810,14 +8810,14 @@ var require_edit_modal = __commonJS({
               { className: "wbt-modal-head" },
               h("h3", null, t.editTitle),
               h("span", { className: "wbt-badge " + st.cls }, props.lang === "en" ? st.en : st.zh),
-              h("button", { className: "wbt-icon", disabled: isBusy, onClick: requestClose }, "\xD7")
+              h("button", { className: "wbt-icon", disabled: isBusy, onClick: requestClose }, "×")
             ),
             h("div", { className: "wbt-mhint" }, done ? t.editHintDone : t.editHintOpen),
             fields({ edit: true, form, set, tree: props.tree, currentId: task.tableId, current: (ownership.tables(props.tree).find(function(x) {
               return x.id === String(task.tableId);
             }) || {}).path || (Array.isArray(task.pathSegments) ? task.pathSegments.map(function(x) {
               return x.name || x;
-            }).join(" / ") : task.tablePath || task.tableName || "\u539F\u4EFB\u52A1\u8868\u5DF2\u4E0D\u53EF\u7528") }),
+            }).join(" / ") : task.tablePath || task.tableName || "原任务表已不可用") }),
             h(
               "label",
               { className: "wbt-field" },
@@ -8837,7 +8837,7 @@ var require_edit_modal = __commonJS({
             h(
               "label",
               { className: "wbt-field" },
-              h("span", null, t.review + " \xB7 " + t.reviewHint),
+              h("span", null, t.review + " · " + t.reviewHint),
               h("textarea", { className: "wbt-textarea", rows: 3, placeholder: t.reviewPlaceholder, value: form.review, onChange: function(e) {
                 set("review", e.target.value);
               } })
@@ -8853,7 +8853,7 @@ var require_edit_modal = __commonJS({
             canPriority ? h(
               "div",
               { className: "wbt-field" },
-              h("span", { className: "wbt-field-label" }, t.priority + "\uFF081\u201310\uFF09"),
+              h("span", { className: "wbt-field-label" }, t.priority + "（1–10）"),
               h(NF.NumberField, {
                 h,
                 lang: props.lang,
@@ -8883,7 +8883,7 @@ var require_edit_modal = __commonJS({
               "div",
               { className: "wbt-modal-foot" },
               h("button", { className: "wbt-btn ghost", disabled: isBusy, onClick: requestClose }, t.cancel),
-              h("button", { className: "wbt-btn primary", disabled: isBusy || !titleOk || !priorityCheck.ok || !difficultyCheck.ok, onClick: submit }, isBusy ? "\u2026" : t.save)
+              h("button", { className: "wbt-btn primary", disabled: isBusy || !titleOk || !priorityCheck.ok || !difficultyCheck.ok, onClick: submit }, isBusy ? "…" : t.save)
             )
           )
         );
@@ -8929,9 +8929,9 @@ var require_batch_modal = __commonJS({
               { className: "wbt-modal-head" },
               h("h3", null, mode === "timeline" ? t.batchTimeline : t.batchMigrate),
               h("span", { className: "wbt-badge" }, t.batchCount + " " + items.length),
-              h("button", { className: "wbt-icon", onClick: props.onClose }, "\xD7")
+              h("button", { className: "wbt-icon", onClick: props.onClose }, "×")
             ),
-            h("div", { className: "wbt-mhint" }, mode === "timeline" ? tr("\u9009\u62E9\u5DF2\u6709\u65F6\u95F4\u7EBF\uFF08\u542B\u7A7A\u7EBF\u548C\u5355\u6210\u5458\u7EBF\uFF09") : t.chooseTable),
+            h("div", { className: "wbt-mhint" }, mode === "timeline" ? tr("选择已有时间线（含空线和单成员线）") : t.chooseTable),
             mode === "migrate" ? h(Picker, { tree: props.tree, value, onChange: setValue, onClose: props.onClose }) : h(TimelinePicker, { api: props.api, t, value, onChange: setValue, disabled: isBusy }),
             error ? h("div", { className: "wbt-err" }, error) : null,
             h(
@@ -8963,7 +8963,7 @@ var require_batch_modal = __commonJS({
                     else setError(r && r.error || "failed");
                   });
                 }
-              } }, isBusy ? "\u2026" : t.confirm)
+              } }, isBusy ? "…" : t.confirm)
             )
           )
         );
@@ -8998,7 +8998,7 @@ var require_task_preview = __commonJS({
             "div",
             { className: "wbt-modal-head wbt-preview-head" },
             h("h3", { id: "wbt-preview-title" }, String(task.title || "").trim() || t.previewUntitled),
-            h("button", { type: "button", className: "wbt-icon", title: t.close, "aria-label": t.close, autoFocus: true, onClick: props.onClose }, "\xD7")
+            h("button", { type: "button", className: "wbt-icon", title: t.close, "aria-label": t.close, autoFocus: true, onClick: props.onClose }, "×")
           ),
           h("div", { className: "wbt-preview-body" }, h(TaskItem, props.cardProps))
         );
@@ -9199,7 +9199,7 @@ var require_date_filter = __commonJS({
     var h = React.createElement;
     var DP = require_date_picker();
     var NAMES = {
-      zh: { publish: "\u53D1\u5E03", done: "\u5B8C\u6210", shutdown: "\u5173\u95ED", target: "\u76EE\u6807" },
+      zh: { publish: "发布", done: "完成", shutdown: "关闭", target: "目标" },
       en: { publish: "Publication", done: "Completion", shutdown: "Closure", target: "Target" }
     };
     function DateFilter(props) {
@@ -9211,8 +9211,8 @@ var require_date_filter = __commonJS({
         h,
         prefix: "wbt",
         lang: props.lang,
-        label: name + (en ? " date range" : "\u65F6\u95F4\u8303\u56F4"),
-        placeholder: en ? "Choose date range" : "\u9009\u62E9\u65E5\u671F\u8303\u56F4",
+        label: name + (en ? " date range" : "时间范围"),
+        placeholder: en ? "Choose date range" : "选择日期范围",
         value: props.value || { from: "", to: "" },
         // swapped 必须一并透传：共享控件已经把起止排好序，下游再比较 from>to 永远为假，
         // 只有把「这次是交换来的」带出去，筛选面板才能提示「起始晚于终止，已交换」。
@@ -9505,13 +9505,13 @@ var require_task_filter_panel = __commonJS({
     module2.exports = function renderFilterPanel(React, p) {
       var h = React.createElement, en = p.lang === "en", value = p.value;
       var D = folds(React);
-      var title = en ? "Filters" : "\u7B5B\u9009";
-      var labels = en ? { publish: "Publication range", done: "Completion range", shutdown: "Closure range", claimed: "Claim range", target: "Target range" } : { publish: "\u53D1\u5E03\u65F6\u95F4\u8303\u56F4", done: "\u5B8C\u6210\u65F6\u95F4\u8303\u56F4", shutdown: "\u5173\u95ED\u65F6\u95F4\u8303\u56F4", claimed: "\u63A5\u53D6\u65F6\u95F4\u8303\u56F4", target: "\u76EE\u6807\u65E5\u671F\u8303\u56F4" };
-      var options = [["all", en ? "All" : "\u5168\u90E8"], ["0", en ? "Opened" : "\u5DF2\u5F00\u542F"], ["2", en ? "Completed" : "\u5DF2\u5B8C\u6210"], ["1", en ? "Closed" : "\u5DF2\u5173\u95ED"], ["3", en ? "Restarted" : "\u5DF2\u91CD\u542F"], ["4", en ? "Claimed" : "\u5DF2\u63A5\u53D6"]];
+      var title = en ? "Filters" : "筛选";
+      var labels = en ? { publish: "Publication range", done: "Completion range", shutdown: "Closure range", claimed: "Claim range", target: "Target range" } : { publish: "发布时间范围", done: "完成时间范围", shutdown: "关闭时间范围", claimed: "接取时间范围", target: "目标日期范围" };
+      var options = [["all", en ? "All" : "全部"], ["0", en ? "Opened" : "已开启"], ["2", en ? "Completed" : "已完成"], ["1", en ? "Closed" : "已关闭"], ["3", en ? "Restarted" : "已重启"], ["4", en ? "Claimed" : "已接取"]];
       var presetNames = module2.exports.presetNames(p.lang);
       var activePreset = model.activePreset(value);
       var unitId = p.id + "-unit";
-      var units = en ? { priority: "0\u201310, higher is more urgent", difficulty: "0\u20135 in half steps, higher is harder" } : { priority: "0\u201310\uFF0C\u8D8A\u5927\u8D8A\u7D27\u6025", difficulty: "0\u20135\uFF0C\u534A\u6863\u9012\u589E\uFF0C\u8D8A\u5927\u8D8A\u96BE" };
+      var units = en ? { priority: "0–10, higher is more urgent", difficulty: "0–5 in half steps, higher is harder" } : { priority: "0–10，越大越紧急", difficulty: "0–5，半档递增，越大越难" };
       function change(next) {
         p.onChange(next);
       }
@@ -9523,33 +9523,33 @@ var require_task_filter_panel = __commonJS({
       function setRange(key, input) {
         var result = model.range(value, key, input);
         if (!result) {
-          p.onHint(en ? "Enter a valid date" : "\u8BF7\u8F93\u5165\u6709\u6548\u65E5\u671F");
+          p.onHint(en ? "Enter a valid date" : "请输入有效日期");
           return;
         }
         var hints = [];
-        if (result.swapped || input.swapped) hints.push(en ? "Start was after end; dates swapped" : "\u8D77\u59CB\u665A\u4E8E\u7EC8\u6B62\uFF0C\u5DF2\u4EA4\u6362");
-        if (result.autoSelected) hints.push(en ? "Corresponding status selected automatically" : "\u5DF2\u81EA\u52A8\u52FE\u9009\u5BF9\u5E94\u72B6\u6001");
-        p.onHint(hints.join(" \xB7 "));
+        if (result.swapped || input.swapped) hints.push(en ? "Start was after end; dates swapped" : "起始晚于终止，已交换");
+        if (result.autoSelected) hints.push(en ? "Corresponding status selected automatically" : "已自动勾选对应状态");
+        p.onHint(hints.join(" · "));
         change(result.value);
       }
       function setLimit(key, end, next) {
         var text = next === null || next === void 0 ? "" : String(next);
         var result = model.limit(value, key, end, text);
         if (!result) {
-          p.onHint(en ? key === "difficulty" ? "Difficulty takes 0.5 steps from 0 to 5" : "Priority takes whole numbers 0\u201310" : key === "difficulty" ? "\u96BE\u5EA6\u4EC5\u63A5\u53D7 0\u20135 \u4E4B\u95F4\u7684\u534A\u6863\u6570\u503C" : "\u4F18\u5148\u7EA7\u4EC5\u63A5\u53D7 0\u201310 \u7684\u6574\u6570");
+          p.onHint(en ? key === "difficulty" ? "Difficulty takes 0.5 steps from 0 to 5" : "Priority takes whole numbers 0–10" : key === "difficulty" ? "难度仅接受 0–5 之间的半档数值" : "优先级仅接受 0–10 的整数");
           return;
         }
         var hints = [];
-        if (result.swapped) hints.push(en ? "Start was above end; values swapped" : "\u8D77\u59CB\u5927\u4E8E\u7EC8\u6B62\uFF0C\u5DF2\u4EA4\u6362");
-        if (result.clearsMissing && p.difficultyMissing) hints.push(en ? "Cleared \u201Cdifficulty unset only\u201D" : "\u5DF2\u53D6\u6D88\u300C\u4EC5\u672A\u586B\u96BE\u5EA6\u300D");
-        p.onHint(hints.join(" \xB7 "));
+        if (result.swapped) hints.push(en ? "Start was above end; values swapped" : "起始大于终止，已交换");
+        if (result.clearsMissing && p.difficultyMissing) hints.push(en ? "Cleared “difficulty unset only”" : "已取消「仅未填难度」");
+        p.onHint(hints.join(" · "));
         if (result.clearsMissing && p.onMissingChange) p.onMissingChange(false);
         change(result.value);
       }
       function limitRow(key, label) {
         var box = value[key], spec = model.limits[key];
         function field(end) {
-          var labelText = en ? (end === "min" ? "Minimum " : "Maximum ") + label : (end === "min" ? "\u6700\u4F4E" : "\u6700\u9AD8") + label;
+          var labelText = en ? (end === "min" ? "Minimum " : "Maximum ") + label : (end === "min" ? "最低" : "最高") + label;
           return h(NF.NumberField, {
             h,
             lang: p.lang,
@@ -9589,9 +9589,9 @@ var require_task_filter_panel = __commonJS({
             "div",
             { className: "wbt-limit-fields", role: "group", "aria-label": label, "aria-describedby": unitId + "-" + key },
             field("min"),
-            h("span", { className: "wbt-limit-join", "aria-hidden": true }, en ? "to" : "\u81F3"),
+            h("span", { className: "wbt-limit-join", "aria-hidden": true }, en ? "to" : "至"),
             field("max"),
-            h("button", { type: "button", className: "wbt-btn ghost wbt-limit-clear", "aria-label": (en ? "Reset " : "\u91CD\u7F6E") + label, title: (en ? "Reset " : "\u91CD\u7F6E") + label, onClick: clear }, "\xD7")
+            h("button", { type: "button", className: "wbt-btn ghost wbt-limit-clear", "aria-label": (en ? "Reset " : "重置") + label, title: (en ? "Reset " : "重置") + label, onClick: clear }, "×")
           )
         );
       }
@@ -9604,8 +9604,8 @@ var require_task_filter_panel = __commonJS({
           { className: "wbt-filter-content", id: p.id },
           h(
             "section",
-            { className: "wbt-filter-group wbt-presets", role: "group", "aria-label": en ? "Quick filters" : "\u5FEB\u6377\u7B5B\u9009" },
-            h("strong", null, en ? "Quick filters" : "\u5FEB\u6377\u7B5B\u9009"),
+            { className: "wbt-filter-group wbt-presets", role: "group", "aria-label": en ? "Quick filters" : "快捷筛选" },
+            h("strong", null, en ? "Quick filters" : "快捷筛选"),
             h("div", { className: "wbt-preset-list" }, model.presets.map(function(id) {
               var on = id === activePreset;
               return h("button", { key: id, type: "button", className: "wbt-btn wbt-preset" + (on ? " active" : ""), "aria-pressed": on, "data-preset": id, onClick: function() {
@@ -9613,7 +9613,7 @@ var require_task_filter_panel = __commonJS({
               } }, presetNames[id]);
             }))
           ),
-          h("fieldset", { className: "wbt-filter-group wbt-status-grid" }, h("legend", null, en ? "Status (match any)" : "\u72B6\u6001"), options.map(function(option) {
+          h("fieldset", { className: "wbt-filter-group wbt-status-grid" }, h("legend", null, en ? "Status (match any)" : "状态"), options.map(function(option) {
             var key = option[0], checked = key === "all" ? model.all(value) : value.statuses.indexOf(key) >= 0;
             return h("label", { key, className: "wbt-check" }, h("input", { type: "checkbox", checked, "data-status": key, onChange: function() {
               change(model.toggle(value, key));
@@ -9641,9 +9641,9 @@ var require_task_filter_panel = __commonJS({
           h("div", { className: "wbt-filter-group" }, p.tags, p.missing),
           h(
             "section",
-            { className: "wbt-filter-group wbt-limit-group", role: "group", "aria-label": en ? "Priority and difficulty" : "\u4F18\u5148\u7EA7\u4E0E\u96BE\u5EA6" },
-            limitRow("priority", en ? "Priority" : "\u4F18\u5148\u7EA7"),
-            limitRow("difficulty", en ? "Difficulty" : "\u96BE\u5EA6")
+            { className: "wbt-filter-group wbt-limit-group", role: "group", "aria-label": en ? "Priority and difficulty" : "优先级与难度" },
+            limitRow("priority", en ? "Priority" : "优先级"),
+            limitRow("difficulty", en ? "Difficulty" : "难度")
           ),
           h(
             "section",
@@ -9671,13 +9671,13 @@ var require_task_filter_panel = __commonJS({
               } })
             );
           }),
-          (value.done.from || value.done.to) && (value.shutdown.from || value.shutdown.to) ? h("div", { className: "wbt-mhint", role: "status" }, en ? "Completion and closure ranges require different statuses; their intersection is empty." : "\u5B8C\u6210\u4E0E\u5173\u95ED\u8303\u56F4\u8981\u6C42\u4E0D\u540C\u72B6\u6001\uFF0C\u540C\u65F6\u586B\u5199\u65F6\u4EA4\u96C6\u4E3A\u7A7A\u3002") : null,
+          (value.done.from || value.done.to) && (value.shutdown.from || value.shutdown.to) ? h("div", { className: "wbt-mhint", role: "status" }, en ? "Completion and closure ranges require different statuses; their intersection is empty." : "完成与关闭范围要求不同状态，同时填写时交集为空。") : null,
           p.hint ? h("div", { className: "wbt-mhint", role: "status" }, p.hint) : null
         )
       );
     };
     module2.exports.presetNames = function(lang) {
-      return lang === "en" ? { urgent: "Urgent (P8\u201310)", hard: "Hard (D4\u20135)", overdue: "Overdue", dueToday: "Due today", recentDone: "Done in 7 days", claimed: "Claimed" } : { urgent: "\u7D27\u6025\u4EFB\u52A1 P8\u201310", hard: "\u9AD8\u96BE\u5EA6 D4\u20135", overdue: "\u5DF2\u903E\u671F", dueToday: "\u4ECA\u65E5\u5230\u671F", recentDone: "\u8FD1 7 \u5929\u5B8C\u6210", claimed: "\u5DF2\u63A5\u53D6" };
+      return lang === "en" ? { urgent: "Urgent (P8–10)", hard: "Hard (D4–5)", overdue: "Overdue", dueToday: "Due today", recentDone: "Done in 7 days", claimed: "Claimed" } : { urgent: "紧急任务 P8–10", hard: "高难度 D4–5", overdue: "已逾期", dueToday: "今日到期", recentDone: "近 7 天完成", claimed: "已接取" };
     };
   }
 });
@@ -9762,8 +9762,8 @@ var require_query = __commonJS({
     }
     function unwrapResult(response, domain, action) {
       if (response && response.ok === false) {
-        var message = response.error || response.message || "\u670D\u52A1\u7AEF\u62D2\u7EDD\u4E86\u8FD9\u6B21\u8C03\u7528";
-        var err = new Error("\u57DF " + domain + " \u7684 action " + action + " \u8C03\u7528\u5931\u8D25\uFF1A" + message);
+        var message = response.error || response.message || "服务端拒绝了这次调用";
+        var err = new Error("域 " + domain + " 的 action " + action + " 调用失败：" + message);
         err.payload = response;
         if (response.code !== void 0) err.code = response.code;
         throw err;
@@ -9852,7 +9852,7 @@ var require_query = __commonJS({
         if (controller) callArgs.push({ signal: controller.signal });
         var started;
         try {
-          if (!entry.api) throw new Error("\u67E5\u8BE2\u5C42\u672A\u7ED1\u5B9A\u5BBF\u4E3B\u7684 api\uFF0C\u65E0\u6CD5\u8C03\u7528 action " + entry.action);
+          if (!entry.api) throw new Error("查询层未绑定宿主的 api，无法调用 action " + entry.action);
           started = Promise.resolve(entry.api.call.apply(entry.api, callArgs));
         } catch (e) {
           started = Promise.reject(e);
@@ -9884,7 +9884,7 @@ var require_query = __commonJS({
         return promise;
       }
       function readableError(e) {
-        if (!e) return "\u67E5\u8BE2\u5931\u8D25";
+        if (!e) return "查询失败";
         if (typeof e === "string") return e;
         return e.message || e.error || String(e);
       }
@@ -10709,7 +10709,7 @@ var require_tasks_state = __commonJS({
           clearSelection();
           refreshList();
           refreshTagNav();
-          say(fail ? t.deleted + " " + ok + " \xB7 " + t.deletePartial + " " + fail : t.deleted + " " + ok);
+          say(fail ? t.deleted + " " + ok + " · " + t.deletePartial + " " + fail : t.deleted + " " + ok);
         });
       }
       var claimSelected = claimBatch.makeClaimSelected({
@@ -10767,7 +10767,7 @@ var require_tasks_state = __commonJS({
       function openSelected() {
         var ids = Array.from(selectedIds);
         if (!ids.length) {
-          say("\u8BF7\u5148\u52FE\u9009\u4EFB\u52A1");
+          say("请先勾选任务");
           return;
         }
         api.call("tasks.selected", { ids }).then(function(r) {
@@ -11092,7 +11092,7 @@ var require_shell_base = __commonJS({
           var lang = props.lang === "en" ? "en" : "zh";
           var cfg = configClient.useConfig(props.api, "tasks", CFG_FALLBACK);
           if (!cfg || !cfg.ready) {
-            return h("div", { style: { padding: "48px", textAlign: "center", fontSize: "12.5px", opacity: 0.6 } }, lang === "en" ? "Loading\u2026" : "\u8F7D\u5165\u4E2D\u2026");
+            return h("div", { style: { padding: "48px", textAlign: "center", fontSize: "12.5px", opacity: 0.6 } }, lang === "en" ? "Loading…" : "载入中…");
           }
           return h(Body, Object.assign({}, props, { cfg: cfg.values }));
         };
@@ -11195,7 +11195,7 @@ var require_tasks_wide_layout = __commonJS({
           { className: "wbt-content" },
           h2(ListScroll, {
             h: h2,
-            label: lang === "en" ? "Task list" : "\u4EFB\u52A1\u5217\u8868",
+            label: lang === "en" ? "Task list" : "任务列表",
             top: m.scrollTop,
             dep: pageNumber + ":" + pageSize,
             onScroll: m.setScrollTop
@@ -11261,7 +11261,7 @@ var require_tasks_wide_layout = __commonJS({
               setCreateState({ source: "0", originTask: null, defaultTableId: target.tableId });
             } }, h2(Icon2, { name: "plus", size: 14 }), t.newTask)
           ),
-          curDesc ? h2("div", { className: "wbt-tabledesc", title: curDesc }, curDesc.length > 220 ? curDesc.slice(0, 220) + "\u2026" : curDesc) : null,
+          curDesc ? h2("div", { className: "wbt-tabledesc", title: curDesc }, curDesc.length > 220 ? curDesc.slice(0, 220) + "…" : curDesc) : null,
           filterStrip,
           body,
           selectionMode && selectedIds.size ? renderSelectionBar(h2, Icon2, {
@@ -11296,7 +11296,7 @@ var require_tasks_wide_layout = __commonJS({
                   "div",
                   { className: "wbt-drawer-title" },
                   h2("b", null, t.tree),
-                  h2("span", { className: "wbt-drawer-meta" }, groupCount + " " + t.groups + " \xB7 " + tableCount + " " + t.tables)
+                  h2("span", { className: "wbt-drawer-meta" }, groupCount + " " + t.groups + " · " + tableCount + " " + t.tables)
                 ),
                 h2(IT.IconToggle, {
                   h: h2,
@@ -11396,83 +11396,83 @@ var require_narrow_text = __commonJS({
     "use strict";
     var LABELS = {
       zh: {
-        today: "\u4ECA\u5929",
-        week: "\u672C\u5468",
-        later: "\u7A0D\u540E",
-        done: "\u5DF2\u5B8C\u6210",
-        all: "\u5168\u90E8",
-        back: "\u8FD4\u56DE",
-        search: "\u641C\u7D22",
-        filter: "\u7B5B\u9009",
-        tree: "\u76EE\u5F55",
-        more: "\u66F4\u591A",
-        newTask: "\u65B0\u5EFA",
-        detail: "\u8BE6\u60C5",
-        complete: "\u5B8C\u6210",
-        reopen: "\u91CD\u65B0\u5F00\u542F",
-        reschedule: "\u6539\u671F",
-        move: "\u79FB\u5230\u522B\u7684\u8868",
-        priority: "\u4F18\u5148\u7EA7",
-        edit: "\u7F16\u8F91",
-        del: "\u5220\u9664",
-        timeline: "\u65F6\u95F4\u7EBF",
-        workspace: "\u5DE5\u4F5C\u533A",
-        desc: "\u6B63\u6587",
-        review: "\u590D\u6838",
-        source: "\u6765\u6E90",
-        subtasks: "\u5B50\u4EFB\u52A1",
-        next: "\u4E0B\u4E00\u6B65",
-        prev: "\u4E0A\u4E00\u6B65",
-        submit: "\u4FDD\u5B58",
-        cancel: "\u53D6\u6D88",
-        belong: "\u5F52\u5C5E",
-        titleLabel: "\u6807\u9898",
-        descLabel: "\u63CF\u8FF0",
-        dateLabel: "\u65E5\u671F",
-        difficulty: "\u96BE\u5EA6",
-        tags: "\u6807\u7B7E",
-        table: "\u4EFB\u52A1\u8868",
-        timelineLabel: "\u65F6\u95F4\u7EBF",
-        noTask: "\u5F53\u524D\u8303\u56F4\u6CA1\u6709\u4EFB\u52A1",
-        pickTask: "\u4ECE\u5DE6\u4FA7\u5217\u8868\u9009\u4E00\u6761\u4EFB\u52A1\uFF0C\u8BE6\u60C5\u663E\u793A\u5728\u8FD9\u91CC",
-        loading: "\u8F7D\u5165\u4E2D\u2026",
-        retry: "\u91CD\u8BD5",
-        selectedCount: "\u5DF2\u9009",
-        items: "\u6761",
-        page: "\u7B2C",
-        pageOf: "\u9875 / \u5171",
-        refresh: "\u5237\u65B0",
-        manage: "\u7BA1\u7406",
-        addGroup: "\u52A0\u7EC4",
-        addTable: "\u52A0\u8868",
-        select: "\u9009\u62E9",
-        clearDate: "\u6E05\u9664\u65E5\u671F",
-        dueToday: "\u4ECA\u5929",
-        dueTomorrow: "\u660E\u5929",
-        dueWeekEnd: "\u672C\u5468\u65E5",
-        doneToast: "\u5DF2\u5B8C\u6210",
-        movedToast: "\u5DF2\u79FB\u52A8",
-        savedToast: "\u5DF2\u4FDD\u5B58",
-        noDesc: "\u6CA1\u6709\u586B\u5199\u6B63\u6587",
-        noReview: "\u8FD8\u6CA1\u6709\u590D\u6838",
-        noTimeline: "\u6CA1\u6709\u52A0\u5165\u65F6\u95F4\u7EBF",
-        noWorkspace: "\u6CA1\u6709\u5173\u8054\u5DE5\u4F5C\u533A",
-        noSource: "\u6CA1\u6709\u6765\u6E90\u4FE1\u606F",
-        undo: "\u64A4\u9500",
-        close: "\u5173\u95ED",
-        titlePh: "\u8981\u505A\u4EC0\u4E48",
-        descPh: "\u8865\u5145\u8BF4\u660E\uFF08\u53EF\u9009\uFF09",
-        filterHint: "\u6807\u7B7E\u4E0E\u96BE\u5EA6\u51B3\u5B9A\u5217\u8868\u8303\u56F4",
-        step1: "\u6807\u9898",
-        step2: "\u65F6\u95F4\u4E0E\u4F18\u5148\u7EA7",
-        step3: "\u5F52\u5C5E",
-        pickTable: "\u9009\u4EFB\u52A1\u8868",
-        needTitle: "\u6807\u9898\u4E0D\u80FD\u4E3A\u7A7A",
-        needTable: "\u8BF7\u9009\u62E9\u4EFB\u52A1\u8868",
-        moveTo: "\u79FB\u5230",
-        openTimeline: "\u6253\u5F00\u65F6\u95F4\u7EBF",
-        taskId: "\u4EFB\u52A1",
-        count: "\u6761"
+        today: "今天",
+        week: "本周",
+        later: "稍后",
+        done: "已完成",
+        all: "全部",
+        back: "返回",
+        search: "搜索",
+        filter: "筛选",
+        tree: "目录",
+        more: "更多",
+        newTask: "新建",
+        detail: "详情",
+        complete: "完成",
+        reopen: "重新开启",
+        reschedule: "改期",
+        move: "移到别的表",
+        priority: "优先级",
+        edit: "编辑",
+        del: "删除",
+        timeline: "时间线",
+        workspace: "工作区",
+        desc: "正文",
+        review: "复核",
+        source: "来源",
+        subtasks: "子任务",
+        next: "下一步",
+        prev: "上一步",
+        submit: "保存",
+        cancel: "取消",
+        belong: "归属",
+        titleLabel: "标题",
+        descLabel: "描述",
+        dateLabel: "日期",
+        difficulty: "难度",
+        tags: "标签",
+        table: "任务表",
+        timelineLabel: "时间线",
+        noTask: "当前范围没有任务",
+        pickTask: "从左侧列表选一条任务，详情显示在这里",
+        loading: "载入中…",
+        retry: "重试",
+        selectedCount: "已选",
+        items: "条",
+        page: "第",
+        pageOf: "页 / 共",
+        refresh: "刷新",
+        manage: "管理",
+        addGroup: "加组",
+        addTable: "加表",
+        select: "选择",
+        clearDate: "清除日期",
+        dueToday: "今天",
+        dueTomorrow: "明天",
+        dueWeekEnd: "本周日",
+        doneToast: "已完成",
+        movedToast: "已移动",
+        savedToast: "已保存",
+        noDesc: "没有填写正文",
+        noReview: "还没有复核",
+        noTimeline: "没有加入时间线",
+        noWorkspace: "没有关联工作区",
+        noSource: "没有来源信息",
+        undo: "撤销",
+        close: "关闭",
+        titlePh: "要做什么",
+        descPh: "补充说明（可选）",
+        filterHint: "标签与难度决定列表范围",
+        step1: "标题",
+        step2: "时间与优先级",
+        step3: "归属",
+        pickTable: "选任务表",
+        needTitle: "标题不能为空",
+        needTable: "请选择任务表",
+        moveTo: "移到",
+        openTimeline: "打开时间线",
+        taskId: "任务",
+        count: "条"
       },
       en: {
         overdue: "Overdue",
@@ -11515,7 +11515,7 @@ var require_narrow_text = __commonJS({
         timelineLabel: "Timeline",
         noTask: "No tasks in this scope",
         pickTask: "Pick a task from the list to see its details",
-        loading: "Loading\u2026",
+        loading: "Loading…",
         retry: "Retry",
         selectedCount: "Selected",
         items: "items",
@@ -11584,12 +11584,12 @@ var require_narrow_text = __commonJS({
     }
     function dueText(task, lang) {
       var gap = dayGap(task.targetDate);
-      if (!task.targetDate) return lang === "en" ? "No date" : "\u672A\u5B9A\u65E5\u671F";
+      if (!task.targetDate) return lang === "en" ? "No date" : "未定日期";
       if (gap === null) return String(task.targetDate);
-      if (gap < 0) return lang === "en" ? -gap + "d late" : "\u903E\u671F " + -gap + " \u5929";
-      if (gap === 0) return lang === "en" ? "today" : "\u4ECA\u5929";
-      if (gap === 1) return lang === "en" ? "tomorrow" : "\u660E\u5929";
-      return lang === "en" ? "in " + gap + "d" : gap + " \u5929\u540E";
+      if (gap < 0) return lang === "en" ? -gap + "d late" : "逾期 " + -gap + " 天";
+      if (gap === 0) return lang === "en" ? "today" : "今天";
+      if (gap === 1) return lang === "en" ? "tomorrow" : "明天";
+      return lang === "en" ? "in " + gap + "d" : gap + " 天后";
     }
     module2.exports = {
       txt,
@@ -11606,12 +11606,12 @@ var require_narrow_text = __commonJS({
 var require_quick_menu = __commonJS({
   "wb-shared:quick-menu"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aquick-menu \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：quick-menu 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "quick-menu")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 quick-menu\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 quick-menu，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["quick-menu"];
@@ -11622,12 +11622,12 @@ var require_quick_menu = __commonJS({
 var require_gestures = __commonJS({
   "wb-shared:gestures"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Agestures \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：gestures 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "gestures")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 gestures\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 gestures，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["gestures"];
@@ -11669,7 +11669,7 @@ var require_nav = __commonJS({
           try {
             list[i](snapshot());
           } catch (error) {
-            if (typeof console !== "undefined") console.error("[tasks-nav] \u8BA2\u9605\u8005\u629B\u9519", error);
+            if (typeof console !== "undefined") console.error("[tasks-nav] 订阅者抛错", error);
           }
         }
       }
@@ -11944,7 +11944,7 @@ var require_panels = __commonJS({
                   props.close();
                 }
               },
-              "P" + value + (String(task.priority) === String(value) ? " \xB7" : "")
+              "P" + value + (String(task.priority) === String(value) ? " ·" : "")
             );
           })
         );
@@ -12163,7 +12163,7 @@ var require_row = __commonJS({
               className: "wbn-check",
               role: "checkbox",
               "aria-checked": props.checked ? "true" : "false",
-              "aria-label": (lang === "en" ? "Complete " : "\u5B8C\u6210 ") + (task.title || ""),
+              "aria-label": (lang === "en" ? "Complete " : "完成 ") + (task.title || ""),
               onClick: function(event) {
                 event.stopPropagation();
                 props.onToggle(task);
@@ -12177,7 +12177,7 @@ var require_row = __commonJS({
               { type: "button", className: "wbn-main", onClick: onOpen, "data-no-swipe-back": "1" },
               handlers
             ),
-            h("span", { className: "wbn-title" }, task.title || (lang === "en" ? "(untitled)" : "\uFF08\u672A\u547D\u540D\uFF09")),
+            h("span", { className: "wbn-title" }, task.title || (lang === "en" ? "(untitled)" : "（未命名）")),
             h(Meta, { task, gap, lang })
           ),
           h(
@@ -12217,7 +12217,7 @@ var require_row = __commonJS({
               className: "wbn-check",
               role: "checkbox",
               "aria-checked": props.checked ? "true" : "false",
-              "aria-label": (props.lang === "en" ? "Complete " : "\u5B8C\u6210 ") + (task.title || ""),
+              "aria-label": (props.lang === "en" ? "Complete " : "完成 ") + (task.title || ""),
               onClick: function(event) {
                 event.stopPropagation();
                 props.onToggle(task);
@@ -12395,7 +12395,7 @@ var require_compose = __commonJS({
               "div",
               { className: "wbn-topbar-title" },
               h("strong", null, mode === "edit" ? t.edit : t.newTask),
-              h("span", { className: "wbn-step" }, step + "/" + STEPS + " \xB7 " + steps[step - 1])
+              h("span", { className: "wbn-step" }, step + "/" + STEPS + " · " + steps[step - 1])
             ),
             h("span", { className: "wbn-icon" })
           ),
@@ -12664,7 +12664,7 @@ var require_detail = __commonJS({
                 h(
                   "span",
                   { className: "wbn-due" + (deps.dayGap(task.targetDate) < 0 ? " is-overdue" : "") },
-                  task.targetDate ? task.targetDate + " \xB7 " + deps.dueText(task, lang) : t.noDate
+                  task.targetDate ? task.targetDate + " · " + deps.dueText(task, lang) : t.noDate
                 )
               ),
               tagNodes.length ? h("div", { className: "wbn-chips" }, tagNodes) : null
@@ -13212,7 +13212,7 @@ var require_flow_kit = __commonJS({
           var last = path[path.length - 1];
           if (last && last.name) return String(last.name);
         }
-        return m.t && m.t.all ? m.t.all : "\u5168\u90E8";
+        return m.t && m.t.all ? m.t.all : "全部";
       }
       return { useFlow, rows, panels, renderPanel };
     };
@@ -13573,7 +13573,7 @@ var require_timeline_add_members = __commonJS({
         maskClass: "wbt-modal-mask",
         dialogClass: "wbt-modal",
         ariaLabelOf: function(props) {
-          return require_timeline_copy()(props.t)("\u6DFB\u52A0\u5DF2\u6709\u4EFB\u52A1");
+          return require_timeline_copy()(props.t)("添加已有任务");
         },
         closeOnMask: false
       });
@@ -13608,9 +13608,9 @@ var require_timeline_add_members = __commonJS({
         return h(
           Overlay,
           { onClose: p.onClose, closeOnEscape: !busy, closeOnMask: false },
-          h("h3", null, tr("\u6DFB\u52A0\u5DF2\u6709\u4EFB\u52A1")),
-          h("p", null, tr("\u9009\u4E2D\u7684\u4EFB\u52A1\u5C06\u5173\u8054\u5230\u6B64\u65F6\u95F4\u7EBF\uFF1B\u539F\u6709\u5173\u8054\u4F1A\u88AB\u66FF\u6362\u3002")),
-          h("input", { className: "wbt-input", "aria-label": tr("\u641C\u7D22\u5DF2\u6709\u4EFB\u52A1"), value: query, onChange: function(e) {
+          h("h3", null, tr("添加已有任务")),
+          h("p", null, tr("选中的任务将关联到此时间线；原有关联会被替换。")),
+          h("input", { className: "wbt-input", "aria-label": tr("搜索已有任务"), value: query, onChange: function(e) {
             setQuery(e.target.value);
             setPage(1);
           } }),
@@ -13623,11 +13623,11 @@ var require_timeline_add_members = __commonJS({
           })),
           h("div", { className: "wbt-timeline-pager" }, h("button", { disabled: page <= 1, onClick: function() {
             setPage(page - 1);
-          } }, tr("\u4E0A\u4E00\u9875")), h("span", null, page), h("button", { disabled: page * 20 >= data.total, onClick: function() {
+          } }, tr("上一页")), h("span", null, page), h("button", { disabled: page * 20 >= data.total, onClick: function() {
             setPage(page + 1);
-          } }, tr("\u4E0B\u4E00\u9875"))),
+          } }, tr("下一页"))),
           error ? h("p", { role: "alert" }, error) : null,
-          h("div", { className: "wbt-modal-foot" }, h("button", { className: "wbt-btn", disabled: busy, onClick: p.onClose }, tr("\u53D6\u6D88")), h("button", { className: "wbt-btn primary", disabled: busy || !selected.length, onClick: submit }, tr("\u5173\u8054\u4EFB\u52A1 (") + selected.length + ")"))
+          h("div", { className: "wbt-modal-foot" }, h("button", { className: "wbt-btn", disabled: busy, onClick: p.onClose }, tr("取消")), h("button", { className: "wbt-btn primary", disabled: busy || !selected.length, onClick: submit }, tr("关联任务 (") + selected.length + ")"))
         );
       };
     };
@@ -13736,11 +13736,11 @@ var require_timeline_view = __commonJS({
           { className: "wbt-timeline-pager", "aria-label": p.label },
           h("button", { className: "wbt-btn", disabled: p.busy || p.page <= 1, onClick: function() {
             p.set(p.page - 1);
-          }, "aria-label": p.t.timelinePrevious }, "\u2039"),
-          h("span", null, p.t.page + " " + p.page + " / " + Math.max(1, Math.ceil(p.total / 20)) + " \xB7 " + p.t.total + " " + p.total),
+          }, "aria-label": p.t.timelinePrevious }, "‹"),
+          h("span", null, p.t.page + " " + p.page + " / " + Math.max(1, Math.ceil(p.total / 20)) + " · " + p.t.total + " " + p.total),
           h("button", { className: "wbt-btn", disabled: p.busy || p.page * 20 >= p.total, onClick: function() {
             p.set(p.page + 1);
-          }, "aria-label": p.t.timelineNext }, "\u203A")
+          }, "aria-label": p.t.timelineNext }, "›")
         );
       }
       function TimelineView(props) {
@@ -13972,7 +13972,7 @@ var require_timeline_view = __commonJS({
               { className: "wbt-timeline-toolbar-actions" },
               h("button", { className: "wbt-btn primary", onClick: function() {
                 setEditor({});
-              } }, tr("\u65B0\u5EFA\u65F6\u95F4\u7EBF")),
+              } }, tr("新建时间线")),
               h("button", { className: "wbt-btn", onClick: function() {
                 setMulti(!multi);
                 setSelected([]);
@@ -14012,13 +14012,13 @@ var require_timeline_view = __commonJS({
                       keyboard(e, i);
                     }
                   },
-                  h("div", { className: "wbt-timeline-option-title" }, multi ? h("input", { type: "checkbox", checked, disabled: busy || !item.taskCount, "aria-label": item.title || tr("\u672A\u547D\u540D\u65F6\u95F4\u7EBF"), onClick: function(e) {
+                  h("div", { className: "wbt-timeline-option-title" }, multi ? h("input", { type: "checkbox", checked, disabled: busy || !item.taskCount, "aria-label": item.title || tr("未命名时间线"), onClick: function(e) {
                     e.stopPropagation();
                   }, onChange: function() {
                     choose(item, true);
-                  } }) : null, h("strong", null, h(Highlight, { text: item.title || tr("\u672A\u547D\u540D\u65F6\u95F4\u7EBF"), keyword: query }))),
+                  } }) : null, h("strong", null, h(Highlight, { text: item.title || tr("未命名时间线"), keyword: query }))),
                   excerpt ? h("span", { className: "wbt-timeline-excerpt", title: item.description }, h(Highlight, { text: Array.from(excerpt).slice(0, 90).join(""), keyword: query })) : null,
-                  h("span", null, t.timelineTasks + " " + item.taskCount + " \xB7 " + t.timelineOpen + " " + item.openCount + " \xB7 " + t.timelineDone + " " + item.doneCount + " \xB7 " + t.timelineActivity + " " + (item.lastActivityDate || "\u2014"))
+                  h("span", null, t.timelineTasks + " " + item.taskCount + " · " + t.timelineOpen + " " + item.openCount + " · " + t.timelineDone + " " + item.doneCount + " · " + t.timelineActivity + " " + (item.lastActivityDate || "—"))
                 );
               })),
               busy ? h("p", { role: "status" }, t.loading) : !error && !data.records.length ? h("p", { className: "wbt-empty", role: "status" }, query ? t.timelineSearchEmpty.replace("{query}", function() {
@@ -14030,36 +14030,36 @@ var require_timeline_view = __commonJS({
               "section",
               { className: "wbt-timeline-right", "aria-label": t.timelineMembers, "aria-busy": memberBusy },
               heading.eyebrow ? h("div", { className: "wbt-timeline-eyebrow" }, heading.eyebrow) : null,
-              h("h3", null, active ? heading.title || tr("\u672A\u547D\u540D\u65F6\u95F4\u7EBF") : t.timelineMembers),
+              h("h3", null, active ? heading.title || tr("未命名时间线") : t.timelineMembers),
               active ? h(
                 "div",
                 { className: "wbt-timeline-summary" },
-                h("div", { className: "wbt-desc wbt-timeline-desc" }, active.description || tr("\u6682\u65E0\u63CF\u8FF0")),
+                h("div", { className: "wbt-desc wbt-timeline-desc" }, active.description || tr("暂无描述")),
                 h(
                   "div",
                   { className: "wbt-timeline-actions" },
                   h("button", { className: "wbt-btn primary", onClick: function() {
                     setEditor(active);
-                  } }, tr("\u7F16\u8F91\u65F6\u95F4\u7EBF")),
+                  } }, tr("编辑时间线")),
                   h("button", { className: "wbt-btn", onClick: function() {
                     setAdding(true);
-                  } }, tr("\u6DFB\u52A0\u5DF2\u6709\u4EFB\u52A1")),
-                  h("button", { className: "wbt-timeline-id", title: tr("\u590D\u5236 ID") + " \xB7 " + activeKey, "aria-label": tr("\u590D\u5236 ID"), onClick: function() {
+                  } }, tr("添加已有任务")),
+                  h("button", { className: "wbt-timeline-id", title: tr("复制 ID") + " · " + activeKey, "aria-label": tr("复制 ID"), onClick: function() {
                     navigator.clipboard.writeText(activeKey).catch(function(e) {
                       setMemberError(String(e));
                     });
-                  } }, h("code", null, activeKey), h("span", { "aria-hidden": true }, "\u29C9")),
+                  } }, h("code", null, activeKey), h("span", { "aria-hidden": true }, "⧉")),
                   h("button", { className: "wbt-btn wbt-act-del", onClick: function() {
                     setDeleting(true);
-                  } }, tr("\u5220\u9664\u65F6\u95F4\u7EBF"))
+                  } }, tr("删除时间线"))
                 ),
                 deleting ? h(
                   "div",
                   { role: "alert", className: "wbt-timeline-confirm" },
-                  tr("\u5220\u9664\u65F6\u95F4\u7EBF\u5C06\u79FB\u51FA\u5168\u90E8\u6210\u5458\uFF0C\u4FDD\u7559\u4EFB\u52A1\u53CA\u91CD\u542F\u94FE\u3002"),
+                  tr("删除时间线将移出全部成员，保留任务及重启链。"),
                   h("button", { className: "wbt-btn", disabled: writing, onClick: function() {
                     setDeleting(false);
-                  } }, tr("\u53D6\u6D88\u5220\u9664")),
+                  } }, tr("取消删除")),
                   h("button", { className: "wbt-btn", disabled: writing, onClick: function() {
                     setWriting(true);
                     api.call("taskTimelines.delete", { timelineId: activeKey }).then(result).then(function() {
@@ -14071,7 +14071,7 @@ var require_timeline_view = __commonJS({
                     }).finally(function() {
                       setWriting(false);
                     });
-                  } }, tr("\u786E\u8BA4\u5220\u9664\u65F6\u95F4\u7EBF"))
+                  } }, tr("确认删除时间线"))
                 ) : null
               ) : null,
               memberError ? h("p", { role: "alert", className: "wbt-err" }, t.error + memberError) : null,
@@ -14095,7 +14095,7 @@ var require_timeline_view = __commonJS({
                   });
                 }
               }),
-              !memberBusy && !memberError && !members.length ? h("p", { className: "wbt-empty" }, active ? tr("\u6682\u65E0\u53EF\u663E\u793A\u6210\u5458") : t.timelineEmpty) : null,
+              !memberBusy && !memberError && !members.length ? h("p", { className: "wbt-empty" }, active ? tr("暂无可显示成员") : t.timelineEmpty) : null,
               active ? h("div", { className: "wbt-timeline-member-footer" }, h("span", null, t.timelineOrder), loaded && loaded.key === activeKey ? h("span", null, t.total + " " + members.length) : null) : null
             )
           ),
@@ -14311,7 +14311,7 @@ var require_narrow_shell4 = __commonJS({
                   h("span", null, t.timelineTasks + " " + (item.taskCount || 0)),
                   h("span", null, t.timelineOpen + " " + (item.openCount || 0)),
                   h("span", null, t.timelineDone + " " + (item.doneCount || 0)),
-                  h("span", null, item.lastActivityDate || "\u2014")
+                  h("span", null, item.lastActivityDate || "—")
                 ),
                 memberErr ? h("div", { className: "wbn-error", role: "alert" }, memberErr) : null,
                 !members && !memberErr ? h("div", { className: "wbn-hint" }, t.loading) : null,
@@ -14320,7 +14320,7 @@ var require_narrow_shell4 = __commonJS({
                   return h(
                     "li",
                     { key: task.id, className: "wbn-tl-member" },
-                    h("span", { className: "wbn-tl-date" }, task.publishDate || "\u2014"),
+                    h("span", { className: "wbn-tl-date" }, task.publishDate || "—"),
                     h("button", {
                       type: "button",
                       className: "wbn-link wbn-tl-member-title",
@@ -14420,7 +14420,7 @@ var require_narrow_shell4 = __commonJS({
                       { className: "wbn-meta" },
                       h("span", null, t.timelineTasks + " " + (item.taskCount || 0)),
                       h("span", null, t.timelineOpen + " " + (item.openCount || 0)),
-                      h("span", null, item.lastActivityDate || "\u2014")
+                      h("span", null, item.lastActivityDate || "—")
                     )
                   );
                 }),
@@ -14429,11 +14429,11 @@ var require_narrow_shell4 = __commonJS({
                   { className: "wbn-page" },
                   h("button", { type: "button", className: "wbn-btn", disabled: busy || page <= 1, "aria-label": t.timelinePrevious, onClick: function() {
                     setPage(page - 1);
-                  } }, "\u2039"),
+                  } }, "‹"),
                   h("span", null, t.page + " " + page + " / " + lastPage),
                   h("button", { type: "button", className: "wbn-btn", disabled: busy || page >= lastPage, "aria-label": t.timelineNext, onClick: function() {
                     setPage(page + 1);
-                  } }, "\u203A")
+                  } }, "›")
                 )
               )
             )
@@ -14449,7 +14449,7 @@ var require_narrow_shell4 = __commonJS({
   "use strict";
   var host = window.__WB_HOST__;
   if (!host) {
-    console.error("[wb-addon-tasks] \u5BBF\u4E3B\u6865 window.__WB_HOST__ \u4E0D\u5B58\u5728\uFF0C\u89C6\u56FE\u672A\u6CE8\u518C");
+    console.error("[wb-addon-tasks] 宿主桥 window.__WB_HOST__ 不存在，视图未注册");
     module.exports = { name: "dsh-workbench-tasks", inject: [], apply: function() {
     } };
     return;
@@ -14474,11 +14474,11 @@ var require_narrow_shell4 = __commonJS({
     });
   }
   var STATUS = {
-    "0": { zh: "\u5DF2\u5F00\u542F", en: "Active", cls: "active" },
-    "1": { zh: "\u5DF2\u5173\u95ED", en: "Closed", cls: "shutdown" },
-    "2": { zh: "\u5DF2\u5B8C\u6210", en: "Done", cls: "done" },
-    "3": { zh: "\u5DF2\u91CD\u542F", en: "Restarted", cls: "restarted" },
-    "4": { zh: "\u5DF2\u63A5\u53D6", en: "Claimed", cls: "claimed" }
+    "0": { zh: "已开启", en: "Active", cls: "active" },
+    "1": { zh: "已关闭", en: "Closed", cls: "shutdown" },
+    "2": { zh: "已完成", en: "Done", cls: "done" },
+    "3": { zh: "已重启", en: "Restarted", cls: "restarted" },
+    "4": { zh: "已接取", en: "Claimed", cls: "claimed" }
   };
   var icons = require_icons2(), ICONS = icons.ICONS, Icon2 = icons.Icon;
   var createOverlay = require_overlay();
@@ -14507,10 +14507,10 @@ var require_narrow_shell4 = __commonJS({
     var pad = function(n) {
       return (n < 10 ? "0" : "") + n;
     };
-    var text = (over ? "\u903E\u671F " : "") + pad(Math.floor(total / 3600)) + ":" + pad(Math.floor(total % 3600 / 60)) + ":" + pad(total % 60);
+    var text = (over ? "逾期 " : "") + pad(Math.floor(total / 3600)) + ":" + pad(Math.floor(total % 3600 / 60)) + ":" + pad(total % 60);
     return h("span", {
       className: "wbt-countdown" + (over ? " overdue" : diff < 36e5 ? " soon" : ""),
-      title: over ? "\u5DF2\u8D85\u8FC7\u8BA1\u5212\u5B8C\u6210\u65F6\u95F4" : "\u8DDD\u8BA1\u5212\u5B8C\u6210"
+      title: over ? "已超过计划完成时间" : "距计划完成"
     }, h(Icon2, { name: "clock", size: 11 }), h("span", { className: "wbt-cd-num" }, text));
   }
   var injectCss = require_inject_css();
@@ -14600,9 +14600,9 @@ var require_narrow_shell4 = __commonJS({
     var full = Math.floor(v);
     var half = v - full >= 0.5;
     var out = "";
-    for (var i = 0; i < full; i++) out += "\u2605";
-    if (half) out += "\u2BEA";
-    for (var j = full + (half ? 1 : 0); j < 5; j++) out += "\u2606";
+    for (var i = 0; i < full; i++) out += "★";
+    if (half) out += "⯪";
+    for (var j = full + (half ? 1 : 0); j < 5; j++) out += "☆";
     return out;
   }
   function pathIcon(type) {
@@ -14616,7 +14616,7 @@ var require_narrow_shell4 = __commonJS({
       return h(
         React.Fragment,
         { key: p.id + "-" + i },
-        i > 0 ? h("span", { className: "sep", children: "\u203A" }) : null,
+        i > 0 ? h("span", { className: "sep", children: "›" }) : null,
         h("button", {
           type: "button",
           title: p.name || p.id,
@@ -14771,7 +14771,7 @@ var require_narrow_shell4 = __commonJS({
         return;
       }
       if (name.length > limits.NAME_MAX) {
-        setError(t === COPY.en ? "Name cannot exceed " + limits.NAME_MAX + " characters" : "\u540D\u79F0\u4E0D\u80FD\u8D85\u8FC7 " + limits.NAME_MAX + " \u4E2A\u5B57\u7B26");
+        setError(t === COPY.en ? "Name cannot exceed " + limits.NAME_MAX + " characters" : "名称不能超过 " + limits.NAME_MAX + " 个字符");
         return;
       }
       setBusy(true);
@@ -14800,7 +14800,7 @@ var require_narrow_shell4 = __commonJS({
       h(
         "div",
         { className: "wbt-modal" },
-        h("div", { className: "wbt-modal-head" }, h("h3", null, title), h("button", { className: "wbt-icon", onClick: props.onClose }, "\xD7")),
+        h("div", { className: "wbt-modal-head" }, h("h3", null, title), h("button", { className: "wbt-icon", onClick: props.onClose }, "×")),
         h(
           "div",
           { className: "wbt-form" },
@@ -14826,7 +14826,7 @@ var require_narrow_shell4 = __commonJS({
           "div",
           { className: "wbt-modal-foot" },
           h("button", { className: "wbt-btn ghost", onClick: props.onClose }, t.cancel),
-          h("button", { className: "wbt-btn primary", disabled: isBusy, onClick: submit }, isBusy ? "\u2026" : editing ? t.save : t.create)
+          h("button", { className: "wbt-btn primary", disabled: isBusy, onClick: submit }, isBusy ? "…" : editing ? t.save : t.create)
         )
       )
     );
@@ -14850,13 +14850,13 @@ var require_narrow_shell4 = __commonJS({
       h(
         "div",
         { className: "wbt-modal", style: { width: "420px" } },
-        h("div", { className: "wbt-modal-head" }, h("h3", null, t.complete + " \xB7 " + props.task.title), h("button", { className: "wbt-icon", onClick: props.onClose }, "\xD7")),
+        h("div", { className: "wbt-modal-head" }, h("h3", null, t.complete + " · " + props.task.title), h("button", { className: "wbt-icon", onClick: props.onClose }, "×")),
         h("div", { className: "wbt-mhint" }, t.difficultyHint),
         require_difficulty_field()(React)(t, value, setValue, "wbt-done-difficulty", props.lang),
         h(
           "label",
           { className: "wbt-field", style: { marginTop: "12px" } },
-          h("span", null, t.review + " \xB7 " + t.reviewHint),
+          h("span", null, t.review + " · " + t.reviewHint),
           h("textarea", { className: "wbt-textarea", rows: 3, placeholder: t.reviewPlaceholder, value: review, onChange: function(e) {
             setReview(e.target.value);
           } })
@@ -14873,7 +14873,7 @@ var require_narrow_shell4 = __commonJS({
               if (r && r.ok) props.onDone();
               else props.onError(r && r.error || "update failed");
             });
-          } }, isBusy ? "\u2026" : t.confirm)
+          } }, isBusy ? "…" : t.confirm)
         )
       )
     );
@@ -14919,7 +14919,7 @@ var require_narrow_shell4 = __commonJS({
       {
         id: "stats",
         icon: tabIcon("chart"),
-        title: { zh: "\u7EDF\u8BA1", en: "Stats" },
+        title: { zh: "统计", en: "Stats" },
         component: TasksStatsWideShell,
         keepAlive: true,
         // 形态声明（69 号设计稿 §4）：一个尺寸段一个独立壳，清偿此前「compact 与兜底同组件」的假变体。
@@ -14935,7 +14935,7 @@ var require_narrow_shell4 = __commonJS({
       {
         id: "tasks",
         icon: tabIcon("list"),
-        title: { zh: "\u8BB0\u5F55", en: "Records" },
+        title: { zh: "记录", en: "Records" },
         component: TasksWideView,
         // 形态声明：一个尺寸段一个独立壳，命中哪个就只挂哪个（宿主不会同时挂两个）。
         // 五档收敛成四档，每一档都有自己的结构，不留「只改行高」的空壳：
@@ -14962,14 +14962,14 @@ var require_narrow_shell4 = __commonJS({
       {
         id: "timeline",
         icon: tabIcon("timeline"),
-        title: { zh: "\u65F6\u95F4\u7EBF", en: "Timeline" },
+        title: { zh: "时间线", en: "Timeline" },
         component: TimelineView,
         display: [{ id: "narrow", when: { maxWidth: 519 }, component: TimelineNarrowView }]
       },
       {
         id: "workspace",
         icon: tabIcon("folder"),
-        title: { zh: "\u5DE5\u4F5C\u533A", en: "Workspaces" },
+        title: { zh: "工作区", en: "Workspaces" },
         component: workspaceView.WorkspaceView,
         display: [{ id: "narrow", when: { maxWidth: 519 }, component: WorkspaceNarrowView }]
       }

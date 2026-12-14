@@ -1096,125 +1096,125 @@ var require_copy = __commonJS({
     "use strict";
     module2.exports = {
       zh: {
-        title: "\u6D88\u606F",
-        inboxTitle: "\u6536\u4EF6\u7BB1",
-        hint: "\u7EDF\u4E00\u6D88\u606F\u5165\u53E3 \xB7 \u4EC5\u672C\u673A\u4FDD\u5B58",
-        tabs: { stats: "\u7EDF\u8BA1", inbox: "\u6536\u4EF6\u7BB1", config: "\u914D\u7F6E", data: "\u6570\u636E", actions: "Action" },
-        loading: "\u6B63\u5728\u8BFB\u53D6\u6D88\u606F\u2026",
-        loadFail: "\u6D88\u606F\u52A0\u8F7D\u5931\u8D25",
-        retry: "\u91CD\u8BD5",
-        empty: "\u8FD8\u6CA1\u6709\u6D88\u606F\u3002\u5B50\u63D2\u4EF6\u6216 agent \u8C03\u7528 message.send \u540E\u4F1A\u51FA\u73B0\u5728\u8FD9\u91CC\u3002",
-        unreadOnly: "\u672A\u8BFB",
-        searchPlaceholder: "\u641C\u7D22\u6807\u9898\u6216\u6B63\u6587",
-        noMatch: "\u6CA1\u6709\u5339\u914D\u7684\u6D88\u606F",
-        markAll: "\u5168\u90E8\u5DF2\u8BFB",
-        markRead: "\u6807\u8BB0\u5DF2\u8BFB",
-        marked: "\u5DF2\u6807\u8BB0 {n} \u6761\u4E3A\u5DF2\u8BFB",
-        allRead: "\u6CA1\u6709\u672A\u8BFB\u6D88\u606F\u4E86",
-        unread: "\u672A\u8BFB",
-        unreadCount: "\u672A\u8BFB {n} \u6761",
-        total: "\u5171 {n} \u6761",
-        pageInfo: "\u7B2C {page} / {pages} \u9875",
-        prev: "\u4E0A\u4E00\u9875",
-        next: "\u4E0B\u4E00\u9875",
-        levelAll: "\u5168\u90E8\u7EA7\u522B",
-        sourceAll: "\u5168\u90E8\u6765\u6E90",
-        level: { info: "\u63D0\u793A", success: "\u6210\u529F", warning: "\u8B66\u544A", error: "\u9519\u8BEF" },
-        audience: { user: "\u7528\u6237", agent: "Agent", all: "\u5168\u90E8" },
-        from: "\u6765\u6E90",
-        at: "\u65F6\u95F4",
-        read: "\u5DF2\u8BFB",
-        bodyEmpty: "\uFF08\u65E0\u6B63\u6587\uFF09",
-        soundOn: "\u63D0\u793A\u97F3\u5DF2\u5F00\u542F",
-        soundOff: "\u63D0\u793A\u97F3\u5DF2\u5173\u95ED",
-        statsTitle: "\u6D88\u606F\u7EDF\u8BA1",
-        statsHint: "\u53EA\u7EDF\u8BA1\u672C\u673A\u6D88\u606F\uFF1B\u672A\u8BFB\u4E0D\u6309\u65F6\u95F4\u6E05\u7406",
-        statTotal: "\u603B\u6D88\u606F",
-        statUnread: "\u672A\u8BFB",
-        statRead: "\u5DF2\u8BFB",
-        statOldest: "\u6700\u65E9\u672A\u8BFB",
-        byLevel: "\u6309\u7EA7\u522B",
-        bySource: "\u6309\u6765\u6E90",
-        trend: "\u6700\u8FD1 {days} \u5929",
-        noSource: "\uFF08\u672A\u6807\u6CE8\uFF09",
-        noData: "\u6682\u65E0\u6570\u636E",
-        configTitle: "\u6D88\u606F\u914D\u7F6E",
-        configHint: "\u914D\u7F6E\u5B58\u672C\u5730 meta \u8868\uFF1B\u63D0\u793A\u97F3\u4E0E\u672C\u673A\u504F\u597D\u4E0D\u4F1A\u540C\u6B65\u5230\u5176\u4ED6\u8BBE\u5907",
-        save: "\u4FDD\u5B58",
-        saved: "\u5DF2\u4FDD\u5B58",
-        resetAll: "\u5168\u90E8\u6062\u590D\u9ED8\u8BA4",
-        resetOne: "\u6062\u590D\u9ED8\u8BA4",
-        resetPos: "\u6062\u590D\u9ED8\u8BA4\u4F4D\u7F6E",
-        resetPosHint: "\u6E05\u7A7A\u81EA\u5B9A\u4E49\u4F4D\u7F6E\uFF0C\u56DE\u5230\u300C\u60AC\u6D6E\u5165\u53E3\u4F4D\u7F6E\u300D\u9009\u5B9A\u7684\u89D2\uFF1B\u672A\u62D6\u62FD\u8FC7\u65F6\u4E0D\u53EF\u7528",
-        preview: "\u8BD5\u542C",
-        quietNote: "\u514D\u6253\u6270\u65F6\u95F4\u6BB5\u5185\u4E0D\u53D1\u58F0\uFF0C\u6D88\u606F\u7167\u5E38\u5165\u5E93\uFF1B\u300C\u514D\u6253\u6270\u4ECD\u54CD\u7684\u7EA7\u522B\u300D\u53EF\u4EE5\u653E\u884C\u91CD\u8981\u6D88\u606F",
-        readDaysNote: "\u5DF2\u8BFB\u6D88\u606F\u8D85\u8FC7\u4FDD\u7559\u5929\u6570\u4F1A\u88AB\u6E05\u7406\uFF1B\u672A\u8BFB\u6D88\u606F\u6C38\u4E0D\u6309\u65F6\u95F4\u6E05\u7406",
-        volumeLabel: "\u97F3\u91CF {n}%",
-        dataTitle: "\u6570\u636E",
+        title: "消息",
+        inboxTitle: "收件箱",
+        hint: "统一消息入口 · 仅本机保存",
+        tabs: { stats: "统计", inbox: "收件箱", config: "配置", data: "数据", actions: "Action" },
+        loading: "正在读取消息…",
+        loadFail: "消息加载失败",
+        retry: "重试",
+        empty: "还没有消息。子插件或 agent 调用 message.send 后会出现在这里。",
+        unreadOnly: "未读",
+        searchPlaceholder: "搜索标题或正文",
+        noMatch: "没有匹配的消息",
+        markAll: "全部已读",
+        markRead: "标记已读",
+        marked: "已标记 {n} 条为已读",
+        allRead: "没有未读消息了",
+        unread: "未读",
+        unreadCount: "未读 {n} 条",
+        total: "共 {n} 条",
+        pageInfo: "第 {page} / {pages} 页",
+        prev: "上一页",
+        next: "下一页",
+        levelAll: "全部级别",
+        sourceAll: "全部来源",
+        level: { info: "提示", success: "成功", warning: "警告", error: "错误" },
+        audience: { user: "用户", agent: "Agent", all: "全部" },
+        from: "来源",
+        at: "时间",
+        read: "已读",
+        bodyEmpty: "（无正文）",
+        soundOn: "提示音已开启",
+        soundOff: "提示音已关闭",
+        statsTitle: "消息统计",
+        statsHint: "只统计本机消息；未读不按时间清理",
+        statTotal: "总消息",
+        statUnread: "未读",
+        statRead: "已读",
+        statOldest: "最早未读",
+        byLevel: "按级别",
+        bySource: "按来源",
+        trend: "最近 {days} 天",
+        noSource: "（未标注）",
+        noData: "暂无数据",
+        configTitle: "消息配置",
+        configHint: "配置存本地 meta 表；提示音与本机偏好不会同步到其他设备",
+        save: "保存",
+        saved: "已保存",
+        resetAll: "全部恢复默认",
+        resetOne: "恢复默认",
+        resetPos: "恢复默认位置",
+        resetPosHint: "清空自定义位置，回到「悬浮入口位置」选定的角；未拖拽过时不可用",
+        preview: "试听",
+        quietNote: "免打扰时间段内不发声，消息照常入库；「免打扰仍响的级别」可以放行重要消息",
+        readDaysNote: "已读消息超过保留天数会被清理；未读消息永不按时间清理",
+        volumeLabel: "音量 {n}%",
+        dataTitle: "数据",
         actionsTitle: "Action",
-        openInbox: "\u6253\u5F00\u6536\u4EF6\u7BB1",
+        openInbox: "打开收件箱",
         // —— 窄屏 v2：展开式收件箱、选择模式、面板与全屏阅读 ——
-        expand: "\u5C55\u5F00",
-        collapse: "\u6536\u8D77",
-        expandHint: "\u70B9\u6807\u9898\u6216\u300C\u5C55\u5F00\u300D\u770B\u6B63\u6587\uFF0C\u5C55\u5F00\u5373\u6807\u8BB0\u5DF2\u8BFB",
-        groupTitle: "\u540C\u6765\u6E90 {n} \u6761",
-        groupAll: "\u5168\u90E8 {n} \u6761",
-        search: "\u641C\u7D22",
-        searchTitle: "\u641C\u7D22\u6D88\u606F",
-        searchHint: "\u641C\u6807\u9898\u4E0E\u6B63\u6587\uFF1B\u505C\u987F\u540E\u81EA\u52A8\u67E5\uFF0C\u56DE\u8F66\u7ACB\u5373\u67E5",
-        filters: "\u7B5B\u9009",
-        filterTitle: "\u7B5B\u9009\u6D88\u606F",
-        filterHint: "\u53EA\u5F71\u54CD\u5217\u8868\u4E0E\u5206\u7EC4\uFF0C\u4E0D\u6539\u52A8\u672A\u8BFB\u8BA1\u6570",
-        filterUnread: "\u53EA\u770B\u672A\u8BFB",
-        filterLevel: "\u7EA7\u522B",
-        filterSource: "\u6765\u6E90",
-        apply: "\u5E94\u7528",
-        reset: "\u91CD\u7F6E",
-        close: "\u5173\u95ED",
-        select: "\u9009\u62E9",
-        selectedCount: "\u5DF2\u9009 {n} \u6761",
-        selectAll: "\u5168\u9009",
-        selectNone: "\u53D6\u6D88\u9009\u62E9",
-        delete: "\u5220\u9664",
-        deleteTitle: "\u5220\u9664\u6D88\u606F",
-        deleteConfirm: "\u5C06\u5220\u9664 {n} \u6761\u6D88\u606F\uFF0C\u5220\u9664\u540E\u4E0D\u518D\u51FA\u73B0\u5728\u6536\u4EF6\u7BB1\u3002",
-        deleteNote: "\u5220\u9664\u662F\u8F6F\u5220\uFF1A\u884C\u4ECD\u5728\u5E93\u91CC\uFF0C\u6309\u53BB\u91CD\u952E\u7684\u5E42\u7B49\u4E0D\u53D7\u5F71\u54CD\u3002",
-        cancel: "\u53D6\u6D88",
-        confirmDelete: "\u786E\u8BA4\u5220\u9664",
-        deleted: "\u5DF2\u5220\u9664 {n} \u6761",
-        unreadMarked: "\u5DF2\u628A {n} \u6761\u6539\u56DE\u672A\u8BFB",
-        readerTitle: "\u9605\u8BFB",
-        readFull: "\u8BFB\u5168\u6587",
-        readerBack: "\u8FD4\u56DE",
-        readerUnread: "\u6539\u56DE\u672A\u8BFB",
-        groupDetail: "\u6765\u6E90\u6D88\u606F",
-        noMore: "\u6CA1\u6709\u66F4\u591A\u4E86",
-        more: "\u52A0\u8F7D\u66F4\u591A",
-        moreCount: "\u8FD8\u6709 {n} \u6761",
-        lockTitle: "\u65E0\u6CD5\u67E5\u770B\u6D88\u606F",
-        lockBody: "\u5F53\u524D\u8EAB\u4EFD\u6CA1\u6709\u8BFB\u53D6\u6D88\u606F\u7684\u6743\u9650\uFF0C\u8BF7\u8BA9\u7BA1\u7406\u5458\u5F00\u901A\u540E\u518D\u8BD5\u3002",
-        offline: "\u79BB\u7EBF\uFF0C\u663E\u793A\u7684\u662F\u4E0A\u6B21\u52A0\u8F7D\u7684\u5185\u5BB9",
-        partial: "\u90E8\u5206\u6D88\u606F\u52A0\u8F7D\u5931\u8D25\uFF0C\u5DF2\u663E\u793A\u80FD\u8BFB\u5230\u7684\u90E8\u5206",
-        statRange: "\u7EDF\u8BA1\u53E3\u5F84",
-        rangeHint: "\u4EE5\u672C\u673A\u6D88\u606F\u4E3A\u51C6\uFF0C\u6309\u81EA\u7136\u65E5\u805A\u5408\uFF1B\u5DF2\u5220\u9664\u6D88\u606F\u4E0D\u8BA1\u5165\u3002",
-        days: "{n} \u5929",
-        rangeSet: "\u7EDF\u8BA1\u8303\u56F4",
-        kpiTotalHint: "\u542B\u5DF2\u8BFB\u4E0E\u672A\u8BFB",
-        kpiUnreadHint: "\u672A\u8BFB\u4E0D\u6309\u65F6\u95F4\u6E05\u7406",
-        kpiReadHint: "\u5DF2\u8BFB\u8D85\u8FC7\u4FDD\u7559\u671F\u4F1A\u88AB\u6E05\u7406",
-        kpiOldestHint: "\u6700\u65E9\u4E00\u6761\u672A\u8BFB\u7684\u65F6\u95F4",
-        byLevelHint: "\u6309\u7EA7\u522B\u5206\u5E03",
-        bySourceHint: "\u6309\u6765\u6E90\u5206\u5E03",
-        trendHint: "\u67F1\u4E3A\u6536\u5230\u6570\uFF0C\u6309\u81EA\u7136\u65E5\u805A\u5408",
-        emptyHint: "\u5B50\u63D2\u4EF6\u6216 agent \u8C03\u7528 message.send \u540E\u4F1A\u51FA\u73B0",
-        reload: "\u91CD\u65B0\u52A0\u8F7D"
+        expand: "展开",
+        collapse: "收起",
+        expandHint: "点标题或「展开」看正文，展开即标记已读",
+        groupTitle: "同来源 {n} 条",
+        groupAll: "全部 {n} 条",
+        search: "搜索",
+        searchTitle: "搜索消息",
+        searchHint: "搜标题与正文；停顿后自动查，回车立即查",
+        filters: "筛选",
+        filterTitle: "筛选消息",
+        filterHint: "只影响列表与分组，不改动未读计数",
+        filterUnread: "只看未读",
+        filterLevel: "级别",
+        filterSource: "来源",
+        apply: "应用",
+        reset: "重置",
+        close: "关闭",
+        select: "选择",
+        selectedCount: "已选 {n} 条",
+        selectAll: "全选",
+        selectNone: "取消选择",
+        delete: "删除",
+        deleteTitle: "删除消息",
+        deleteConfirm: "将删除 {n} 条消息，删除后不再出现在收件箱。",
+        deleteNote: "删除是软删：行仍在库里，按去重键的幂等不受影响。",
+        cancel: "取消",
+        confirmDelete: "确认删除",
+        deleted: "已删除 {n} 条",
+        unreadMarked: "已把 {n} 条改回未读",
+        readerTitle: "阅读",
+        readFull: "读全文",
+        readerBack: "返回",
+        readerUnread: "改回未读",
+        groupDetail: "来源消息",
+        noMore: "没有更多了",
+        more: "加载更多",
+        moreCount: "还有 {n} 条",
+        lockTitle: "无法查看消息",
+        lockBody: "当前身份没有读取消息的权限，请让管理员开通后再试。",
+        offline: "离线，显示的是上次加载的内容",
+        partial: "部分消息加载失败，已显示能读到的部分",
+        statRange: "统计口径",
+        rangeHint: "以本机消息为准，按自然日聚合；已删除消息不计入。",
+        days: "{n} 天",
+        rangeSet: "统计范围",
+        kpiTotalHint: "含已读与未读",
+        kpiUnreadHint: "未读不按时间清理",
+        kpiReadHint: "已读超过保留期会被清理",
+        kpiOldestHint: "最早一条未读的时间",
+        byLevelHint: "按级别分布",
+        bySourceHint: "按来源分布",
+        trendHint: "柱为收到数，按自然日聚合",
+        emptyHint: "子插件或 agent 调用 message.send 后会出现",
+        reload: "重新加载"
       },
       en: {
         title: "Messages",
         inboxTitle: "Inbox",
-        hint: "Single entry point \xB7 stored locally",
+        hint: "Single entry point · stored locally",
         tabs: { stats: "Stats", inbox: "Inbox", config: "Config", data: "Data", actions: "Actions" },
-        loading: "Loading messages\u2026",
+        loading: "Loading messages…",
         loadFail: "Failed to load messages",
         retry: "Retry",
         empty: "No messages yet. Plugins or agents calling message.send will show up here.",
@@ -1331,12 +1331,12 @@ var require_copy = __commonJS({
 var require_switch = __commonJS({
   "wb-shared:switch"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aswitch \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：switch 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "switch")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 switch\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 switch，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["switch"];
@@ -1347,12 +1347,12 @@ var require_switch = __commonJS({
 var require_number_field = __commonJS({
   "wb-shared:number-field"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Anumber-field \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：number-field 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "number-field")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 number-field\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 number-field，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["number-field"];
@@ -1363,12 +1363,12 @@ var require_number_field = __commonJS({
 var require_card_list = __commonJS({
   "wb-shared:card-list"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Acard-list \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：card-list 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "card-list")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 card-list\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 card-list，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["card-list"];
@@ -1379,12 +1379,12 @@ var require_card_list = __commonJS({
 var require_sticky_bar = __commonJS({
   "wb-shared:sticky-bar"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Asticky-bar \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：sticky-bar 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "sticky-bar")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 sticky-bar\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 sticky-bar，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["sticky-bar"];
@@ -1395,12 +1395,12 @@ var require_sticky_bar = __commonJS({
 var require_panel_host = __commonJS({
   "wb-shared:panel-host"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Apanel-host \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：panel-host 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "panel-host")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 panel-host\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 panel-host，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["panel-host"];
@@ -1411,12 +1411,12 @@ var require_panel_host = __commonJS({
 var require_stats_charts = __commonJS({
   "wb-shared:stats-charts"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Astats-charts \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：stats-charts 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "stats-charts")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 stats-charts\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 stats-charts，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["stats-charts"];
@@ -1569,12 +1569,12 @@ var require_styles = __commonJS({
 var require_dropdown_select = __commonJS({
   "wb-shared:dropdown-select"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adropdown-select \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：dropdown-select 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "dropdown-select")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 dropdown-select\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 dropdown-select，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["dropdown-select"];
@@ -1593,9 +1593,9 @@ var require_store = __commonJS({
       return r && typeof r === "object" && Object.prototype.hasOwnProperty.call(r, "result") ? r.result : r;
     }
     function call(api, name, args) {
-      if (!api || typeof api.call !== "function") return Promise.reject(new Error("\u5BBF\u4E3B\u63A5\u53E3\u4E0D\u53EF\u7528"));
+      if (!api || typeof api.call !== "function") return Promise.reject(new Error("宿主接口不可用"));
       return Promise.resolve(api.call(name, args)).then(function(r) {
-        if (r && r.ok === false) throw new Error(r && r.error || "\u8C03\u7528\u5931\u8D25");
+        if (r && r.ok === false) throw new Error(r && r.error || "调用失败");
         return unwrap(r);
       });
     }
@@ -1713,7 +1713,7 @@ var require_store = __commonJS({
           if (seq !== st.seq || st.disposed) return;
           st.loading = false;
           st.loadingMore = false;
-          st.error = String(e && e.message || e) || (st.t ? st.t.loadFail : "\u52A0\u8F7D\u5931\u8D25");
+          st.error = String(e && e.message || e) || (st.t ? st.t.loadFail : "加载失败");
           emit();
         });
       }
@@ -2066,12 +2066,12 @@ var require_format = __commonJS({
 var require_button = __commonJS({
   "wb-shared:button"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Abutton \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：button 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "button")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 button\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 button，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["button"];
@@ -2333,7 +2333,7 @@ var require_panels = __commonJS({
         id: "wb-message-reader-" + rec.id,
         kind: "full",
         title: rec.title,
-        subtitle: sourceLabel(m.t, rec) + " \xB7 " + timeText(rec.createdAt, m.lang),
+        subtitle: sourceLabel(m.t, rec) + " · " + timeText(rec.createdAt, m.lang),
         back: true,
         dismissible: true,
         render: function() {
@@ -2455,7 +2455,7 @@ var require_cards = __commonJS({
         }, t.delete));
       }
       var badges = [{ text: levelLabel(t, rec), tone: levelOf(rec) === "error" ? "danger" : levelOf(rec) === "warning" ? "warn" : levelOf(rec) === "success" ? "ok" : "neutral" }];
-      if (m.selecting) badges.push({ text: selected ? "\u2713" : "\u25CB", tone: selected ? "ok" : "neutral" });
+      if (m.selecting) badges.push({ text: selected ? "✓" : "○", tone: selected ? "ok" : "neutral" });
       var bodyText = rec.body || t.bodyEmpty;
       var body = h("div", { className: "wbm-msg-body" }, [
         h("div", {
@@ -2475,7 +2475,7 @@ var require_cards = __commonJS({
         meta: [
           sourceLabel(t, rec),
           timeText(rec.createdAt, m.lang),
-          attachmentsOf(rec).length ? attachmentsOf(rec).length + " \u4E2A\u9644\u4EF6" : ""
+          attachmentsOf(rec).length ? attachmentsOf(rec).length + " 个附件" : ""
         ].filter(Boolean),
         badges,
         body,
@@ -2899,7 +2899,7 @@ var require_inbox = __commonJS({
             m.actions.setText(event.target.value);
           }
         }),
-        h("span", { className: "wbm-sumbox", key: "sum" }, t.unreadCount.replace("{n}", String(m.unread)) + " \xB7 " + t.total.replace("{n}", String(m.total))),
+        h("span", { className: "wbm-sumbox", key: "sum" }, t.unreadCount.replace("{n}", String(m.unread)) + " · " + t.total.replace("{n}", String(m.total))),
         h("span", { className: "wbm-grow", key: "grow" }),
         m.selecting ? h(P.Btn, { key: "selnone", onClick: function() {
           m.actions.setSelecting(false);
@@ -3257,7 +3257,7 @@ var require_parts2 = __commonJS({
       var o = opts || {};
       var d = m.data || {};
       var totals = d.totals || { total: 0, unread: 0, read: 0 };
-      var oldest = d.oldestUnread && d.oldestUnread.createdAt ? CH.dateText(d.oldestUnread.createdAt) : "\u2014";
+      var oldest = d.oldestUnread && d.oldestUnread.createdAt ? CH.dateText(d.oldestUnread.createdAt) : "—";
       var items = [
         { key: "total", label: m.t.statTotal, value: totals.total, hint: m.t.kpiTotalHint },
         { key: "unread", label: m.t.statUnread, value: totals.unread, tone: totals.unread > 0 ? "warn" : null, hint: m.t.kpiUnreadHint },
@@ -3335,7 +3335,7 @@ var require_parts2 = __commonJS({
         return h(
           "div",
           { className: "wbm-stats-state", key: "state" },
-          h(CH.ErrorBar, { message: m.t.loadFail + "\uFF1A" + m.error, retryLabel: m.t.retry, onRetry: function() {
+          h(CH.ErrorBar, { message: m.t.loadFail + "：" + m.error, retryLabel: m.t.retry, onRetry: function() {
             m.actions.refresh();
           } })
         );
@@ -3610,12 +3610,12 @@ var require_narrow2 = __commonJS({
 var require_config_client = __commonJS({
   "wb-shared:config-client"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aconfig-client \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：config-client 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "config-client")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 config-client\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 config-client，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["config-client"];
@@ -3875,7 +3875,7 @@ var require_button2 = __commonJS({
     function label(lang, count) {
       var n = count > 0 ? count : 0;
       if (lang === "en") return n > 0 ? "Messages, " + n + " unread" : "Messages, no unread";
-      return n > 0 ? "\u6D88\u606F\uFF0C" + n + " \u6761\u672A\u8BFB" : "\u6D88\u606F\uFF0C\u65E0\u672A\u8BFB";
+      return n > 0 ? "消息，" + n + " 条未读" : "消息，无未读";
     }
     function text(count) {
       return count > 99 ? "99+" : String(count);
@@ -4388,7 +4388,7 @@ var require_mount = __commonJS({
           }
         }
         if (typeof console !== "undefined" && console.info) {
-          console.info("[dsh-workbench-message] \u5F53\u524D\u5BBF\u4E3B\u4E0D\u652F\u6301\u8DF3\u8F6C\u5230\u6D88\u606F\u6536\u4EF6\u7BB1\uFF0C\u8BF7\u5728\u5DE6\u4FA7\u5BFC\u822A\u6253\u5F00\u300C\u6D88\u606F\u300D");
+          console.info("[dsh-workbench-message] 当前宿主不支持跳转到消息收件箱，请在左侧导航打开「消息」");
         }
       }
       function detachWindowUp() {
@@ -4648,12 +4648,12 @@ var require_mount = __commonJS({
 var require_inject_styles = __commonJS({
   "wb-shared:inject-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Ainject-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：inject-styles 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "inject-styles")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 inject-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 inject-styles，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["inject-styles"];
@@ -4665,7 +4665,7 @@ var require_inject_styles = __commonJS({
   var root = typeof window !== "undefined" ? window : null;
   var host = root && root.__WB_HOST__;
   if (!host) {
-    if (typeof console !== "undefined") console.error("[dsh-workbench-message] \u5BBF\u4E3B\u524D\u7AEF\u672A\u5C31\u7EEA\uFF0C\u65E0\u6CD5\u6CE8\u518C\u63D2\u4EF6\u754C\u9762");
+    if (typeof console !== "undefined") console.error("[dsh-workbench-message] 宿主前端未就绪，无法注册插件界面");
     module.exports = { name: "dsh-workbench-message", inject: [], apply: function() {
     } };
     return;
@@ -4721,7 +4721,7 @@ var require_inject_styles = __commonJS({
       {
         id: "stats",
         icon: tabIcon("chart"),
-        title: { zh: "\u7EDF\u8BA1", en: "Stats" },
+        title: { zh: "统计", en: "Stats" },
         component: Stats,
         display: [
           { id: "mid", when: { minWidth: 760, maxWidth: 899 }, component: StatsMidView },
@@ -4732,7 +4732,7 @@ var require_inject_styles = __commonJS({
       {
         id: "inbox",
         icon: tabIcon("inbox"),
-        title: { zh: "\u6536\u4EF6\u7BB1", en: "Inbox" },
+        title: { zh: "收件箱", en: "Inbox" },
         component: Inbox2,
         display: [
           { id: "mid", when: { minWidth: 760, maxWidth: 899 }, component: InboxMidView },
@@ -4745,12 +4745,12 @@ var require_inject_styles = __commonJS({
   try {
     notifier.start();
   } catch (e) {
-    if (typeof console !== "undefined") console.warn("[dsh-workbench-message] \u63D0\u793A\u97F3\u542F\u52A8\u5931\u8D25", e);
+    if (typeof console !== "undefined") console.warn("[dsh-workbench-message] 提示音启动失败", e);
   }
   try {
     floatMount.createMount({ doc: typeof document !== "undefined" ? document : null, win: root, host, notifier }).mount();
   } catch (e) {
-    if (typeof console !== "undefined") console.warn("[dsh-workbench-message] \u60AC\u6D6E\u5165\u53E3\u542F\u52A8\u5931\u8D25", e);
+    if (typeof console !== "undefined") console.warn("[dsh-workbench-message] 悬浮入口启动失败", e);
   }
   module.exports = {
     name: "dsh-workbench-message",

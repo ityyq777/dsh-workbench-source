@@ -1435,12 +1435,12 @@ var require_icons2 = __commonJS({
 var require_client_base_styles = __commonJS({
   "wb-shared:client-base-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aclient-base-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：client-base-styles 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "client-base-styles")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 client-base-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 client-base-styles，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["client-base-styles"];
@@ -1451,12 +1451,12 @@ var require_client_base_styles = __commonJS({
 var require_client_common = __commonJS({
   "wb-shared:client-common"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aclient-common \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：client-common 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "client-common")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 client-common\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 client-common，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["client-common"];
@@ -1467,12 +1467,12 @@ var require_client_common = __commonJS({
 var require_card_list = __commonJS({
   "wb-shared:card-list"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Acard-list \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：card-list 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "card-list")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 card-list\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 card-list，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["card-list"];
@@ -1489,7 +1489,7 @@ var require_skeleton = __commonJS({
       var opts = options || {};
       var prefix = opts.prefix;
       var text = opts.text || function(lang) {
-        return lang === "en" ? "Loading\u2026" : "\u8BFB\u53D6\u4E2D\u2026";
+        return lang === "en" ? "Loading…" : "读取中…";
       };
       return function Skeleton(props) {
         var label = props.label || text(props.lang);
@@ -1534,11 +1534,11 @@ var require_state_panel = __commonJS({
       ".wbstate[data-kind=locked] .wbstate-dot{background:var(--wb-muted)}"
     ].join("\n");
     var TEXT = {
-      empty: { title: { zh: "\u8FD8\u6CA1\u6709\u5185\u5BB9", en: "Nothing here" }, desc: { zh: "", en: "" }, action: { zh: "\u65B0\u5EFA", en: "Create" } },
-      error: { title: { zh: "\u52A0\u8F7D\u5931\u8D25", en: "Couldn't load" }, desc: { zh: "\u7F51\u7EDC\u4F3C\u4E4E\u4E0D\u592A\u7A33\u5B9A\uFF0C\u7A0D\u540E\u518D\u8BD5\u3002", en: "The network looks unstable. Try again." }, action: { zh: "\u91CD\u8BD5", en: "Retry" } },
-      offline: { title: { zh: "\u5F53\u524D\u79BB\u7EBF", en: "Offline" }, desc: { zh: "\u6062\u590D\u7F51\u7EDC\u540E\u4F1A\u81EA\u52A8\u7EE7\u7EED\u3002", en: "It will resume when you're back online." }, action: { zh: "\u91CD\u8BD5", en: "Retry" } },
-      locked: { title: { zh: "\u5185\u5BB9\u5DF2\u9501\u5B9A", en: "Locked" }, desc: { zh: "\u89E3\u9501\u540E\u624D\u80FD\u67E5\u770B\u3002", en: "Unlock to view." }, action: { zh: "\u89E3\u9501", en: "Unlock" } },
-      skeleton: { title: { zh: "\u8BFB\u53D6\u4E2D", en: "Loading" }, desc: { zh: "", en: "" }, action: { zh: "", en: "" } }
+      empty: { title: { zh: "还没有内容", en: "Nothing here" }, desc: { zh: "", en: "" }, action: { zh: "新建", en: "Create" } },
+      error: { title: { zh: "加载失败", en: "Couldn't load" }, desc: { zh: "网络似乎不太稳定，稍后再试。", en: "The network looks unstable. Try again." }, action: { zh: "重试", en: "Retry" } },
+      offline: { title: { zh: "当前离线", en: "Offline" }, desc: { zh: "恢复网络后会自动继续。", en: "It will resume when you're back online." }, action: { zh: "重试", en: "Retry" } },
+      locked: { title: { zh: "内容已锁定", en: "Locked" }, desc: { zh: "解锁后才能查看。", en: "Unlock to view." }, action: { zh: "解锁", en: "Unlock" } },
+      skeleton: { title: { zh: "读取中", en: "Loading" }, desc: { zh: "", en: "" }, action: { zh: "", en: "" } }
     };
     var KINDS = { empty: true, error: true, offline: true, locked: true, skeleton: true };
     var SKELETONS = {};
@@ -1548,7 +1548,7 @@ var require_state_panel = __commonJS({
         SKELETONS[name] = createSkeleton({
           prefix: name,
           text: function(lang) {
-            return lang === "en" ? "Loading\u2026" : "\u8BFB\u53D6\u4E2D\u2026";
+            return lang === "en" ? "Loading…" : "读取中…";
           }
         });
       }
@@ -1625,12 +1625,12 @@ var require_state_panel = __commonJS({
 var require_sticky_bar = __commonJS({
   "wb-shared:sticky-bar"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Asticky-bar \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：sticky-bar 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "sticky-bar")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 sticky-bar\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 sticky-bar，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["sticky-bar"];
@@ -1830,12 +1830,12 @@ var require_styles = __commonJS({
 var require_inject_styles = __commonJS({
   "wb-shared:inject-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Ainject-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：inject-styles 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "inject-styles")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 inject-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 inject-styles，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["inject-styles"];
@@ -1846,12 +1846,12 @@ var require_inject_styles = __commonJS({
 var require_quick_menu = __commonJS({
   "wb-shared:quick-menu"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aquick-menu \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：quick-menu 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "quick-menu")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 quick-menu\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 quick-menu，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["quick-menu"];
@@ -2004,228 +2004,228 @@ var require_i18n = __commonJS({
   "packages/addons/devtools/client/ui/i18n.cjs"(exports2, module2) {
     "use strict";
     var ZH = {
-      addonTitle: "\u5F00\u53D1\u8005\u5DE5\u5177",
-      addonSub: "\u672C\u5730\u7EAF\u524D\u7AEF\u5C0F\u5DE5\u5177\uFF0C\u4E0D\u4E0A\u4F20\u3001\u4E0D\u4FDD\u5B58\u3001\u65E0\u5386\u53F2",
-      search: "\u641C\u7D22\u5DE5\u5177",
-      noMatch: "\u6CA1\u6709\u5339\u914D\u7684\u5DE5\u5177",
-      groupJson: "\u6570\u636E\u683C\u5F0F",
-      groupEnc: "\u7F16\u7801\u8F6C\u6362",
-      groupTime: "\u65F6\u95F4",
-      groupCrypto: "\u52A0\u5BC6\u5DE5\u5177",
-      unitHash: "\u54C8\u5E0C / HMAC",
-      unitHashDesc: "\u4E00\u6B21\u7B97\u51FA MD5\u3001SHA\u3001SHA3\u3001RIPEMD160 \u516B\u79CD\u6458\u8981\uFF0C\u652F\u6301 HMAC",
-      hashModeHash: "\u6458\u8981",
+      addonTitle: "开发者工具",
+      addonSub: "本地纯前端小工具，不上传、不保存、无历史",
+      search: "搜索工具",
+      noMatch: "没有匹配的工具",
+      groupJson: "数据格式",
+      groupEnc: "编码转换",
+      groupTime: "时间",
+      groupCrypto: "加密工具",
+      unitHash: "哈希 / HMAC",
+      unitHashDesc: "一次算出 MD5、SHA、SHA3、RIPEMD160 八种摘要，支持 HMAC",
+      hashModeHash: "摘要",
       hashModeHmac: "HMAC",
-      hashInput: "\u8F93\u5165\u6587\u672C",
-      hashInputPlaceholder: "\u8F93\u5165\u8981\u8BA1\u7B97\u6458\u8981\u7684\u6587\u672C\u2026",
-      hashKey: "\u5BC6\u94A5",
-      hashKeyPlaceholder: "HMAC \u5BC6\u94A5\uFF08\u6309 UTF-8 \u6587\u672C\u5904\u7406\uFF09",
-      hashEncoding: "\u8F93\u51FA\u7F16\u7801",
-      hashEmpty: "\u8F93\u5165\u5185\u5BB9\u540E\u8FD9\u91CC\u663E\u793A\u516B\u79CD\u6458\u8981",
-      hashNote: "SHA3 \u6309\u539F\u7AD9\u53E3\u5F84\u4E3A Keccak-512\uFF0C\u4E0E\u6807\u51C6 SHA3-512 \u586B\u5145\u4E0D\u540C",
-      unitAes: "AES / DES \u52A0\u89E3\u5BC6",
-      unitAesDesc: "CryptoJS \u53E3\u5F84\u7684\u5E26\u76D0 AES \u4E0E 3DES \u52A0\u89E3\u5BC6",
-      aesMode: "\u52A0\u89E3\u5BC6\u6A21\u5F0F",
-      aesEncrypt: "\u52A0\u5BC6",
-      aesDecrypt: "\u89E3\u5BC6",
-      aesPassword: "\u53E3\u4EE4",
-      aesPasswordPlaceholder: "\u8F93\u5165\u53E3\u4EE4\uFF08\u4E0D\u4FDD\u5B58\u3001\u4E0D\u4E0A\u4F20\uFF09",
-      aesInput: "\u660E\u6587",
-      aesCipher: "\u5BC6\u6587\uFF08Base64\uFF09",
-      aesResult: "\u89E3\u5BC6\u7ED3\u679C",
-      aesPlaceholder: "\u8F93\u5165\u8981\u52A0\u5BC6\u7684\u6587\u672C\u2026",
-      aesCipherPlaceholder: "\u7C98\u8D34 Base64 \u5BC6\u6587\u2026",
-      aesEmpty: "\u7ED3\u679C\u4F1A\u663E\u793A\u5728\u8FD9\u91CC",
-      aesBad: "\u89E3\u5BC6\u5931\u8D25\uFF1A\u53E3\u4EE4\u6216\u5BC6\u6587\u4E0D\u5339\u914D",
-      aesNote: "\u4E0E CryptoJS / openssl enc -md md5 \u7684\u5E26\u76D0\u683C\u5F0F\u4E92\u901A\uFF0C\u968F\u673A salt \u968F\u5BC6\u6587\u4FDD\u5B58",
-      unitRsa: "RSA \u5BC6\u94A5\u5BF9",
-      unitRsaDesc: "\u672C\u5730\u751F\u6210 RSA \u516C\u79C1\u94A5 PEM\uFF0C\u4E0D\u505A\u52A0\u89E3\u5BC6",
-      rsaBits: "\u4F4D\u6570",
-      rsaGenerate: "\u751F\u6210\u5BC6\u94A5\u5BF9",
-      rsaBusy: "\u751F\u6210\u4E2D\u2026",
-      rsaPublic: "\u516C\u94A5\uFF08PUBLIC KEY\uFF09",
-      rsaPrivate: "\u79C1\u94A5\uFF08RSA PRIVATE KEY\uFF09",
-      rsaEmpty: "\u70B9\u51FB\u300C\u751F\u6210\u5BC6\u94A5\u5BF9\u300D\u540E\u663E\u793A",
-      rsaFail: "\u751F\u6210\u5931\u8D25\uFF1A\u5F53\u524D\u6D4F\u89C8\u5668\u4E0D\u652F\u6301\u8BE5\u4F4D\u6570",
-      rsaDone: "\u5DF2\u751F\u6210\uFF0C\u7528\u65F6 %s ms",
-      rsaNote: "\u79C1\u94A5\u4E3A PKCS#1 \u683C\u5F0F\uFF08BEGIN RSA PRIVATE KEY\uFF09\uFF0C\u516C\u94A5\u4E3A SPKI\uFF1B\u751F\u6210\u8FC7\u7A0B\u4E0D\u8054\u7F51",
-      unitBcrypt: "bcrypt \u54C8\u5E0C",
-      unitBcryptDesc: "\u751F\u6210 bcrypt \u54C8\u5E0C\u5E76\u6821\u9A8C\u539F\u6587\u662F\u5426\u5339\u914D",
+      hashInput: "输入文本",
+      hashInputPlaceholder: "输入要计算摘要的文本…",
+      hashKey: "密钥",
+      hashKeyPlaceholder: "HMAC 密钥（按 UTF-8 文本处理）",
+      hashEncoding: "输出编码",
+      hashEmpty: "输入内容后这里显示八种摘要",
+      hashNote: "SHA3 按原站口径为 Keccak-512，与标准 SHA3-512 填充不同",
+      unitAes: "AES / DES 加解密",
+      unitAesDesc: "CryptoJS 口径的带盐 AES 与 3DES 加解密",
+      aesMode: "加解密模式",
+      aesEncrypt: "加密",
+      aesDecrypt: "解密",
+      aesPassword: "口令",
+      aesPasswordPlaceholder: "输入口令（不保存、不上传）",
+      aesInput: "明文",
+      aesCipher: "密文（Base64）",
+      aesResult: "解密结果",
+      aesPlaceholder: "输入要加密的文本…",
+      aesCipherPlaceholder: "粘贴 Base64 密文…",
+      aesEmpty: "结果会显示在这里",
+      aesBad: "解密失败：口令或密文不匹配",
+      aesNote: "与 CryptoJS / openssl enc -md md5 的带盐格式互通，随机 salt 随密文保存",
+      unitRsa: "RSA 密钥对",
+      unitRsaDesc: "本地生成 RSA 公私钥 PEM，不做加解密",
+      rsaBits: "位数",
+      rsaGenerate: "生成密钥对",
+      rsaBusy: "生成中…",
+      rsaPublic: "公钥（PUBLIC KEY）",
+      rsaPrivate: "私钥（RSA PRIVATE KEY）",
+      rsaEmpty: "点击「生成密钥对」后显示",
+      rsaFail: "生成失败：当前浏览器不支持该位数",
+      rsaDone: "已生成，用时 %s ms",
+      rsaNote: "私钥为 PKCS#1 格式（BEGIN RSA PRIVATE KEY），公钥为 SPKI；生成过程不联网",
+      unitBcrypt: "bcrypt 哈希",
+      unitBcryptDesc: "生成 bcrypt 哈希并校验原文是否匹配",
       bcCost: "cost",
-      bcGenerate: "\u751F\u6210\u54C8\u5E0C",
-      bcBusy: "\u8BA1\u7B97\u4E2D\u2026",
-      bcInput: "\u660E\u6587",
-      bcInputPlaceholder: "\u8F93\u5165\u8981\u54C8\u5E0C\u7684\u53E3\u4EE4\u6216\u6587\u672C",
-      bcHash: "bcrypt \u54C8\u5E0C",
-      bcEmpty: "\u7ED3\u679C\u4F1A\u51FA\u73B0\u5728\u8FD9\u91CC",
-      bcCheck: "\u6821\u9A8C",
-      bcCheckText: "\u5F85\u6821\u9A8C\u660E\u6587",
-      bcCheckHash: "\u5F85\u6821\u9A8C\u54C8\u5E0C",
-      bcMatch: "\u6821\u9A8C\u901A\u8FC7\uFF1A\u54C8\u5E0C\u4E0E\u660E\u6587\u5339\u914D",
-      bcNoMatch: "\u6821\u9A8C\u5931\u8D25\uFF1A\u54C8\u5E0C\u4E0E\u660E\u6587\u4E0D\u5339\u914D",
-      bcFail: "\u54C8\u5E0C\u8BA1\u7B97\u5931\u8D25",
-      bcNote: "bcrypt \u53EA\u7528\u524D 72 \u5B57\u8282\uFF0C\u8D85\u957F\u53E3\u4EE4\u4F1A\u88AB\u622A\u65AD\uFF1Bcost \u8D8A\u5927\u8D8A\u6162\uFF0C\u9ED8\u8BA4 10\u3002",
-      unitPwd: "\u5BC6\u7801\u751F\u6210\u5668",
-      unitPwdDesc: "\u6309\u5B57\u7B26\u96C6\u4E0E\u957F\u5EA6\u751F\u6210\u968F\u673A\u5BC6\u7801\uFF0C\u5E76\u7ED9\u51FA\u71B5\u4E0E\u5F3A\u5EA6",
-      pwdLength: "\u957F\u5EA6",
-      pwdLower: "\u5C0F\u5199\u5B57\u6BCD",
-      pwdUpper: "\u5927\u5199\u5B57\u6BCD",
-      pwdDigits: "\u6570\u5B57",
-      pwdSymbols: "\u7B26\u53F7",
-      pwdGenerate: "\u91CD\u65B0\u751F\u6210",
-      pwdEmpty: "\u70B9\u51FB\u300C\u91CD\u65B0\u751F\u6210\u300D\u751F\u6210\u5BC6\u7801",
-      pwdWeak: "\u5F31",
-      pwdMedium: "\u4E2D",
-      pwdStrong: "\u5F3A",
-      pwdEntropy: "\u7EA6 %s bit \u71B5",
-      pwdAlphabet: "\u5B57\u7B26\u96C6 %s \u4E2A",
-      pwdNote: "\u4F7F\u7528 crypto.getRandomValues \u751F\u6210\uFF0C\u7ED3\u679C\u4E0D\u4E0A\u4F20\u3001\u4E0D\u4FDD\u5B58\uFF1B\u5173\u95ED\u6700\u540E\u4E00\u4E2A\u5B57\u7B26\u96C6\u65F6\u4F1A\u4FDD\u7559\u81F3\u5C11\u4E00\u4E2A\u3002",
-      csvHeader: "\u9996\u884C\u4E3A\u5B57\u6BB5\u540D",
-      csvEmpty: "\u6CA1\u6709\u53EF\u8F6C\u6362\u7684\u6570\u636E",
-      csvNeedArray: "\u9700\u8981\u4E00\u4E2A\u5BF9\u8C61\u6216\u5BF9\u8C61\u6570\u7EC4",
-      csvNeedObjects: "\u6570\u7EC4\u91CC\u6BCF\u4E00\u9879\u90FD\u5FC5\u987B\u662F\u5BF9\u8C61",
-      csvNoDelimiter: "\u5206\u9694\u7B26\u4E0D\u80FD\u4E3A\u7A7A",
-      txtDelimiter: "\u5206\u9694\u7B26",
-      txtComma: "\u9017\u53F7 ,",
-      txtTab: "\u5236\u8868\u7B26 Tab",
-      txtPipe: "\u7AD6\u7EBF |",
-      txtSemicolon: "\u5206\u53F7 ;",
-      txtCustom: "\u81EA\u5B9A\u4E49",
-      txtCustomPlaceholder: "\u6700\u591A 3 \u4E2A\u5B57\u7B26",
-      placeholderUnit: "\u8BE5\u5DE5\u5177\u8FD8\u5728\u5F00\u53D1\u4E2D",
-      copy: "\u590D\u5236",
-      copied: "\u5DF2\u590D\u5236",
-      copyFail: "\u590D\u5236\u5931\u8D25",
-      clear: "\u6E05\u7A7A",
-      clearConfirm: "\u518D\u70B9\u4E00\u6B21\u6E05\u7A7A",
-      paste: "\u7C98\u8D34",
-      reset: "\u8FD8\u539F\u793A\u4F8B",
-      format: "\u683C\u5F0F\u5316",
-      minify: "\u538B\u7F29",
-      stringify: "\u8F6C\u4E49",
-      unescape: "\u53CD\u8F6C\u4E49",
-      deepParse: "\u9012\u5F52\u89E3\u6790",
-      undo: "\u64A4\u9500",
-      redo: "\u91CD\u505A",
-      indent: "\u7F29\u8FDB",
-      strict: "\u4E25\u683C",
+      bcGenerate: "生成哈希",
+      bcBusy: "计算中…",
+      bcInput: "明文",
+      bcInputPlaceholder: "输入要哈希的口令或文本",
+      bcHash: "bcrypt 哈希",
+      bcEmpty: "结果会出现在这里",
+      bcCheck: "校验",
+      bcCheckText: "待校验明文",
+      bcCheckHash: "待校验哈希",
+      bcMatch: "校验通过：哈希与明文匹配",
+      bcNoMatch: "校验失败：哈希与明文不匹配",
+      bcFail: "哈希计算失败",
+      bcNote: "bcrypt 只用前 72 字节，超长口令会被截断；cost 越大越慢，默认 10。",
+      unitPwd: "密码生成器",
+      unitPwdDesc: "按字符集与长度生成随机密码，并给出熵与强度",
+      pwdLength: "长度",
+      pwdLower: "小写字母",
+      pwdUpper: "大写字母",
+      pwdDigits: "数字",
+      pwdSymbols: "符号",
+      pwdGenerate: "重新生成",
+      pwdEmpty: "点击「重新生成」生成密码",
+      pwdWeak: "弱",
+      pwdMedium: "中",
+      pwdStrong: "强",
+      pwdEntropy: "约 %s bit 熵",
+      pwdAlphabet: "字符集 %s 个",
+      pwdNote: "使用 crypto.getRandomValues 生成，结果不上传、不保存；关闭最后一个字符集时会保留至少一个。",
+      csvHeader: "首行为字段名",
+      csvEmpty: "没有可转换的数据",
+      csvNeedArray: "需要一个对象或对象数组",
+      csvNeedObjects: "数组里每一项都必须是对象",
+      csvNoDelimiter: "分隔符不能为空",
+      txtDelimiter: "分隔符",
+      txtComma: "逗号 ,",
+      txtTab: "制表符 Tab",
+      txtPipe: "竖线 |",
+      txtSemicolon: "分号 ;",
+      txtCustom: "自定义",
+      txtCustomPlaceholder: "最多 3 个字符",
+      placeholderUnit: "该工具还在开发中",
+      copy: "复制",
+      copied: "已复制",
+      copyFail: "复制失败",
+      clear: "清空",
+      clearConfirm: "再点一次清空",
+      paste: "粘贴",
+      reset: "还原示例",
+      format: "格式化",
+      minify: "压缩",
+      stringify: "转义",
+      unescape: "反转义",
+      deepParse: "递归解析",
+      undo: "撤销",
+      redo: "重做",
+      indent: "缩进",
+      strict: "严格",
       jsonc: "JSONC",
-      lenient: "\u5BBD\u5BB9",
-      modeStrict: "\u4E25\u683C\uFF1A\u53EA\u63A5\u53D7\u6807\u51C6 JSON",
-      modeJsonc: "JSONC\uFF1A\u5141\u8BB8\u6CE8\u91CA\u4E0E\u5C3E\u9017\u53F7",
-      modeLenient: "\u5BBD\u5BB9\uFF1A\u81EA\u52A8\u4FEE\u5C3E\u9017\u53F7/\u65E0\u5F15\u53F7\u952E/\u5355\u5F15\u53F7/\u6CE8\u91CA",
-      jsonInput: "JSON \u8F93\u5165",
-      jsonOutput: "\u683C\u5F0F\u5316\u7ED3\u679C",
-      jsonPlaceholder: "\u7C98\u8D34 JSON\uFF0C\u6216\u8F93\u5165 { \u540E\u7ACB\u5373\u56DE\u8F66\uFF0C\u8FD9\u91CC\u4F1A\u5B9E\u65F6\u683C\u5F0F\u5316\u2026",
-      jsonOk: "\u89E3\u6790\u901A\u8FC7",
-      jsonError: "\u89E3\u6790\u5931\u8D25",
-      jsonEmpty: "\u5DE6\u4FA7\u8F93\u5165\u6216\u5BFC\u5165\u6587\u4EF6\u540E\u5F00\u59CB\u6821\u9A8C",
-      jsonRepairs: "\u5DF2\u81EA\u52A8\u4FEE\u590D",
-      jsonRepairList: "\u4FEE\u590D\u660E\u7EC6",
-      jsonPlain: "\u5185\u5BB9\u4E0D\u662F JSON\uFF0C\u6309\u7EAF\u6587\u672C\u663E\u793A",
-      jsonLarge: "\u5185\u5BB9\u8F83\u5927\uFF0C\u5EFA\u8BAE\u5173\u95ED\u8BED\u6CD5\u9AD8\u4EAE\u6216\u76F4\u63A5\u683C\u5F0F\u5316",
-      deepDone: "\u9012\u5F52\u89E3\u6790\u5B8C\u6210",
-      deepCount: "\u89E3\u6790\u51FA %s \u5904\u5185\u5D4C JSON",
-      deepNone: "\u6CA1\u6709\u53D1\u73B0\u53EF\u89E3\u6790\u7684\u5185\u5D4C JSON \u5B57\u7B26\u4E32",
-      unescapeFail: "\u5DE6\u4FA7\u5185\u5BB9\u4E0D\u662F\u8F6C\u4E49\u540E\u7684\u5B57\u7B26\u4E32",
-      importFile: "\u5BFC\u5165",
-      exportFile: "\u5BFC\u51FA",
-      importTooBig: "\u6587\u4EF6\u8D85\u8FC7 20MB\uFF0C\u5DF2\u53D6\u6D88\u5BFC\u5165",
-      importFail: "\u6587\u4EF6\u8BFB\u53D6\u5931\u8D25",
-      exportName: "\u5BFC\u51FA\u6587\u4EF6\u540D",
-      exportDone: "\u5DF2\u5BFC\u51FA",
-      unitJson: "JSON \u683C\u5F0F\u5316",
-      unitJsonDesc: "\u6821\u9A8C\u3001\u4FEE\u590D\u3001\u538B\u7F29\u4E0E\u9012\u5F52\u89E3\u6790\uFF0C\u5B9E\u65F6\u8F93\u51FA",
-      unitEnc: "\u7F16\u7801\u8F6C\u6362",
-      unitEncDesc: "URL\u3001Base64\u3001Hex \u4E0E HTML \u5B9E\u4F53\u7684\u7F16\u89E3\u7801",
-      unitTs: "\u65F6\u95F4\u6233\u6362\u7B97",
-      unitTsDesc: "Unix \u65F6\u95F4\u6233\u4E0E\u672C\u5730\u65F6\u95F4\u3001UTC\u3001ISO \u4E92\u8F6C",
-      encInput: "\u539F\u6587",
-      encOutput: "\u8F6C\u6362\u7ED3\u679C",
-      encEncode: "\u7F16\u7801",
-      encDecode: "\u89E3\u7801",
-      encUrl: "URL \u7F16\u7801",
+      lenient: "宽容",
+      modeStrict: "严格：只接受标准 JSON",
+      modeJsonc: "JSONC：允许注释与尾逗号",
+      modeLenient: "宽容：自动修尾逗号/无引号键/单引号/注释",
+      jsonInput: "JSON 输入",
+      jsonOutput: "格式化结果",
+      jsonPlaceholder: "粘贴 JSON，或输入 { 后立即回车，这里会实时格式化…",
+      jsonOk: "解析通过",
+      jsonError: "解析失败",
+      jsonEmpty: "左侧输入或导入文件后开始校验",
+      jsonRepairs: "已自动修复",
+      jsonRepairList: "修复明细",
+      jsonPlain: "内容不是 JSON，按纯文本显示",
+      jsonLarge: "内容较大，建议关闭语法高亮或直接格式化",
+      deepDone: "递归解析完成",
+      deepCount: "解析出 %s 处内嵌 JSON",
+      deepNone: "没有发现可解析的内嵌 JSON 字符串",
+      unescapeFail: "左侧内容不是转义后的字符串",
+      importFile: "导入",
+      exportFile: "导出",
+      importTooBig: "文件超过 20MB，已取消导入",
+      importFail: "文件读取失败",
+      exportName: "导出文件名",
+      exportDone: "已导出",
+      unitJson: "JSON 格式化",
+      unitJsonDesc: "校验、修复、压缩与递归解析，实时输出",
+      unitEnc: "编码转换",
+      unitEncDesc: "URL、Base64、Hex 与 HTML 实体的编解码",
+      unitTs: "时间戳换算",
+      unitTsDesc: "Unix 时间戳与本地时间、UTC、ISO 互转",
+      encInput: "原文",
+      encOutput: "转换结果",
+      encEncode: "编码",
+      encDecode: "解码",
+      encUrl: "URL 编码",
       encBase64: "Base64",
       encBase64Url: "Base64URL",
       encHex: "Hex",
-      encHtml: "HTML \u5B9E\u4F53",
-      encPlaceholder: "\u5728\u8FD9\u91CC\u8F93\u5165\u8981\u8F6C\u6362\u7684\u6587\u672C\u2026",
-      encBad: "\u8F93\u5165\u65E0\u6CD5\u6309\u8BE5\u89C4\u5219\u89E3\u7801\uFF0C\u8BF7\u68C0\u67E5\u5B57\u7B26",
-      encEmpty: "\u8F93\u5165\u540E\u8FD9\u91CC\u663E\u793A\u8F6C\u6362\u7ED3\u679C",
-      tsInput: "\u65F6\u95F4\u6233\u6216\u65E5\u671F",
-      tsPlaceholder: "1700000000000 \u6216 2024-01-01 08:00:00",
-      tsNow: "\u5F53\u524D\u65F6\u95F4",
-      tsLocal: "\u672C\u5730\u65F6\u95F4",
+      encHtml: "HTML 实体",
+      encPlaceholder: "在这里输入要转换的文本…",
+      encBad: "输入无法按该规则解码，请检查字符",
+      encEmpty: "输入后这里显示转换结果",
+      tsInput: "时间戳或日期",
+      tsPlaceholder: "1700000000000 或 2024-01-01 08:00:00",
+      tsNow: "当前时间",
+      tsLocal: "本地时间",
       tsUtc: "UTC",
       tsIso: "ISO 8601",
-      tsSeconds: "\u79D2\u7EA7\u65F6\u95F4\u6233",
-      tsMillis: "\u6BEB\u79D2\u65F6\u95F4\u6233",
-      tsRelative: "\u76F8\u5BF9\u73B0\u5728",
-      tsBad: "\u65E0\u6CD5\u8BC6\u522B\u4E3A\u65F6\u95F4\u6233\u6216\u65E5\u671F",
-      tsJustNow: "\u521A\u521A",
-      tsAgo: "\u524D",
-      tsLater: "\u540E",
-      tsDay: "\u5929",
-      tsHour: "\u5C0F\u65F6",
-      tsMinute: "\u5206\u949F",
-      tsSecond: "\u79D2",
-      tsExport: "\u5BFC\u51FA",
-      jsoncTip: "JSONC \u5141\u8BB8 // \u4E0E /* */ \u6CE8\u91CA\u3001\u5C3E\u9017\u53F7",
-      sizeHint: "%s \u5B57\u7B26 \xB7 %s \u884C",
-      readError: "\u8BFB\u53D6\u5931\u8D25",
-      jumpTo: "\u5B9A\u4F4D\u5230\u51FA\u9519\u5904",
-      importDone: "\u5DF2\u5BFC\u5165 %s",
-      pasteFail: "\u65E0\u6CD5\u8BFB\u53D6\u526A\u8D34\u677F\uFF0C\u8BF7\u624B\u52A8\u7C98\u8D34",
-      unescapeDone: "\u5DF2\u53CD\u8F6C\u4E49",
-      unitXml: "XML \u683C\u5F0F\u5316",
-      unitXmlDesc: "\u7F29\u8FDB\u91CD\u6392\u6216\u538B\u7F29 XML\uFF0C\u62A5\u9519\u5B9A\u4F4D\u5230\u884C\u5217",
-      unitConvert: "\u683C\u5F0F\u4E92\u8F6C",
-      unitConvertDesc: "JSON\u3001YAML\u3001XML\u3001CSV\u3001TSV\u3001TXT \u4E24\u4E24\u4E92\u8F6C",
-      xmlMode: "XML \u5904\u7406\u65B9\u5F0F",
-      xmlFormat: "\u683C\u5F0F\u5316",
-      xmlMinify: "\u538B\u7F29",
-      xmlInput: "XML \u539F\u6587",
-      xmlOutput: "\u5904\u7406\u7ED3\u679C",
-      xmlBad: "XML \u89E3\u6790\u5931\u8D25\uFF1A",
-      xmlEmpty: "\u8F93\u5165\u540E\u8FD9\u91CC\u663E\u793A\u7ED3\u679C",
+      tsSeconds: "秒级时间戳",
+      tsMillis: "毫秒时间戳",
+      tsRelative: "相对现在",
+      tsBad: "无法识别为时间戳或日期",
+      tsJustNow: "刚刚",
+      tsAgo: "前",
+      tsLater: "后",
+      tsDay: "天",
+      tsHour: "小时",
+      tsMinute: "分钟",
+      tsSecond: "秒",
+      tsExport: "导出",
+      jsoncTip: "JSONC 允许 // 与 /* */ 注释、尾逗号",
+      sizeHint: "%s 字符 · %s 行",
+      readError: "读取失败",
+      jumpTo: "定位到出错处",
+      importDone: "已导入 %s",
+      pasteFail: "无法读取剪贴板，请手动粘贴",
+      unescapeDone: "已反转义",
+      unitXml: "XML 格式化",
+      unitXmlDesc: "缩进重排或压缩 XML，报错定位到行列",
+      unitConvert: "格式互转",
+      unitConvertDesc: "JSON、YAML、XML、CSV、TSV、TXT 两两互转",
+      xmlMode: "XML 处理方式",
+      xmlFormat: "格式化",
+      xmlMinify: "压缩",
+      xmlInput: "XML 原文",
+      xmlOutput: "处理结果",
+      xmlBad: "XML 解析失败：",
+      xmlEmpty: "输入后这里显示结果",
       xmlPlaceholder: '<root>\n  <item id="1">text</item>\n</root>',
-      indentSpaces: "\u4E2A\u7A7A\u683C",
+      indentSpaces: "个空格",
       indentTab: "Tab",
-      errAt: "\u7B2C %s \u884C\uFF0C\u7B2C %s \u5217",
-      convYamlInput: "YAML \u539F\u6587",
-      convJsonInput: "JSON \u539F\u6587",
-      convXmlInput: "XML \u539F\u6587",
-      convOutput: "\u8F6C\u6362\u7ED3\u679C",
-      convBad: "\u8F6C\u6362\u5931\u8D25\uFF1A",
-      convEmpty: "\u8F93\u5165\u540E\u8FD9\u91CC\u663E\u793A\u7ED3\u679C",
-      convSwap: "\u7ED3\u679C\u8F6C\u56DE\u5DE6\u4FA7",
+      errAt: "第 %s 行，第 %s 列",
+      convYamlInput: "YAML 原文",
+      convJsonInput: "JSON 原文",
+      convXmlInput: "XML 原文",
+      convOutput: "转换结果",
+      convBad: "转换失败：",
+      convEmpty: "输入后这里显示结果",
+      convSwap: "结果转回左侧",
       convYamlPlaceholder: "name: demo\nlist:\n  - a\n  - b",
       convJsonPlaceholder: '{\n  "name": "demo"\n}',
       convXmlPlaceholder: "<root><name>demo</name></root>",
-      convSource: "\u6E90\u683C\u5F0F",
-      convSourceText: "\u6E90\u6587\u672C",
-      convTargets: "\u53EF\u8F6C\u6362\u4E3A",
-      convNote: "\u516D\u79CD\u683C\u5F0F\u5171\u7528\u540C\u4E00\u4E2A\u8F6C\u6362\u5185\u6838\uFF1A\u5DE6\u4FA7\u9009\u6E90\u683C\u5F0F\uFF0C\u53F3\u4FA7\u70B9\u76EE\u6807\u683C\u5F0F\u5C31\u80FD\u770B\u5230\u7ED3\u679C\uFF1B\u8868\u683C\u7C7B\u683C\u5F0F\u53EF\u5207\u6362\u9996\u884C\u8868\u5934\u4E0E\u5206\u9694\u7B26\u3002",
+      convSource: "源格式",
+      convSourceText: "源文本",
+      convTargets: "可转换为",
+      convNote: "六种格式共用同一个转换内核：左侧选源格式，右侧点目标格式就能看到结果；表格类格式可切换首行表头与分隔符。",
       // 窄屏 v2：清单 / 工具页 / 执行条 / 状态条
-      listTitle: "\u5DE5\u5177\u6E05\u5355",
-      listSub: "10 \u4E2A\u672C\u5730\u5C0F\u5DE5\u5177\uFF0C\u70B9\u4E00\u4E2A\u8FDB\u5165\u5168\u5C4F",
-      listCount: "%s \u4E2A\u5DE5\u5177",
-      back: "\u8FD4\u56DE",
-      backToList: "\u56DE\u5230\u5DE5\u5177\u6E05\u5355",
-      more: "\u66F4\u591A",
-      run: "\u6267\u884C",
-      running: "\u6B63\u5728\u8BA1\u7B97\u2026",
-      runFail: "\u6267\u884C\u5931\u8D25",
-      retry: "\u91CD\u8BD5",
-      about: "\u5173\u4E8E\u8FD9\u4E9B\u5DE5\u5177",
-      aboutText: "\u5168\u90E8\u8BA1\u7B97\u5728\u672C\u673A\u6D4F\u89C8\u5668\u5185\u5B8C\u6210\uFF0C\u4E0D\u4E0A\u4F20\u3001\u4E0D\u4FDD\u5B58\u3001\u4E0D\u7559\u5386\u53F2\u3002",
-      toolEmpty: "\u8FD9\u4E2A\u5DE5\u5177\u8FD8\u6CA1\u6709\u5185\u5BB9",
-      toolError: "\u8FD9\u4E2A\u5DE5\u5177\u51FA\u9519\u4E86",
-      unsupportedTitle: "\u8FD9\u4E2A\u5DE5\u5177\u9700\u8981\u66F4\u5BBD\u7684\u7A97\u53E3",
-      unsupportedText: "\u5B83\u8981\u540C\u65F6\u770B\u4E24\u5757\u5B9E\u65F6\u5185\u5BB9\uFF0C\u8BF7\u5728 900px \u4EE5\u4E0A\u7684\u7A97\u53E3\u91CC\u4F7F\u7528\u3002",
-      scrollHint: "\u8F93\u51FA\u533A\u53EF\u4E0A\u4E0B\u6EDA\u52A8",
-      foldInput: "\u8F93\u5165",
-      foldOutput: "\u7ED3\u679C"
+      listTitle: "工具清单",
+      listSub: "10 个本地小工具，点一个进入全屏",
+      listCount: "%s 个工具",
+      back: "返回",
+      backToList: "回到工具清单",
+      more: "更多",
+      run: "执行",
+      running: "正在计算…",
+      runFail: "执行失败",
+      retry: "重试",
+      about: "关于这些工具",
+      aboutText: "全部计算在本机浏览器内完成，不上传、不保存、不留历史。",
+      toolEmpty: "这个工具还没有内容",
+      toolError: "这个工具出错了",
+      unsupportedTitle: "这个工具需要更宽的窗口",
+      unsupportedText: "它要同时看两块实时内容，请在 900px 以上的窗口里使用。",
+      scrollHint: "输出区可上下滚动",
+      foldInput: "输入",
+      foldOutput: "结果"
     };
     var EN = {
       addonTitle: "Dev Tools",
@@ -2241,7 +2241,7 @@ var require_i18n = __commonJS({
       hashModeHash: "Hash",
       hashModeHmac: "HMAC",
       hashInput: "Input",
-      hashInputPlaceholder: "Text to digest\u2026",
+      hashInputPlaceholder: "Text to digest…",
       hashKey: "Key",
       hashKeyPlaceholder: "HMAC key (UTF-8 text)",
       hashEncoding: "Output",
@@ -2257,8 +2257,8 @@ var require_i18n = __commonJS({
       aesInput: "Plain text",
       aesCipher: "Cipher (Base64)",
       aesResult: "Result",
-      aesPlaceholder: "Text to encrypt\u2026",
-      aesCipherPlaceholder: "Paste Base64 cipher\u2026",
+      aesPlaceholder: "Text to encrypt…",
+      aesCipherPlaceholder: "Paste Base64 cipher…",
       aesEmpty: "The result appears here",
       aesBad: "Decryption failed: wrong passphrase or cipher",
       aesNote: "Interoperates with CryptoJS / openssl enc -md md5 salted format; the random salt travels with the cipher",
@@ -2266,7 +2266,7 @@ var require_i18n = __commonJS({
       unitRsaDesc: "Generate RSA PEM key pairs locally, no encryption",
       rsaBits: "Bits",
       rsaGenerate: "Generate",
-      rsaBusy: "Generating\u2026",
+      rsaBusy: "Generating…",
       rsaPublic: "Public key (PUBLIC KEY)",
       rsaPrivate: "Private key (RSA PRIVATE KEY)",
       rsaEmpty: "Click Generate to create a key pair",
@@ -2277,7 +2277,7 @@ var require_i18n = __commonJS({
       unitBcryptDesc: "Generate and verify bcrypt hashes",
       bcCost: "cost",
       bcGenerate: "Generate",
-      bcBusy: "Hashing\u2026",
+      bcBusy: "Hashing…",
       bcInput: "Plain text",
       bcInputPlaceholder: "Text to hash",
       bcHash: "bcrypt hash",
@@ -2340,13 +2340,13 @@ var require_i18n = __commonJS({
       modeLenient: "Lenient: repairs trailing commas, bare keys, quotes, comments",
       jsonInput: "JSON input",
       jsonOutput: "Formatted output",
-      jsonPlaceholder: "Paste JSON here, or type { and Enter \u2014 the output formats live.",
+      jsonPlaceholder: "Paste JSON here, or type { and Enter — the output formats live.",
       jsonOk: "Valid",
       jsonError: "Parse error",
       jsonEmpty: "Type or import a file to validate",
       jsonRepairs: "Auto-fixed",
       jsonRepairList: "Fixes",
-      jsonPlain: "Not JSON \u2014 shown as plain text",
+      jsonPlain: "Not JSON — shown as plain text",
       jsonLarge: "Large input: consider turning highlighting off or formatting directly",
       deepDone: "Deep parse finished",
       deepCount: "Parsed %s embedded JSON values",
@@ -2373,7 +2373,7 @@ var require_i18n = __commonJS({
       encBase64Url: "Base64URL",
       encHex: "Hex",
       encHtml: "HTML entities",
-      encPlaceholder: "Type text to convert\u2026",
+      encPlaceholder: "Type text to convert…",
       encBad: "Input cannot be decoded with this rule",
       encEmpty: "The result appears here",
       tsInput: "Timestamp or date",
@@ -2395,11 +2395,11 @@ var require_i18n = __commonJS({
       tsSecond: "s",
       tsExport: "Export",
       jsoncTip: "JSONC allows // and /* */ comments and trailing commas",
-      sizeHint: "%s chars \xB7 %s lines",
+      sizeHint: "%s chars · %s lines",
       readError: "Read failed",
       jumpTo: "Jump to error",
       importDone: "Imported %s",
-      pasteFail: "Clipboard unavailable \u2014 paste manually",
+      pasteFail: "Clipboard unavailable — paste manually",
       unescapeDone: "Unescaped",
       unitXml: "XML formatter",
       unitXmlDesc: "Re-indent or minify XML, with line and column errors",
@@ -2432,21 +2432,21 @@ var require_i18n = __commonJS({
       convNote: "All six formats share one conversion core. Pick a source format on the left, then click a target format on the right; table formats support header and delimiter options.",
       // Narrow-screen v2: list / tool page / run bar / status strip
       listTitle: "Tools",
-      listSub: "Ten local utilities \u2014 tap one to open it full screen",
+      listSub: "Ten local utilities — tap one to open it full screen",
       listCount: "%s tools",
       back: "Back",
       backToList: "Back to tools",
       more: "More",
       run: "Run",
-      running: "Computing\u2026",
+      running: "Computing…",
       runFail: "Run failed",
       retry: "Retry",
       about: "About these tools",
-      aboutText: "Everything is computed in this browser \u2014 nothing is uploaded, stored or logged.",
+      aboutText: "Everything is computed in this browser — nothing is uploaded, stored or logged.",
       toolEmpty: "Nothing here yet",
       toolError: "This tool failed",
       unsupportedTitle: "This tool needs a wider window",
-      unsupportedText: "It shows two live panes side by side \u2014 use a window 900px or wider.",
+      unsupportedText: "It shows two live panes side by side — use a window 900px or wider.",
       scrollHint: "Output scrolls here",
       foldInput: "Input",
       foldOutput: "Result"
@@ -2462,12 +2462,12 @@ var require_i18n = __commonJS({
 var require_dropdown_select = __commonJS({
   "wb-shared:dropdown-select"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adropdown-select \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：dropdown-select 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "dropdown-select")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 dropdown-select\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 dropdown-select，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["dropdown-select"];
@@ -2500,7 +2500,7 @@ var require_syntax = __commonJS({
     }
     ParseError.prototype = Object.create(Error.prototype);
     function isSpace(ch) {
-      return ch === " " || ch === "\n" || ch === "	" || ch === "\r" || ch === "\v" || ch === "\f" || ch === "\xA0" || ch === "\uFEFF";
+      return ch === " " || ch === "\n" || ch === "	" || ch === "\r" || ch === "\v" || ch === "\f" || ch === " " || ch === "\uFEFF";
     }
     function lineOf(text, offset) {
       var before = text.slice(0, offset);
@@ -2561,15 +2561,15 @@ var require_parser = __commonJS({
         if (t[this.i + 1] === "/") {
           var start = this.i;
           while (this.i < this.len && t[this.i] !== "\n") this.i += 1;
-          this.repair("comment", start, this.i, "\u5FFD\u7565\u4E86\u884C\u6CE8\u91CA");
+          this.repair("comment", start, this.i, "忽略了行注释");
           continue;
         }
         if (t[this.i + 1] === "*") {
           var blockStart = this.i;
           var close = t.indexOf("*/", this.i + 2);
-          if (close < 0) this.error("\u5757\u6CE8\u91CA\u6CA1\u6709\u95ED\u5408");
+          if (close < 0) this.error("块注释没有闭合");
           this.i = close + 2;
-          this.repair("comment", blockStart, this.i, "\u5FFD\u7565\u4E86\u5757\u6CE8\u91CA");
+          this.repair("comment", blockStart, this.i, "忽略了块注释");
           continue;
         }
         return;
@@ -2577,23 +2577,23 @@ var require_parser = __commonJS({
     };
     Parser.prototype.count = function(depth) {
       this.nodes += 1;
-      if (this.nodes > LIMITS.nodes) this.error("\u8282\u70B9\u6570\u91CF\u8D85\u8FC7\u4E0A\u9650\uFF08" + LIMITS.nodes + "\uFF09");
+      if (this.nodes > LIMITS.nodes) this.error("节点数量超过上限（" + LIMITS.nodes + "）");
       if (depth > this.stats.maxDepth) this.stats.maxDepth = depth;
-      if (depth > LIMITS.depth) this.error("JSON \u5D4C\u5957\u8D85\u8FC7 " + LIMITS.depth + " \u5C42");
+      if (depth > LIMITS.depth) this.error("JSON 嵌套超过 " + LIMITS.depth + " 层");
     };
     Parser.prototype.parseValue = function(depth) {
       this.skipSpace();
-      if (this.i >= this.len) this.error("\u5185\u5BB9\u610F\u5916\u7ED3\u675F");
+      if (this.i >= this.len) this.error("内容意外结束");
       this.count(depth);
       var ch = this.t[this.i];
       if (ch === "{") return this.parseObject(depth);
       if (ch === "[") return this.parseArray(depth);
       if (ch === '"') return this.parseString('"');
       if (ch === "'") {
-        if (!this.lenient) this.error("JSON \u5B57\u7B26\u4E32\u5FC5\u987B\u4F7F\u7528\u53CC\u5F15\u53F7");
+        if (!this.lenient) this.error("JSON 字符串必须使用双引号");
         var singleStart = this.i;
         var single = this.parseString("'");
-        this.repair("single-quote", singleStart, this.i, "\u5355\u5F15\u53F7\u5B57\u7B26\u4E32\u6539\u4E3A\u53CC\u5F15\u53F7");
+        this.repair("single-quote", singleStart, this.i, "单引号字符串改为双引号");
         return single;
       }
       if (ch === "-" || ch === "+" || ch >= "0" && ch <= "9" || ch === ".") return this.parseNumber();
@@ -2603,27 +2603,27 @@ var require_parser = __commonJS({
         if (word.text === "false") return { type: "bool", value: false, start: word.start, end: word.end };
         if (word.text === "null") return { type: "null", value: null, start: word.start, end: word.end };
         if (this.lenient) {
-          this.repair("bare-word", word.start, word.end, "\u672A\u52A0\u5F15\u53F7\u7684\u6587\u672C\u6309\u5B57\u7B26\u4E32\u5904\u7406");
+          this.repair("bare-word", word.start, word.end, "未加引号的文本按字符串处理");
           return { type: "string", value: word.text, raw: word.text, start: word.start, end: word.end };
         }
-        this.error("\u65E0\u6CD5\u8BC6\u522B\u7684\u5B57\u9762\u91CF\u300C" + word.text + "\u300D");
+        this.error("无法识别的字面量「" + word.text + "」");
       }
       if (this.lenient) {
         var ident = this.readWord();
         if (ident.text === "NaN" || ident.text === "Infinity" || ident.text === "undefined") {
-          this.repair("nan", ident.start, ident.end, "\u300C" + ident.text + "\u300D\u4E0D\u662F\u5408\u6CD5 JSON\uFF0C\u5DF2\u6309 null \u5904\u7406");
+          this.repair("nan", ident.start, ident.end, "「" + ident.text + "」不是合法 JSON，已按 null 处理");
           return { type: "null", value: null, start: ident.start, end: ident.end };
         }
-        this.repair("bare-word", ident.start, ident.end, "\u672A\u52A0\u5F15\u53F7\u7684\u6587\u672C\u6309\u5B57\u7B26\u4E32\u5904\u7406");
+        this.repair("bare-word", ident.start, ident.end, "未加引号的文本按字符串处理");
         return { type: "string", value: ident.text, raw: ident.text, start: ident.start, end: ident.end };
       }
-      this.error("\u610F\u5916\u5B57\u7B26\u300C" + ch + "\u300D");
+      this.error("意外字符「" + ch + "」");
     };
     Parser.prototype.readWord = function() {
       var start = this.i;
       while (this.i < this.len && /[A-Za-z0-9_$]/.test(this.t[this.i])) this.i += 1;
       var text = this.t.slice(start, this.i);
-      if (!text) this.error("\u610F\u5916\u5B57\u7B26\u300C" + this.t[start] + "\u300D");
+      if (!text) this.error("意外字符「" + this.t[start] + "」");
       return { text, start, end: this.i };
     };
     Parser.prototype.parseNumber = function() {
@@ -2631,10 +2631,10 @@ var require_parser = __commonJS({
       var rest = this.t.slice(start);
       var strict = NUMBER_STRICT_PREFIX.exec(rest);
       var loose = strict ? strict : NUMBER_LOOSE.exec(rest);
-      if (!loose) this.error("\u6570\u5B57\u683C\u5F0F\u4E0D\u6B63\u786E");
+      if (!loose) this.error("数字格式不正确");
       this.i = start + loose[0].length;
       var raw = loose[0];
-      if (!strict) this.repair("number-format", start, this.i, "\u6570\u5B57\u300C" + raw + "\u300D\u4E0D\u662F\u6807\u51C6 JSON \u5199\u6CD5\uFF0C\u5DF2\u89C4\u8303\u5316");
+      if (!strict) this.repair("number-format", start, this.i, "数字「" + raw + "」不是标准 JSON 写法，已规范化");
       var value = Number(raw.replace(/^\+/, ""));
       return { type: "number", value, raw, start, end: this.i };
     };
@@ -2651,10 +2651,10 @@ var require_parser = __commonJS({
         }
         if (ch === "\\") {
           var esc = t[this.i + 1];
-          if (esc === void 0) this.error("\u5B57\u7B26\u4E32\u672A\u95ED\u5408");
+          if (esc === void 0) this.error("字符串未闭合");
           if (esc === "u") {
             var hex = t.slice(this.i + 2, this.i + 6);
-            if (!/^[0-9a-fA-F]{4}$/.test(hex)) this.error("\\u \u8F6C\u4E49\u9700\u8981 4 \u4F4D\u5341\u516D\u8FDB\u5236");
+            if (!/^[0-9a-fA-F]{4}$/.test(hex)) this.error("\\u 转义需要 4 位十六进制");
             out += String.fromCharCode(parseInt(hex, 16));
             this.i += 6;
             continue;
@@ -2667,18 +2667,18 @@ var require_parser = __commonJS({
           }
           if (this.lenient) {
             out += esc;
-            this.repair("escape", this.i, this.i + 2, "\u672A\u77E5\u8F6C\u4E49\u300C\\" + esc + "\u300D\u5DF2\u6309\u5B57\u9762\u5904\u7406");
+            this.repair("escape", this.i, this.i + 2, "未知转义「\\" + esc + "」已按字面处理");
             this.i += 2;
             continue;
           }
-          this.error("\u975E\u6CD5\u8F6C\u4E49\u300C\\" + esc + "\u300D");
+          this.error("非法转义「\\" + esc + "」");
         }
-        if (ch === "\n") this.error("\u5B57\u7B26\u4E32\u91CC\u51FA\u73B0\u672A\u8F6C\u4E49\u7684\u6362\u884C");
+        if (ch === "\n") this.error("字符串里出现未转义的换行");
         out += ch;
         this.i += 1;
       }
       this.i = start;
-      this.error("\u5B57\u7B26\u4E32\u672A\u95ED\u5408");
+      this.error("字符串未闭合");
     };
     Parser.prototype.parseObject = function(depth) {
       var start = this.i;
@@ -2692,7 +2692,7 @@ var require_parser = __commonJS({
       }
       for (; ; ) {
         this.skipSpace();
-        if (this.i >= this.len) this.error("\u5BF9\u8C61\u6CA1\u6709\u95ED\u5408");
+        if (this.i >= this.len) this.error("对象没有闭合");
         var keyStart = this.i;
         var key;
         var keyRaw;
@@ -2702,25 +2702,25 @@ var require_parser = __commonJS({
           key = keyNode.value;
           keyRaw = keyNode.raw;
         } else if (ch === "'") {
-          if (!this.lenient) this.error("\u952E\u540D\u5FC5\u987B\u4F7F\u7528\u53CC\u5F15\u53F7");
+          if (!this.lenient) this.error("键名必须使用双引号");
           var singleKey = this.parseString("'");
           key = singleKey.value;
           keyRaw = singleKey.raw;
-          this.repair("single-quote", keyStart, singleKey.end, "\u5355\u5F15\u53F7\u952E\u540D\u6539\u4E3A\u53CC\u5F15\u53F7");
+          this.repair("single-quote", keyStart, singleKey.end, "单引号键名改为双引号");
         } else if (this.lenient && /[A-Za-z_$]/.test(ch || "")) {
           var word = this.readWord();
           key = word.text;
           keyRaw = word.text;
-          this.repair("unquoted-key", word.start, word.end, "\u952E\u540D\u300C" + key + "\u300D\u8865\u4E0A\u4E86\u5F15\u53F7");
+          this.repair("unquoted-key", word.start, word.end, "键名「" + key + "」补上了引号");
         } else {
-          this.error("\u5BF9\u8C61\u6210\u5458\u7684\u952E\u540D\u5FC5\u987B\u662F\u5B57\u7B26\u4E32");
+          this.error("对象成员的键名必须是字符串");
         }
         this.skipSpace();
-        if (this.t[this.i] !== ":") this.error("\u5BF9\u8C61\u6210\u5458\u7F3A\u5C11\u5192\u53F7");
+        if (this.t[this.i] !== ":") this.error("对象成员缺少冒号");
         this.i += 1;
         var value = this.parseValue(depth + 1);
         if (seen[key] !== void 0) {
-          this.repair("duplicate-key", keyStart, value.end, "\u91CD\u590D\u952E\u300C" + key + "\u300D\u540E\u8005\u751F\u6548");
+          this.repair("duplicate-key", keyStart, value.end, "重复键「" + key + "」后者生效");
           entries[seen[key]].value = value;
         } else {
           seen[key] = entries.length;
@@ -2733,8 +2733,8 @@ var require_parser = __commonJS({
           this.i += 1;
           this.skipSpace();
           if (this.t[this.i] === "}") {
-            if (!this.allowTrailing) this.error("\u5BF9\u8C61\u672B\u5C3E\u4E0D\u5141\u8BB8\u51FA\u73B0\u9017\u53F7");
-            this.repair("trailing-comma", commaAt, this.i, "\u53BB\u6389\u4E86\u5BF9\u8C61\u672B\u5C3E\u7684\u9017\u53F7");
+            if (!this.allowTrailing) this.error("对象末尾不允许出现逗号");
+            this.repair("trailing-comma", commaAt, this.i, "去掉了对象末尾的逗号");
             this.i += 1;
             return { type: "object", entries, start, end: this.i };
           }
@@ -2744,7 +2744,7 @@ var require_parser = __commonJS({
           this.i += 1;
           return { type: "object", entries, start, end: this.i };
         }
-        this.error("\u5BF9\u8C61\u6210\u5458\u4E4B\u95F4\u7F3A\u5C11\u9017\u53F7");
+        this.error("对象成员之间缺少逗号");
       }
     };
     Parser.prototype.parseArray = function(depth) {
@@ -2765,8 +2765,8 @@ var require_parser = __commonJS({
           this.i += 1;
           this.skipSpace();
           if (this.t[this.i] === "]") {
-            if (!this.allowTrailing) this.error("\u6570\u7EC4\u672B\u5C3E\u4E0D\u5141\u8BB8\u51FA\u73B0\u9017\u53F7");
-            this.repair("trailing-comma", commaAt, this.i, "\u53BB\u6389\u4E86\u6570\u7EC4\u672B\u5C3E\u7684\u9017\u53F7");
+            if (!this.allowTrailing) this.error("数组末尾不允许出现逗号");
+            this.repair("trailing-comma", commaAt, this.i, "去掉了数组末尾的逗号");
             this.i += 1;
             return { type: "array", items, start, end: this.i };
           }
@@ -2776,7 +2776,7 @@ var require_parser = __commonJS({
           this.i += 1;
           return { type: "array", items, start, end: this.i };
         }
-        this.error("\u6570\u7EC4\u5143\u7D20\u4E4B\u95F4\u7F3A\u5C11\u9017\u53F7");
+        this.error("数组元素之间缺少逗号");
       }
     };
     module2.exports = { Parser };
@@ -2886,7 +2886,7 @@ var require_engine = __commonJS({
         parser.skipSpace();
         if (parser.i < parser.len) {
           var trailingFrom = parser.i;
-          if (!parser.lenient) parser.error("\u6839\u8282\u70B9\u4E4B\u540E\u8FD8\u6709\u591A\u4F59\u5185\u5BB9");
+          if (!parser.lenient) parser.error("根节点之后还有多余内容");
           parser.skipSpace();
           if (parser.t[parser.i] === ",") {
             parser.i += 1;
@@ -2913,7 +2913,7 @@ var require_engine = __commonJS({
             items.push(parser.parseValue(1));
             parser.skipSpace();
           }
-          parser.repair("multi-value", 0, source.length, "\u9876\u5C42\u6709\u591A\u4E2A\u503C\uFF0C\u5DF2\u5408\u5E76\u4E3A\u6570\u7EC4");
+          parser.repair("multi-value", 0, source.length, "顶层有多个值，已合并为数组");
           root = { type: "array", items, start: 0, end: source.length, implicit: true };
         }
         return {
@@ -2943,7 +2943,7 @@ var require_engine = __commonJS({
         ok: true,
         value: source,
         root: { type: "string", value: source, raw: null, start: 0, end: source.length },
-        repairs: repairs.concat([{ kind: "plain-text", start: 0, end: source.length, message: "\u5185\u5BB9\u4E0D\u662F JSON\uFF0C\u5DF2\u6309\u7EAF\u6587\u672C\u5904\u7406" }]),
+        repairs: repairs.concat([{ kind: "plain-text", start: 0, end: source.length, message: "内容不是 JSON，已按纯文本处理" }]),
         error: null,
         stats
       };
@@ -2986,16 +2986,16 @@ var require_engine = __commonJS({
     }
     function unescapeText(text) {
       var source = String(text == null ? "" : text).trim();
-      if (!source) return { ok: false, error: { message: "\u5185\u5BB9\u4E3A\u7A7A" } };
+      if (!source) return { ok: false, error: { message: "内容为空" } };
       if (source[0] !== '"' || source[source.length - 1] !== '"') {
-        return { ok: false, error: { message: "\u5F53\u524D\u5185\u5BB9\u4E0D\u662F\u5B57\u7B26\u4E32\u5B57\u9762\u91CF\uFF08\u9700\u8981\u4EE5\u53CC\u5F15\u53F7\u5305\u88F9\uFF09" } };
+        return { ok: false, error: { message: "当前内容不是字符串字面量（需要以双引号包裹）" } };
       }
       try {
         var value = JSON.parse(source);
-        if (typeof value !== "string") return { ok: false, error: { message: "\u89E3\u51FA\u6765\u7684\u4E0D\u662F\u5B57\u7B26\u4E32" } };
+        if (typeof value !== "string") return { ok: false, error: { message: "解出来的不是字符串" } };
         return { ok: true, text: value };
       } catch (error) {
-        return { ok: false, error: { message: "\u8F6C\u4E49\u5199\u6CD5\u4E0D\u5408\u6CD5\uFF1A" + (error && error.message ? error.message : "\u65E0\u6CD5\u89E3\u6790") } };
+        return { ok: false, error: { message: "转义写法不合法：" + (error && error.message ? error.message : "无法解析") } };
       }
     }
     function deepParseValue(value, maxDepth) {
@@ -3050,7 +3050,7 @@ var require_engine = __commonJS({
       };
     }
     function toAst(value, depth) {
-      if (depth > LIMITS.depth) throw new Error("\u9012\u5F52\u89E3\u6790\u7ED3\u679C\u8FC7\u6DF1");
+      if (depth > LIMITS.depth) throw new Error("递归解析结果过深");
       if (Array.isArray(value)) {
         return { type: "array", items: value.map(function(item) {
           return toAst(item, depth + 1);
@@ -3259,7 +3259,7 @@ var require_editor = __commonJS({
     var Editor = React2.forwardRef(function Editor2(props, ref) {
       var value = typeof props.value === "string" ? props.value : "";
       var readOnly = !!props.readOnly;
-      var ariaLabel = props.ariaLabel || "JSON \u7F16\u8F91\u5668";
+      var ariaLabel = props.ariaLabel || "JSON 编辑器";
       var placeholder = props.placeholder || "";
       var indentUnit = props.indentUnit || "  ";
       var large = value.length > 2e5;
@@ -3434,8 +3434,8 @@ var require_editor = __commonJS({
           "div",
           { className: "wbdt-editor-foot" },
           h("span", null, "Ln " + caret.line + " : Col " + caret.column),
-          h("span", null, value.length + " \u5B57\u7B26 \xB7 " + (value ? countLines(value) : 1) + " \u884C"),
-          large ? h("span", { className: "wbdt-editor-warn" }, "\u5DF2\u8D85\u8FC7 20 \u4E07\u5B57\u7B26\uFF0C\u8BED\u6CD5\u9AD8\u4EAE\u5173\u95ED") : null
+          h("span", null, value.length + " 字符 · " + (value ? countLines(value) : 1) + " 行"),
+          large ? h("span", { className: "wbdt-editor-warn" }, "已超过 20 万字符，语法高亮关闭") : null
         )
       );
     });
@@ -3449,12 +3449,12 @@ var require_editor = __commonJS({
 var require_clipboard = __commonJS({
   "wb-shared:clipboard"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aclipboard \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：clipboard 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "clipboard")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 clipboard\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 clipboard，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["clipboard"];
@@ -3597,7 +3597,7 @@ var require_json = __commonJS({
             setNotice({ kind: "info", text: T.deepNone });
             return;
           }
-          applyText(result.text, { kind: "ok", text: T.deepDone + " \xB7 " + T.deepCount.replace("%s", String(result.count)) });
+          applyText(result.text, { kind: "ok", text: T.deepDone + " · " + T.deepCount.replace("%s", String(result.count)) });
           return;
         }
         var labels = { format: T.format, minify: T.minify, stringify: T.stringify };
@@ -3700,8 +3700,8 @@ var require_json = __commonJS({
         "div",
         { className: "wbdt-errorbar", role: "status" },
         h(Icon2, { name: "alert", size: 14 }),
-        h("span", { className: "wbdt-errorbar-text" }, T.jsonError + "\uFF1A" + error.message),
-        h("span", { className: "wbdt-errorbar-pos" }, "\u7B2C " + error.line + " \u884C \u7B2C " + error.column + " \u5217"),
+        h("span", { className: "wbdt-errorbar-text" }, T.jsonError + "：" + error.message),
+        h("span", { className: "wbdt-errorbar-pos" }, "第 " + error.line + " 行 第 " + error.column + " 列"),
         h(
           C.Btn,
           {
@@ -3731,7 +3731,7 @@ var require_json = __commonJS({
             );
           })
         ),
-        repairs.length > 30 ? h("div", { className: "wbdt-repair-more" }, "\u2026 +" + (repairs.length - 30)) : null
+        repairs.length > 30 ? h("div", { className: "wbdt-repair-more" }, "… +" + (repairs.length - 30)) : null
       ) : null;
       var sizeHint = T.sizeHint.replace("%s", String((deferred || "").length)).replace("%s", String((deferred || "").split("\n").length));
       return h(
@@ -3756,7 +3756,7 @@ var require_json = __commonJS({
                 }
               },
               [1, 2, 3, 4].map(function(n) {
-                return h("option", { key: n, value: String(n) }, String(n) + " \u7A7A\u683C");
+                return h("option", { key: n, value: String(n) }, String(n) + " 空格");
               }),
               h("option", { key: "tab", value: "tab" }, "Tab")
             )
@@ -3974,8 +3974,8 @@ var require_yaml = __commonJS({
       if (TRUE_WORDS.indexOf(text) >= 0) return true;
       if (FALSE_WORDS.indexOf(text) >= 0) return false;
       if (NUMBER_RE.test(text)) return Number(text);
-      if (text[0] === "&" || text[0] === "*") fail("\u4E0D\u652F\u6301\u951A\u70B9\u4E0E\u522B\u540D\uFF08" + text[0] + "\uFF09", 0, 1);
-      if (text[0] === "!") fail("\u4E0D\u652F\u6301\u81EA\u5B9A\u4E49\u6807\u7B7E\uFF08!\uFF09", 0, 1);
+      if (text[0] === "&" || text[0] === "*") fail("不支持锚点与别名（" + text[0] + "）", 0, 1);
+      if (text[0] === "!") fail("不支持自定义标签（!）", 0, 1);
       return text;
     }
     function parseFlow(text, lineNo) {
@@ -3998,7 +3998,7 @@ var require_yaml = __commonJS({
               else break;
             } else pos += 1;
           }
-          if (pos >= text.length) fail("\u5F15\u53F7\u6CA1\u6709\u95ED\u5408", lineNo, start + 1);
+          if (pos >= text.length) fail("引号没有闭合", lineNo, start + 1);
           pos += 1;
           return parseScalar(text.slice(start, pos));
         }
@@ -4045,13 +4045,13 @@ var require_yaml = __commonJS({
             pos += 1;
             return result;
           }
-          fail("\u6D41\u5F0F\u5199\u6CD5\u7F3A\u5C11 , \u6216 " + close, lineNo, pos + 1);
+          fail("流式写法缺少 , 或 " + close, lineNo, pos + 1);
         }
-        fail("\u6D41\u5F0F\u5199\u6CD5\u6CA1\u6709\u95ED\u5408", lineNo, pos + 1);
+        fail("流式写法没有闭合", lineNo, pos + 1);
       }
       var value = readValue();
       skip();
-      if (pos < text.length) fail("\u6D41\u5F0F\u5199\u6CD5\u540E\u9762\u8FD8\u6709\u591A\u4F59\u5185\u5BB9", lineNo, pos + 1);
+      if (pos < text.length) fail("流式写法后面还有多余内容", lineNo, pos + 1);
       return value;
     }
     function parse(text) {
@@ -4142,12 +4142,12 @@ var require_yaml = __commonJS({
             continue;
           }
           if (line.indent < indent) break;
-          if (line.indent > indent) fail("\u7F29\u8FDB\u4E0D\u4E00\u81F4\uFF08\u591A\u51FA " + (line.indent - indent) + " \u4E2A\u7A7A\u683C\uFF09", line.no, line.indent + 1);
+          if (line.indent > indent) fail("缩进不一致（多出 " + (line.indent - indent) + " 个空格）", line.no, line.indent + 1);
           if (line.text === "-" || line.text.startsWith("- ")) break;
           var colon = findColon(line.text);
-          if (colon < 0) fail("\u8FD9\u91CC\u9700\u8981\u300C\u952E: \u503C\u300D", line.no, 1);
+          if (colon < 0) fail("这里需要「键: 值」", line.no, 1);
           var rawKey = line.text.slice(0, colon).trim();
-          if (!rawKey) fail("\u952E\u4E0D\u80FD\u4E3A\u7A7A", line.no, 1);
+          if (!rawKey) fail("键不能为空", line.no, 1);
           var key = unquoteKey(rawKey);
           var rest = line.text.slice(colon + 1).trim();
           if (rest === "") {
@@ -4189,7 +4189,7 @@ var require_yaml = __commonJS({
             continue;
           }
           if (line.indent < indent) break;
-          if (line.indent > indent) fail("\u7F29\u8FDB\u4E0D\u4E00\u81F4\uFF08\u591A\u51FA " + (line.indent - indent) + " \u4E2A\u7A7A\u683C\uFF09", line.no, line.indent + 1);
+          if (line.indent > indent) fail("缩进不一致（多出 " + (line.indent - indent) + " 个空格）", line.no, line.indent + 1);
           if (line.text !== "-" && !line.text.startsWith("- ")) break;
           var rest = line.text === "-" ? "" : line.text.slice(2).trim();
           if (rest === "") {
@@ -4239,7 +4239,7 @@ var require_yaml = __commonJS({
         var restIndex = result.index;
         while (restIndex < lines.length && lines[restIndex].blank) restIndex += 1;
         if (restIndex < lines.length) {
-          fail("\u7B2C " + lines[restIndex].no + " \u884C\u7684\u7F29\u8FDB\u6216\u5185\u5BB9\u65E0\u6CD5\u89E3\u6790", lines[restIndex].no, 1);
+          fail("第 " + lines[restIndex].no + " 行的缩进或内容无法解析", lines[restIndex].no, 1);
         }
         return { ok: true, value: result.value };
       } catch (error) {
@@ -4377,7 +4377,7 @@ var require_xml = __commonJS({
       function readComment() {
         var start = i;
         var end = src.indexOf("-->", i + 4);
-        if (end < 0) fail("\u6CE8\u91CA\u6CA1\u6709\u95ED\u5408\uFF08\u7F3A\u5C11 -->\uFF09", start);
+        if (end < 0) fail("注释没有闭合（缺少 -->）", start);
         var node = { type: "comment", value: src.slice(i + 4, end), start, end: end + 3 };
         i = end + 3;
         return node;
@@ -4385,7 +4385,7 @@ var require_xml = __commonJS({
       function readCdata() {
         var start = i;
         var end = src.indexOf("]]>", i + 9);
-        if (end < 0) fail("CDATA \u6CA1\u6709\u95ED\u5408\uFF08\u7F3A\u5C11 ]]>\uFF09", start);
+        if (end < 0) fail("CDATA 没有闭合（缺少 ]]>）", start);
         var node = { type: "cdata", value: src.slice(i + 9, end), start, end: end + 3 };
         i = end + 3;
         return node;
@@ -4393,7 +4393,7 @@ var require_xml = __commonJS({
       function readProcessing() {
         var start = i;
         var end = src.indexOf("?>", i + 2);
-        if (end < 0) fail("\u5904\u7406\u6307\u4EE4\u6CA1\u6709\u95ED\u5408\uFF08\u7F3A\u5C11 ?>\uFF09", start);
+        if (end < 0) fail("处理指令没有闭合（缺少 ?>）", start);
         var body = src.slice(i + 2, end);
         var node = { type: "pi", value: body, start, end: end + 2 };
         i = end + 2;
@@ -4411,20 +4411,20 @@ var require_xml = __commonJS({
           }
           i += 1;
         }
-        fail("DOCTYPE \u6CA1\u6709\u95ED\u5408", start);
+        fail("DOCTYPE 没有闭合", start);
       }
       function readName() {
         var match = NAME_RE.exec(src.slice(i));
-        if (!match) fail("\u8FD9\u91CC\u9700\u8981\u6807\u7B7E\u540D", i);
+        if (!match) fail("这里需要标签名", i);
         i += match[0].length;
         return match[0];
       }
       function readAttrValue() {
         var quote = src[i];
-        if (quote !== '"' && quote !== "'") fail("\u5C5E\u6027\u503C\u5FC5\u987B\u7528\u5F15\u53F7\u5305\u8D77\u6765", i);
+        if (quote !== '"' && quote !== "'") fail("属性值必须用引号包起来", i);
         var start = i + 1;
         var end = src.indexOf(quote, start);
-        if (end < 0) fail("\u5C5E\u6027\u503C\u6CA1\u6709\u95ED\u5408", i);
+        if (end < 0) fail("属性值没有闭合", i);
         var raw = src.slice(start, end);
         i = end + 1;
         return decodeEntities(raw);
@@ -4446,10 +4446,10 @@ var require_xml = __commonJS({
             break;
           }
           var attrName = readName();
-          if (Object.prototype.hasOwnProperty.call(seen, attrName)) fail("\u5C5E\u6027\u91CD\u590D\uFF1A" + attrName, i);
+          if (Object.prototype.hasOwnProperty.call(seen, attrName)) fail("属性重复：" + attrName, i);
           seen[attrName] = true;
           skipSpace();
-          if (src[i] !== "=") fail("\u5C5E\u6027 " + attrName + " \u7F3A\u5C11 =", i);
+          if (src[i] !== "=") fail("属性 " + attrName + " 缺少 =", i);
           i += 1;
           skipSpace();
           attrs.push({ name: attrName, value: readAttrValue() });
@@ -4465,9 +4465,9 @@ var require_xml = __commonJS({
             i += 2;
             var closeName = readName();
             skipSpace();
-            if (src[i] !== ">") fail("\u7ED3\u675F\u6807\u7B7E\u6CA1\u6709\u95ED\u5408", i);
+            if (src[i] !== ">") fail("结束标签没有闭合", i);
             i += 1;
-            if (closeName !== name) fail("\u7ED3\u675F\u6807\u7B7E </" + closeName + "> \u4E0E\u5F00\u59CB\u6807\u7B7E <" + name + "> \u4E0D\u5339\u914D", closeStart);
+            if (closeName !== name) fail("结束标签 </" + closeName + "> 与开始标签 <" + name + "> 不匹配", closeStart);
             return { type: "element", name, attrs, children, selfClosed: false, start, end: i };
           }
           if (src.startsWith("<!--", i)) {
@@ -4488,7 +4488,7 @@ var require_xml = __commonJS({
           }
           children.push(readElement());
         }
-        fail("\u5143\u7D20 <" + name + "> \u6CA1\u6709\u95ED\u5408", start);
+        fail("元素 <" + name + "> 没有闭合", start);
       }
       var doc = { prolog: "", nodes: [] };
       try {
@@ -4496,7 +4496,7 @@ var require_xml = __commonJS({
         while (i < len) {
           if (src[i] !== "<") {
             var text = readText();
-            if (text.value.trim()) fail("\u6839\u5143\u7D20\u4E4B\u5916\u4E0D\u80FD\u6709\u6587\u672C", text.start);
+            if (text.value.trim()) fail("根元素之外不能有文本", text.start);
             continue;
           }
           if (src.startsWith("<!--", i)) {
@@ -4511,13 +4511,13 @@ var require_xml = __commonJS({
             doc.nodes.push(readDoctype());
             continue;
           }
-          if (src.startsWith("</", i)) fail("\u591A\u4F59\u7684\u7ED3\u675F\u6807\u7B7E", i);
+          if (src.startsWith("</", i)) fail("多余的结束标签", i);
           doc.nodes.push(readElement());
         }
         var roots = doc.nodes.filter(function(node) {
           return node.type === "element";
         });
-        if (!roots.length) fail("\u6CA1\u6709\u627E\u5230\u6839\u5143\u7D20", 0);
+        if (!roots.length) fail("没有找到根元素", 0);
         return { ok: true, doc, root: roots[0] };
       } catch (error) {
         if (!(error instanceof XmlError)) throw error;
@@ -4648,7 +4648,7 @@ var require_xml = __commonJS({
         return node.type === "element";
       });
       if (roots.length !== 1) {
-        return { ok: false, error: { message: "\u9700\u8981\u4E14\u53EA\u80FD\u6709\u4E00\u4E2A\u6839\u5143\u7D20\uFF0C\u5F53\u524D\u6709 " + roots.length + " \u4E2A", offset: 0, line: 1, column: 1 } };
+        return { ok: false, error: { message: "需要且只能有一个根元素，当前有 " + roots.length + " 个", offset: 0, line: 1, column: 1 } };
       }
       var value = {};
       value[roots[0].name] = elementToValue(roots[0]);
@@ -4684,7 +4684,7 @@ var require_xml = __commonJS({
         } else if (key[0] === "@") {
           attrs += " " + key.slice(1) + '="' + escapeAttr(scalarText(value[key])) + '"';
         } else if (!NAME_FULL_RE.test(key)) {
-          throw new Error("\u5B50\u6807\u7B7E\u540D\u4E0D\u5408\u6CD5\uFF1A" + key);
+          throw new Error("子标签名不合法：" + key);
         } else {
           inner.push({ name: key, value: value[key] });
         }
@@ -4712,7 +4712,7 @@ var require_xml = __commonJS({
       var indentUnit = (options && options.indent) === "	" ? "	" : " ".repeat(Math.max(1, Math.min(8, Number(options && options.indent) || 2)));
       var keys = value && typeof value === "object" && !Array.isArray(value) ? Object.keys(value) : [];
       if (keys.length !== 1 || keys[0][0] === "@" || keys[0] === "#text") {
-        return { ok: false, error: { message: 'JSON \u9876\u5C42\u9700\u8981\u4E00\u4E2A\u6839\u5143\u7D20\u540D\uFF0C\u4F8B\u5982 {"root": {...}}', offset: 0, line: 1, column: 1 } };
+        return { ok: false, error: { message: 'JSON 顶层需要一个根元素名，例如 {"root": {...}}', offset: 0, line: 1, column: 1 } };
       }
       try {
         var out = [];
@@ -4974,7 +4974,7 @@ var require_model = __commonJS({
       if (roots.length !== 1) {
         return {
           ok: false,
-          error: { message: "\u9700\u8981\u4E14\u53EA\u80FD\u6709\u4E00\u4E2A\u6839\u5143\u7D20\uFF0C\u5F53\u524D\u6709 " + roots.length + " \u4E2A", line: 1, column: 1 }
+          error: { message: "需要且只能有一个根元素，当前有 " + roots.length + " 个", line: 1, column: 1 }
         };
       }
       var value = {};
@@ -5092,7 +5092,7 @@ var require_convert = __commonJS({
       var known = { "need-array": 1, "need-objects": 1, "empty-array": 1, "no-delimiter": 1 };
       if (known[error.message]) return reasonOf(error.message, T);
       var text = T.convBad + error.message;
-      if (error.line) text += "\uFF08" + T.errAt.replace("%s", error.line).replace("%s", error.column || 1) + "\uFF09";
+      if (error.line) text += "（" + T.errAt.replace("%s", error.line).replace("%s", error.column || 1) + "）";
       return text;
     }
     module2.exports = function ConvertUnit(props) {
@@ -5252,7 +5252,7 @@ var require_convert = __commonJS({
           h(
             "section",
             { className: "wbdt-enc-panel" },
-            h("header", { className: "wbdt-enc-head" }, h("span", null, T.convSourceText + " \xB7 " + sourceFormat.label)),
+            h("header", { className: "wbdt-enc-head" }, h("span", null, T.convSourceText + " · " + sourceFormat.label)),
             h("textarea", {
               className: "wbdt-textarea",
               value: text,
@@ -5270,7 +5270,7 @@ var require_convert = __commonJS({
             h(
               "header",
               { className: "wbdt-enc-head" },
-              h("span", null, T.convTargets + " \xB7 " + targetFormat.label),
+              h("span", null, T.convTargets + " · " + targetFormat.label),
               h(
                 C.Btn,
                 { h, kind: "ghost", onClick: copyResult, disabled: !output, title: T.copy },
@@ -5356,7 +5356,7 @@ var require_xml2 = __commonJS({
         [text, mode, indent]
       );
       var output = result.ok ? result.text : "";
-      var errorText = result.ok ? "" : result.error.message + (result.error.line ? "\uFF08" + T.errAt.replace("%s", result.error.line).replace("%s", result.error.column) + "\uFF09" : "");
+      var errorText = result.ok ? "" : result.error.message + (result.error.line ? "（" + T.errAt.replace("%s", result.error.line).replace("%s", result.error.column) + "）" : "");
       function copyResult() {
         if (!output) return;
         copyText(output).then(function(ok) {
@@ -5539,7 +5539,7 @@ var require_codec = __commonJS({
       return decodeURIComponent(String(text));
     }
     var HTML_MAP = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
-    var HTML_NAMED = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: "\xA0" };
+    var HTML_NAMED = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
     function htmlEncode(text) {
       return String(text).replace(/[&<>"']/g, function(ch) {
         return HTML_MAP[ch];
@@ -5686,7 +5686,7 @@ var require_encoding = __commonJS({
           }, disabled: !text, title: T.clear }, T.clear),
           copied ? h("span", { className: "wbdt-status-copied" }, copied) : null
         ),
-        result.ok ? null : h(C.Notice, { h, kind: "error", text: T.encBad + (result.error ? "\uFF08" + result.error + "\uFF09" : "") }),
+        result.ok ? null : h(C.Notice, { h, kind: "error", text: T.encBad + (result.error ? "（" + result.error + "）" : "") }),
         h(
           "div",
           { className: "wbdt-enc-grid" + (stacked ? " is-stacked" : "") },
@@ -8355,7 +8355,7 @@ var require_aes = __commonJS({
           h("div", { className: "wbdt-seg-group", role: "group", "aria-label": T.aesMode }, modeSegs),
           h("div", { className: "wbdt-toolbar-grow" }),
           copied ? h("span", { className: "wbdt-status-copied" }, copied) : null,
-          busy ? h("span", { className: "wbdt-status-hint" }, "\u2026") : null,
+          busy ? h("span", { className: "wbdt-status-hint" }, "…") : null,
           h(
             C.Btn,
             {
@@ -10919,12 +10919,12 @@ var require_ts = __commonJS({
 var require_config_client = __commonJS({
   "wb-shared:config-client"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aconfig-client \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：config-client 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "config-client")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 config-client\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 config-client，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["config-client"];
@@ -11791,7 +11791,7 @@ function definition() {
       {
         id: "tools",
         icon: ui.tabIcon("braces"),
-        title: { zh: "\u5F00\u53D1\u8005\u5DE5\u5177", en: "Dev Tools" },
+        title: { zh: "开发者工具", en: "Dev Tools" },
         component: ToolsWide,
         keepAlive: true,
         display: [

@@ -568,12 +568,12 @@ var require_icons2 = __commonJS({
 var require_client_base_styles = __commonJS({
   "wb-shared:client-base-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aclient-base-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：client-base-styles 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "client-base-styles")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 client-base-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 client-base-styles，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["client-base-styles"];
@@ -584,12 +584,12 @@ var require_client_base_styles = __commonJS({
 var require_date_picker_styles = __commonJS({
   "wb-shared:date-picker-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adate-picker-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：date-picker-styles 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "date-picker-styles")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 date-picker-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 date-picker-styles，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["date-picker-styles"];
@@ -600,12 +600,12 @@ var require_date_picker_styles = __commonJS({
 var require_stepper = __commonJS({
   "wb-shared:stepper"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Astepper \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：stepper 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "stepper")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 stepper\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 stepper，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["stepper"];
@@ -616,12 +616,12 @@ var require_stepper = __commonJS({
 var require_staged_dialog = __commonJS({
   "wb-shared:staged-dialog"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Astaged-dialog \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：staged-dialog 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "staged-dialog")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 staged-dialog\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 staged-dialog，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["staged-dialog"];
@@ -632,12 +632,12 @@ var require_staged_dialog = __commonJS({
 var require_number_field = __commonJS({
   "wb-shared:number-field"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Anumber-field \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：number-field 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "number-field")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 number-field\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 number-field，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["number-field"];
@@ -648,12 +648,12 @@ var require_number_field = __commonJS({
 var require_overlay = __commonJS({
   "wb-shared:overlay"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aoverlay \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：overlay 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "overlay")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 overlay\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 overlay，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["overlay"];
@@ -664,12 +664,12 @@ var require_overlay = __commonJS({
 var require_sheet = __commonJS({
   "wb-shared:sheet"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Asheet \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：sheet 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "sheet")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 sheet\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 sheet，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["sheet"];
@@ -680,12 +680,12 @@ var require_sheet = __commonJS({
 var require_panel_host = __commonJS({
   "wb-shared:panel-host"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Apanel-host \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：panel-host 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "panel-host")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 panel-host\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 panel-host，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["panel-host"];
@@ -696,12 +696,12 @@ var require_panel_host = __commonJS({
 var require_disclosure = __commonJS({
   "wb-shared:disclosure"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adisclosure \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：disclosure 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "disclosure")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 disclosure\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 disclosure，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["disclosure"];
@@ -712,12 +712,12 @@ var require_disclosure = __commonJS({
 var require_scroll_strip = __commonJS({
   "wb-shared:scroll-strip"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Ascroll-strip \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：scroll-strip 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "scroll-strip")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 scroll-strip\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 scroll-strip，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["scroll-strip"];
@@ -728,12 +728,12 @@ var require_scroll_strip = __commonJS({
 var require_sticky_bar = __commonJS({
   "wb-shared:sticky-bar"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Asticky-bar \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：sticky-bar 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "sticky-bar")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 sticky-bar\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 sticky-bar，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["sticky-bar"];
@@ -1230,9 +1230,9 @@ var require_view_props = __commonJS({
       return lang === "en" ? "en" : LANG_FALLBACK;
     }
     module2.exports = function createWithProps(h, React, Slot) {
-      if (typeof h !== "function") throw new TypeError("view-props: h \u5FC5\u987B\u662F\u51FD\u6570\uFF0C\u6CE8\u518C\u58F3\u5E94\u4F20\u5404\u81EA\u7684 h");
+      if (typeof h !== "function") throw new TypeError("view-props: h 必须是函数，注册壳应传各自的 h");
       return function withProps(Inner, title) {
-        if (typeof Inner !== "function") throw new TypeError("view-props: Inner \u5FC5\u987B\u662F\u7EC4\u4EF6\u51FD\u6570");
+        if (typeof Inner !== "function") throw new TypeError("view-props: Inner 必须是组件函数");
         function Wrapped(props) {
           var p = props || {};
           var next = Object.assign({}, p, {
@@ -1271,7 +1271,7 @@ var require_store = __commonJS({
           try {
             list[i]();
           } catch (error) {
-            if (typeof console !== "undefined") console.error("[salary-store] \u8BA2\u9605\u8005\u629B\u9519", error);
+            if (typeof console !== "undefined") console.error("[salary-store] 订阅者抛错", error);
           }
         }
       }
@@ -1304,12 +1304,12 @@ var require_store = __commonJS({
 var require_client_common = __commonJS({
   "wb-shared:client-common"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aclient-common \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：client-common 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "client-common")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 client-common\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 client-common，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["client-common"];
@@ -1336,12 +1336,12 @@ var require_common = __commonJS({
 var require_config_client = __commonJS({
   "wb-shared:config-client"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aconfig-client \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：config-client 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "config-client")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 config-client\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 config-client，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["config-client"];
@@ -1597,12 +1597,12 @@ var require_controller = __commonJS({
 var require_stats_charts = __commonJS({
   "wb-shared:stats-charts"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Astats-charts \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：stats-charts 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "stats-charts")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 stats-charts\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 stats-charts，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["stats-charts"];
@@ -1631,19 +1631,19 @@ var require_sections = __commonJS({
       var year = st.year;
       var basis = st.basis;
       var amount = st.amount;
-      var basisLabel = basis === "income" ? "\u6309\u6240\u5C5E\u6708" : "\u6309\u5230\u8D26\u6708";
-      var amountLabel = amount === "gross" ? "\u5E94\u53D1" : "\u5B9E\u53D1";
+      var basisLabel = basis === "income" ? "按所属月" : "按到账月";
+      var amountLabel = amount === "gross" ? "应发" : "实发";
       var left = opts.left;
       var kpiClass = "wbsal-kpis" + (opts.kpiClass ? " " + opts.kpiClass : "");
       var METRICS = [
-        { key: "netPay", label: "\u5B9E\u53D1" },
-        { key: "basePay", label: "\u57FA\u672C" },
-        { key: "performancePay", label: "\u7EE9\u6548" },
-        { key: "allowance", label: "\u8865\u8D34" },
-        { key: "performanceBonus", label: "\u7EE9\u6548\u5956\u60E9" },
-        { key: "grossPay", label: "\u5E94\u53D1" }
+        { key: "netPay", label: "实发" },
+        { key: "basePay", label: "基本" },
+        { key: "performancePay", label: "绩效" },
+        { key: "allowance", label: "补贴" },
+        { key: "performanceBonus", label: "绩效奖惩" },
+        { key: "grossPay", label: "应发" }
       ];
-      var metricLabel = "\u5B9E\u53D1";
+      var metricLabel = "实发";
       METRICS.forEach(function(m) {
         if (m.key === st.metric) metricLabel = m.label;
       });
@@ -1652,12 +1652,12 @@ var require_sections = __commonJS({
         return bucket.records > 0;
       });
       var LINE_SERIES = [
-        { key: "netPay", label: "\u5B9E\u53D1", tone: "s1" },
-        { key: "grossPay", label: "\u5E94\u53D1", tone: "s2" },
-        { key: "basePay", label: "\u57FA\u672C", tone: "s3" },
-        { key: "performancePay", label: "\u7EE9\u6548", tone: "s4" },
-        { key: "allowance", label: "\u8865\u8D34", tone: "s5" },
-        { key: "performanceBonus", label: "\u7EE9\u6548\u5956\u60E9", tone: "s6" }
+        { key: "netPay", label: "实发", tone: "s1" },
+        { key: "grossPay", label: "应发", tone: "s2" },
+        { key: "basePay", label: "基本", tone: "s3" },
+        { key: "performancePay", label: "绩效", tone: "s4" },
+        { key: "allowance", label: "补贴", tone: "s5" },
+        { key: "performanceBonus", label: "绩效奖惩", tone: "s6" }
       ];
       function round2(value) {
         return Math.round((Number(value) || 0) * 100) / 100;
@@ -1673,8 +1673,8 @@ var require_sections = __commonJS({
       var DEDUCT_SERIES = F.SOCIAL_KEYS.map(function(key, index) {
         return { key, label: F.LABELS[key], tone: "s" + (index + 1) };
       }).concat([
-        { key: "incomeTax", label: "\u4E2A\u7A0E", tone: "s5" },
-        { key: "deductTotal", label: "\u5408\u8BA1", tone: "sum", get: deductOf }
+        { key: "incomeTax", label: "个税", tone: "s5" },
+        { key: "deductTotal", label: "合计", tone: "sum", get: deductOf }
       ]);
       function monthIndexOf(value) {
         if (typeof value !== "number") return null;
@@ -1702,13 +1702,13 @@ var require_sections = __commonJS({
         };
       }
       var SUM_SERIES = [
-        { key: "total", label: "\u5408\u8BA1", tone: "s1" },
-        { key: "max", label: "\u5355\u7B14\u6700\u9AD8", tone: "s3" },
-        { key: "avg", label: "\u5355\u7B14\u5747\u503C", tone: "s2" }
+        { key: "total", label: "合计", tone: "s1" },
+        { key: "max", label: "单笔最高", tone: "s3" },
+        { key: "avg", label: "单笔均值", tone: "s2" }
       ];
       var YOY_SERIES = [
-        { key: "now", label: year + " \u5E74", tone: "s1" },
-        { key: "prior", label: year - 1 + " \u5E74", tone: "s2" }
+        { key: "now", label: year + " 年", tone: "s1" },
+        { key: "prior", label: year - 1 + " 年", tone: "s2" }
       ];
       function flatten(list, suffix) {
         return (list || []).map(function(item) {
@@ -1722,7 +1722,7 @@ var require_sections = __commonJS({
           };
         });
       }
-      var yearlyRows = flatten(data && data.yearly, "\u5E74");
+      var yearlyRows = flatten(data && data.yearly, "年");
       var quarterRows = flatten(data && data.quarterly, "");
       var priorByMonth = {};
       (data && data.priorMonthly || []).forEach(function(item) {
@@ -1746,7 +1746,7 @@ var require_sections = __commonJS({
       }
       function axisFmt(v) {
         var n = Number(v) || 0;
-        if (Math.abs(n) >= 1e4) return Number((n / 1e4).toFixed(1)) + "\u4E07";
+        if (Math.abs(n) >= 1e4) return Number((n / 1e4).toFixed(1)) + "万";
         return String(Math.round(n));
       }
       function quarterLabel(bucket) {
@@ -1763,17 +1763,17 @@ var require_sections = __commonJS({
         if (value > 0 && (yearMin === null || value < yearMin)) yearMin = value;
       });
       var mom = data && data.mom;
-      var momText = mom && mom.percent !== null && mom.percent !== void 0 ? (mom.percent >= 0 ? "+" : "") + mom.percent + "%" : "\u2014";
+      var momText = mom && mom.percent !== null && mom.percent !== void 0 ? (mom.percent >= 0 ? "+" : "") + mom.percent + "%" : "—";
       if (st.data.loading || data && (data.year !== year || data.basis !== basis)) {
-        return h("div", { className: "wbsal-card" }, h(ch.Skeleton, { text: "\u52A0\u8F7D\u4E2D\u2026" }));
+        return h("div", { className: "wbsal-card" }, h(ch.Skeleton, { text: "加载中…" }));
       }
       if (!data) {
         return h(
           "div",
           { className: "wbsal-card wbsal-empty" },
-          h("strong", null, "\u7EDF\u8BA1\u52A0\u8F7D\u5931\u8D25"),
-          h("span", null, st.data.error || "\u8BF7\u7A0D\u540E\u91CD\u8BD5"),
-          h("div", { className: "wbsal-empty-actions" }, h(C.Btn, { h, onClick: actions.refresh }, "\u91CD\u8BD5"))
+          h("strong", null, "统计加载失败"),
+          h("span", null, st.data.error || "请稍后重试"),
+          h("div", { className: "wbsal-empty-actions" }, h(C.Btn, { h, onClick: actions.refresh }, "重试"))
         );
       }
       function toggleIn(prop, series) {
@@ -1793,8 +1793,8 @@ var require_sections = __commonJS({
         lang: props.lang,
         left,
         strip: !!opts.seriesStrip,
-        title: "\u5E74\u5EA6\u8D8B\u52BF",
-        note: "\u5168\u90E8\u5E74\u4EFD \xB7 \u4E09\u6761\u7EBF\u5747\u6309" + amountLabel,
+        title: "年度趋势",
+        note: "全部年份 · 三条线均按" + amountLabel,
         series: SUM_SERIES,
         rows: yearlyRows,
         visible: st.yearVisible,
@@ -1803,26 +1803,26 @@ var require_sections = __commonJS({
         onHover: null,
         fmt: money,
         label: function(row) {
-          return row.bucket + " \u5E74";
+          return row.bucket + " 年";
         },
         tipTitle: function(row) {
-          return row.bucket + " \u5E74 \xB7 " + amountLabel;
+          return row.bucket + " 年 · " + amountLabel;
         },
         tipRows: function(row) {
           return [
-            { key: "total", label: "\u5408\u8BA1", tone: "s1", value: row.total },
-            { key: "max", label: "\u5355\u7B14\u6700\u9AD8", tone: "s3", value: row.max },
-            { key: "avg", label: "\u5355\u7B14\u5747\u503C", tone: "s2", value: row.avg }
+            { key: "total", label: "合计", tone: "s1", value: row.total },
+            { key: "max", label: "单笔最高", tone: "s3", value: row.max },
+            { key: "avg", label: "单笔均值", tone: "s2", value: row.avg }
           ];
         },
         tipNote: function(row) {
-          return "\u5171 " + row.count + " \u7B14";
+          return "共 " + row.count + " 笔";
         },
-        ariaLabel: "\u5E74\u5EA6\u5408\u8BA1\u3001\u5355\u7B14\u6700\u9AD8\u4E0E\u5355\u7B14\u5747\u503C\u6298\u7EBF\u56FE",
-        emptyText: "\u8FD8\u6CA1\u6709\u8DE8\u5E74\u5EA6\u7684\u5DE5\u8D44\u8BB0\u5F55",
-        allOffHint: "\u4E09\u6761\u7EBF\u90FD\u5173\u6389\u4E86\uFF0C\u70B9\u4E0A\u65B9\u300C\u5408\u8BA1 / \u5355\u7B14\u6700\u9AD8 / \u5355\u7B14\u5747\u503C\u300D\u4EFB\u610F\u4E00\u4E2A\u6062\u590D\u663E\u793A",
-        footLeft: "\u6BCF\u6761\u7EBF\u53EF\u70B9\u4E0A\u65B9\u6807\u7B7E\u5355\u72EC\u5F00\u5173 \xB7 \u9F20\u6807\u79FB\u5230\u67D0\u4E00\u5E74\u770B\u5408\u8BA1\u3001\u6700\u9AD8\u4E0E\u5747\u503C",
-        footRight: "\u5355\u4F4D\uFF1A\u5143 \xB7 " + basisLabel,
+        ariaLabel: "年度合计、单笔最高与单笔均值折线图",
+        emptyText: "还没有跨年度的工资记录",
+        allOffHint: "三条线都关掉了，点上方「合计 / 单笔最高 / 单笔均值」任意一个恢复显示",
+        footLeft: "每条线可点上方标签单独开关 · 鼠标移到某一年看合计、最高与均值",
+        footRight: "单位：元 · " + basisLabel,
         height: 200
       }, ctrl.hoverBind("year"))));
       sections.push(P.trendCard(Object.assign({
@@ -1832,8 +1832,8 @@ var require_sections = __commonJS({
         lang: props.lang,
         left,
         strip: !!opts.seriesStrip,
-        title: "\u5B63\u5EA6\u8D8B\u52BF",
-        note: "\u6700\u8FD1 8 \u4E2A\u6709\u8BB0\u5F55\u7684\u5B63\u5EA6",
+        title: "季度趋势",
+        note: "最近 8 个有记录的季度",
         series: SUM_SERIES,
         rows: quarterRows,
         visible: st.quarterVisible,
@@ -1845,43 +1845,43 @@ var require_sections = __commonJS({
           return quarterLabel(row.bucket);
         },
         tipTitle: function(row) {
-          return quarterLabel(row.bucket) + " \xB7 " + amountLabel;
+          return quarterLabel(row.bucket) + " · " + amountLabel;
         },
         tipRows: function(row) {
           return [
-            { key: "total", label: "\u5408\u8BA1", tone: "s1", value: row.total },
-            { key: "max", label: "\u5355\u7B14\u6700\u9AD8", tone: "s3", value: row.max },
-            { key: "avg", label: "\u5355\u7B14\u5747\u503C", tone: "s2", value: row.avg }
+            { key: "total", label: "合计", tone: "s1", value: row.total },
+            { key: "max", label: "单笔最高", tone: "s3", value: row.max },
+            { key: "avg", label: "单笔均值", tone: "s2", value: row.avg }
           ];
         },
         tipNote: function(row) {
-          return "\u5171 " + row.count + " \u7B14";
+          return "共 " + row.count + " 笔";
         },
-        ariaLabel: "\u5B63\u5EA6\u5408\u8BA1\u3001\u5355\u7B14\u6700\u9AD8\u4E0E\u5355\u7B14\u5747\u503C\u6298\u7EBF\u56FE",
-        emptyText: "\u8FD8\u6CA1\u6709\u5E26\u65E5\u671F\u7684\u5DE5\u8D44\u8BB0\u5F55",
-        allOffHint: "\u4E09\u6761\u7EBF\u90FD\u5173\u6389\u4E86\uFF0C\u70B9\u4E0A\u65B9\u300C\u5408\u8BA1 / \u5355\u7B14\u6700\u9AD8 / \u5355\u7B14\u5747\u503C\u300D\u4EFB\u610F\u4E00\u4E2A\u6062\u590D\u663E\u793A",
-        footLeft: "\u5B63\u5EA6\u6309" + (basis === "income" ? "\u5DE5\u8D44\u6240\u5C5E\u671F" : "\u5230\u8D26\u65E5\u671F") + "\u5F52\u96C6 \xB7 \u672A\u6765\u5B63\u5EA6\u4E0D\u753B 0",
-        footRight: "\u5355\u4F4D\uFF1A\u5143 \xB7 " + amountLabel,
+        ariaLabel: "季度合计、单笔最高与单笔均值折线图",
+        emptyText: "还没有带日期的工资记录",
+        allOffHint: "三条线都关掉了，点上方「合计 / 单笔最高 / 单笔均值」任意一个恢复显示",
+        footLeft: "季度按" + (basis === "income" ? "工资所属期" : "到账日期") + "归集 · 未来季度不画 0",
+        footRight: "单位：元 · " + amountLabel,
         height: 200
       }, ctrl.hoverBind("quarter"))));
       if (!hasYear) {
         sections.push(h(
           "div",
           { key: "empty", className: "wbsal-card wbsal-empty" },
-          h("strong", null, year + " \u5E74\u8FD8\u6CA1\u6709\u5DE5\u8D44\u8BB0\u5F55"),
-          h("span", null, "\u4E0A\u9762\u4E24\u5F20\u8DE8\u5E74\u5EA6\u8D8B\u52BF\u4ECD\u6309\u5168\u90E8\u5386\u53F2\u6570\u636E\u5C55\u793A\uFF1B\u6362\u4E00\u4E2A\u5E74\u4EFD\u6216\u5148\u8BB0\u4E00\u7B14\u5DE5\u8D44\u3002")
+          h("strong", null, year + " 年还没有工资记录"),
+          h("span", null, "上面两张跨年度趋势仍按全部历史数据展示；换一个年份或先记一笔工资。")
         ));
         return h("div", { className: "wbsal-stack" }, sections);
       }
       sections.push(h(
         "div",
         { key: "kpi", className: kpiClass },
-        P.kpi(h, "\u5E74\u5EA6\u5B9E\u53D1\u5408\u8BA1", money(yearNet), data.records + " \u7B14 \xB7 \u8986\u76D6 " + data.months + " \u4E2A\u6708"),
-        P.kpi(h, "\u5E74\u5EA6\u5E94\u53D1\u5408\u8BA1", money(yearGross), "\u4E2A\u7A0E " + money(yearTax) + " \xB7 \u4E94\u9669\u4E00\u91D1 " + money(yearSocial)),
-        P.kpi(h, "\u6708\u5747\u5B9E\u53D1", money(data.avgNetPay), "\u5355\u7B14\u6700\u9AD8 " + money(yearMax)),
-        P.kpi(h, "\u793E\u4FDD\u4E0E\u4E2A\u7A0E", money(DEDUCT_TOTAL_ALL), yearGross ? "\u5360\u5E94\u53D1 " + Math.round(DEDUCT_TOTAL_ALL / yearGross * 100) + "%" : "\u65E0\u5E94\u53D1\u8BB0\u5F55"),
-        P.kpi(h, "\u73AF\u6BD4\u4E0A\u6708", momText, data.previousMonth ? F.monthLabel(data.previousMonth.period) + " \u2192 " + F.monthLabel((data.latestMonth || {}).period || "") : "\u6682\u65E0\u4E0A\u6708\u6570\u636E"),
-        P.kpi(h, "\u6700\u9AD8 / \u6700\u4F4E\u5355\u6708", money(yearMax) + " / " + money(yearMin === null ? 0 : yearMin), data.peakMonth ? "\u5CF0\u503C " + F.monthLabel(data.peakMonth.period) : "\u6682\u65E0\u8BB0\u5F55")
+        P.kpi(h, "年度实发合计", money(yearNet), data.records + " 笔 · 覆盖 " + data.months + " 个月"),
+        P.kpi(h, "年度应发合计", money(yearGross), "个税 " + money(yearTax) + " · 五险一金 " + money(yearSocial)),
+        P.kpi(h, "月均实发", money(data.avgNetPay), "单笔最高 " + money(yearMax)),
+        P.kpi(h, "社保与个税", money(DEDUCT_TOTAL_ALL), yearGross ? "占应发 " + Math.round(DEDUCT_TOTAL_ALL / yearGross * 100) + "%" : "无应发记录"),
+        P.kpi(h, "环比上月", momText, data.previousMonth ? F.monthLabel(data.previousMonth.period) + " → " + F.monthLabel((data.latestMonth || {}).period || "") : "暂无上月数据"),
+        P.kpi(h, "最高 / 最低单月", money(yearMax) + " / " + money(yearMin === null ? 0 : yearMin), data.peakMonth ? "峰值 " + F.monthLabel(data.peakMonth.period) : "暂无记录")
       ));
       sections.push(h(
         "div",
@@ -1889,14 +1889,14 @@ var require_sections = __commonJS({
         h(
           "div",
           { className: "wbsal-section-head" },
-          h("h3", null, "\u6708\u5EA6" + metricLabel + "\u5206\u5E03"),
+          h("h3", null, "月度" + metricLabel + "分布"),
           h(
             "div",
             { className: "wbsal-section-tools" },
-            h("span", { className: "wbsal-section-note" }, "\u6700\u9AD8 " + (data.peakMonth ? F.monthLabel(data.peakMonth.period) : "\u2014")),
+            h("span", { className: "wbsal-section-note" }, "最高 " + (data.peakMonth ? F.monthLabel(data.peakMonth.period) : "—")),
             P.segGroup(h, METRICS.map(function(m) {
               return [m.key, m.label];
-            }), st.metric, actions.setMetric, "\u67F1\u72B6\u56FE\u53E3\u5F84")
+            }), st.metric, actions.setMetric, "柱状图口径")
           )
         ),
         P.barChart({
@@ -1907,7 +1907,7 @@ var require_sections = __commonJS({
             return Number(bucket[st.metric]) || 0;
           },
           metricLabel,
-          basisLabel: basisLabel + " \xB7 " + year + " \u5E74"
+          basisLabel: basisLabel + " · " + year + " 年"
         })
       ));
       sections.push(P.trendCard(Object.assign({
@@ -1917,8 +1917,8 @@ var require_sections = __commonJS({
         lang: props.lang,
         left,
         strip: !!opts.seriesStrip,
-        title: "\u6708\u5EA6\u8D8B\u52BF\u5BF9\u6BD4",
-        note: "\u516D\u6761\u53E3\u5F84\u7EBF",
+        title: "月度趋势对比",
+        note: "六条口径线",
         series: LINE_SERIES,
         rows: recordedMonths,
         visible: st.visible,
@@ -1928,7 +1928,7 @@ var require_sections = __commonJS({
           return F.monthLabel(row.period || year + "-" + String(row.month).padStart(2, "0"));
         },
         tipTitle: function(row) {
-          return F.monthLabel(row.period || year + "-" + String(row.month).padStart(2, "0")) + " \u6536\u5165\u9762";
+          return F.monthLabel(row.period || year + "-" + String(row.month).padStart(2, "0")) + " 收入面";
         },
         tipRows: function(row) {
           return LINE_SERIES.map(function(m) {
@@ -1936,13 +1936,13 @@ var require_sections = __commonJS({
           });
         },
         tipNote: function(row) {
-          return "\u5171 " + row.records + " \u7B14";
+          return "共 " + row.records + " 笔";
         },
-        ariaLabel: "\u6708\u5EA6\u5B9E\u53D1/\u5E94\u53D1/\u57FA\u672C/\u7EE9\u6548/\u8865\u8D34/\u7EE9\u6548\u5956\u60E9\u6298\u7EBF\u56FE",
-        emptyText: year + " \u5E74\u8FD8\u6CA1\u6709\u5DE5\u8D44\u8BB0\u5F55",
-        allOffHint: "\u516D\u6761\u7EBF\u90FD\u5173\u6389\u4E86\uFF0C\u70B9\u4E0A\u65B9\u7684\u300C\u5B9E\u53D1 / \u5E94\u53D1 / \u57FA\u672C / \u7EE9\u6548 / \u8865\u8D34 / \u7EE9\u6548\u5956\u60E9\u300D\u4EFB\u610F\u4E00\u4E2A\u6062\u590D\u663E\u793A",
-        footLeft: "\u516D\u6761\u7EBF\u53EF\u5355\u72EC\u5F00\u5173 \xB7 \u9F20\u6807\u79FB\u5230\u67D0\u4E2A\u6708\u4EFD\u770B\u8BE5\u6708\u5168\u90E8\u7EF4\u5EA6",
-        footRight: "\u5355\u4F4D\uFF1A\u5143 \xB7 \u4EC5\u8FDE\u63A5\u6709\u8BB0\u5F55\u7684\u6708\u4EFD",
+        ariaLabel: "月度实发/应发/基本/绩效/补贴/绩效奖惩折线图",
+        emptyText: year + " 年还没有工资记录",
+        allOffHint: "六条线都关掉了，点上方的「实发 / 应发 / 基本 / 绩效 / 补贴 / 绩效奖惩」任意一个恢复显示",
+        footLeft: "六条线可单独开关 · 鼠标移到某个月份看该月全部维度",
+        footRight: "单位：元 · 仅连接有记录的月份",
         height: 220
       }, ctrl.hoverBind("month"))));
       sections.push(h(
@@ -1951,12 +1951,12 @@ var require_sections = __commonJS({
         h(
           "div",
           { className: "wbsal-section-head" },
-          h("h3", null, "\u793E\u4FDD\u4E0E\u4E2A\u7A0E"),
+          h("h3", null, "社保与个税"),
           h(
             "div",
             { className: "wbsal-section-tools" },
-            h("span", { className: "wbsal-section-note" }, "\u5E74\u5EA6\u5408\u8BA1 " + money(DEDUCT_TOTAL_ALL)),
-            P.seriesSwitch(h, DEDUCT_SERIES, st.socialVisible, toggleIn("socialVisible", DEDUCT_SERIES), "\u793E\u4FDD\u4E0E\u4E2A\u7A0E\u6298\u7EBF\u663E\u793A\u5F00\u5173")
+            h("span", { className: "wbsal-section-note" }, "年度合计 " + money(DEDUCT_TOTAL_ALL)),
+            P.seriesSwitch(h, DEDUCT_SERIES, st.socialVisible, toggleIn("socialVisible", DEDUCT_SERIES), "社保与个税折线显示开关")
           )
         ),
         h("div", { className: "wbsal-social" }, F.SOCIAL_KEYS.concat(["incomeTax"]).map(function(key) {
@@ -1967,7 +1967,7 @@ var require_sections = __commonJS({
             { key, className: "wbsal-social-item" },
             h("span", null, F.LABELS[key]),
             h("b", null, money(value)),
-            h("em", null, "\u5360\u793E\u4FDD\u4E0E\u4E2A\u7A0E " + share + "%")
+            h("em", null, "占社保与个税 " + share + "%")
           );
         })),
         h("div", { className: "wbsal-linechart", onPointerDown: pointerPick(recordedMonths, function(index) {
@@ -1991,17 +1991,17 @@ var require_sections = __commonJS({
             return F.monthLabel(row.period || year + "-" + String(row.month).padStart(2, "0"));
           },
           note: function(row) {
-            return row.records + " \u7B14";
+            return row.records + " 笔";
           },
-          aria: "\u6708\u5EA6\u517B\u8001/\u533B\u7597/\u5931\u4E1A/\u516C\u79EF\u91D1/\u4E2A\u7A0E\u6298\u7EBF\u56FE",
-          emptyText: "\u8FD8\u6CA1\u6709\u793E\u4FDD\u4E0E\u4E2A\u7A0E\u8BB0\u5F55"
+          aria: "月度养老/医疗/失业/公积金/个税折线图",
+          emptyText: "还没有社保与个税记录"
         })),
-        P.anyShown(DEDUCT_SERIES, st.socialVisible) ? null : h("div", { className: "wbsal-chart-hint" }, "\u6240\u6709\u7EBF\u90FD\u5173\u6389\u4E86\uFF0C\u70B9\u4E0A\u65B9\u300C\u517B\u8001 / \u533B\u7597 / \u5931\u4E1A / \u516C\u79EF\u91D1 / \u4E2A\u7A0E / \u5408\u8BA1\u300D\u4EFB\u610F\u4E00\u4E2A\u6062\u590D\u663E\u793A"),
+        P.anyShown(DEDUCT_SERIES, st.socialVisible) ? null : h("div", { className: "wbsal-chart-hint" }, "所有线都关掉了，点上方「养老 / 医疗 / 失业 / 公积金 / 个税 / 合计」任意一个恢复显示"),
         h(
           "div",
           { className: "wbsal-chart-foot" },
-          h("span", null, "\u4E94\u6761\u5206\u9879\u7EBF + \u5408\u8BA1\u7EBF\u53EF\u5355\u72EC\u5F00\u5173 \xB7 \u5408\u8BA1\u4E3A\u4E94\u9879\u4E4B\u548C"),
-          h("span", null, "\u5355\u4F4D\uFF1A\u5143 \xB7 " + basisLabel)
+          h("span", null, "五条分项线 + 合计线可单独开关 · 合计为五项之和"),
+          h("span", null, "单位：元 · " + basisLabel)
         )
       ));
       sections.push(P.trendCard(Object.assign({
@@ -2011,33 +2011,33 @@ var require_sections = __commonJS({
         lang: props.lang,
         left,
         strip: !!opts.seriesStrip,
-        title: "\u540C\u6BD4\u5BF9\u7167",
-        note: year + " \u5E74 vs " + (year - 1) + " \u5E74",
+        title: "同比对照",
+        note: year + " 年 vs " + (year - 1) + " 年",
         series: YOY_SERIES,
         rows: yoyRows,
         visible: st.yoyVisible,
         onToggle: toggleIn("yoyVisible", YOY_SERIES),
         fmt: money,
         label: function(row) {
-          return row.month + " \u6708";
+          return row.month + " 月";
         },
         tipTitle: function(row) {
-          return row.month + " \u6708 \xB7 " + amountLabel + "\u540C\u6BD4";
+          return row.month + " 月 · " + amountLabel + "同比";
         },
         tipRows: function(row) {
           return [
-            { key: "now", label: year + " \u5E74", tone: "s1", value: row.now },
-            { key: "prior", label: year - 1 + " \u5E74", tone: "s2", value: row.prior }
+            { key: "now", label: year + " 年", tone: "s1", value: row.now },
+            { key: "prior", label: year - 1 + " 年", tone: "s2", value: row.prior }
           ];
         },
         tipNote: function(row) {
-          return "\u4ECA\u5E74 " + row.count + " \u7B14 \xB7 \u53BB\u5E74 " + row.priorRecords + " \u7B14";
+          return "今年 " + row.count + " 笔 · 去年 " + row.priorRecords + " 笔";
         },
-        ariaLabel: "\u4ECA\u5E74\u4E0E\u53BB\u5E74\u540C\u6708\u5B9E\u53D1\u5BF9\u7167\u6298\u7EBF\u56FE",
-        emptyText: "\u8FD9\u4E24\u5E74\u90FD\u8FD8\u6CA1\u6709\u5DE5\u8D44\u8BB0\u5F55",
-        allOffHint: "\u4E24\u6761\u7EBF\u90FD\u5173\u6389\u4E86\uFF0C\u70B9\u4E0A\u65B9\u5E74\u4EFD\u6807\u7B7E\u6062\u590D\u663E\u793A",
-        footLeft: "\u53BB\u5E74\u540C\u6708\u6309\u540C\u53E3\u5F84\u6C47\u603B \xB7 \u53EA\u753B\u4E24\u5E74\u91CC\u81F3\u5C11\u6709\u4E00\u7B14\u7684\u6708\u4EFD",
-        footRight: "\u5355\u4F4D\uFF1A\u5143 \xB7 " + amountLabel,
+        ariaLabel: "今年与去年同月实发对照折线图",
+        emptyText: "这两年都还没有工资记录",
+        allOffHint: "两条线都关掉了，点上方年份标签恢复显示",
+        footLeft: "去年同月按同口径汇总 · 只画两年里至少有一笔的月份",
+        footRight: "单位：元 · " + amountLabel,
         height: 200
       }, ctrl.hoverBind("yoy"))));
       sections.push(h(
@@ -2046,21 +2046,21 @@ var require_sections = __commonJS({
         h(
           "div",
           { className: "wbsal-section-head" },
-          h("h3", null, "\u5355\u7B14\u5B9E\u53D1\u5206\u5E03"),
-          h("span", { className: "wbsal-section-note" }, "\u5171 " + data.records + " \u7B14")
+          h("h3", null, "单笔实发分布"),
+          h("span", { className: "wbsal-section-note" }, "共 " + data.records + " 笔")
         ),
         h(ch.Histogram, {
           data: (data.distribution || []).map(function(item) {
             return { key: item.key, label: item.label, count: item.count || 0 };
           }),
           lang: props.lang,
-          aria: "\u5355\u7B14\u5B9E\u53D1\u91D1\u989D\u5206\u5E03\u76F4\u65B9\u56FE"
+          aria: "单笔实发金额分布直方图"
         }),
         h(
           "div",
           { className: "wbsal-chart-foot" },
-          h("span", null, "\u6309\u5355\u7B14\u5B9E\u53D1\u91D1\u989D\u5206\u4E94\u6863\uFF0C\u6863\u4F4D\u56FA\u5B9A\u4FBF\u4E8E\u8DE8\u5E74\u5BF9\u6BD4"),
-          h("span", null, "\u8BA1\u6570\u5355\u4F4D\uFF1A\u7B14")
+          h("span", null, "按单笔实发金额分五档，档位固定便于跨年对比"),
+          h("span", null, "计数单位：笔")
         )
       ));
       if (latest && latestBreakdown) {
@@ -2096,17 +2096,17 @@ var require_sections = __commonJS({
             h(
               "div",
               { className: "wbsal-section-head" },
-              h("h3", null, F.monthLabel(latest.period) + " \u6784\u6210\u6392\u884C"),
-              h("span", { className: "wbsal-section-note" }, "\u5171 " + latest.records + " \u7B14")
+              h("h3", null, F.monthLabel(latest.period) + " 构成排行"),
+              h("span", { className: "wbsal-section-note" }, "共 " + latest.records + " 笔")
             ),
             h(
               Disc,
-              { title: "\u6536\u5165\u9879", meta: "\u5408\u8BA1 " + money(latestBreakdown.income), defaultOpen: true },
+              { title: "收入项", meta: "合计 " + money(latestBreakdown.income), defaultOpen: true },
               rankBody(rankRows(F.INCOME_KEYS, latestBreakdown.income), latestBreakdown.income, false)
             ),
             h(
               Disc,
-              { title: "\u6263\u6B3E\u9879", meta: "\u5408\u8BA1 " + money(deductionTotal) },
+              { title: "扣款项", meta: "合计 " + money(deductionTotal) },
               rankBody(rankRows(F.PRETAX_KEYS.concat(F.SOCIAL_KEYS, F.TAX_KEYS), deductionTotal), deductionTotal, true)
             )
           ));
@@ -2117,8 +2117,8 @@ var require_sections = __commonJS({
             h(
               "div",
               { className: "wbsal-section-head" },
-              h("h3", null, F.monthLabel(latest.period) + " \u6536\u5165\u4E0E\u6263\u6B3E\u6784\u6210"),
-              h("span", { className: "wbsal-section-note" }, "\u5171 " + latest.records + " \u7B14")
+              h("h3", null, F.monthLabel(latest.period) + " 收入与扣款构成"),
+              h("span", { className: "wbsal-section-note" }, "共 " + latest.records + " 笔")
             ),
             h(
               "div",
@@ -2126,13 +2126,13 @@ var require_sections = __commonJS({
               h(
                 "div",
                 null,
-                h("div", { className: "wbsal-group-title" }, "\u6536\u5165\u9879 \xB7 \u5408\u8BA1 " + money(latestBreakdown.income)),
+                h("div", { className: "wbsal-group-title" }, "收入项 · 合计 " + money(latestBreakdown.income)),
                 P.compRows(h, F, latestBreakdown.fields, F.INCOME_KEYS, latestBreakdown.income, false)
               ),
               h(
                 "div",
                 null,
-                h("div", { className: "wbsal-group-title" }, "\u6263\u6B3E\u9879 \xB7 \u5408\u8BA1 " + money(deductionTotal)),
+                h("div", { className: "wbsal-group-title" }, "扣款项 · 合计 " + money(deductionTotal)),
                 P.compRows(h, F, latestBreakdown.fields, F.PRETAX_KEYS.concat(F.SOCIAL_KEYS, F.TAX_KEYS), deductionTotal, true)
               )
             )
@@ -2174,8 +2174,8 @@ var require_toolbar = __commonJS({
           { className: "wbsal-toolbar-end" },
           h(
             "div",
-            { className: "wbsal-metric", role: "group", "aria-label": "\u5DE5\u8D44\u5F52\u6708\u53E3\u5F84" },
-            [["arrival", "\u6309\u5230\u8D26\u6708"], ["income", "\u6309\u6240\u5C5E\u6708"]].map(function(option) {
+            { className: "wbsal-metric", role: "group", "aria-label": "工资归月口径" },
+            [["arrival", "按到账月"], ["income", "按所属月"]].map(function(option) {
               return h("button", {
                 key: option[0],
                 type: "button",
@@ -2187,17 +2187,17 @@ var require_toolbar = __commonJS({
               }, option[1]);
             })
           ),
-          P.segGroup(h, [["net", "\u5B9E\u53D1"], ["gross", "\u5E94\u53D1"]], st.amount, ctrl.actions.setAmount, "\u8D8B\u52BF\u91D1\u989D\u53E3\u5F84"),
+          P.segGroup(h, [["net", "实发"], ["gross", "应发"]], st.amount, ctrl.actions.setAmount, "趋势金额口径"),
           h(
             "div",
             { className: "wbsal-seg" },
             h(C.Btn, { h, kind: "ghost", onClick: function() {
               setYear(Math.max(2e3, year - 1));
-            } }, "\u2039"),
-            h("span", { className: "wbsal-seg-year" }, year + " \u5E74"),
+            } }, "‹"),
+            h("span", { className: "wbsal-seg-year" }, year + " 年"),
             h(C.Btn, { h, kind: "ghost", onClick: function() {
               setYear(Math.min(2100, year + 1));
-            } }, "\u203A")
+            } }, "›")
           )
         )
       );
@@ -2207,9 +2207,9 @@ var require_toolbar = __commonJS({
       return h(
         "div",
         { className: "wbsal-topbar" },
-        h("div", { className: "wbsal-topbar-title" }, "\u5DE5\u8D44\u7EDF\u8BA1"),
-        h(C.Btn, { h, className: "wbsal-topbar-year", onClick: drawers.openYearPanel, "aria-label": "\u9009\u62E9\u5E74\u4EFD" }, year + " \u5E74 \u25BE"),
-        h(C.Btn, { h, className: "wbsal-topbar-more", onClick: drawers.openCaliberPanel, "aria-label": "\u7EDF\u8BA1\u53E3\u5F84" }, "\u53E3\u5F84")
+        h("div", { className: "wbsal-topbar-title" }, "工资统计"),
+        h(C.Btn, { h, className: "wbsal-topbar-year", onClick: drawers.openYearPanel, "aria-label": "选择年份" }, year + " 年 ▾"),
+        h(C.Btn, { h, className: "wbsal-topbar-more", onClick: drawers.openCaliberPanel, "aria-label": "统计口径" }, "口径")
       );
     }
     module2.exports = { render, topbar };
@@ -2235,7 +2235,7 @@ var require_frame = __commonJS({
             "div",
             { className: "wbsal-page" },
             opts.toolbar,
-            st.basis === "income" && fresh && data.unassignedRecords > 0 ? h(C.Notice, { h, text: "\u5168\u90E8\u5E74\u4EFD\u5171 " + data.unassignedRecords + " \u7B14\u5DE5\u8D44\u672A\u586B\u5199\u6240\u5C5E\u671F\uFF0C\u672A\u8BA1\u5165\u6240\u5C5E\u6708\u7EDF\u8BA1\u3002" }) : null,
+            st.basis === "income" && fresh && data.unassignedRecords > 0 ? h(C.Notice, { h, text: "全部年份共 " + data.unassignedRecords + " 笔工资未填写所属期，未计入所属月统计。" }) : null,
             fresh ? opts.body : null,
             st.data.error ? h(C.Notice, { h, kind: "error", text: st.data.error }) : null
           )
@@ -2283,7 +2283,7 @@ var require_stats_parts = __commonJS({
           type: "button",
           className: shown[m.key] === false ? "off" : "",
           "aria-pressed": shown[m.key] !== false,
-          title: (shown[m.key] === false ? "\u663E\u793A" : "\u9690\u85CF") + m.label,
+          title: (shown[m.key] === false ? "显示" : "隐藏") + m.label,
           onClick: function() {
             onToggle(m.key);
           }
@@ -2359,10 +2359,10 @@ var require_stats_parts = __commonJS({
             "div",
             { className: "wbsal-section-tools" },
             opts.note ? h("span", { className: "wbsal-section-note" }, opts.note) : null,
-            seriesSwitch(h, opts.series || [], shown, opts.onToggle, (opts.title || "\u6298\u7EBF") + "\u663E\u793A\u5F00\u5173", { strip: opts.strip, React: opts.React })
+            seriesSwitch(h, opts.series || [], shown, opts.onToggle, (opts.title || "折线") + "显示开关", { strip: opts.strip, React: opts.React })
           )
         ),
-        empty ? h(CH.Empty, { text: opts.emptyText || "\u8FD8\u6CA1\u6709\u53EF\u753B\u7684\u8BB0\u5F55" }) : h(
+        empty ? h(CH.Empty, { text: opts.emptyText || "还没有可画的记录" }) : h(
           "div",
           { className: "wbsal-linechart", onPointerDown: pickByPointer },
           h(CH.Trend, {
@@ -2394,7 +2394,7 @@ var require_stats_parts = __commonJS({
             fmt: opts.fmt
           })
         ),
-        !empty && anyShown(opts.series || [], shown) ? null : h("div", { className: "wbsal-chart-hint" }, opts.allOffHint || "\u6240\u6709\u7EBF\u90FD\u5173\u6389\u4E86\uFF0C\u70B9\u4E0A\u65B9\u7684\u6807\u7B7E\u4EFB\u610F\u4E00\u4E2A\u6062\u590D\u663E\u793A"),
+        !empty && anyShown(opts.series || [], shown) ? null : h("div", { className: "wbsal-chart-hint" }, opts.allOffHint || "所有线都关掉了，点上方的标签任意一个恢复显示"),
         h(
           "div",
           { className: "wbsal-chart-foot" },
@@ -2427,7 +2427,7 @@ var require_stats_parts = __commonJS({
             {
               key: bucket.month,
               className: "wbsal-bar",
-              title: bucket.month + " \u6708 \xB7 \u57FA\u672C " + F.money(bucket.basePay) + " / \u7EE9\u6548 " + F.money(bucket.performancePay) + " / \u8865\u8D34 " + F.money(bucket.allowance) + " / \u7EE9\u6548\u5956\u60E9 " + F.money(bucket.performanceBonus) + " / \u5E94\u53D1 " + F.money(bucket.grossPay) + " / \u5B9E\u53D1 " + F.money(bucket.netPay)
+              title: bucket.month + " 月 · 基本 " + F.money(bucket.basePay) + " / 绩效 " + F.money(bucket.performancePay) + " / 补贴 " + F.money(bucket.allowance) + " / 绩效奖惩 " + F.money(bucket.performanceBonus) + " / 应发 " + F.money(bucket.grossPay) + " / 实发 " + F.money(bucket.netPay)
             },
             h("div", { className: "wbsal-bar-value" }, value > 0 ? Math.round(value).toLocaleString("zh-CN") : ""),
             h("div", { className: "wbsal-bar-fill" + (i === topIndex ? " top" : ""), style: { height: height + "px" } }),
@@ -2440,14 +2440,14 @@ var require_stats_parts = __commonJS({
         h(
           "div",
           { className: "wbsal-chart-foot" },
-          h("span", { className: "wbsal-legend" }, h("i", null), "\u6700\u9AD8\u6708", h("i", { className: "soft" }), "\u5176\u4ED6\u6708\u4EFD"),
-          h("span", null, top ? "\u6700\u9AD8 " + F.monthLabel(top.period) + " \xB7 " + F.money(Math.max(0, values[topIndex] || 0)) : "")
+          h("span", { className: "wbsal-legend" }, h("i", null), "最高月", h("i", { className: "soft" }), "其他月份"),
+          h("span", null, top ? "最高 " + F.monthLabel(top.period) + " · " + F.money(Math.max(0, values[topIndex] || 0)) : "")
         ),
         h(
           "div",
           { className: "wbsal-chart-foot" },
-          h("span", null, "\u67F1\u9AD8\u6309" + opts.metricLabel + "\u53D6\u503C\uFF0C\u60AC\u505C\u770B\u8BE5\u6708\u5168\u90E8\u7EF4\u5EA6"),
-          h("span", null, "\u5355\u4F4D\uFF1A\u5143 \xB7 " + opts.basisLabel)
+          h("span", null, "柱高按" + opts.metricLabel + "取值，悬停看该月全部维度"),
+          h("span", null, "单位：元 · " + opts.basisLabel)
         )
       );
     }
@@ -2467,7 +2467,7 @@ var require_stats_parts = __commonJS({
           { key, className: "wbsal-comp-row" },
           h("span", null, F.LABELS[key]),
           h("div", { className: "wbsal-comp-track" }, h("div", { className: "wbsal-comp-fill" + (deduction ? " deduction" : ""), style: { width: percent + "%" } })),
-          h("span", { className: "wbsal-comp-value" }, h("b", null, F.money(amount)), " \xB7 " + percent + "%")
+          h("span", { className: "wbsal-comp-value" }, h("b", null, F.money(amount)), " · " + percent + "%")
         );
       }));
     }
@@ -2489,44 +2489,44 @@ var require_fields = __commonJS({
   "packages/addons/salary/client/ui/fields.cjs"(exports2, module2) {
     "use strict";
     var GROUPS = [
-      { id: "income", title: "\u6536\u5165\u9879", hint: "\u8BA1\u5165\u5E94\u53D1\u7A0E\u524D\u5DE5\u8D44", keys: ["basePay", "performancePay", "positionPay", "allowance", "performanceBonus", "otherPay", "holidayOvertime"] },
-      { id: "pretax", title: "\u7A0E\u524D\u6263\u6B3E", hint: "\u5148\u4ECE\u6536\u5165\u4E2D\u6263\u9664", keys: ["sickDeduction", "personalDeduction", "otherDeduction"] },
-      { id: "social", title: "\u793E\u4FDD\u4E0E\u4E2A\u7A0E", hint: "\u518D\u4ECE\u5E94\u53D1\u4E2D\u6263\u9664", keys: ["pension", "medical", "unemployment", "housingFund", "incomeTax", "postTaxDeduction"] }
+      { id: "income", title: "收入项", hint: "计入应发税前工资", keys: ["basePay", "performancePay", "positionPay", "allowance", "performanceBonus", "otherPay", "holidayOvertime"] },
+      { id: "pretax", title: "税前扣款", hint: "先从收入中扣除", keys: ["sickDeduction", "personalDeduction", "otherDeduction"] },
+      { id: "social", title: "社保与个税", hint: "再从应发中扣除", keys: ["pension", "medical", "unemployment", "housingFund", "incomeTax", "postTaxDeduction"] }
     ];
     var EMPLOYMENT_TYPES = [
-      { value: "", label: "\u672A\u8BBE\u7F6E" },
-      { value: "temp", label: "\u4E34\u65F6" },
-      { value: "parttime", label: "\u517C\u804C" },
-      { value: "side", label: "\u5916\u5FEB" },
-      { value: "intern", label: "\u5B9E\u4E60" },
-      { value: "probation", label: "\u8BD5\u7528" },
-      { value: "regular", label: "\u6B63\u5F0F" }
+      { value: "", label: "未设置" },
+      { value: "temp", label: "临时" },
+      { value: "parttime", label: "兼职" },
+      { value: "side", label: "外快" },
+      { value: "intern", label: "实习" },
+      { value: "probation", label: "试用" },
+      { value: "regular", label: "正式" }
     ];
     function employmentLabel(value) {
       for (var i = 0; i < EMPLOYMENT_TYPES.length; i += 1) {
         if (EMPLOYMENT_TYPES[i].value === value) return EMPLOYMENT_TYPES[i].label;
       }
-      return "\u672A\u8BBE\u7F6E";
+      return "未设置";
     }
     var LABELS = {
-      basePay: "\u57FA\u672C\u5DE5\u8D44",
-      performancePay: "\u7EE9\u6548\u5DE5\u8D44",
-      positionPay: "\u5C97\u4F4D\u5DE5\u8D44",
-      allowance: "\u8865\u8D34",
-      performanceBonus: "\u7EE9\u6548\u5956\u60E9",
-      otherPay: "\u5176\u4ED6\u6536\u5165",
-      holidayOvertime: "\u6CD5\u5B9A\u5047\u671F\u52A0\u73ED\u5DE5\u8D44",
-      sickDeduction: "\u75C5\u5047\u6263\u6B3E",
-      personalDeduction: "\u4E8B\u5047\u6263\u6B3E",
-      otherDeduction: "\u5176\u4ED6\u6263\u6B3E",
-      grossPay: "\u5E94\u53D1\u7A0E\u524D\u5DE5\u8D44",
-      pension: "\u517B\u8001",
-      medical: "\u533B\u7597",
-      unemployment: "\u5931\u4E1A",
-      housingFund: "\u516C\u79EF\u91D1",
-      incomeTax: "\u4E2A\u7A0E",
-      postTaxDeduction: "\u7A0E\u540E\u6263\u9664",
-      netPay: "\u5B9E\u53D1\u5DE5\u8D44"
+      basePay: "基本工资",
+      performancePay: "绩效工资",
+      positionPay: "岗位工资",
+      allowance: "补贴",
+      performanceBonus: "绩效奖惩",
+      otherPay: "其他收入",
+      holidayOvertime: "法定假期加班工资",
+      sickDeduction: "病假扣款",
+      personalDeduction: "事假扣款",
+      otherDeduction: "其他扣款",
+      grossPay: "应发税前工资",
+      pension: "养老",
+      medical: "医疗",
+      unemployment: "失业",
+      housingFund: "公积金",
+      incomeTax: "个税",
+      postTaxDeduction: "税后扣除",
+      netPay: "实发工资"
     };
     var KEYS = ["basePay", "performancePay", "positionPay", "allowance", "performanceBonus", "otherPay", "holidayOvertime", "sickDeduction", "personalDeduction", "otherDeduction", "grossPay", "pension", "medical", "unemployment", "housingFund", "incomeTax", "postTaxDeduction", "netPay"];
     var INCOME_KEYS = GROUPS[0].keys;
@@ -2541,7 +2541,7 @@ var require_fields = __commonJS({
       return (Math.round((Number(n) || 0) * 100) / 100).toFixed(2);
     }
     function money(n) {
-      if (n === null || n === void 0 || n === "" || !Number.isFinite(Number(n))) return "\u2014";
+      if (n === null || n === void 0 || n === "" || !Number.isFinite(Number(n))) return "—";
       return Number(n).toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
     function sumValues(values, keys) {
@@ -2563,7 +2563,7 @@ var require_fields = __commonJS({
       for (var i = 0; i < KEYS.length; i += 1) values[KEYS[i]] = "";
       return values;
     }
-    var WEEKDAYS = ["\u5468\u65E5", "\u5468\u4E00", "\u5468\u4E8C", "\u5468\u4E09", "\u5468\u56DB", "\u5468\u4E94", "\u5468\u516D"];
+    var WEEKDAYS = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
     function weekday(dateStr) {
       var parts = String(dateStr || "").split("-").map(Number);
       if (parts.length !== 3 || !parts[0]) return "";
@@ -2571,7 +2571,7 @@ var require_fields = __commonJS({
     }
     function monthLabel(period) {
       var parts = String(period || "").split("-");
-      return parts.length === 2 ? parts[0] + "\u5E74" + Number(parts[1]) + "\u6708" : period;
+      return parts.length === 2 ? parts[0] + "年" + Number(parts[1]) + "月" : period;
     }
     function incomePeriod(payDate) {
       var parts = String(payDate || "").split("-").map(Number);
@@ -2590,7 +2590,7 @@ var require_fields = __commonJS({
     function defaultNote(payDate, cycle) {
       if (!payDate || cycle === "daily") return "";
       var label = incomeLabel(payDate);
-      return label ? label + "\u5DE5\u8D44" : "";
+      return label ? label + "工资" : "";
     }
     module2.exports = {
       GROUPS,
@@ -2701,7 +2701,7 @@ var require_panels = __commonJS({
         ctrl.panels.push({
           id: "stats-year",
           kind: "bottom",
-          title: "\u5E74\u4EFD",
+          title: "年份",
           render: function(ctx) {
             return h("div", { className: "wbsal-pick-list" }, choices.map(function(value) {
               return h("button", {
@@ -2712,15 +2712,15 @@ var require_panels = __commonJS({
                   actions.setYear(value);
                   ctx.close();
                 }
-              }, value + " \u5E74", value === year ? h("span", { className: "wbsal-pick-flag" }, "\u5F53\u524D") : null);
+              }, value + " 年", value === year ? h("span", { className: "wbsal-pick-flag" }, "当前") : null);
             }));
           }
         });
       }
       function basisRow(current) {
         return h("div", { className: "wbsal-pick-list" }, [
-          ["arrival", "\u6309\u5230\u8D26\u6708"],
-          ["income", "\u6309\u6240\u5C5E\u6708"]
+          ["arrival", "按到账月"],
+          ["income", "按所属月"]
         ].map(function(option) {
           return h("button", {
             key: option[0],
@@ -2729,13 +2729,13 @@ var require_panels = __commonJS({
             onClick: function() {
               actions.setBasis(option[0]);
             }
-          }, option[1], option[0] === current ? h("span", { className: "wbsal-pick-flag" }, "\u5F53\u524D") : null);
+          }, option[1], option[0] === current ? h("span", { className: "wbsal-pick-flag" }, "当前") : null);
         }));
       }
       function amountRow(current) {
         return h("div", { className: "wbsal-pick-list" }, [
-          ["net", "\u5B9E\u53D1"],
-          ["gross", "\u5E94\u53D1"]
+          ["net", "实发"],
+          ["gross", "应发"]
         ].map(function(option) {
           return h("button", {
             key: option[0],
@@ -2744,21 +2744,21 @@ var require_panels = __commonJS({
             onClick: function() {
               actions.setAmount(option[0]);
             }
-          }, option[1], option[0] === current ? h("span", { className: "wbsal-pick-flag" }, "\u5F53\u524D") : null);
+          }, option[1], option[0] === current ? h("span", { className: "wbsal-pick-flag" }, "当前") : null);
         }));
       }
       function openCaliberPanel() {
         ctrl.panels.push({
           id: "stats-caliber",
           kind: "bottom",
-          title: "\u7EDF\u8BA1\u53E3\u5F84",
+          title: "统计口径",
           render: function() {
             return h(
               "div",
               { className: "wbsal-drawer-body" },
-              h("div", { className: "wbsal-sheet-label" }, "\u5DE5\u8D44\u5F52\u6708"),
+              h("div", { className: "wbsal-sheet-label" }, "工资归月"),
               basisRow(ctrl.state.basis),
-              h("div", { className: "wbsal-sheet-label" }, "\u8D8B\u52BF\u91D1\u989D"),
+              h("div", { className: "wbsal-sheet-label" }, "趋势金额"),
               amountRow(ctrl.state.amount)
             );
           },
@@ -2768,7 +2768,7 @@ var require_panels = __commonJS({
               { className: "wbsal-drawer-actions" },
               h(C.Btn, { h, kind: "primary", onClick: function() {
                 ctx.close();
-              } }, "\u5B8C\u6210")
+              } }, "完成")
             );
           }
         });
@@ -2817,12 +2817,12 @@ var require_narrow = __commonJS({
 var require_dropdown_select = __commonJS({
   "wb-shared:dropdown-select"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adropdown-select \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：dropdown-select 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "dropdown-select")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 dropdown-select\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 dropdown-select，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["dropdown-select"];
@@ -2990,7 +2990,7 @@ var require_store3 = __commonJS({
       if (!state.api || state.savingQuick) return;
       var check = NF.validateNumber(state.quick.amount, { min: 0, step: 0.01, allowEmpty: false, lang });
       if (!check.ok) {
-        set({ msg: { kind: "error", text: "\u91D1\u989D\uFF1A" + check.error } });
+        set({ msg: { kind: "error", text: "金额：" + check.error } });
         return;
       }
       var month = activeMonth();
@@ -3007,7 +3007,7 @@ var require_store3 = __commonJS({
           savingQuick: false,
           month,
           quick: { amount: "", cycle },
-          msg: { kind: "ok", text: "\u5DF2\u8BB0\u4E00\u7B14" }
+          msg: { kind: "ok", text: "已记一笔" }
         });
         refreshAll();
         if (done) done();
@@ -3019,16 +3019,16 @@ var require_store3 = __commonJS({
       var state = get();
       var check = NF.validateNumber(raw, { min: 0, step: 0.01, allowEmpty: false, lang });
       if (!check.ok) return check;
-      if (!state.api) return { ok: false, value: null, error: "\u79BB\u7EBF\uFF0C\u65E0\u6CD5\u4FDD\u5B58" };
+      if (!state.api) return { ok: false, value: null, error: "离线，无法保存" };
       set({ savingId: id, msg: null });
       C.call(state.api, "salary.recordUpdate", { id, netPay: check.value }).then(function() {
         set(function(prev) {
           var data = prev.list.data;
-          if (!data || !data.items) return { savingId: "", msg: { kind: "ok", text: "\u5B9E\u53D1\u5DF2\u66F4\u65B0" } };
+          if (!data || !data.items) return { savingId: "", msg: { kind: "ok", text: "实发已更新" } };
           var items = data.items.map(function(item) {
             return item.id === id ? Object.assign({}, item, { netPay: check.value }) : item;
           });
-          return { savingId: "", list: Object.assign({}, prev.list, { data: Object.assign({}, data, { items }) }), msg: { kind: "ok", text: "\u5B9E\u53D1\u5DF2\u66F4\u65B0" } };
+          return { savingId: "", list: Object.assign({}, prev.list, { data: Object.assign({}, data, { items }) }), msg: { kind: "ok", text: "实发已更新" } };
         });
       }).catch(function(e) {
         set({ savingId: "", msg: { kind: "error", text: C.errText(e) } });
@@ -3143,7 +3143,7 @@ var require_store3 = __commonJS({
           }
         }
         if (prev.mode === "create" && !next.noteTouched) {
-          next.note = next.cycle === "monthly" && next.incomePeriod ? F.monthLabel(next.incomePeriod.slice(0, 7)) + "\u5DE5\u8D44" : "";
+          next.note = next.cycle === "monthly" && next.incomePeriod ? F.monthLabel(next.incomePeriod.slice(0, 7)) + "工资" : "";
         }
         return { form: next };
       });
@@ -3195,7 +3195,7 @@ var require_store3 = __commonJS({
       if (!form || state.saving) return;
       var bad = firstBadAmount(lang);
       if (bad) {
-        set({ msg: { kind: "error", text: F.LABELS[bad.key] + "\uFF1A" + bad.error } });
+        set({ msg: { kind: "error", text: F.LABELS[bad.key] + "：" + bad.error } });
         return;
       }
       var computed = F.totals(form.values);
@@ -3226,7 +3226,7 @@ var require_store3 = __commonJS({
         set({ saving: false });
         closeForm(true);
         refreshAll();
-        set({ msg: { kind: "ok", text: "\u5DF2\u4FDD\u5B58" } });
+        set({ msg: { kind: "ok", text: "已保存" } });
         if (done) done();
       }).catch(function(e) {
         set({ saving: false, msg: { kind: "error", text: C.errText(e) } });
@@ -3235,7 +3235,7 @@ var require_store3 = __commonJS({
     function remove(id) {
       var state = get();
       C.call(state.api, "salary.recordDelete", { id }).then(function() {
-        set({ confirmId: "", msg: { kind: "ok", text: "\u5DF2\u5220\u9664" } });
+        set({ confirmId: "", msg: { kind: "ok", text: "已删除" } });
         refreshAll();
         panels.pop("detail-" + id);
       }).catch(function(e) {
@@ -3321,66 +3321,66 @@ var require_parts = __commonJS({
     }
     var COLUMNS = {
       full: [
-        { key: "payDate", label: "\u53D1\u85AA\u65E5", className: "left", render: function(h, C, F, item) {
+        { key: "payDate", label: "发薪日", className: "left", render: function(h, C, F, item) {
           return h("span", { className: "wbsal-date" }, h("b", null, String(item.payDate).slice(5)), h("span", null, F.weekday(item.payDate)));
         } },
-        { key: "cycle", label: "\u7ED3\u7B97", className: "left wbsal-c-cycle", render: function(h, C, F, item) {
-          return h("span", null, h(C.Pill, { h, kind: item.cycle === "daily" ? "warn" : "ok" }, item.cycle === "daily" ? "\u65E5\u7ED3" : "\u6708\u7ED3"), h("div", { className: "wbsal-muted" }, item.incomePeriod ? F.monthLabel(item.incomePeriod) : "\u672A\u5F52\u5C5E"));
+        { key: "cycle", label: "结算", className: "left wbsal-c-cycle", render: function(h, C, F, item) {
+          return h("span", null, h(C.Pill, { h, kind: item.cycle === "daily" ? "warn" : "ok" }, item.cycle === "daily" ? "日结" : "月结"), h("div", { className: "wbsal-muted" }, item.incomePeriod ? F.monthLabel(item.incomePeriod) : "未归属"));
         } },
-        { key: "employmentType", label: "\u7528\u5DE5\u7C7B\u578B", className: "left wbsal-c-emp", render: function(h, C, F, item) {
+        { key: "employmentType", label: "用工类型", className: "left wbsal-c-emp", render: function(h, C, F, item) {
           return h(C.Pill, { h, kind: item.employmentType === "regular" ? "ok" : item.employmentType === "probation" ? "warn" : "" }, F.employmentLabel(item.employmentType));
         } },
-        { key: "netPay", label: "\u5B9E\u53D1", className: "wbsal-c-net", render: function(h, C, F, item) {
+        { key: "netPay", label: "实发", className: "wbsal-c-net", render: function(h, C, F, item) {
           return h("span", { className: "wbsal-net" }, F.money(item.netPay));
         } },
-        { key: "grossPay", label: "\u5E94\u53D1", className: "wbsal-opt", render: function(h, C, F, item) {
+        { key: "grossPay", label: "应发", className: "wbsal-opt", render: function(h, C, F, item) {
           return F.money(item.grossPay);
         } },
-        { key: "social", label: "\u793E\u4FDD\u516C\u79EF\u91D1", className: "wbsal-opt hide-md", render: function(h, C, F, item) {
+        { key: "social", label: "社保公积金", className: "wbsal-opt hide-md", render: function(h, C, F, item) {
           return F.money(F.sumValues(item, F.SOCIAL_KEYS));
         } },
-        { key: "incomeTax", label: "\u4E2A\u7A0E", className: "hide-md", render: function(h, C, F, item) {
+        { key: "incomeTax", label: "个税", className: "hide-md", render: function(h, C, F, item) {
           return F.money(item.incomeTax);
         } },
         { key: "caret", label: "", className: "", render: function(h) {
-          return h("span", { className: "wbsal-caret" }, "\u203A");
+          return h("span", { className: "wbsal-caret" }, "›");
         } }
       ],
       mid: [
-        { key: "payDate", label: "\u53D1\u85AA\u65E5", className: "left", render: function(h, C, F, item) {
+        { key: "payDate", label: "发薪日", className: "left", render: function(h, C, F, item) {
           return h("span", { className: "wbsal-date" }, h("b", null, String(item.payDate).slice(5)), h("span", null, F.weekday(item.payDate)));
         } },
-        { key: "cycle", label: "\u7ED3\u7B97", className: "left wbsal-c-cycle", render: function(h, C, F, item) {
-          return h("span", null, h(C.Pill, { h, kind: item.cycle === "daily" ? "warn" : "ok" }, item.cycle === "daily" ? "\u65E5\u7ED3" : "\u6708\u7ED3"), h("div", { className: "wbsal-muted" }, item.incomePeriod ? F.monthLabel(item.incomePeriod) : "\u672A\u5F52\u5C5E"));
+        { key: "cycle", label: "结算", className: "left wbsal-c-cycle", render: function(h, C, F, item) {
+          return h("span", null, h(C.Pill, { h, kind: item.cycle === "daily" ? "warn" : "ok" }, item.cycle === "daily" ? "日结" : "月结"), h("div", { className: "wbsal-muted" }, item.incomePeriod ? F.monthLabel(item.incomePeriod) : "未归属"));
         } },
-        { key: "employmentType", label: "\u7528\u5DE5\u7C7B\u578B", className: "left wbsal-c-emp", render: function(h, C, F, item) {
+        { key: "employmentType", label: "用工类型", className: "left wbsal-c-emp", render: function(h, C, F, item) {
           return h(C.Pill, { h, kind: item.employmentType === "regular" ? "ok" : item.employmentType === "probation" ? "warn" : "" }, F.employmentLabel(item.employmentType));
         } },
-        { key: "netPay", label: "\u5B9E\u53D1", className: "wbsal-c-net", render: function(h, C, F, item) {
+        { key: "netPay", label: "实发", className: "wbsal-c-net", render: function(h, C, F, item) {
           return h("span", { className: "wbsal-net" }, F.money(item.netPay));
         } },
-        { key: "grossPay", label: "\u5E94\u53D1", className: "wbsal-opt", render: function(h, C, F, item) {
+        { key: "grossPay", label: "应发", className: "wbsal-opt", render: function(h, C, F, item) {
           return F.money(item.grossPay);
         } },
         { key: "caret", label: "", className: "", render: function(h) {
-          return h("span", { className: "wbsal-caret" }, "\u203A");
+          return h("span", { className: "wbsal-caret" }, "›");
         } }
       ],
       short: [
-        { key: "payDate", label: "\u53D1\u85AA\u65E5", className: "left", render: function(h, C, F, item) {
+        { key: "payDate", label: "发薪日", className: "left", render: function(h, C, F, item) {
           return h("span", { className: "wbsal-date" }, h("b", null, String(item.payDate).slice(5)), h("span", null, F.weekday(item.payDate)));
         } },
-        { key: "netPay", label: "\u5B9E\u53D1", className: "wbsal-c-net", render: function(h, C, F, item) {
+        { key: "netPay", label: "实发", className: "wbsal-c-net", render: function(h, C, F, item) {
           return h("span", { className: "wbsal-net" }, F.money(item.netPay));
         } },
-        { key: "grossPay", label: "\u5E94\u53D1", className: "wbsal-opt", render: function(h, C, F, item) {
+        { key: "grossPay", label: "应发", className: "wbsal-opt", render: function(h, C, F, item) {
           return F.money(item.grossPay);
         } },
-        { key: "incomeTax", label: "\u4E2A\u7A0E", className: "wbsal-opt", render: function(h, C, F, item) {
+        { key: "incomeTax", label: "个税", className: "wbsal-opt", render: function(h, C, F, item) {
           return F.money(item.incomeTax);
         } },
         { key: "caret", label: "", className: "", render: function(h) {
-          return h("span", { className: "wbsal-caret" }, "\u203A");
+          return h("span", { className: "wbsal-caret" }, "›");
         } }
       ]
     };
@@ -3401,9 +3401,9 @@ var require_parts = __commonJS({
               "div",
               { className: "wbsal-month-title" },
               h("strong", null, F.monthLabel(period)),
-              h("span", null, "\u53D1\u85AA\u6708 \xB7 " + rows.length + " \u7B14")
+              h("span", null, "发薪月 · " + rows.length + " 笔")
             ),
-            h("div", { className: "wbsal-month-total" }, "\u5B9E\u53D1\u5408\u8BA1", h("b", null, F.money(sum)))
+            h("div", { className: "wbsal-month-total" }, "实发合计", h("b", null, F.money(sum)))
           ),
           h(
             "div",
@@ -3450,9 +3450,9 @@ var require_parts = __commonJS({
               "div",
               { className: "wbsal-month-title" },
               h("strong", null, F.monthLabel(period)),
-              h("span", null, "\u53D1\u85AA\u6708 \xB7 " + rows.length + " \u7B14")
+              h("span", null, "发薪月 · " + rows.length + " 笔")
             ),
-            h("div", { className: "wbsal-month-total" }, "\u5B9E\u53D1\u5408\u8BA1", h("b", null, F.money(sum)))
+            h("div", { className: "wbsal-month-total" }, "实发合计", h("b", null, F.money(sum)))
           ),
           h("div", { className: "wbsal-cards" }, rows.map(function(item) {
             return h(
@@ -3464,15 +3464,15 @@ var require_parts = __commonJS({
                 onClick: function() {
                   opts.onOpen(item);
                 },
-                "aria-label": item.payDate + " " + F.money(item.netPay) + "\uFF0C\u67E5\u770B\u660E\u7EC6"
+                "aria-label": item.payDate + " " + F.money(item.netPay) + "，查看明细"
               },
               h(
                 "span",
                 { className: "wbsal-card-main" },
                 h("span", { className: "wbsal-card-net" }, F.money(item.netPay)),
-                h("span", { className: "wbsal-card-sub" }, (item.cycle === "daily" ? "\u65E5\u7ED3" : "\u6708\u7ED3") + " \xB7 " + F.employmentLabel(item.employmentType))
+                h("span", { className: "wbsal-card-sub" }, (item.cycle === "daily" ? "日结" : "月结") + " · " + F.employmentLabel(item.employmentType))
               ),
-              h("span", { className: "wbsal-card-arrow" }, "\u203A")
+              h("span", { className: "wbsal-card-arrow" }, "›")
             );
           }))
         );
@@ -3488,30 +3488,30 @@ var require_parts = __commonJS({
       return h(
         "div",
         { className: "wbsal-toolbar" },
-        h("div", { className: "wbsal-year" }, h(C.Field, { h, label: "\u5E74\u4EFD" }, h(
+        h("div", { className: "wbsal-year" }, h(C.Field, { h, label: "年份" }, h(
           DS.Select,
           { className: "wbsal-input", value: filter.year, onChange: function(e) {
             set("year", e.target.value);
           } },
           opts.yearOptions.map(function(value) {
-            return h("option", { key: value || "all", value }, value ? value + " \u5E74" : "\u5168\u90E8\u5E74\u4EFD");
+            return h("option", { key: value || "all", value }, value ? value + " 年" : "全部年份");
           })
         ))),
-        h("div", { className: "wbsal-filter-field" }, h(C.Field, { h, label: "\u7ED3\u7B97\u65B9\u5F0F" }, h(
+        h("div", { className: "wbsal-filter-field" }, h(C.Field, { h, label: "结算方式" }, h(
           DS.Select,
           { className: "wbsal-input", value: filter.cycle, onChange: function(e) {
             set("cycle", e.target.value);
           } },
-          h("option", { value: "" }, "\u5168\u90E8"),
-          h("option", { value: "monthly" }, "\u6708\u7ED3"),
-          h("option", { value: "daily" }, "\u65E5\u7ED3")
+          h("option", { value: "" }, "全部"),
+          h("option", { value: "monthly" }, "月结"),
+          h("option", { value: "daily" }, "日结")
         ))),
-        h("div", { className: "wbsal-filter-field" }, h(C.Field, { h, label: "\u7528\u5DE5\u7C7B\u578B" }, h(
+        h("div", { className: "wbsal-filter-field" }, h(C.Field, { h, label: "用工类型" }, h(
           DS.Select,
           { className: "wbsal-input", value: filter.employmentType, onChange: function(e) {
             set("employmentType", e.target.value);
           } },
-          h("option", { value: "" }, "\u5168\u90E8"),
+          h("option", { value: "" }, "全部"),
           F.EMPLOYMENT_TYPES.slice(1).map(function(t) {
             return h("option", { key: t.value, value: t.value }, t.label);
           })
@@ -3519,8 +3519,8 @@ var require_parts = __commonJS({
         h(
           "div",
           { className: "wbsal-toolbar-end" },
-          h("span", { className: "wbsal-toolbar-count" }, "\u5171 ", h("b", null, opts.total), " \u7B14"),
-          h(C.Btn, { h, kind: "primary", onClick: opts.onCreate }, opts.createLabel || "\u8BB0\u4E00\u7B14")
+          h("span", { className: "wbsal-toolbar-count" }, "共 ", h("b", null, opts.total), " 笔"),
+          h(C.Btn, { h, kind: "primary", onClick: opts.onCreate }, opts.createLabel || "记一笔")
         )
       );
     }
@@ -3533,14 +3533,14 @@ var require_parts = __commonJS({
           h,
           className: "wbsal-topbar-year",
           onClick: opts.onYear,
-          "aria-label": opts.yearAria || "\u9009\u62E9\u5E74\u4EFD"
-        }, (opts.yearLabel || "\u5168\u90E8\u5E74\u4EFD") + " \u25BE"),
+          "aria-label": opts.yearAria || "选择年份"
+        }, (opts.yearLabel || "全部年份") + " ▾"),
         h(C.Btn, {
           h,
           className: "wbsal-topbar-more",
           onClick: opts.onMore,
-          "aria-label": "\u66F4\u591A\u64CD\u4F5C"
-        }, "\u22EF")
+          "aria-label": "更多操作"
+        }, "⋯")
       );
     }
     function detail(h, C, F, item, opts) {
@@ -3557,14 +3557,14 @@ var require_parts = __commonJS({
       blocks.push(h(
         "div",
         { key: "sum", className: "wbsal-detail-block" },
-        h("div", { className: "wbsal-group-title" }, "\u6C47\u603B"),
+        h("div", { className: "wbsal-group-title" }, "汇总"),
         h(
           "div",
           { className: "wbsal-fields" },
-          h("div", { className: "wbsal-field-sum" }, h("span", null, "\u5E94\u53D1\u7A0E\u524D"), h("b", null, F.money(item.grossPay))),
-          h("div", { className: "wbsal-field-sum" }, h("span", null, "\u793E\u4FDD\u516C\u79EF\u91D1"), h("b", null, F.money(F.sumValues(item, F.SOCIAL_KEYS)))),
-          h("div", { className: "wbsal-field-sum" }, h("span", null, "\u4E2A\u7A0E+\u7A0E\u540E"), h("b", null, F.money(F.sumValues(item, F.TAX_KEYS)))),
-          h("div", { className: "wbsal-field-sum" }, h("span", null, "\u5B9E\u53D1\u5DE5\u8D44"), h("b", null, F.money(item.netPay)))
+          h("div", { className: "wbsal-field-sum" }, h("span", null, "应发税前"), h("b", null, F.money(item.grossPay))),
+          h("div", { className: "wbsal-field-sum" }, h("span", null, "社保公积金"), h("b", null, F.money(F.sumValues(item, F.SOCIAL_KEYS)))),
+          h("div", { className: "wbsal-field-sum" }, h("span", null, "个税+税后"), h("b", null, F.money(F.sumValues(item, F.TAX_KEYS)))),
+          h("div", { className: "wbsal-field-sum" }, h("span", null, "实发工资"), h("b", null, F.money(item.netPay)))
         )
       ));
       return h(
@@ -3577,27 +3577,27 @@ var require_parts = __commonJS({
           h(
             "div",
             { className: "wbsal-muted" },
-            "\u7528\u5DE5\u7C7B\u578B\uFF1A" + F.employmentLabel(item.employmentType) + " \xB7 \u7ED3\u7B97\u65B9\u5F0F\uFF1A" + (item.cycle === "daily" ? "\u65E5\u7ED3" : "\u6708\u7ED3") + " \xB7 \u5DE5\u8D44\u6240\u5C5E\u671F\uFF1A" + (item.incomePeriod ? F.monthLabel(item.incomePeriod) : "\u672A\u5F52\u5C5E") + " \xB7 " + (item.note ? "\u5907\u6CE8\uFF1A" + item.note + " \xB7 " : "") + "\u66F4\u65B0\u4E8E " + C.fmtTime(item.updatedAt, opts && opts.lang)
+            "用工类型：" + F.employmentLabel(item.employmentType) + " · 结算方式：" + (item.cycle === "daily" ? "日结" : "月结") + " · 工资所属期：" + (item.incomePeriod ? F.monthLabel(item.incomePeriod) : "未归属") + " · " + (item.note ? "备注：" + item.note + " · " : "") + "更新于 " + C.fmtTime(item.updatedAt, opts && opts.lang)
           ),
           h(
             "div",
             { className: "wbsal-detail-actions" },
             h(C.Btn, { h, onClick: function() {
               opts.onEdit(item);
-            } }, "\u7F16\u8F91"),
+            } }, "编辑"),
             opts.confirmId === item.id ? h(
               "span",
               { className: "wbsal-confirm" },
-              h("span", { className: "wbsal-danger" }, "\u786E\u8BA4\u5220\u9664\uFF1F"),
+              h("span", { className: "wbsal-danger" }, "确认删除？"),
               h(C.Btn, { h, kind: "danger", onClick: function() {
                 opts.onRemove(item.id);
-              } }, "\u5220\u9664"),
+              } }, "删除"),
               h(C.Btn, { h, kind: "ghost", onClick: function() {
                 opts.onCancelConfirm();
-              } }, "\u53D6\u6D88")
+              } }, "取消")
             ) : h(C.Btn, { h, kind: "danger", onClick: function() {
               opts.onConfirm(item.id);
-            } }, "\u5220\u9664")
+            } }, "删除")
           )
         )
       );
@@ -3609,7 +3609,7 @@ var require_parts = __commonJS({
         [0, 1, 2].map(function(index) {
           return h("div", { key: index, className: "wbsal-skeleton-row" });
         }),
-        h("span", { className: "wbsal-sr-only" }, "\u52A0\u8F7D\u4E2D\u2026")
+        h("span", { className: "wbsal-sr-only" }, "加载中…")
       );
     }
     function errorBlock(h, C, error, onRetry) {
@@ -3617,19 +3617,19 @@ var require_parts = __commonJS({
         "div",
         { className: "wbsal-error" },
         h(C.Notice, { h, kind: "error", text: error }),
-        h(C.Btn, { h, onClick: onRetry }, "\u91CD\u8BD5")
+        h(C.Btn, { h, onClick: onRetry }, "重试")
       );
     }
     function emptyBlock(h, C, icons, opts) {
       return h(
         "div",
         { className: "wbsal-empty" },
-        h("div", null, opts.hasFilter ? "\u8FD9\u4E2A\u7B5B\u9009\u6761\u4EF6\u4E0B\u6CA1\u6709\u8BB0\u5F55" : "\u8FD8\u6CA1\u6709\u5DE5\u8D44\u8BB0\u5F55\uFF0C\u5148\u8BB0\u4E00\u7B14"),
+        h("div", null, opts.hasFilter ? "这个筛选条件下没有记录" : "还没有工资记录，先记一笔"),
         h(
           "div",
           { className: "wbsal-empty-actions" },
-          opts.hasFilter ? h(C.Btn, { h, onClick: opts.onClear }, "\u6E05\u9664\u7B5B\u9009") : null,
-          h(C.Btn, { h, kind: "primary", onClick: opts.onCreate }, icons.label("plus", "\u8BB0\u8D26", { short: true }))
+          opts.hasFilter ? h(C.Btn, { h, onClick: opts.onClear }, "清除筛选") : null,
+          h(C.Btn, { h, kind: "primary", onClick: opts.onCreate }, icons.label("plus", "记账", { short: true }))
         )
       );
     }
@@ -3649,7 +3649,7 @@ var require_parts = __commonJS({
       var index = {};
       for (var m = 1; m <= 12; m += 1) {
         var key = String(year) + "-" + (m < 10 ? "0" + m : String(m));
-        var row = { key, label: m + "\u6708", count: 0, gross: 0, deduct: 0, net: 0 };
+        var row = { key, label: m + "月", count: 0, gross: 0, deduct: 0, net: 0 };
         rows.push(row);
         index[key] = row;
       }
@@ -3726,14 +3726,14 @@ var require_parts = __commonJS({
           onClick: function() {
             opts.onStep(-1);
           },
-          "aria-label": "\u4E0A\u4E00\u6708"
-        }, "\u2039"),
+          "aria-label": "上一月"
+        }, "‹"),
         h(
           "div",
           { className: "wbsal-v2-months-strip", ref: hostRef },
           h(
             SS.ScrollStrip,
-            { h, React, label: "\u6309\u53D1\u85AA\u6708\u5207\u6362" },
+            { h, React, label: "按发薪月切换" },
             (opts.months || []).map(function(row) {
               var active = row.key === opts.month;
               return h("button", {
@@ -3756,8 +3756,8 @@ var require_parts = __commonJS({
           onClick: function() {
             opts.onStep(1);
           },
-          "aria-label": "\u4E0B\u4E00\u6708"
-        }, "\u203A")
+          "aria-label": "下一月"
+        }, "›")
       );
     }
     function summaryBar(h, C, F, opts) {
@@ -3772,10 +3772,10 @@ var require_parts = __commonJS({
       }
       return h(
         "div",
-        { className: "wbsal-v2-sum", role: "group", "aria-label": (opts.monthLabel || "") + "\u91D1\u989D\u6C47\u603B" },
-        cell("gross", "\u6536\u5165", sum.gross),
-        cell("deduct", "\u652F\u51FA", sum.deduct),
-        cell("net", "\u7ED3\u4F59", sum.net)
+        { className: "wbsal-v2-sum", role: "group", "aria-label": (opts.monthLabel || "") + "金额汇总" },
+        cell("gross", "收入", sum.gross),
+        cell("deduct", "支出", sum.deduct),
+        cell("net", "结余", sum.net)
       );
     }
     function v2Topbar(h, C, opts) {
@@ -3785,13 +3785,13 @@ var require_parts = __commonJS({
         h(
           "div",
           { className: "wbsal-v2-top-main" },
-          h("h2", { className: "wbsal-v2-title" }, opts.title || "\u5DE5\u8D44\u8BB0\u5F55"),
+          h("h2", { className: "wbsal-v2-title" }, opts.title || "工资记录"),
           h("button", {
             type: "button",
             className: "wbsal-v2-year",
             onClick: opts.onYear,
-            "aria-label": "\u9009\u62E9\u5E74\u4EFD"
-          }, (opts.yearLabel || "\u5168\u90E8\u5E74\u4EFD") + " \u25BE")
+            "aria-label": "选择年份"
+          }, (opts.yearLabel || "全部年份") + " ▾")
         ),
         h(
           "div",
@@ -3800,19 +3800,19 @@ var require_parts = __commonJS({
             type: "button",
             className: "wbsal-v2-filter" + (opts.filterCount ? " is-on" : ""),
             onClick: opts.onFilter,
-            "aria-label": opts.filterCount ? "\u7B5B\u9009\uFF0C\u5DF2\u751F\u6548 " + opts.filterCount + " \u9879" : "\u7B5B\u9009",
+            "aria-label": opts.filterCount ? "筛选，已生效 " + opts.filterCount + " 项" : "筛选",
             "aria-expanded": opts.filterOpen ? "true" : "false"
-          }, "\u7B5B\u9009", opts.filterCount ? h("span", { className: "wbsal-v2-filter-n" }, String(opts.filterCount)) : null),
-          opts.onCreate ? h(C.Btn, { h, kind: "primary", className: "wbsal-v2-create", onClick: opts.onCreate }, "\u8BB0\u4E00\u7B14") : null
+          }, "筛选", opts.filterCount ? h("span", { className: "wbsal-v2-filter-n" }, String(opts.filterCount)) : null),
+          opts.onCreate ? h(C.Btn, { h, kind: "primary", className: "wbsal-v2-create", onClick: opts.onCreate }, "记一笔") : null
         )
       );
     }
     function recordBody(h, C, F, item, opts) {
       var facts = [
-        ["\u53D1\u85AA\u65E5\u671F", item.payDate],
-        ["\u7ED3\u7B97\u65B9\u5F0F", item.cycle === "daily" ? "\u65E5\u7ED3" : "\u6708\u7ED3"],
-        ["\u7528\u5DE5\u7C7B\u578B", F.employmentLabel(item.employmentType)],
-        ["\u5DE5\u8D44\u6240\u5C5E\u671F", item.incomePeriod ? F.monthLabel(item.incomePeriod) : "\u672A\u5F52\u5C5E"]
+        ["发薪日期", item.payDate],
+        ["结算方式", item.cycle === "daily" ? "日结" : "月结"],
+        ["用工类型", F.employmentLabel(item.employmentType)],
+        ["工资所属期", item.incomePeriod ? F.monthLabel(item.incomePeriod) : "未归属"]
       ];
       return h(
         "div",
@@ -3825,11 +3825,11 @@ var require_parts = __commonJS({
             h("dd", null, pair[1])
           );
         })),
-        item.note ? h("p", { className: "wbsal-v2-note-full" }, "\u5907\u6CE8\uFF1A" + item.note) : null,
+        item.note ? h("p", { className: "wbsal-v2-note-full" }, "备注：" + item.note) : null,
         h(
           "div",
           { className: "wbsal-v2-edit" },
-          h("span", { className: "wbsal-v2-edit-label" }, "\u5B9E\u53D1\u91D1\u989D"),
+          h("span", { className: "wbsal-v2-edit-label" }, "实发金额"),
           h(NF.NumberField, {
             h,
             lang: opts.lang,
@@ -3837,11 +3837,11 @@ var require_parts = __commonJS({
             min: 0,
             step: 0.01,
             allowEmpty: false,
-            unit: "\u5143",
+            unit: "元",
             wide: true,
             className: "wbsal-v2-edit-field",
-            ariaLabel: "\u5B9E\u53D1\u91D1\u989D\uFF0C\u6309\u56DE\u8F66\u6216\u79FB\u5F00\u7126\u70B9\u4FDD\u5B58",
-            hint: "\u975E\u6CD5\u91D1\u989D\u4F1A\u7EA2\u5B57\u63D0\u793A\u4E14\u4E0D\u63D0\u4EA4\uFF1B\u5E94\u53D1\u4E0E\u793E\u4FDD\u660E\u7EC6\u7528\u300C\u7F16\u8F91\u660E\u7EC6\u300D",
+            ariaLabel: "实发金额，按回车或移开焦点保存",
+            hint: "非法金额会红字提示且不提交；应发与社保明细用「编辑明细」",
             onCommit: function(raw) {
               opts.onAmount(item.id, raw);
             },
@@ -3853,20 +3853,20 @@ var require_parts = __commonJS({
           { className: "wbsal-v2-bill-actions" },
           h(C.Btn, { h, onClick: function() {
             opts.onEdit(item);
-          } }, "\u7F16\u8F91\u660E\u7EC6"),
+          } }, "编辑明细"),
           opts.confirmId === item.id ? h(
             "span",
             { className: "wbsal-v2-confirm" },
-            h("span", { className: "wbsal-danger" }, "\u786E\u8BA4\u5220\u9664\uFF1F"),
+            h("span", { className: "wbsal-danger" }, "确认删除？"),
             h(C.Btn, { h, kind: "danger", onClick: function() {
               opts.onRemove(item.id);
-            } }, "\u5220\u9664"),
+            } }, "删除"),
             h(C.Btn, { h, kind: "ghost", onClick: function() {
               opts.onCancelConfirm();
-            } }, "\u53D6\u6D88")
+            } }, "取消")
           ) : h(C.Btn, { h, kind: "danger", onClick: function() {
             opts.onConfirm(item.id);
-          } }, "\u5220\u9664")
+          } }, "删除")
         )
       );
     }
@@ -3885,7 +3885,7 @@ var require_parts = __commonJS({
               opts.onToggle(item.id);
             },
             "aria-expanded": expanded ? "true" : "false",
-            "aria-label": item.payDate + " \u5B9E\u53D1 " + F.money(item.netPay) + " \u5143\uFF0C\u70B9\u5F00\u770B\u660E\u7EC6"
+            "aria-label": item.payDate + " 实发 " + F.money(item.netPay) + " 元，点开看明细"
           },
           h(
             "span",
@@ -3894,7 +3894,7 @@ var require_parts = __commonJS({
           ),
           h("span", { className: "wbsal-v2-bill-note" }, note),
           h("span", { className: "wbsal-v2-bill-amount" }, F.money(item.netPay)),
-          h("span", { className: "wbsal-v2-bill-caret", "aria-hidden": "true" }, expanded ? "\u25B4" : "\u25BE")
+          h("span", { className: "wbsal-v2-bill-caret", "aria-hidden": "true" }, expanded ? "▴" : "▾")
         ),
         expanded ? recordBody(h, C, F, item, opts) : null
       );
@@ -3902,7 +3902,7 @@ var require_parts = __commonJS({
     function bills(h, C, F, opts) {
       return h("div", { className: "wbsal-v2-bills" + (opts.className ? " " + opts.className : "") }, (opts.days || []).map(function(day) {
         var month = monthKeyOf(day.date);
-        var dateLabel = F.monthLabel(month).replace(/^\d+年/, "") + Number(day.date.slice(8)) + "\u65E5";
+        var dateLabel = F.monthLabel(month).replace(/^\d+年/, "") + Number(day.date.slice(8)) + "日";
         return h(
           "section",
           { key: day.date, className: "wbsal-v2-day" },
@@ -3929,11 +3929,11 @@ var require_parts = __commonJS({
           h("thead", null, h(
             "tr",
             null,
-            h("th", { className: "left" }, "\u53D1\u85AA\u65E5"),
-            h("th", { className: "left" }, "\u7ED3\u7B97"),
-            h("th", { className: "left wbsal-v2-col-emp" }, "\u7528\u5DE5"),
-            h("th", { className: "wbsal-c-net" }, "\u5B9E\u53D1"),
-            h("th", { className: "left wbsal-v2-col-note" }, "\u5907\u6CE8")
+            h("th", { className: "left" }, "发薪日"),
+            h("th", { className: "left" }, "结算"),
+            h("th", { className: "left wbsal-v2-col-emp" }, "用工"),
+            h("th", { className: "wbsal-c-net" }, "实发"),
+            h("th", { className: "left wbsal-v2-col-note" }, "备注")
           )),
           h("tbody", null, items.map(function(item) {
             var expanded = opts.openId === item.id;
@@ -3953,7 +3953,7 @@ var require_parts = __commonJS({
                   h("b", null, String(item.payDate).slice(5)),
                   h("span", null, F.weekday(item.payDate))
                 )),
-                h("td", { className: "left" }, h(C.Pill, { h, kind: item.cycle === "daily" ? "warn" : "ok" }, item.cycle === "daily" ? "\u65E5\u7ED3" : "\u6708\u7ED3")),
+                h("td", { className: "left" }, h(C.Pill, { h, kind: item.cycle === "daily" ? "warn" : "ok" }, item.cycle === "daily" ? "日结" : "月结")),
                 h("td", { className: "left wbsal-v2-col-emp" }, F.employmentLabel(item.employmentType)),
                 h("td", { className: "wbsal-c-net" }, h("span", { className: "wbsal-net" }, F.money(item.netPay))),
                 h("td", { className: "left wbsal-v2-col-note" }, item.note || "")
@@ -3971,7 +3971,7 @@ var require_parts = __commonJS({
     function quickAdd(h, React, C, F, opts) {
       return h(
         SB.StickyBar,
-        { h, React, flow: opts.flow || "fixed", tone: "accent", label: "\u5FEB\u6377\u8BB0\u4E00\u7B14" },
+        { h, React, flow: opts.flow || "fixed", tone: "accent", label: "快捷记一笔" },
         h(
           "div",
           { className: "wbsal-v2-quick" },
@@ -3983,18 +3983,18 @@ var require_parts = __commonJS({
             step: 0.01,
             allowEmpty: true,
             wide: true,
-            unit: "\u5143",
+            unit: "元",
             className: "wbsal-v2-quick-amount",
-            ariaLabel: "\u5230\u8D26\u91D1\u989D",
-            hint: opts.hint || "\u8BB0\u5230\u8D26\u91D1\u989D\uFF1B\u660E\u7EC6\u4E4B\u540E\u518D\u8865",
+            ariaLabel: "到账金额",
+            hint: opts.hint || "记到账金额；明细之后再补",
             onDraft: function(raw) {
               opts.onDraft(raw);
             }
           }),
           h(
             "div",
-            { className: "wbsal-v2-seg", role: "group", "aria-label": "\u7ED3\u7B97\u65B9\u5F0F" },
-            [["monthly", "\u6708\u7ED3"], ["daily", "\u65E5\u7ED3"]].map(function(option) {
+            { className: "wbsal-v2-seg", role: "group", "aria-label": "结算方式" },
+            [["monthly", "月结"], ["daily", "日结"]].map(function(option) {
               var on = (opts.cycle || "monthly") === option[0];
               return h("button", {
                 key: option[0],
@@ -4007,7 +4007,7 @@ var require_parts = __commonJS({
               }, option[1]);
             })
           ),
-          h(C.Btn, { h, kind: "primary", className: "wbsal-v2-quick-save", onClick: opts.onSubmit, disabled: !!opts.saving }, opts.saving ? "\u4FDD\u5B58\u4E2D\u2026" : "\u8BB0\u4E00\u7B14")
+          h(C.Btn, { h, kind: "primary", className: "wbsal-v2-quick-save", onClick: opts.onSubmit, disabled: !!opts.saving }, opts.saving ? "保存中…" : "记一笔")
         )
       );
     }
@@ -4062,10 +4062,10 @@ var require_controller2 = __commonJS({
       var currentYear = (/* @__PURE__ */ new Date()).getFullYear();
       var yearOptions = ["", String(currentYear + 1), String(currentYear), String(currentYear - 1), String(currentYear - 2)];
       var activeFilters = [];
-      if (state.filter.cycle) activeFilters.push({ key: "cycle", label: state.filter.cycle === "daily" ? "\u65E5\u7ED3" : "\u6708\u7ED3" });
+      if (state.filter.cycle) activeFilters.push({ key: "cycle", label: state.filter.cycle === "daily" ? "日结" : "月结" });
       if (state.filter.employmentType) activeFilters.push({ key: "employmentType", label: F.employmentLabel(state.filter.employmentType) });
-      if (state.filter.from) activeFilters.push({ key: "from", label: "\u4ECE " + F.monthLabel(state.filter.from) });
-      if (state.filter.to) activeFilters.push({ key: "to", label: "\u5230 " + F.monthLabel(state.filter.to) });
+      if (state.filter.from) activeFilters.push({ key: "from", label: "从 " + F.monthLabel(state.filter.from) });
+      if (state.filter.to) activeFilters.push({ key: "to", label: "到 " + F.monthLabel(state.filter.to) });
       var filterChanged = ["cycle", "employmentType", "from", "to"].some(function(key) {
         return (state.draftFilter[key] || "") !== (state.filter[key] || "");
       });
@@ -4156,12 +4156,12 @@ var require_controller2 = __commonJS({
 var require_date_picker = __commonJS({
   "wb-shared:date-picker"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adate-picker \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：date-picker 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "date-picker")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 date-picker\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 date-picker，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["date-picker"];
@@ -4176,11 +4176,11 @@ var require_filter = __commonJS({
     var DP = require_date_picker();
     var F = require_fields();
     var CYCLE_OPTIONS = [
-      { value: "", label: "\u5168\u90E8" },
-      { value: "monthly", label: "\u6708\u7ED3" },
-      { value: "daily", label: "\u65E5\u7ED3" }
+      { value: "", label: "全部" },
+      { value: "monthly", label: "月结" },
+      { value: "daily", label: "日结" }
     ];
-    var EMPLOYMENT_OPTIONS = [{ value: "", label: "\u5168\u90E8" }].concat(
+    var EMPLOYMENT_OPTIONS = [{ value: "", label: "全部" }].concat(
       F.EMPLOYMENT_TYPES.slice(1).map(function(item) {
         return { value: item.value, label: item.label };
       })
@@ -4199,22 +4199,22 @@ var require_filter = __commonJS({
       return monthKeyOf(year, month + 1);
     }
     var RANGE_PRESETS = [
-      { key: "all", label: "\u5168\u90E8", from: function() {
+      { key: "all", label: "全部", from: function() {
         return "";
       }, to: function() {
         return "";
       } },
-      { key: "this", label: "\u672C\u6708", from: function() {
+      { key: "this", label: "本月", from: function() {
         return shiftMonthKey(0);
       }, to: function() {
         return shiftMonthKey(0);
       } },
-      { key: "prev", label: "\u4E0A\u6708", from: function() {
+      { key: "prev", label: "上月", from: function() {
         return shiftMonthKey(-1);
       }, to: function() {
         return shiftMonthKey(-1);
       } },
-      { key: "quarter", label: "\u8FD1\u4E09\u6708", from: function() {
+      { key: "quarter", label: "近三月", from: function() {
         return shiftMonthKey(-2);
       }, to: function() {
         return shiftMonthKey(0);
@@ -4247,7 +4247,7 @@ var require_filter = __commonJS({
       var h = ctx.h;
       var C = ctx.C;
       var draft = ctx.draft;
-      var applyText = ctx.changed ? "\u5E94\u7528\u7B5B\u9009" : "\u770B " + ctx.total + " \u7B14";
+      var applyText = ctx.changed ? "应用筛选" : "看 " + ctx.total + " 笔";
       var setDraft = ctx.setDraft;
       function patchDraft(patch) {
         setDraft(function(prev) {
@@ -4271,7 +4271,7 @@ var require_filter = __commonJS({
           {
             h,
             React: ctx.React,
-            title: "\u7B5B\u9009",
+            title: "筛选",
             onClose: ctx.onClose,
             footer: h(
               "div",
@@ -4281,16 +4281,16 @@ var require_filter = __commonJS({
                 onClick: function() {
                   setDraft({ cycle: "", employmentType: "", from: "", to: "" });
                 }
-              }, "\u6E05\u7A7A"),
+              }, "清空"),
               h(C.Btn, { h, kind: "primary", onClick: ctx.onApply }, applyText)
             )
           },
-          optionRow(h, "\u7ED3\u7B97\u65B9\u5F0F", CYCLE_OPTIONS, draft.cycle, function(value) {
+          optionRow(h, "结算方式", CYCLE_OPTIONS, draft.cycle, function(value) {
             ctx.setDraft(function(prev) {
               return Object.assign({}, prev, { cycle: value });
             });
           }),
-          optionRow(h, "\u7528\u5DE5\u7C7B\u578B", EMPLOYMENT_OPTIONS, draft.employmentType, function(value) {
+          optionRow(h, "用工类型", EMPLOYMENT_OPTIONS, draft.employmentType, function(value) {
             setDraft(function(prev) {
               return Object.assign({}, prev, { employmentType: value });
             });
@@ -4298,10 +4298,10 @@ var require_filter = __commonJS({
           h(
             "div",
             { className: "wbsal-sheet-group" },
-            h("div", { className: "wbsal-sheet-label" }, "\u53D1\u85AA\u6708\u533A\u95F4"),
+            h("div", { className: "wbsal-sheet-label" }, "发薪月区间"),
             h(
               "div",
-              { className: "wbsal-metric wbsal-metric-wrap", role: "group", "aria-label": "\u53D1\u85AA\u6708\u533A\u95F4\u9884\u8BBE" },
+              { className: "wbsal-metric wbsal-metric-wrap", role: "group", "aria-label": "发薪月区间预设" },
               RANGE_PRESETS.map(function(preset) {
                 return h("button", {
                   key: preset.key,
@@ -4317,7 +4317,7 @@ var require_filter = __commonJS({
             h(
               "div",
               { className: "wbsal-sheet-range" },
-              h("span", { className: "wbsal-sheet-range-tip" }, "\u4ECE"),
+              h("span", { className: "wbsal-sheet-range-tip" }, "从"),
               h(DP.MonthPicker, {
                 h,
                 React: ctx.React,
@@ -4325,26 +4325,26 @@ var require_filter = __commonJS({
                 lang: ctx.lang,
                 value: draft.from,
                 max: draft.to,
-                label: "\u8D77\u59CB\u6708",
+                label: "起始月",
                 onChange: function(value) {
                   patchDraft({ from: value });
                 }
               }),
-              h("span", { className: "wbsal-sheet-range-tip" }, "\u5230"),
+              h("span", { className: "wbsal-sheet-range-tip" }, "到"),
               h(DP.MonthPicker, {
                 h,
                 React: ctx.React,
                 prefix: "wbsal",
                 lang: ctx.lang,
                 value: draft.to,
-                label: "\u7ED3\u675F\u6708",
+                label: "结束月",
                 onChange: function(value) {
                   patchDraft({ to: value });
                 }
               })
             )
           ),
-          h("p", { className: "wbsal-sheet-note" }, "\u5E74\u5EA6\u5728\u9876\u680F\u5E38\u9A7B\uFF1B\u533A\u95F4\u4E0E\u5E74\u5EA6\u53E0\u52A0\u751F\u6548\uFF0C\u70B9\u300C\u5E94\u7528\u7B5B\u9009\u300D\u624D\u53D1\u8BF7\u6C42\u3002")
+          h("p", { className: "wbsal-sheet-note" }, "年度在顶栏常驻；区间与年度叠加生效，点「应用筛选」才发请求。")
         )
       );
     }
@@ -4382,7 +4382,7 @@ var require_form = __commonJS({
           h(
             C.Btn,
             { h, kind: "ghost", onClick: props.onClose, disabled: !!props.submitting },
-            "\u5173\u95ED"
+            "关闭"
           )
         );
       },
@@ -4458,7 +4458,7 @@ var require_form = __commonJS({
         h,
         React,
         C,
-        title: form.mode === "edit" ? "\u7F16\u8F91\u5DE5\u8D44" : "\u8BB0\u4E00\u7B14\u5DE5\u8D44",
+        title: form.mode === "edit" ? "编辑工资" : "记一笔工资",
         eyebrow: form.mode === "edit" ? "EDIT RECORD" : "NEW RECORD",
         initialStep: props.initialStep,
         submitting: state.saving,
@@ -4468,53 +4468,53 @@ var require_form = __commonJS({
         footerExtra: state.closeAsk ? h(
           "div",
           { className: "wbsal-close-confirm" },
-          h("span", { className: "wbsal-confirm-text" }, "\u8FD8\u6709\u672A\u4FDD\u5B58\u7684\u6539\u52A8"),
+          h("span", { className: "wbsal-confirm-text" }, "还有未保存的改动"),
           h(C.Btn, { h, onClick: function() {
             actions.setCloseAsk(false);
-          } }, "\u7EE7\u7EED\u7F16\u8F91"),
+          } }, "继续编辑"),
           h(C.Btn, { h, kind: "danger", onClick: function() {
             actions.closeForm(true);
-          } }, "\u653E\u5F03\u6539\u52A8")
+          } }, "放弃改动")
         ) : null,
         onClose: state.saving ? null : actions.closeForm,
         onSubmit: function() {
           actions.submit(lang);
         },
-        submitText: form.mode === "edit" ? "\u4FDD\u5B58\u4FEE\u6539" : "\u4FDD\u5B58",
-        cancelText: "\u53D6\u6D88",
-        nextText: "\u4E0B\u4E00\u6B65",
-        backText: "\u4E0A\u4E00\u6B65",
+        submitText: form.mode === "edit" ? "保存修改" : "保存",
+        cancelText: "取消",
+        nextText: "下一步",
+        backText: "上一步",
         steps: [
           {
             key: "basic",
-            label: "\u57FA\u7840\u4FE1\u606F",
-            hint: "\u65E5\u671F\u4E0E\u5F52\u5C5E",
+            label: "基础信息",
+            hint: "日期与归属",
             render: function(hh) {
               return hh(
                 "div",
                 { className: "wbsal-form-meta" },
                 hh(
                   C.Field,
-                  { h: hh, label: "\u5230\u8D26\u65E5" },
-                  hh(DP.DatePicker, { React, h: hh, prefix: "wbsal", lang, label: "\u5230\u8D26\u65E5", value: form.payDate, onChange: function(next) {
+                  { h: hh, label: "到账日" },
+                  hh(DP.DatePicker, { React, h: hh, prefix: "wbsal", lang, label: "到账日", value: form.payDate, onChange: function(next) {
                     actions.setField("payDate", next);
                   } })
                 ),
                 hh(
                   C.Field,
-                  { h: hh, label: "\u7ED3\u7B97\u65B9\u5F0F" },
+                  { h: hh, label: "结算方式" },
                   hh(
                     DS.Select,
                     { className: "wbsal-input", value: form.cycle, onChange: function(e) {
                       actions.setField("cycle", e.target.value);
                     } },
-                    hh("option", { value: "monthly" }, "\u6708\u7ED3"),
-                    hh("option", { value: "daily" }, "\u65E5\u7ED3")
+                    hh("option", { value: "monthly" }, "月结"),
+                    hh("option", { value: "daily" }, "日结")
                   )
                 ),
                 hh(
                   C.Field,
-                  { h: hh, label: "\u7528\u5DE5\u7C7B\u578B" },
+                  { h: hh, label: "用工类型" },
                   hh(
                     DS.Select,
                     { className: "wbsal-input", value: form.employmentType, onChange: function(e) {
@@ -4527,14 +4527,14 @@ var require_form = __commonJS({
                 ),
                 hh(
                   C.Field,
-                  { h: hh, label: "\u5DE5\u8D44\u6240\u5C5E\u671F" },
+                  { h: hh, label: "工资所属期" },
                   hh((form.incomePeriod ? form.incomePeriod.length === 10 : form.cycle === "daily") ? DP.DatePicker : DP.MonthPicker, {
                     React,
                     h: hh,
                     prefix: "wbsal",
                     lang,
-                    label: "\u5DE5\u8D44\u6240\u5C5E\u671F",
-                    placeholder: "\u672A\u5F52\u5C5E",
+                    label: "工资所属期",
+                    placeholder: "未归属",
                     value: form.incomePeriod || "",
                     onChange: function(next) {
                       actions.setField("incomePeriod", next);
@@ -4543,7 +4543,7 @@ var require_form = __commonJS({
                 ),
                 hh(
                   C.Field,
-                  { h: hh, label: "\u5907\u6CE8" },
+                  { h: hh, label: "备注" },
                   hh("input", { className: "wbsal-input", value: form.note, onChange: function(e) {
                     actions.setField("note", e.target.value);
                   } })
@@ -4553,20 +4553,20 @@ var require_form = __commonJS({
           },
           {
             key: "amount",
-            label: "\u91D1\u989D\u660E\u7EC6",
-            hint: "\u6309\u5206\u7EC4\u586B\u6536\u5165\u4E0E\u6263\u6B3E",
+            label: "金额明细",
+            hint: "按分组填收入与扣款",
             render: function(hh) {
               return groupsBlock(hh, F.GROUPS);
             },
             validate: function() {
               var bad = firstBadAmount();
-              return bad ? F.LABELS[bad.key] + "\uFF1A" + bad.error : "";
+              return bad ? F.LABELS[bad.key] + "：" + bad.error : "";
             }
           },
           {
             key: "summary",
-            label: "\u6C47\u603B\u786E\u8BA4",
-            hint: "\u9ED8\u8BA4\u6309\u660E\u7EC6\u5B9E\u65F6\u8BA1\u7B97",
+            label: "汇总确认",
+            hint: "默认按明细实时计算",
             render: function(hh) {
               return hh(
                 "div",
@@ -4577,31 +4577,31 @@ var require_form = __commonJS({
                   hh(
                     "div",
                     { className: "wbsal-group-head" },
-                    hh("div", { className: "wbsal-group-title" }, "\u6C47\u603B"),
-                    hh("span", null, "\u9ED8\u8BA4\u6309\u660E\u7EC6\u5B9E\u65F6\u8BA1\u7B97\uFF0C\u4E5F\u53EF\u4EE5\u76F4\u63A5\u6539")
+                    hh("div", { className: "wbsal-group-title" }, "汇总"),
+                    hh("span", null, "默认按明细实时计算，也可以直接改")
                   ),
                   hh(
                     "div",
                     { className: "wbsal-form-grid" },
-                    hh(C.Field, { h: hh, label: "\u5E94\u53D1\u7A0E\u524D\u5DE5\u8D44" }, amountInput("grossPay", lockedGross)),
-                    hh(C.Field, { h: hh, label: "\u5B9E\u53D1\u5DE5\u8D44" }, amountInput("netPay", false))
+                    hh(C.Field, { h: hh, label: "应发税前工资" }, amountInput("grossPay", lockedGross)),
+                    hh(C.Field, { h: hh, label: "实发工资" }, amountInput("netPay", false))
                   )
                 ),
-                sameDayCount > 0 ? hh(C.Notice, { h: hh, text: "\u8BE5\u65E5\u5DF2\u6709 " + sameDayCount + " \u7B14\u8BB0\u5F55\uFF1B\u4FDD\u5B58\u4F1A\u65B0\u589E\u4E00\u6761\uFF0C\u4E0D\u4F1A\u8986\u76D6\u3002" }) : null,
+                sameDayCount > 0 ? hh(C.Notice, { h: hh, text: "该日已有 " + sameDayCount + " 笔记录；保存会新增一条，不会覆盖。" }) : null,
                 hh(
                   "div",
                   { className: "wbsal-summary" },
-                  hh("div", null, hh("span", null, "\u6536\u5165\u5408\u8BA1"), hh("b", null, F.money(computed.income))),
-                  hh("div", null, hh("span", null, "\u7A0E\u524D\u6263\u6B3E"), hh("b", null, F.money(computed.preTax))),
-                  hh("div", null, hh("span", null, "\u793E\u4FDD\u516C\u79EF\u91D1"), hh("b", null, F.money(computed.social))),
-                  hh("div", null, hh("span", null, "\u4E2A\u7A0E+\u7A0E\u540E"), hh("b", null, F.money(computed.tax))),
-                  hh("div", null, hh("span", null, "\u5E94\u53D1"), hh("b", null, F.money(F.num(form.values.grossPay)))),
-                  hh("div", null, hh("span", null, "\u5B9E\u53D1"), hh("b", null, F.money(F.num(form.values.netPay)))),
+                  hh("div", null, hh("span", null, "收入合计"), hh("b", null, F.money(computed.income))),
+                  hh("div", null, hh("span", null, "税前扣款"), hh("b", null, F.money(computed.preTax))),
+                  hh("div", null, hh("span", null, "社保公积金"), hh("b", null, F.money(computed.social))),
+                  hh("div", null, hh("span", null, "个税+税后"), hh("b", null, F.money(computed.tax))),
+                  hh("div", null, hh("span", null, "应发"), hh("b", null, F.money(F.num(form.values.grossPay)))),
+                  hh("div", null, hh("span", null, "实发"), hh("b", null, F.money(F.num(form.values.netPay)))),
                   lockedGross ? hh(
                     "div",
                     { className: "wbsal-lock" },
-                    hh("span", { className: "wbsal-muted" }, "\u8FD9\u6761\u5386\u53F2\u8BB0\u5F55\u53EA\u6709\u6C47\u603B\u503C\uFF0C\u5E94\u53D1\u5DF2\u9501\u5B9A\uFF0C\u907F\u514D\u88AB\u660E\u7EC6\u91CD\u7B97\u6E05\u96F6\u3002"),
-                    hh(C.Btn, { h: hh, onClick: actions.recalcFromDetail }, "\u6309\u660E\u7EC6\u91CD\u7B97")
+                    hh("span", { className: "wbsal-muted" }, "这条历史记录只有汇总值，应发已锁定，避免被明细重算清零。"),
+                    hh(C.Btn, { h: hh, onClick: actions.recalcFromDetail }, "按明细重算")
                   ) : null
                 )
               );
@@ -4642,11 +4642,11 @@ var require_frame2 = __commonJS({
           h("button", {
             type: "button",
             className: "wbsal-chip-x",
-            "aria-label": "\u79FB\u9664\u7B5B\u9009\uFF1A" + item.label,
+            "aria-label": "移除筛选：" + item.label,
             onClick: function() {
               actions.clearFilter(item.key);
             }
-          }, "\xD7")
+          }, "×")
         );
       })) : null;
       var fixed = !!opts.bottomBar && opts.placeBottom !== "inline";
@@ -4776,10 +4776,10 @@ var require_drawers = __commonJS({
         panels.push({
           id: "year",
           kind: "bottom",
-          title: "\u5E74\u4EFD",
+          title: "年份",
           render: function(ctx) {
             return pickList(h, C, yearOptions.map(function(value) {
-              return { value, label: value ? value + " \u5E74" : "\u5168\u90E8\u5E74\u4EFD" };
+              return { value, label: value ? value + " 年" : "全部年份" };
             }), state.filter.year, function(value) {
               actions.setFilter({ year: value });
               ctx.close();
@@ -4791,7 +4791,7 @@ var require_drawers = __commonJS({
         panels.push({
           id: "more",
           kind: "bottom",
-          title: "\u66F4\u591A\u64CD\u4F5C",
+          title: "更多操作",
           render: function(ctx) {
             return h(
               "div",
@@ -4799,7 +4799,7 @@ var require_drawers = __commonJS({
               h("button", { type: "button", className: "wbsal-pick-item", onClick: function() {
                 ctx.close();
                 actions.openFilters();
-              } }, "\u7B5B\u9009"),
+              } }, "筛选"),
               h("button", {
                 type: "button",
                 className: "wbsal-pick-item",
@@ -4808,11 +4808,11 @@ var require_drawers = __commonJS({
                   actions.setFilter({ cycle: "", employmentType: "" });
                   ctx.close();
                 }
-              }, "\u6E05\u9664\u7B5B\u9009"),
+              }, "清除筛选"),
               h("button", { type: "button", className: "wbsal-pick-item", onClick: function() {
                 ctx.close();
                 actions.openCreate();
-              } }, "\u8BB0\u4E00\u7B14")
+              } }, "记一笔")
             );
           }
         });
@@ -4821,18 +4821,18 @@ var require_drawers = __commonJS({
         return h(
           "div",
           { className: "wbsal-drawer-info" },
-          h("div", null, h("span", { className: "wbsal-muted" }, "\u5230\u8D26\u65E5"), h("b", null, item.payDate + " \xB7 " + F.weekday(item.payDate))),
-          h("div", null, h("span", { className: "wbsal-muted" }, "\u7ED3\u7B97\u65B9\u5F0F"), h("b", null, item.cycle === "daily" ? "\u65E5\u7ED3" : "\u6708\u7ED3")),
-          h("div", null, h("span", { className: "wbsal-muted" }, "\u7528\u5DE5\u7C7B\u578B"), h("b", null, F.employmentLabel(item.employmentType))),
-          h("div", null, h("span", { className: "wbsal-muted" }, "\u5DE5\u8D44\u6240\u5C5E\u671F"), h("b", null, item.incomePeriod ? F.monthLabel(item.incomePeriod) : "\u672A\u5F52\u5C5E")),
-          item.note ? h("div", null, h("span", { className: "wbsal-muted" }, "\u5907\u6CE8"), h("b", null, item.note)) : null
+          h("div", null, h("span", { className: "wbsal-muted" }, "到账日"), h("b", null, item.payDate + " · " + F.weekday(item.payDate))),
+          h("div", null, h("span", { className: "wbsal-muted" }, "结算方式"), h("b", null, item.cycle === "daily" ? "日结" : "月结")),
+          h("div", null, h("span", { className: "wbsal-muted" }, "用工类型"), h("b", null, F.employmentLabel(item.employmentType))),
+          h("div", null, h("span", { className: "wbsal-muted" }, "工资所属期"), h("b", null, item.incomePeriod ? F.monthLabel(item.incomePeriod) : "未归属")),
+          item.note ? h("div", null, h("span", { className: "wbsal-muted" }, "备注"), h("b", null, item.note)) : null
         );
       }
       function openDetailPanel(item) {
         panels.push({
           id: "detail-" + item.id,
           kind: opts.detailKind || "full",
-          title: F.monthLabel(item.payDate) + " \xB7 " + F.money(item.netPay),
+          title: F.monthLabel(item.payDate) + " · " + F.money(item.netPay),
           render: function() {
             return h(
               "div",
@@ -4855,7 +4855,7 @@ var require_drawers = __commonJS({
             );
           },
           footer: function(ctx) {
-            return h(C.Btn, { h, kind: "ghost", onClick: ctx.close }, "\u5173\u95ED");
+            return h(C.Btn, { h, kind: "ghost", onClick: ctx.close }, "关闭");
           }
         });
       }
@@ -4893,8 +4893,8 @@ var require_mid2 = __commonJS({
         "div",
         { className: "wbsal-v2-head" },
         parts.v2Topbar(h, C, {
-          title: "\u5DE5\u8D44\u8BB0\u5F55",
-          yearLabel: state.filter.year ? state.filter.year + " \u5E74" : "\u5168\u90E8\u5E74\u4EFD",
+          title: "工资记录",
+          yearLabel: state.filter.year ? state.filter.year + " 年" : "全部年份",
           onYear: drawer.openYearPanel,
           onFilter: actions.openFilters,
           filterOpen: state.filterOpen,
@@ -4928,8 +4928,8 @@ var require_mid2 = __commonJS({
         body = h(
           "div",
           { className: "wbsal-v2-empty" },
-          h("b", null, F.monthLabel(ctrl.month) + "\u8FD8\u6CA1\u6709\u8BB0\u5F55"),
-          h("p", null, "\u7528\u6708\u4EFD\u6761\u6362\u4E00\u4E2A\u6708\uFF0C\u6216\u70B9\u53F3\u4E0A\u89D2\u8BB0\u4E00\u7B14\u3002")
+          h("b", null, F.monthLabel(ctrl.month) + "还没有记录"),
+          h("p", null, "用月份条换一个月，或点右上角记一笔。")
         );
       } else {
         body = parts.v2Table(h, C, F, {
@@ -4991,8 +4991,8 @@ var require_compact2 = __commonJS({
         "div",
         { className: "wbsal-v2-head" },
         parts.v2Topbar(h, C, {
-          title: "\u5DE5\u8D44\u8BB0\u5F55",
-          yearLabel: state.filter.year ? state.filter.year + " \u5E74" : "\u5168\u90E8\u5E74\u4EFD",
+          title: "工资记录",
+          yearLabel: state.filter.year ? state.filter.year + " 年" : "全部年份",
           onYear: drawer.openYearPanel,
           onFilter: actions.openFilters,
           filterOpen: state.filterOpen,
@@ -5022,8 +5022,8 @@ var require_compact2 = __commonJS({
         body = h(
           "div",
           { className: "wbsal-v2-empty" },
-          h("b", null, F.monthLabel(ctrl.month) + "\u8FD8\u6CA1\u6709\u8BB0\u5F55"),
-          h("p", null, "\u6ED1\u6708\u4EFD\u6761\u6362\u4E00\u4E2A\u6708\uFF0C\u6216\u5728\u4E0B\u9762\u76F4\u63A5\u8BB0\u4E00\u7B14\u3002")
+          h("b", null, F.monthLabel(ctrl.month) + "还没有记录"),
+          h("p", null, "滑月份条换一个月，或在下面直接记一笔。")
         );
       } else {
         body = parts.bills(h, C, F, {
@@ -5105,8 +5105,8 @@ var require_narrow2 = __commonJS({
         "div",
         { className: "wbsal-v2-head" },
         parts.v2Topbar(h, C, {
-          title: "\u5DE5\u8D44\u8BB0\u5F55",
-          yearLabel: state.filter.year ? state.filter.year + " \u5E74" : "\u5168\u90E8\u5E74\u4EFD",
+          title: "工资记录",
+          yearLabel: state.filter.year ? state.filter.year + " 年" : "全部年份",
           onYear: drawer.openYearPanel,
           onFilter: actions.openFilters,
           filterOpen: state.filterOpen,
@@ -5135,9 +5135,9 @@ var require_narrow2 = __commonJS({
         body = h(
           "div",
           { className: "wbsal-v2-empty" },
-          h("b", null, F.monthLabel(ctrl.month) + "\u8FD8\u6CA1\u6709\u8BB0\u5F55"),
-          h("p", null, "\u5DE6\u53F3\u6ED1\u6708\u4EFD\u6761\u6362\u4E00\u4E2A\u6708\uFF0C\u6216\u76F4\u63A5\u8BB0\u4E00\u7B14\u3002"),
-          h(C.Btn, { h, kind: "primary", onClick: actions.openCreate }, "\u8BB0\u4E00\u7B14")
+          h("b", null, F.monthLabel(ctrl.month) + "还没有记录"),
+          h("p", null, "左右滑月份条换一个月，或直接记一笔。"),
+          h(C.Btn, { h, kind: "primary", onClick: actions.openCreate }, "记一笔")
         );
       } else {
         body = parts.bills(h, C, F, {
@@ -5218,8 +5218,8 @@ var require_short = __commonJS({
         "div",
         { className: "wbsal-v2-head wbsal-v2-head-short" },
         parts.v2Topbar(h, C, {
-          title: "\u5DE5\u8D44\u8BB0\u5F55",
-          yearLabel: state.filter.year ? state.filter.year + " \u5E74" : "\u5168\u90E8\u5E74\u4EFD",
+          title: "工资记录",
+          yearLabel: state.filter.year ? state.filter.year + " 年" : "全部年份",
           onYear: drawer.openYearPanel,
           onFilter: actions.openFilters,
           filterOpen: state.filterOpen,
@@ -5253,8 +5253,8 @@ var require_short = __commonJS({
         body = h(
           "div",
           { className: "wbsal-v2-empty" },
-          h("b", null, F.monthLabel(ctrl.month) + "\u8FD8\u6CA1\u6709\u8BB0\u5F55"),
-          h("p", null, "\u7528\u6708\u4EFD\u6761\u6362\u4E00\u4E2A\u6708\uFF0C\u6216\u70B9\u53F3\u4E0A\u89D2\u8BB0\u4E00\u7B14\u3002")
+          h("b", null, F.monthLabel(ctrl.month) + "还没有记录"),
+          h("p", null, "用月份条换一个月，或点右上角记一笔。")
         );
       } else {
         body = parts.v2Table(h, C, F, {
@@ -5292,12 +5292,12 @@ var require_short = __commonJS({
 var require_inject_styles = __commonJS({
   "wb-shared:inject-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Ainject-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：inject-styles 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "inject-styles")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 inject-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 inject-styles，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["inject-styles"];
@@ -5310,7 +5310,7 @@ var GLYPHS = require_icons2().ICONS;
   var root = typeof window !== "undefined" ? window : null;
   var host = root && root.__WB_HOST__;
   if (!host) {
-    if (typeof console !== "undefined") console.error("[dsh-workbench-salary] \u5BBF\u4E3B\u524D\u7AEF\u672A\u5C31\u7EEA");
+    if (typeof console !== "undefined") console.error("[dsh-workbench-salary] 宿主前端未就绪");
     module.exports = { name: "dsh-workbench-salary", inject: [], apply: function() {
     } };
     return;
@@ -5333,15 +5333,15 @@ var GLYPHS = require_icons2().ICONS;
     };
   }
   var withProps = require_view_props()(h, React, host.Slot);
-  var StatsWide = withProps(require_stats(), "\u7EDF\u8BA1");
-  var StatsMid = withProps(require_mid(), "\u7EDF\u8BA1");
-  var StatsCompact = withProps(require_compact(), "\u7EDF\u8BA1");
-  var StatsNarrow = withProps(require_narrow(), "\u7EDF\u8BA1");
-  var RecordsWide = withProps(require_records(), "\u8BB0\u5F55");
-  var RecordsMid = withProps(require_mid2(), "\u8BB0\u5F55");
-  var RecordsCompact = withProps(require_compact2(), "\u8BB0\u5F55");
-  var RecordsNarrow = withProps(require_narrow2(), "\u8BB0\u5F55");
-  var RecordsShort = withProps(require_short(), "\u8BB0\u5F55");
+  var StatsWide = withProps(require_stats(), "统计");
+  var StatsMid = withProps(require_mid(), "统计");
+  var StatsCompact = withProps(require_compact(), "统计");
+  var StatsNarrow = withProps(require_narrow(), "统计");
+  var RecordsWide = withProps(require_records(), "记录");
+  var RecordsMid = withProps(require_mid2(), "记录");
+  var RecordsCompact = withProps(require_compact2(), "记录");
+  var RecordsNarrow = withProps(require_narrow2(), "记录");
+  var RecordsShort = withProps(require_short(), "记录");
   var injectStyles = require_inject_styles();
   function ensureStyles() {
     injectStyles({ id: "wb-salary-style", css: CSS, addon: "wb-addon-salary" });
@@ -5355,7 +5355,7 @@ var GLYPHS = require_icons2().ICONS;
       {
         id: "stats",
         icon: tabIcon("stats"),
-        title: { zh: "\u7EDF\u8BA1", en: "Stats" },
+        title: { zh: "统计", en: "Stats" },
         component: StatsWide,
         // 宽度三档：谓词都是单叶 maxWidth，具体度相同，引擎同分取后写者。
         // 因此从宽到窄依次书写，≤519 才会落到 narrow。
@@ -5368,7 +5368,7 @@ var GLYPHS = require_icons2().ICONS;
       {
         id: "records",
         icon: tabIcon("records"),
-        title: { zh: "\u8BB0\u5F55", en: "Records" },
+        title: { zh: "记录", en: "Records" },
         component: RecordsWide,
         // short 是「矮屏」而不是「窄屏」：手机横屏 844×390 与矮窗 1280×520 宽度都不小，
         // 但高度只剩三百来像素，表格连同月头只能露出两行。用 maxHeight+minWidth 两叶拿到 2 分，

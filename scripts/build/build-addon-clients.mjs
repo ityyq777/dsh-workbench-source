@@ -57,6 +57,18 @@ if (ONLY) {
 // 外置成功后插件产物里不该再内联共享控件：既不许残留相对 lib 的 require，也必须出现查表 shim。
 // 两个方向都断言，改坏任一端构建就红。
 const LEFTOVER_REQUIRE = /require\("\.\.?\/[^"]*lib\/[a-z0-9-]+\.cjs"\)/;
+// 产物里的中文必须是原字符：一旦 charset 被改回默认（ascii），所有中文文案又变成
+// "\u8FD8\u6CA1\u6709\u5185\u5BB9"，签入仓库后等于不可维护。正则里的字符区间
+// （[\u4e00-\u9fff]）本来就该写转义、且紧跟在 [ 或 - 后面，所以只拦「引号后直接跟中文转义」这一种形态。
+const ESCAPED_CJK = /"\\u[4-9][0-9a-fA-F]{3}/;
+function assertPlainChinese(file) {
+  const hit = readFileSync(file, "utf8").match(ESCAPED_CJK);
+  if (hit) {
+    throw new Error(relative(ROOT, file) + " 又把中文写成了转义：" + hit[0] +
+      "；检查 esbuild 选项里的 charset 是否还是 \"utf8\"");
+  }
+}
+
 function assertSharedExternal(file, name) {
   const text = readFileSync(file, "utf8");
   if (text.indexOf("window.__WB_SHARED__") < 0) {
@@ -187,6 +199,11 @@ const sharedShimPlugin = {
   },
 };
 
+// 产物字符集必须显式写 utf8：esbuild 默认 charset=ascii，会把代码里的中文全部写成
+// "\u8FD8\u6CA1\u6709\u5185\u5BB9" 这种转义，而 lib/client.js 与宿主 client.js 都要签入仓库，
+// 签进去以后没人读得懂，改文案只能靠猜。宿主与插件两处 build 都要带这条。
+const CHARSET = "utf8";
+
 const results = [];
 const shellDir = join(ROOT, "packages/shell");
 if (withShell) {
@@ -194,6 +211,7 @@ await build({
   entryPoints: [join(shellDir, "client/client.src.cjs")],
   outfile: join(shellDir, "client/client.js"),
   bundle: true, format: "cjs", platform: "browser", target: ["es2020"],
+  charset: CHARSET,
   // react-dom 与 react-dom/client 由 DSH 共享模块表提供（18.3.1），不能打进产物：
   // 否则会内联一整份 development 构建，既白占体积又与宿主运行时版本错配。
   external: ["react", "react/jsx-runtime", "react-dom", "react-dom/client"],
@@ -201,6 +219,7 @@ await build({
   ...wrapper("dsh-workbench"),
 });
 assertReactExternal(join(shellDir, "client/client.js"));
+assertPlainChinese(join(shellDir, "client/client.js"));
 results.push({ package: "dsh-workbench", version: require(join(shellDir, "package.json")).version });
 }
 for (const name of names) {
@@ -217,6 +236,8 @@ for (const name of names) {
     format: "cjs",
     platform: "browser",
     target: ["es2020"],
+    // 中文按原字符落盘，别让 esbuild 转成 \uXXXX（见上面 CHARSET 的说明）。
+    charset: CHARSET,
     // 同一份宿主共享模块表，插件客户端也走外置 react / react-dom。
     external: ["react", "react/jsx-runtime", "react-dom", "react-dom/client"],
     legalComments: "none",
@@ -231,6 +252,7 @@ for (const name of names) {
   const errors = out.errors?.length ?? 0;
   if (errors) throw new Error(name + " build failed");
   assertReactExternal(outfile);
+  assertPlainChinese(outfile);
   if (SHARED_ADDONS.has(name)) assertSharedExternal(outfile, name);
   results.push({ addon: name, package: pkg.name, version: pkg.wb?.addon?.version, outfile, shared: SHARED_ADDONS.has(name) });
 }

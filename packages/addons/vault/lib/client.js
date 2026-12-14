@@ -1648,12 +1648,12 @@ var require_icons2 = __commonJS({
 var require_stepper = __commonJS({
   "wb-shared:stepper"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Astepper \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：stepper 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "stepper")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 stepper\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 stepper，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["stepper"];
@@ -1664,12 +1664,12 @@ var require_stepper = __commonJS({
 var require_staged_dialog = __commonJS({
   "wb-shared:staged-dialog"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Astaged-dialog \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：staged-dialog 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "staged-dialog")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 staged-dialog\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 staged-dialog，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["staged-dialog"];
@@ -1680,12 +1680,12 @@ var require_staged_dialog = __commonJS({
 var require_vault_lock = __commonJS({
   "wb-shared:vault-lock"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Avault-lock \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：vault-lock 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "vault-lock")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 vault-lock\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 vault-lock，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["vault-lock"];
@@ -1696,12 +1696,12 @@ var require_vault_lock = __commonJS({
 var require_filter_checklist_styles = __commonJS({
   "wb-shared:filter-checklist-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Afilter-checklist-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：filter-checklist-styles 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "filter-checklist-styles")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 filter-checklist-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 filter-checklist-styles，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["filter-checklist-styles"];
@@ -1712,12 +1712,12 @@ var require_filter_checklist_styles = __commonJS({
 var require_list_pager = __commonJS({
   "wb-shared:list-pager"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Alist-pager \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：list-pager 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "list-pager")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 list-pager\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 list-pager，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["list-pager"];
@@ -1728,12 +1728,12 @@ var require_list_pager = __commonJS({
 var require_client_base_styles = __commonJS({
   "wb-shared:client-base-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aclient-base-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：client-base-styles 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "client-base-styles")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 client-base-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 client-base-styles，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["client-base-styles"];
@@ -1744,12 +1744,12 @@ var require_client_base_styles = __commonJS({
 var require_icon_label2 = __commonJS({
   "wb-shared:icon-label"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aicon-label \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：icon-label 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "icon-label")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 icon-label\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 icon-label，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["icon-label"];
@@ -1760,12 +1760,12 @@ var require_icon_label2 = __commonJS({
 var require_switch = __commonJS({
   "wb-shared:switch"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aswitch \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：switch 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "switch")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 switch\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 switch，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["switch"];
@@ -1776,12 +1776,12 @@ var require_switch = __commonJS({
 var require_panel_host = __commonJS({
   "wb-shared:panel-host"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Apanel-host \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：panel-host 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "panel-host")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 panel-host\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 panel-host，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["panel-host"];
@@ -1933,7 +1933,7 @@ var require_section_fold = __commonJS({
         else {
           meta = h("span", { className: "wbfold-meta" }, [
             props.hint ? h("span", { className: "wbfold-hint", key: "hint", title: typeof props.hint === "string" ? props.hint : void 0 }, props.hint) : null,
-            h("span", { className: "wbfold-count", key: "count", "aria-label": (props.countLabel || "\u6761\u6570") + " " + props.count }, String(props.count))
+            h("span", { className: "wbfold-count", key: "count", "aria-label": (props.countLabel || "条数") + " " + props.count }, String(props.count))
           ]);
         }
         return h(D.Disclosure, {
@@ -1969,12 +1969,12 @@ var require_section_fold = __commonJS({
 var require_sticky_bar = __commonJS({
   "wb-shared:sticky-bar"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Asticky-bar \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：sticky-bar 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "sticky-bar")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 sticky-bar\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 sticky-bar，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["sticky-bar"];
@@ -1985,12 +1985,12 @@ var require_sticky_bar = __commonJS({
 var require_quick_menu = __commonJS({
   "wb-shared:quick-menu"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aquick-menu \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：quick-menu 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "quick-menu")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 quick-menu\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 quick-menu，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["quick-menu"];
@@ -2380,9 +2380,9 @@ var require_view_props = __commonJS({
       return lang === "en" ? "en" : LANG_FALLBACK;
     }
     module2.exports = function createWithProps(h, React, Slot) {
-      if (typeof h !== "function") throw new TypeError("view-props: h \u5FC5\u987B\u662F\u51FD\u6570\uFF0C\u6CE8\u518C\u58F3\u5E94\u4F20\u5404\u81EA\u7684 h");
+      if (typeof h !== "function") throw new TypeError("view-props: h 必须是函数，注册壳应传各自的 h");
       return function withProps(Inner, title) {
-        if (typeof Inner !== "function") throw new TypeError("view-props: Inner \u5FC5\u987B\u662F\u7EC4\u4EF6\u51FD\u6570");
+        if (typeof Inner !== "function") throw new TypeError("view-props: Inner 必须是组件函数");
         function Wrapped(props) {
           var p = props || {};
           var next = Object.assign({}, p, {
@@ -2406,12 +2406,12 @@ var require_view_props = __commonJS({
 var require_inject_styles = __commonJS({
   "wb-shared:inject-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Ainject-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：inject-styles 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "inject-styles")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 inject-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 inject-styles，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["inject-styles"];
@@ -2422,12 +2422,12 @@ var require_inject_styles = __commonJS({
 var require_client_common = __commonJS({
   "wb-shared:client-common"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aclient-common \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：client-common 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "client-common")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 client-common\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 client-common，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["client-common"];
@@ -2475,12 +2475,12 @@ var require_notice = __commonJS({
 var require_dropdown_select = __commonJS({
   "wb-shared:dropdown-select"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adropdown-select \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：dropdown-select 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "dropdown-select")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 dropdown-select\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 dropdown-select，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["dropdown-select"];
@@ -2571,7 +2571,7 @@ var require_page = __commonJS({
       var rows = props.rows || [];
       return h(
         "div",
-        { className: "wbv-table-wrap", role: "region", "aria-label": props.label || "\u6570\u636E\u8868", tabIndex: 0 },
+        { className: "wbv-table-wrap", role: "region", "aria-label": props.label || "数据表", tabIndex: 0 },
         h(
           "table",
           { className: "wbv-table" },
@@ -2600,7 +2600,7 @@ var require_page = __commonJS({
             null,
             rows.length ? rows.map(function(row, i) {
               return props.renderRow(row, i);
-            }) : h("tr", null, h("td", { className: "wbv-table-empty", colSpan: cols.length || 1 }, props.empty || "\u6682\u65E0\u6570\u636E"))
+            }) : h("tr", null, h("td", { className: "wbv-table-empty", colSpan: cols.length || 1 }, props.empty || "暂无数据"))
           )
         )
       );
@@ -2683,12 +2683,12 @@ var require_page = __commonJS({
 var require_overlay = __commonJS({
   "wb-shared:overlay"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aoverlay \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：overlay 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "overlay")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 overlay\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 overlay，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["overlay"];
@@ -2731,12 +2731,12 @@ var require_dialog = __commonJS({
             {
               type: "button",
               className: "wbv-icon-btn",
-              "aria-label": props.closeLabel || "\u5173\u95ED",
-              title: props.closeLabel || "\u5173\u95ED",
+              "aria-label": props.closeLabel || "关闭",
+              title: props.closeLabel || "关闭",
               disabled: props.busy,
               onClick: props.onClose
             },
-            Close ? h(Close, { size: Icons.SIZES.inline, strokeWidth: 2, "aria-hidden": true, focusable: false }) : "\xD7"
+            Close ? h(Close, { size: Icons.SIZES.inline, strokeWidth: 2, "aria-hidden": true, focusable: false }) : "×"
           ) : null
         );
       }
@@ -2748,7 +2748,7 @@ var require_dialog = __commonJS({
         {
           h,
           React: props.React,
-          title: props.title || "\u8BF7\u786E\u8BA4",
+          title: props.title || "请确认",
           titleId: props.titleId || "wbv-confirm-title",
           icon: props.icon || (props.primary ? "" : "triangle-alert"),
           onClose: props.busy ? null : props.onCancel,
@@ -2761,7 +2761,7 @@ var require_dialog = __commonJS({
         h(
           "div",
           { className: "wbv-modal-foot" },
-          h("button", { type: "button", className: "wbv-btn", disabled: props.busy, onClick: props.onCancel }, props.cancelText || "\u53D6\u6D88"),
+          h("button", { type: "button", className: "wbv-btn", disabled: props.busy, onClick: props.onCancel }, props.cancelText || "取消"),
           h(
             "button",
             {
@@ -2770,7 +2770,7 @@ var require_dialog = __commonJS({
               disabled: props.busy,
               onClick: props.onConfirm
             },
-            props.busy ? props.busyText || "\u5904\u7406\u4E2D\u2026" : props.confirmText || "\u786E\u8BA4"
+            props.busy ? props.busyText || "处理中…" : props.confirmText || "确认"
           )
         )
       );
@@ -2804,12 +2804,12 @@ var require_dialog = __commonJS({
             {
               type: "button",
               className: "wbv-icon-btn",
-              "aria-label": props.closeLabel || "\u5173\u95ED",
-              title: props.closeLabel || "\u5173\u95ED",
+              "aria-label": props.closeLabel || "关闭",
+              title: props.closeLabel || "关闭",
               disabled: !!props.submitting,
               onClick: props.onClose
             },
-            Close ? h(Close, { size: Icons.SIZES.inline, strokeWidth: 2, "aria-hidden": true, focusable: false }) : "\xD7"
+            Close ? h(Close, { size: Icons.SIZES.inline, strokeWidth: 2, "aria-hidden": true, focusable: false }) : "×"
           ) : null
         );
       },
@@ -2828,12 +2828,12 @@ var require_dialog = __commonJS({
 var require_filter_checklist = __commonJS({
   "wb-shared:filter-checklist"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Afilter-checklist \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：filter-checklist 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "filter-checklist")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 filter-checklist\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 filter-checklist，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["filter-checklist"];
@@ -2922,28 +2922,28 @@ var require_slot_bind_site_groups = __commonJS({
           return {
             id: String(group.id),
             name: String(group.name || group.id),
-            meta: (group.secretCount || 0) + (en ? " secrets" : " \u6761\u51ED\u636E"),
+            meta: (group.secretCount || 0) + (en ? " secrets" : " 条凭据"),
             // 只有凭据集组确实带了自定义颜色才画点；默认 accent 不画，否则一片同色点纯噪声。
             dot: group.color ? String(group.color) : ""
           };
         });
         var body;
         if (state.loading) {
-          body = h(C.Empty, { h, text: en ? "Loading\u2026" : "\u8BFB\u53D6\u4E2D\u2026" });
+          body = h(C.Empty, { h, text: en ? "Loading…" : "读取中…" });
         } else if (!state.groups.length) {
           body = h(Page.EmptyState, {
             h,
-            title: en ? "No credential groups yet" : "\u8FD8\u6CA1\u6709\u51ED\u636E\u96C6\u7EC4",
-            hint: en ? "Create one in the vault's Groups page, then come back to link this site." : "\u5148\u5230\u4FDD\u9669\u7BB1\u300C\u51ED\u636E\u96C6\u7EC4\u300D\u65B0\u5EFA\u51ED\u636E\u96C6\u7EC4\uFF0C\u518D\u56DE\u8FD9\u91CC\u5173\u8054\u672C\u7AD9\u70B9\u3002"
+            title: en ? "No credential groups yet" : "还没有凭据集组",
+            hint: en ? "Create one in the vault's Groups page, then come back to link this site." : "先到保险箱「凭据集组」新建凭据集组，再回这里关联本站点。"
           });
         } else {
           body = h(FilterChecklist, {
             items,
             selected: selectedIds,
-            title: en ? "All groups" : "\u5168\u90E8\u51ED\u636E\u96C6\u7EC4",
+            title: en ? "All groups" : "全部凭据集组",
             total: state.groups.length,
-            selectedText: en ? "Selected" : "\u5DF2\u9009",
-            selectedSuffix: en ? " groups" : " \u4E2A\u51ED\u636E\u96C6\u7EC4",
+            selectedText: en ? "Selected" : "已选",
+            selectedSuffix: en ? " groups" : " 个凭据集组",
             hideClear: true,
             disabledIds: busyS[0] ? [busyS[0]] : [],
             query: queryS[0],
@@ -2956,9 +2956,9 @@ var require_slot_bind_site_groups = __commonJS({
               })[0];
               if (group) toggle(group);
             },
-            searchPlaceholder: en ? "Search group name" : "\u641C\u7D22\u51ED\u636E\u96C6\u7EC4\u540D",
-            emptyText: en ? "No groups" : "\u8FD8\u6CA1\u6709\u51ED\u636E\u96C6\u7EC4",
-            noMatchText: en ? "No matching groups" : "\u6CA1\u6709\u5339\u914D\u7684\u51ED\u636E\u96C6\u7EC4",
+            searchPlaceholder: en ? "Search group name" : "搜索凭据集组名",
+            emptyText: en ? "No groups" : "还没有凭据集组",
+            noMatchText: en ? "No matching groups" : "没有匹配的凭据集组",
             noMoreText: "",
             autoFocus: true
           });
@@ -2970,8 +2970,8 @@ var require_slot_bind_site_groups = __commonJS({
             C.Btn,
             {
               h,
-              title: en ? "Credential groups" : "\u51ED\u636E\u96C6\u7EC4",
-              "aria-label": en ? "Credential groups" : "\u51ED\u636E\u96C6\u7EC4",
+              title: en ? "Credential groups" : "凭据集组",
+              "aria-label": en ? "Credential groups" : "凭据集组",
               className: "wbv-slot-icon",
               onClick: openDialog
             },
@@ -2982,7 +2982,7 @@ var require_slot_bind_site_groups = __commonJS({
             {
               h,
               React,
-              title: (en ? "Credential groups \xB7 " : "\u51ED\u636E\u96C6\u7EC4 \xB7 ") + title,
+              title: (en ? "Credential groups · " : "凭据集组 · ") + title,
               titleId: "wbv-site-groups-title",
               onClose: function() {
                 openS[1](false);
@@ -2994,7 +2994,7 @@ var require_slot_bind_site_groups = __commonJS({
               h(
                 "p",
                 { className: "wbv-modal-sub" },
-                en ? "Checked means linked; unchecking removes the link. Only vault_binding changes, credentials stay untouched." : "\u52FE\u9009\u5373\u5173\u8054\u5230\u8BE5\u51ED\u636E\u96C6\u7EC4\uFF0C\u53D6\u6D88\u52FE\u9009\u5373\u89E3\u9664\uFF1B\u53EA\u6539\u5173\u8054\uFF0C\u4E0D\u52A8\u51ED\u636E\u4E0E\u51ED\u636E\u96C6\u3002"
+                en ? "Checked means linked; unchecking removes the link. Only vault_binding changes, credentials stay untouched." : "勾选即关联到该凭据集组，取消勾选即解除；只改关联，不动凭据与凭据集。"
               ),
               h(N.Notice, { h, kind: "error", text: state.error }),
               body
@@ -3005,11 +3005,11 @@ var require_slot_bind_site_groups = __commonJS({
               h(
                 "span",
                 { className: "wbv-muted wbv-grow" },
-                en ? "Mapping is owned by the vault." : "\u5173\u8054\u7531\u4FDD\u9669\u7BB1\u7EF4\u62A4\uFF0C\u7AD9\u70B9\u8FD9\u91CC\u53EA\u662F\u5165\u53E3\u3002"
+                en ? "Mapping is owned by the vault." : "关联由保险箱维护，站点这里只是入口。"
               ),
               h(C.Btn, { h, onClick: function() {
                 openS[1](false);
-              } }, en ? "Close" : "\u5173\u95ED")
+              } }, en ? "Close" : "关闭")
             )
           ) : null
         );
@@ -3058,8 +3058,8 @@ var require_query = __commonJS({
     }
     function unwrapResult(response, domain, action) {
       if (response && response.ok === false) {
-        var message = response.error || response.message || "\u670D\u52A1\u7AEF\u62D2\u7EDD\u4E86\u8FD9\u6B21\u8C03\u7528";
-        var err = new Error("\u57DF " + domain + " \u7684 action " + action + " \u8C03\u7528\u5931\u8D25\uFF1A" + message);
+        var message = response.error || response.message || "服务端拒绝了这次调用";
+        var err = new Error("域 " + domain + " 的 action " + action + " 调用失败：" + message);
         err.payload = response;
         if (response.code !== void 0) err.code = response.code;
         throw err;
@@ -3148,7 +3148,7 @@ var require_query = __commonJS({
         if (controller) callArgs.push({ signal: controller.signal });
         var started;
         try {
-          if (!entry.api) throw new Error("\u67E5\u8BE2\u5C42\u672A\u7ED1\u5B9A\u5BBF\u4E3B\u7684 api\uFF0C\u65E0\u6CD5\u8C03\u7528 action " + entry.action);
+          if (!entry.api) throw new Error("查询层未绑定宿主的 api，无法调用 action " + entry.action);
           started = Promise.resolve(entry.api.call.apply(entry.api, callArgs));
         } catch (e) {
           started = Promise.reject(e);
@@ -3180,7 +3180,7 @@ var require_query = __commonJS({
         return promise;
       }
       function readableError(e) {
-        if (!e) return "\u67E5\u8BE2\u5931\u8D25";
+        if (!e) return "查询失败";
         if (typeof e === "string") return e;
         return e.message || e.error || String(e);
       }
@@ -3693,15 +3693,15 @@ var require_state = __commonJS({
       }
       function unlockNow() {
         if (now().busy) return;
-        if (!now().pass) return set({ msg: "\u8BF7\u8F93\u5165\u53E3\u4EE4" });
+        if (!now().pass) return set({ msg: "请输入口令" });
         run(function() {
           return C.call(api, "vault.unlock", { passphrase: now().pass });
         });
       }
       function setupNow() {
         if (now().busy) return;
-        if (now().pass.length < 12) return set({ msg: "\u53E3\u4EE4\u81F3\u5C11 12 \u4E2A\u5B57\u7B26" });
-        if (now().pass !== now().pass2) return set({ msg: "\u4E24\u6B21\u8F93\u5165\u4E0D\u4E00\u81F4" });
+        if (now().pass.length < 12) return set({ msg: "口令至少 12 个字符" });
+        if (now().pass !== now().pass2) return set({ msg: "两次输入不一致" });
         run(function() {
           return C.call(api, "vault.setup", { passphrase: now().pass });
         });
@@ -3751,12 +3751,12 @@ var require_state = __commonJS({
 var require_secret_field = __commonJS({
   "wb-shared:secret-field"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Asecret-field \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：secret-field 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "secret-field")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 secret-field\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 secret-field，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["secret-field"];
@@ -3771,7 +3771,7 @@ var require_reset_guide = __commonJS({
     var N = require_notice();
     var SecretField = require_secret_field();
     var SW = require_switch();
-    var PHRASE = "\u91CD\u7F6E\u4FDD\u9669\u7BB1";
+    var PHRASE = "重置保险箱";
     module2.exports = function ResetGuide(props) {
       var h = props.h;
       var C = props.C;
@@ -3802,9 +3802,9 @@ var require_reset_guide = __commonJS({
       }
       function submit() {
         if (busyS[0]) return;
-        if (phraseS[0].trim() !== PHRASE) return msgS[1]("\u8BF7\u624B\u8F93\u786E\u8BA4\u77ED\u8BED\u300C" + PHRASE + "\u300D");
-        if (passS[0].length < 12) return msgS[1]("\u65B0\u53E3\u4EE4\u81F3\u5C11 12 \u4E2A\u5B57\u7B26");
-        if (passS[0] !== pass2S[0]) return msgS[1]("\u4E24\u6B21\u8F93\u5165\u7684\u65B0\u53E3\u4EE4\u4E0D\u4E00\u81F4");
+        if (phraseS[0].trim() !== PHRASE) return msgS[1]("请手输确认短语「" + PHRASE + "」");
+        if (passS[0].length < 12) return msgS[1]("新口令至少 12 个字符");
+        if (passS[0] !== pass2S[0]) return msgS[1]("两次输入的新口令不一致");
         busyS[1](true);
         msgS[1]("");
         C.call(api, "vault.reset", { confirm: PHRASE, passphrase: passS[0], keepSecrets: !clearS[0] }).then(function() {
@@ -3822,17 +3822,17 @@ var require_reset_guide = __commonJS({
       var hint = h(
         "p",
         { className: "wbv-muted wbv-reset-hint" },
-        "\u5FD8\u8BB0\u4E3B\u53E3\u4EE4\u540E\uFF0C\u5DF2\u4FDD\u5B58\u7684\u51ED\u636E\u65E0\u6CD5\u518D\u89E3\u5BC6\u3002",
+        "忘记主口令后，已保存的凭据无法再解密。",
         // 入口写文字而不是「图标 + 长文案」：共享 iconLabel 在按钮里会把长文案视觉隐藏，
         // 只剩一个钥匙图标，用户根本不知道这里能重建。
-        h(C.Btn, { h, kind: "ghost", className: "wbv-forgot", onClick: start, title: "\u5FD8\u8BB0\u4E3B\u53E3\u4EE4\uFF1F" }, "\u5FD8\u8BB0\u4E3B\u53E3\u4EE4\uFF1F")
+        h(C.Btn, { h, kind: "ghost", className: "wbv-forgot", onClick: start, title: "忘记主口令？" }, "忘记主口令？")
       );
       var dialog = !openS[0] ? null : h(
         Dialog,
         {
           h,
           React,
-          title: "\u91CD\u5EFA\u4FDD\u9669\u7BB1",
+          title: "重建保险箱",
           titleId: "wbv-reset-title",
           icon: "shield-alert",
           busy: busyS[0],
@@ -3841,25 +3841,25 @@ var require_reset_guide = __commonJS({
         h(N.Notice, {
           h,
           kind: "warn",
-          text: "\u8FD9\u4F1A\u66F4\u6362\u4E3B\u53E3\u4EE4\u5E76\u91CD\u5EFA\u672C\u673A\u4FDD\u9669\u7BB1\uFF1A\u6CA1\u6709\u5BFC\u51FA\u3001\u6CA1\u6709\u6062\u590D\u7801\uFF1B\u662F\u5426\u540C\u65F6\u6E05\u7A7A\u5DF2\u4FDD\u5B58\u7684\u51ED\u636E\u7531\u4F60\u4E0B\u9762\u7684\u52FE\u9009\u51B3\u5B9A\u3002"
+          text: "这会更换主口令并重建本机保险箱：没有导出、没有恢复码；是否同时清空已保存的凭据由你下面的勾选决定。"
         }),
         h(
           "ul",
           { className: "wbv-guide" },
-          h("li", null, "\u65E7\u5BC6\u6587\u7528\u65E7\u4E3B\u53E3\u4EE4\u5305\u88F9\uFF0C\u5FD8\u8BB0\u53E3\u4EE4\u5C31\u518D\u4E5F\u89E3\u4E0D\u5F00\u2014\u2014\u91CD\u5EFA\u53EA\u662F\u7ED9\u4F60\u4E00\u6761\u91CD\u65B0\u5F00\u59CB\u7684\u8DEF\u3002"),
-          h("li", null, "\u6E05\u7A7A\u53EA\u9488\u5BF9\u8FD9\u4E2A\u4FDD\u9669\u7BB1\u7684\u51ED\u636E\u3001\u51ED\u636E\u96C6\u4E0E\u51ED\u636E\u96C6\u7EC4\uFF0C\u5176\u5B83\u6A21\u5757\u7684\u6570\u636E\u4E0D\u53D7\u5F71\u54CD\u3002"),
-          h("li", null, "\u91CD\u5EFA\u540E\u7ACB\u523B\u751F\u6548\uFF1A\u672C\u673A\u76F4\u63A5\u5C31\u662F\u5DF2\u89E3\u9501\u7684\u7A7A\u4FDD\u9669\u7BB1\uFF0C\u53EF\u4EE5\u9A6C\u4E0A\u5F55\u5165\u65B0\u51ED\u636E\u3002")
+          h("li", null, "旧密文用旧主口令包裹，忘记口令就再也解不开——重建只是给你一条重新开始的路。"),
+          h("li", null, "清空只针对这个保险箱的凭据、凭据集与凭据集组，其它模块的数据不受影响。"),
+          h("li", null, "重建后立刻生效：本机直接就是已解锁的空保险箱，可以马上录入新凭据。")
         ),
         h(
           "div",
           { className: "wbv-form-grid" },
           h(
             C.Field,
-            { h, label: "\u65B0\u4E3B\u53E3\u4EE4\uFF08\u81F3\u5C11 12 \u4F4D\uFF09", hint: "\u7528\u4E8E\u6D3E\u751F\u65B0\u5BC6\u94A5\uFF0C\u8BF7\u81EA\u884C\u59A5\u5584\u4FDD\u5B58" },
+            { h, label: "新主口令（至少 12 位）", hint: "用于派生新密钥，请自行妥善保存" },
             h(SecretField, {
               h,
               autoComplete: "new-password",
-              ariaLabel: "\u65B0\u4E3B\u53E3\u4EE4",
+              ariaLabel: "新主口令",
               value: passS[0],
               show: showS[0],
               onChange: passS[1],
@@ -3870,11 +3870,11 @@ var require_reset_guide = __commonJS({
           ),
           h(
             C.Field,
-            { h, label: "\u786E\u8BA4\u65B0\u4E3B\u53E3\u4EE4" },
+            { h, label: "确认新主口令" },
             h(SecretField, {
               h,
               autoComplete: "new-password",
-              ariaLabel: "\u786E\u8BA4\u65B0\u4E3B\u53E3\u4EE4",
+              ariaLabel: "确认新主口令",
               value: pass2S[0],
               show: show2S[0],
               onChange: pass2S[1],
@@ -3887,14 +3887,14 @@ var require_reset_guide = __commonJS({
             C.Field,
             {
               h,
-              label: "\u65E7\u51ED\u636E\u600E\u4E48\u5904\u7406",
-              hint: clearS[0] ? "\u91CD\u5EFA\u540E\u65E7\u51ED\u636E\u5168\u90E8\u6E05\u7A7A\uFF0C\u4E91\u7AEF\u4E5F\u4F1A\u8DDF\u7740\u5220\u6389\u3002\u82E5\u65B0\u53E3\u4EE4\u6B63\u597D\u8FD8\u80FD\u89E3\u5F00\u539F\u6709\u94A5\u5319\uFF0C\u5219\u7167\u5E38\u4FDD\u7559\u3001\u5185\u5BB9\u53EF\u8BFB\u3002" : "\u65E7\u51ED\u636E\u4E00\u884C\u4E0D\u52A8\uFF1B\u82E5\u65B0\u53E3\u4EE4\u80FD\u89E3\u5F00\u539F\u6709\u94A5\u5319\u5C31\u7167\u5E38\u663E\u793A\uFF0C\u89E3\u4E0D\u5F00\u5219\u6682\u65F6\u8BFB\u4E0D\u51FA\u660E\u6587\u3002"
+              label: "旧凭据怎么处理",
+              hint: clearS[0] ? "重建后旧凭据全部清空，云端也会跟着删掉。若新口令正好还能解开原有钥匙，则照常保留、内容可读。" : "旧凭据一行不动；若新口令能解开原有钥匙就照常显示，解不开则暂时读不出明文。"
             },
             h(SW.Switch, {
               h,
               checked: clearS[0],
-              label: "\u540C\u65F6\u6E05\u7A7A\u91CD\u5EFA\u524D\u7684\u65E7\u51ED\u636E",
-              ariaLabel: "\u540C\u65F6\u6E05\u7A7A\u91CD\u5EFA\u524D\u7684\u65E7\u51ED\u636E",
+              label: "同时清空重建前的旧凭据",
+              ariaLabel: "同时清空重建前的旧凭据",
               onChange: function(next) {
                 clearS[1](next);
               }
@@ -3902,12 +3902,12 @@ var require_reset_guide = __commonJS({
           ),
           h(
             C.Field,
-            { h, label: "\u786E\u8BA4\u77ED\u8BED", hint: "\u624B\u8F93\u300C" + PHRASE + "\u300D\u4EE5\u786E\u8BA4\u4F60\u7406\u89E3\u540E\u679C" },
+            { h, label: "确认短语", hint: "手输「" + PHRASE + "」以确认你理解后果" },
             h("input", {
               className: "wbv-input",
               type: "text",
               autoComplete: "off",
-              "aria-label": "\u786E\u8BA4\u77ED\u8BED",
+              "aria-label": "确认短语",
               placeholder: PHRASE,
               value: phraseS[0],
               onChange: function(e) {
@@ -3920,14 +3920,14 @@ var require_reset_guide = __commonJS({
         h(
           "div",
           { className: "wbv-modal-foot" },
-          h("span", { className: "wbv-grow wbv-muted" }, "\u6309\u94AE\u8981\u7B49\u4E09\u4E2A\u8F93\u5165\u6846\u90FD\u586B\u5BF9\u624D\u4F1A\u53D8\u53EF\u7528\u3002"),
-          h(C.Btn, { h, disabled: busyS[0], onClick: close }, "\u53D6\u6D88"),
+          h("span", { className: "wbv-grow wbv-muted" }, "按钮要等三个输入框都填对才会变可用。"),
+          h(C.Btn, { h, disabled: busyS[0], onClick: close }, "取消"),
           // 破坏性按钮直接写文字：共享 iconLabel 在按钮里会把长文案视觉隐藏，
           // 只剩一个图标的小方块，既看不出要做什么，也容易误点。
           h(
             C.Btn,
             { h, kind: "danger", disabled: !ready, onClick: submit },
-            busyS[0] ? "\u91CD\u5EFA\u4E2D\u2026" : "\u91CD\u5EFA\u4FDD\u9669\u7BB1"
+            busyS[0] ? "重建中…" : "重建保险箱"
           )
         )
       );
@@ -3940,12 +3940,12 @@ var require_reset_guide = __commonJS({
 var require_disclosure2 = __commonJS({
   "wb-shared:disclosure"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adisclosure \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：disclosure 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "disclosure")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 disclosure\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 disclosure，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["disclosure"];
@@ -3977,8 +3977,8 @@ var require_parts = __commonJS({
       return h(
         "div",
         { className: "wbv" },
-        renderHead(M, "\u6B63\u5728\u8BFB\u53D6\u4FDD\u9669\u7BB1\u72B6\u6001\u2026", null),
-        h(C.Empty, { h, text: "\u6B63\u5728\u8BFB\u53D6\u4FDD\u9669\u7BB1\u72B6\u6001\u2026" })
+        renderHead(M, "正在读取保险箱状态…", null),
+        h(C.Empty, { h, text: "正在读取保险箱状态…" })
       );
     }
     function renderError(M) {
@@ -3986,8 +3986,8 @@ var require_parts = __commonJS({
       return h(
         "div",
         { className: "wbv" },
-        renderHead(M, "\u8BFB\u53D6\u72B6\u6001\u5931\u8D25\uFF0C\u53EF\u4EE5\u91CD\u8BD5\uFF1B\u53E3\u4EE4\u4E0E\u51ED\u636E\u4E0D\u4F1A\u56E0\u6B64\u4E22\u5931\u3002", [
-          h(C.Btn, { h, key: "retry", onClick: M.refresh }, iconLabel(h, Refresh, "\u91CD\u8BD5", { short: true }))
+        renderHead(M, "读取状态失败，可以重试；口令与凭据不会因此丢失。", [
+          h(C.Btn, { h, key: "retry", onClick: M.refresh }, iconLabel(h, Refresh, "重试", { short: true }))
         ]),
         h(N.Notice, { h, kind: "error", text: M.error })
       );
@@ -3998,23 +3998,23 @@ var require_parts = __commonJS({
       return h(
         "div",
         { className: "wbv" },
-        renderHead(M, "\u53E3\u4EE4\u53EA\u7528\u4E8E\u6D3E\u751F\u5BC6\u94A5\uFF0C\u4E0D\u4F1A\u843D\u5E93\uFF1B\u5FD8\u8BB0\u53E3\u4EE4\u65E0\u6CD5\u6062\u590D\u5DF2\u4FDD\u5B58\u7684\u51ED\u636E\u3002", [
-          h(C.Pill, { h, kind: "warn", key: "state" }, "\u5C1A\u672A\u521D\u59CB\u5316")
+        renderHead(M, "口令只用于派生密钥，不会落库；忘记口令无法恢复已保存的凭据。", [
+          h(C.Pill, { h, kind: "warn", key: "state" }, "尚未初始化")
         ]),
-        h(N.Notice, { h, kind: "info", text: "\u4E3B\u53E3\u4EE4\u662F\u4FDD\u9669\u7BB1\u552F\u4E00\u7684\u94A5\u5319\uFF1A\u4E0D\u843D\u5E93\u3001\u4E0D\u4E0A\u4E91\uFF0C\u5FD8\u8BB0\u540E\u65E0\u6CD5\u6062\u590D\u5DF2\u4FDD\u5B58\u7684\u51ED\u636E\uFF1B\u521B\u5EFA\u540E\u8BF7\u5728\u6240\u6709\u8BBE\u5907\u4E0A\u4F7F\u7528\u540C\u4E00\u4E2A\u4E3B\u53E3\u4EE4\u3002" }),
+        h(N.Notice, { h, kind: "info", text: "主口令是保险箱唯一的钥匙：不落库、不上云，忘记后无法恢复已保存的凭据；创建后请在所有设备上使用同一个主口令。" }),
         h(
           P.Card,
-          { h, title: "\u521B\u5EFA\u4FDD\u9669\u7BB1", icon: ShieldPlus2 },
+          { h, title: "创建保险箱", icon: ShieldPlus2 },
           h(
             "div",
             { className: "wbv-form-grid", ref: M.setupBox },
             h(
               C.Field,
-              { h, label: "\u4E3B\u53E3\u4EE4\uFF08\u81F3\u5C11 12 \u4F4D\uFF09", hint: "\u7528\u4E8E\u6D3E\u751F\u5BC6\u94A5\uFF0C\u8BF7\u81EA\u884C\u59A5\u5584\u4FDD\u5B58" },
+              { h, label: "主口令（至少 12 位）", hint: "用于派生密钥，请自行妥善保存" },
               h(SecretField, {
                 h,
                 autoComplete: "new-password",
-                ariaLabel: "\u4E3B\u53E3\u4EE4",
+                ariaLabel: "主口令",
                 value: snap.pass,
                 show: snap.showMain,
                 onChange: M.setPass,
@@ -4026,18 +4026,18 @@ var require_parts = __commonJS({
                   if (!M.enterPressed(e)) return;
                   e.preventDefault();
                   var box = M.setupBox.current;
-                  var next = box && box.querySelector ? box.querySelector('input[aria-label="\u786E\u8BA4\u53E3\u4EE4"]') : null;
+                  var next = box && box.querySelector ? box.querySelector('input[aria-label="确认口令"]') : null;
                   if (next && next.focus) next.focus();
                 }
               })
             ),
             h(
               C.Field,
-              { h, label: "\u786E\u8BA4\u53E3\u4EE4" },
+              { h, label: "确认口令" },
               h(SecretField, {
                 h,
                 autoComplete: "new-password",
-                ariaLabel: "\u786E\u8BA4\u53E3\u4EE4",
+                ariaLabel: "确认口令",
                 value: snap.pass2,
                 show: snap.showConfirm,
                 onChange: M.setPass2,
@@ -4060,7 +4060,7 @@ var require_parts = __commonJS({
             h(
               C.Btn,
               { h, kind: "primary", disabled: snap.busy, onClick: M.setupNow },
-              iconLabel(h, ShieldPlus2, snap.busy ? "\u521D\u59CB\u5316\u4E2D\u2026" : "\u521B\u5EFA\u4FDD\u9669\u7BB1", { short: true })
+              iconLabel(h, ShieldPlus2, snap.busy ? "初始化中…" : "创建保险箱", { short: true })
             )
           )
         )
@@ -4073,22 +4073,22 @@ var require_parts = __commonJS({
         "div",
         { className: "wbv wbv-lock-screen" },
         h("div", { className: "wbv-lock-shape", "aria-hidden": true }, h(Unlock, { size: 28 })),
-        h("h2", { className: "wbv-lock-title" }, "\u4FDD\u9669\u7BB1\u5DF2\u9501\u5B9A"),
+        h("h2", { className: "wbv-lock-title" }, "保险箱已锁定"),
         h(
           "p",
           { className: "wbv-lock-hint" },
-          "\u8F93\u5165\u4E3B\u53E3\u4EE4\u89E3\u9501\u3002\u89E3\u9501\u72B6\u6001\u53EA\u4FDD\u5B58\u5728\u5F53\u524D\u8FDB\u7A0B\u5185\u5B58\uFF0C\u7A7A\u95F2\u8D85\u65F6\u4F1A\u81EA\u52A8\u9501\u5B9A\u3002"
+          "输入主口令解锁。解锁状态只保存在当前进程内存，空闲超时会自动锁定。"
         ),
         h(
           "div",
           { className: "wbv-form-grid" },
           h(
             C.Field,
-            { h, label: "\u4E3B\u53E3\u4EE4" },
+            { h, label: "主口令" },
             h(SecretField, {
               h,
               autoComplete: "current-password",
-              ariaLabel: "\u4E3B\u53E3\u4EE4",
+              ariaLabel: "主口令",
               value: snap.pass,
               show: snap.showUnlock,
               onChange: M.setPass,
@@ -4108,11 +4108,11 @@ var require_parts = __commonJS({
         h(
           "div",
           { className: "wbv-form-actions wbv-lock-foot" },
-          h("span", { className: "wbv-grow wbv-muted" }, "\u8FDE\u7EED\u5931\u8D25 5 \u6B21\u4F1A\u9501\u5B9A 5 \u5206\u949F\uFF1B\u4E3B\u53E3\u4EE4\u4E0E\u5176\u5B83\u8BBE\u5907\u4E0D\u4E00\u81F4\u65F6\u540C\u6837\u62A5\u300C\u53E3\u4EE4\u9519\u8BEF\u300D\u3002"),
+          h("span", { className: "wbv-grow wbv-muted" }, "连续失败 5 次会锁定 5 分钟；主口令与其它设备不一致时同样报「口令错误」。"),
           h(
             C.Btn,
             { h, kind: "primary", disabled: snap.busy, onClick: M.unlockNow },
-            iconLabel(h, Unlock, snap.busy ? "\u89E3\u9501\u4E2D\u2026" : "\u89E3\u9501", { short: true })
+            iconLabel(h, Unlock, snap.busy ? "解锁中…" : "解锁", { short: true })
           )
         ),
         h(ResetGuide, { h, C, api: M.api, React: M.React, onDone: M.refresh })
@@ -4124,21 +4124,21 @@ var require_parts = __commonJS({
       return h(
         "div",
         { className: "wbv-stats" + (half ? " wbv-stats-half" : "") },
-        h(P.Stat, { h, icon: GLYPHS2["key-round"], label: "\u51ED\u636E\u6570\u91CF", value: status.secretCount || 0 }),
-        h(P.Stat, { h, icon: GLYPHS2["folder"], label: "\u51ED\u636E\u96C6\u7EC4\u6570\u91CF", value: status.groupCount || 0 }),
-        h(P.Stat, { h, icon: GLYPHS2["hash"], label: "\u4E3B\u53E3\u4EE4\u6307\u7EB9", value: status.passphraseHint || "\u2014", hint: "\u5404\u8BBE\u5907\u663E\u793A\u4E00\u81F4\u5373\u540C\u4E00\u4E2A\u4E3B\u53E3\u4EE4" }),
-        h(P.Stat, { h, icon: GLYPHS2["history"], label: "\u4E0A\u6B21\u89E3\u9501", value: C.fmtTime(status.lastUnlockAt, M.lang) })
+        h(P.Stat, { h, icon: GLYPHS2["key-round"], label: "凭据数量", value: status.secretCount || 0 }),
+        h(P.Stat, { h, icon: GLYPHS2["folder"], label: "凭据集组数量", value: status.groupCount || 0 }),
+        h(P.Stat, { h, icon: GLYPHS2["hash"], label: "主口令指纹", value: status.passphraseHint || "—", hint: "各设备显示一致即同一个主口令" }),
+        h(P.Stat, { h, icon: GLYPHS2["history"], label: "上次解锁", value: C.fmtTime(status.lastUnlockAt, M.lang) })
       );
     }
-    var FINGERPRINT_SUB = "\u7531\u4E3B\u53E3\u4EE4\u6D3E\u751F\uFF0C\u7528\u6765\u6838\u5BF9\u5404\u8BBE\u5907\u662F\u5426\u540C\u4E00\u4E2A\u53E3\u4EE4\uFF1Bagent \u53EA\u80FD\u770B\u5230\u540D\u79F0\u548C\u5907\u6CE8\uFF0C\u67E5\u770B\u660E\u6587\u5FC5\u987B\u7531\u4F60\u5728\u754C\u9762\u4E0A\u64CD\u4F5C\u3002";
+    var FINGERPRINT_SUB = "由主口令派生，用来核对各设备是否同一个口令；agent 只能看到名称和备注，查看明文必须由你在界面上操作。";
     function renderFingerprint(M, folded) {
       var h = M.h;
-      var hint = M.status.passphraseHint || "\u2014";
-      if (!folded) return h(N.Notice, { h, kind: "info", text: "\u4E3B\u53E3\u4EE4\u6307\u7EB9 " + hint + "\uFF1A" + FINGERPRINT_SUB });
+      var hint = M.status.passphraseHint || "—";
+      if (!folded) return h(N.Notice, { h, kind: "info", text: "主口令指纹 " + hint + "：" + FINGERPRINT_SUB });
       var D = createDisclosure(M.React && M.React.createElement ? M.React : { createElement: h });
       return h(
         D.Disclosure,
-        { title: "\u4E3B\u53E3\u4EE4\u6307\u7EB9\u8BF4\u660E", meta: hint },
+        { title: "主口令指纹说明", meta: hint },
         h("div", { className: "wbv-muted" }, FINGERPRINT_SUB)
       );
     }
@@ -4149,7 +4149,7 @@ var require_parts = __commonJS({
       return h(N.Notice, {
         h,
         kind: "warn",
-        text: "\u7559\u6709 " + (M.status.secretCount || 0) + " \u6761\u91CD\u5EFA\u524D\u7684\u51ED\u636E\uFF08\u65E7\u53E3\u4EE4\u6307\u7EB9 " + (legacy.passphraseHint || "\u2014") + "\uFF09\uFF0C\u5F53\u524D\u4E3B\u53E3\u4EE4\u89E3\u4E0D\u5F00\u5B83\u4EEC\uFF1B\u5B83\u4EEC\u7684\u660E\u6587\u8981\u7B49\u7528\u5F53\u65F6\u7684\u4E3B\u53E3\u4EE4\u91CD\u5EFA\u65F6\u624D\u8BFB\u5F97\u51FA\u6765\u3002"
+        text: "留有 " + (M.status.secretCount || 0) + " 条重建前的凭据（旧口令指纹 " + (legacy.passphraseHint || "—") + "），当前主口令解不开它们；它们的明文要等用当时的主口令重建时才读得出来。"
       });
     }
     function renderMsg(M) {
@@ -4189,8 +4189,8 @@ var require_wide = __commonJS({
       return h(
         "div",
         { className: "wbv" },
-        Parts.renderHead(M, "\u660E\u6587\u53EA\u5728\u672C\u673A\u89E3\u9501\u540E\u53EF\u89C1\uFF1B\u4E0B\u65B9\u662F\u6982\u51B5\u4E0E\u5FEB\u6377\u64CD\u4F5C\u3002", [
-          h(C.Pill, { h, kind: "ok", key: "state" }, iconLabel(h, GLYPHS2["lock-open"], "\u5DF2\u89E3\u9501")),
+        Parts.renderHead(M, "明文只在本机解锁后可见；下方是概况与快捷操作。", [
+          h(C.Pill, { h, kind: "ok", key: "state" }, iconLabel(h, GLYPHS2["lock-open"], "已解锁")),
           h(
             C.Btn,
             { h, key: "lock", onClick: function() {
@@ -4198,7 +4198,7 @@ var require_wide = __commonJS({
                 return C.call(M.api, "vault.lock");
               });
             } },
-            iconLabel(h, GLYPHS2["lock"], "\u7ACB\u5373\u9501\u5B9A", { short: true })
+            iconLabel(h, GLYPHS2["lock"], "立即锁定", { short: true })
           )
         ]),
         Parts.renderStats(M, false),
@@ -4238,7 +4238,7 @@ var require_compact = __commonJS({
         "div",
         { className: "wbv" },
         Parts.renderHead(M, null, [
-          h(C.Pill, { h, kind: "ok", key: "state" }, iconLabel(h, GLYPHS2["lock-open"], "\u5DF2\u89E3\u9501")),
+          h(C.Pill, { h, kind: "ok", key: "state" }, iconLabel(h, GLYPHS2["lock-open"], "已解锁")),
           h(
             C.Btn,
             { h, key: "lock", onClick: function() {
@@ -4246,7 +4246,7 @@ var require_compact = __commonJS({
                 return C.call(M.api, "vault.lock");
               });
             } },
-            iconLabel(h, GLYPHS2["lock"], "\u7ACB\u5373\u9501\u5B9A", { short: true })
+            iconLabel(h, GLYPHS2["lock"], "立即锁定", { short: true })
           )
         ]),
         Parts.renderStats(M, true),
@@ -4278,7 +4278,7 @@ var require_narrow = __commonJS({
         "div",
         { className: "wbv" },
         Parts.renderHead(M, null, [
-          h(C.Pill, { h, kind: "ok", key: "state" }, iconLabel(h, GLYPHS2["lock-open"], "\u5DF2\u89E3\u9501")),
+          h(C.Pill, { h, kind: "ok", key: "state" }, iconLabel(h, GLYPHS2["lock-open"], "已解锁")),
           h(
             C.Btn,
             { h, key: "lock", onClick: function() {
@@ -4286,7 +4286,7 @@ var require_narrow = __commonJS({
                 return C.call(M.api, "vault.lock");
               });
             } },
-            iconLabel(h, GLYPHS2["lock"], "\u7ACB\u5373\u9501\u5B9A", { short: true })
+            iconLabel(h, GLYPHS2["lock"], "立即锁定", { short: true })
           )
         ]),
         Parts.renderStats(M, true),
@@ -4304,14 +4304,14 @@ var require_kinds = __commonJS({
     "use strict";
     var Icons = require_icons2();
     var KIND_LABEL = {
-      password: "\u5BC6\u7801",
-      account: "\u8D26\u53F7",
-      phone: "\u624B\u673A\u53F7",
-      id_card: "\u8EAB\u4EFD\u8BC1\u53F7",
+      password: "密码",
+      account: "账号",
+      phone: "手机号",
+      id_card: "身份证号",
       token: "Token | Key",
-      app_password: "\u6388\u6743\u7801",
-      text: "\u6587\u672C",
-      other: "\u5176\u5B83"
+      app_password: "授权码",
+      text: "文本",
+      other: "其它"
     };
     var KIND_ICON = {
       password: "key-round",
@@ -4389,7 +4389,7 @@ var require_kinds = __commonJS({
     }
     function kindChecks(hh, selected, onToggle, label) {
       var picked = selected || [];
-      return hh("div", { className: "wbv-check-list", role: "group", "aria-label": label || "\u51ED\u636E\u7C7B\u578B\uFF08\u53EF\u591A\u9009\uFF09" }, CREATABLE_KINDS.map(function(kind) {
+      return hh("div", { className: "wbv-check-list", role: "group", "aria-label": label || "凭据类型（可多选）" }, CREATABLE_KINDS.map(function(kind) {
         return hh(
           "label",
           { key: kind, className: "wbv-check" },
@@ -4433,9 +4433,9 @@ var require_lock = __commonJS({
     var L = require_vault_lock().create({
       prefix: "wbv",
       Icon: require_icons2().ICONS.lock,
-      title: { zh: "\u4FDD\u9669\u7BB1\u5DF2\u9501\u5B9A", en: "Vault is locked" },
+      title: { zh: "保险箱已锁定", en: "Vault is locked" },
       hint: {
-        zh: "\u8BF7\u5148\u5728\u300C\u4FDD\u9669\u7BB1\u300D\u9875\u89E3\u9501\uFF1B\u89E3\u9501\u540E\u672C\u9875\u4F1A\u81EA\u52A8\u6062\u590D\u5217\u8868\u4E0E\u8BE6\u60C5\u3002",
+        zh: "请先在「保险箱」页解锁；解锁后本页会自动恢复列表与详情。",
         en: "Unlock it on the Vault page first; this page recovers automatically once unlocked."
       }
     });
@@ -4446,8 +4446,8 @@ var require_lock = __commonJS({
       var h = props.h;
       var React = props.React;
       var api = props.api;
-      var label = props.title || "\u4FDD\u9669\u7BB1\u5DF2\u9501\u5B9A";
-      var hint = props.hint || "\u8F93\u5165\u4E3B\u53E3\u4EE4\u89E3\u9501\u3002\u89E3\u9501\u72B6\u6001\u53EA\u4FDD\u5B58\u5728\u5F53\u524D\u8FDB\u7A0B\u5185\u5B58\uFF0C\u7A7A\u95F2\u8D85\u65F6\u4F1A\u81EA\u52A8\u9501\u5B9A\u3002";
+      var label = props.title || "保险箱已锁定";
+      var hint = props.hint || "输入主口令解锁。解锁状态只保存在当前进程内存，空闲超时会自动锁定。";
       var valueS = React.useState("");
       var showS = React.useState(false);
       var busyS = React.useState(false);
@@ -4480,14 +4480,14 @@ var require_lock = __commonJS({
           },
           h(
             C.Field,
-            { h, label: "\u4E3B\u53E3\u4EE4" },
+            { h, label: "主口令" },
             h(SecretField, {
               h,
               show: showS[0],
               value: valueS[0],
               autoFocus: true,
               autoComplete: "current-password",
-              placeholder: "\u8F93\u5165\u4E3B\u53E3\u4EE4",
+              placeholder: "输入主口令",
               onChange: function(v) {
                 valueS[1](v);
               },
@@ -4499,7 +4499,7 @@ var require_lock = __commonJS({
           h(
             "div",
             { className: "wbv-gate-foot" },
-            h(C.Btn, { h, kind: "primary", type: "submit" }, busyS[0] ? "\u89E3\u9501\u4E2D\u2026" : "\u89E3\u9501")
+            h(C.Btn, { h, kind: "primary", type: "submit" }, busyS[0] ? "解锁中…" : "解锁")
           )
         )
       );
@@ -4595,7 +4595,7 @@ var require_ask_passphrase = __commonJS({
         {
           h,
           React: props.React,
-          title: props.title || "\u8F93\u5165\u4E3B\u53E3\u4EE4",
+          title: props.title || "输入主口令",
           titleId: "wbv-ask-passphrase-title",
           icon: "lock-keyhole",
           onClose: props.busy ? null : props.onCancel,
@@ -4611,7 +4611,7 @@ var require_ask_passphrase = __commonJS({
           { className: "wbv-modal-body" },
           h(
             C.Field,
-            { h, label: props.label || "\u4E3B\u53E3\u4EE4" },
+            { h, label: props.label || "主口令" },
             h(SecretField, {
               h,
               autoFocus: true,
@@ -4619,7 +4619,7 @@ var require_ask_passphrase = __commonJS({
               value: props.value,
               disabled: props.busy,
               show: props.show,
-              ariaLabel: props.label || "\u4E3B\u53E3\u4EE4",
+              ariaLabel: props.label || "主口令",
               onChange: props.onChange,
               onToggle: props.onToggle,
               onKeyDown: function(e) {
@@ -4632,8 +4632,8 @@ var require_ask_passphrase = __commonJS({
         h(
           "div",
           { className: "wbv-modal-foot" },
-          h(C.Btn, { h, disabled: props.busy, onClick: props.onCancel }, "\u53D6\u6D88"),
-          h(C.Btn, { h, kind: "primary", disabled: props.busy || !props.value, onClick: props.onConfirm }, props.busy ? "\u5904\u7406\u4E2D\u2026" : "\u786E\u8BA4")
+          h(C.Btn, { h, disabled: props.busy, onClick: props.onCancel }, "取消"),
+          h(C.Btn, { h, kind: "primary", disabled: props.busy || !props.value, onClick: props.onConfirm }, props.busy ? "处理中…" : "确认")
         )
       );
     };
@@ -4644,12 +4644,12 @@ var require_ask_passphrase = __commonJS({
 var require_config_client = __commonJS({
   "wb-shared:config-client"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aconfig-client \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：config-client 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "config-client")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 config-client\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 config-client，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["config-client"];
@@ -4758,8 +4758,8 @@ var require_reveal = __commonJS({
         noteRef.current = "";
         if (stage) stage.close(REVEAL_ID);
         if (cur && cur.copied) clearClipboardQuiet();
-        if (reason === "auto") onNotice("\u660E\u6587\u5DF2\u81EA\u52A8\u9690\u85CF\u3002");
-        else if (reason === "background") onNotice("\u5207\u6362\u5230\u540E\u53F0\uFF0C\u660E\u6587\u5DF2\u6536\u56DE\u3002");
+        if (reason === "auto") onNotice("明文已自动隐藏。");
+        else if (reason === "background") onNotice("切换到后台，明文已收回。");
         var trigger = triggerRef.current;
         triggerRef.current = null;
         if (reason !== "lock" && trigger && typeof trigger.focus === "function") {
@@ -4782,22 +4782,22 @@ var require_reveal = __commonJS({
         if (!cur) return;
         var clip = clipApi();
         if (!clip) {
-          setNote("\u5F53\u524D\u73AF\u5883\u6CA1\u6709\u526A\u8D34\u677F\u6743\u9650\uFF0C\u8BF7\u624B\u52A8\u9009\u4E2D\u590D\u5236\u3002");
+          setNote("当前环境没有剪贴板权限，请手动选中复制。");
           return;
         }
         Promise.resolve(clip.writeText(cur.secret)).then(function() {
           if (!openRef.current) return;
           openRef.current = Object.assign({}, openRef.current, { copied: true });
           revealS[1](openRef.current);
-          setNote("\u5DF2\u590D\u5236\uFF0C\u7528\u5B8C\u8BF7\u70B9\u300C\u6E05\u7A7A\u526A\u8D34\u677F\u300D\u3002");
+          setNote("已复制，用完请点「清空剪贴板」。");
         }, function() {
-          setNote("\u590D\u5236\u5931\u8D25\uFF0C\u8BF7\u624B\u52A8\u9009\u4E2D\u590D\u5236\u3002");
+          setNote("复制失败，请手动选中复制。");
         });
       }
       function clearClipboard() {
         var clip = clipApi();
         if (!clip) {
-          setNote("\u5F53\u524D\u73AF\u5883\u6CA1\u6709\u526A\u8D34\u677F\u6743\u9650\uFF0C\u65E0\u6CD5\u6E05\u7A7A\u3002");
+          setNote("当前环境没有剪贴板权限，无法清空。");
           return;
         }
         Promise.resolve(clip.writeText("")).then(function() {
@@ -4805,9 +4805,9 @@ var require_reveal = __commonJS({
             openRef.current = Object.assign({}, openRef.current, { copied: false });
             revealS[1](openRef.current);
           }
-          setNote("\u526A\u8D34\u677F\u5DF2\u6E05\u7A7A\u3002");
+          setNote("剪贴板已清空。");
         }, function() {
-          setNote("\u6E05\u7A7A\u5931\u8D25\uFF0C\u8BF7\u590D\u5236\u4E00\u6BB5\u65E0\u5173\u6587\u672C\u8986\u76D6\u3002");
+          setNote("清空失败，请复制一段无关文本覆盖。");
         });
       }
       function renderBar() {
@@ -4817,9 +4817,9 @@ var require_reveal = __commonJS({
           h(
             "span",
             { className: "wbv-reveal-count", role: "status", "aria-live": "polite" },
-            "\u660E\u6587\u5C06\u5728 " + leftRef.current + " \u79D2\u540E\u81EA\u52A8\u9690\u85CF"
+            "明文将在 " + leftRef.current + " 秒后自动隐藏"
           ),
-          h(C.Btn, { h, kind: "ghost", onClick: extend }, "\u7EE7\u7EED\u663E\u793A")
+          h(C.Btn, { h, kind: "ghost", onClick: extend }, "继续显示")
         );
       }
       function renderBody() {
@@ -4829,13 +4829,13 @@ var require_reveal = __commonJS({
           "div",
           { className: "wbv-reveal" },
           renderBar(),
-          h("div", { className: "wbv-secret", tabIndex: 0, "aria-label": "\u51ED\u636E\u660E\u6587" }, cur.secret),
+          h("div", { className: "wbv-secret", tabIndex: 0, "aria-label": "凭据明文" }, cur.secret),
           h(N.Notice, {
             h,
             kind: "warn",
-            text: "\u660E\u6587\u663E\u793A\u5728\u5C4F\u5E55\u4E0A\u65F6\uFF0C\u907F\u514D\u622A\u5C4F\u6216\u5171\u4EAB\u5C4F\u5E55\uFF1B\u5173\u95ED\u5F39\u5C42\u5373\u6E05\u7A7A\u3002"
+            text: "明文显示在屏幕上时，避免截屏或共享屏幕；关闭弹层即清空。"
           }),
-          h("p", { className: "wbv-reveal-note", role: "status" }, noteRef.current || "\u660E\u6587\u4E0D\u4F1A\u5199\u5165\u65E5\u5FD7\uFF0C\u4E5F\u4E0D\u4F1A\u8FDB URL\u3002")
+          h("p", { className: "wbv-reveal-note", role: "status" }, noteRef.current || "明文不会写入日志，也不会进 URL。")
         );
       }
       function renderFoot() {
@@ -4843,19 +4843,19 @@ var require_reveal = __commonJS({
         return h(
           "div",
           { className: "wbv-modal-foot" },
-          h(C.Btn, { h, onClick: copy }, "\u590D\u5236"),
-          h(C.Btn, { h, onClick: clearClipboard }, "\u6E05\u7A7A\u526A\u8D34\u677F"),
+          h(C.Btn, { h, onClick: copy }, "复制"),
+          h(C.Btn, { h, onClick: clearClipboard }, "清空剪贴板"),
           h("span", { className: "wbv-grow" }),
-          h(C.Btn, { h, kind: "primary", onClick: closeReveal }, "\u5173\u95ED")
+          h(C.Btn, { h, kind: "primary", onClick: closeReveal }, "关闭")
         );
       }
       function openPanel() {
         stage.open({
           id: REVEAL_ID,
           kind: ctx.narrow ? "bottom" : "dialog",
-          title: "\u51ED\u636E\u660E\u6587 \xB7 " + (openRef.current ? openRef.current.name : ""),
+          title: "凭据明文 · " + (openRef.current ? openRef.current.name : ""),
           dismissible: true,
-          maskLabel: "\u5173\u95ED\u660E\u6587",
+          maskLabel: "关闭明文",
           render: renderBody,
           footer: renderFoot
         });
@@ -4878,12 +4878,12 @@ var require_reveal = __commonJS({
           if (isLockedText(text)) {
             if (onLocked) {
               onLocked(text);
-              onNotice("\u4FDD\u9669\u7BB1\u5DF2\u9501\u5B9A\uFF0C\u8BF7\u5148\u89E3\u9501\u3002");
+              onNotice("保险箱已锁定，请先解锁。");
               return;
             }
             if (!retried) {
               pendingS[1]({ id: row.id, name: row.name, retried: true });
-              unlockS[1]({ value: "", busy: false, error: "\u4FDD\u9669\u7BB1\u5DF2\u9501\u5B9A\uFF0C\u8F93\u5165\u4E3B\u53E3\u4EE4\u540E\u4F1A\u81EA\u52A8\u7EE7\u7EED\u67E5\u770B\u3002", show: false });
+              unlockS[1]({ value: "", busy: false, error: "保险箱已锁定，输入主口令后会自动继续查看。", show: false });
               return;
             }
           }
@@ -4924,7 +4924,7 @@ var require_reveal = __commonJS({
         overlay = h(Dialog, {
           h,
           React,
-          title: "\u51ED\u636E\u660E\u6587 \xB7 " + revealS[0].name,
+          title: "凭据明文 · " + revealS[0].name,
           titleId: "wbv-reveal-title",
           onClose: closeReveal
         }, h("div", { className: "wbv-modal-body" }, renderBody()), renderFoot());
@@ -4936,9 +4936,9 @@ var require_reveal = __commonJS({
           h,
           React,
           C,
-          title: "\u89E3\u9501\u4FDD\u9669\u7BB1",
-          hint: "\u89E3\u9501\u72B6\u6001\u53EA\u4FDD\u5B58\u5728\u5F53\u524D\u8FDB\u7A0B\u5185\u5B58\uFF0C\u7A7A\u95F2\u8D85\u65F6\u4F1A\u81EA\u52A8\u9501\u5B9A\u3002",
-          label: "\u4E3B\u53E3\u4EE4",
+          title: "解锁保险箱",
+          hint: "解锁状态只保存在当前进程内存，空闲超时会自动锁定。",
+          label: "主口令",
           value: unlockS[0].value,
           busy: unlockS[0].busy,
           error: unlockS[0].error,
@@ -4977,12 +4977,12 @@ var require_reveal = __commonJS({
 var require_search_picker = __commonJS({
   "wb-shared:search-picker"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Asearch-picker \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：search-picker 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "search-picker")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 search-picker\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 search-picker，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["search-picker"];
@@ -5012,26 +5012,26 @@ var require_secrets_form = __commonJS({
       return h(FormDialog, {
         h,
         React,
-        title: formS[0].id ? "\u7F16\u8F91\u51ED\u636E" : "\u65B0\u589E\u51ED\u636E",
+        title: formS[0].id ? "编辑凭据" : "新增凭据",
         titleId: "wbv-secret-form-title",
         icon: formS[0].id ? "pencil" : "plus",
         bodyClassName: "wbv-modal-body",
         steps: [
           {
             key: "basic",
-            label: "\u57FA\u672C\u4FE1\u606F",
-            hint: "\u540D\u79F0\u4E0E\u7C7B\u578B",
+            label: "基本信息",
+            hint: "名称与类型",
             render: function(hh) {
               return hh(
                 "div",
                 { className: "wbctl-form" },
                 hh(
                   C.Field,
-                  { h: hh, label: "\u540D\u79F0" },
+                  { h: hh, label: "名称" },
                   hh(P.Input, {
                     h: hh,
                     value: formS[0].name,
-                    placeholder: "\u5982 \u5DE5\u4F5C\u90AE\u7BB1 / GitHub",
+                    placeholder: "如 工作邮箱 / GitHub",
                     onChange: function(e) {
                       formS[1](Object.assign({}, formS[0], { name: e.target.value }));
                     }
@@ -5039,7 +5039,7 @@ var require_secrets_form = __commonJS({
                 ),
                 hh(
                   C.Field,
-                  { h: hh, label: "\u7C7B\u578B\uFF08\u53EF\u591A\u9009\uFF09", hint: "\u81F3\u5C11\u4E00\u4E2A\uFF1B\u540C\u4E00\u6761\u51ED\u636E\u53EF\u540C\u65F6\u662F\u8D26\u53F7\u4E0E\u5BC6\u7801" },
+                  { h: hh, label: "类型（可多选）", hint: "至少一个；同一条凭据可同时是账号与密码" },
                   K.kindChecks(hh, formS[0].kinds, function(kind) {
                     var next = K.toggleKind(formS[0].kinds, kind);
                     formS[1](Object.assign({}, formS[0], {
@@ -5051,14 +5051,14 @@ var require_secrets_form = __commonJS({
               );
             },
             validate: function() {
-              if (!formS[0].name.trim()) return "\u540D\u79F0\u4E0D\u80FD\u4E3A\u7A7A";
-              return (formS[0].kinds || []).length ? "" : "\u7C7B\u578B\u81F3\u5C11\u8981\u9009\u4E00\u4E2A";
+              if (!formS[0].name.trim()) return "名称不能为空";
+              return (formS[0].kinds || []).length ? "" : "类型至少要选一个";
             }
           },
           {
             key: "secret",
-            label: "\u660E\u6587\u4E0E\u5907\u6CE8",
-            hint: "\u5FC5\u586B",
+            label: "明文与备注",
+            hint: "必填",
             render: function(hh) {
               return hh(
                 "div",
@@ -5068,11 +5068,11 @@ var require_secrets_form = __commonJS({
                   { className: "full" },
                   hh(
                     C.Field,
-                    { h: hh, label: "\u5185\u5BB9\u683C\u5F0F", hint: "\u591A\u884C\u4F1A\u539F\u6837\u4FDD\u5B58\u6362\u884C\u4E0E\u7A7A\u884C\uFF0C\u9002\u5408\u5907\u7528\u7801\u3001\u8BF4\u660E\u3001\u8DEF\u7531\u4FE1\u606F" },
+                    { h: hh, label: "内容格式", hint: "多行会原样保存换行与空行，适合备用码、说明、路由信息" },
                     hh(Switch, {
                       h: hh,
                       checked: formS[0].multiline === true,
-                      label: formS[0].multiline ? "\u591A\u884C" : "\u5355\u884C",
+                      label: formS[0].multiline ? "多行" : "单行",
                       onChange: function() {
                         formS[1](Object.assign({}, formS[0], { multiline: formS[0].multiline !== true }));
                       }
@@ -5086,15 +5086,15 @@ var require_secrets_form = __commonJS({
                     C.Field,
                     {
                       h: hh,
-                      label: "\u660E\u6587",
-                      hint: formS[0].id ? "\u5DF2\u56DE\u586B\u5F53\u524D\u660E\u6587\uFF08\u9ED8\u8BA4\u906E\u853D\uFF0C\u70B9\u53F3\u4FA7\u773C\u775B\u67E5\u770B\uFF09\uFF1B\u4FDD\u5B58\u540E\u8986\u76D6\u539F\u503C" : "\u660E\u6587\u53EA\u5728\u672C\u673A\u52A0\u5BC6\u4FDD\u5B58\uFF0C\u4E0D\u4F1A\u8FDB\u65E5\u5FD7"
+                      label: "明文",
+                      hint: formS[0].id ? "已回填当前明文（默认遮蔽，点右侧眼睛查看）；保存后覆盖原值" : "明文只在本机加密保存，不会进日志"
                     },
                     hh(SecretField, {
                       h: hh,
                       show: showSecretS[0],
                       value: formS[0].secret,
                       multiline: formS[0].multiline === true,
-                      placeholder: formS[0].id ? fillS[0] ? "\u6B63\u5728\u8BFB\u53D6\u5F53\u524D\u660E\u6587\u2026" : "\u5F53\u524D\u660E\u6587" : formS[0].multiline ? "\u6574\u6BB5\u6587\u672C\uFF0C\u53EF\u6362\u884C" : "\u5BC6\u7801 / \u624B\u673A\u53F7 / \u8BC1\u4EF6\u53F7 / token",
+                      placeholder: formS[0].id ? fillS[0] ? "正在读取当前明文…" : "当前明文" : formS[0].multiline ? "整段文本，可换行" : "密码 / 手机号 / 证件号 / token",
                       onChange: function(v) {
                         formS[1](Object.assign({}, formS[0], { secret: v }));
                       },
@@ -5109,11 +5109,11 @@ var require_secrets_form = __commonJS({
                   { className: "full" },
                   hh(
                     C.Field,
-                    { h: hh, label: "\u5907\u6CE8", hint: "\u975E\u654F\u611F\u4FE1\u606F\uFF08\u7528\u6237\u540D\u3001URL\u3001\u8FC7\u671F\u63D0\u9192\uFF09" },
+                    { h: hh, label: "备注", hint: "非敏感信息（用户名、URL、过期提醒）" },
                     hh(P.Input, {
                       h: hh,
                       value: formS[0].note || "",
-                      placeholder: "\u4F8B\u5982\uFF1A\u7528\u6237\u540D\u3001URL\u3001\u8FC7\u671F\u63D0\u9192",
+                      placeholder: "例如：用户名、URL、过期提醒",
                       onChange: function(e) {
                         formS[1](Object.assign({}, formS[0], { note: e.target.value }));
                       }
@@ -5123,8 +5123,8 @@ var require_secrets_form = __commonJS({
               );
             },
             validate: function() {
-              if (fillS[0]) return "\u6B63\u5728\u8BFB\u53D6\u5F53\u524D\u660E\u6587\uFF0C\u8BF7\u7A0D\u5019";
-              return formS[0].secret ? "" : "\u8BF7\u586B\u5199\u660E\u6587";
+              if (fillS[0]) return "正在读取当前明文，请稍候";
+              return formS[0].secret ? "" : "请填写明文";
             }
           }
         ],
@@ -5134,10 +5134,10 @@ var require_secrets_form = __commonJS({
         onSubmit: function() {
           save(false);
         },
-        submitText: "\u4FDD\u5B58",
-        cancelText: "\u53D6\u6D88",
-        nextText: "\u4E0B\u4E00\u6B65",
-        backText: "\u4E0A\u4E00\u6B65"
+        submitText: "保存",
+        cancelText: "取消",
+        nextText: "下一步",
+        backText: "上一步"
       });
     }
     module2.exports = { renderSecretForm };
@@ -5161,9 +5161,9 @@ var require_secrets_dialogs = __commonJS({
         h,
         React: ctx.React,
         C,
-        title: "\u89E3\u9501\u4FDD\u9669\u7BB1",
-        hint: "\u89E3\u9501\u72B6\u6001\u53EA\u4FDD\u5B58\u5728\u5F53\u524D\u8FDB\u7A0B\u5185\u5B58\uFF0C\u7A7A\u95F2\u8D85\u65F6\u4F1A\u81EA\u52A8\u9501\u5B9A\u3002",
-        label: "\u4E3B\u53E3\u4EE4",
+        title: "解锁保险箱",
+        hint: "解锁状态只保存在当前进程内存，空闲超时会自动锁定。",
+        label: "主口令",
         value: unlockS[0].value,
         busy: unlockS[0].busy,
         error: unlockS[0].error,
@@ -5180,7 +5180,7 @@ var require_secrets_dialogs = __commonJS({
           if (ctx.fillPendingS[0]) {
             ctx.fillPendingS[1](null);
             ctx.closeForm();
-            ctx.msgS[1]("\u5DF2\u5173\u95ED\u7F16\u8F91\uFF1A\u67E5\u770B\u5F53\u524D\u660E\u6587\u9700\u8981\u5148\u89E3\u9501\u3002");
+            ctx.msgS[1]("已关闭编辑：查看当前明文需要先解锁。");
           }
         },
         onConfirm: ctx.confirmUnlock
@@ -5201,32 +5201,32 @@ var require_secrets_dialogs = __commonJS({
         {
           h,
           React: ctx.React,
-          title: "\u6240\u5C5E\u51ED\u636E\u96C6",
+          title: "所属凭据集",
           titleId: "wbv-sets-of-title",
           onClose: function() {
             ctx.setsOfS[1](null);
           },
-          closeLabel: "\u5173\u95ED"
+          closeLabel: "关闭"
         },
-        h("p", { className: "wbv-modal-sub" }, "\u300C" + d.row.name + "\u300D\u5171 " + items.length + " \u4E2A\u51ED\u636E\u96C6\uFF1B\u51ED\u636E\u96C6\u5F52\u5C5E\u5728\u300C\u51ED\u636E\u96C6\u300D\u9875\u4FEE\u6539\u3002"),
+        h("p", { className: "wbv-modal-sub" }, "「" + d.row.name + "」共 " + items.length + " 个凭据集；凭据集归属在「凭据集」页修改。"),
         items.length ? h(
           "div",
           { className: "wbv-chips wbv-sets-of" },
           items.map(function(item) {
             return h(
               "span",
-              { key: item.id, className: "wbv-chip", title: item.name + " \xB7 " + item.count + " \u6761" },
+              { key: item.id, className: "wbv-chip", title: item.name + " · " + item.count + " 条" },
               h("span", null, item.name),
-              h("span", { className: "wbv-muted" }, item.count + " \u6761")
+              h("span", { className: "wbv-muted" }, item.count + " 条")
             );
           })
-        ) : h(C.Empty, { h, text: "\u672A\u52A0\u5165\u4EFB\u4F55\u51ED\u636E\u96C6" }),
+        ) : h(C.Empty, { h, text: "未加入任何凭据集" }),
         h(
           "div",
           { className: "wbv-modal-foot" },
           h(C.Btn, { h, onClick: function() {
             ctx.setsOfS[1](null);
-          } }, "\u5173\u95ED")
+          } }, "关闭")
         )
       );
     }
@@ -5237,10 +5237,10 @@ var require_secrets_dialogs = __commonJS({
       return h(ConfirmDialog, {
         h,
         React: ctx.React,
-        title: "\u5220\u9664\u51ED\u636E\u300C" + delS[0].row.name + "\u300D\uFF1F",
-        message: "\u7ED1\u5B9A\u5B83\u7684\u8FDE\u63A5\u5668\u4F1A\u5931\u6548\uFF1B\u5220\u9664\u540E\u660E\u6587\u65E0\u6CD5\u6062\u590D\u3002",
-        confirmText: "\u786E\u8BA4\u5220\u9664",
-        busyText: "\u5220\u9664\u4E2D\u2026",
+        title: "删除凭据「" + delS[0].row.name + "」？",
+        message: "绑定它的连接器会失效；删除后明文无法恢复。",
+        confirmText: "确认删除",
+        busyText: "删除中…",
         busy: ctx.busyS[0],
         onCancel: function() {
           if (!ctx.busyS[0]) delS[1](null);
@@ -5275,14 +5275,14 @@ var require_parts2 = __commonJS({
       return { id: kind, name: K.KIND_LABEL[kind] || kind };
     });
     var KIND_TEXTS = {
-      all: "\u51ED\u636E\u7C7B\u578B",
-      selected: "\u5DF2\u9009",
-      clear: "\u6E05\u7A7A",
-      selectAll: "\u5168\u9009",
-      searchPlaceholder: "\u641C\u7D22\u7C7B\u578B",
-      empty: "\u6CA1\u6709\u53EF\u9009\u7C7B\u578B",
-      noMatch: "\u6CA1\u6709\u5339\u914D\u7684\u7C7B\u578B",
-      noMore: "\u5171 " + K.CREATABLE_KINDS.length + " \u79CD\u7C7B\u578B"
+      all: "凭据类型",
+      selected: "已选",
+      clear: "清空",
+      selectAll: "全选",
+      searchPlaceholder: "搜索类型",
+      empty: "没有可选类型",
+      noMatch: "没有匹配的类型",
+      noMore: "共 " + K.CREATABLE_KINDS.length + " 种类型"
     };
     function renderKindPicker(M) {
       var h = M.h;
@@ -5291,8 +5291,8 @@ var require_parts2 = __commonJS({
         React: M.React,
         mode: "multi",
         selectAll: true,
-        label: "\u7C7B\u578B",
-        title: "\u51ED\u636E\u7C7B\u578B",
+        label: "类型",
+        title: "凭据类型",
         items: KIND_ITEMS,
         selected: M.pickedKinds,
         autoFocus: false,
@@ -5311,8 +5311,8 @@ var require_parts2 = __commonJS({
         h(P.Input, {
           h,
           className: "wbv-search",
-          placeholder: "\u641C\u7D22\u540D\u79F0\u3001\u5907\u6CE8\u6216\u51ED\u636E\u96C6",
-          "aria-label": "\u641C\u7D22\u51ED\u636E",
+          placeholder: "搜索名称、备注或凭据集",
+          "aria-label": "搜索凭据",
           value: M.snap.q,
           onChange: function(e) {
             M.setQ(e.target.value);
@@ -5328,7 +5328,7 @@ var require_parts2 = __commonJS({
     function noteOf(meta) {
       if (!meta) return "";
       if (meta.note) return String(meta.note);
-      return [meta.username, meta.url].filter(Boolean).join(" \xB7 ");
+      return [meta.username, meta.url].filter(Boolean).join(" · ");
     }
     function emptyForm() {
       return { id: "", name: "", kinds: ["password"], secret: "", note: "", multiline: false, setId: "", groupId: "" };
@@ -5343,17 +5343,17 @@ var require_parts2 = __commonJS({
     function columnsFor(tier) {
       if (tier === "mid") {
         return [
-          { key: "name", label: "\u540D\u79F0" },
-          { key: "note", label: "\u5907\u6CE8" },
-          { key: "ops", label: "\u64CD\u4F5C", align: "right" }
+          { key: "name", label: "名称" },
+          { key: "note", label: "备注" },
+          { key: "ops", label: "操作", align: "right" }
         ];
       }
       return [
-        { key: "name", label: "\u540D\u79F0" },
-        { key: "kind", label: "\u7C7B\u578B", className: "wbv-c-kind" },
-        { key: "note", label: "\u5907\u6CE8" },
-        { key: "used", label: "\u6700\u8FD1\u4F7F\u7528", className: "wbv-c-used" },
-        { key: "ops", label: "\u64CD\u4F5C", align: "right" }
+        { key: "name", label: "名称" },
+        { key: "kind", label: "类型", className: "wbv-c-kind" },
+        { key: "note", label: "备注" },
+        { key: "used", label: "最近使用", className: "wbv-c-used" },
+        { key: "ops", label: "操作", align: "right" }
       ];
     }
     function kindAnchor(M, row) {
@@ -5380,36 +5380,36 @@ var require_parts2 = __commonJS({
           h("div", { className: "wbv-cell-sub" }, row.id)
         ),
         withKind ? h("td", { className: "wbv-c-kind", title: K.kindsText(K.kindsOf(row)) }, K.kindPills(h, K.kindsOf(row))) : null,
-        h("td", null, noteOf(meta) || "\u2014"),
+        h("td", null, noteOf(meta) || "—"),
         withKind ? h("td", { className: "wbv-c-used" }, C.fmtTime(row.lastUsedAt, M.lang)) : null,
         h("td", null, h(
           "div",
           { className: "wbv-actions" },
           h(C.Btn, { h, kind: "ghost", onClick: function() {
             M.revealRow(row);
-          } }, iconLabel(h, Eye2, "\u67E5\u770B")),
+          } }, iconLabel(h, Eye2, "查看")),
           h(C.Btn, { h, kind: "ghost", onClick: function() {
             M.startEdit(row);
-          } }, iconLabel(h, Pencil2, "\u7F16\u8F91")),
+          } }, iconLabel(h, Pencil2, "编辑")),
           // 凭据集信息改到操作列：一条凭据可能挂十几个凭据集，铺在列表里会把行高撑成好几行。
           h(C.Btn, {
             h,
             kind: "ghost",
-            title: "\u67E5\u770B\u6240\u5C5E\u51ED\u636E\u96C6",
-            "aria-label": "\u67E5\u770B\u6240\u5C5E\u51ED\u636E\u96C6",
+            title: "查看所属凭据集",
+            "aria-label": "查看所属凭据集",
             onClick: function() {
               M.openSets(row);
             }
-          }, iconLabel(h, Folders, "\u6240\u5C5E\u51ED\u636E\u96C6")),
+          }, iconLabel(h, Folders, "所属凭据集")),
           h(C.Btn, { h, kind: "ghost wbv-delete", onClick: function() {
             M.remove(row);
-          } }, iconLabel(h, Trash2, "\u5220\u9664"))
+          } }, iconLabel(h, Trash2, "删除"))
         ))
       );
     }
     function renderTable(M, rows) {
       var h = M.h;
-      return h(P.DataTable, { h: M.h, label: "\u51ED\u636E\u5217\u8868", columns: columnsFor(M.tier), rows, renderRow: function(row) {
+      return h(P.DataTable, { h: M.h, label: "凭据列表", columns: columnsFor(M.tier), rows, renderRow: function(row) {
         return renderRow(M, row);
       } });
     }
@@ -5429,7 +5429,7 @@ var require_parts2 = __commonJS({
           // 标题本身带行锚图标：卡片档与表格档同一枚图标，不是另起一套映射。
           title: h(M.React.Fragment, null, kindAnchor(M, row), h("span", { className: "wbv-card-row-title-text" }, row.name)),
           badges: K.kindPills(h, K.kindsOf(row)),
-          meta: detailed ? "\u6700\u8FD1\u4F7F\u7528 " + (row.lastUsedAt ? C.fmtTime(row.lastUsedAt, M.lang) : "\u4ECE\u672A\u4F7F\u7528") : ""
+          meta: detailed ? "最近使用 " + (row.lastUsedAt ? C.fmtTime(row.lastUsedAt, M.lang) : "从未使用") : ""
         }));
       }));
     }
@@ -5446,23 +5446,23 @@ var require_parts2 = __commonJS({
         h(
           "div",
           { className: "wbv-field" },
-          h("span", { className: "wbv-field-label" }, "\u5907\u6CE8"),
-          h("div", { className: "wbv-field-value" }, noteOf(meta) || "\u672A\u586B\u5199")
+          h("span", { className: "wbv-field-label" }, "备注"),
+          h("div", { className: "wbv-field-value" }, noteOf(meta) || "未填写")
         ),
         h(
           "div",
           { className: "wbv-field" },
-          h("span", { className: "wbv-field-label" }, "\u6700\u8FD1\u4F7F\u7528"),
+          h("span", { className: "wbv-field-label" }, "最近使用"),
           h(
             "div",
             { className: "wbv-field-value" },
-            row.lastUsedAt ? C.fmtTime(row.lastUsedAt, M.lang) : "\u4ECE\u672A\u4F7F\u7528"
+            row.lastUsedAt ? C.fmtTime(row.lastUsedAt, M.lang) : "从未使用"
           )
         ),
         h(
           "div",
           { className: "wbv-muted" },
-          "\u660E\u6587\u4E0D\u5728\u8FD9\u91CC\u94FA\u5F00\uFF1A\u70B9\u4E0B\u65B9\u300C\u67E5\u770B\u660E\u6587\u300D\u5728\u72EC\u7ACB\u62BD\u5C49\u91CC\u770B\uFF0C30 \u79D2\u540E\u81EA\u52A8\u9690\u85CF\u3002"
+          "明文不在这里铺开：点下方「查看明文」在独立抽屉里看，30 秒后自动隐藏。"
         )
       );
     }
@@ -5475,41 +5475,41 @@ var require_parts2 = __commonJS({
         { className: "wbv-modal-foot" },
         h(C.Btn, { h, kind: "primary", onClick: function() {
           M.revealRow(row);
-        } }, iconLabel(h, Eye2, "\u67E5\u770B\u660E\u6587")),
+        } }, iconLabel(h, Eye2, "查看明文")),
         h(C.Btn, { h, onClick: function() {
           M.startEdit(row);
-        } }, iconLabel(h, Pencil2, "\u7F16\u8F91")),
+        } }, iconLabel(h, Pencil2, "编辑")),
         h(C.Btn, { h, onClick: function() {
           M.openSets(row);
-        } }, iconLabel(h, Folders, "\u6240\u5C5E\u51ED\u636E\u96C6")),
+        } }, iconLabel(h, Folders, "所属凭据集")),
         h(C.Btn, { h, kind: "danger", onClick: function() {
           M.remove(row);
-        } }, iconLabel(h, Trash2, "\u5220\u9664"))
+        } }, iconLabel(h, Trash2, "删除"))
       );
     }
     function renderLockedNotice(M) {
       if (!M.locked || !M.lockedInline) return null;
       var h = M.h;
-      return h(N.Notice, { h: M.h, kind: "error", text: "\u4FDD\u9669\u7BB1\u5DF2\u9501\u5B9A\uFF1A\u65B0\u589E\u3001\u7F16\u8F91\u548C\u67E5\u770B\u660E\u6587\u90FD\u9700\u8981\u5148\u7528\u4E3B\u53E3\u4EE4\u89E3\u9501\u3002\u70B9\u53F3\u4E0A\u89D2\u300C\u89E3\u9501\u300D\uFF0C\u6216\u76F4\u63A5\u4FDD\u5B58\u65F6\u6309\u63D0\u793A\u89E3\u9501\u3002" });
+      return h(N.Notice, { h: M.h, kind: "error", text: "保险箱已锁定：新增、编辑和查看明文都需要先用主口令解锁。点右上角「解锁」，或直接保存时按提示解锁。" });
     }
     function renderListBody(M, rows, onEmptyAction) {
       var h = M.h;
-      if (M.snap.loading) return h(C.Empty, { h, text: "\u8BFB\u53D6\u4E2D\u2026" });
+      if (M.snap.loading) return h(C.Empty, { h, text: "读取中…" });
       var picked = M.snap.kinds || [];
       if (!picked.length) {
         return h(P.EmptyState, {
           h,
           icon: GLYPHS2["tag"],
-          title: "\u672A\u9009\u62E9\u7C7B\u578B",
-          hint: "\u7C7B\u578B\u7B5B\u9009\u91CC\u81F3\u5C11\u8981\u52FE\u9009\u4E00\u79CD\u7C7B\u578B\uFF1B\u70B9\u300C\u5168\u9009\u300D\u53EF\u4EE5\u6062\u590D\u663E\u793A\u5168\u90E8\u51ED\u636E\u3002"
+          title: "未选择类型",
+          hint: "类型筛选里至少要勾选一种类型；点「全选」可以恢复显示全部凭据。"
         });
       }
       if (!rows.length) {
         return h(P.EmptyState, {
           h,
           icon: M.filtered ? GLYPHS2["search"] : GLYPHS2["key-round"],
-          title: M.filtered ? "\u6CA1\u6709\u5339\u914D\u7684\u51ED\u636E" : "\u8FD8\u6CA1\u6709\u51ED\u636E",
-          hint: M.filtered ? "\u6362\u4E2A\u5173\u952E\u8BCD\u6216\u7C7B\u578B\u8BD5\u8BD5\u3002" : "\u65B0\u589E\u4E00\u6761\u540E\uFF0C\u628A\u5B83\u52A0\u5165\u51ED\u636E\u96C6\uFF1B\u7AD9\u70B9\u8D26\u53F7\u4F1A\u81EA\u52A8\u7528\u8D26\u53F7 id \u4F5C\u4E3A\u51ED\u636E\u96C6\u540D\uFF0C\u5E76\u628A\u767B\u5F55\u540D\u5199\u8FDB\u8D26\u53F7\u3002"
+          title: M.filtered ? "没有匹配的凭据" : "还没有凭据",
+          hint: M.filtered ? "换个关键词或类型试试。" : "新增一条后，把它加入凭据集；站点账号会自动用账号 id 作为凭据集名，并把登录名写进账号。"
         }, M.filtered ? null : onEmptyAction);
       }
       return M.cardList ? renderCards(M, rows, M.tier === "compact") : renderTable(M, rows);
@@ -5547,7 +5547,7 @@ var require_parts2 = __commonJS({
     }
     function renderLoading(M) {
       var h = M.h;
-      return h("div", Object.assign({ className: "wbv" }, M.scroll), h(C.Empty, { h, text: "\u6B63\u5728\u8BFB\u53D6\u4FDD\u9669\u7BB1\u72B6\u6001\u2026" }));
+      return h("div", Object.assign({ className: "wbv" }, M.scroll), h(C.Empty, { h, text: "正在读取保险箱状态…" }));
     }
     function renderGateBase(M) {
       var h = M.h;
@@ -5573,7 +5573,7 @@ var require_parts2 = __commonJS({
     }
     function renderCreateButton(M, label) {
       var h = M.h;
-      return h(C.Btn, { h, kind: "primary", onClick: M.startCreate }, iconLabel(h, GLYPHS2["plus"], label || "\u65B0\u589E\u51ED\u636E", { short: true }));
+      return h(C.Btn, { h, kind: "primary", onClick: M.startCreate }, iconLabel(h, GLYPHS2["plus"], label || "新增凭据", { short: true }));
     }
     module2.exports = {
       noteOf,
@@ -5783,9 +5783,9 @@ var require_state2 = __commonJS({
         stage.open({
           id: FILTER_ID,
           kind: "bottom",
-          title: "\u641C\u7D22\u4E0E\u7B5B\u9009",
+          title: "搜索与筛选",
           dismissible: true,
-          maskLabel: "\u5173\u95ED\u641C\u7D22\u4E0E\u7B5B\u9009",
+          maskLabel: "关闭搜索与筛选",
           render: function() {
             return filterSheet();
           },
@@ -5793,11 +5793,11 @@ var require_state2 = __commonJS({
             return h(
               "div",
               { className: "wbv-sheet-foot" },
-              h(C.Btn, { h, onClick: load }, iconLabel(h, GLYPHS2["refresh-cw"], "\u5237\u65B0", { short: true })),
+              h(C.Btn, { h, onClick: load }, iconLabel(h, GLYPHS2["refresh-cw"], "刷新", { short: true })),
               h(C.Btn, { h, onClick: function() {
                 set({ q: "" });
                 load();
-              } }, "\u6E05\u7A7A\u641C\u7D22"),
+              } }, "清空搜索"),
               h(C.Btn, {
                 h,
                 kind: "primary",
@@ -5805,7 +5805,7 @@ var require_state2 = __commonJS({
                   load();
                   stage.close(FILTER_ID);
                 }
-              }, "\u5E94\u7528")
+              }, "应用")
             );
           }
         });
@@ -5817,8 +5817,8 @@ var require_state2 = __commonJS({
           h(P.Input, {
             h,
             className: "wbv-search",
-            placeholder: "\u641C\u7D22\u540D\u79F0\u3001\u5907\u6CE8\u6216\u51ED\u636E\u96C6",
-            "aria-label": "\u641C\u7D22\u51ED\u636E",
+            placeholder: "搜索名称、备注或凭据集",
+            "aria-label": "搜索凭据",
             "data-autofocus": "",
             value: now().q,
             onChange: function(e) {
@@ -5854,9 +5854,9 @@ var require_state2 = __commonJS({
         stage.open({
           id: DETAIL_ID,
           kind: "full",
-          title: "\u51ED\u636E\u8BE6\u60C5",
+          title: "凭据详情",
           dismissible: true,
-          maskLabel: "\u8FD4\u56DE\u51ED\u636E\u5217\u8868",
+          maskLabel: "返回凭据列表",
           render: function() {
             return Parts.renderDetailBody(model);
           },
@@ -5904,10 +5904,10 @@ var require_state2 = __commonJS({
           var text = C.errText(e);
           if (isLockedText(text) && !retried) {
             set({ fillPending: { row, retried: true } });
-            askUnlock("\u4FDD\u9669\u7BB1\u5DF2\u9501\u5B9A\uFF0C\u8F93\u5165\u4E3B\u53E3\u4EE4\u540E\u4F1A\u81EA\u52A8\u56DE\u586B\u5F53\u524D\u660E\u6587\u3002");
+            askUnlock("保险箱已锁定，输入主口令后会自动回填当前明文。");
             return;
           }
-          set({ msg: "\u6CA1\u80FD\u8BFB\u5230\u5F53\u524D\u660E\u6587\uFF1A" + text });
+          set({ msg: "没能读到当前明文：" + text });
         });
       }
       function closeForm() {
@@ -5932,12 +5932,12 @@ var require_state2 = __commonJS({
       }
       function save(alreadyUnlocked) {
         var f = now().form;
-        if (!f.name.trim()) return set({ msg: "\u540D\u79F0\u4E0D\u80FD\u4E3A\u7A7A" });
-        if (!f.secret) return set({ msg: "\u8BF7\u586B\u5199\u660E\u6587" });
+        if (!f.name.trim()) return set({ msg: "名称不能为空" });
+        if (!f.secret) return set({ msg: "请填写明文" });
         var status = now().status;
         if (!alreadyUnlocked && status && status.locked) {
-          set({ msg: "\u4FDD\u9669\u7BB1\u5DF2\u9501\u5B9A\uFF0C\u8BF7\u5148\u89E3\u9501\u518D\u4FDD\u5B58" });
-          askUnlock("\u4FDD\u9669\u7BB1\u5DF2\u9501\u5B9A\uFF0C\u8F93\u5165\u4E3B\u53E3\u4EE4\u540E\u4F1A\u81EA\u52A8\u7EE7\u7EED\u4FDD\u5B58\u3002");
+          set({ msg: "保险箱已锁定，请先解锁再保存" });
+          askUnlock("保险箱已锁定，输入主口令后会自动继续保存。");
           return;
         }
         set({ busy: true, msg: "" });
@@ -5961,7 +5961,7 @@ var require_state2 = __commonJS({
           var text = C.errText(e);
           set({ msg: text });
           load();
-          if (isLockedText(text)) askUnlock("\u4FDD\u9669\u7BB1\u5DF2\u9501\u5B9A\uFF0C\u8F93\u5165\u4E3B\u53E3\u4EE4\u540E\u4F1A\u81EA\u52A8\u7EE7\u7EED\u4FDD\u5B58\u3002");
+          if (isLockedText(text)) askUnlock("保险箱已锁定，输入主口令后会自动继续保存。");
         });
       }
       function remove(row) {
@@ -6137,13 +6137,13 @@ var require_secrets = __commonJS({
         Parts.renderReveal(M),
         h(P.PageHead, {
           h,
-          count: M.snap.loading ? "" : M.rows.length + " \u6761\u51ED\u636E",
+          count: M.snap.loading ? "" : M.rows.length + " 条凭据",
           actions: [
-            h(C.Btn, { h, key: "refresh", onClick: M.load }, iconLabel(h, GLYPHS2["refresh-cw"], "\u5237\u65B0", { short: true })),
+            h(C.Btn, { h, key: "refresh", onClick: M.load }, iconLabel(h, GLYPHS2["refresh-cw"], "刷新", { short: true })),
             M.locked ? h(C.Btn, { h, key: "unlock", kind: "primary", onClick: function() {
               M.askUnlock("");
-            } }, iconLabel(h, GLYPHS2["lock-open"], "\u89E3\u9501", { short: true })) : null,
-            h(C.Btn, { h, key: "create", kind: "primary", onClick: M.startCreate }, iconLabel(h, GLYPHS2["plus"], "\u65B0\u589E\u51ED\u636E", { short: true }))
+            } }, iconLabel(h, GLYPHS2["lock-open"], "解锁", { short: true })) : null,
+            h(C.Btn, { h, key: "create", kind: "primary", onClick: M.startCreate }, iconLabel(h, GLYPHS2["plus"], "新增凭据", { short: true }))
           ]
         }),
         Parts.renderToolbar(M),
@@ -6173,8 +6173,8 @@ var require_lock_screen = __commonJS({
       var h = props.h;
       var React = props.React;
       var api = props.api;
-      var title = props.title || "\u4FDD\u9669\u7BB1\u5DF2\u9501\u5B9A";
-      var hint = props.hint || "\u4E3B\u53E3\u4EE4\u53EA\u5728\u672C\u673A\u6821\u9A8C\uFF1B\u89E3\u9501\u72B6\u6001\u5B58\u5728\u5F53\u524D\u8FDB\u7A0B\u5185\u5B58\uFF0C\u7A7A\u95F2\u8D85\u65F6\u4F1A\u81EA\u52A8\u9501\u5B9A\u3002";
+      var title = props.title || "保险箱已锁定";
+      var hint = props.hint || "主口令只在本机校验；解锁状态存在当前进程内存，空闲超时会自动锁定。";
       var valueS = React.useState("");
       var showS = React.useState(false);
       var busyS = React.useState(false);
@@ -6184,7 +6184,7 @@ var require_lock_screen = __commonJS({
         var value = String(valueS[0] || "");
         if (busyS[0]) return;
         if (!value) {
-          errS[1]("\u8BF7\u8F93\u5165\u4E3B\u53E3\u4EE4");
+          errS[1]("请输入主口令");
           return;
         }
         busyS[1](true);
@@ -6206,7 +6206,7 @@ var require_lock_screen = __commonJS({
         Promise.resolve(host && host.biometricUnlock()).then(function(ok) {
           bioS[1](false);
           if (ok === false) {
-            errS[1]("\u7CFB\u7EDF\u9A8C\u8BC1\u672A\u901A\u8FC7\uFF0C\u8BF7\u7528\u4E3B\u53E3\u4EE4\u89E3\u9501");
+            errS[1]("系统验证未通过，请用主口令解锁");
             return;
           }
           if (typeof props.onUnlocked === "function") props.onUnlocked();
@@ -6237,7 +6237,7 @@ var require_lock_screen = __commonJS({
           },
           h(
             C.Field,
-            { h, label: "\u4E3B\u53E3\u4EE4" },
+            { h, label: "主口令" },
             h(SecretField, {
               h,
               value: valueS[0],
@@ -6250,7 +6250,7 @@ var require_lock_screen = __commonJS({
               },
               autoFocus: true,
               autoComplete: "current-password",
-              placeholder: "\u8F93\u5165\u4E3B\u53E3\u4EE4",
+              placeholder: "输入主口令",
               disabled: busyS[0],
               onKeyDown: function(e) {
                 if (e.key === "Enter") {
@@ -6267,7 +6267,7 @@ var require_lock_screen = __commonJS({
             h(
               C.Btn,
               { h, kind: "primary", type: "submit", disabled: busyS[0] },
-              busyS[0] ? "\u89E3\u9501\u4E2D\u2026" : "\u89E3\u9501"
+              busyS[0] ? "解锁中…" : "解锁"
             )
           ),
           bio ? h(
@@ -6276,11 +6276,11 @@ var require_lock_screen = __commonJS({
             h(
               C.Btn,
               { h, kind: "ghost", onClick: biometric, disabled: bioS[0] || busyS[0] },
-              bioS[0] ? "\u7B49\u5F85\u7CFB\u7EDF\u9A8C\u8BC1\u2026" : "\u7528\u9762\u5BB9 / \u6307\u7EB9\u89E3\u9501"
+              bioS[0] ? "等待系统验证…" : "用面容 / 指纹解锁"
             )
           ) : null
         ),
-        h("p", { className: "wbv-lock-foot" }, "\u660E\u6587\u53D6\u7528\u6C38\u8FDC\u9700\u8981\u8FD9\u4E00\u6B21\u89E3\u9501\uFF1B\u89E3\u9501\u540E 30 \u79D2\u4E0D\u64CD\u4F5C\u4F1A\u81EA\u52A8\u6536\u56DE\u660E\u6587\u3002")
+        h("p", { className: "wbv-lock-foot" }, "明文取用永远需要这一次解锁；解锁后 30 秒不操作会自动收回明文。")
       );
     };
     module2.exports.biometricAvailable = biometricAvailable;
@@ -6291,12 +6291,12 @@ var require_lock_screen = __commonJS({
 var require_gestures = __commonJS({
   "wb-shared:gestures"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Agestures \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：gestures 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "gestures")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 gestures\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 gestures，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["gestures"];
@@ -6327,14 +6327,14 @@ var require_clip = __commonJS({
     }
     function copy(text) {
       var clip = clipboard();
-      if (!clip) return Promise.resolve({ ok: false, reason: "\u5F53\u524D\u73AF\u5883\u6CA1\u6709\u526A\u8D34\u677F\u6743\u9650\uFF0C\u8BF7\u624B\u52A8\u9009\u4E2D\u590D\u5236\u3002" });
+      if (!clip) return Promise.resolve({ ok: false, reason: "当前环境没有剪贴板权限，请手动选中复制。" });
       var value = String(text === null || text === void 0 ? "" : text);
-      if (!value) return Promise.resolve({ ok: false, reason: "\u8FD9\u4E00\u9879\u662F\u7A7A\u7684\uFF0C\u6CA1\u6709\u53EF\u590D\u5236\u7684\u5185\u5BB9\u3002" });
+      if (!value) return Promise.resolve({ ok: false, reason: "这一项是空的，没有可复制的内容。" });
       return Promise.resolve(clip.writeText(value)).then(function() {
         clearLater(value);
         return { ok: true, reason: "" };
       }, function() {
-        return { ok: false, reason: "\u590D\u5236\u5931\u8D25\uFF0C\u8BF7\u624B\u52A8\u9009\u4E2D\u590D\u5236\u3002" };
+        return { ok: false, reason: "复制失败，请手动选中复制。" };
       });
     }
     function clearNow() {
@@ -6368,18 +6368,18 @@ var require_quick = __commonJS({
       return C.call(M.api, "vault.secretReveal", { id: row.id }).then(function(r) {
         var secret = r && r.secret || "";
         if (!secret) {
-          note(M, "\u8FD9\u4E00\u6761\u6CA1\u6709\u53EF\u590D\u5236\u7684\u660E\u6587\u3002");
+          note(M, "这一条没有可复制的明文。");
           return false;
         }
         return clip.copy(secret).then(function(res) {
-          note(M, res.ok ? "\u5DF2\u590D\u5236\u5BC6\u7801\uFF08\u526A\u8D34\u677F 30 \u79D2\u540E\u81EA\u52A8\u6E05\u7A7A\uFF09\u3002" : res.reason);
+          note(M, res.ok ? "已复制密码（剪贴板 30 秒后自动清空）。" : res.reason);
           return res.ok;
         });
       }, function(e) {
         var text = C.errText(e);
         if (LOCKED_TEXT.test(text)) {
-          note(M, "\u4FDD\u9669\u7BB1\u5DF2\u9501\u5B9A\uFF0C\u8BF7\u5148\u89E3\u9501\u518D\u590D\u5236\u5BC6\u7801\u3002");
-          if (typeof M.askUnlock === "function") M.askUnlock("\u4FDD\u9669\u7BB1\u5DF2\u9501\u5B9A\uFF0C\u8F93\u5165\u4E3B\u53E3\u4EE4\u540E\u5373\u53EF\u590D\u5236\u5BC6\u7801\u3002");
+          note(M, "保险箱已锁定，请先解锁再复制密码。");
+          if (typeof M.askUnlock === "function") M.askUnlock("保险箱已锁定，输入主口令后即可复制密码。");
           return false;
         }
         note(M, text);
@@ -6390,18 +6390,18 @@ var require_quick = __commonJS({
       var o = opts || {};
       var revealed = typeof M.reveal.isOpen === "function" && M.reveal.isOpen();
       return [
-        revealed ? { key: "hide", label: "\u9690\u85CF\u660E\u6587", icon: "eye", onSelect: function() {
+        revealed ? { key: "hide", label: "隐藏明文", icon: "eye", onSelect: function() {
           M.reveal.close();
           if (o.onClose) o.onClose();
-        } } : { key: "show", label: "\u663E\u793A\u660E\u6587", icon: "eye", onSelect: function() {
+        } } : { key: "show", label: "显示明文", icon: "eye", onSelect: function() {
           M.reveal.show(row);
           if (o.onClose) o.onClose();
         } },
-        { key: "copy-secret", label: "\u590D\u5236\u5BC6\u7801", icon: "key-round", onSelect: function() {
+        { key: "copy-secret", label: "复制密码", icon: "key-round", onSelect: function() {
           copySecret(M, row);
           if (o.onClose) o.onClose();
         } },
-        { key: "edit", label: "\u7F16\u8F91", icon: "pencil", onSelect: function() {
+        { key: "edit", label: "编辑", icon: "pencil", onSelect: function() {
           if (o.onEdit) o.onEdit(row);
           if (o.onClose) o.onClose();
         } }
@@ -6428,7 +6428,7 @@ var require_screen = __commonJS({
     var QuickMenu = require_quick_menu();
     var Quick = require_quick();
     var Parts = require_parts2();
-    var CAPTURE_NOTE = "\u9632\u622A\u5C4F\u63D0\u9192\uFF1A\u7CFB\u7EDF\u7EA7\u622A\u5C4F/\u5F55\u5C4F\u65E0\u6CD5\u88AB\u7F51\u9875\u7981\u6B62\u3002\u660E\u6587\u53EA\u5728\u72EC\u7ACB\u5F39\u5C42\u51FA\u73B0\uFF0C30 \u79D2\u540E\u81EA\u52A8\u9690\u85CF\uFF0C\u79BB\u5F00\u9875\u9762\u7ACB\u5373\u6536\u56DE\u3002";
+    var CAPTURE_NOTE = "防截屏提醒：系统级截屏/录屏无法被网页禁止。明文只在独立弹层出现，30 秒后自动隐藏，离开页面立即收回。";
     function metaOf(row) {
       return Parts.metaOf(row);
     }
@@ -6478,7 +6478,7 @@ var require_screen = __commonJS({
             h(P.IconAction, {
               h,
               Icon: GLYPHS2["key-round"],
-              label: "\u590D\u5236\u5BC6\u7801",
+              label: "复制密码",
               onClick: function(e) {
                 if (e && e.stopPropagation) e.stopPropagation();
                 Quick.copySecret(M, row);
@@ -6487,7 +6487,7 @@ var require_screen = __commonJS({
             h(P.IconAction, {
               h,
               Icon: GLYPHS2["more-horizontal"],
-              label: "\u66F4\u591A\u64CD\u4F5C",
+              label: "更多操作",
               onClick: function(e) {
                 if (e && e.stopPropagation) e.stopPropagation();
                 var rect = e && e.currentTarget && e.currentTarget.getBoundingClientRect ? e.currentTarget.getBoundingClientRect() : null;
@@ -6516,8 +6516,8 @@ var require_screen = __commonJS({
           h(P.Input, {
             h,
             className: "wbv-search",
-            placeholder: "\u641C\u7D22\u540D\u79F0\u3001\u5907\u6CE8\u6216\u51ED\u636E\u96C6",
-            "aria-label": "\u641C\u7D22\u51ED\u636E",
+            placeholder: "搜索名称、备注或凭据集",
+            "aria-label": "搜索凭据",
             value: M.snap.q,
             onChange: function(e) {
               M.setQ(e.target.value);
@@ -6526,23 +6526,23 @@ var require_screen = __commonJS({
               if (e.key === "Enter") M.load();
             }
           }),
-          h(C.Btn, { h, kind: "ghost", onClick: M.openFilters }, "\u7B5B\u9009")
+          h(C.Btn, { h, kind: "ghost", onClick: M.openFilters }, "筛选")
         ) : null,
-        M.filtered ? h("div", { className: "wbv-sec-count" }, M.rows.length + " / " + (M.snap.rows || []).length + " \u6761") : null,
-        M.snap.loading ? h(C.Empty, { h, text: "\u8BFB\u53D6\u4E2D\u2026" }) : M.rows.length ? M.rows.map(function(row) {
+        M.filtered ? h("div", { className: "wbv-sec-count" }, M.rows.length + " / " + (M.snap.rows || []).length + " 条") : null,
+        M.snap.loading ? h(C.Empty, { h, text: "读取中…" }) : M.rows.length ? M.rows.map(function(row) {
           return h(SecretRow, { key: row.id, M, row, onMenu: openMenu });
         }) : h(P.EmptyState, {
           h,
           icon: M.filtered ? GLYPHS2["search"] : GLYPHS2["key-round"],
-          title: M.filtered ? "\u6CA1\u6709\u5339\u914D\u7684\u51ED\u636E" : "\u8FD8\u6CA1\u6709\u51ED\u636E",
-          hint: M.filtered ? "\u6362\u4E2A\u5173\u952E\u8BCD\u6216\u7C7B\u578B\u8BD5\u8BD5\u3002" : "\u65B0\u589E\u4E00\u6761\u540E\uFF0C\u628A\u5B83\u52A0\u5165\u51ED\u636E\u96C6\u3002"
-        }, M.filtered ? null : Parts.renderCreateButton(M, "\u65B0\u589E\u51ED\u636E")),
+          title: M.filtered ? "没有匹配的凭据" : "还没有凭据",
+          hint: M.filtered ? "换个关键词或类型试试。" : "新增一条后，把它加入凭据集。"
+        }, M.filtered ? null : Parts.renderCreateButton(M, "新增凭据")),
         menu ? h(QuickMenu.QuickMenu, {
           h,
           React,
           x: menu.x,
           y: menu.y,
-          label: "\u51ED\u636E\u64CD\u4F5C",
+          label: "凭据操作",
           items: Quick.menuItems(M, menu.row, {
             onEdit: function(row) {
               M.startEdit(row);
@@ -6562,22 +6562,22 @@ var require_screen = __commonJS({
       return h(
         "div",
         { className: "wbv-pass" },
-        h("span", { className: "wbv-field-label" }, "\u5BC6\u7801"),
+        h("span", { className: "wbv-field-label" }, "密码"),
         h(
           "button",
           {
             type: "button",
             className: "wbv-pass-btn",
-            "aria-label": "\u67E5\u770B\u660E\u6587",
+            "aria-label": "查看明文",
             "data-reveal-entry": "field",
             onClick: function() {
               M.revealRow(row);
             }
           },
-          h("code", { className: "wbv-pass-mask" }, "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022"),
-          h("span", { className: "wbv-pass-hint" }, "\u70B9\u6309\u663E\u793A")
+          h("code", { className: "wbv-pass-mask" }, "••••••••"),
+          h("span", { className: "wbv-pass-hint" }, "点按显示")
         ),
-        h("p", { className: "wbv-hint" }, "\u660E\u6587\u5728\u72EC\u7ACB\u5F39\u5C42\u91CC\u663E\u793A\uFF0C30 \u79D2\u540E\u81EA\u52A8\u9690\u85CF\uFF1B\u590D\u5236\u540E\u526A\u8D34\u677F\u4E5F\u5728 30 \u79D2\u540E\u6E05\u7A7A\u3002")
+        h("p", { className: "wbv-hint" }, "明文在独立弹层里显示，30 秒后自动隐藏；复制后剪贴板也在 30 秒后清空。")
       );
     }
     function renderDetailPane(M, opts) {
@@ -6588,8 +6588,8 @@ var require_screen = __commonJS({
         return h(P.EmptyState, {
           h,
           icon: GLYPHS2["key-round"],
-          title: "\u9009\u4E00\u6761\u51ED\u636E",
-          hint: "\u5DE6\u8FB9\u70B9\u4E00\u6761\u67E5\u770B\u8BE6\u60C5\uFF1B\u5BC6\u7801\u9ED8\u8BA4\u906E\u853D\uFF0C\u70B9\u300C\u67E5\u770B\u660E\u6587\u300D\u624D\u51FA\u73B0\u3002"
+          title: "选一条凭据",
+          hint: "左边点一条查看详情；密码默认遮蔽，点「查看明文」才出现。"
         });
       }
       var meta = metaOf(row);
@@ -6602,10 +6602,10 @@ var require_screen = __commonJS({
         o.narrow ? h(
           "div",
           { className: "wbv-screen-head" },
-          h(P.IconAction, { h, Icon: GLYPHS2["arrow-left"], label: "\u8FD4\u56DE\u51ED\u636E\u5217\u8868", onClick: function() {
+          h(P.IconAction, { h, Icon: GLYPHS2["arrow-left"], label: "返回凭据列表", onClick: function() {
             M.closeDetail();
           } }),
-          h("span", { className: "wbv-screen-title" }, "\u51ED\u636E\u8BE6\u60C5")
+          h("span", { className: "wbv-screen-title" }, "凭据详情")
         ) : null,
         h(N.Notice, { h, kind: "warn", text: CAPTURE_NOTE }),
         h("h3", { className: "wbv-detail-title" }, row.name),
@@ -6614,28 +6614,28 @@ var require_screen = __commonJS({
         meta.url ? h(
           "div",
           { className: "wbv-field" },
-          h("span", { className: "wbv-field-label" }, "\u7F51\u5740"),
+          h("span", { className: "wbv-field-label" }, "网址"),
           h("div", { className: "wbv-field-value" }, meta.url)
         ) : null,
         h(
           "div",
           { className: "wbv-field" },
-          h("span", { className: "wbv-field-label" }, "\u5907\u6CE8"),
-          h("div", { className: "wbv-field-value" }, Parts.noteOf(meta) || "\u672A\u586B\u5199")
+          h("span", { className: "wbv-field-label" }, "备注"),
+          h("div", { className: "wbv-field-value" }, Parts.noteOf(meta) || "未填写")
         ),
         h(
           "div",
           { className: "wbv-field" },
-          h("span", { className: "wbv-field-label" }, "\u6240\u5C5E\u51ED\u636E\u96C6"),
+          h("span", { className: "wbv-field-label" }, "所属凭据集"),
           sets.length ? h("div", { className: "wbv-chips" }, sets.map(function(s) {
             return h("span", { className: "wbv-chip", key: s.id }, s.name);
-          })) : h("div", { className: "wbv-field-value" }, "\u672A\u52A0\u5165\u51ED\u636E\u96C6")
+          })) : h("div", { className: "wbv-field-value" }, "未加入凭据集")
         ),
         h(
           "div",
           { className: "wbv-field" },
-          h("span", { className: "wbv-field-label" }, "\u6700\u8FD1\u4F7F\u7528"),
-          h("div", { className: "wbv-field-value" }, row.lastUsedAt ? C.fmtTime(row.lastUsedAt, M.lang) : "\u4ECE\u672A\u4F7F\u7528")
+          h("span", { className: "wbv-field-label" }, "最近使用"),
+          h("div", { className: "wbv-field-value" }, row.lastUsedAt ? C.fmtTime(row.lastUsedAt, M.lang) : "从未使用")
         ),
         // 底部这一行不再放「查看明文」：iconLabel 会把文字视觉隐藏，剩下的青色方块
         // 既没有可见文案、又和字段内入口重复。主操作改成「复制密码」，最常用的动作带文字。
@@ -6644,13 +6644,13 @@ var require_screen = __commonJS({
           { className: "wbv-sec-actions" },
           h(C.Btn, { h, kind: "primary", onClick: function() {
             Quick.copySecret(M, row);
-          } }, "\u590D\u5236\u5BC6\u7801"),
+          } }, "复制密码"),
           h(C.Btn, { h, onClick: function() {
             M.startEdit(row);
-          } }, iconLabel(h, GLYPHS2.pencil, "\u7F16\u8F91")),
+          } }, iconLabel(h, GLYPHS2.pencil, "编辑")),
           h(C.Btn, { h, kind: "danger", onClick: function() {
             M.remove(row);
-          } }, iconLabel(h, GLYPHS2["trash-2"], "\u5220\u9664"))
+          } }, iconLabel(h, GLYPHS2["trash-2"], "删除"))
         )
       );
     }
@@ -6675,9 +6675,9 @@ var require_screen = __commonJS({
       }
       return h(
         "aside",
-        { className: "wbv-rail", "aria-label": "\u51ED\u636E\u96C6\u7B5B\u9009" },
-        h("div", { className: "wbv-rail-title" }, "\u51ED\u636E\u96C6"),
-        chip("", "\u5168\u90E8\u51ED\u636E", (M.snap.rows || []).length),
+        { className: "wbv-rail", "aria-label": "凭据集筛选" },
+        h("div", { className: "wbv-rail-title" }, "凭据集"),
+        chip("", "全部凭据", (M.snap.rows || []).length),
         sets.map(function(s) {
           var n = (M.snap.rows || []).filter(function(r) {
             return (r.setIds || []).indexOf(s.id) >= 0;
@@ -6735,10 +6735,10 @@ var require_mid = __commonJS({
           Object.assign({ className: "wbv" }, M.scroll),
           h(P.PageHead, {
             h,
-            count: M.snap.loading ? "" : (M.snap.rows || []).length + " \u6761\u51ED\u636E",
+            count: M.snap.loading ? "" : (M.snap.rows || []).length + " 条凭据",
             actions: [
-              h(C.Btn, { h, key: "refresh", onClick: M.load }, iconLabel(h, GLYPHS2["refresh-cw"], "\u5237\u65B0", { short: true })),
-              h(C.Btn, { h, key: "create", kind: "primary", onClick: M.startCreate }, iconLabel(h, GLYPHS2.plus, "\u65B0\u589E\u51ED\u636E", { short: true }))
+              h(C.Btn, { h, key: "refresh", onClick: M.load }, iconLabel(h, GLYPHS2["refresh-cw"], "刷新", { short: true })),
+              h(C.Btn, { h, key: "create", kind: "primary", onClick: M.startCreate }, iconLabel(h, GLYPHS2.plus, "新增凭据", { short: true }))
             ]
           }),
           Parts.renderErrorNotice(M),
@@ -6791,10 +6791,10 @@ var require_compact2 = __commonJS({
           Object.assign({ className: "wbv" }, M.scroll),
           h(P.PageHead, {
             h,
-            count: M.snap.loading ? "" : (M.snap.rows || []).length + " \u6761\u51ED\u636E",
+            count: M.snap.loading ? "" : (M.snap.rows || []).length + " 条凭据",
             actions: [
-              h(C.Btn, { h, key: "filter", onClick: M.openFilters }, "\u7B5B\u9009"),
-              h(C.Btn, { h, key: "create", kind: "primary", onClick: M.startCreate }, "\u65B0\u589E\u51ED\u636E")
+              h(C.Btn, { h, key: "filter", onClick: M.openFilters }, "筛选"),
+              h(C.Btn, { h, key: "create", kind: "primary", onClick: M.startCreate }, "新增凭据")
             ]
           }),
           Parts.renderErrorNotice(M),
@@ -6890,16 +6890,16 @@ var require_generate = __commonJS({
         return re.test(value);
       }).length;
       var score = value.length + kinds * 4;
-      if (!value) return { level: "empty", label: "\u8FD8\u6CA1\u6709\u751F\u6210", hint: "" };
-      if (score < 24) return { level: "weak", label: "\u504F\u5F31", hint: "\u52A0\u957F\u5230 16 \u4F4D\u4EE5\u4E0A\uFF0C\u6216\u6253\u5F00\u6570\u5B57/\u7B26\u53F7" };
-      if (score < 32) return { level: "ok", label: "\u591F\u7528", hint: "\u91CD\u8981\u8D26\u53F7\u5EFA\u8BAE 20 \u4F4D\u4EE5\u4E0A" };
-      return { level: "strong", label: "\u8F83\u5F3A", hint: "\u957F\u5EA6\u4E0E\u5B57\u7B26\u96C6\u90FD\u591F" };
+      if (!value) return { level: "empty", label: "还没有生成", hint: "" };
+      if (score < 24) return { level: "weak", label: "偏弱", hint: "加长到 16 位以上，或打开数字/符号" };
+      if (score < 32) return { level: "ok", label: "够用", hint: "重要账号建议 20 位以上" };
+      return { level: "strong", label: "较强", hint: "长度与字符集都够" };
     }
     function previewBox(h, text, level) {
       return h(
         "div",
         { className: "wbv-gen-preview", "data-level": level },
-        h("code", { className: "wbv-gen-code" }, text || "\uFF08\u5148\u628A\u4E0B\u9762\u7684\u957F\u5EA6\u8C03\u5230 8 \u4EE5\u4E0A\uFF09")
+        h("code", { className: "wbv-gen-code" }, text || "（先把下面的长度调到 8 以上）")
       );
     }
     function GeneratorSheet(props) {
@@ -6927,22 +6927,22 @@ var require_generate = __commonJS({
         h(
           "div",
           { className: "wbv-gen-row" },
-          h("span", { className: "wbv-label" }, "\u957F\u5EA6"),
+          h("span", { className: "wbv-label" }, "长度"),
           h(
             "div",
             { className: "wbv-gen-len" },
             h(C.Btn, {
               h,
-              "aria-label": "\u51CF\u5C11\u957F\u5EA6",
+              "aria-label": "减少长度",
               disabled: lenS[0] <= MIN_LENGTH,
               onClick: function() {
                 apply(lenS[0] - 2, flagsS[0]);
               }
-            }, "\u2212"),
+            }, "−"),
             h("span", { className: "wbv-gen-value", "data-testid": "wbv-gen-length" }, String(lenS[0])),
             h(C.Btn, {
               h,
-              "aria-label": "\u589E\u52A0\u957F\u5EA6",
+              "aria-label": "增加长度",
               disabled: lenS[0] >= MAX_LENGTH,
               onClick: function() {
                 apply(lenS[0] + 2, flagsS[0]);
@@ -6954,7 +6954,7 @@ var require_generate = __commonJS({
           "div",
           { className: "wbv-gen-flags" },
           ["upper", "digits", "symbols", "avoidAmbiguous"].map(function(key) {
-            var labels = { upper: "\u5927\u5199\u5B57\u6BCD", digits: "\u6570\u5B57", symbols: "\u7B26\u53F7", avoidAmbiguous: "\u53BB\u6389\u6613\u6DF7\u5B57\u7B26" };
+            var labels = { upper: "大写字母", digits: "数字", symbols: "符号", avoidAmbiguous: "去掉易混字符" };
             return h(
               "label",
               { className: "wbv-check-label", key },
@@ -6972,16 +6972,16 @@ var require_generate = __commonJS({
             );
           })
         ),
-        h("p", { className: "wbv-hint" }, info.label + (info.hint ? " \xB7 " + info.hint : "") + "\uFF1B\u751F\u6210\u7684\u53E3\u4EE4\u4E0D\u4F1A\u4E0A\u4F20\uFF0C\u4E5F\u4E0D\u4F1A\u81EA\u52A8\u4FDD\u5B58\u3002"),
+        h("p", { className: "wbv-hint" }, info.label + (info.hint ? " · " + info.hint : "") + "；生成的口令不会上传，也不会自动保存。"),
         h(
           "div",
           { className: "wbv-gen-foot" },
           h(C.Btn, { h, onClick: function() {
             textS[1](generate(prefs));
-          } }, "\u6362\u4E00\u4E2A"),
+          } }, "换一个"),
           h(C.Btn, { h, kind: "primary", onClick: function() {
             if (props.onUse) props.onUse(textS[0]);
-          } }, "\u4F7F\u7528\u8FD9\u4E2A\u5BC6\u7801")
+          } }, "使用这个密码")
         )
       );
     }
@@ -6990,9 +6990,9 @@ var require_generate = __commonJS({
       M.stage.open({
         id: "vault-password-generator",
         kind: "bottom",
-        title: "\u751F\u6210\u5BC6\u7801",
+        title: "生成密码",
         dismissible: true,
-        maskLabel: "\u8FD4\u56DE\u8868\u5355",
+        maskLabel: "返回表单",
         render: function() {
           return h(GeneratorSheet, {
             h,
@@ -7034,9 +7034,9 @@ var require_form_screen = __commonJS({
     var Switch = require_switch();
     var Generate = require_generate();
     var STEPS = [
-      { key: "kind", label: "\u7C7B\u578B", hint: "\u5148\u7528\u7C7B\u578B\u51B3\u5B9A\u540E\u4E24\u6B65\u586B\u4EC0\u4E48" },
-      { key: "fields", label: "\u5B57\u6BB5", hint: "\u540D\u79F0\u4E0E\u660E\u6587\u5FC5\u586B" },
-      { key: "owner", label: "\u5F52\u5C5E\u5206\u7EC4", hint: "\u53EF\u4EE5\u8DF3\u8FC7", optional: true }
+      { key: "kind", label: "类型", hint: "先用类型决定后两步填什么" },
+      { key: "fields", label: "字段", hint: "名称与明文必填" },
+      { key: "owner", label: "归属分组", hint: "可以跳过", optional: true }
     ];
     function toggleKind(M, f, kind) {
       var kinds = (f.kinds || []).slice();
@@ -7050,8 +7050,8 @@ var require_form_screen = __commonJS({
       return h(
         "div",
         { className: "wbv-step" },
-        h("h3", { className: "wbv-section-title" }, "\u8FD9\u6761\u51ED\u636E\u662F\u4EC0\u4E48"),
-        h("p", { className: "wbv-hint" }, "\u53EF\u591A\u9009\uFF1A\u7AD9\u70B9\u8D26\u53F7\u901A\u5E38\u662F\u300C\u8D26\u53F7 + \u5BC6\u7801\u300D\uFF1BAPI key \u4E0E token \u53EA\u9009\u5BF9\u5E94\u7C7B\u578B\u3002"),
+        h("h3", { className: "wbv-section-title" }, "这条凭据是什么"),
+        h("p", { className: "wbv-hint" }, "可多选：站点账号通常是「账号 + 密码」；API key 与 token 只选对应类型。"),
         K.kindChecks(h, f.kinds, function(kind) {
           toggleKind(M, f, kind);
         })
@@ -7065,11 +7065,11 @@ var require_form_screen = __commonJS({
         { className: "wbv-step" },
         h(
           C.Field,
-          { h, label: "\u540D\u79F0", hint: "1\u2013100 \u5B57\uFF0C\u540C\u540D\u4F1A\u63D0\u793A\u51B2\u7A81" },
+          { h, label: "名称", hint: "1–100 字，同名会提示冲突" },
           h(P.Input, {
             h,
             value: f.name,
-            placeholder: "\u4F8B\u5982\uFF1A\u5BB6\u5EAD NAS / \u516C\u53F8 VPN",
+            placeholder: "例如：家庭 NAS / 公司 VPN",
             onChange: function(e) {
               M.patchForm({ name: e.target.value });
             }
@@ -7077,11 +7077,11 @@ var require_form_screen = __commonJS({
         ),
         texts ? h(
           C.Field,
-          { h, label: "\u5185\u5BB9\u683C\u5F0F", hint: "\u591A\u884C\u4F1A\u539F\u6837\u4FDD\u5B58\u6362\u884C\u4E0E\u7A7A\u884C" },
+          { h, label: "内容格式", hint: "多行会原样保存换行与空行" },
           h(Switch, {
             h,
             checked: f.multiline === true,
-            label: f.multiline ? "\u591A\u884C" : "\u5355\u884C",
+            label: f.multiline ? "多行" : "单行",
             onChange: function() {
               M.patchForm({ multiline: f.multiline !== true });
             }
@@ -7091,15 +7091,15 @@ var require_form_screen = __commonJS({
           C.Field,
           {
             h,
-            label: "\u660E\u6587",
-            hint: f.id ? "\u5DF2\u56DE\u586B\u5F53\u524D\u660E\u6587\uFF08\u9ED8\u8BA4\u906E\u853D\uFF0C\u70B9\u773C\u775B\u67E5\u770B\uFF09\uFF1B\u4FDD\u5B58\u540E\u8986\u76D6\u539F\u503C" : "\u53EA\u5728\u672C\u673A\u52A0\u5BC6\u4FDD\u5B58\uFF0C\u4E0D\u4F1A\u8FDB\u65E5\u5FD7\uFF0C\u4E5F\u4E0D\u4F1A\u88AB\u5BA1\u8BA1\u8BB0\u5F55"
+            label: "明文",
+            hint: f.id ? "已回填当前明文（默认遮蔽，点眼睛查看）；保存后覆盖原值" : "只在本机加密保存，不会进日志，也不会被审计记录"
           },
           h(SecretField, {
             h,
             show: M.snap.showSecret,
             value: f.secret,
             multiline: f.multiline === true,
-            placeholder: f.id ? M.snap.filling ? "\u6B63\u5728\u8BFB\u53D6\u5F53\u524D\u660E\u6587\u2026" : "\u5F53\u524D\u660E\u6587" : f.multiline ? "\u6574\u6BB5\u6587\u672C\uFF0C\u53EF\u6362\u884C" : "\u5BC6\u7801 / \u624B\u673A\u53F7 / \u8BC1\u4EF6\u53F7 / token",
+            placeholder: f.id ? M.snap.filling ? "正在读取当前明文…" : "当前明文" : f.multiline ? "整段文本，可换行" : "密码 / 手机号 / 证件号 / token",
             onChange: function(v) {
               M.patchForm({ secret: v });
             },
@@ -7118,15 +7118,15 @@ var require_form_screen = __commonJS({
                 M.patchForm({ secret: text });
               });
             }
-          }, iconLabel(h, GLYPHS2["wand-sparkles"], "\u751F\u6210\u5BC6\u7801", { short: true }))
+          }, iconLabel(h, GLYPHS2["wand-sparkles"], "生成密码", { short: true }))
         ),
         h(
           C.Field,
-          { h, label: "\u5907\u6CE8", hint: "\u975E\u654F\u611F\u4FE1\u606F\uFF08\u7528\u6237\u540D\u3001URL\u3001\u8FC7\u671F\u63D0\u9192\uFF09" },
+          { h, label: "备注", hint: "非敏感信息（用户名、URL、过期提醒）" },
           h(P.Input, {
             h,
             value: f.note || "",
-            placeholder: "\u4F8B\u5982\uFF1A\u7528\u6237\u540D\u3001URL\u3001\u8FC7\u671F\u63D0\u9192",
+            placeholder: "例如：用户名、URL、过期提醒",
             onChange: function(e) {
               M.patchForm({ note: e.target.value });
             }
@@ -7140,8 +7140,8 @@ var require_form_screen = __commonJS({
         return h(
           "div",
           { className: "wbv-step" },
-          h("h3", { className: "wbv-section-title" }, "\u5F52\u5C5E\u5206\u7EC4"),
-          h(N.Notice, { h, kind: "info", text: "\u7F16\u8F91\u5DF2\u6709\u51ED\u636E\u4E0D\u6539\u5F52\u5C5E\uFF1A\u60F3\u6362\u96C6\u5408\uFF0C\u8BF7\u5230\u300C\u51ED\u636E\u96C6\u300D\u9875\u8C03\u6574\uFF0C\u907F\u514D\u8FD9\u91CC\u8BEF\u628A\u5DF2\u6302\u7684\u96C6\u5408\u6362\u6389\u3002" })
+          h("h3", { className: "wbv-section-title" }, "归属分组"),
+          h(N.Notice, { h, kind: "info", text: "编辑已有凭据不改归属：想换集合，请到「凭据集」页调整，避免这里误把已挂的集合换掉。" })
         );
       }
       var sets = M.snap.sets || [];
@@ -7164,30 +7164,30 @@ var require_form_screen = __commonJS({
       return h(
         "div",
         { className: "wbv-step" },
-        h("h3", { className: "wbv-section-title" }, "\u653E\u5230\u54EA\u4E2A\u51ED\u636E\u96C6"),
-        h("p", { className: "wbv-hint" }, "\u8DF3\u8FC7\u4E5F\u884C\uFF1A\u4E4B\u540E\u53EF\u4EE5\u5728\u300C\u51ED\u636E\u96C6\u300D\u9875\u628A\u5B83\u6302\u4E0A\u53BB\u3002"),
+        h("h3", { className: "wbv-section-title" }, "放到哪个凭据集"),
+        h("p", { className: "wbv-hint" }, "跳过也行：之后可以在「凭据集」页把它挂上去。"),
         sets.length ? h(
           "div",
           { className: "wbv-choice-list" },
-          choice("", "\u5148\u4E0D\u5F52\u5C5E", null, f.setId)
+          choice("", "先不归属", null, f.setId)
         ) : null,
         sets.length ? sets.map(function(s) {
           return choice(s.id, s.name, Number(s.secretCount || 0), f.setId);
         }) : h(P.EmptyState, {
           h,
           icon: GLYPHS2.folder,
-          title: "\u8FD8\u6CA1\u6709\u51ED\u636E\u96C6",
-          hint: "\u5148\u4FDD\u5B58\uFF0C\u4E4B\u540E\u5728\u300C\u51ED\u636E\u96C6\u300D\u9875\u65B0\u5EFA\u4E00\u4E2A\u96C6\u5408\u518D\u6302\u8FDB\u6765\u3002"
+          title: "还没有凭据集",
+          hint: "先保存，之后在「凭据集」页新建一个集合再挂进来。"
         })
       );
     }
     function validate(M, step) {
       var f = M.snap.form;
-      if (step === 0) return (f.kinds || []).length ? "" : "\u81F3\u5C11\u8981\u9009\u4E00\u4E2A\u7C7B\u578B";
+      if (step === 0) return (f.kinds || []).length ? "" : "至少要选一个类型";
       if (step === 1) {
-        if (!f.name.trim()) return "\u540D\u79F0\u4E0D\u80FD\u4E3A\u7A7A";
-        if (M.snap.filling) return "\u6B63\u5728\u8BFB\u53D6\u5F53\u524D\u660E\u6587\uFF0C\u8BF7\u7A0D\u5019";
-        return f.secret ? "" : "\u8BF7\u586B\u5199\u660E\u6587";
+        if (!f.name.trim()) return "名称不能为空";
+        if (M.snap.filling) return "正在读取当前明文，请稍候";
+        return f.secret ? "" : "请填写明文";
       }
       return "";
     }
@@ -7216,8 +7216,8 @@ var require_form_screen = __commonJS({
           { className: "wbv-screen-head" },
           h(C.Btn, { h, kind: "ghost", onClick: function() {
             M.closeForm();
-          } }, "\u53D6\u6D88"),
-          h("span", { className: "wbv-screen-title" }, f.id ? "\u7F16\u8F91\u51ED\u636E" : "\u65B0\u589E\u51ED\u636E")
+          } }, "取消"),
+          h("span", { className: "wbv-screen-title" }, f.id ? "编辑凭据" : "新增凭据")
         ),
         h(
           "div",
@@ -7247,8 +7247,8 @@ var require_form_screen = __commonJS({
             h,
             flow: "inline",
             tone: "accent",
-            label: "\u8868\u5355\u64CD\u4F5C",
-            note: err || (last ? "\u4FDD\u5B58\u540E\u56DE\u5230\u5217\u8868" : "")
+            label: "表单操作",
+            note: err || (last ? "保存后回到列表" : "")
           },
           h(C.Btn, {
             h,
@@ -7256,14 +7256,14 @@ var require_form_screen = __commonJS({
               if (step > 0) M.setStep(step - 1);
               else M.closeForm();
             }
-          }, step > 0 ? "\u4E0A\u4E00\u6B65" : "\u53D6\u6D88"),
+          }, step > 0 ? "上一步" : "取消"),
           h(C.Btn, {
             h,
             kind: "primary",
             disabled: M.snap.busy || M.snap.filling,
             "data-autofocus": "",
             onClick: next
-          }, M.snap.busy ? "\u4FDD\u5B58\u4E2D\u2026" : last ? "\u4FDD\u5B58" : "\u4E0B\u4E00\u6B65")
+          }, M.snap.busy ? "保存中…" : last ? "保存" : "下一步")
         )
       );
     }
@@ -7305,9 +7305,9 @@ var require_narrow2 = __commonJS({
           Object.assign({ className: "wbv" }, M.scroll),
           h(P.PageHead, {
             h,
-            count: M.snap.loading ? "" : (M.snap.rows || []).length + " \u6761\u51ED\u636E",
+            count: M.snap.loading ? "" : (M.snap.rows || []).length + " 条凭据",
             actions: [
-              h(C.Btn, { h, key: "create", kind: "primary", onClick: M.startCreate }, "\u65B0\u589E\u51ED\u636E")
+              h(C.Btn, { h, key: "create", kind: "primary", onClick: M.startCreate }, "新增凭据")
             ]
           }),
           Parts.renderErrorNotice(M),
@@ -7368,8 +7368,8 @@ var require_parts3 = __commonJS({
         h(P.Input, {
           h,
           className: "wbv-search",
-          placeholder: "\u641C\u7D22\u51ED\u636E\u96C6\u540D\u6216\u63CF\u8FF0",
-          "aria-label": "\u641C\u7D22\u51ED\u636E\u96C6",
+          placeholder: "搜索凭据集名或描述",
+          "aria-label": "搜索凭据集",
           value: M.snap.q,
           onChange: function(e) {
             M.setQ(e.target.value);
@@ -7383,8 +7383,8 @@ var require_parts3 = __commonJS({
       return h(P.Input, {
         h,
         className: "wbv-search",
-        placeholder: "\u641C\u7D22\u51ED\u636E\u96C6\u540D\u6216\u63CF\u8FF0",
-        "aria-label": "\u641C\u7D22\u51ED\u636E\u96C6",
+        placeholder: "搜索凭据集名或描述",
+        "aria-label": "搜索凭据集",
         value: M.snap.q,
         onChange: function(e) {
           M.setQ(e.target.value);
@@ -7397,18 +7397,18 @@ var require_parts3 = __commonJS({
       return h(P.EmptyState, {
         h,
         icon: q ? GLYPHS2["search"] : Layers2,
-        title: q ? "\u6CA1\u6709\u5339\u914D\u7684\u51ED\u636E\u96C6" : "\u8FD8\u6CA1\u6709\u51ED\u636E\u96C6",
-        hint: q ? "\u6362\u4E2A\u5173\u952E\u8BCD\u8BD5\u8BD5\u3002" : "\u65B0\u5EFA\u4E00\u4E2A\u540E\uFF0C\u53EF\u4EE5\u628A\u51ED\u636E\u548C\u51ED\u636E\u96C6\u7EC4\u90FD\u6302\u8FDB\u6765\u3002"
+        title: q ? "没有匹配的凭据集" : "还没有凭据集",
+        hint: q ? "换个关键词试试。" : "新建一个后，可以把凭据和凭据集组都挂进来。"
       }, h(
         C.Btn,
         { h, kind: "primary", onClick: M.startCreate },
         h(Icon2, { name: "plus", size: "inline", "aria-hidden": true }),
-        "\u65B0\u5EFA\u51ED\u636E\u96C6"
+        "新建凭据集"
       ));
     }
     function renderLoading(M) {
       var h = M.h;
-      return h(C.Empty, { h, text: "\u8BFB\u53D6\u51ED\u636E\u96C6\u2026" });
+      return h(C.Empty, { h, text: "读取凭据集…" });
     }
     function renderItems(M, onPick) {
       var h = M.h;
@@ -7435,12 +7435,12 @@ var require_parts3 = __commonJS({
             h(Icon2, { name: "layers", size: "inline", className: "wbv-item-icon", "aria-hidden": true }),
             h("span", { className: "wbv-item-title" }, setRow.name),
             h("span", { className: "wbv-grow" }),
-            h("span", { className: "wbv-pill" }, (setRow.secretCount || 0) + " \u6761")
+            h("span", { className: "wbv-pill" }, (setRow.secretCount || 0) + " 条")
           ),
           h(
             "div",
             { className: "wbv-item-sub" },
-            (setRow.description || "\u2014") + " \xB7 " + (setRow.groupIds || []).length + " \u4E2A\u51ED\u636E\u96C6\u7EC4"
+            (setRow.description || "—") + " · " + (setRow.groupIds || []).length + " 个凭据集组"
           )
         );
       });
@@ -7461,9 +7461,9 @@ var require_parts3 = __commonJS({
         }, h(P.CardRow, {
           h,
           title: setRow.name,
-          badges: h("span", { className: "wbv-pill" }, (setRow.secretCount || 0) + " \u6761"),
-          note: detailed ? setRow.description || "\u672A\u586B\u5199\u63CF\u8FF0" : "",
-          meta: detailed ? (setRow.groupIds || []).length + " \u4E2A\u51ED\u636E\u96C6\u7EC4" : ""
+          badges: h("span", { className: "wbv-pill" }, (setRow.secretCount || 0) + " 条"),
+          note: detailed ? setRow.description || "未填写描述" : "",
+          meta: detailed ? (setRow.groupIds || []).length + " 个凭据集组" : ""
         }));
       });
     }
@@ -7477,7 +7477,7 @@ var require_parts3 = __commonJS({
         page,
         pageSize: M.pageSize,
         total: M.items.length,
-        label: "\u51ED\u636E\u96C6",
+        label: "凭据集",
         onChange: function(next) {
           M.setPage(next);
         }
@@ -7498,30 +7498,30 @@ var require_parts3 = __commonJS({
       var h = M.h;
       var active = M.active;
       var detail = M.detail || {};
-      if (!active) return h(C.Empty, { h, text: "\u5DE6\u4FA7\u9009\u4E00\u4E2A\u51ED\u636E\u96C6\uFF0C\u67E5\u770B\u51ED\u636E\u4E0E\u51ED\u636E\u96C6\u7EC4\u3002" });
+      if (!active) return h(C.Empty, { h, text: "左侧选一个凭据集，查看凭据与凭据集组。" });
       return h(
         M.React.Fragment,
         null,
         h(
           "div",
           { className: "wbv-muted", style: { marginBottom: "10px" } },
-          active.description || "\u672A\u586B\u5199\u63CF\u8FF0"
+          active.description || "未填写描述"
         ),
         detail.error ? h(N.Notice, { h, kind: "error", text: detail.error }) : null,
         h(
           "div",
           { className: "wbv-section-title" },
           h(Icon2, { name: "key-round", size: "section", "aria-hidden": true }),
-          "\u51ED\u636E\u96C6\u5185\u51ED\u636E"
+          "凭据集内凭据"
         ),
-        (detail.secrets || []).length === 0 ? h("div", { className: "wbv-muted" }, "\u8FD8\u6CA1\u6709\u51ED\u636E\u3002\u70B9\u53F3\u4E0A\u89D2\u300C\u7F16\u8F91\u300D\uFF0C\u5728\u9762\u677F\u91CC\u52FE\u9009\u8981\u6302\u5165\u7684\u51ED\u636E\u3002") : h("div", { className: "wbv-cards" }, (detail.secrets || []).map(function(s) {
+        (detail.secrets || []).length === 0 ? h("div", { className: "wbv-muted" }, "还没有凭据。点右上角「编辑」，在面板里勾选要挂入的凭据。") : h("div", { className: "wbv-cards" }, (detail.secrets || []).map(function(s) {
           return h(P.CardRow, {
             h,
             key: s.id,
             rowId: s.id,
             title: s.name,
             badges: K.kindPills(h, K.kindsOf(s)),
-            note: s.note ? s.note : "\u672A\u586B\u5907\u6CE8",
+            note: s.note ? s.note : "未填备注",
             meta: C.fmtTime(s.updatedAt, M.lang),
             actions: [
               h(C.Btn, {
@@ -7529,12 +7529,12 @@ var require_parts3 = __commonJS({
                 key: "eye",
                 kind: "ghost",
                 disabled: M.reveal.busy,
-                title: "\u67E5\u770B\u660E\u6587",
-                "aria-label": "\u67E5\u770B\u660E\u6587",
+                title: "查看明文",
+                "aria-label": "查看明文",
                 onClick: function() {
                   M.reveal.show(s);
                 }
-              }, iconLabel(h, Eye2, "\u67E5\u770B\u660E\u6587"))
+              }, iconLabel(h, Eye2, "查看明文"))
             ]
           });
         })),
@@ -7542,12 +7542,12 @@ var require_parts3 = __commonJS({
           "div",
           { className: "wbv-section-title", style: { marginTop: "14px" } },
           h(Icon2, { name: "folder-tree", size: "card", "aria-hidden": true }),
-          "\u6302\u9760\u51ED\u636E\u96C6\u7EC4"
+          "挂靠凭据集组"
         ),
         h(
           "div",
           { className: "wbv-chips" },
-          (M.snap.groups || []).length === 0 ? h("span", { className: "wbv-muted" }, "\u8FD8\u6CA1\u6709\u51ED\u636E\u96C6\u7EC4\u3002") : (M.snap.groups || []).map(function(grp) {
+          (M.snap.groups || []).length === 0 ? h("span", { className: "wbv-muted" }, "还没有凭据集组。") : (M.snap.groups || []).map(function(grp) {
             var on = (detail.groups || []).indexOf(grp.id) >= 0;
             return h(
               "label",
@@ -7579,7 +7579,7 @@ var require_parts3 = __commonJS({
             M.startEdit(active);
           } },
           h(Icon2, { name: "pencil", size: "inline", "aria-hidden": true }),
-          "\u7F16\u8F91"
+          "编辑"
         ),
         h(
           C.Btn,
@@ -7587,7 +7587,7 @@ var require_parts3 = __commonJS({
             M.removeSet(active);
           } },
           h(Icon2, { name: "trash-2", size: "inline", "aria-hidden": true }),
-          "\u5220\u9664\u51ED\u636E\u96C6"
+          "删除凭据集"
         )
       );
     }
@@ -7602,27 +7602,27 @@ var require_parts3 = __commonJS({
       return h(FormDialog, {
         h,
         React,
-        title: draft.id ? "\u7F16\u8F91\u51ED\u636E\u96C6" : "\u65B0\u5EFA\u51ED\u636E\u96C6",
+        title: draft.id ? "编辑凭据集" : "新建凭据集",
         titleId: "wbv-set-form-title",
         icon: draft.id ? "pencil" : "plus",
         bodyClassName: "wbv-modal-body",
         steps: [
           {
             key: "basic",
-            label: "\u57FA\u672C\u4FE1\u606F",
-            hint: "\u51ED\u636E\u96C6\u540D\u4E0E\u5916\u89C2",
+            label: "基本信息",
+            hint: "凭据集名与外观",
             render: function(hh) {
               return hh(
                 "div",
                 { className: "wbctl-form" },
                 hh(
                   C.Field,
-                  { h: hh, label: "\u51ED\u636E\u96C6\u540D", hint: "\u51ED\u636E\u96C6\u662F\u51ED\u636E\u7684\u5F52\u7C7B\u5BB9\u5668\uFF0C\u540D\u79F0\u5728\u51ED\u636E\u96C6\u9875\u53EF\u89C1" },
+                  { h: hh, label: "凭据集名", hint: "凭据集是凭据的归类容器，名称在凭据集页可见" },
                   hh(P.Input, {
                     h: hh,
                     autoFocus: true,
                     value: draft.name,
-                    placeholder: "\u5982 acc_1 / \u5DE5\u4F5C\u90AE\u7BB1",
+                    placeholder: "如 acc_1 / 工作邮箱",
                     onChange: function(e) {
                       patch({ name: e.target.value });
                     }
@@ -7630,11 +7630,11 @@ var require_parts3 = __commonJS({
                 ),
                 hh(
                   C.Field,
-                  { h: hh, label: "\u63CF\u8FF0", hint: "\u53EF\u9009\uFF0C\u4E00\u53E5\u8BDD\u8BF4\u660E\u7528\u9014" },
+                  { h: hh, label: "描述", hint: "可选，一句话说明用途" },
                   hh(P.Input, {
                     h: hh,
                     value: draft.description,
-                    placeholder: "\u53EF\u9009",
+                    placeholder: "可选",
                     onChange: function(e) {
                       patch({ description: e.target.value });
                     }
@@ -7643,13 +7643,13 @@ var require_parts3 = __commonJS({
               );
             },
             validate: function() {
-              return String(draft.name || "").trim() ? "" : "\u51ED\u636E\u96C6\u540D\u4E0D\u80FD\u4E3A\u7A7A";
+              return String(draft.name || "").trim() ? "" : "凭据集名不能为空";
             }
           },
           {
             key: "secrets",
-            label: "\u5173\u8054\u51ED\u636E",
-            hint: "\u53EF\u8DF3\u8FC7\uFF1B\u4FDD\u5B58\u51ED\u636E\u96C6\u65F6\u4E00\u5E76\u5EFA\u7ACB\u5173\u8054",
+            label: "关联凭据",
+            hint: "可跳过；保存凭据集时一并建立关联",
             optional: true,
             render: function(hh) {
               var q = (M.snap.pickQ || "").trim().toLowerCase();
@@ -7685,8 +7685,8 @@ var require_parts3 = __commonJS({
                   { className: "full" },
                   picked.length ? hh(C.Field, {
                     h: hh,
-                    label: "\u672C\u51ED\u636E\u96C6\u7684\u5907\u6CE8",
-                    hint: "\u53EF\u9009\uFF1A\u6BCF\u884C\u53EA\u4F5C\u7528\u4E8E\u300C\u8FD9\u6761\u51ED\u636E + \u8FD9\u4E2A\u51ED\u636E\u96C6\u300D\uFF0C\u4E0D\u5F71\u54CD\u51ED\u636E\u672C\u4F53\u7684\u5907\u6CE8"
+                    label: "本凭据集的备注",
+                    hint: "可选：每行只作用于「这条凭据 + 这个凭据集」，不影响凭据本体的备注"
                   }, picked.map(function(item) {
                     return hh(
                       "div",
@@ -7696,8 +7696,8 @@ var require_parts3 = __commonJS({
                         h: hh,
                         value: notes[item.id] || "",
                         maxLength: 200,
-                        placeholder: "\u5982\uFF1A\u5DE5\u4F5C\u90AE\u7BB1 / \u6BCF\u6708\u8F6E\u6362",
-                        "aria-label": item.name + " \u7684\u5907\u6CE8",
+                        placeholder: "如：工作邮箱 / 每月轮换",
+                        "aria-label": item.name + " 的备注",
                         onChange: function(e) {
                           setNote(item.id, e.target.value);
                         }
@@ -7706,7 +7706,7 @@ var require_parts3 = __commonJS({
                   })) : null,
                   hh(
                     C.Field,
-                    { h: hh, label: "\u51ED\u636E", hint: "\u4E0A\u9762\u76F4\u63A5\u641C\u3001\u4E0B\u9762\u76F4\u63A5\u52FE\uFF1B\u7A7A\u51ED\u636E\u96C6\u4E5F\u80FD\u4FDD\u5B58\uFF0C\u7A0D\u540E\u518D\u6302" },
+                    { h: hh, label: "凭据", hint: "上面直接搜、下面直接勾；空凭据集也能保存，稍后再挂" },
                     hh(FilterChecklist, {
                       items: rows.map(function(sec) {
                         return { id: sec.id, name: sec.name, meta: K.KIND_LABEL[sec.kind] || sec.kind };
@@ -7717,18 +7717,18 @@ var require_parts3 = __commonJS({
                       onQuery: function(v) {
                         M.setPickQ(v);
                       },
-                      title: "\u4FDD\u9669\u7BB1\u91CC\u7684\u51ED\u636E",
+                      title: "保险箱里的凭据",
                       total: (M.snap.secrets || []).length,
-                      selectedText: "\u5DF2\u9009",
-                      clearText: "\u6E05\u7A7A",
+                      selectedText: "已选",
+                      clearText: "清空",
                       onClear: function() {
                         if (M.snap.busy) return;
                         patch({ secretIds: [] });
                       },
-                      searchPlaceholder: "\u641C\u7D22\u51ED\u636E\u540D\u6216\u7C7B\u578B",
-                      emptyText: "\u4FDD\u9669\u7BB1\u8FD8\u6CA1\u6709\u51ED\u636E\uFF0C\u5148\u53BB\u51ED\u636E\u9875\u65B0\u5EFA\u4E00\u6761",
-                      noMatchText: "\u6CA1\u6709\u5339\u914D\u7684\u51ED\u636E",
-                      loadingText: "\u8BFB\u53D6\u4E2D\u2026",
+                      searchPlaceholder: "搜索凭据名或类型",
+                      emptyText: "保险箱还没有凭据，先去凭据页新建一条",
+                      noMatchText: "没有匹配的凭据",
+                      loadingText: "读取中…",
                       disabled: M.snap.busy,
                       autoFocus: false
                     })
@@ -7747,10 +7747,10 @@ var require_parts3 = __commonJS({
           M.patchDraft(null);
         },
         onSubmit: M.saveDraft,
-        submitText: "\u4FDD\u5B58",
-        cancelText: "\u53D6\u6D88",
-        nextText: "\u4E0B\u4E00\u6B65",
-        backText: "\u4E0A\u4E00\u6B65"
+        submitText: "保存",
+        cancelText: "取消",
+        nextText: "下一步",
+        backText: "上一步"
       });
     }
     function renderDeleteConfirm(M) {
@@ -7760,10 +7760,10 @@ var require_parts3 = __commonJS({
       return h(ConfirmDialog, {
         h,
         React: M.React,
-        title: "\u5220\u9664\u51ED\u636E\u96C6\u300C" + del.set.name + "\u300D\uFF1F",
-        message: "\u53EA\u89E3\u9664\u4E0E\u51ED\u636E\u3001\u51ED\u636E\u96C6\u7EC4\u7684\u5173\u8054\uFF0C\u51ED\u636E\u672C\u8EAB\u4FDD\u7559\u3002",
-        confirmText: "\u786E\u8BA4\u5220\u9664",
-        busyText: "\u5220\u9664\u4E2D\u2026",
+        title: "删除凭据集「" + del.set.name + "」？",
+        message: "只解除与凭据、凭据集组的关联，凭据本身保留。",
+        confirmText: "确认删除",
+        busyText: "删除中…",
         busy: M.snap.busy,
         onCancel: function() {
           if (!M.snap.busy) M.setDel(null);
@@ -7780,7 +7780,7 @@ var require_parts3 = __commonJS({
       return h(
         C.Btn,
         { h, key: "create", kind: "primary", onClick: M.startCreate },
-        iconLabel(h, Plus2, "\u65B0\u5EFA\u51ED\u636E\u96C6", { short: Boolean(short) })
+        iconLabel(h, Plus2, "新建凭据集", { short: Boolean(short) })
       );
     }
     function renderRefreshBtn(M, short) {
@@ -7788,7 +7788,7 @@ var require_parts3 = __commonJS({
       return h(
         C.Btn,
         { h, key: "refresh", onClick: M.load },
-        iconLabel(h, Refresh, "\u5237\u65B0", { short: Boolean(short) })
+        iconLabel(h, Refresh, "刷新", { short: Boolean(short) })
       );
     }
     module2.exports = {
@@ -7967,9 +7967,9 @@ var require_state3 = __commonJS({
           stage.open({
             id: DETAIL_ID,
             kind: "full",
-            title: row && row.name || "\u51ED\u636E\u96C6\u8BE6\u60C5",
+            title: row && row.name || "凭据集详情",
             dismissible: true,
-            maskLabel: "\u8FD4\u56DE\u51ED\u636E\u96C6\u5217\u8868",
+            maskLabel: "返回凭据集列表",
             render: function() {
               return Parts.renderDetailBody(model);
             },
@@ -8015,7 +8015,7 @@ var require_state3 = __commonJS({
       }
       function saveDraft() {
         var d = now().draft;
-        if (!d || !String(d.name || "").trim()) return set({ msg: "\u51ED\u636E\u96C6\u540D\u4E0D\u80FD\u4E3A\u7A7A" });
+        if (!d || !String(d.name || "").trim()) return set({ msg: "凭据集名不能为空" });
         set({ busy: true, msg: "" });
         var secrets = [];
         var next = d.secretIds || [];
@@ -8035,7 +8035,7 @@ var require_state3 = __commonJS({
             return C.call(api, "vault.setDetachSecret", { setId: d.id, secretId });
           });
           return Promise.all(jobs).catch(function(e) {
-            set({ msg: "\u51ED\u636E\u96C6\u5DF2\u4FDD\u5B58\uFF0C\u4F46\u6709\u51ED\u636E\u6CA1\u80FD\u79FB\u51FA\uFF1A" + C.errText(e) });
+            set({ msg: "凭据集已保存，但有凭据没能移出：" + C.errText(e) });
           });
         }).then(function() {
           set({ busy: false, draft: null });
@@ -8170,7 +8170,7 @@ var require_sets = __commonJS({
     module2.exports = function SetsWide(props) {
       var h = props.h;
       var M = State.useModel(props, "wide");
-      if (!M.guard.ready) return h("div", Object.assign({ className: "wbv" }, M.scroll), h(C.Empty, { h, text: "\u6B63\u5728\u8BFB\u53D6\u4FDD\u9669\u7BB1\u72B6\u6001\u2026" }));
+      if (!M.guard.ready) return h("div", Object.assign({ className: "wbv" }, M.scroll), h(C.Empty, { h, text: "正在读取保险箱状态…" }));
       if (M.guard.locked) return h(Lock2.Panel, { h, C, lang: M.lang, error: M.guard.error });
       var active = M.active;
       var screen = h(
@@ -8179,7 +8179,7 @@ var require_sets = __commonJS({
         M.reveal.view,
         h(P.PageHead, {
           h,
-          count: M.snap.loading ? "" : M.items.length + " \u4E2A\u51ED\u636E\u96C6",
+          count: M.snap.loading ? "" : M.items.length + " 个凭据集",
           actions: [Parts.renderRefreshBtn(M), Parts.renderCreateBtn(M)]
         }),
         Parts.renderToolbar(M),
@@ -8207,14 +8207,14 @@ var require_sets = __commonJS({
                 { h, key: "edit", onClick: function() {
                   M.startEdit(active);
                 } },
-                h("span", null, "\u7F16\u8F91")
+                h("span", null, "编辑")
               ),
               h(
                 C.Btn,
                 { h, key: "del", kind: "danger", onClick: function() {
                   M.removeSet(active);
                 } },
-                h("span", null, "\u5220\u9664\u51ED\u636E\u96C6")
+                h("span", null, "删除凭据集")
               )
             ] : null
           }, Parts.renderDetailBody(M))
@@ -8271,7 +8271,7 @@ var require_screen2 = __commonJS({
       var loose = items.filter(function(setRow2) {
         return !used[setRow2.id];
       });
-      if (loose.length) out.push({ id: "", title: "\u672A\u5206\u7EC4", count: loose.length, rows: loose });
+      if (loose.length) out.push({ id: "", title: "未分组", count: loose.length, rows: loose });
       return out;
     }
     function foldHint(sec) {
@@ -8280,13 +8280,13 @@ var require_screen2 = __commonJS({
         return row.name;
       }).filter(Boolean);
       if (!names.length) return "";
-      return rows.length > names.length ? names.join("\u3001") + " \u7B49 " + rows.length + " \u4E2A" : names.join("\u3001");
+      return rows.length > names.length ? names.join("、") + " 等 " + rows.length + " 个" : names.join("、");
     }
     function setRow(M, setRowData, onPick, dense) {
       var h = M.h;
       var on = M.active && M.active.id === setRowData.id;
-      var groupText = (setRowData.groupIds || []).length + " \u4E2A\u51ED\u636E\u96C6\u7EC4";
-      var countPill = h("span", { className: "wbv-pill" }, (setRowData.secretCount || 0) + " \u6761");
+      var groupText = (setRowData.groupIds || []).length + " 个凭据集组";
+      var countPill = h("span", { className: "wbv-pill" }, (setRowData.secretCount || 0) + " 条");
       var row = dense ? {
         className: "dense",
         title: h("span", { className: "wbv-set-line" }, [
@@ -8295,7 +8295,7 @@ var require_screen2 = __commonJS({
         ]),
         note: h("span", { className: "wbv-set-note" }, [
           setRowData.description ? h("span", { className: "wbv-set-note-text" }, setRowData.description) : null,
-          h("span", { className: "wbv-set-note-meta" }, setRowData.description ? " \xB7 " + groupText : groupText)
+          h("span", { className: "wbv-set-note-meta" }, setRowData.description ? " · " + groupText : groupText)
         ])
       } : { title: setRowData.name, badges: countPill, note: setRowData.description || "", meta: groupText };
       return h("button", {
@@ -8315,7 +8315,7 @@ var require_screen2 = __commonJS({
       var h = M.h;
       var o = opts || {};
       var D = sectionFoldOf(M).SectionFold;
-      if (M.snap.loading) return h(C.Empty, { h, text: "\u8BFB\u53D6\u51ED\u636E\u96C6\u2026" });
+      if (M.snap.loading) return h(C.Empty, { h, text: "读取凭据集…" });
       if (!M.items.length) return Parts.renderEmpty(M);
       var sections = sectionsOf(M);
       return h("div", { className: "wbv-sec-group" }, sections.map(function(sec) {
@@ -8329,7 +8329,7 @@ var require_screen2 = __commonJS({
           id: key,
           title: sec.title,
           count: sec.count,
-          countLabel: "\u4E2A\u51ED\u636E\u96C6",
+          countLabel: "个凭据集",
           hint: foldHint(sec),
           strategy: "never",
           storageKey: o.foldScope || "vault-sets",
@@ -8359,9 +8359,9 @@ var require_screen2 = __commonJS({
       }
       return h(
         "aside",
-        { className: "wbv-rail", "aria-label": "\u51ED\u636E\u96C6\u7EC4\u7B5B\u9009" },
-        h("div", { className: "wbv-rail-title" }, "\u51ED\u636E\u96C6\u7EC4"),
-        item("", "\u5168\u90E8\u51ED\u636E\u96C6", (M.snap.items || []).length),
+        { className: "wbv-rail", "aria-label": "凭据集组筛选" },
+        h("div", { className: "wbv-rail-title" }, "凭据集组"),
+        item("", "全部凭据集", (M.snap.items || []).length),
         groups.map(function(grp) {
           var n = (M.snap.items || []).filter(function(s) {
             return (s.groupIds || []).indexOf(grp.id) >= 0;
@@ -8377,8 +8377,8 @@ var require_screen2 = __commonJS({
         return h(P.EmptyState, {
           h,
           icon: GLYPHS2.folder,
-          title: "\u9009\u4E00\u4E2A\u51ED\u636E\u96C6",
-          hint: "\u5DE6\u8FB9\u70B9\u4E00\u4E2A\u770B\u5B83\u91CC\u9762\u7684\u51ED\u636E\u4E0E\u6302\u9760\u7684\u51ED\u636E\u96C6\u7EC4\u3002"
+          title: "选一个凭据集",
+          hint: "左边点一个看它里面的凭据与挂靠的凭据集组。"
         });
       }
       return h(
@@ -8387,7 +8387,7 @@ var require_screen2 = __commonJS({
         o.narrow ? h(
           "div",
           { className: "wbv-screen-head" },
-          h(P.IconAction, { h, Icon: GLYPHS2["arrow-left"], label: "\u8FD4\u56DE\u51ED\u636E\u96C6\u5217\u8868", onClick: function() {
+          h(P.IconAction, { h, Icon: GLYPHS2["arrow-left"], label: "返回凭据集列表", onClick: function() {
             M.clearActive();
           } }),
           h("span", { className: "wbv-screen-title" }, M.active.name)
@@ -8422,7 +8422,7 @@ var require_mid2 = __commonJS({
       var M = State.useModel(props, "mid");
       var GLYPHS2 = require_icons2().ICONS;
       var iconLabel = require_icon_label2();
-      if (!M.guard.ready) return h("div", Object.assign({ className: "wbv" }, M.scroll), h(C.Empty, { h, text: "\u6B63\u5728\u8BFB\u53D6\u4FDD\u9669\u7BB1\u72B6\u6001\u2026" }));
+      if (!M.guard.ready) return h("div", Object.assign({ className: "wbv" }, M.scroll), h(C.Empty, { h, text: "正在读取保险箱状态…" }));
       if (M.guard.locked) return h(Lock2.Panel, { h, C, lang: M.lang, error: M.guard.error });
       return M.stage.host(h(
         M.React.Fragment,
@@ -8432,9 +8432,9 @@ var require_mid2 = __commonJS({
           Object.assign({ className: "wbv" }, M.scroll),
           h(P.PageHead, {
             h,
-            count: M.snap.loading ? "" : M.items.length + " \u4E2A\u51ED\u636E\u96C6",
+            count: M.snap.loading ? "" : M.items.length + " 个凭据集",
             actions: [
-              h(C.Btn, { h, key: "refresh", onClick: M.load }, iconLabel(h, GLYPHS2["refresh-cw"], "\u5237\u65B0", { short: true })),
+              h(C.Btn, { h, key: "refresh", onClick: M.load }, iconLabel(h, GLYPHS2["refresh-cw"], "刷新", { short: true })),
               Parts.renderCreateBtn(M, true)
             ]
           }),
@@ -8480,7 +8480,7 @@ var require_compact3 = __commonJS({
     module2.exports = function SetsCompact(props) {
       var h = props.h;
       var M = State.useModel(props, "compact");
-      if (!M.guard.ready) return h("div", Object.assign({ className: "wbv" }, M.scroll), h(C.Empty, { h, text: "\u6B63\u5728\u8BFB\u53D6\u4FDD\u9669\u7BB1\u72B6\u6001\u2026" }));
+      if (!M.guard.ready) return h("div", Object.assign({ className: "wbv" }, M.scroll), h(C.Empty, { h, text: "正在读取保险箱状态…" }));
       if (M.guard.locked) return h(Lock2.Panel, { h, C, lang: M.lang, error: M.guard.error });
       return M.stage.host(h(
         M.React.Fragment,
@@ -8488,7 +8488,7 @@ var require_compact3 = __commonJS({
         h(
           "div",
           Object.assign({ className: "wbv" }, M.scroll),
-          h(P.PageHead, { h, count: M.snap.loading ? "" : M.items.length + " \u4E2A\u51ED\u636E\u96C6", actions: [Parts.renderRefreshBtn(M, true), Parts.renderCreateBtn(M, true)] }),
+          h(P.PageHead, { h, count: M.snap.loading ? "" : M.items.length + " 个凭据集", actions: [Parts.renderRefreshBtn(M, true), Parts.renderCreateBtn(M, true)] }),
           h("div", { className: "wbv-toolbar" }, Parts.renderSearch(M)),
           Parts.renderNotice(M),
           h(
@@ -8523,7 +8523,7 @@ var require_narrow3 = __commonJS({
     module2.exports = function SetsNarrow(props) {
       var h = props.h;
       var M = State.useModel(props, "narrow");
-      if (!M.guard.ready) return h("div", Object.assign({ className: "wbv" }, M.scroll), h(C.Empty, { h, text: "\u6B63\u5728\u8BFB\u53D6\u4FDD\u9669\u7BB1\u72B6\u6001\u2026" }));
+      if (!M.guard.ready) return h("div", Object.assign({ className: "wbv" }, M.scroll), h(C.Empty, { h, text: "正在读取保险箱状态…" }));
       if (M.guard.locked) return h(Lock2.Panel, { h, C, lang: M.lang, error: M.guard.error });
       var body;
       if (M.active) {
@@ -8532,7 +8532,7 @@ var require_narrow3 = __commonJS({
         body = h(
           "div",
           Object.assign({ className: "wbv" }, M.scroll),
-          h(P.PageHead, { h, count: M.snap.loading ? "" : M.items.length + " \u4E2A\u51ED\u636E\u96C6", actions: [Parts.renderCreateBtn(M, true)] }),
+          h(P.PageHead, { h, count: M.snap.loading ? "" : M.items.length + " 个凭据集", actions: [Parts.renderCreateBtn(M, true)] }),
           h("div", { className: "wbv-toolbar" }, Parts.renderSearch(M)),
           Parts.renderNotice(M),
           h("div", { className: "wbv-body" }, Screen.renderGroupedList(M, { onPick: M.openSet, foldScope: "vault-sets-narrow" }))
@@ -8796,7 +8796,7 @@ var require_state4 = __commonJS({
       function submitForm() {
         var f = now().form;
         if (!f) return;
-        if (!f.name.trim()) return patchForm({ error: "\u51ED\u636E\u96C6\u7EC4\u540D\u79F0\u4E0D\u80FD\u4E3A\u7A7A" });
+        if (!f.name.trim()) return patchForm({ error: "凭据集组名称不能为空" });
         var name = f.name.trim();
         var description = f.description.trim();
         patchForm({ busy: true, error: "" });
@@ -8804,7 +8804,7 @@ var require_state4 = __commonJS({
           C.call(api, "vault.groupCreate", { name, description }).then(function(r) {
             return syncSets(r && r.id, f.setIds || []).then(function(failed) {
               set({ form: null });
-              set({ msg: failed ? "\u51ED\u636E\u96C6\u7EC4\u5DF2\u521B\u5EFA\uFF0C" + failed + " \u4E2A\u51ED\u636E\u96C6\u6302\u8F7D\u5931\u8D25\uFF0C\u53EF\u518D\u6B21\u7F16\u8F91\u8865\u6302" : "" });
+              set({ msg: failed ? "凭据集组已创建，" + failed + " 个凭据集挂载失败，可再次编辑补挂" : "" });
               load();
             });
           }).catch(function(e) {
@@ -8815,7 +8815,7 @@ var require_state4 = __commonJS({
         var group = (now().rows || []).filter(function(grp) {
           return grp.id === f.id;
         })[0];
-        if (!group) return patchForm({ busy: false, error: "\u8FD9\u4E2A\u51ED\u636E\u96C6\u7EC4\u5DF2\u4E0D\u5B58\u5728\uFF0C\u8BF7\u5237\u65B0\u540E\u518D\u8BD5" });
+        if (!group) return patchForm({ busy: false, error: "这个凭据集组已不存在，请刷新后再试" });
         var attached = setsOfGroup(group).map(function(set2) {
           return set2.id;
         });
@@ -8833,7 +8833,7 @@ var require_state4 = __commonJS({
         }).then(function(counts) {
           var failed = (counts[0] || 0) + (counts[1] || 0);
           set({ form: null });
-          set({ msg: failed ? "\u51ED\u636E\u96C6\u7EC4\u5DF2\u4FDD\u5B58\uFF0C" + failed + " \u4E2A\u51ED\u636E\u96C6\u8C03\u6574\u5931\u8D25\uFF0C\u53EF\u518D\u6B21\u7F16\u8F91\u8865\u505A" : "" });
+          set({ msg: failed ? "凭据集组已保存，" + failed + " 个凭据集调整失败，可再次编辑补做" : "" });
           load();
         }).catch(function(e) {
           patchForm({ busy: false, error: C.errText(e) });
@@ -8883,9 +8883,9 @@ var require_state4 = __commonJS({
         stage.open({
           id: DETAIL_ID,
           kind: "full",
-          title: row && row.name || "\u51ED\u636E\u96C6\u7EC4\u8BE6\u60C5",
+          title: row && row.name || "凭据集组详情",
           dismissible: true,
-          maskLabel: "\u8FD4\u56DE\u51ED\u636E\u96C6\u7EC4\u5217\u8868",
+          maskLabel: "返回凭据集组列表",
           render: function() {
             return Parts.renderDetailBody(model);
           },
@@ -9083,7 +9083,7 @@ var require_groups_form = __commonJS({
         {
           h,
           React,
-          title: formS[0].mode === "edit" ? "\u7F16\u8F91\u51ED\u636E\u96C6\u7EC4" : "\u65B0\u5EFA\u51ED\u636E\u96C6\u7EC4",
+          title: formS[0].mode === "edit" ? "编辑凭据集组" : "新建凭据集组",
           titleId: "wbv-group-form-title",
           icon: formS[0].mode === "edit" ? "pencil" : "plus",
           busy: formS[0].busy,
@@ -9097,11 +9097,11 @@ var require_groups_form = __commonJS({
           { className: "wbv-modal-body" },
           h(
             C.Field,
-            { h, label: "\u51ED\u636E\u96C6\u7EC4\u540D\u79F0" },
+            { h, label: "凭据集组名称" },
             h(P.Input, {
               h,
               value: formS[0].name,
-              placeholder: "\u5982 \u5C11\u6570\u6D3E / \u5DE5\u4F5C\u90AE\u7BB1",
+              placeholder: "如 少数派 / 工作邮箱",
               disabled: formS[0].busy,
               autoFocus: true,
               onChange: function(e) {
@@ -9111,11 +9111,11 @@ var require_groups_form = __commonJS({
           ),
           h(
             C.Field,
-            { h, label: "\u63CF\u8FF0" },
+            { h, label: "描述" },
             h(P.Input, {
               h,
               value: formS[0].description,
-              placeholder: "\u53EF\u9009",
+              placeholder: "可选",
               disabled: formS[0].busy,
               onChange: function(e) {
                 patchForm({ description: e.target.value });
@@ -9124,28 +9124,28 @@ var require_groups_form = __commonJS({
           ),
           h(
             C.Field,
-            { h, label: "\u51ED\u636E\u96C6\uFF08\u53EF\u591A\u9009\uFF09", hint: "\u52FE\u9009\u7684\u51ED\u636E\u96C6\u4F1A\u4E00\u5E76\u6302\u5230\u8FD9\u4E2A\u51ED\u636E\u96C6\u7EC4" },
+            { h, label: "凭据集（可多选）", hint: "勾选的凭据集会一并挂到这个凭据集组" },
             h(FilterChecklist, {
               items: pickS[0].rows.slice(0, pickS[0].page * PICK_PAGE).map(function(set) {
-                return { id: set.id, name: set.name, meta: (set.secretCount || 0) + " \u6761" };
+                return { id: set.id, name: set.name, meta: (set.secretCount || 0) + " 条" };
               }),
               selected: formS[0].setIds || [],
               onToggle: toggleFormSet,
               query: pickS[0].q,
               onQuery: pickQuery,
-              title: "\u5168\u90E8\u51ED\u636E\u96C6",
+              title: "全部凭据集",
               total: pickS[0].rows.length,
-              selectedText: "\u5DF2\u9009",
-              clearText: "\u6E05\u7A7A",
+              selectedText: "已选",
+              clearText: "清空",
               onClear: pickClear,
-              searchPlaceholder: "\u641C\u7D22\u51ED\u636E\u96C6\u540D\u3001\u8D26\u53F7\u6216\u63CF\u8FF0",
+              searchPlaceholder: "搜索凭据集名、账号或描述",
               loading: pickS[0].loading,
               hasMore: pickS[0].page * PICK_PAGE < pickS[0].rows.length,
               onLoadMore: pickMore,
-              emptyText: "\u8FD8\u6CA1\u6709\u51ED\u636E\u96C6\uFF0C\u53EF\u5148\u5EFA\u7EC4\uFF0C\u518D\u5230\u300C\u51ED\u636E\u96C6\u300D\u9875\u65B0\u5EFA",
-              noMatchText: "\u6CA1\u6709\u5339\u914D\u7684\u51ED\u636E\u96C6",
-              noMoreText: pickS[0].rows.length > PICK_PAGE ? "\u6CA1\u6709\u66F4\u591A" : "",
-              loadingText: "\u52A0\u8F7D\u4E2D\u2026",
+              emptyText: "还没有凭据集，可先建组，再到「凭据集」页新建",
+              noMatchText: "没有匹配的凭据集",
+              noMoreText: pickS[0].rows.length > PICK_PAGE ? "没有更多" : "",
+              loadingText: "加载中…",
               disabled: formS[0].busy,
               autoFocus: false
             })
@@ -9156,11 +9156,11 @@ var require_groups_form = __commonJS({
           "div",
           { className: "wbv-modal-foot" },
           h("span", { className: "wbv-grow" }),
-          h(C.Btn, { h, disabled: formS[0].busy, onClick: closeForm }, "\u53D6\u6D88"),
+          h(C.Btn, { h, disabled: formS[0].busy, onClick: closeForm }, "取消"),
           h(
             C.Btn,
             { h, kind: "primary", disabled: formS[0].busy, onClick: submitForm },
-            formS[0].busy ? formS[0].mode === "edit" ? "\u4FDD\u5B58\u4E2D\u2026" : "\u521B\u5EFA\u4E2D\u2026" : formS[0].mode === "edit" ? "\u4FDD\u5B58" : "\u521B\u5EFA"
+            formS[0].busy ? formS[0].mode === "edit" ? "保存中…" : "创建中…" : formS[0].mode === "edit" ? "保存" : "创建"
           )
         )
       );
@@ -9199,8 +9199,8 @@ var require_parts4 = __commonJS({
         h(P.Input, {
           h,
           className: "wbv-search",
-          placeholder: "\u6309\u540D\u79F0\u8FC7\u6EE4\u51ED\u636E\u96C6\u7EC4",
-          "aria-label": "\u6309\u540D\u79F0\u8FC7\u6EE4\u51ED\u636E\u96C6\u7EC4",
+          placeholder: "按名称过滤凭据集组",
+          "aria-label": "按名称过滤凭据集组",
           value: M.snap.q,
           onChange: function(e) {
             M.setQ(e.target.value);
@@ -9238,12 +9238,12 @@ var require_parts4 = __commonJS({
             h(Icon2, { name: "folder", size: "inline", className: "wbv-item-icon", "aria-hidden": true }),
             h("span", { className: "wbv-item-title" }, row.name),
             h("span", { className: "wbv-grow" }),
-            h("span", { className: "wbv-pill" }, (row.secretCount || 0) + " \u6761")
+            h("span", { className: "wbv-pill" }, (row.secretCount || 0) + " 条")
           ),
           h(
             "div",
             { className: "wbv-item-sub" },
-            (row.description || "\u2014") + " \xB7 " + sets.length + " \u4E2A\u51ED\u636E\u96C6"
+            (row.description || "—") + " · " + sets.length + " 个凭据集"
           )
         );
       });
@@ -9265,9 +9265,9 @@ var require_parts4 = __commonJS({
         }, h(P.CardRow, {
           h,
           title: row.name,
-          badges: h("span", { className: "wbv-pill" }, (row.secretCount || 0) + " \u6761"),
-          note: detailed ? row.description || "\u672A\u586B\u5199\u63CF\u8FF0" : "",
-          meta: detailed ? sets.length + " \u4E2A\u51ED\u636E\u96C6" : ""
+          badges: h("span", { className: "wbv-pill" }, (row.secretCount || 0) + " 条"),
+          note: detailed ? row.description || "未填写描述" : "",
+          meta: detailed ? sets.length + " 个凭据集" : ""
         }));
       });
     }
@@ -9279,7 +9279,7 @@ var require_parts4 = __commonJS({
         page: page(M),
         pageSize: M.pageSize,
         total: M.rows.length,
-        label: "\u51ED\u636E\u96C6\u7EC4",
+        label: "凭据集组",
         key: "group-pager",
         onChange: function(next) {
           M.setPage(next);
@@ -9291,24 +9291,24 @@ var require_parts4 = __commonJS({
       return h(
         "div",
         { className: "wbv-list-body" },
-        M.snap.loading ? h(C.Empty, { h, text: "\u8BFB\u53D6\u51ED\u636E\u96C6\u7EC4\u2026" }) : M.snap.rows.length === 0 ? h(P.EmptyState, {
+        M.snap.loading ? h(C.Empty, { h, text: "读取凭据集组…" }) : M.snap.rows.length === 0 ? h(P.EmptyState, {
           h,
           icon: Folder2,
-          title: "\u8FD8\u6CA1\u6709\u51ED\u636E\u96C6\u7EC4",
-          hint: "\u5EFA\u4E00\u4E2A\u7EC4\uFF0C\u628A\u51ED\u636E\u96C6\u6302\u8FDB\u6765\uFF0C\u518D\u628A\u6A21\u5757\u5BF9\u8C61\u5173\u8054\u5230\u7EC4\u3002"
+          title: "还没有凭据集组",
+          hint: "建一个组，把凭据集挂进来，再把模块对象关联到组。"
         }, h(
           C.Btn,
           { h, kind: "primary", onClick: M.openCreate },
           h(Icon2, { name: "plus", size: "inline", "aria-hidden": true }),
-          "\u65B0\u5EFA\u51ED\u636E\u96C6\u7EC4"
+          "新建凭据集组"
         )) : M.rows.length === 0 ? h(P.EmptyState, {
           h,
           icon: GLYPHS2["search"],
-          title: "\u6CA1\u6709\u5339\u914D\u7684\u51ED\u636E\u96C6\u7EC4",
-          hint: "\u6362\u4E2A\u5173\u952E\u8BCD\u8BD5\u8BD5\u3002"
+          title: "没有匹配的凭据集组",
+          hint: "换个关键词试试。"
         }, h(C.Btn, { h, onClick: function() {
           M.setQ("");
-        } }, "\u6E05\u7A7A\u8FC7\u6EE4")) : rows
+        } }, "清空过滤")) : rows
       );
     }
     function renderGroupSets(M, active) {
@@ -9318,7 +9318,7 @@ var require_parts4 = __commonJS({
         return h(
           "div",
           { className: "wbv-muted", style: { marginTop: "10px" } },
-          "\u8FD9\u4E2A\u51ED\u636E\u96C6\u7EC4\u8FD8\u6CA1\u6302\u51ED\u636E\u96C6\u3002\u70B9\u53F3\u4E0A\u89D2\u300C\u7F16\u8F91\u300D\u628A\u51ED\u636E\u96C6\u6302\u8FDB\u6765\uFF0C\u7EC4\u91CC\u5C31\u4F1A\u5E26\u4E0A\u5B83\u4EEC\u7684\u51ED\u636E\u3002"
+          "这个凭据集组还没挂凭据集。点右上角「编辑」把凭据集挂进来，组里就会带上它们的凭据。"
         );
       }
       var detail = M.snap.detail;
@@ -9327,9 +9327,9 @@ var require_parts4 = __commonJS({
           return r.id === setRow.id;
         })[0] || null : null;
         var body;
-        if (!hit || detail.loading) body = h("div", { className: "wbv-muted" }, "\u8BFB\u53D6\u4E2D\u2026");
+        if (!hit || detail.loading) body = h("div", { className: "wbv-muted" }, "读取中…");
         else if (hit.error) body = h(N.Notice, { h, kind: "error", text: hit.error });
-        else if (hit.secrets.length === 0) body = h("div", { className: "wbv-muted" }, "\u8FD9\u4E2A\u51ED\u636E\u96C6\u8FD8\u6CA1\u6709\u51ED\u636E\u3002");
+        else if (hit.secrets.length === 0) body = h("div", { className: "wbv-muted" }, "这个凭据集还没有凭据。");
         else body = h("div", { className: "wbv-cards" }, hit.secrets.map(function(sec) {
           return h(P.CardRow, {
             h,
@@ -9337,19 +9337,19 @@ var require_parts4 = __commonJS({
             rowId: sec.id,
             title: sec.name,
             badges: K.kindPills(h, K.kindsOf(sec)),
-            note: sec.note ? sec.note : "\u672A\u586B\u5907\u6CE8",
+            note: sec.note ? sec.note : "未填备注",
             meta: C.fmtTime(sec.updatedAt, M.lang),
             actions: [
               h(C.Btn, {
                 h,
                 key: "eye",
                 kind: "ghost",
-                title: "\u67E5\u770B\u660E\u6587",
-                "aria-label": "\u67E5\u770B\u660E\u6587",
+                title: "查看明文",
+                "aria-label": "查看明文",
                 onClick: function() {
                   M.reveal.show(sec);
                 }
-              }, iconLabel(h, Eye2, "\u67E5\u770B\u660E\u6587"))
+              }, iconLabel(h, Eye2, "查看明文"))
             ]
           });
         }));
@@ -9359,7 +9359,7 @@ var require_parts4 = __commonJS({
           h(
             "div",
             { className: "wbv-label", style: { marginTop: i === 0 ? "14px" : "12px" } },
-            setRow.name + " \xB7 " + ((setRow.secretCount || 0) + " \u6761")
+            setRow.name + " · " + ((setRow.secretCount || 0) + " 条")
           ),
           body
         );
@@ -9368,13 +9368,13 @@ var require_parts4 = __commonJS({
     function renderDetailBody(M) {
       var h = M.h;
       var active = M.active;
-      return !active ? h(C.Empty, { h, text: "\u5DE6\u4FA7\u9009\u4E00\u4E2A\u51ED\u636E\u96C6\u7EC4\uFF0C\u67E5\u770B\u7EC4\u5185\u51ED\u636E\u96C6\u4E0E\u51ED\u636E\u3002" }) : h(
+      return !active ? h(C.Empty, { h, text: "左侧选一个凭据集组，查看组内凭据集与凭据。" }) : h(
         M.React.Fragment,
         null,
         h(
           "div",
           { className: "wbv-muted", style: { marginBottom: "10px" } },
-          active.description || "\u672A\u586B\u5199\u63CF\u8FF0"
+          active.description || "未填写描述"
         ),
         // 挂载凭据集不再单独列一排胶囊：下面每段明细的标题已经写着「集合名 · N 条」。
         renderGroupSets(M, active)
@@ -9393,7 +9393,7 @@ var require_parts4 = __commonJS({
             M.openEdit(active);
           } },
           h(Icon2, { name: "pencil", size: "inline", "aria-hidden": true }),
-          "\u7F16\u8F91"
+          "编辑"
         ),
         h(
           C.Btn,
@@ -9401,7 +9401,7 @@ var require_parts4 = __commonJS({
             M.showSubjects(active);
           } },
           h(Icon2, { name: "link-2", size: "inline", "aria-hidden": true }),
-          "\u5173\u8054\u5BF9\u8C61"
+          "关联对象"
         ),
         h(
           C.Btn,
@@ -9409,7 +9409,7 @@ var require_parts4 = __commonJS({
             M.remove(active);
           } },
           h(Icon2, { name: "trash-2", size: "inline", "aria-hidden": true }),
-          "\u5220\u9664\u51ED\u636E\u96C6\u7EC4"
+          "删除凭据集组"
         )
       );
     }
@@ -9460,10 +9460,10 @@ var require_parts4 = __commonJS({
         {
           h,
           React: M.React,
-          title: "\u5220\u9664\u51ED\u636E\u96C6\u7EC4\u300C" + del.row.name + "\u300D\uFF1F",
-          message: "\u53EA\u5220\u9664\u51ED\u636E\u96C6\u7EC4\u4E0E\u51ED\u636E\u96C6\u3001\u5173\u8054\u5BF9\u8C61\u7684\u7ED1\u5B9A\uFF0C\u51ED\u636E\u4E0E\u51ED\u636E\u96C6\u672C\u8EAB\u90FD\u4FDD\u7559\u3002",
-          confirmText: "\u786E\u8BA4\u5220\u9664",
-          busyText: "\u5220\u9664\u4E2D\u2026",
+          title: "删除凭据集组「" + del.row.name + "」？",
+          message: "只删除凭据集组与凭据集、关联对象的绑定，凭据与凭据集本身都保留。",
+          confirmText: "确认删除",
+          busyText: "删除中…",
           busy: M.snap.busy,
           onCancel: function() {
             if (!M.snap.busy) M.setDel(null);
@@ -9472,7 +9472,7 @@ var require_parts4 = __commonJS({
         },
         h(
           C.Field,
-          { h, label: "\u7EC4\u5185\u51ED\u636E\u96C6\u6539\u6302\u5230", hint: "\u7559\u7A7A\u8868\u793A\u4ECE\u6240\u6709\u51ED\u636E\u96C6\u7EC4\u79FB\u51FA\uFF08\u51ED\u636E\u96C6\u4E0E\u51ED\u636E\u4E0D\u5220\uFF09" },
+          { h, label: "组内凭据集改挂到", hint: "留空表示从所有凭据集组移出（凭据集与凭据不删）" },
           h(
             P.Select,
             {
@@ -9483,7 +9483,7 @@ var require_parts4 = __commonJS({
                 M.setDel({ row: del.row, moveTo: e.target.value });
               }
             },
-            h("option", { value: "" }, "\u4E0D\u8F6C\u79FB\uFF08\u79FB\u51FA\u51ED\u636E\u96C6\u7EC4\uFF09"),
+            h("option", { value: "" }, "不转移（移出凭据集组）"),
             M.snap.rows.filter(function(grp) {
               return grp.id !== del.row.id;
             }).map(function(grp) {
@@ -9502,7 +9502,7 @@ var require_parts4 = __commonJS({
         {
           h,
           React: M.React,
-          title: "\u300C" + subjects.group.name + "\u300D\u7684\u5173\u8054\u5BF9\u8C61",
+          title: "「" + subjects.group.name + "」的关联对象",
           titleId: "wbv-group-subjects-title",
           onClose: function() {
             M.setSubjects(null);
@@ -9511,14 +9511,14 @@ var require_parts4 = __commonJS({
         h(
           "div",
           { className: "wbv-modal-body" },
-          subjects.loading ? h(C.Empty, { h, text: "\u8BFB\u53D6\u4E2D\u2026" }) : subjects.error ? h(N.Notice, { h, kind: "error", text: subjects.error }) : subjects.items.length === 0 ? h(P.EmptyState, {
+          subjects.loading ? h(C.Empty, { h, text: "读取中…" }) : subjects.error ? h(N.Notice, { h, kind: "error", text: subjects.error }) : subjects.items.length === 0 ? h(P.EmptyState, {
             h,
-            title: "\u8FD8\u6CA1\u6709\u6A21\u5757\u5173\u8054\u5230\u8FD9\u4E2A\u51ED\u636E\u96C6\u7EC4",
-            hint: "\u5173\u8054\u5728\u4E1A\u52A1\u65B9\u754C\u9762\u91CC\u8BBE\u7F6E\uFF08\u4F8B\u5982\u7AD9\u70B9\u8BB0\u5F55\u9875\u7684\u300C\u51ED\u636E\u96C6\u7EC4\u300D\uFF09\uFF1B\u8FD9\u91CC\u53EA\u8BFB\u3002"
+            title: "还没有模块关联到这个凭据集组",
+            hint: "关联在业务方界面里设置（例如站点记录页的「凭据集组」）；这里只读。"
           }) : h(P.DataTable, {
             h,
-            label: "\u5173\u8054\u5BF9\u8C61",
-            columns: [{ key: "type", label: "\u7C7B\u578B" }, { key: "id", label: "\u5BF9\u8C61 id" }, { key: "title", label: "\u6807\u9898" }],
+            label: "关联对象",
+            columns: [{ key: "type", label: "类型" }, { key: "id", label: "对象 id" }, { key: "title", label: "标题" }],
             rows: subjects.items,
             renderRow: function(item, i) {
               return h(
@@ -9526,7 +9526,7 @@ var require_parts4 = __commonJS({
                 { key: i },
                 h("td", null, h("span", { className: "wbv-pill" }, item.subjectType)),
                 h("td", null, h("span", { className: "wbv-code" }, item.subjectId)),
-                h("td", null, item.title || "\u2014")
+                h("td", null, item.title || "—")
               );
             }
           })
@@ -9534,23 +9534,23 @@ var require_parts4 = __commonJS({
         h(
           "div",
           { className: "wbv-modal-foot" },
-          h("span", { className: "wbv-muted wbv-grow" }, "\u5173\u8054\u5728\u4E1A\u52A1\u65B9\u754C\u9762\u91CC\u8BBE\u7F6E\uFF08\u4F8B\u5982\u7AD9\u70B9\u8BB0\u5F55\u9875\u7684\u300C\u51ED\u636E\u96C6\u7EC4\u300D\uFF09\uFF1B\u8FD9\u91CC\u53EA\u8BFB\u3002"),
+          h("span", { className: "wbv-muted wbv-grow" }, "关联在业务方界面里设置（例如站点记录页的「凭据集组」）；这里只读。"),
           h(C.Btn, { h, onClick: function() {
             M.setSubjects(null);
-          } }, "\u5173\u95ED")
+          } }, "关闭")
         )
       );
     }
     function renderRefreshBtn(M, short) {
       var h = M.h;
-      return h(C.Btn, { h, key: "refresh", onClick: M.load }, iconLabel(h, Refresh, "\u5237\u65B0", { short: Boolean(short) }));
+      return h(C.Btn, { h, key: "refresh", onClick: M.load }, iconLabel(h, Refresh, "刷新", { short: Boolean(short) }));
     }
     function renderCreateBtn(M, short) {
       var h = M.h;
       return h(
         C.Btn,
         { h, key: "create", kind: "primary", onClick: M.openCreate },
-        iconLabel(h, Plus2, "\u65B0\u5EFA\u51ED\u636E\u96C6\u7EC4", { short: Boolean(short) })
+        iconLabel(h, Plus2, "新建凭据集组", { short: Boolean(short) })
       );
     }
     function renderNotice(M) {
@@ -9559,7 +9559,7 @@ var require_parts4 = __commonJS({
     }
     function renderCount(M) {
       if (M.snap.loading) return "";
-      return M.keyword ? M.rows.length + " / " + M.snap.rows.length + " \u4E2A\u51ED\u636E\u96C6\u7EC4" : M.rows.length + " \u4E2A\u51ED\u636E\u96C6\u7EC4";
+      return M.keyword ? M.rows.length + " / " + M.snap.rows.length + " 个凭据集组" : M.rows.length + " 个凭据集组";
     }
     module2.exports = {
       renderListPane,
@@ -9594,7 +9594,7 @@ var require_groups = __commonJS({
     module2.exports = function GroupsView(props) {
       var h = props.h;
       var M = State.useModel(props, "wide");
-      if (!M.guard.ready) return h("div", Object.assign({ className: "wbv" }, M.scroll), h(C.Empty, { h, text: "\u6B63\u5728\u8BFB\u53D6\u4FDD\u9669\u7BB1\u72B6\u6001\u2026" }));
+      if (!M.guard.ready) return h("div", Object.assign({ className: "wbv" }, M.scroll), h(C.Empty, { h, text: "正在读取保险箱状态…" }));
       if (M.guard.locked) return h(Lock2.Panel, { h, C, lang: M.lang, error: M.guard.error });
       return M.stage.host(h(
         "div",
@@ -9603,7 +9603,7 @@ var require_groups = __commonJS({
         h(P.PageHead, {
           h,
           count: Parts.renderCount(M),
-          sub: "\u628A\u51ED\u636E\u96C6\u5F52\u7EC4\uFF0C\u518D\u628A\u4E1A\u52A1\u6A21\u5757\u7684\u5BF9\u8C61\u5173\u8054\u5230\u7EC4\uFF1B\u7EC4\u672C\u8EAB\u4E0D\u5B58\u660E\u6587\u3002",
+          sub: "把凭据集归组，再把业务模块的对象关联到组；组本身不存明文。",
           actions: [Parts.renderRefreshBtn(M), Parts.renderCreateBtn(M)]
         }),
         Parts.renderNotice(M),
@@ -9637,7 +9637,7 @@ var require_mid3 = __commonJS({
     module2.exports = function GroupsMid(props) {
       var h = props.h;
       var M = State.useModel(props, "mid");
-      if (!M.guard.ready) return h("div", Object.assign({ className: "wbv" }, M.scroll), h(C.Empty, { h, text: "\u6B63\u5728\u8BFB\u53D6\u4FDD\u9669\u7BB1\u72B6\u6001\u2026" }));
+      if (!M.guard.ready) return h("div", Object.assign({ className: "wbv" }, M.scroll), h(C.Empty, { h, text: "正在读取保险箱状态…" }));
       if (M.guard.locked) return h(Lock2.Panel, { h, C, lang: M.lang, error: M.guard.error });
       return M.stage.host(h(
         M.React.Fragment,
@@ -9645,7 +9645,7 @@ var require_mid3 = __commonJS({
         h(
           "div",
           Object.assign({ className: "wbv" }, M.scroll),
-          h(P.PageHead, { h, count: Parts.renderCount(M), sub: "\u628A\u51ED\u636E\u96C6\u5F52\u7EC4\uFF0C\u518D\u628A\u4E1A\u52A1\u6A21\u5757\u7684\u5BF9\u8C61\u5173\u8054\u5230\u7EC4\u3002", actions: [Parts.renderRefreshBtn(M, true), Parts.renderCreateBtn(M, true)] }),
+          h(P.PageHead, { h, count: Parts.renderCount(M), sub: "把凭据集归组，再把业务模块的对象关联到组。", actions: [Parts.renderRefreshBtn(M, true), Parts.renderCreateBtn(M, true)] }),
           Parts.renderNotice(M),
           h(
             "div",
@@ -9682,7 +9682,7 @@ var require_narrow4 = __commonJS({
     module2.exports = function GroupsNarrow(props) {
       var h = props.h;
       var M = State.useModel(props, "narrow");
-      if (!M.guard.ready) return h("div", Object.assign({ className: "wbv" }, M.scroll), h(C.Empty, { h, text: "\u6B63\u5728\u8BFB\u53D6\u4FDD\u9669\u7BB1\u72B6\u6001\u2026" }));
+      if (!M.guard.ready) return h("div", Object.assign({ className: "wbv" }, M.scroll), h(C.Empty, { h, text: "正在读取保险箱状态…" }));
       if (M.guard.locked) return h(Lock2.Panel, { h, C, lang: M.lang, error: M.guard.error });
       var body;
       if (M.active) {
@@ -9692,7 +9692,7 @@ var require_narrow4 = __commonJS({
           h(
             "div",
             { className: "wbv-screen-head" },
-            h(P.IconAction, { h, Icon: GLYPHS2["arrow-left"], label: "\u8FD4\u56DE\u51ED\u636E\u96C6\u7EC4\u5217\u8868", onClick: function() {
+            h(P.IconAction, { h, Icon: GLYPHS2["arrow-left"], label: "返回凭据集组列表", onClick: function() {
               M.clearActive();
             } }),
             h("span", { className: "wbv-screen-title" }, M.active.name)
@@ -9767,31 +9767,31 @@ var require_config = __commonJS({
         });
       }
       function changePass() {
-        if (newPass[0].length < 12) return msg[1]("\u65B0\u53E3\u4EE4\u81F3\u5C11 12 \u4E2A\u5B57\u7B26");
-        if (newPass[0] !== newPass2[0]) return msg[1]("\u4E24\u6B21\u8F93\u5165\u7684\u65B0\u53E3\u4EE4\u4E0D\u4E00\u81F4");
+        if (newPass[0].length < 12) return msg[1]("新口令至少 12 个字符");
+        if (newPass[0] !== newPass2[0]) return msg[1]("两次输入的新口令不一致");
         run(C.call(api, "vault.changePassphrase", { oldPassphrase: oldPass[0], newPassphrase: newPass[0] }));
         oldPass[1]("");
         newPass[1]("");
         newPass2[1]("");
       }
       var status = st[0];
-      var hint = status && status.passphraseHint ? status.passphraseHint : "\u5C1A\u672A\u751F\u6210";
+      var hint = status && status.passphraseHint ? status.passphraseHint : "尚未生成";
       return h(
         "div",
         { className: "wbv" },
         h(P.PageHead, {
           h,
-          sub: "\u4E3B\u53E3\u4EE4\u662F\u4F60\u81EA\u5DF1\u8BB0\u4F4F\u7684\u90A3\u4E32\u53E3\u4EE4\uFF1A\u4E0D\u843D\u5E93\u3001\u4E0D\u4E0A\u4E91\uFF0C\u6362\u8BBE\u5907\u4E5F\u8F93\u5165\u540C\u4E00\u4E2A\u3002",
-          pill: status ? h("span", { className: "wbv-pill" + (status.locked ? " warn" : " ok") }, status.locked ? "\u5DF2\u9501\u5B9A" : "\u5DF2\u89E3\u9501") : null
+          sub: "主口令是你自己记住的那串口令：不落库、不上云，换设备也输入同一个。",
+          pill: status ? h("span", { className: "wbv-pill" + (status.locked ? " warn" : " ok") }, status.locked ? "已锁定" : "已解锁") : null
         }),
         h(N.Notice, { h, kind: "error", text: msg[0] }),
         h(
           P.Card,
-          { h, title: "\u4E3B\u53E3\u4EE4\u662F\u4EC0\u4E48", icon: GLYPHS2["lock-keyhole"] },
+          { h, title: "主口令是什么", icon: GLYPHS2["lock-keyhole"] },
           h(
             "p",
             { className: "wbv-sub" },
-            "\u4E3B\u53E3\u4EE4\u662F\u4F60\u81EA\u5DF1\u8BB0\u4F4F\u7684\u90A3\u4E32\u53E3\u4EE4\uFF0C\u7528\u6765\u6D3E\u751F\u5BC6\u94A5\u5305\u88F9\u4FDD\u9669\u7BB1\u7684 DEK\uFF08\u771F\u6B63\u52A0\u5BC6\u51ED\u636E\u7684\u5BC6\u94A5\uFF09\u3002\u53E3\u4EE4\u672C\u8EAB\u65E2\u4E0D\u843D\u5E93\u4E5F\u4E0D\u4E0A\u4E91\uFF0C\u4E91\u7AEF\u53EA\u6709 KDF \u53C2\u6570\u3001\u5305\u88F9\u540E\u7684 DEK \u4E0E\u5BC6\u6587\uFF0C\u6240\u4EE5\u5FD8\u8BB0\u53E3\u4EE4\u65E0\u6CD5\u627E\u56DE\u3002\u540C\u4E00\u4FDD\u9669\u7BB1\u5728\u6240\u6709\u8BBE\u5907\u4E0A\u5FC5\u987B\u4F7F\u7528\u540C\u4E00\u4E2A\u4E3B\u53E3\u4EE4\u2014\u2014\u6362\u8BBE\u5907\u3001\u91CD\u88C5\u3001\u6362\u673A\u90FD\u662F\u8F93\u5165\u5B83\uFF0C\u800C\u4E0D\u662F\u300C\u91CD\u65B0\u521D\u59CB\u5316\u300D\u3002\u5982\u679C\u67D0\u53F0\u8BBE\u5907\u663E\u793A\u300C\u53E3\u4EE4\u9519\u8BEF\u300D\uFF0C99% \u662F\u8FD9\u53F0\u8BBE\u5907\u4E0A\u8F93\u5165\u7684\u4E3B\u53E3\u4EE4\u4E0E\u6700\u65E9\u7684\u8BBE\u5907\u4E0D\u4E00\u81F4\u3002"
+            "主口令是你自己记住的那串口令，用来派生密钥包裹保险箱的 DEK（真正加密凭据的密钥）。口令本身既不落库也不上云，云端只有 KDF 参数、包裹后的 DEK 与密文，所以忘记口令无法找回。同一保险箱在所有设备上必须使用同一个主口令——换设备、重装、换机都是输入它，而不是「重新初始化」。如果某台设备显示「口令错误」，99% 是这台设备上输入的主口令与最早的设备不一致。"
           ),
           h(
             "div",
@@ -9799,7 +9799,7 @@ var require_config = __commonJS({
             h(
               "span",
               { className: "wbv-muted wbv-grow" },
-              "\u4E3B\u53E3\u4EE4\u6307\u7EB9\uFF1A" + hint + "\uFF08\u7531\u53E3\u4EE4\u6D3E\u751F\u7684\u5BC6\u94A5\u7B97\u51FA\uFF0C\u4E0D\u542B\u53E3\u4EE4\u672C\u8EAB\uFF1B\u5404\u8BBE\u5907\u663E\u793A\u4E00\u81F4\u5373\u8868\u793A\u662F\u540C\u4E00\u4E2A\u4E3B\u53E3\u4EE4\uFF09"
+              "主口令指纹：" + hint + "（由口令派生的密钥算出，不含口令本身；各设备显示一致即表示是同一个主口令）"
             ),
             h(
               C.Btn,
@@ -9807,24 +9807,24 @@ var require_config = __commonJS({
                 tick[1](tick[0] + 1);
               } },
               h(Icon2, { name: "refresh-cw", size: "inline", "aria-hidden": true }),
-              "\u5237\u65B0\u6307\u7EB9"
+              "刷新指纹"
             )
           )
         ),
         h(
           P.Card,
-          { h, title: "\u4FEE\u6539\u4E3B\u53E3\u4EE4", icon: GLYPHS2["key-round"] },
+          { h, title: "修改主口令", icon: GLYPHS2["key-round"] },
           h(
             "p",
             { className: "wbv-sub" },
-            "\u53EA\u91CD\u5305 DEK \u5E76\u66F4\u65B0\u6307\u7EB9\uFF0C\u4E0D\u4F1A\u91CD\u65B0\u52A0\u5BC6\u5DF2\u6709\u51ED\u636E\uFF1B\u6539\u5B8C\u540E\u5176\u5B83\u8BBE\u5907\u4E0B\u6B21\u89E3\u9501\u65F6\u7528\u65B0\u53E3\u4EE4\uFF0C\u4ECD\u7528\u65E7\u53E3\u4EE4\u4F1A\u63D0\u793A\u300C\u4E3B\u53E3\u4EE4\u5DF2\u5728\u5176\u5B83\u8BBE\u5907\u4FEE\u6539\u300D\u3002"
+            "只重包 DEK 并更新指纹，不会重新加密已有凭据；改完后其它设备下次解锁时用新口令，仍用旧口令会提示「主口令已在其它设备修改」。"
           ),
           h(
             "div",
             { className: "wbv-form-grid" },
             h(
               C.Field,
-              { h, label: "\u5F53\u524D\u53E3\u4EE4" },
+              { h, label: "当前口令" },
               h(SecretField, {
                 h,
                 show: show[0].old,
@@ -9840,7 +9840,7 @@ var require_config = __commonJS({
             ),
             h(
               C.Field,
-              { h, label: "\u65B0\u53E3\u4EE4\uFF08\u81F3\u5C11 12 \u4F4D\uFF09" },
+              { h, label: "新口令（至少 12 位）" },
               h(SecretField, {
                 h,
                 show: show[0].next,
@@ -9856,7 +9856,7 @@ var require_config = __commonJS({
             ),
             h(
               C.Field,
-              { h, label: "\u518D\u8F93\u4E00\u6B21\u65B0\u53E3\u4EE4" },
+              { h, label: "再输一次新口令" },
               h(SecretField, {
                 h,
                 show: show[0].again,
@@ -9879,7 +9879,7 @@ var require_config = __commonJS({
               C.Btn,
               { h, kind: "primary", disabled: busy[0], onClick: changePass },
               h(Icon2, { name: "key-round", size: "inline", "aria-hidden": true }),
-              "\u4FEE\u6539\u53E3\u4EE4"
+              "修改口令"
             )
           )
         )
@@ -9895,7 +9895,7 @@ var GLYPHS = ICONSET.ICONS;
   var root = typeof window !== "undefined" ? window : null;
   var host = root && root.__WB_HOST__;
   if (!host) {
-    if (typeof console !== "undefined") console.error("[dsh-workbench-vault] \u5BBF\u4E3B\u524D\u7AEF\u672A\u5C31\u7EEA\uFF0C\u65E0\u6CD5\u6CE8\u518C\u63D2\u4EF6\u754C\u9762");
+    if (typeof console !== "undefined") console.error("[dsh-workbench-vault] 宿主前端未就绪，无法注册插件界面");
     module.exports = { name: "dsh-workbench-vault", inject: [], apply: function() {
     } };
     return;
@@ -9920,22 +9920,22 @@ var GLYPHS = ICONSET.ICONS;
     h,
     injectCss: ensureStyles
   });
-  var StatusView = withProps(require_status(), "\u4FDD\u9669\u7BB1");
-  var StatusWideView = withProps(require_wide(), "\u4FDD\u9669\u7BB1");
-  var StatusCompactView = withProps(require_compact(), "\u4FDD\u9669\u7BB1");
-  var StatusNarrowView = withProps(require_narrow(), "\u4FDD\u9669\u7BB1");
-  var SecretsView = withProps(require_secrets(), "\u51ED\u636E");
-  var SecretsMidView = withProps(require_mid(), "\u51ED\u636E");
-  var SecretsCompactView = withProps(require_compact2(), "\u51ED\u636E");
-  var SecretsNarrowView = withProps(require_narrow2(), "\u51ED\u636E");
-  var SetsView = withProps(require_sets(), "\u51ED\u636E\u96C6");
-  var SetsMidView = withProps(require_mid2(), "\u51ED\u636E\u96C6");
-  var SetsCompactView = withProps(require_compact3(), "\u51ED\u636E\u96C6");
-  var SetsNarrowView = withProps(require_narrow3(), "\u51ED\u636E\u96C6");
-  var GroupsView = withProps(require_groups(), "\u51ED\u636E\u96C6\u7EC4");
-  var GroupsMidView = withProps(require_mid3(), "\u51ED\u636E\u96C6\u7EC4");
-  var GroupsNarrowView = withProps(require_narrow4(), "\u51ED\u636E\u96C6\u7EC4");
-  var ConfigView = withProps(require_config(), "\u8BBE\u7F6E");
+  var StatusView = withProps(require_status(), "保险箱");
+  var StatusWideView = withProps(require_wide(), "保险箱");
+  var StatusCompactView = withProps(require_compact(), "保险箱");
+  var StatusNarrowView = withProps(require_narrow(), "保险箱");
+  var SecretsView = withProps(require_secrets(), "凭据");
+  var SecretsMidView = withProps(require_mid(), "凭据");
+  var SecretsCompactView = withProps(require_compact2(), "凭据");
+  var SecretsNarrowView = withProps(require_narrow2(), "凭据");
+  var SetsView = withProps(require_sets(), "凭据集");
+  var SetsMidView = withProps(require_mid2(), "凭据集");
+  var SetsCompactView = withProps(require_compact3(), "凭据集");
+  var SetsNarrowView = withProps(require_narrow3(), "凭据集");
+  var GroupsView = withProps(require_groups(), "凭据集组");
+  var GroupsMidView = withProps(require_mid3(), "凭据集组");
+  var GroupsNarrowView = withProps(require_narrow4(), "凭据集组");
+  var ConfigView = withProps(require_config(), "设置");
   host.registerAddon({
     id: "wb-addon-vault",
     version: "0.11.2",
@@ -9945,7 +9945,7 @@ var GLYPHS = ICONSET.ICONS;
       {
         id: "status",
         icon: tabIcon("shield"),
-        title: { zh: "\u4FDD\u9669\u7BB1", en: "Vault" },
+        title: { zh: "保险箱", en: "Vault" },
         component: StatusView,
         // 三档各自独立：≥900 四张指标横排；520–899 指标两列两行；≤519 独立锁页 + 2×2 + 折叠指纹。
         // 锁定态在每一档都用同一份整屏锁页，但放在各壳自己的分支里（不是壳内按宽度判断）。
@@ -9958,7 +9958,7 @@ var GLYPHS = ICONSET.ICONS;
       {
         id: "secrets",
         icon: tabIcon("key-round"),
-        title: { zh: "\u51ED\u636E", en: "Secrets" },
+        title: { zh: "凭据", en: "Secrets" },
         component: SecretsView,
         display: [
           { id: "mid", when: { maxWidth: 899 }, component: SecretsMidView },
@@ -9969,7 +9969,7 @@ var GLYPHS = ICONSET.ICONS;
       {
         id: "sets",
         icon: tabIcon("layers"),
-        title: { zh: "\u51ED\u636E\u96C6", en: "Sets" },
+        title: { zh: "凭据集", en: "Sets" },
         component: SetsView,
         display: [
           { id: "mid", when: { maxWidth: 899 }, component: SetsMidView },
@@ -9980,7 +9980,7 @@ var GLYPHS = ICONSET.ICONS;
       {
         id: "groups",
         icon: tabIcon("folder"),
-        title: { zh: "\u51ED\u636E\u96C6\u7EC4", en: "Groups" },
+        title: { zh: "凭据集组", en: "Groups" },
         component: GroupsView,
         display: [
           // 组页只有两块真内容（列表 / 组明细），所以 520–899 合成一档两栏：
@@ -9989,7 +9989,7 @@ var GLYPHS = ICONSET.ICONS;
           { id: "narrow", when: { maxWidth: 519 }, component: GroupsNarrowView }
         ]
       },
-      { id: "config", icon: tabIcon("sliders-horizontal"), title: { zh: "\u8BBE\u7F6E", en: "Settings" }, component: ConfigView }
+      { id: "config", icon: tabIcon("sliders-horizontal"), title: { zh: "设置", en: "Settings" }, component: ConfigView }
     ]
   });
   module.exports = { name: "dsh-workbench-vault", inject: [], apply: function() {

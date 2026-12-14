@@ -602,12 +602,12 @@ var require_icons2 = __commonJS({
 var require_number_field = __commonJS({
   "wb-shared:number-field"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Anumber-field \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：number-field 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "number-field")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 number-field\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 number-field，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["number-field"];
@@ -618,12 +618,12 @@ var require_number_field = __commonJS({
 var require_dropdown_select = __commonJS({
   "wb-shared:dropdown-select"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adropdown-select \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：dropdown-select 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "dropdown-select")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 dropdown-select\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 dropdown-select，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["dropdown-select"];
@@ -634,12 +634,12 @@ var require_dropdown_select = __commonJS({
 var require_card_list = __commonJS({
   "wb-shared:card-list"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Acard-list \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：card-list 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "card-list")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 card-list\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 card-list，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["card-list"];
@@ -656,7 +656,7 @@ var require_skeleton = __commonJS({
       var opts = options || {};
       var prefix = opts.prefix;
       var text = opts.text || function(lang) {
-        return lang === "en" ? "Loading\u2026" : "\u8BFB\u53D6\u4E2D\u2026";
+        return lang === "en" ? "Loading…" : "读取中…";
       };
       return function Skeleton(props) {
         var label = props.label || text(props.lang);
@@ -701,11 +701,11 @@ var require_state_panel = __commonJS({
       ".wbstate[data-kind=locked] .wbstate-dot{background:var(--wb-muted)}"
     ].join("\n");
     var TEXT = {
-      empty: { title: { zh: "\u8FD8\u6CA1\u6709\u5185\u5BB9", en: "Nothing here" }, desc: { zh: "", en: "" }, action: { zh: "\u65B0\u5EFA", en: "Create" } },
-      error: { title: { zh: "\u52A0\u8F7D\u5931\u8D25", en: "Couldn't load" }, desc: { zh: "\u7F51\u7EDC\u4F3C\u4E4E\u4E0D\u592A\u7A33\u5B9A\uFF0C\u7A0D\u540E\u518D\u8BD5\u3002", en: "The network looks unstable. Try again." }, action: { zh: "\u91CD\u8BD5", en: "Retry" } },
-      offline: { title: { zh: "\u5F53\u524D\u79BB\u7EBF", en: "Offline" }, desc: { zh: "\u6062\u590D\u7F51\u7EDC\u540E\u4F1A\u81EA\u52A8\u7EE7\u7EED\u3002", en: "It will resume when you're back online." }, action: { zh: "\u91CD\u8BD5", en: "Retry" } },
-      locked: { title: { zh: "\u5185\u5BB9\u5DF2\u9501\u5B9A", en: "Locked" }, desc: { zh: "\u89E3\u9501\u540E\u624D\u80FD\u67E5\u770B\u3002", en: "Unlock to view." }, action: { zh: "\u89E3\u9501", en: "Unlock" } },
-      skeleton: { title: { zh: "\u8BFB\u53D6\u4E2D", en: "Loading" }, desc: { zh: "", en: "" }, action: { zh: "", en: "" } }
+      empty: { title: { zh: "还没有内容", en: "Nothing here" }, desc: { zh: "", en: "" }, action: { zh: "新建", en: "Create" } },
+      error: { title: { zh: "加载失败", en: "Couldn't load" }, desc: { zh: "网络似乎不太稳定，稍后再试。", en: "The network looks unstable. Try again." }, action: { zh: "重试", en: "Retry" } },
+      offline: { title: { zh: "当前离线", en: "Offline" }, desc: { zh: "恢复网络后会自动继续。", en: "It will resume when you're back online." }, action: { zh: "重试", en: "Retry" } },
+      locked: { title: { zh: "内容已锁定", en: "Locked" }, desc: { zh: "解锁后才能查看。", en: "Unlock to view." }, action: { zh: "解锁", en: "Unlock" } },
+      skeleton: { title: { zh: "读取中", en: "Loading" }, desc: { zh: "", en: "" }, action: { zh: "", en: "" } }
     };
     var KINDS = { empty: true, error: true, offline: true, locked: true, skeleton: true };
     var SKELETONS = {};
@@ -715,7 +715,7 @@ var require_state_panel = __commonJS({
         SKELETONS[name] = createSkeleton({
           prefix: name,
           text: function(lang) {
-            return lang === "en" ? "Loading\u2026" : "\u8BFB\u53D6\u4E2D\u2026";
+            return lang === "en" ? "Loading…" : "读取中…";
           }
         });
       }
@@ -792,12 +792,12 @@ var require_state_panel = __commonJS({
 var require_panel_host = __commonJS({
   "wb-shared:panel-host"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Apanel-host \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：panel-host 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "panel-host")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 panel-host\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 panel-host，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["panel-host"];
@@ -808,12 +808,12 @@ var require_panel_host = __commonJS({
 var require_sticky_bar = __commonJS({
   "wb-shared:sticky-bar"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Asticky-bar \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：sticky-bar 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "sticky-bar")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 sticky-bar\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 sticky-bar，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["sticky-bar"];
@@ -824,12 +824,12 @@ var require_sticky_bar = __commonJS({
 var require_overlay = __commonJS({
   "wb-shared:overlay"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aoverlay \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：overlay 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "overlay")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 overlay\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 overlay，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["overlay"];
@@ -981,7 +981,7 @@ var require_section_fold = __commonJS({
         else {
           meta = h("span", { className: "wbfold-meta" }, [
             props.hint ? h("span", { className: "wbfold-hint", key: "hint", title: typeof props.hint === "string" ? props.hint : void 0 }, props.hint) : null,
-            h("span", { className: "wbfold-count", key: "count", "aria-label": (props.countLabel || "\u6761\u6570") + " " + props.count }, String(props.count))
+            h("span", { className: "wbfold-count", key: "count", "aria-label": (props.countLabel || "条数") + " " + props.count }, String(props.count))
           ]);
         }
         return h(D.Disclosure, {
@@ -1017,12 +1017,12 @@ var require_section_fold = __commonJS({
 var require_stats_charts = __commonJS({
   "wb-shared:stats-charts"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Astats-charts \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：stats-charts 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "stats-charts")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 stats-charts\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 stats-charts，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["stats-charts"];
@@ -1033,12 +1033,12 @@ var require_stats_charts = __commonJS({
 var require_client_base_styles = __commonJS({
   "wb-shared:client-base-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aclient-base-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：client-base-styles 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "client-base-styles")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 client-base-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 client-base-styles，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["client-base-styles"];
@@ -1226,9 +1226,9 @@ var require_view_props = __commonJS({
       return lang === "en" ? "en" : LANG_FALLBACK;
     }
     module2.exports = function createWithProps(h, React, Slot) {
-      if (typeof h !== "function") throw new TypeError("view-props: h \u5FC5\u987B\u662F\u51FD\u6570\uFF0C\u6CE8\u518C\u58F3\u5E94\u4F20\u5404\u81EA\u7684 h");
+      if (typeof h !== "function") throw new TypeError("view-props: h 必须是函数，注册壳应传各自的 h");
       return function withProps(Inner, title) {
-        if (typeof Inner !== "function") throw new TypeError("view-props: Inner \u5FC5\u987B\u662F\u7EC4\u4EF6\u51FD\u6570");
+        if (typeof Inner !== "function") throw new TypeError("view-props: Inner 必须是组件函数");
         function Wrapped(props) {
           var p = props || {};
           var next = Object.assign({}, p, {
@@ -1252,12 +1252,12 @@ var require_view_props = __commonJS({
 var require_client_common = __commonJS({
   "wb-shared:client-common"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aclient-common \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：client-common 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "client-common")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 client-common\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 client-common，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["client-common"];
@@ -1419,7 +1419,7 @@ var require_session = __commonJS({
         },
         function(e) {
           delete s.running[src.id];
-          setNotice(api, { tone: "error", text: "\u91CD\u8DD1\u5931\u8D25\uFF1A" + C.errText(e) });
+          setNotice(api, { tone: "error", text: "重跑失败：" + C.errText(e) });
           throw e;
         }
       );
@@ -1437,7 +1437,7 @@ var require_session = __commonJS({
       notify(api);
       var jobs = targets.map(function(src) {
         return C.call(api, "connector.sourceRun", { id: src.id, force: false }).catch(function(e) {
-          setNotice(api, { tone: "error", text: "\u300C" + src.name + "\u300D\u91CD\u8DD1\u5931\u8D25\uFF1A" + C.errText(e) });
+          setNotice(api, { tone: "error", text: "「" + src.name + "」重跑失败：" + C.errText(e) });
           return null;
         });
       });
@@ -1520,11 +1520,11 @@ var require_parts = __commonJS({
     }
     function shortTime(ts, lang) {
       var d = dateOf(ts);
-      if (!d || isNaN(d.getTime())) return "\u2014";
+      if (!d || isNaN(d.getTime())) return "—";
       var now = /* @__PURE__ */ new Date();
       var hm = pad2(d.getHours()) + ":" + pad2(d.getMinutes());
       if (d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate()) return hm;
-      return lang === "en" ? d.getMonth() + 1 + "/" + d.getDate() + " " + hm : d.getMonth() + 1 + "\u6708" + d.getDate() + "\u65E5 " + hm;
+      return lang === "en" ? d.getMonth() + 1 + "/" + d.getDate() + " " + hm : d.getMonth() + 1 + "月" + d.getDate() + "日 " + hm;
     }
     function dayKey(ts) {
       var d = dateOf(ts);
@@ -1533,14 +1533,14 @@ var require_parts = __commonJS({
     }
     function dayLabel(ts, lang) {
       var d = dateOf(ts);
-      if (!d || isNaN(d.getTime())) return "\u672A\u77E5\u65F6\u95F4";
+      if (!d || isNaN(d.getTime())) return "未知时间";
       var now = /* @__PURE__ */ new Date();
       var start = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
       var that = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
       var diff = Math.round((start - that) / 864e5);
-      if (diff === 0) return "\u4ECA\u5929";
-      if (diff === 1) return "\u6628\u5929";
-      return lang === "en" ? d.getMonth() + 1 + "/" + d.getDate() : d.getMonth() + 1 + "\u6708" + d.getDate() + "\u65E5";
+      if (diff === 0) return "今天";
+      if (diff === 1) return "昨天";
+      return lang === "en" ? d.getMonth() + 1 + "/" + d.getDate() : d.getMonth() + 1 + "月" + d.getDate() + "日";
     }
     function duration(run) {
       if (!run || !run.startedAt) return "";
@@ -1553,10 +1553,10 @@ var require_parts = __commonJS({
       return Math.round(ms / 6e4) + "min";
     }
     function triggerLabel(t) {
-      if (t === "schedule") return "\u5B9A\u65F6";
-      if (t === "manual") return "\u624B\u52A8";
-      if (t === "webhook") return "\u63A8\u9001";
-      return t || "\u2014";
+      if (t === "schedule") return "定时";
+      if (t === "manual") return "手动";
+      if (t === "webhook") return "推送";
+      return t || "—";
     }
     function runTone(status) {
       if (status === "error") return "danger";
@@ -1564,17 +1564,17 @@ var require_parts = __commonJS({
       return "ok";
     }
     function runStatusLabel(status) {
-      if (status === "error") return "\u5931\u8D25";
-      if (status === "running") return "\u8FDB\u884C\u4E2D";
-      if (status === "ok") return "\u6210\u529F";
-      return status || "\u2014";
+      if (status === "error") return "失败";
+      if (status === "running") return "进行中";
+      if (status === "ok") return "成功";
+      return status || "—";
     }
     function statusOf(src) {
       var st = src && src.state || {};
-      if (src && src.enabled === false) return { key: "paused", tone: "muted", label: "\u5DF2\u6682\u505C" };
-      if (st.lastStatus === "error") return { key: "error", tone: "danger", label: "\u5931\u8D25" };
-      if (st.lastStatus === "ok" || st.lastRunAt) return { key: "ok", tone: "ok", label: "\u6B63\u5E38" };
-      return { key: "never", tone: "warn", label: "\u672A\u8FD0\u884C" };
+      if (src && src.enabled === false) return { key: "paused", tone: "muted", label: "已暂停" };
+      if (st.lastStatus === "error") return { key: "error", tone: "danger", label: "失败" };
+      if (st.lastStatus === "ok" || st.lastRunAt) return { key: "ok", tone: "ok", label: "正常" };
+      return { key: "never", tone: "warn", label: "未运行" };
     }
     var RANK = { error: 0, never: 1, ok: 2, paused: 3 };
     function sortSources(list) {
@@ -1638,14 +1638,14 @@ var require_parts = __commonJS({
     function sourceLastAdd(src, run) {
       if (!run) return "";
       var n = Number(run.inserted) || 0;
-      if (run.status === "error") return "\u4E0A\u6B21\u8FD0\u884C\u5931\u8D25";
-      return "\u4E0A\u6B21\u65B0\u589E " + n + " \u6761";
+      if (run.status === "error") return "上次运行失败";
+      return "上次新增 " + n + " 条";
     }
     function itemTone(item) {
       return item && item.url ? "accent" : "neutral";
     }
     function itemBadge(item) {
-      return { text: item && item.url ? "\u53EF\u6253\u5F00" : "\u4EC5\u6458\u8981", tone: itemTone(item) };
+      return { text: item && item.url ? "可打开" : "仅摘要", tone: itemTone(item) };
     }
     function withinDays(ts, days) {
       if (!days || days === "all") return true;
@@ -1668,7 +1668,7 @@ var require_parts = __commonJS({
       if (!n || !n.text) return null;
       return h("div", { className: "wbc-narrow-notice wbc-notice " + (n.tone === "ok" ? "ok" : "error") }, [
         h("span", { key: "t", className: "wbc-narrow-notice-text" }, n.text),
-        h(C.Btn, { key: "x", h, className: "wbc-narrow-notice-x", "aria-label": "\u5173\u95ED\u63D0\u793A", onClick: props.onDismiss }, "\u5173\u95ED")
+        h(C.Btn, { key: "x", h, className: "wbc-narrow-notice-x", "aria-label": "关闭提示", onClick: props.onDismiss }, "关闭")
       ]);
     }
     function SourceCard(props) {
@@ -1677,7 +1677,7 @@ var require_parts = __commonJS({
       var state = src.state || {};
       var running = !!props.running;
       var open = !!props.expanded;
-      var meta = ["\u4E0A\u6B21 " + shortTime(state.lastRunAt, props.lang), props.lastRun ? sourceLastAdd(src, props.lastRun) : "\u8FD8\u6CA1\u6709\u8FD0\u884C\u8BB0\u5F55", state.failCount ? "\u8FDE\u7EED\u5931\u8D25 " + state.failCount + " \u6B21" : ""].concat(props.extraMeta || []);
+      var meta = ["上次 " + shortTime(state.lastRunAt, props.lang), props.lastRun ? sourceLastAdd(src, props.lastRun) : "还没有运行记录", state.failCount ? "连续失败 " + state.failCount + " 次" : ""].concat(props.extraMeta || []);
       var actions = [
         h(C.Btn, {
           key: "run",
@@ -1688,17 +1688,17 @@ var require_parts = __commonJS({
             e.stopPropagation();
             props.onRun(src);
           }
-        }, running ? "\u8FD0\u884C\u4E2D\u2026" : "\u91CD\u8DD1"),
+        }, running ? "运行中…" : "重跑"),
         h(C.Btn, {
           key: "more",
           h,
           className: "wbc-src-more",
-          "aria-label": "\u66F4\u591A\u64CD\u4F5C",
+          "aria-label": "更多操作",
           onClick: function(e) {
             e.stopPropagation();
             props.onMore(src);
           }
-        }, "\u22EF")
+        }, "⋯")
       ];
       var body = null;
       if (st.key === "error" && state.lastError) {
@@ -1710,14 +1710,14 @@ var require_parts = __commonJS({
           }
         }, [
           h("span", { key: "t", className: "wbc-src-error-text" }, state.lastError),
-          h("span", { key: "h", className: "wbc-src-error-hint" }, open ? "\u6536\u8D77" : "\u5C55\u5F00")
+          h("span", { key: "h", className: "wbc-src-error-hint" }, open ? "收起" : "展开")
         ]);
       }
       return h("div", { className: "wbc-src-card", "data-status": st.key }, h(CL.Card, {
         h,
         title: src.name,
         dot: st.tone,
-        badges: [{ text: st.label, tone: st.tone }, { text: src.driver || "\u2014", tone: "neutral" }],
+        badges: [{ text: st.label, tone: st.tone }, { text: src.driver || "—", tone: "neutral" }],
         meta,
         body,
         actions,
@@ -1731,16 +1731,16 @@ var require_parts = __commonJS({
       var dur = duration(run);
       var meta = [
         triggerLabel(run.trigger),
-        "\u6293\u53D6 " + (Number(run.fetched) || 0),
-        "\u65B0\u589E " + (Number(run.inserted) || 0),
-        "\u66F4\u65B0 " + (Number(run.updated) || 0),
-        "\u8DF3\u8FC7 " + (Number(run.skipped) || 0),
-        dur ? "\u8017\u65F6 " + dur : ""
+        "抓取 " + (Number(run.fetched) || 0),
+        "新增 " + (Number(run.inserted) || 0),
+        "更新 " + (Number(run.updated) || 0),
+        "跳过 " + (Number(run.skipped) || 0),
+        dur ? "耗时 " + dur : ""
       ];
       var detail = null;
       if (open) {
         detail = h("div", { className: "wbc-run-detail" }, [
-          h("div", { key: "m", className: "wbc-run-detail-meta" }, meta.join(" \xB7 ")),
+          h("div", { key: "m", className: "wbc-run-detail-meta" }, meta.join(" · ")),
           run.error ? h("div", { key: "e", className: "wbc-run-error" }, run.error) : null,
           h(
             "div",
@@ -1748,11 +1748,11 @@ var require_parts = __commonJS({
             run.error && run.error.length > 120 && props.onOpenDetail ? h(C.Btn, { h, className: "wbc-run-full", onClick: function(e) {
               e.stopPropagation();
               props.onOpenDetail(run);
-            } }, "\u5168\u6587") : null,
+            } }, "全文") : null,
             run.status === "error" && props.onRerun ? h(C.Btn, { h, kind: "danger", onClick: function(e) {
               e.stopPropagation();
               props.onRerun(run);
-            } }, "\u91CD\u8DD1\u8FD9\u6761\u6765\u6E90") : null
+            } }, "重跑这条来源") : null
           )
         ]);
       }
@@ -1769,14 +1769,14 @@ var require_parts = __commonJS({
           h("span", { key: "t", className: "wbc-run-time" }, shortTime(run.startedAt, props.lang)),
           h("span", { key: "d", className: "wbc-run-dot", "data-tone": tone, "aria-hidden": "true" }),
           h("span", { key: "m", className: "wbc-run-main" }, [
-            h("span", { key: "s", className: "wbc-run-title" }, (props.sourceName ? props.sourceName + " \xB7 " : "") + runStatusLabel(run.status)),
+            h("span", { key: "s", className: "wbc-run-title" }, (props.sourceName ? props.sourceName + " · " : "") + runStatusLabel(run.status)),
             h("span", { key: "x", className: "wbc-run-meta" }, [
-              "\u65B0\u589E " + (Number(run.inserted) || 0),
-              "\u6293\u53D6 " + (Number(run.fetched) || 0),
-              dur ? "\u8017\u65F6 " + dur : ""
-            ].filter(Boolean).join(" \xB7 "))
+              "新增 " + (Number(run.inserted) || 0),
+              "抓取 " + (Number(run.fetched) || 0),
+              dur ? "耗时 " + dur : ""
+            ].filter(Boolean).join(" · "))
           ]),
-          h("span", { key: "c", className: "wbc-run-chevron", "aria-hidden": "true" }, open ? "\u2303" : "\u2304")
+          h("span", { key: "c", className: "wbc-run-chevron", "aria-hidden": "true" }, open ? "⌃" : "⌄")
         ]),
         detail
       ]);
@@ -1786,8 +1786,8 @@ var require_parts = __commonJS({
       var item = props.item;
       return h(CL.Card, {
         h,
-        title: item.title || "\uFF08\u65E0\u6807\u9898\uFF09",
-        meta: [item.sourceName || "\u672A\u77E5\u6765\u6E90", shortTime(item.publishedAt || item.fetchedAt, props.lang)],
+        title: item.title || "（无标题）",
+        meta: [item.sourceName || "未知来源", shortTime(item.publishedAt || item.fetchedAt, props.lang)],
         badges: [itemBadge(item)],
         body: item.summary ? h("div", { className: "wbc-item-sum" }, item.summary) : null,
         density: props.density || "D2",
@@ -1818,9 +1818,9 @@ var require_parts = __commonJS({
         kind: "error",
         prefix: "wbc",
         lang: props.lang,
-        title: props.title || "\u52A0\u8F7D\u5931\u8D25",
+        title: props.title || "加载失败",
         description: props.description || props.error,
-        retryLabel: props.retryLabel || "\u91CD\u8BD5",
+        retryLabel: props.retryLabel || "重试",
         onRetry: props.onRetry,
         className: props.className
       });
@@ -1847,12 +1847,12 @@ var require_parts = __commonJS({
       }, [
         h("div", { key: "head", className: "wbcov-head" }, [
           h("strong", { key: "t" }, props.title),
-          h(C.Btn, { key: "x", h, "aria-label": "\u5173\u95ED", onClick: props.onCancel }, "\u5173\u95ED")
+          h(C.Btn, { key: "x", h, "aria-label": "关闭", onClick: props.onCancel }, "关闭")
         ]),
         h("div", { key: "body", className: "wbcov-body" }, props.children),
         h("div", { key: "foot", className: "wbcov-foot" }, [
-          h(C.Btn, { key: "c", h, onClick: props.onCancel, disabled: props.busy }, "\u53D6\u6D88"),
-          h(C.Btn, { key: "d", h, kind: "danger", onClick: props.onConfirm, disabled: props.busy }, props.busy ? "\u5904\u7406\u4E2D\u2026" : props.confirmLabel || "\u786E\u8BA4\u5220\u9664")
+          h(C.Btn, { key: "c", h, onClick: props.onCancel, disabled: props.busy }, "取消"),
+          h(C.Btn, { key: "d", h, kind: "danger", onClick: props.onConfirm, disabled: props.busy }, props.busy ? "处理中…" : props.confirmLabel || "确认删除")
         ])
       ]);
     }
@@ -1952,23 +1952,23 @@ var require_narrow = __commonJS({
         ps.push({
           id: "stats-meta",
           kind: "bottom",
-          title: "\u7EDF\u8BA1\u53E3\u5F84",
+          title: "统计口径",
           height: "62%",
           render: function() {
             return h("div", { className: "wbc-sheet" }, [
-              h("p", { key: "a" }, "\u6765\u6E90\u6570\u53EA\u7B97\u672A\u5220\u9664\u7684\u6765\u6E90\uFF1B\u542F\u7528\u4E2D\u53EA\u7B97\u5F00\u542F\u7684\u6765\u6E90\u3002"),
-              h("p", { key: "b" }, "\u5DF2\u6293\u53D6\u5185\u5BB9\u53EA\u7B97\u672C\u673A\u4FDD\u7559\u7684\u6761\u76EE\uFF0C\u6765\u6E90\u5220\u9664\u540E\u6761\u76EE\u4ECD\u4F1A\u4FDD\u7559\u3002"),
-              h("p", { key: "c" }, "\u9519\u8BEF\u6765\u6E90\u6309\u6BCF\u4E2A\u6765\u6E90\u6700\u8FD1\u4E00\u6B21\u8FD0\u884C\u662F\u5426\u5931\u8D25\u8BA1\u6570\uFF0C\u6682\u505C\u7684\u6765\u6E90\u4E0D\u8BA1\u5165\u9519\u8BEF\u3002"),
-              h("p", { key: "d" }, "\u8D8B\u52BF\u6309\u6BCF\u6B21\u8FD0\u884C\u5B9E\u9645\u65B0\u589E\u6761\u6570\u7D2F\u52A0\uFF0C\u6700\u591A\u770B\u6700\u8FD1 7 \u5929\u3002")
+              h("p", { key: "a" }, "来源数只算未删除的来源；启用中只算开启的来源。"),
+              h("p", { key: "b" }, "已抓取内容只算本机保留的条目，来源删除后条目仍会保留。"),
+              h("p", { key: "c" }, "错误来源按每个来源最近一次运行是否失败计数，暂停的来源不计入错误。"),
+              h("p", { key: "d" }, "趋势按每次运行实际新增条数累加，最多看最近 7 天。")
             ]);
           }
         });
       }
       var kpis = h("div", { className: "wbc-kpi-grid" }, [
-        h(ch.Kpi, { key: "s", label: "\u6765\u6E90", value: Number(d.sources) || 0, icon: "list", lang }),
-        h(ch.Kpi, { key: "e", label: "\u9519\u8BEF\u6765\u6E90", value: Number(d.errorSources) || 0, tone: Number(d.errorSources) ? "danger" : "", icon: "database", lang, hint: Number(d.errorSources) ? "\u9700\u8981\u5904\u7406" : "\u5168\u90E8\u6B63\u5E38" }),
-        h(ch.Kpi, { key: "i", label: "\u5DF2\u6293\u53D6\u5185\u5BB9", value: Number(d.items) || 0, icon: "inbox", lang }),
-        h(ch.Kpi, { key: "a", label: "\u542F\u7528\u4E2D", value: Number(d.enabled) || 0, icon: "activity", lang })
+        h(ch.Kpi, { key: "s", label: "来源", value: Number(d.sources) || 0, icon: "list", lang }),
+        h(ch.Kpi, { key: "e", label: "错误来源", value: Number(d.errorSources) || 0, tone: Number(d.errorSources) ? "danger" : "", icon: "database", lang, hint: Number(d.errorSources) ? "需要处理" : "全部正常" }),
+        h(ch.Kpi, { key: "i", label: "已抓取内容", value: Number(d.items) || 0, icon: "inbox", lang }),
+        h(ch.Kpi, { key: "a", label: "启用中", value: Number(d.enabled) || 0, icon: "activity", lang })
       ]);
       var body;
       if (st.error && !st.hasData) {
@@ -1980,25 +1980,25 @@ var require_narrow = __commonJS({
           kpis,
           h(ch.Card, {
             key: "trend",
-            title: "\u6700\u8FD1 7 \u5929\u65B0\u589E",
-            note: trendTotal ? "\u5171 " + trendTotal + " \u6761" : "\u8FD8\u6CA1\u6709\u65B0\u589E"
+            title: "最近 7 天新增",
+            note: trendTotal ? "共 " + trendTotal + " 条" : "还没有新增"
           }, h(ch.Trend, {
             h,
             React,
             data: trend,
-            series: [{ key: "inserted", label: "\u65B0\u589E\u5185\u5BB9" }],
+            series: [{ key: "inserted", label: "新增内容" }],
             lang,
             height: 168,
-            emptyText: "\u6700\u8FD1 7 \u5929\u8FD8\u6CA1\u6709\u8FD0\u884C"
+            emptyText: "最近 7 天还没有运行"
           })),
           d.lastRun ? h("div", { key: "last", className: "wbc-card wbc-last-run" }, [
-            h("strong", { key: "t" }, "\u6700\u8FD1\u4E00\u6B21\u8FD0\u884C"),
+            h("strong", { key: "t" }, "最近一次运行"),
             h("p", { key: "m", className: "wbc-sub" }, [
               P.shortTime(d.lastRun.startedAt, lang),
-              " \xB7 ",
-              d.lastRun.status === "error" ? "\u5931\u8D25" : d.lastRun.status === "skipped" ? "\u8DF3\u8FC7" : "\u6210\u529F",
-              " \xB7 ",
-              P.sourceNameOf(srcList, d.lastRun.sourceId) || "\u6765\u6E90 " + (d.lastRun.sourceId || "")
+              " · ",
+              d.lastRun.status === "error" ? "失败" : d.lastRun.status === "skipped" ? "跳过" : "成功",
+              " · ",
+              P.sourceNameOf(srcList, d.lastRun.sourceId) || "来源 " + (d.lastRun.sourceId || "")
             ])
           ]) : null
         ]);
@@ -2007,11 +2007,11 @@ var require_narrow = __commonJS({
         h(P.TopBar, {
           key: "bar",
           h,
-          title: "\u7EDF\u8BA1",
-          sub: d.sources ? d.sources + " \u4E2A\u6765\u6E90" : "",
+          title: "统计",
+          sub: d.sources ? d.sources + " 个来源" : "",
           actions: [
-            h(C.Btn, { key: "m", h, onClick: openMeta }, "\u53E3\u5F84"),
-            h(C.Btn, { key: "r", h, "aria-label": "\u5237\u65B0\u7EDF\u8BA1", onClick: st.refresh }, "\u5237\u65B0")
+            h(C.Btn, { key: "m", h, onClick: openMeta }, "口径"),
+            h(C.Btn, { key: "r", h, "aria-label": "刷新统计", onClick: st.refresh }, "刷新")
           ]
         }),
         h(P.NoticeBar, { key: "notice", h, C, notice: S.sessionOf(api).notice, onDismiss: function() {
@@ -2049,7 +2049,7 @@ var require_panels = __commonJS({
             }, [
               h("span", { key: "l", className: "wbc-opt-label" }, op.label),
               op.hint ? h("span", { key: "h", className: "wbc-opt-hint" }, op.hint) : null,
-              h("span", { key: "c", className: "wbc-opt-check", "aria-hidden": "true" }, on ? "\u2713" : "")
+              h("span", { key: "c", className: "wbc-opt-check", "aria-hidden": "true" }, on ? "✓" : "")
             ]);
           }))
         ]);
@@ -2060,13 +2060,13 @@ var require_panels = __commonJS({
       var q = props.React.useState(props.value || "");
       return h("div", { className: "wbc-sheet" }, [
         h("label", { key: "l", className: "wbc-sheet-search" }, [
-          h("span", { key: "s", className: "wbc-sheet-title" }, props.label || "\u641C\u7D22"),
+          h("span", { key: "s", className: "wbc-sheet-title" }, props.label || "搜索"),
           h("input", {
             key: "i",
             type: "search",
             value: q[0],
             autoFocus: true,
-            placeholder: props.placeholder || "\u8F93\u5165\u5173\u952E\u8BCD",
+            placeholder: props.placeholder || "输入关键词",
             onChange: function(e) {
               q[1](e.target.value);
             },
@@ -2079,10 +2079,10 @@ var require_panels = __commonJS({
           h(C.Btn, { key: "c", h, onClick: function() {
             q[1]("");
             props.onClear();
-          } }, "\u6E05\u9664"),
+          } }, "清除"),
           h(C.Btn, { key: "s", h, kind: "primary", onClick: function() {
             props.onSubmit(q[0]);
-          } }, "\u641C\u7D22")
+          } }, "搜索")
         ])
       ]);
     }
@@ -2094,15 +2094,15 @@ var require_panels = __commonJS({
       }
       return h("div", { className: "wbc-sheet" }, [
         h("div", { key: "m", className: "wbc-sheet-meta" }, [
-          (src.driver || "\u2014") + " \xB7 " + (src.scheduleSec ? "\u6BCF " + src.scheduleSec + " \u79D2" : "\u4EC5\u624B\u52A8/\u63A8\u9001"),
+          (src.driver || "—") + " · " + (src.scheduleSec ? "每 " + src.scheduleSec + " 秒" : "仅手动/推送"),
           h("span", { key: "d", className: "wbc-sheet-dot" }),
-          "\u4E0A\u6B21 " + (props.lastRunText || "\u2014")
+          "上次 " + (props.lastRunText || "—")
         ]),
         h("div", { key: "a", className: "wbc-sheet-acts" }, [
-          act("edit", "\u7F16\u8F91\u6765\u6E90", props.onEdit),
-          act("runs", "\u67E5\u770B\u8FD0\u884C\u8BB0\u5F55", props.onRuns),
-          act("pause", paused ? "\u542F\u7528\u6765\u6E90" : "\u6682\u505C\u6765\u6E90", props.onPause),
-          act("del", "\u5220\u9664\u6765\u6E90", props.onDelete, true)
+          act("edit", "编辑来源", props.onEdit),
+          act("runs", "查看运行记录", props.onRuns),
+          act("pause", paused ? "启用来源" : "暂停来源", props.onPause),
+          act("del", "删除来源", props.onDelete, true)
         ])
       ]);
     }
@@ -2116,11 +2116,11 @@ var require_panels = __commonJS({
           h("span", { key: "m", className: "wbc-detail-meta" }, props.sourceName || "")
         ]),
         h("dl", { key: "d", className: "wbc-detail-list" }, [
-          h("div", { key: "start", className: "wbc-detail-row" }, [h("dt", { key: "k" }, "\u5F00\u59CB"), h("dd", { key: "v" }, P.shortTime(run.startedAt, props.lang))]),
-          h("div", { key: "fin", className: "wbc-detail-row" }, [h("dt", { key: "k" }, "\u5B8C\u6210"), h("dd", { key: "v" }, run.finishedAt ? P.shortTime(run.finishedAt, props.lang) : "\u2014")]),
-          h("div", { key: "dur", className: "wbc-detail-row" }, [h("dt", { key: "k" }, "\u8017\u65F6"), h("dd", { key: "v" }, P.duration(run) || "\u2014")]),
-          h("div", { key: "tr", className: "wbc-detail-row" }, [h("dt", { key: "k" }, "\u89E6\u53D1"), h("dd", { key: "v" }, P.triggerLabel(run.trigger))]),
-          h("div", { key: "cnt", className: "wbc-detail-row" }, [h("dt", { key: "k" }, "\u6293\u53D6/\u65B0\u589E/\u66F4\u65B0/\u8DF3\u8FC7"), h("dd", { key: "v" }, [run.fetched || 0, run.inserted || 0, run.updated || 0, run.skipped || 0].join(" / "))])
+          h("div", { key: "start", className: "wbc-detail-row" }, [h("dt", { key: "k" }, "开始"), h("dd", { key: "v" }, P.shortTime(run.startedAt, props.lang))]),
+          h("div", { key: "fin", className: "wbc-detail-row" }, [h("dt", { key: "k" }, "完成"), h("dd", { key: "v" }, run.finishedAt ? P.shortTime(run.finishedAt, props.lang) : "—")]),
+          h("div", { key: "dur", className: "wbc-detail-row" }, [h("dt", { key: "k" }, "耗时"), h("dd", { key: "v" }, P.duration(run) || "—")]),
+          h("div", { key: "tr", className: "wbc-detail-row" }, [h("dt", { key: "k" }, "触发"), h("dd", { key: "v" }, P.triggerLabel(run.trigger))]),
+          h("div", { key: "cnt", className: "wbc-detail-row" }, [h("dt", { key: "k" }, "抓取/新增/更新/跳过"), h("dd", { key: "v" }, [run.fetched || 0, run.inserted || 0, run.updated || 0, run.skipped || 0].join(" / "))])
         ]),
         run.error ? h("pre", { key: "e", className: "wbc-detail-error" }, run.error) : null
       ]);
@@ -2129,15 +2129,15 @@ var require_panels = __commonJS({
       var h = props.h, P = props.parts;
       var item = props.item;
       return h("div", { className: "wbc-detail" }, [
-        h("h3", { key: "t", className: "wbc-detail-title" }, item.title || "\uFF08\u65E0\u6807\u9898\uFF09"),
+        h("h3", { key: "t", className: "wbc-detail-title" }, item.title || "（无标题）"),
         h("div", { key: "m", className: "wbc-detail-meta" }, [
-          item.sourceName || "\u672A\u77E5\u6765\u6E90",
-          " \xB7 ",
+          item.sourceName || "未知来源",
+          " · ",
           P.shortTime(item.publishedAt || item.fetchedAt, props.lang)
         ]),
-        item.url ? h("a", { key: "u", className: "wbc-link wbc-detail-link", href: item.url, target: "_blank", rel: "noreferrer" }, "\u6253\u5F00\u539F\u6587") : null,
+        item.url ? h("a", { key: "u", className: "wbc-link wbc-detail-link", href: item.url, target: "_blank", rel: "noreferrer" }, "打开原文") : null,
         item.summary ? h("p", { key: "s", className: "wbc-detail-sum" }, item.summary) : null,
-        h("div", { key: "c", className: "wbc-detail-body" }, item.content || item.summary || "\u8FD9\u6761\u5185\u5BB9\u6CA1\u6709\u6B63\u6587\uFF0C\u53EA\u6709\u6458\u8981\u3002")
+        h("div", { key: "c", className: "wbc-detail-body" }, item.content || item.summary || "这条内容没有正文，只有摘要。")
       ]);
     }
     module2.exports = {
@@ -2200,12 +2200,12 @@ var require_sources = __commonJS({
       function submit() {
         if (props.busy || !f.name.trim()) return;
         if (anyBad()) {
-          errS[1]("\u8BF7\u5148\u4FEE\u6B63\u6807\u7EA2\u7684\u6570\u5B57");
+          errS[1]("请先修正标红的数字");
           return;
         }
         var n = Number(webhook() ? 0 : f.scheduleSec);
         if (!webhook() && n !== 0 && n < 60) {
-          errS[1]("\u6293\u53D6\u95F4\u9694\u81F3\u5C11 60 \u79D2\uFF1B0 \u8868\u793A\u53EA\u624B\u52A8");
+          errS[1]("抓取间隔至少 60 秒；0 表示只手动");
           return;
         }
         errS[1]("");
@@ -2214,16 +2214,16 @@ var require_sources = __commonJS({
       return h(
         "div",
         { className: "wbc-card" },
-        h("div", { className: "wbc-head" }, h("strong", null, f.id ? "\u7F16\u8F91\u6765\u6E90" : "\u65B0\u5EFA\u6765\u6E90"), h(C2.Btn, { h, onClick: function() {
+        h("div", { className: "wbc-head" }, h("strong", null, f.id ? "编辑来源" : "新建来源"), h(C2.Btn, { h, onClick: function() {
           props.onCancel();
-        } }, "\u53D6\u6D88")),
+        } }, "取消")),
         h(
           "div",
           { className: "wbc-form" },
-          h(C2.Field, { h, label: "\u540D\u79F0" }, h("input", { value: f.name, maxLength: 80, onChange: function(e) {
+          h(C2.Field, { h, label: "名称" }, h("input", { value: f.name, maxLength: 80, onChange: function(e) {
             setField("name", e.target.value);
-          }, placeholder: "\u4F8B\u5982\uFF1A\u5C11\u6570\u6D3E RSS" })),
-          h(C2.Field, { h, label: "\u7C7B\u578B" }, h(DS.Select, { value: f.driver, onChange: function(e) {
+          }, placeholder: "例如：少数派 RSS" })),
+          h(C2.Field, { h, label: "类型" }, h(DS.Select, { value: f.driver, onChange: function(e) {
             var nd = driver(e.target.value);
             setField("driver", e.target.value);
             setField("config", defaults(nd));
@@ -2231,14 +2231,14 @@ var require_sources = __commonJS({
           } }, drivers.map(function(x) {
             return h("option", { key: x.id, value: x.id }, x.title);
           }))),
-          h(C2.Field, { h, label: "\u6293\u53D6\u95F4\u9694\uFF08\u79D2\uFF09", hint: webhook() ? "Webhook \u56FA\u5B9A\u4E3A\u63A8\u9001\uFF0C0" : "0 \u8868\u793A\u53EA\u624B\u52A8\uFF1B\u5176\u4F59 60\u2013604800 \u79D2" }, h(NF.NumberField, {
+          h(C2.Field, { h, label: "抓取间隔（秒）", hint: webhook() ? "Webhook 固定为推送，0" : "0 表示只手动；其余 60–604800 秒" }, h(NF.NumberField, {
             h,
             value: webhook() ? 0 : f.scheduleSec,
             min: SCHEDULE.min,
             max: SCHEDULE.max,
             integer: SCHEDULE.integer,
             disabled: webhook(),
-            ariaLabel: "\u6293\u53D6\u95F4\u9694\uFF08\u79D2\uFF09",
+            ariaLabel: "抓取间隔（秒）",
             hint: false,
             onCommit: function(next) {
               setField("scheduleSec", next === null ? 0 : next);
@@ -2246,15 +2246,15 @@ var require_sources = __commonJS({
             onDraft: markBad("scheduleSec"),
             onValidChange: markBad("scheduleSec")
           })),
-          h(C2.Field, { h, label: "\u65B0\u5185\u5BB9\u6295\u9012" }, h(DS.Select, { value: f.sink, onChange: function(e) {
+          h(C2.Field, { h, label: "新内容投递" }, h(DS.Select, { value: f.sink, onChange: function(e) {
             setField("sink", e.target.value);
-          } }, h("option", { value: "message" }, "\u6D88\u606F\u57DF"), h("option", { value: "none" }, "\u53EA\u5165\u5E93\u4E0D\u6295\u9012"))),
-          h(C2.Field, { h, label: "\u542F\u7528" }, h(DS.Select, { value: f.enabled ? "1" : "0", onChange: function(e) {
+          } }, h("option", { value: "message" }, "消息域"), h("option", { value: "none" }, "只入库不投递"))),
+          h(C2.Field, { h, label: "启用" }, h(DS.Select, { value: f.enabled ? "1" : "0", onChange: function(e) {
             setField("enabled", e.target.value === "1");
-          } }, h("option", { value: "1" }, "\u542F\u7528"), h("option", { value: "0" }, "\u505C\u7528"))),
-          h(C2.Field, { h, label: "\u51ED\u636E" }, h(DS.Select, { value: f.secretId || "", onChange: function(e) {
+          } }, h("option", { value: "1" }, "启用"), h("option", { value: "0" }, "停用"))),
+          h(C2.Field, { h, label: "凭据" }, h(DS.Select, { value: f.secretId || "", onChange: function(e) {
             setField("secretId", e.target.value);
-          } }, h("option", { value: "" }, "\u4E0D\u7ED1\u5B9A"), secrets.map(function(x) {
+          } }, h("option", { value: "" }, "不绑定"), secrets.map(function(x) {
             return h("option", { key: x.id, value: x.id }, x.name + " (" + x.kind + ")");
           })))
         ),
@@ -2267,7 +2267,7 @@ var require_sources = __commonJS({
           })));
           if (cf.type === "boolean") return h(C2.Field, { h, key: cf.name, label: cf.label || cf.name }, h(DS.Select, { value: val ? "1" : "0", onChange: function(e) {
             setConfig(cf.name, e.target.value === "1", "boolean");
-          } }, h("option", { value: "1" }, "\u662F"), h("option", { value: "0" }, "\u5426")));
+          } }, h("option", { value: "1" }, "是"), h("option", { value: "0" }, "否")));
           if (cf.type === "number") return h(C2.Field, { h, key: cf.name, label: cf.label || cf.name, hint: cf.placeholder || "" }, h(NF.NumberField, {
             h,
             value: val,
@@ -2287,7 +2287,7 @@ var require_sources = __commonJS({
           } }));
         })) : null,
         errS[0] ? h("p", { className: "wbc-sub wbc-form-err" }, errS[0]) : null,
-        h("div", { className: "wbc-row", style: { marginTop: "10px" } }, h(C2.Btn, { h, kind: "primary", onClick: submit, disabled: props.busy || !f.name.trim() || anyBad() }, props.busy ? "\u4FDD\u5B58\u4E2D\u2026" : "\u4FDD\u5B58"))
+        h("div", { className: "wbc-row", style: { marginTop: "10px" } }, h(C2.Btn, { h, kind: "primary", onClick: submit, disabled: props.busy || !f.name.trim() || anyBad() }, props.busy ? "保存中…" : "保存"))
       );
     }
     module2.exports = function SourcesView(props) {
@@ -2361,7 +2361,7 @@ var require_sources = __commonJS({
         msgS[1]("");
         C.call(api, "connector.sourceRun", { id: src.id }).then(function(r) {
           busyS[1](false);
-          msgS[1]("\u8FD0\u884C\u5B8C\u6210\uFF1A" + JSON.stringify(r));
+          msgS[1]("运行完成：" + JSON.stringify(r));
           s.refresh();
         }).catch(function(e) {
           busyS[1](false);
@@ -2391,7 +2391,7 @@ var require_sources = __commonJS({
         });
       }
       function del(src) {
-        if (!window.confirm("\u5220\u9664\u6765\u6E90\u300C" + src.name + "\u300D\uFF1F\u672C\u673A\u6761\u76EE\u4F1A\u4FDD\u7559\u3002")) return;
+        if (!window.confirm("删除来源「" + src.name + "」？本机条目会保留。")) return;
         busyS[1](true);
         C.call(api, "connector.sourceDelete", { id: src.id }).then(function() {
           busyS[1](false);
@@ -2405,13 +2405,13 @@ var require_sources = __commonJS({
       return h(
         "div",
         { className: "wbc-wrap" },
-        h("div", { className: "wbc-head" }, h("div", null, h("h2", { className: "wbc-title" }, "\u6765\u6E90"), h("p", { className: "wbc-sub" }, "\u4E00\u4E2A\u6765\u6E90\u4E00\u6761\u5B9A\u4E49\uFF1BRSS \u5B9A\u65F6\u6293\u53D6\uFF0CWebhook \u7B49\u5F85\u5916\u90E8\u63A8\u9001\u3002")), h("div", { className: "wbc-row" }, h(C.Btn, { h, onClick: s.refresh }, "\u5237\u65B0"), h(C.Btn, { h, kind: "primary", onClick: startCreate, disabled: drivers.length === 0 }, "\u65B0\u5EFA\u6765\u6E90"))),
-        msgS[0] ? h(C.Notice, { h, kind: msgS[0].indexOf("\u5B8C\u6210") >= 0 ? "ok" : "error", text: msgS[0] }) : null,
+        h("div", { className: "wbc-head" }, h("div", null, h("h2", { className: "wbc-title" }, "来源"), h("p", { className: "wbc-sub" }, "一个来源一条定义；RSS 定时抓取，Webhook 等待外部推送。")), h("div", { className: "wbc-row" }, h(C.Btn, { h, onClick: s.refresh }, "刷新"), h(C.Btn, { h, kind: "primary", onClick: startCreate, disabled: drivers.length === 0 }, "新建来源"))),
+        msgS[0] ? h(C.Notice, { h, kind: msgS[0].indexOf("完成") >= 0 ? "ok" : "error", text: msgS[0] }) : null,
         s.error ? h(C.Notice, { h, kind: "error", text: s.error }) : null,
         f ? h(SourceForm, { h, C, form: f, driver: d, drivers, secrets, setField, setConfig, save, busy: busyS[0], onCancel: function() {
           formS[1](null);
         } }) : null,
-        s.loading ? h(C.Empty, { h, text: "\u52A0\u8F7D\u4E2D\u2026" }) : rows.length === 0 ? h(C.Empty, { h, text: "\u8FD8\u6CA1\u6709\u6765\u6E90\u3002" }) : rows.map(function(src) {
+        s.loading ? h(C.Empty, { h, text: "加载中…" }) : rows.length === 0 ? h(C.Empty, { h, text: "还没有来源。" }) : rows.map(function(src) {
           var st = src.state || {};
           return h(
             "div",
@@ -2422,36 +2422,36 @@ var require_sources = __commonJS({
               h(
                 "div",
                 null,
-                h("div", { className: "wbc-row" }, h("strong", null, src.name), h(C.Pill, { h }, src.driver), h(C.Pill, { h, kind: src.enabled ? "ok" : "warn" }, src.enabled ? "\u542F\u7528" : "\u505C\u7528"), st.lastStatus === "error" ? h(C.Pill, { h, kind: "error" }, "\u9519\u8BEF") : null),
-                h("p", { className: "wbc-sub" }, (src.scheduleSec ? "\u6BCF " + src.scheduleSec + " \u79D2" : "\u4EC5\u624B\u52A8/\u63A8\u9001") + " \xB7 " + (src.sink === "message" ? "\u6295\u9012\u5230\u6D88\u606F" : "\u53EA\u5165\u5E93") + (st.secretId ? " \xB7 \u5DF2\u7ED1\u5B9A\u51ED\u636E" : " \xB7 \u672A\u7ED1\u5B9A\u51ED\u636E"))
+                h("div", { className: "wbc-row" }, h("strong", null, src.name), h(C.Pill, { h }, src.driver), h(C.Pill, { h, kind: src.enabled ? "ok" : "warn" }, src.enabled ? "启用" : "停用"), st.lastStatus === "error" ? h(C.Pill, { h, kind: "error" }, "错误") : null),
+                h("p", { className: "wbc-sub" }, (src.scheduleSec ? "每 " + src.scheduleSec + " 秒" : "仅手动/推送") + " · " + (src.sink === "message" ? "投递到消息" : "只入库") + (st.secretId ? " · 已绑定凭据" : " · 未绑定凭据"))
               ),
               h("div", { className: "wbc-row" }, h(C.Btn, { h, onClick: function() {
                 run(src);
-              }, disabled: busyS[0] }, "\u7ACB\u5373\u8FD0\u884C"), h(C.Btn, { h, onClick: function() {
+              }, disabled: busyS[0] }, "立即运行"), h(C.Btn, { h, onClick: function() {
                 toggle(src);
-              }, disabled: busyS[0] }, st.deliveryEnabled ? "\u5173\u95ED\u6295\u9012" : "\u5F00\u542F\u6295\u9012"), h(C.Btn, { h, onClick: function() {
+              }, disabled: busyS[0] }, st.deliveryEnabled ? "关闭投递" : "开启投递"), h(C.Btn, { h, onClick: function() {
                 startEdit(src);
-              } }, "\u7F16\u8F91"), h(C.Btn, { h, kind: "danger", onClick: function() {
+              } }, "编辑"), h(C.Btn, { h, kind: "danger", onClick: function() {
                 del(src);
-              } }, "\u5220\u9664"))
+              } }, "删除"))
             ),
             h(
               "div",
               { className: "wbc-grid", style: { marginTop: "8px" } },
-              h("div", { className: "wbc-sub" }, "\u4E0A\u6B21\u8FD0\u884C\uFF1A", C.fmtTime(st.lastRunAt, lang)),
-              h("div", { className: "wbc-sub" }, "\u4E0B\u6B21\uFF1A", st.nextRunAt ? C.fmtTime(st.nextRunAt, lang) : "\u2014"),
-              h("div", { className: "wbc-sub" }, "\u5931\u8D25\u6B21\u6570\uFF1A", st.failCount || 0),
-              st.lastError ? h("div", { className: "wbc-sub" }, "\u9519\u8BEF\uFF1A", st.lastError) : null
+              h("div", { className: "wbc-sub" }, "上次运行：", C.fmtTime(st.lastRunAt, lang)),
+              h("div", { className: "wbc-sub" }, "下次：", st.nextRunAt ? C.fmtTime(st.nextRunAt, lang) : "—"),
+              h("div", { className: "wbc-sub" }, "失败次数：", st.failCount || 0),
+              st.lastError ? h("div", { className: "wbc-sub" }, "错误：", st.lastError) : null
             ),
-            h("div", { className: "wbc-row", style: { marginTop: "8px" } }, h("span", { className: "wbc-sub" }, "\u51ED\u636E"), h(DS.Select, { value: bindS[0][src.id] !== void 0 ? bindS[0][src.id] : st.secretId || "", onChange: function(e) {
+            h("div", { className: "wbc-row", style: { marginTop: "8px" } }, h("span", { className: "wbc-sub" }, "凭据"), h(DS.Select, { value: bindS[0][src.id] !== void 0 ? bindS[0][src.id] : st.secretId || "", onChange: function(e) {
               var n = Object.assign({}, bindS[0]);
               n[src.id] = e.target.value;
               bindS[1](n);
-            } }, h("option", { value: "" }, "\u4E0D\u7ED1\u5B9A"), secrets.map(function(x) {
+            } }, h("option", { value: "" }, "不绑定"), secrets.map(function(x) {
               return h("option", { key: x.id, value: x.id }, x.name);
             })), h(C.Btn, { h, onClick: function() {
               bind(src);
-            }, disabled: busyS[0] }, "\u4FDD\u5B58\u7ED1\u5B9A")),
+            }, disabled: busyS[0] }, "保存绑定")),
             h(C.Json, { h, value: src.config })
           );
         })
@@ -2539,7 +2539,7 @@ var require_source_editor = __commonJS({
         var f = formS[0];
         if (!f || busyS[0]) return;
         if (!String(f.name || "").trim()) {
-          errS[1]("\u8BF7\u586B\u5199\u540D\u79F0");
+          errS[1]("请填写名称");
           return;
         }
         busyS[1](true);
@@ -2555,7 +2555,7 @@ var require_source_editor = __commonJS({
           }
         );
       }
-      if (!form) return h("div", { className: "wbc-sheet" }, h(C.Empty, { h, text: "\u8BFB\u53D6\u9A71\u52A8\u914D\u7F6E\u2026" }));
+      if (!form) return h("div", { className: "wbc-sheet" }, h(C.Empty, { h, text: "读取驱动配置…" }));
       var driver = drivers.filter(function(d) {
         return d.id === form.driver;
       })[0] || null;
@@ -2591,11 +2591,11 @@ var require_source_panels = __commonJS({
     var PN = require_panels();
     var SE = require_source_editor();
     var STATUS_OPTIONS = [
-      { key: "all", label: "\u5168\u90E8\u6765\u6E90" },
-      { key: "error", label: "\u5931\u8D25" },
-      { key: "never", label: "\u672A\u8FD0\u884C" },
-      { key: "ok", label: "\u6B63\u5E38" },
-      { key: "paused", label: "\u5DF2\u6682\u505C" }
+      { key: "all", label: "全部来源" },
+      { key: "error", label: "失败" },
+      { key: "never", label: "未运行" },
+      { key: "ok", label: "正常" },
+      { key: "paused", label: "已暂停" }
     ];
     function SourceRunsPanel(props) {
       var h = props.h, React = props.React, api = props.api;
@@ -2610,8 +2610,8 @@ var require_source_panels = __commonJS({
           h,
           React,
           lang: props.lang,
-          title: "\u8FD9\u4E2A\u6765\u6E90\u8FD8\u6CA1\u6709\u8FD0\u884C\u8BB0\u5F55",
-          description: "\u70B9\u300C\u91CD\u8DD1\u300D\u8FD0\u884C\u4E00\u6B21\u540E\uFF0C\u8BB0\u5F55\u4F1A\u51FA\u73B0\u5728\u8FD9\u91CC\u3002"
+          title: "这个来源还没有运行记录",
+          description: "点「重跑」运行一次后，记录会出现在这里。"
         });
       }
       return h("div", { className: "wbc-timeline" }, runs.map(function(r) {
@@ -2625,8 +2625,8 @@ var require_source_panels = __commonJS({
         ps.push({
           id: "filter",
           kind: "bottom",
-          title: "\u7B5B\u9009\u6765\u6E90",
-          subtitle: "\u6309\u5065\u5EB7\u72B6\u6001\u6536\u7A84",
+          title: "筛选来源",
+          subtitle: "按健康状态收窄",
           height: "half",
           render: function(c) {
             return h("div", { className: "wbc-sheet-wrap" }, [
@@ -2636,7 +2636,7 @@ var require_source_panels = __commonJS({
                 C,
                 React,
                 value: { status: vs.status },
-                groups: [{ key: "status", title: "\u6309\u72B6\u6001", options: STATUS_OPTIONS }],
+                groups: [{ key: "status", title: "按状态", options: STATUS_OPTIONS }],
                 onPick: function(g, key) {
                   patch({ status: key });
                   c.close();
@@ -2648,7 +2648,7 @@ var require_source_panels = __commonJS({
                 h(C.Btn, { h, onClick: function() {
                   patch({ status: "all" });
                   c.close();
-                } }, "\u6E05\u9664\u7B5B\u9009")
+                } }, "清除筛选")
               )
             ]);
           }
@@ -2658,7 +2658,7 @@ var require_source_panels = __commonJS({
         ps.push({
           id: "search",
           kind: "full",
-          title: "\u641C\u7D22\u6765\u6E90",
+          title: "搜索来源",
           hideBase: true,
           height: "large",
           render: function(c) {
@@ -2667,8 +2667,8 @@ var require_source_panels = __commonJS({
               C,
               React,
               value: vs.q,
-              label: "\u6765\u6E90\u540D\u79F0",
-              placeholder: "\u8F93\u5165\u6765\u6E90\u540D\u79F0",
+              label: "来源名称",
+              placeholder: "输入来源名称",
               onSubmit: function(v) {
                 patch({ q: v });
                 c.close();
@@ -2684,7 +2684,7 @@ var require_source_panels = __commonJS({
         ps.push({
           id: "edit:" + (src && src.id ? src.id : "new"),
           kind: "full",
-          title: src && src.id ? "\u7F16\u8F91\u6765\u6E90" : "\u65B0\u5EFA\u6765\u6E90",
+          title: src && src.id ? "编辑来源" : "新建来源",
           hideBase: true,
           height: "large",
           render: function(c) {
@@ -2726,7 +2726,7 @@ var require_source_panels = __commonJS({
                 ps.replace({
                   id: "runs:" + src.id,
                   kind: "bottom",
-                  title: "\u8FD0\u884C\u8BB0\u5F55 \xB7 " + src.name,
+                  title: "运行记录 · " + src.name,
                   height: "72%",
                   render: function() {
                     return h(SourceRunsPanel, { h, React, api, lang: ctx.lang, sourceId: src.id });
@@ -2738,7 +2738,7 @@ var require_source_panels = __commonJS({
                 S.updateSource(api, src.id, { enabled: next }).then(
                   function() {
                     c.close();
-                    S.setNotice(api, { tone: "ok", text: (next ? "\u5DF2\u542F\u7528\u300C" : "\u5DF2\u6682\u505C\u300C") + src.name + "\u300D" });
+                    S.setNotice(api, { tone: "ok", text: (next ? "已启用「" : "已暂停「") + src.name + "」" });
                   },
                   function(e) {
                     S.setNotice(api, { tone: "error", text: C.errText(e) });
@@ -2823,7 +2823,7 @@ var require_mid = __commonJS({
             delBusyS[1](false);
             confirmS[1](null);
             patch({ selected: "" });
-            S.setNotice(api, { tone: "ok", text: "\u5DF2\u5220\u9664\u300C" + src.name + "\u300D\uFF0C\u672C\u673A\u6761\u76EE\u4FDD\u7559" });
+            S.setNotice(api, { tone: "ok", text: "已删除「" + src.name + "」，本机条目保留" });
           },
           function(e) {
             delBusyS[1](false);
@@ -2841,9 +2841,9 @@ var require_mid = __commonJS({
           h,
           React,
           lang,
-          title: rows.length ? "\u6CA1\u6709\u7B26\u5408\u7B5B\u9009\u7684\u6765\u6E90" : "\u8FD8\u6CA1\u6709\u6765\u6E90",
-          description: rows.length ? "\u6362\u4E00\u4E2A\u72B6\u6001\uFF0C\u6216\u6E05\u9664\u7B5B\u9009\u770B\u5168\u90E8\u6765\u6E90\u3002" : "\u65B0\u5EFA\u4E00\u4E2A RSS \u6216 Webhook \u6765\u6E90\uFF0C\u8FD0\u884C\u4E00\u6B21\u540E\u8FD9\u91CC\u4F1A\u663E\u793A\u5065\u5EB7\u72B6\u6001\u3002",
-          actionLabel: rows.length ? "\u6E05\u9664\u7B5B\u9009" : "\u65B0\u5EFA\u6765\u6E90",
+          title: rows.length ? "没有符合筛选的来源" : "还没有来源",
+          description: rows.length ? "换一个状态，或清除筛选看全部来源。" : "新建一个 RSS 或 Webhook 来源，运行一次后这里会显示健康状态。",
+          actionLabel: rows.length ? "清除筛选" : "新建来源",
           onAction: rows.length ? function() {
             patch({ status: "all" });
           } : function() {
@@ -2879,7 +2879,7 @@ var require_mid = __commonJS({
             h("span", { key: "n", className: "wbc-src-row-name" }, src.name),
             h("span", { key: "s", className: "wbc-src-row-state" }, st.label),
             h("span", { key: "t", className: "wbc-src-row-time" }, P.shortTime(state.lastRunAt, lang)),
-            Number(state.failCount) > 0 ? h("span", { key: "f", className: "wbc-src-row-fail" }, state.failCount + " \u6B21") : null,
+            Number(state.failCount) > 0 ? h("span", { key: "f", className: "wbc-src-row-fail" }, state.failCount + " 次") : null,
             h(C.Btn, {
               key: "r",
               h,
@@ -2889,13 +2889,13 @@ var require_mid = __commonJS({
                 e.stopPropagation();
                 runOne(src);
               }
-            }, running ? "\u2026" : "\u91CD\u8DD1")
+            }, running ? "…" : "重跑")
           ]);
         }));
       }
       var detail;
       if (!selected) {
-        detail = h("div", { className: "wbc-src-detail-empty" }, h(C.Empty, { h, text: "\u9009\u4E2D\u5DE6\u4FA7\u6765\u6E90\u67E5\u770B\u8BE6\u60C5" }));
+        detail = h("div", { className: "wbc-src-detail-empty" }, h(C.Empty, { h, text: "选中左侧来源查看详情" }));
       } else {
         var dstate = selected.state || {};
         var dst = P.statusOf(selected);
@@ -2908,27 +2908,27 @@ var require_mid = __commonJS({
           ]),
           dstate.lastError ? h("pre", { key: "e", className: "wbc-src-detail-error" }, dstate.lastError) : null,
           h("dl", { key: "m", className: "wbc-detail-list" }, [
-            h("div", { key: "drv", className: "wbc-detail-row" }, [h("dt", { key: "k" }, "\u7C7B\u578B"), h("dd", { key: "v" }, selected.driver || "\u2014")]),
-            h("div", { key: "sch", className: "wbc-detail-row" }, [h("dt", { key: "k" }, "\u8C03\u5EA6"), h("dd", { key: "v" }, selected.scheduleSec ? "\u6BCF " + selected.scheduleSec + " \u79D2" : "\u4EC5\u624B\u52A8/\u63A8\u9001")]),
-            h("div", { key: "sink", className: "wbc-detail-row" }, [h("dt", { key: "k" }, "\u6295\u9012"), h("dd", { key: "v" }, selected.sink === "message" ? "\u6295\u9012\u5230\u6D88\u606F" : "\u53EA\u5165\u5E93")]),
-            h("div", { key: "sec", className: "wbc-detail-row" }, [h("dt", { key: "k" }, "\u51ED\u636E"), h("dd", { key: "v" }, dstate.secretId ? "\u5DF2\u7ED1\u5B9A" : "\u672A\u7ED1\u5B9A")]),
-            h("div", { key: "last", className: "wbc-detail-row" }, [h("dt", { key: "k" }, "\u4E0A\u6B21\u8FD0\u884C"), h("dd", { key: "v" }, P.shortTime(dstate.lastRunAt, lang) + (lastRun ? " \xB7 \u65B0\u589E " + (lastRun.inserted || 0) + " \u6761" : ""))]),
-            h("div", { key: "next", className: "wbc-detail-row" }, [h("dt", { key: "k" }, "\u4E0B\u6B21\u8FD0\u884C"), h("dd", { key: "v" }, dstate.nextRunAt ? P.shortTime(dstate.nextRunAt, lang) : "\u2014")]),
-            h("div", { key: "fail", className: "wbc-detail-row" }, [h("dt", { key: "k" }, "\u8FDE\u7EED\u5931\u8D25"), h("dd", { key: "v" }, (dstate.failCount || 0) + " \u6B21")])
+            h("div", { key: "drv", className: "wbc-detail-row" }, [h("dt", { key: "k" }, "类型"), h("dd", { key: "v" }, selected.driver || "—")]),
+            h("div", { key: "sch", className: "wbc-detail-row" }, [h("dt", { key: "k" }, "调度"), h("dd", { key: "v" }, selected.scheduleSec ? "每 " + selected.scheduleSec + " 秒" : "仅手动/推送")]),
+            h("div", { key: "sink", className: "wbc-detail-row" }, [h("dt", { key: "k" }, "投递"), h("dd", { key: "v" }, selected.sink === "message" ? "投递到消息" : "只入库")]),
+            h("div", { key: "sec", className: "wbc-detail-row" }, [h("dt", { key: "k" }, "凭据"), h("dd", { key: "v" }, dstate.secretId ? "已绑定" : "未绑定")]),
+            h("div", { key: "last", className: "wbc-detail-row" }, [h("dt", { key: "k" }, "上次运行"), h("dd", { key: "v" }, P.shortTime(dstate.lastRunAt, lang) + (lastRun ? " · 新增 " + (lastRun.inserted || 0) + " 条" : ""))]),
+            h("div", { key: "next", className: "wbc-detail-row" }, [h("dt", { key: "k" }, "下次运行"), h("dd", { key: "v" }, dstate.nextRunAt ? P.shortTime(dstate.nextRunAt, lang) : "—")]),
+            h("div", { key: "fail", className: "wbc-detail-row" }, [h("dt", { key: "k" }, "连续失败"), h("dd", { key: "v" }, (dstate.failCount || 0) + " 次")])
           ]),
           h("div", { key: "a", className: "wbc-src-detail-acts" }, [
             h(C.Btn, { key: "run", h, kind: "primary", disabled: !!s.running[selected.id], onClick: function() {
               runOne(selected);
-            } }, s.running[selected.id] ? "\u8FD0\u884C\u4E2D\u2026" : "\u91CD\u8DD1"),
+            } }, s.running[selected.id] ? "运行中…" : "重跑"),
             h(C.Btn, { key: "edit", h, onClick: function() {
               PANELS.openEdit(selected);
-            } }, "\u7F16\u8F91"),
+            } }, "编辑"),
             h(C.Btn, { key: "runs", h, onClick: function() {
               PANELS.openActions(selected);
-            } }, "\u8FD0\u884C\u8BB0\u5F55"),
+            } }, "运行记录"),
             h(C.Btn, { key: "del", h, kind: "danger", onClick: function() {
               confirmS[1](selected);
-            } }, "\u5220\u9664")
+            } }, "删除")
           ]),
           h(C.Json, { key: "cfg", h, value: selected.config })
         ]);
@@ -2937,15 +2937,15 @@ var require_mid = __commonJS({
         h(P.TopBar, {
           key: "bar",
           h,
-          title: "\u6765\u6E90",
-          sub: sum.failed ? sum.failed + " \u4E2A\u5931\u8D25" : "\u5168\u90E8\u6B63\u5E38",
+          title: "来源",
+          sub: sum.failed ? sum.failed + " 个失败" : "全部正常",
           actions: [
-            h(C.Btn, { key: "s", h, "aria-label": "\u641C\u7D22\u6765\u6E90", onClick: PANELS.openSearch }, "\u641C\u7D22"),
-            h(C.Btn, { key: "f", h, className: vs.status !== "all" ? "is-on" : void 0, onClick: PANELS.openFilter }, vs.status !== "all" ? "\u7B5B\u9009 \xB7 \u5DF2\u7B5B\u9009" : "\u7B5B\u9009"),
+            h(C.Btn, { key: "s", h, "aria-label": "搜索来源", onClick: PANELS.openSearch }, "搜索"),
+            h(C.Btn, { key: "f", h, className: vs.status !== "all" ? "is-on" : void 0, onClick: PANELS.openFilter }, vs.status !== "all" ? "筛选 · 已筛选" : "筛选"),
             h(C.Btn, { key: "n", h, kind: "primary", onClick: function() {
               PANELS.openEdit(null);
-            } }, "\u65B0\u5EFA\u6765\u6E90"),
-            h(C.Btn, { key: "r", h, "aria-label": "\u5237\u65B0\u6765\u6E90", onClick: q.refresh }, "\u5237\u65B0")
+            } }, "新建来源"),
+            h(C.Btn, { key: "r", h, "aria-label": "刷新来源", onClick: q.refresh }, "刷新")
           ]
         }),
         h(P.NoticeBar, { key: "notice", h, C, notice: s.notice, onDismiss: function() {
@@ -2961,16 +2961,16 @@ var require_mid = __commonJS({
           h,
           C,
           React,
-          title: "\u5220\u9664\u6765\u6E90",
+          title: "删除来源",
           busy: delBusyS[0],
-          confirmLabel: "\u5220\u9664\u6765\u6E90",
+          confirmLabel: "删除来源",
           onCancel: function() {
             confirmS[1](null);
           },
           onConfirm: doDelete
         }, [
-          h("p", { key: "p" }, "\u5220\u9664\u300C" + confirmS[0].name + "\u300D\u540E\u4E0D\u518D\u6293\u53D6\u4E0E\u8C03\u5EA6\uFF1B\u5DF2\u6293\u5230\u7684\u5185\u5BB9\u4E0E\u8FD0\u884C\u8BB0\u5F55\u4ECD\u4FDD\u7559\u5728\u672C\u673A\u3002"),
-          h("p", { key: "q", className: "wbc-muted" }, "\u8FD9\u4E2A\u52A8\u4F5C\u4E0D\u80FD\u64A4\u9500\uFF0C\u9700\u8981\u65F6\u53EF\u4EE5\u91CD\u65B0\u65B0\u5EFA\u6765\u6E90\u3002")
+          h("p", { key: "p" }, "删除「" + confirmS[0].name + "」后不再抓取与调度；已抓到的内容与运行记录仍保留在本机。"),
+          h("p", { key: "q", className: "wbc-muted" }, "这个动作不能撤销，需要时可以重新新建来源。")
         ]) : null
       ]);
     };
@@ -3039,9 +3039,9 @@ var require_compact = __commonJS({
           h,
           React,
           lang,
-          title: "\u8FD8\u6CA1\u6709\u6765\u6E90",
-          description: "\u65B0\u5EFA\u4E00\u4E2A RSS \u6216 Webhook \u6765\u6E90\uFF0C\u8FD0\u884C\u4E00\u6B21\u540E\u8FD9\u91CC\u4F1A\u663E\u793A\u5065\u5EB7\u72B6\u6001\u3002",
-          actionLabel: "\u65B0\u5EFA\u6765\u6E90",
+          title: "还没有来源",
+          description: "新建一个 RSS 或 Webhook 来源，运行一次后这里会显示健康状态。",
+          actionLabel: "新建来源",
           onAction: function() {
             PANELS.openEdit(null);
           }
@@ -3051,9 +3051,9 @@ var require_compact = __commonJS({
           h,
           React,
           lang,
-          title: "\u6CA1\u6709\u7B26\u5408\u7B5B\u9009\u7684\u6765\u6E90",
-          description: "\u6362\u4E00\u4E2A\u72B6\u6001\uFF0C\u6216\u6E05\u9664\u7B5B\u9009\u770B\u5168\u90E8\u6765\u6E90\u3002",
-          actionLabel: "\u6E05\u9664\u7B5B\u9009",
+          title: "没有符合筛选的来源",
+          description: "换一个状态，或清除筛选看全部来源。",
+          actionLabel: "清除筛选",
           onAction: function() {
             patch({ status: "all" });
           }
@@ -3073,8 +3073,8 @@ var require_compact = __commonJS({
             running: !!s.running[src.id],
             expanded: vs.expanded === src.id,
             extraMeta: [
-              state.nextRunAt ? "\u4E0B\u6B21 " + P.shortTime(state.nextRunAt, lang) : "\u4EC5\u624B\u52A8/\u63A8\u9001",
-              "\u8FDE\u7EED\u5931\u8D25 " + (state.failCount || 0) + " \u6B21"
+              state.nextRunAt ? "下次 " + P.shortTime(state.nextRunAt, lang) : "仅手动/推送",
+              "连续失败 " + (state.failCount || 0) + " 次"
             ],
             onRun: runOne,
             onMore: PANELS.openActions,
@@ -3086,8 +3086,8 @@ var require_compact = __commonJS({
         }));
       }
       var summary = h("div", { className: "wbc-src-summary", "data-tone": sum.failed ? "danger" : "ok" }, [
-        h("strong", { key: "t" }, sum.failed ? sum.failed + " \u4E2A\u6765\u6E90\u5931\u8D25" : "\u5168\u90E8\u6B63\u5E38"),
-        h("span", { key: "s" }, sum.total + " \u4E2A\u6765\u6E90 \xB7 " + sum.ok + " \u6B63\u5E38" + (sum.paused ? " \xB7 " + sum.paused + " \u6682\u505C" : ""))
+        h("strong", { key: "t" }, sum.failed ? sum.failed + " 个来源失败" : "全部正常"),
+        h("span", { key: "s" }, sum.total + " 个来源 · " + sum.ok + " 正常" + (sum.paused ? " · " + sum.paused + " 暂停" : ""))
       ]);
       var page = h("div", {
         className: "wbc-wrap wbc-narrow-page",
@@ -3099,12 +3099,12 @@ var require_compact = __commonJS({
         h(P.TopBar, {
           key: "bar",
           h,
-          title: "\u6765\u6E90",
-          sub: sum.ok + "/" + sum.total + " \u6B63\u5E38",
+          title: "来源",
+          sub: sum.ok + "/" + sum.total + " 正常",
           actions: [
-            h(C.Btn, { key: "s", h, "aria-label": "\u641C\u7D22\u6765\u6E90", onClick: PANELS.openSearch }, "\u641C\u7D22"),
-            h(C.Btn, { key: "f", h, className: vs.status !== "all" ? "is-on" : void 0, onClick: PANELS.openFilter }, vs.status !== "all" ? "\u7B5B\u9009 \xB7 \u5DF2\u7B5B\u9009" : "\u7B5B\u9009"),
-            h(C.Btn, { key: "r", h, "aria-label": "\u5237\u65B0\u6765\u6E90", onClick: q.refresh }, "\u5237\u65B0")
+            h(C.Btn, { key: "s", h, "aria-label": "搜索来源", onClick: PANELS.openSearch }, "搜索"),
+            h(C.Btn, { key: "f", h, className: vs.status !== "all" ? "is-on" : void 0, onClick: PANELS.openFilter }, vs.status !== "all" ? "筛选 · 已筛选" : "筛选"),
+            h(C.Btn, { key: "r", h, "aria-label": "刷新来源", onClick: q.refresh }, "刷新")
           ]
         }),
         h(P.NoticeBar, { key: "notice", h, C, notice: s.notice, onDismiss: function() {
@@ -3123,10 +3123,10 @@ var require_compact = __commonJS({
           React,
           flow: "fixed",
           actions: [
-            { key: "create", label: "\u65B0\u5EFA\u6765\u6E90", onClick: function() {
+            { key: "create", label: "新建来源", onClick: function() {
               PANELS.openEdit(null);
             } },
-            { key: "runall", label: s.runningAll ? "\u8FD0\u884C\u4E2D\u2026" : "\u8FD0\u884C\u5168\u90E8", primary: true, onClick: function() {
+            { key: "runall", label: s.runningAll ? "运行中…" : "运行全部", primary: true, onClick: function() {
               S.runAll(api, rows).catch(function() {
               });
             } }
@@ -3198,7 +3198,7 @@ var require_narrow2 = __commonJS({
           function() {
             delBusyS[1](false);
             confirmS[1](null);
-            S.setNotice(api, { tone: "ok", text: "\u5DF2\u5220\u9664\u300C" + src.name + "\u300D\uFF0C\u672C\u673A\u6761\u76EE\u4FDD\u7559" });
+            S.setNotice(api, { tone: "ok", text: "已删除「" + src.name + "」，本机条目保留" });
           },
           function(e) {
             delBusyS[1](false);
@@ -3216,9 +3216,9 @@ var require_narrow2 = __commonJS({
           h,
           React,
           lang,
-          title: "\u8FD8\u6CA1\u6709\u6765\u6E90",
-          description: "\u65B0\u5EFA\u4E00\u4E2A RSS \u6216 Webhook \u6765\u6E90\uFF0C\u8FD0\u884C\u4E00\u6B21\u540E\u8FD9\u91CC\u4F1A\u663E\u793A\u5065\u5EB7\u72B6\u6001\u3002",
-          actionLabel: "\u65B0\u5EFA\u6765\u6E90",
+          title: "还没有来源",
+          description: "新建一个 RSS 或 Webhook 来源，运行一次后这里会显示健康状态。",
+          actionLabel: "新建来源",
           onAction: function() {
             PANELS.openEdit(null);
           }
@@ -3228,9 +3228,9 @@ var require_narrow2 = __commonJS({
           h,
           React,
           lang,
-          title: "\u6CA1\u6709\u7B26\u5408\u7B5B\u9009\u7684\u6765\u6E90",
-          description: "\u6362\u4E00\u4E2A\u72B6\u6001\uFF0C\u6216\u6E05\u9664\u7B5B\u9009\u770B\u5168\u90E8\u6765\u6E90\u3002",
-          actionLabel: "\u6E05\u9664\u7B5B\u9009",
+          title: "没有符合筛选的来源",
+          description: "换一个状态，或清除筛选看全部来源。",
+          actionLabel: "清除筛选",
           onAction: function() {
             patch({ status: "all" });
           }
@@ -3257,8 +3257,8 @@ var require_narrow2 = __commonJS({
         }));
       }
       var summary = h("div", { className: "wbc-src-summary", "data-tone": sum.failed ? "danger" : "ok" }, [
-        h("strong", { key: "t" }, sum.failed ? sum.failed + " \u4E2A\u6765\u6E90\u5931\u8D25" : "\u5168\u90E8\u6B63\u5E38"),
-        h("span", { key: "s" }, sum.total + " \u4E2A\u6765\u6E90 \xB7 " + sum.ok + " \u6B63\u5E38" + (sum.paused ? " \xB7 " + sum.paused + " \u6682\u505C" : ""))
+        h("strong", { key: "t" }, sum.failed ? sum.failed + " 个来源失败" : "全部正常"),
+        h("span", { key: "s" }, sum.total + " 个来源 · " + sum.ok + " 正常" + (sum.paused ? " · " + sum.paused + " 暂停" : ""))
       ]);
       var page = h("div", {
         className: "wbc-wrap wbc-narrow-page",
@@ -3270,12 +3270,12 @@ var require_narrow2 = __commonJS({
         h(P.TopBar, {
           key: "bar",
           h,
-          title: "\u6765\u6E90",
-          sub: sum.ok + "/" + sum.total + " \u6B63\u5E38",
+          title: "来源",
+          sub: sum.ok + "/" + sum.total + " 正常",
           actions: [
-            h(C.Btn, { key: "s", h, "aria-label": "\u641C\u7D22\u6765\u6E90", onClick: PANELS.openSearch }, "\u641C\u7D22"),
-            h(C.Btn, { key: "f", h, className: vs.status !== "all" ? "is-on" : void 0, onClick: PANELS.openFilter }, vs.status !== "all" ? "\u7B5B\u9009 \xB7 \u5DF2\u7B5B\u9009" : "\u7B5B\u9009"),
-            h(C.Btn, { key: "r", h, "aria-label": "\u5237\u65B0\u6765\u6E90", onClick: q.refresh }, "\u5237\u65B0")
+            h(C.Btn, { key: "s", h, "aria-label": "搜索来源", onClick: PANELS.openSearch }, "搜索"),
+            h(C.Btn, { key: "f", h, className: vs.status !== "all" ? "is-on" : void 0, onClick: PANELS.openFilter }, vs.status !== "all" ? "筛选 · 已筛选" : "筛选"),
+            h(C.Btn, { key: "r", h, "aria-label": "刷新来源", onClick: q.refresh }, "刷新")
           ]
         }),
         h(P.NoticeBar, { key: "notice", h, C, notice: s.notice, onDismiss: function() {
@@ -3294,10 +3294,10 @@ var require_narrow2 = __commonJS({
           React,
           flow: "fixed",
           actions: [
-            { key: "create", label: "\u65B0\u5EFA\u6765\u6E90", onClick: function() {
+            { key: "create", label: "新建来源", onClick: function() {
               PANELS.openEdit(null);
             } },
-            { key: "runall", label: s.runningAll ? "\u8FD0\u884C\u4E2D\u2026" : "\u8FD0\u884C\u5168\u90E8", primary: true, onClick: function() {
+            { key: "runall", label: s.runningAll ? "运行中…" : "运行全部", primary: true, onClick: function() {
               S.runAll(api, rows).catch(function() {
               });
             } }
@@ -3308,16 +3308,16 @@ var require_narrow2 = __commonJS({
           h,
           C,
           React,
-          title: "\u5220\u9664\u6765\u6E90",
+          title: "删除来源",
           busy: delBusyS[0],
-          confirmLabel: "\u5220\u9664\u6765\u6E90",
+          confirmLabel: "删除来源",
           onCancel: function() {
             confirmS[1](null);
           },
           onConfirm: doDelete
         }, [
-          h("p", { key: "p" }, "\u5220\u9664\u300C" + confirmS[0].name + "\u300D\u540E\u4E0D\u518D\u6293\u53D6\u4E0E\u8C03\u5EA6\uFF1B\u5DF2\u6293\u5230\u7684\u5185\u5BB9\u4E0E\u8FD0\u884C\u8BB0\u5F55\u4ECD\u4FDD\u7559\u5728\u672C\u673A\u3002"),
-          h("p", { key: "q", className: "wbc-muted" }, "\u8FD9\u4E2A\u52A8\u4F5C\u4E0D\u80FD\u64A4\u9500\uFF0C\u9700\u8981\u65F6\u53EF\u4EE5\u91CD\u65B0\u65B0\u5EFA\u6765\u6E90\u3002")
+          h("p", { key: "p" }, "删除「" + confirmS[0].name + "」后不再抓取与调度；已抓到的内容与运行记录仍保留在本机。"),
+          h("p", { key: "q", className: "wbc-muted" }, "这个动作不能撤销，需要时可以重新新建来源。")
         ]) : null
       ]);
     };
@@ -3362,13 +3362,13 @@ var require_mid2 = __commonJS({
         return x.id === vs.selected;
       })[0] || rows[0] || null;
       function openFilter() {
-        var srcOpts = [{ key: "", label: "\u5168\u90E8\u6765\u6E90", hint: "\u4E0D\u6309\u6765\u6E90\u7B5B\u9009" }].concat(sources.map(function(s) {
+        var srcOpts = [{ key: "", label: "全部来源", hint: "不按来源筛选" }].concat(sources.map(function(s) {
           return { key: s.id, label: s.name, hint: s.driver || "" };
         }));
         ps.push({
           id: "items-filter",
           kind: "bottom",
-          title: "\u7B5B\u9009\u5185\u5BB9",
+          title: "筛选内容",
           height: "72%",
           render: function(ctx) {
             return h(PL.OptionSheet, {
@@ -3377,23 +3377,23 @@ var require_mid2 = __commonJS({
               React,
               value: { source: vs.source, status: vs.status, days: vs.days },
               groups: [
-                { key: "source", title: "\u6765\u6E90", options: srcOpts },
+                { key: "source", title: "来源", options: srcOpts },
                 {
                   key: "status",
-                  title: "\u53EF\u6253\u5F00",
+                  title: "可打开",
                   options: [
-                    { key: "", label: "\u5168\u90E8", hint: "" },
-                    { key: "link", label: "\u6709\u539F\u6587\u94FE\u63A5", hint: "\u70B9\u5F00\u80FD\u8DF3\u539F\u6587" },
-                    { key: "text", label: "\u53EA\u6709\u6458\u8981", hint: "\u6CA1\u6709\u539F\u6587\u94FE\u63A5" }
+                    { key: "", label: "全部", hint: "" },
+                    { key: "link", label: "有原文链接", hint: "点开能跳原文" },
+                    { key: "text", label: "只有摘要", hint: "没有原文链接" }
                   ]
                 },
                 {
                   key: "days",
-                  title: "\u65F6\u95F4",
+                  title: "时间",
                   options: [
-                    { key: "7", label: "\u6700\u8FD1 7 \u5929", hint: "" },
-                    { key: "30", label: "\u6700\u8FD1 30 \u5929", hint: "" },
-                    { key: "0", label: "\u5168\u90E8\u65F6\u95F4", hint: "" }
+                    { key: "7", label: "最近 7 天", hint: "" },
+                    { key: "30", label: "最近 30 天", hint: "" },
+                    { key: "0", label: "全部时间", hint: "" }
                   ]
                 }
               ],
@@ -3417,17 +3417,17 @@ var require_mid2 = __commonJS({
           h,
           React,
           lang,
-          title: "\u8FD8\u6CA1\u6709\u5185\u5BB9",
-          description: "\u5148\u53BB\u6765\u6E90\u9875\u8FD0\u884C\u4E00\u6B21\u6293\u53D6\uFF0C\u6293\u5230\u7684\u65B0\u5185\u5BB9\u4F1A\u51FA\u73B0\u5728\u8FD9\u91CC\u3002"
+          title: "还没有内容",
+          description: "先去来源页运行一次抓取，抓到的新内容会出现在这里。"
         });
       } else if (!rows.length) {
         list = h(P.EmptyState, {
           h,
           React,
           lang,
-          title: "\u6CA1\u6709\u7B26\u5408\u7B5B\u9009\u7684\u5185\u5BB9",
-          description: "\u6362\u4E00\u4E2A\u6765\u6E90\u3001\u53EF\u6253\u5F00\u72B6\u6001\u6216\u65F6\u95F4\u8303\u56F4\uFF0C\u6216\u6E05\u9664\u7B5B\u9009\u770B\u5168\u90E8\u3002",
-          actionLabel: "\u6E05\u9664\u7B5B\u9009",
+          title: "没有符合筛选的内容",
+          description: "换一个来源、可打开状态或时间范围，或清除筛选看全部。",
+          actionLabel: "清除筛选",
           onAction: function() {
             patch({ source: "", status: "", days: "0" });
           }
@@ -3451,15 +3451,15 @@ var require_mid2 = __commonJS({
               }
             }
           }, [
-            h("strong", { key: "t", className: "wbc-item-row-title" }, it.title || "\uFF08\u65E0\u6807\u9898\uFF09"),
-            h("span", { key: "m", className: "wbc-item-row-meta" }, (it.sourceName || "\u672A\u77E5\u6765\u6E90") + " \xB7 " + P.shortTime(it.publishedAt || it.fetchedAt, lang)),
+            h("strong", { key: "t", className: "wbc-item-row-title" }, it.title || "（无标题）"),
+            h("span", { key: "m", className: "wbc-item-row-meta" }, (it.sourceName || "未知来源") + " · " + P.shortTime(it.publishedAt || it.fetchedAt, lang)),
             h(C.Pill, { key: "b", h, kind: P.itemTone(it) === "link" ? "ok" : "warn" }, P.itemBadge(it))
           ]);
         }));
       }
       var detail;
       if (!current) {
-        detail = h("div", { className: "wbc-item-detail-empty" }, h(C.Empty, { h, text: "\u9009\u4E2D\u5DE6\u4FA7\u5185\u5BB9\u67E5\u770B\u8BE6\u60C5" }));
+        detail = h("div", { className: "wbc-item-detail-empty" }, h(C.Empty, { h, text: "选中左侧内容查看详情" }));
       } else {
         detail = h("div", { className: "wbc-item-detail" }, h(PL.ItemDetail, {
           key: "d",
@@ -3473,11 +3473,11 @@ var require_mid2 = __commonJS({
         h(P.TopBar, {
           key: "bar",
           h,
-          title: "\u5185\u5BB9",
-          sub: all.length + " \u6761" + (filtered ? "\uFF08\u5DF2\u7B5B\u9009\uFF09" : ""),
+          title: "内容",
+          sub: all.length + " 条" + (filtered ? "（已筛选）" : ""),
           actions: [
-            h(C.Btn, { key: "f", h, className: filtered ? "is-on" : void 0, onClick: openFilter }, filtered ? "\u7B5B\u9009 \xB7 \u5DF2\u7B5B\u9009" : "\u7B5B\u9009"),
-            h(C.Btn, { key: "r", h, "aria-label": "\u5237\u65B0\u5185\u5BB9", onClick: q.refresh }, "\u5237\u65B0")
+            h(C.Btn, { key: "f", h, className: filtered ? "is-on" : void 0, onClick: openFilter }, filtered ? "筛选 · 已筛选" : "筛选"),
+            h(C.Btn, { key: "r", h, "aria-label": "刷新内容", onClick: q.refresh }, "刷新")
           ]
         }),
         h(P.NoticeBar, { key: "notice", h, C, notice: S.sessionOf(api).notice, onDismiss: function() {
@@ -3501,9 +3501,9 @@ var require_frame = __commonJS({
     var PL = require_panels();
     var PS = require_panel_host();
     var DAY_OPTS = [
-      { key: "7", label: "\u6700\u8FD1 7 \u5929", hint: "" },
-      { key: "30", label: "\u6700\u8FD1 30 \u5929", hint: "" },
-      { key: "0", label: "\u5168\u90E8\u65F6\u95F4", hint: "" }
+      { key: "7", label: "最近 7 天", hint: "" },
+      { key: "30", label: "最近 30 天", hint: "" },
+      { key: "0", label: "全部时间", hint: "" }
     ];
     module2.exports = function ItemsFrame(props, layout) {
       var two = layout === "two";
@@ -3535,7 +3535,7 @@ var require_frame = __commonJS({
         ps.push({
           id: "item-detail",
           kind: "full",
-          title: it.title || "\u5185\u5BB9\u8BE6\u60C5",
+          title: it.title || "内容详情",
           subtitle: it.sourceName || "",
           hideBase: true,
           render: function(ctx) {
@@ -3544,13 +3544,13 @@ var require_frame = __commonJS({
         });
       }
       function openFilter() {
-        var srcOpts = [{ key: "", label: "\u5168\u90E8\u6765\u6E90", hint: "\u4E0D\u6309\u6765\u6E90\u7B5B\u9009" }].concat(sources.map(function(s) {
+        var srcOpts = [{ key: "", label: "全部来源", hint: "不按来源筛选" }].concat(sources.map(function(s) {
           return { key: s.id, label: s.name, hint: s.driver || "" };
         }));
         ps.push({
           id: "items-filter",
           kind: "bottom",
-          title: "\u7B5B\u9009\u5185\u5BB9",
+          title: "筛选内容",
           height: "72%",
           render: function(ctx) {
             return h(PL.OptionSheet, {
@@ -3559,17 +3559,17 @@ var require_frame = __commonJS({
               React,
               value: { source: vs.source, status: vs.status, days: vs.days },
               groups: [
-                { key: "source", title: "\u6765\u6E90", options: srcOpts },
+                { key: "source", title: "来源", options: srcOpts },
                 {
                   key: "status",
-                  title: "\u53EF\u6253\u5F00",
+                  title: "可打开",
                   options: [
-                    { key: "", label: "\u5168\u90E8", hint: "" },
-                    { key: "link", label: "\u6709\u539F\u6587\u94FE\u63A5", hint: "\u70B9\u5F00\u80FD\u8DF3\u539F\u6587" },
-                    { key: "text", label: "\u53EA\u6709\u6458\u8981", hint: "\u6CA1\u6709\u539F\u6587\u94FE\u63A5" }
+                    { key: "", label: "全部", hint: "" },
+                    { key: "link", label: "有原文链接", hint: "点开能跳原文" },
+                    { key: "text", label: "只有摘要", hint: "没有原文链接" }
                   ]
                 },
-                { key: "days", title: "\u65F6\u95F4", options: DAY_OPTS }
+                { key: "days", title: "时间", options: DAY_OPTS }
               ],
               onPick: function(group, key) {
                 var next = {};
@@ -3591,9 +3591,9 @@ var require_frame = __commonJS({
           h,
           React,
           lang,
-          title: "\u6CA1\u6709\u7B26\u5408\u7B5B\u9009\u7684\u5185\u5BB9",
-          description: "\u6362\u4E00\u4E2A\u6765\u6E90\u3001\u53EF\u6253\u5F00\u72B6\u6001\u6216\u65F6\u95F4\u8303\u56F4\uFF0C\u6216\u6E05\u9664\u7B5B\u9009\u770B\u5168\u90E8\u3002",
-          actionLabel: "\u6E05\u9664\u7B5B\u9009",
+          title: "没有符合筛选的内容",
+          description: "换一个来源、可打开状态或时间范围，或清除筛选看全部。",
+          actionLabel: "清除筛选",
           onAction: function() {
             patch({ source: "", status: "", days: "0" });
           }
@@ -3603,8 +3603,8 @@ var require_frame = __commonJS({
           h,
           React,
           lang,
-          title: "\u8FD8\u6CA1\u6709\u5185\u5BB9",
-          description: "\u5148\u53BB\u6765\u6E90\u9875\u8FD0\u884C\u4E00\u6B21\u6293\u53D6\uFF0C\u6293\u5230\u7684\u65B0\u5185\u5BB9\u4F1A\u51FA\u73B0\u5728\u8FD9\u91CC\u3002"
+          title: "还没有内容",
+          description: "先去来源页运行一次抓取，抓到的新内容会出现在这里。"
         });
       } else {
         body = h("div", { className: two ? "wbc-items-list wbc-items-grid-2" : "wbc-items-list" }, rows.map(function(it) {
@@ -3615,14 +3615,14 @@ var require_frame = __commonJS({
         h(P.TopBar, {
           key: "bar",
           h,
-          title: "\u5185\u5BB9",
-          sub: all.length + " \u6761" + (filtered ? "\uFF08\u5DF2\u7B5B\u9009\uFF09" : ""),
+          title: "内容",
+          sub: all.length + " 条" + (filtered ? "（已筛选）" : ""),
           actions: [
-            h(C.Btn, { key: "s", h, "aria-label": "\u641C\u7D22\u5185\u5BB9", onClick: function() {
+            h(C.Btn, { key: "s", h, "aria-label": "搜索内容", onClick: function() {
               ps.push({
                 id: "items-search",
                 kind: "full",
-                title: "\u641C\u7D22\u5185\u5BB9",
+                title: "搜索内容",
                 hideBase: true,
                 render: function(ctx) {
                   return h(PL.SearchSheet, {
@@ -3630,8 +3630,8 @@ var require_frame = __commonJS({
                     C,
                     React,
                     value: vs.q,
-                    label: "\u6807\u9898\u6216\u6458\u8981\u5173\u952E\u8BCD",
-                    placeholder: "\u8F93\u5165\u5173\u952E\u8BCD",
+                    label: "标题或摘要关键词",
+                    placeholder: "输入关键词",
                     onSubmit: function(v) {
                       patch({ q: v });
                       ctx.close();
@@ -3642,9 +3642,9 @@ var require_frame = __commonJS({
                   });
                 }
               });
-            } }, "\u641C\u7D22"),
-            h(C.Btn, { key: "f", h, className: filtered ? "is-on" : void 0, onClick: openFilter }, filtered ? "\u7B5B\u9009 \xB7 \u5DF2\u7B5B\u9009" : "\u7B5B\u9009"),
-            h(C.Btn, { key: "r", h, "aria-label": "\u5237\u65B0\u5185\u5BB9", onClick: q.refresh }, "\u5237\u65B0")
+            } }, "搜索"),
+            h(C.Btn, { key: "f", h, className: filtered ? "is-on" : void 0, onClick: openFilter }, filtered ? "筛选 · 已筛选" : "筛选"),
+            h(C.Btn, { key: "r", h, "aria-label": "刷新内容", onClick: q.refresh }, "刷新")
           ]
         }),
         h(P.NoticeBar, { key: "notice", h, C, notice: S.sessionOf(api).notice, onDismiss: function() {
@@ -3719,13 +3719,13 @@ var require_mid3 = __commonJS({
       })[0] || rows[0] || null;
       var currentName = current ? P.sourceNameOf(sources, current.sourceId) : "";
       function openFilter() {
-        var srcOpts = [{ key: "", label: "\u5168\u90E8\u6765\u6E90", hint: "\u4E0D\u6309\u6765\u6E90\u7B5B\u9009" }].concat(sources.map(function(s) {
+        var srcOpts = [{ key: "", label: "全部来源", hint: "不按来源筛选" }].concat(sources.map(function(s) {
           return { key: s.id, label: s.name, hint: s.driver || "" };
         }));
         ps.push({
           id: "runs-filter",
           kind: "bottom",
-          title: "\u7B5B\u9009",
+          title: "筛选",
           height: "62%",
           render: function(ctx) {
             return h(PL.OptionSheet, {
@@ -3736,14 +3736,14 @@ var require_mid3 = __commonJS({
               groups: [
                 {
                   key: "status",
-                  title: "\u8FD0\u884C\u72B6\u6001",
+                  title: "运行状态",
                   options: [
-                    { key: "", label: "\u5168\u90E8\u72B6\u6001", hint: "\u4E0D\u6309\u72B6\u6001\u7B5B\u9009" },
-                    { key: "ok", label: "\u6210\u529F", hint: "\u53EA\u7559\u6210\u529F\u8FD0\u884C" },
-                    { key: "danger", label: "\u5931\u8D25", hint: "\u53EA\u7559\u5931\u8D25\u8FD0\u884C" }
+                    { key: "", label: "全部状态", hint: "不按状态筛选" },
+                    { key: "ok", label: "成功", hint: "只留成功运行" },
+                    { key: "danger", label: "失败", hint: "只留失败运行" }
                   ]
                 },
-                { key: "source", title: "\u6765\u6E90", options: srcOpts }
+                { key: "source", title: "来源", options: srcOpts }
               ],
               onPick: function(group, key) {
                 var next = {};
@@ -3760,12 +3760,12 @@ var require_mid3 = __commonJS({
           return x.id === run.sourceId;
         })[0];
         if (!src) {
-          S.setNotice(api, { tone: "error", text: "\u6765\u6E90\u5DF2\u5220\u9664\uFF0C\u65E0\u6CD5\u91CD\u8DD1" });
+          S.setNotice(api, { tone: "error", text: "来源已删除，无法重跑" });
           return;
         }
         S.runSource(api, src).then(
           function() {
-            S.setNotice(api, { tone: "ok", text: "\u5DF2\u91CD\u8DD1\u300C" + src.name + "\u300D" });
+            S.setNotice(api, { tone: "ok", text: "已重跑「" + src.name + "」" });
           },
           function(e) {
             S.setNotice(api, { tone: "error", text: C.errText(e) });
@@ -3782,17 +3782,17 @@ var require_mid3 = __commonJS({
           h,
           React,
           lang,
-          title: "\u8FD8\u6CA1\u6709\u8FD0\u884C\u8BB0\u5F55",
-          description: "\u5728\u6765\u6E90\u9875\u70B9\u4E00\u6B21\u300C\u8FD0\u884C\u5168\u90E8\u300D\u6216\u300C\u91CD\u8DD1\u300D\uFF0C\u8FD9\u91CC\u4F1A\u6309\u65F6\u95F4\u5012\u5E8F\u8BB0\u5F55\u6BCF\u6B21\u6293\u53D6\u3002"
+          title: "还没有运行记录",
+          description: "在来源页点一次「运行全部」或「重跑」，这里会按时间倒序记录每次抓取。"
         });
       } else if (!rows.length) {
         list = h(P.EmptyState, {
           h,
           React,
           lang,
-          title: "\u6CA1\u6709\u7B26\u5408\u7B5B\u9009\u7684\u8FD0\u884C",
-          description: "\u6362\u4E00\u4E2A\u72B6\u6001\u6216\u6765\u6E90\uFF0C\u6216\u6E05\u9664\u7B5B\u9009\u770B\u5168\u90E8\u8BB0\u5F55\u3002",
-          actionLabel: "\u6E05\u9664\u7B5B\u9009",
+          title: "没有符合筛选的运行",
+          description: "换一个状态或来源，或清除筛选看全部记录。",
+          actionLabel: "清除筛选",
           onAction: function() {
             patch({ status: "", source: "" });
           }
@@ -3800,7 +3800,7 @@ var require_mid3 = __commonJS({
       } else {
         list = h("div", { className: "wbc-timeline" }, groups.map(function(g) {
           return h("section", { key: g.key, className: "wbc-day" }, [
-            h("h3", { key: "h", className: "wbc-day-head" }, [g.label, h("span", { key: "c", className: "wbc-day-count" }, g.items.length + " \u6B21")]),
+            h("h3", { key: "h", className: "wbc-day-head" }, [g.label, h("span", { key: "c", className: "wbc-day-count" }, g.items.length + " 次")]),
             g.items.map(function(run) {
               var on = current && current.id === run.id;
               return h("div", { key: run.id, className: "wbc-run-wrap", "data-active": on ? "1" : "0" }, h(P.RunItem, {
@@ -3821,7 +3821,7 @@ var require_mid3 = __commonJS({
       }
       var detail;
       if (!current) {
-        detail = h("div", { className: "wbc-runs-detail-empty" }, h(C.Empty, { h, text: "\u9009\u4E2D\u5DE6\u4FA7\u4E00\u6761\u8BB0\u5F55\u67E5\u770B\u8BE6\u60C5" }));
+        detail = h("div", { className: "wbc-runs-detail-empty" }, h(C.Empty, { h, text: "选中左侧一条记录查看详情" }));
       } else {
         detail = h("div", { className: "wbc-runs-detail" }, [
           h("div", { key: "h", className: "wbc-runs-detail-head" }, [
@@ -3832,18 +3832,18 @@ var require_mid3 = __commonJS({
           h(PL.RunDetail, { key: "b", h, parts: P, run: current, sourceName: currentName, lang }),
           current.status === "error" ? h(C.Btn, { key: "r", h, kind: "danger", onClick: function() {
             rerun(current);
-          } }, "\u91CD\u8DD1\u8FD9\u6761\u6765\u6E90") : null
+          } }, "重跑这条来源") : null
         ]);
       }
       var page = h("div", { className: "wbc-wrap wbc-narrow-page" }, [
         h(P.TopBar, {
           key: "bar",
           h,
-          title: "\u8FD0\u884C\u8BB0\u5F55",
-          sub: all.length + " \u6B21" + (filtered ? "\uFF08\u5DF2\u7B5B\u9009\uFF09" : ""),
+          title: "运行记录",
+          sub: all.length + " 次" + (filtered ? "（已筛选）" : ""),
           actions: [
-            h(C.Btn, { key: "f", h, className: filtered ? "is-on" : void 0, onClick: openFilter }, filtered ? "\u7B5B\u9009 \xB7 \u5DF2\u7B5B\u9009" : "\u7B5B\u9009"),
-            h(C.Btn, { key: "r", h, "aria-label": "\u5237\u65B0\u8FD0\u884C\u8BB0\u5F55", onClick: q.refresh }, "\u5237\u65B0")
+            h(C.Btn, { key: "f", h, className: filtered ? "is-on" : void 0, onClick: openFilter }, filtered ? "筛选 · 已筛选" : "筛选"),
+            h(C.Btn, { key: "r", h, "aria-label": "刷新运行记录", onClick: q.refresh }, "刷新")
           ]
         }),
         h(P.NoticeBar, { key: "notice", h, C, notice: S.sessionOf(api).notice, onDismiss: function() {
@@ -3895,8 +3895,8 @@ var require_compact3 = __commonJS({
         ps.push({
           id: "run-detail",
           kind: "full",
-          title: "\u8FD0\u884C\u8BE6\u60C5",
-          subtitle: name + " \xB7 " + P.shortTime(run.startedAt, lang),
+          title: "运行详情",
+          subtitle: name + " · " + P.shortTime(run.startedAt, lang),
           hideBase: true,
           render: function(ctx) {
             return h(PL.RunDetail, { h, parts: P, run, sourceName: name, lang, close: ctx.close });
@@ -3904,13 +3904,13 @@ var require_compact3 = __commonJS({
         });
       }
       function openFilter() {
-        var srcOpts = [{ key: "", label: "\u5168\u90E8\u6765\u6E90", hint: "\u4E0D\u6309\u6765\u6E90\u7B5B\u9009" }].concat(sources.map(function(s) {
+        var srcOpts = [{ key: "", label: "全部来源", hint: "不按来源筛选" }].concat(sources.map(function(s) {
           return { key: s.id, label: s.name, hint: s.driver || "" };
         }));
         ps.push({
           id: "runs-filter",
           kind: "bottom",
-          title: "\u7B5B\u9009",
+          title: "筛选",
           height: "62%",
           render: function(ctx) {
             return h(PL.OptionSheet, {
@@ -3921,14 +3921,14 @@ var require_compact3 = __commonJS({
               groups: [
                 {
                   key: "status",
-                  title: "\u8FD0\u884C\u72B6\u6001",
+                  title: "运行状态",
                   options: [
-                    { key: "", label: "\u5168\u90E8\u72B6\u6001", hint: "\u4E0D\u6309\u72B6\u6001\u7B5B\u9009" },
-                    { key: "ok", label: "\u6210\u529F", hint: "\u53EA\u7559\u6210\u529F\u8FD0\u884C" },
-                    { key: "danger", label: "\u5931\u8D25", hint: "\u53EA\u7559\u5931\u8D25\u8FD0\u884C" }
+                    { key: "", label: "全部状态", hint: "不按状态筛选" },
+                    { key: "ok", label: "成功", hint: "只留成功运行" },
+                    { key: "danger", label: "失败", hint: "只留失败运行" }
                   ]
                 },
-                { key: "source", title: "\u6765\u6E90", options: srcOpts }
+                { key: "source", title: "来源", options: srcOpts }
               ],
               onPick: function(group, key) {
                 var next = {};
@@ -3945,12 +3945,12 @@ var require_compact3 = __commonJS({
           return x.id === run.sourceId;
         })[0];
         if (!src) {
-          S.setNotice(api, { tone: "error", text: "\u6765\u6E90\u5DF2\u5220\u9664\uFF0C\u65E0\u6CD5\u91CD\u8DD1" });
+          S.setNotice(api, { tone: "error", text: "来源已删除，无法重跑" });
           return;
         }
         S.runSource(api, src).then(
           function() {
-            S.setNotice(api, { tone: "ok", text: "\u5DF2\u91CD\u8DD1\u300C" + src.name + "\u300D" });
+            S.setNotice(api, { tone: "ok", text: "已重跑「" + src.name + "」" });
           },
           function(e) {
             S.setNotice(api, { tone: "error", text: C.errText(e) });
@@ -3967,17 +3967,17 @@ var require_compact3 = __commonJS({
           h,
           React,
           lang,
-          title: "\u8FD8\u6CA1\u6709\u8FD0\u884C\u8BB0\u5F55",
-          description: "\u5728\u6765\u6E90\u9875\u70B9\u4E00\u6B21\u300C\u8FD0\u884C\u5168\u90E8\u300D\u6216\u300C\u91CD\u8DD1\u300D\uFF0C\u8FD9\u91CC\u4F1A\u6309\u65F6\u95F4\u5012\u5E8F\u8BB0\u5F55\u6BCF\u6B21\u6293\u53D6\u3002"
+          title: "还没有运行记录",
+          description: "在来源页点一次「运行全部」或「重跑」，这里会按时间倒序记录每次抓取。"
         });
       } else if (!rows.length) {
         body = h(P.EmptyState, {
           h,
           React,
           lang,
-          title: "\u6CA1\u6709\u7B26\u5408\u7B5B\u9009\u7684\u8FD0\u884C",
-          description: "\u6362\u4E00\u4E2A\u72B6\u6001\u6216\u6765\u6E90\uFF0C\u6216\u6E05\u9664\u7B5B\u9009\u770B\u5168\u90E8\u8BB0\u5F55\u3002",
-          actionLabel: "\u6E05\u9664\u7B5B\u9009",
+          title: "没有符合筛选的运行",
+          description: "换一个状态或来源，或清除筛选看全部记录。",
+          actionLabel: "清除筛选",
           onAction: function() {
             patch({ status: "", source: "" });
           }
@@ -3985,7 +3985,7 @@ var require_compact3 = __commonJS({
       } else {
         body = h("div", { className: "wbc-timeline wbc-timeline-wide" }, groups.map(function(g) {
           return h("section", { key: g.key, className: "wbc-day" }, [
-            h("h3", { key: "h", className: "wbc-day-head" }, [g.label, h("span", { key: "c", className: "wbc-day-count" }, g.items.length + " \u6B21")]),
+            h("h3", { key: "h", className: "wbc-day-head" }, [g.label, h("span", { key: "c", className: "wbc-day-count" }, g.items.length + " 次")]),
             g.items.map(function(run) {
               return h(P.RunItem, {
                 key: run.id,
@@ -4009,11 +4009,11 @@ var require_compact3 = __commonJS({
         h(P.TopBar, {
           key: "bar",
           h,
-          title: "\u8FD0\u884C\u8BB0\u5F55",
-          sub: all.length + " \u6B21" + (filtered ? "\uFF08\u5DF2\u7B5B\u9009\uFF09" : ""),
+          title: "运行记录",
+          sub: all.length + " 次" + (filtered ? "（已筛选）" : ""),
           actions: [
-            h(C.Btn, { key: "f", h, className: filtered ? "is-on" : void 0, onClick: openFilter }, filtered ? "\u7B5B\u9009 \xB7 \u5DF2\u7B5B\u9009" : "\u7B5B\u9009"),
-            h(C.Btn, { key: "r", h, "aria-label": "\u5237\u65B0\u8FD0\u884C\u8BB0\u5F55", onClick: q.refresh }, "\u5237\u65B0")
+            h(C.Btn, { key: "f", h, className: filtered ? "is-on" : void 0, onClick: openFilter }, filtered ? "筛选 · 已筛选" : "筛选"),
+            h(C.Btn, { key: "r", h, "aria-label": "刷新运行记录", onClick: q.refresh }, "刷新")
           ]
         }),
         h(P.NoticeBar, { key: "notice", h, C, notice: S.sessionOf(api).notice, onDismiss: function() {
@@ -4065,8 +4065,8 @@ var require_narrow4 = __commonJS({
         ps.push({
           id: "run-detail",
           kind: "full",
-          title: "\u8FD0\u884C\u8BE6\u60C5",
-          subtitle: name + " \xB7 " + P.shortTime(run.startedAt, lang),
+          title: "运行详情",
+          subtitle: name + " · " + P.shortTime(run.startedAt, lang),
           hideBase: true,
           render: function(ctx) {
             return h(PL.RunDetail, { h, parts: P, run, sourceName: name, lang, close: ctx.close });
@@ -4075,17 +4075,17 @@ var require_narrow4 = __commonJS({
       }
       function openFilter() {
         var opts = [
-          { key: "", label: "\u5168\u90E8\u72B6\u6001", hint: "\u4E0D\u6309\u72B6\u6001\u7B5B\u9009" },
-          { key: "ok", label: "\u6210\u529F", hint: "\u53EA\u7559\u6210\u529F\u8FD0\u884C" },
-          { key: "danger", label: "\u5931\u8D25", hint: "\u53EA\u7559\u5931\u8D25\u8FD0\u884C" }
+          { key: "", label: "全部状态", hint: "不按状态筛选" },
+          { key: "ok", label: "成功", hint: "只留成功运行" },
+          { key: "danger", label: "失败", hint: "只留失败运行" }
         ];
-        var srcOpts = [{ key: "", label: "\u5168\u90E8\u6765\u6E90", hint: "\u4E0D\u6309\u6765\u6E90\u7B5B\u9009" }].concat(sources.map(function(s) {
+        var srcOpts = [{ key: "", label: "全部来源", hint: "不按来源筛选" }].concat(sources.map(function(s) {
           return { key: s.id, label: s.name, hint: s.driver || "" };
         }));
         ps.push({
           id: "runs-filter",
           kind: "bottom",
-          title: "\u7B5B\u9009",
+          title: "筛选",
           height: "62%",
           render: function(ctx) {
             return h(PL.OptionSheet, {
@@ -4094,8 +4094,8 @@ var require_narrow4 = __commonJS({
               React,
               value: { status: vs.status, source: vs.source },
               groups: [
-                { key: "status", title: "\u8FD0\u884C\u72B6\u6001", options: opts },
-                { key: "source", title: "\u6765\u6E90", options: srcOpts }
+                { key: "status", title: "运行状态", options: opts },
+                { key: "source", title: "来源", options: srcOpts }
               ],
               onPick: function(group, key) {
                 var next = {};
@@ -4112,12 +4112,12 @@ var require_narrow4 = __commonJS({
           return x.id === run.sourceId;
         })[0];
         if (!src) {
-          S.setNotice(api, { tone: "error", text: "\u6765\u6E90\u5DF2\u5220\u9664\uFF0C\u65E0\u6CD5\u91CD\u8DD1" });
+          S.setNotice(api, { tone: "error", text: "来源已删除，无法重跑" });
           return;
         }
         S.runSource(api, src).then(
           function() {
-            S.setNotice(api, { tone: "ok", text: "\u5DF2\u91CD\u8DD1\u300C" + src.name + "\u300D" });
+            S.setNotice(api, { tone: "ok", text: "已重跑「" + src.name + "」" });
           },
           function(e) {
             S.setNotice(api, { tone: "error", text: C.errText(e) });
@@ -4134,17 +4134,17 @@ var require_narrow4 = __commonJS({
           h,
           React,
           lang,
-          title: "\u8FD8\u6CA1\u6709\u8FD0\u884C\u8BB0\u5F55",
-          description: "\u5728\u6765\u6E90\u9875\u70B9\u4E00\u6B21\u300C\u8FD0\u884C\u5168\u90E8\u300D\u6216\u300C\u91CD\u8DD1\u300D\uFF0C\u8FD9\u91CC\u4F1A\u6309\u65F6\u95F4\u5012\u5E8F\u8BB0\u5F55\u6BCF\u6B21\u6293\u53D6\u3002"
+          title: "还没有运行记录",
+          description: "在来源页点一次「运行全部」或「重跑」，这里会按时间倒序记录每次抓取。"
         });
       } else if (!rows.length) {
         body = h(P.EmptyState, {
           h,
           React,
           lang,
-          title: "\u6CA1\u6709\u7B26\u5408\u7B5B\u9009\u7684\u8FD0\u884C",
-          description: "\u6362\u4E00\u4E2A\u72B6\u6001\u6216\u6765\u6E90\uFF0C\u6216\u6E05\u9664\u7B5B\u9009\u770B\u5168\u90E8\u8BB0\u5F55\u3002",
-          actionLabel: "\u6E05\u9664\u7B5B\u9009",
+          title: "没有符合筛选的运行",
+          description: "换一个状态或来源，或清除筛选看全部记录。",
+          actionLabel: "清除筛选",
           onAction: function() {
             patch({ status: "", source: "" });
           }
@@ -4171,11 +4171,11 @@ var require_narrow4 = __commonJS({
         h(P.TopBar, {
           key: "bar",
           h,
-          title: "\u8FD0\u884C\u8BB0\u5F55",
-          sub: all.length + " \u6B21" + (filtered ? "\uFF08\u5DF2\u7B5B\u9009\uFF09" : ""),
+          title: "运行记录",
+          sub: all.length + " 次" + (filtered ? "（已筛选）" : ""),
           actions: [
-            h(C.Btn, { key: "f", h, className: filtered ? "is-on" : void 0, onClick: openFilter }, filtered ? "\u7B5B\u9009 \xB7 \u5DF2\u7B5B\u9009" : "\u7B5B\u9009"),
-            h(C.Btn, { key: "r", h, "aria-label": "\u5237\u65B0\u8FD0\u884C\u8BB0\u5F55", onClick: q.refresh }, "\u5237\u65B0")
+            h(C.Btn, { key: "f", h, className: filtered ? "is-on" : void 0, onClick: openFilter }, filtered ? "筛选 · 已筛选" : "筛选"),
+            h(C.Btn, { key: "r", h, "aria-label": "刷新运行记录", onClick: q.refresh }, "刷新")
           ]
         }),
         h(P.NoticeBar, { key: "notice", h, C, notice: S.sessionOf(api).notice, onDismiss: function() {
@@ -4194,12 +4194,12 @@ var require_narrow4 = __commonJS({
 var require_config_client = __commonJS({
   "wb-shared:config-client"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aconfig-client \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：config-client 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "config-client")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 config-client\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 config-client，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["config-client"];
@@ -4244,9 +4244,9 @@ var require_narrow5 = __commonJS({
         if (!src) return;
         busyS[1](true);
         S.deleteSource(api, src).then(function() {
-          S.setNotice(api, { kind: "ok", text: "\u5DF2\u5220\u9664\u6765\u6E90\u300C" + (src.name || src.id) + "\u300D" });
+          S.setNotice(api, { kind: "ok", text: "已删除来源「" + (src.name || src.id) + "」" });
         }).catch(function(e) {
-          S.setNotice(api, { kind: "error", text: "\u5220\u9664\u5931\u8D25\uFF1A" + String(e && e.message || e) });
+          S.setNotice(api, { kind: "error", text: "删除失败：" + String(e && e.message || e) });
         }).then(function() {
           busyS[1](false);
           confirmS[1](null);
@@ -4257,20 +4257,20 @@ var require_narrow5 = __commonJS({
         h,
         React,
         C,
-        title: "\u5220\u9664\u6765\u6E90\u300C" + (confirmS[0].name || confirmS[0].id) + "\u300D",
-        confirmLabel: "\u786E\u8BA4\u5220\u9664",
+        title: "删除来源「" + (confirmS[0].name || confirmS[0].id) + "」",
+        confirmLabel: "确认删除",
         busy: busyS[0],
         onCancel: function() {
           if (!busyS[0]) confirmS[1](null);
         },
         onConfirm: doDelete
       }, [
-        h("p", { key: "a", className: "wbc-sub" }, "\u5220\u9664\u540E\uFF1A\u8BE5\u6765\u6E90\u505C\u6B62\u540C\u6B65\uFF0C\u63A8\u9001\u5165\u53E3\u968F\u4E4B\u5931\u6548\uFF1B\u6B64\u64CD\u4F5C\u4E0D\u53EF\u64A4\u9500\uFF08\u8F6F\u5220\u9664\uFF09\u3002"),
-        h("p", { key: "b", className: "wbc-sub" }, "\u672C\u673A\u5DF2\u6293\u53D6\u7684\u5185\u5BB9\u6761\u76EE\u4F1A\u4FDD\u7559\uFF1B\u6765\u6E90\u7ED1\u5B9A\u7684\u51ED\u636E\u4ECD\u7559\u5728\u4FDD\u9669\u7BB1\uFF0C\u4E0D\u4F1A\u4E00\u8D77\u5220\u9664\u3002")
+        h("p", { key: "a", className: "wbc-sub" }, "删除后：该来源停止同步，推送入口随之失效；此操作不可撤销（软删除）。"),
+        h("p", { key: "b", className: "wbc-sub" }, "本机已抓取的内容条目会保留；来源绑定的凭据仍留在保险箱，不会一起删除。")
       ]) : null;
       var loading = st.loading && !st.hasData || srcQ.loading && !srcQ.hasData;
       var error = st.error && !st.hasData || srcQ.error && !srcQ.hasData;
-      var vaultText = vault.initialized ? !vault.locked ? "\u5DF2\u89E3\u9501\uFF0C\u53EF\u7ED1\u5B9A\u51ED\u636E" : "\u5DF2\u9501\u5B9A\uFF1A\u4E3B\u53E3\u4EE4\u672A\u8F93\u5165" : "\u672A\u521D\u59CB\u5316";
+      var vaultText = vault.initialized ? !vault.locked ? "已解锁，可绑定凭据" : "已锁定：主口令未输入" : "未初始化";
       function row(key, label, value) {
         return h("div", { key, className: "wbc-cfg-row" }, [
           h("span", { key: "l", className: "wbc-cfg-label" }, label),
@@ -4290,87 +4290,87 @@ var require_narrow5 = __commonJS({
           h(Fold, {
             key: "sched",
             id: "schedule",
-            title: "\u8C03\u5EA6",
+            title: "调度",
             strategy: "first",
             index: 0,
             storageKey: "connector-config",
             count: Number(d.due) || 0,
-            countLabel: "\u5230\u671F\u6765\u6E90"
+            countLabel: "到期来源"
           }, [
-            row("due", "\u5F53\u524D\u5230\u671F", (Number(d.due) || 0) + " \u4E2A\u6765\u6E90\u5F85\u8FD0\u884C"),
-            row("tick", "\u68C0\u67E5\u9891\u7387", "\u5BBF\u4E3B\u6BCF 15 \u79D2\u68C0\u67E5\u4E00\u6B21\uFF0C\u5355\u6B21\u6700\u591A\u8FD0\u884C 3 \u4E2A\u5230\u671F\u6765\u6E90"),
-            row("gap", "\u6765\u6E90\u95F4\u9694", "\u6BCF\u4E2A\u6765\u6E90\u95F4\u9694\u6700\u5C11 60 \u79D2\uFF0C\u6700\u957F 7 \u5929\uFF1B0 \u8868\u793A\u53EA\u624B\u52A8\u6216\u63A8\u9001"),
-            row("back", "\u5931\u8D25\u9000\u907F", "\u6309 60/120/240\u2026\u79D2\u6307\u6570\u9000\u907F\uFF0C\u4E0A\u9650 " + cfg.values["connector.maxBackoffHours"] + " \u5C0F\u65F6\uFF1B\u8FDE\u7EED\u5931\u8D25\u5199 last_error"),
-            row("where", "\u914D\u7F6E\u5165\u53E3", "\u5165\u5E93\u6761\u6570\u4E0A\u9650\u3001\u9000\u907F\u4E0A\u9650\u4E0E Webhook \u4F53\u79EF\u4E0A\u9650\u5DF2\u8FC1\u79FB\u5230\u5DE5\u4F5C\u53F0\u914D\u7F6E\u9875")
+            row("due", "当前到期", (Number(d.due) || 0) + " 个来源待运行"),
+            row("tick", "检查频率", "宿主每 15 秒检查一次，单次最多运行 3 个到期来源"),
+            row("gap", "来源间隔", "每个来源间隔最少 60 秒，最长 7 天；0 表示只手动或推送"),
+            row("back", "失败退避", "按 60/120/240…秒指数退避，上限 " + cfg.values["connector.maxBackoffHours"] + " 小时；连续失败写 last_error"),
+            row("where", "配置入口", "入库条数上限、退避上限与 Webhook 体积上限已迁移到工作台配置页")
           ]),
           h(Fold, {
             key: "vault",
             id: "vault",
-            title: "\u51ED\u636E\u8FB9\u754C",
+            title: "凭据边界",
             strategy: "first",
             index: 1,
             storageKey: "connector-config",
             count: null
           }, [
-            row("state", "\u4FDD\u9669\u7BB1", vaultText),
-            row("store", "\u5B58\u653E", "token \u53EA\u5B58\u5728 vault\uFF1B\u8FDE\u63A5\u5668\u901A\u8FC7 plugin \u79DF\u7EA6\u5728\u5185\u5B58\u91CC\u53D6\u7528\uFF0C\u5217\u8868\u4E0E\u6570\u636E\u9875\u90FD\u4E0D\u56DE\u663E\u660E\u6587"),
-            row("go", "\u5165\u53E3", "\u5230\u300C\u4FDD\u9669\u7BB1\u300D\u89C6\u56FE\u521B\u5EFA/\u89E3\u9501\u51ED\u636E\uFF1B\u9501\u5B9A\u65F6\u672C\u9875\u51ED\u636E\u5206\u533A\u63D0\u793A\uFF0C\u4E0D\u6574\u5C4F\u963B\u65AD")
+            row("state", "保险箱", vaultText),
+            row("store", "存放", "token 只存在 vault；连接器通过 plugin 租约在内存里取用，列表与数据页都不回显明文"),
+            row("go", "入口", "到「保险箱」视图创建/解锁凭据；锁定时本页凭据分区提示，不整屏阻断")
           ]),
           h(Fold, {
             key: "hook",
             id: "webhook",
-            title: "Webhook \u5165\u53E3",
+            title: "Webhook 入口",
             strategy: "first",
             index: 2,
             storageKey: "connector-config"
           }, [
-            h("pre", { key: "code", className: "wbc-cfg-code" }, 'POST /workbench/hooks/connector/inbound?source=<sourceId>\nHeader: x-webhook-token: <token>\nBody: {"id":"\u53EF\u9009","title":"\u2026","body":"\u2026","url":"\u2026"}'),
-            row("scope", "\u8FB9\u754C", "\u9ED8\u8BA4\u53EA\u5141\u8BB8\u672C\u673A\u56DE\u73AF\uFF1B\u516C\u7F51\u8BF7\u7528\u53CD\u5411\u4EE3\u7406\u8F6C\u5230 127.0.0.1\uFF0C\u4E0D\u8981\u76F4\u63A5\u66B4\u9732\u7AEF\u53E3")
+            h("pre", { key: "code", className: "wbc-cfg-code" }, 'POST /workbench/hooks/connector/inbound?source=<sourceId>\nHeader: x-webhook-token: <token>\nBody: {"id":"可选","title":"…","body":"…","url":"…"}'),
+            row("scope", "边界", "默认只允许本机回环；公网请用反向代理转到 127.0.0.1，不要直接暴露端口")
           ]),
           h(Fold, {
             key: "drivers",
             id: "drivers",
-            title: "\u9A71\u52A8",
+            title: "驱动",
             strategy: "first",
             index: 3,
             storageKey: "connector-config",
             count: (st.data && st.data.drivers || []).length
           }, (st.data && st.data.drivers || []).map(function(x, i) {
-            return h("div", { key: x || i, className: "wbc-cfg-value" }, "\xB7 " + x);
+            return h("div", { key: x || i, className: "wbc-cfg-value" }, "· " + x);
           })),
           h(Fold, {
             key: "danger",
             id: "danger",
-            title: "\u5371\u9669\u64CD\u4F5C",
+            title: "危险操作",
             strategy: "first",
             index: 4,
             storageKey: "connector-config",
             count: sources.length,
-            countLabel: "\u4E2A\u6765\u6E90",
+            countLabel: "个来源",
             className: "wbc-cfg-danger"
           }, sources.length ? sources.map(function(src) {
             return h("div", { key: src.id, className: "wbc-cfg-danger-row" }, [
               h("span", { key: "n", className: "wbc-cfg-danger-name" }, src.name || src.id),
-              h("span", { key: "d", className: "wbc-cfg-danger-desc" }, "\u505C\u6B62\u540C\u6B65\uFF0C\u4E0D\u53EF\u64A4\u9500"),
-              h(C.Btn, { key: "x", h, kind: "danger", "aria-label": "\u5220\u9664\u6765\u6E90 " + (src.name || src.id), onClick: function() {
+              h("span", { key: "d", className: "wbc-cfg-danger-desc" }, "停止同步，不可撤销"),
+              h(C.Btn, { key: "x", h, kind: "danger", "aria-label": "删除来源 " + (src.name || src.id), onClick: function() {
                 confirmS[1](src);
-              } }, "\u5220\u9664")
+              } }, "删除")
             ]);
-          }) : [h("p", { key: "none", className: "wbc-sub" }, "\u8FD8\u6CA1\u6709\u6765\u6E90\uFF0C\u6CA1\u6709\u53EF\u5220\u9664\u7684\u5BF9\u8C61\u3002")])
+          }) : [h("p", { key: "none", className: "wbc-sub" }, "还没有来源，没有可删除的对象。")])
         ]);
       }
       var page = h("div", { className: "wbc-wrap wbc-narrow-page" }, [
         h(P.TopBar, {
           key: "bar",
           h,
-          title: "\u8BBE\u7F6E",
-          sub: "\u8C03\u5EA6\u3001\u6295\u9012\u4E0E\u51ED\u636E\u8FB9\u754C",
+          title: "设置",
+          sub: "调度、投递与凭据边界",
           actions: [
-            h(C.Btn, { key: "r", h, "aria-label": "\u5237\u65B0\u8BBE\u7F6E", onClick: function() {
+            h(C.Btn, { key: "r", h, "aria-label": "刷新设置", onClick: function() {
               st.refresh();
               vaultQ.refresh();
               srcQ.refresh();
-            } }, "\u5237\u65B0")
+            } }, "刷新")
           ]
         }),
         h(P.NoticeBar, { key: "notice", h, C, notice: S.sessionOf(api).notice, onDismiss: function() {
@@ -4400,23 +4400,23 @@ var require_stats = __commonJS({
       return h(
         "div",
         { className: "wbc-wrap" },
-        h("div", { className: "wbc-head" }, h("div", null, h("h2", { className: "wbc-title" }, "\u8FDE\u63A5\u5668\u6982\u89C8"), h("p", { className: "wbc-sub" }, "RSS \u4E0E Webhook \u5185\u5BB9\u63A5\u5165\uFF1B\u6765\u6E90\u5B9A\u4E49\u53EF\u540C\u6B65\uFF0C\u51ED\u636E\u548C\u672C\u673A\u72B6\u6001\u4E0D\u51FA\u673A\u5668\u3002")), h(C.Btn, { h, onClick: s.refresh }, "\u5237\u65B0")),
+        h("div", { className: "wbc-head" }, h("div", null, h("h2", { className: "wbc-title" }, "连接器概览"), h("p", { className: "wbc-sub" }, "RSS 与 Webhook 内容接入；来源定义可同步，凭据和本机状态不出机器。")), h(C.Btn, { h, onClick: s.refresh }, "刷新")),
         s.error ? h(C.Notice, { h, kind: "error", text: s.error }) : null,
         h(
           "div",
           { className: "wbc-grid" },
-          h("div", { className: "wbc-card" }, h("div", { className: "wbc-kpi" }, d.sources || 0), h("div", { className: "wbc-kpi-label" }, "\u6765\u6E90")),
-          h("div", { className: "wbc-card" }, h("div", { className: "wbc-kpi" }, d.enabled || 0), h("div", { className: "wbc-kpi-label" }, "\u542F\u7528\u4E2D")),
-          h("div", { className: "wbc-card" }, h("div", { className: "wbc-kpi" }, d.items || 0), h("div", { className: "wbc-kpi-label" }, "\u5DF2\u6293\u53D6\u5185\u5BB9")),
-          h("div", { className: "wbc-card" }, h("div", { className: "wbc-kpi" }, d.errorSources || 0), h("div", { className: "wbc-kpi-label" }, "\u9519\u8BEF\u6765\u6E90"))
+          h("div", { className: "wbc-card" }, h("div", { className: "wbc-kpi" }, d.sources || 0), h("div", { className: "wbc-kpi-label" }, "来源")),
+          h("div", { className: "wbc-card" }, h("div", { className: "wbc-kpi" }, d.enabled || 0), h("div", { className: "wbc-kpi-label" }, "启用中")),
+          h("div", { className: "wbc-card" }, h("div", { className: "wbc-kpi" }, d.items || 0), h("div", { className: "wbc-kpi-label" }, "已抓取内容")),
+          h("div", { className: "wbc-card" }, h("div", { className: "wbc-kpi" }, d.errorSources || 0), h("div", { className: "wbc-kpi-label" }, "错误来源"))
         ),
         h(
           "div",
           { className: "wbc-card" },
-          h("div", { className: "wbc-row" }, h("strong", null, "\u6700\u8FD1\u4E00\u6B21\u8FD0\u884C"), d.lastRun ? h(C.Pill, { h, kind: d.lastRun.status === "ok" ? "ok" : "error" }, d.lastRun.status) : h("span", { className: "wbc-muted" }, "\u8FD8\u6CA1\u6709\u8FD0\u884C\u8BB0\u5F55")),
+          h("div", { className: "wbc-row" }, h("strong", null, "最近一次运行"), d.lastRun ? h(C.Pill, { h, kind: d.lastRun.status === "ok" ? "ok" : "error" }, d.lastRun.status) : h("span", { className: "wbc-muted" }, "还没有运行记录")),
           d.lastRun ? h("p", { className: "wbc-sub" }, C.fmtTime(d.lastRun.startedAt, lang)) : null
         ),
-        h("div", { className: "wbc-card" }, h("strong", null, "\u5F00\u59CB\u4F7F\u7528"), h("ol", { className: "wbc-sub" }, h("li", null, "\u5148\u5230\u300C\u51ED\u636E\u300D\u5EFA\u7ACB\u5E76\u89E3\u9501\u4FDD\u9669\u7BB1\uFF08Webhook token \u9700\u8981\uFF09\u3002"), h("li", null, "\u5728\u300C\u6765\u6E90\u300D\u65B0\u5EFA RSS \u6216 Webhook \u6765\u6E90\u3002"), h("li", null, "\u6309\u9700\u5F00\u542F\u6295\u9012\uFF0C\u65B0\u5185\u5BB9\u4F1A\u8FDB\u5165\u6D88\u606F\u57DF\u3002")))
+        h("div", { className: "wbc-card" }, h("strong", null, "开始使用"), h("ol", { className: "wbc-sub" }, h("li", null, "先到「凭据」建立并解锁保险箱（Webhook token 需要）。"), h("li", null, "在「来源」新建 RSS 或 Webhook 来源。"), h("li", null, "按需开启投递，新内容会进入消息域。")))
       );
     };
   }
@@ -4438,35 +4438,35 @@ var require_items = __commonJS({
       return h(
         "div",
         { className: "wbc-wrap" },
-        h("div", { className: "wbc-head" }, h("div", null, h("h2", { className: "wbc-title" }, "\u5185\u5BB9"), h("p", { className: "wbc-sub" }, "\u6309 external_id \u53BB\u91CD\uFF1B\u70B9\u6807\u9898\u770B\u6458\u8981\u4E0E\u539F\u59CB\u5B57\u6BB5\u3002")), h(C.Btn, { h, onClick: s.refresh }, "\u5237\u65B0")),
+        h("div", { className: "wbc-head" }, h("div", null, h("h2", { className: "wbc-title" }, "内容"), h("p", { className: "wbc-sub" }, "按 external_id 去重；点标题看摘要与原始字段。")), h(C.Btn, { h, onClick: s.refresh }, "刷新")),
         h(
           "div",
           { className: "wbc-row" },
-          h(C.Field, { h, label: "\u641C\u7D22" }, h("input", { value: qS[0], onChange: function(e) {
+          h(C.Field, { h, label: "搜索" }, h("input", { value: qS[0], onChange: function(e) {
             qS[1](e.target.value);
-          }, placeholder: "\u6807\u9898 / \u6458\u8981 / \u4F5C\u8005" })),
-          h(C.Field, { h, label: "\u6765\u6E90" }, h(DS.Select, { value: srcS[0], onChange: function(e) {
+          }, placeholder: "标题 / 摘要 / 作者" })),
+          h(C.Field, { h, label: "来源" }, h(DS.Select, { value: srcS[0], onChange: function(e) {
             srcS[1](e.target.value);
-          } }, h("option", { value: "" }, "\u5168\u90E8\u6765\u6E90"), sources.map(function(x) {
+          } }, h("option", { value: "" }, "全部来源"), sources.map(function(x) {
             return h("option", { key: x.id, value: x.id }, x.name);
           })))
         ),
         s.error ? h(C.Notice, { h, kind: "error", text: s.error }) : null,
-        s.loading ? h(C.Empty, { h, text: "\u52A0\u8F7D\u4E2D\u2026" }) : list.length === 0 ? h(C.Empty, { h, text: "\u8FD8\u6CA1\u6709\u5185\u5BB9\uFF1B\u65B0\u5EFA\u6765\u6E90\u540E\u7B49\u4E00\u6B21\u6293\u53D6\uFF0C\u6216\u7528 Webhook \u63A8\u9001\u3002" }) : h(
+        s.loading ? h(C.Empty, { h, text: "加载中…" }) : list.length === 0 ? h(C.Empty, { h, text: "还没有内容；新建来源后等一次抓取，或用 Webhook 推送。" }) : h(
           "div",
           { className: "wbc-card" },
-          h("table", { className: "wbc-table" }, h("thead", null, h("tr", null, h("th", null, "\u6807\u9898"), h("th", null, "\u6765\u6E90"), h("th", null, "\u53D1\u5E03"), h("th", null, "\u6293\u53D6"))), h("tbody", null, list.map(function(it) {
+          h("table", { className: "wbc-table" }, h("thead", null, h("tr", null, h("th", null, "标题"), h("th", null, "来源"), h("th", null, "发布"), h("th", null, "抓取"))), h("tbody", null, list.map(function(it) {
             return h("tr", { key: it.id }, h("td", null, h("a", { className: "wbc-link", href: it.url || "#", target: "_blank", rel: "noreferrer", onClick: function(e) {
               if (!it.url) {
                 e.preventDefault();
                 selS[1](it);
               }
-            } }, it.title || "(\u65E0\u6807\u9898)")), h("td", null, it.sourceName || it.source_id), h("td", null, C.fmtTime(it.publishedAt, lang)), h("td", null, C.fmtTime(it.fetchedAt, lang)));
+            } }, it.title || "(无标题)")), h("td", null, it.sourceName || it.source_id), h("td", null, C.fmtTime(it.publishedAt, lang)), h("td", null, C.fmtTime(it.fetchedAt, lang)));
           })))
         ),
         selS[0] ? h("div", { className: "wbc-card" }, h("div", { className: "wbc-head" }, h("strong", null, selS[0].title), h(C.Btn, { h, onClick: function() {
           selS[1](null);
-        } }, "\u5173\u95ED")), h("p", { className: "wbc-sub" }, selS[0].summary || ""), h(C.Json, { h, value: selS[0] })) : null
+        } }, "关闭")), h("p", { className: "wbc-sub" }, selS[0].summary || ""), h(C.Json, { h, value: selS[0] })) : null
       );
     };
   }
@@ -4484,13 +4484,13 @@ var require_runs = __commonJS({
       return h(
         "div",
         { className: "wbc-wrap" },
-        h("div", { className: "wbc-head" }, h("div", null, h("h2", { className: "wbc-title" }, "\u8FD0\u884C\u8BB0\u5F55"), h("p", { className: "wbc-sub" }, "\u6BCF\u6B21\u6293\u53D6/\u63A8\u9001\u7684\u8BA1\u6570\u4E0E\u9519\u8BEF\uFF1B\u5931\u8D25\u4F1A\u6307\u6570\u9000\u907F\u3002")), h(C.Btn, { h, onClick: s.refresh }, "\u5237\u65B0")),
+        h("div", { className: "wbc-head" }, h("div", null, h("h2", { className: "wbc-title" }, "运行记录"), h("p", { className: "wbc-sub" }, "每次抓取/推送的计数与错误；失败会指数退避。")), h(C.Btn, { h, onClick: s.refresh }, "刷新")),
         s.error ? h(C.Notice, { h, kind: "error", text: s.error }) : null,
-        s.loading ? h(C.Empty, { h, text: "\u52A0\u8F7D\u4E2D\u2026" }) : rows.length === 0 ? h(C.Empty, { h, text: "\u8FD8\u6CA1\u6709\u8FD0\u884C\u8BB0\u5F55\u3002" }) : h(
+        s.loading ? h(C.Empty, { h, text: "加载中…" }) : rows.length === 0 ? h(C.Empty, { h, text: "还没有运行记录。" }) : h(
           "div",
           { className: "wbc-card" },
-          h("table", { className: "wbc-table" }, h("thead", null, h("tr", null, h("th", null, "\u5F00\u59CB"), h("th", null, "\u6765\u6E90"), h("th", null, "\u89E6\u53D1"), h("th", null, "\u72B6\u6001"), h("th", null, "\u6293\u53D6/\u65B0\u589E/\u66F4\u65B0/\u8DF3\u8FC7"), h("th", null, "\u9519\u8BEF"))), h("tbody", null, rows.map(function(r) {
-            return h("tr", { key: r.id }, h("td", null, C.fmtTime(r.startedAt, lang)), h("td", null, r.sourceName || r.source_id), h("td", null, r.trigger), h("td", null, h(C.Pill, { h, kind: r.status === "ok" ? "ok" : "error" }, r.status)), h("td", null, [r.fetched, r.inserted, r.updated, r.skipped].join(" / ")), h("td", { className: "wbc-muted" }, r.error || "\u2014"));
+          h("table", { className: "wbc-table" }, h("thead", null, h("tr", null, h("th", null, "开始"), h("th", null, "来源"), h("th", null, "触发"), h("th", null, "状态"), h("th", null, "抓取/新增/更新/跳过"), h("th", null, "错误"))), h("tbody", null, rows.map(function(r) {
+            return h("tr", { key: r.id }, h("td", null, C.fmtTime(r.startedAt, lang)), h("td", null, r.sourceName || r.source_id), h("td", null, r.trigger), h("td", null, h(C.Pill, { h, kind: r.status === "ok" ? "ok" : "error" }, r.status)), h("td", null, [r.fetched, r.inserted, r.updated, r.skipped].join(" / ")), h("td", { className: "wbc-muted" }, r.error || "—"));
           })))
         )
       );
@@ -4513,16 +4513,16 @@ var require_config = __commonJS({
       return h(
         "div",
         { className: "wbc-wrap" },
-        h("div", { className: "wbc-head" }, h("div", null, h("h2", { className: "wbc-title" }, "\u8BBE\u7F6E\u4E0E\u8BF4\u660E"), h("p", { className: "wbc-sub" }, "\u8FDE\u63A5\u5668\u7684\u8C03\u5EA6\u3001\u6295\u9012\u4E0E\u51ED\u636E\u8FB9\u754C\u3002")), h(C.Btn, { h, onClick: function() {
+        h("div", { className: "wbc-head" }, h("div", null, h("h2", { className: "wbc-title" }, "设置与说明"), h("p", { className: "wbc-sub" }, "连接器的调度、投递与凭据边界。")), h(C.Btn, { h, onClick: function() {
           st.refresh();
           v.refresh();
-        } }, "\u5237\u65B0")),
+        } }, "刷新")),
         st.error ? h(C.Notice, { h, kind: "error", text: st.error }) : null,
-        h("div", { className: "wbc-card" }, h("strong", null, "\u8C03\u5EA6"), h("ul", { className: "wbc-sub" }, h("li", null, "\u5BBF\u4E3B\u6BCF 15 \u79D2\u68C0\u67E5\u4E00\u6B21\uFF0C\u5355\u6B21\u6700\u591A\u8FD0\u884C 3 \u4E2A\u5230\u671F\u6765\u6E90\u3002"), h("li", null, "\u6BCF\u4E2A\u6765\u6E90\u95F4\u9694\u6700\u5C11 60 \u79D2\uFF0C\u6700\u957F 7 \u5929\uFF1B0 \u8868\u793A\u53EA\u624B\u52A8\u6216\u63A8\u9001\u3002"), h("li", null, "\u5931\u8D25\u6309 60/120/240\u2026\u79D2\u6307\u6570\u9000\u907F\uFF0C\u4E0A\u9650 " + cfg.values["connector.maxBackoffHours"] + " \u5C0F\u65F6\uFF1B\u8FDE\u7EED\u5931\u8D25\u4F1A\u5199 last_error\u3002"), h("li", null, "\u5F53\u524D\u5230\u671F\uFF1A", String(d.due || 0), " \u4E2A\u3002"), h("li", null, "\u5165\u5E93\u6761\u6570\u4E0A\u9650\u3001\u9000\u907F\u4E0A\u9650\u4E0E Webhook \u4F53\u79EF\u4E0A\u9650\u5DF2\u8FC1\u79FB\u5230\u5DE5\u4F5C\u53F0\u914D\u7F6E\u9875\uFF1B\u672C\u9875\u53EA\u8BFB\u5C55\u793A\u5F53\u524D\u751F\u6548\u503C\u3002"))),
-        h("div", { className: "wbc-card" }, h("strong", null, "\u51ED\u636E\u8FB9\u754C"), h("p", { className: "wbc-sub" }, "token \u53EA\u5B58\u5728 vault\uFF1B\u8FDE\u63A5\u5668\u901A\u8FC7 plugin \u79DF\u7EA6\u5728\u5185\u5B58\u91CC\u53D6\u7528\uFF0C\u5217\u8868\u4E0E\u6570\u636E\u9875\u90FD\u4E0D\u4F1A\u56DE\u663E\u660E\u6587\u3002"), h("div", { className: "wbc-row" }, h("span", null, "\u4FDD\u9669\u7BB1\uFF1A"), h(C.Pill, { h, kind: vault.unlocked ? "ok" : "warn" }, vault.unlocked ? "\u5DF2\u89E3\u9501" : "\u5DF2\u9501\u5B9A"), h("span", { className: "wbc-muted" }, vault.initialized ? vault.locked ? "\u4E3B\u53E3\u4EE4\u672A\u8F93\u5165" : "\u5DF2\u7528\u4E3B\u53E3\u4EE4\u89E3\u9501" : "\u672A\u521D\u59CB\u5316"), h("span", { className: "wbc-muted" }, "\u5230\u300C\u4FDD\u9669\u7BB1\u300D\u89C6\u56FE\u521B\u5EFA/\u89E3\u9501\u51ED\u636E"))),
-        h("div", { className: "wbc-card" }, h("strong", null, "Webhook \u5165\u53E3"), h("p", { className: "wbc-sub" }, "\u9ED8\u8BA4\u53EA\u5141\u8BB8\u672C\u673A\u56DE\u73AF\uFF1B\u516C\u7F51\u8BF7\u7528\u53CD\u5411\u4EE3\u7406\u8F6C\u5230 127.0.0.1\uFF0C\u4E0D\u8981\u76F4\u63A5\u66B4\u9732\u7AEF\u53E3\u3002"), h("pre", { className: "wbc-json" }, 'POST /workbench/hooks/connector/inbound?source=<sourceId>\nHeader: x-webhook-token: <token>\nBody: {"id":"\u53EF\u9009","title":"\u2026","body":"\u2026","url":"\u2026"}')),
+        h("div", { className: "wbc-card" }, h("strong", null, "调度"), h("ul", { className: "wbc-sub" }, h("li", null, "宿主每 15 秒检查一次，单次最多运行 3 个到期来源。"), h("li", null, "每个来源间隔最少 60 秒，最长 7 天；0 表示只手动或推送。"), h("li", null, "失败按 60/120/240…秒指数退避，上限 " + cfg.values["connector.maxBackoffHours"] + " 小时；连续失败会写 last_error。"), h("li", null, "当前到期：", String(d.due || 0), " 个。"), h("li", null, "入库条数上限、退避上限与 Webhook 体积上限已迁移到工作台配置页；本页只读展示当前生效值。"))),
+        h("div", { className: "wbc-card" }, h("strong", null, "凭据边界"), h("p", { className: "wbc-sub" }, "token 只存在 vault；连接器通过 plugin 租约在内存里取用，列表与数据页都不会回显明文。"), h("div", { className: "wbc-row" }, h("span", null, "保险箱："), h(C.Pill, { h, kind: vault.unlocked ? "ok" : "warn" }, vault.unlocked ? "已解锁" : "已锁定"), h("span", { className: "wbc-muted" }, vault.initialized ? vault.locked ? "主口令未输入" : "已用主口令解锁" : "未初始化"), h("span", { className: "wbc-muted" }, "到「保险箱」视图创建/解锁凭据"))),
+        h("div", { className: "wbc-card" }, h("strong", null, "Webhook 入口"), h("p", { className: "wbc-sub" }, "默认只允许本机回环；公网请用反向代理转到 127.0.0.1，不要直接暴露端口。"), h("pre", { className: "wbc-json" }, 'POST /workbench/hooks/connector/inbound?source=<sourceId>\nHeader: x-webhook-token: <token>\nBody: {"id":"可选","title":"…","body":"…","url":"…"}')),
         h("div", { className: "wbc-card" }, h("strong", null, "Driver"), (st.data && st.data.drivers || []).map(function(x) {
-          return h("div", { key: x, className: "wbc-sub" }, "\xB7 " + x);
+          return h("div", { key: x, className: "wbc-sub" }, "· " + x);
         }))
       );
     };
@@ -4533,12 +4533,12 @@ var require_config = __commonJS({
 var require_inject_styles = __commonJS({
   "wb-shared:inject-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Ainject-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：inject-styles 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "inject-styles")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 inject-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 inject-styles，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["inject-styles"];
@@ -4551,7 +4551,7 @@ var GLYPHS = require_icons2().ICONS;
   var root = typeof window !== "undefined" ? window : null;
   var host = root && root.__WB_HOST__;
   if (!host) {
-    if (typeof console !== "undefined") console.error("[dsh-workbench-connector] \u5BBF\u4E3B\u524D\u7AEF\u672A\u5C31\u7EEA");
+    if (typeof console !== "undefined") console.error("[dsh-workbench-connector] 宿主前端未就绪");
     module.exports = { name: "dsh-workbench-connector", inject: [], apply: function() {
     } };
     return;
@@ -4571,22 +4571,22 @@ var GLYPHS = require_icons2().ICONS;
   var RunsCompact = require_compact3();
   var RunsNarrow = require_narrow4();
   var ConfigNarrow = require_narrow5();
-  var StatsWide = withProps(require_stats(), "\u6982\u89C8");
-  var StatsNarrowView = withProps(StatsNarrow, "\u6982\u89C8");
-  var SourcesWide = withProps(require_sources(), "\u6765\u6E90");
-  var SourcesMidView = withProps(SourcesMid, "\u6765\u6E90");
-  var SourcesCompactView = withProps(SourcesCompact, "\u6765\u6E90");
-  var SourcesNarrowView = withProps(SourcesNarrow, "\u6765\u6E90");
-  var ItemsWide = withProps(require_items(), "\u5185\u5BB9");
-  var ItemsMidView = withProps(ItemsMid, "\u5185\u5BB9");
-  var ItemsCompactView = withProps(ItemsCompact, "\u5185\u5BB9");
-  var ItemsNarrowView = withProps(ItemsNarrow, "\u5185\u5BB9");
-  var RunsWide = withProps(require_runs(), "\u8FD0\u884C\u8BB0\u5F55");
-  var RunsMidView = withProps(RunsMid, "\u8FD0\u884C\u8BB0\u5F55");
-  var RunsCompactView = withProps(RunsCompact, "\u8FD0\u884C\u8BB0\u5F55");
-  var RunsNarrowView = withProps(RunsNarrow, "\u8FD0\u884C\u8BB0\u5F55");
-  var ConfigWide = withProps(require_config(), "\u8BBE\u7F6E");
-  var ConfigNarrowView = withProps(ConfigNarrow, "\u8BBE\u7F6E");
+  var StatsWide = withProps(require_stats(), "概览");
+  var StatsNarrowView = withProps(StatsNarrow, "概览");
+  var SourcesWide = withProps(require_sources(), "来源");
+  var SourcesMidView = withProps(SourcesMid, "来源");
+  var SourcesCompactView = withProps(SourcesCompact, "来源");
+  var SourcesNarrowView = withProps(SourcesNarrow, "来源");
+  var ItemsWide = withProps(require_items(), "内容");
+  var ItemsMidView = withProps(ItemsMid, "内容");
+  var ItemsCompactView = withProps(ItemsCompact, "内容");
+  var ItemsNarrowView = withProps(ItemsNarrow, "内容");
+  var RunsWide = withProps(require_runs(), "运行记录");
+  var RunsMidView = withProps(RunsMid, "运行记录");
+  var RunsCompactView = withProps(RunsCompact, "运行记录");
+  var RunsNarrowView = withProps(RunsNarrow, "运行记录");
+  var ConfigWide = withProps(require_config(), "设置");
+  var ConfigNarrowView = withProps(ConfigNarrow, "设置");
   var ICONS = {
     activity: GLYPHS["activity"],
     rss: GLYPHS["rss"],
@@ -4617,7 +4617,7 @@ var GLYPHS = require_icons2().ICONS;
       {
         id: "stats",
         icon: tabIcon("activity"),
-        title: { zh: "\u6982\u89C8", en: "Overview" },
+        title: { zh: "概览", en: "Overview" },
         component: StatsWide,
         // 窄中合并档：≤759 都用同一套 KPI 两列 + 趋势单列，再窄没有结构差异可做。
         display: [{ id: "narrow", when: { maxWidth: 759 }, component: StatsNarrowView }]
@@ -4625,7 +4625,7 @@ var GLYPHS = require_icons2().ICONS;
       {
         id: "sources",
         icon: tabIcon("rss"),
-        title: { zh: "\u6765\u6E90", en: "Sources" },
+        title: { zh: "来源", en: "Sources" },
         component: SourcesWide,
         display: [
           { id: "mid", when: { maxWidth: 899 }, component: SourcesMidView },
@@ -4636,7 +4636,7 @@ var GLYPHS = require_icons2().ICONS;
       {
         id: "items",
         icon: tabIcon("inbox"),
-        title: { zh: "\u5185\u5BB9", en: "Items" },
+        title: { zh: "内容", en: "Items" },
         component: ItemsWide,
         display: [
           { id: "mid", when: { maxWidth: 899 }, component: ItemsMidView },
@@ -4647,7 +4647,7 @@ var GLYPHS = require_icons2().ICONS;
       {
         id: "runs",
         icon: tabIcon("history"),
-        title: { zh: "\u8FD0\u884C\u8BB0\u5F55", en: "Runs" },
+        title: { zh: "运行记录", en: "Runs" },
         component: RunsWide,
         display: [
           { id: "mid", when: { maxWidth: 899 }, component: RunsMidView },
@@ -4658,7 +4658,7 @@ var GLYPHS = require_icons2().ICONS;
       {
         id: "config",
         icon: tabIcon("sliders"),
-        title: { zh: "\u8BBE\u7F6E", en: "Settings" },
+        title: { zh: "设置", en: "Settings" },
         component: ConfigWide,
         display: [{ id: "narrow", when: { maxWidth: 899 }, component: ConfigNarrowView }]
       }

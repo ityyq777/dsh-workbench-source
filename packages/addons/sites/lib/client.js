@@ -42,12 +42,12 @@ var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: tru
 var require_tag_filter = __commonJS({
   "wb-shared:tag-filter"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Atag-filter \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：tag-filter 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "tag-filter")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 tag-filter\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 tag-filter，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["tag-filter"];
@@ -122,7 +122,7 @@ var require_tagfilter = __commonJS({
                 { style: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } },
                 ctx.names[String(id)] || "#" + id
               ),
-              h2("span", null, "\xD7")
+              h2("span", null, "×")
             );
           })
         );
@@ -135,12 +135,12 @@ var require_tagfilter = __commonJS({
 var require_icon_toggle = __commonJS({
   "wb-shared:icon-toggle"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aicon-toggle \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：icon-toggle 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "icon-toggle")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 icon-toggle\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 icon-toggle，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["icon-toggle"];
@@ -151,12 +151,12 @@ var require_icon_toggle = __commonJS({
 var require_split_panel = __commonJS({
   "wb-shared:split-panel"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Asplit-panel \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：split-panel 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "split-panel")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 split-panel\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 split-panel，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["split-panel"];
@@ -167,12 +167,12 @@ var require_split_panel = __commonJS({
 var require_overlay = __commonJS({
   "wb-shared:overlay"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aoverlay \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：overlay 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "overlay")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 overlay\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 overlay，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["overlay"];
@@ -183,12 +183,12 @@ var require_overlay = __commonJS({
 var require_staged_dialog = __commonJS({
   "wb-shared:staged-dialog"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Astaged-dialog \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：staged-dialog 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "staged-dialog")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 staged-dialog\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 staged-dialog，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["staged-dialog"];
@@ -1536,159 +1536,159 @@ var require_copy = __commonJS({
     "use strict";
     module2.exports = {
       zh: {
-        title: "\u7AD9\u70B9",
-        all: "\u5168\u90E8\u7AD9\u70B9",
-        directory: "\u76EE\u5F55",
-        addDir: "\u65B0\u5EFA\u76EE\u5F55",
-        addChild: "\u65B0\u5EFA\u5B50\u76EE\u5F55",
-        rename: "\u91CD\u547D\u540D",
-        remove: "\u5220\u9664\u76EE\u5F55",
-        search: "\u641C\u7D22\u7AD9\u70B9\u540D\u79F0\u6216\u63CF\u8FF0",
-        newSite: "\u65B0\u5EFA\u7AD9\u70B9",
-        siteCol: "\u7AD9\u70B9 / \u5E73\u53F0",
-        tagCol: "\u6807\u7B7E",
-        createTime: "\u521B\u5EFA\u65F6\u95F4",
-        updateTime: "\u66F4\u65B0\u65F6\u95F4",
-        actions: "\u64CD\u4F5C",
-        links: "\u94FE\u63A5",
-        dirs: "\u76EE\u5F55",
-        edit: "\u7F16\u8F91",
-        del: "\u5220\u9664",
-        default: "\u9ED8\u8BA4",
-        noLink: "\u6682\u65E0\u94FE\u63A5",
-        noDesc: "\u6682\u65E0\u63CF\u8FF0",
-        empty: "\u8FD8\u6CA1\u6709\u7AD9\u70B9",
-        emptyHint: "\u70B9\u51FB\u53F3\u4E0A\u89D2\u201C\u65B0\u5EFA\u7AD9\u70B9\u201D\uFF0C\u6216\u5728\u5F53\u524D\u76EE\u5F55\u4E0B\u521B\u5EFA\u7B2C\u4E00\u6761\u8BB0\u5F55\u3002",
-        loading: "\u52A0\u8F7D\u4E2D\u2026",
-        prev: "\u4E0A\u4E00\u9875",
-        next: "\u4E0B\u4E00\u9875",
-        total: "\u5171 {n} \u4E2A",
-        deleteTitle: "\u5220\u9664\u7AD9\u70B9",
-        deleteText: "\u786E\u5B9A\u5220\u9664\u300C{name}\u300D\u5417\uFF1F\u7AD9\u70B9\u4F1A\u88AB\u8F6F\u5220\u9664\uFF0C\u76EE\u5F55\u4E0E\u6807\u7B7E\u5173\u8054\u4E5F\u4F1A\u6E05\u7406\u3002",
-        cancel: "\u53D6\u6D88",
-        confirm: "\u786E\u5B9A\u5220\u9664",
-        createTitle: "\u65B0\u5EFA\u7AD9\u70B9",
-        editTitle: "\u7F16\u8F91\u7AD9\u70B9",
-        step1: "\u57FA\u7840\u4FE1\u606F",
-        step2: "\u5173\u8054\u76EE\u5F55",
-        step3: "\u5173\u8054\u6807\u7B7E",
-        siteName: "\u7AD9\u70B9\u540D\u79F0",
-        siteNamePh: "\u4F8B\u5982\uFF1AMDN",
-        desc: "\u4E00\u53E5\u8BDD\u63CF\u8FF0",
-        descPh: "\u8FD9\u4E2A\u7AD9\u70B9\u662F\u505A\u4EC0\u4E48\u7684",
-        linkList: "\u94FE\u63A5",
-        linkDesc: "\u63CF\u8FF0",
-        linkUrl: "\u7F51\u5740",
-        addLink: "\u6DFB\u52A0\u94FE\u63A5",
-        setDefault: "\u8BBE\u4E3A\u9ED8\u8BA4",
-        removeLink: "\u79FB\u9664",
-        chooseDirs: "\u9009\u62E9\u76EE\u5F55\uFF08\u81F3\u5C11\u4E00\u4E2A\uFF09",
-        chooseTags: "\u9009\u62E9\u6807\u7B7E",
-        tagSearch: "\u641C\u7D22\u6807\u7B7E",
-        noTags: "\u6CA1\u6709\u5339\u914D\u7684\u6807\u7B7E",
-        noDirs: "\u8FD8\u6CA1\u6709\u76EE\u5F55\uFF0C\u8BF7\u5148\u5728\u5DE6\u4FA7\u65B0\u5EFA\u76EE\u5F55",
-        back: "\u4E0A\u4E00\u6B65",
-        nextStep: "\u4E0B\u4E00\u6B65",
-        save: "\u4FDD\u5B58",
-        saving: "\u4FDD\u5B58\u4E2D\u2026",
-        requiredName: "\u8BF7\u586B\u5199\u7AD9\u70B9\u540D\u79F0",
-        requiredDirs: "\u8BF7\u81F3\u5C11\u9009\u62E9\u4E00\u4E2A\u76EE\u5F55",
-        tagFilter: "\u6807\u7B7E\u7B5B\u9009",
-        tagSearchPlaceholder: "\u641C\u7D22\u6807\u7B7E\u2026",
-        tagSelected: "\u5DF2\u9009",
-        tagNoMatch: "\u6CA1\u6709\u5339\u914D\u7684\u6807\u7B7E",
-        loadingMore: "\u52A0\u8F7D\u4E2D\u2026",
-        noMore: "\u6CA1\u6709\u66F4\u591A\u4E86",
-        allTags: "\u5168\u90E8\u6807\u7B7E",
-        clear: "\u6E05\u9664",
-        refresh: "\u5237\u65B0",
-        selected: "\u5DF2\u9009 {n} \u9879",
-        deleteSelected: "\u5220\u9664\u6240\u9009",
-        removeDirTitle: "\u5220\u9664\u76EE\u5F55",
-        removeDirText: "\u786E\u5B9A\u5220\u9664\u300C{name}\u300D\u53CA\u5176\u6240\u6709\u5B50\u76EE\u5F55\u5417\uFF1F\u76EE\u5F55\u4E0B\u7684\u7AD9\u70B9\u4E0D\u4F1A\u88AB\u5220\u9664\uFF0C\u53EA\u4F1A\u89E3\u9664\u76EE\u5F55\u5173\u8054\u3002",
-        dirName: "\u76EE\u5F55\u540D\u79F0",
-        create: "\u521B\u5EFA",
-        renameTitle: "\u91CD\u547D\u540D\u76EE\u5F55",
-        bulkConfirm: "\u786E\u5B9A\u5220\u9664\u9009\u4E2D\u7684 {n} \u4E2A\u7AD9\u70B9\u5417\uFF1F",
-        opFail: "\u64CD\u4F5C\u5931\u8D25\uFF1A{msg}",
-        loadFail: "\u52A0\u8F7D\u5931\u8D25\uFF1A{msg}",
-        saved: "\u5DF2\u4FDD\u5B58",
-        deleted: "\u5DF2\u5220\u9664",
-        moved: "\u5DF2\u79FB\u52A8",
-        moveMode: "\u79FB\u52A8\u6A21\u5F0F",
-        splitTip: "\u62D6\u52A8\u8C03\u6574\u76EE\u5F55\u5BBD\u5EA6",
-        collapseTree: "\u6536\u8D77\u76EE\u5F55",
-        showTree: "\u5C55\u5F00\u76EE\u5F55",
-        moveModeTip: "\u5F00\u542F\u540E\u62D6\u62FD\u76EE\u5F55\uFF1A\u62D6\u5230\u6298\u53E0\u76EE\u5F55\u4E0A\u6210\u4E3A\u5176\u5B50\u76EE\u5F55\uFF0C\u62D6\u5230\u5C55\u5F00\u76EE\u5F55\u4E0A\u6392\u5230\u5176\u540E\uFF1B\u62D6\u5230\u4E0B\u65B9\u7A7A\u767D\u5904\u79FB\u56DE\u6839\u7EA7",
-        rootDrop: "\u62D6\u5230\u8FD9\u91CC\u79FB\u56DE\u6839\u7EA7",
-        rootDropEmpty: "\u6839\u7EA7\u6CA1\u6709\u53EF\u4F5C\u4E3A\u53C2\u7167\u7684\u76EE\u5F55\uFF0C\u65E0\u6CD5\u79FB\u56DE\u6839\u7EA7",
-        groupName: "\u5206\u7EC4",
-        groupSecrets: "\u51ED\u636E\u6570",
-        close: "\u5173\u95ED",
-        sensitiveHint: "\u5BC6\u7801/\u624B\u673A\u53F7/\u8EAB\u4EFD\u8BC1\u5199\u5E93\u524D\u52A0\u5BC6\uFF0C\u4EC5\u5728\u754C\u9762\u89E3\u9501\u4FDD\u9669\u7BB1\u540E\u53EF\u67E5\u770B\u4E0E\u590D\u5236\u3002",
-        vaultInvalid: "\u51ED\u636E\u96C6\u5408\u5DF2\u5931\u6548\uFF08\u96C6\u5408\u88AB\u5220\u9664\uFF09\uFF0C\u4FDD\u5B58\u4EFB\u4E00\u654F\u611F\u5B57\u6BB5\u5373\u53EF\u91CD\u5EFA\u3002",
-        vaultNotSet: "\u8D26\u53F7\u4FDD\u9669\u7BB1\u5C1A\u672A\u8BBE\u7F6E\u53E3\u4EE4\uFF1A\u8BBE\u7F6E\u53E3\u4EE4\u540E\u624D\u80FD\u586B\u5199\u5BC6\u7801\u3001\u624B\u673A\u53F7\u4E0E\u8EAB\u4EFD\u8BC1\u3002",
-        vaultLocked: "\u8D26\u53F7\u4FDD\u9669\u7BB1\u5DF2\u9501\u5B9A\uFF1A\u8F93\u5165\u53E3\u4EE4\u540E\u5373\u53EF\u67E5\u770B\u4E0E\u586B\u5199\u654F\u611F\u5B57\u6BB5\u3002",
-        vaultUnlocked: "\u8D26\u53F7\u4FDD\u9669\u7BB1\u5DF2\u89E3\u9501\uFF0C\u7A7A\u95F2 {min} \u5206\u949F\u81EA\u52A8\u9501\u5B9A\u3002",
-        vaultSetup: "\u8BBE\u7F6E\u53E3\u4EE4",
-        vaultUnlock: "\u89E3\u9501",
-        vaultLock: "\u7ACB\u5373\u9501\u5B9A",
-        passphrase: "\u8F93\u5165\u53E3\u4EE4\uFF08\u81F3\u5C11 8 \u4F4D\uFF09",
-        passphraseAgain: "\u518D\u8F93\u4E00\u6B21\u53E3\u4EE4",
-        passTooShort: "\u53E3\u4EE4\u81F3\u5C11 8 \u4F4D",
-        passMismatch: "\u4E24\u6B21\u53E3\u4EE4\u4E0D\u4E00\u81F4",
-        showPlain: "\u663E\u793A\u660E\u6587",
-        hidePlain: "\u9690\u85CF\u660E\u6587",
+        title: "站点",
+        all: "全部站点",
+        directory: "目录",
+        addDir: "新建目录",
+        addChild: "新建子目录",
+        rename: "重命名",
+        remove: "删除目录",
+        search: "搜索站点名称或描述",
+        newSite: "新建站点",
+        siteCol: "站点 / 平台",
+        tagCol: "标签",
+        createTime: "创建时间",
+        updateTime: "更新时间",
+        actions: "操作",
+        links: "链接",
+        dirs: "目录",
+        edit: "编辑",
+        del: "删除",
+        default: "默认",
+        noLink: "暂无链接",
+        noDesc: "暂无描述",
+        empty: "还没有站点",
+        emptyHint: "点击右上角“新建站点”，或在当前目录下创建第一条记录。",
+        loading: "加载中…",
+        prev: "上一页",
+        next: "下一页",
+        total: "共 {n} 个",
+        deleteTitle: "删除站点",
+        deleteText: "确定删除「{name}」吗？站点会被软删除，目录与标签关联也会清理。",
+        cancel: "取消",
+        confirm: "确定删除",
+        createTitle: "新建站点",
+        editTitle: "编辑站点",
+        step1: "基础信息",
+        step2: "关联目录",
+        step3: "关联标签",
+        siteName: "站点名称",
+        siteNamePh: "例如：MDN",
+        desc: "一句话描述",
+        descPh: "这个站点是做什么的",
+        linkList: "链接",
+        linkDesc: "描述",
+        linkUrl: "网址",
+        addLink: "添加链接",
+        setDefault: "设为默认",
+        removeLink: "移除",
+        chooseDirs: "选择目录（至少一个）",
+        chooseTags: "选择标签",
+        tagSearch: "搜索标签",
+        noTags: "没有匹配的标签",
+        noDirs: "还没有目录，请先在左侧新建目录",
+        back: "上一步",
+        nextStep: "下一步",
+        save: "保存",
+        saving: "保存中…",
+        requiredName: "请填写站点名称",
+        requiredDirs: "请至少选择一个目录",
+        tagFilter: "标签筛选",
+        tagSearchPlaceholder: "搜索标签…",
+        tagSelected: "已选",
+        tagNoMatch: "没有匹配的标签",
+        loadingMore: "加载中…",
+        noMore: "没有更多了",
+        allTags: "全部标签",
+        clear: "清除",
+        refresh: "刷新",
+        selected: "已选 {n} 项",
+        deleteSelected: "删除所选",
+        removeDirTitle: "删除目录",
+        removeDirText: "确定删除「{name}」及其所有子目录吗？目录下的站点不会被删除，只会解除目录关联。",
+        dirName: "目录名称",
+        create: "创建",
+        renameTitle: "重命名目录",
+        bulkConfirm: "确定删除选中的 {n} 个站点吗？",
+        opFail: "操作失败：{msg}",
+        loadFail: "加载失败：{msg}",
+        saved: "已保存",
+        deleted: "已删除",
+        moved: "已移动",
+        moveMode: "移动模式",
+        splitTip: "拖动调整目录宽度",
+        collapseTree: "收起目录",
+        showTree: "展开目录",
+        moveModeTip: "开启后拖拽目录：拖到折叠目录上成为其子目录，拖到展开目录上排到其后；拖到下方空白处移回根级",
+        rootDrop: "拖到这里移回根级",
+        rootDropEmpty: "根级没有可作为参照的目录，无法移回根级",
+        groupName: "分组",
+        groupSecrets: "凭据数",
+        close: "关闭",
+        sensitiveHint: "密码/手机号/身份证写库前加密，仅在界面解锁保险箱后可查看与复制。",
+        vaultInvalid: "凭据集合已失效（集合被删除），保存任一敏感字段即可重建。",
+        vaultNotSet: "账号保险箱尚未设置口令：设置口令后才能填写密码、手机号与身份证。",
+        vaultLocked: "账号保险箱已锁定：输入口令后即可查看与填写敏感字段。",
+        vaultUnlocked: "账号保险箱已解锁，空闲 {min} 分钟自动锁定。",
+        vaultSetup: "设置口令",
+        vaultUnlock: "解锁",
+        vaultLock: "立即锁定",
+        passphrase: "输入口令（至少 8 位）",
+        passphraseAgain: "再输一次口令",
+        passTooShort: "口令至少 8 位",
+        passMismatch: "两次口令不一致",
+        showPlain: "显示明文",
+        hidePlain: "隐藏明文",
         // 窄屏二期：卡片操作收敛、筛选面板、多选、整屏表单与链接明细。
-        more: "\u66F4\u591A",
-        loadMore: "\u52A0\u8F7D\u66F4\u591A",
-        shownItems: "\u5DF2\u663E\u793A {n} / {m}",
-        openLink: "\u6253\u5F00\u9ED8\u8BA4\u94FE\u63A5",
-        pick: "\u9009\u62E9",
-        selectTitle: "\u5DF2\u9009 {n} \u6761",
-        selectAll: "\u5168\u9009",
-        exitSelect: "\u53D6\u6D88\u9009\u62E9",
-        moveTo: "\u79FB\u52A8\u5230\u2026",
-        movePickTitle: "\u79FB\u52A8\u5230\u2026",
-        movePickHint: "\u9009\u4E00\u4E2A\u76EE\u6807\u76EE\u5F55\uFF0C\u786E\u8BA4\u540E\u9010\u6761\u79FB\u52A8\uFF1B\u5F53\u524D\u76EE\u5F55\u4E0E\u81EA\u8EAB\u5B50\u76EE\u5F55\u4E0D\u53EF\u9009\u3002",
-        movePicked: "\u5DF2\u79FB\u52A8 {n} \u6761",
-        filter: "\u7B5B\u9009",
-        filterTitle: "\u7B5B\u9009\u4E0E\u6392\u5E8F",
-        searchFilter: "\u641C\u7D22\u4E0E\u7B5B\u9009",
-        searchTitle: "\u641C\u7D22",
-        sortAsc: "\u5347\u5E8F",
-        sortDesc: "\u964D\u5E8F",
-        sortLabel: "\u6392\u5E8F",
-        perPage: "\u6BCF\u9875",
-        reset: "\u91CD\u7F6E",
-        apply: "\u5E94\u7528",
-        applyN: "\u5E94\u7528\uFF08{n}\uFF09",
-        sortUpdate: "\u6700\u8FD1\u66F4\u65B0",
-        sortCreate: "\u521B\u5EFA\u65F6\u95F4",
-        sortName: "\u540D\u79F0",
-        viewAllLinks: "\u67E5\u770B\u5168\u90E8 {n} \u6761",
-        linkListTitle: "\u5168\u90E8\u94FE\u63A5",
-        dirsTitle: "\u6240\u5C5E\u76EE\u5F55",
-        filteredEmpty: "\u6CA1\u6709\u5339\u914D\u7684\u7AD9\u70B9",
-        clearFilter: "\u6E05\u9664\u7B5B\u9009",
-        unsavedTitle: "\u653E\u5F03\u4FEE\u6539\uFF1F",
-        unsavedText: "\u8868\u5355\u8FD8\u6709\u672A\u4FDD\u5B58\u7684\u4FEE\u6539\uFF0C\u5173\u95ED\u540E\u4F1A\u4E22\u5931\u3002",
-        discard: "\u653E\u5F03\u4FEE\u6539",
-        keepEditing: "\u7EE7\u7EED\u7F16\u8F91",
-        noLinkYet: "\u8BE5\u7AD9\u70B9\u8FD8\u6CA1\u6709\u94FE\u63A5",
-        copyLink: "\u590D\u5236\u7F51\u5740",
-        copied: "\u5DF2\u590D\u5236",
-        moreDirs: "\u8FD8\u6709 {n} \u4E2A\u76EE\u5F55",
-        linkCount: "{n} \u4E2A\u94FE\u63A5",
-        dirCount: "{n} \u4E2A\u76EE\u5F55",
+        more: "更多",
+        loadMore: "加载更多",
+        shownItems: "已显示 {n} / {m}",
+        openLink: "打开默认链接",
+        pick: "选择",
+        selectTitle: "已选 {n} 条",
+        selectAll: "全选",
+        exitSelect: "取消选择",
+        moveTo: "移动到…",
+        movePickTitle: "移动到…",
+        movePickHint: "选一个目标目录，确认后逐条移动；当前目录与自身子目录不可选。",
+        movePicked: "已移动 {n} 条",
+        filter: "筛选",
+        filterTitle: "筛选与排序",
+        searchFilter: "搜索与筛选",
+        searchTitle: "搜索",
+        sortAsc: "升序",
+        sortDesc: "降序",
+        sortLabel: "排序",
+        perPage: "每页",
+        reset: "重置",
+        apply: "应用",
+        applyN: "应用（{n}）",
+        sortUpdate: "最近更新",
+        sortCreate: "创建时间",
+        sortName: "名称",
+        viewAllLinks: "查看全部 {n} 条",
+        linkListTitle: "全部链接",
+        dirsTitle: "所属目录",
+        filteredEmpty: "没有匹配的站点",
+        clearFilter: "清除筛选",
+        unsavedTitle: "放弃修改？",
+        unsavedText: "表单还有未保存的修改，关闭后会丢失。",
+        discard: "放弃修改",
+        keepEditing: "继续编辑",
+        noLinkYet: "该站点还没有链接",
+        copyLink: "复制网址",
+        copied: "已复制",
+        moreDirs: "还有 {n} 个目录",
+        linkCount: "{n} 个链接",
+        dirCount: "{n} 个目录",
         // 窄屏 v2：目录整屏、搜索整屏、站点卡三层。
-        curDir: "\u5F53\u524D\u76EE\u5F55",
-        useThisDir: "\u5728\u6B64\u76EE\u5F55\u67E5\u770B",
-        noSubDirs: "\u6CA1\u6709\u5B50\u76EE\u5F55",
-        noSubDirsHint: "\u65B0\u5EFA\u4E00\u4E2A\u5B50\u76EE\u5F55\uFF0C\u6216\u8FD4\u56DE\u4E0A\u4E00\u5C42\u6362\u4E2A\u76EE\u5F55\u3002",
-        searchHint: "\u8F93\u5165\u7AD9\u70B9\u540D\u79F0\u6216\u63CF\u8FF0\u91CC\u7684\u5173\u952E\u8BCD\uFF0C\u56DE\u8F66\u5F00\u59CB\u641C\u7D22\u3002",
-        openSite: "\u6253\u5F00\u7AD9\u70B9",
-        noFolder: "\u672A\u5F52\u7C7B"
+        curDir: "当前目录",
+        useThisDir: "在此目录查看",
+        noSubDirs: "没有子目录",
+        noSubDirsHint: "新建一个子目录，或返回上一层换个目录。",
+        searchHint: "输入站点名称或描述里的关键词，回车开始搜索。",
+        openSite: "打开站点",
+        noFolder: "未归类"
       },
       en: {
         title: "Sites",
@@ -1713,13 +1713,13 @@ var require_copy = __commonJS({
         noLink: "No link",
         noDesc: "No description",
         empty: "No sites yet",
-        emptyHint: "Use \u201CNew site\u201D in the top right to add the first one.",
-        loading: "Loading\u2026",
+        emptyHint: "Use “New site” in the top right to add the first one.",
+        loading: "Loading…",
         prev: "Prev",
         next: "Next",
         total: "{n} sites",
         deleteTitle: "Delete site",
-        deleteText: "Delete \u201C{name}\u201D? The site is soft deleted and its folder/tag links are cleaned up.",
+        deleteText: "Delete “{name}”? The site is soft deleted and its folder/tag links are cleaned up.",
         cancel: "Cancel",
         confirm: "Delete",
         createTitle: "New site",
@@ -1745,14 +1745,14 @@ var require_copy = __commonJS({
         back: "Back",
         nextStep: "Next",
         save: "Save",
-        saving: "Saving\u2026",
+        saving: "Saving…",
         requiredName: "Site name is required",
         requiredDirs: "Choose at least one folder",
         tagFilter: "Filter by tag",
-        tagSearchPlaceholder: "Search tags\u2026",
+        tagSearchPlaceholder: "Search tags…",
         tagSelected: "Selected",
         tagNoMatch: "No matching tags",
-        loadingMore: "Loading\u2026",
+        loadingMore: "Loading…",
         noMore: "No more",
         allTags: "All tags",
         clear: "Clear",
@@ -1760,7 +1760,7 @@ var require_copy = __commonJS({
         selected: "{n} selected",
         deleteSelected: "Delete selected",
         removeDirTitle: "Delete folder",
-        removeDirText: "Delete \u201C{name}\u201D and all subfolders? Sites are kept; only folder links are removed.",
+        removeDirText: "Delete “{name}” and all subfolders? Sites are kept; only folder links are removed.",
         dirName: "Folder name",
         create: "Create",
         renameTitle: "Rename folder",
@@ -1802,8 +1802,8 @@ var require_copy = __commonJS({
         selectTitle: "{n} selected",
         selectAll: "Select all",
         exitSelect: "Exit selection",
-        moveTo: "Move to\u2026",
-        movePickTitle: "Move to\u2026",
+        moveTo: "Move to…",
+        movePickTitle: "Move to…",
         movePickHint: "Pick a target folder; items move one by one. The current folder and its subtree are unavailable.",
         movePicked: "Moved {n}",
         filter: "Filter",
@@ -1851,12 +1851,12 @@ var require_copy = __commonJS({
 var require_config_client = __commonJS({
   "wb-shared:config-client"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aconfig-client \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：config-client 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "config-client")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 config-client\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 config-client，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["config-client"];
@@ -1901,12 +1901,12 @@ var require_kit = __commonJS({
       return h2(host.Slot, props);
     }
     function errText(e) {
-      if (!e) return "\u672A\u77E5\u9519\u8BEF";
+      if (!e) return "未知错误";
       return String(e.message || e);
     }
     function callApi(api, name, args) {
       return api.call(name, args || {}).then(function(r) {
-        if (!r || r.ok !== true) throw new Error(r && r.error || "\u8BF7\u6C42\u5931\u8D25");
+        if (!r || r.ok !== true) throw new Error(r && r.error || "请求失败");
         return r.result;
       });
     }
@@ -1963,7 +1963,7 @@ var require_kit = __commonJS({
         var lang = props.lang === "en" ? "en" : "zh";
         var cfg = configClient.useConfig(props.api, "sites", fallback);
         if (!cfg.ready) {
-          return h2("div", { style: { padding: "48px", textAlign: "center", fontSize: "12.5px", opacity: 0.6 } }, lang === "en" ? "Loading\u2026" : "\u8F7D\u5165\u4E2D\u2026");
+          return h2("div", { style: { padding: "48px", textAlign: "center", fontSize: "12.5px", opacity: 0.6 } }, lang === "en" ? "Loading…" : "载入中…");
         }
         return h2(shell, Object.assign({}, props, { cfg: cfg.values }));
       }
@@ -2030,12 +2030,12 @@ var require_kit = __commonJS({
 var require_stats_charts = __commonJS({
   "wb-shared:stats-charts"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Astats-charts \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：stats-charts 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "stats-charts")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 stats-charts\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 stats-charts，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["stats-charts"];
@@ -2072,12 +2072,12 @@ var require_charts = __commonJS({
 var require_scroll_strip = __commonJS({
   "wb-shared:scroll-strip"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Ascroll-strip \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：scroll-strip 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "scroll-strip")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 scroll-strip\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 scroll-strip，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["scroll-strip"];
@@ -2088,12 +2088,12 @@ var require_scroll_strip = __commonJS({
 var require_panel_host = __commonJS({
   "wb-shared:panel-host"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Apanel-host \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：panel-host 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "panel-host")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 panel-host\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 panel-host，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["panel-host"];
@@ -2104,12 +2104,12 @@ var require_panel_host = __commonJS({
 var require_disclosure = __commonJS({
   "wb-shared:disclosure"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adisclosure \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：disclosure 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "disclosure")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 disclosure\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 disclosure，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["disclosure"];
@@ -2133,72 +2133,72 @@ var require_stats_parts = __commonJS({
     }
     var COPY = {
       zh: {
-        range7: "\u8FD1 7 \u5929",
-        range30: "\u8FD1 30 \u5929",
-        range90: "\u8FD1 90 \u5929",
-        range365: "\u8FD1 1 \u5E74",
-        rangeAll: "\u5168\u90E8",
-        range7Short: "7 \u5929",
-        range30Short: "30 \u5929",
-        range90Short: "90 \u5929",
-        range365Short: "1 \u5E74",
-        rangeAllShort: "\u5168\u90E8",
-        refresh: "\u5237\u65B0",
-        asOf: "\u622A\u81F3",
-        retry: "\u91CD\u8BD5",
-        loadFail: "\u7EDF\u8BA1\u670D\u52A1\u672A\u5C31\u7EEA\uFF0C\u8BF7\u5347\u7EA7\u63D2\u4EF6\u540E\u91CD\u8BD5",
-        rangeFrom: "\u8D77\u59CB\u65E5\u671F",
-        rangeTo: "\u7EC8\u6B62\u65E5\u671F",
-        rangeClear: "\u6E05\u9664\u81EA\u5B9A\u4E49\u8303\u56F4",
-        rangeCustom: "\u81EA\u5B9A\u4E49\u65E5\u671F\u8303\u56F4",
-        rangeIncomplete: "\u8BF7\u9009\u62E9\u5B8C\u6574\u7684\u8D77\u59CB\u4E0E\u7EC8\u6B62\u65E5\u671F",
-        rangeInvalid: "\u8D77\u59CB\u65E5\u671F\u4E0D\u80FD\u665A\u4E8E\u7EC8\u6B62\u65E5\u671F",
-        sites: "\u7AD9\u70B9\u603B\u6570",
-        bindable: "\u53EF\u7ED1\u5B9A",
-        tagged: "\u6709\u6807\u7B7E",
-        coverage: "\u6807\u7B7E\u8986\u76D6\u7387",
-        nodes: "\u76EE\u5F55\u6570",
-        noLink: "\u65E0\u94FE\u63A5",
-        multiLink: "\u591A\u94FE\u63A5",
-        newSites: "\u8303\u56F4\u5185\u65B0\u589E\u7AD9\u70B9",
-        current: "\u5F53\u524D",
-        inRange: "\u8303\u56F4\u5185",
-        ofTotal: "\u5360\u603B\u91CF",
-        links: "\u94FE\u63A5\u5065\u5EB7",
-        linksNote: "\u6309\u7AD9\u70B9\u94FE\u63A5\u6570\u5206\u6876",
-        freshness: "\u66F4\u65B0\u65B0\u9C9C\u5EA6",
-        freshnessNote: "\u8DDD\u6700\u8FD1\u4E00\u6B21\u66F4\u65B0",
-        nodeDist: "\u76EE\u5F55\u5206\u5E03",
-        nodeNote: "\u542B\u5B50\u6811\u7AD9\u70B9\u6570",
-        topTags: "\u6807\u7B7E Top",
-        topTagsNote: "\u6309\u5173\u8054\u7AD9\u70B9\u6570\u6392\u5E8F",
-        trend: "\u65B0\u589E\u7AD9\u70B9 / \u76EE\u5F55\u8D8B\u52BF",
-        trendNote: "\u6309\u81EA\u7136\u65E5 / \u5468 / \u6708\u5206\u6876",
-        siteSeries: "\u65B0\u589E\u7AD9\u70B9",
-        nodeSeries: "\u65B0\u589E\u76EE\u5F55",
-        stale: "\u6700\u4E45\u672A\u66F4\u65B0",
-        staleNote: "\u6309\u672A\u66F4\u65B0\u5929\u6570\u964D\u5E8F",
-        duplicates: "\u91CD\u590D URL",
-        duplicatesNote: "\u5F52\u4E00\u5316\u540E\u8BA1\u6570 > 1",
-        orphans: "\u65E0\u76EE\u5F55\u7AD9\u70B9",
-        orphansNote: "\u7F3A\u5C11\u76EE\u5F55\u6620\u5C04",
-        emptyNodes: "\u7A7A\u76EE\u5F55",
-        emptyNodesNote: "\u542B\u5B50\u6811 0 \u4E2A\u7AD9\u70B9",
-        colName: "\u540D\u79F0",
-        colSubtree: "\u5B50\u6811\u7AD9\u70B9",
-        colShare: "\u5360\u6BD4",
-        colDirect: "\u76F4\u63A5",
-        colDepth: "\u5C42\u7EA7",
-        colUpdated: "\u6700\u8FD1\u66F4\u65B0",
-        colAge: "\u672A\u66F4\u65B0\u5929\u6570",
+        range7: "近 7 天",
+        range30: "近 30 天",
+        range90: "近 90 天",
+        range365: "近 1 年",
+        rangeAll: "全部",
+        range7Short: "7 天",
+        range30Short: "30 天",
+        range90Short: "90 天",
+        range365Short: "1 年",
+        rangeAllShort: "全部",
+        refresh: "刷新",
+        asOf: "截至",
+        retry: "重试",
+        loadFail: "统计服务未就绪，请升级插件后重试",
+        rangeFrom: "起始日期",
+        rangeTo: "终止日期",
+        rangeClear: "清除自定义范围",
+        rangeCustom: "自定义日期范围",
+        rangeIncomplete: "请选择完整的起始与终止日期",
+        rangeInvalid: "起始日期不能晚于终止日期",
+        sites: "站点总数",
+        bindable: "可绑定",
+        tagged: "有标签",
+        coverage: "标签覆盖率",
+        nodes: "目录数",
+        noLink: "无链接",
+        multiLink: "多链接",
+        newSites: "范围内新增站点",
+        current: "当前",
+        inRange: "范围内",
+        ofTotal: "占总量",
+        links: "链接健康",
+        linksNote: "按站点链接数分桶",
+        freshness: "更新新鲜度",
+        freshnessNote: "距最近一次更新",
+        nodeDist: "目录分布",
+        nodeNote: "含子树站点数",
+        topTags: "标签 Top",
+        topTagsNote: "按关联站点数排序",
+        trend: "新增站点 / 目录趋势",
+        trendNote: "按自然日 / 周 / 月分桶",
+        siteSeries: "新增站点",
+        nodeSeries: "新增目录",
+        stale: "最久未更新",
+        staleNote: "按未更新天数降序",
+        duplicates: "重复 URL",
+        duplicatesNote: "归一化后计数 > 1",
+        orphans: "无目录站点",
+        orphansNote: "缺少目录映射",
+        emptyNodes: "空目录",
+        emptyNodesNote: "含子树 0 个站点",
+        colName: "名称",
+        colSubtree: "子树站点",
+        colShare: "占比",
+        colDirect: "直接",
+        colDepth: "层级",
+        colUpdated: "最近更新",
+        colAge: "未更新天数",
         colUrl: "URL",
-        colSites: "\u7AD9\u70B9",
-        noStale: "\u6CA1\u6709\u9648\u65E7\u7AD9\u70B9",
-        noDup: "\u6CA1\u6709\u91CD\u590D URL",
-        noOrphan: "\u6240\u6709\u7AD9\u70B9\u90FD\u5DF2\u5F52\u6863",
-        noEmpty: "\u6CA1\u6709\u7A7A\u76EE\u5F55",
-        noData: "\u8FD8\u6CA1\u6709\u7AD9\u70B9\u3002\u5728\u300C\u7AD9\u70B9\u300D\u9875\u6536\u85CF\u540E\uFF0C\u8FD9\u91CC\u4F1A\u81EA\u52A8\u6C47\u603B",
-        noTagDomain: "\u6807\u7B7E\u63D2\u4EF6\u672A\u542F\u7528\uFF0C\u6807\u7B7E\u76F8\u5173\u533A\u5757\u5DF2\u9690\u85CF"
+        colSites: "站点",
+        noStale: "没有陈旧站点",
+        noDup: "没有重复 URL",
+        noOrphan: "所有站点都已归档",
+        noEmpty: "没有空目录",
+        noData: "还没有站点。在「站点」页收藏后，这里会自动汇总",
+        noTagDomain: "标签插件未启用，标签相关区块已隐藏"
       },
       en: {
         range7: "7 days",
@@ -2551,8 +2551,8 @@ var require_stats_parts = __commonJS({
         { key: "kpi", className: "wbs-kpis" + (extraCls ? " " + extraCls : "") },
         h2(ch.Kpi, { label: t.sites, icon: "globe", value: totals.sites, hint: t.current, lang: m.lang }),
         h2(ch.Kpi, { label: t.bindable, icon: "link", value: totals.bindable, hint: ch.pct(rates.bindableRatio) + " " + t.ofTotal, lang: m.lang }),
-        h2(ch.Kpi, { label: t.tagged, icon: "tag", value: tagMissing ? "\u2014" : totals.tagged, hint: tagMissing ? t.noTagDomain : ch.pct(rates.tagCoverage) + " " + t.ofTotal, lang: m.lang }),
-        h2(ch.Kpi, { label: t.coverage, icon: "pie", value: tagMissing ? "\u2014" : ch.pct(rates.tagCoverage), hint: t.current, tone: tagMissing ? "" : "ok", lang: m.lang }),
+        h2(ch.Kpi, { label: t.tagged, icon: "tag", value: tagMissing ? "—" : totals.tagged, hint: tagMissing ? t.noTagDomain : ch.pct(rates.tagCoverage) + " " + t.ofTotal, lang: m.lang }),
+        h2(ch.Kpi, { label: t.coverage, icon: "pie", value: tagMissing ? "—" : ch.pct(rates.tagCoverage), hint: t.current, tone: tagMissing ? "" : "ok", lang: m.lang }),
         h2(ch.Kpi, { label: t.nodes, icon: "folder", value: totals.nodes, hint: t.current, lang: m.lang }),
         h2(ch.Kpi, { label: t.noLink, icon: "unlink", value: totals.noLink, hint: ch.pct(rates.linkCoverage) + " " + t.ofTotal, tone: totals.noLink > 0 ? "warn" : "", lang: m.lang }),
         h2(ch.Kpi, { label: t.multiLink, icon: "layers", value: totals.multiLink, hint: t.current, lang: m.lang }),
@@ -2581,7 +2581,7 @@ var require_stats_parts = __commonJS({
           legendBottom: !!spec.donutLegendBottom,
           aria: (b.links || []).map(function(x) {
             return x.label + " " + x.count;
-          }).join("\uFF0C")
+          }).join("，")
         })
       ));
       if (spec.fresh !== false) out.push(h2(
@@ -2656,12 +2656,12 @@ var require_stats_parts = __commonJS({
           empty: t.noDup,
           columns: colsOf([
             { key: "url", label: t.colUrl, render: function(r) {
-              return h2("span", { title: r.url }, String(r.url).slice(0, 46) + (String(r.url).length > 46 ? "\u2026" : ""));
+              return h2("span", { title: r.url }, String(r.url).slice(0, 46) + (String(r.url).length > 46 ? "…" : ""));
             } },
             { key: "sites", label: t.colSites, render: function(r) {
               return (r.sites || []).map(function(s) {
                 return s.name;
-              }).join("\u3001");
+              }).join("、");
             } }
           ], spec.cols && spec.cols.dup)
         })
@@ -3087,12 +3087,12 @@ var require_tree_pane = __commonJS({
 var require_dropdown_select = __commonJS({
   "wb-shared:dropdown-select"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adropdown-select \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：dropdown-select 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "dropdown-select")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 dropdown-select\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 dropdown-select，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["dropdown-select"];
@@ -3204,9 +3204,9 @@ var require_list_view = __commonJS({
                   }
                 }, s.tags.map(function(t) {
                   return h2("span", { className: "wbs-chip", key: t.id, title: t.name }, t.name);
-                })) : h2("span", { className: "wbs-muted" }, "\u2014")) : null,
-                full ? h2("td", { className: "wbs-muted wbs-c-create" }, s.createTime || "\u2014") : null,
-                h2("td", { className: "wbs-muted wbs-c-update" }, s.updateTime || "\u2014"),
+                })) : h2("span", { className: "wbs-muted" }, "—")) : null,
+                full ? h2("td", { className: "wbs-muted wbs-c-create" }, s.createTime || "—") : null,
+                h2("td", { className: "wbs-muted wbs-c-update" }, s.updateTime || "—"),
                 h2("td", null, p.renderActions(s))
               );
               if (!p.expandable || p.expandedId !== s.id) return row;
@@ -3255,7 +3255,7 @@ var require_list_view = __commonJS({
             p.onPageSize(Number(e.target.value));
           }
         }, [16, 30, 50].map(function(n) {
-          return h2("option", { key: n, value: n }, n + " / \u9875");
+          return h2("option", { key: n, value: n }, n + " / 页");
         }))
       );
     }
@@ -3281,12 +3281,12 @@ var require_list_view = __commonJS({
 var require_sticky_bar = __commonJS({
   "wb-shared:sticky-bar"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Asticky-bar \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：sticky-bar 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "sticky-bar")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 sticky-bar\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 sticky-bar，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["sticky-bar"];
@@ -3297,12 +3297,12 @@ var require_sticky_bar = __commonJS({
 var require_filter_checklist = __commonJS({
   "wb-shared:filter-checklist"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Afilter-checklist \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：filter-checklist 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "filter-checklist")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 filter-checklist\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 filter-checklist，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["filter-checklist"];
@@ -3313,12 +3313,12 @@ var require_filter_checklist = __commonJS({
 var require_clipboard = __commonJS({
   "wb-shared:clipboard"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aclipboard \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：clipboard 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "clipboard")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 clipboard\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 clipboard，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["clipboard"];
@@ -3422,12 +3422,12 @@ var require_more_panel = __commonJS({
                     "div",
                     { className: "wbs-linkrow-desc" },
                     l.isDefault ? h2(Icon2, { name: "star", size: 12 }) : null,
-                    h2("span", null, l.description || "\u2014")
+                    h2("span", null, l.description || "—")
                   ),
                   h2(
                     "div",
                     { className: "wbs-linkrow-url" },
-                    l.link ? h2("a", { href: l.link, target: "_blank", rel: "noreferrer noopener" }, l.link) : h2("span", { className: "wbs-muted" }, "\u2014"),
+                    l.link ? h2("a", { href: l.link, target: "_blank", rel: "noreferrer noopener" }, l.link) : h2("span", { className: "wbs-muted" }, "—"),
                     l.link ? h2("button", {
                       type: "button",
                       className: "wbs-btn sm",
@@ -3452,7 +3452,7 @@ var require_more_panel = __commonJS({
                 var label = (d.path || []).map(function(x) {
                   return x.name;
                 }).join(" / ");
-                return h2("div", { key: d.id }, h2(Icon2, { name: "folder", size: 12 }), h2("span", null, label || d.name || "\u2014"));
+                return h2("div", { key: d.id }, h2(Icon2, { name: "folder", size: 12 }), h2("span", null, label || d.name || "—"));
               })) : h2("div", { className: "wbs-muted" }, text(lang, "noDirs"))
             ),
             h2(Slot, {
@@ -3550,12 +3550,12 @@ var require_more_panel = __commonJS({
                   "div",
                   { className: "wbs-linkrow-desc" },
                   l.isDefault ? h2(Icon2, { name: "star", size: 12 }) : null,
-                  h2("span", null, l.description || "\u2014")
+                  h2("span", null, l.description || "—")
                 ),
                 h2(
                   "div",
                   { className: "wbs-linkrow-url" },
-                  l.link ? h2("a", { href: l.link, target: "_blank", rel: "noreferrer noopener" }, l.link) : h2("span", { className: "wbs-muted" }, "\u2014"),
+                  l.link ? h2("a", { href: l.link, target: "_blank", rel: "noreferrer noopener" }, l.link) : h2("span", { className: "wbs-muted" }, "—"),
                   l.link ? h2("button", {
                     type: "button",
                     className: "wbs-btn sm",
@@ -3611,7 +3611,7 @@ var require_more_panel = __commonJS({
               return h2(
                 "div",
                 { className: "wbs-linkrow-line", key: d.id },
-                h2("div", { className: "wbs-linkrow-desc" }, h2(Icon2, { name: "folder", size: 12 }), h2("span", null, label || d.name || "\u2014"))
+                h2("div", { className: "wbs-linkrow-desc" }, h2(Icon2, { name: "folder", size: 12 }), h2("span", null, label || d.name || "—"))
               );
             })
           );
@@ -3665,7 +3665,7 @@ var require_main_parts = __commonJS({
         { className: "wbs-actions" },
         h2("button", {
           className: "wbs-btn sm",
-          title: text(lang, "links") + " \xB7 " + String((s.siteLinks || []).length),
+          title: text(lang, "links") + " · " + String((s.siteLinks || []).length),
           "aria-label": text(lang, "links"),
           onClick: function() {
             toggle("links");
@@ -3673,7 +3673,7 @@ var require_main_parts = __commonJS({
         }, h2(Icon2, { name: "link", size: 12 })),
         h2("button", {
           className: "wbs-btn sm",
-          title: text(lang, "dirs") + " \xB7 " + String((s.dirs || []).length),
+          title: text(lang, "dirs") + " · " + String((s.dirs || []).length),
           "aria-label": text(lang, "dirs"),
           onClick: function() {
             toggle("dirs");
@@ -3731,9 +3731,9 @@ var require_main_parts = __commonJS({
                   "td",
                   null,
                   l.isDefault ? h2("span", { className: "wbs-def", title: text(lang, "default") }, h2(Icon2, { name: "star", size: 11 })) : null,
-                  l.description || "\u2014"
+                  l.description || "—"
                 ),
-                h2("td", null, l.link ? h2("a", { href: l.link, target: "_blank", rel: "noreferrer noopener" }, l.link) : "\u2014")
+                h2("td", null, l.link ? h2("a", { href: l.link, target: "_blank", rel: "noreferrer noopener" }, l.link) : "—")
               );
             }))
           ),
@@ -3908,13 +3908,13 @@ var require_shell_parts = __commonJS({
       if (!m.filtered) return null;
       var lang = m.lang;
       var bits = [];
-      if (m.textQuery) bits.push(text(lang, "search") + "\uFF1A" + m.textQuery);
-      if (m.tagFilter.length) bits.push(text(lang, "tagFilter") + " \xB7 " + m.tagFilter.length);
+      if (m.textQuery) bits.push(text(lang, "search") + "：" + m.textQuery);
+      if (m.tagFilter.length) bits.push(text(lang, "tagFilter") + " · " + m.tagFilter.length);
       return h2(
         "div",
         { className: "wbs-filtersum" },
         h2(Icon2, { name: "filter", size: 12 }),
-        h2("span", { className: "wbs-filtersum-text" }, bits.join(" \xB7 ")),
+        h2("span", { className: "wbs-filtersum-text" }, bits.join(" · ")),
         h2("button", { type: "button", className: "wbs-mini", onClick: m.clearFilter }, text(lang, "clearFilter"))
       );
     }
@@ -4291,12 +4291,12 @@ var require_filter_panel = __commonJS({
 var require_stepper = __commonJS({
   "wb-shared:stepper"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Astepper \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：stepper 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "stepper")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 stepper\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 stepper，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["stepper"];
@@ -4498,7 +4498,7 @@ var require_form_steps = __commonJS({
                   );
                 })
               ),
-              hh("div", { className: "wbs-note", style: { marginTop: 8 } }, "\u7AD9\u70B9\u53EF\u540C\u65F6\u6302\u5728\u591A\u4E2A\u76EE\u5F55\u4E0B\uFF1B\u5217\u8868\u53EA\u663E\u793A\u76F4\u63A5\u6302\u5728\u8BE5\u76EE\u5F55\u7684\u7AD9\u70B9\uFF0C\u4E0D\u542B\u5B50\u76EE\u5F55\u3002")
+              hh("div", { className: "wbs-note", style: { marginTop: 8 } }, "站点可同时挂在多个目录下；列表只显示直接挂在该目录的站点，不含子目录。")
             );
           },
           validate: function() {
@@ -4524,7 +4524,7 @@ var require_form_steps = __commonJS({
                     m.toggleTag(t);
                   }, title: text(lang, "remove") }, hh(Icon2, { name: "x", size: 12 }))
                 );
-              })) : hh("div", { className: "wbs-note" }, "\u6682\u672A\u9009\u62E9\u6807\u7B7E"),
+              })) : hh("div", { className: "wbs-note" }, "暂未选择标签"),
               hh(
                 "div",
                 { className: "wbs-tagsearch", style: { marginTop: 10 } },
@@ -4551,7 +4551,7 @@ var require_form_steps = __commonJS({
                   hh("span", null, t.name)
                 );
               }) : hh("div", { className: "wbs-note", style: { padding: 6 } }, text(lang, "noTags"))),
-              hh("div", { className: "wbs-note", style: { marginTop: 8 } }, "\u6807\u7B7E\u7531\u6807\u7B7E\u5B50\u63D2\u4EF6\u63D0\u4F9B\uFF0C\u53EF\u591A\u9009\u3002")
+              hh("div", { className: "wbs-note", style: { marginTop: 8 } }, "标签由标签子插件提供，可多选。")
             );
           },
           validate: function() {
@@ -4890,12 +4890,12 @@ var require_form_panel = __commonJS({
 var require_quick_menu = __commonJS({
   "wb-shared:quick-menu"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aquick-menu \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：quick-menu 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "quick-menu")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 quick-menu\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 quick-menu，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["quick-menu"];
@@ -5209,7 +5209,7 @@ var require_site_card = __commonJS({
             target: "_blank",
             rel: "noreferrer noopener",
             title: text(lang, "openLink"),
-            "aria-label": text(lang, "openLink") + "\uFF1A" + s.siteName,
+            "aria-label": text(lang, "openLink") + "：" + s.siteName,
             onClick: function(e) {
               if (e && e.stopPropagation) e.stopPropagation();
             }
@@ -5223,7 +5223,7 @@ var require_site_card = __commonJS({
             return h2(
               React2.Fragment,
               { key: i },
-              i > 0 ? h2("span", { className: "wbs-sitecard-sep", "aria-hidden": "true" }, "\u203A") : null,
+              i > 0 ? h2("span", { className: "wbs-sitecard-sep", "aria-hidden": "true" }, "›") : null,
               h2("span", null, name)
             );
           }) : h2("span", { className: "wbs-sitecard-nofolder" }, text(lang, "noFolder")),
@@ -5237,7 +5237,7 @@ var require_site_card = __commonJS({
             { className: "wbs-sitecard-tags" },
             tags.badges,
             tags.extra,
-            !tags.badges.length && !tags.extra ? h2("span", { className: "wbs-sitecard-tag none" }, text(lang, "tagCol") + " \u2014") : null
+            !tags.badges.length && !tags.extra ? h2("span", { className: "wbs-sitecard-tag none" }, text(lang, "tagCol") + " —") : null
           ),
           h2(
             "span",
@@ -5463,7 +5463,7 @@ var require_modals = __commonJS({
             className: "wbs-input",
             value: name,
             autoFocus: true,
-            placeholder: "\u672A\u547D\u540D",
+            placeholder: "未命名",
             onChange: function(e) {
               setName(e.target.value);
             },
@@ -5481,7 +5481,7 @@ var require_modals = __commonJS({
             "button",
             { className: "wbs-btn primary" + (isDelete ? " danger" : ""), disabled: saving, onClick: submit },
             h2(Icon2, { name: isDelete ? "trash" : dlg.mode === "rename" ? "check" : "plus", size: 13 }),
-            saving ? "\u2026" : isDelete ? text(lang, "confirm") : dlg.mode === "rename" ? text(lang, "save") : text(lang, "create")
+            saving ? "…" : isDelete ? text(lang, "confirm") : dlg.mode === "rename" ? text(lang, "save") : text(lang, "create")
           )
         )
       );
@@ -5520,7 +5520,7 @@ var require_modals = __commonJS({
           { className: "wbs-formfoot" },
           h2("div", { className: "wbs-grow" }),
           h2("button", { className: "wbs-btn", disabled: saving, onClick: props.onClose }, text(lang, "cancel")),
-          h2("button", { className: "wbs-btn danger", disabled: saving, onClick: submit }, h2(Icon2, { name: "trash", size: 13 }), saving ? "\u2026" : text(lang, "confirm"))
+          h2("button", { className: "wbs-btn danger", disabled: saving, onClick: submit }, h2(Icon2, { name: "trash", size: 13 }), saving ? "…" : text(lang, "confirm"))
         )
       );
     }
@@ -6124,7 +6124,7 @@ var require_sites_state = __commonJS({
           store: panels,
           lang,
           currentLabel: (current.path || []).length ? current.path[current.path.length - 1].name : text(lang, "all"),
-          filterLabel: [textQuery ? text(lang, "search") : "", tagFilter.length ? String(tagFilter.length) : ""].filter(Boolean).join(" \xB7 "),
+          filterLabel: [textQuery ? text(lang, "search") : "", tagFilter.length ? String(tagFilter.length) : ""].filter(Boolean).join(" · "),
           selectedCount: selectedIds.length,
           onCreate: openCreate,
           onTree: openDirs,
@@ -6450,12 +6450,12 @@ var require_shell_wide = __commonJS({
 var require_gestures = __commonJS({
   "wb-shared:gestures"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Agestures \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：gestures 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "gestures")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 gestures\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 gestures，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["gestures"];
@@ -6851,12 +6851,12 @@ var require_sites_body = __commonJS({
 var require_inject_styles = __commonJS({
   "wb-shared:inject-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Ainject-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：inject-styles 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "inject-styles")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 inject-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 inject-styles，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["inject-styles"];
@@ -6867,12 +6867,12 @@ var require_inject_styles = __commonJS({
 var require_filter_checklist_styles = __commonJS({
   "wb-shared:filter-checklist-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Afilter-checklist-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：filter-checklist-styles 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "filter-checklist-styles")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 filter-checklist-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 filter-checklist-styles，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["filter-checklist-styles"];
@@ -6883,12 +6883,12 @@ var require_filter_checklist_styles = __commonJS({
 var require_client_base_styles = __commonJS({
   "wb-shared:client-base-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aclient-base-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：client-base-styles 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "client-base-styles")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 client-base-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 client-base-styles，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["client-base-styles"];
@@ -6899,12 +6899,12 @@ var require_client_base_styles = __commonJS({
 var require_date_picker_styles = __commonJS({
   "wb-shared:date-picker-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adate-picker-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：date-picker-styles 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "date-picker-styles")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 date-picker-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 date-picker-styles，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["date-picker-styles"];
@@ -6915,12 +6915,12 @@ var require_date_picker_styles = __commonJS({
 var require_disclosure_styles = __commonJS({
   "wb-shared:disclosure-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adisclosure-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：disclosure-styles 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "disclosure-styles")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 disclosure-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 disclosure-styles，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["disclosure-styles"];
@@ -7387,7 +7387,7 @@ var staged = require_staged_dialog();
 (function() {
   var host = window.__WB_HOST__;
   if (!host) {
-    console.error("[wb-addon-sites] \u7F3A\u5C11 window.__WB_HOST__\uFF0C\u65E0\u6CD5\u6CE8\u518C\u7AD9\u70B9\u89C6\u56FE");
+    console.error("[wb-addon-sites] 缺少 window.__WB_HOST__，无法注册站点视图");
     module.exports = { name: "dsh-workbench-sites", inject: [], apply: function() {
     } };
     return;
@@ -7419,7 +7419,7 @@ var staged = require_staged_dialog();
       {
         id: "stats",
         icon: tabIcon("chart"),
-        title: { zh: "\u7EDF\u8BA1", en: "Stats" },
+        title: { zh: "统计", en: "Stats" },
         component: SitesStatsWide,
         // 四档四种真实结构：宽档 12 列；中档 KPI 两列、卡片整宽、表格裁列；
         // 窄档单列且把表格换成折叠清单；短屏档砍趋势、图表成对。窄档在前、short 在后，
@@ -7433,7 +7433,7 @@ var staged = require_staged_dialog();
       {
         id: "sites",
         icon: tabIcon("globe"),
-        title: { zh: "\u8BB0\u5F55", en: "Records" },
+        title: { zh: "记录", en: "Records" },
         component: SitesWide,
         display: [
           // 声明按宽度降序：同分时后写者胜，narrow 必须放最后，390 宽才会选到它。

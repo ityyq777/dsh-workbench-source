@@ -44,59 +44,59 @@ var require_narrow_locale = __commonJS({
   "packages/shell/client/automation/shells/narrow-locale.cjs"(exports2, module2) {
     "use strict";
     var ZH = {
-      "auto_narrow_more": "\u66F4\u591A",
-      "auto_narrow_tabs": "\u9875\u9762",
-      "auto_narrow_moreActions": "\u66F4\u591A\u64CD\u4F5C",
-      "auto_narrow_filter": "\u7B5B\u9009",
-      "auto_narrow_failedOnly": "\u53EA\u770B\u5931\u8D25",
-      "auto_narrow_groupOn": "\u5DF2\u542F\u7528",
-      "auto_narrow_groupOff": "\u5DF2\u505C\u7528",
-      "auto_narrow_toggleSaving": "\u6B63\u5728\u4FDD\u5B58\u2026",
-      "auto_narrow_toggleFailed": "\u542F\u505C\u5931\u8D25\uFF0C\u5DF2\u6062\u590D\u539F\u72B6\u6001\uFF1A{reason}",
-      "auto_narrow_next": "\u4E0B\u6B21 {when}",
-      "auto_narrow_nextNone": "\u6682\u65E0\u8BA1\u5212",
-      "auto_narrow_last": "\u4E0A\u6B21{status} {when}",
-      "auto_narrow_never": "\u4ECE\u672A\u8FD0\u884C",
-      "auto_narrow_running": "\u8FD0\u884C\u4E2D",
-      "auto_narrow_runInput": "\u8F93\u5165\uFF08\u89E6\u53D1\u4E0E\u65F6\u95F4\uFF09",
-      "auto_narrow_runOutput": "\u8F93\u51FA",
-      "auto_narrow_historyTitle": "\u8FD0\u884C\u5386\u53F2",
-      "auto_narrow_permsTitle": "\u53EF\u7528\u4E0E\u7981\u7528\u52A8\u4F5C",
-      "auto_narrow_permsAllowed": "\u5141\u8BB8",
-      "auto_narrow_permsDenied": "\u7981\u6B62",
-      "auto_narrow_templatesTitle": "\u4ECE\u6A21\u677F\u65B0\u5EFA",
-      "auto_narrow_templatesHint": "\u9009\u4E00\u6761\u793A\u4F8B\uFF0C\u518D\u6309\u9700\u4FEE\u6539\u3002",
-      "auto_narrow_deleteTitle": "\u5220\u9664\u89C4\u5219",
-      "auto_narrow_deleteBody": "\u5220\u9664\u540E\u8FD0\u884C\u8BB0\u5F55\u4FDD\u7559\uFF0C\u4F46\u4E0D\u4F1A\u518D\u89E6\u53D1\uFF1A{name}",
-      "auto_narrow_step": "\u7B2C {n}/4 \u6B65",
-      "auto_narrow_stepTrigger": "\u89E6\u53D1",
-      "auto_narrow_stepCondition": "\u6761\u4EF6",
-      "auto_narrow_stepAction": "\u52A8\u4F5C",
-      "auto_narrow_stepReview": "\u590D\u6838",
-      "auto_narrow_reviewHint": "\u786E\u8BA4\u4EE5\u4E0A\u56DB\u6BB5\uFF0C\u518D\u4FDD\u5B58\u3002",
-      "auto_narrow_reviewMode": "\u6267\u884C\u65B9\u5F0F",
-      "auto_narrow_reviewState": "\u72B6\u6001",
-      "auto_narrow_reviewTrigger": "\u89E6\u53D1",
-      "auto_narrow_reviewAction": "\u52A8\u4F5C",
-      "auto_narrow_qRunning": "\u6B63\u5728\u8FD0\u884C",
-      "auto_narrow_qRunningNone": "\u5F53\u524D\u6CA1\u6709\u89C4\u5219\u5728\u8DD1",
-      "auto_narrow_qToday": "\u4ECA\u5929\u6210\u529F / \u5931\u8D25",
-      "auto_narrow_qNext": "\u4E0B\u4E00\u6B21\u8FD0\u884C",
-      "auto_narrow_recent": "\u6700\u8FD1 5 \u6761\u8FD0\u884C",
-      "auto_narrow_failing": "\u5931\u8D25\u7684\u89C4\u5219",
-      "auto_narrow_overviewAll": "\u5168\u90E8\u89C4\u5219",
-      "auto_narrow_todayAt": "\u4ECA\u5929 {time}",
-      "auto_narrow_tomorrowAt": "\u660E\u5929 {time}",
-      "auto_narrow_copy": "\u590D\u5236\u89C4\u5219",
-      "auto_narrow_openRuns": "\u8FD0\u884C\u8BB0\u5F55",
-      "auto_narrow_emptyList": "\u8FD8\u6CA1\u6709\u89C4\u5219",
-      "auto_narrow_emptyListBody": "\u4ECE\u5E95\u6761\u65B0\u5EFA\u4E00\u6761\uFF1A\u5B9A\u65F6\u3001\u57DF\u4E8B\u4EF6\u6216\u624B\u52A8\u89E6\u53D1\u3002",
-      "auto_narrow_lockedBody": "\u5141\u8BB8\u6E05\u5355\u4E3A\u7A7A\uFF0C\u53EA\u80FD\u67E5\u770B\u5DF2\u5B58\u5728\u7684\u89C4\u5219\u3002\u5148\u53BB\u8BBE\u7F6E\u91CC\u5141\u8BB8\u4E00\u4E2A\u52A8\u4F5C\u3002",
-      "auto_narrow_settingsSave": "\u4FDD\u5B58\u8BBE\u7F6E",
-      "auto_narrow_back": "\u8FD4\u56DE",
-      "auto_narrow_stepPrompt": "\u63D0\u793A\u8BCD",
-      "auto_narrow_stepTarget": "\u6295\u9012\u76EE\u6807",
-      "auto_narrow_copyName": "{name}\uFF08\u526F\u672C\uFF09"
+      "auto_narrow_more": "更多",
+      "auto_narrow_tabs": "页面",
+      "auto_narrow_moreActions": "更多操作",
+      "auto_narrow_filter": "筛选",
+      "auto_narrow_failedOnly": "只看失败",
+      "auto_narrow_groupOn": "已启用",
+      "auto_narrow_groupOff": "已停用",
+      "auto_narrow_toggleSaving": "正在保存…",
+      "auto_narrow_toggleFailed": "启停失败，已恢复原状态：{reason}",
+      "auto_narrow_next": "下次 {when}",
+      "auto_narrow_nextNone": "暂无计划",
+      "auto_narrow_last": "上次{status} {when}",
+      "auto_narrow_never": "从未运行",
+      "auto_narrow_running": "运行中",
+      "auto_narrow_runInput": "输入（触发与时间）",
+      "auto_narrow_runOutput": "输出",
+      "auto_narrow_historyTitle": "运行历史",
+      "auto_narrow_permsTitle": "可用与禁用动作",
+      "auto_narrow_permsAllowed": "允许",
+      "auto_narrow_permsDenied": "禁止",
+      "auto_narrow_templatesTitle": "从模板新建",
+      "auto_narrow_templatesHint": "选一条示例，再按需修改。",
+      "auto_narrow_deleteTitle": "删除规则",
+      "auto_narrow_deleteBody": "删除后运行记录保留，但不会再触发：{name}",
+      "auto_narrow_step": "第 {n}/4 步",
+      "auto_narrow_stepTrigger": "触发",
+      "auto_narrow_stepCondition": "条件",
+      "auto_narrow_stepAction": "动作",
+      "auto_narrow_stepReview": "复核",
+      "auto_narrow_reviewHint": "确认以上四段，再保存。",
+      "auto_narrow_reviewMode": "执行方式",
+      "auto_narrow_reviewState": "状态",
+      "auto_narrow_reviewTrigger": "触发",
+      "auto_narrow_reviewAction": "动作",
+      "auto_narrow_qRunning": "正在运行",
+      "auto_narrow_qRunningNone": "当前没有规则在跑",
+      "auto_narrow_qToday": "今天成功 / 失败",
+      "auto_narrow_qNext": "下一次运行",
+      "auto_narrow_recent": "最近 5 条运行",
+      "auto_narrow_failing": "失败的规则",
+      "auto_narrow_overviewAll": "全部规则",
+      "auto_narrow_todayAt": "今天 {time}",
+      "auto_narrow_tomorrowAt": "明天 {time}",
+      "auto_narrow_copy": "复制规则",
+      "auto_narrow_openRuns": "运行记录",
+      "auto_narrow_emptyList": "还没有规则",
+      "auto_narrow_emptyListBody": "从底条新建一条：定时、域事件或手动触发。",
+      "auto_narrow_lockedBody": "允许清单为空，只能查看已存在的规则。先去设置里允许一个动作。",
+      "auto_narrow_settingsSave": "保存设置",
+      "auto_narrow_back": "返回",
+      "auto_narrow_stepPrompt": "提示词",
+      "auto_narrow_stepTarget": "投递目标",
+      "auto_narrow_copyName": "{name}（副本）"
     };
     var EN = {
       "auto_narrow_more": "More",
@@ -106,7 +106,7 @@ var require_narrow_locale = __commonJS({
       "auto_narrow_failedOnly": "Failed only",
       "auto_narrow_groupOn": "Enabled",
       "auto_narrow_groupOff": "Paused",
-      "auto_narrow_toggleSaving": "Saving\u2026",
+      "auto_narrow_toggleSaving": "Saving…",
       "auto_narrow_toggleFailed": "Couldn't switch it; reverted: {reason}",
       "auto_narrow_next": "Next {when}",
       "auto_narrow_nextNone": "Not scheduled",
@@ -163,309 +163,297 @@ var require_locale = __commonJS({
     "use strict";
     var DICT = {
       zh: {
-        "auto_common_save": "\u4FDD\u5B58",
-        "auto_common_cancel": "\u53D6\u6D88",
-        "auto_common_close": "\u5173\u95ED",
-        "auto_common_next": "\u4E0B\u4E00\u6B65",
-        "auto_common_back": "\u4E0A\u4E00\u6B65",
-        "auto_common_more": "\u52A0\u8F7D\u66F4\u65E9\u7684\u8BB0\u5F55",
-        "auto_common_refresh": "\u5237\u65B0",
-        "auto_common_retry": "\u91CD\u8BD5",
-        "auto_common_delete": "\u5220\u9664",
-        "auto_common_edit": "\u7F16\u8F91",
-        "auto_common_create": "\u65B0\u5EFA\u89C4\u5219",
-        "auto_common_createShort": "\u65B0\u5EFA",
-        "auto_common_run": "\u7ACB\u5373\u8FD0\u884C",
-        "auto_common_enable": "\u542F\u7528",
-        "auto_common_disable": "\u505C\u7528",
-        "auto_common_search": "\u641C\u7D22",
-        "auto_common_clear": "\u6E05\u9664",
-        "auto_common_all": "\u5168\u90E8",
-        "auto_common_loading": "\u52A0\u8F7D\u4E2D\u2026",
-        "auto_common_none": "\u2014",
-        "auto_common_saved": "\u5DF2\u4FDD\u5B58",
-        "auto_rules_title": "\u89C4\u5219",
-        "auto_rules_subtitle": "\u5B9A\u65F6\u3001\u57DF\u4E8B\u4EF6\u6216\u624B\u52A8\u89E6\u53D1\uFF1B\u53EA\u8C03\u7528\u767D\u540D\u5355 action\uFF1B\u6BCF\u89C4\u5219\u6BCF\u5C0F\u65F6\u9650\u9891\u3001\u5168\u5C40\u5E76\u53D1 2\u3002",
-        "auto_rules_searchPh": "\u641C\u7D22\u540D\u79F0\u6216 action",
-        "auto_rules_filterStatus": "\u72B6\u6001",
-        "auto_rules_filterTrigger": "\u89E6\u53D1\u65B9\u5F0F",
-        "auto_rules_filterOrigin": "\u6765\u6E90",
-        "auto_rules_col_origin": "\u6765\u6E90",
-        "auto_rules_origin_user": "\u7528\u6237\u81EA\u5B9A\u4E49",
-        "auto_rules_origin_plugin": "\u63D2\u4EF6\u5185\u7F6E",
-        "auto_rules_origin_state_active": "\u7531\u63D2\u4EF6\u58F0\u660E\uFF0C\u968F\u63D2\u4EF6\u5347\u7EA7",
-        "auto_rules_origin_state_updated": "\u5185\u7F6E\u89C4\u5219\u5DF2\u66F4\u65B0",
-        "auto_rules_origin_state_stale": "\u63D2\u4EF6\u5DF2\u4E0D\u518D\u58F0\u660E",
-        "auto_rules_origin_state_uninstalled": "\u63D2\u4EF6\u5DF2\u5378\u8F7D",
-        "auto_rules_builtinLocked": "\u5185\u7F6E\u89C4\u5219\u7531\u63D2\u4EF6\u58F0\u660E\uFF1A\u4E0D\u80FD\u5220\u9664\uFF0C\u4E5F\u4E0D\u80FD\u6539\u89E6\u53D1\u4E0E action\uFF1B\u53EF\u505C\u7528\u6216\u6309\u58F0\u660E\u6539\u53C2\u6570",
-        "auto_rules_triggerCol": "\u89E6\u53D1",
-        "auto_rules_status_on": "\u542F\u7528",
-        "auto_rules_status_off": "\u505C\u7528",
-        "auto_rules_col_name": "\u540D\u79F0",
-        "auto_rules_col_trigger": "\u89E6\u53D1\u65B9\u5F0F",
-        "auto_rules_col_action": "\u6267\u884C Action",
-        "auto_rules_col_status": "\u72B6\u6001",
-        "auto_rules_col_lastRun": "\u4E0A\u6B21\u8FD0\u884C",
-        "auto_rules_col_ops": "\u64CD\u4F5C",
-        "auto_rules_empty_title": "\u8FD8\u6CA1\u6709\u89C4\u5219",
-        "auto_rules_empty_body": "\u521B\u5EFA\u4E00\u6761\u89C4\u5219\uFF0C\u628A\u5B9A\u65F6\u6216\u57DF\u4E8B\u4EF6\u63A5\u5230\u767D\u540D\u5355 action \u4E0A\u3002",
-        "auto_rules_empty_backup": "\u89C4\u5219\u53EF\u4EE5\u968F\u5907\u4EFD\u5BFC\u5165\u5BFC\u51FA\uFF1B\u8FD0\u884C\u8BB0\u5F55\u53EA\u4FDD\u7559\u5728\u672C\u673A\u3002",
-        "auto_rules_empty_filtered": "\u6CA1\u6709\u5339\u914D\u7684\u89C4\u5219",
-        "auto_rules_empty_filteredBody": "\u6362\u4E2A\u5173\u952E\u8BCD\uFF0C\u6216\u6E05\u9664\u8FC7\u6EE4\u6761\u4EF6\u3002",
-        "auto_rules_empty_noActionTitle": "\u8FD8\u6CA1\u6709\u542F\u7528\u4EFB\u4F55 action",
-        "auto_rules_empty_noActionBody": "\u81EA\u52A8\u5316\u9ED8\u8BA4\u4E0D\u5141\u8BB8\u8C03\u7528\u4EFB\u4F55 action\u3002\u5148\u5230\u8BBE\u7F6E\u9875\u52FE\u9009\u9700\u8981\u7684 action\uFF0C\u518D\u521B\u5EFA\u89C4\u5219\u3002",
-        "auto_rules_empty_noActionCta": "\u53BB\u8BBE\u7F6E",
-        "auto_rules_empty_noActionHint": "\u52FE\u9009\u540E\u7ACB\u5373\u751F\u6548\uFF0C\u4E0D\u9700\u8981\u91CD\u542F\u3002",
-        "auto_rules_actionDisabled": "\u672A\u542F\u7528",
-        "auto_rules_confirm_delete": "\u5220\u9664\u89C4\u5219\u300C{name}\u300D\uFF1F\u5220\u9664\u540E\u4E0D\u53EF\u6062\u590D\u3002",
-        "auto_rules_running": "\u8FD0\u884C\u4E2D\u2026",
-        "auto_rules_exec_mode": "\u6267\u884C\u65B9\u5F0F",
-        "auto_rules_exec_action": "\u8C03\u7528 Action",
-        "auto_rules_exec_agent": "\u4EA4\u7ED9 AI",
-        "auto_rules_agentAction": "\u4EA4\u7ED9 AI \u6267\u884C",
-        "auto_rules_schedule_active": "\u8FD0\u884C\u4E2D",
-        "auto_rules_schedule_paused": "\u5DF2\u6682\u505C",
-        "auto_rules_schedule_ended": "\u5DF2\u7ED3\u675F",
-        "auto_rules_schedule_missing": "\u5BBF\u4E3B\u4EFB\u52A1\u5DF2\u5220\u9664",
-        "auto_rules_lastDelivery": "\u4E0A\u6B21\u6295\u9012",
-        "auto_rules_history": "\u6295\u9012\u5386\u53F2",
-        "auto_rules_agentOffline": "\u5F53\u524D\u5BBF\u4E3B\u6CA1\u6709\u52A0\u8F7D\u300C\u81EA\u52A8\u5316\u4EFB\u52A1\u300D\u670D\u52A1\uFF0CAI \u89C4\u5219\u6682\u65F6\u53EA\u80FD\u67E5\u770B\uFF0C\u4E0D\u80FD\u521B\u5EFA\u6216\u4FEE\u6539\u3002",
-        "auto_rules_orphans": "\u5BBF\u4E3B\u91CC\u8FD8\u6709 {n} \u4E2A\u81EA\u52A8\u5316\u4EFB\u52A1\u6CA1\u6709\u7EB3\u5165\u5DE5\u4F5C\u53F0\u89C4\u5219\uFF0C\u53EF\u5728\u300C\u81EA\u52A8\u5316\u4EFB\u52A1\u300D\u9762\u677F\u7BA1\u7406\u3002",
-        "auto_trigger_interval": "\u95F4\u9694",
-        "auto_trigger_dailyAt": "\u6BCF\u5929",
-        "auto_trigger_event": "\u4E8B\u4EF6",
-        "auto_trigger_manual": "\u624B\u52A8",
-        "auto_trigger_interval_text": "\u6BCF {n} \u5206\u949F",
-        "auto_trigger_interval_textSeconds": "\u6BCF {n} \u79D2",
-        "auto_trigger_interval_textHours": "\u6BCF {n} \u5C0F\u65F6",
-        "auto_trigger_daily_text": "\u6BCF\u5929 {time}\uFF08{tz}\uFF09",
-        "auto_trigger_event_text": "\u4E8B\u4EF6 {domain}/{event}",
-        "auto_trigger_schedule": "\u8BA1\u5212",
-        "auto_trigger_manual_text": "\u624B\u52A8\u89E6\u53D1",
-        "auto_trigger_every": "\u6BCF",
-        "auto_trigger_minutes": "\u5206\u949F",
-        "auto_trigger_hours": "\u5C0F\u65F6",
-        "auto_trigger_intervalHint": "1\u201310080 \u5206\u949F\uFF1B\u5C0F\u65F6\u6309 \xD760 \u6298\u7B97\u3002",
-        "auto_trigger_time": "\u65F6\u95F4\uFF08HH:MM\uFF09",
-        "auto_trigger_tz": "\u65F6\u533A",
-        "auto_trigger_weekdays": "\u661F\u671F",
-        "auto_trigger_weekdaysHint": "\u5168\u4E0D\u9009\u8868\u793A\u6BCF\u5929\uFF1B1=\u5468\u4E00 \u2026 7=\u5468\u65E5\u3002",
-        "auto_trigger_wd_1": "\u4E00",
-        "auto_trigger_wd_2": "\u4E8C",
-        "auto_trigger_wd_3": "\u4E09",
-        "auto_trigger_wd_4": "\u56DB",
-        "auto_trigger_wd_5": "\u4E94",
-        "auto_trigger_wd_6": "\u516D",
-        "auto_trigger_wd_7": "\u65E5",
-        "auto_trigger_domain": "\u57DF id",
-        "auto_trigger_eventName": "\u4E8B\u4EF6\u540D",
-        "auto_trigger_eventHint": "\u5E38\u7528\uFF1Awb-addon-connector / wb-addon-message / wb-addon-tasks\u3002",
-        "auto_trigger_manualHint": "\u53EA\u5728\u89C4\u5219\u9875\u70B9\u300C\u8FD0\u884C\u300D\u6216\u7531\u811A\u672C\u624B\u52A8\u89E6\u53D1\u65F6\u6267\u884C\u3002",
-        "auto_editor_newTitle": "\u65B0\u5EFA\u89C4\u5219",
-        "auto_editor_editTitle": "\u7F16\u8F91\u89C4\u5219",
-        "auto_editor_section_basic": "\u57FA\u672C\u4FE1\u606F",
-        "auto_editor_section_trigger": "\u89E6\u53D1",
-        "auto_editor_section_run": "\u6267\u884C",
-        "auto_editor_section_condition": "\u6761\u4EF6\uFF08\u53EF\u9009\uFF09",
-        "auto_editor_name": "\u540D\u79F0",
-        "auto_editor_namePh": "\u4F8B\u5982\uFF1A\u6BCF\u65E5\u6D88\u606F\u6C47\u603B",
-        "auto_editor_nameRequired": "\u540D\u79F0\u4E0D\u80FD\u4E3A\u7A7A",
-        "auto_editor_enabled": "\u542F\u7528",
+        "auto_common_save": "保存",
+        "auto_common_cancel": "取消",
+        "auto_common_close": "关闭",
+        "auto_common_next": "下一步",
+        "auto_common_back": "上一步",
+        "auto_common_more": "加载更早的记录",
+        "auto_common_refresh": "刷新",
+        "auto_common_retry": "重试",
+        "auto_common_delete": "删除",
+        "auto_common_edit": "编辑",
+        "auto_common_create": "新建规则",
+        "auto_common_createShort": "新建",
+        "auto_common_run": "立即运行",
+        "auto_common_enable": "启用",
+        "auto_common_disable": "停用",
+        "auto_common_search": "搜索",
+        "auto_common_clear": "清除",
+        "auto_common_all": "全部",
+        "auto_common_loading": "加载中…",
+        "auto_common_none": "—",
+        "auto_common_saved": "已保存",
+        "auto_rules_title": "规则",
+        "auto_rules_subtitle": "定时、域事件或手动触发；只调用白名单 action；每规则每小时限频、全局并发 2。",
+        "auto_rules_searchPh": "搜索名称或 action",
+        "auto_rules_filterStatus": "状态",
+        "auto_rules_filterTrigger": "触发方式",
+        "auto_rules_filterOrigin": "来源",
+        "auto_rules_col_origin": "来源",
+        "auto_rules_origin_user": "用户自定义",
+        "auto_rules_origin_plugin": "插件内置",
+        "auto_rules_origin_state_active": "由插件声明，随插件升级",
+        "auto_rules_origin_state_updated": "内置规则已更新",
+        "auto_rules_origin_state_stale": "插件已不再声明",
+        "auto_rules_origin_state_uninstalled": "插件已卸载",
+        "auto_rules_builtinLocked": "内置规则由插件声明：不能删除，也不能改触发与 action；可停用或按声明改参数",
+        "auto_rules_triggerCol": "触发",
+        "auto_rules_status_on": "启用",
+        "auto_rules_status_off": "停用",
+        "auto_rules_col_name": "名称",
+        "auto_rules_col_trigger": "触发方式",
+        "auto_rules_col_action": "执行 Action",
+        "auto_rules_col_status": "状态",
+        "auto_rules_col_lastRun": "上次运行",
+        "auto_rules_col_ops": "操作",
+        "auto_rules_empty_title": "还没有规则",
+        "auto_rules_empty_body": "创建一条规则，把定时或域事件接到白名单 action 上。",
+        "auto_rules_empty_backup": "规则可以随备份导入导出；运行记录只保留在本机。",
+        "auto_rules_empty_filtered": "没有匹配的规则",
+        "auto_rules_empty_filteredBody": "换个关键词，或清除过滤条件。",
+        "auto_rules_empty_noActionTitle": "当前没有可调用的 action",
+        "auto_rules_empty_noActionBody": "规则自动化以 plugin 来源调用 action，只能调用 plugin 来源已开启的 action；先到顶栏「Action 权限」页打开来源，再回来创建规则。",
+        "auto_rules_empty_noActionHint": "来源权限改动立即生效，不需要重启。",
+        "auto_rules_actionDisabled": "当前不可调用",
+        "auto_rules_confirm_delete": "删除规则「{name}」？删除后不可恢复。",
+        "auto_rules_running": "运行中…",
+        "auto_rules_exec_mode": "执行方式",
+        "auto_rules_exec_action": "调用 Action",
+        "auto_rules_exec_agent": "交给 AI",
+        "auto_rules_agentAction": "交给 AI 执行",
+        "auto_rules_schedule_active": "运行中",
+        "auto_rules_schedule_paused": "已暂停",
+        "auto_rules_schedule_ended": "已结束",
+        "auto_rules_schedule_missing": "宿主任务已删除",
+        "auto_rules_lastDelivery": "上次投递",
+        "auto_rules_history": "投递历史",
+        "auto_rules_agentOffline": "当前宿主没有加载「自动化任务」服务，AI 规则暂时只能查看，不能创建或修改。",
+        "auto_rules_orphans": "宿主里还有 {n} 个自动化任务没有纳入工作台规则，可在「自动化任务」面板管理。",
+        "auto_trigger_interval": "间隔",
+        "auto_trigger_dailyAt": "每天",
+        "auto_trigger_event": "事件",
+        "auto_trigger_manual": "手动",
+        "auto_trigger_interval_text": "每 {n} 分钟",
+        "auto_trigger_interval_textSeconds": "每 {n} 秒",
+        "auto_trigger_interval_textHours": "每 {n} 小时",
+        "auto_trigger_daily_text": "每天 {time}（{tz}）",
+        "auto_trigger_event_text": "事件 {domain}/{event}",
+        "auto_trigger_schedule": "计划",
+        "auto_trigger_manual_text": "手动触发",
+        "auto_trigger_every": "每",
+        "auto_trigger_minutes": "分钟",
+        "auto_trigger_hours": "小时",
+        "auto_trigger_intervalHint": "1–10080 分钟；小时按 ×60 折算。",
+        "auto_trigger_time": "时间（HH:MM）",
+        "auto_trigger_tz": "时区",
+        "auto_trigger_weekdays": "星期",
+        "auto_trigger_weekdaysHint": "全不选表示每天；1=周一 … 7=周日。",
+        "auto_trigger_wd_1": "一",
+        "auto_trigger_wd_2": "二",
+        "auto_trigger_wd_3": "三",
+        "auto_trigger_wd_4": "四",
+        "auto_trigger_wd_5": "五",
+        "auto_trigger_wd_6": "六",
+        "auto_trigger_wd_7": "日",
+        "auto_trigger_domain": "域 id",
+        "auto_trigger_eventName": "事件名",
+        "auto_trigger_eventHint": "常用：wb-addon-connector / wb-addon-message / wb-addon-tasks。",
+        "auto_trigger_manualHint": "只在规则页点「运行」或由脚本手动触发时执行。",
+        "auto_editor_newTitle": "新建规则",
+        "auto_editor_editTitle": "编辑规则",
+        "auto_editor_section_basic": "基本信息",
+        "auto_editor_section_trigger": "触发",
+        "auto_editor_section_run": "执行",
+        "auto_editor_section_condition": "条件（可选）",
+        "auto_editor_name": "名称",
+        "auto_editor_namePh": "例如：每日消息汇总",
+        "auto_editor_nameRequired": "名称不能为空",
+        "auto_editor_enabled": "启用",
         "auto_editor_action": "Action",
-        "auto_editor_actionRequired": "\u8BF7\u9009\u62E9\u4E00\u4E2A action",
-        "auto_editor_noActions": "\u672A\u542F\u7528\u4EFB\u4F55 action",
-        "auto_editor_noActionsHint": "\u5148\u5230\u8BBE\u7F6E\u9875\u52FE\u9009 action\uFF0C\u624D\u80FD\u4FDD\u5B58\u89C4\u5219\u3002",
-        "auto_editor_showExample": "\u67E5\u770B\u53C2\u6570\u793A\u4F8B",
-        "auto_editor_fillExample": "\u586B\u5165\u793A\u4F8B",
-        "auto_editor_exampleHint": "\u793A\u4F8B\u4F1A\u8986\u76D6\u5F53\u524D JSON\uFF0C\u786E\u8BA4\u540E\u586B\u5165\u3002",
-        "auto_editor_insertVar": "\u63D2\u5165\u53D8\u91CF",
-        "auto_editor_argsHint": "JSON \u5BF9\u8C61\uFF1B\u6A21\u677F\u53D8\u91CF {{rule.name}}\u3001{{event.item.title}}\u3001{{item.url}}\u3002",
-        "auto_editor_conditionOn": "\u542F\u7528\u6761\u4EF6",
-        "auto_editor_conditionHint": "op \u53D6\u503C eq / neq / contains / gt / lt\uFF1Bfield \u53EA\u80FD\u662F\u6570\u636E\u8DEF\u5F84\uFF0C\u5982 event.item.title\u3002",
-        "auto_editor_conditionEmpty": "\u5173\u95ED\u6761\u4EF6\u65F6\u63D0\u4EA4 null\u3002",
-        "auto_editor_jsonInvalid": "JSON \u975E\u6CD5\uFF1A{msg}",
-        "auto_editor_nameEmptySave": "\u586B\u5199\u540D\u79F0\u540E\u53EF\u4FDD\u5B58",
-        "auto_editor_discard": "\u6709\u672A\u4FDD\u5B58\u7684\u4FEE\u6539\uFF0C\u786E\u5B9A\u5173\u95ED\uFF1F",
-        "auto_editor_format": "\u683C\u5F0F\u5316",
-        "auto_editor_argsObject": "actionArgs \u5FC5\u987B\u662F JSON \u5BF9\u8C61",
-        "auto_editor_conditionObject": "\u6761\u4EF6\u5FC5\u987B\u662F JSON \u5BF9\u8C61",
-        "auto_editor_exampleTitle": "\u53C2\u6570\u793A\u4F8B",
-        "auto_editor_ruleFallbackHint": "\u89E6\u53D1\u5668\u6BCF 30 \u79D2\u626B\u63CF\u4E00\u6B21\uFF0C\u5355\u6B21\u6700\u591A\u6267\u884C 3 \u6761\u3002",
-        "auto_editor_section_mode": "\u6267\u884C\u65B9\u5F0F",
-        "auto_editor_mode_action": "\u8C03\u7528 Action",
-        "auto_editor_mode_actionHint": "\u6309\u65F6\u95F4\u6216\u57DF\u4E8B\u4EF6\u76F4\u63A5\u8C03\u7528\u5DF2\u542F\u7528\u7684 action\uFF1A\u786E\u5B9A\u6027\u6267\u884C\uFF0C\u4E0D\u6D88\u8017 token\u3002",
-        "auto_editor_mode_agent": "\u4EA4\u7ED9 AI",
-        "auto_editor_mode_agentHint": "\u628A\u63D0\u793A\u8BCD\u4EA4\u7ED9\u5BBF\u4E3B\u300C\u81EA\u52A8\u5316\u4EFB\u52A1\u300D\uFF0C\u6309\u65F6\u6295\u8FDB\u4F1A\u8BDD\u7531 AI \u6267\u884C\uFF1A\u6BCF\u6B21\u6295\u9012\u90FD\u4F1A\u4EA7\u751F\u4E00\u6B21\u6A21\u578B\u8BF7\u6C42\uFF0C\u7ED3\u679C\u4E0D\u786E\u5B9A\u3002",
-        "auto_editor_mode_locked": "\u6267\u884C\u65B9\u5F0F\u521B\u5EFA\u540E\u4E0D\u53EF\u4FEE\u6539\uFF1B\u8981\u6362\u65B9\u5F0F\u8BF7\u65B0\u5EFA\u4E00\u6761\u89C4\u5219\u3002",
-        "auto_editor_mode_agentUnavailable": "\u5F53\u524D\u5BBF\u4E3B\u6CA1\u6709\u300C\u81EA\u52A8\u5316\u4EFB\u52A1\u300D\u670D\u52A1\uFF0C\u65E0\u6CD5\u9009\u62E9\u300C\u4EA4\u7ED9 AI\u300D\u3002",
-        "auto_editor_section_prompt": "\u63D0\u793A\u8BCD",
-        "auto_editor_prompt": "\u63D0\u793A\u8BCD",
-        "auto_editor_promptPh": "\u4F8B\u5982\uFF1A\u8BFB\u4ECA\u5929\u7684\u4EFB\u52A1\u4E0E\u6D88\u606F\uFF0C\u6C47\u603B\u6210\u4E00\u6BB5\u6458\u8981\u53D1\u7ED9\u6211\u3002",
-        "auto_editor_promptHint": "\u539F\u6837\u6295\u9012\u7ED9 agent\uFF0C\u5199\u6E05\u8981\u505A\u4EC0\u4E48\u3001\u770B\u54EA\u4E9B\u6570\u636E\u3001\u8F93\u51FA\u6210\u4EC0\u4E48\u6837\u3002",
-        "auto_editor_promptRequired": "AI \u89C4\u5219\u9700\u8981\u586B\u5199\u63D0\u793A\u8BCD",
-        "auto_editor_section_timing": "\u65F6\u95F4\uFF08\u7531\u5BBF\u4E3B\u8C03\u5EA6\uFF09",
-        "auto_editor_section_target": "\u6295\u9012\u76EE\u6807",
-        "auto_editor_target": "\u76EE\u6807",
-        "auto_editor_target_new_once": "\u65B0\u5EFA\u4F1A\u8BDD\uFF08\u4E4B\u540E\u590D\u7528\u540C\u4E00\u4E2A\uFF09",
-        "auto_editor_target_new": "\u6BCF\u6B21\u65B0\u5EFA\u4F1A\u8BDD",
-        "auto_editor_targetHint": "\u300C\u65B0\u5EFA\u4F1A\u8BDD\u300D\u7531\u5BBF\u4E3B\u628A\u63D0\u793A\u8BCD\u6295\u8FDB\u4E00\u4E2A\u7A7A\u4F1A\u8BDD\u518D\u4EA4\u7ED9 AI\uFF1B\u300C\u6BCF\u6B21\u65B0\u5EFA\u300D\u53EF\u4EE5\u5E76\u53D1\uFF0C\u4E92\u4E0D\u5F71\u54CD\u3002",
-        "auto_editor_targetCwd": "\u5DE5\u4F5C\u533A\u8DEF\u5F84\uFF08\u53EF\u9009\uFF09",
-        "auto_editor_targetPreset": "Agent \u9884\u8BBE\uFF08\u53EF\u9009\uFF09",
-        "auto_editor_targetPresetPh": "\u7559\u7A7A\u4F7F\u7528\u5BBF\u4E3B\u9ED8\u8BA4\u9884\u8BBE",
-        "auto_editor_targetSession": "\u4F1A\u8BDD ID",
-        "auto_editor_targetSessionPh": "\u8981\u6295\u9012\u5230\u7684\u73B0\u6709\u4F1A\u8BDD id",
-        "auto_editor_targetSessionRequired": "\u6295\u9012\u5230\u73B0\u6709\u4F1A\u8BDD\u65F6\u9700\u8981\u586B\u5199\u4F1A\u8BDD ID",
-        "auto_agent_every": "\u6BCF\u9694",
-        "auto_agent_after": "\u5EF6\u8FDF",
-        "auto_agent_daily": "\u6BCF\u5929",
-        "auto_agent_weekly": "\u6BCF\u5468",
-        "auto_agent_cron": "cron \u8868\u8FBE\u5F0F",
+        "auto_editor_actionRequired": "请选择一个 action",
+        "auto_editor_noActions": "没有可选的 action",
+        "auto_editor_noActionsHint": "去顶栏「Action 权限」给 action 打开 plugin 来源，再回来建规则。",
+        "auto_editor_showExample": "查看参数示例",
+        "auto_editor_fillExample": "填入示例",
+        "auto_editor_exampleHint": "示例会覆盖当前 JSON，确认后填入。",
+        "auto_editor_insertVar": "插入变量",
+        "auto_editor_argsHint": "JSON 对象；模板变量 {{rule.name}}、{{event.item.title}}、{{item.url}}。",
+        "auto_editor_conditionOn": "启用条件",
+        "auto_editor_conditionHint": "op 取值 eq / neq / contains / gt / lt；field 只能是数据路径，如 event.item.title。",
+        "auto_editor_conditionEmpty": "关闭条件时提交 null。",
+        "auto_editor_jsonInvalid": "JSON 非法：{msg}",
+        "auto_editor_nameEmptySave": "填写名称后可保存",
+        "auto_editor_discard": "有未保存的修改，确定关闭？",
+        "auto_editor_format": "格式化",
+        "auto_editor_argsObject": "actionArgs 必须是 JSON 对象",
+        "auto_editor_conditionObject": "条件必须是 JSON 对象",
+        "auto_editor_exampleTitle": "参数示例",
+        "auto_editor_ruleFallbackHint": "触发器每 30 秒扫描一次，单次最多执行 3 条。",
+        "auto_editor_section_mode": "执行方式",
+        "auto_editor_mode_action": "调用 Action",
+        "auto_editor_mode_actionHint": "按时间或域事件直接调用已启用的 action：确定性执行，不消耗 token。",
+        "auto_editor_mode_agent": "交给 AI",
+        "auto_editor_mode_agentHint": "把提示词交给宿主「自动化任务」，按时投进会话由 AI 执行：每次投递都会产生一次模型请求，结果不确定。",
+        "auto_editor_mode_locked": "执行方式创建后不可修改；要换方式请新建一条规则。",
+        "auto_editor_mode_agentUnavailable": "当前宿主没有「自动化任务」服务，无法选择「交给 AI」。",
+        "auto_editor_section_prompt": "提示词",
+        "auto_editor_prompt": "提示词",
+        "auto_editor_promptPh": "例如：读今天的任务与消息，汇总成一段摘要发给我。",
+        "auto_editor_promptHint": "原样投递给 agent，写清要做什么、看哪些数据、输出成什么样。",
+        "auto_editor_promptRequired": "AI 规则需要填写提示词",
+        "auto_editor_section_timing": "时间（由宿主调度）",
+        "auto_editor_section_target": "投递目标",
+        "auto_editor_target": "目标",
+        "auto_editor_target_new_once": "新建会话（之后复用同一个）",
+        "auto_editor_target_new": "每次新建会话",
+        "auto_editor_targetHint": "「新建会话」由宿主把提示词投进一个空会话再交给 AI；「每次新建」可以并发，互不影响。",
+        "auto_editor_targetCwd": "工作区路径（可选）",
+        "auto_editor_targetPreset": "Agent 预设（可选）",
+        "auto_editor_targetPresetPh": "留空使用宿主默认预设",
+        "auto_editor_targetSession": "会话 ID",
+        "auto_editor_targetSessionPh": "要投递到的现有会话 id",
+        "auto_editor_targetSessionRequired": "投递到现有会话时需要填写会话 ID",
+        "auto_agent_every": "每隔",
+        "auto_agent_after": "延迟",
+        "auto_agent_daily": "每天",
+        "auto_agent_weekly": "每周",
+        "auto_agent_cron": "cron 表达式",
         "auto_agent_rrule": "RRULE",
-        "auto_agent_at": "\u4E00\u6B21\u6027",
-        "auto_agent_everyHint": "\u4E0D\u80FD\u5C0F\u4E8E 1 \u5206\u949F\uFF0C\u6700\u957F 30 \u5929\u3002",
-        "auto_agent_afterHint": "\u4ECE\u4FDD\u5B58\u65F6\u8D77\u5EF6\u8FDF N \u5206\u949F\u540E\u6267\u884C\u4E00\u6B21\u3002",
+        "auto_agent_at": "一次性",
+        "auto_agent_everyHint": "不能小于 1 分钟，最长 30 天。",
+        "auto_agent_afterHint": "从保存时起延迟 N 分钟后执行一次。",
         "auto_agent_cronPh": "0 9 * * 1-5",
-        "auto_agent_cronHint": "5 \u6BB5\uFF1A\u5206 \u65F6 \u65E5 \u6708 \u5468\u3002",
+        "auto_agent_cronHint": "5 段：分 时 日 月 周。",
         "auto_agent_rrulePh": "DTSTART;TZID=Asia/Shanghai:20260101T090000\nRRULE:FREQ=DAILY",
-        "auto_agent_rruleHint": "\u4E24\u884C\uFF1A\u4E00\u884C DTSTART\uFF0C\u4E00\u884C RRULE\u3002",
-        "auto_agent_date": "\u65E5\u671F",
-        "auto_agent_text_every": "\u6BCF {n} \u5206\u949F",
-        "auto_agent_text_everyHours": "\u6BCF {n} \u5C0F\u65F6",
-        "auto_agent_text_daily": "\u6BCF\u5929 {time}\uFF08{tz}\uFF09",
-        "auto_agent_text_weekly": "\u6BCF\u5468 {days} {time}\uFF08{tz}\uFF09",
-        "auto_agent_text_cron": "cron {expr}\uFF08{tz}\uFF09",
+        "auto_agent_rruleHint": "两行：一行 DTSTART，一行 RRULE。",
+        "auto_agent_date": "日期",
+        "auto_agent_text_every": "每 {n} 分钟",
+        "auto_agent_text_everyHours": "每 {n} 小时",
+        "auto_agent_text_daily": "每天 {time}（{tz}）",
+        "auto_agent_text_weekly": "每周 {days} {time}（{tz}）",
+        "auto_agent_text_cron": "cron {expr}（{tz}）",
         "auto_agent_text_rrule": "RRULE {expr}",
-        "auto_agent_text_at": "\u4E00\u6B21\u6027 {at}",
-        "auto_agent_text_after": "{n} \u5206\u949F\u540E\u6267\u884C\u4E00\u6B21",
-        "auto_agent_text_missing": "\u672A\u8BBE\u7F6E\u65F6\u95F4",
-        "auto_hist_title": "\u6295\u9012\u5386\u53F2",
-        "auto_hist_subtitle": "\u7531\u5BBF\u4E3B\u8BB0\u5F55\uFF1B\u56DE\u6267\u53EA\u4EE3\u8868\u63D0\u793A\u8BCD\u8FDB\u5165\u4E86\u76EE\u6807\u4F1A\u8BDD\uFF0C\u4E0D\u4EE3\u8868 agent \u6267\u884C\u6210\u529F\u3002",
-        "auto_hist_records": "\u6700\u8FD1 {n} \u6761",
-        "auto_hist_empty": "\u8FD8\u6CA1\u6709\u6295\u9012\u8BB0\u5F55\u3002",
-        "auto_hist_pruned": "\u66F4\u65E9\u7684\u8BB0\u5F55\u5DF2\u88AB\u5BBF\u4E3B\u6E05\u7406\u3002",
-        "auto_hist_missing": "\u5BBF\u4E3B\u4EFB\u52A1\u5DF2\u4E0D\u5B58\u5728\uFF0C\u65E0\u6CD5\u8BFB\u53D6\u6295\u9012\u8BB0\u5F55\u3002",
-        "auto_hist_col_time": "\u6295\u9012\u65F6\u95F4",
-        "auto_hist_col_detail": "\u8BE6\u60C5",
-        "auto_runs_title": "\u8FD0\u884C\u8BB0\u5F55",
-        "auto_runs_subtitle": "\u53EA\u5728\u672C\u673A\u4FDD\u7559\uFF0C\u4E0D\u968F\u5907\u4EFD\u540C\u6B65\uFF1B\u70B9\u51FB\u884C\u67E5\u770B\u8BE6\u60C5\u3002",
-        "auto_runs_limitNote": "\u6700\u8FD1 200 \u6761",
-        "auto_runs_filterRule": "\u89C4\u5219",
-        "auto_runs_filterStatus": "\u72B6\u6001",
-        "auto_runs_col_status": "\u72B6\u6001",
-        "auto_runs_col_rule": "\u89C4\u5219",
-        "auto_runs_origin_plugin": "\u63D2\u4EF6\u5185\u7F6E",
-        "auto_runs_col_trigger": "\u89E6\u53D1",
-        "auto_runs_col_start": "\u5F00\u59CB",
-        "auto_runs_col_cost": "\u8017\u65F6",
-        "auto_runs_col_summary": "\u7ED3\u679C\u6458\u8981",
-        "auto_run_status_ok": "\u6210\u529F",
-        "auto_run_status_running": "\u8FD0\u884C\u4E2D",
-        "auto_run_status_error": "\u5931\u8D25",
-        "auto_run_status_skipped": "\u8DF3\u8FC7",
-        "auto_runs_detail_title": "\u8FD0\u884C\u8BE6\u60C5",
-        "auto_runs_detail_id": "\u8FD0\u884C id",
-        "auto_runs_detail_trigger": "\u89E6\u53D1",
-        "auto_runs_detail_start": "\u5F00\u59CB",
-        "auto_runs_detail_finish": "\u7ED3\u675F",
-        "auto_runs_detail_cost": "\u8017\u65F6",
-        "auto_runs_detail_error": "\u9519\u8BEF",
-        "auto_runs_detail_result": "\u7ED3\u679C JSON",
-        "auto_runs_detail_noError": "\u65E0\u9519\u8BEF",
-        "auto_runs_empty_title": "\u8FD8\u6CA1\u6709\u8FD0\u884C\u8BB0\u5F55",
-        "auto_runs_empty_body": "\u89C4\u5219\u8FD0\u884C\u540E\uFF0C\u8FD9\u91CC\u4FDD\u7559\u6700\u8FD1 200 \u6761\u8BB0\u5F55\u4E0E\u9519\u8BEF\u4FE1\u606F\u3002",
-        "auto_tab_overview": "\u6982\u89C8",
-        "auto_tab_upcoming": "\u6392\u671F",
-        "auto_upcoming_title": "\u672A\u6765\u6392\u671F",
-        "auto_upcoming_subtitle": "\u6309\u5F53\u524D\u65F6\u95F4\u5C55\u5F00\u672A\u6765\u7A97\u53E3\u5185\u7684\u89E6\u53D1\u65F6\u523B\uFF1B\u4E8B\u4EF6\u4E0E\u624B\u52A8\u89C4\u5219\u4E0D\u5728\u65F6\u95F4\u7EBF\u4E0A\u3002",
-        "auto_upcoming_window": "\u65F6\u95F4\u7A97\u53E3",
-        "auto_upcoming_window24": "24 \u5C0F\u65F6",
-        "auto_upcoming_window7d": "7 \u5929",
-        "auto_upcoming_kpiCount": "\u672A\u6765\u89E6\u53D1",
-        "auto_upcoming_kpiRules": "\u6392\u671F\u89C4\u5219",
-        "auto_upcoming_kpiAgent": "AI \u89C4\u5219",
-        "auto_upcoming_capped": "\u961F\u5217\u5DF2\u622A\u65AD\uFF1A\u90E8\u5206\u89C4\u5219\u89E6\u53D1\u8FC7\u5BC6\uFF0C\u6BCF\u6761\u89C4\u5219\u6700\u591A\u663E\u793A 48 \u4E2A\u65F6\u523B\uFF0C\u53EF\u5207\u5230\u66F4\u957F\u7A97\u53E3\u770B\u540E\u7EED\u3002",
-        "auto_upcoming_emptyTitle": "\u672A\u6765 {hours} \u5C0F\u65F6\u6CA1\u6709\u6392\u671F",
-        "auto_upcoming_emptyBody": "\u542F\u7528\u4E00\u6761\u65F6\u95F4\u89C4\u5219\uFF0C\u6216\u5207\u5230\u300C7 \u5929\u300D\u518D\u770B\u3002",
-        "auto_upcoming_today": "\u4ECA\u5929",
-        "auto_upcoming_tomorrow": "\u660E\u5929",
-        "auto_upcoming_due": "\u5373\u5C06",
-        "auto_upcoming_inMinutes": "{n} \u5206\u949F\u540E",
-        "auto_upcoming_inHours": "{n} \u5C0F\u65F6\u540E",
-        "auto_upcoming_inDays": "{n} \u5929\u540E",
-        "auto_upcoming_badgeAction": "\u52A8\u4F5C",
-        "auto_upcoming_badgeAgent": "\u4EA4\u7ED9 AI",
-        "auto_upcoming_badgeBuiltin": "\u5185\u7F6E",
-        "auto_upcoming_note": "\u53E6\u6709 {event} \u6761\u4E8B\u4EF6\u89C4\u5219\u3001{manual} \u6761\u624B\u52A8\u89C4\u5219\u4E0D\u6309\u65F6\u95F4\u89E6\u53D1\uFF1B{disabled} \u6761\u5DF2\u505C\u7528\u3002AI \u89C4\u5219\u53EA\u663E\u793A\u5BBF\u4E3B\u6392\u7A0B\u7684\u4E0B\u4E00\u6B21\u6295\u9012\u3002",
-        "auto_upcoming_poll": "\u53E6\u6709 {n} \u6761\u5E38\u9A7B\u8F6E\u8BE2\u89C4\u5219\u6309\u79D2\u68C0\u67E5\u5230\u671F\u9879\uFF0C\u4E0D\u5360\u65F6\u95F4\u7EBF\uFF1A{names}\u3002\u53EF\u5728\u300C\u8BBE\u7F6E \u2192 \u9650\u6D41\u300D\u91CC\u6253\u5F00\u300C\u6392\u671F\u5305\u542B\u79D2\u7EA7\u8F6E\u8BE2\u300D\u3002",
-        "auto_stats_title": "\u81EA\u52A8\u5316",
-        "auto_stats_subtitle": "\u628A\u5B9A\u65F6\u3001\u57DF\u4E8B\u4EF6\u6216\u624B\u52A8\u64CD\u4F5C\u63A5\u5230\u5DF2\u542F\u7528\u7684 action\uFF1A\u6A21\u677F\u3001\u6761\u4EF6\u3001\u9650\u9891\u4E0E\u8FD0\u884C\u8BB0\u5F55\u3002",
-        "auto_stats_kpi_total": "\u89C4\u5219\u603B\u6570",
-        "auto_stats_kpi_totalHint": "\u672A\u5220\u9664\u7684\u89C4\u5219",
-        "auto_stats_kpi_enabled": "\u5DF2\u542F\u7528",
-        "auto_stats_kpi_enabledHint": "enabled=1 \u7684\u89C4\u5219",
-        "auto_stats_kpi_ok": "\u4ECA\u65E5\u6210\u529F",
-        "auto_stats_kpi_okHint": "\u8FD1 24 \u5C0F\u65F6 status=ok",
-        "auto_stats_kpi_error": "\u4ECA\u65E5\u5931\u8D25",
-        "auto_stats_kpi_errorHint": "\u8FD1 24 \u5C0F\u65F6 status=error",
-        "auto_stats_kpi_skipped": "\u4ECA\u65E5\u8DF3\u8FC7",
-        "auto_stats_kpi_skippedHint": "\u6761\u4EF6\u4E0D\u6EE1\u8DB3\u3001\u8D85\u9650\u6216\u5E76\u53D1\u5DF2\u6EE1",
-        "auto_stats_origin_title": "\u6309\u6765\u6E90",
-        "auto_stats_origin_hint": "\u7528\u6237\u81EA\u5B9A\u4E49\u4E0E\u63D2\u4EF6\u5185\u7F6E\u5206\u5F00\u7EDF\u8BA1\uFF1B\u5185\u7F6E\u89C4\u5219\u6765\u81EA\u63D2\u4EF6\u7684 DomainDef.automations \u58F0\u660E",
-        "auto_stats_origin_user": "\u7528\u6237\u81EA\u5B9A\u4E49",
-        "auto_stats_origin_builtin": "\u63D2\u4EF6\u5185\u7F6E",
-        "auto_stats_origin_builtinEnabled": "\u5185\u7F6E\u542F\u7528",
-        "auto_stats_origin_builtinDisabled": "\u5185\u7F6E\u505C\u7528",
-        "auto_stats_origin_stale": "\u58F0\u660E\u5DF2\u6D88\u5931",
-        "auto_stats_origin_uninstalled": "\u63D2\u4EF6\u5DF2\u5378\u8F7D",
-        "auto_stats_originWarning": "\u6709 {stale} \u6761\u5185\u7F6E\u89C4\u5219\u58F0\u660E\u5DF2\u6D88\u5931\u3001{uninstalled} \u6761\u6240\u5C5E\u63D2\u4EF6\u5DF2\u5378\u8F7D\uFF1A\u5B83\u4EEC\u4E0D\u4F1A\u6267\u884C\uFF0C\u91CD\u65B0\u58F0\u660E\u6216\u91CD\u88C5\u63D2\u4EF6\u540E\u81EA\u52A8\u6062\u590D\u3002",
-        "auto_stats_allowed": "\u5141\u8BB8\u8C03\u7528",
-        "auto_stats_allowedHint": "\u5728\u8BBE\u7F6E\u9875\u52FE\u9009\uFF0C\u9ED8\u8BA4\u7A7A",
-        "auto_stats_allowedEmpty": "\u5C1A\u672A\u542F\u7528\u4EFB\u4F55 action\uFF1B\u52FE\u9009\u540E\u624D\u80FD\u521B\u5EFA\u89C4\u5219\u3002",
-        "auto_stats_gotoSettings": "\u53BB\u8BBE\u7F6E",
-        "auto_stats_staleWarning": "{n} \u6761\u89C4\u5219\u7684 action \u672A\u542F\u7528\uFF0C\u8FD0\u884C\u4F1A\u88AB\u8DF3\u8FC7\u3002",
-        "auto_stats_denied": "\u4E0D\u5141\u8BB8\u8C03\u7528",
-        "auto_stats_deniedHint": "vault / automation / audit \u4E0E\u4EFB\u4F55\u5220\u9664\u3001\u5907\u4EFD\u7C7B action",
-        "auto_stats_triggers": "\u89E6\u53D1\u65B9\u5F0F",
-        "auto_stats_trigger_interval": "\u6BCF N \u5206\u949F\u6309 next_run_at \u5230\u671F\u6267\u884C\u3002",
-        "auto_stats_trigger_dailyAt": "\u6309\u65F6\u95F4\u4E0E\u65F6\u533A\u8BA1\u7B97\u4E0B\u4E00\u6B21\uFF0C\u53EF\u9009\u661F\u671F\u3002",
-        "auto_stats_trigger_event": "\u5BBF\u4E3B domain-event \u547D\u4E2D domainId + event \u65F6\u6267\u884C\u3002",
-        "auto_stats_trigger_manual": "\u5728\u89C4\u5219\u9875\u70B9\u300C\u8FD0\u884C\u300D\uFF0C\u4ECD\u53D7\u5DF2\u542F\u7528\u6E05\u5355\u3001\u6761\u4EF6\u4E0E\u9650\u9891\u7EA6\u675F\u3002",
-        "auto_config_title": "\u8BBE\u7F6E",
-        "auto_config_subtitle": "\u9650\u6D41\u53C2\u6570\u4E0E\u5141\u8BB8\u8C03\u7528\u7684 action \u90FD\u5B58\u5728\u672C\u673A\uFF1B\u89C4\u5219\u4E0E\u5176\u5B83\u4E1A\u52A1\u6570\u636E\u4E00\u8D77\u53C2\u4E0E\u5907\u4EFD\u3002",
-        "auto_config_limit_title": "\u9650\u6D41",
-        "auto_config_limit_maxRules": "\u89C4\u5219\u6570\u91CF\u4E0A\u9650",
-        "auto_config_limit_perHour": "\u6BCF\u89C4\u5219\u6BCF\u5C0F\u65F6\u4E0A\u9650",
-        "auto_config_limit_hint": "\u89C4\u5219\u4E0A\u9650 1\u2013500\uFF1B\u6BCF\u5C0F\u65F6\u4E0A\u9650 1\u2013600\u3002\u8D85\u9650\u7684\u521B\u5EFA\u88AB\u62D2\uFF0C\u8D85\u9891\u7684\u8FD0\u884C\u8BB0 skipped\u3002",
-        "auto_config_limit_poll": "\u6392\u671F\u5305\u542B\u79D2\u7EA7\u8F6E\u8BE2",
-        "auto_config_limit_pollHint": "\u9ED8\u8BA4\u5173\u95ED\uFF1A\u6BCF 30 \u79D2\u68C0\u67E5\u5230\u671F\u9879\u7684\u5E38\u9A7B\u8F6E\u8BE2\u89C4\u5219\u53EA\u8BA1\u6570\u3001\u4E0D\u8FDB\u300C\u6392\u671F\u300D\u65F6\u95F4\u7EBF\uFF1B\u6253\u5F00\u540E\u6309\u5B9E\u9645\u79D2\u7EA7\u65F6\u523B\u5C55\u5F00\uFF08\u4ECD\u53D7\u5355\u89C4\u5219 48 \u6761\u4E0A\u9650\u7EA6\u675F\uFF09\u3002",
-        "auto_config_limit_unchanged": "\u5F53\u524D\u503C\u4E0E\u5DF2\u4FDD\u5B58\u4E00\u81F4",
-        "auto_config_constraints_title": "\u8FD0\u884C\u7EA6\u675F",
-        "auto_config_c_strategy": "\u5B9A\u65F6\u5668\u6BCF 30 \u79D2\u68C0\u67E5\u4E00\u6B21\uFF0C\u5355\u6B21\u6700\u591A\u53D6 3 \u6761\u5230\u671F\u89C4\u5219\u3002",
-        "auto_config_c_concurrency": "\u5168\u5C40\u5E76\u53D1 2\uFF1B\u5E76\u53D1\u5DF2\u6EE1\u65F6\u5B9A\u65F6\u89E6\u53D1\u8BB0 skipped\uFF0C\u4E0D\u6392\u961F\u91CD\u8BD5\u3002",
-        "auto_config_c_event": "\u4E8B\u4EF6\u89E6\u53D1\u7531\u5BBF\u4E3B domain-event \u9A71\u52A8\uFF0Cpayload \u4E3A {domainId,event,data}\u3002",
-        "auto_config_c_condition": "\u6761\u4EF6\u4E0D\u6EE1\u8DB3\u8BB0 skipped\uFF0C\u4E0D\u8C03\u7528 action\u3002",
-        "auto_config_c_backup": "\u89C4\u5219\u968F\u5907\u4EFD\u8FC1\u79FB\uFF1B\u5141\u8BB8\u6E05\u5355\u4E0E\u8FD0\u884C\u8BB0\u5F55\u53EA\u5728\u672C\u673A\uFF0C\u4E0D\u53C2\u4E0E\u4E91\u540C\u6B65\u3002",
-        "auto_config_c_safety": "\u786C\u5E95\u7EBF\u4E0D\u53EF\u914D\u7F6E\uFF1Avault.*\u3001automation.*\u3001host.automation.*\u3001audit.* \u4E0E\u4EFB\u4F55 delete/backup action \u6C38\u8FDC\u4E0D\u5141\u8BB8\u88AB\u81EA\u52A8\u5316\u8C03\u7528\u3002",
-        "auto_config_allowed_title": "\u5141\u8BB8\u8C03\u7528\u7684 action",
-        "auto_config_allowed_hint": "\u9ED8\u8BA4\u7A7A\u3002\u53EA\u6709\u52FE\u9009\u540E\u7684 action \u624D\u80FD\u88AB\u89C4\u5219\u8C03\u7528\uFF1B\u786C\u5E95\u7EBF\u4E0D\u53D7\u6B64\u5904\u5F71\u54CD\u3002",
-        "auto_config_allowed_search": "\u641C\u7D22 action \u6216\u6240\u5C5E\u57DF",
-        "auto_config_allowed_selected": "\u5DF2\u9009 {n} \u4E2A",
-        "auto_config_allowed_empty": "\u6CA1\u6709\u5339\u914D\u7684 action\uFF0C\u53EF\u5728\u4E0B\u65B9\u624B\u52A8\u6DFB\u52A0\u3002",
-        "auto_config_allowed_extra": "\u5DF2\u9009\u4F46\u4E0D\u5728\u5019\u9009",
-        "auto_config_allowed_manual": "\u624B\u52A8\u6DFB\u52A0 action",
-        "auto_config_allowed_add": "\u6DFB\u52A0",
-        "auto_config_allowed_invalid": "\u8BF7\u8F93\u5165 namespace.action\uFF0C\u4E14\u4E0D\u80FD\u662F vault / automation / audit \u6216 delete / backup\u3002",
-        "auto_config_allowed_deniedNote": "vault / automation / audit \u4E0E\u5220\u9664\u3001\u5907\u4EFD\u7C7B action \u6C38\u8FDC\u4E0D\u53EF\u542F\u7528\u3002",
+        "auto_agent_text_at": "一次性 {at}",
+        "auto_agent_text_after": "{n} 分钟后执行一次",
+        "auto_agent_text_missing": "未设置时间",
+        "auto_hist_title": "投递历史",
+        "auto_hist_subtitle": "由宿主记录；回执只代表提示词进入了目标会话，不代表 agent 执行成功。",
+        "auto_hist_records": "最近 {n} 条",
+        "auto_hist_empty": "还没有投递记录。",
+        "auto_hist_pruned": "更早的记录已被宿主清理。",
+        "auto_hist_missing": "宿主任务已不存在，无法读取投递记录。",
+        "auto_hist_col_time": "投递时间",
+        "auto_hist_col_detail": "详情",
+        "auto_runs_title": "运行记录",
+        "auto_runs_subtitle": "只在本机保留，不随备份同步；点击行查看详情。",
+        "auto_runs_limitNote": "最近 200 条",
+        "auto_runs_filterRule": "规则",
+        "auto_runs_filterStatus": "状态",
+        "auto_runs_col_status": "状态",
+        "auto_runs_col_rule": "规则",
+        "auto_runs_origin_plugin": "插件内置",
+        "auto_runs_col_trigger": "触发",
+        "auto_runs_col_start": "开始",
+        "auto_runs_col_cost": "耗时",
+        "auto_runs_col_summary": "结果摘要",
+        "auto_run_status_ok": "成功",
+        "auto_run_status_running": "运行中",
+        "auto_run_status_error": "失败",
+        "auto_run_status_skipped": "跳过",
+        "auto_runs_detail_title": "运行详情",
+        "auto_runs_detail_id": "运行 id",
+        "auto_runs_detail_trigger": "触发",
+        "auto_runs_detail_start": "开始",
+        "auto_runs_detail_finish": "结束",
+        "auto_runs_detail_cost": "耗时",
+        "auto_runs_detail_error": "错误",
+        "auto_runs_detail_result": "结果 JSON",
+        "auto_runs_detail_noError": "无错误",
+        "auto_runs_empty_title": "还没有运行记录",
+        "auto_runs_empty_body": "规则运行后，这里保留最近 200 条记录与错误信息。",
+        "auto_tab_overview": "概览",
+        "auto_tab_upcoming": "排期",
+        "auto_upcoming_title": "未来排期",
+        "auto_upcoming_subtitle": "按当前时间展开未来窗口内的触发时刻；事件与手动规则不在时间线上。",
+        "auto_upcoming_window": "时间窗口",
+        "auto_upcoming_window24": "24 小时",
+        "auto_upcoming_window7d": "7 天",
+        "auto_upcoming_kpiCount": "未来触发",
+        "auto_upcoming_kpiRules": "排期规则",
+        "auto_upcoming_kpiAgent": "AI 规则",
+        "auto_upcoming_capped": "队列已截断：部分规则触发过密，每条规则最多显示 48 个时刻，可切到更长窗口看后续。",
+        "auto_upcoming_emptyTitle": "未来 {hours} 小时没有排期",
+        "auto_upcoming_emptyBody": "启用一条时间规则，或切到「7 天」再看。",
+        "auto_upcoming_today": "今天",
+        "auto_upcoming_tomorrow": "明天",
+        "auto_upcoming_due": "即将",
+        "auto_upcoming_inMinutes": "{n} 分钟后",
+        "auto_upcoming_inHours": "{n} 小时后",
+        "auto_upcoming_inDays": "{n} 天后",
+        "auto_upcoming_badgeAction": "动作",
+        "auto_upcoming_badgeAgent": "交给 AI",
+        "auto_upcoming_badgeBuiltin": "内置",
+        "auto_upcoming_note": "另有 {event} 条事件规则、{manual} 条手动规则不按时间触发；{disabled} 条已停用。AI 规则只显示宿主排程的下一次投递。",
+        "auto_upcoming_poll": "另有 {n} 条常驻轮询规则按秒检查到期项，不占时间线：{names}。可在「设置 → 限流」里打开「排期包含秒级轮询」。",
+        "auto_stats_title": "自动化",
+        "auto_stats_subtitle": "把定时、域事件或手动操作接到已启用的 action：模板、条件、限频与运行记录。",
+        "auto_stats_kpi_total": "规则总数",
+        "auto_stats_kpi_totalHint": "未删除的规则",
+        "auto_stats_kpi_enabled": "已启用",
+        "auto_stats_kpi_enabledHint": "enabled=1 的规则",
+        "auto_stats_kpi_ok": "今日成功",
+        "auto_stats_kpi_okHint": "近 24 小时 status=ok",
+        "auto_stats_kpi_error": "今日失败",
+        "auto_stats_kpi_errorHint": "近 24 小时 status=error",
+        "auto_stats_kpi_skipped": "今日跳过",
+        "auto_stats_kpi_skippedHint": "条件不满足、超限或并发已满",
+        "auto_stats_origin_title": "按来源",
+        "auto_stats_origin_hint": "用户自定义与插件内置分开统计；内置规则来自插件的 DomainDef.automations 声明",
+        "auto_stats_origin_user": "用户自定义",
+        "auto_stats_origin_builtin": "插件内置",
+        "auto_stats_origin_builtinEnabled": "内置启用",
+        "auto_stats_origin_builtinDisabled": "内置停用",
+        "auto_stats_origin_stale": "声明已消失",
+        "auto_stats_origin_uninstalled": "插件已卸载",
+        "auto_stats_originWarning": "有 {stale} 条内置规则声明已消失、{uninstalled} 条所属插件已卸载：它们不会执行，重新声明或重装插件后自动恢复。",
+        "auto_stats_allowed": "规则可调用的 action",
+        "auto_stats_allowedHint": "按 plugin 来源权限实时计算",
+        "auto_stats_allowedEmpty": "当前没有 plugin 来源可调用的 action，去「Action 权限」页打开来源。",
+        "auto_stats_gotoSettings": "去设置",
+        "auto_stats_denied": "不允许调用",
+        "auto_stats_deniedHint": "vault / automation / audit 与任何删除、备份类 action",
+        "auto_stats_triggers": "触发方式",
+        "auto_stats_trigger_interval": "每 N 分钟按 next_run_at 到期执行。",
+        "auto_stats_trigger_dailyAt": "按时间与时区计算下一次，可选星期。",
+        "auto_stats_trigger_event": "宿主 domain-event 命中 domainId + event 时执行。",
+        "auto_stats_trigger_manual": "在规则页点「运行」，仍受已启用清单、条件与限频约束。",
+        "auto_config_title": "设置",
+        "auto_config_subtitle": "限流参数存在本机；规则与其它业务数据一起参与备份。",
+        "auto_config_limit_title": "限流",
+        "auto_config_limit_maxRules": "规则数量上限",
+        "auto_config_limit_perHour": "每规则每小时上限",
+        "auto_config_limit_hint": "规则上限 1–500；每小时上限 1–600。超限的创建被拒，超频的运行记 skipped。",
+        "auto_config_limit_poll": "排期包含秒级轮询",
+        "auto_config_limit_pollHint": "默认关闭：每 30 秒检查到期项的常驻轮询规则只计数、不进「排期」时间线；打开后按实际秒级时刻展开（仍受单规则 48 条上限约束）。",
+        "auto_config_limit_unchanged": "当前值与已保存一致",
+        "auto_config_constraints_title": "运行约束",
+        "auto_config_c_strategy": "定时器每 30 秒检查一次，单次最多取 3 条到期规则。",
+        "auto_config_c_concurrency": "全局并发 2；并发已满时定时触发记 skipped，不排队重试。",
+        "auto_config_c_event": "事件触发由宿主 domain-event 驱动，payload 为 {domainId,event,data}。",
+        "auto_config_c_condition": "条件不满足记 skipped，不调用 action。",
+        "auto_config_c_backup": "规则随备份迁移；运行记录只在本机，不参与云同步。",
+        "auto_config_c_safety": "硬底线不可配置：vault.*、automation.*、host.automation.*、audit.* 与任何 delete/backup action 永远不允许被自动化调用。",
         // 页面骨架与「Action」页签（原插件没有这些键）
-        "auto_common_listSep": "\u3001",
-        "auto_editor_ex_message_title": "\u81EA\u52A8\u5316\u63D0\u9192",
-        "auto_editor_ex_message_body": "\u89C4\u5219 {{rule.name}} \u5DF2\u8FD0\u884C",
-        "auto_editor_ex_task_title": "\u6765\u81EA\u81EA\u52A8\u5316\u7684\u8DDF\u8FDB",
-        "auto_editor_ex_task_description": "\u89C4\u5219 {{rule.name}} \u89E6\u53D1",
-        "auto_editor_ex_tag_name": "\u81EA\u52A8\u5316",
+        "auto_common_listSep": "、",
+        "auto_editor_ex_message_title": "自动化提醒",
+        "auto_editor_ex_message_body": "规则 {{rule.name}} 已运行",
+        "auto_editor_ex_task_title": "来自自动化的跟进",
+        "auto_editor_ex_task_description": "规则 {{rule.name}} 触发",
+        "auto_editor_ex_tag_name": "自动化",
         // 窄屏 v2：三档壳与四步整屏编辑用到的文案。
-        "auto_page_title": "\u81EA\u52A8\u5316",
-        "auto_page_desc": "\u7528 action \u6216 AI \u89C4\u5219\u6309\u8BA1\u5212\u3001\u6309\u4E8B\u4EF6\u6267\u884C\u4EFB\u52A1\uFF0C\u5E76\u67E5\u770B\u8FD0\u884C\u8BB0\u5F55\u3002"
+        "auto_page_title": "自动化",
+        "auto_page_desc": "用 action 或 AI 规则按计划、按事件执行任务，并查看运行记录。"
       },
       en: {
         "auto_common_save": "Save",
@@ -486,8 +474,8 @@ var require_locale = __commonJS({
         "auto_common_search": "Search",
         "auto_common_clear": "Clear",
         "auto_common_all": "All",
-        "auto_common_loading": "Loading\u2026",
-        "auto_common_none": "\u2014",
+        "auto_common_loading": "Loading…",
+        "auto_common_none": "—",
         "auto_common_saved": "Saved",
         "auto_rules_title": "Rules",
         "auto_rules_subtitle": "Interval, domain event or manual; whitelisted actions only; per-rule hourly limit, global concurrency 2.",
@@ -517,13 +505,12 @@ var require_locale = __commonJS({
         "auto_rules_empty_backup": "Rules travel with backups; run history stays on this device.",
         "auto_rules_empty_filtered": "No matching rules",
         "auto_rules_empty_filteredBody": "Try another keyword, or clear the filters.",
-        "auto_rules_empty_noActionTitle": "No actions enabled yet",
-        "auto_rules_empty_noActionBody": "Automation cannot call any action by default. Pick the ones you need in Settings first.",
-        "auto_rules_empty_noActionCta": "Open settings",
-        "auto_rules_empty_noActionHint": "Changes take effect immediately; no restart needed.",
-        "auto_rules_actionDisabled": "Disabled",
+        "auto_rules_empty_noActionTitle": "No action is callable right now",
+        "auto_rules_empty_noActionBody": "Rule automations call actions with the plugin origin, so only actions with that origin enabled can be used. Open Action permissions, enable it, then come back to create a rule.",
+        "auto_rules_empty_noActionHint": "Origin changes take effect immediately; no restart needed.",
+        "auto_rules_actionDisabled": "Not callable now",
         "auto_rules_confirm_delete": 'Delete rule "{name}"? This cannot be undone.',
-        "auto_rules_running": "Running\u2026",
+        "auto_rules_running": "Running…",
         "auto_rules_exec_mode": "Mode",
         "auto_rules_exec_action": "Run action",
         "auto_rules_exec_agent": "Hand to AI",
@@ -550,11 +537,11 @@ var require_locale = __commonJS({
         "auto_trigger_every": "Every",
         "auto_trigger_minutes": "minutes",
         "auto_trigger_hours": "hours",
-        "auto_trigger_intervalHint": "1\u201310080 minutes; hours are converted by \xD760.",
+        "auto_trigger_intervalHint": "1–10080 minutes; hours are converted by ×60.",
         "auto_trigger_time": "Time (HH:MM)",
         "auto_trigger_tz": "Time zone",
         "auto_trigger_weekdays": "Weekdays",
-        "auto_trigger_weekdaysHint": "None selected means every day; 1=Mon \u2026 7=Sun.",
+        "auto_trigger_weekdaysHint": "None selected means every day; 1=Mon … 7=Sun.",
         "auto_trigger_wd_1": "Mon",
         "auto_trigger_wd_2": "Tue",
         "auto_trigger_wd_3": "Wed",
@@ -578,8 +565,8 @@ var require_locale = __commonJS({
         "auto_editor_enabled": "Enabled",
         "auto_editor_action": "Action",
         "auto_editor_actionRequired": "Pick an action",
-        "auto_editor_noActions": "No actions enabled",
-        "auto_editor_noActionsHint": "Enable actions in Settings before saving a rule.",
+        "auto_editor_noActions": "No selectable action",
+        "auto_editor_noActionsHint": "Enable the plugin origin for actions on the Action permissions page, then come back to create a rule.",
         "auto_editor_showExample": "View example args",
         "auto_editor_fillExample": "Fill example",
         "auto_editor_exampleHint": "The example replaces the current JSON after confirmation.",
@@ -701,7 +688,7 @@ var require_locale = __commonJS({
         "auto_upcoming_badgeAgent": "AI",
         "auto_upcoming_badgeBuiltin": "Built-in",
         "auto_upcoming_note": "{event} event and {manual} manual rules do not run on a clock; {disabled} disabled. AI rules show only the next host delivery.",
-        "auto_upcoming_poll": '{n} polling rules check due items every few seconds and stay off the timeline: {names}. Turn on "Include second-level polling in timeline" in Settings \u2192 Rate limits to show them.',
+        "auto_upcoming_poll": '{n} polling rules check due items every few seconds and stay off the timeline: {names}. Turn on "Include second-level polling in timeline" in Settings → Rate limits to show them.',
         "auto_stats_title": "Automation",
         "auto_stats_subtitle": "Connect schedules, domain events or manual actions to whitelisted actions: templates, conditions, limits and history.",
         "auto_stats_kpi_total": "Rules",
@@ -723,11 +710,10 @@ var require_locale = __commonJS({
         "auto_stats_origin_stale": "No longer declared",
         "auto_stats_origin_uninstalled": "Plugin uninstalled",
         "auto_stats_originWarning": "{stale} built-in rule(s) are no longer declared and {uninstalled} belong to uninstalled plugins: they will not run and recover once the plugin declares them again.",
-        "auto_stats_allowed": "Allowed",
-        "auto_stats_allowedHint": "Chosen in Settings; empty by default",
-        "auto_stats_allowedEmpty": "No actions enabled yet; enable some before creating rules.",
+        "auto_stats_allowed": "Callable by rules",
+        "auto_stats_allowedHint": "Computed live from the plugin origin",
+        "auto_stats_allowedEmpty": "No action has the plugin origin enabled; open Action permissions to enable it.",
         "auto_stats_gotoSettings": "Open settings",
-        "auto_stats_staleWarning": "{n} rule(s) use actions that are not enabled and will be skipped.",
         "auto_stats_denied": "Denied",
         "auto_stats_deniedHint": "vault / automation / audit and any delete or backup action",
         "auto_stats_triggers": "Triggers",
@@ -736,11 +722,11 @@ var require_locale = __commonJS({
         "auto_stats_trigger_event": "A host domain-event matching domainId + event.",
         "auto_stats_trigger_manual": '"Run now" on the rules page, still subject to whitelist, conditions and limits.',
         "auto_config_title": "Settings",
-        "auto_config_subtitle": "Limits and allowed actions stay on this device; rules are part of regular backups.",
+        "auto_config_subtitle": "Limits stay on this device; rules are part of regular backups.",
         "auto_config_limit_title": "Rate limits",
         "auto_config_limit_maxRules": "Max rules",
         "auto_config_limit_perHour": "Runs per rule per hour",
-        "auto_config_limit_hint": "Rules 1\u2013500; runs per hour 1\u2013600. Excess creation is rejected, excess runs are recorded as skipped.",
+        "auto_config_limit_hint": "Rules 1–500; runs per hour 1–600. Excess creation is rejected, excess runs are recorded as skipped.",
         "auto_config_limit_poll": "Include second-level polling in timeline",
         "auto_config_limit_pollHint": "Off by default: polling rules that check due items every 30 seconds are counted but kept off the timeline; turn this on to show their real times (still capped at 48 per rule).",
         "auto_config_limit_unchanged": "Matches the saved value",
@@ -749,18 +735,8 @@ var require_locale = __commonJS({
         "auto_config_c_concurrency": "Global concurrency 2; when full, scheduled triggers are recorded as skipped without retry.",
         "auto_config_c_event": "Events come from the host domain-event bus; payload is {domainId,event,data}.",
         "auto_config_c_condition": "A false condition records skipped and does not call the action.",
-        "auto_config_c_backup": "Rules travel with backups; the allowed list and run history stay on this device.",
+        "auto_config_c_backup": "Rules travel with backups; run history stays on this device.",
         "auto_config_c_safety": "Hard limits are not configurable: vault.*, automation.*, host.automation.*, audit.* and any delete/backup action can never be called.",
-        "auto_config_allowed_title": "Allowed actions",
-        "auto_config_allowed_hint": "Empty by default. Only checked actions can be called by rules; hard limits always apply.",
-        "auto_config_allowed_search": "Search action or domain",
-        "auto_config_allowed_selected": "{n} selected",
-        "auto_config_allowed_empty": "No matching action; add one manually below.",
-        "auto_config_allowed_extra": "Selected but not in catalog",
-        "auto_config_allowed_manual": "Add action manually",
-        "auto_config_allowed_add": "Add",
-        "auto_config_allowed_invalid": "Use namespace.action, and avoid vault / automation / audit or delete / backup.",
-        "auto_config_allowed_deniedNote": "vault / automation / audit and delete/backup actions can never be enabled.",
         "auto_common_listSep": ", ",
         "auto_editor_ex_message_title": "Automation reminder",
         "auto_editor_ex_message_body": "Rule {{rule.name}} has run",
@@ -784,83 +760,83 @@ var require_pages_locale = __commonJS({
     var PAGE_LOCALE = {
       zh: {
         // —— 设置页 ——
-        config_plugins_group: "\u63D2\u4EF6\u914D\u7F6E",
-        config_backup_entry: "\u5907\u4EFD\u4E0E\u5BFC\u5165",
-        config_empty_title: "\u6CA1\u6709\u53EF\u914D\u7F6E\u7684\u63D2\u4EF6",
-        config_empty_desc: "\u5728 DSH \u7684\u63D2\u4EF6\u9875\u5B89\u88C5\u63D2\u4EF6\u540E\u56DE\u5230\u8FD9\u91CC",
-        config_save_failed: "\u4FDD\u5B58\u5931\u8D25",
-        config_pane_hint: "\u6539\u52A8\u5373\u5B58\uFF1B\u6062\u590D\u9ED8\u8BA4\u53EA\u5F71\u54CD\u8FD9\u4E00\u9879\u3002",
-        config_explain: "\u8BF4\u660E",
+        config_plugins_group: "插件配置",
+        config_backup_entry: "备份与导入",
+        config_empty_title: "没有可配置的插件",
+        config_empty_desc: "在 DSH 的插件页安装插件后回到这里",
+        config_save_failed: "保存失败",
+        config_pane_hint: "改动即存；恢复默认只影响这一项。",
+        config_explain: "说明",
         // —— 备份四步（同一个 full 面板） ——
-        backup_flow_title: "\u5907\u4EFD\u4E0E\u5BFC\u5165",
-        backup_flow_step_scope: "\u9009\u8303\u56F4",
-        backup_flow_step_check: "\u6821\u9A8C",
-        backup_flow_step_run: "\u6267\u884C",
-        backup_flow_step_done: "\u7ED3\u679C",
-        backup_flow_mode_export: "\u5BFC\u51FA\u5907\u4EFD",
-        backup_flow_mode_import: "\u5BFC\u5165\u5907\u4EFD",
-        backup_flow_scope_hint: "\u5BFC\u51FA\uFF1A\u52FE\u9009\u8981\u6253\u5305\u7684\u8868\uFF1B\u5BFC\u5165\uFF1A\u9009\u62E9\u5907\u4EFD\u6587\u4EF6\u3002",
-        backup_flow_need_file: "\u5148\u9009\u62E9\u5907\u4EFD\u6587\u4EF6",
-        backup_flow_est: "\u9884\u8BA1\u5927\u5C0F",
-        backup_flow_est_unknown: "\u2014\uFF08\u670D\u52A1\u5668\u6CA1\u6709\u9884\u4F30\u63A5\u53E3\uFF09",
-        backup_flow_local_check: "\u8FD9\u4E00\u6B65\u53EA\u505A\u672C\u5730\u6821\u9A8C\uFF1A\u670D\u52A1\u5668\u6CA1\u6709\u9884\u68C0\u4E0E\u9884\u4F30\u5927\u5C0F\u63A5\u53E3\uFF0C\u6570\u636E\u662F\u5426\u53EF\u5BFC\u5165\u8981\u5230\u6267\u884C\u65F6\u624D\u77E5\u9053\u3002",
-        backup_flow_check_tables: "{n} \u5F20\u8868 \xB7 {m} \u4E2A\u6A21\u5757 \xB7 \u683C\u5F0F {fmt}",
-        backup_flow_run_export: "\u5F00\u59CB\u5BFC\u51FA",
-        backup_flow_run_import: "\u5F00\u59CB\u5BFC\u5165",
-        backup_flow_running: "\u6267\u884C\u4E2D\u2026",
-        backup_flow_export_started: "\u5BFC\u51FA\u5DF2\u5F00\u59CB\u4E0B\u8F7D",
-        backup_flow_import_ok: "\u5BFC\u5165\u5B8C\u6210",
-        backup_flow_retry: "\u91CD\u8BD5",
-        backup_flow_close: "\u5B8C\u6210",
-        backup_flow_import_scope: "\u5BFC\u5165\u4F1A\u6309\u5907\u4EFD\u91CC\u7684\u8868\u8986\u76D6\u540C\u540D\u8868\uFF0C\u8BF7\u5148\u786E\u8BA4\u5DF2\u7ECF\u5BFC\u51FA\u8FC7\u5F53\u524D\u6570\u636E\u3002",
-        backup_select_none: "\u5168\u4E0D\u9009",
+        backup_flow_title: "备份与导入",
+        backup_flow_step_scope: "选范围",
+        backup_flow_step_check: "校验",
+        backup_flow_step_run: "执行",
+        backup_flow_step_done: "结果",
+        backup_flow_mode_export: "导出备份",
+        backup_flow_mode_import: "导入备份",
+        backup_flow_scope_hint: "导出：勾选要打包的表；导入：选择备份文件。",
+        backup_flow_need_file: "先选择备份文件",
+        backup_flow_est: "预计大小",
+        backup_flow_est_unknown: "—（服务器没有预估接口）",
+        backup_flow_local_check: "这一步只做本地校验：服务器没有预检与预估大小接口，数据是否可导入要到执行时才知道。",
+        backup_flow_check_tables: "{n} 张表 · {m} 个模块 · 格式 {fmt}",
+        backup_flow_run_export: "开始导出",
+        backup_flow_run_import: "开始导入",
+        backup_flow_running: "执行中…",
+        backup_flow_export_started: "导出已开始下载",
+        backup_flow_import_ok: "导入完成",
+        backup_flow_retry: "重试",
+        backup_flow_close: "完成",
+        backup_flow_import_scope: "导入会按备份里的表覆盖同名表，请先确认已经导出过当前数据。",
+        backup_select_none: "全不选",
         // —— 插件页 ——
-        addons_search: "\u641C\u7D22\u63D2\u4EF6",
-        addons_filters: "\u7B5B\u9009",
-        addons_filter_all: "\u5168\u90E8",
-        addons_filter_updates: "\u6709\u66F4\u65B0",
-        addons_filter_problems: "\u5F02\u5E38",
-        addons_no_match: "\u6CA1\u6709\u5339\u914D\u7684\u63D2\u4EF6",
-        addons_detail: "\u8BE6\u60C5",
-        addons_detail_title: "\u63D2\u4EF6\u8BE6\u60C5",
-        addons_restart_hint: "\u7248\u672C\u53D8\u66F4\u540E\u9700\u8981\u91CD\u542F DSH \u624D\u751F\u6548\u3002",
-        addons_copy_cmd: "\u590D\u5236\u5B89\u88C5\u547D\u4EE4",
-        addons_copied: "\u5DF2\u590D\u5236",
-        addons_offline: "\u79BB\u7EBF\uFF1A\u65E0\u6CD5\u68C0\u67E5\u66F4\u65B0",
-        addons_detail_close_hint: "\u8BE6\u60C5\u9762\u677F\u53EF\u7528 Esc \u5173\u95ED",
-        addons_install: "\u5347\u7EA7\u5230",
-        addons_remain: "\u672C\u9875\u53EA\u505A\u5C55\u793A\u4E0E\u89E6\u53D1\uFF1B\u5B89\u88C5\u7531 DSH \u63D2\u4EF6\u7BA1\u7406\u5668\u6267\u884C\u3002",
-        plugins_clear: "\u6E05\u9664",
-        plugins_done: "\u5B8C\u6210",
+        addons_search: "搜索插件",
+        addons_filters: "筛选",
+        addons_filter_all: "全部",
+        addons_filter_updates: "有更新",
+        addons_filter_problems: "异常",
+        addons_no_match: "没有匹配的插件",
+        addons_detail: "详情",
+        addons_detail_title: "插件详情",
+        addons_restart_hint: "版本变更后需要重启 DSH 才生效。",
+        addons_copy_cmd: "复制安装命令",
+        addons_copied: "已复制",
+        addons_offline: "离线：无法检查更新",
+        addons_detail_close_hint: "详情面板可用 Esc 关闭",
+        addons_install: "升级到",
+        addons_remain: "本页只做展示与触发；安装由 DSH 插件管理器执行。",
+        plugins_clear: "清除",
+        plugins_done: "完成",
         // —— 主题页 ——
-        tab_theme: "\u4E3B\u9898",
-        theme_desc: "\u67E5\u770B\u5F53\u524D\u751F\u6548\u7684\u4E3B\u9898 token\uFF0C\u5E76\u5728\u9875\u5185\u9884\u89C8\u6D45/\u6DF1\u5BF9\u7167\uFF08\u9884\u89C8\u4E0D\u6539\u53D8\u5168\u5C40\uFF09",
-        theme_compare: "\u6D45/\u6DF1\u5BF9\u7167",
-        theme_previews: "\u9884\u89C8\u5361",
-        theme_colors: "\u989C\u8272",
-        theme_sizes: "\u5706\u89D2\u4E0E\u95F4\u8DDD",
-        theme_controls: "\u63A7\u4EF6\u9AD8\u5EA6",
-        theme_preview_note: "\u70B9\u9009\u53EA\u5728\u672C\u9875\u9884\u89C8\u5E76\u9AD8\u4EAE\uFF0C\u672A\u5E94\u7528\uFF1A\u4ED3\u5E93\u6682\u65E0\u4E3B\u9898\u5207\u6362\u4EE3\u7801\u3002",
-        theme_not_applied: "\u672A\u5E94\u7528",
-        theme_dark_unavailable: "\u6DF1\u8272\u5BF9\u7167\u4E0D\u53EF\u7528\uFF1A\u4ED3\u5E93\u6682\u65E0\u4E3B\u9898\u5207\u6362\u4EE3\u7801\uFF0C\u8BFB\u4E0D\u5230\u6DF1\u8272 token\u3002",
-        theme_value_hint: "\u503C\u53D6\u81EA getComputedStyle\uFF1B\u62FF\u4E0D\u5230\u65F6\u663E\u793A \u2014\u3002",
-        theme_missing: "\u2014",
-        theme_copy: "\u590D\u5236",
-        theme_copied: "\u5DF2\u590D\u5236",
-        theme_light: "\u6D45\u8272\uFF08\u5F53\u524D\uFF09",
-        theme_dark: "\u6DF1\u8272",
-        theme_empty: "\u6CA1\u6709\u8BFB\u5230\u4E3B\u9898 token",
-        theme_card_sample: "\u5361\u7247",
-        theme_row_sample: "\u5217\u8868\u884C",
-        theme_button_sample: "\u6309\u94AE",
-        theme_badge_sample: "\u5FBD\u6807",
-        theme_tab_sample: "\u9875\u7B7E",
-        theme_switch_sample: "\u5F00\u5173",
-        theme_read_error: "\u8BFB\u53D6\u4E3B\u9898 token \u5931\u8D25",
-        theme_read_again: "\u91CD\u65B0\u8BFB\u53D6",
-        theme_ok: "\u6B63\u5E38",
-        theme_warn: "\u6CE8\u610F",
-        theme_danger: "\u5371\u9669"
+        tab_theme: "主题",
+        theme_desc: "查看当前生效的主题 token，并在页内预览浅/深对照（预览不改变全局）",
+        theme_compare: "浅/深对照",
+        theme_previews: "预览卡",
+        theme_colors: "颜色",
+        theme_sizes: "圆角与间距",
+        theme_controls: "控件高度",
+        theme_preview_note: "点选只在本页预览并高亮，未应用：仓库暂无主题切换代码。",
+        theme_not_applied: "未应用",
+        theme_dark_unavailable: "深色对照不可用：仓库暂无主题切换代码，读不到深色 token。",
+        theme_value_hint: "值取自 getComputedStyle；拿不到时显示 —。",
+        theme_missing: "—",
+        theme_copy: "复制",
+        theme_copied: "已复制",
+        theme_light: "浅色（当前）",
+        theme_dark: "深色",
+        theme_empty: "没有读到主题 token",
+        theme_card_sample: "卡片",
+        theme_row_sample: "列表行",
+        theme_button_sample: "按钮",
+        theme_badge_sample: "徽标",
+        theme_tab_sample: "页签",
+        theme_switch_sample: "开关",
+        theme_read_error: "读取主题 token 失败",
+        theme_read_again: "重新读取",
+        theme_ok: "正常",
+        theme_warn: "注意",
+        theme_danger: "危险"
       },
       en: {
         config_plugins_group: "Add-on settings",
@@ -880,12 +856,12 @@ var require_pages_locale = __commonJS({
         backup_flow_scope_hint: "Export: pick the tables to pack. Import: choose a backup file.",
         backup_flow_need_file: "Pick a backup file first",
         backup_flow_est: "Estimated size",
-        backup_flow_est_unknown: "\u2014 (no estimate endpoint)",
+        backup_flow_est_unknown: "— (no estimate endpoint)",
         backup_flow_local_check: "Local check only: the server exposes no preflight or size estimate, so import compatibility is known only when it runs.",
-        backup_flow_check_tables: "{n} tables \xB7 {m} modules \xB7 format {fmt}",
+        backup_flow_check_tables: "{n} tables · {m} modules · format {fmt}",
         backup_flow_run_export: "Start export",
         backup_flow_run_import: "Start import",
-        backup_flow_running: "Running\u2026",
+        backup_flow_running: "Running…",
         backup_flow_export_started: "Download started",
         backup_flow_import_ok: "Import finished",
         backup_flow_retry: "Retry",
@@ -919,8 +895,8 @@ var require_pages_locale = __commonJS({
         theme_preview_note: "Selection only previews and highlights on this page; not applied: the repo has no theme switching code.",
         theme_not_applied: "Not applied",
         theme_dark_unavailable: "Dark comparison unavailable: the repo has no theme switching code, so dark tokens cannot be read.",
-        theme_value_hint: "Values come from getComputedStyle; shows \u2014 when missing.",
-        theme_missing: "\u2014",
+        theme_value_hint: "Values come from getComputedStyle; shows — when missing.",
+        theme_missing: "—",
         theme_copy: "Copy",
         theme_copied: "Copied",
         theme_light: "Light (current)",
@@ -949,733 +925,730 @@ var require_locale2 = __commonJS({
     "use strict";
     var LOCALE2 = {
       zh: {
-        tab_roles: "\u89D2\u8272\u7BA1\u7406",
-        roles_desc: "\u67E5\u770B\u63D2\u4EF6\u89D2\u8272\uFF0C\u521B\u5EFA\u548C\u7EF4\u62A4\u81EA\u5DF1\u7684\u4F1A\u8BDD\u89D2\u8272",
-        role_title: "\u5DE5\u4F5C\u53F0\u89D2\u8272",
-        role_none: "\u4E0D\u4F7F\u7528\u5DE5\u4F5C\u53F0\u89D2\u8272",
-        role_none_desc: "\u6CBF\u7528\u5F53\u524D DSH \u4F1A\u8BDD\u8BBE\u7F6E",
-        role_missing: "\u89D2\u8272\u5DF2\u4E0D\u53EF\u7528\uFF0C\u8BF7\u91CD\u65B0\u9009\u62E9",
-        role_next: "\u9009\u62E9\u5C06\u4ECE\u4E0B\u4E00\u8F6E\u5BF9\u8BDD\u751F\u6548\u3002",
-        role_close: "\u5173\u95ED",
-        role_retry: "\u91CD\u8BD5",
-        role_error: "\u65E0\u6CD5\u8BFB\u53D6\u6216\u4FDD\u5B58\u4F1A\u8BDD\u8BBE\u7F6E",
-        role_loading: "\u8BFB\u53D6\u4E2D\u2026",
-        role_search: "\u641C\u7D22\u89D2\u8272\uFF08\u540D\u79F0\u3001\u57DF\u6216\u8BF4\u660E\uFF09",
-        role_search_clear: "\u6E05\u7A7A\u641C\u7D22",
-        role_search_empty: "\u6CA1\u6709\u5339\u914D\u7684\u89D2\u8272",
-        role_search_count: "\u5339\u914D {shown} / \u5171 {total} \u4E2A\u89D2\u8272",
-        role_hint: "\u2191\u2193 \u9009\u62E9 \xB7 Enter \u786E\u8BA4 \xB7 Esc \u5173\u95ED",
-        role_step_basic: "\u57FA\u672C\u4FE1\u606F",
-        role_step_instructions: "\u89D2\u8272\u6307\u4EE4",
-        role_step_label: "\u521B\u5EFA\u6B65\u9AA4",
-        role_wizard_new: "\u65B0\u5EFA\u89D2\u8272",
-        role_wizard_edit: "\u7F16\u8F91\u89D2\u8272",
-        role_name: "\u540D\u79F0",
-        role_description: "\u804C\u8D23\u7B80\u4ECB",
-        role_name_required: "\u8BF7\u5148\u586B\u5199\u89D2\u8272\u540D\u79F0",
-        role_instructions: "\u89D2\u8272\u6307\u4EE4",
-        role_instructions_required: "\u8BF7\u5148\u586B\u5199\u89D2\u8272\u6307\u4EE4",
-        role_instructions_hint: "\u6307\u4EE4\u91CC\u53EF\u4EE5\u63D0\u9192\u5E38\u7528\u52A8\u4F5C\uFF08\u5982 tasks.create\u3001tasks.update\uFF09\uFF0C\u8FD9\u662F\u63D0\u793A\u4E0D\u662F\u767D\u540D\u5355\uFF1A\u6A21\u578B\u4ECD\u53EF\u81EA\u4E3B\u8C03\u7528\u5176\u4ED6\u52A8\u4F5C\u3002",
-        role_edit: "\u7F16\u8F91",
-        role_preview: "\u9884\u89C8",
-        role_preview_empty: "\u8FD8\u6CA1\u6709\u5185\u5BB9",
-        role_chars: "{n} \u5B57",
-        role_back: "\u4E0A\u4E00\u6B65",
-        role_next_step: "\u4E0B\u4E00\u6B65",
-        role_save: "\u4FDD\u5B58",
-        role_cancel: "\u53D6\u6D88",
-        nav: "\u5DE5\u4F5C\u53F0",
-        title: "\u5DE5\u4F5C\u53F0",
-        tagline: "\u79BB\u7EBF\u4F18\u5148 \xB7 \u4E1A\u52A1\u63D2\u4EF6\u7531 DSH \u5B89\u88C5",
-        tab_home: "\u9996\u9875",
-        tab_theme: "\u4E3B\u9898",
-        theme_desc: "\u4E3B\u9898\u9875\u53EA\u8BFB\u5F53\u524D\u751F\u6548\u7684 token \u4E0E\u914D\u8272\uFF0C\u5E76\u5728\u9875\u5185\u9884\u89C8\u6D45\u8272/\u6DF1\u8272\u4E0B\u7684\u53D6\u8272\u7ED3\u679C",
-        tab_account: "\u8D26\u53F7\u4E0E\u540C\u6B65",
-        tab_backup: "\u6570\u636E\u5907\u4EFD",
-        tab_automation: "\u81EA\u52A8\u5316",
-        automation_desc: "\u7528 action \u6216 AI \u89C4\u5219\u6309\u8BA1\u5212\u3001\u6309\u4E8B\u4EF6\u6267\u884C\u4EFB\u52A1\uFF1A\u7BA1\u7406\u89C4\u5219\u3001\u8FD0\u884C\u8BB0\u5F55\u4E0E\u8BBE\u7F6E",
-        tab_resources: "\u8D44\u6E90",
-        resources_desc: "\u672C\u673A\u5BF9\u8C61\u5E93\uFF1A\u76EE\u5F55\u6811\u3001\u6309\u9700\u4E0B\u8F7D\u5B57\u8282\u3001\u5DE1\u68C0\u4E0E\u4F20\u8F93\u961F\u5217",
-        plugins_col_name: "\u63D2\u4EF6",
-        plugins_col_version: "\u81EA\u62A5\u7248\u672C",
-        plugins_col_installed: "\u5DF2\u88C5\u7248\u672C",
-        plugins_col_source: "\u66F4\u65B0\u6765\u6E90",
-        plugins_col_actions: "\u64CD\u4F5C",
-        plugins_col_status: "\u72B6\u6001",
-        plugins_stat_total: "\u5DF2\u6CE8\u518C\u63D2\u4EF6",
-        plugins_stat_updatable: "\u53EF\u81EA\u52A8\u5347\u7EA7",
-        plugins_local: "\u672C\u5730\u5B89\u88C5\uFF0C\u4E0D\u80FD\u5728\u8FD9\u91CC\u81EA\u52A8\u5347\u7EA7",
-        plugins_check_all: "\u68C0\u67E5\u5168\u90E8\u66F4\u65B0",
-        plugins_check: "\u68C0\u67E5\u66F4\u65B0",
-        plugins_upgrade: "\u5347\u7EA7",
-        plugins_latest: "\u5DF2\u662F\u6700\u65B0\u7248\u672C",
-        plugins_newer: "\u53EF\u5347\u7EA7\u5230",
-        plugins_checking: "\u68C0\u67E5\u4E2D\u2026",
-        plugins_installing: "\u5B89\u88C5\u4E2D\u2026",
-        plugins_loading: "\u8BFB\u53D6\u4E2D\u2026",
-        plugins_retry: "\u91CD\u8BD5",
-        plugins_no_source: "\u672A\u58F0\u660E\u66F4\u65B0\u6765\u6E90",
-        plugins_not_installed: "\u672A\u5B89\u88C5",
-        plugins_problem: "\u58F0\u660E\u6709\u95EE\u9898",
-        plugins_updates_found: "\u53D1\u73B0\u53EF\u5347\u7EA7\u7684\u63D2\u4EF6\uFF1A",
-        plugins_manual: "\u5F53\u524D\u73AF\u5883\u6CA1\u6709\u53EF\u7528\u7684\u63D2\u4EF6\u7BA1\u7406\u5668\uFF1A\u8BF7\u590D\u5236\u547D\u4EE4\u6267\u884C\uFF0C\u6267\u884C\u540E\u9700\u8981\u91CD\u542F DSH",
-        plugins_copy: "\u590D\u5236\u547D\u4EE4",
-        plugins_copy_upgrade: "\u590D\u5236\u5347\u7EA7\u547D\u4EE4",
-        plugins_versions: "\u7248\u672C\u5217\u8868",
-        plugins_current: "\u5F53\u524D\u7248\u672C",
-        plugins_switch: "\u5207\u6362\u7248\u672C",
-        plugins_versions_check: "\u67E5\u770B\u7248\u672C",
-        plugins_copied: "\u5DF2\u590D\u5236",
-        plugins_copy_failed: "\u590D\u5236\u5931\u8D25\uFF0C\u8BF7\u624B\u52A8\u9009\u4E2D\u547D\u4EE4",
-        plugins_upgrade_risk: "\u5347\u7EA7\u6216\u5207\u6362\u7248\u672C\u53EF\u80FD\u6539\u53D8\u63D2\u4EF6\u7684\u6570\u636E\u7ED3\u6784\uFF0C\u65E7\u6570\u636E\u5728\u65B0\u7248\u91CC\u672A\u5FC5\u517C\u5BB9\u3002\u8BF7\u5148\u5728\u300C\u6570\u636E\u5907\u4EFD\u300D\u5BFC\u51FA\u6D89\u53CA\u7684\u6A21\u5757\uFF0C\u518D\u66F4\u65B0\u6216\u5207\u6362\u7248\u672C\u3002",
-        plugins_backup_link: "\u6253\u5F00\u6570\u636E\u5907\u4EFD",
-        tab_data: "\u6570\u636E",
-        tab_data_browse: "\u6D4F\u89C8",
-        tab_data_backup: "\u6570\u636E\u5907\u4EFD",
-        data_desc: "\u53EA\u8BFB\u6D4F\u89C8\u58F0\u660E\u8FC7\u7684\u8868\uFF08\u5BBF\u4E3B\u5E73\u53F0\u8868\u4E0E\u5404\u63D2\u4EF6\u4E1A\u52A1\u8868\uFF0C\u6309\u57DF\u5206\u7EC4\u3001\u53EF\u641C\u8868\u540D\u3001\u53EF\u5206\u9875\uFF09\uFF1B\u5907\u4EFD\u9875\u7B7E\u6309\u6A21\u5757\u5BFC\u51FA\u6216\u5BFC\u5165\u672C\u5730\u6570\u636E",
-        tab_config: "\u914D\u7F6E",
-        config_desc: "\u5BBF\u4E3B\u4E0E\u63D2\u4EF6\u7684\u914D\u7F6E\u7EDF\u4E00\u5728\u8FD9\u91CC\u7BA1\u7406\uFF1A\u65B9\u6848\u968F\u4E91\u7AEF\u540C\u6B65\u4E0E\u5907\u4EFD\uFF0C\u2191\u2193 \u5207\u6362\u76EE\u5F55\uFF0C\u6539\u52A8\u5373\u5B58\u3002",
-        config_host: "\u5BBF\u4E3B",
-        config_host_hint: "\u5BA1\u8BA1\u3001\u6570\u636E\u5907\u4EFD\u4E0E\u4E91\u7AEF\u540C\u6B65",
-        config_group_meta: "{n} \u9879",
-        config_groups: "\u914D\u7F6E",
-        config_group_empty: "\u8BE5\u5206\u7EC4\u6CA1\u6709\u914D\u7F6E\u9879\u3002",
-        tab_queue: "\u4E8B\u4EF6\u961F\u5217",
-        queue_desc: "\u5BBF\u4E3B\u4E8B\u4EF6\u961F\u5217\u7684\u8FD0\u884C\u89C6\u56FE\uFF1A\u5BBF\u4E3B\u4E0E\u5404\u63D2\u4EF6\u58F0\u660E\u4F1A\u53D1\u5E03/\u76D1\u542C\u54EA\u4E9B\u4E8B\u4EF6\u3001\u4E8B\u4EF6\u4E0E\u6309\u8BA2\u9605\u62C6\u51FA\u7684\u6295\u9012\uFF1B\u5931\u8D25\u6295\u9012\u53EF\u91CD\u6295\uFF0C\u5386\u53F2\u4E8B\u4EF6\u53EF\u6E05\u7406",
-        queue_queued: "\u6392\u961F",
-        queue_dead: "\u6B7B\u4FE1",
-        queue_pending: "\u5F85\u6295\u9012",
-        queue_done: "\u5DF2\u5B8C\u6210",
-        queue_subscriptions: "\u8BA2\u9605",
-        queue_tab_domains: "\u63D2\u4EF6",
-        queue_domain_publishes: "\u53D1\u5E03",
-        queue_domain_listens: "\u76D1\u542C",
-        queue_domain_receives: "\u5B9A\u5411\u6536\u4EF6",
-        queue_no_receive: "\u6CA1\u6709\u6536\u5230\u5B9A\u5411\u4E8B\u4EF6",
-        queue_mode: "\u6295\u9012\u65B9\u5F0F",
-        queue_all_modes: "\u5168\u90E8\u65B9\u5F0F",
-        queue_mode_broadcast: "\u5E7F\u64AD",
-        queue_mode_targeted: "\u5B9A\u5411",
-        queue_sent: "\u5DF2\u53D1",
-        queue_not_registered: "\u58F0\u660E\u4F46\u672A\u767B\u8BB0",
-        queue_no_publish: "\u4E0D\u53D1\u5E03\u4E8B\u4EF6",
-        queue_no_listen: "\u4E0D\u76D1\u542C\u4E8B\u4EF6",
-        queue_domain_error: "\u521D\u59CB\u5316\u5931\u8D25",
-        queue_domain_host: "\u5BBF\u4E3B\u81EA\u5E26",
-        queue_tab_events: "\u4E8B\u4EF6",
-        queue_tab_deliveries: "\u6295\u9012",
-        queue_tab_subscriptions: "\u8BA2\u9605",
-        queue_all_status: "\u5168\u90E8\u72B6\u6001",
-        queue_refresh: "\u5237\u65B0",
-        queue_cleanup: "\u6E05\u7406\u5386\u53F2",
-        queue_replay: "\u91CD\u6295",
-        queue_empty: "\u961F\u5217\u91CC\u8FD8\u6CA1\u6709\u8BB0\u5F55",
-        queue_loading: "\u8BFB\u53D6\u4E2D\u2026",
-        queue_prev: "\u4E0A\u4E00\u9875",
-        queue_next: "\u4E0B\u4E00\u9875",
-        queue_status: "\u72B6\u6001",
-        queue_domain: "\u8BA2\u9605\u65B9",
-        queue_event_type: "\u4E8B\u4EF6\u7C7B\u578B",
-        queue_action: "\u6D88\u8D39 action",
-        queue_source: "\u63A8\u9001\u65B9",
-        queue_created: "\u521B\u5EFA\u65F6\u95F4",
-        queue_payload: "\u8F7D\u8377",
-        queue_attempts: "\u5C1D\u8BD5",
-        queue_next_at: "\u4E0B\u6B21\u91CD\u8BD5",
-        queue_last_error: "\u6700\u8FD1\u9519\u8BEF",
-        queue_payload_open: "\u67E5\u770B\u8F7D\u8377\u8BE6\u60C5",
-        queue_payload_not_json: "\u4E0D\u662F\u5408\u6CD5 JSON\uFF0C\u4E0B\u9762\u662F\u539F\u59CB\u6587\u672C",
-        queue_payload_copy: "\u590D\u5236 JSON",
-        queue_payload_copied: "\u5DF2\u590D\u5236\u5230\u526A\u8D34\u677F",
-        queue_payload_copy_failed: "\u590D\u5236\u5931\u8D25\uFF0C\u8BF7\u624B\u52A8\u9009\u62E9\u6587\u672C",
-        queue_payload_close: "\u5173\u95ED",
-        queue_payload_source: "\u6765\u6E90",
-        queue_payload_created: "\u521B\u5EFA\u65F6\u95F4",
-        queue_payload_loading: "\u8BFB\u53D6\u5B8C\u6574\u8F7D\u8377\u2026",
-        queue_payload_empty: "\uFF08\u7A7A\u8F7D\u8377\uFF09",
-        queue_payload_clipped: "\u8F7D\u8377\u8D85\u8FC7 {n}KB\uFF0C\u4E0B\u9762\u53EA\u663E\u793A\u524D {n}KB",
-        queue_replay_confirm: "\u91CD\u6295\u8FD9\u6761\u6295\u9012\uFF1F\u5C1D\u8BD5\u6B21\u6570\u4F1A\u6E05\u96F6\uFF0C\u961F\u5217\u4F1A\u7ACB\u523B\u518D\u6D3E\u53D1\u4E00\u6B21\u3002",
-        queue_replay_ok: "\u5DF2\u91CD\u65B0\u6392\u961F",
-        queue_cleanup_confirm: "\u6E05\u7406 {days} \u5929\u524D\u5DF2\u7EC8\u7ED3\uFF08\u5B8C\u6210/\u6B7B\u4FE1\uFF09\u7684\u4E8B\u4EF6\u53CA\u5176\u6295\u9012\uFF1F",
-        queue_cleanup_ok: "\u5DF2\u6E05\u7406",
-        queue_health_idle: "\u961F\u5217\u7A7A\u95F2",
-        queue_health_busy: "\u6B63\u5728\u6D3E\u53D1",
-        queue_health_dead: "\u6709\u6B7B\u4FE1\u5F85\u5904\u7406",
-        queue_health_idle_hint: "\u6CA1\u6709\u6392\u961F\u4E2D\u6216\u5F85\u6295\u9012\u7684\u4E8B\u4EF6",
-        queue_health_busy_hint: "\u6709\u4E8B\u4EF6\u5728\u6392\u961F\u6216\u7B49\u5F85\u6295\u9012\uFF0C\u5BBF\u4E3B\u6B63\u5728\u540E\u53F0\u63A8\u8FDB",
-        queue_health_dead_hint: "\u6B7B\u4FE1\u4E0D\u4F1A\u81EA\u52A8\u91CD\u8BD5\uFF0C\u9700\u8981\u4EBA\u5DE5\u91CD\u6295",
-        queue_types: "\u4E8B\u4EF6\u7C7B\u578B\u5206\u5E03",
-        queue_recent: "\u6700\u8FD1\u4E8B\u4EF6",
-        queue_no_types: "\u8FD8\u6CA1\u6709\u4EFB\u4F55\u4E8B\u4EF6\u7C7B\u578B",
-        queue_total_events: "\u5171 {n} \u6761",
-        queue_empty_hint: "\u4E8B\u4EF6\u88AB\u63A8\u5165\u540E\u4F1A\u7ACB\u523B\u51FA\u73B0\u5728\u8FD9\u91CC",
-        queue_empty_domains: "\u8FD8\u6CA1\u6709\u4E1A\u52A1\u63D2\u4EF6\u6CE8\u518C",
-        queue_empty_events: "\u5F53\u524D\u7B5B\u9009\u4E0B\u6CA1\u6709\u4E8B\u4EF6",
-        queue_empty_deliveries: "\u5F53\u524D\u7B5B\u9009\u4E0B\u6CA1\u6709\u6295\u9012",
-        queue_empty_subs: "\u8FD8\u6CA1\u6709\u57DF\u58F0\u660E\u8BA2\u9605\u67E5\u8BE2\u5165\u53E3",
-        queue_query_domains: "\u67E5\u8BE2\u578B\u57DF",
-        queue_query_runtime: "\u8FD0\u884C\u65F6\u8BA2\u9605\u67E5\u8BE2",
-        queue_query_runtime_hint: "\u57DF\u901A\u8FC7 DomainDef.events.subscriptionAction \u58F0\u660E\u67E5\u8BE2\u5165\u53E3\uFF1B\u6BCF\u8F6E\u6295\u9012\u5C55\u5F00\u524D\u95EE\u4E00\u6B21\uFF0C\u6539\u8BA2\u9605\u7ACB\u5373\u751F\u6548",
-        queue_query_action: "\u67E5\u8BE2 action",
-        queue_query_consumer: "\u6D88\u8D39 action",
-        queue_query_types: "\u5F53\u524D\u8BA2\u9605\u96C6\u5408",
-        queue_query_queried_at: "\u6700\u8FD1\u67E5\u8BE2",
-        queue_query_state: "\u67E5\u8BE2\u7ED3\u679C",
-        queue_query_ok: "\u5DF2\u8BA2\u9605",
-        queue_query_degraded: "\u67E5\u8BE2\u5931\u8D25\uFF08\u6309\u672A\u8BA2\u9605\uFF09",
-        queue_query_never: "\u5C1A\u672A\u67E5\u8BE2",
-        queue_query_empty_set: "\u672A\u8BA2\u9605\u4EFB\u4F55\u4E8B\u4EF6",
-        queue_query_empty: "\u8FD8\u6CA1\u6709\u57DF\u6539\u7528\u8FD0\u884C\u65F6\u8BA2\u9605\u67E5\u8BE2",
-        queue_ago_just: "\u521A\u521A",
-        queue_ago_min: "{n} \u5206\u949F\u524D",
-        queue_ago_hour: "{n} \u5C0F\u65F6\u524D",
-        queue_ago_day: "{n} \u5929\u524D",
-        config_actions_empty: "\u65E0\u6CD5\u8BFB\u53D6 action \u76EE\u5F55\uFF0C\u4ECD\u53EF\u4FDD\u7559\u5E76\u79FB\u9664\u5DF2\u9009\u503C\u3002",
-        config_actions_extra: "\u76EE\u5F55\u5916\u7684\u503C",
-        config_actions_remove: "\u79FB\u9664",
-        queue_auto: "\u81EA\u52A8\u5237\u65B0",
-        queue_updated_at: "\u66F4\u65B0\u4E8E {t}",
-        config_scheme_none: "\u4E0D\u4F7F\u7528\u65B9\u6848\uFF08\u5BBF\u4E3B\u9ED8\u8BA4\u503C\uFF09",
-        config_scheme_default: "\u4FEE\u6539\u5907\u4EFD\u504F\u597D\u4F1A\u521B\u5EFA\u672C\u673A\u65B9\u6848\u3002",
-        config_scheme_local: "\u5907\u4EFD\u504F\u597D\u65B9\u6848\u4EC5\u4FDD\u5B58\u5728\u672C\u673A\u3002",
-        config_scheme_delete: "\u5220\u9664\u5F53\u524D\u65B9\u6848\u5E76\u4F7F\u7528\u9ED8\u8BA4\u5907\u4EFD\u504F\u597D\uFF1F",
-        config_scheme_from_default: "\u4ECE\u5BBF\u4E3B\u9ED8\u8BA4\u503C\u5F00\u59CB",
-        config_modules: "\u9ED8\u8BA4\u5BFC\u51FA\u6A21\u5757",
-        config_dynamic_all: "\u81EA\u52A8\u9009\u62E9\u5168\u90E8\u53EF\u5BFC\u51FA\u6A21\u5757\uFF08\u542B\u4EE5\u540E\u65B0\u589E\uFF09",
-        config_format: "\u9ED8\u8BA4\u5BFC\u51FA\u683C\u5F0F",
-        config_backup_tables: "\u9ED8\u8BA4\u5907\u4EFD\u8868",
-        config_backup_tables_all: "\u81EA\u52A8\u9009\u62E9\u5168\u90E8\u53EF\u5907\u4EFD\u7684\u6301\u4E45\u8868\uFF08\u542B\u4EE5\u540E\u65B0\u589E\uFF09",
-        config_read_error: "\u65E0\u6CD5\u8BFB\u53D6\u914D\u7F6E",
-        config_saved: "\u5DF2\u4FDD\u5B58",
-        config_fallback: "\u8BFB\u53D6\u5907\u4EFD\u504F\u597D\u5931\u8D25\uFF0C\u672C\u6B21\u4F7F\u7528\u9ED8\u8BA4\u503C\u3002",
-        loading: "\u8BFB\u53D6\u4E2D\u2026",
-        reset_default: "\u6062\u590D\u9ED8\u8BA4",
-        sync_progress: "\u540C\u6B65\u8FDB\u5EA6",
-        sync_current_table: "\u5F53\u524D\u8868",
-        sync_mode_tree: "\u6574\u4F53",
-        sync_mode_row: "\u884C\u7EA7",
-        sync_delta_hint: "\u4E24\u5217\u90FD\u662F\u672C\u8F6E\u771F\u6B63\u5199\u4E0B\u53BB\u7684\u53D8\u66F4\uFF1A\u672C\u673A\u53D8\u66F4\u843D\u5728\u672C\u673A\u5E93\uFF0C\u4E91\u7AEF\u53D8\u66F4\u4EA4\u7ED9\u4E91\u7AEF\uFF1B\u6BCF\u683C\u4F9D\u6B21\u662F\u65B0\u589E\u3001\u4FEE\u6539\u3001\u5220\u9664",
-        sync_delta_summary: "\u672C\u8F6E\u6C47\u603B",
-        sync_added: "\u65B0\u589E",
-        sync_updated: "\u4FEE\u6539",
-        sync_deleted: "\u5220\u9664",
-        sync_tree_delta: "\u6574\u4F53\u7B56\u7565\uFF1A\u7EDF\u8BA1\u4E3A\u76F8\u5BF9\u540C\u6B65\u524D\u7684\u5DEE\u5F02\u884C\u6570\uFF0C\u4E0D\u662F\u6574\u8868\u4E0A\u4F20\u91CF",
+        tab_roles: "角色管理",
+        roles_desc: "查看插件角色，创建和维护自己的会话角色",
+        role_title: "工作台角色",
+        role_none: "不使用工作台角色",
+        role_none_desc: "沿用当前 DSH 会话设置",
+        role_missing: "角色已不可用，请重新选择",
+        role_next: "选择将从下一轮对话生效。",
+        role_close: "关闭",
+        role_retry: "重试",
+        role_error: "无法读取或保存会话设置",
+        role_loading: "读取中…",
+        role_search: "搜索角色（名称、域或说明）",
+        role_search_clear: "清空搜索",
+        role_search_empty: "没有匹配的角色",
+        role_search_count: "匹配 {shown} / 共 {total} 个角色",
+        role_hint: "↑↓ 选择 · Enter 确认 · Esc 关闭",
+        role_step_basic: "基本信息",
+        role_step_instructions: "角色指令",
+        role_step_label: "创建步骤",
+        role_wizard_new: "新建角色",
+        role_wizard_edit: "编辑角色",
+        role_name: "名称",
+        role_description: "职责简介",
+        role_name_required: "请先填写角色名称",
+        role_instructions: "角色指令",
+        role_instructions_required: "请先填写角色指令",
+        role_instructions_hint: "指令里可以提醒常用动作（如 tasks.create、tasks.update），这是提示不是白名单：模型仍可自主调用其他动作。",
+        role_edit: "编辑",
+        role_preview: "预览",
+        role_preview_empty: "还没有内容",
+        role_chars: "{n} 字",
+        role_back: "上一步",
+        role_next_step: "下一步",
+        role_save: "保存",
+        role_cancel: "取消",
+        nav: "工作台",
+        title: "工作台",
+        tagline: "离线优先 · 业务插件由 DSH 安装",
+        tab_home: "首页",
+        tab_theme: "主题",
+        theme_desc: "主题页只读当前生效的 token 与配色，并在页内预览浅色/深色下的取色结果",
+        tab_account: "账号与同步",
+        tab_backup: "数据备份",
+        tab_automation: "自动化",
+        automation_desc: "用 action 或 AI 规则按计划、按事件执行任务：管理规则、运行记录与设置",
+        tab_resources: "资源",
+        resources_desc: "本机对象库：目录树、按需下载字节、巡检与传输队列",
+        plugins_col_name: "插件",
+        plugins_col_version: "自报版本",
+        plugins_col_installed: "已装版本",
+        plugins_col_source: "更新来源",
+        plugins_col_actions: "操作",
+        plugins_col_status: "状态",
+        plugins_stat_total: "已注册插件",
+        plugins_stat_updatable: "可自动升级",
+        plugins_local: "本地安装，不能在这里自动升级",
+        plugins_check_all: "检查全部更新",
+        plugins_check: "检查更新",
+        plugins_upgrade: "升级",
+        plugins_latest: "已是最新版本",
+        plugins_newer: "可升级到",
+        plugins_checking: "检查中…",
+        plugins_installing: "安装中…",
+        plugins_loading: "读取中…",
+        plugins_retry: "重试",
+        plugins_no_source: "未声明更新来源",
+        plugins_not_installed: "未安装",
+        plugins_problem: "声明有问题",
+        plugins_updates_found: "发现可升级的插件：",
+        plugins_manual: "当前环境没有可用的插件管理器：请复制命令执行，执行后需要重启 DSH",
+        plugins_copy: "复制命令",
+        plugins_copy_upgrade: "复制升级命令",
+        plugins_versions: "版本列表",
+        plugins_current: "当前版本",
+        plugins_switch: "切换版本",
+        plugins_versions_check: "查看版本",
+        plugins_copied: "已复制",
+        plugins_copy_failed: "复制失败，请手动选中命令",
+        plugins_upgrade_risk: "升级或切换版本可能改变插件的数据结构，旧数据在新版里未必兼容。请先在「数据备份」导出涉及的模块，再更新或切换版本。",
+        plugins_backup_link: "打开数据备份",
+        tab_data: "数据",
+        tab_data_browse: "浏览",
+        tab_data_backup: "数据备份",
+        data_desc: "只读浏览声明过的表（宿主平台表与各插件业务表，按域分组、可搜表名、可分页）；备份页签按模块导出或导入本地数据",
+        tab_config: "配置",
+        config_desc: "宿主与插件的配置统一在这里管理：方案随云端同步与备份，↑↓ 切换目录，改动即存。",
+        config_host: "宿主",
+        config_host_hint: "审计、数据备份与云端同步",
+        config_group_meta: "{n} 项",
+        config_groups: "配置",
+        config_group_empty: "该分组没有配置项。",
+        tab_queue: "事件队列",
+        queue_desc: "宿主事件队列的运行视图：宿主与各插件声明会发布/监听哪些事件、事件与按订阅拆出的投递；失败投递可重投，历史事件可清理",
+        queue_queued: "排队",
+        queue_dead: "死信",
+        queue_pending: "待投递",
+        queue_done: "已完成",
+        queue_subscriptions: "订阅",
+        queue_tab_domains: "插件",
+        queue_domain_publishes: "发布",
+        queue_domain_listens: "监听",
+        queue_domain_receives: "定向收件",
+        queue_no_receive: "没有收到定向事件",
+        queue_mode: "投递方式",
+        queue_all_modes: "全部方式",
+        queue_mode_broadcast: "广播",
+        queue_mode_targeted: "定向",
+        queue_sent: "已发",
+        queue_not_registered: "声明但未登记",
+        queue_no_publish: "不发布事件",
+        queue_no_listen: "不监听事件",
+        queue_domain_error: "初始化失败",
+        queue_domain_host: "宿主自带",
+        queue_tab_events: "事件",
+        queue_tab_deliveries: "投递",
+        queue_tab_subscriptions: "订阅",
+        queue_all_status: "全部状态",
+        queue_refresh: "刷新",
+        queue_cleanup: "清理历史",
+        queue_replay: "重投",
+        queue_empty: "队列里还没有记录",
+        queue_loading: "读取中…",
+        queue_prev: "上一页",
+        queue_next: "下一页",
+        queue_status: "状态",
+        queue_domain: "订阅方",
+        queue_event_type: "事件类型",
+        queue_action: "消费 action",
+        queue_source: "推送方",
+        queue_created: "创建时间",
+        queue_payload: "载荷",
+        queue_attempts: "尝试",
+        queue_next_at: "下次重试",
+        queue_last_error: "最近错误",
+        queue_payload_open: "查看载荷详情",
+        queue_payload_not_json: "不是合法 JSON，下面是原始文本",
+        queue_payload_copy: "复制 JSON",
+        queue_payload_copied: "已复制到剪贴板",
+        queue_payload_copy_failed: "复制失败，请手动选择文本",
+        queue_payload_close: "关闭",
+        queue_payload_source: "来源",
+        queue_payload_created: "创建时间",
+        queue_payload_loading: "读取完整载荷…",
+        queue_payload_empty: "（空载荷）",
+        queue_payload_clipped: "载荷超过 {n}KB，下面只显示前 {n}KB",
+        queue_replay_confirm: "重投这条投递？尝试次数会清零，队列会立刻再派发一次。",
+        queue_replay_ok: "已重新排队",
+        queue_cleanup_confirm: "清理 {days} 天前已终结（完成/死信）的事件及其投递？",
+        queue_cleanup_ok: "已清理",
+        queue_health_idle: "队列空闲",
+        queue_health_busy: "正在派发",
+        queue_health_dead: "有死信待处理",
+        queue_health_idle_hint: "没有排队中或待投递的事件",
+        queue_health_busy_hint: "有事件在排队或等待投递，宿主正在后台推进",
+        queue_health_dead_hint: "死信不会自动重试，需要人工重投",
+        queue_types: "事件类型分布",
+        queue_recent: "最近事件",
+        queue_no_types: "还没有任何事件类型",
+        queue_total_events: "共 {n} 条",
+        queue_empty_hint: "事件被推入后会立刻出现在这里",
+        queue_empty_domains: "还没有业务插件注册",
+        queue_empty_events: "当前筛选下没有事件",
+        queue_empty_deliveries: "当前筛选下没有投递",
+        queue_empty_subs: "还没有域声明订阅查询入口",
+        queue_query_domains: "查询型域",
+        queue_query_runtime: "运行时订阅查询",
+        queue_query_runtime_hint: "域通过 DomainDef.events.subscriptionAction 声明查询入口；每轮投递展开前问一次，改订阅立即生效",
+        queue_query_action: "查询 action",
+        queue_query_consumer: "消费 action",
+        queue_query_types: "当前订阅集合",
+        queue_query_queried_at: "最近查询",
+        queue_query_state: "查询结果",
+        queue_query_ok: "已订阅",
+        queue_query_degraded: "查询失败（按未订阅）",
+        queue_query_never: "尚未查询",
+        queue_query_empty_set: "未订阅任何事件",
+        queue_query_empty: "还没有域改用运行时订阅查询",
+        queue_ago_just: "刚刚",
+        queue_ago_min: "{n} 分钟前",
+        queue_ago_hour: "{n} 小时前",
+        queue_ago_day: "{n} 天前",
+        queue_auto: "自动刷新",
+        queue_updated_at: "更新于 {t}",
+        config_scheme_none: "不使用方案（宿主默认值）",
+        config_scheme_default: "修改备份偏好会创建本机方案。",
+        config_scheme_local: "备份偏好方案仅保存在本机。",
+        config_scheme_delete: "删除当前方案并使用默认备份偏好？",
+        config_scheme_from_default: "从宿主默认值开始",
+        config_modules: "默认导出模块",
+        config_dynamic_all: "自动选择全部可导出模块（含以后新增）",
+        config_format: "默认导出格式",
+        config_backup_tables: "默认备份表",
+        config_backup_tables_all: "自动选择全部可备份的持久表（含以后新增）",
+        config_read_error: "无法读取配置",
+        config_saved: "已保存",
+        config_fallback: "读取备份偏好失败，本次使用默认值。",
+        loading: "读取中…",
+        reset_default: "恢复默认",
+        sync_progress: "同步进度",
+        sync_current_table: "当前表",
+        sync_mode_tree: "整体",
+        sync_mode_row: "行级",
+        sync_delta_hint: "两列都是本轮真正写下去的变更：本机变更落在本机库，云端变更交给云端；每格依次是新增、修改、删除",
+        sync_delta_summary: "本轮汇总",
+        sync_added: "新增",
+        sync_updated: "修改",
+        sync_deleted: "删除",
+        sync_tree_delta: "整体策略：统计为相对同步前的差异行数，不是整表上传量",
         // 同步与冲突合并面板：一张卡按表回答「这轮同步了什么、哪张表有冲突」。
-        sync_panel_title: "\u540C\u6B65\u4E0E\u51B2\u7A81",
-        sync_row_conflicts: "{n} \u5904\u51B2\u7A81",
-        sync_row_details: "\u8BE6\u60C5",
-        sync_row_collapse: "\u6536\u8D77",
-        sync_other_tables: "\u5176\u4F59 {n} \u5F20\u8868\u672C\u8F6E\u65E0\u53D8\u66F4",
-        sync_quiet_meta: "\u5DF2\u6838\u5BF9\uFF0C\u65E0\u65B0\u589E\u3001\u65E0\u51B2\u7A81",
-        sync_excluded_tables: "\u4E0D\u53C2\u4E0E\u540C\u6B65\u7684\u8868 \xB7 {n}",
-        sync_excluded_meta: "\u4E34\u65F6\u8868\u3001\u672A\u58F0\u660E\u8868\u3001\u58F0\u660E\u4E86\u7A7A\u6E05\u5355\u7684\u57DF\u3001\u7F3A updated_at \u7684\u884C\u7EA7\u8868\uFF1A\u4E0D\u7531\u672C\u673A\u4E0A\u4F20\uFF0C\u4E5F\u4E0D\u4F1A\u88AB\u4E91\u7AEF\u8986\u76D6",
-        sync_excluded_kind_ephemeral: "\u4E34\u65F6",
-        sync_excluded_kind_undeclared: "\u672A\u58F0\u660E",
-        sync_excluded_kind_empty_list: "\u7A7A\u6E05\u5355",
-        sync_excluded_kind_missing_updated_at: "\u7F3A updated_at",
-        sync_excluded_hint: "\u8FD9\u5F20\u8868\u4E0D\u53C2\u4E0E\u540C\u6B65\uFF1A{kind}\u3002\u8981\u53C2\u4E0E\u540C\u6B65\uFF0C\u4E34\u65F6\u8868\u6539\u6210 persistent\uFF1B\u7A7A\u6E05\u5355\u6539\u4E3A\u663E\u5F0F\u5217\u51FA\u8868\uFF1B\u884C\u7EA7\u8868\u8865 updated_at \u5217\u6216\u6539\u7528 whole \u7B56\u7565\u3002",
-        sync_fallback_notice: "\u8FD9\u4E9B\u57DF\u8FD8\u6CA1\u58F0\u660E sync.tables\uFF0C\u6B63\u6309\u8FC1\u79FB\u671F\u517C\u5BB9\u56DE\u9000\u4E3A\u540C\u6B65\u5168\u90E8\u6301\u4E45\u8868\uFF1A{domains}\u3002\u8BF7\u663E\u5F0F\u58F0\u660E\uFF08tables: [] \u8868\u793A\u672C\u57DF\u4E0D\u540C\u6B65\uFF09\u3002",
+        sync_panel_title: "同步与冲突",
+        sync_row_conflicts: "{n} 处冲突",
+        sync_row_details: "详情",
+        sync_row_collapse: "收起",
+        sync_other_tables: "其余 {n} 张表本轮无变更",
+        sync_quiet_meta: "已核对，无新增、无冲突",
+        sync_excluded_tables: "不参与同步的表 · {n}",
+        sync_excluded_meta: "临时表、未声明表、声明了空清单的域、缺 updated_at 的行级表：不由本机上传，也不会被云端覆盖",
+        sync_excluded_kind_ephemeral: "临时",
+        sync_excluded_kind_undeclared: "未声明",
+        sync_excluded_kind_empty_list: "空清单",
+        sync_excluded_kind_missing_updated_at: "缺 updated_at",
+        sync_excluded_hint: "这张表不参与同步：{kind}。要参与同步，临时表改成 persistent；空清单改为显式列出表；行级表补 updated_at 列或改用 whole 策略。",
+        sync_fallback_notice: "这些域还没声明 sync.tables，正按迁移期兼容回退为同步全部持久表：{domains}。请显式声明（tables: [] 表示本域不同步）。",
         // 逐表对账表：两列按「变更落在哪一侧」命名，颜色由样式按 ins/upd/del 区分。
         // 引擎的 local/remote 是统计口径侧：remote 是拉到本机的行，local 是要推进云端的行，
         // 所以「本机变更」取 remote、「云端变更」取 local，两侧的增删判定方向正好相反。
-        sync_col_table: "\u8868",
-        sync_col_device: "\u672C\u673A\u53D8\u66F4",
-        sync_col_cloud: "\u4E91\u7AEF\u53D8\u66F4",
-        sync_col_state: "\u72B6\u6001",
-        sync_col_legend: "\u589E / \u6539 / \u5220",
-        sync_ins_hint: "\u65B0\u589E",
-        sync_upd_hint: "\u4FEE\u6539",
-        sync_del_hint: "\u5220\u9664",
-        sync_col_device_hint: "\u672C\u673A\u53D8\u66F4\uFF1A\u65B0\u589E\uFF1D\u4E91\u7AEF\u6709\u3001\u672C\u673A\u6CA1\u6709\uFF1B\u66F4\u65B0\uFF1D\u4E91\u7AEF\u7248\u672C\u66F4\u65B0\uFF0C\u8986\u76D6\u672C\u673A\uFF1B\u5220\u9664\uFF1D\u4E91\u7AEF\u66F4\u665A\u4E14\u5DF2\u6807\u8BB0\u5220\u9664",
-        sync_col_cloud_hint: "\u4E91\u7AEF\u53D8\u66F4\uFF1A\u65B0\u589E\uFF1D\u672C\u673A\u6709\u3001\u4E91\u7AEF\u6CA1\u6709\uFF1B\u66F4\u65B0\uFF1D\u672C\u673A\u7248\u672C\u66F4\u65B0\uFF0C\u8986\u76D6\u4E91\u7AEF\uFF1B\u5220\u9664\uFF1D\u672C\u673A\u66F4\u665A\u4E14\u5DF2\u6807\u8BB0\u5220\u9664",
-        sync_device_ins_hint: "\u65B0\u589E\uFF1A\u4E91\u7AEF\u6709\u3001\u672C\u673A\u6CA1\u6709",
-        sync_device_upd_hint: "\u66F4\u65B0\uFF1A\u4E91\u7AEF\u7248\u672C\u66F4\u65B0\uFF0C\u8986\u76D6\u672C\u673A",
-        sync_device_del_hint: "\u5220\u9664\uFF1A\u4E91\u7AEF\u66F4\u665A\u4E14\u5DF2\u6807\u8BB0\u5220\u9664",
-        sync_cloud_ins_hint: "\u65B0\u589E\uFF1A\u672C\u673A\u6709\u3001\u4E91\u7AEF\u6CA1\u6709",
-        sync_cloud_upd_hint: "\u66F4\u65B0\uFF1A\u672C\u673A\u7248\u672C\u66F4\u65B0\uFF0C\u8986\u76D6\u4E91\u7AEF",
-        sync_cloud_del_hint: "\u5220\u9664\uFF1A\u672C\u673A\u66F4\u665A\u4E14\u5DF2\u6807\u8BB0\u5220\u9664",
+        sync_col_table: "表",
+        sync_col_device: "本机变更",
+        sync_col_cloud: "云端变更",
+        sync_col_state: "状态",
+        sync_col_legend: "增 / 改 / 删",
+        sync_ins_hint: "新增",
+        sync_upd_hint: "修改",
+        sync_del_hint: "删除",
+        sync_col_device_hint: "本机变更：新增＝云端有、本机没有；更新＝云端版本更新，覆盖本机；删除＝云端更晚且已标记删除",
+        sync_col_cloud_hint: "云端变更：新增＝本机有、云端没有；更新＝本机版本更新，覆盖云端；删除＝本机更晚且已标记删除",
+        sync_device_ins_hint: "新增：云端有、本机没有",
+        sync_device_upd_hint: "更新：云端版本更新，覆盖本机",
+        sync_device_del_hint: "删除：云端更晚且已标记删除",
+        sync_cloud_ins_hint: "新增：本机有、云端没有",
+        sync_cloud_upd_hint: "更新：本机版本更新，覆盖云端",
+        sync_cloud_del_hint: "删除：本机更晚且已标记删除",
         // 当前设备信息卡：先说清本机是谁，再说云端身份与同步结果。
-        device_current: "\u5F53\u524D\u8BBE\u5907",
-        device_local_hint: "\u672C\u673A\u4FE1\u606F\uFF0C\u4E0D\u8054\u7F51\u63A2\u6D4B",
-        device_refresh: "\u5237\u65B0",
-        device_loading: "\u6B63\u5728\u8BFB\u53D6\u672C\u673A\u4FE1\u606F\u2026",
-        device_read_failed: "\u8BFB\u53D6\u672C\u673A\u4FE1\u606F\u5931\u8D25",
-        device_sec_local: "\u672C\u673A\u73AF\u5883",
-        device_sec_cloud: "\u4E91\u7AEF\u8EAB\u4EFD",
-        device_sec_sync: "\u540C\u6B65\u72B6\u6001",
-        device_display_name: "\u8BBE\u5907\u540D",
-        device_id: "\u8BBE\u5907 ID",
-        device_runtime: "\u8FD0\u884C\u73AF\u5883",
-        device_host_version: "\u5BBF\u4E3B\u7248\u672C",
-        device_dsh_version: "DSH \u7248\u672C",
-        device_profile: "\u914D\u7F6E\u6863",
-        device_data_dir: "\u6570\u636E\u76EE\u5F55",
-        device_db: "\u672C\u5730\u5E93",
-        device_tables: "\u5F20\u8868",
-        device_cloud_mode: "\u4E91\u7AEF\u7C7B\u578B",
-        device_cloud_url: "\u4E91\u7AEF\u5730\u5740",
-        device_user: "\u8D26\u53F7",
-        device_protocol: "\u540C\u6B65\u534F\u8BAE",
-        device_last_sync: "\u6700\u8FD1\u540C\u6B65",
-        device_last_result: "\u7ED3\u679C",
-        device_ok: "\u6210\u529F",
-        device_failed: "\u5931\u8D25",
-        device_conflicts: "\u51B2\u7A81",
-        device_dead_letters: "\u6B7B\u4FE1",
-        device_clock_offset: "\u65F6\u949F\u504F\u79FB",
-        device_failed_tables: "\u5931\u8D25\u7684\u8868",
-        device_jump_conflicts: "\u8DF3\u5230\u51B2\u7A81\u533A",
-        device_row_failures: "\u672A\u540C\u6B65\u7684\u884C",
-        device_copy: "\u590D\u5236",
-        device_copied: "\u5DF2\u590D\u5236",
-        device_copy_failed: "\u590D\u5236\u5931\u8D25\uFF0C\u8BF7\u624B\u52A8\u9009\u4E2D\u6587\u672C",
-        device_never: "\u4ECE\u672A\u540C\u6B65",
-        device_list: "\u540C\u8D26\u53F7\u8BBE\u5907",
-        device_list_count: "\u5171 {n} \u53F0",
-        device_list_offline: "\u4E91\u7AEF\u4E0D\u53EF\u8FBE",
-        device_list_offline_hint: "\u4E91\u7AEF\u8FDE\u4E0D\u4E0A\uFF0C\u8BBE\u5907\u5217\u8868\u6682\u4E0D\u53EF\u7528\uFF1B\u672C\u673A\u4FE1\u606F\u4E0E\u6700\u8FD1\u540C\u6B65\u4ECD\u53EF\u67E5\u770B\u3002",
-        device_list_empty: "\u6CA1\u6709\u5176\u4ED6\u8BBE\u5907",
-        device_this_one: "\u5F53\u524D\u8BBE\u5907",
-        time_ago_just: "\u521A\u521A",
-        time_ago_min: "{n} \u5206\u949F\u524D",
-        time_ago_hour: "{n} \u5C0F\u65F6\u524D",
-        time_ago_day: "{n} \u5929\u524D",
-        backup_desc: "\u6309\u6A21\u5757\u5BFC\u51FA\u6216\u5BFC\u5165\u672C\u5730\u6570\u636E\uFF1B\u5BFC\u5165\u53EA\u5408\u5E76\uFF0C\u4E0D\u5220\u9664\u5DF2\u6709\u6570\u636E",
-        backup_modules: "\u9009\u62E9\u8981\u5BFC\u51FA\u7684\u6A21\u5757",
-        backup_export_result: "\u5BFC\u51FA\u7ED3\u679C",
-        backup_select_all: "\u5168\u9009",
-        backup_clear: "\u6E05\u7A7A",
-        backup_export: "\u5BFC\u51FA\u5907\u4EFD",
-        backup_import: "\u5BFC\u5165\u5907\u4EFD",
-        backup_exporting: "\u6B63\u5728\u5BFC\u51FA\u2026",
-        backup_importing: "\u6B63\u5728\u5BFC\u5165\u2026",
-        backup_no_modules: "\u5F53\u524D\u6CA1\u6709\u53EF\u5BFC\u51FA\u7684\u6A21\u5757",
-        backup_select_required: "\u81F3\u5C11\u9009\u62E9\u4E00\u4E2A\u6A21\u5757",
-        backup_import_result: "\u5BFC\u5165\u7ED3\u679C",
-        backup_summary: "\u6C47\u603B",
-        backup_detail: "\u6A21\u5757\u660E\u7EC6",
-        backup_status: "\u72B6\u6001",
-        backup_imported: "\u5BFC\u5165",
-        backup_skipped: "\u8DF3\u8FC7",
-        backup_failed: "\u5931\u8D25",
-        backup_ok: "\u6210\u529F",
-        backup_partial: "\u90E8\u5206\u6210\u529F",
-        backup_failed_status: "\u5931\u8D25",
-        backup_skipped_status: "\u8DF3\u8FC7",
-        backup_exported_at: "\u5BFC\u51FA\u65F6\u95F4",
-        backup_shell_version: "\u58F3\u7248\u672C",
-        backup_format: "\u5907\u4EFD\u683C\u5F0F",
-        backup_incompatible: "\u5907\u4EFD\u683C\u5F0F\u7248\u672C\u4E0D\u517C\u5BB9\uFF0C\u8BF7\u5347\u7EA7\u5DE5\u4F5C\u53F0\u540E\u518D\u5BFC\u5165",
-        backup_invalid: "\u5907\u4EFD\u6587\u4EF6\u65E0\u6548",
-        backup_file_hint: "\u652F\u6301 .zip \u5907\u4EFD\u5305",
-        backup_download_started: "\u5DF2\u5F00\u59CB\u4E0B\u8F7D\u5907\u4EFD",
-        backup_import_done: "\u5BFC\u5165\u5B8C\u6210",
-        backup_export_failed: "\u5BFC\u51FA\u5931\u8D25",
-        backup_import_failed: "\u5BFC\u5165\u5931\u8D25",
-        backup_no_import: "\u672A\u5B9E\u73B0\u5BFC\u5165",
-        backup_no_export: "\u672A\u5B9E\u73B0\u5BFC\u51FA",
-        backup_refresh: "\u91CD\u65B0\u8BFB\u53D6\u6A21\u5757",
-        backup_cap_export: "\u53EF\u5BFC\u51FA",
-        backup_cap_import: "\u53EF\u5BFC\u5165",
-        backup_dup_policy: "\u91CD\u590D ID \u65F6",
-        backup_dup_newest: "\u4EE5\u65F6\u95F4\u6700\u65B0\u4E3A\u4E3B",
-        backup_dup_skip: "\u4FDD\u7559\u672C\u5730\uFF08\u8DF3\u8FC7\uFF09",
-        backup_dup_overwrite: "\u7528\u5907\u4EFD\u8986\u76D6",
-        backup_dup_hint: "\u5BFC\u5165\u65F6\u5BF9\u540C ID \u8BB0\u5F55\u7684\u5904\u7406\u65B9\u5F0F",
-        backup_policy: "\u7B56\u7565",
-        backup_modules_title: "\u6A21\u5757",
-        backup_modules_hint: "\u52FE\u9009\u8981\u5BFC\u51FA\u7684\u6A21\u5757\uFF1B\u53F3\u4FA7\u9F7F\u8F6E\u8BBE\u7F6E\u5BFC\u5165\u65F6\u7684\u91CD\u590D ID \u7B56\u7565",
-        backup_selected_count: "\u5DF2\u9009 {n} / {all} \u4E2A\u6A21\u5757",
-        backup_export_title: "\u5BFC\u51FA",
-        backup_import_title: "\u5BFC\u5165",
-        backup_export_format: "\u5BFC\u51FA\u683C\u5F0F",
-        backup_table_unit: "\u5F20\u8868",
-        backup_no_tables: "\u8BE5\u6A21\u5757\u6CA1\u6709\u6570\u636E\u8868",
-        backup_fmt_zip: "zip \u5907\u4EFD\u5305",
-        backup_fmt_zip_hint: "\u53EF\u5BFC\u5165\u6062\u590D\uFF0C\u542B\u5168\u90E8\u539F\u59CB\u6570\u636E",
+        device_current: "当前设备",
+        device_local_hint: "本机信息，不联网探测",
+        device_refresh: "刷新",
+        device_loading: "正在读取本机信息…",
+        device_read_failed: "读取本机信息失败",
+        device_sec_local: "本机环境",
+        device_sec_cloud: "云端身份",
+        device_sec_sync: "同步状态",
+        device_display_name: "设备名",
+        device_id: "设备 ID",
+        device_runtime: "运行环境",
+        device_host_version: "宿主版本",
+        device_dsh_version: "DSH 版本",
+        device_profile: "配置档",
+        device_data_dir: "数据目录",
+        device_db: "本地库",
+        device_tables: "张表",
+        device_cloud_mode: "云端类型",
+        device_cloud_url: "云端地址",
+        device_user: "账号",
+        device_protocol: "同步协议",
+        device_last_sync: "最近同步",
+        device_last_result: "结果",
+        device_ok: "成功",
+        device_failed: "失败",
+        device_conflicts: "冲突",
+        device_dead_letters: "死信",
+        device_clock_offset: "时钟偏移",
+        device_failed_tables: "失败的表",
+        device_jump_conflicts: "跳到冲突区",
+        device_row_failures: "未同步的行",
+        device_copy: "复制",
+        device_copied: "已复制",
+        device_copy_failed: "复制失败，请手动选中文本",
+        device_never: "从未同步",
+        device_list: "同账号设备",
+        device_list_count: "共 {n} 台",
+        device_list_offline: "云端不可达",
+        device_list_offline_hint: "云端连不上，设备列表暂不可用；本机信息与最近同步仍可查看。",
+        device_list_empty: "没有其他设备",
+        device_this_one: "当前设备",
+        time_ago_just: "刚刚",
+        time_ago_min: "{n} 分钟前",
+        time_ago_hour: "{n} 小时前",
+        time_ago_day: "{n} 天前",
+        backup_desc: "按模块导出或导入本地数据；导入只合并，不删除已有数据",
+        backup_modules: "选择要导出的模块",
+        backup_export_result: "导出结果",
+        backup_select_all: "全选",
+        backup_clear: "清空",
+        backup_export: "导出备份",
+        backup_import: "导入备份",
+        backup_exporting: "正在导出…",
+        backup_importing: "正在导入…",
+        backup_no_modules: "当前没有可导出的模块",
+        backup_select_required: "至少选择一个模块",
+        backup_import_result: "导入结果",
+        backup_summary: "汇总",
+        backup_detail: "模块明细",
+        backup_status: "状态",
+        backup_imported: "导入",
+        backup_skipped: "跳过",
+        backup_failed: "失败",
+        backup_ok: "成功",
+        backup_partial: "部分成功",
+        backup_failed_status: "失败",
+        backup_skipped_status: "跳过",
+        backup_exported_at: "导出时间",
+        backup_shell_version: "壳版本",
+        backup_format: "备份格式",
+        backup_incompatible: "备份格式版本不兼容，请升级工作台后再导入",
+        backup_invalid: "备份文件无效",
+        backup_file_hint: "支持 .zip 备份包",
+        backup_download_started: "已开始下载备份",
+        backup_import_done: "导入完成",
+        backup_export_failed: "导出失败",
+        backup_import_failed: "导入失败",
+        backup_no_import: "未实现导入",
+        backup_no_export: "未实现导出",
+        backup_refresh: "重新读取模块",
+        backup_cap_export: "可导出",
+        backup_cap_import: "可导入",
+        backup_dup_policy: "重复 ID 时",
+        backup_dup_newest: "以时间最新为主",
+        backup_dup_skip: "保留本地（跳过）",
+        backup_dup_overwrite: "用备份覆盖",
+        backup_dup_hint: "导入时对同 ID 记录的处理方式",
+        backup_policy: "策略",
+        backup_modules_title: "模块",
+        backup_modules_hint: "勾选要导出的模块；右侧齿轮设置导入时的重复 ID 策略",
+        backup_selected_count: "已选 {n} / {all} 个模块",
+        backup_export_title: "导出",
+        backup_import_title: "导入",
+        backup_export_format: "导出格式",
+        backup_table_unit: "张表",
+        backup_no_tables: "该模块没有数据表",
+        backup_fmt_zip: "zip 备份包",
+        backup_fmt_zip_hint: "可导入恢复，含全部原始数据",
         backup_fmt_json: "JSON",
-        backup_fmt_json_hint: "\u6BCF\u5F20\u8868\u4E00\u4E2A .json\uFF0C\u9644 metadata.json",
+        backup_fmt_json_hint: "每张表一个 .json，附 metadata.json",
         backup_fmt_csv: "CSV",
-        backup_fmt_csv_hint: "\u6BCF\u5F20\u8868\u4E00\u4E2A .csv\uFF0C\u53EF\u76F4\u63A5\u7528\u8868\u683C\u8F6F\u4EF6\u6253\u5F00",
+        backup_fmt_csv_hint: "每张表一个 .csv，可直接用表格软件打开",
         backup_fmt_txt: "TXT",
-        backup_fmt_txt_hint: "\u6BCF\u5F20\u8868\u4E00\u4E2A .txt\uFF0C\u9002\u5408\u5FEB\u901F\u6D4F\u89C8",
-        backup_readonly_hint: "JSON / CSV / TXT \u6309\u8868\u62C6\u5206\u5E76\u6253\u5305\u6210 zip\uFF0C\u5143\u6570\u636E\u653E\u5728 metadata.json\uFF1B\u8FD9\u4E09\u79CD\u662F\u53EA\u8BFB\u5BFC\u51FA\uFF0C\u4E0D\u80FD\u5BFC\u5165\u6062\u590D\uFF0C\u6062\u590D\u6570\u636E\u8BF7\u7528 zip \u5907\u4EFD\u5305\u3002",
-        backup_import_drop: "\u9009\u62E9\u6216\u62D6\u5165 .zip \u5907\u4EFD\u5305",
-        backup_import_drop_sub: "\u5BFC\u5165\u53EA\u5408\u5E76\uFF0C\u4E0D\u5220\u9664\u5DF2\u6709\u6570\u636E",
-        backup_import_hint: "\u540C\u4E00 ID \u7684\u8BB0\u5F55\u6309\u5404\u6A21\u5757\u300C\u91CD\u590D ID \u65F6\u300D\u7684\u7B56\u7565\u5904\u7406",
-        backup_tables_title: "\u8868",
-        backup_tables_hint: "\u52FE\u9009\u8981\u5907\u4EFD\u7684\u8868\uFF1B\u6A21\u5757\u53EA\u505A\u5206\u7EC4\uFF0C\u52FE\u9009\u5355\u4F4D\u662F\u8868",
-        backup_selected_tables: "\u5DF2\u9009 {n} \u5F20\u8868 \xB7 \u5171 {all} \u5F20\u53EF\u5907\u4EFD",
-        backup_table_ephemeral: "\u4E34\u65F6",
-        backup_table_undeclared: "\u672A\u58F0\u660E",
-        backup_table_embedded: "\u5185\u5D4C",
-        backup_table_ephemeral_hint: "\u4E34\u65F6\u8868\u53EA\u5B58\u5728\u672C\u673A\uFF0C\u4E0D\u53C2\u4E0E\u5907\u4EFD\u4E0E\u4E91\u540C\u6B65",
-        backup_table_undeclared_hint: '\u672A\u58F0\u660E\u6027\u8D28\uFF0C\u6309\u4E34\u65F6\u5904\u7406\uFF1B\u8868\u58F0\u660E\u8865 persistence: "persistent" \u624D\u80FD\u5907\u4EFD',
-        backup_table_embedded_hint: "\u968F\u6240\u5C5E\u8BB0\u5F55\u4E00\u5E76\u5BFC\u51FA\uFF0C\u4E0D\u80FD\u5355\u72EC\u52FE\u9009",
-        backup_table_count: "{n} \u5F20\u8868 \xB7 \u5DF2\u9009 {m}",
-        backup_export_pick_tables: "\u81F3\u5C11\u52FE\u9009\u4E00\u5F20\u8868",
-        backup_import_reject: "\u5907\u4EFD\u5305\u5305\u542B\u4E34\u65F6\u6216\u672A\u58F0\u660E\u7684\u8868\uFF0C\u5DF2\u62D2\u7EDD\u5BFC\u5165\uFF1B\u8BF7\u91CD\u65B0\u5BFC\u51FA\u540E\u518D\u8BD5",
+        backup_fmt_txt_hint: "每张表一个 .txt，适合快速浏览",
+        backup_readonly_hint: "JSON / CSV / TXT 按表拆分并打包成 zip，元数据放在 metadata.json；这三种是只读导出，不能导入恢复，恢复数据请用 zip 备份包。",
+        backup_import_drop: "选择或拖入 .zip 备份包",
+        backup_import_drop_sub: "导入只合并，不删除已有数据",
+        backup_import_hint: "同一 ID 的记录按各模块「重复 ID 时」的策略处理",
+        backup_tables_title: "表",
+        backup_tables_hint: "勾选要备份的表；模块只做分组，勾选单位是表",
+        backup_selected_tables: "已选 {n} 张表 · 共 {all} 张可备份",
+        backup_table_ephemeral: "临时",
+        backup_table_undeclared: "未声明",
+        backup_table_embedded: "内嵌",
+        backup_table_ephemeral_hint: "临时表只存在本机，不参与备份与云同步",
+        backup_table_undeclared_hint: '未声明性质，按临时处理；表声明补 persistence: "persistent" 才能备份',
+        backup_table_embedded_hint: "随所属记录一并导出，不能单独勾选",
+        backup_table_count: "{n} 张表 · 已选 {m}",
+        backup_export_pick_tables: "至少勾选一张表",
+        backup_import_reject: "备份包包含临时或未声明的表，已拒绝导入；请重新导出后再试",
         // 数据清空：确认词必须与宿主 packages/shell/src/infra/data-clear.ts 的 CLEAR_CONFIRM 一致。
-        clear_title: "\u6E05\u7A7A\u672C\u673A\u6570\u636E",
-        clear_scope_hint: "\u4E0D\u53EF\u64A4\u9500\uFF0C\u5EFA\u8BAE\u5148\u5BFC\u51FA zip \u5907\u4EFD",
-        clear_desc: "\u628A\u672C\u673A\u5DE5\u4F5C\u53F0\u6062\u590D\u5230\u521A\u5B89\u88C5\u63D2\u4EF6\u65F6\u7684\u72B6\u6001\u3002\u53EA\u5F71\u54CD\u8FD9\u53F0\u8BBE\u5907\uFF0C\u79C1\u4EBA\u4E91\u7AEF\u7684\u6570\u636E\u4E0D\u53D7\u5F71\u54CD\uFF1B\u4E3A\u514D\u4E0B\u6B21\u540C\u6B65\u628A\u6570\u636E\u62C9\u56DE\u6765\uFF0C\u4E91\u7AEF\u8FDE\u63A5\u4F1A\u4E00\u5E76\u65AD\u5F00\u3002",
-        clear_scope_data: "\u5168\u90E8\u4E1A\u52A1\u6570\u636E\uFF1A\u4EFB\u52A1\u3001\u6807\u7B7E\u3001\u7AD9\u70B9\u3001\u50A8\u7269\u3001\u90AE\u4EF6\u3001\u65E5\u5386\u3001\u8054\u7CFB\u4EBA\u3001\u8FDE\u63A5\u5668\u3001\u81EA\u52A8\u5316\u7B49",
-        clear_scope_config: "\u5404\u63D2\u4EF6\u7684\u672C\u673A\u914D\u7F6E\u65B9\u6848\u4E0E\u754C\u9762\u504F\u597D",
-        clear_scope_sync: "\u540C\u6B65\u6E38\u6807\u3001\u53D8\u66F4\u65E5\u5FD7\u3001\u51B2\u7A81\u5F85\u529E\u4E0E\u5F85\u91CD\u8BD5\u961F\u5217",
-        clear_scope_cloud: "\u4E91\u7AEF\u8FDE\u63A5\u914D\u7F6E\u4E0E\u767B\u5F55\u51ED\u636E\uFF08\u6E05\u7A7A\u540E\u9700\u8981\u91CD\u65B0\u8FDE\u63A5\u6216\u767B\u5F55\uFF09",
-        clear_confirm_label: "\u8F93\u5165\u786E\u8BA4\u8BCD\u4EE5\u542F\u7528\u6309\u94AE\uFF1A",
-        clear_phrase_placeholder: "\u6E05\u7A7A\u5168\u90E8\u6570\u636E",
-        clear_action: "\u6E05\u7A7A\u5168\u90E8\u6570\u636E",
-        clear_running: "\u6B63\u5728\u6E05\u7A7A\u2026",
-        clear_sync_busy: "\u6B63\u5728\u540C\u6B65\uFF0C\u7B49\u672C\u8F6E\u540C\u6B65\u7ED3\u675F\u540E\u518D\u8BD5",
-        clear_failed: "\u6E05\u7A7A\u5931\u8D25",
-        clear_done: "\u5DF2\u6E05\u7A7A",
-        clear_done_counts: "{tables} \u5F20\u8868\u3001{rows} \u884C\u6570\u636E",
-        clear_done_sub: "\u4E91\u7AEF\u8FDE\u63A5\u5DF2\u65AD\u5F00\uFF0C\u540E\u53F0\u540C\u6B65\u5DF2\u505C\u6B62\uFF1B\u5237\u65B0\u9875\u9762\u540E\u4F60\u4F1A\u770B\u5230\u5E72\u51C0\u7684\u521D\u59CB\u72B6\u6001\u3002",
-        clear_reload: "\u5237\u65B0\u5DE5\u4F5C\u53F0",
-        clear_note: "\u5BFC\u51FA\u7684\u5907\u4EFD\u6587\u4EF6\u4E0D\u53D7\u5F71\u54CD\uFF0C\u9700\u8981\u6062\u590D\u65F6\u4ECD\u53EF\u4ECE\u5907\u4EFD\u5BFC\u5165\u3002",
-        back_home: "\u8FD4\u56DE\u9996\u9875",
-        open: "\u6253\u5F00",
-        manage: "\u5DE5\u4F5C\u53F0\u7BA1\u7406",
+        clear_title: "清空本机数据",
+        clear_scope_hint: "不可撤销，建议先导出 zip 备份",
+        clear_desc: "把本机工作台恢复到刚安装插件时的状态。只影响这台设备，私人云端的数据不受影响；为免下次同步把数据拉回来，云端连接会一并断开。",
+        clear_scope_data: "全部业务数据：任务、标签、站点、储物、邮件、日历、联系人、连接器、自动化等",
+        clear_scope_config: "各插件的本机配置方案与界面偏好",
+        clear_scope_sync: "同步游标、变更日志、冲突待办与待重试队列",
+        clear_scope_cloud: "云端连接配置与登录凭据（清空后需要重新连接或登录）",
+        clear_confirm_label: "输入确认词以启用按钮：",
+        clear_phrase_placeholder: "清空全部数据",
+        clear_action: "清空全部数据",
+        clear_running: "正在清空…",
+        clear_sync_busy: "正在同步，等本轮同步结束后再试",
+        clear_failed: "清空失败",
+        clear_done: "已清空",
+        clear_done_counts: "{tables} 张表、{rows} 行数据",
+        clear_done_sub: "云端连接已断开，后台同步已停止；刷新页面后你会看到干净的初始状态。",
+        clear_reload: "刷新工作台",
+        clear_note: "导出的备份文件不受影响，需要恢复时仍可从备份导入。",
+        back_home: "返回首页",
+        open: "打开",
+        manage: "工作台管理",
         // 首页栏目名：与宿主 packages/shell/src/infra/categories.ts 的 id 一一对应；宿主没下发文案时的兜底。
-        cat_work: "\u5DE5\u4F5C\u4E0E\u8BA1\u5212",
-        cat_comm: "\u6C9F\u901A\u4E0E\u6D88\u606F",
-        cat_assets: "\u8D44\u4EA7\u4E0E\u8D44\u6599",
-        cat_finance: "\u8D22\u52A1",
-        cat_auto: "\u81EA\u52A8\u5316\u4E0E\u96C6\u6210",
-        cat_other: "\u5176\u4ED6",
-        home_hint: "\u70B9\u5F00\u5361\u7247\u8FDB\u5165\u4E1A\u52A1\u63D2\u4EF6\uFF1B\u5B89\u88C5\u4E0E\u5378\u8F7D\u5728 DSH \u63D2\u4EF6\u7BA1\u7406\u91CC",
-        card_mode: "\u9996\u9875\u5361\u7247\u5BC6\u5EA6",
-        mode_standard: "\u6807\u51C6\u5361\u7247",
-        mode_small: "\u7D27\u51D1\u5361\u7247",
-        mode_list: "\u5217\u8868\u89C6\u56FE",
-        search_placeholder: "\u641C\u7D22\u4EFB\u52A1\u3001\u6807\u7B7E\u3001\u7AD9\u70B9\u3001\u8FDE\u63A5\u5668\u5185\u5BB9\u2026\uFF08\u2318K\uFF09",
-        searching: "\u641C\u7D22\u4E2D\u2026",
-        search_none: "\u6CA1\u6709\u547D\u4E2D",
-        search_partial: "\u90E8\u5206\u57DF\u641C\u7D22\u5931\u8D25",
-        account_desc: "\u767B\u5F55\u4E91\u7AEF\u8D26\u53F7\uFF0C\u5907\u4EFD\u4E0E\u540C\u6B65\u6570\u636E",
-        tab_actions: "Action \u6743\u9650",
-        action_domains: "\u57DF",
-        action_domains_pick: "\u5DF2\u9009 {n} \u4E2A\u57DF",
-        action_domains_all: "\u5168\u90E8\u57DF",
-        action_search: "\u641C\u7D22\u540D\u79F0\u3001\u63CF\u8FF0\u3001\u53C2\u6570",
-        action_count: "{n} \u4E2A action",
-        action_empty: "\u6CA1\u6709\u5339\u914D\u7684 action",
-        action_load_failed: "\u8BFB\u53D6 action \u6E05\u5355\u5931\u8D25",
-        action_retry: "\u91CD\u8BD5",
-        action_no_params: "\u65E0\u53C2\u6570",
-        action_params: "\u53C2\u6570",
-        action_param_required: "\u5FC5\u586B",
-        action_param_optional: "\u53EF\u9009",
-        action_origins: "\u5141\u8BB8\u6765\u6E90",
-        action_origins_hint: "\u52FE\u4E0A\u7684\u6765\u6E90\u624D\u80FD\u8C03\u7528\u8BE5 action\uFF0C\u5176\u4F59\u4F1A\u88AB ACTION_ORIGIN_DENIED \u62E6\u4E0B",
-        action_origins_saved: "\u5DF2\u66F4\u65B0\u5141\u8BB8\u6765\u6E90",
-        action_origins_saved_short: "\u5DF2\u4FDD\u5B58",
-        action_origins_saving: "\u4FDD\u5B58\u4E2D\u2026",
-        action_origins_failed: "\u66F4\u65B0\u5141\u8BB8\u6765\u6E90\u5931\u8D25",
-        action_origins_empty: "\u81F3\u5C11\u8981\u4FDD\u7559\u4E00\u4E2A\u6765\u6E90",
-        action_origins_pinned: "\u6765\u6E90\u56FA\u5B9A\uFF0C\u4E0D\u80FD\u4FEE\u6539",
-        action_origin_ui: "\u754C\u9762\u64CD\u4F5C",
-        action_origin_ui_desc: "\u5728\u5DE5\u4F5C\u53F0\u754C\u9762\u70B9\u6309\u94AE\u89E6\u53D1",
-        action_origin_plugin: "\u63D2\u4EF6\u5185\u90E8",
-        action_origin_plugin_desc: "\u63D2\u4EF6\u81EA\u5DF1\u7684\u4EE3\u7801\u5728\u540E\u53F0\u8C03\u7528",
-        action_origin_agent: "agent \u4F1A\u8BDD",
-        action_origin_agent_desc: "agent \u901A\u8FC7\u5DE5\u5177\u8C03\u7528\u6267\u884C",
-        action_origin_sync: "\u4E91\u540C\u6B65",
-        action_origin_sync_desc: "\u4E91\u540C\u6B65\u94FE\u8DEF\u642C\u8FD0\u6570\u636E\u65F6\u8C03\u7528",
-        action_origins_foot_hint: "\u52FE\u9009\u5373\u4FDD\u5B58\uFF0C\u6539\u5B8C\u53EF\u76F4\u63A5\u5173\u95ED",
-        action_done: "\u5B8C\u6210",
-        actions_desc: "\u6309\u57DF\u67E5\u770B\u5DF2\u6CE8\u518C\u7684 action\uFF0C\u9010\u4E2A\u9009\u62E9\u5141\u8BB8\u7684\u8C03\u7528\u6765\u6E90\uFF08\u754C\u9762 / \u63D2\u4EF6 / agent / \u540C\u6B65\uFF09\uFF1B\u8BBE\u7F6E\u53EA\u5B58\u672C\u673A\u3001\u7ACB\u5373\u751F\u6548\uFF0C\u4E0D\u8FDB\u5907\u4EFD\u4E0E\u4E91\u540C\u6B65",
-        tab_views: "\u89C6\u56FE",
-        views_desc: "\u5BBF\u4E3B\u89C6\u89D2\u7684\u53EA\u8BFB\u8BCA\u65AD\uFF1A\u6BCF\u4E2A\u63D2\u4EF6\u6CE8\u518C\u4E86\u54EA\u4E9B\u89C6\u56FE\u3001\u58F0\u660E\u4E86\u51E0\u5957\u5F62\u6001\u3001\u6309\u4EC0\u4E48\u6761\u4EF6\u6311\uFF0C\u4EE5\u53CA\u5F53\u524D\u8BBE\u5907\u4F1A\u88AB\u89E3\u6790\u6210\u54EA\u4E00\u5957",
-        views_pane_plugins: "\u63D2\u4EF6",
-        views_col_view: "\u89C6\u56FE id",
-        views_col_title: "\u6807\u9898",
-        views_col_variants: "\u53D8\u4F53",
-        views_col_result: "\u5F53\u524D\u8BBE\u5907",
-        views_col_issues: "\u95EE\u9898",
-        views_col_device: "\u8BBE\u5907",
-        views_col_size: "\u5C3A\u5BF8",
-        views_tab_variants: "\u53D8\u4F53",
-        views_tab_simulate: "\u6A21\u62DF\u5668",
-        views_tab_slots: "\u63D2\u69FD",
-        views_tab_issues: "\u95EE\u9898",
-        views_back: "\u8FD4\u56DE",
-        views_stat_error: "\u9519\u8BEF",
-        views_stat_warn: "\u8B66\u544A",
-        views_stat_plugins: "\u63D2\u4EF6",
-        views_stat_views: "\u89C6\u56FE",
-        views_stat_variants: "\u53D8\u4F53",
-        views_enabled: "\u5DF2\u542F\u7528",
-        views_disabled: "\u5DF2\u505C\u7528",
-        views_no_views: "\u8FD9\u4E2A\u63D2\u4EF6\u6CA1\u6709\u6CE8\u518C\u89C6\u56FE",
-        views_pick_plugin: "\u5148\u9009\u5DE6\u8FB9\u4E00\u4E2A\u63D2\u4EF6",
-        host_pages_group: "\u5BBF\u4E3B\u5185\u7F6E\u9875",
-        host_pages_group_desc: "\u5BBF\u4E3B\u81EA\u5DF1\u7684 10 \u4E2A\u9875\u9762\uFF1B\u5B83\u4EEC\u4E0D\u662F\u63D2\u4EF6\u57DF\uFF0C\u53D8\u4F53\u7531 host-variants \u7684 PAGES \u58F0\u660E",
-        views_pick_view: "\u5148\u9009\u4E00\u4E2A\u89C6\u56FE",
-        views_pick_view_desc: "\u4E2D\u680F\u70B9\u4E00\u884C\uFF0C\u53F3\u680F\u7ED9\u8FD9\u5957\u89C6\u56FE\u7684\u53D8\u4F53\u3001\u6A21\u62DF\u4E0E\u63D2\u69FD\u3002",
-        views_errors_only: "\u53EA\u770B\u9519\u8BEF\u4E0E\u8B66\u544A",
-        views_no_issues: "\u6CA1\u6709\u53D1\u73B0\u95EE\u9898",
-        views_no_issues_desc: "\u5F53\u524D\u7B5B\u9009\u4E0B\u6240\u6709\u89C6\u56FE\u90FD\u901A\u8FC7\u4E86\u68C0\u67E5\u3002",
-        views_no_plugins: "\u6CA1\u6709\u5DF2\u6CE8\u518C\u7684\u63D2\u4EF6",
-        views_no_plugins_desc: "\u542F\u7528\u4E00\u4E2A\u4E1A\u52A1\u63D2\u4EF6\u540E\uFF0C\u8FD9\u91CC\u4F1A\u5217\u51FA\u5B83\u6CE8\u518C\u7684\u89C6\u56FE\u3002",
-        views_pick_plugin_desc: "\u5DE6\u4FA7\u9009\u4E2D\u63D2\u4EF6\uFF0C\u4E2D\u680F\u5C31\u4F1A\u5217\u51FA\u5B83\u6CE8\u518C\u7684\u6BCF\u4E2A\u89C6\u56FE\u3002",
-        views_slot_hosts: "\u843D\u70B9\u7531",
-        views_slot_contribs: "\u8D21\u732E\u6765\u81EA",
-        views_never_hit: "\u77E9\u9635\u5185\u4ECE\u672A\u547D\u4E2D",
-        views_unsupported: "\u5360\u4F4D\u5C4F",
-        views_current: "\u5F53\u524D",
-        views_matrix: "\u8BBE\u5907\u77E9\u9635\uFF08\u6BCF\u53F0\u8BBE\u5907\u7684\u88C1\u51B3\u7ED3\u679C\uFF09",
-        views_current_device: "\u5F53\u524D\u8BBE\u5907",
-        views_no_display: "\u5C1A\u672A\u91CF\u5230\u89C6\u56FE\u5BB9\u5668",
-        views_sim_device: "\u6A21\u62DF\u8BBE\u5907",
-        views_use_current: "\u4F7F\u7528\u5F53\u524D\u771F\u5B9E\u8BBE\u5907",
-        views_sim_result: "\u547D\u4E2D\u53D8\u4F53",
-        views_sim_specificity: "\u5177\u4F53\u5EA6",
-        views_sim_reason: "\u88C1\u51B3\u539F\u56E0",
-        views_sim_when: "\u547D\u4E2D\u8C13\u8BCD",
-        views_sim_note: "\u6A21\u62DF\u5668\u4E0E\u8FD0\u884C\u65F6\u5171\u7528\u540C\u4E00\u4E2A resolveVariant\uFF0C\u8FD9\u91CC\u7684\u7ED3\u8BBA\u5E94\u4E0E\u6E32\u67D3\u65F6\u5199\u5728 data-wb-variant \u4E0A\u7684\u503C\u4E00\u81F4\u3002",
-        host_saved: "\u987A\u5E8F\u5DF2\u4FDD\u5B58",
-        host_search: "\u641C\u7D22",
-        host_search_placeholder: "\u641C\u7D22\u63D2\u4EF6\u6216\u89C6\u56FE",
-        host_more: "\u66F4\u591A",
-        host_arrange: "\u6574\u7406",
-        host_arrange_hint: "\u62D6\u52A8\u628A\u624B\u6392\u5E8F\uFF1B\u5728\u628A\u624B\u4E0A\u6309\u7A7A\u683C\u540E\u7528\u4E0A\u4E0B\u952E\u79FB\u52A8",
-        host_arrange_done: "\u5B8C\u6210\u6574\u7406",
-        host_pinned: "\u7F6E\u9876",
-        host_cancel: "\u53D6\u6D88",
-        host_move: "\u79FB\u52A8",
-        host_pin: "\u7F6E\u9876",
-        host_unpin: "\u53D6\u6D88\u7F6E\u9876",
-        host_pin_limit: "\u7F6E\u9876\u6700\u591A 3 \u5F20",
-        host_home_empty: "\u8FD8\u6CA1\u6709\u9996\u9875\u5361",
-        host_home_empty_desc: "\u5728 DSH \u7684\u63D2\u4EF6\u9875\u5B89\u88C5\u5DE5\u4F5C\u53F0\u63D2\u4EF6\u540E\u56DE\u5230\u8FD9\u91CC",
-        host_copied: "\u5DF2\u590D\u5236",
-        host_copy_failed: "\u590D\u5236\u5931\u8D25",
-        host_copy_view_id: "\u590D\u5236\u89C6\u56FE id",
-        host_copy_path: "\u590D\u5236\u8DEF\u5F84",
-        host_path_missing: "\u8FD9\u4E00\u7248 buildInventory \u8FD8\u6CA1\u6709 path \u5B57\u6BB5",
-        host_close: "\u5173\u95ED",
-        host_rows: "\u884C",
-        host_columns: "\u5217",
-        host_table: "\u8868",
-        host_tables: "\u5F20\u8868",
-        host_domains: "\u4E2A\u57DF",
-        host_pk: "\u4E3B\u952E",
-        host_no_pk: "\u65E0\u4E3B\u952E",
-        host_ephemeral: "\u4E34\u65F6\u8868",
-        host_open: "\u6253\u5F00",
-        host_back: "\u8FD4\u56DE",
-        host_refresh: "\u5237\u65B0",
-        host_filter: "\u7B5B\u9009",
-        host_filter_hint: "\u52FE\u9009\u8981\u770B\u7684\u8868\uFF1B\u53D6\u6D88\u52FE\u9009\u5373\u4ECE\u4E3B\u5E73\u9762\u79FB\u9664",
-        host_filter_all: "\u5168\u9009",
-        host_filter_none: "\u5168\u4E0D\u9009",
-        host_load_failed: "\u8BFB\u53D6\u5931\u8D25",
-        host_loading: "\u8BFB\u53D6\u4E2D\u2026",
-        host_load_more: "\u52A0\u8F7D\u66F4\u591A",
-        host_rows_empty: "\u8FD9\u5F20\u8868\u8FD8\u6CA1\u6709\u6570\u636E",
-        host_action_failed: "\u8C03\u7528\u5931\u8D25",
-        host_auto_refresh: "\u81EA\u52A8\u5237\u65B0",
-        host_rows_empty_desc: "\u6362\u4E00\u5F20\u8868\uFF0C\u6216\u5728\u663E\u793A\u8BBE\u7F6E\u91CC\u653E\u5BBD\u6761\u4EF6",
-        host_tables_empty: "\u6CA1\u6709\u53EF\u6D4F\u89C8\u7684\u8868",
-        host_tables_empty_desc: "\u63D2\u4EF6\u6CE8\u518C\u8868\u6216\u58F0\u660E\u540E\uFF0C\u8FD9\u91CC\u4F1A\u51FA\u73B0\u8868\u76EE\u5F55",
-        host_copy_table: "\u590D\u5236\u8868\u540D",
-        host_copy: "\u590D\u5236",
-        host_row: "\u7B2C",
-        host_row_json: "\u6574\u884C JSON",
-        host_about: "\u5173\u4E8E\u672C\u9875",
-        host_no_match: "\u6CA1\u6709\u5339\u914D\u7684\u63D2\u4EF6",
-        host_no_match_desc: "\u6362\u4E2A\u5173\u952E\u8BCD\uFF0C\u6216\u6E05\u9664\u7B5B\u9009\u540E\u518D\u770B",
-        host_clear_search: "\u6E05\u9664\u7B5B\u9009",
-        views_empty_title: "\u6CA1\u6709\u6CE8\u518C\u4FE1\u606F",
-        views_empty_desc: "\u5BBF\u4E3B\u4E0A\u62A5\u63D2\u4EF6\u4E0E\u89C6\u56FE\u540E\uFF0C\u8FD9\u91CC\u4F1A\u51FA\u73B0\u6E05\u5355",
-        views_reload: "\u5237\u65B0",
-        views_show_all: "\u663E\u793A\u5168\u90E8",
-        views_overview: "\u6982\u89C8",
-        views_open_detail: "\u67E5\u770B\u8BE6\u60C5",
-        views_hits: "\u547D\u4E2D",
-        tab_audit: "\u5BA1\u8BA1\u65E5\u5FD7",
-        audit_desc: "\u672C\u673A\u884C\u4E3A\u8D26\u672C\uFF1A\u8C01\u5728\u4F55\u65F6\u8C03\u7528\u4E86\u54EA\u4E2A action\u3001\u6210\u529F\u4E0E\u5426\uFF1B\u5BC6\u7801\u4E0E token \u7B49\u53C2\u6570\u5DF2\u8131\u654F",
-        audit_filters: "\u7B5B\u9009",
-        audit_action_prefix: "action \u524D\u7F00",
-        audit_actor: "\u5165\u53E3",
-        audit_ok: "\u7ED3\u679C",
-        audit_all: "\u5168\u90E8",
-        audit_ok_only: "\u53EA\u770B\u6210\u529F",
-        audit_fail_only: "\u53EA\u770B\u5931\u8D25",
-        audit_result_ok: "\u6210\u529F",
-        audit_result_fail: "\u5931\u8D25",
-        audit_q: "\u5173\u952E\u5B57",
-        audit_since: "\u8D77\u59CB\u65E5\u671F",
-        audit_until: "\u7ED3\u675F\u65E5\u671F",
-        audit_search: "\u67E5\u8BE2",
-        audit_refresh: "\u5237\u65B0",
-        audit_empty: "\u5F53\u524D\u7B5B\u9009\u65E0\u8BB0\u5F55",
-        audit_load_failed: "\u8BFB\u53D6\u5BA1\u8BA1\u65E5\u5FD7\u5931\u8D25",
-        audit_time: "\u65F6\u95F4",
+        cat_work: "工作与计划",
+        cat_comm: "沟通与消息",
+        cat_assets: "资产与资料",
+        cat_finance: "财务",
+        cat_auto: "自动化与集成",
+        cat_other: "其他",
+        home_hint: "点开卡片进入业务插件；安装与卸载在 DSH 插件管理里",
+        card_mode: "首页卡片密度",
+        mode_standard: "标准卡片",
+        mode_small: "紧凑卡片",
+        mode_list: "列表视图",
+        search_placeholder: "搜索任务、标签、站点、连接器内容…（⌘K）",
+        searching: "搜索中…",
+        search_none: "没有命中",
+        search_partial: "部分域搜索失败",
+        account_desc: "登录云端账号，备份与同步数据",
+        tab_actions: "Action 权限",
+        action_domains: "域",
+        action_domains_pick: "已选 {n} 个域",
+        action_domains_all: "全部域",
+        action_search: "搜索名称、描述、参数",
+        action_count: "{n} 个 action",
+        action_empty: "没有匹配的 action",
+        action_load_failed: "读取 action 清单失败",
+        action_retry: "重试",
+        action_no_params: "无参数",
+        action_params: "参数",
+        action_param_required: "必填",
+        action_param_optional: "可选",
+        action_origins: "允许来源",
+        action_origins_hint: "勾上的来源才能调用该 action，其余会被 ACTION_ORIGIN_DENIED 拦下",
+        action_origins_saved: "已更新允许来源",
+        action_origins_saved_short: "已保存",
+        action_origins_saving: "保存中…",
+        action_origins_failed: "更新允许来源失败",
+        action_origins_empty: "至少要保留一个来源",
+        action_origins_pinned: "来源固定，不能修改",
+        action_origin_ui: "界面操作",
+        action_origin_ui_desc: "在工作台界面点按钮触发",
+        action_origin_plugin: "插件内部",
+        action_origin_plugin_desc: "插件自己的代码在后台调用",
+        action_origin_agent: "agent 会话",
+        action_origin_agent_desc: "agent 通过工具调用执行",
+        action_origin_sync: "云同步",
+        action_origin_sync_desc: "云同步链路搬运数据时调用",
+        action_origins_foot_hint: "勾选即保存，改完可直接关闭",
+        action_done: "完成",
+        actions_desc: "按域查看已注册的 action，逐个选择允许的调用来源（界面 / 插件 / agent / 同步）；设置只存本机、立即生效，不进备份与云同步",
+        tab_views: "视图",
+        views_desc: "宿主视角的只读诊断：每个插件注册了哪些视图、声明了几套形态、按什么条件挑，以及当前设备会被解析成哪一套",
+        views_pane_plugins: "插件",
+        views_col_view: "视图 id",
+        views_col_title: "标题",
+        views_col_variants: "变体",
+        views_col_result: "当前设备",
+        views_col_issues: "问题",
+        views_col_device: "设备",
+        views_col_size: "尺寸",
+        views_tab_variants: "变体",
+        views_tab_simulate: "模拟器",
+        views_tab_slots: "插槽",
+        views_tab_issues: "问题",
+        views_back: "返回",
+        views_stat_error: "错误",
+        views_stat_warn: "警告",
+        views_stat_plugins: "插件",
+        views_stat_views: "视图",
+        views_stat_variants: "变体",
+        views_enabled: "已启用",
+        views_disabled: "已停用",
+        views_no_views: "这个插件没有注册视图",
+        views_pick_plugin: "先选左边一个插件",
+        host_pages_group: "宿主内置页",
+        host_pages_group_desc: "宿主自己的 10 个页面；它们不是插件域，变体由 host-variants 的 PAGES 声明",
+        views_pick_view: "先选一个视图",
+        views_pick_view_desc: "中栏点一行，右栏给这套视图的变体、模拟与插槽。",
+        views_errors_only: "只看错误与警告",
+        views_no_issues: "没有发现问题",
+        views_no_issues_desc: "当前筛选下所有视图都通过了检查。",
+        views_no_plugins: "没有已注册的插件",
+        views_no_plugins_desc: "启用一个业务插件后，这里会列出它注册的视图。",
+        views_pick_plugin_desc: "左侧选中插件，中栏就会列出它注册的每个视图。",
+        views_slot_hosts: "落点由",
+        views_slot_contribs: "贡献来自",
+        views_never_hit: "矩阵内从未命中",
+        views_unsupported: "占位屏",
+        views_current: "当前",
+        views_matrix: "设备矩阵（每台设备的裁决结果）",
+        views_current_device: "当前设备",
+        views_no_display: "尚未量到视图容器",
+        views_sim_device: "模拟设备",
+        views_use_current: "使用当前真实设备",
+        views_sim_result: "命中变体",
+        views_sim_specificity: "具体度",
+        views_sim_reason: "裁决原因",
+        views_sim_when: "命中谓词",
+        views_sim_note: "模拟器与运行时共用同一个 resolveVariant，这里的结论应与渲染时写在 data-wb-variant 上的值一致。",
+        host_saved: "顺序已保存",
+        host_search: "搜索",
+        host_search_placeholder: "搜索插件或视图",
+        host_more: "更多",
+        host_arrange: "整理",
+        host_arrange_hint: "拖动把手排序；在把手上按空格后用上下键移动",
+        host_arrange_done: "完成整理",
+        host_pinned: "置顶",
+        host_cancel: "取消",
+        host_move: "移动",
+        host_pin: "置顶",
+        host_unpin: "取消置顶",
+        host_pin_limit: "置顶最多 3 张",
+        host_home_empty: "还没有首页卡",
+        host_home_empty_desc: "在 DSH 的插件页安装工作台插件后回到这里",
+        host_copied: "已复制",
+        host_copy_failed: "复制失败",
+        host_copy_view_id: "复制视图 id",
+        host_copy_path: "复制路径",
+        host_path_missing: "这一版 buildInventory 还没有 path 字段",
+        host_close: "关闭",
+        host_rows: "行",
+        host_columns: "列",
+        host_table: "表",
+        host_tables: "张表",
+        host_domains: "个域",
+        host_pk: "主键",
+        host_no_pk: "无主键",
+        host_ephemeral: "临时表",
+        host_open: "打开",
+        host_back: "返回",
+        host_refresh: "刷新",
+        host_filter: "筛选",
+        host_filter_hint: "勾选要看的表；取消勾选即从主平面移除",
+        host_filter_all: "全选",
+        host_filter_none: "全不选",
+        host_load_failed: "读取失败",
+        host_loading: "读取中…",
+        host_load_more: "加载更多",
+        host_rows_empty: "这张表还没有数据",
+        host_action_failed: "调用失败",
+        host_auto_refresh: "自动刷新",
+        host_rows_empty_desc: "换一张表，或在显示设置里放宽条件",
+        host_tables_empty: "没有可浏览的表",
+        host_tables_empty_desc: "插件注册表或声明后，这里会出现表目录",
+        host_copy_table: "复制表名",
+        host_copy: "复制",
+        host_row: "第",
+        host_row_json: "整行 JSON",
+        host_about: "关于本页",
+        host_no_match: "没有匹配的插件",
+        host_no_match_desc: "换个关键词，或清除筛选后再看",
+        host_clear_search: "清除筛选",
+        views_empty_title: "没有注册信息",
+        views_empty_desc: "宿主上报插件与视图后，这里会出现清单",
+        views_reload: "刷新",
+        views_show_all: "显示全部",
+        views_overview: "概览",
+        views_open_detail: "查看详情",
+        views_hits: "命中",
+        tab_audit: "审计日志",
+        audit_desc: "本机行为账本：谁在何时调用了哪个 action、成功与否；密码与 token 等参数已脱敏",
+        audit_filters: "筛选",
+        audit_action_prefix: "action 前缀",
+        audit_actor: "入口",
+        audit_ok: "结果",
+        audit_all: "全部",
+        audit_ok_only: "只看成功",
+        audit_fail_only: "只看失败",
+        audit_result_ok: "成功",
+        audit_result_fail: "失败",
+        audit_q: "关键字",
+        audit_since: "起始日期",
+        audit_until: "结束日期",
+        audit_search: "查询",
+        audit_refresh: "刷新",
+        audit_empty: "当前筛选无记录",
+        audit_load_failed: "读取审计日志失败",
+        audit_time: "时间",
         audit_action: "action",
-        audit_target: "\u76EE\u6807",
-        audit_duration: "\u8017\u65F6",
-        audit_detail: "\u53C2\u6570\u4E0E\u7ED3\u679C",
-        audit_error: "\u9519\u8BEF",
-        audit_active: "\u7B5B\u9009\u4E2D",
-        audit_clear: "\u6E05\u9664\u7B5B\u9009",
-        audit_loading: "\u67E5\u8BE2\u4E2D\u2026",
-        audit_page_size: "\u6BCF\u9875\u6761\u6570",
-        audit_show_filters: "\u7B5B\u9009\u6761\u4EF6",
-        audit_hide_filters: "\u6536\u8D77\u7B5B\u9009",
-        audit_stats: "\u8FD1 30 \u5929\uFF08\u4E0D\u53D7\u4E0A\u65B9\u7B5B\u9009\u5F71\u54CD\uFF09",
-        audit_total: "\u5171",
-        audit_failed: "\u5931\u8D25",
-        audit_prev: "\u4E0A\u4E00\u9875",
-        audit_next: "\u4E0B\u4E00\u9875",
-        audit_page: "\u9875",
-        audit_retention: "\u9ED8\u8BA4\u4FDD\u7559 90 \u5929\uFF1B\u53EF\u7528 audit.prune \u8C03\u6574\u4FDD\u7559\u671F",
-        audit_reads_hint: "\u53EA\u8BFB action \u9ED8\u8BA4\u4E0D\u8BB0\uFF1Bmeta.audit.recordReads=1 \u65F6\u8BB0\u5F55",
-        no_views: "\u8BE5\u5B50\u63D2\u4EF6\u6CA1\u6709\u6CE8\u518C\u754C\u9762",
-        view_menu: "\u5207\u6362\u89C6\u56FE",
-        addon_loading: "\u6B63\u5728\u52A0\u8F7D\u5B50\u63D2\u4EF6\u754C\u9762\u2026",
-        addon_unavailable: "\u5B50\u63D2\u4EF6\u754C\u9762\u4E0D\u53EF\u7528",
-        views: "\u4E2A\u89C6\u56FE",
-        addons_installed: "\u5DF2\u5B89\u88C5\u7684\u5B50\u63D2\u4EF6",
-        addons_cloud: "\u4E91\u7AEF\u76EE\u5F55",
-        install: "\u5B89\u88C5",
-        upgrade: "\u5347\u7EA7",
-        installed: "\u5DF2\u5B89\u88C5",
-        uninstall: "\u5378\u8F7D",
-        confirm_uninstall: "\u786E\u8BA4\u5378\u8F7D",
-        installing: "\u6B63\u5728\u5B89\u88C5\u2026",
-        refresh: "\u5237\u65B0\u76EE\u5F55",
-        no_installed: "\u8FD8\u6CA1\u6709\u5B89\u88C5\u4E1A\u52A1\u63D2\u4EF6\u2014\u2014\u5728 DSH \u63D2\u4EF6\u7BA1\u7406\u91CC\u5B89\u88C5\u4EFB\u52A1\u8BB0\u5F55\u3001\u6807\u7B7E\u6216\u7AD9\u70B9",
-        no_catalog: "\u4E91\u7AEF\u76EE\u5F55\u4E3A\u7A7A\u6216\u4E0D\u53EF\u8FBE",
-        catalog_loading: "\u6B63\u5728\u8BFB\u53D6\u4E91\u7AEF\u76EE\u5F55\u2026",
-        cached_notice: "\u4E91\u7AEF\u4E0D\u53EF\u8FBE\uFF0C\u663E\u793A\u4E0A\u6B21\u7F13\u5B58\u7684\u76EE\u5F55",
-        install_failed: "\u5B89\u88C5\u5931\u8D25",
-        uninstall_failed: "\u5378\u8F7D\u5931\u8D25",
-        load_failed: "\u5BA2\u6237\u7AEF\u52A0\u8F7D\u5931\u8D25",
-        data_kept: "\u5378\u8F7D\u53EA\u5220\u4EE3\u7801\uFF0C\u6570\u636E\u4FDD\u7559\uFF1B\u91CD\u88C5\u540E\u6570\u636E\u4ECD\u5728",
-        addon_error: "\u52A0\u8F7D\u5F02\u5E38",
-        source_cloud: "\u4E91\u7AEF",
-        source_local: "\u672C\u5730\u76EE\u5F55",
-        migration_failed: "\u8FC1\u79FB\u5931\u8D25",
-        migration_backup: "\u8FC1\u79FB\u524D\u5FEB\u7167",
-        migration_retry_hint: "\u63D2\u4EF6\u9875\u5DF2\u4E0B\u7EBF\uFF1A\u5728 DSH \u7684\u63D2\u4EF6\u9875\u91CD\u88C5\u8BE5\u63D2\u4EF6\uFF0C\u5BBF\u4E3B\u4F1A\u91CD\u65B0\u6267\u884C\u521D\u59CB\u5316\u4E0E\u7ED3\u6784\u8FC1\u79FB\u3002",
-        version: "\u7248\u672C",
-        latest: "\u6700\u65B0",
-        shell_version: "\u58F3\u7248\u672C",
-        delete: "\u5220\u9664",
-        login: "\u767B\u5F55",
-        signup: "\u6CE8\u518C",
-        email: "\u90AE\u7BB1",
-        password: "\u5BC6\u7801",
-        logout: "\u9000\u51FA\u767B\u5F55",
-        account_show_form: "\u767B\u5F55 / \u6CE8\u518C",
-        account_hide_form: "\u6536\u8D77\u767B\u5F55\u8868\u5355",
-        logged_in_as: "\u5DF2\u767B\u5F55",
-        not_logged_in: "\u672A\u767B\u5F55\u2014\u2014\u6570\u636E\u4EC5\u5B58\u672C\u673A SQLite",
-        sync_now: "\u7ACB\u5373\u540C\u6B65",
-        sync_pushed: "\u63A8\u9001",
-        sync_pulled: "\u62C9\u53D6",
-        device_name: "\u672C\u8BBE\u5907",
-        sync_status: "\u540C\u6B65\u72B6\u6001",
-        sync_last: "\u4E0A\u6B21\u540C\u6B65",
-        sync_never: "\u5C1A\u672A\u540C\u6B65",
-        sync_conflicts: "\u51B2\u7A81",
-        sync_next: "\u4E0B\u6B21\u540C\u6B65",
-        sync_paused: "\u5DF2\u6682\u505C",
-        sync_every_minutes: "\u6BCF {n} \u5206\u949F",
-        sync_skip_busy: "\u4E0A\u4E00\u8F6E\u8FD8\u5728\u8FDB\u884C",
-        sync_skip_not_logged_in: "\u672A\u767B\u5F55\u4E91\u7AEF",
-        sync_skip_loop_disabled: "\u5FAA\u73AF\u540C\u6B65\u5DF2\u5173\u95ED",
-        sync_skip_startup_no_creds: "\u542F\u52A8\u65F6\u6CA1\u6709\u53EF\u7528\u4E91\u7AEF\u8FDE\u63A5",
-        sync_skip_startup_disabled: "\u672A\u5F00\u542F\u542F\u52A8\u8865\u540C\u6B65",
-        sync_failed_tables: "\u5931\u8D25\u7684\u8868",
-        sync_clock: "\u65F6\u949F\u504F\u79FB",
-        sync_no_conflicts: "\u6CA1\u6709\u5F85\u5904\u7406\u7684\u51B2\u7A81",
-        sync_partial_rows: "\u672A\u540C\u6B65\u7684\u884C",
-        sync_partial_hint: "\u8868\u672C\u8EAB\u540C\u6B65\u6210\u529F\uFF0C\u4F46\u8FD9\u4E9B\u884C\u6CA1\u540C\u6B65\u6210\u529F\uFF1A\u4E0B\u9762\u6309\u8868\u3001\u884C id \u4E0E\u65B9\u5411\u5217\u51FA\uFF08\u2192 \u4E91\u7AEF\uFF1D\u63A8\u9001\u88AB\u4E91\u7AEF\u62D2\u6536\uFF0C\u2192 \u672C\u673A\uFF1D\u62C9\u53D6\u540E\u843D\u5E93\u5931\u8D25\uFF09\uFF0C\u6539\u5B8C\u5BF9\u5E94\u8868\u7ED3\u6784\u540E\u4E0B\u4E00\u8F6E\u4F1A\u91CD\u8BD5\u3002",
-        sync_conflict_hint: "\u51B2\u7A81\u7559\u6863\u53EA\u4FDD\u7559\u6700\u8FD1\u4E00\u6B21\u540C\u6B65\u7684\u5224\u5B9A\uFF1A\u540C\u6B65\u524D\u88AB\u5224\u8FC7\u7684\u65E7\u8BB0\u5F55\u4F1A\u968F\u672C\u8F6E\u5237\u65B0\u6E05\u6389\u3002\u5C55\u5F00\u53EF\u9010\u5B57\u6BB5\u5BF9\u7167\uFF0C\u4E5F\u53EF\u4EE5\u6539\u56DE\u672C\u5730",
-        conflict_auto_resolved: "\u5DF2\u81EA\u52A8\u6309\u4E91\u7AEF\u5904\u7F6E",
-        conflict_pending: "\u5F85\u5904\u7F6E",
-        conflict_prune: "\u6E05\u7406\u7559\u6863",
-        conflict_refreshed_at: "\u6700\u8FD1\u4E00\u6B21\u540C\u6B65\u5237\u65B0\uFF1A{time}",
-        conflict_never_refreshed: "\u5C1A\u672A\u5B8C\u6210\u8FC7\u540C\u6B65\u5237\u65B0",
-        sync_keep_local: "\u4FDD\u7559\u672C\u5730",
-        sync_keep_server: "\u91C7\u7528\u4E91\u7AEF",
-        sync_dismiss: "\u5FFD\u7565",
-        conflict_diff_count: "\u5DEE\u5F02 {n} \u5904\uFF08\u5176\u4F59 {same} \u4E2A\u5B57\u6BB5\u4E00\u81F4\uFF09",
-        conflict_same_all: "\u4E24\u7AEF\u5185\u5BB9\u4E00\u81F4\uFF0C\u53EA\u6709\u65F6\u95F4\u6216\u6765\u6E90\u4E0D\u540C",
-        conflict_show_diff: "\u5C55\u5F00\u5BF9\u7167",
-        conflict_hide_diff: "\u6536\u8D77\u5BF9\u7167",
-        conflict_diff_table: "\u672C\u5730\u4E0E\u4E91\u7AEF\u5B57\u6BB5\u5BF9\u7167",
-        conflict_field: "\u5B57\u6BB5",
-        conflict_local_value: "\u672C\u5730",
-        conflict_server_value: "\u4E91\u7AEF",
-        conflict_local_time: "\u672C\u5730\u66F4\u65B0\u4E8E",
-        conflict_server_time: "\u4E91\u7AEF\u66F4\u65B0\u4E8E",
-        conflict_local_missing: "\u672C\u673A\u6CA1\u6709\u8FD9\u4E00\u884C\uFF1A\u91C7\u7528\u4E91\u7AEF\u4F1A\u65B0\u589E\u5230\u672C\u673A\u3002",
-        conflict_server_missing: "\u4E91\u7AEF\u6CA1\u6709\u8FD9\u4E00\u884C\uFF1A\u4FDD\u7559\u672C\u5730\u4F1A\u628A\u5B83\u8865\u4F20\u4E0A\u53BB\u3002",
-        conflict_no_diff: "\u4E24\u7AEF\u6574\u884C\u5185\u5BB9\u4E00\u81F4\uFF0C\u53EA\u662F\u591A\u8BB0\u4E86\u4E00\u6761\u51B2\u7A81\u3002",
-        conflict_only_changed: "\u53EA\u770B\u5DEE\u5F02\u5B57\u6BB5",
-        conflict_all_fields: "\u663E\u793A\u5168\u90E8 {n} \u4E2A\u5B57\u6BB5",
-        sync_resolve_failed: "\u51B2\u7A81\u5904\u7406\u5931\u8D25",
-        sync_ok: "\u540C\u6B65\u5B8C\u6210",
-        sync_partial: "\u90E8\u5206\u8868\u540C\u6B65\u5931\u8D25",
-        cloud_status: "\u4E91\u7AEF\u8FDE\u63A5\u72B6\u6001",
-        cloud_checking: "\u68C0\u67E5\u4E91\u7AEF\u2026",
-        cloud_checking_hint: "\u6B63\u5728\u68C0\u67E5\u4E91\u7AEF\u8FDE\u63A5",
-        cloud_local: "\u672C\u5730\u6A21\u5F0F",
-        cloud_local_hint: "\u672A\u767B\u5F55\u4E91\u7AEF\uFF1B\u6570\u636E\u53EA\u4FDD\u5B58\u5728\u672C\u673A\uFF0C\u4ECD\u53EF\u6B63\u5E38\u4F7F\u7528",
-        cloud_syncing: "\u6B63\u5728\u540C\u6B65\u2026",
-        cloud_syncing_hint: "\u6B63\u5728\u4E0E\u4E91\u7AEF\u540C\u6B65\u6570\u636E",
-        cloud_online: "\u4E91\u7AEF\u5DF2\u8FDE\u63A5",
-        cloud_online_hint: "\u8D26\u53F7\u5DF2\u8FDE\u63A5\uFF0C\u6570\u636E\u4F1A\u81EA\u52A8\u540C\u6B65",
-        cloud_connecting: "\u6B63\u5728\u8FDE\u63A5\u4E91\u7AEF\u2026",
-        cloud_connecting_hint: "\u672C\u673A\u4FE1\u606F\u4E0D\u53D7\u5F71\u54CD\uFF0C\u4E91\u7AEF\u7ED3\u679C\u5230\u4E86\u4F1A\u66FF\u6362\u8FD9\u4E00\u6BB5",
-        cloud_offline: "\u4E91\u7AEF\u8FDE\u63A5\u5931\u8D25",
-        cloud_offline_hint: "\u5DF2\u4FDD\u5B58\u7684\u4E91\u7AEF\u7C7B\u578B\u4E0D\u4F1A\u56E0\u4E3A\u8FDE\u4E0D\u4E0A\u800C\u6539\u53D8\uFF1B\u8BF7\u786E\u8BA4\u4E91\u7AEF\u670D\u52A1\u5DF2\u542F\u52A8\uFF0C\u6216\u524D\u5F80\u914D\u7F6E\u4FEE\u6539",
-        cloud_retry: "\u91CD\u8BD5",
-        cloud_read_failed: "\u8BFB\u53D6\u4E91\u7AEF\u72B6\u6001\u5931\u8D25\uFF1A",
-        cloud_never: "\u7B49\u5F85\u9996\u6B21\u540C\u6B65",
-        cloud_never_hint: "\u5DF2\u767B\u5F55\u4E91\u7AEF\uFF0C\u6B63\u5728\u7B49\u5F85\u9996\u8F6E\u540C\u6B65",
-        cloud_sync_failed: "\u540C\u6B65\u5F02\u5E38",
-        cloud_sync_failed_hint: "\u4E91\u7AEF\u53EF\u8FDE\u63A5\uFF0C\u4F46\u4E0A\u6B21\u540C\u6B65\u672A\u5B8C\u5168\u6210\u529F",
-        cloud_sync_partial: "\u90E8\u5206\u884C\u672A\u540C\u6B65",
-        cloud_sync_partial_hint: "\u8868\u90FD\u540C\u6B65\u6210\u529F\u4E86\uFF0C\u4F46\u6709 {n} \u884C\u6CA1\u540C\u6B65\u6210\u529F\uFF1B\u70B9\u5F00\u540C\u6B65\u9762\u677F\u770B\u662F\u54EA\u51E0\u5F20\u8868\u3001\u662F\u63A8\u9001\u8FD8\u662F\u62C9\u53D6\u65B9\u5411",
-        cloud_open: "\u6253\u5F00\u8D26\u53F7\u4E0E\u540C\u6B65",
-        cloud_settings: "\u4E91\u7AEF\u7C7B\u578B",
-        cloud_open_config: "\u524D\u5F80\u914D\u7F6E",
-        cloud_card_title: "\u4E91\u7AEF",
-        cloud_sync_section: "\u540C\u6B65\u7B56\u7565",
-        cloud_sync_section_hint: "\u6539\u52A8\u5373\u65F6\u4FDD\u5B58\uFF0C\u8DDF\u968F\u5F53\u524D\u914D\u7F6E\u65B9\u6848",
-        cloud_sync_none_hint: "\u5F53\u524D\u662F\u300C\u4EC5\u672C\u673A\u300D\uFF0C\u4E0D\u8FDB\u884C\u4E91\u7AEF\u540C\u6B65\uFF1B\u5207\u5230\u79C1\u4EBA/\u5171\u4EAB\u4E91\u7AEF\u5E76\u4FDD\u5B58\u540E\u8FD9\u4E9B\u7B56\u7565\u624D\u751F\u6548",
-        cloud_interval_need_loop: "\u5148\u6253\u5F00\u300C\u5FAA\u73AF\u540C\u6B65\u300D\u624D\u80FD\u8BBE\u7F6E\u95F4\u9694",
-        cloud_sync_dirty_hint: "\u4E91\u7AEF\u7C7B\u578B\u7684\u6539\u52A8\u8FD8\u6CA1\u4FDD\u5B58\uFF1B\u4FDD\u5B58\u540E\u540C\u6B65\u7B56\u7565\u6309\u65B0\u7C7B\u578B\u751F\u6548",
-        cloud_mode_none: "\u4EC5\u672C\u673A",
-        cloud_mode_private: "\u79C1\u4EBA\u4E91\u7AEF",
-        cloud_mode_shared: "\u5171\u4EAB\u4E91\u7AEF",
-        cloud_mode_none_hint: "\u4E0D\u8FDE\u63A5\u4E91\u7AEF\uFF0C\u6570\u636E\u53EA\u4FDD\u5B58\u5728\u672C\u673A",
-        cloud_mode_private_hint: "\u5355\u7528\u6237\uFF0C\u591A\u53F0\u8BBE\u5907\u4E4B\u95F4\u540C\u6B65\u81EA\u5DF1\u7684\u6570\u636E",
-        cloud_mode_shared_hint: "\u591A\u7528\u6237\u8D26\u53F7\u4F53\u7CFB\uFF0C\u767B\u5F55\u540E\u540C\u6B65",
-        cloud_switch_hint: "\u5207\u6362\u4E91\u7AEF\u4F1A\u6E05\u7A7A\u672C\u673A\u540C\u6B65\u6E38\u6807\u5E76\u91CD\u65B0\u5168\u91CF\u540C\u6B65\uFF0C\u4E1A\u52A1\u6570\u636E\u4E0D\u53D7\u5F71\u54CD",
-        cloud_url_ph: "\u670D\u52A1\u7AEF\u5730\u5740\uFF0C\u5982 https://cloud.example.com",
-        cloud_secret_ph: "\u8BBF\u95EE\u5BC6\u94A5\uFF0C\u81F3\u5C11 16 \u4F4D",
-        cloud_secret_keep: "\u5DF2\u8BBE\u7F6E\u8BBF\u95EE\u5BC6\u94A5\uFF1B\u7559\u7A7A\u8868\u793A\u4E0D\u4FEE\u6539",
-        cloud_device_label: "\u672C\u8BBE\u5907\u540D\u79F0\uFF08\u4FBF\u4E8E\u5728\u8BBE\u5907\u5217\u8868\u91CC\u533A\u5206\uFF09",
-        cloud_save: "\u4FDD\u5B58",
-        cloud_saving: "\u4FDD\u5B58\u4E2D\u2026",
-        cloud_saved: "\u5DF2\u4FDD\u5B58\u4E91\u7AEF\u8BBE\u7F6E",
-        cloud_save_failed: "\u4FDD\u5B58\u5931\u8D25",
-        cloud_test: "\u6D4B\u8BD5\u8FDE\u63A5",
-        cloud_testing: "\u6D4B\u8BD5\u4E2D\u2026",
-        cloud_ok: "\u8FDE\u63A5\u6B63\u5E38",
-        cloud_test_fail: "\u8FDE\u63A5\u5931\u8D25",
-        cloud_auth_ok: "\u8BBF\u95EE\u5BC6\u94A5\u6709\u6548",
-        cloud_auth_bad: "\u5DF2\u8FDE\u63A5\uFF0C\u4F46\u8BBF\u95EE\u5BC6\u94A5\u65E0\u6548",
-        cloud_server: "\u670D\u52A1\u7AEF",
-        cloud_devices_count: "\u8BBE\u5907\u6570",
-        cloud_shared_hint: "\u5171\u4EAB\u4E91\u7AEF\u8BF7\u524D\u5F80\u300C\u8D26\u53F7\u4E0E\u540C\u6B65\u300D\u767B\u5F55"
+        audit_target: "目标",
+        audit_duration: "耗时",
+        audit_detail: "参数与结果",
+        audit_error: "错误",
+        audit_active: "筛选中",
+        audit_clear: "清除筛选",
+        audit_loading: "查询中…",
+        audit_page_size: "每页条数",
+        audit_show_filters: "筛选条件",
+        audit_hide_filters: "收起筛选",
+        audit_stats: "近 30 天（不受上方筛选影响）",
+        audit_total: "共",
+        audit_failed: "失败",
+        audit_prev: "上一页",
+        audit_next: "下一页",
+        audit_page: "页",
+        audit_retention: "默认保留 90 天；可用 audit.prune 调整保留期",
+        audit_reads_hint: "只读 action 默认不记；meta.audit.recordReads=1 时记录",
+        no_views: "该子插件没有注册界面",
+        view_menu: "切换视图",
+        addon_loading: "正在加载子插件界面…",
+        addon_unavailable: "子插件界面不可用",
+        views: "个视图",
+        addons_installed: "已安装的子插件",
+        addons_cloud: "云端目录",
+        install: "安装",
+        upgrade: "升级",
+        installed: "已安装",
+        uninstall: "卸载",
+        confirm_uninstall: "确认卸载",
+        installing: "正在安装…",
+        refresh: "刷新目录",
+        no_installed: "还没有安装业务插件——在 DSH 插件管理里安装任务记录、标签或站点",
+        no_catalog: "云端目录为空或不可达",
+        catalog_loading: "正在读取云端目录…",
+        cached_notice: "云端不可达，显示上次缓存的目录",
+        install_failed: "安装失败",
+        uninstall_failed: "卸载失败",
+        load_failed: "客户端加载失败",
+        data_kept: "卸载只删代码，数据保留；重装后数据仍在",
+        addon_error: "加载异常",
+        source_cloud: "云端",
+        source_local: "本地目录",
+        migration_failed: "迁移失败",
+        migration_backup: "迁移前快照",
+        migration_retry_hint: "插件页已下线：在 DSH 的插件页重装该插件，宿主会重新执行初始化与结构迁移。",
+        version: "版本",
+        latest: "最新",
+        shell_version: "壳版本",
+        delete: "删除",
+        login: "登录",
+        signup: "注册",
+        email: "邮箱",
+        password: "密码",
+        logout: "退出登录",
+        account_show_form: "登录 / 注册",
+        account_hide_form: "收起登录表单",
+        logged_in_as: "已登录",
+        not_logged_in: "未登录——数据仅存本机 SQLite",
+        sync_now: "立即同步",
+        sync_pushed: "推送",
+        sync_pulled: "拉取",
+        device_name: "本设备",
+        sync_status: "同步状态",
+        sync_last: "上次同步",
+        sync_never: "尚未同步",
+        sync_conflicts: "冲突",
+        sync_next: "下次同步",
+        sync_paused: "已暂停",
+        sync_every_minutes: "每 {n} 分钟",
+        sync_skip_busy: "上一轮还在进行",
+        sync_skip_not_logged_in: "未登录云端",
+        sync_skip_loop_disabled: "循环同步已关闭",
+        sync_skip_startup_no_creds: "启动时没有可用云端连接",
+        sync_skip_startup_disabled: "未开启启动补同步",
+        sync_failed_tables: "失败的表",
+        sync_clock: "时钟偏移",
+        sync_no_conflicts: "没有待处理的冲突",
+        sync_partial_rows: "未同步的行",
+        sync_partial_hint: "表本身同步成功，但这些行没同步成功：下面按表、行 id 与方向列出（→ 云端＝推送被云端拒收，→ 本机＝拉取后落库失败），改完对应表结构后下一轮会重试。",
+        sync_conflict_hint: "冲突留档只保留最近一次同步的判定：同步前被判过的旧记录会随本轮刷新清掉。展开可逐字段对照，也可以改回本地",
+        conflict_auto_resolved: "已自动按云端处置",
+        conflict_pending: "待处置",
+        conflict_prune: "清理留档",
+        conflict_refreshed_at: "最近一次同步刷新：{time}",
+        conflict_never_refreshed: "尚未完成过同步刷新",
+        sync_keep_local: "保留本地",
+        sync_keep_server: "采用云端",
+        sync_dismiss: "忽略",
+        conflict_diff_count: "差异 {n} 处（其余 {same} 个字段一致）",
+        conflict_same_all: "两端内容一致，只有时间或来源不同",
+        conflict_show_diff: "展开对照",
+        conflict_hide_diff: "收起对照",
+        conflict_diff_table: "本地与云端字段对照",
+        conflict_field: "字段",
+        conflict_local_value: "本地",
+        conflict_server_value: "云端",
+        conflict_local_time: "本地更新于",
+        conflict_server_time: "云端更新于",
+        conflict_local_missing: "本机没有这一行：采用云端会新增到本机。",
+        conflict_server_missing: "云端没有这一行：保留本地会把它补传上去。",
+        conflict_no_diff: "两端整行内容一致，只是多记了一条冲突。",
+        conflict_only_changed: "只看差异字段",
+        conflict_all_fields: "显示全部 {n} 个字段",
+        sync_resolve_failed: "冲突处理失败",
+        sync_ok: "同步完成",
+        sync_partial: "部分表同步失败",
+        cloud_status: "云端连接状态",
+        cloud_checking: "检查云端…",
+        cloud_checking_hint: "正在检查云端连接",
+        cloud_local: "本地模式",
+        cloud_local_hint: "未登录云端；数据只保存在本机，仍可正常使用",
+        cloud_syncing: "正在同步…",
+        cloud_syncing_hint: "正在与云端同步数据",
+        cloud_online: "云端已连接",
+        cloud_online_hint: "账号已连接，数据会自动同步",
+        cloud_connecting: "正在连接云端…",
+        cloud_connecting_hint: "本机信息不受影响，云端结果到了会替换这一段",
+        cloud_offline: "云端连接失败",
+        cloud_offline_hint: "已保存的云端类型不会因为连不上而改变；请确认云端服务已启动，或前往配置修改",
+        cloud_retry: "重试",
+        cloud_read_failed: "读取云端状态失败：",
+        cloud_never: "等待首次同步",
+        cloud_never_hint: "已登录云端，正在等待首轮同步",
+        cloud_sync_failed: "同步异常",
+        cloud_sync_failed_hint: "云端可连接，但上次同步未完全成功",
+        cloud_sync_partial: "部分行未同步",
+        cloud_sync_partial_hint: "表都同步成功了，但有 {n} 行没同步成功；点开同步面板看是哪几张表、是推送还是拉取方向",
+        cloud_open: "打开账号与同步",
+        cloud_settings: "云端类型",
+        cloud_open_config: "前往配置",
+        cloud_card_title: "云端",
+        cloud_sync_section: "同步策略",
+        cloud_sync_section_hint: "改动即时保存，跟随当前配置方案",
+        cloud_sync_none_hint: "当前是「仅本机」，不进行云端同步；切到私人/共享云端并保存后这些策略才生效",
+        cloud_interval_need_loop: "先打开「循环同步」才能设置间隔",
+        cloud_sync_dirty_hint: "云端类型的改动还没保存；保存后同步策略按新类型生效",
+        cloud_mode_none: "仅本机",
+        cloud_mode_private: "私人云端",
+        cloud_mode_shared: "共享云端",
+        cloud_mode_none_hint: "不连接云端，数据只保存在本机",
+        cloud_mode_private_hint: "单用户，多台设备之间同步自己的数据",
+        cloud_mode_shared_hint: "多用户账号体系，登录后同步",
+        cloud_switch_hint: "切换云端会清空本机同步游标并重新全量同步，业务数据不受影响",
+        cloud_url_ph: "服务端地址，如 https://cloud.example.com",
+        cloud_secret_ph: "访问密钥，至少 16 位",
+        cloud_secret_keep: "已设置访问密钥；留空表示不修改",
+        cloud_device_label: "本设备名称（便于在设备列表里区分）",
+        cloud_save: "保存",
+        cloud_saving: "保存中…",
+        cloud_saved: "已保存云端设置",
+        cloud_save_failed: "保存失败",
+        cloud_test: "测试连接",
+        cloud_testing: "测试中…",
+        cloud_ok: "连接正常",
+        cloud_test_fail: "连接失败",
+        cloud_auth_ok: "访问密钥有效",
+        cloud_auth_bad: "已连接，但访问密钥无效",
+        cloud_server: "服务端",
+        cloud_devices_count: "设备数",
+        cloud_shared_hint: "共享云端请前往「账号与同步」登录"
       },
       en: {
         tab_roles: "Role management",
@@ -1688,12 +1661,12 @@ var require_locale2 = __commonJS({
         role_close: "Close",
         role_retry: "Retry",
         role_error: "Could not read or save session settings",
-        role_loading: "Loading\u2026",
+        role_loading: "Loading…",
         role_search: "Search roles (name, domain or description)",
         role_search_clear: "Clear search",
         role_search_empty: "No matching roles",
         role_search_count: "{shown} of {total} roles match",
-        role_hint: "\u2191\u2193 select \xB7 Enter confirm \xB7 Esc close",
+        role_hint: "↑↓ select · Enter confirm · Esc close",
         role_step_basic: "Basics",
         role_step_instructions: "Instructions",
         role_step_label: "Setup steps",
@@ -1704,7 +1677,7 @@ var require_locale2 = __commonJS({
         role_name_required: "Enter a role name first",
         role_instructions: "Instructions",
         role_instructions_required: "Enter role instructions first",
-        role_instructions_hint: "Instructions may remind the model which actions are useful (e.g. tasks.create); this is a hint, not an allow-list \u2014 it can still call anything else.",
+        role_instructions_hint: "Instructions may remind the model which actions are useful (e.g. tasks.create); this is a hint, not an allow-list — it can still call anything else.",
         role_edit: "Edit",
         role_preview: "Preview",
         role_preview_empty: "Nothing to preview",
@@ -1715,7 +1688,7 @@ var require_locale2 = __commonJS({
         role_cancel: "Cancel",
         nav: "Workbench",
         title: "Workbench",
-        tagline: "Offline-first \xB7 addons installed by DSH",
+        tagline: "Offline-first · addons installed by DSH",
         tab_home: "Home",
         tab_theme: "Theme",
         theme_desc: "The theme page only reads the tokens in effect and previews the resulting colors in light and dark",
@@ -1739,9 +1712,9 @@ var require_locale2 = __commonJS({
         plugins_upgrade: "Update",
         plugins_latest: "Up to date",
         plugins_newer: "Available:",
-        plugins_checking: "Checking\u2026",
-        plugins_installing: "Installing\u2026",
-        plugins_loading: "Loading\u2026",
+        plugins_checking: "Checking…",
+        plugins_installing: "Installing…",
+        plugins_loading: "Loading…",
         plugins_retry: "Retry",
         plugins_no_source: "No update source declared",
         plugins_not_installed: "Not installed",
@@ -1763,7 +1736,7 @@ var require_locale2 = __commonJS({
         tab_data_backup: "Data backup",
         data_desc: "Read-only browsing of declared tables (host platform tables and plugin tables, grouped by domain, searchable and paged); the backup tab exports or imports local data per module",
         tab_config: "Settings",
-        config_desc: "Host and add-on settings live in one place: schemes sync and travel with backups, \u2191\u2193 switches panels, changes save on edit.",
+        config_desc: "Host and add-on settings live in one place: schemes sync and travel with backups, ↑↓ switches panels, changes save on edit.",
         config_host: "Host",
         config_host_hint: "Audit, data backup and cloud sync",
         config_group_meta: "{n} items",
@@ -1799,7 +1772,7 @@ var require_locale2 = __commonJS({
         queue_cleanup: "Clean up",
         queue_replay: "Replay",
         queue_empty: "Nothing in the queue yet",
-        queue_loading: "Loading\u2026",
+        queue_loading: "Loading…",
         queue_prev: "Prev",
         queue_next: "Next",
         queue_status: "Status",
@@ -1813,14 +1786,14 @@ var require_locale2 = __commonJS({
         queue_next_at: "Next try",
         queue_last_error: "Last error",
         queue_payload_open: "View payload",
-        queue_payload_not_json: "Not valid JSON \u2014 raw text below",
+        queue_payload_not_json: "Not valid JSON — raw text below",
         queue_payload_copy: "Copy JSON",
         queue_payload_copied: "Copied to clipboard",
         queue_payload_copy_failed: "Copy failed; select the text manually",
         queue_payload_close: "Close",
         queue_payload_source: "Source",
         queue_payload_created: "Created",
-        queue_payload_loading: "Loading full payload\u2026",
+        queue_payload_loading: "Loading full payload…",
         queue_payload_empty: "(empty payload)",
         queue_payload_clipped: "Payload exceeds {n}KB; only the first {n}KB is shown",
         queue_replay_confirm: "Replay this delivery? Attempts reset to zero and the queue dispatches again right away.",
@@ -1859,9 +1832,6 @@ var require_locale2 = __commonJS({
         queue_ago_min: "{n} min ago",
         queue_ago_hour: "{n} h ago",
         queue_ago_day: "{n} d ago",
-        config_actions_empty: "Could not load the action catalog; existing picks can still be removed.",
-        config_actions_extra: "Not in catalog",
-        config_actions_remove: "Remove",
         queue_auto: "Auto refresh",
         queue_updated_at: "updated {t}",
         config_scheme_none: "No scheme (host defaults)",
@@ -1877,7 +1847,7 @@ var require_locale2 = __commonJS({
         config_read_error: "Could not read configuration",
         config_saved: "Saved",
         config_fallback: "Could not read backup preferences. Using defaults for this visit.",
-        loading: "Loading\u2026",
+        loading: "Loading…",
         reset_default: "Reset to default",
         sync_progress: "Sync progress",
         sync_current_table: "Current table",
@@ -1896,7 +1866,7 @@ var require_locale2 = __commonJS({
         sync_row_collapse: "Hide",
         sync_other_tables: "{n} other table(s) unchanged this pass",
         sync_quiet_meta: "Checked; no new rows, no conflicts",
-        sync_excluded_tables: "Tables not synced \xB7 {n}",
+        sync_excluded_tables: "Tables not synced · {n}",
         sync_excluded_meta: "Ephemeral and undeclared tables, domains with an empty sync list, and row tables without updated_at: never uploaded, never overwritten from the cloud",
         sync_excluded_kind_ephemeral: "Ephemeral",
         sync_excluded_kind_undeclared: "Undeclared",
@@ -1924,7 +1894,7 @@ var require_locale2 = __commonJS({
         device_current: "Current device",
         device_local_hint: "Read locally; no cloud probe",
         device_refresh: "Refresh",
-        device_loading: "Reading local device info\u2026",
+        device_loading: "Reading local device info…",
         device_read_failed: "Could not read local device info",
         device_sec_local: "Local environment",
         device_sec_cloud: "Cloud identity",
@@ -1973,8 +1943,8 @@ var require_locale2 = __commonJS({
         backup_clear: "Clear",
         backup_export: "Export backup",
         backup_import: "Import backup",
-        backup_exporting: "Exporting\u2026",
-        backup_importing: "Importing\u2026",
+        backup_exporting: "Exporting…",
+        backup_importing: "Importing…",
         backup_no_modules: "No exportable modules",
         backup_select_required: "Select at least one module",
         backup_import_result: "Import result",
@@ -2038,7 +2008,7 @@ var require_locale2 = __commonJS({
         backup_table_ephemeral_hint: "Ephemeral tables stay on this machine and are never backed up or synced",
         backup_table_undeclared_hint: 'No persistence declared, treated as ephemeral; add persistence: "persistent" to back it up',
         backup_table_embedded_hint: "Exported together with its parent rows; cannot be picked alone",
-        backup_table_count: "{n} tables \xB7 {m} selected",
+        backup_table_count: "{n} tables · {m} selected",
         backup_export_pick_tables: "Select at least one table",
         backup_import_reject: "The backup contains ephemeral or undeclared tables and was rejected; export again and retry",
         clear_title: "Clear local data",
@@ -2049,9 +2019,9 @@ var require_locale2 = __commonJS({
         clear_scope_sync: "Sync cursors, change log, conflict queue and retry queue",
         clear_scope_cloud: "Cloud connection settings and login credentials (reconnect or sign in again afterwards)",
         clear_confirm_label: "Type the confirmation phrase to enable the button:",
-        clear_phrase_placeholder: "\u6E05\u7A7A\u5168\u90E8\u6570\u636E",
+        clear_phrase_placeholder: "清空全部数据",
         clear_action: "Clear all data",
-        clear_running: "Clearing\u2026",
+        clear_running: "Clearing…",
         clear_sync_busy: "A sync is running; try again when it finishes",
         clear_failed: "Clear failed",
         clear_done: "Cleared",
@@ -2074,8 +2044,8 @@ var require_locale2 = __commonJS({
         mode_standard: "Standard cards",
         mode_small: "Compact cards",
         mode_list: "List view",
-        search_placeholder: "Search tasks, tags, sites, connector items\u2026 (\u2318K)",
-        searching: "Searching\u2026",
+        search_placeholder: "Search tasks, tags, sites, connector items… (⌘K)",
+        searching: "Searching…",
         search_none: "No matches",
         search_partial: "Some domains failed",
         account_desc: "Sign in to back up and sync your data",
@@ -2096,7 +2066,7 @@ var require_locale2 = __commonJS({
         action_origins_hint: "Only checked origins may call this action; the rest get ACTION_ORIGIN_DENIED",
         action_origins_saved: "Allowed origins updated",
         action_origins_saved_short: "Saved",
-        action_origins_saving: "Saving\u2026",
+        action_origins_saving: "Saving…",
         action_origins_failed: "Could not update allowed origins",
         action_origins_empty: "Keep at least one origin",
         action_origins_pinned: "Origins are fixed for this action",
@@ -2197,7 +2167,7 @@ var require_locale2 = __commonJS({
         host_filter_all: "Select all",
         host_filter_none: "Clear",
         host_load_failed: "Load failed",
-        host_loading: "Loading\u2026",
+        host_loading: "Loading…",
         host_load_more: "Load more",
         host_rows_empty: "No rows in this table",
         host_action_failed: "Action failed",
@@ -2246,7 +2216,7 @@ var require_locale2 = __commonJS({
         audit_error: "Error",
         audit_active: "Filtering",
         audit_clear: "Clear filters",
-        audit_loading: "Loading\u2026",
+        audit_loading: "Loading…",
         audit_page_size: "Records per page",
         audit_show_filters: "Filters",
         audit_hide_filters: "Hide filters",
@@ -2260,7 +2230,7 @@ var require_locale2 = __commonJS({
         audit_reads_hint: "Read-only actions are not recorded unless meta.audit.recordReads=1",
         no_views: "This addon has no UI",
         view_menu: "Switch view",
-        addon_loading: "Loading addon UI\u2026",
+        addon_loading: "Loading addon UI…",
         addon_unavailable: "Addon UI unavailable",
         views: "views",
         addons_installed: "Installed addons",
@@ -2270,12 +2240,12 @@ var require_locale2 = __commonJS({
         installed: "Installed",
         uninstall: "Uninstall",
         confirm_uninstall: "Confirm uninstall",
-        installing: "Installing\u2026",
+        installing: "Installing…",
         refresh: "Refresh catalog",
-        no_installed: "No domains yet \u2014 install Tasks, Tags or Sites from DSH plugins",
+        no_installed: "No domains yet — install Tasks, Tags or Sites from DSH plugins",
         no_catalog: "Catalog is empty or unreachable",
-        catalog_loading: "Loading catalog\u2026",
-        cached_notice: "Cloud unreachable \u2014 showing the cached catalog",
+        catalog_loading: "Loading catalog…",
+        cached_notice: "Cloud unreachable — showing the cached catalog",
         install_failed: "Install failed",
         uninstall_failed: "Uninstall failed",
         load_failed: "client failed to load",
@@ -2298,7 +2268,7 @@ var require_locale2 = __commonJS({
         account_show_form: "Sign in / sign up",
         account_hide_form: "Hide sign-in form",
         logged_in_as: "Signed in",
-        not_logged_in: "Not signed in \u2014 data stays local",
+        not_logged_in: "Not signed in — data stays local",
         sync_now: "Sync now",
         sync_pushed: "pushed",
         sync_pulled: "pulled",
@@ -2319,7 +2289,7 @@ var require_locale2 = __commonJS({
         sync_clock: "Clock offset",
         sync_no_conflicts: "No pending conflicts",
         sync_partial_rows: "Rows not synced",
-        sync_partial_hint: "The table synced, but these rows did not; listed by table, row id and direction (\u2192 Cloud = push rejected, \u2192 Device = pull failed to land), retried next round once the cause is fixed.",
+        sync_partial_hint: "The table synced, but these rows did not; listed by table, row id and direction (→ Cloud = push rejected, → Device = pull failed to land), retried next round once the cause is fixed.",
         sync_conflict_hint: "The archive only keeps the latest sync pass: records judged in earlier passes are cleared when a new pass refreshes it. Expand to compare field by field, or restore local",
         conflict_auto_resolved: "auto-resolved to cloud",
         conflict_pending: "pending",
@@ -2348,15 +2318,15 @@ var require_locale2 = __commonJS({
         sync_ok: "Sync complete",
         sync_partial: "Some tables failed",
         cloud_status: "Cloud connection",
-        cloud_checking: "Checking cloud\u2026",
+        cloud_checking: "Checking cloud…",
         cloud_checking_hint: "Checking the cloud connection",
         cloud_local: "Local only",
         cloud_local_hint: "Not signed in; data stays on this device",
-        cloud_syncing: "Syncing\u2026",
+        cloud_syncing: "Syncing…",
         cloud_syncing_hint: "Syncing data with the cloud",
         cloud_online: "Cloud connected",
         cloud_online_hint: "Signed in; data syncs automatically",
-        cloud_connecting: "Connecting to the cloud\u2026",
+        cloud_connecting: "Connecting to the cloud…",
         cloud_connecting_hint: "Local info is unaffected; this section updates when the cloud answers",
         cloud_offline: "Cloud unreachable",
         cloud_offline_hint: "The saved cloud type does not change when the cloud is unreachable; start the cloud service or open settings",
@@ -2389,11 +2359,11 @@ var require_locale2 = __commonJS({
         cloud_secret_keep: "Secret already set; leave empty to keep it",
         cloud_device_label: "Device name (to tell devices apart)",
         cloud_save: "Save",
-        cloud_saving: "Saving\u2026",
+        cloud_saving: "Saving…",
         cloud_saved: "Saved, starting the first sync",
         cloud_save_failed: "Save failed",
         cloud_test: "Test connection",
-        cloud_testing: "Testing\u2026",
+        cloud_testing: "Testing…",
         cloud_ok: "Connection OK",
         cloud_test_fail: "Connection failed",
         cloud_auth_ok: "Secret accepted",
@@ -2435,7 +2405,7 @@ var require_switch = __commonJS({
       var on = props.checked === true || props.checked === "true";
       var disabled = !!props.disabled;
       var text = props.label;
-      if (props.showState) text = on ? props.onText || "\u5F00" : props.offText || "\u5173";
+      if (props.showState) text = on ? props.onText || "开" : props.offText || "关";
       return h2(
         "button",
         {
@@ -2472,14 +2442,14 @@ var require_number_field = __commonJS({
     var NUM = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/;
     var TEXT = {
       zh: {
-        required: "\u8BF7\u586B\u5199\u6570\u5B57",
-        invalid: "\u8BF7\u8F93\u5165\u6570\u5B57",
-        integer: "\u9700\u8981\u662F\u6574\u6570",
-        min: "\u4E0D\u80FD\u5C0F\u4E8E {min}",
-        max: "\u4E0D\u80FD\u5927\u4E8E {max}",
-        range: "\u9700\u8981\u5728 {min}\u2013{max} \u4E4B\u95F4",
-        step: "\u9700\u8981\u662F {step} \u7684\u500D\u6570",
-        unit: "\u5355\u4F4D"
+        required: "请填写数字",
+        invalid: "请输入数字",
+        integer: "需要是整数",
+        min: "不能小于 {min}",
+        max: "不能大于 {max}",
+        range: "需要在 {min}–{max} 之间",
+        step: "需要是 {step} 的倍数",
+        unit: "单位"
       },
       en: {
         required: "Please enter a number",
@@ -2536,12 +2506,12 @@ var require_number_field = __commonJS({
       var hasMin = o.min !== void 0 && o.min !== null && o.min !== "";
       var hasMax = o.max !== void 0 && o.max !== null && o.max !== "";
       var parts = [];
-      if (hasMin && hasMax) parts.push(String(o.min) + "\u2013" + String(o.max));
-      else if (hasMin) parts.push((en ? "\u2265 " : "\u2265 ") + String(o.min));
-      else if (hasMax) parts.push((en ? "\u2264 " : "\u2264 ") + String(o.max));
-      if (o.integer) parts.push(en ? "whole numbers" : "\u6574\u6570");
-      else if (o.step && Number(o.step) > 0) parts.push((en ? "step " : "\u6B65\u957F ") + String(o.step));
-      return parts.join(en ? ", " : "\uFF0C");
+      if (hasMin && hasMax) parts.push(String(o.min) + "–" + String(o.max));
+      else if (hasMin) parts.push((en ? "≥ " : "≥ ") + String(o.min));
+      else if (hasMax) parts.push((en ? "≤ " : "≤ ") + String(o.max));
+      if (o.integer) parts.push(en ? "whole numbers" : "整数");
+      else if (o.step && Number(o.step) > 0) parts.push((en ? "step " : "步长 ") + String(o.step));
+      return parts.join(en ? ", " : "，");
     }
     function NumberField(props) {
       var h2 = props.h || React.createElement;
@@ -2672,7 +2642,7 @@ var require_skeleton = __commonJS({
       var opts = options || {};
       var prefix = opts.prefix;
       var text = opts.text || function(lang) {
-        return lang === "en" ? "Loading\u2026" : "\u8BFB\u53D6\u4E2D\u2026";
+        return lang === "en" ? "Loading…" : "读取中…";
       };
       return function Skeleton(props) {
         var label = props.label || text(props.lang);
@@ -2717,11 +2687,11 @@ var require_state_panel = __commonJS({
       ".wbstate[data-kind=locked] .wbstate-dot{background:var(--wb-muted)}"
     ].join("\n");
     var TEXT = {
-      empty: { title: { zh: "\u8FD8\u6CA1\u6709\u5185\u5BB9", en: "Nothing here" }, desc: { zh: "", en: "" }, action: { zh: "\u65B0\u5EFA", en: "Create" } },
-      error: { title: { zh: "\u52A0\u8F7D\u5931\u8D25", en: "Couldn't load" }, desc: { zh: "\u7F51\u7EDC\u4F3C\u4E4E\u4E0D\u592A\u7A33\u5B9A\uFF0C\u7A0D\u540E\u518D\u8BD5\u3002", en: "The network looks unstable. Try again." }, action: { zh: "\u91CD\u8BD5", en: "Retry" } },
-      offline: { title: { zh: "\u5F53\u524D\u79BB\u7EBF", en: "Offline" }, desc: { zh: "\u6062\u590D\u7F51\u7EDC\u540E\u4F1A\u81EA\u52A8\u7EE7\u7EED\u3002", en: "It will resume when you're back online." }, action: { zh: "\u91CD\u8BD5", en: "Retry" } },
-      locked: { title: { zh: "\u5185\u5BB9\u5DF2\u9501\u5B9A", en: "Locked" }, desc: { zh: "\u89E3\u9501\u540E\u624D\u80FD\u67E5\u770B\u3002", en: "Unlock to view." }, action: { zh: "\u89E3\u9501", en: "Unlock" } },
-      skeleton: { title: { zh: "\u8BFB\u53D6\u4E2D", en: "Loading" }, desc: { zh: "", en: "" }, action: { zh: "", en: "" } }
+      empty: { title: { zh: "还没有内容", en: "Nothing here" }, desc: { zh: "", en: "" }, action: { zh: "新建", en: "Create" } },
+      error: { title: { zh: "加载失败", en: "Couldn't load" }, desc: { zh: "网络似乎不太稳定，稍后再试。", en: "The network looks unstable. Try again." }, action: { zh: "重试", en: "Retry" } },
+      offline: { title: { zh: "当前离线", en: "Offline" }, desc: { zh: "恢复网络后会自动继续。", en: "It will resume when you're back online." }, action: { zh: "重试", en: "Retry" } },
+      locked: { title: { zh: "内容已锁定", en: "Locked" }, desc: { zh: "解锁后才能查看。", en: "Unlock to view." }, action: { zh: "解锁", en: "Unlock" } },
+      skeleton: { title: { zh: "读取中", en: "Loading" }, desc: { zh: "", en: "" }, action: { zh: "", en: "" } }
     };
     var KINDS = { empty: true, error: true, offline: true, locked: true, skeleton: true };
     var SKELETONS = {};
@@ -2731,7 +2701,7 @@ var require_state_panel = __commonJS({
         SKELETONS[name] = createSkeleton({
           prefix: name,
           text: function(lang) {
-            return lang === "en" ? "Loading\u2026" : "\u8BFB\u53D6\u4E2D\u2026";
+            return lang === "en" ? "Loading…" : "读取中…";
           }
         });
       }
@@ -2812,22 +2782,22 @@ var require_config_scheme_bar = __commonJS({
     var h2 = React.createElement;
     var COPY = {
       zh: {
-        title: "\u914D\u7F6E\u65B9\u6848",
-        none: "\u4E0D\u4F7F\u7528\u65B9\u6848\uFF08\u63D2\u4EF6\u9ED8\u8BA4\u914D\u7F6E\uFF09",
-        create: "\u65B0\u5EFA\u65B9\u6848",
-        rename: "\u91CD\u547D\u540D",
-        remove: "\u5220\u9664",
-        namePlaceholder: "\u65B9\u6848\u540D\u79F0",
-        ok: "\u786E\u5B9A",
-        cancel: "\u53D6\u6D88",
-        current: "\u5F53\u524D\u65B9\u6848",
-        defaultHint: "\u672A\u9009\u62E9\u65B9\u6848\u65F6\u4F7F\u7528\u63D2\u4EF6\u9ED8\u8BA4\u914D\u7F6E\uFF1B\u4FEE\u6539\u4EFB\u610F\u8BBE\u7F6E\u4F1A\u81EA\u52A8\u65B0\u5EFA\u300C\u672C\u673A\u914D\u7F6E\u300D\u65B9\u6848\u3002",
-        syncedHint: "\u65B9\u6848\u4F1A\u968F\u4E91\u7AEF\u540C\u6B65\u4E0E\u5907\u4EFD\u4E00\u8D77\u8D70\uFF1B\u5F53\u524D\u9009\u4E2D\u54EA\u4E2A\u65B9\u6848\u53EA\u4FDD\u5B58\u5728\u672C\u673A\u3002",
-        confirmDelete: "\u5220\u9664\u5F53\u524D\u65B9\u6848\u540E\u4F1A\u56DE\u5230\u63D2\u4EF6\u9ED8\u8BA4\u914D\u7F6E\uFF0C\u786E\u5B9A\u5220\u9664\uFF1F",
-        createTitle: "\u65B0\u5EFA\u914D\u7F6E\u65B9\u6848",
-        renameTitle: "\u91CD\u547D\u540D\u914D\u7F6E\u65B9\u6848",
-        fromCurrent: "\u4ECE\u5F53\u524D\u65B9\u6848\u590D\u5236",
-        fromDefault: "\u4ECE\u63D2\u4EF6\u9ED8\u8BA4\u5F00\u59CB"
+        title: "配置方案",
+        none: "不使用方案（插件默认配置）",
+        create: "新建方案",
+        rename: "重命名",
+        remove: "删除",
+        namePlaceholder: "方案名称",
+        ok: "确定",
+        cancel: "取消",
+        current: "当前方案",
+        defaultHint: "未选择方案时使用插件默认配置；修改任意设置会自动新建「本机配置」方案。",
+        syncedHint: "方案会随云端同步与备份一起走；当前选中哪个方案只保存在本机。",
+        confirmDelete: "删除当前方案后会回到插件默认配置，确定删除？",
+        createTitle: "新建配置方案",
+        renameTitle: "重命名配置方案",
+        fromCurrent: "从当前方案复制",
+        fromDefault: "从插件默认开始"
       },
       en: {
         title: "Config scheme",
@@ -3127,7 +3097,7 @@ var require_stepper = __commonJS({
       var maxVisited = props.maxVisited === void 0 ? current : props.maxVisited;
       var invalid = props.invalid || {};
       var disabled = !!props.disabled;
-      var label = props.label || "\u6B65\u9AA4";
+      var label = props.label || "步骤";
       return h2(
         "nav",
         { className: "wbctl-steps" + (props.className ? " " + props.className : ""), "aria-label": label },
@@ -3149,17 +3119,17 @@ var require_stepper = __commonJS({
                   "data-state": state,
                   "data-invalid": isInvalid ? "true" : null,
                   "aria-current": state === "current" ? "step" : void 0,
-                  "aria-label": index + 1 + " \xB7 " + step.label + (state === "done" ? "\uFF08\u5DF2\u5B8C\u6210\uFF09" : ""),
+                  "aria-label": index + 1 + " · " + step.label + (state === "done" ? "（已完成）" : ""),
                   disabled: disabled || state === "todo",
                   title: step.hint || "",
                   onClick: function() {
                     if (canJump) props.onJump(index);
                   }
                 },
-                h2("span", { className: "wbctl-step-index", "aria-hidden": "true" }, state === "done" ? "\u2713" : String(index + 1)),
+                h2("span", { className: "wbctl-step-index", "aria-hidden": "true" }, state === "done" ? "✓" : String(index + 1)),
                 h2("span", { className: "wbctl-step-label" }, step.label),
                 step.hint ? h2("span", { className: "wbctl-step-hint" }, step.hint) : null,
-                step.optional ? h2("span", { className: "wbctl-step-opt" }, "\u53EF\u9009") : null
+                step.optional ? h2("span", { className: "wbctl-step-opt" }, "可选") : null
               )
             );
           })
@@ -3304,11 +3274,11 @@ var require_styles = __commonJS({
     var DESC_BASE = require_body_styles() + require_visual_tokens();
     module2.exports += "\n" + ROLES_BASE + "\n" + STEPS_BASE + "\n" + DESC_BASE + `
 .wbr-page{--wb-description-bg:color-mix(in oklab,var(--wb-accent) 7%,transparent);--wb-description-line:color-mix(in oklab,var(--wb-accent) 34%,transparent)}
-/* \u5206\u680F\u5DE5\u4F5C\u533A\uFF1A\u5217\u8868\u4E0E\u8BE6\u60C5\u5404\u81EA\u6EDA\u52A8\uFF0C\u6574\u5757\u9AD8\u5EA6\u4EA4\u7ED9\u9875\u9762\uFF08\u5BBF\u4E3B\u4E3A\u5E26 wb-fill \u7684\u9875\u9762\u4FDD\u7559\u53EF\u7528\u9AD8\u5EA6\uFF09\u3002 */
-/* \u754C\u9762\u7EA2\u7EBF\uFF1A\u4E1A\u52A1\u89C6\u56FE\u6491\u6EE1\u53EF\u7528\u5BBD\u5EA6\uFF0C\u4E0D\u9760 max-width + margin auto \u5C45\u4E2D\u6536\u7A84\u3002 */
+/* 分栏工作区：列表与详情各自滚动，整块高度交给页面（宿主为带 wb-fill 的页面保留可用高度）。 */
+/* 界面红线：业务视图撑满可用宽度，不靠 max-width + margin auto 居中收窄。 */
 .wbr-page>.wb-inner{max-width:none}
-/* \u5217\u8868\u6001\uFF08\u5206\u680F\uFF09\u4E0E\u7F16\u8F91\u6001\u90FD\u7EB5\u5411\u5360\u6EE1\u53EF\u7528\u9AD8\u5EA6\uFF1A\u4E24\u8005\u5E95\u8FB9\u9F50\u5E73\uFF0C\u9875\u9762\u6839\u90E8\u4E0D\u7559\u534A\u5C4F\u7A7A\u80CC\u666F\u3002
-   \u7F16\u8F91\u6001\u5185\u90E8\u7531\u5361\u7247\u81EA\u5DF1\u5206\u914D\u9AD8\u5EA6\uFF08\u6B63\u6587\u533A\u6EDA\u52A8\u3001\u6309\u94AE\u8D34\u5E95\uFF09\uFF0C\u4E0D\u518D\u628A\u9AD8\u5EA6\u4EA4\u56DE\u6574\u9875\u6EDA\u52A8\u3002 */
+/* 列表态（分栏）与编辑态都纵向占满可用高度：两者底边齐平，页面根部不留半屏空背景。
+   编辑态内部由卡片自己分配高度（正文区滚动、按钮贴底），不再把高度交回整页滚动。 */
 .wbr-page>.wb-inner:has(.wbr-split),.wbr-page>.wb-inner:has(.wbr-editor){flex:1 1 auto;min-height:0}
 .wbr-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-card)}
 .wbr-input,.wbr-select{border:1px solid var(--wb-line);border-radius:8px;padding:7px 10px;font:inherit;font-size:13px;background:var(--wb-surface);color:inherit;min-width:0;outline:none}
@@ -3320,7 +3290,7 @@ var require_styles = __commonJS({
 .wbr-panel{display:flex;flex-direction:column;min-height:0;min-width:0;border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-card);overflow:hidden}
 .wbr-items{display:flex;flex-direction:column;gap:4px;flex:1 1 auto;min-height:0;overflow:auto;padding:8px;overscroll-behavior:contain}
 .wbr-list-note{padding:14px 12px}
-/* \u5217\u8868\u884C\uFF1A\u6574\u884C\u662F\u6309\u94AE\uFF0C\u7F51\u683C\u6392\u5E03\u8BA9\u6587\u5B57\u4E25\u683C\u5DE6\u5BF9\u9F50\uFF08\u5171\u4EAB\u57FA\u7840\u6837\u5F0F\u91CC .wbr-row \u4F1A\u628A\u5B50\u9879\u5C45\u4E2D\uFF0C\u8FD9\u91CC\u4E0D\u7528\u90A3\u4E2A\u7C7B\u540D\uFF09\u3002 */
+/* 列表行：整行是按钮，网格排布让文字严格左对齐（共享基础样式里 .wbr-row 会把子项居中，这里不用那个类名）。 */
 .wbr-item{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:9px;text-align:start;border:1px solid transparent;border-radius:10px;background:transparent;color:inherit;font:inherit;padding:8px 9px;cursor:pointer;transition:background .12s ease,border-color .12s ease}
 .wbr-item:hover{border-color:var(--wb-line);background:var(--wb-surface)}
 .wbr-item[aria-pressed=true]{border-color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 10%,var(--wb-card))}
@@ -3341,7 +3311,7 @@ var require_styles = __commonJS({
 .wbr-detail-id{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px}
 .wbr-chip{display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border-radius:999px;border:1px solid var(--wb-line);background:var(--wb-surface);font-size:11px;line-height:1.6;font-variant-numeric:tabular-nums}
 .wbr-detail-desc{margin:0;padding-left:10px;border-left:2px solid color-mix(in oklab,var(--wb-accent) 40%,transparent);font-size:12.5px;line-height:1.65;color:var(--wb-muted);overflow-wrap:anywhere}
-/* \u6B63\u6587\u5C0F\u8282\uFF1A\u6807\u9898\u884C\u81EA\u5E26\u300C\u6E32\u67D3/\u7EAF\u6587\u672C\u300D\u5F00\u5173\uFF0C\u907F\u514D\u56FE\u6807\u5B64\u96F6\u96F6\u6302\u5728\u5185\u5BB9\u53F3\u4FA7\u3002 */
+/* 正文小节：标题行自带「渲染/纯文本」开关，避免图标孤零零挂在内容右侧。 */
 .wbr-section{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1 1 auto}
 .wbr-section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:24px}
 .wbr-section-head .wb-body-toggle{opacity:1;width:24px;height:24px;border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-muted)}
@@ -3350,13 +3320,13 @@ var require_styles = __commonJS({
 .wbr-section-body{font-size:13px;line-height:1.7;min-width:0;overflow-wrap:anywhere}
 .wbr-detail-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:12px;border-top:1px solid var(--wb-line)}
 .wbr-detail-foot .wbr-btn.danger{margin-inline-start:auto}
-/* \u6309\u94AE\u4E00\u5F8B\u300C\u56FE\u6807 + \u6587\u5B57\u300D\uFF1A\u684C\u9762\u7AEF\u4E24\u8005\u90FD\u5728\uFF0C\u7A84\u5C4F\u7531\u57FA\u7840\u6837\u5F0F\u628A\u6587\u5B57\u6536\u8FDB\u8BFB\u5C4F\uFF08\u56FE\u6807\u4ECD\u8868\u610F\uFF09\u3002 */
+/* 按钮一律「图标 + 文字」：桌面端两者都在，窄屏由基础样式把文字收进读屏（图标仍表意）。 */
 .wbr-page .wbr-btn,.wbr-editor .wbr-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1.5}
 .wbr-page .wbr-btn>svg,.wbr-editor .wbr-btn>svg{flex:none}
 .wbr-danger-box{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;border:1px solid color-mix(in oklab,var(--wb-danger) 40%,transparent);border-radius:10px;background:color-mix(in oklab,var(--wb-danger) 8%,transparent);font-size:12.5px;line-height:1.5}
 .wbr-danger-box>span{flex:1 1 200px}
 .wbr-editor{display:flex;flex-direction:column;gap:12px;flex:1 1 auto;min-height:0}
-/* \u7F16\u8F91\u6B63\u6587\u533A\uFF1A\u6B65\u9AA4\u5185\u5BB9\u5728\u8FD9\u91CC\u6EDA\u52A8\uFF0C\u5E95\u90E8\u6309\u94AE\u59CB\u7EC8\u7559\u5728\u5361\u7247\u5E95\u3002 */
+/* 编辑正文区：步骤内容在这里滚动，底部按钮始终留在卡片底。 */
 .wbr-editor-body{display:flex;flex-direction:column;gap:10px;flex:1 1 auto;min-height:0;overflow:auto}
 .wbr-steps .wbctl-step-list{margin:0}
 .wbr-step-pane{display:flex;flex-direction:column;gap:10px;min-width:0;flex:1 1 auto;min-height:0}
@@ -3365,7 +3335,7 @@ var require_styles = __commonJS({
 .wbr-editor-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .wbr-editor-head code{color:var(--wb-muted);font-size:11.5px;overflow-wrap:anywhere}
 .wbr-instructions{display:flex;flex-direction:column;gap:6px;flex:1 1 auto;min-height:0}
-/* \u6307\u4EE4\u8F93\u5165\u533A\u968F\u7A97\u53E3\u9AD8\u5EA6\u957F\u9AD8\uFF1A\u4E0D\u518D\u9760\u56FA\u5B9A rows \u6491\u5361\u7247\uFF0C\u5185\u5BB9\u8D85\u957F\u65F6\u5728\u6846\u5185\u6EDA\u52A8\u3002 */
+/* 指令输入区随窗口高度长高：不再靠固定 rows 撑卡片，内容超长时在框内滚动。 */
 .wbr-instructions textarea{flex:1 1 auto;min-height:140px;resize:none}
 .wbr-instructions-hint{margin:0;font-size:11.5px;line-height:1.5;color:var(--wb-muted)}
 .wbr-instructions-head{display:flex;align-items:center;justify-content:flex-start;gap:8px;flex-wrap:wrap}
@@ -3380,12 +3350,12 @@ var require_styles = __commonJS({
 .wbr-wizard-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--wb-line);padding-top:10px;margin-top:auto}
 .wbr-wizard-nav{display:flex;gap:8px;margin-inline-start:auto}
 @media(max-width:900px){
-  /* \u7A84\u5C4F\u9000\u56DE\u5355\u5217\uFF1A\u9AD8\u5EA6\u4EA4\u7ED9\u6574\u9875\u6EDA\u52A8\uFF0C\u4E24\u680F\u4E0D\u518D\u5404\u81EA\u6EDA\u52A8\u3002 */
+  /* 窄屏退回单列：高度交给整页滚动，两栏不再各自滚动。 */
   .wbr-page>.wb-inner:has(.wbr-split){flex:0 0 auto;min-height:0}
   .wbr-split{grid-template-columns:minmax(0,1fr);flex:0 0 auto;gap:12px}
   .wbr-items{overflow:visible;max-height:52vh}
   .wbr-detail{overflow:visible}
-  /* \u7A84\u5C4F\u7F16\u8F91\u6001\u540C\u6837\u4EA4\u56DE\u6574\u9875\u6EDA\u52A8\uFF1A\u5361\u7247\u6309\u5185\u5BB9\u9AD8\uFF0C\u5361\u7247\u5185\u4E0D\u518D\u51FA\u73B0\u53CC\u6EDA\u52A8\u6761\u3002 */
+  /* 窄屏编辑态同样交回整页滚动：卡片按内容高，卡片内不再出现双滚动条。 */
   .wbr-page>.wb-inner:has(.wbr-editor){flex:0 0 auto}
   .wbr-editor{flex:0 0 auto}
   .wbr-editor-body{flex:0 0 auto;overflow:visible}
@@ -3398,8 +3368,8 @@ var require_styles = __commonJS({
   .wbr-search{flex:1 1 100%}
   .wbr-filter{flex:1 1 auto}
   .wbr-wizard-foot{gap:6px}
-  /* \u7A84\u5C4F\u4E0D\u6324\u538B\u6B65\u9AA4\u540D\uFF1A\u6BCF\u6B65\u7ED9\u6700\u5C0F\u5BBD\u5EA6\uFF0C\u6574\u6761\u6B65\u9AA4\u680F\u6A2A\u5411\u6EDA\u52A8\u3002 */
-  /* \u7A84\u5C4F\uFF1A\u6B65\u9AA4\u6761\u5141\u8BB8\u6362\u884C\u6298\u884C\uFF0C\u4F18\u5148\u4FDD\u8BC1\u4E09\u6B65\u90FD\u5B8C\u6574\u53EF\u89C1\uFF1B\u771F\u653E\u4E0D\u4E0B\u624D\u6A2A\u5411\u6EDA\u52A8\u3002 */
+  /* 窄屏不挤压步骤名：每步给最小宽度，整条步骤栏横向滚动。 */
+  /* 窄屏：步骤条允许换行折行，优先保证三步都完整可见；真放不下才横向滚动。 */
   .wbr-steps .wbctl-step-list{overflow-x:auto;padding-bottom:2px;flex-wrap:wrap}
   .wbr-steps .wbctl-step-item{flex:1 1 30%;min-width:0}
   .wbr-steps .wbctl-step{min-width:0;width:100%}
@@ -3700,7 +3670,7 @@ var require_staged_dialog = __commonJS({
         }
         var current = steps[index];
         var isLast = index >= count - 1;
-        var saveText = props.submitText || "\u4FDD\u5B58";
+        var saveText = props.submitText || "保存";
         var shownError = stepError || props.error || "";
         return h2(
           Overlay,
@@ -3715,7 +3685,7 @@ var require_staged_dialog = __commonJS({
             onJump: jump,
             invalid,
             disabled: busy,
-            label: props.stepsLabel || "\u521B\u5EFA\u6B65\u9AA4"
+            label: props.stepsLabel || "创建步骤"
           }) : null,
           h2(
             "div",
@@ -3747,9 +3717,9 @@ var require_staged_dialog = __commonJS({
             index > 0 ? h2(
               "button",
               { type: "button", className: "wbctl-btn", onClick: back, disabled: busy },
-              props.backText || "\u4E0A\u4E00\u6B65"
+              props.backText || "上一步"
             ) : null,
-            h2("button", { type: "button", className: "wbctl-btn", onClick: cancel, disabled: busy }, props.cancelText || "\u53D6\u6D88"),
+            h2("button", { type: "button", className: "wbctl-btn", onClick: cancel, disabled: busy }, props.cancelText || "取消"),
             h2(
               "button",
               {
@@ -3760,7 +3730,7 @@ var require_staged_dialog = __commonJS({
                 // 提前反映成禁用态，避免用户点到保存才被弹回第一步。
                 disabled: busy || isLast && !!props.submitDisabled
               },
-              busy ? saveText + "\u4E2D\u2026" : isLast ? saveText : props.nextText || "\u4E0B\u4E00\u6B65"
+              busy ? saveText + "中…" : isLast ? saveText : props.nextText || "下一步"
             )
           )
         );
@@ -3889,6 +3859,12 @@ var require_styles2 = __commonJS({
       ".wba-modal-body{padding:16px;overflow:auto;display:flex;flex-direction:column;gap:16px}",
       ".wba-modal-foot{position:sticky;bottom:0;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:12px 16px;border-top:1px solid var(--wb-border);background:var(--wb-surface)}",
       ".wba-modal-foot .wba-grow{flex:1}",
+      // 三步外壳由 lib/staged-dialog.cjs 提供，它自己的正文只有 2px 内边距，
+      // 步骤条与页脚完全贴到圆角边上；这里按标题栏的 16px 补齐，窄档再收窄。
+      ".wba-modal-box .wbctl-steps{padding:12px 16px 0}",
+      ".wba-modal-box .wbctl-dialog-body{padding:14px 16px 12px}",
+      ".wba-modal-box .wbctl-dialog-foot{padding:12px 16px}",
+      ".wba-modal-box .wbctl-dialog-err{margin:0 16px 12px}",
       // 编辑器分段与栅格
       ".wba-section{display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:1px solid var(--wb-border)}",
       ".wba-section:first-child{border-top:0;padding-top:0}",
@@ -4071,7 +4047,6 @@ var require_styles2 = __commonJS({
       ".wba-m-shell{display:flex;flex-direction:column;gap:12px;min-width:0}",
       ".wba-m-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}",
       ".wba-m-cell{min-width:0}",
-      ".wba-m-wide{grid-column:1 / -1;min-width:0}",
       ".wba-m-tl{display:grid;grid-template-columns:56px 1fr;gap:8px;list-style:none;margin:0;padding:0}",
       ".wba-m-tl-item{display:grid;grid-template-columns:56px 1fr;gap:8px;padding:10px 12px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-card);min-width:0;cursor:pointer;text-align:left}",
       ".wba-m-tl-time{font-size:11px;color:var(--wb-muted);white-space:nowrap}",
@@ -4282,7 +4257,7 @@ var require_gestures = __commonJS({
         try {
           result = typeof opts.onRefresh === "function" ? opts.onRefresh() : null;
         } catch (error) {
-          if (typeof console !== "undefined") console.error("[gestures] \u4E0B\u62C9\u5237\u65B0\u56DE\u8C03\u629B\u9519", error);
+          if (typeof console !== "undefined") console.error("[gestures] 下拉刷新回调抛错", error);
         }
         var done = function() {
           setRefreshing(false);
@@ -4464,12 +4439,12 @@ var require_card_list = __commonJS({
             key: "wbcard-more",
             type: "button",
             className: "wbcard-btn wbcard-btn-more",
-            "aria-label": props.moreActionsLabel || "\u66F4\u591A\u52A8\u4F5C",
+            "aria-label": props.moreActionsLabel || "更多动作",
             onClick: function(event) {
               event.stopPropagation();
               props.onActionsOverflow(overflow, event);
             }
-          }, "\u22EF")
+          }, "⋯")
         ]);
       }
       var image = props.image && (typeof props.image === "string" ? { src: props.image } : props.image);
@@ -4612,10 +4587,10 @@ var require_card_list = __commonJS({
       } else if (props.error) {
         children.push(h2("div", { className: "wbcard-error", key: "err", role: "alert" }, [
           h2("span", { key: "t" }, String(props.error)),
-          typeof props.onRetry === "function" ? h2("button", { key: "r", type: "button", className: "wbcard-btn", onClick: props.onRetry }, props.retryLabel || "\u91CD\u8BD5") : null
+          typeof props.onRetry === "function" ? h2("button", { key: "r", type: "button", className: "wbcard-btn", onClick: props.onRetry }, props.retryLabel || "重试") : null
         ]));
       } else if (!total) {
-        children.push(h2("div", { className: "wbcard-empty", key: "empty" }, props.empty || "\u6CA1\u6709\u6570\u636E"));
+        children.push(h2("div", { className: "wbcard-empty", key: "empty" }, props.empty || "没有数据"));
       } else if (groups.length) {
         groups.forEach(function(group, groupIndex) {
           var list = group && Array.isArray(group.items) ? group.items : [];
@@ -4624,7 +4599,7 @@ var require_card_list = __commonJS({
             h2("span", { className: "wbcard-group-title", key: "t" }, group && group.title || ""),
             h2(
               "span",
-              { className: "wbcard-group-count", key: "c", "aria-label": (props.countLabel || "\u6761\u6570") + " " + (group && group.count !== void 0 ? group.count : list.length) },
+              { className: "wbcard-group-count", key: "c", "aria-label": (props.countLabel || "条数") + " " + (group && group.count !== void 0 ? group.count : list.length) },
               String(group && group.count !== void 0 ? group.count : list.length)
             ),
             group && group.action ? h2("span", { className: "wbcard-group-action", key: "a" }, group.action) : null
@@ -4632,7 +4607,7 @@ var require_card_list = __commonJS({
           children.push(h2("div", { className: "wbcard-group", key: "group-" + groupKey, "data-group": groupKey }, [head].concat(
             list.length ? list.map(function(item, index) {
               return rowOf(item, index, groupKey + ":", group && group.rowProps);
-            }) : [h2("div", { className: "wbcard-group-empty", key: "none" }, group && group.empty || props.groupEmpty || "\u6682\u65E0")]
+            }) : [h2("div", { className: "wbcard-group-empty", key: "none" }, group && group.empty || props.groupEmpty || "暂无")]
           )));
         });
       } else {
@@ -4644,7 +4619,7 @@ var require_card_list = __commonJS({
         children.push(h2(
           "div",
           { className: "wbcard-list-bar", key: "more", ref: sentinel },
-          props.loading ? "\u52A0\u8F7D\u4E2D\u2026" : typeof props.onLoadMore === "function" ? h2("button", { type: "button", className: "wbcard-btn", onClick: props.onLoadMore }, props.moreLabel || "\u52A0\u8F7D\u66F4\u591A") : "\u8FD8\u6709\u66F4\u591A"
+          props.loading ? "加载中…" : typeof props.onLoadMore === "function" ? h2("button", { type: "button", className: "wbcard-btn", onClick: props.onLoadMore }, props.moreLabel || "加载更多") : "还有更多"
         ));
       } else if (total && state === "end" && props.endLabel) {
         children.push(h2("div", { className: "wbcard-list-bar", key: "end" }, props.endLabel));
@@ -4675,7 +4650,7 @@ var require_card_list = __commonJS({
         threshold: props.threshold,
         max: props.max
       });
-      var label = pull.refreshing ? props.refreshingLabel || "\u5237\u65B0\u4E2D\u2026" : pull.pull > 0 ? props.releaseLabel || "\u677E\u5F00\u5237\u65B0" : "";
+      var label = pull.refreshing ? props.refreshingLabel || "刷新中…" : pull.pull > 0 ? props.releaseLabel || "松开刷新" : "";
       return h2("div", Object.assign({
         className: "wbcard-scroll" + (props.className ? " " + props.className : ""),
         ref: attach,
@@ -5225,7 +5200,7 @@ var require_section_fold = __commonJS({
         else {
           meta = h2("span", { className: "wbfold-meta" }, [
             props.hint ? h2("span", { className: "wbfold-hint", key: "hint", title: typeof props.hint === "string" ? props.hint : void 0 }, props.hint) : null,
-            h2("span", { className: "wbfold-count", key: "count", "aria-label": (props.countLabel || "\u6761\u6570") + " " + props.count }, String(props.count))
+            h2("span", { className: "wbfold-count", key: "count", "aria-label": (props.countLabel || "条数") + " " + props.count }, String(props.count))
           ]);
         }
         return h2(D.Disclosure, {
@@ -5427,7 +5402,7 @@ var require_quick_menu = __commonJS({
       var body;
       if (confirming) {
         body = [
-          h2("div", { className: "wbqm-note", key: "note", role: "alert" }, confirming.confirm && confirming.confirm.text || "\u786E\u5B9A\u8981\u8FD9\u6837\u505A\u5417\uFF1F"),
+          h2("div", { className: "wbqm-note", key: "note", role: "alert" }, confirming.confirm && confirming.confirm.text || "确定要这样做吗？"),
           h2(
             "button",
             {
@@ -5442,7 +5417,7 @@ var require_quick_menu = __commonJS({
                 if (typeof confirming.onSelect === "function") confirming.onSelect();
               }
             },
-            confirming.confirm && confirming.confirm.label || "\u786E\u8BA4"
+            confirming.confirm && confirming.confirm.label || "确认"
           ),
           h2(
             "button",
@@ -5456,7 +5431,7 @@ var require_quick_menu = __commonJS({
                 setConfirmKey("");
               }
             },
-            "\u53D6\u6D88"
+            "取消"
           )
         ];
       } else {
@@ -5469,7 +5444,7 @@ var require_quick_menu = __commonJS({
           role: "menu",
           ref: rootRef,
           tabIndex: -1,
-          "aria-label": props.label || "\u5FEB\u6377\u64CD\u4F5C",
+          "aria-label": props.label || "快捷操作",
           "data-placement": box.placement,
           style: { left: box.left + "px", top: box.top + "px", width: width + "px" },
           onKeyDown
@@ -5620,19 +5595,19 @@ var require_sticky_bar = __commonJS({
         key: "wb-more",
         type: "button",
         className: "wbbar-act wbbar-more",
-        "aria-label": props.moreLabel || "\u66F4\u591A\u64CD\u4F5C",
+        "aria-label": props.moreLabel || "更多操作",
         "aria-haspopup": "menu",
         "aria-expanded": anchor ? "true" : "false",
         onClick: function(event) {
           var rect = event.currentTarget.getBoundingClientRect();
           setAnchor({ left: rect.left, top: rect.top, bottom: rect.bottom, width: rect.width });
         }
-      }, "\u22EF") : null;
+      }, "⋯") : null;
       var menu = anchor ? h2(quickMenu.QuickMenu, {
         h: h2,
         React,
         anchorRect: anchor,
-        label: props.moreLabel || "\u66F4\u591A\u64CD\u4F5C",
+        label: props.moreLabel || "更多操作",
         width: Number(props.menuWidth) > 0 ? Number(props.menuWidth) : 180,
         items: split.overflow.map(function(item, index) {
           return {
@@ -6336,7 +6311,7 @@ var require_styles3 = __commonJS({
       ".wb-root.mode-list .wb-home-title{grid-area:title;margin-top:0;font-size:13.5px;white-space:nowrap}",
       ".wb-root.mode-list .wb-badge{grid-area:badge}",
       ".wb-root.mode-list .wb-home-desc{grid-area:desc;margin:0;min-height:0;display:block;white-space:nowrap;text-overflow:ellipsis;-webkit-line-clamp:1}",
-      '.wb-root.mode-list .wb-home-card::after{grid-area:arrow;content:"\u203A";font-size:15px;line-height:1;opacity:.4;justify-self:end}',
+      '.wb-root.mode-list .wb-home-card::after{grid-area:arrow;content:"›";font-size:15px;line-height:1;opacity:.4;justify-self:end}',
       ".wb-root.mode-list .wb-err{grid-column:1/-1}",
       "@media (max-width:760px){.wb-root.mode-small .wb-home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wb-root.mode-list .wb-home-desc{display:none}.wb-hero-right{gap:8px}}",
       ".wb-root .wb-immersive-bar{background:color-mix(in oklab,var(--wb-card) 86%,transparent);backdrop-filter:saturate(1.15) blur(14px);box-shadow:0 1px 0 var(--wb-line)}",
@@ -6465,7 +6440,7 @@ var require_styles3 = __commonJS({
       ".wbh-cfg-group-card{display:flex;align-items:baseline;gap:10px;width:100%;padding:10px 12px;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-card);color:inherit;font:inherit;text-align:left;cursor:pointer}",
       ".wbh-cfg-group-card:hover{border-color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 7%,var(--wb-card))}",
       ".wbh-cfg-group-card:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
-      '.wbh-cfg-group-card::after{content:"\u203A";margin-left:auto;font-size:15px;line-height:1;opacity:.45}',
+      '.wbh-cfg-group-card::after{content:"›";margin-left:auto;font-size:15px;line-height:1;opacity:.45}',
       ".wbh-cfg-group-name{flex:0 1 auto;min-width:0;overflow:hidden;font-size:13px;font-weight:640;text-overflow:ellipsis;white-space:nowrap}",
       ".wbh-cfg-group-meta{flex:1 1 auto;min-width:0;overflow:hidden;font-size:11px;opacity:.62;text-overflow:ellipsis;white-space:nowrap}",
       ".wbh-domain-card .wbh-config-label{font-size:13px;font-weight:520}",
@@ -6474,13 +6449,6 @@ var require_styles3 = __commonJS({
       ".wbh-config-group-title{font-size:12.5px;font-weight:640;opacity:.86;padding:8px 0 2px}",
       ".wbh-config-checks{display:flex;flex-wrap:wrap;gap:8px 14px}",
       ".wbh-config-check{display:inline-flex;align-items:center;gap:6px;font-size:12.5px}",
-      // action 白名单：候选可能上百条，给一块带最大高度的滚动区，避免把配置页撑长。
-      ".wbh-config-actions{display:flex;flex-direction:column;gap:8px;width:100%}",
-      ".wbh-config-actions .wbh-config-checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px 14px;max-height:240px;overflow:auto;padding:8px 10px;border:1px solid var(--wb-line);border-radius:10px;background:color-mix(in oklab,currentColor 2%,transparent)}",
-      ".wbh-config-check-name{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
-      ".wbh-config-check-domain{font-size:11px;opacity:.6;white-space:nowrap}",
-      ".wbh-config-extras{display:flex;flex-wrap:wrap;align-items:center;gap:6px}",
-      ".wbh-config-extras .wb-btn{font-size:12px;padding:2px 8px}",
       ".wbh-config-textarea{min-height:64px;resize:vertical;font:inherit}",
       ".wb-link{border:0;background:transparent;color:var(--wb-accent,var(--dsw-alias-brand-primary,#11a89b));font:inherit;font-size:12px;cursor:pointer;padding:2px 4px;border-radius:6px}",
       ".wb-link:hover{text-decoration:underline}",
@@ -7313,7 +7281,7 @@ var require_dropdown_select = __commonJS({
       var selectedIndex = -1;
       for (var i = 0; i < options.length; i++) if (options[i].value === value) selectedIndex = i;
       var selectedLabel = selectedIndex >= 0 ? options[selectedIndex].label : "";
-      var placeholder = props.placeholder == null ? "\u8BF7\u9009\u62E9" : String(props.placeholder);
+      var placeholder = props.placeholder == null ? "请选择" : String(props.placeholder);
       var idRef = React.useRef(null);
       if (!idRef.current) idRef.current = "wbdd-" + ++UID;
       var openState = React.useState(false);
@@ -7502,7 +7470,7 @@ var require_dropdown_select = __commonJS({
             "aria-label": props.ariaLabel || props.label || void 0,
             style: menuStyle
           },
-          options.length === 0 ? h2("div", { className: "wbdd-empty" }, props.emptyText || "\u6CA1\u6709\u53EF\u9009\u9879") : options.map(function(option, index) {
+          options.length === 0 ? h2("div", { className: "wbdd-empty" }, props.emptyText || "没有可选项") : options.map(function(option, index) {
             return h2(
               "div",
               {
@@ -7618,19 +7586,19 @@ var require_action_schema_params = __commonJS({
       if (typeof schema.minimum === "number" || typeof schema.maximum === "number") {
         var lo = typeof schema.minimum === "number" ? schema.minimum : null;
         var hi = typeof schema.maximum === "number" ? schema.maximum : null;
-        if (lo !== null && hi !== null) parts.push(t.range + " \u2265" + lo + " \u4E14 \u2264" + hi);
-        else if (lo !== null) parts.push(t.range + " \u2265" + lo);
-        else parts.push(t.range + " \u2264" + hi);
+        if (lo !== null && hi !== null) parts.push(t.range + " ≥" + lo + " 且 ≤" + hi);
+        else if (lo !== null) parts.push(t.range + " ≥" + lo);
+        else parts.push(t.range + " ≤" + hi);
       }
       if (typeof schema.minLength === "number" || typeof schema.maxLength === "number") {
-        parts.push(t.length + " " + (schema.minLength ?? 0) + "\u2013" + (schema.maxLength ?? "\u221E"));
+        parts.push(t.length + " " + (schema.minLength ?? 0) + "–" + (schema.maxLength ?? "∞"));
       }
       if (typeof schema.minItems === "number" || typeof schema.maxItems === "number") {
-        parts.push(t.items + " " + (schema.minItems ?? 0) + "\u2013" + (schema.maxItems ?? "\u221E"));
+        parts.push(t.items + " " + (schema.minItems ?? 0) + "–" + (schema.maxItems ?? "∞"));
       }
       if (typeof schema.pattern === "string") parts.push(t.pattern + " " + schema.pattern);
       if (typeof schema.format === "string") parts.push(t.format + " " + schema.format);
-      return parts.join(" \xB7 ");
+      return parts.join(" · ");
     }
     function paramRows(action) {
       var input = action && action.input && typeof action.input === "object" ? action.input : {};
@@ -7660,12 +7628,12 @@ var require_action_domain_picker = __commonJS({
     var h2 = React.createElement;
     var COPY = {
       zh: {
-        title: "\u57DF",
-        selectAll: "\u5168\u9009",
+        title: "域",
+        selectAll: "全选",
         count: function(picked, total) {
-          return "\u5DF2\u9009 " + picked + " / " + total;
+          return "已选 " + picked + " / " + total;
         },
-        empty: "\u6CA1\u6709\u53EF\u9009\u7684\u57DF"
+        empty: "没有可选的域"
       },
       en: {
         title: "Domains",
@@ -7844,76 +7812,76 @@ var require_action_schema_view = __commonJS({
     var COPY = {
       zh: {
         title: "Action",
-        hint: "\u8FD0\u884C\u65F6\u6CE8\u518C \xB7 \u53EA\u8BFB",
-        switchHint: "\u5141\u8BB8\u6765\u6E90\u843D\u672C\u673A\u3001\u5373\u6539\u5373\u751F\u6548\uFF1A\u52FE\u4E0A\u7684\u6765\u6E90\u624D\u80FD\u8C03\u7528\u8BE5 action\uFF0C\u5176\u4F59\u4F1A\u88AB ACTION_ORIGIN_DENIED \u62E6\u4E0B\u3002",
-        hostHint: "\u5BBF\u4E3B action \u7684\u5141\u8BB8\u6765\u6E90\uFF1B\u6807\u300C\u6765\u6E90\u56FA\u5B9A\u300D\u7684\u4E0D\u53EF\u4FEE\u6539\u3002",
-        originsLabel: "\u5141\u8BB8\u6765\u6E90",
-        originUi: "\u754C\u9762",
-        originPlugin: "\u63D2\u4EF6",
+        hint: "运行时注册 · 只读",
+        switchHint: "允许来源落本机、即改即生效：勾上的来源才能调用该 action，其余会被 ACTION_ORIGIN_DENIED 拦下。",
+        hostHint: "宿主 action 的允许来源；标「来源固定」的不可修改。",
+        originsLabel: "允许来源",
+        originUi: "界面",
+        originPlugin: "插件",
         originAgent: "agent",
-        originSync: "\u540C\u6B65",
-        originsSaving: "\u4FDD\u5B58\u4E2D\u2026",
-        originsToast: "\u5DF2\u66F4\u65B0\u5141\u8BB8\u6765\u6E90",
-        originsFail: "\u66F4\u65B0\u5141\u8BB8\u6765\u6E90\u5931\u8D25",
-        originsEmpty: "\u81F3\u5C11\u8981\u4FDD\u7559\u4E00\u4E2A\u6765\u6E90",
-        originsUnsupported: "\u8BE5 action \u672C\u8EAB\u4E0D\u652F\u6301\u8FD9\u4E2A\u6765\u6E90",
-        originsPinned: "\u6765\u6E90\u56FA\u5B9A",
-        originsPinnedHint: "\u8BE5 action \u7684\u5141\u8BB8\u6765\u6E90\u88AB\u56FA\u5B9A\uFF08\u5B89\u5168\u7EA6\u675F\uFF09\uFF0C\u4E0D\u80FD\u4FEE\u6539",
-        domain: "\u57DF",
-        versionLabel: "\u7248\u672C",
-        shell: "\u5BBF\u4E3B",
+        originSync: "同步",
+        originsSaving: "保存中…",
+        originsToast: "已更新允许来源",
+        originsFail: "更新允许来源失败",
+        originsEmpty: "至少要保留一个来源",
+        originsUnsupported: "该 action 本身不支持这个来源",
+        originsPinned: "来源固定",
+        originsPinnedHint: "该 action 的允许来源被固定（安全约束），不能修改",
+        domain: "域",
+        versionLabel: "版本",
+        shell: "宿主",
         count: function(shown, total) {
-          return shown + " / " + total + " \u4E2A action";
+          return shown + " / " + total + " 个 action";
         },
         pickCount: function(n) {
-          return "\u5DF2\u9009 " + n + " \u4E2A\u57DF";
+          return "已选 " + n + " 个域";
         },
-        pickDomain: "\u5148\u5728\u5DE6\u4FA7\u52FE\u9009\u8981\u67E5\u770B\u7684\u57DF",
-        search: "\u641C\u7D22\u540D\u79F0\u3001\u63CF\u8FF0\u3001\u53C2\u6570\uFF08\u547D\u4E2D\u5904\u9AD8\u4EAE\uFF09",
-        filterReq: "\u5FC5\u586B\u7B5B\u9009",
-        all: "\u5168\u90E8",
-        onlyRequired: "\u542B\u5FC5\u586B\u9879",
-        onlyOptional: "\u65E0\u5FC5\u586B\u9879",
-        filterType: "\u53C2\u6570\u7C7B\u578B",
-        allTypes: "\u5168\u90E8\u7C7B\u578B",
-        filterOrigin: "\u5141\u8BB8\u6765\u6E90",
-        allOrigins: "\u5168\u90E8\u6765\u6E90",
-        colName: "\u53C2\u6570",
-        colType: "\u7C7B\u578B",
-        colReq: "\u5FC5\u586B",
-        colExtra: "\u9ED8\u8BA4 / \u679A\u4E3E / \u7EA6\u675F",
-        colDesc: "\u8BF4\u660E",
-        required: "\u5FC5\u586B",
-        optional: "\u53EF\u9009",
-        noParams: "\u65E0\u53C2\u6570",
+        pickDomain: "先在左侧勾选要查看的域",
+        search: "搜索名称、描述、参数（命中处高亮）",
+        filterReq: "必填筛选",
+        all: "全部",
+        onlyRequired: "含必填项",
+        onlyOptional: "无必填项",
+        filterType: "参数类型",
+        allTypes: "全部类型",
+        filterOrigin: "允许来源",
+        allOrigins: "全部来源",
+        colName: "参数",
+        colType: "类型",
+        colReq: "必填",
+        colExtra: "默认 / 枚举 / 约束",
+        colDesc: "说明",
+        required: "必填",
+        optional: "可选",
+        noParams: "无参数",
         paramCount: function(n) {
-          return n + " \u4E2A\u53C2\u6570";
+          return n + " 个参数";
         },
-        params: "\u53C2\u6570",
+        params: "参数",
         requiredCount: function(n) {
-          return "\u5FC5\u586B " + n;
+          return "必填 " + n;
         },
-        examples: "\u793A\u4F8B",
-        noExamples: "\u65E0\u793A\u4F8B",
-        copy: "\u590D\u5236",
-        copied: "\u5DF2\u590D\u5236",
-        raw: "\u539F\u59CB JSON Schema",
-        loading: "\u8F7D\u5165\u4E2D\u2026",
-        loadFail: "\u8BFB\u53D6 action schema \u5931\u8D25",
-        retry: "\u91CD\u8BD5",
-        empty: "\u6CA1\u6709\u5339\u914D\u7684 action",
-        emptyRegistry: "\u8BE5\u57DF\u6CA1\u6709\u6CE8\u518C action",
-        envelope: "\u9ED8\u8BA4",
-        enumLabel: "\u679A\u4E3E",
-        range: "\u8303\u56F4",
-        length: "\u957F\u5EA6",
-        pattern: "\u6B63\u5219",
-        format: "\u683C\u5F0F",
-        items: "\u5143\u7D20\u6570"
+        examples: "示例",
+        noExamples: "无示例",
+        copy: "复制",
+        copied: "已复制",
+        raw: "原始 JSON Schema",
+        loading: "载入中…",
+        loadFail: "读取 action schema 失败",
+        retry: "重试",
+        empty: "没有匹配的 action",
+        emptyRegistry: "该域没有注册 action",
+        envelope: "默认",
+        enumLabel: "枚举",
+        range: "范围",
+        length: "长度",
+        pattern: "正则",
+        format: "格式",
+        items: "元素数"
       },
       en: {
         title: "Actions",
-        hint: "runtime registry \xB7 read-only",
+        hint: "runtime registry · read-only",
         switchHint: "Allowed origins are stored locally and apply immediately: only checked origins may call the action; others get ACTION_ORIGIN_DENIED.",
         hostHint: "Allowed origins for host actions; items marked pinned cannot be changed.",
         originsLabel: "Origins",
@@ -7921,7 +7889,7 @@ var require_action_schema_view = __commonJS({
         originPlugin: "Plugin",
         originAgent: "Agent",
         originSync: "Sync",
-        originsSaving: "Saving\u2026",
+        originsSaving: "Saving…",
         originsToast: "Allowed origins updated",
         originsFail: "Failed to update allowed origins",
         originsEmpty: "Keep at least one origin",
@@ -7969,7 +7937,7 @@ var require_action_schema_view = __commonJS({
         copy: "Copy",
         copied: "Copied",
         raw: "Raw JSON Schema",
-        loading: "Loading\u2026",
+        loading: "Loading…",
         loadFail: "Failed to read action schema",
         retry: "Retry",
         empty: "No matching action",
@@ -8111,13 +8079,13 @@ var require_action_schema_view = __commonJS({
           setToast("");
           var fail = function(e) {
             setSaving("");
-            setToast(t.originsFail + "\uFF1A" + String(e && e.message || e || ""));
+            setToast(t.originsFail + "：" + String(e && e.message || e || ""));
           };
           var done = function(r) {
             setSaving("");
             var payload = r && typeof r === "object" && Object.prototype.hasOwnProperty.call(r, "result") ? r.result : r;
             if (r && r.ok === false) {
-              setToast(t.originsFail + "\uFF1A" + String(r.error || r.text || ""));
+              setToast(t.originsFail + "：" + String(r.error || r.text || ""));
               return;
             }
             var value = payload && Array.isArray(payload.origins) ? payload.origins : next;
@@ -8234,7 +8202,7 @@ var require_action_schema_view = __commonJS({
                 {
                   key: origin,
                   className: P + "-origin" + (allowed ? "" : " " + P + "-origin-off"),
-                  title: pinned ? t.originsPinnedHint : !allowed ? t.originsUnsupported : originText[origin] + " \xB7 " + action.name + " \xB7 " + (byDefault ? t.originsDefaultOn : t.originsDefaultOff)
+                  title: pinned ? t.originsPinnedHint : !allowed ? t.originsUnsupported : originText[origin] + " · " + action.name + " · " + (byDefault ? t.originsDefaultOn : t.originsDefaultOff)
                 },
                 h2("input", {
                   type: "checkbox",
@@ -8347,7 +8315,7 @@ var require_action_schema_view = __commonJS({
           body = h2(
             "div",
             { className: P + "-error", role: "alert" },
-            h2("span", null, t.loadFail + "\uFF1A" + err),
+            h2("span", null, t.loadFail + "：" + err),
             h2("button", { type: "button", className: P + "-copy", onClick: function() {
               setReload(reload + 1);
             } }, t.retry)
@@ -8531,19 +8499,19 @@ var require_system_pages = __commonJS({
       var t = deps.t;
       var card = deps.systemCard;
       return [
-        card("roles", "\u89D2", t("tab_roles"), t("roles_desc")),
-        card("actions", "\u6743", t("tab_actions"), t("actions_desc")),
-        card("queue", "\u961F", t("tab_queue"), t("queue_desc")),
-        card("automation", "\u81EA", t("tab_automation"), t("automation_desc")),
-        card("resources", "\u8D44", t("tab_resources"), t("resources_desc")),
-        card("views", "\u89C6", t("tab_views"), t("views_desc")),
+        card("roles", "角", t("tab_roles"), t("roles_desc")),
+        card("actions", "权", t("tab_actions"), t("actions_desc")),
+        card("queue", "队", t("tab_queue"), t("queue_desc")),
+        card("automation", "自", t("tab_automation"), t("automation_desc")),
+        card("resources", "资", t("tab_resources"), t("resources_desc")),
+        card("views", "视", t("tab_views"), t("views_desc")),
         // 「数据」一张卡里含「浏览」「数据备份」两个页签，不再单独出备份入口。
-        card("data", "\u6570", t("tab_data"), t("data_desc")),
-        card("config", "\u914D", t("tab_config"), t("config_desc")),
+        card("data", "数", t("tab_data"), t("data_desc")),
+        card("config", "配", t("tab_config"), t("config_desc")),
         // 主题页是新页：只读当前生效 token + 页内预览，仓库暂无主题切换代码（设计稿 R3）。
-        card("theme", "\u9898", t("tab_theme"), t("theme_desc")),
-        card("audit", "\u5BA1", t("tab_audit"), t("audit_desc")),
-        card("account", "\u8D26", t("tab_account"), t("account_desc"))
+        card("theme", "题", t("tab_theme"), t("theme_desc")),
+        card("audit", "审", t("tab_audit"), t("audit_desc")),
+        card("account", "账", t("tab_account"), t("account_desc"))
       ];
     }
     module2.exports = { actionsPage, manageCards };
@@ -8570,91 +8538,91 @@ var require_data_copy = __commonJS({
     "use strict";
     var COPY = {
       zh: {
-        title: "\u6570\u636E",
-        subtitle: "\u53EA\u8BFB\u6D4F\u89C8\u672C\u63D2\u4EF6\u8D1F\u8D23\u7684\u8868\uFF1B\u7CFB\u7EDF\u5217\u4E0E\u5DF2\u5220\u9664\u884C\u9ED8\u8BA4\u9690\u85CF",
-        tables: "\u8868",
-        tableSearch: "\u641C\u7D22\u8868\u540D\u6216\u5206\u7EC4",
-        tableSearchEmpty: "\u6CA1\u6709\u5339\u914D\u7684\u8868",
-        groupToggle: "\u6298\u53E0\u6216\u5C55\u5F00\u5206\u7EC4",
-        rows: "\u884C",
-        deleted: "\u5DF2\u5220\u9664",
-        rowCount: "\u5171 {n} \u884C",
-        deletedCount: "\u5176\u4E2D {n} \u884C\u5DF2\u5220\u9664",
-        search: "\u641C\u7D22\u6240\u6709\u6587\u672C\u5217\u2026",
-        pageSize: "\u6BCF\u9875",
-        includeDeleted: "\u542B\u5DF2\u5220\u9664",
-        showSystem: "\u7CFB\u7EDF\u5217",
-        refresh: "\u5237\u65B0",
-        loading: "\u8F7D\u5165\u4E2D\u2026",
-        empty: "\u8FD9\u5F20\u8868\u8FD8\u6CA1\u6709\u6570\u636E",
-        emptyTable: "\u6CA1\u6709\u53EF\u5C55\u793A\u7684\u8868",
-        loadFail: "\u6570\u636E\u670D\u52A1\u4E0D\u53EF\u7528\uFF08\u63D2\u4EF6\u7248\u672C\u8FC7\u65E7\uFF1F\uFF09",
-        retry: "\u91CD\u8BD5",
-        queryFail: "\u67E5\u8BE2\u5931\u8D25\uFF1A",
-        noRows: "\u6CA1\u6709\u5339\u914D\u7684\u884C",
-        prev: "\u4E0A\u4E00\u9875",
-        next: "\u4E0B\u4E00\u9875",
-        pageInfo: "\u7B2C {page} / {pages} \u9875",
-        jump: "\u8DF3\u8F6C",
-        total: "\u5171 {n} \u884C",
-        copied: "\u5DF2\u590D\u5236",
-        copy: "\u590D\u5236",
-        close: "\u5173\u95ED",
-        drawerTitle: "{column} \xB7 \u7B2C {row} \u884C",
+        title: "数据",
+        subtitle: "只读浏览本插件负责的表；系统列与已删除行默认隐藏",
+        tables: "表",
+        tableSearch: "搜索表名或分组",
+        tableSearchEmpty: "没有匹配的表",
+        groupToggle: "折叠或展开分组",
+        rows: "行",
+        deleted: "已删除",
+        rowCount: "共 {n} 行",
+        deletedCount: "其中 {n} 行已删除",
+        search: "搜索所有文本列…",
+        pageSize: "每页",
+        includeDeleted: "含已删除",
+        showSystem: "系统列",
+        refresh: "刷新",
+        loading: "载入中…",
+        empty: "这张表还没有数据",
+        emptyTable: "没有可展示的表",
+        loadFail: "数据服务不可用（插件版本过旧？）",
+        retry: "重试",
+        queryFail: "查询失败：",
+        noRows: "没有匹配的行",
+        prev: "上一页",
+        next: "下一页",
+        pageInfo: "第 {page} / {pages} 页",
+        jump: "跳转",
+        total: "共 {n} 行",
+        copied: "已复制",
+        copy: "复制",
+        close: "关闭",
+        drawerTitle: "{column} · 第 {row} 行",
         nullText: "NULL",
-        emptyText: "\u7A7A",
-        yes: "\u662F",
-        no: "\u5426",
+        emptyText: "空",
+        yes: "是",
+        no: "否",
         json: "JSON",
-        persistPersistent: "\u6301\u4E45",
-        persistEphemeral: "\u4E34\u65F6",
-        persistUndeclared: "\u672A\u58F0\u660E",
-        persistHint: "\u6570\u636E\u6027\u8D28\uFF1A{note}",
-        persistPersistentNote: "\u4F1A\u968F\u6570\u636E\u5907\u4EFD\u8FC1\u79FB\uFF0C\u4E5F\u5141\u8BB8\u53C2\u4E0E\u4E91\u540C\u6B65",
-        persistEphemeralNote: "\u53EA\u5B58\u5728\u672C\u673A\uFF0C\u4E0D\u8FDB\u5165\u6570\u636E\u5907\u4EFD\u4E0E\u4E91\u540C\u6B65",
-        persistUndeclaredNote: "\u8868\u58F0\u660E\u91CC\u6CA1\u5199 persistence\uFF1A\u65E2\u4E0D\u8FDB\u5907\u4EFD\u4E5F\u4E0D\u8FDB\u4E91\u540C\u6B65\uFF0C\u9700\u5728\u63D2\u4EF6\u58F0\u660E\u91CC\u8865\u9F50",
-        persistUndeclaredTip: "\u8FD9\u5F20\u8868\u672A\u58F0\u660E\u6301\u4E45/\u4E34\u65F6\u6027\u8D28\uFF0C\u6682\u4E0D\u53C2\u4E0E\u5907\u4EFD\u4E0E\u4E91\u540C\u6B65",
+        persistPersistent: "持久",
+        persistEphemeral: "临时",
+        persistUndeclared: "未声明",
+        persistHint: "数据性质：{note}",
+        persistPersistentNote: "会随数据备份迁移，也允许参与云同步",
+        persistEphemeralNote: "只存在本机，不进入数据备份与云同步",
+        persistUndeclaredNote: "表声明里没写 persistence：既不进备份也不进云同步，需在插件声明里补齐",
+        persistUndeclaredTip: "这张表未声明持久/临时性质，暂不参与备份与云同步",
         queryTime: "{n} ms",
-        sortAsc: "\u5347\u5E8F",
-        sortDesc: "\u964D\u5E8F",
-        filterCol: "\u7B5B\u9009\u2026",
-        filterClear: "\u6E05\u9664\u7B5B\u9009",
-        index: "\u8868\u7D22\u5F15",
-        indexSub: "\u5F53\u524D\u9009\u4E2D\u8868\u7684\u7D22\u5F15\uFF08\u53EA\u8BFB\uFF09\uFF1B\u884C\u6570\u4E3A\u6240\u5C5E\u8868\u603B\u884C\u6570\uFF0C\u4E0D\u662F\u7D22\u5F15\u6761\u76EE\u6570",
-        idxName: "\u7D22\u5F15\u540D",
-        idxColumns: "\u5217",
-        idxType: "\u7C7B\u578B",
-        idxSource: "\u6765\u6E90",
-        idxUnique: "\u552F\u4E00",
-        idxNormal: "\u666E\u901A",
-        idxAuto: "\u81EA\u52A8",
-        idxCreated: "\u663E\u5F0F\u521B\u5EFA",
-        idxCount: "\u5171 {n} \u4E2A\u7D22\u5F15",
-        idxNoExtra: "\u8BE5\u8868\u9664\u4E3B\u952E\u5916\u6CA1\u6709\u989D\u5916\u7D22\u5F15",
-        idxRowsHelp: "\u6240\u5C5E\u8868\u603B\u884C\u6570\uFF08\u542B\u5DF2\u5220\u9664\u884C\uFF09\uFF0C\u4E0D\u662F\u7D22\u5F15\u6761\u76EE\u6570",
-        idxTable: "\u8868",
-        idxRows: "\u884C\u6570",
-        idxCols: "\u5217\u6570",
-        idxKey: "\u4E3B\u952E",
-        idxIndexes: "\u7D22\u5F15",
-        idxLastWrite: "\u6700\u8FD1\u5199\u5165",
-        idxNone: "\u65E0",
-        idxEmpty: "\u5F53\u524D\u8868\u6CA1\u6709\u53EF\u7528\u7684\u7D22\u5F15\u7EDF\u8BA1",
-        idxTables: "\u8868",
-        idxAt: "\u7EDF\u8BA1\u65F6\u95F4",
-        fields: "\u5B57\u6BB5",
-        fieldsSub: "\u5F53\u524D\u9009\u4E2D\u8868\u7684\u5B57\u6BB5\u7ED3\u6784\uFF08\u53EA\u8BFB\uFF09\uFF1B\u7CFB\u7EDF\u5217\u9ED8\u8BA4\u9690\u85CF",
-        fieldsCount: "\u5171 {n} \u4E2A\u5B57\u6BB5",
-        fieldsEmpty: "\u8FD9\u5F20\u8868\u8FD8\u6CA1\u6709\u5B57\u6BB5\u4FE1\u606F",
-        fieldsHint: "\u5B57\u6BB5\u5143\u4FE1\u606F\u6765\u81EA\u8868\u7ED3\u6784\uFF1B\u65E7\u7248\u63D2\u4EF6\u53EA\u7ED9\u5B57\u6BB5\u540D\u65F6\uFF0C\u7C7B\u578B\u663E\u793A\u4E3A TEXT",
-        fieldName: "\u5B57\u6BB5\u540D",
-        fieldLabel: "\u4E2D\u6587\u540D",
-        fieldType: "\u7C7B\u578B",
-        fieldNullable: "\u53EF\u7A7A",
-        fieldDefault: "\u9ED8\u8BA4\u503C",
-        fieldPrimary: "\u4E3B\u952E",
-        fieldSystem: "\u7CFB\u7EDF\u5217",
-        fieldDash: "\u2014"
+        sortAsc: "升序",
+        sortDesc: "降序",
+        filterCol: "筛选…",
+        filterClear: "清除筛选",
+        index: "表索引",
+        indexSub: "当前选中表的索引（只读）；行数为所属表总行数，不是索引条目数",
+        idxName: "索引名",
+        idxColumns: "列",
+        idxType: "类型",
+        idxSource: "来源",
+        idxUnique: "唯一",
+        idxNormal: "普通",
+        idxAuto: "自动",
+        idxCreated: "显式创建",
+        idxCount: "共 {n} 个索引",
+        idxNoExtra: "该表除主键外没有额外索引",
+        idxRowsHelp: "所属表总行数（含已删除行），不是索引条目数",
+        idxTable: "表",
+        idxRows: "行数",
+        idxCols: "列数",
+        idxKey: "主键",
+        idxIndexes: "索引",
+        idxLastWrite: "最近写入",
+        idxNone: "无",
+        idxEmpty: "当前表没有可用的索引统计",
+        idxTables: "表",
+        idxAt: "统计时间",
+        fields: "字段",
+        fieldsSub: "当前选中表的字段结构（只读）；系统列默认隐藏",
+        fieldsCount: "共 {n} 个字段",
+        fieldsEmpty: "这张表还没有字段信息",
+        fieldsHint: "字段元信息来自表结构；旧版插件只给字段名时，类型显示为 TEXT",
+        fieldName: "字段名",
+        fieldLabel: "中文名",
+        fieldType: "类型",
+        fieldNullable: "可空",
+        fieldDefault: "默认值",
+        fieldPrimary: "主键",
+        fieldSystem: "系统列",
+        fieldDash: "—"
       },
       en: {
         title: "Data",
@@ -8667,12 +8635,12 @@ var require_data_copy = __commonJS({
         deleted: "deleted",
         rowCount: "{n} rows",
         deletedCount: "{n} deleted",
-        search: "Search all text columns\u2026",
+        search: "Search all text columns…",
         pageSize: "Rows",
         includeDeleted: "Deleted",
         showSystem: "System",
         refresh: "Refresh",
-        loading: "Loading\u2026",
+        loading: "Loading…",
         empty: "This table has no rows yet",
         emptyTable: "No tables to show",
         loadFail: "Data service unavailable (plugin too old?)",
@@ -8687,7 +8655,7 @@ var require_data_copy = __commonJS({
         copied: "Copied",
         copy: "Copy",
         close: "Close",
-        drawerTitle: "{column} \xB7 row {row}",
+        drawerTitle: "{column} · row {row}",
         nullText: "NULL",
         emptyText: "empty",
         yes: "Yes",
@@ -8704,7 +8672,7 @@ var require_data_copy = __commonJS({
         queryTime: "{n} ms",
         sortAsc: "ascending",
         sortDesc: "descending",
-        filterCol: "Filter\u2026",
+        filterCol: "Filter…",
         filterClear: "Clear filter",
         index: "Table index",
         indexSub: "Indexes of the selected table (read-only); rows are the table total, not index entries",
@@ -8725,7 +8693,7 @@ var require_data_copy = __commonJS({
         idxKey: "Primary key",
         idxIndexes: "Indexes",
         idxLastWrite: "Last write",
-        idxNone: "\u2014",
+        idxNone: "—",
         idxEmpty: "No index statistics available for this table",
         idxTables: "Tables",
         idxAt: "Generated",
@@ -8741,7 +8709,7 @@ var require_data_copy = __commonJS({
         fieldDefault: "Default",
         fieldPrimary: "Primary key",
         fieldSystem: "System",
-        fieldDash: "\u2014"
+        fieldDash: "—"
       }
     };
     module2.exports = COPY;
@@ -8899,7 +8867,7 @@ var require_data_panels = __commonJS({
               "div",
               { className: P + "-headmain" },
               h2("h2", null, icon("table"), tableLabel(current), h2("span", { className: P + "-code" }, active)),
-              h2("div", { className: P + "-idxsub" }, fmt(t.fieldsCount, { n: cols.length }) + " \xB7 " + t.fieldsSub)
+              h2("div", { className: P + "-idxsub" }, fmt(t.fieldsCount, { n: cols.length }) + " · " + t.fieldsSub)
             ),
             h2("button", {
               type: "button",
@@ -8976,7 +8944,7 @@ var require_data_panels = __commonJS({
             type: "button",
             className: P + "-stab" + (tb.name === active ? " on" : ""),
             "aria-pressed": tb.name === active,
-            title: (label && label !== tb.name ? label + " \xB7 " + tb.name : tb.name) + " \xB7 " + persistenceText(persistenceOf(tb)),
+            title: (label && label !== tb.name ? label + " · " + tb.name : tb.name) + " · " + persistenceText(persistenceOf(tb)),
             onClick: function() {
               selectTable(tb.name);
             }
@@ -9010,7 +8978,7 @@ var require_data_panels = __commonJS({
                 type: "button",
                 className: P + "-sidetoggle",
                 "aria-expanded": open,
-                "aria-label": (g.title || t.groupToggle) + " \xB7 " + t.groupToggle,
+                "aria-label": (g.title || t.groupToggle) + " · " + t.groupToggle,
                 onClick: /* @__PURE__ */ (function(id, fallback) {
                   return function() {
                     setGroupOpen(function(prev) {
@@ -9132,7 +9100,7 @@ var require_data_style = __commonJS({
         "." + P + "-sidetoggle:hover{background:var(--cfg-hover);color:var(--dsw-alias-label-primary,inherit)}",
         "." + P + "-sidetoggle:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,currentColor);outline-offset:2px;border-radius:6px}",
         "." + P + "-sidechev{display:inline-flex;align-items:center;justify-content:center;width:10px;flex:none;color:inherit}",
-        "." + P + "-sidechev::before{content:'\u25B8';font-size:9.5px;line-height:1;transform-origin:50% 50%;transition:transform .15s ease}",
+        "." + P + "-sidechev::before{content:'▸';font-size:9.5px;line-height:1;transform-origin:50% 50%;transition:transform .15s ease}",
         "." + P + "-sidegroupblock.on>." + P + "-sidetoggle ." + P + "-sidechev::before{transform:rotate(90deg)}",
         "." + P + "-sidegroup{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
         "." + P + "-sideitems{display:flex;flex-direction:column;gap:1px;margin:0 0 6px 9px;padding:2px 0 2px 7px;border-left:1px solid color-mix(in oklab,currentColor 13%,transparent)}",
@@ -9654,7 +9622,7 @@ var require_data_view = __commonJS({
                 value: val,
                 placeholder: t.filterCol,
                 "aria-label": t.filterCol + " " + colLabel(col),
-                title: colLabel(col) + " \xB7 " + t.filterCol,
+                title: colLabel(col) + " · " + t.filterCol,
                 onChange: function(e) {
                   var v = e.target.value;
                   setFilterDraft(function(prev) {
@@ -9677,7 +9645,7 @@ var require_data_view = __commonJS({
                     return next;
                   });
                 }
-              }, "\xD7") : null
+              }, "×") : null
             )
           );
         }
@@ -9727,14 +9695,14 @@ var require_data_view = __commonJS({
                         {
                           type: "button",
                           className: P + "-thbtn",
-                          title: colLabel(col) + " \xB7 " + col.type,
+                          title: colLabel(col) + " · " + col.type,
                           onClick: function() {
                             toggleSort(col.name);
                           }
                         },
                         h2("span", null, colLabel(col)),
                         h2("span", { className: P + "-coltype" }, String(col.type || "").toLowerCase()),
-                        sort === col.name ? h2("span", { className: P + "-sortmark", "aria-hidden": "true" }, order === "asc" ? "\u25B2" : "\u25BC") : null
+                        sort === col.name ? h2("span", { className: P + "-sortmark", "aria-hidden": "true" }, order === "asc" ? "▲" : "▼") : null
                       )
                     );
                   })
@@ -9775,11 +9743,11 @@ var require_data_view = __commonJS({
             h2("span", { className: P + "-grow" }),
             h2("button", { type: "button", className: P + "-btn", disabled: !data || page <= 1, onClick: function() {
               setPage(Math.max(1, page - 1));
-            } }, "\u2039 " + t.prev),
+            } }, "‹ " + t.prev),
             h2("span", { className: P + "-pageinfo" }, fmt(t.pageInfo, { page: data ? data.page : 1, pages })),
             h2("button", { type: "button", className: P + "-btn", disabled: !data || page >= pages, onClick: function() {
               setPage(Math.min(pages, page + 1));
-            } }, t.next + " \u203A"),
+            } }, t.next + " ›"),
             h2(NF.NumberField, {
               h: h2,
               lang,
@@ -9878,7 +9846,7 @@ var require_data_view = __commonJS({
             h2(
               "div",
               { className: P + "-tabs", role: "tablist", "aria-label": t.title },
-              h2("button", { type: "button", role: "tab", className: P + "-btn", "aria-selected": view === "rows", onClick: showRows }, icon("list"), lang === "en" ? "Row data" : "\u884C\u6570\u636E"),
+              h2("button", { type: "button", role: "tab", className: P + "-btn", "aria-selected": view === "rows", onClick: showRows }, icon("list"), lang === "en" ? "Row data" : "行数据"),
               h2("button", { type: "button", role: "tab", className: P + "-btn", "aria-selected": view === "fields", onClick: showFields }, icon("table"), t.fields),
               h2("button", { type: "button", role: "tab", className: P + "-btn", "aria-selected": view === "index", onClick: showIndex }, icon("database"), t.index)
             ),
@@ -9895,8 +9863,8 @@ var require_data_view = __commonJS({
                     "div",
                     { className: P + "-sub" },
                     current && data && data.total !== void 0 ? fmt(t.rowCount, { n: data.total }) : "",
-                    current && current.deletedCount ? " \xB7 " + fmt(t.deletedCount, { n: current.deletedCount }) : "",
-                    " \xB7 " + t.subtitle
+                    current && current.deletedCount ? " · " + fmt(t.deletedCount, { n: current.deletedCount }) : "",
+                    " · " + t.subtitle
                   ),
                   current && persistenceOf(current) === "undeclared" ? h2("div", { className: P + "-persisttip" }, t.persistUndeclaredTip) : null
                 ),
@@ -10222,7 +10190,7 @@ var require_config_form = __commonJS({
           value: value === void 0 || value === null ? "" : String(value),
           disabled: busy,
           ariaLabel: labelOf(item),
-          placeholder: "\u8BF7\u9009\u62E9",
+          placeholder: "请选择",
           onChange: function(event) {
             save(event.target.value);
           }
@@ -10230,63 +10198,6 @@ var require_config_form = __commonJS({
           var optionVal = optionValue(option);
           return h2("option", { key: String(optionVal), value: String(optionVal) }, optionLabel(option, t));
         }));
-      }
-      if (ui === "actions") {
-        let toggle = function(name) {
-          if (busy) return;
-          save(name && picked.indexOf(name) >= 0 ? picked.filter(function(n) {
-            return n !== name;
-          }) : picked.concat(name ? [name] : []));
-        };
-        var picked = Array.isArray(value) ? value.map(String) : [];
-        var options = Array.isArray(props.actionOptions) ? props.actionOptions : [];
-        var known = {};
-        options.forEach(function(row) {
-          known[row.name] = true;
-        });
-        var extras = picked.filter(function(name) {
-          return !known[name];
-        });
-        var rows = options.map(function(row) {
-          var on = picked.indexOf(row.name) >= 0;
-          return h2(
-            "label",
-            { key: row.name, className: "wbh-config-check", title: row.description || row.name },
-            h2("input", {
-              type: "checkbox",
-              checked: on,
-              disabled: busy,
-              onChange: function() {
-                toggle(row.name);
-              }
-            }),
-            h2("span", { className: "wbh-config-check-name" }, row.name),
-            row.domain && row.domain !== "wb-shell" ? h2("span", { className: "wbh-config-check-domain" }, row.domain) : null
-          );
-        });
-        return h2(
-          "div",
-          { className: "wbh-config-actions", role: "group", "aria-label": labelOf(item) },
-          options.length ? null : h2("div", { className: "wb-hint" }, t ? t("config_actions_empty") : "\u65E0\u6CD5\u8BFB\u53D6 action \u76EE\u5F55\uFF0C\u4ECD\u53EF\u4FDD\u7559\u5DF2\u9009\u503C\u3002"),
-          h2("div", { className: "wbh-config-checks" }, rows),
-          extras.length ? h2(
-            "div",
-            { className: "wbh-config-extras" },
-            h2("span", { className: "wb-hint" }, t ? t("config_actions_extra") : "\u76EE\u5F55\u5916\u7684\u503C"),
-            extras.map(function(name) {
-              return h2("button", {
-                key: name,
-                type: "button",
-                className: "wb-btn",
-                disabled: busy,
-                title: t ? t("config_actions_remove") : "\u79FB\u9664",
-                onClick: function() {
-                  toggle(name);
-                }
-              }, name + " \xD7");
-            })
-          ) : null
-        );
       }
       if (ui === "multiselect") {
         var picked = Array.isArray(value) ? value : [];
@@ -10402,8 +10313,6 @@ var require_config_form = __commonJS({
         lang: props.lang,
         t,
         modules: props.modules,
-        // action 白名单的候选项由页面注入：不传时控件退化为「只显示已选值」。
-        actionOptions: props.actionOptions,
         onCommit: function(next) {
           props.onSave(key, next);
         }
@@ -10421,7 +10330,7 @@ var require_config_form = __commonJS({
             // 没有说明（也没有范围/可选值）的项不渲染按钮，不留空壳。
             explain ? h2(Disclosure, {
               className: "wbh-config-note",
-              title: word(t, "config_explain", lang, "\u8BF4\u660E", "Explain"),
+              title: word(t, "config_explain", lang, "说明", "Explain"),
               // 原生 <details> 自带开合、Tab 可达与展开语义；测试与嵌入方可用 explainOpen 指定初始态。
               defaultOpen: props.explainOpen === true
             }, h2("div", { className: "wbh-config-desc" }, explain)) : null
@@ -10439,7 +10348,7 @@ var require_config_form = __commonJS({
             onClick: function() {
               props.onReset(key);
             }
-          }, props.resetLabel || (typeof t === "function" ? t("reset_default") : "\u6062\u590D\u9ED8\u8BA4")) : null
+          }, props.resetLabel || (typeof t === "function" ? t("reset_default") : "恢复默认")) : null
         )
       );
     }
@@ -10614,7 +10523,7 @@ var require_config_tree = __commonJS({
         if (!loose) {
           loose = {
             key: LOOSE_KEY,
-            title: opts.looseTitle || "\u901A\u7528",
+            title: opts.looseTitle || "通用",
             description: "",
             order: Number.POSITIVE_INFINITY,
             seq: seq++,
@@ -10713,7 +10622,7 @@ var require_config_tree = __commonJS({
           var kid = entry.node;
           var hint = kid.children.length ? kid.children.slice(0, 5).map(function(each) {
             return each.title;
-          }).join("\u3001") : "";
+          }).join("、") : "";
           blocks.push(h2(
             "button",
             {
@@ -10725,7 +10634,7 @@ var require_config_tree = __commonJS({
               }
             },
             h2("span", { key: "name", className: "wbh-cfg-group-name" }, kid.title),
-            h2("span", { key: "meta", className: "wbh-cfg-group-meta" }, (kid.count > 0 ? metaText(kid.count) : "") + (hint ? (kid.count > 0 ? " \xB7 " : "") + hint : ""))
+            h2("span", { key: "meta", className: "wbh-cfg-group-meta" }, (kid.count > 0 ? metaText(kid.count) : "") + (hint ? (kid.count > 0 ? " · " : "") + hint : ""))
           ));
           return;
         }
@@ -10792,10 +10701,10 @@ var require_config_pane = __commonJS({
     var ConfigForm = require_config_form();
     var Tree = require_config_tree();
     var DEFAULT_COPY = {
-      groups: "\u914D\u7F6E",
-      crumbLabel: "\u914D\u7F6E\u5C42\u7EA7",
-      metaFormat: "{n} \u9879",
-      empty: "\u8BE5\u5206\u7EC4\u6CA1\u6709\u914D\u7F6E\u9879\u3002"
+      groups: "配置",
+      crumbLabel: "配置层级",
+      metaFormat: "{n} 项",
+      empty: "该分组没有配置项。"
     };
     function rowPropsOf(props) {
       return {
@@ -10812,7 +10721,6 @@ var require_config_pane = __commonJS({
         context: props.context || null,
         modules: props.modules,
         tables: props.tables,
-        actionOptions: props.actionOptions,
         resetLabel: props.resetLabel,
         onSave: props.onSave,
         onReset: props.onReset
@@ -10920,7 +10828,7 @@ var require_client_common = __commonJS({
       var p = String(prefix || "wb");
       function unwrap(r) {
         if (r && r.ok === false) {
-          var error = new Error(r.error || r.message || "\u64CD\u4F5C\u5931\u8D25");
+          var error = new Error(r.error || r.message || "操作失败");
           if (r.code !== void 0) error.code = r.code;
           error.payload = r;
           throw error;
@@ -10931,12 +10839,12 @@ var require_client_common = __commonJS({
         return Promise.resolve(api.call(action, args || {})).then(unwrap);
       }
       function errText(e) {
-        if (!e) return "\u64CD\u4F5C\u5931\u8D25";
+        if (!e) return "操作失败";
         if (typeof e === "string") return e;
         return e.message || e.error || String(e);
       }
       function fmtTime(ts, lang) {
-        if (!ts) return "\u2014";
+        if (!ts) return "—";
         try {
           return new Date(ts).toLocaleString(lang === "en" ? "en-US" : "zh-CN", { hour12: false });
         } catch (e) {
@@ -10973,7 +10881,7 @@ var require_client_common = __commonJS({
       }
       function Empty(props) {
         var h2 = props.h;
-        return h2("div", { className: p + "-empty", children: props.text || "\u6682\u65E0\u6570\u636E" });
+        return h2("div", { className: p + "-empty", children: props.text || "暂无数据" });
       }
       function Pill(props) {
         var h2 = props.h;
@@ -11050,23 +10958,23 @@ var require_host_config_domains = __commonJS({
     var HOST_KEY = "wb-shell";
     var COPY = {
       zh: {
-        empty: "\u5F53\u524D\u6CA1\u6709\u53EF\u914D\u7F6E\u7684\u63D2\u4EF6\u3002",
-        loading: "\u8BFB\u53D6\u914D\u7F6E\u4E2D\u2026",
-        save: "\u4FDD\u5B58",
-        saved: "\u5DF2\u4FDD\u5B58",
-        directory: "\u914D\u7F6E\u76EE\u5F55",
-        schemeDefault: "\u9ED8\u8BA4\u503C",
-        overrideBadge: "\u5DF2\u6539 {n} \u9879",
-        groupMeta: "{n} \u9879",
-        groups: "\u914D\u7F6E\u5206\u7EC4",
-        crumbLabel: "\u914D\u7F6E\u5C42\u7EA7",
-        localOnly: "\u8BE5\u57DF\u914D\u7F6E\u53EA\u5728\u672C\u673A\u751F\u6548\uFF0C\u4E0D\u53C2\u4E0E\u4E91\u7AEF\u540C\u6B65\u3002",
-        groupDefault: "\u901A\u7528",
-        noItems: "\u8BE5\u57DF\u6CA1\u6709\u53EF\u914D\u7F6E\u9879\u3002"
+        empty: "当前没有可配置的插件。",
+        loading: "读取配置中…",
+        save: "保存",
+        saved: "已保存",
+        directory: "配置目录",
+        schemeDefault: "默认值",
+        overrideBadge: "已改 {n} 项",
+        groupMeta: "{n} 项",
+        groups: "配置分组",
+        crumbLabel: "配置层级",
+        localOnly: "该域配置只在本机生效，不参与云端同步。",
+        groupDefault: "通用",
+        noItems: "该域没有可配置项。"
       },
       en: {
         empty: "No add-on to configure yet.",
-        loading: "Loading config\u2026",
+        loading: "Loading config…",
         save: "Save",
         saved: "Saved",
         directory: "Settings",
@@ -11081,7 +10989,7 @@ var require_host_config_domains = __commonJS({
       }
     };
     function unwrapReply(reply, action) {
-      if (reply && reply.ok === false) throw new Error(reply.error || action || "\u8BF7\u6C42\u5931\u8D25");
+      if (reply && reply.ok === false) throw new Error(reply.error || action || "请求失败");
       return reply && reply.result !== void 0 ? reply.result : reply;
     }
     function copyOf(lang) {
@@ -11132,7 +11040,7 @@ var require_host_config_domains = __commonJS({
             activeId: data.activeSchemeId,
             busy: props.busy,
             copy: {
-              none: t.schemeNone || "\u4E0D\u4F7F\u7528\u65B9\u6848\uFF08\u58F0\u660E\u9ED8\u8BA4\u503C\uFF09",
+              none: t.schemeNone || "不使用方案（声明默认值）",
               defaultHint: t.schemeDefaultHint || "",
               syncedHint: t.schemeSyncedHint || "",
               confirmDelete: t.schemeConfirmDelete || "",
@@ -11403,7 +11311,7 @@ var require_host_pages = __commonJS({
         });
         defs.forEach(function(def) {
           if (def.persistence !== "persistent" || def.backupKey === null) return;
-          out.push({ id: a.id + "." + def.name, title: (pickTitle2(a.title, deps.lang) || a.id) + " \xB7 " + (def.label || def.name) });
+          out.push({ id: a.id + "." + def.name, title: (pickTitle2(a.title, deps.lang) || a.id) + " · " + (def.label || def.name) });
         });
       });
       return out;
@@ -11542,7 +11450,6 @@ var require_host_pages = __commonJS({
         values: state.values,
         overrides: state.overrides,
         busy: view.busy,
-        actionOptions: state.actionOptions || [],
         modules: (deps.addons || []).filter(function(a) {
           return a.backup && a.backup.export;
         }),
@@ -11617,19 +11524,6 @@ var require_host_pages = __commonJS({
         view.toast ? jsx2.jsx("div", { className: "wb-toast", children: view.toast }) : null
       ]);
     }
-    function configActionCatalog(api) {
-      return hostApi(api).call("host.automation.actionCatalog", {}).then(function(reply) {
-        var body = reply && reply.result !== void 0 ? reply.result : reply;
-        var items = body && Array.isArray(body.items) ? body.items : [];
-        return items.map(function(row) {
-          return { name: String(row.name || ""), domain: String(row.domain || ""), description: String(row.description || "") };
-        }).filter(function(row) {
-          return row.name;
-        });
-      }).catch(function() {
-        return [];
-      });
-    }
     function configPage(deps) {
       var React2 = deps.React;
       var api = deps.api;
@@ -11641,9 +11535,8 @@ var require_host_pages = __commonJS({
       var toast = toastS[0], setToast = toastS[1];
       React2.useEffect(function() {
         var active = true;
-        Promise.all([configAction(api, "wb.configGet", {}, deps.t), configActionCatalog(api)]).then(function(both) {
-          var data = both[0];
-          if (active) setState(Object.assign({}, data, { actionOptions: both[1] }));
+        configAction(api, "wb.configGet", {}, deps.t).then(function(data) {
+          if (active) setState(data);
         }).catch(function(e) {
           if (active) setState({ ready: true, error: String(e.message || e) });
         });
@@ -11655,7 +11548,7 @@ var require_host_pages = __commonJS({
         setBusy(true);
         try {
           var next = await configAction(api, action, args, deps.t);
-          setState(Object.assign({}, next, { actionOptions: state.actionOptions }));
+          setState(next);
           if (deps.onHostValues) deps.onHostValues(next.values);
           setToast(deps.t("config_saved"));
         } catch (e) {
@@ -11731,9 +11624,9 @@ var require_panel_rules = __commonJS({
       half: "var(--wb-panel-h-half,62%)",
       large: "var(--wb-panel-h-max,92%)"
     };
-    var KIND_LABEL = { bottom: "\u5E95\u90E8\u9762\u677F", full: "\u6574\u5C4F", dialog: "\u5BF9\u8BDD\u6846", right: "\u53F3\u4FA7\u9762\u677F" };
+    var KIND_LABEL = { bottom: "底部面板", full: "整屏", dialog: "对话框", right: "右侧面板" };
     function labelOf(kind) {
-      return KIND_LABEL[kind] || String(kind || "\u9762\u677F");
+      return KIND_LABEL[kind] || String(kind || "面板");
     }
     function panelViolation(top, panel) {
       if (!top || !panel) return null;
@@ -11744,14 +11637,14 @@ var require_panel_rules = __commonJS({
         return {
           code: nested ? "PANEL_ON_SHEET" : "PANEL_OVER_SHEET",
           level: nested ? "error" : "warn",
-          message: "\u300C" + (top.title || top.id || "\u5E95\u90E8\u9762\u677F") + "\u300D\u8FD8\u662F\u5E95\u90E8\u9762\u677F\uFF0C\u4E0D\u80FD\u518D\u5F80\u4E0A\u538B\u300C" + (panel.title || panel.id || labelOf(nextKind)) + "\u300D\uFF1A" + labelOf(nextKind) + ' \u8FDB\u4E0D\u53BB\u62BD\u5C49\u91CC\u3002\u5148\u5173\u6389\u5B83\uFF0C\u518D push \u4E00\u4E2A kind:"full" \u7684\u7EB5\u6DF1\u5C4F\u3002'
+          message: "「" + (top.title || top.id || "底部面板") + "」还是底部面板，不能再往上压「" + (panel.title || panel.id || labelOf(nextKind)) + "」：" + labelOf(nextKind) + ' 进不去抽屉里。先关掉它，再 push 一个 kind:"full" 的纵深屏。'
         };
       }
       if (nextKind === "right") {
         return {
           code: "RIGHT_ON_LAYER",
           level: "error",
-          message: "\u53F3\u4FA7\u63A8\u5165\u9762\u677F\u53EA\u80FD\u51FA\u73B0\u5728\u6808\u5E95\uFF08\u5BBD\u6863\uFF09\uFF0C\u5F53\u524D\u6808\u9876\u662F" + labelOf(topKind) + "\uFF1B\u7A84\u6863\u8BF7\u6539\u7528 full\u3002"
+          message: "右侧推入面板只能出现在栈底（宽档），当前栈顶是" + labelOf(topKind) + "；窄档请改用 full。"
         };
       }
       return null;
@@ -11798,7 +11691,7 @@ var require_panel_host = __commonJS({
       var lastViolation = null;
       function report(violation) {
         lastViolation = violation;
-        var text = "[panel-stack] " + violation.code + "\uFF1A" + violation.message;
+        var text = "[panel-stack] " + violation.code + "：" + violation.message;
         if (opts.strict) throw new Error(text);
         if (typeof console === "undefined") return;
         if (violation.level === "error") console.error(text);
@@ -11813,7 +11706,7 @@ var require_panel_host = __commonJS({
           try {
             list[i](panels);
           } catch (error) {
-            if (typeof console !== "undefined") console.error("[panel-stack] \u8BA2\u9605\u8005\u629B\u9519", error);
+            if (typeof console !== "undefined") console.error("[panel-stack] 订阅者抛错", error);
           }
         }
       }
@@ -11878,7 +11771,7 @@ var require_panel_host = __commonJS({
             try {
               removed.onClose();
             } catch (error) {
-              if (typeof console !== "undefined") console.error("[panel-stack] onClose \u629B\u9519", error);
+              if (typeof console !== "undefined") console.error("[panel-stack] onClose 抛错", error);
             }
           }
           panels = panels.slice(0, index).concat(panels.slice(index + 1));
@@ -12123,7 +12016,7 @@ var require_panel_host = __commonJS({
         return {
           className: "wbpanel-grab",
           role: "separator",
-          "aria-label": "\u62D6\u52A8\u8C03\u6574\u9AD8\u5EA6",
+          "aria-label": "拖动调整高度",
           onPointerDown: function(event) {
             var surface = event.currentTarget.parentElement;
             var layer = surface && surface.parentElement;
@@ -12236,11 +12129,11 @@ var require_panel_host = __commonJS({
           type: "button",
           className: "wbpanel-close",
           key: "close",
-          "aria-label": "\u5173\u95ED",
+          "aria-label": "关闭",
           onClick: function() {
             closePanel(panel);
           }
-        }, "\xD7") : null;
+        }, "×") : null;
         var titleNode = h2("div", { className: "wbpanel-title", key: "title" }, panel.title || "");
         if (panel.subtitle) {
           titleNode = h2("div", { className: "wbpanel-titles", key: "titles" }, [
@@ -12253,7 +12146,7 @@ var require_panel_host = __commonJS({
             type: "button",
             className: "wbpanel-back",
             key: "back",
-            "aria-label": typeof backSpec === "object" && backSpec.label || panel.backLabel || "\u8FD4\u56DE",
+            "aria-label": typeof backSpec === "object" && backSpec.label || panel.backLabel || "返回",
             onClick: function(event) {
               if (typeof backSpec === "object" && typeof backSpec.onClick === "function") {
                 backSpec.onClick({ close: function() {
@@ -12263,7 +12156,7 @@ var require_panel_host = __commonJS({
               }
               closePanel(panel);
             }
-          }, "\u2190") : null,
+          }, "←") : null,
           titleNode,
           panel.headExtra || null,
           closeNode
@@ -12277,7 +12170,7 @@ var require_panel_host = __commonJS({
           key: panel.id,
           style
         }, [
-          dismissible && panel.mask !== false ? h2("button", { type: "button", className: "wbpanel-mask", key: "mask", "aria-label": panel.maskLabel || "\u5173\u95ED", onClick: function() {
+          dismissible && panel.mask !== false ? h2("button", { type: "button", className: "wbpanel-mask", key: "mask", "aria-label": panel.maskLabel || "关闭", onClick: function() {
             closePanel(panel);
           } }) : h2("div", { className: "wbpanel-mask", key: "mask", "aria-hidden": "true" }),
           h2("section", Object.assign({
@@ -12452,19 +12345,19 @@ var require_host_data_parts = __commonJS({
             type: "button",
             className: "wbh-chip-btn" + (model.filterCount ? " on" : ""),
             onClick: props.onFilter
-          }, [h2(filterIcon, { key: "i", size: 14, strokeWidth: 2, "aria-hidden": "true" }), t("host_filter") + (model.filterCount ? " \xB7 " + model.filterCount : "")]),
+          }, [h2(filterIcon, { key: "i", size: 14, strokeWidth: 2, "aria-hidden": "true" }), t("host_filter") + (model.filterCount ? " · " + model.filterCount : "")]),
           h2("button", {
             key: "more",
             type: "button",
             className: "wbh-icon-btn",
             "aria-label": t("host_more"),
             onClick: props.onMore
-          }, "\u22EF")
+          }, "⋯")
         ])
       ]);
     }
     function countText(value) {
-      if (value === null || value === void 0) return "\u2014";
+      if (value === null || value === void 0) return "—";
       return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
     }
     function pkOf(columns) {
@@ -12488,7 +12381,7 @@ var require_host_data_parts = __commonJS({
       });
     }
     function inline(value) {
-      if (value === null || value === void 0 || value === "") return "\u2014";
+      if (value === null || value === void 0 || value === "") return "—";
       if (typeof value === "object") {
         try {
           return JSON.stringify(value);
@@ -12510,7 +12403,7 @@ var require_host_data_parts = __commonJS({
       var t = props.t;
       var columns = Array.isArray(table.columns) ? table.columns : [];
       var pk = pkOf(columns);
-      var meta = countText(table.count) + " " + t("host_rows") + " \xB7 " + columns.length + " " + t("host_columns");
+      var meta = countText(table.count) + " " + t("host_rows") + " · " + columns.length + " " + t("host_columns");
       return h2("div", { className: "wbh-card wbh-table-card", "data-table": table.name }, [
         h2("div", { className: "wbh-card-head", key: "head" }, [
           h2("div", { className: "wbh-card-title", key: "title" }, table.label || table.name),
@@ -12518,7 +12411,7 @@ var require_host_data_parts = __commonJS({
         ]),
         h2("div", { className: "wbh-card-sub", key: "sub" }, [
           pk ? t("host_pk") + " " + pk : t("host_no_pk"),
-          table.persistence === "ephemeral" ? " \xB7 " + t("host_ephemeral") : null
+          table.persistence === "ephemeral" ? " · " + t("host_ephemeral") : null
         ]),
         h2("div", { className: "wbh-card-actions", key: "actions" }, [
           h2("button", {
@@ -12537,7 +12430,7 @@ var require_host_data_parts = __commonJS({
             onClick: function(event) {
               props.onMore(event, table);
             }
-          }, "\u22EF")
+          }, "⋯")
         ])
       ]);
     }
@@ -12569,7 +12462,7 @@ var require_host_data_parts = __commonJS({
         h: h2,
         kind: "empty",
         title: t("host_rows_empty"),
-        description: table ? table + " \xB7 " + t("host_rows_empty_desc") : t("host_rows_empty_desc")
+        description: table ? table + " · " + t("host_rows_empty_desc") : t("host_rows_empty_desc")
       });
     }
     function jsonSheet(props) {
@@ -12687,7 +12580,7 @@ var require_display_variants = __commonJS({
     function matchLeaf(key, expected, display) {
       if (NUMERIC_KEYS[key]) {
         if (typeof expected !== "number" || !isFinite(expected)) {
-          warnOnce("num:" + key, key + " \u5FC5\u987B\u662F\u6709\u9650\u6570\u5B57\uFF0C\u5DF2\u5FFD\u7565\u8BE5\u53D8\u4F53");
+          warnOnce("num:" + key, key + " 必须是有限数字，已忽略该变体");
           return null;
         }
         var actual;
@@ -12700,7 +12593,7 @@ var require_display_variants = __commonJS({
       }
       if (key === "hover") {
         if (typeof expected !== "boolean") {
-          warnOnce("hover", "hover \u53EA\u80FD\u662F\u5E03\u5C14\u503C\uFF0C\u5DF2\u5FFD\u7565\u8BE5\u53D8\u4F53");
+          warnOnce("hover", "hover 只能是布尔值，已忽略该变体");
           return null;
         }
         return display.hover === expected;
@@ -12708,17 +12601,17 @@ var require_display_variants = __commonJS({
       if (key === "platform") {
         if (Array.isArray(expected)) return expected.indexOf(display.platform) >= 0;
         if (typeof expected === "string") return display.platform === expected;
-        warnOnce("platform", "platform \u53EA\u80FD\u662F\u5B57\u7B26\u4E32\u6216\u5B57\u7B26\u4E32\u6570\u7EC4\uFF0C\u5DF2\u5FFD\u7565\u8BE5\u53D8\u4F53");
+        warnOnce("platform", "platform 只能是字符串或字符串数组，已忽略该变体");
         return null;
       }
       if (typeof expected === "string") return display[key] === expected;
-      warnOnce(key, key + " \u53EA\u80FD\u662F\u5B57\u7B26\u4E32\uFF0C\u5DF2\u5FFD\u7565\u8BE5\u53D8\u4F53");
+      warnOnce(key, key + " 只能是字符串，已忽略该变体");
       return null;
     }
     function specificityOnPath(when, display) {
       if (when === void 0 || when === null) return 0;
       if (!isPlainObject(when)) {
-        warnOnce("shape", "when \u5FC5\u987B\u662F\u5BF9\u8C61");
+        warnOnce("shape", "when 必须是对象");
         return null;
       }
       var keys = Object.keys(when);
@@ -12727,7 +12620,7 @@ var require_display_variants = __commonJS({
         var key = keys[i];
         if (key === "all" || key === "any") continue;
         if (LEAF_KEYS.indexOf(key) < 0) {
-          warnOnce("key:" + key, "\u672A\u77E5\u8C13\u8BCD\u952E " + key + "\uFF0C\u5DF2\u5FFD\u7565\u8BE5\u53D8\u4F53");
+          warnOnce("key:" + key, "未知谓词键 " + key + "，已忽略该变体");
           return null;
         }
         var hit = matchLeaf(key, when[key], display || {});
@@ -12737,7 +12630,7 @@ var require_display_variants = __commonJS({
       }
       if ("all" in when) {
         if (!Array.isArray(when.all)) {
-          warnOnce("all", "all \u5FC5\u987B\u662F\u6570\u7EC4");
+          warnOnce("all", "all 必须是数组");
           return null;
         }
         for (var a = 0; a < when.all.length; a++) {
@@ -12748,7 +12641,7 @@ var require_display_variants = __commonJS({
       }
       if ("any" in when) {
         if (!Array.isArray(when.any)) {
-          warnOnce("any", "any \u5FC5\u987B\u662F\u6570\u7EC4");
+          warnOnce("any", "any 必须是数组");
           return null;
         }
         var best = -1;
@@ -12782,15 +12675,15 @@ var require_display_variants = __commonJS({
       for (var i = 0; i < variants.length; i++) {
         var variant = variants[i];
         if (!isPlainObject(variant)) {
-          warnOnce("variant:" + i, "\u53D8\u4F53\u5FC5\u987B\u662F\u5BF9\u8C61\uFF0C\u5DF2\u8DF3\u8FC7\u7B2C " + i + " \u6761");
+          warnOnce("variant:" + i, "变体必须是对象，已跳过第 " + i + " 条");
           continue;
         }
         if (!variant.id) {
-          warnOnce("variant-id:" + i, "\u53D8\u4F53\u7F3A\u5C11 id\uFF0C\u5DF2\u8DF3\u8FC7\u7B2C " + i + " \u6761");
+          warnOnce("variant-id:" + i, "变体缺少 id，已跳过第 " + i + " 条");
           continue;
         }
         if (typeof variant.component !== "function") {
-          warnOnce("variant-comp:" + i, "\u53D8\u4F53 " + variant.id + " \u6CA1\u6709 component\uFF0C\u5DF2\u8DF3\u8FC7");
+          warnOnce("variant-comp:" + i, "变体 " + variant.id + " 没有 component，已跳过");
           continue;
         }
         var score = specificityOnPath(variant.when, display);
@@ -12811,20 +12704,20 @@ var require_display_variants = __commonJS({
       };
     }
     function whenText(when) {
-      if (when === void 0 || when === null) return "\u515C\u5E95\uFF08\u65E0\u6761\u4EF6\uFF09";
-      if (!isPlainObject(when)) return "\u975E\u6CD5\u8C13\u8BCD";
+      if (when === void 0 || when === null) return "兜底（无条件）";
+      if (!isPlainObject(when)) return "非法谓词";
       var parts = [];
       var label = {
-        minWidth: "\u5BBD\u5EA6 \u2265",
-        maxWidth: "\u5BBD\u5EA6 \u2264",
-        minHeight: "\u9AD8\u5EA6 \u2265",
-        maxHeight: "\u9AD8\u5EA6 \u2264",
-        minAspect: "\u5BBD\u9AD8\u6BD4 \u2265",
-        maxAspect: "\u5BBD\u9AD8\u6BD4 \u2264",
-        orientation: "\u65B9\u5411 =",
-        pointer: "\u6307\u9488 =",
-        hover: "\u53EF\u60AC\u505C =",
-        platform: "\u5E73\u53F0 ="
+        minWidth: "宽度 ≥",
+        maxWidth: "宽度 ≤",
+        minHeight: "高度 ≥",
+        maxHeight: "高度 ≤",
+        minAspect: "宽高比 ≥",
+        maxAspect: "宽高比 ≤",
+        orientation: "方向 =",
+        pointer: "指针 =",
+        hover: "可悬停 =",
+        platform: "平台 ="
       };
       Object.keys(when).forEach(function(key) {
         if (key === "all" || key === "any") return;
@@ -12832,9 +12725,9 @@ var require_display_variants = __commonJS({
         if (Array.isArray(value)) parts.push(label[key] + " " + value.join("/"));
         else parts.push((label[key] || key) + " " + String(value));
       });
-      if (Array.isArray(when.all) && when.all.length) parts.push("\u5168\u90E8\u6EE1\u8DB3\uFF08" + when.all.map(whenText).join("\uFF1B") + "\uFF09");
-      if (Array.isArray(when.any) && when.any.length) parts.push("\u4EFB\u4E00\u6EE1\u8DB3\uFF08" + when.any.map(whenText).join("\uFF1B") + "\uFF09");
-      return parts.length ? parts.join(" \u4E14 ") : "\u515C\u5E95\uFF08\u65E0\u6761\u4EF6\uFF09";
+      if (Array.isArray(when.all) && when.all.length) parts.push("全部满足（" + when.all.map(whenText).join("；") + "）");
+      if (Array.isArray(when.any) && when.any.length) parts.push("任一满足（" + when.any.map(whenText).join("；") + "）");
+      return parts.length ? parts.join(" 且 ") : "兜底（无条件）";
     }
     function displayCacheKey(display) {
       if (!display) return "";
@@ -13213,7 +13106,7 @@ var require_home_cards = __commonJS({
         key: a.id,
         className: "wb-home-card" + (a.error ? " dim" : ""),
         // small 态只剩名称，说明与被隐藏的版本另放进 title，保证悬停/读屏仍能拿到
-        title: a.description ? title + " \xB7 " + a.description : title,
+        title: a.description ? title + " · " + a.description : title,
         onClick: function() {
           props.openAddon(a);
         },
@@ -13234,7 +13127,7 @@ var require_home_cards = __commonJS({
         type: "button",
         key,
         className: "wb-home-card",
-        title: desc ? title + " \xB7 " + desc : title,
+        title: desc ? title + " · " + desc : title,
         onClick: function() {
           props.go(key);
         },
@@ -13580,8 +13473,8 @@ var require_home_parts = __commonJS({
           key: "back",
           type: "button",
           className: "wbh-icon-btn",
-          "aria-label": config.backLabel || "\u8FD4\u56DE",
-          title: config.backLabel || "\u8FD4\u56DE",
+          "aria-label": config.backLabel || "返回",
+          title: config.backLabel || "返回",
           onClick: config.onBack
         }, h2(ICONS.back, { size: 16, strokeWidth: 2, "aria-hidden": "true" })) : null,
         h2("div", { className: "wbh-top-text", key: "text" }, [
@@ -13613,7 +13506,7 @@ var require_home_parts = __commonJS({
         className: "wbh-home-card",
         "data-density": density,
         "data-addon": addon.id,
-        title: addon.description ? title + " \xB7 " + addon.description : title,
+        title: addon.description ? title + " · " + addon.description : title,
         onClick: function() {
           deps.openAddon(addon);
         }
@@ -13641,7 +13534,7 @@ var require_home_parts = __commonJS({
             type: "button",
             className: "wbh-home-card",
             "data-density": "D1",
-            title: desc ? title + " \xB7 " + desc : title,
+            title: desc ? title + " · " + desc : title,
             onClick: function() {
               deps.go(key);
             }
@@ -14103,16 +13996,16 @@ var require_views_inventory = __commonJS({
     var pickTitle2 = require_title_text().pickTitle;
     var engine = require_display_variants();
     var DEVICE_PRESETS = [
-      { id: "phone-portrait", label: "\u624B\u673A\u7AD6\u5C4F", width: 390, height: 844, pointer: "coarse", hover: false, platform: "web" },
-      { id: "phone-landscape", label: "\u624B\u673A\u6A2A\u5C4F", width: 844, height: 390, pointer: "coarse", hover: false, platform: "web" },
-      { id: "phone-small", label: "\u5C0F\u5C4F\u624B\u673A", width: 320, height: 568, pointer: "coarse", hover: false, platform: "web" },
-      { id: "tablet-small-portrait", label: "\u5C0F\u5E73\u677F\u7AD6\u5C4F", width: 673, height: 841, pointer: "coarse", hover: false, platform: "web" },
-      { id: "tablet-portrait", label: "\u5E73\u677F\u7AD6\u5C4F", width: 834, height: 1112, pointer: "coarse", hover: false, platform: "web" },
-      { id: "tablet-landscape", label: "\u5E73\u677F\u6A2A\u5C4F", width: 1112, height: 834, pointer: "coarse", hover: false, platform: "web" },
-      { id: "split-half", label: "\u5206\u5C4F\u7A84\u6761", width: 500, height: 1200, pointer: "fine", hover: true, platform: "web" },
-      { id: "desktop", label: "\u684C\u9762", width: 1280, height: 800, pointer: "fine", hover: true, platform: "web" },
-      { id: "desktop-ultrawide", label: "\u8D85\u5BBD\u5C4F", width: 2560, height: 1080, pointer: "fine", hover: true, platform: "web" },
-      { id: "desktop-short", label: "\u77EE\u7A97", width: 1280, height: 520, pointer: "fine", hover: true, platform: "web" }
+      { id: "phone-portrait", label: "手机竖屏", width: 390, height: 844, pointer: "coarse", hover: false, platform: "web" },
+      { id: "phone-landscape", label: "手机横屏", width: 844, height: 390, pointer: "coarse", hover: false, platform: "web" },
+      { id: "phone-small", label: "小屏手机", width: 320, height: 568, pointer: "coarse", hover: false, platform: "web" },
+      { id: "tablet-small-portrait", label: "小平板竖屏", width: 673, height: 841, pointer: "coarse", hover: false, platform: "web" },
+      { id: "tablet-portrait", label: "平板竖屏", width: 834, height: 1112, pointer: "coarse", hover: false, platform: "web" },
+      { id: "tablet-landscape", label: "平板横屏", width: 1112, height: 834, pointer: "coarse", hover: false, platform: "web" },
+      { id: "split-half", label: "分屏窄条", width: 500, height: 1200, pointer: "fine", hover: true, platform: "web" },
+      { id: "desktop", label: "桌面", width: 1280, height: 800, pointer: "fine", hover: true, platform: "web" },
+      { id: "desktop-ultrawide", label: "超宽屏", width: 2560, height: 1080, pointer: "fine", hover: true, platform: "web" },
+      { id: "desktop-short", label: "矮窗", width: 1280, height: 520, pointer: "fine", hover: true, platform: "web" }
     ];
     var SEVERITY_ORDER = { error: 0, warn: 1, info: 2 };
     function pluginKey(domainId, addonId) {
@@ -14147,11 +14040,11 @@ var require_views_inventory = __commonJS({
       var page = entry.page || {};
       var list = Array.isArray(page.display) ? page.display : [];
       var variants = list.map(function(variant) {
-        var variantId = variant && variant.id ? String(variant.id) : "(\u65E0 id)";
+        var variantId = variant && variant.id ? String(variant.id) : "(无 id)";
         return {
           id: variantId,
           when: variant && variant.when || null,
-          whenText: engine.whenText && variant && variant.when ? engine.whenText(variant.when) : "\u515C\u5E95",
+          whenText: engine.whenText && variant && variant.when ? engine.whenText(variant.when) : "兜底",
           unsupported: !!(variant && variant.unsupported),
           ok: !!(variant && typeof variant.component === "function"),
           hits: (function() {
@@ -14225,11 +14118,11 @@ var require_views_inventory = __commonJS({
       list.forEach(function(variant, index) {
         var id = variant && variant.id ? String(variant.id) : "";
         if (!id || typeof variant.component !== "function") {
-          issues.push(issue("E4", "error", { detail: "\u7B2C " + (index + 1) + " \u6761\u53D8\u4F53\u7F3A id \u6216 component\uFF0C\u89E3\u6790\u65F6\u4F1A\u88AB\u8DF3\u8FC7" }));
+          issues.push(issue("E4", "error", { detail: "第 " + (index + 1) + " 条变体缺 id 或 component，解析时会被跳过" }));
           return;
         }
         if (seen[id]) {
-          issues.push(issue("E3", "error", { detail: "\u53D8\u4F53 id `" + id + "` \u91CD\u590D\uFF0C\u540E\u5199\u7684\u4F1A\u8986\u76D6\u5148\u5199\u7684" }));
+          issues.push(issue("E3", "error", { detail: "变体 id `" + id + "` 重复，后写的会覆盖先写的" }));
           return;
         }
         seen[id] = true;
@@ -14239,11 +14132,11 @@ var require_views_inventory = __commonJS({
           if (resolved && resolved.id === id) hitSet[id] = true;
         });
       });
-      if (!usable) issues.push(issue("E5", "error", { detail: "\u6CA1\u6709\u4EFB\u4F55\u53EF\u6E32\u67D3\u7684\u53D8\u4F53\uFF0C\u53EA\u80FD\u56DE\u843D view.component" }));
+      if (!usable) issues.push(issue("E5", "error", { detail: "没有任何可渲染的变体，只能回落 view.component" }));
       list.forEach(function(variant) {
         var id = variant && variant.id ? String(variant.id) : "";
         if (id && seen[id] && !hitSet[id]) {
-          issues.push(issue("W2", "warn", { detail: "\u53D8\u4F53 `" + id + "` \u5728\u8BBE\u5907\u77E9\u9635\u5185\u4ECE\u672A\u547D\u4E2D" }));
+          issues.push(issue("W2", "warn", { detail: "变体 `" + id + "` 在设备矩阵内从未命中" }));
         }
       });
       return { issues, variants: list, usable, hits: hitSet };
@@ -14303,7 +14196,7 @@ var require_views_inventory = __commonJS({
         var key = pluginKey(domain.id);
         var addon = addonByKey[String(domain.id)] || addonByKey[key] || null;
         var issues = [];
-        if (!addon) issues.push(issue("I1", "error", { detail: "\u670D\u52A1\u7AEF\u58F0\u660E\u4E86\u57DF\uFF0C\u4F46\u5BA2\u6237\u7AEF\u6CA1\u6709\u6CE8\u518C\u540C\u540D\u63D2\u4EF6" }));
+        if (!addon) issues.push(issue("I1", "error", { detail: "服务端声明了域，但客户端没有注册同名插件" }));
         var serverViews = Array.isArray(domain.views) ? domain.views : [];
         var clientViews = addon && Array.isArray(addon.views) ? addon.views : [];
         var clientById = {};
@@ -14313,7 +14206,7 @@ var require_views_inventory = __commonJS({
         var serverById = {};
         serverViews.forEach(function(view) {
           if (!view || !view.id) return;
-          if (serverById[String(view.id)]) issues.push(issue("I2", "error", { detail: "\u670D\u52A1\u7AEF\u89C6\u56FE id `" + view.id + "` \u91CD\u590D" }));
+          if (serverById[String(view.id)]) issues.push(issue("I2", "error", { detail: "服务端视图 id `" + view.id + "` 重复" }));
           serverById[String(view.id)] = view;
         });
         var views = serverViews.map(function(serverView) {
@@ -14321,7 +14214,7 @@ var require_views_inventory = __commonJS({
           var clientView = clientById[id] || null;
           var viewIssues2 = [];
           if (!clientView || typeof clientView.component !== "function") {
-            viewIssues2.push(issue("E1", "error", { detail: "\u670D\u52A1\u7AEF\u58F0\u660E\u4E86\u89C6\u56FE\uFF0C\u5BA2\u6237\u7AEF\u6CA1\u6709\u5BF9\u5E94\u7EC4\u4EF6\uFF0C\u70B9\u8FDB\u53BB\u662F\u7A7A\u767D" }));
+            viewIssues2.push(issue("E1", "error", { detail: "服务端声明了视图，客户端没有对应组件，点进去是空白" }));
           }
           var variants = clientView ? variantsOf(clientView) : [];
           var inspected = clientView ? inspectVariants(clientView, devices) : { issues: [], variants: [], usable: 0, hits: {} };
@@ -14336,11 +14229,11 @@ var require_views_inventory = __commonJS({
             density: clientView && clientView.density ? clientView.density : null,
             declared: !!clientView,
             variants: variants.map(function(variant) {
-              var variantId = variant && variant.id ? String(variant.id) : "(\u65E0 id)";
+              var variantId = variant && variant.id ? String(variant.id) : "(无 id)";
               return {
                 id: variantId,
                 when: variant && variant.when || null,
-                whenText: engine.whenText && variant && variant.when ? engine.whenText(variant.when) : "\u515C\u5E95",
+                whenText: engine.whenText && variant && variant.when ? engine.whenText(variant.when) : "兜底",
                 unsupported: !!(variant && variant.unsupported),
                 ok: !!(variant && variant.id && typeof variant.component === "function"),
                 hits: (function() {
@@ -14360,22 +14253,22 @@ var require_views_inventory = __commonJS({
         clientViews.forEach(function(clientView) {
           if (!clientView || !clientView.id) return;
           if (!serverById[String(clientView.id)]) {
-            issues.push(issue("E2", "warn", { detail: "\u5BA2\u6237\u7AEF\u6CE8\u518C\u4E86\u89C6\u56FE `" + clientView.id + "`\uFF0C\u670D\u52A1\u7AEF\u6CA1\u6709\u58F0\u660E\uFF1A\u9996\u9875\u4E0D\u4F1A\u6709\u5361\u7247" }));
+            issues.push(issue("E2", "warn", { detail: "客户端注册了视图 `" + clientView.id + "`，服务端没有声明：首页不会有卡片" }));
           }
         });
-        if (!serverViews.length && !clientViews.length) issues.push(issue("I3", "info", { detail: "\u63D2\u4EF6\u6CA1\u6709\u6CE8\u518C\u4EFB\u4F55\u89C6\u56FE" }));
+        if (!serverViews.length && !clientViews.length) issues.push(issue("I3", "info", { detail: "插件没有注册任何视图" }));
         var declaredSlots = Array.isArray(domain.slots) ? domain.slots.map(String) : [];
         var slotHosts = Array.isArray(domain.slotHosts) ? domain.slotHosts.map(String) : [];
         declaredSlots.forEach(function(slotId) {
-          if (!slotIds[slotId]) issues.push(issue("E6", "error", { detail: "\u8D21\u732E\u7684\u63D2\u69FD `" + slotId + "` \u4E0D\u5728\u5BBF\u4E3B\u76EE\u5F55\uFF0C\u6C38\u4E0D\u663E\u793A" }));
+          if (!slotIds[slotId]) issues.push(issue("E6", "error", { detail: "贡献的插槽 `" + slotId + "` 不在宿主目录，永不显示" }));
           var full = slotIds[slotId] && slotIds[slotId].full ? String(slotIds[slotId].full) : slotId;
           if (slotIds[slotId] && !hostsBySlot[full] && !hostsBySlot[slotId]) {
-            issues.push(issue("W1", "warn", { detail: "\u63D2\u69FD `" + slotId + "` \u6CA1\u6709\u5C5E\u4E3B\u58F0\u660E slotHosts\uFF0C\u8D21\u732E\u65E0\u5904\u843D\u811A" }));
+            issues.push(issue("W1", "warn", { detail: "插槽 `" + slotId + "` 没有属主声明 slotHosts，贡献无处落脚" }));
           }
         });
         slotHosts.forEach(function(slotId) {
           if (slotIds[slotId] && !(contribsBySlot[slotId] || []).length) {
-            issues.push(issue("W3", "info", { detail: "\u58F0\u660E\u4E86\u843D\u70B9 `" + slotId + "`\uFF0C\u4F46\u76EE\u524D\u6CA1\u6709\u4EFB\u4F55\u63D2\u4EF6\u5411\u5B83\u8D21\u732E" }));
+            issues.push(issue("W3", "info", { detail: "声明了落点 `" + slotId + "`，但目前没有任何插件向它贡献" }));
           }
         });
         var viewIssues = views.reduce(function(acc, view) {
@@ -14451,7 +14344,7 @@ var require_views_inventory = __commonJS({
         specificity: resolved ? resolved.specificity : -1,
         reason: resolved ? resolved.reason : "no-match",
         unsupported: !!(resolved && resolved.unsupported),
-        whenText: variant && variant.when ? engine.whenText(variant.when) : "\u515C\u5E95",
+        whenText: variant && variant.when ? engine.whenText(variant.when) : "兜底",
         display: fact
       };
     }
@@ -14472,7 +14365,7 @@ var require_views_inventory = __commonJS({
     }
     function summaryText(totals) {
       var t = totals || {};
-      return (t.error || 0) + " \u9519\u8BEF / " + (t.warn || 0) + " \u8B66\u544A / " + (t.info || 0) + " \u63D0\u793A";
+      return (t.error || 0) + " 错误 / " + (t.warn || 0) + " 警告 / " + (t.info || 0) + " 提示";
     }
     module2.exports = {
       DEVICE_PRESETS,
@@ -14585,7 +14478,7 @@ var require_views_parts = __commonJS({
     function preview(value, max) {
       var text = String(value === void 0 || value === null ? "" : value);
       if (text.length <= max) return text;
-      return text.slice(0, Math.max(1, max - 1)) + "\u2026";
+      return text.slice(0, Math.max(1, max - 1)) + "…";
     }
     function issuesList(h2, deps) {
       var issues = deps.issues || [];
@@ -14603,7 +14496,7 @@ var require_views_parts = __commonJS({
           h2(
             "span",
             { key: "d", className: "wbvi-grow wbvi-wrap" },
-            (deps.pickTitle(item.title, deps.lang) || item.plugin || "") + "\uFF1A" + (item.detail || "")
+            (deps.pickTitle(item.title, deps.lang) || item.plugin || "") + "：" + (item.detail || "")
           )
         ]);
       }));
@@ -14613,7 +14506,7 @@ var require_views_parts = __commonJS({
       var nodes = [
         h2("div", { key: "head", className: "wbh-panel-stack" }, [
           h2("div", { key: "id", className: "wbvi-mono" }, view.id),
-          h2("div", { key: "cur", className: "wbvi-mono" }, deps.t("views_current") + " " + (view.current || "\u2014"))
+          h2("div", { key: "cur", className: "wbvi-mono" }, deps.t("views_current") + " " + (view.current || "—"))
         ])
       ];
       nodes.push(h2("div", { key: "list", className: "wbh-panel-stack" }, view.variants.map(function(variant, index) {
@@ -14627,7 +14520,7 @@ var require_views_parts = __commonJS({
             h2("span", { key: "i", className: "wbvi-strong" }, variant.id),
             variant.unsupported ? h2("span", { key: "u", className: "wbvi-tag warn" }, deps.t("views_unsupported")) : null,
             h2("span", { key: "g", className: "wbvi-grow" }),
-            variant.hits && variant.hits.length ? h2("span", { key: "hit", className: "wbvi-tag", title: variant.hits.join("\u3001") }, variant.hits.length + " " + deps.t("views_hits")) : h2("span", { key: "never", className: "wbvi-tag warn" }, deps.t("views_never_hit"))
+            variant.hits && variant.hits.length ? h2("span", { key: "hit", className: "wbvi-tag", title: variant.hits.join("、") }, variant.hits.length + " " + deps.t("views_hits")) : h2("span", { key: "never", className: "wbvi-tag warn" }, deps.t("views_never_hit"))
           ]),
           h2("div", { key: "w", className: "wbvi-mono wbvi-wrap", title: variant.whenText }, preview(variant.whenText, 80))
         ]);
@@ -14644,8 +14537,8 @@ var require_views_parts = __commonJS({
             var resolved = view.raw ? engine.resolveVariant(view.raw, device) : null;
             return h2("tr", { key: device.id }, [
               h2("td", { key: "d", className: "mono" }, device.label || device.id),
-              h2("td", { key: "s", className: "mono" }, device.width + "\xD7" + device.height),
-              h2("td", { key: "r", className: "mono " + (resolved && (resolved.id !== "default" || view.builtin) ? "hit" : "") }, resolved ? variantLabel(view, resolved.id) : "\u2014")
+              h2("td", { key: "s", className: "mono" }, device.width + "×" + device.height),
+              h2("td", { key: "r", className: "mono " + (resolved && (resolved.id !== "default" || view.builtin) ? "hit" : "") }, resolved ? variantLabel(view, resolved.id) : "—")
             ]);
           }))
         ])));
@@ -14655,8 +14548,8 @@ var require_views_parts = __commonJS({
         var resolved = view.raw ? engine.resolveVariant(view.raw, device) : null;
         var hit = resolved && (resolved.id !== "default" || view.builtin);
         return h2("div", { key: device.id, className: "wbvi-hit", "data-hit": String(!!hit) }, [
-          h2("span", { key: "d", className: "wbvi-hit-name" }, (device.label || device.id) + " \xB7 " + device.width + "\xD7" + device.height),
-          h2("span", { key: "r", className: "wbvi-mono" }, resolved ? variantLabel(view, resolved.id) : "\u2014")
+          h2("span", { key: "d", className: "wbvi-hit-name" }, (device.label || device.id) + " · " + device.width + "×" + device.height),
+          h2("span", { key: "r", className: "wbvi-mono" }, resolved ? variantLabel(view, resolved.id) : "—")
         ]);
       })));
       return nodes;
@@ -14664,15 +14557,15 @@ var require_views_parts = __commonJS({
     function simulator(h2, deps) {
       var view = deps.view;
       var fact = deps.fact;
-      var result = view.raw ? require_views_inventory().simulateView(view, fact) : { id: "\u2014", specificity: 0, reason: "no-view", whenText: "\u2014" };
+      var result = view.raw ? require_views_inventory().simulateView(view, fact) : { id: "—", specificity: 0, reason: "no-view", whenText: "—" };
       var options = [{ id: "", label: deps.t("views_use_current") }].concat((deps.devices || []).map(function(item) {
-        return { id: item.id, label: (item.label || item.id) + " \xB7 " + item.width + "\xD7" + item.height };
+        return { id: item.id, label: (item.label || item.id) + " · " + item.width + "×" + item.height };
       }));
       var rows = [
-        ["display.width \xD7 height", fact ? fact.width + " \xD7 " + fact.height : "\u2014"],
-        ["orientation", fact ? fact.orientation : "\u2014"],
-        ["pointer / hover", fact ? fact.pointer + " / " + String(fact.hover) : "\u2014"],
-        ["platform", fact ? fact.platform : "\u2014"],
+        ["display.width × height", fact ? fact.width + " × " + fact.height : "—"],
+        ["orientation", fact ? fact.orientation : "—"],
+        ["pointer / hover", fact ? fact.pointer + " / " + String(fact.hover) : "—"],
+        ["platform", fact ? fact.platform : "—"],
         [deps.t("views_sim_result"), result.id],
         [deps.t("views_sim_specificity"), String(result.specificity)],
         [deps.t("views_sim_reason"), result.reason],
@@ -14709,10 +14602,10 @@ var require_views_parts = __commonJS({
             h2("span", { key: "id", className: "wbvi-mono" }, slot.id),
             h2("span", { key: "n", className: "wbvi-grow" }, label(slot.title))
           ]),
-          h2("div", { key: "h", className: "wbvi-mono wbvi-wrap" }, deps.t("views_slot_hosts") + "\uFF1A" + (slot.hosts.join("\u3001") || "\u2014")),
-          h2("div", { key: "c", className: "wbvi-mono wbvi-wrap" }, deps.t("views_slot_contribs") + "\uFF1A" + (slot.contributions.map(function(item) {
+          h2("div", { key: "h", className: "wbvi-mono wbvi-wrap" }, deps.t("views_slot_hosts") + "：" + (slot.hosts.join("、") || "—")),
+          h2("div", { key: "c", className: "wbvi-mono wbvi-wrap" }, deps.t("views_slot_contribs") + "：" + (slot.contributions.map(function(item) {
             return item.addonId + "/" + item.id;
-          }).join("\u3001") || "\u2014"))
+          }).join("、") || "—"))
         ]);
       }));
     }
@@ -14882,7 +14775,7 @@ var require_views_wide = __commonJS({
             onClick: function() {
               pick(plugin.key, "");
             },
-            title: [plugin.domainId, plugin.version].filter(Boolean).join(" \xB7 ")
+            title: [plugin.domainId, plugin.version].filter(Boolean).join(" · ")
           }, [
             h2("span", { className: "wbvi-dot " + tone, key: "d" }),
             h2("span", { className: "wbvi-grow", key: "n" }, Parts.pluginTitle(plugin, lang, props.pickTitle)),
@@ -14894,7 +14787,7 @@ var require_views_wide = __commonJS({
       if (selectedPlugin) {
         middle = h2("div", { className: "wbvi-pane" }, [
           h2("div", { className: "wbvi-pane-h", key: "h" }, [
-            h2("span", { key: "t" }, Parts.pluginTitle(selectedPlugin, lang, props.pickTitle) + " \xB7 " + (selectedPlugin.enabled ? t("views_enabled") : t("views_disabled"))),
+            h2("span", { key: "t" }, Parts.pluginTitle(selectedPlugin, lang, props.pickTitle) + " · " + (selectedPlugin.enabled ? t("views_enabled") : t("views_disabled"))),
             // 宿主内置页的 domainId 与标题同字，再画一遍就成「宿主内置页 · 已启用宿主内置页」。
             selectedPlugin.builtin ? null : h2("span", { className: "wbvi-mono", key: "v" }, [selectedPlugin.domainId, selectedPlugin.version].filter(Boolean).join(" "))
           ]),
@@ -14931,7 +14824,7 @@ var require_views_wide = __commonJS({
                     h2("span", { className: "wbvi-tag", key: "c" }, String(item.variants.length)),
                     item.density ? h2("span", { className: "wbvi-tag", key: "d" }, item.density) : null
                   ]),
-                  h2("td", { key: "r" }, h2("span", { className: "wbvi-mono" }, item.current || "\u2014")),
+                  h2("td", { key: "r" }, h2("span", { className: "wbvi-mono" }, item.current || "—")),
                   h2("td", { key: "i" }, [
                     errs ? h2("span", { className: "wbvi-tag err", key: "e" }, String(errs)) : null,
                     warns ? h2("span", { className: "wbvi-tag warn", key: "w" }, String(warns)) : null
@@ -15033,7 +14926,7 @@ var require_views_wide = __commonJS({
           h2("span", { className: "wbvi-chip", key: "v" }, t("views_stat_views") + " " + model.totals.views),
           h2("span", { className: "wbvi-chip", key: "n" }, t("views_stat_variants") + " " + model.totals.variants),
           h2("span", { className: "wbvi-grow", key: "g" }),
-          model.current ? h2("span", { className: "wbvi-chip", key: "c" }, t("views_current_device") + " " + model.current.width + "\xD7" + model.current.height) : h2("span", { className: "wbvi-chip warn", key: "c2" }, t("views_no_display"))
+          model.current ? h2("span", { className: "wbvi-chip", key: "c" }, t("views_current_device") + " " + model.current.width + "×" + model.current.height) : h2("span", { className: "wbvi-chip warn", key: "c2" }, t("views_no_display"))
         ]),
         body
       ]);
@@ -15159,7 +15052,7 @@ var require_views_list = __commonJS({
           var fact = currentDevice || latestModel.current;
           return Drawer.Sheet(h2, { className: "wbdrawer-view" }, [
             h2("div", { key: "meta", className: "wbvi-mono" }, [
-              h2("div", { key: "p" }, (plugin ? Parts.pluginTitle(plugin, lang, props.pickTitle) : row.pluginKey) + " \xB7 " + (plugin && plugin.enabled ? t("views_enabled") : t("views_disabled"))),
+              h2("div", { key: "p" }, (plugin ? Parts.pluginTitle(plugin, lang, props.pickTitle) : row.pluginKey) + " · " + (plugin && plugin.enabled ? t("views_enabled") : t("views_disabled"))),
               h2("div", { key: "d" }, plugin ? plugin.domainId + " " + plugin.version : "")
             ]),
             h2(fold.SectionFold, {
@@ -15223,7 +15116,7 @@ var require_views_list = __commonJS({
             var latest = liveModel.current;
             return Drawer.Sheet(h2, { className: "wbdrawer-view" }, [
               h2("div", { key: "sum", className: "wbvi-mono" }, Inventory.summaryText(latest.totals)),
-              h2("div", { key: "dev", className: "wbvi-mono" }, latest.current ? t("views_current_device") + " " + latest.current.width + "\xD7" + latest.current.height : t("views_no_display")),
+              h2("div", { key: "dev", className: "wbvi-mono" }, latest.current ? t("views_current_device") + " " + latest.current.width + "×" + latest.current.height : t("views_no_display")),
               h2("div", { key: "note", className: "wbvi-note" }, t("views_sim_note"))
             ]);
           }
@@ -15284,7 +15177,7 @@ var require_views_list = __commonJS({
       var header = HomeParts.topBar(h2, {
         title: t("tab_views"),
         // 窄档不放 chips 概览：把总数、当前尺寸与 E/W 收进标题副行，一眼能看到「在哪、坏没坏」。
-        subtitle: model.totals.views + " " + t("views_stat_views") + " \xB7 " + (model.current ? model.current.width + "\xD7" + model.current.height : t("views_no_display")) + " \xB7 E " + Parts.countBy(props.issues, "error") + " W " + Parts.countBy(props.issues, "warn"),
+        subtitle: model.totals.views + " " + t("views_stat_views") + " · " + (model.current ? model.current.width + "×" + model.current.height : t("views_no_display")) + " · E " + Parts.countBy(props.issues, "error") + " W " + Parts.countBy(props.issues, "warn"),
         onBack: props.onBack,
         backLabel: t("back_home"),
         actions: topActions()
@@ -15380,7 +15273,7 @@ var require_views_list = __commonJS({
           items: [
             {
               key: "issues-only",
-              label: (view.issuesOnly ? t("views_show_all") : t("views_errors_only")) + (view.issuesOnly ? " \u2713" : ""),
+              label: (view.issuesOnly ? t("views_show_all") : t("views_errors_only")) + (view.issuesOnly ? " ✓" : ""),
               onSelect: function() {
                 patch({ issuesOnly: !view.issuesOnly });
               }
@@ -15555,7 +15448,7 @@ var require_views_pad = __commonJS({
         right = h2("div", { className: "wbh-panel-stack", key: "detail" }, [
           h2("div", { className: "wbh-row-main", key: "head" }, [
             h2("span", { className: "wbh-row-title", key: "t" }, selectedView.id),
-            h2("span", { className: "wbvi-mono", key: "s" }, (selectedPlugin ? Parts.pluginTitle(selectedPlugin, lang, props.pickTitle) : "") + " \xB7 " + (selectedPlugin && selectedPlugin.enabled ? t("views_enabled") : t("views_disabled")))
+            h2("span", { className: "wbvi-mono", key: "s" }, (selectedPlugin ? Parts.pluginTitle(selectedPlugin, lang, props.pickTitle) : "") + " · " + (selectedPlugin && selectedPlugin.enabled ? t("views_enabled") : t("views_disabled")))
           ]),
           h2(fold.SectionFold, {
             key: "variants",
@@ -15604,7 +15497,7 @@ var require_views_pad = __commonJS({
       }
       var header = HomeParts.topBar(h2, {
         title: t("tab_views"),
-        subtitle: model.totals.views + " " + t("views_stat_views") + " \xB7 " + Inventory.summaryText(model.totals),
+        subtitle: model.totals.views + " " + t("views_stat_views") + " · " + Inventory.summaryText(model.totals),
         onBack: props.onBack,
         backLabel: t("back_home"),
         actions: [
@@ -15766,7 +15659,7 @@ var require_data_narrow = __commonJS({
           y: pageMenu.y,
           items: [
             { key: "refresh", label: t("host_refresh"), onSelect: model.reload },
-            { key: "filter", label: t("host_filter") + (model.filterCount ? " \xB7 " + model.filterCount : ""), onSelect: model.openFilters }
+            { key: "filter", label: t("host_filter") + (model.filterCount ? " · " + model.filterCount : ""), onSelect: model.openFilters }
           ],
           onClose: function() {
             setPageMenu(null);
@@ -15915,7 +15808,7 @@ var require_data_pad = __commonJS({
                 h2("td", { key: "name" }, table.label || table.name),
                 h2("td", { key: "rows" }, Parts.countText(table.count)),
                 h2("td", { key: "cols" }, String((table.columns || []).length)),
-                h2("td", { key: "pk" }, Parts.pkOf(table.columns) || "\u2014"),
+                h2("td", { key: "pk" }, Parts.pkOf(table.columns) || "—"),
                 h2("td", { key: "act" }, h2("button", {
                   key: "open",
                   type: "button",
@@ -16057,9 +15950,9 @@ var require_event_payload_overlay = __commonJS({
       }
       return jsx2.jsx(Modal, { title: t("queue_payload_open"), onClose: props.onClose, children: jsx2.jsxs("div", { className: "wbq-pview", children: [
         jsx2.jsxs("div", { className: "wbq-pview-head", children: [
-          jsx2.jsx("code", { className: "wbq-pview-type", children: entry.type || "\u2014" }),
-          jsx2.jsx("span", { className: "wbq-muted", children: t("queue_payload_source") + " " + (entry.source || "\u2014") }),
-          jsx2.jsx("span", { className: "wbq-muted", children: t("queue_payload_created") + " " + (entry.created_at ? new Date(Number(entry.created_at)).toLocaleString() : "\u2014") })
+          jsx2.jsx("code", { className: "wbq-pview-type", children: entry.type || "—" }),
+          jsx2.jsx("span", { className: "wbq-muted", children: t("queue_payload_source") + " " + (entry.source || "—") }),
+          jsx2.jsx("span", { className: "wbq-muted", children: t("queue_payload_created") + " " + (entry.created_at ? new Date(Number(entry.created_at)).toLocaleString() : "—") })
         ] }),
         !remote.loading && !remote.error && !formatted.valid ? jsx2.jsx("div", { className: "wbq-pview-warn", children: t("queue_payload_not_json") }) : null,
         shown.clipped ? jsx2.jsx("div", { className: "wbq-pview-warn", children: t("queue_payload_clipped").replace("{n}", String(Math.round(MAX_TEXT / 1024))) }) : null,
@@ -16083,12 +15976,12 @@ var require_event_queue_page = __commonJS({
     var PayloadOverlay = require_event_payload_overlay().PayloadOverlay;
     var PAGE_SIZE = 50;
     var STATUS_LABEL = {
-      queued: "\u6392\u961F\u4E2D",
-      pending: "\u5F85\u6295\u9012",
-      running: "\u6267\u884C\u4E2D",
-      done: "\u5DF2\u5B8C\u6210",
-      dead: "\u6B7B\u4FE1",
-      skipped: "\u5DF2\u8DF3\u8FC7"
+      queued: "排队中",
+      pending: "待投递",
+      running: "执行中",
+      done: "已完成",
+      dead: "死信",
+      skipped: "已跳过"
     };
     function normalizeQueueDefaults(raw) {
       var src = raw || {};
@@ -16102,7 +15995,7 @@ var require_event_queue_page = __commonJS({
         retentionDays: days >= 1 && days <= 365 ? Math.floor(days) : 7
       };
     }
-    var MODE_LABEL = { broadcast: "\u5E7F\u64AD", targeted: "\u5B9A\u5411" };
+    var MODE_LABEL = { broadcast: "广播", targeted: "定向" };
     var MODE_LABEL_EN = { broadcast: "broadcast", targeted: "targeted" };
     var STATUS_LABEL_EN = {
       queued: "queued",
@@ -16129,19 +16022,19 @@ var require_event_queue_page = __commonJS({
     }
     function timeText(value) {
       var n = Number(value);
-      if (!n) return "\u2014";
+      if (!n) return "—";
       var d = new Date(n);
-      if (Number.isNaN(d.getTime())) return "\u2014";
+      if (Number.isNaN(d.getTime())) return "—";
       return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()) + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes()) + ":" + pad2(d.getSeconds());
     }
     function clockText(value) {
       var d = new Date(Number(value) || 0);
-      if (Number.isNaN(d.getTime())) return "\u2014";
+      if (Number.isNaN(d.getTime())) return "—";
       return pad2(d.getHours()) + ":" + pad2(d.getMinutes()) + ":" + pad2(d.getSeconds());
     }
     function agoText(t, value, now) {
       var ts = Number(value);
-      if (!ts) return "\u2014";
+      if (!ts) return "—";
       var diff = Math.max(0, Number(now || Date.now()) - ts);
       var minute = 6e4;
       var hour = 36e5;
@@ -16152,7 +16045,7 @@ var require_event_queue_page = __commonJS({
       return t("queue_ago_day").replace("{n}", String(Math.floor(diff / day)));
     }
     function readResult(res) {
-      if (res && res.ok === false) throw new Error(String(res.error || "\u8BF7\u6C42\u5931\u8D25"));
+      if (res && res.ok === false) throw new Error(String(res.error || "请求失败"));
       if (res && res.result !== void 0) return res.result;
       return res;
     }
@@ -16492,7 +16385,7 @@ var require_event_queue_page = __commonJS({
               recv.length ? jsx2.jsx("div", { className: "wbq-chips", children: recv.map(function(r) {
                 return jsx2.jsxs("span", { key: r.type + "@" + r.from, className: "wbq-chip", children: [
                   jsx2.jsx("code", { children: r.type }),
-                  jsx2.jsx("em", { className: "wbq-chip-meta", children: r.from + " \xB7 " + String(r.delivered || 0) })
+                  jsx2.jsx("em", { className: "wbq-chip-meta", children: r.from + " · " + String(r.delivered || 0) })
                 ] });
               }) }) : jsx2.jsx("span", { className: "wbq-hint", children: t("queue_no_receive") })
             ] }),
@@ -16545,14 +16438,14 @@ var require_event_queue_page = __commonJS({
           jsx2.jsx("th", { key: "o", children: "" })
         ], rows.map(function(r, i) {
           return jsx2.jsxs("tr", { className: r.status === "dead" ? "is-dead" : "", children: [
-            jsx2.jsx("td", { children: jsx2.jsx("code", { children: r.event_type || "\u2014" }) }),
+            jsx2.jsx("td", { children: jsx2.jsx("code", { children: r.event_type || "—" }) }),
             jsx2.jsx("td", { children: modeBadge(jsx2, lang, r.delivery_mode) }),
             jsx2.jsx("td", { className: "wbq-cell-strong", children: r.domain }),
             jsx2.jsx("td", { children: jsx2.jsx("code", { children: r.action }) }),
             jsx2.jsx("td", { children: statusBadge(jsx2, lang, r.status) }),
             jsx2.jsx("td", { className: "wbq-cell-num", children: String(r.attempts || 0) }),
-            jsx2.jsx("td", { className: "wbq-cell-time", children: r.status === "done" ? "\u2014" : timeText(r.next_at) }),
-            jsx2.jsx("td", { className: "wbq-err", children: r.last_error || "\u2014" }),
+            jsx2.jsx("td", { className: "wbq-cell-time", children: r.status === "done" ? "—" : timeText(r.next_at) }),
+            jsx2.jsx("td", { className: "wbq-err", children: r.last_error || "—" }),
             jsx2.jsx("td", { className: "wbq-cell-action", children: r.status === "dead" || r.status === "pending" && r.last_error ? jsx2.jsx("button", { type: "button", className: "wb-btn ghost wbq-replay", onClick: function() {
               replay(r);
             }, children: t("queue_replay") }) : null })
@@ -16582,7 +16475,7 @@ var require_event_queue_page = __commonJS({
               onClick: function() {
                 setPayload(r);
               },
-              children: jsx2.jsx("code", { children: r.payload || "\u2014" })
+              children: jsx2.jsx("code", { children: r.payload || "—" })
             }) })
           ] }, i);
         })) : emptyState(jsx2, t, t("queue_empty_events")));
@@ -16594,7 +16487,7 @@ var require_event_queue_page = __commonJS({
           jsx2.jsx("button", { type: "button", className: "wb-btn ghost", disabled: page <= 1, onClick: function() {
             setPage(page - 1);
           }, children: t("queue_prev") }),
-          jsx2.jsx("span", { className: "wbq-muted", children: page + " / " + paging.pages + " \xB7 " + paging.total }),
+          jsx2.jsx("span", { className: "wbq-muted", children: page + " / " + paging.pages + " · " + paging.total }),
           jsx2.jsx("button", { type: "button", className: "wb-btn ghost", disabled: page >= paging.pages, onClick: function() {
             setPage(page + 1);
           }, children: t("queue_next") })
@@ -16807,8 +16700,8 @@ var require_queue_cards = __commonJS({
             if (item.host) meta.push(badge(h2, t("queue_domain_host"), null));
             onOpen = function() {
               openDetail(title, [
-                { key: "pub", name: t("queue_domain_publishes"), value: (item.publishes || []).join(", ") || "\u2014" },
-                { key: "lis", name: t("queue_domain_listens"), value: (item.listens || []).join(", ") || "\u2014" },
+                { key: "pub", name: t("queue_domain_publishes"), value: (item.publishes || []).join(", ") || "—" },
+                { key: "lis", name: t("queue_domain_listens"), value: (item.listens || []).join(", ") || "—" },
                 { key: "recv", name: t("queue_domain_receives"), value: (item.receives || []).join(", ") || t("queue_no_receive") }
               ]);
             };
@@ -16837,7 +16730,7 @@ var require_queue_cards = __commonJS({
                     copyId(item.id || item.domain || title);
                   } }]) });
                 }
-              }, "\u22EF")
+              }, "⋯")
             ]),
             h2("div", { key: "meta", className: "wbh-badges" }, meta.filter(Boolean)),
             item.last_error ? h2("div", { key: "err", className: "wbh-card-sub" }, String(item.last_error)) : null,
@@ -16880,10 +16773,10 @@ var require_queue_cards = __commonJS({
             }, h2(backIcon, { size: 16, strokeWidth: 2, "aria-hidden": "true" })) : null,
             h2("div", { key: "text", className: "wbh-top-text" }, [
               h2("div", { key: "title", className: "wbh-top-title" }, t(currentTab[1])),
-              h2("div", { key: "sub", className: "wbh-top-sub" }, q.stats.queued + q.stats.pending + " / " + q.stats.dead + " \xB7 " + q.clockText(q.updatedAt))
+              h2("div", { key: "sub", className: "wbh-top-sub" }, q.stats.queued + q.stats.pending + " / " + q.stats.dead + " · " + q.clockText(q.updatedAt))
             ]),
             h2("div", { key: "actions", className: "wbh-top-actions" }, [
-              h2("button", { key: "refresh", type: "button", className: "wbh-icon-btn", "aria-label": t("queue_refresh"), onClick: q.reload }, "\u21BB"),
+              h2("button", { key: "refresh", type: "button", className: "wbh-icon-btn", "aria-label": t("queue_refresh"), onClick: q.reload }, "↻"),
               h2("button", {
                 key: "filter",
                 type: "button",
@@ -16891,8 +16784,8 @@ var require_queue_cards = __commonJS({
                 onClick: function() {
                   openFilters(q, t, h2);
                 }
-              }, t("host_filter") + (filterCount ? " \xB7 " + filterCount : "")),
-              h2("button", { key: "more", type: "button", className: "wbh-icon-btn", "aria-label": t("host_more"), onClick: openPageMenu }, "\u22EF")
+              }, t("host_filter") + (filterCount ? " · " + filterCount : "")),
+              h2("button", { key: "more", type: "button", className: "wbh-icon-btn", "aria-label": t("host_more"), onClick: openPageMenu }, "⋯")
             ])
           ]),
           // 三数状态行：运维一眼看健康；速览与指标全进「⋯」。
@@ -16911,7 +16804,7 @@ var require_queue_cards = __commonJS({
             y: menu.y,
             items: menu.items || [
               { key: "refresh", label: t("queue_refresh"), onSelect: q.reload },
-              { key: "filter", label: t("host_filter") + (filterCount ? " \xB7 " + filterCount : ""), onSelect: function() {
+              { key: "filter", label: t("host_filter") + (filterCount ? " · " + filterCount : ""), onSelect: function() {
                 openFilters(q, t, h2);
               } }
             ].concat(TABS.filter(function(item) {
@@ -16921,7 +16814,7 @@ var require_queue_cards = __commonJS({
                 q.setTab(item[0]);
               } };
             })).concat([
-              { key: "auto", label: (q.auto ? "\u2713 " : "") + t("host_auto_refresh"), onSelect: function() {
+              { key: "auto", label: (q.auto ? "✓ " : "") + t("host_auto_refresh"), onSelect: function() {
                 q.setAuto(!q.auto);
               } },
               { key: "cleanup", label: t("queue_cleanup"), confirm: true, onSelect: q.cleanup }
@@ -16994,12 +16887,12 @@ var require_queue_pad = __commonJS({
             var key = item.id || item.domain || index;
             var cells;
             if (tab === "events") {
-              cells = [q.clockText(item.created_at), item.type || "\u2014", q.statusText(item.status), item.preview || "\u2014"];
+              cells = [q.clockText(item.created_at), item.type || "—", q.statusText(item.status), item.preview || "—"];
             } else if (tab === "deliveries") {
-              cells = [q.clockText(item.created_at), item.event_type || item.type || "\u2014", q.statusText(item.status), String(item.attempts || 0)];
+              cells = [q.clockText(item.created_at), item.event_type || item.type || "—", q.statusText(item.status), String(item.attempts || 0)];
             } else {
               var domainTitle = item.title;
-              cells = [domainTitle || item.domain || "\u2014", (item.publishes || []).length, (item.listens || []).length, (item.receives || []).length];
+              cells = [domainTitle || item.domain || "—", (item.publishes || []).length, (item.listens || []).length, (item.receives || []).length];
             }
             return h2("tr", { key, onClick: function() {
               open(item);
@@ -17011,7 +16904,7 @@ var require_queue_pad = __commonJS({
       }
       function open(item) {
         if (tab === "events" || tab === "deliveries") q.openPayload(item);
-        else q.setNote(t("host_open") + " \xB7 " + String(item.domain || ""));
+        else q.setNote(t("host_open") + " · " + String(item.domain || ""));
       }
       var filterCount = (q.filter ? 1 : 0) + (q.modeFilter ? 1 : 0);
       var currentTab = Cards.TABS.filter(function(item) {
@@ -17021,17 +16914,17 @@ var require_queue_pad = __commonJS({
         h2("header", { key: "top", className: "wbh-top" }, [
           h2("div", { key: "text", className: "wbh-top-text" }, [
             h2("div", { key: "title", className: "wbh-top-title" }, t(currentTab[1])),
-            h2("div", { key: "sub", className: "wbh-top-sub" }, q.stats.queued + " / " + q.stats.pending + " / " + q.stats.dead + " \xB7 " + q.clockText(q.updatedAt))
+            h2("div", { key: "sub", className: "wbh-top-sub" }, q.stats.queued + " / " + q.stats.pending + " / " + q.stats.dead + " · " + q.clockText(q.updatedAt))
           ]),
           h2("div", { key: "actions", className: "wbh-top-actions" }, [
-            h2("button", { key: "refresh", type: "button", className: "wbh-icon-btn", "aria-label": t("queue_refresh"), onClick: q.reload }, "\u21BB"),
+            h2("button", { key: "refresh", type: "button", className: "wbh-icon-btn", "aria-label": t("queue_refresh"), onClick: q.reload }, "↻"),
             h2("button", { key: "filter", type: "button", className: "wbh-chip-btn" + (filterCount ? " on" : ""), onClick: function() {
               Cards.openFilters(q, t, h2);
-            } }, t("host_filter") + (filterCount ? " \xB7 " + filterCount : "")),
+            } }, t("host_filter") + (filterCount ? " · " + filterCount : "")),
             h2("button", { key: "more", type: "button", className: "wbh-icon-btn", "aria-label": t("host_more"), onClick: function(event) {
               var point = event && event.touches && event.touches[0] ? event.touches[0] : event;
               setMenu({ x: point && point.clientX || 0, y: point && point.clientY || 0 });
-            } }, "\u22EF")
+            } }, "⋯")
           ])
         ]),
         h2("div", { key: "main", className: "wbh-main" }, body),
@@ -17104,7 +16997,7 @@ var require_settings_parts = __commonJS({
             entry.meta ? jsx2.jsx("span", { className: "wbh-set-row-meta", children: entry.meta }) : null
           ] }),
           entry.badge ? jsx2.jsx("span", { className: "wbh-badge", "aria-hidden": "true", children: String(entry.badge) }) : null,
-          jsx2.jsx("span", { className: "wbh-set-arrow", "aria-hidden": "true", children: "\u203A" })
+          jsx2.jsx("span", { className: "wbh-set-arrow", "aria-hidden": "true", children: "›" })
         ]
       });
     }
@@ -17334,7 +17227,7 @@ var require_backup_flow = __commonJS({
         }).then(function(receipt2) {
           patch({ busy: false, receipt: receipt2, step: 3, maxVisited: 3, msg: { kind: "ok", text: t("backup_flow_export_started") } });
         }).catch(function(e) {
-          patch({ busy: false, msg: { kind: "error", text: t("backup_export_failed") + "\uFF1A" + String(e && e.message || e) } });
+          patch({ busy: false, msg: { kind: "error", text: t("backup_export_failed") + "：" + String(e && e.message || e) } });
         });
       }
       function runImport() {
@@ -17375,7 +17268,7 @@ var require_backup_flow = __commonJS({
         }).catch(function(e) {
           var text = String(e && e.message || e);
           if (/非持久表|临时表/.test(text)) text = t("backup_import_reject");
-          patch({ busy: false, msg: { kind: "error", text: t("backup_import_failed") + "\uFF1A" + text } });
+          patch({ busy: false, msg: { kind: "error", text: t("backup_import_failed") + "：" + text } });
         });
       }
       var stepList = [
@@ -17584,22 +17477,8 @@ var require_settings_model = __commonJS({
       var storeRef = React.useRef(null);
       if (!storeRef.current) storeRef.current = PM.createStore();
       function loadHost() {
-        Promise.all([
-          readConfig(call, "wb.configGet", {}),
-          // 自动化候选 action：取不到就退化成空列表，不阻塞保存。
-          call("host.automation.actionCatalog", {}).then(function(reply) {
-            var body = unwrap(reply, "host.automation.actionCatalog");
-            var items = (body && Array.isArray(body.items) ? body.items : []).map(function(row) {
-              return { name: String(row.name || ""), domain: String(row.domain || ""), description: String(row.description || "") };
-            }).filter(function(row) {
-              return row.name;
-            });
-            return items;
-          }).catch(function() {
-            return [];
-          })
-        ]).then(function(both) {
-          setHostState(Object.assign({}, both[0], { actionOptions: both[1] }));
+        readConfig(call, "wb.configGet", {}).then(function(next) {
+          setHostState(next);
         }).catch(function(e) {
           setHostState({ ready: true, error: String(e.message || e) });
         });
@@ -17616,7 +17495,7 @@ var require_settings_model = __commonJS({
       function mutateHost(action, args) {
         setBusy(true);
         return readConfig(call, action, args).then(function(next) {
-          setHostState(Object.assign({}, next, { actionOptions: hostState.actionOptions }));
+          setHostState(next);
           if (props.onHostValues) props.onHostValues(next.values);
           setToast(t("config_saved"));
         }).catch(function(e) {
@@ -18328,7 +18207,7 @@ var require_theme_parts = __commonJS({
         onClick: function() {
           Clipboard.copyText(item.token);
         },
-        children: deps.model && deps.model.copied === item.token ? "\u2713" : "\u29C9"
+        children: deps.model && deps.model.copied === item.token ? "✓" : "⧉"
       });
     }
     function tokenRow(deps, group, item) {
@@ -18664,29 +18543,29 @@ var require_device_card = __commonJS({
           jsx2.jsx("span", { className: "wb-device-sec-title", children: t("device_sec_local") }),
           jsx2.jsxs("div", { className: "wb-device-grid", children: [
             kv(t("device_display_name"), dev.device_name || t("device_name")),
-            copyValue(t("device_id"), dev.device_id_masked || "\u2014", dev.device_id || "", props),
-            kv(t("device_runtime"), [dev.platform, dev.arch, dev.node].filter(Boolean).join(" \xB7 ") || "\u2014"),
-            kv(t("device_host_version"), dev.shell_version || "\u2014"),
-            kv(t("device_dsh_version"), dev.dsh_version || "\u2014"),
-            kv(t("device_profile"), dev.profile || "\u2014"),
-            copyValue(t("device_data_dir"), dev.data_dir || "\u2014", dev.data_dir || "", props),
-            kv(t("device_db"), bytesText(dev.db_bytes) + " \xB7 " + (Number(dev.table_count) || 0) + " " + t("device_tables"))
+            copyValue(t("device_id"), dev.device_id_masked || "—", dev.device_id || "", props),
+            kv(t("device_runtime"), [dev.platform, dev.arch, dev.node].filter(Boolean).join(" · ") || "—"),
+            kv(t("device_host_version"), dev.shell_version || "—"),
+            kv(t("device_dsh_version"), dev.dsh_version || "—"),
+            kv(t("device_profile"), dev.profile || "—"),
+            copyValue(t("device_data_dir"), dev.data_dir || "—", dev.data_dir || "", props),
+            kv(t("device_db"), bytesText(dev.db_bytes) + " · " + (Number(dev.table_count) || 0) + " " + t("device_tables"))
           ] })
         ] });
         var cloud = jsx2.jsxs("div", { className: "wb-device-sec", children: [
           jsx2.jsx("span", { className: "wb-device-sec-title", children: t("device_sec_cloud") }),
           jsx2.jsxs("div", { className: "wb-device-grid", children: [
             kv(t("device_cloud_mode"), t(MODE_KEYS[dev.cloud_mode] || MODE_KEYS.none)),
-            dev.cloud_url ? copyValue(t("device_cloud_url"), dev.cloud_url, dev.cloud_url, props) : kv(t("device_cloud_url"), "\u2014"),
-            kv(t("device_user"), dev.user_id || "\u2014"),
-            kv(t("device_protocol"), "v" + (Number(dev.protocol) || 0) + (dev.epoch ? " \xB7 " + dev.epoch : ""))
+            dev.cloud_url ? copyValue(t("device_cloud_url"), dev.cloud_url, dev.cloud_url, props) : kv(t("device_cloud_url"), "—"),
+            kv(t("device_user"), dev.user_id || "—"),
+            kv(t("device_protocol"), "v" + (Number(dev.protocol) || 0) + (dev.epoch ? " · " + dev.epoch : ""))
           ] })
         ] });
         var sync = jsx2.jsxs("div", { className: "wb-device-sec", children: [
           jsx2.jsx("span", { className: "wb-device-sec-title", children: t("device_sec_sync") }),
           jsx2.jsxs("div", { className: "wb-device-grid", children: [
             kv(t("device_last_sync"), agoText(t, dev.last_sync_at)),
-            kv(t("device_last_result"), dev.last_sync_at ? dev.last_sync_ok ? t("device_ok") : t("device_failed") : "\u2014", dev.last_sync_at && !dev.last_sync_ok ? "bad" : ""),
+            kv(t("device_last_result"), dev.last_sync_at ? dev.last_sync_ok ? t("device_ok") : t("device_failed") : "—", dev.last_sync_at && !dev.last_sync_ok ? "bad" : ""),
             kv(t("device_conflicts"), String(Number(dev.conflicts) || 0)),
             kv(t("device_dead_letters"), String(Number(dev.dead_letters) || 0)),
             kv(t("device_clock_offset"), Number(dev.clock_offset) ? String(Math.round(Number(dev.clock_offset) / 1e3)) + "s" : "0s"),
@@ -18724,8 +18603,8 @@ var require_device_card = __commonJS({
           return jsx2.jsxs("li", { className: "wb-device-item" + (current ? " wb-device-current" : ""), children: [
             jsx2.jsx("span", { className: "wb-device-item-name", children: name }),
             current ? jsx2.jsx("span", { className: "wb-device-badge", children: t("device_this_one") }) : null,
-            jsx2.jsx("code", { className: "wb-device-code", children: id ? String(d.device_id_masked || d.masked || "") || mask(id) : "\u2014" }),
-            jsx2.jsx("span", { className: "wb-hint", children: t("device_last_sync") + " " + (last ? agoText(t, last) : "\u2014") })
+            jsx2.jsx("code", { className: "wb-device-code", children: id ? String(d.device_id_masked || d.masked || "") || mask(id) : "—" }),
+            jsx2.jsx("span", { className: "wb-hint", children: t("device_last_sync") + " " + (last ? agoText(t, last) : "—") })
           ] }, id || index);
         }) })] });
       }
@@ -18734,8 +18613,8 @@ var require_device_card = __commonJS({
     function mask(id) {
       var text = String(id || "");
       if (!text) return "";
-      if (text.length <= 12) return text.slice(0, 4) + "\u2026";
-      return text.slice(0, 8) + "\u2026" + text.slice(-4);
+      if (text.length <= 12) return text.slice(0, 4) + "…";
+      return text.slice(0, 8) + "…" + text.slice(-4);
     }
   }
 });
@@ -18746,32 +18625,32 @@ var require_conflict_diff = __commonJS({
     "use strict";
     var FIELD_LABELS = {
       id: { zh: "ID", en: "ID" },
-      title: { zh: "\u6807\u9898", en: "Title" },
-      name: { zh: "\u540D\u79F0", en: "Name" },
-      description: { zh: "\u8BF4\u660E", en: "Description" },
-      status: { zh: "\u72B6\u6001", en: "Status" },
-      priority: { zh: "\u4F18\u5148\u7EA7", en: "Priority" },
-      difficulty: { zh: "\u96BE\u5EA6", en: "Difficulty" },
-      owner: { zh: "\u8D1F\u8D23\u4EBA", en: "Owner" },
-      tags: { zh: "\u6807\u7B7E", en: "Tags" },
-      target_date: { zh: "\u76EE\u6807\u65E5\u671F", en: "Target date" },
-      publish_date: { zh: "\u53D1\u5E03\u65E5\u671F", en: "Published" },
-      done_date: { zh: "\u5B8C\u6210\u65E5\u671F", en: "Done date" },
-      shutdown_date: { zh: "\u5173\u95ED\u65E5\u671F", en: "Closed date" },
-      created_at: { zh: "\u521B\u5EFA\u65F6\u95F4", en: "Created" },
-      updated_at: { zh: "\u66F4\u65B0\u65F6\u95F4", en: "Updated" },
-      deleted_at: { zh: "\u5220\u9664\u65F6\u95F4", en: "Deleted" },
-      claimed_at: { zh: "\u63A5\u53D6\u65F6\u95F4", en: "Claimed" },
-      claim_token: { zh: "\u63A5\u53D6\u4EE4\u724C", en: "Claim token" },
-      rev: { zh: "\u7248\u672C\u53F7", en: "Rev" },
-      table_id: { zh: "\u4EFB\u52A1\u8868", en: "Table" },
-      timeline_key: { zh: "\u65F6\u95F4\u7EBF", en: "Timeline" },
-      path: { zh: "\u8DEF\u5F84", en: "Path" },
-      parent_id: { zh: "\u4E0A\u7EA7\u8282\u70B9", en: "Parent" },
-      sort: { zh: "\u6392\u5E8F", en: "Sort" },
-      item_type: { zh: "\u5BF9\u8C61\u7C7B\u578B", en: "Item type" },
-      item_id: { zh: "\u5BF9\u8C61 ID", en: "Item ID" },
-      tag_id: { zh: "\u6807\u7B7E ID", en: "Tag ID" }
+      title: { zh: "标题", en: "Title" },
+      name: { zh: "名称", en: "Name" },
+      description: { zh: "说明", en: "Description" },
+      status: { zh: "状态", en: "Status" },
+      priority: { zh: "优先级", en: "Priority" },
+      difficulty: { zh: "难度", en: "Difficulty" },
+      owner: { zh: "负责人", en: "Owner" },
+      tags: { zh: "标签", en: "Tags" },
+      target_date: { zh: "目标日期", en: "Target date" },
+      publish_date: { zh: "发布日期", en: "Published" },
+      done_date: { zh: "完成日期", en: "Done date" },
+      shutdown_date: { zh: "关闭日期", en: "Closed date" },
+      created_at: { zh: "创建时间", en: "Created" },
+      updated_at: { zh: "更新时间", en: "Updated" },
+      deleted_at: { zh: "删除时间", en: "Deleted" },
+      claimed_at: { zh: "接取时间", en: "Claimed" },
+      claim_token: { zh: "接取令牌", en: "Claim token" },
+      rev: { zh: "版本号", en: "Rev" },
+      table_id: { zh: "任务表", en: "Table" },
+      timeline_key: { zh: "时间线", en: "Timeline" },
+      path: { zh: "路径", en: "Path" },
+      parent_id: { zh: "上级节点", en: "Parent" },
+      sort: { zh: "排序", en: "Sort" },
+      item_type: { zh: "对象类型", en: "Item type" },
+      item_id: { zh: "对象 ID", en: "Item ID" },
+      tag_id: { zh: "标签 ID", en: "Tag ID" }
     };
     function stringify(value) {
       if (value === void 0 || value === null) return "";
@@ -18796,12 +18675,12 @@ var require_conflict_diff = __commonJS({
       return /(^|_)(at|time)$/i.test(key);
     }
     function formatValue(key, value, lang) {
-      if (value === void 0 || value === null || value === "") return "\u2014";
+      if (value === void 0 || value === null || value === "") return "—";
       if (isTimestampKey(key) && typeof value === "number" && value > 0) {
         var date = new Date(value);
         if (!isNaN(date.getTime())) return date.toLocaleString(lang === "en" ? "en-US" : "zh-CN");
       }
-      if (typeof value === "boolean") return lang === "en" ? value ? "yes" : "no" : value ? "\u662F" : "\u5426";
+      if (typeof value === "boolean") return lang === "en" ? value ? "yes" : "no" : value ? "是" : "否";
       return stringify(value);
     }
     function diffPayload(localRaw, serverRaw, lang) {
@@ -18820,8 +18699,8 @@ var require_conflict_diff = __commonJS({
         return {
           key,
           label: FIELD_LABELS[key] ? lang === "en" ? FIELD_LABELS[key].en : FIELD_LABELS[key].zh : key,
-          localText: local ? formatValue(key, left, lang) : "\u2014",
-          serverText: server ? formatValue(key, right, lang) : "\u2014",
+          localText: local ? formatValue(key, left, lang) : "—",
+          serverText: server ? formatValue(key, right, lang) : "—",
           same: stringify(left) === stringify(right)
         };
       });
@@ -18838,9 +18717,9 @@ var require_conflict_diff = __commonJS({
     }
     function kindLabel(kind, lang) {
       var en = lang === "en";
-      if (kind === "push") return en ? "local push rejected" : "\u672C\u673A\u63A8\u9001\u88AB\u62D2";
-      if (kind === "pull") return en ? "cloud newer on pull" : "\u62C9\u53D6\u65F6\u53D1\u73B0\u672C\u673A\u4E5F\u6539\u8FC7";
-      if (!kind) return en ? "unknown" : "\u672A\u77E5\u6765\u6E90";
+      if (kind === "push") return en ? "local push rejected" : "本机推送被拒";
+      if (kind === "pull") return en ? "cloud newer on pull" : "拉取时发现本机也改过";
+      if (!kind) return en ? "unknown" : "未知来源";
       return String(kind);
     }
     module2.exports = {
@@ -18885,8 +18764,8 @@ var require_sync_panel = __commonJS({
       return t("sync_mode_row");
     }
     function deltaCell(jsx2, t, delta, kind) {
-      var text = delta ? delta.inserted + "/" + delta.updated + "/" + delta.deleted : "\u2014";
-      var title = delta ? t("sync_added") + " " + delta.inserted + " \xB7 " + t("sync_updated") + " " + delta.updated + " \xB7 " + t("sync_deleted") + " " + delta.deleted : "";
+      var text = delta ? delta.inserted + "/" + delta.updated + "/" + delta.deleted : "—";
+      var title = delta ? t("sync_added") + " " + delta.inserted + " · " + t("sync_updated") + " " + delta.updated + " · " + t("sync_deleted") + " " + delta.deleted : "";
       if (delta && kind === "whole") title = t("sync_tree_delta") + (title ? "\n" + title : "");
       return jsx2.jsx("span", { className: "wb-sync-delta", title, children: text });
     }
@@ -18895,13 +18774,13 @@ var require_sync_panel = __commonJS({
       var rule = t(side ? "sync_" + side + "_" + kind + "_hint" : "sync_" + kind + "_hint");
       return jsx2.jsx("span", {
         className: "wb-sync-num " + kind + (n ? "" : " zero"),
-        title: rule + " " + (n === null ? "\u2014" : n),
-        children: n === null ? "\u2014" : String(n)
+        title: rule + " " + (n === null ? "—" : n),
+        children: n === null ? "—" : String(n)
       });
     }
     function deltaChips(jsx2, t, delta, kind, side) {
-      if (!delta) return jsx2.jsx("span", { className: "wb-sync-nums empty", children: "\u2014" });
-      var title = t("sync_added") + " " + delta.inserted + " \xB7 " + t("sync_updated") + " " + delta.updated + " \xB7 " + t("sync_deleted") + " " + delta.deleted;
+      if (!delta) return jsx2.jsx("span", { className: "wb-sync-nums empty", children: "—" });
+      var title = t("sync_added") + " " + delta.inserted + " · " + t("sync_updated") + " " + delta.updated + " · " + t("sync_deleted") + " " + delta.deleted;
       if (kind === "whole") title = t("sync_tree_delta") + "\n" + title;
       return jsx2.jsxs("span", { className: "wb-sync-nums", title, children: [
         numChip(jsx2, t, "ins", delta.inserted, side),
@@ -18976,12 +18855,12 @@ var require_sync_panel = __commonJS({
         var summary = diff.changed.length ? fill(t("conflict_diff_count"), { n: diff.changed.length, same: diff.same }) : t("conflict_same_all");
         var head = jsx2.jsxs("div", { className: "wb-conflict-head", children: [
           jsx2.jsxs("div", { className: "wb-conflict-main", children: [
-            jsx2.jsxs("div", { className: "wb-conflict-id", children: [jsx2.jsx("b", { children: c.table_name || "" }), " \xB7 ", c.row_id || ""] }),
+            jsx2.jsxs("div", { className: "wb-conflict-id", children: [jsx2.jsx("b", { children: c.table_name || "" }), " · ", c.row_id || ""] }),
             jsx2.jsxs("div", { className: "wb-conflict-meta", children: [
               jsx2.jsx("span", { className: "wb-conflict-kind", children: ConflictDiff.kindLabel(c.kind, props.lang) }),
               c.resolved_at ? jsx2.jsx("span", { className: "wb-conflict-done", children: t("conflict_auto_resolved") + " " + new Date(c.resolved_at).toLocaleString() }) : jsx2.jsx("span", { className: "wb-conflict-pending", children: t("conflict_pending") }),
-              c.local_updated_at ? " \xB7 " + t("conflict_local_time") + " " + new Date(c.local_updated_at).toLocaleString() : "",
-              c.server_updated_at ? " \xB7 " + t("conflict_server_time") + " " + new Date(c.server_updated_at).toLocaleString() : ""
+              c.local_updated_at ? " · " + t("conflict_local_time") + " " + new Date(c.local_updated_at).toLocaleString() : "",
+              c.server_updated_at ? " · " + t("conflict_server_time") + " " + new Date(c.server_updated_at).toLocaleString() : ""
             ] })
           ] }),
           jsx2.jsxs("div", { className: "wb-conflict-actions", children: [
@@ -19004,7 +18883,7 @@ var require_sync_panel = __commonJS({
             setOpen(!open);
           },
           children: [
-            jsx2.jsx("span", { className: "wb-conflict-caret", children: open ? "\u25BE" : "\u25B8" }),
+            jsx2.jsx("span", { className: "wb-conflict-caret", children: open ? "▾" : "▸" }),
             jsx2.jsx("span", { children: summary }),
             jsx2.jsx("span", { className: "wb-conflict-toggle-hint", children: open ? t("conflict_hide_diff") : t("conflict_show_diff") })
           ]
@@ -19051,8 +18930,8 @@ var require_sync_panel = __commonJS({
         startup_disabled: t("sync_skip_startup_disabled")
       }[schedule.skipped_reason];
       var head = schedule.enabled && schedule.next_run_at ? new Date(schedule.next_run_at).toLocaleTimeString() : t("sync_paused");
-      var text = head + " \xB7 " + fill(t("sync_every_minutes"), { n: schedule.interval_minutes || 1 });
-      return skipText ? text + " \xB7 " + skipText : text;
+      var text = head + " · " + fill(t("sync_every_minutes"), { n: schedule.interval_minutes || 1 });
+      return skipText ? text + " · " + skipText : text;
     }
     module2.exports = function createSyncPanel(react2, jsx2) {
       var Disclosure = createDisclosure(react2).Disclosure;
@@ -19107,7 +18986,7 @@ var require_sync_panel = __commonJS({
           var entry = row.progress;
           var open = rowOpen(row);
           var details = row.conflicts.length > 0 || !!(entry && entry.ok === false);
-          var state = !entry ? "\u2014" : entry.ok ? "\u2713 " + strategyLabel(t, entry) : "\u2717 " + (entry.error || "");
+          var state = !entry ? "—" : entry.ok ? "✓ " + strategyLabel(t, entry) : "✗ " + (entry.error || "");
           return jsx2.jsxs("div", { className: "wb-sync-trow" + (row.failed ? " fail" : "") + (row.conflicts.length ? " conflict" : ""), children: [
             jsx2.jsxs("div", { className: "wb-sync-tcells", children: [
               jsx2.jsx("span", { className: "wb-sync-tname", children: row.name }),
@@ -19137,12 +19016,12 @@ var require_sync_panel = __commonJS({
           jsx2.jsx("b", { children: t("sync_panel_title") }),
           jsx2.jsx("span", { className: "wb-hint", children: statusText }),
           pg ? jsx2.jsx("span", { className: "wb-sync-count", children: done + "/" + (pg.total || 0) }) : null,
-          jsx2.jsx("button", { type: "button", className: "wb-btn", disabled: props.syncing, onClick: props.onSync, children: props.syncing ? "\u2026" : t("sync_now") })
+          jsx2.jsx("button", { type: "button", className: "wb-btn", disabled: props.syncing, onClick: props.onSync, children: props.syncing ? "…" : t("sync_now") })
         ] });
         return jsx2.jsxs("div", { className: "wb-card wb-sync-panel", id: "wb-conflicts", children: [
           head,
           pg ? jsx2.jsx("div", { className: "wb-sync-bar", children: jsx2.jsx("span", { style: { width: pct + "%" } }) }) : null,
-          pg && pg.current ? jsx2.jsx("div", { className: "wb-hint wb-sync-current", children: t("sync_current_table") + "\uFF1A" + pg.current }) : null,
+          pg && pg.current ? jsx2.jsx("div", { className: "wb-hint wb-sync-current", children: t("sync_current_table") + "：" + pg.current }) : null,
           props.msg ? jsx2.jsx("div", { className: "wb-msg wb-sync-msg", children: props.msg }) : null,
           // 汇总：本机变更与云端变更各一组彩色数字，与下表两列的胶囊一一对应。
           // 与逐表行同一套映射：本机变更 = 引擎 remote（落到本机），云端变更 = 引擎 local（进云端）。
@@ -19157,7 +19036,7 @@ var require_sync_panel = __commonJS({
               totals ? jsx2.jsxs("span", { className: "wb-sync-sum-group", children: [
                 jsx2.jsx("span", { className: "wb-sync-sum-label", children: t("sync_col_cloud") }),
                 deltaChips(jsx2, t, totals.local, null, "cloud")
-              ] }) : jsx2.jsx("span", { children: "\u2014" })
+              ] }) : jsx2.jsx("span", { children: "—" })
             ] })
           }),
           // 口径写成可见的一行：两列按「变更落在哪一侧」读，逐项条件挂在列头的 title 上。
@@ -19181,7 +19060,7 @@ var require_sync_panel = __commonJS({
               return jsx2.jsxs("div", { className: "wb-sync-rowfail-item", title: String(it.error || ""), children: [
                 jsx2.jsx("b", { children: String(it.table || "") }),
                 jsx2.jsx("span", { className: "wb-sync-rowfail-id", children: "#" + String(it.row_id || "") }),
-                jsx2.jsx("span", { className: "wb-sync-rowfail-dir", children: "\u2192 " + t(it.phase === "push" ? "sync_col_cloud" : "sync_col_device") }),
+                jsx2.jsx("span", { className: "wb-sync-rowfail-dir", children: "→ " + t(it.phase === "push" ? "sync_col_cloud" : "sync_col_device") }),
                 jsx2.jsx("i", { children: String(it.error || "") })
               ] }, String(it.table) + "-" + String(it.row_id) + "-" + i);
             }) })
@@ -19213,7 +19092,7 @@ var require_sync_panel = __commonJS({
             // 不再是从表格掉回一串裸文本列表；它们全是 0/0/0，再铺三列数字只会更吵。
             children: jsx2.jsx("div", { className: "wb-sync-quiet", children: quietRows.map(function(row) {
               var entry = row.progress;
-              var state = !entry ? "\u2014" : entry.ok ? "\u2713 " + strategyLabel(t, entry) : "\u2717 " + (entry.error || t("sync_partial"));
+              var state = !entry ? "—" : entry.ok ? "✓ " + strategyLabel(t, entry) : "✗ " + (entry.error || t("sync_partial"));
               return jsx2.jsxs("div", { className: "wb-sync-quiet-item" + (entry && entry.ok === false ? " fail" : ""), title: state, children: [
                 jsx2.jsx("span", { className: "wb-sync-quiet-name", children: row.name }),
                 jsx2.jsx("span", { className: "wb-sync-quiet-state", children: state })
@@ -19277,7 +19156,7 @@ var require_account_wide = __commonJS({
       var SyncPanel = syncPanelFor(props.React, jsx2);
       function settingsCard() {
         return jsx2.jsxs("div", { className: "wb-card wb-sec", children: [
-          jsx2.jsx("span", { children: t("cloud_settings") + " \xB7 " + (m.pending || !m.mode ? t("cloud_connecting") : t("cloud_mode_" + m.mode)) + (m.offline ? " \xB7 " + t("cloud_offline") : "") }),
+          jsx2.jsx("span", { children: t("cloud_settings") + " · " + (m.pending || !m.mode ? t("cloud_connecting") : t("cloud_mode_" + m.mode)) + (m.offline ? " · " + t("cloud_offline") : "") }),
           jsx2.jsx("button", { type: "button", className: "wb-btn ghost", onClick: m.openConfig, children: t("cloud_open_config") })
         ] });
       }
@@ -19422,12 +19301,12 @@ var require_account_cards = __commonJS({
                 sub ? jsx2.jsx("span", { key: "sub", className: "wbh-row-sub", children: sub }) : null
               ] }),
               badge ? jsx2.jsx("span", { key: "badge", className: "wbh-badge", "data-tone": "warn", children: badge }) : null,
-              jsx2.jsx("span", { key: "arr", className: "wbh-arr", "aria-hidden": "true", children: "\u203A" })
+              jsx2.jsx("span", { key: "arr", className: "wbh-arr", "aria-hidden": "true", children: "›" })
             ]
           });
         }
         var loginText = m.pending ? t("cloud_connecting") : m.loggedIn ? m.mode === "private" ? t("cloud_mode_private") : t("logged_in_as") + (m.me && m.me.user ? " " + m.me.user.email : "") : t("not_logged_in");
-        var cloudText = (m.pending || !m.mode ? t("cloud_connecting") : t("cloud_mode_" + m.mode)) + (m.offline ? " \xB7 " + t("cloud_offline") : "");
+        var cloudText = (m.pending || !m.mode ? t("cloud_connecting") : t("cloud_mode_" + m.mode)) + (m.offline ? " · " + t("cloud_offline") : "");
         var lastSyncText = m.lastSync ? clockText(m.lastSync) : t("sync_never");
         var state = jsx2.jsxs("section", { key: "state", className: "wbh-card wbh-account-state", children: [
           jsx2.jsxs("div", { key: "head", className: "wbh-card-head", children: [
@@ -19453,7 +19332,7 @@ var require_account_cards = __commonJS({
         } else if (!m.loggedIn) {
           if (m.mode === "shared" && !m.offline) entries.push(entryCard("login", t("login") + " / " + t("signup"), t("not_logged_in"), null, m.openLogin));
         } else {
-          entries.push(entryCard("sync", t("sync_panel_title"), t("sync_last") + " \xB7 " + lastSyncText, m.conflictCount ? t("sync_conflicts") + " " + m.conflictCount : null, m.openSync));
+          entries.push(entryCard("sync", t("sync_panel_title"), t("sync_last") + " · " + lastSyncText, m.conflictCount ? t("sync_conflicts") + " " + m.conflictCount : null, m.openSync));
         }
         entries.push(entryCard("device", t("device_current"), m.device && m.device.device_name ? String(m.device.device_name) : t("device_local_hint"), null, m.openDevice));
         if (m.loggedIn) entries.push(entryCard("devices", t("device_list"), fill(t("device_list_count"), m.devices.length), null, m.openDevices));
@@ -19487,11 +19366,11 @@ var require_account_cards = __commonJS({
               }) : null,
               jsx2.jsxs("div", { key: "text", className: "wbh-top-text", children: [
                 jsx2.jsx("div", { key: "title", className: "wbh-top-title", children: t("tab_account") }),
-                jsx2.jsx("div", { key: "sub", className: "wbh-top-sub", children: loginText + " \xB7 " + lastSyncText })
+                jsx2.jsx("div", { key: "sub", className: "wbh-top-sub", children: loginText + " · " + lastSyncText })
               ] }),
               jsx2.jsxs("div", { key: "actions", className: "wbh-top-actions", children: [
-                jsx2.jsx("button", { key: "refresh", type: "button", className: "wbh-icon-btn", "aria-label": t("device_refresh"), onClick: m.refresh, children: "\u21BB" }),
-                jsx2.jsx("button", { key: "more", type: "button", className: "wbh-icon-btn", "aria-label": t("host_more"), onClick: openMenu, children: "\u22EF" })
+                jsx2.jsx("button", { key: "refresh", type: "button", className: "wbh-icon-btn", "aria-label": t("device_refresh"), onClick: m.refresh, children: "↻" }),
+                jsx2.jsx("button", { key: "more", type: "button", className: "wbh-icon-btn", "aria-label": t("host_more"), onClick: openMenu, children: "⋯" })
               ] })
             ] }),
             // 底条是 fixed：内容区留出它的高度，最后一张入口卡才不会被永久挡住。
@@ -19574,7 +19453,7 @@ var require_audit_wide = __commonJS({
           labeled("actor", jsx2.jsx(DS.Select, { className: "wb-select", "aria-label": t("audit_actor"), value: m.filters.actor, onChange: function(e) {
             m.field("actor", e.target.value);
           }, children: [
-            jsx2.jsx("option", { value: "", children: t("audit_all") + " \xB7 " + t("audit_actor") }),
+            jsx2.jsx("option", { value: "", children: t("audit_all") + " · " + t("audit_actor") }),
             ["agent", "ui", "sync"].map(function(v) {
               return jsx2.jsx("option", { value: v, children: v }, v);
             })
@@ -19582,7 +19461,7 @@ var require_audit_wide = __commonJS({
           labeled("ok", jsx2.jsx(DS.Select, { className: "wb-select", "aria-label": t("audit_ok"), value: m.filters.ok, onChange: function(e) {
             m.field("ok", e.target.value);
           }, children: [
-            jsx2.jsx("option", { value: "", children: t("audit_all") + " \xB7 " + t("audit_ok") }),
+            jsx2.jsx("option", { value: "", children: t("audit_all") + " · " + t("audit_ok") }),
             jsx2.jsx("option", { value: "true", children: t("audit_ok_only") }),
             jsx2.jsx("option", { value: "false", children: t("audit_fail_only") })
           ] })),
@@ -19595,22 +19474,22 @@ var require_audit_wide = __commonJS({
           labeled("until", jsx2.jsx("input", { className: "wb-input", type: "date", title: t("audit_until"), value: m.filters.until, onChange: function(e) {
             m.field("until", e.target.value);
           } })),
-          jsx2.jsx("button", { className: "wb-btn", type: "submit", disabled: m.busy, children: m.busy ? "\u2026" : t("audit_search") }),
+          jsx2.jsx("button", { className: "wb-btn", type: "submit", disabled: m.busy, children: m.busy ? "…" : t("audit_search") }),
           jsx2.jsx("button", { className: "wb-btn ghost", type: "button", disabled: m.busy, onClick: function() {
             m.load(m.page);
           }, children: t("audit_refresh") })
         ] }),
         jsx2.jsxs("div", { className: "wb-audit-summary", role: "status", "aria-live": "polite", children: [
-          jsx2.jsx("span", { children: (m.summary ? t("audit_active") + "\uFF1A" + m.summary : t("audit_all")) + " \xB7 " + (m.busy ? t("audit_loading") : m.err ? t("audit_load_failed") : t("audit_total") + " " + m.total) }),
+          jsx2.jsx("span", { children: (m.summary ? t("audit_active") + "：" + m.summary : t("audit_all")) + " · " + (m.busy ? t("audit_loading") : m.err ? t("audit_load_failed") : t("audit_total") + " " + m.total) }),
           m.active.length ? jsx2.jsx("button", { type: "button", className: "wb-btn ghost", onClick: m.clearFilters, children: t("audit_clear") }) : null
         ] }),
         m.err ? jsx2.jsx("div", { className: "wb-err", style: { marginTop: 10 }, children: m.err }) : null,
-        jsx2.jsx("div", { className: "wb-hint", style: { marginTop: 10 }, children: t("audit_reads_hint") + " \xB7 " + t("audit_retention") })
+        jsx2.jsx("div", { className: "wb-hint", style: { marginTop: 10 }, children: t("audit_reads_hint") + " · " + t("audit_retention") })
       ] });
       var tableCard = jsx2.jsxs("div", { className: "wb-card", children: [
         jsx2.jsxs("div", { className: "wb-sec", children: [
           jsx2.jsx("h3", { children: t("tab_audit") }),
-          jsx2.jsx("span", { className: "wb-hint", children: (m.busy ? t("audit_loading") : m.err ? t("audit_load_failed") : t("audit_total") + " " + m.total) + " \xB7 " + m.page + " / " + m.totalPages + " " + t("audit_page") })
+          jsx2.jsx("span", { className: "wb-hint", children: (m.busy ? t("audit_loading") : m.err ? t("audit_load_failed") : t("audit_total") + " " + m.total) + " · " + m.page + " / " + m.totalPages + " " + t("audit_page") })
         ] }),
         m.records.length ? jsx2.jsx("div", { style: { overflowX: "auto" }, children: jsx2.jsxs("table", { className: "wb-audit-table", children: [
           jsx2.jsx("thead", { children: jsx2.jsxs("tr", { children: [
@@ -19641,8 +19520,8 @@ var require_audit_wide = __commonJS({
                   jsx2.jsx("td", { className: "wb-audit-mono", children: m.fmtTime(r.at) }),
                   jsx2.jsx("td", { children: jsx2.jsx("span", { className: "wb-badge", children: r.actor }) }),
                   jsx2.jsx("td", { className: "wb-audit-mono", children: r.action }),
-                  jsx2.jsx("td", { children: r.ok ? jsx2.jsx("span", { className: "wb-audit-ok", children: "\u2713" }) : jsx2.jsx("span", { className: "wb-audit-fail", children: "\u2717" }) }),
-                  jsx2.jsx("td", { className: "wb-audit-mono wb-audit-dim", children: r.target || "\u2014" }),
+                  jsx2.jsx("td", { children: r.ok ? jsx2.jsx("span", { className: "wb-audit-ok", children: "✓" }) : jsx2.jsx("span", { className: "wb-audit-fail", children: "✗" }) }),
+                  jsx2.jsx("td", { className: "wb-audit-mono wb-audit-dim", children: r.target || "—" }),
                   jsx2.jsx("td", { className: "wb-audit-dim", children: (r.durationMs || 0) + " ms" })
                 ]
               }),
@@ -19652,7 +19531,7 @@ var require_audit_wide = __commonJS({
                   jsx2.jsx("div", { className: "wb-audit-pre", children: r.error })
                 ] }) : null,
                 jsx2.jsxs("div", { children: [
-                  jsx2.jsx("div", { className: "wb-audit-dim", children: t("audit_detail") + " \xB7 id=" + r.id }),
+                  jsx2.jsx("div", { className: "wb-audit-dim", children: t("audit_detail") + " · id=" + r.id }),
                   jsx2.jsx("div", { className: "wb-audit-pre", children: m.shortJson(r.args, 1200) || "{}" }),
                   r.result ? jsx2.jsx("div", { className: "wb-audit-pre", children: m.shortJson(r.result, 1200) }) : null
                 ] })
@@ -19718,7 +19597,7 @@ var require_audit_cards = __commonJS({
             "data-tone": record.ok ? "ok" : "danger",
             children: record.ok ? t("audit_result_ok") : t("audit_result_fail")
           });
-          var sub = [m.fmtTime(record.at), record.actor, record.target || t("audit_no_target")].filter(Boolean).join(" \xB7 ");
+          var sub = [m.fmtTime(record.at), record.actor, record.target || t("audit_no_target")].filter(Boolean).join(" · ");
           return jsx2.jsxs("button", {
             key: record.id,
             type: "button",
@@ -19734,7 +19613,7 @@ var require_audit_cards = __commonJS({
                 jsx2.jsx("span", { key: "sub", className: "wbh-row-sub", children: sub })
               ] }),
               badge,
-              jsx2.jsx("span", { key: "arr", className: "wbh-arr", "aria-hidden": "true", children: "\u203A" })
+              jsx2.jsx("span", { key: "arr", className: "wbh-arr", "aria-hidden": "true", children: "›" })
             ]
           });
         }
@@ -19784,7 +19663,7 @@ var require_audit_cards = __commonJS({
             className: "wbh-hint",
             role: "status",
             "aria-live": "polite",
-            children: (m.busy ? t("audit_loading") : t("audit_total") + " " + m.total) + " \xB7 " + m.page + " / " + m.totalPages
+            children: (m.busy ? t("audit_loading") : t("audit_total") + " " + m.total) + " · " + m.page + " / " + m.totalPages
           }),
           jsx2.jsx("button", {
             key: "next",
@@ -19838,7 +19717,7 @@ var require_audit_cards = __commonJS({
                   "data-wb-action": "audit-open-filters",
                   "aria-expanded": false,
                   onClick: m.openFilters,
-                  children: m.active.length ? String(m.active.length) : "\u2630"
+                  children: m.active.length ? String(m.active.length) : "☰"
                 }),
                 jsx2.jsx("button", {
                   key: "refresh",
@@ -19849,7 +19728,7 @@ var require_audit_cards = __commonJS({
                   onClick: function() {
                     m.load(m.page);
                   },
-                  children: "\u21BB"
+                  children: "↻"
                 })
               ] })
             ] }),
@@ -19860,7 +19739,7 @@ var require_audit_cards = __commonJS({
               React,
               maxVisible: 2,
               actions: [
-                { key: "filters", label: m.active.length ? t("audit_filters") + " \xB7 " + m.active.length : t("audit_filters"), primary: true, onClick: m.openFilters },
+                { key: "filters", label: m.active.length ? t("audit_filters") + " · " + m.active.length : t("audit_filters"), primary: true, onClick: m.openFilters },
                 { key: "refresh", label: t("audit_refresh"), onClick: function() {
                   m.load(m.page);
                 } }
@@ -19934,7 +19813,7 @@ var require_actions_cards = __commonJS({
                 jsx2.jsx("span", { key: "sub", className: "wbh-row-sub", children: action.description || action.domain })
               ] }),
               jsx2.jsx("span", { key: "badge", className: "wbh-badge", children: t("action_origins") + " " + origins.length + "/" + declared.length }),
-              jsx2.jsx("span", { key: "arr", className: "wbh-arr", "aria-hidden": "true", children: "\u203A" })
+              jsx2.jsx("span", { key: "arr", className: "wbh-arr", "aria-hidden": "true", children: "›" })
             ]
           });
         }
@@ -19987,7 +19866,7 @@ var require_actions_cards = __commonJS({
               }) : null,
               jsx2.jsxs("div", { key: "text", className: "wbh-top-text", children: [
                 jsx2.jsx("div", { key: "title", className: "wbh-top-title", children: t("tab_actions") }),
-                jsx2.jsx("div", { key: "sub", className: "wbh-top-sub", children: domainsLabel + " \xB7 " + m.fill(t("action_count"), m.actions.length) })
+                jsx2.jsx("div", { key: "sub", className: "wbh-top-sub", children: domainsLabel + " · " + m.fill(t("action_count"), m.actions.length) })
               ] }),
               jsx2.jsxs("div", { key: "actions", className: "wbh-top-actions", children: [
                 jsx2.jsx("button", {
@@ -19998,7 +19877,7 @@ var require_actions_cards = __commonJS({
                   "aria-label": t("action_domains"),
                   title: domainsLabel,
                   onClick: m.openDomains,
-                  children: "\u2304"
+                  children: "⌄"
                 }),
                 jsx2.jsx("button", {
                   key: "refresh",
@@ -20006,7 +19885,7 @@ var require_actions_cards = __commonJS({
                   className: "wbh-icon-btn",
                   "aria-label": t("audit_refresh"),
                   onClick: m.reload,
-                  children: "\u21BB"
+                  children: "↻"
                 })
               ] })
             ] }),
@@ -20709,7 +20588,7 @@ var require_backup_tab = __commonJS({
           if (x.embedded) return t("backup_table_embedded_hint");
           return "";
         }
-        var CLEAR_PHRASE = "\u6E05\u7A7A\u5168\u90E8\u6570\u636E";
+        var CLEAR_PHRASE = "清空全部数据";
         var clearArmed = clearPhrase.trim() === CLEAR_PHRASE;
         function doClear() {
           if (!clearArmed || busy) return;
@@ -20799,7 +20678,7 @@ var require_backup_tab = __commonJS({
               }).length });
             });
           }).catch(function(e) {
-            setMsg({ kind: "err", text: t("backup_export_failed") + "\uFF1A" + String(e && e.message || e) });
+            setMsg({ kind: "err", text: t("backup_export_failed") + "：" + String(e && e.message || e) });
           }).then(function() {
             setBusy("");
           });
@@ -20834,7 +20713,7 @@ var require_backup_tab = __commonJS({
           }).catch(function(e) {
             var text = String(e && e.message || e);
             if (/非持久表|临时表/.test(text)) text = t("backup_import_reject");
-            setMsg({ kind: "err", text: t("backup_import_failed") + "\uFF1A" + text });
+            setMsg({ kind: "err", text: t("backup_import_failed") + "：" + text });
           }).then(function() {
             setBusy("");
           });
@@ -20854,7 +20733,7 @@ var require_backup_tab = __commonJS({
           var caps = [];
           if (a.backup && a.backup.export) caps.push(t("backup_cap_export"));
           if (a.backup && a.backup.import) caps.push(t("backup_cap_import"));
-          return caps.join(" \xB7 ");
+          return caps.join(" · ");
         }
         return jsx2.jsxs("div", { className: "wb-backup", children: [
           jsx2.jsxs("div", { className: "wb-card wb-backup-overview", children: [
@@ -20980,7 +20859,7 @@ var require_backup_tab = __commonJS({
                     children: [
                       jsx2.jsxs("span", { className: "wb-backup-format-head", children: [
                         jsx2.jsx("span", { className: "wb-backup-format-name", children: t(f.name) }),
-                        on ? jsx2.jsx("span", { className: "wb-backup-format-check", children: "\u2713" }) : null
+                        on ? jsx2.jsx("span", { className: "wb-backup-format-check", children: "✓" }) : null
                       ] }),
                       jsx2.jsx("span", { className: "wb-backup-format-desc", children: t(f.hint) })
                     ]
@@ -20996,12 +20875,12 @@ var require_backup_tab = __commonJS({
                 jsx2.jsx("div", { className: "wb-sec", children: jsx2.jsx("h3", { children: t("backup_import_title") }) }),
                 jsx2.jsxs("p", { className: "wb-backup-note", children: [
                   t("backup_dup_policy"),
-                  " \xB7 ",
+                  " · ",
                   policyLabel("newest"),
                   backupable.filter(function(x) {
                     return policyOf(x.ref) !== "newest";
                   }).map(function(x) {
-                    return jsx2.jsx("span", { children: " \xB7 " + x.moduleTitle + " / " + x.label + "\uFF1A" + policyLabel(policyOf(x.ref)) }, x.ref);
+                    return jsx2.jsx("span", { children: " · " + x.moduleTitle + " / " + x.label + "：" + policyLabel(policyOf(x.ref)) }, x.ref);
                   })
                 ] }),
                 jsx2.jsxs("label", {
@@ -21033,12 +20912,12 @@ var require_backup_tab = __commonJS({
             ] }),
             jsx2.jsxs("div", { className: "wb-backup-file-line", children: [
               jsx2.jsx("span", { className: "wb-backup-file-name", children: exported.filename }),
-              jsx2.jsx("span", { className: "wb-backup-meta", children: Math.max(1, Math.round(exported.size / 1024)) + " KB \xB7 " + exported.rows.length + " " + t("backup_table_unit") })
+              jsx2.jsx("span", { className: "wb-backup-meta", children: Math.max(1, Math.round(exported.size / 1024)) + " KB · " + exported.rows.length + " " + t("backup_table_unit") })
             ] }),
             jsx2.jsx("div", { className: "wb-backup-stack", children: exported.rows.map(function(a) {
               return jsx2.jsxs("div", { className: "wb-backup-result-row", children: [
                 jsx2.jsx("span", { className: "wb-backup-table", children: a.table }),
-                jsx2.jsxs("span", { className: "wb-backup-meta", children: [a.name + " \xB7 ", a.module, jsx2.jsx("span", { className: "wb-badge", children: "v" + (a.version || "?") })] })
+                jsx2.jsxs("span", { className: "wb-backup-meta", children: [a.name + " · ", a.module, jsx2.jsx("span", { className: "wb-badge", children: "v" + (a.version || "?") })] })
               ] }, a.id);
             }) })
           ] }) : null,
@@ -21047,17 +20926,17 @@ var require_backup_tab = __commonJS({
               jsx2.jsx("h3", { children: t("backup_import_result") }),
               jsx2.jsxs("span", { className: "wb-hint", children: [
                 t("backup_summary"),
-                "\uFF1A",
-                t("backup_ok") + " " + report.summary.ok + " \xB7 ",
-                t("backup_partial") + " " + report.summary.partial + " \xB7 ",
-                t("backup_failed") + " " + report.summary.failed + " \xB7 ",
+                "：",
+                t("backup_ok") + " " + report.summary.ok + " · ",
+                t("backup_partial") + " " + report.summary.partial + " · ",
+                t("backup_failed") + " " + report.summary.failed + " · ",
                 t("backup_skipped") + " " + report.summary.skipped
               ] })
             ] }),
             jsx2.jsxs("div", { className: "wb-backup-meta", children: [
-              t("backup_exported_at") + "\uFF1A" + (report.exportedAt || "?"),
-              " \xB7 " + t("backup_shell_version") + "\uFF1A" + (report.shellVersion || "?"),
-              " \xB7 " + t("backup_format") + "\uFF1Av" + report.formatVersion
+              t("backup_exported_at") + "：" + (report.exportedAt || "?"),
+              " · " + t("backup_shell_version") + "：" + (report.shellVersion || "?"),
+              " · " + t("backup_format") + "：v" + report.formatVersion
             ] }),
             jsx2.jsx("div", { className: "wb-backup-table-wrap", children: jsx2.jsx("table", { className: "wb-backup-table", children: [
               jsx2.jsxs("thead", { children: [
@@ -21077,7 +20956,7 @@ var require_backup_tab = __commonJS({
                     jsx2.jsx("div", { children: pickTitle2(r.title, props && props.lang || "zh") || r.id }),
                     r.message ? jsx2.jsx("div", { className: "wb-backup-meta", children: r.message }) : null
                   ] }),
-                  jsx2.jsx("td", { className: "wb-backup-meta", children: (r.tables || []).join(" \xB7 ") || "\u2014" }),
+                  jsx2.jsx("td", { className: "wb-backup-meta", children: (r.tables || []).join(" · ") || "—" }),
                   jsx2.jsx("td", { children: jsx2.jsx("span", { className: "wb-backup-status " + r.status, children: statusLabel(r.status) }) }),
                   jsx2.jsx("td", { className: "wb-backup-meta", children: policyLabel(r.policy) }),
                   jsx2.jsx("td", { className: "num", children: r.imported || 0 }),
@@ -21101,7 +20980,7 @@ var require_backup_tab = __commonJS({
             ] }),
             clearDone ? jsx2.jsxs("div", { className: "wb-danger-done", role: "status", "aria-live": "polite", children: [
               jsx2.jsxs("div", { className: "wb-danger-done-text", children: [
-                t("clear_done") + "\uFF1A" + t("clear_done_counts").replace("{tables}", String(clearDone.tables || 0)).replace("{rows}", String(clearDone.rows || 0))
+                t("clear_done") + "：" + t("clear_done_counts").replace("{tables}", String(clearDone.tables || 0)).replace("{rows}", String(clearDone.rows || 0))
               ] }),
               jsx2.jsx("div", { className: "wb-danger-done-sub", children: t("clear_done_sub") }),
               jsx2.jsx("button", { type: "button", className: "wb-btn", onClick: function() {
@@ -22882,7 +22761,7 @@ var require_rule_editor = __commonJS({
             "aria-label": props.t("common.close"),
             disabled: !!props.submitting,
             onClick: props.onClose
-          }, props.icon ? props.icon("x", 15) : "\xD7")
+          }, props.icon ? props.icon("x", 15) : "×")
         );
       },
       // 有未保存改动时要先问一次，所以关掉「点遮罩直接关」的默认行为，交给 close()。
@@ -23556,7 +23435,7 @@ var require_rules = __commonJS({
       }
       var state = r.originState || "active";
       var kind = state === "active" ? "info" : state === "updated" ? "warn" : "error";
-      var label = t("rules.origin.plugin") + (r.ownerDomain ? " \xB7 " + shortDomain(r.ownerDomain) : "");
+      var label = t("rules.origin.plugin") + (r.ownerDomain ? " · " + shortDomain(r.ownerDomain) : "");
       var pill = h2(C2.Pill, { h: h2, kind }, label);
       if (state === "active") return pill;
       return h2(
@@ -23582,7 +23461,7 @@ var require_rules = __commonJS({
         h2(
           "div",
           { className: "wba-inline" },
-          props.noActions ? h2(C.Btn, { h: h2, kind: "primary", onClick: props.onSettings }, t("rules.empty.noActionCta")) : h2(C.Btn, { h: h2, kind: "primary", onClick: props.onNew }, icons.label("plus", t("common.createShort"), { short: true }))
+          props.noActions ? null : h2(C.Btn, { h: h2, kind: "primary", onClick: props.onNew }, icons.label("plus", t("common.createShort"), { short: true }))
         ),
         h2("p", { className: "wba-empty-body" }, props.noActions ? t("rules.empty.noActionHint") : t("rules.empty.backup"))
       );
@@ -23627,7 +23506,7 @@ var require_rules = __commonJS({
           "span",
           { className: "wba-inline" },
           h2("code", { className: "wba-ellipsis", title: r.actionName }, r.actionName),
-          props.allowed.indexOf(r.actionName) === -1 ? h2(C.Pill, { h: h2, kind: "warn" }, t("rules.actionDisabled")) : null
+          props.allowed.length > 0 && props.allowed.indexOf(r.actionName) === -1 ? h2(C.Pill, { h: h2, kind: "warn" }, t("rules.actionDisabled")) : null
         )),
         h2("td", null, agentRule ? h2(C.Pill, { h: h2, kind: r.scheduleMissing ? "error" : scheduleKind(r.scheduleStatus) }, t("rules.schedule." + (r.scheduleMissing ? "missing" : r.scheduleStatus || "paused"))) : h2(C.Pill, { h: h2, kind: r.enabled ? "ok" : "" }, r.enabled ? t("rules.status.on") : t("rules.status.off"))),
         h2("td", { className: "wba-nowrap" }, agentRule ? h2("span", null, deliveredAt ? C.fmtTime(deliveredAt, props.lang) : t("common.none")) : h2(
@@ -23641,19 +23520,19 @@ var require_rules = __commonJS({
           { className: "wba-actions" },
           agentRule ? h2("button", { type: "button", className: "wba-icon-btn", title: t("rules.history"), onClick: function() {
             props.onHistory(r);
-          } }, icon ? icon("send", 14) : "\u2709") : null,
+          } }, icon ? icon("send", 14) : "✉") : null,
           h2("button", { type: "button", className: "wba-icon-btn", title: t("common.run"), disabled: props.runningId === r.id || agentRule && r.scheduleMissing, onClick: function() {
             props.onRun(r);
-          } }, icon ? icon("play", 14) : "\u25B6"),
+          } }, icon ? icon("play", 14) : "▶"),
           builtin ? null : h2("button", { type: "button", className: "wba-icon-btn", title: t("common.edit"), onClick: function() {
             props.onEdit(r);
-          } }, icon ? icon("pencil", 14) : "\u270E"),
+          } }, icon ? icon("pencil", 14) : "✎"),
           h2("button", { type: "button", className: "wba-icon-btn", title: r.enabled ? t("common.disable") : t("common.enable"), onClick: function() {
             props.onToggle(r);
-          } }, icon ? icon(r.enabled ? "power-off" : "power", 14) : "\u23FB"),
-          builtin ? h2("span", { className: "wba-icon-btn", title: t("rules.builtinLocked") }, icon ? icon("lock", 14) : "\u{1F512}") : h2("button", { type: "button", className: "wba-icon-btn danger", title: t("common.delete"), onClick: function() {
+          } }, icon ? icon(r.enabled ? "power-off" : "power", 14) : "⏻"),
+          builtin ? h2("span", { className: "wba-icon-btn", title: t("rules.builtinLocked") }, icon ? icon("lock", 14) : "🔒") : h2("button", { type: "button", className: "wba-icon-btn danger", title: t("common.delete"), onClick: function() {
             props.onDelete(r);
-          } }, icon ? icon("trash-2", 14) : "\u{1F5D1}")
+          } }, icon ? icon("trash-2", 14) : "🗑")
         ))
       );
     }
@@ -24012,8 +23891,8 @@ var require_rules = __commonJS({
         h2(
           "div",
           { className: "wba-modal-head" },
-          h2("h3", null, t("hist.title") + " \xB7 " + rule.name),
-          h2("button", { type: "button", className: "wba-icon-btn", title: t("common.close"), onClick: props.onClose }, icon ? icon("x", 15) : "\xD7")
+          h2("h3", null, t("hist.title") + " · " + rule.name),
+          h2("button", { type: "button", className: "wba-icon-btn", title: t("common.close"), onClick: props.onClose }, icon ? icon("x", 15) : "×")
         ),
         h2(
           "div",
@@ -24066,7 +23945,7 @@ var require_runs = __commonJS({
     var C = require_common();
     var LIMIT = 200;
     function cost(run) {
-      if (!run || !run.finishedAt) return "\u2014";
+      if (!run || !run.finishedAt) return "—";
       var ms = Math.max(0, Number(run.finishedAt) - Number(run.startedAt));
       return ms < 1e3 ? ms + "ms" : (ms / 1e3).toFixed(1) + "s";
     }
@@ -24087,7 +23966,7 @@ var require_runs = __commonJS({
     }
     function summary(run) {
       var text = run.error ? run.error : asText(run.result);
-      return String(text).replace(/\s+/g, " ").slice(0, 80) || "\u2014";
+      return String(text).replace(/\s+/g, " ").slice(0, 80) || "—";
     }
     function RunsBody(props) {
       var h2 = props.h;
@@ -24185,7 +24064,7 @@ var require_runs = __commonJS({
                       props.ruleOrigin && props.ruleOrigin(r.ruleId) === "plugin" ? h2(C.Pill, { h: h2, kind: "info" }, t("runs.origin.plugin")) : null
                     )
                   ),
-                  h2("td", { className: "wba-nowrap" }, r.trigger ? t("trigger." + r.trigger) || r.trigger : "\u2014"),
+                  h2("td", { className: "wba-nowrap" }, r.trigger ? t("trigger." + r.trigger) || r.trigger : "—"),
                   h2("td", { className: "wba-nowrap" }, C.fmtTime(r.startedAt, props.lang)),
                   h2("td", { className: "wba-nowrap" }, cost(r)),
                   h2("td", null, h2("span", { className: "wba-ellipsis", title: r.error || summary(r) }, summary(r)))
@@ -24203,18 +24082,18 @@ var require_runs = __commonJS({
                       h2("b", null, t("runs.detail.id")),
                       h2("code", null, r.id),
                       h2("b", null, t("runs.detail.trigger")),
-                      h2("span", null, r.trigger ? t("trigger." + r.trigger) || r.trigger : "\u2014"),
+                      h2("span", null, r.trigger ? t("trigger." + r.trigger) || r.trigger : "—"),
                       h2("b", null, t("runs.detail.start")),
                       h2("span", null, C.fmtTime(r.startedAt, props.lang)),
                       h2("b", null, t("runs.detail.finish")),
-                      h2("span", null, r.finishedAt ? C.fmtTime(r.finishedAt, props.lang) : "\u2014"),
+                      h2("span", null, r.finishedAt ? C.fmtTime(r.finishedAt, props.lang) : "—"),
                       h2("b", null, t("runs.detail.cost")),
                       h2("span", null, cost(r)),
                       h2("b", null, t("runs.detail.error")),
                       h2("span", { className: r.error ? "wba-err-text" : "" }, r.error || t("runs.detail.noError"))
                     ),
                     h2("p", { className: "wba-section-title" }, t("runs.detail.result")),
-                    h2("pre", { className: "wba-pre" }, asText(r.result) || "\u2014")
+                    h2("pre", { className: "wba-pre" }, asText(r.result) || "—")
                   )
                 ) : null
               ];
@@ -24299,165 +24178,11 @@ var require_runs = __commonJS({
   }
 });
 
-// packages/shell/client/automation/action-picker.cjs
-var require_action_picker = __commonJS({
-  "packages/shell/client/automation/action-picker.cjs"(exports2, module2) {
-    "use strict";
-    var C = require_common();
-    var DENIED = /^(vault|automation|audit)\.|\.(delete|backup)$/i;
-    var NAME = /^[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*){1,2}$/;
-    function filterCatalog(items, q) {
-      var text = String(q || "").trim().toLowerCase();
-      if (!text) return items || [];
-      return (items || []).filter(function(row) {
-        return String(row.name).toLowerCase().indexOf(text) !== -1 || String(row.domain || "").toLowerCase().indexOf(text) !== -1 || String(row.description || "").toLowerCase().indexOf(text) !== -1;
-      });
-    }
-    function groupByDomain(items) {
-      var order = [];
-      var map = {};
-      (items || []).forEach(function(row) {
-        var key = String(row.domain || "other");
-        if (!map[key]) {
-          map[key] = [];
-          order.push(key);
-        }
-        map[key].push(row);
-      });
-      return order.map(function(key) {
-        return { domain: key, items: map[key] };
-      });
-    }
-    function ActionPicker(props) {
-      var h2 = props.h;
-      var t = props.t;
-      var icon = props.icon;
-      var React = props.React;
-      var qS = React.useState("");
-      var manualS = React.useState("");
-      var items = props.items || [];
-      var selected = props.selected || [];
-      var loading = Boolean(props.loading);
-      var error = props.error || "";
-      var rows = filterCatalog(items, qS[0]);
-      var groups = groupByDomain(rows);
-      var known = {};
-      items.forEach(function(row) {
-        known[row.name] = true;
-      });
-      var extra = selected.filter(function(name) {
-        return !known[name];
-      });
-      if (extra.length) groups.push({ domain: "__extra", items: extra.map(function(name) {
-        return { name, domain: "", description: "" };
-      }) });
-      function has(name) {
-        return selected.indexOf(name) !== -1;
-      }
-      function toggle(name, on) {
-        var next = selected.filter(function(x) {
-          return x !== name;
-        });
-        if (on) next.push(name);
-        next.sort();
-        props.onChange(next);
-      }
-      function addManual() {
-        var name = manualS[0].trim();
-        if (!name) return;
-        if (!NAME.test(name) || DENIED.test(name)) {
-          manualS[1](name);
-          return;
-        }
-        if (!has(name)) toggle(name, true);
-        manualS[1]("");
-      }
-      var manualBad = manualS[0].trim() ? !NAME.test(manualS[0].trim()) || DENIED.test(manualS[0].trim()) : false;
-      return h2(
-        "div",
-        { className: "wba-panel" },
-        h2(
-          "div",
-          { className: "wba-panel-h" },
-          h2("p", { className: "wba-panel-title" }, t("config.allowed.title")),
-          icon ? h2("span", { className: "wba-card-ico" }, icon("list-checks", 16)) : null
-        ),
-        h2("p", { className: "wba-sub" }, t("config.allowed.hint")),
-        h2(
-          "div",
-          { className: "wba-inline" },
-          h2(
-            "label",
-            { className: "wba-field wba-grow" },
-            h2("span", { className: "wba-label" }, t("common.search")),
-            h2("input", {
-              className: "wba-input",
-              type: "search",
-              value: qS[0],
-              placeholder: t("config.allowed.search"),
-              "aria-label": t("config.allowed.search"),
-              onChange: function(e) {
-                qS[1](e.target.value);
-              }
-            })
-          ),
-          h2("span", { className: "wba-hint" }, t("config.allowed.selected", { n: selected.length })),
-          h2(C.Btn, { h: h2, disabled: !selected.length, onClick: function() {
-            props.onChange([]);
-          } }, t("common.clear"))
-        ),
-        error ? h2(C.Notice, { h: h2, kind: "error", text: error }) : null,
-        loading ? h2("div", { className: "wba-skel" }) : groups.length === 0 ? h2("p", { className: "wba-hint" }, t("config.allowed.empty")) : h2("div", { className: "wba-picker" }, groups.map(function(group) {
-          return h2(
-            "div",
-            { key: group.domain, className: "wba-picker-group" },
-            h2("p", { className: "wba-picker-domain" }, group.domain === "__extra" ? t("config.allowed.extra") : group.domain),
-            group.items.map(function(row) {
-              return h2(
-                "label",
-                { key: row.name, className: "wba-check wba-picker-row", title: row.description || row.name },
-                h2("input", { type: "checkbox", checked: has(row.name), onChange: function(e) {
-                  toggle(row.name, e.target.checked);
-                } }),
-                h2("code", null, row.name),
-                row.description ? h2("span", { className: "wba-hint wba-ellipsis" }, row.description) : null
-              );
-            })
-          );
-        })),
-        h2(
-          "div",
-          { className: "wba-inline" },
-          h2(
-            "label",
-            { className: "wba-field wba-grow" },
-            h2("span", { className: "wba-label" }, t("config.allowed.manual")),
-            h2("input", {
-              className: "wba-input" + (manualBad ? " err" : ""),
-              value: manualS[0],
-              placeholder: "namespace.action",
-              "aria-label": t("config.allowed.manual"),
-              onChange: function(e) {
-                manualS[1](e.target.value);
-              }
-            })
-          ),
-          h2(C.Btn, { h: h2, disabled: !manualS[0].trim() || manualBad, onClick: addManual }, t("config.allowed.add"))
-        ),
-        manualBad ? h2("span", { className: "wba-err-text" }, t("config.allowed.invalid")) : null,
-        h2("p", { className: "wba-hint" }, t("config.allowed.deniedNote"))
-      );
-    }
-    module2.exports = { ActionPicker, filterCatalog, groupByDomain };
-  }
-});
-
 // packages/shell/client/automation/config.cjs
 var require_config = __commonJS({
   "packages/shell/client/automation/config.cjs"(exports2, module2) {
     "use strict";
     var C = require_common();
-    var picker = require_action_picker();
     var NF = require_number_field();
     var SW = require_switch();
     var CONSTRAINTS = ["strategy", "concurrency", "event", "condition", "backup", "safety"];
@@ -24466,7 +24191,6 @@ var require_config = __commonJS({
       var t = props.t;
       var icon = props.icon;
       var form = props.form || {};
-      var catalog = props.catalog || { items: [], error: "", loading: false };
       return h2(
         "div",
         { className: "wba-stack" },
@@ -24539,7 +24263,7 @@ var require_config = __commonJS({
               kind: "primary",
               disabled: props.busy || !props.dirty,
               onClick: function() {
-                props.onSave({ maxRules: Number(form.maxRules), perHour: Number(form.perHour), allowedActions: form.allowedActions || [], pollInTimeline: form.pollInTimeline === true });
+                props.onSave({ maxRules: Number(form.maxRules), perHour: Number(form.perHour), pollInTimeline: form.pollInTimeline === true });
               }
             }, props.busy ? t("common.loading") : t("common.save")),
             props.dirty ? null : h2("span", { className: "wba-hint" }, t("config.limit.unchanged"))
@@ -24554,20 +24278,7 @@ var require_config = __commonJS({
           h2("ul", { className: "wba-list" }, CONSTRAINTS.map(function(k) {
             return h2("li", { key: k }, t("config.c." + k));
           }))
-        ),
-        h2(picker.ActionPicker, {
-          h: h2,
-          t,
-          icon,
-          React: props.React,
-          items: catalog.items,
-          error: catalog.error,
-          loading: catalog.loading,
-          selected: form.allowedActions || [],
-          onChange: function(list) {
-            props.onChange("allowedActions", list);
-          }
-        })
+        )
       );
     }
     module2.exports = function ConfigView(props) {
@@ -24577,7 +24288,6 @@ var require_config = __commonJS({
       var lang = props.lang === "en" ? "en" : "zh";
       var t = props.t;
       var cfg = C.useLoad(React, api, "host.automation.configGet", {}, []);
-      var catalog = C.useLoad(React, api, "host.automation.actionCatalog", {}, []);
       var formS = React.useState(null);
       var busyS = React.useState(false);
       var msgS = React.useState(null);
@@ -24587,14 +24297,13 @@ var require_config = __commonJS({
           formS[1]({
             maxRules: String(cfg.data.maxRules),
             perHour: String(cfg.data.perHour),
-            allowedActions: (cfg.data.allowedActions || []).slice(),
             pollInTimeline: cfg.data.pollInTimeline === true
           });
         }
       }, [cfg.data]);
-      var form = formS[0] || { maxRules: "", perHour: "", allowedActions: [], pollInTimeline: false };
+      var form = formS[0] || { maxRules: "", perHour: "", pollInTimeline: false };
       var base = cfg.data || {};
-      var dirty = String(form.maxRules) !== String(base.maxRules) || String(form.perHour) !== String(base.perHour) || (form.allowedActions || []).join(",") !== (base.allowedActions || []).join(",") || form.pollInTimeline === true !== (base.pollInTimeline === true);
+      var dirty = String(form.maxRules) !== String(base.maxRules) || String(form.perHour) !== String(base.perHour) || form.pollInTimeline === true !== (base.pollInTimeline === true);
       function save(payload) {
         busyS[1](true);
         msgS[1](null);
@@ -24625,7 +24334,6 @@ var require_config = __commonJS({
             { className: "wba-row" },
             h2(C.Btn, { h: h2, onClick: function() {
               cfg.refresh();
-              catalog.refresh();
             } }, t("common.refresh"))
           )
         ),
@@ -24641,7 +24349,6 @@ var require_config = __commonJS({
           busy: busyS[0],
           dirty,
           saved: savedS[0],
-          catalog: { items: catalog.data && catalog.data.items || [], error: catalog.data && catalog.data.error || (catalog.error || ""), loading: catalog.loading && !catalog.data },
           onChange: function(k, v) {
             formS[1](Object.assign({}, form, { [k]: v }));
           },
@@ -24663,7 +24370,6 @@ var require_narrow_config = __commonJS({
     var SB = require_sticky_bar();
     var NF = require_number_field();
     var SW = require_switch();
-    var AP = require_action_picker();
     var D = require_disclosure().createDisclosure(React);
     function ConfigTab(ctx) {
       var h2 = ctx.h;
@@ -24676,7 +24382,6 @@ var require_narrow_config = __commonJS({
           { className: "wba-n-body", style: SB.spacerStyle() },
           ctx.cfg.error ? h2(C.Notice, { h: h2, kind: "error", text: ctx.cfg.error }) : null,
           LimitGroup(ctx),
-          PickerGroup(ctx),
           ConstraintsGroup(ctx)
         ),
         h2(ConfigStickyBar, { ctx })
@@ -24747,23 +24452,6 @@ var require_narrow_config = __commonJS({
         h2("p", { className: "wba-hint" }, t("config.limit.hint"))
       );
     }
-    function PickerGroup(ctx) {
-      var h2 = ctx.h;
-      var cfg = ctx.cfg;
-      return h2(AP.ActionPicker, {
-        h: ctx.h,
-        React,
-        t: ctx.t,
-        icon: ctx.icon,
-        items: ctx.catalog && ctx.catalog.items || [],
-        selected: cfg.form.allowedActions || [],
-        onChange: function(list) {
-          cfg.onChange("allowedActions", list);
-        },
-        loading: !!(ctx.catalog && ctx.catalog.loading),
-        error: ctx.catalog && ctx.catalog.error || ""
-      });
-    }
     function ConstraintsGroup(ctx) {
       var h2 = ctx.h;
       var t = ctx.t;
@@ -24814,7 +24502,6 @@ var require_narrow_config = __commonJS({
     module2.exports = {
       ConfigTab,
       LimitGroup,
-      PickerGroup,
       ConstraintsGroup,
       ConfigStickyBar
     };
@@ -24986,7 +24673,7 @@ var require_upcoming = __commonJS({
             { className: "wba-sub wba-up-note" },
             t("auto_upcoming_poll", {
               n: data.pollRules,
-              names: (data.pollNames || []).join(lang === "en" ? ", " : "\u3001")
+              names: (data.pollNames || []).join(lang === "en" ? ", " : "、")
             })
           ) : null
         )
@@ -25013,7 +24700,7 @@ var require_upcoming = __commonJS({
       var at = new Date(item.at);
       var time = pad2(at.getHours()) + ":" + pad2(at.getMinutes());
       var desc = item.execMode === "agent" ? item.agentTiming ? agents.timingText(item.agentTiming, t) : t("auto_upcoming_badgeAgent") : trig.triggerText({ triggerConfig: item.triggerConfig, triggerType: "schedule" }, t);
-      var tzNote = item.tz && item.tz !== localTz() ? " \xB7 " + item.tz : "";
+      var tzNote = item.tz && item.tz !== localTz() ? " · " + item.tz : "";
       return h2(
         "li",
         { className: "wba-up-row" },
@@ -25172,7 +24859,7 @@ var require_narrow = __commonJS({
             });
             setOpen(!open);
           }
-        }, "\u22EF"),
+        }, "⋯"),
         open && anchor ? h2(QM.QuickMenu, {
           h: h2,
           React,
@@ -25289,7 +24976,7 @@ var require_narrow = __commonJS({
                 h2(
                   "span",
                   { className: "wba-n-failerr" },
-                  String(rule.lastRun.error || "\u2014").slice(0, 80)
+                  String(rule.lastRun.error || "—").slice(0, 80)
                 )
               );
             })
@@ -25347,11 +25034,7 @@ var require_narrow = __commonJS({
             kind: "empty",
             label: t,
             title: t("auto_narrow_emptyList"),
-            description: noActions ? t("auto_narrow_lockedBody") : t("auto_narrow_emptyListBody"),
-            actionLabel: noActions ? t("auto_stats.gotoSettings") : void 0,
-            onAction: noActions ? function() {
-              ctx.onTab("config");
-            } : void 0
+            description: noActions ? t("rules.empty.noActionBody") : t("auto_narrow_emptyListBody")
           }) : groups.map(function(group, i) {
             return h2(
               "div",
@@ -25514,7 +25197,7 @@ var require_narrow = __commonJS({
               agentRule ? h2(C.Pill, { h: h2, kind: "" }, t("rules.agentAction")) : null,
               rule.enabled === false ? h2(C.Pill, { h: h2, kind: "warn" }, t("rules.status_off")) : null
             ),
-            h2("div", { className: "wba-n-sub" }, summary || "\u2014")
+            h2("div", { className: "wba-n-sub" }, summary || "—")
           ),
           h2(
             "div",
@@ -25524,7 +25207,7 @@ var require_narrow = __commonJS({
               className: "wba-n-switch",
               checked: rule.enabled,
               disabled: toggling,
-              ariaLabel: (rule.enabled ? t("auto_common_disable") : t("auto_common_enable")) + " \xB7 " + rule.name,
+              ariaLabel: (rule.enabled ? t("auto_common_disable") : t("auto_common_enable")) + " · " + rule.name,
               onChange: function() {
                 ctx.onToggle(rule);
               }
@@ -25547,7 +25230,7 @@ var require_narrow = __commonJS({
                 });
                 setMenu(!menuOpen);
               }
-            }, "\u22EF")
+            }, "⋯")
           )
         ),
         // 说明行：下次/上次/失败原因/进行中状态，单独一行铺满。
@@ -25712,7 +25395,7 @@ var require_narrow = __commonJS({
       );
     }
     function shortTime(ts, lang) {
-      if (!ts) return "\u2014";
+      if (!ts) return "—";
       var d = new Date(ts);
       if (isNaN(d.getTime())) return String(ts);
       var now = /* @__PURE__ */ new Date();
@@ -25750,7 +25433,7 @@ var require_narrow = __commonJS({
     function summaryText(run) {
       if (run.error) return run.error;
       var v = run.result;
-      if (v === void 0 || v === null) return "\u2014";
+      if (v === void 0 || v === null) return "—";
       if (typeof v === "string") return v;
       try {
         return JSON.stringify(v);
@@ -25769,7 +25452,6 @@ var require_narrow = __commonJS({
       RulesTab,
       TimelineList,
       LimitGroup: narrowConfig.LimitGroup,
-      PickerGroup: narrowConfig.PickerGroup,
       ConstraintsGroup: narrowConfig.ConstraintsGroup,
       ConfigStickyBar: narrowConfig.ConfigStickyBar,
       TAB_KEYS,
@@ -25839,8 +25521,7 @@ var require_mid = __commonJS({
             "div",
             { className: "wba-m-grid" },
             h2("div", { className: "wba-m-cell" }, h2(narrow.LimitGroup, ctx)),
-            h2("div", { className: "wba-m-cell" }, h2(narrow.ConstraintsGroup, ctx)),
-            h2("div", { className: "wba-m-wide" }, h2(narrow.PickerGroup, ctx))
+            h2("div", { className: "wba-m-cell" }, h2(narrow.ConstraintsGroup, ctx))
           )
         ),
         h2(narrow.ConfigStickyBar, { ctx })
@@ -26014,7 +25695,6 @@ var require_stats = __commonJS({
           )
         ),
         stats.error ? h2(C.Notice, { h: h2, kind: "error", text: stats.error }) : null,
-        s.staleCount ? h2(C.Notice, { h: h2, kind: "warn", text: t("stats.staleWarning", { n: s.staleCount }) }) : null,
         s.builtinStale || s.builtinUninstalled ? h2(C.Notice, {
           h: h2,
           kind: "warn",
@@ -26163,7 +25843,7 @@ var require_panels = __commonJS({
           h2("dt", null, t("auto_runs.rule")),
           h2("dd", null, props.ruleName && props.ruleName(run.ruleId) || run.ruleId),
           h2("dt", null, t("auto_runs.col_trigger")),
-          h2("dd", null, run.trigger ? t("trigger." + run.trigger) : "\u2014"),
+          h2("dd", null, run.trigger ? t("trigger." + run.trigger) : "—"),
           h2("dt", null, t("auto_runs.col_start")),
           h2("dd", null, C.fmtTime(run.startedAt, props.lang)),
           h2("dt", null, t("auto_runs.col_cost")),
@@ -26189,7 +25869,7 @@ var require_panels = __commonJS({
       return "ok";
     }
     function textOf(value) {
-      if (value === void 0 || value === null) return "\u2014";
+      if (value === void 0 || value === null) return "—";
       if (typeof value === "string") return value;
       try {
         return JSON.stringify(value, null, 2);
@@ -26425,7 +26105,7 @@ var require_panels = __commonJS({
               "li",
               { key: rec.messageId, className: "wba-hist-row" },
               h2("span", { className: "wba-hist-time" }, C.fmtTime(rec.deliveredAt || rec.scheduledAt, props.lang)),
-              h2("span", { className: "wba-hist-body" }, rec.prompt || "\u2014")
+              h2("span", { className: "wba-hist-body" }, rec.prompt || "—")
             );
           })
         ),
@@ -26833,7 +26513,7 @@ var require_narrow_rule_editor = __commonJS({
           "dl",
           { className: "wba-kv" },
           hh("dt", null, t("editor.name")),
-          hh("dd", null, String(form.name || "").trim() || "\u2014"),
+          hh("dd", null, String(form.name || "").trim() || "—"),
           hh("dt", null, t("editor.enabled")),
           hh("dd", null, form.enabled ? t("rules.status.on") : t("rules.status.off")),
           hh("dt", null, t("editor.section.mode")),
@@ -26841,11 +26521,11 @@ var require_narrow_rule_editor = __commonJS({
           agentMode ? hh("dt", null, t("editor.section.timing")) : hh("dt", null, t("editor.section.trigger")),
           hh("dd", null, agentMode ? atiming.timingText(atiming.buildTiming(form), t) : trig.triggerText({ triggerConfig: { kind: form.kind, time: form.time, weekdays: form.weekdays, domainId: form.domainId, event: form.event, everyMinutes: form.everyMinutes } }, t)),
           agentMode ? hh("dt", null, t("editor.prompt")) : hh("dt", null, t("editor.action")),
-          hh("dd", null, agentMode ? String(form.prompt || "").trim() || "\u2014" : form.actionName || "\u2014"),
+          hh("dd", null, agentMode ? String(form.prompt || "").trim() || "—" : form.actionName || "—"),
           !agentMode && form.condOn ? hh("dt", null, t("editor.section.condition")) : null,
-          !agentMode && form.condOn ? hh("dd", null, String(form.condition || "\u2014")) : null,
+          !agentMode && form.condOn ? hh("dd", null, String(form.condition || "—")) : null,
           agentMode ? hh("dt", null, t("editor.section.target")) : null,
-          agentMode ? hh("dd", null, (form.targetKind || "new_once") === "session" ? form.targetSession || "\u2014" : (form.targetCwd || "") + (form.targetPreset ? " \xB7 " + form.targetPreset : "") || "\u2014") : null
+          agentMode ? hh("dd", null, (form.targetKind || "new_once") === "session" ? form.targetSession || "—" : (form.targetCwd || "") + (form.targetPreset ? " · " + form.targetPreset : "") || "—") : null
         ),
         !agentMode ? hh(
           "div",
@@ -26886,7 +26566,7 @@ var require_narrow_rule_editor = __commonJS({
             "aria-label": t("auto_narrow_back"),
             onClick: props.onClose
           }, props.icon("chevron-left", 16)),
-          h2("span", { className: "wba-ned-step" }, t("auto_narrow_step", { n: step + 1 }), " \xB7 ", steps[step]),
+          h2("span", { className: "wba-ned-step" }, t("auto_narrow_step", { n: step + 1 }), " · ", steps[step]),
           h2("span", { className: "wba-grow" }),
           h2("span", { className: "wba-ned-title" }, String(form.name || "").trim() || t("auto_common_create"))
         ),
@@ -27162,19 +26842,17 @@ var require_automation_page = __commonJS({
       var runs = useShellData(React, api, "host.automation.runList", { limit: runsLib.LIMIT }, inNarrow);
       var statsData = useShellData(React, api, "host.automation.stats", {}, inNarrow && tab === "overview");
       var cfg = useShellData(React, api, "host.automation.configGet", {}, inNarrow && tab === "config");
-      var catalog = useShellData(React, api, "host.automation.actionCatalog", {}, inNarrow && tab === "config");
       React.useEffect(function() {
         if (cfg.data && !cfgFormS[0]) {
           cfgFormS[1]({
             maxRules: String(cfg.data.maxRules),
             perHour: String(cfg.data.perHour),
-            allowedActions: (cfg.data.allowedActions || []).slice(),
             pollInTimeline: cfg.data.pollInTimeline === true
           });
         }
       }, [cfg.data]);
-      var cfgForm = cfgFormS[0] || { maxRules: "", perHour: "", allowedActions: [], pollInTimeline: false };
-      var cfgDirty = String(cfgForm.maxRules) !== String((cfg.data || {}).maxRules) || String(cfgForm.perHour) !== String((cfg.data || {}).perHour) || JSON.stringify(cfgForm.allowedActions || []) !== JSON.stringify((cfg.data || {}).allowedActions || []) || cfgForm.pollInTimeline === true !== ((cfg.data || {}).pollInTimeline === true);
+      var cfgForm = cfgFormS[0] || { maxRules: "", perHour: "", pollInTimeline: false };
+      var cfgDirty = String(cfgForm.maxRules) !== String((cfg.data || {}).maxRules) || String(cfgForm.perHour) !== String((cfg.data || {}).perHour) || cfgForm.pollInTimeline === true !== ((cfg.data || {}).pollInTimeline === true);
       function setCfg(key, value) {
         var next = Object.assign({}, cfgFormS[0] || cfgForm);
         next[key] = value;
@@ -27185,7 +26863,6 @@ var require_automation_page = __commonJS({
         C.call(api, "host.automation.configSet", {
           maxRules: Number(cfgForm.maxRules),
           perHour: Number(cfgForm.perHour),
-          allowedActions: cfgForm.allowedActions || [],
           pollInTimeline: cfgForm.pollInTimeline === true
         }).then(function() {
           msgS[1]({ kind: "ok", text: t("auto_common_saved") });
@@ -27384,7 +27061,6 @@ var require_automation_page = __commonJS({
           actions: opts.data && opts.data.actions || [],
           agentStatus: st,
           agentAvailable: !(st && st.available === false),
-          catalog: { items: catalog.data && catalog.data.items || [], loading: catalog.loading, error: catalog.error },
           cfg: {
             base: cfg.data || null,
             form: cfgForm,
@@ -27515,27 +27191,27 @@ var require_slot_catalog = __commonJS({
     var SLOTS = [
       {
         id: "item.actions",
-        title: { zh: "\u6761\u76EE\u64CD\u4F5C", en: "Item actions" },
-        description: "\u5217\u8868\u6216\u8BE6\u60C5\u91CC\u9488\u5BF9\u5355\u6761\u5BF9\u8C61\u7684\u64CD\u4F5C\u6309\u94AE\uFF0C\u5982\u628A\u4E00\u5C01\u90AE\u4EF6\u53D8\u6210\u4EFB\u52A1\u3002",
-        props: { item: "WbItemRef\uFF1A{kind,id,title?,subtitle?,url?}\uFF0C\u7531\u5C5E\u4E3B\u586B\u5199\uFF1Bkind \u5E26\u547D\u540D\u7A7A\u95F4\uFF0C\u5982 mail.message" }
+        title: { zh: "条目操作", en: "Item actions" },
+        description: "列表或详情里针对单条对象的操作按钮，如把一封邮件变成任务。",
+        props: { item: "WbItemRef：{kind,id,title?,subtitle?,url?}，由属主填写；kind 带命名空间，如 mail.message" }
       },
       {
         id: "view.toolbar",
-        title: { zh: "\u89C6\u56FE\u5DE5\u5177\u6761", en: "View toolbar" },
-        description: "\u63D2\u4EF6\u89C6\u56FE\u9876\u90E8\u5DE5\u5177\u6761\u4E0A\u7684\u8FFD\u52A0\u6309\u94AE\u3002",
-        props: { view: "{addonId, viewId}\uFF1A\u5F53\u524D\u6B63\u5728\u770B\u7684\u63D2\u4EF6\u89C6\u56FE" }
+        title: { zh: "视图工具条", en: "View toolbar" },
+        description: "插件视图顶部工具条上的追加按钮。",
+        props: { view: "{addonId, viewId}：当前正在看的插件视图" }
       },
       {
         id: "settings.sections",
-        title: { zh: "\u8BBE\u7F6E\u5206\u533A", en: "Settings sections" },
-        description: "\u914D\u7F6E\u9875\u4E0A\u8FFD\u52A0\u7684\u4E00\u6BB5\u8BBE\u7F6E\u5757\u3002",
-        props: { owner: "string\uFF1A\u843D\u70B9\u6240\u5C5E\u63D2\u4EF6 id" }
+        title: { zh: "设置分区", en: "Settings sections" },
+        description: "配置页上追加的一段设置块。",
+        props: { owner: "string：落点所属插件 id" }
       },
       {
         id: "home.card.footer",
-        title: { zh: "\u9996\u9875\u5361\u7247\u5E95\u90E8", en: "Home card footer" },
-        description: "\u5DE5\u4F5C\u53F0\u9996\u9875\u63D2\u4EF6\u5361\u7247\u5E95\u90E8\u7684\u4E00\u884C\u6587\u5B57\u6216\u6309\u94AE\u3002",
-        props: { card: "{addonId,title}\uFF1A\u5361\u7247\u5BF9\u5E94\u7684\u63D2\u4EF6" }
+        title: { zh: "首页卡片底部", en: "Home card footer" },
+        description: "工作台首页插件卡片底部的一行文字或按钮。",
+        props: { card: "{addonId,title}：卡片对应的插件" }
       }
     ];
     var INDEX = {};
@@ -27576,13 +27252,13 @@ var require_slot_registry = __commonJS({
           try {
             onChange();
           } catch (e) {
-            console.error("[dsh-workbench] \u63D2\u69FD\u53D8\u66F4\u901A\u77E5\u5931\u8D25", e);
+            console.error("[dsh-workbench] 插槽变更通知失败", e);
           }
         }
       }
       function reject(reason, detail) {
         problems.push(Object.assign({ reason }, detail || {}));
-        console.error("[dsh-workbench] \u63D2\u69FD\u8D21\u732E\u88AB\u62D2\u7EDD\uFF08" + reason + "\uFF09", detail && (detail.slot || "") + "/" + (detail && detail.id || ""), detail && detail.addonId || "");
+        console.error("[dsh-workbench] 插槽贡献被拒绝（" + reason + "）", detail && (detail.slot || "") + "/" + (detail && detail.id || ""), detail && detail.addonId || "");
         return false;
       }
       function add(contrib, addonId) {
@@ -28207,7 +27883,7 @@ var require_session_role = __commonJS({
           error && h2(
             "div",
             { className: "wb-role-error", role: "alert" },
-            t("role_error") + " \xB7 " + error,
+            t("role_error") + " · " + error,
             " ",
             h2(Button, { className: "wb-role-retry", disabled: busy, onClick: refresh }, t("role_retry"))
           ),
@@ -28323,7 +27999,7 @@ var require_action_routes = __commonJS({
         var request = Promise.resolve().then(function() {
           return fetchImpl(SCHEMA_PATH);
         }).then(function(res) {
-          if (!res || typeof res.json !== "function") throw new Error("schema \u54CD\u5E94\u7F3A\u5C11 json()");
+          if (!res || typeof res.json !== "function") throw new Error("schema 响应缺少 json()");
           return res.json();
         }).then(function(snapshot) {
           var next = /* @__PURE__ */ new Map();
@@ -28338,7 +28014,7 @@ var require_action_routes = __commonJS({
           return next;
         }).catch(function(error) {
           failedAt = now();
-          warn("[dsh-workbench] action\u2192domain \u6620\u5C04\u8BFB\u53D6\u5931\u8D25\uFF0C\u56DE\u9000\u65E7\u524D\u7F00\u8DEF\u7531", error);
+          warn("[dsh-workbench] action→domain 映射读取失败，回退旧前缀路由", error);
           return null;
         });
         var timeout = new Promise(function(resolve) {
@@ -28351,7 +28027,7 @@ var require_action_routes = __commonJS({
           loading = null;
           if (result) return result;
           if (table) return table;
-          warnOnce("[dsh-workbench] action\u2192domain \u6620\u5C04\u8BFB\u53D6\u8D85\u65F6\uFF0C\u672C\u6B21\u56DE\u9000\u65E7\u524D\u7F00\u8DEF\u7531");
+          warnOnce("[dsh-workbench] action→domain 映射读取超时，本次回退旧前缀路由");
           return null;
         });
         return loading;
@@ -28361,7 +28037,7 @@ var require_action_routes = __commonJS({
         if (name.indexOf("wb.") === 0) return Promise.resolve(HOST_DOMAIN);
         return loadTable().then(function(map) {
           if (map && map.has(name)) return map.get(name);
-          warnOnce("[dsh-workbench] action \u672A\u5728\u5BBF\u4E3B\u6CE8\u518C\u8868\u4E2D\u627E\u5230\u5F52\u5C5E\u57DF\uFF0C\u56DE\u9000\u65E7\u524D\u7F00\u8DEF\u7531\uFF1A" + name);
+          warnOnce("[dsh-workbench] action 未在宿主注册表中找到归属域，回退旧前缀路由：" + name);
           return legacyTarget(currentId, name);
         });
       }
@@ -28411,7 +28087,7 @@ var require_slot_outlet = __commonJS({
           this.componentDidCatch = function(error) {
             this.setState({ failed: true });
             deps.registry.markError(props.slot, props.contribution.id, error);
-            console.error("[dsh-workbench] \u63D2\u69FD\u8D21\u732E\u6E32\u67D3\u5931\u8D25\uFF1A" + props.slot + "/" + props.contribution.id, error);
+            console.error("[dsh-workbench] 插槽贡献渲染失败：" + props.slot + "/" + props.contribution.id, error);
           };
         }
         Boundary.prototype = Object.create(Component.prototype);
@@ -28473,8 +28149,8 @@ var require_slot_outlet = __commonJS({
 var require_body_copy = __commonJS({
   "packages/addons/lib/body-copy.cjs"(exports2, module2) {
     module2.exports = {
-      zh: { desc: "\u63CF\u8FF0", markdown: "Markdown \u6E32\u67D3", plainText: "\u7EAF\u6587\u672C", bodyModeToggle: "{field} \xB7 \u5F53\u524D\uFF1A{current}\uFF1B\u5207\u6362\u4E3A{target}" },
-      en: { desc: "Description", markdown: "Rendered Markdown", plainText: "Plain text", bodyModeToggle: "{field} \xB7 Current: {current}; switch to {target}" }
+      zh: { desc: "描述", markdown: "Markdown 渲染", plainText: "纯文本", bodyModeToggle: "{field} · 当前：{current}；切换为{target}" },
+      en: { desc: "Description", markdown: "Rendered Markdown", plainText: "Plain text", bodyModeToggle: "{field} · Current: {current}; switch to {target}" }
     };
   }
 });
@@ -28571,12 +28247,12 @@ var require_config_client = __commonJS({
           return Promise.resolve({ ok: false, error: String(error && error.message || error) });
         }
       }
-      if (typeof fetch !== "function") return Promise.reject(new Error("\u5F53\u524D\u73AF\u5883\u6CA1\u6709 fetch\uFF0C\u8BFB\u4E0D\u5230\u5BBF\u4E3B\u914D\u7F6E\u4E2D\u5FC3"));
+      if (typeof fetch !== "function") return Promise.reject(new Error("当前环境没有 fetch，读不到宿主配置中心"));
       return fetchHost(action, args);
     }
     function toSnapshot(body) {
       var reply = unwrap(body);
-      if (!reply || typeof reply !== "object") throw new Error("\u5BBF\u4E3B\u914D\u7F6E\u4E2D\u5FC3\u6CA1\u6709\u8FD4\u56DE\u5FEB\u7167");
+      if (!reply || typeof reply !== "object") throw new Error("宿主配置中心没有返回快照");
       if (reply.error) throw new Error(String(reply.error));
       var declared = reply.declared && typeof reply.declared === "object" ? reply.declared : {};
       return {
@@ -28800,7 +28476,7 @@ var require_date_picker = __commonJS({
       return (iso || todayISO()).slice(0, 7);
     }
     function monthLabel(month, en) {
-      return en ? month.slice(0, 4) + "-" + month.slice(5) : month.slice(0, 4) + "\u5E74" + Number(month.slice(5)) + "\u6708";
+      return en ? month.slice(0, 4) + "-" + month.slice(5) : month.slice(0, 4) + "年" + Number(month.slice(5)) + "月";
     }
     function daysInMonth(month) {
       return new Date(Date.UTC(Number(month.slice(0, 4)), Number(month.slice(5)), 0)).getUTCDate();
@@ -28873,22 +28549,22 @@ var require_date_picker = __commonJS({
       }
       return h2(
         "div",
-        { className: p + "-dp-cal", role: "group", "aria-label": en ? "Calendar" : "\u65E5\u5386" },
+        { className: p + "-dp-cal", role: "group", "aria-label": en ? "Calendar" : "日历" },
         h2(
           "div",
           { className: p + "-dp-head" },
-          h2("button", { type: "button", className: p + "-dp-nav", "aria-label": en ? "Previous month" : "\u4E0A\u4E2A\u6708", onClick: function() {
+          h2("button", { type: "button", className: p + "-dp-nav", "aria-label": en ? "Previous month" : "上个月", onClick: function() {
             props.onMove(shiftMonth(month, -1), "");
-          } }, "\u2039"),
+          } }, "‹"),
           h2("strong", { className: p + "-dp-title", "aria-live": "polite" }, monthLabel(month, en)),
-          h2("button", { type: "button", className: p + "-dp-nav", "aria-label": en ? "Next month" : "\u4E0B\u4E2A\u6708", onClick: function() {
+          h2("button", { type: "button", className: p + "-dp-nav", "aria-label": en ? "Next month" : "下个月", onClick: function() {
             props.onMove(shiftMonth(month, 1), "");
-          } }, "\u203A")
+          } }, "›")
         ),
         h2(
           "div",
           { className: p + "-dp-weekdays", "aria-hidden": "true" },
-          (en ? ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"] : ["\u65E5", "\u4E00", "\u4E8C", "\u4E09", "\u56DB", "\u4E94", "\u516D"]).map(function(w) {
+          (en ? ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"] : ["日", "一", "二", "三", "四", "五", "六"]).map(function(w) {
             return h2("span", { key: w }, w);
           })
         ),
@@ -28925,19 +28601,19 @@ var require_date_picker = __commonJS({
               disabled: !!props.disabled,
               "aria-haspopup": "dialog",
               "aria-expanded": open,
-              "aria-label": (props.label ? props.label + ": " : "") + (value || props.placeholder || (en ? "Pick a date" : "\u9009\u62E9\u65E5\u671F")),
+              "aria-label": (props.label ? props.label + ": " : "") + (value || props.placeholder || (en ? "Pick a date" : "选择日期")),
               onClick: toggle
             },
             h2("span", { className: p + "-dp-glyph", "aria-hidden": "true" }),
-            h2("span", { className: p + "-dp-value" + (value ? "" : " is-empty") }, value || props.placeholder || (en ? "Pick a date" : "\u9009\u62E9\u65E5\u671F"))
+            h2("span", { className: p + "-dp-value" + (value ? "" : " is-empty") }, value || props.placeholder || (en ? "Pick a date" : "选择日期"))
           ),
-          value && !props.disabled && props.clearable !== false ? h2("button", { type: "button", className: p + "-dp-clear", "aria-label": en ? "Clear date" : "\u6E05\u9664\u65E5\u671F", onClick: function() {
+          value && !props.disabled && props.clearable !== false ? h2("button", { type: "button", className: p + "-dp-clear", "aria-label": en ? "Clear date" : "清除日期", onClick: function() {
             if (props.onChange) props.onChange("");
-          } }, "\xD7") : null
+          } }, "×") : null
         ),
         open ? h2(
           "div",
-          { className: p + "-dp-pop", role: "dialog", "aria-modal": "false", "aria-label": props.label || (en ? "Pick a date" : "\u9009\u62E9\u65E5\u671F") },
+          { className: p + "-dp-pop", role: "dialog", "aria-modal": "false", "aria-label": props.label || (en ? "Pick a date" : "选择日期") },
           h2(Calendar, { h: h2, prefix: p, lang: props.lang, month, min: props.min, max: props.max, onMove: function(m) {
             setMonth(m);
           }, isSelected: function(d) {
@@ -28948,8 +28624,8 @@ var require_date_picker = __commonJS({
             { className: p + "-dp-foot" },
             h2("button", { type: "button", className: p + "-dp-link", onClick: function() {
               pick(todayISO());
-            } }, en ? "Today" : "\u4ECA\u5929"),
-            props.min || props.max ? h2("span", { className: p + "-dp-hint" }, [props.min, props.max].filter(Boolean).join(" \u2014 ")) : null
+            } }, en ? "Today" : "今天"),
+            props.min || props.max ? h2("span", { className: p + "-dp-hint" }, [props.min, props.max].filter(Boolean).join(" — ")) : null
           )
         ) : null
       );
@@ -28981,7 +28657,7 @@ var require_date_picker = __commonJS({
         setMonth(monthKey(from || to || props.max || todayISO()));
         setOpen(!open);
       }
-      var summary = from && to ? from + " \u2014 " + to : from ? from + (en ? " onward" : " \u8D77") : to ? (en ? "Until " : "\u622A\u81F3 ") + to : props.placeholder || (en ? "Choose date range" : "\u9009\u62E9\u65E5\u671F\u8303\u56F4");
+      var summary = from && to ? from + " — " + to : from ? from + (en ? " onward" : " 起") : to ? (en ? "Until " : "截至 ") + to : props.placeholder || (en ? "Choose date range" : "选择日期范围");
       return h2(
         "div",
         { className: p + "-dr" + (props.className ? " " + props.className : ""), ref: root },
@@ -28995,19 +28671,19 @@ var require_date_picker = __commonJS({
               className: p + "-dp-trigger",
               "aria-haspopup": "dialog",
               "aria-expanded": open,
-              "aria-label": (props.label || (en ? "Date range" : "\u65E5\u671F\u8303\u56F4")) + ": " + summary,
+              "aria-label": (props.label || (en ? "Date range" : "日期范围")) + ": " + summary,
               onClick: toggle
             },
             h2("span", { className: p + "-dp-glyph", "aria-hidden": "true" }),
             h2("span", { className: p + "-dp-value" + (from || to ? "" : " is-empty") }, summary)
           ),
-          (from || to) && props.clearable !== false ? h2("button", { type: "button", className: p + "-dp-clear", "aria-label": en ? "Clear range" : "\u6E05\u9664\u8303\u56F4", onClick: function() {
+          (from || to) && props.clearable !== false ? h2("button", { type: "button", className: p + "-dp-clear", "aria-label": en ? "Clear range" : "清除范围", onClick: function() {
             apply({ from: "", to: "" });
-          } }, "\xD7") : null
+          } }, "×") : null
         ),
         open ? h2(
           "div",
-          { className: p + "-dp-pop", role: "dialog", "aria-modal": "false", "aria-label": props.label || (en ? "Date range" : "\u65E5\u671F\u8303\u56F4") },
+          { className: p + "-dp-pop", role: "dialog", "aria-modal": "false", "aria-label": props.label || (en ? "Date range" : "日期范围") },
           h2(Calendar, {
             h: h2,
             prefix: p,
@@ -29029,17 +28705,17 @@ var require_date_picker = __commonJS({
           h2(
             "p",
             { className: p + "-dp-hint", role: "status" },
-            start ? en ? "Start " + start + " \xB7 pick the end date" : "\u8D77\u59CB " + start + " \xB7 \u8BF7\u9009\u62E9\u7ED3\u675F\u65E5\u671F" : en ? "Pick start, then end date" : "\u5148\u9009\u5F00\u59CB\u65E5\u671F\uFF0C\u518D\u9009\u7ED3\u675F\u65E5\u671F"
+            start ? en ? "Start " + start + " · pick the end date" : "起始 " + start + " · 请选择结束日期" : en ? "Pick start, then end date" : "先选开始日期，再选结束日期"
           ),
           start ? h2(
             "div",
             { className: p + "-dp-acts" },
             h2("button", { type: "button", className: p + "-dp-link", onClick: function() {
               apply({ from: start, to: "" });
-            } }, en ? "Only start" : "\u4EC5\u8D77\u59CB\u65E5\u671F"),
+            } }, en ? "Only start" : "仅起始日期"),
             h2("button", { type: "button", className: p + "-dp-link", onClick: function() {
               apply({ from: "", to: start });
-            } }, en ? "Only end" : "\u4EC5\u622A\u6B62\u65E5\u671F")
+            } }, en ? "Only end" : "仅截止日期")
           ) : null,
           h2(
             "div",
@@ -29047,7 +28723,7 @@ var require_date_picker = __commonJS({
             h2("button", { type: "button", className: p + "-dp-link", onClick: function() {
               setOpen(false);
               setStart("");
-            } }, en ? "Cancel" : "\u53D6\u6D88")
+            } }, en ? "Cancel" : "取消")
           )
         ) : null
       );
@@ -29075,7 +28751,7 @@ var require_date_picker = __commonJS({
           "aria-pressed": key === value,
           className: p + "-dp-day" + (key === value ? " is-on" : "") + (key === monthKey(todayISO()) ? " is-today" : ""),
           onClick: pick.bind(null, key)
-        }, en ? MONTH_EN[m - 1] : m + "\u6708"));
+        }, en ? MONTH_EN[m - 1] : m + "月"));
       }
       return h2(
         "div",
@@ -29090,32 +28766,32 @@ var require_date_picker = __commonJS({
               className: p + "-dp-trigger",
               "aria-haspopup": "dialog",
               "aria-expanded": open,
-              "aria-label": (props.label || (en ? "Pick a month" : "\u9009\u62E9\u6708\u4EFD")) + ": " + (value ? monthLabel(value, en) : ""),
+              "aria-label": (props.label || (en ? "Pick a month" : "选择月份")) + ": " + (value ? monthLabel(value, en) : ""),
               onClick: function() {
                 setYear(Number((value || base).slice(0, 4)));
                 setOpen(!open);
               }
             },
             h2("span", { className: p + "-dp-glyph", "aria-hidden": "true" }),
-            h2("span", { className: p + "-dp-value" + (value ? "" : " is-empty") }, value ? monthLabel(value, en) : props.placeholder || (en ? "Pick a month" : "\u9009\u62E9\u6708\u4EFD"))
+            h2("span", { className: p + "-dp-value" + (value ? "" : " is-empty") }, value ? monthLabel(value, en) : props.placeholder || (en ? "Pick a month" : "选择月份"))
           ),
-          value && props.clearable !== false ? h2("button", { type: "button", className: p + "-dp-clear", "aria-label": en ? "Clear month" : "\u6E05\u9664\u6708\u4EFD", onClick: function() {
+          value && props.clearable !== false ? h2("button", { type: "button", className: p + "-dp-clear", "aria-label": en ? "Clear month" : "清除月份", onClick: function() {
             if (props.onChange) props.onChange("");
-          } }, "\xD7") : null
+          } }, "×") : null
         ),
         open ? h2(
           "div",
-          { className: p + "-dp-pop is-months", role: "dialog", "aria-modal": "false", "aria-label": props.label || (en ? "Pick a month" : "\u9009\u62E9\u6708\u4EFD") },
+          { className: p + "-dp-pop is-months", role: "dialog", "aria-modal": "false", "aria-label": props.label || (en ? "Pick a month" : "选择月份") },
           h2(
             "div",
             { className: p + "-dp-head" },
-            h2("button", { type: "button", className: p + "-dp-nav", "aria-label": en ? "Previous year" : "\u4E0A\u4E00\u5E74", onClick: function() {
+            h2("button", { type: "button", className: p + "-dp-nav", "aria-label": en ? "Previous year" : "上一年", onClick: function() {
               setYear(year - 1);
-            } }, "\u2039"),
-            h2("strong", { className: p + "-dp-title", "aria-live": "polite" }, en ? String(year) : year + "\u5E74"),
-            h2("button", { type: "button", className: p + "-dp-nav", "aria-label": en ? "Next year" : "\u4E0B\u4E00\u5E74", onClick: function() {
+            } }, "‹"),
+            h2("strong", { className: p + "-dp-title", "aria-live": "polite" }, en ? String(year) : year + "年"),
+            h2("button", { type: "button", className: p + "-dp-nav", "aria-label": en ? "Next year" : "下一年", onClick: function() {
               setYear(year + 1);
-            } }, "\u203A")
+            } }, "›")
           ),
           h2("div", { className: p + "-dp-months" }, months),
           h2(
@@ -29123,10 +28799,10 @@ var require_date_picker = __commonJS({
             { className: p + "-dp-foot" },
             h2("button", { type: "button", className: p + "-dp-link", onClick: function() {
               pick(monthKey(todayISO()));
-            } }, en ? "This month" : "\u672C\u6708"),
+            } }, en ? "This month" : "本月"),
             h2("button", { type: "button", className: p + "-dp-link", onClick: function() {
               setOpen(false);
-            } }, en ? "Cancel" : "\u53D6\u6D88")
+            } }, en ? "Cancel" : "取消")
           )
         ) : null
       );
@@ -29430,7 +29106,7 @@ var require_description = __commonJS({
             onClick: function() {
               expanded[1](!expanded[0]);
             }
-          }, props.lang === "en" ? expanded[0] ? "Collapse" : "Expand" : expanded[0] ? "\u6536\u8D77" : "\u5C55\u5F00") : null
+          }, props.lang === "en" ? expanded[0] ? "Collapse" : "Expand" : expanded[0] ? "收起" : "展开") : null
         )
       );
     }
@@ -29459,14 +29135,14 @@ var require_filter_checklist = __commonJS({
       var hasMore = props.hasMore === true;
       var query = props.query || "";
       var total = typeof props.total === "number" ? props.total : items.length;
-      var title = props.title || "\u5168\u90E8";
-      var selectedText = props.selectedText || "\u5DF2\u9009";
-      var clearText = props.clearText || "\u6E05\u7A7A";
-      var searchPlaceholder = props.searchPlaceholder || "\u641C\u7D22";
-      var emptyText = props.emptyText || "\u6682\u65E0\u6570\u636E";
-      var noMatchText = props.noMatchText || "\u6CA1\u6709\u5339\u914D\u9879";
-      var loadingText = props.loadingText || "\u52A0\u8F7D\u4E2D\u2026";
-      var noMoreText = typeof props.noMoreText === "string" ? props.noMoreText : "\u6CA1\u6709\u66F4\u591A";
+      var title = props.title || "全部";
+      var selectedText = props.selectedText || "已选";
+      var clearText = props.clearText || "清空";
+      var searchPlaceholder = props.searchPlaceholder || "搜索";
+      var emptyText = props.emptyText || "暂无数据";
+      var noMatchText = props.noMatchText || "没有匹配项";
+      var loadingText = props.loadingText || "加载中…";
+      var noMoreText = typeof props.noMoreText === "string" ? props.noMoreText : "没有更多";
       var onToggle = props.onToggle || function() {
       };
       var onQuery = props.onQuery || function() {
@@ -29475,7 +29151,7 @@ var require_filter_checklist = __commonJS({
       var onClear = props.onClear || function() {
       };
       var onSelectAll = typeof props.onSelectAll === "function" ? props.onSelectAll : null;
-      var selectAllText = props.selectAllText || "\u5168\u9009";
+      var selectAllText = props.selectAllText || "全选";
       var single = props.mode === "single";
       var disabledIds = Array.isArray(props.disabledIds) ? props.disabledIds.map(String) : [];
       var hideClear = props.hideClear === true;
@@ -29495,7 +29171,7 @@ var require_filter_checklist = __commonJS({
       var head = h2(
         "div",
         { className: "wbck-head" },
-        h2("span", { className: "wbck-grow" }, title + (total ? " \xB7 " + total : "")),
+        h2("span", { className: "wbck-grow" }, title + (total ? " · " + total : "")),
         !single && selected.length ? h2("span", { className: "wbck-sel" }, selectedText + " " + selected.length + selectedSuffix) : null,
         !single && onSelectAll ? h2("button", {
           type: "button",
@@ -29704,8 +29380,8 @@ var require_list_pager = __commonJS({
       var pages = pageCount(total, size);
       var from = total ? (page - 1) * size + 1 : 0;
       var to = Math.min(total, page * size);
-      var label = props.label || "\u5217\u8868";
-      var info = "\u7B2C " + page + "/" + pages + " \u9875" + (total ? " \xB7 " + from + "\u2013" + to + " / " + total : "");
+      var label = props.label || "列表";
+      var info = "第 " + page + "/" + pages + " 页" + (total ? " · " + from + "–" + to + " / " + total : "");
       function go(next) {
         var p = clampPage(next, total, size);
         if (p !== page && props.onChange) props.onChange(p);
@@ -29717,21 +29393,21 @@ var require_list_pager = __commonJS({
           type: "button",
           className: prefix + "-pager-btn",
           disabled: page <= 1,
-          "aria-label": "\u4E0A\u4E00\u9875",
+          "aria-label": "上一页",
           onClick: function() {
             go(page - 1);
           }
-        }, props.prevText || "\u2039 \u4E0A\u4E00\u9875"),
-        h2("span", { className: prefix + "-pager-info", "aria-live": "polite", "aria-label": label + "\u5206\u9875" }, info),
+        }, props.prevText || "‹ 上一页"),
+        h2("span", { className: prefix + "-pager-info", "aria-live": "polite", "aria-label": label + "分页" }, info),
         h2("button", {
           type: "button",
           className: prefix + "-pager-btn",
           disabled: page >= pages,
-          "aria-label": "\u4E0B\u4E00\u9875",
+          "aria-label": "下一页",
           onClick: function() {
             go(page + 1);
           }
-        }, props.nextText || "\u4E0B\u4E00\u9875 \u203A")
+        }, props.nextText || "下一页 ›")
       );
     }
     module2.exports = ListPager;
@@ -29750,15 +29426,15 @@ var require_search_picker = __commonJS({
     var h2 = React.createElement;
     var FilterChecklist = require_filter_checklist();
     var DEFAULT_TEXTS = {
-      all: "\u5168\u90E8",
-      selected: "\u5DF2\u9009",
-      clear: "\u6E05\u7A7A",
-      searchPlaceholder: "\u641C\u7D22",
-      empty: "\u6682\u65E0\u6570\u636E",
-      noMatch: "\u6CA1\u6709\u5339\u914D\u9879",
-      loading: "\u52A0\u8F7D\u4E2D\u2026",
-      noMore: "\u6CA1\u6709\u66F4\u591A",
-      selectAll: "\u5168\u9009"
+      all: "全部",
+      selected: "已选",
+      clear: "清空",
+      searchPlaceholder: "搜索",
+      empty: "暂无数据",
+      noMatch: "没有匹配项",
+      loading: "加载中…",
+      noMore: "没有更多",
+      selectAll: "全选"
     };
     function asText(x) {
       return String(x == null ? "" : x).toLowerCase();
@@ -29922,7 +29598,7 @@ var require_search_picker = __commonJS({
         })[0] || null;
       }
       var label = props.label || texts.all;
-      var caret = props.caret === void 0 ? "\u25BE" : props.caret;
+      var caret = props.caret === void 0 ? "▾" : props.caret;
       var count = selected.length;
       var chips = props.renderSelected ? props.renderSelected({ ids: selected, toggle, nameOf: props.nameOf || rowOf, texts }) : null;
       return h2(
@@ -29942,7 +29618,7 @@ var require_search_picker = __commonJS({
             }
           },
           props.icon ? props.icon : null,
-          label + (count ? " \xB7 " + count : ""),
+          label + (count ? " · " + count : ""),
           typeof caret === "function" ? caret : caret
         ),
         chips,
@@ -30049,7 +29725,7 @@ var require_secret_field = __commonJS({
     function SecretField(props) {
       var h2 = props.h;
       var show = Boolean(props.show);
-      var label = show ? props.hideLabel || "\u9690\u85CF\u660E\u6587" : props.showLabel || "\u663E\u793A\u660E\u6587";
+      var label = show ? props.hideLabel || "隐藏明文" : props.showLabel || "显示明文";
       var Ico = show ? EyeOff2 : Eye2;
       function toggle(e) {
         e.preventDefault();
@@ -30204,7 +29880,7 @@ var require_sheet = __commonJS({
           key: "grip",
           type: "button",
           className: "wbsheet-grip",
-          "aria-label": expanded ? "\u6536\u8D77\u62BD\u5C49" : "\u6491\u5F00\u62BD\u5C49",
+          "aria-label": expanded ? "收起抽屉" : "撑开抽屉",
           onPointerDown,
           onPointerMove,
           onPointerUp,
@@ -30221,7 +29897,7 @@ var require_sheet = __commonJS({
         props.title || props.onClose ? h2("div", { className: "wbsheet-head", key: "head" }, [
           h2("div", { className: "wbsheet-title", key: "title" }, props.title || ""),
           props.headExtra || null,
-          typeof props.onClose === "function" ? h2("button", { key: "close", type: "button", className: "wbsheet-close", "aria-label": "\u5173\u95ED", onClick: props.onClose }, "\xD7") : null
+          typeof props.onClose === "function" ? h2("button", { key: "close", type: "button", className: "wbsheet-close", "aria-label": "关闭", onClick: props.onClose }, "×") : null
         ]) : null,
         h2("div", { className: "wbsheet-body", key: "body" }, props.children),
         props.footer ? h2("div", { className: "wbsheet-foot", key: "foot" }, props.footer) : null
@@ -30360,7 +30036,7 @@ var require_stats_charts = __commonJS({
       }
       function num(lang, n) {
         var v = Number(n);
-        if (!isFinite(v)) return "\u2014";
+        if (!isFinite(v)) return "—";
         try {
           return new Intl.NumberFormat(lang === "en" ? "en-US" : "zh-CN").format(v);
         } catch (e) {
@@ -30368,7 +30044,7 @@ var require_stats_charts = __commonJS({
         }
       }
       function pct(v, digits) {
-        if (v === null || v === void 0 || !isFinite(Number(v))) return "\u2014";
+        if (v === null || v === void 0 || !isFinite(Number(v))) return "—";
         return (Number(v) * 100).toFixed(digits === void 0 ? 1 : digits) + "%";
       }
       function timeText(ms) {
@@ -30380,7 +30056,7 @@ var require_stats_charts = __commonJS({
         return p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds());
       }
       function dateText(ms) {
-        if (!ms) return "\u2014";
+        if (!ms) return "—";
         var d = new Date(Number(ms));
         function p(n) {
           return String(n).padStart(2, "0");
@@ -30411,7 +30087,7 @@ var require_stats_charts = __commonJS({
           h2(
             "div",
             { className: prefix + "-kpi-v" },
-            props.value === null || props.value === void 0 ? "\u2014" : typeof props.value === "number" ? num(props.lang, props.value) : props.value,
+            props.value === null || props.value === void 0 ? "—" : typeof props.value === "number" ? num(props.lang, props.value) : props.value,
             props.unit ? h2("span", { className: prefix + "-kpi-u" }, props.unit) : null
           ),
           props.hint ? h2("div", { className: prefix + "-kpi-h" }, props.hint) : null
@@ -30428,7 +30104,7 @@ var require_stats_charts = __commonJS({
         var offset = 0;
         var aria = props.aria || data.map(function(d) {
           return d.label + " " + d.count;
-        }).join("\uFF0C");
+        }).join("，");
         return h2(
           "div",
           { className: prefix + "-donut" + (props.legendBottom ? " " + prefix + "-donut-bottom" : "") },
@@ -30450,7 +30126,7 @@ var require_stats_charts = __commonJS({
                 strokeDashoffset: -offset,
                 transform: "rotate(-90 " + size / 2 + " " + size / 2 + ")",
                 strokeLinecap: "butt"
-              }, h2("title", null, d.label + "\uFF1A" + d.count + (showNote && d.note ? "\uFF08" + d.note + "\uFF09" : "")));
+              }, h2("title", null, d.label + "：" + d.count + (showNote && d.note ? "（" + d.note + "）" : "")));
               offset += len;
               return seg;
             }) : null,
@@ -30462,7 +30138,7 @@ var require_stats_charts = __commonJS({
               "div",
               { key: d.key || d.label || i, className: prefix + "-leg" },
               h2("span", { className: prefix + "-dot", style: { background: d.color || COLORS[i % COLORS.length] } }),
-              h2("span", null, d.label, showNote && d.note ? h2("i", { className: prefix + "-leg-note" }, "\xB7 " + d.note) : null),
+              h2("span", null, d.label, showNote && d.note ? h2("i", { className: prefix + "-leg-note" }, "· " + d.note) : null),
               h2("b", null, num(props.lang, d.count))
             );
           }))
@@ -30540,7 +30216,7 @@ var require_stats_charts = __commonJS({
         var shown = series.filter(function(s) {
           return !visible || visible[s.key] !== false;
         });
-        if (!data.length) return h2("div", { className: prefix + "-empty" }, props.emptyText || "\u6682\u65E0\u6570\u636E");
+        if (!data.length) return h2("div", { className: prefix + "-empty" }, props.emptyText || "暂无数据");
         var size = useWidth();
         var width = Math.max(260, size[1] || props.width || 640);
         var height = props.height || 200;
@@ -30574,7 +30250,7 @@ var require_stats_charts = __commonJS({
           return s.label + " " + data.reduce(function(n, d) {
             return n + Number(d[s.key] || 0);
           }, 0);
-        }).join("\uFF0C");
+        }).join("，");
         var ticks = [];
         for (var t = 0; t <= 4; t++) ticks.push(step * t);
         var children = [];
@@ -30648,7 +30324,7 @@ var require_stats_charts = __commonJS({
               fill: color,
               r: di === active ? 5 : 3,
               className: prefix + "-trend-dot" + (di === active ? " is-hot" : "")
-            }, h2("title", null, labelOf(d, di) + " \xB7 " + s.label + " " + fmt(d[s.key]) + (props.note ? " \xB7 " + props.note(d) : ""))));
+            }, h2("title", null, labelOf(d, di) + " · " + s.label + " " + fmt(d[s.key]) + (props.note ? " · " + props.note(d) : ""))));
           });
         });
         function labelOf(d, di) {
@@ -30670,7 +30346,7 @@ var require_stats_charts = __commonJS({
             type: "button",
             className: prefix + "-tleg-item" + (off ? " off" : ""),
             "aria-pressed": !off,
-            title: (off ? "\u663E\u793A" : "\u9690\u85CF") + s.label,
+            title: (off ? "显示" : "隐藏") + s.label,
             onClick: function() {
               props.onToggle(s.key);
             }
@@ -30696,7 +30372,7 @@ var require_stats_charts = __commonJS({
           "div",
           { className: prefix + "-hist", style: props.height ? { height: props.height } : void 0, role: interactive ? "group" : "img", "aria-label": props.aria || data.map(function(d) {
             return d.label + " " + d.count;
-          }).join("\uFF0C") },
+          }).join("，") },
           data.map(function(d, i) {
             var count = Number(d.count || 0), canPick = interactive && count > 0;
             return h2(
@@ -30704,10 +30380,10 @@ var require_stats_charts = __commonJS({
               {
                 key: d.key || d.label || i,
                 className: prefix + "-hbar" + (canPick ? " " + prefix + "-hbar-link" : ""),
-                title: canPick && hint ? d.label + "\uFF1A" + count + " \xB7 " + hint : d.label + "\uFF1A" + count,
+                title: canPick && hint ? d.label + "：" + count + " · " + hint : d.label + "：" + count,
                 role: canPick ? "button" : void 0,
                 tabIndex: canPick ? 0 : void 0,
-                "aria-label": canPick ? d.label + "\uFF1A" + count + (hint ? "\uFF0C" + hint : "") : void 0,
+                "aria-label": canPick ? d.label + "：" + count + (hint ? "，" + hint : "") : void 0,
                 onClick: canPick ? function() {
                   props.onSelect(d);
                 } : void 0,
@@ -30729,11 +30405,11 @@ var require_stats_charts = __commonJS({
         var cols = props.columns || [];
         var rows = props.rows || [];
         if (props.missing) return h2(Missing, { text: props.missingText });
-        if (!rows.length) return h2("div", { className: prefix + "-empty" }, props.empty || "\u6682\u65E0\u6570\u636E");
+        if (!rows.length) return h2("div", { className: prefix + "-empty" }, props.empty || "暂无数据");
         function clsOf(c) {
           return [c.num ? prefix + "-num" : "", c.className || ""].filter(Boolean).join(" ");
         }
-        return h2("div", { className: prefix + "-table-scroll", tabIndex: 0, role: "region", "aria-label": props.lang === "en" ? "Data table" : "\u6570\u636E\u8868\u683C" }, h2(
+        return h2("div", { className: prefix + "-table-scroll", tabIndex: 0, role: "region", "aria-label": props.lang === "en" ? "Data table" : "数据表格" }, h2(
           "table",
           { className: prefix + "-table" },
           h2("thead", null, h2("tr", null, cols.map(function(c) {
@@ -30759,7 +30435,7 @@ var require_stats_charts = __commonJS({
         return h2(
           "div",
           { className: prefix + "-stoolbar" },
-          h2("div", { className: prefix + "-seg", role: "group", "aria-label": props.aria || "\u65F6\u95F4\u8303\u56F4" }, (props.options || []).map(function(o) {
+          h2("div", { className: prefix + "-seg", role: "group", "aria-label": props.aria || "时间范围" }, (props.options || []).map(function(o) {
             return h2("button", {
               key: o.key,
               type: "button",
@@ -30772,13 +30448,13 @@ var require_stats_charts = __commonJS({
           })),
           h2(
             "div",
-            { className: prefix + "-range", role: "group", "aria-label": props.customAria || "\u81EA\u5B9A\u4E49\u65E5\u671F\u8303\u56F4" },
+            { className: prefix + "-range", role: "group", "aria-label": props.customAria || "自定义日期范围" },
             h2(DP.RangePicker, {
               React,
               h: h2,
               prefix,
               lang: props.lang,
-              label: props.customAria || "\u81EA\u5B9A\u4E49\u65E5\u671F\u8303\u56F4",
+              label: props.customAria || "自定义日期范围",
               value: { from, to },
               max: props.today || void 0,
               clearable: false,
@@ -30790,24 +30466,24 @@ var require_stats_charts = __commonJS({
             from || to ? h2("button", {
               type: "button",
               className: prefix + "-clear",
-              "aria-label": props.clearLabel || "\u6E05\u9664\u81EA\u5B9A\u4E49\u8303\u56F4",
-              title: props.clearLabel || "\u6E05\u9664\u81EA\u5B9A\u4E49\u8303\u56F4",
+              "aria-label": props.clearLabel || "清除自定义范围",
+              title: props.clearLabel || "清除自定义范围",
               onClick: function() {
                 if (props.onCustomClear) props.onCustomClear();
               }
-            }, "\xD7") : null
+            }, "×") : null
           ),
           props.customHint ? h2("span", { className: prefix + "-hint", role: "status" }, props.customHint) : null,
-          h2("button", { type: "button", className: prefix + "-ghost", disabled: !!props.loading, onClick: props.onRefresh }, ico("refresh", 13), props.refreshLabel || "\u5237\u65B0"),
-          h2("span", { className: prefix + "-muted" }, props.generatedAt ? (props.timeLabel || "\u622A\u81F3") + " " + timeText(props.generatedAt) : ""),
+          h2("button", { type: "button", className: prefix + "-ghost", disabled: !!props.loading, onClick: props.onRefresh }, ico("refresh", 13), props.refreshLabel || "刷新"),
+          h2("span", { className: prefix + "-muted" }, props.generatedAt ? (props.timeLabel || "截至") + " " + timeText(props.generatedAt) : ""),
           props.right ? h2("span", { style: { marginLeft: "auto" } }, props.right) : null
         );
       }
       function Empty(props) {
-        return h2("div", { className: prefix + "-empty" }, props.text || "\u6682\u65E0\u6570\u636E");
+        return h2("div", { className: prefix + "-empty" }, props.text || "暂无数据");
       }
       function Missing(props) {
-        return h2("div", { className: prefix + "-empty " + prefix + "-missing", role: "status" }, props.text || "\u6682\u65E0\u6570\u636E");
+        return h2("div", { className: prefix + "-empty " + prefix + "-missing", role: "status" }, props.text || "暂无数据");
       }
       function Skeleton() {
         return h2(
@@ -30836,7 +30512,7 @@ var require_stats_charts = __commonJS({
           "div",
           { className: prefix + "-err", role: "alert" },
           h2("span", null, props.message),
-          props.onRetry ? h2("button", { type: "button", className: prefix + "-ghost", onClick: props.onRetry }, props.retryLabel || "\u91CD\u8BD5") : null
+          props.onRetry ? h2("button", { type: "button", className: prefix + "-ghost", onClick: props.onRetry }, props.retryLabel || "重试") : null
         );
       }
       function Warnings(props) {
@@ -30844,7 +30520,7 @@ var require_stats_charts = __commonJS({
         if (!items.length) return null;
         return h2("div", { className: prefix + "-warn", role: "status" }, items.map(function(w) {
           return w.message;
-        }).join("\uFF1B"));
+        }).join("；"));
       }
       return {
         Card,
@@ -30915,7 +30591,7 @@ var require_tag_filter = __commonJS({
       var icon = conf.icon || function() {
         return null;
       };
-      var caret = conf.caret === void 0 ? "\u25BE" : conf.caret;
+      var caret = conf.caret === void 0 ? "▾" : conf.caret;
       var enabled = conf.enabled || function() {
         return true;
       };
@@ -31244,7 +30920,7 @@ var require_view_menu = __commonJS({
         var title = pickTitle2 && pickTitle2(view.title, props.lang) || view.title || view.id;
         return {
           key: view.id,
-          label: (view.id === activeId ? "\u2713 " : "") + title,
+          label: (view.id === activeId ? "✓ " : "") + title,
           onSelect: function() {
             props.go("addon:" + props.addonId + ":" + view.id);
           }
@@ -31302,7 +30978,7 @@ var require_view_menu = __commonJS({
             { width: typeof window === "undefined" ? 0 : window.innerWidth, height: typeof window === "undefined" ? 0 : window.innerHeight }
           );
         }
-        var label = props.t ? props.t("view_menu") : "\u89C6\u56FE";
+        var label = props.t ? props.t("view_menu") : "视图";
         var menuHost = open ? menuHostFor(node) : null;
         var menu = open ? h2(QM.QuickMenu, {
           key: "menu",
@@ -31331,7 +31007,7 @@ var require_view_menu = __commonJS({
                 setOpen(!open);
               }
             },
-            "\u22EF"
+            "⋯"
           ),
           menu && menuHost && createPortal ? createPortal(menu, menuHost) : menu
         ]);
@@ -32229,8 +31905,8 @@ var require_catalog = __commonJS({
             name: "search",
             className: "wbr-input wbr-search",
             value: filter.q,
-            placeholder: tr("\u641C\u7D22\u540D\u79F0\u3001\u7B80\u4ECB\u6216\u6307\u4EE4", "Search name, description or instructions"),
-            "aria-label": tr("\u641C\u7D22\u89D2\u8272", "Search roles"),
+            placeholder: tr("搜索名称、简介或指令", "Search name, description or instructions"),
+            "aria-label": tr("搜索角色", "Search roles"),
             onChange: function(e) {
               setFilter(Object.assign({}, filter, { q: e.target.value }));
             }
@@ -32241,14 +31917,14 @@ var require_catalog = __commonJS({
               name: "source",
               className: "wbr-input wbr-filter",
               value: filter.source,
-              "aria-label": tr("\u6309\u6765\u6E90\u7B5B\u9009", "Filter by source"),
+              "aria-label": tr("按来源筛选", "Filter by source"),
               onChange: function(e) {
                 setFilter(Object.assign({}, filter, { source: e.target.value }));
               }
             },
-            h2("option", { value: "" }, tr("\u5168\u90E8\u6765\u6E90", "All sources")),
-            h2("option", { value: "plugin" }, tr("\u63D2\u4EF6\u89D2\u8272", "Plugin roles")),
-            h2("option", { value: "user" }, tr("\u81EA\u5B9A\u4E49\u89D2\u8272", "Custom roles"))
+            h2("option", { value: "" }, tr("全部来源", "All sources")),
+            h2("option", { value: "plugin" }, tr("插件角色", "Plugin roles")),
+            h2("option", { value: "user" }, tr("自定义角色", "Custom roles"))
           ),
           h2(
             DS.Select,
@@ -32256,12 +31932,12 @@ var require_catalog = __commonJS({
               name: "domain",
               className: "wbr-input wbr-filter",
               value: filter.domain,
-              "aria-label": tr("\u6309\u57DF\u7B5B\u9009", "Filter by domain"),
+              "aria-label": tr("按域筛选", "Filter by domain"),
               onChange: function(e) {
                 setFilter(Object.assign({}, filter, { domain: e.target.value }));
               }
             },
-            h2("option", { value: "" }, tr("\u5168\u90E8\u57DF", "All domains")),
+            h2("option", { value: "" }, tr("全部域", "All domains")),
             groups.domainsOf(rows || []).map(function(domain) {
               return h2("option", { key: domain, value: domain }, domain);
             })
@@ -32274,14 +31950,14 @@ var require_catalog = __commonJS({
               setDelete("");
             },
             disabled: !!draft
-          }, tr("\u65B0\u5EFA\u89D2\u8272", "New role"))
+          }, tr("新建角色", "New role"))
         );
       }
       function badge(role) {
         return h2(
           Pill,
           { h: h2, kind: role.source === "user" ? "info" : "" },
-          role.source === "user" ? tr("\u81EA\u5B9A\u4E49", "Custom") : tr("\u63D2\u4EF6", "Plugin")
+          role.source === "user" ? tr("自定义", "Custom") : tr("插件", "Plugin")
         );
       }
       function row(role) {
@@ -32319,9 +31995,9 @@ var require_catalog = __commonJS({
         );
       }
       function list() {
-        if (rows === null) return h2("div", { className: "wbr-list-note" }, h2(Notice, { h: h2, text: tr("\u6B63\u5728\u8BFB\u53D6\u89D2\u8272\u2026", "Loading roles\u2026") }));
-        if (!rows.length) return h2("div", { className: "wbr-list-note" }, h2(Empty, { h: h2, text: tr("\u6682\u65E0\u89D2\u8272", "No roles") }));
-        if (!filtered.length) return h2("div", { className: "wbr-list-note" }, h2(Empty, { h: h2, text: tr("\u6CA1\u6709\u5339\u914D\u7684\u89D2\u8272\uFF0C\u8BD5\u8BD5\u6E05\u7A7A\u7B5B\u9009", "No role matches these filters") }));
+        if (rows === null) return h2("div", { className: "wbr-list-note" }, h2(Notice, { h: h2, text: tr("正在读取角色…", "Loading roles…") }));
+        if (!rows.length) return h2("div", { className: "wbr-list-note" }, h2(Empty, { h: h2, text: tr("暂无角色", "No roles") }));
+        if (!filtered.length) return h2("div", { className: "wbr-list-note" }, h2(Empty, { h: h2, text: tr("没有匹配的角色，试试清空筛选", "No role matches these filters") }));
         return h2("div", { className: "wbr-items", role: "list" }, filtered.map(row));
       }
       function detail() {
@@ -32329,7 +32005,7 @@ var require_catalog = __commonJS({
           return h2(
             "article",
             { className: "wbr-panel wbr-detail is-empty" },
-            h2(Empty, { h: h2, text: tr("\u4ECE\u5DE6\u4FA7\u9009\u62E9\u4E00\u4E2A\u89D2\u8272\u67E5\u770B\u8BE6\u60C5", "Pick a role on the left") })
+            h2(Empty, { h: h2, text: tr("从左侧选择一个角色查看详情", "Pick a role on the left") })
           );
         }
         var editable = current.source === "user";
@@ -32360,8 +32036,8 @@ var require_catalog = __commonJS({
             h2(
               "div",
               { className: "wbr-section-head" },
-              h2("span", { className: "wbr-section-label" }, tr("\u89D2\u8272\u6307\u4EE4", "Role instructions")),
-              h2(BodyMode, { mode, onChange: setMode, label: tr("\u89D2\u8272\u6307\u4EE4", "Role instructions"), t: bodyCopy[lang ? "en" : "zh"], Icon: Icon2 })
+              h2("span", { className: "wbr-section-label" }, tr("角色指令", "Role instructions")),
+              h2(BodyMode, { mode, onChange: setMode, label: tr("角色指令", "Role instructions"), t: bodyCopy[lang ? "en" : "zh"], Icon: Icon2 })
             ),
             mode === "text" ? h2("div", { className: "wb-body-text wbr-section-body" }, current.instructions) : h2("div", { className: "wbr-section-body" }, h2(Body, { text: current.instructions, mode }))
           ),
@@ -32370,33 +32046,33 @@ var require_catalog = __commonJS({
             { className: "wbr-detail-foot" },
             h2(Button, { icon: "copy", onClick: function() {
               mutate({ op: "copy", id: current.id });
-            }, disabled: busy || !!draft }, tr("\u590D\u5236\u4E3A\u65B0\u89D2\u8272", "Duplicate as a new role")),
+            }, disabled: busy || !!draft }, tr("复制为新角色", "Duplicate as a new role")),
             editable ? h2(Button, { icon: "pencil", onClick: function() {
               setDraft(draftOf(current));
-            }, disabled: busy || !!draft }, tr("\u7F16\u8F91", "Edit")) : null,
+            }, disabled: busy || !!draft }, tr("编辑", "Edit")) : null,
             editable ? h2(Button, { icon: "trash-2", kind: "danger", onClick: function() {
               setDelete(current.id);
-            }, disabled: busy || !!draft }, tr("\u5220\u9664", "Delete")) : null
+            }, disabled: busy || !!draft }, tr("删除", "Delete")) : null
           ),
           pendingDelete === current.id ? h2(
             "div",
             { className: "wbr-danger-box", role: "group" },
-            h2("span", null, tr("\u5220\u9664\u540E\u65E0\u6CD5\u6062\u590D\uFF0C\u786E\u5B9A\u5220\u9664\u6B64\u89D2\u8272\uFF1F", "This cannot be undone. Delete this role?")),
+            h2("span", null, tr("删除后无法恢复，确定删除此角色？", "This cannot be undone. Delete this role?")),
             h2(Button, { icon: "trash-2", kind: "danger", onClick: function() {
               mutate({ op: "delete", id: current.id });
-            }, disabled: busy }, tr("\u786E\u8BA4\u5220\u9664", "Confirm deletion")),
+            }, disabled: busy }, tr("确认删除", "Confirm deletion")),
             h2(Button, { icon: "x", onClick: function() {
               setDelete("");
-            }, disabled: busy }, tr("\u53D6\u6D88", "Cancel"))
+            }, disabled: busy }, tr("取消", "Cancel"))
           ) : null
         );
       }
       return h2("div", { className: "wb-root wbr-page" }, h2(
         "div",
         { className: "wb-inner wb-wide wb-stack" },
-        props.head(tr("\u89D2\u8272\u7BA1\u7406", "Role management"), tr("\u6309\u6765\u6E90\u4E0E\u57DF\u67E5\u770B\u89D2\u8272\uFF1A\u6307\u4EE4\u53EF\u8BFB\u3001\u53EF\u7F16\u8F91\uFF0C\u52A8\u4F5C\u7531\u6307\u4EE4\u7EA6\u5B9A\u800C\u4E0D\u505A\u9650\u5236", "Browse roles by source and domain; instructions are readable and editable, actions are described by the instructions rather than restricted")),
+        props.head(tr("角色管理", "Role management"), tr("按来源与域查看角色：指令可读、可编辑，动作由指令约定而不做限制", "Browse roles by source and domain; instructions are readable and editable, actions are described by the instructions rather than restricted")),
         toolbar(),
-        error ? h2("div", { role: "alert" }, h2(Notice, { h: h2, kind: "error", text: error }), h2(Button, { icon: "refresh-cw", onClick: refresh }, tr("\u91CD\u65B0\u52A0\u8F7D", "Reload"))) : null,
+        error ? h2("div", { role: "alert" }, h2(Notice, { h: h2, kind: "error", text: error }), h2(Button, { icon: "refresh-cw", onClick: refresh }, tr("重新加载", "Reload"))) : null,
         draft ? h2(Editor, {
           h: h2,
           lang: props.lang,
@@ -32568,7 +32244,7 @@ var require_actions_page = __commonJS({
           setToast(t("action_origins_saved"));
         }, function(e) {
           setSaving("");
-          setToast(t("action_origins_failed") + "\uFF1A" + String(e && e.message || e || ""));
+          setToast(t("action_origins_failed") + "：" + String(e && e.message || e || ""));
         });
       }
       function originName(o) {
@@ -32586,7 +32262,7 @@ var require_actions_page = __commonJS({
       function domainLabel(domain) {
         var name = domain && typeof domain.title === "string" ? domain.title : "";
         if (!name) name = domain && domain.id ? String(domain.id) : "";
-        return domain && typeof domain.actionCount === "number" ? name + " \xB7 " + domain.actionCount : name;
+        return domain && typeof domain.actionCount === "number" ? name + " · " + domain.actionCount : name;
       }
       function openDomains() {
         panels.current.push({
@@ -32682,7 +32358,7 @@ var require_actions_page = __commonJS({
             }, [
               live.description ? jsx2.jsx("div", { className: "wbh-card wbh-card-sub", children: live.description }) : null,
               jsx2.jsxs("div", { className: "wbh-section", children: [
-                jsx2.jsx("div", { className: "wbh-section-title", children: t("action_params") + " \xB7 " + (rows.length ? String(rows.length) : t("action_no_params")) }),
+                jsx2.jsx("div", { className: "wbh-section-title", children: t("action_params") + " · " + (rows.length ? String(rows.length) : t("action_no_params")) }),
                 rows.length ? jsx2.jsx("div", { className: "wbh-card wbh-params", children: rows.map(function(row) {
                   return jsx2.jsxs("div", { className: "wbh-param", "data-required": row.required ? "1" : "0", children: [
                     jsx2.jsxs("div", { className: "wbh-param-head", children: [
@@ -32722,7 +32398,7 @@ var require_actions_page = __commonJS({
                       jsx2.jsx("span", { className: "wbh-origin-name", children: originName(o) }),
                       jsx2.jsx("span", { className: "wbh-origin-desc", children: originDesc(o) })
                     ] }),
-                    jsx2.jsx("span", { className: "wbh-origin-mark", "aria-hidden": "true", children: on ? "\u2713" : "" })
+                    jsx2.jsx("span", { className: "wbh-origin-mark", "aria-hidden": "true", children: on ? "✓" : "" })
                   ] }, o);
                 }) })
               ] })
@@ -32791,7 +32467,7 @@ var require_audit_page = __commonJS({
     function shortJson(text, limit) {
       if (!text) return "";
       var s = String(text);
-      return s.length > (limit || 400) ? s.slice(0, limit || 400) + "\u2026" : s;
+      return s.length > (limit || 400) ? s.slice(0, limit || 400) + "…" : s;
     }
     function HostAuditPage(props) {
       var jsx2 = props.jsx;
@@ -32893,11 +32569,11 @@ var require_audit_page = __commonJS({
       });
       var summary = active.map(function(key) {
         return t(LABELS[key]) + "=" + (key === "ok" ? t(filters.ok === "true" ? "audit_result_ok" : "audit_result_fail") : filters[key]);
-      }).join(" \xB7 ");
+      }).join(" · ");
       var records = data && data.records || [];
       var total = data ? data.total : 0;
       var totalPages = Math.max(1, Math.ceil(total / pageSize));
-      var statsText = stats ? t("audit_stats") + "\uFF1A" + (t("audit_total") + " " + (stats.total || 0)) + " \xB7 " + t("audit_failed") + " " + (stats.failed || 0) : "";
+      var statsText = stats ? t("audit_stats") + "：" + (t("audit_total") + " " + (stats.total || 0)) + " · " + t("audit_failed") + " " + (stats.failed || 0) : "";
       function recordTitle(record) {
         return record.ok ? t("audit_result_ok") : t("audit_result_fail");
       }
@@ -32935,7 +32611,7 @@ var require_audit_page = __commonJS({
                 labeled("actor", jsx2.jsx(DS.Select, { className: "wb-select", "aria-label": t("audit_actor"), value: filters.actor, onChange: function(e) {
                   field("actor", e.target.value);
                 }, children: [
-                  jsx2.jsx("option", { value: "", children: t("audit_all") + " \xB7 " + t("audit_actor") }),
+                  jsx2.jsx("option", { value: "", children: t("audit_all") + " · " + t("audit_actor") }),
                   ["agent", "ui", "sync"].map(function(v) {
                     return jsx2.jsx("option", { value: v, children: v }, v);
                   })
@@ -32943,7 +32619,7 @@ var require_audit_page = __commonJS({
                 labeled("ok", jsx2.jsx(DS.Select, { className: "wb-select", "aria-label": t("audit_ok"), value: filters.ok, onChange: function(e) {
                   field("ok", e.target.value);
                 }, children: [
-                  jsx2.jsx("option", { value: "", children: t("audit_all") + " \xB7 " + t("audit_ok") }),
+                  jsx2.jsx("option", { value: "", children: t("audit_all") + " · " + t("audit_ok") }),
                   jsx2.jsx("option", { value: "true", children: t("audit_ok_only") }),
                   jsx2.jsx("option", { value: "false", children: t("audit_fail_only") })
                 ] })),
@@ -32957,7 +32633,7 @@ var require_audit_page = __commonJS({
                   field("until", e.target.value);
                 } }))
               ] }),
-              jsx2.jsx("div", { className: "wbh-hint", children: t("audit_reads_hint") + " \xB7 " + t("audit_retention") })
+              jsx2.jsx("div", { className: "wbh-hint", children: t("audit_reads_hint") + " · " + t("audit_retention") })
             ]);
           }
         });
@@ -32982,7 +32658,7 @@ var require_audit_page = __commonJS({
                 kv(t("audit_actor"), record.actor),
                 kv(t("audit_action"), record.action),
                 kv(t("audit_ok"), recordTitle(record)),
-                kv(t("audit_target"), record.target || "\u2014"),
+                kv(t("audit_target"), record.target || "—"),
                 kv(t("audit_duration"), (record.durationMs || 0) + " ms"),
                 kv("id", record.id)
               ] }),
@@ -33050,14 +32726,14 @@ var require_queue_controller = __commonJS({
     var PM = require_panel_host();
     var Clipboard = require_clipboard();
     var PAGE_SIZE = 50;
-    var STATUS_ZH = { queued: "\u6392\u961F", pending: "\u5F85\u6295\u9012", running: "\u6295\u9012\u4E2D", done: "\u5DF2\u5B8C\u6210", dead: "\u6B7B\u4FE1" };
+    var STATUS_ZH = { queued: "排队", pending: "待投递", running: "投递中", done: "已完成", dead: "死信" };
     var STATUS_EN = { queued: "queued", pending: "pending", running: "running", done: "done", dead: "dead" };
     function statusText(lang, status) {
       var map = String(lang || "").indexOf("en") === 0 ? STATUS_EN : STATUS_ZH;
       return map[status] || status || "";
     }
     function clockText(value) {
-      if (!value) return "\u2014";
+      if (!value) return "—";
       var date = new Date(value);
       if (isNaN(date.getTime())) return String(value);
       function pad(n) {
@@ -33067,7 +32743,7 @@ var require_queue_controller = __commonJS({
     }
     function agoText(t, value) {
       var date = new Date(value);
-      if (!value || isNaN(date.getTime())) return "\u2014";
+      if (!value || isNaN(date.getTime())) return "—";
       var diff = Math.max(0, Math.floor((Date.now() - date.getTime()) / 1e3));
       if (diff < 60) return t("queue_ago_just");
       if (diff < 3600) return t("queue_ago_min").replace("{n}", String(Math.floor(diff / 60)));
@@ -33523,7 +33199,7 @@ var require_store = __commonJS({
           if (item.blobState !== "local") {
             return call("resources.cloud", { action: "toLocal", ids: [item.id] }).then(function() {
               setState(function(s) {
-                return Object.assign({}, s, { message: "\u5DF2\u52A0\u5165\u4E0B\u8F7D\u961F\u5217\uFF0C\u5B8C\u6210\u540E\u53EF\u6253\u5F00" });
+                return Object.assign({}, s, { message: "已加入下载队列，完成后可打开" });
               });
             });
           }
@@ -33819,7 +33495,7 @@ var require_dialog = __commonJS({
           "header",
           { className: "wbrs-dialog-head" },
           h2("strong", { className: "wbrs-dialog-title", id: props.titleId || void 0 }, heading),
-          props.onClose && !props.busy ? h2("button", { type: "button", className: "wbrs-close", onClick: props.onClose, "aria-label": "\u5173\u95ED" }, "\xD7") : null
+          props.onClose && !props.busy ? h2("button", { type: "button", className: "wbrs-close", onClick: props.onClose, "aria-label": "关闭" }, "×") : null
         );
       },
       closeOnEscape: function(props) {
@@ -33923,7 +33599,7 @@ var require_dialogs = __commonJS({
       };
     }
     function errorText(e) {
-      return e && e.message || "\u64CD\u4F5C\u5931\u8D25";
+      return e && e.message || "操作失败";
     }
     function ImportDialog(props) {
       var api = props.api;
@@ -33944,7 +33620,7 @@ var require_dialogs = __commonJS({
       var setResult = resultState[1];
       function submit() {
         if (!source.trim()) {
-          setError("\u8BF7\u586B\u5199\u8981\u7EB3\u7BA1\u7684\u7EDD\u5BF9\u8DEF\u5F84");
+          setError("请填写要纳管的绝对路径");
           return;
         }
         setBusy(true);
@@ -33968,46 +33644,46 @@ var require_dialogs = __commonJS({
         return h2(
           D.Modal,
           {
-            title: "\u5BFC\u5165\u7ED3\u679C",
+            title: "导入结果",
             onClose: props.onClose,
-            footer: h2("button", { type: "button", className: "wb-btn", onClick: props.onClose }, "\u77E5\u9053\u4E86")
+            footer: h2("button", { type: "button", className: "wb-btn", onClick: props.onClose }, "知道了")
           },
-          result.state === "done" ? "\u5BFC\u5165\u5B8C\u6210\u3002" : "\u5BFC\u5165\u7ED3\u675F\uFF0C\u4F46\u6709\u5931\u8D25\u9879\u3002",
-          h2("p", { className: "wbrs-quiet" }, "\u65B0\u5165\u5E93 " + String(count) + " \u9879\uFF0C\u5931\u8D25 " + String(result.failed || 0) + " \u9879\u3002"),
+          result.state === "done" ? "导入完成。" : "导入结束，但有失败项。",
+          h2("p", { className: "wbrs-quiet" }, "新入库 " + String(count) + " 项，失败 " + String(result.failed || 0) + " 项。"),
           result.error ? h2("p", { className: "wb-err" }, result.error) : null
         );
       }
       return h2(
         D.Modal,
         {
-          title: "\u5BFC\u5165\u8D44\u6E90",
+          title: "导入资源",
           busy,
           onClose: props.onClose,
           footer: h2(
             React.Fragment,
             null,
-            h2("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose, disabled: busy }, "\u53D6\u6D88"),
-            h2("button", { type: "button", className: "wb-btn", onClick: submit, disabled: busy }, busy ? "\u5BFC\u5165\u4E2D\u2026" : "\u5F00\u59CB\u5BFC\u5165")
+            h2("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose, disabled: busy }, "取消"),
+            h2("button", { type: "button", className: "wb-btn", onClick: submit, disabled: busy }, busy ? "导入中…" : "开始导入")
           )
         },
         h2(
           D.Field,
-          { label: "\u6E90\u8DEF\u5F84", hint: "\u672C\u673A\u7EDD\u5BF9\u8DEF\u5F84\uFF0C\u53EF\u4EE5\u662F\u6587\u4EF6\u6216\u76EE\u5F55\uFF1B\u76EE\u5F55\u4F1A\u6309\u539F\u5C42\u7EA7\u653E\u8FDB\u6765" },
+          { label: "源路径", hint: "本机绝对路径，可以是文件或目录；目录会按原层级放进来" },
           h2(D.TextInput, { value: source, onChange: setSource, placeholder: "/Users/me/Downloads/photo.jpg", onEnter: submit })
         ),
         h2(
           D.Field,
-          { label: "\u7EB3\u7BA1\u65B9\u5F0F", hint: "\u8FC1\u79FB\u4F1A\u5220\u9664\u6E90\u6587\u4EF6\uFF1B\u590D\u5236\u4FDD\u7559\u6E90\u6587\u4EF6" },
+          { label: "纳管方式", hint: "迁移会删除源文件；复制保留源文件" },
           h2(D.SelectInput, {
             value: mode,
             onChange: setMode,
             options: [
-              { value: "copy", label: "\u590D\u5236\uFF08\u4FDD\u7559\u6E90\uFF09" },
-              { value: "move", label: "\u8FC1\u79FB\uFF08\u6E90\u6D88\u5931\uFF09" }
+              { value: "copy", label: "复制（保留源）" },
+              { value: "move", label: "迁移（源消失）" }
             ]
           })
         ),
-        h2("p", { className: "wbrs-quiet" }, "\u653E\u5165\uFF1A" + (props.targetLabel || "\u5E93\u6839")),
+        h2("p", { className: "wbrs-quiet" }, "放入：" + (props.targetLabel || "库根")),
         error ? h2("p", { className: "wb-err" }, error) : null
       );
     }
@@ -34024,7 +33700,7 @@ var require_dialogs = __commonJS({
       function submit() {
         var name = value.trim();
         if (!name) {
-          setError("\u540D\u5B57\u4E0D\u80FD\u4E3A\u7A7A");
+          setError("名字不能为空");
           return;
         }
         setBusy(true);
@@ -34043,17 +33719,17 @@ var require_dialogs = __commonJS({
       return h2(
         D.Modal,
         {
-          title: props.mode === "mkdir" ? "\u65B0\u5EFA\u76EE\u5F55" : "\u91CD\u547D\u540D",
+          title: props.mode === "mkdir" ? "新建目录" : "重命名",
           busy,
           onClose: props.onClose,
           footer: h2(
             React.Fragment,
             null,
-            h2("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose, disabled: busy }, "\u53D6\u6D88"),
-            h2("button", { type: "button", className: "wb-btn", onClick: submit, disabled: busy }, busy ? "\u4FDD\u5B58\u4E2D\u2026" : "\u4FDD\u5B58")
+            h2("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose, disabled: busy }, "取消"),
+            h2("button", { type: "button", className: "wb-btn", onClick: submit, disabled: busy }, busy ? "保存中…" : "保存")
           )
         },
-        h2(D.Field, { label: "\u540D\u5B57" }, h2(D.TextInput, { value, onChange: setValue, placeholder: "\u65B0\u540D\u5B57", onEnter: submit })),
+        h2(D.Field, { label: "名字" }, h2(D.TextInput, { value, onChange: setValue, placeholder: "新名字", onEnter: submit })),
         error ? h2("p", { className: "wb-err" }, error) : null
       );
     }
@@ -34086,17 +33762,17 @@ var require_dialogs = __commonJS({
       return h2(
         D.Modal,
         {
-          title: "\u79FB\u52A8\u5230\u76EE\u5F55",
+          title: "移动到目录",
           busy,
           onClose: props.onClose,
           footer: h2(
             React.Fragment,
             null,
-            h2("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose, disabled: busy }, "\u53D6\u6D88"),
-            h2("button", { type: "button", className: "wb-btn", onClick: submit, disabled: busy }, busy ? "\u79FB\u52A8\u4E2D\u2026" : "\u79FB\u52A8")
+            h2("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose, disabled: busy }, "取消"),
+            h2("button", { type: "button", className: "wb-btn", onClick: submit, disabled: busy }, busy ? "移动中…" : "移动")
           )
         },
-        h2(D.Field, { label: "\u76EE\u6807\u76EE\u5F55", hint: "\u5E93\u5185\u8DEF\u5F84\uFF0C\u4F8B\u5982 /\u7167\u7247/2026\uFF1B\u7559\u7A7A\u6216 / \u8868\u793A\u6839\u76EE\u5F55" }, h2(D.TextInput, { value: path, onChange: setPath, placeholder: "/", onEnter: submit })),
+        h2(D.Field, { label: "目标目录", hint: "库内路径，例如 /照片/2026；留空或 / 表示根目录" }, h2(D.TextInput, { value: path, onChange: setPath, placeholder: "/", onEnter: submit })),
         error ? h2("p", { className: "wb-err" }, error) : null
       );
     }
@@ -34128,8 +33804,8 @@ var require_dialogs = __commonJS({
           footer: h2(
             React.Fragment,
             null,
-            h2("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose, disabled: busy }, "\u53D6\u6D88"),
-            h2("button", { type: "button", className: "wb-btn danger", onClick: submit, disabled: busy }, busy ? "\u5904\u7406\u4E2D\u2026" : props.confirmText || "\u786E\u5B9A")
+            h2("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose, disabled: busy }, "取消"),
+            h2("button", { type: "button", className: "wb-btn danger", onClick: submit, disabled: busy }, busy ? "处理中…" : props.confirmText || "确定")
           )
         },
         h2("p", { className: "wbrs-quiet" }, props.message),
@@ -34170,24 +33846,24 @@ var require_dialogs = __commonJS({
       }
       return h2(
         D.Modal,
-        { title: "\u56DE\u6536\u7AD9", wide: true, onClose: props.onClose },
+        { title: "回收站", wide: true, onClose: props.onClose },
         error ? h2("p", { className: "wb-err" }, error) : null,
-        !batches ? h2("p", { className: "wbrs-quiet" }, "\u8BFB\u53D6\u4E2D\u2026") : null,
-        batches && batches.length === 0 ? h2("div", { className: "wbrs-empty", style: { padding: "24px 12px" } }, h2("strong", null, "\u56DE\u6536\u7AD9\u662F\u7A7A\u7684"), h2("p", null, "\u5220\u9664\u7684\u8D44\u6E90\u4F1A\u5148\u505C\u5728\u8FD9\u91CC\uFF0C\u786E\u8BA4\u540E\u518D\u5F7B\u5E95\u6E05\u6389\u3002")) : null,
+        !batches ? h2("p", { className: "wbrs-quiet" }, "读取中…") : null,
+        batches && batches.length === 0 ? h2("div", { className: "wbrs-empty", style: { padding: "24px 12px" } }, h2("strong", null, "回收站是空的"), h2("p", null, "删除的资源会先停在这里，确认后再彻底清掉。")) : null,
         (batches || []).map(function(b) {
           return h2(
             "div",
             { key: b.batch, className: "wbrs-trash" },
-            h2("div", { className: "wbrs-trash-main" }, h2("strong", null, b.name), h2("span", null, b.path + " \xB7 " + String(b.count) + " \u9879 \xB7 " + fmt.bytes(b.bytes))),
+            h2("div", { className: "wbrs-trash-main" }, h2("strong", null, b.name), h2("span", null, b.path + " · " + String(b.count) + " 项 · " + fmt.bytes(b.bytes))),
             h2(
               "span",
               { className: "wbrs-inline" },
               h2("button", { type: "button", className: "wb-btn ghost", disabled: busy, onClick: function() {
                 act("resources.restore", b.batch);
-              } }, "\u6062\u590D"),
+              } }, "恢复"),
               h2("button", { type: "button", className: "wb-btn danger", disabled: busy, onClick: function() {
                 act("resources.purge", b.batch);
-              } }, "\u5F7B\u5E95\u5220\u9664")
+              } }, "彻底删除")
             )
           );
         })
@@ -34303,39 +33979,39 @@ var require_dialogs = __commonJS({
         disabled: busy,
         lang: props.lang,
         t,
-        looseTitle: "\u5176\u4ED6",
+        looseTitle: "其他",
         onSave: saveValue,
         onReset: resetValue,
         copy: {
-          groups: "\u5E93\u914D\u7F6E",
-          crumbLabel: "\u914D\u7F6E\u5C42\u7EA7",
-          metaFormat: "{n} \u9879",
-          empty: "\u8BE5\u5206\u7EC4\u6CA1\u6709\u914D\u7F6E\u9879\u3002"
+          groups: "库配置",
+          crumbLabel: "配置层级",
+          metaFormat: "{n} 项",
+          empty: "该分组没有配置项。"
         }
-      }) : h2("p", { className: "wbrs-quiet" }, "\u8BFB\u53D6\u4E2D\u2026");
+      }) : h2("p", { className: "wbrs-quiet" }, "读取中…");
       return h2(
         D.Modal,
         {
-          title: "\u8D44\u6E90\u5E93\u8BBE\u7F6E",
+          title: "资源库设置",
           wide: true,
           busy: busy || saving,
           onClose: props.onClose,
-          footer: h2("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose, disabled: busy }, "\u5173\u95ED")
+          footer: h2("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose, disabled: busy }, "关闭")
         },
         error ? h2("p", { className: "wb-err" }, error) : null,
         h2(
           D.Field,
-          { label: "\u5BF9\u8C61\u5E93\u6839\u8DEF\u5F84", hint: "\u7A0B\u5E8F\u9ED8\u8BA4\u653E\u5728 ~/.dsh/workbench/resources\uFF0C\u4E00\u822C\u4E0D\u7528\u6539\u3002\u66F4\u6539\u4F1A\u628A\u672C\u673A\u5BF9\u8C61\u8FC1\u79FB\u8FC7\u53BB\uFF0C\u65E7\u76EE\u5F55\u4FDD\u7559\u3001\u53EF\u81EA\u884C\u5220\u9664\u3002" },
+          { label: "对象库根路径", hint: "程序默认放在 ~/.dsh/workbench/resources，一般不用改。更改会把本机对象迁移过去，旧目录保留、可自行删除。" },
           h2(
             "div",
             { className: "wbrs-path" },
-            h2("code", null, root ? root.path : "\u8BFB\u53D6\u4E2D\u2026"),
-            root && root.auto ? h2("span", { className: "wbrs-badge" }, "\u81EA\u52A8") : null,
+            h2("code", null, root ? root.path : "读取中…"),
+            root && root.auto ? h2("span", { className: "wbrs-badge" }, "自动") : null,
             h2("span", { className: "wbrs-grow" }),
             changing ? null : h2("button", { type: "button", className: "wb-btn ghost", disabled: busy, onClick: function() {
               setChanging(true);
               setNewPath(root ? root.path : "");
-            } }, "\u66F4\u6539\u4F4D\u7F6E\u2026")
+            } }, "更改位置…")
           ),
           changing ? h2(
             "div",
@@ -34348,14 +34024,14 @@ var require_dialogs = __commonJS({
                 setChanging(false);
                 setNewPath("");
                 setError(null);
-              } }, "\u53D6\u6D88\u66F4\u6539"),
-              h2("button", { type: "button", className: "wb-btn", disabled: busy || !String(newPath || "").trim(), onClick: startRelocate }, busy ? "\u8FC1\u79FB\u4E2D\u2026" : "\u8FC1\u79FB\u5230\u65B0\u4F4D\u7F6E")
+              } }, "取消更改"),
+              h2("button", { type: "button", className: "wb-btn", disabled: busy || !String(newPath || "").trim(), onClick: startRelocate }, busy ? "迁移中…" : "迁移到新位置")
             ),
-            moving ? h2("p", { className: "wbrs-quiet" }, "\u5DF2\u590D\u5236 " + moving.done + " / " + (moving.total || moving.done) + " \u4E2A\u5BF9\u8C61\u2026") : h2("p", { className: "wbrs-quiet" }, "\u8FC1\u79FB\u6210\u529F\u540E\u624D\u5207\u6362\u914D\u7F6E\uFF1B\u4E2D\u65AD\u540E\u53EF\u91CD\u8DD1\uFF0C\u5DF2\u590D\u5236\u4E14\u5927\u5C0F\u4E00\u81F4\u7684\u4F1A\u8DF3\u8FC7\u3002")
+            moving ? h2("p", { className: "wbrs-quiet" }, "已复制 " + moving.done + " / " + (moving.total || moving.done) + " 个对象…") : h2("p", { className: "wbrs-quiet" }, "迁移成功后才切换配置；中断后可重跑，已复制且大小一致的会跳过。")
           ) : null
         ),
         pane,
-        h2("p", { className: "wbrs-quiet" }, "\u5BB9\u91CF\u4E0E\u4F20\u8F93\u8BBE\u7F6E\u6539\u5B8C\u7ACB\u5373\u4FDD\u5B58\uFF1B\u8FD9\u4E9B\u8BBE\u7F6E\u53EA\u4F5C\u7528\u4E8E\u672C\u673A\uFF0C\u5143\u6570\u636E\u59CB\u7EC8\u968F\u8D26\u53F7\u5BF9\u8D26\u3002")
+        h2("p", { className: "wbrs-quiet" }, "容量与传输设置改完立即保存；这些设置只作用于本机，元数据始终随账号对账。")
       );
     }
     module2.exports = {
@@ -34414,7 +34090,7 @@ var require_preview = __commonJS({
       var remote = item.blobState !== "local";
       var body;
       if (remote) {
-        body = h2("div", { className: "wbrs-blank" }, "\u8FD9\u4EFD\u5B57\u8282\u8FD8\u6CA1\u540C\u6B65\u5230\u672C\u673A\uFF0C\u5148\u70B9\u4E0B\u9762\u7684\u300C\u540C\u6B65\u5230\u672C\u673A\u300D\u3002");
+        body = h2("div", { className: "wbrs-blank" }, "这份字节还没同步到本机，先点下面的「同步到本机」。");
       } else if (kind === "image") {
         body = h2("div", { className: "wbrs-preview" }, h2("img", { src: url, alt: item.name }));
       } else if (kind === "audio") {
@@ -34424,9 +34100,9 @@ var require_preview = __commonJS({
       } else if (kind === "pdf") {
         body = h2("div", { className: "wbrs-preview" }, h2("iframe", { src: url, title: item.name }));
       } else if (kind === "text") {
-        body = error ? h2("p", { className: "wb-err" }, error) : h2("div", { className: "wbrs-preview" }, h2("pre", { className: "wbrs-pre" }, text === null ? "\u8BFB\u53D6\u4E2D\u2026" : text));
+        body = error ? h2("p", { className: "wb-err" }, error) : h2("div", { className: "wbrs-preview" }, h2("pre", { className: "wbrs-pre" }, text === null ? "读取中…" : text));
       } else {
-        body = h2("div", { className: "wbrs-blank" }, "\u8FD9\u79CD\u683C\u5F0F\u6CA1\u6709\u5185\u5D4C\u9884\u89C8\uFF0C\u53EF\u4EE5\u7528\u300C\u4E0B\u8F7D\u300D\u4FDD\u5B58\u5230\u672C\u673A\u518D\u6253\u5F00\u3002");
+        body = h2("div", { className: "wbrs-blank" }, "这种格式没有内嵌预览，可以用「下载」保存到本机再打开。");
       }
       return h2(
         D.Modal,
@@ -34439,20 +34115,20 @@ var require_preview = __commonJS({
             null,
             remote ? h2("button", { type: "button", className: "wb-btn", onClick: function() {
               if (props.onSync) props.onSync(item);
-            } }, "\u540C\u6B65\u5230\u672C\u673A") : h2("a", { className: "wb-btn ghost", href: url, download: item.name }, "\u4E0B\u8F7D"),
-            h2("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose }, "\u5173\u95ED")
+            } }, "同步到本机") : h2("a", { className: "wb-btn ghost", href: url, download: item.name }, "下载"),
+            h2("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose }, "关闭")
           )
         },
         h2(
           "div",
           { className: "wbrs-meta-row" },
-          h2("span", { className: "wb-badge wbrs-badge" + (item.blobState === "local" ? " ok" : "") }, item.blobState === "local" ? "\u672C\u673A\u5DF2\u6709" : "\u4EC5\u5143\u6570\u636E"),
-          h2("span", null, item.ext ? item.ext.toUpperCase() : "\u672A\u77E5\u683C\u5F0F"),
+          h2("span", { className: "wb-badge wbrs-badge" + (item.blobState === "local" ? " ok" : "") }, item.blobState === "local" ? "本机已有" : "仅元数据"),
+          h2("span", null, item.ext ? item.ext.toUpperCase() : "未知格式"),
           h2("span", null, fmt.bytes(item.size)),
-          h2("span", { className: "wbrs-mono" }, "SHA " + String(item.sha256 || "").slice(0, 12) + "\u2026")
+          h2("span", { className: "wbrs-mono" }, "SHA " + String(item.sha256 || "").slice(0, 12) + "…")
         ),
         body,
-        h2("p", { className: "wbrs-quiet" }, "\u5B58\u653E\u4F4D\u7F6E\uFF1A" + (item.parentPath || "/"))
+        h2("p", { className: "wbrs-quiet" }, "存放位置：" + (item.parentPath || "/"))
       );
     }
     module2.exports = { PreviewDialog };
@@ -34472,10 +34148,10 @@ var require_wide2 = __commonJS({
     var Preview = require_preview();
     function badgeOf(item) {
       if (item.kind === "dir") return null;
-      if (item.blobState === "local") return { tone: "ok", text: "\u5DF2\u540C\u6B65" };
-      if (item.blobState === "corrupt") return { tone: "bad", text: "\u635F\u574F" };
-      if (item.blobState === "missing") return { tone: "warn", text: "\u7F3A\u5931" };
-      return { tone: "", text: "\u4EC5\u5143\u6570\u636E" };
+      if (item.blobState === "local") return { tone: "ok", text: "已同步" };
+      if (item.blobState === "corrupt") return { tone: "bad", text: "损坏" };
+      if (item.blobState === "missing") return { tone: "warn", text: "缺失" };
+      return { tone: "", text: "仅元数据" };
     }
     function Pill(props) {
       var b = props.badge;
@@ -34578,7 +34254,7 @@ var require_wide2 = __commonJS({
       }
       function syncOne(item) {
         store.call("resources.cloud", { action: "toLocal", ids: [item.id] }).then(function(r) {
-          store.setMessage("\u5DF2\u52A0\u5165\u4E0B\u8F7D\u961F\u5217" + (r && r.queued ? "\uFF08" + r.queued + "\uFF09" : "") + "\uFF0C\u5B8C\u6210\u540E\u53EF\u6253\u5F00");
+          store.setMessage("已加入下载队列" + (r && r.queued ? "（" + r.queued + "）" : "") + "，完成后可打开");
         }).catch(function(e) {
           store.setError(e.message);
         });
@@ -34608,11 +34284,11 @@ var require_wide2 = __commonJS({
             "div",
             { className: "wbrs-empty" },
             h2("span", { className: "wbrs-ico" }, h2(Icon2, { name: "folder", size: 36 })),
-            h2("strong", null, "\u5BF9\u8C61\u5E93\u672A\u5C31\u7EEA"),
+            h2("strong", null, "对象库未就绪"),
             h2(
               "p",
               null,
-              (info.rootPath ? "\u6839\u76EE\u5F55\uFF1A" + info.rootPath + "\u3002" : "") + "\u9ED8\u8BA4\u5E93\u5728 ~/.dsh/workbench/resources\uFF1B\u5982\u679C\u76EE\u5F55\u88AB\u79FB\u8D70\u6216\u6743\u9650\u4E0D\u8DB3\uFF0C\u4FEE\u597D\u540E\u70B9\u300C\u91CD\u65B0\u68C0\u6D4B\u300D\u3002"
+              (info.rootPath ? "根目录：" + info.rootPath + "。" : "") + "默认库在 ~/.dsh/workbench/resources；如果目录被移走或权限不足，修好后点「重新检测」。"
             ),
             h2(
               "div",
@@ -34628,11 +34304,11 @@ var require_wide2 = __commonJS({
                     });
                   }
                 },
-                "\u91CD\u65B0\u68C0\u6D4B"
+                "重新检测"
               ),
               h2("button", { type: "button", className: "wb-btn", onClick: function() {
                 setShowSettings(true);
-              } }, "\u67E5\u770B\u8BBE\u7F6E")
+              } }, "查看设置")
             )
           ),
           showSettings ? h2(dialogs.SettingsDialog, {
@@ -34654,7 +34330,7 @@ var require_wide2 = __commonJS({
         dialogNode = h2(dialogs.ImportDialog, {
           api: props.api,
           targetDirId: state.parentId,
-          targetLabel: state.trail.length ? state.trail[state.trail.length - 1].name : "\u5E93\u6839",
+          targetLabel: state.trail.length ? state.trail[state.trail.length - 1].name : "库根",
           onClose: function() {
             setDialog(null);
           },
@@ -34693,9 +34369,9 @@ var require_wide2 = __commonJS({
       if (dialog && dialog.del)
         dialogNode = h2(dialogs.ConfirmDialog, {
           api: props.api,
-          title: "\u79FB\u5165\u56DE\u6536\u7AD9",
-          message: "\u5220\u9664\u300C" + dialog.del.label + "\u300D\uFF1F\u76EE\u5F55\u4F1A\u8FDE\u540C\u5185\u5BB9\u4E00\u8D77\u8FDB\u56DE\u6536\u7AD9\uFF0C\u4E4B\u540E\u53EF\u4EE5\u6062\u590D\u3002",
-          confirmText: "\u79FB\u5165\u56DE\u6536\u7AD9",
+          title: "移入回收站",
+          message: "删除「" + dialog.del.label + "」？目录会连同内容一起进回收站，之后可以恢复。",
+          confirmText: "移入回收站",
           action: "resources.delete",
           args: { ids: dialog.del.ids, recursive: true },
           onClose: function() {
@@ -34704,7 +34380,7 @@ var require_wide2 = __commonJS({
           onDone: function() {
             store.clearSelection();
             refresh();
-            store.setMessage("\u5DF2\u79FB\u5165\u56DE\u6536\u7AD9");
+            store.setMessage("已移入回收站");
           }
         });
       var body = null;
@@ -34713,17 +34389,17 @@ var require_wide2 = __commonJS({
           "div",
           { className: "wbrs-empty" },
           h2(Icon2, { name: state.query ? "search" : "folder", size: 34 }),
-          h2("strong", null, state.query ? "\u6CA1\u6709\u5339\u914D\u7684\u6587\u4EF6" : "\u8FD9\u4E2A\u76EE\u5F55\u662F\u7A7A\u7684"),
-          h2("p", null, state.query ? "\u6362\u4E2A\u5173\u952E\u8BCD\uFF0C\u6216\u6E05\u7A7A\u641C\u7D22\u6846\u3002" : "\u70B9\u4E0A\u65B9\u300C\u5BFC\u5165\u300D\u628A\u6587\u4EF6\u6216\u76EE\u5F55\u6536\u8FDB\u6765\uFF0C\u4E5F\u53EF\u4EE5\u5148\u65B0\u5EFA\u76EE\u5F55\u3002"),
+          h2("strong", null, state.query ? "没有匹配的文件" : "这个目录是空的"),
+          h2("p", null, state.query ? "换个关键词，或清空搜索框。" : "点上方「导入」把文件或目录收进来，也可以先新建目录。"),
           state.query ? null : h2(
             "div",
             { className: "wbrs-inline" },
             h2("button", { type: "button", className: "wb-btn", onClick: function() {
               setDialog("import");
-            } }, "\u5BFC\u5165\u8D44\u6E90"),
+            } }, "导入资源"),
             h2("button", { type: "button", className: "wb-btn ghost", onClick: function() {
               setDialog("mkdir");
-            } }, "\u65B0\u5EFA\u76EE\u5F55")
+            } }, "新建目录")
           )
         );
       } else if (viewMode === "grid") {
@@ -34751,7 +34427,7 @@ var require_wide2 = __commonJS({
               },
               h2("span", { className: "wbrs-ico" + (item.kind === "dir" ? " dir" : "") }, h2(Icon2, { name: iconOf(item), size: 34 })),
               h2("span", { className: "wbrs-tile-name" }, item.name),
-              h2("span", { className: "wbrs-tile-meta" }, item.kind === "dir" ? "\u76EE\u5F55" : fmt.bytes(item.size)),
+              h2("span", { className: "wbrs-tile-meta" }, item.kind === "dir" ? "目录" : fmt.bytes(item.size)),
               badgeOf(item) ? h2("span", { className: "wb-badge wbrs-badge" }, badgeOf(item).text) : null
             );
           })
@@ -34772,9 +34448,9 @@ var require_wide2 = __commonJS({
                   setSort({ key: "name", dir: sort.key === "name" && sort.dir === "asc" ? "desc" : "asc" });
                 }
               },
-              "\u540D\u79F0"
+              "名称"
             ),
-            h2("span", { className: "wbrs-c-size" }, "\u672C\u673A"),
+            h2("span", { className: "wbrs-c-size" }, "本机"),
             h2(
               "button",
               {
@@ -34784,7 +34460,7 @@ var require_wide2 = __commonJS({
                   setSort({ key: "size", dir: sort.key === "size" && sort.dir === "asc" ? "desc" : "asc" });
                 }
               },
-              "\u5927\u5C0F"
+              "大小"
             ),
             h2(
               "button",
@@ -34795,7 +34471,7 @@ var require_wide2 = __commonJS({
                   setSort({ key: "updated", dir: sort.key === "updated" && sort.dir === "asc" ? "desc" : "asc" });
                 }
               },
-              "\u4FEE\u6539\u65F6\u95F4"
+              "修改时间"
             )
           ),
           items.map(function(item) {
@@ -34828,7 +34504,7 @@ var require_wide2 = __commonJS({
                 item.note ? h2("span", { className: "wbrs-sub" }, item.note) : null
               ),
               h2("span", { className: "wbrs-c-size" }, h2(Pill, { badge: badgeOf(item) })),
-              h2("span", { className: "wbrs-dim wbrs-c-size" }, item.kind === "dir" ? "\u2014" : fmt.bytes(item.size)),
+              h2("span", { className: "wbrs-dim wbrs-c-size" }, item.kind === "dir" ? "—" : fmt.bytes(item.size)),
               h2("span", { className: "wbrs-dim wbrs-c-time" }, when(item.updatedAt))
             );
           })
@@ -34845,25 +34521,25 @@ var require_wide2 = __commonJS({
           { className: "wbrs-toolbar" },
           h2(
             "button",
-            { type: "button", className: "wbrs-icon-btn", onClick: goUp, disabled: !state.trail.length, "aria-label": "\u8FD4\u56DE\u4E0A\u4E00\u7EA7", title: "\u8FD4\u56DE\u4E0A\u4E00\u7EA7" },
+            { type: "button", className: "wbrs-icon-btn", onClick: goUp, disabled: !state.trail.length, "aria-label": "返回上一级", title: "返回上一级" },
             h2(Icon2, { name: "chevron-left", size: 16 })
           ),
           h2(
             "div",
-            { className: "wbrs-crumbs", "aria-label": "\u5F53\u524D\u76EE\u5F55" },
+            { className: "wbrs-crumbs", "aria-label": "当前目录" },
             h2(
               "button",
               { type: "button", className: "wbrs-crumb" + (state.trail.length ? "" : " is-cur"), onClick: function() {
                 store.loadTree("0", []);
               } },
-              "\u5E93\u6839"
+              "库根"
             ),
             state.trail.map(function(node, i) {
               var last = i === state.trail.length - 1;
               return h2(
                 "span",
                 { key: node.id, className: "wbrs-inline" },
-                h2("span", { className: "wbrs-sep" }, "\u203A"),
+                h2("span", { className: "wbrs-sep" }, "›"),
                 h2(
                   "button",
                   {
@@ -34881,9 +34557,9 @@ var require_wide2 = __commonJS({
           h2("span", { className: "wbrs-grow" }),
           h2("input", {
             className: "wb-input wbrs-search",
-            placeholder: "\u641C\u7D22\u540D\u5B57\u6216\u5907\u6CE8",
+            placeholder: "搜索名字或备注",
             value: state.query,
-            "aria-label": "\u641C\u7D22\u8D44\u6E90",
+            "aria-label": "搜索资源",
             onChange: function(e) {
               store.setState(function(s) {
                 return Object.assign({}, s, { query: e.target.value });
@@ -34893,42 +34569,42 @@ var require_wide2 = __commonJS({
           }),
           h2(
             "span",
-            { className: "wbrs-seg", role: "group", "aria-label": "\u89C6\u56FE" },
+            { className: "wbrs-seg", role: "group", "aria-label": "视图" },
             h2(
               "button",
               { type: "button", className: viewMode === "list" ? "on" : "", onClick: function() {
                 changeView("list");
-              }, title: "\u5217\u8868", "aria-pressed": viewMode === "list" },
+              }, title: "列表", "aria-pressed": viewMode === "list" },
               h2(Icon2, { name: "list", size: 16 })
             ),
             h2(
               "button",
               { type: "button", className: viewMode === "grid" ? "on" : "", onClick: function() {
                 changeView("grid");
-              }, title: "\u7F51\u683C", "aria-pressed": viewMode === "grid" },
+              }, title: "网格", "aria-pressed": viewMode === "grid" },
               h2(Icon2, { name: "grid", size: 16 })
             )
           ),
           h2("button", { type: "button", className: "wb-btn", onClick: function() {
             setDialog("import");
-          } }, "\u5BFC\u5165"),
+          } }, "导入"),
           h2("button", { type: "button", className: "wb-btn ghost", onClick: function() {
             setDialog("mkdir");
-          } }, "\u65B0\u5EFA\u76EE\u5F55"),
+          } }, "新建目录"),
           h2("button", { type: "button", className: "wb-btn ghost", onClick: function() {
             setShowTrash(true);
-          } }, "\u56DE\u6536\u7AD9"),
+          } }, "回收站"),
           h2("button", { type: "button", className: "wb-btn ghost", onClick: function() {
             setShowSettings(true);
-          } }, "\u8BBE\u7F6E")
+          } }, "设置")
         ),
         state.error ? h2("div", { className: "wb-err" }, state.error) : null,
         body,
         h2(
           "div",
           { className: "wbrs-status" },
-          h2("span", null, state.items.length + " \u9879"),
-          selected.length ? h2("span", null, "\u5DF2\u9009 " + selected.length + " \u9879") : null,
+          h2("span", null, state.items.length + " 项"),
+          selected.length ? h2("span", null, "已选 " + selected.length + " 项") : null,
           h2("span", { className: "wbrs-grow" }),
           selected.length ? h2(
             "span",
@@ -34940,12 +34616,12 @@ var require_wide2 = __commonJS({
                 className: "wb-btn ghost",
                 onClick: function() {
                   store.call("resources.cloud", { action: "toLocal", ids: selected }).then(function(r) {
-                    store.setMessage("\u5DF2\u6392\u961F\u4E0B\u8F7D " + (r.queued || 0) + " \u4E2A");
+                    store.setMessage("已排队下载 " + (r.queued || 0) + " 个");
                     store.clearSelection();
                   });
                 }
               },
-              "\u540C\u6B65\u5230\u672C\u673A"
+              "同步到本机"
             ),
             h2(
               "button",
@@ -34954,24 +34630,24 @@ var require_wide2 = __commonJS({
                 className: "wb-btn ghost",
                 onClick: function() {
                   store.call("resources.cloud", { action: "toCloud", ids: selected }).then(function(r) {
-                    store.setMessage("\u5DF2\u6392\u961F\u4E0A\u4F20 " + (r.queued || 0) + " \u4E2A");
+                    store.setMessage("已排队上传 " + (r.queued || 0) + " 个");
                     store.clearSelection();
                   });
                 }
               },
-              "\u4E0A\u4F20"
+              "上传"
             ),
             h2("button", { type: "button", className: "wb-btn ghost", onClick: function() {
               setDialog({ move: { ids: selected } });
-            } }, "\u79FB\u52A8"),
+            } }, "移动"),
             h2(
               "button",
               { type: "button", className: "wb-btn danger", onClick: function() {
-                setDialog({ del: { ids: selected, label: selected.length + " \u9879" } });
+                setDialog({ del: { ids: selected, label: selected.length + " 项" } });
               } },
-              "\u5220\u9664"
+              "删除"
             )
-          ) : h2("span", null, info ? "\u672C\u673A " + fmt.bytes(info.usedBytes) + " / " + fmt.bytes(info.quotaBytes) : "")
+          ) : h2("span", null, info ? "本机 " + fmt.bytes(info.usedBytes) + " / " + fmt.bytes(info.quotaBytes) : "")
         ),
         menu ? h2(
           "div",
@@ -34979,7 +34655,7 @@ var require_wide2 = __commonJS({
             e.stopPropagation();
             setMenu(null);
           } },
-          !selected.length ? h2("div", { className: "wbrs-menu-hint" }, "\u6CA1\u6709\u9009\u4E2D\u9879") : h2(
+          !selected.length ? h2("div", { className: "wbrs-menu-hint" }, "没有选中项") : h2(
             React.Fragment,
             null,
             h2(
@@ -34994,7 +34670,7 @@ var require_wide2 = __commonJS({
                   if (one) open(one);
                 }
               },
-              "\u6253\u5F00"
+              "打开"
             ),
             h2(
               "button",
@@ -35009,11 +34685,11 @@ var require_wide2 = __commonJS({
                   });
                 }
               },
-              "\u6539\u540D"
+              "改名"
             ),
             h2("button", { type: "button", className: "wbrs-menu-item", onClick: function() {
               setDialog({ move: { ids: selected } });
-            } }, "\u79FB\u52A8\u5230\u2026"),
+            } }, "移动到…"),
             h2(
               "button",
               {
@@ -35021,12 +34697,12 @@ var require_wide2 = __commonJS({
                 className: "wbrs-menu-item",
                 onClick: function() {
                   store.call("resources.cloud", { action: "toLocal", ids: selected }).then(function(r) {
-                    store.setMessage("\u5DF2\u6392\u961F\u4E0B\u8F7D " + (r.queued || 0) + " \u4E2A");
+                    store.setMessage("已排队下载 " + (r.queued || 0) + " 个");
                     store.clearSelection();
                   });
                 }
               },
-              "\u540C\u6B65\u5230\u672C\u673A"
+              "同步到本机"
             ),
             h2(
               "button",
@@ -35035,12 +34711,12 @@ var require_wide2 = __commonJS({
                 className: "wbrs-menu-item",
                 onClick: function() {
                   store.call("resources.cloud", { action: "toCloud", ids: selected }).then(function(r) {
-                    store.setMessage("\u5DF2\u6392\u961F\u4E0A\u4F20 " + (r.queued || 0) + " \u4E2A");
+                    store.setMessage("已排队上传 " + (r.queued || 0) + " 个");
                     store.clearSelection();
                   });
                 }
               },
-              "\u4E0A\u4F20\u5230\u4E91\u7AEF"
+              "上传到云端"
             ),
             h2("div", { className: "wbrs-menu-sep" }),
             h2(
@@ -35049,10 +34725,10 @@ var require_wide2 = __commonJS({
                 type: "button",
                 className: "wbrs-menu-item danger",
                 onClick: function() {
-                  setDialog({ del: { ids: selected, label: selected.length === 1 ? "\u9009\u4E2D\u9879" : selected.length + " \u9879" } });
+                  setDialog({ del: { ids: selected, label: selected.length === 1 ? "选中项" : selected.length + " 项" } });
                 }
               },
-              "\u5220\u9664"
+              "删除"
             )
           )
         ) : null,
@@ -35101,11 +34777,11 @@ var require_sync = __commonJS({
       return Math.min(100, Math.round((Number(t.bytesDone) || 0) * 100 / total));
     }
     function statusLabel(t) {
-      if (t.state === "queued") return "\u6392\u961F";
-      if (t.state === "running") return "\u4F20\u8F93\u4E2D";
-      if (t.state === "failed") return "\u5931\u8D25";
-      if (t.state === "done") return "\u5B8C\u6210";
-      if (t.state === "canceled") return "\u5DF2\u53D6\u6D88";
+      if (t.state === "queued") return "排队";
+      if (t.state === "running") return "传输中";
+      if (t.state === "failed") return "失败";
+      if (t.state === "done") return "完成";
+      if (t.state === "canceled") return "已取消";
       return t.state;
     }
     function Kpi(props) {
@@ -35149,7 +34825,7 @@ var require_sync = __commonJS({
             setStore(r[2]);
             setError(null);
           }).catch(function(e) {
-            setError(e && e.message || "\u8BFB\u53D6\u5931\u8D25");
+            setError(e && e.message || "读取失败");
           });
         },
         [api]
@@ -35168,7 +34844,7 @@ var require_sync = __commonJS({
           if (label) setMessage(label(r));
           return load();
         }).catch(function(e) {
-          setError(e && e.message || "\u64CD\u4F5C\u5931\u8D25");
+          setError(e && e.message || "操作失败");
         }).then(function() {
           setBusy(false);
         });
@@ -35179,23 +34855,23 @@ var require_sync = __commonJS({
       var failed = queue.filter(function(t) {
         return t.state === "failed";
       }).length;
-      var cloudText = status ? status.available ? status.mode === "shared" ? "\u5171\u4EAB\u4E91\u7AEF" : "\u79C1\u4EBA\u4E91\u7AEF" : "\u672A\u914D\u7F6E" : "\u2026";
+      var cloudText = status ? status.available ? status.mode === "shared" ? "共享云端" : "私人云端" : "未配置" : "…";
       return h2(
         "div",
         { className: "wbrs-sync" },
-        store && store.state !== "ready" ? h2("div", { className: "wb-err" }, "\u8FD8\u6CA1\u6709\u53EF\u7528\u7684\u5BF9\u8C61\u5E93\u6839\u8DEF\u5F84\uFF0C\u5148\u5230\u300C\u8D44\u6E90\u300D\u9875\u91CD\u65B0\u68C0\u6D4B\u6216\u67E5\u770B\u8BBE\u7F6E\u3002") : null,
+        store && store.state !== "ready" ? h2("div", { className: "wb-err" }, "还没有可用的对象库根路径，先到「资源」页重新检测或查看设置。") : null,
         error ? h2("div", { className: "wb-err" }, error) : null,
         message ? h2("div", { className: "wb-toast", role: "status" }, message) : null,
         h2(
           "div",
           { className: "wbrs-kpis" },
-          h2(Kpi, { label: "\u4E91\u7AEF", value: cloudText }),
-          h2(Kpi, { label: "\u4F20\u8F93 / \u5931\u8D25", value: active + (failed ? " \xB7 " + failed + " \u5931\u8D25" : "") }),
+          h2(Kpi, { label: "云端", value: cloudText }),
+          h2(Kpi, { label: "传输 / 失败", value: active + (failed ? " · " + failed + " 失败" : "") }),
           h2(Kpi, {
-            label: "\u4E91\u7AEF\u914D\u989D",
-            value: status && status.quota ? fmt.bytes(status.quota.usedBytes) + " / " + fmt.bytes(status.quota.quotaBytes) : "\u2014"
+            label: "云端配额",
+            value: status && status.quota ? fmt.bytes(status.quota.usedBytes) + " / " + fmt.bytes(status.quota.quotaBytes) : "—"
           }),
-          h2(Kpi, { label: "\u672C\u673A\u7528\u91CF", value: store ? fmt.bytes(store.usedBytes) + " / " + fmt.bytes(store.quotaBytes) : "\u2014" })
+          h2(Kpi, { label: "本机用量", value: store ? fmt.bytes(store.usedBytes) + " / " + fmt.bytes(store.quotaBytes) : "—" })
         ),
         h2(
           "section",
@@ -35203,7 +34879,7 @@ var require_sync = __commonJS({
           h2(
             "div",
             { className: "wbrs-panel-head" },
-            h2("h3", null, "\u8FDE\u63A5\u4E0E\u961F\u5217"),
+            h2("h3", null, "连接与队列"),
             h2("span", { className: "wbrs-grow" }),
             h2(
               "button",
@@ -35213,11 +34889,11 @@ var require_sync = __commonJS({
                 disabled: busy,
                 onClick: function() {
                   act("resources.cloud", { action: "drain" }, function(r) {
-                    return "\u5904\u7406\u4E86 " + (r.processed || 0) + " \u4E2A\u4F20\u8F93";
+                    return "处理了 " + (r.processed || 0) + " 个传输";
                   });
                 }
               },
-              "\u7ACB\u5373\u5904\u7406"
+              "立即处理"
             ),
             h2(
               "button",
@@ -35227,11 +34903,11 @@ var require_sync = __commonJS({
                 disabled: busy,
                 onClick: function() {
                   act("resources.cloud", { action: "reconcile" }, function(r) {
-                    return "\u5BF9\u8D26\u5B8C\u6210\uFF1A\u8865\u4F20 " + (r.pushed || 0) + " \u4E2A";
+                    return "对账完成：补传 " + (r.pushed || 0) + " 个";
                   });
                 }
               },
-              "\u5BF9\u8D26\u8865\u4F20"
+              "对账补传"
             ),
             h2(
               "button",
@@ -35241,11 +34917,11 @@ var require_sync = __commonJS({
                 disabled: busy,
                 onClick: function() {
                   act("resources.cloud", { action: "check", hashes: [] }, function() {
-                    return "\u5DF2\u5237\u65B0\u4E91\u7AEF\u72B6\u6001";
+                    return "已刷新云端状态";
                   });
                 }
               },
-              "\u5237\u65B0\u72B6\u6001"
+              "刷新状态"
             )
           ),
           h2(
@@ -35257,7 +34933,7 @@ var require_sync = __commonJS({
               h2(
                 "thead",
                 null,
-                h2("tr", null, h2("th", null, "\u8D44\u6E90 / SHA"), h2("th", null, "\u65B9\u5411"), h2("th", null, "\u8FDB\u5EA6"), h2("th", null, "\u72B6\u6001"), h2("th", null, "\u64CD\u4F5C"))
+                h2("tr", null, h2("th", null, "资源 / SHA"), h2("th", null, "方向"), h2("th", null, "进度"), h2("th", null, "状态"), h2("th", null, "操作"))
               ),
               h2(
                 "tbody",
@@ -35271,8 +34947,8 @@ var require_sync = __commonJS({
                     h2(
                       "div",
                       { className: "wbrs-empty", style: { padding: "32px 12px" } },
-                      h2("strong", null, "\u961F\u5217\u662F\u7A7A\u7684"),
-                      h2("p", null, "\u5728\u300C\u8D44\u6E90\u300D\u9875\u9009\u4E2D\u6587\u4EF6\u70B9\u300C\u540C\u6B65\u5230\u672C\u673A\u300D\u6216\u300C\u4E0A\u4F20\u5230\u4E91\u7AEF\u300D\uFF0C\u4EFB\u52A1\u4F1A\u51FA\u73B0\u5728\u8FD9\u91CC\u3002")
+                      h2("strong", null, "队列是空的"),
+                      h2("p", null, "在「资源」页选中文件点「同步到本机」或「上传到云端」，任务会出现在这里。")
                     )
                   )
                 ) : queue.map(function(t) {
@@ -35282,10 +34958,10 @@ var require_sync = __commonJS({
                     h2(
                       "td",
                       null,
-                      h2("span", { className: "wbrs-mono", title: t.sha256 }, String(t.sha256 || "").slice(0, 14) + "\u2026"),
-                      t.reason ? h2("span", { className: "wbrs-quiet" }, " \xB7 " + t.reason) : null
+                      h2("span", { className: "wbrs-mono", title: t.sha256 }, String(t.sha256 || "").slice(0, 14) + "…"),
+                      t.reason ? h2("span", { className: "wbrs-quiet" }, " · " + t.reason) : null
                     ),
-                    h2("td", null, t.direction === "up" ? "\u4E0A\u4F20" : "\u4E0B\u8F7D"),
+                    h2("td", null, t.direction === "up" ? "上传" : "下载"),
                     h2(
                       "td",
                       null,
@@ -35316,11 +34992,11 @@ var require_sync = __commonJS({
                           disabled: busy,
                           onClick: function() {
                             act("resources.cloud", { action: "cancel", transferId: t.id }, function() {
-                              return "\u5DF2\u53D6\u6D88";
+                              return "已取消";
                             });
                           }
                         },
-                        "\u53D6\u6D88"
+                        "取消"
                       ) : h2(
                         "button",
                         {
@@ -35329,11 +35005,11 @@ var require_sync = __commonJS({
                           disabled: busy,
                           onClick: function() {
                             act("resources.cloud", { action: "retry", transferId: t.id }, function() {
-                              return "\u5DF2\u91CD\u6392";
+                              return "已重排";
                             });
                           }
                         },
-                        "\u91CD\u8BD5"
+                        "重试"
                       )
                     )
                   );
@@ -35348,7 +35024,7 @@ var require_sync = __commonJS({
           h2(
             "div",
             { className: "wbrs-panel-head" },
-            h2("h3", null, "\u7EF4\u62A4\u4E0E\u8BBE\u7F6E"),
+            h2("h3", null, "维护与设置"),
             h2("span", { className: "wbrs-grow" }),
             h2(
               "button",
@@ -35358,11 +35034,11 @@ var require_sync = __commonJS({
                 disabled: busy,
                 onClick: function() {
                   act("resources.scan", {}, function(r) {
-                    return "\u5DE1\u68C0\u5B8C\u6210\uFF1A\u5BF9\u8C61 " + r.objects + "\uFF0C\u7F3A\u5931 " + r.missing + "\uFF0C\u9694\u79BB " + r.quarantined;
+                    return "巡检完成：对象 " + r.objects + "，缺失 " + r.missing + "，隔离 " + r.quarantined;
                   });
                 }
               },
-              "\u5DE1\u68C0\u4E00\u81F4\u6027"
+              "巡检一致性"
             ),
             h2(
               "button",
@@ -35375,11 +35051,11 @@ var require_sync = __commonJS({
                     var bad = (r.results || []).filter(function(x) {
                       return !x.ok;
                     }).length;
-                    return "\u62BD\u6837\u6821\u9A8C 3 \u4EFD\uFF0C\u5F02\u5E38 " + bad + " \u4EFD";
+                    return "抽样校验 3 份，异常 " + bad + " 份";
                   });
                 }
               },
-              "\u6821\u9A8C\u5B57\u8282"
+              "校验字节"
             ),
             h2(
               "button",
@@ -35389,23 +35065,23 @@ var require_sync = __commonJS({
                 disabled: busy,
                 onClick: function() {
                   act("resources.gc", {}, function(r) {
-                    return "\u56DE\u6536 " + r.blobs + " \u4E2A\u65E0\u5F15\u7528\u5BF9\u8C61\uFF0C\u9694\u79BB\u533A\u6E05 " + r.quarantined + " \u4E2A";
+                    return "回收 " + r.blobs + " 个无引用对象，隔离区清 " + r.quarantined + " 个";
                   });
                 }
               },
-              "\u6E05\u7406\u65E0\u5F15\u7528"
+              "清理无引用"
             ),
             h2("button", { type: "button", className: "wb-btn ghost", onClick: function() {
               setShowSettings(true);
-            } }, "\u5E93\u8BBE\u7F6E"),
+            } }, "库设置"),
             h2("button", { type: "button", className: "wb-btn ghost", onClick: function() {
               setShowTrash(true);
-            } }, "\u56DE\u6536\u7AD9")
+            } }, "回收站")
           ),
           store ? h2(
             "p",
             { className: "wbrs-quiet" },
-            "\u6839\u8DEF\u5F84 " + (store.rootPath || "\u672A\u521D\u59CB\u5316") + " \xB7 " + String(store.nodes || 0) + " \u4E2A\u8282\u70B9 \xB7 \u672C\u673A " + fmt.bytes(store.usedBytes) + " / " + fmt.bytes(store.quotaBytes)
+            "根路径 " + (store.rootPath || "未初始化") + " · " + String(store.nodes || 0) + " 个节点 · 本机 " + fmt.bytes(store.usedBytes) + " / " + fmt.bytes(store.quotaBytes)
           ) : null
         ),
         showSettings ? h2(dialogs.SettingsDialog, { api, lang: props.lang, onClose: function() {
@@ -35436,8 +35112,8 @@ var require_page = __commonJS({
       require_inject_styles()({ id: "wb-host-resources-style", css: CSS2 });
     }
     var TABS = [
-      { key: "files", label: "\u8D44\u6E90" },
-      { key: "sync", label: "\u540C\u6B65" }
+      { key: "files", label: "资源" },
+      { key: "sync", label: "同步" }
     ];
     function ResourcesPage(props) {
       ensureStyle();
@@ -35448,7 +35124,7 @@ var require_page = __commonJS({
       return h2(
         "div",
         { className: "wb-root wbrs-page" },
-        props.head ? props.head("\u8D44\u6E90", "\u672C\u673A\u5BF9\u8C61\u5E93\uFF1B\u5143\u6570\u636E\u968F\u8D26\u53F7\u540C\u6B65\uFF0C\u5B57\u8282\u6309\u9700\u4E0B\u8F7D") : null,
+        props.head ? props.head("资源", "本机对象库；元数据随账号同步，字节按需下载") : null,
         h2(
           "div",
           { className: "wb-tabs", role: "tablist" },
@@ -35789,9 +35465,9 @@ var require_account_page = __commonJS({
           if (r && r.ok && Array.isArray(r.failed_tables) && r.failed_tables.length) {
             setMsg(t("sync_partial") + ": " + r.failed_tables.join(", "));
           } else if (r && r.ok && rowFailed) {
-            setMsg(t("cloud_sync_partial") + " " + rowFailed + " \xB7 " + t("sync_pushed") + " " + r.pushed + " \xB7 " + t("sync_pulled") + " " + r.pulled);
+            setMsg(t("cloud_sync_partial") + " " + rowFailed + " · " + t("sync_pushed") + " " + r.pushed + " · " + t("sync_pulled") + " " + r.pulled);
           } else {
-            setMsg(r && r.ok ? t("sync_ok") + " \xB7 " + t("sync_pushed") + " " + r.pushed + " \xB7 " + t("sync_pulled") + " " + r.pulled : r && r.error || "fail");
+            setMsg(r && r.ok ? t("sync_ok") + " · " + t("sync_pushed") + " " + r.pushed + " · " + t("sync_pulled") + " " + r.pulled : r && r.error || "fail");
           }
           refreshSync();
         });
@@ -36065,7 +35741,7 @@ function apiFor(id) {
           return r.json();
         }).catch(function(e) {
           var message = String(e && e.message || e);
-          return { ok: false, error: "\u8BF7\u6C42\u57DF " + targetId + " \u5931\u8D25\uFF1A" + message };
+          return { ok: false, error: "请求域 " + targetId + " 失败：" + message };
         });
       }).catch(function(e) {
         return { ok: false, error: String(e && e.message || e) };
@@ -36111,7 +35787,7 @@ var slotOutlet = require_slot_outlet()(react, {
 });
 function registerAddon(mod) {
   if (!mod || typeof mod.id !== "string" || !Array.isArray(mod.views)) {
-    console.error("[dsh-workbench] registerAddon \u53C2\u6570\u4E0D\u5408\u6CD5", mod);
+    console.error("[dsh-workbench] registerAddon 参数不合法", mod);
     return;
   }
   if (registry.has(mod.id)) slotRegistry.removeAddon(mod.id);
@@ -36143,7 +35819,7 @@ function refreshAddons() {
     setAddons(j.domains);
     return j;
   }).catch(function(e) {
-    console.warn("[dsh-workbench] \u8BFB\u53D6\u4E1A\u52A1\u63D2\u4EF6\u5931\u8D25", e);
+    console.warn("[dsh-workbench] 读取业务插件失败", e);
     return null;
   });
 }
@@ -36152,8 +35828,8 @@ function AddonErrorPanel(props) {
   var mig = addon.migration || null;
   return jsx.jsxs("div", { className: "wb-card", children: [
     jsx.jsx("div", { className: "wb-err", role: "alert", children: t("addon_error") + ": " + (addon.error || mig && mig.error || "") }),
-    mig && !mig.ok ? jsx.jsx("div", { className: "wb-msg", style: { marginTop: 8 }, children: t("migration_failed") + "\uFF1A" + (mig.error || "\u2014") + (mig.at ? "\uFF08" + new Date(mig.at).toLocaleString() + "\uFF09" : "") }) : null,
-    mig && mig.backup ? jsx.jsx("div", { className: "wb-msg", children: t("migration_backup") + "\uFF1A" + mig.backup }) : null,
+    mig && !mig.ok ? jsx.jsx("div", { className: "wb-msg", style: { marginTop: 8 }, children: t("migration_failed") + "：" + (mig.error || "—") + (mig.at ? "（" + new Date(mig.at).toLocaleString() + "）" : "") }) : null,
+    mig && mig.backup ? jsx.jsx("div", { className: "wb-msg", children: t("migration_backup") + "：" + mig.backup }) : null,
     jsx.jsx("div", { className: "wb-msg", style: { marginTop: 8 }, children: t("migration_retry_hint") })
   ] });
 }
@@ -36296,7 +35972,7 @@ function useApi() {
           return r.json();
         }).then(function(reply) {
           if (reply && reply.ok === false) {
-            var error = new Error(reply.error || reply.message || "\u64CD\u4F5C\u5931\u8D25");
+            var error = new Error(reply.error || reply.message || "操作失败");
             if (reply.code !== void 0) error.code = reply.code;
             error.payload = reply;
             throw error;
@@ -36375,7 +36051,7 @@ function cloudView(status, t) {
     var done = pg && pg.total ? Math.min(pg.index || 0, pg.total) : 0;
     var pct = pg && pg.total ? Math.round(done / pg.total * 100) : 0;
     var label = pg && pg.total ? t("cloud_syncing") + " " + done + "/" + pg.total : t("cloud_syncing");
-    var hint = pg && pg.current ? t("sync_current_table") + "\uFF1A" + pg.current : t("cloud_syncing_hint");
+    var hint = pg && pg.current ? t("sync_current_table") + "：" + pg.current : t("cloud_syncing_hint");
     return { kind: "syncing", label, hint, pct, progress: pg };
   }
   if (status.cloud && status.cloud.reachable === false) return { kind: "off", label: t("cloud_offline"), hint: t("cloud_offline_hint") };
@@ -36398,12 +36074,12 @@ function cloudTitle(view, status, t) {
       var brief = rowList.map(function(it) {
         return String(it.table) + "#" + String(it.row_id);
       }).join(", ");
-      parts.push(t("cloud_sync_partial") + ": " + rowFailed + (brief ? "\uFF08" + brief + (rowFailed > rowList.length ? " \u2026" : "") + "\uFF09" : ""));
+      parts.push(t("cloud_sync_partial") + ": " + rowFailed + (brief ? "（" + brief + (rowFailed > rowList.length ? " …" : "") + "）" : ""));
     }
     if (status.last_sync_error) parts.push(status.last_sync_error);
     if (status.cloud && status.cloud.error) parts.push(status.cloud.error);
   }
-  return parts.join(" \xB7 ");
+  return parts.join(" · ");
 }
 function CloudStatusPill(props) {
   var t = props.t;
@@ -36415,7 +36091,7 @@ function CloudStatusPill(props) {
     className: "wb-cloud " + view.kind,
     onClick: props.onOpen,
     title,
-    "aria-label": t("cloud_status") + ": " + view.label + " \u2014 " + view.hint + " \xB7 " + t("cloud_open"),
+    "aria-label": t("cloud_status") + ": " + view.label + " — " + view.hint + " · " + t("cloud_open"),
     "data-cloud-state": view.kind,
     children: [
       jsx.jsx("span", { className: "wb-cloud-dot" }),
@@ -36514,7 +36190,7 @@ function SearchPanel(props) {
         if (!alive) return;
         var data = j && j.result || j || {};
         rs[1](data.items || []);
-        if (data.partial) es[1](t("search_partial") + ": " + (data.failed || []).join("\u3001"));
+        if (data.partial) es[1](t("search_partial") + ": " + (data.failed || []).join("、"));
       }).catch(function(e) {
         if (alive) es[1](String(e && e.message || e));
       }).then(function() {
@@ -36540,7 +36216,7 @@ function SearchPanel(props) {
   }
   return jsx.jsxs("div", { className: "wb-search-wrap", children: [
     jsx.jsxs("div", { className: "wb-search-bar", children: [
-      jsx.jsx("span", { className: "wb-search-icon", children: "\u2315" }),
+      jsx.jsx("span", { className: "wb-search-icon", children: "⌕" }),
       jsx.jsx("input", {
         ref: inputRef,
         className: "wb-search-input",
@@ -36557,7 +36233,7 @@ function SearchPanel(props) {
           if (e.key === "Enter" && results.length) pick(results[0]);
         }
       }),
-      jsx.jsx("kbd", { className: "wb-search-kbd", children: "\u2318K" })
+      jsx.jsx("kbd", { className: "wb-search-kbd", children: "⌘K" })
     ] }),
     open && String(q || "").trim() ? jsx.jsxs("div", { className: "wb-search-panel", children: [
       loading ? jsx.jsx("div", { className: "wb-search-empty", children: t("searching") }) : null,
@@ -36740,7 +36416,7 @@ function WorkbenchPage(props) {
       children: jsx.jsxs("div", { className: "wb-page-title", children: [
         jsx.jsx("button", { className: "wb-back", type: "button", "aria-label": t("back_home"), title: t("back_home"), onClick: function() {
           go("home");
-        }, children: [jsx.jsx("span", { className: "wb-back-icon", "aria-hidden": "true", children: "\u2190" }), jsx.jsx("span", { className: "wb-back-label", children: t("back_home") })] }),
+        }, children: [jsx.jsx("span", { className: "wb-back-icon", "aria-hidden": "true", children: "←" }), jsx.jsx("span", { className: "wb-back-label", children: t("back_home") })] }),
         jsx.jsx("span", { className: "wb-home-icon", children: cardIcon(iconKey || route, title) }),
         jsx.jsx("h2", { children: title }),
         desc ? jsx.jsx("span", { className: "wb-page-desc", children: desc }) : null
@@ -36905,7 +36581,7 @@ function WorkbenchPage(props) {
           narrowBar ? null : jsx.jsx("span", { className: "wb-immersive-icon", children: cardIcon(currentAddon.id, addonTitle) }),
           jsx.jsx("button", { className: "wb-back", type: "button", "aria-label": t("back_home"), title: t("back_home"), onClick: function() {
             go("home");
-          }, children: [jsx.jsx("span", { className: "wb-back-icon", "aria-hidden": "true", children: "\u2190" }), jsx.jsx("span", { className: "wb-back-label", children: t("back_home") })] }),
+          }, children: [jsx.jsx("span", { className: "wb-back-icon", "aria-hidden": "true", children: "←" }), jsx.jsx("span", { className: "wb-back-label", children: t("back_home") })] }),
           narrowBar ? null : jsx.jsx(ViewTabs, { views: viewList, activeView, addonId: currentAddon.id, lang, go })
         ] }),
         titleShown ? jsx.jsxs("div", { className: "wb-immersive-title", children: [
@@ -36922,7 +36598,7 @@ function WorkbenchPage(props) {
         hostBoxRef.current = node;
       }, children: [
         jsx.jsxs("div", { className: "wb-inner wb-wide wb-view", children: [
-          currentAddon.error ? jsx.jsx(AddonErrorPanel, { api, addon: currentAddon, t }) : canRender ? jsx.jsx(ViewOutlet, { view: activeView, hostRef: hostBoxRef, viewProps: stableViewProps || { api: apiFor(currentAddon.id), lang, addonId: currentAddon.id, t, viewParams, onNavigate: navigateView } }, currentAddon.id) : !viewList.length ? jsx.jsx("div", { className: "wb-card", children: jsx.jsx("div", { className: "wb-msg", children: t("no_views") }) }) : jsx.jsx("div", { className: "wb-card", children: jsx.jsx("div", { className: "wb-page-loading", children: jsx.jsx("div", { className: "wb-msg", style: { padding: "4px 0" }, children: lastAddonError ? t("addon_unavailable") + " \xB7 " + lastAddonError : t("addon_loading") }) }) })
+          currentAddon.error ? jsx.jsx(AddonErrorPanel, { api, addon: currentAddon, t }) : canRender ? jsx.jsx(ViewOutlet, { view: activeView, hostRef: hostBoxRef, viewProps: stableViewProps || { api: apiFor(currentAddon.id), lang, addonId: currentAddon.id, t, viewParams, onNavigate: navigateView } }, currentAddon.id) : !viewList.length ? jsx.jsx("div", { className: "wb-card", children: jsx.jsx("div", { className: "wb-msg", children: t("no_views") }) }) : jsx.jsx("div", { className: "wb-card", children: jsx.jsx("div", { className: "wb-page-loading", children: jsx.jsx("div", { className: "wb-msg", style: { padding: "4px 0" }, children: lastAddonError ? t("addon_unavailable") + " · " + lastAddonError : t("addon_loading") }) }) })
         ] })
       ] })
     ] });

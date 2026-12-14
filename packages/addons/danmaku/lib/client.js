@@ -1063,12 +1063,12 @@ var require_icons2 = __commonJS({
 var require_client_base_styles = __commonJS({
   "wb-shared:client-base-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aclient-base-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：client-base-styles 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "client-base-styles")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 client-base-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 client-base-styles，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["client-base-styles"];
@@ -1079,12 +1079,12 @@ var require_client_base_styles = __commonJS({
 var require_switch = __commonJS({
   "wb-shared:switch"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aswitch \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：switch 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "switch")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 switch\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 switch，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["switch"];
@@ -1095,12 +1095,12 @@ var require_switch = __commonJS({
 var require_number_field = __commonJS({
   "wb-shared:number-field"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Anumber-field \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：number-field 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "number-field")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 number-field\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 number-field，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["number-field"];
@@ -1111,12 +1111,12 @@ var require_number_field = __commonJS({
 var require_dropdown_select = __commonJS({
   "wb-shared:dropdown-select"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adropdown-select \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：dropdown-select 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "dropdown-select")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 dropdown-select\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 dropdown-select，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["dropdown-select"];
@@ -1127,12 +1127,12 @@ var require_dropdown_select = __commonJS({
 var require_card_list = __commonJS({
   "wb-shared:card-list"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Acard-list \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：card-list 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "card-list")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 card-list\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 card-list，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["card-list"];
@@ -1143,12 +1143,12 @@ var require_card_list = __commonJS({
 var require_sticky_bar = __commonJS({
   "wb-shared:sticky-bar"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Asticky-bar \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：sticky-bar 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "sticky-bar")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 sticky-bar\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 sticky-bar，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["sticky-bar"];
@@ -1159,12 +1159,12 @@ var require_sticky_bar = __commonJS({
 var require_panel_host = __commonJS({
   "wb-shared:panel-host"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Apanel-host \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：panel-host 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "panel-host")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 panel-host\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 panel-host，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["panel-host"];
@@ -1181,7 +1181,7 @@ var require_skeleton = __commonJS({
       var opts = options || {};
       var prefix = opts.prefix;
       var text = opts.text || function(lang) {
-        return lang === "en" ? "Loading\u2026" : "\u8BFB\u53D6\u4E2D\u2026";
+        return lang === "en" ? "Loading…" : "读取中…";
       };
       return function Skeleton(props) {
         var label = props.label || text(props.lang);
@@ -1226,11 +1226,11 @@ var require_state_panel = __commonJS({
       ".wbstate[data-kind=locked] .wbstate-dot{background:var(--wb-muted)}"
     ].join("\n");
     var TEXT = {
-      empty: { title: { zh: "\u8FD8\u6CA1\u6709\u5185\u5BB9", en: "Nothing here" }, desc: { zh: "", en: "" }, action: { zh: "\u65B0\u5EFA", en: "Create" } },
-      error: { title: { zh: "\u52A0\u8F7D\u5931\u8D25", en: "Couldn't load" }, desc: { zh: "\u7F51\u7EDC\u4F3C\u4E4E\u4E0D\u592A\u7A33\u5B9A\uFF0C\u7A0D\u540E\u518D\u8BD5\u3002", en: "The network looks unstable. Try again." }, action: { zh: "\u91CD\u8BD5", en: "Retry" } },
-      offline: { title: { zh: "\u5F53\u524D\u79BB\u7EBF", en: "Offline" }, desc: { zh: "\u6062\u590D\u7F51\u7EDC\u540E\u4F1A\u81EA\u52A8\u7EE7\u7EED\u3002", en: "It will resume when you're back online." }, action: { zh: "\u91CD\u8BD5", en: "Retry" } },
-      locked: { title: { zh: "\u5185\u5BB9\u5DF2\u9501\u5B9A", en: "Locked" }, desc: { zh: "\u89E3\u9501\u540E\u624D\u80FD\u67E5\u770B\u3002", en: "Unlock to view." }, action: { zh: "\u89E3\u9501", en: "Unlock" } },
-      skeleton: { title: { zh: "\u8BFB\u53D6\u4E2D", en: "Loading" }, desc: { zh: "", en: "" }, action: { zh: "", en: "" } }
+      empty: { title: { zh: "还没有内容", en: "Nothing here" }, desc: { zh: "", en: "" }, action: { zh: "新建", en: "Create" } },
+      error: { title: { zh: "加载失败", en: "Couldn't load" }, desc: { zh: "网络似乎不太稳定，稍后再试。", en: "The network looks unstable. Try again." }, action: { zh: "重试", en: "Retry" } },
+      offline: { title: { zh: "当前离线", en: "Offline" }, desc: { zh: "恢复网络后会自动继续。", en: "It will resume when you're back online." }, action: { zh: "重试", en: "Retry" } },
+      locked: { title: { zh: "内容已锁定", en: "Locked" }, desc: { zh: "解锁后才能查看。", en: "Unlock to view." }, action: { zh: "解锁", en: "Unlock" } },
+      skeleton: { title: { zh: "读取中", en: "Loading" }, desc: { zh: "", en: "" }, action: { zh: "", en: "" } }
     };
     var KINDS = { empty: true, error: true, offline: true, locked: true, skeleton: true };
     var SKELETONS = {};
@@ -1240,7 +1240,7 @@ var require_state_panel = __commonJS({
         SKELETONS[name] = createSkeleton({
           prefix: name,
           text: function(lang) {
-            return lang === "en" ? "Loading\u2026" : "\u8BFB\u53D6\u4E2D\u2026";
+            return lang === "en" ? "Loading…" : "读取中…";
           }
         });
       }
@@ -1317,12 +1317,12 @@ var require_state_panel = __commonJS({
 var require_quick_menu = __commonJS({
   "wb-shared:quick-menu"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aquick-menu \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：quick-menu 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "quick-menu")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 quick-menu\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 quick-menu，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["quick-menu"];
@@ -1333,12 +1333,12 @@ var require_quick_menu = __commonJS({
 var require_list_pager = __commonJS({
   "wb-shared:list-pager"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Alist-pager \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：list-pager 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "list-pager")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 list-pager\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 list-pager，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["list-pager"];
@@ -1382,7 +1382,7 @@ var require_preview = __commonJS({
       if (t && t.tones && s.tone) parts.push(t.tones[s.tone] || s.tone);
       if (s.fontSize) parts.push(s.fontSize + (t ? t.unitPx : "px"));
       parts.push(s.card === false ? t ? t.cardOff : "text" : t ? t.cardOn : "card");
-      return parts.join(" \xB7 ");
+      return parts.join(" · ");
     }
     function PreviewPane(props) {
       var h = props.h;
@@ -1398,9 +1398,9 @@ var require_preview = __commonJS({
           onClick: props.onToggle
         }, [
           h("span", { key: "dot", className: "wbdm-dot " + (style.tone || "normal"), "aria-hidden": "true" }),
-          h("span", { key: "label", className: "wbdm-pv-fold-label" }, t.previewCollapsed || "\u9884\u89C8"),
+          h("span", { key: "label", className: "wbdm-pv-fold-label" }, t.previewCollapsed || "预览"),
           h("span", { key: "sum", className: "wbdm-pv-fold-sum" }, summaryOf(style, t)),
-          h("span", { key: "chev", className: "wbdm-pv-chev", "aria-hidden": "true" }, "\u25BE")
+          h("span", { key: "chev", className: "wbdm-pv-chev", "aria-hidden": "true" }, "▾")
         ]);
       }
       var chip = h("div", {
@@ -1408,7 +1408,7 @@ var require_preview = __commonJS({
         className: "wbdm-pv-chip" + (style.card === false ? " wbdm-pv-plain" : ""),
         "data-tone": style.tone || "normal",
         style: previewStyle(style)
-      }, body || t.previewPlaceholder || "\u8F93\u5165\u5185\u5BB9\uFF0C\u8FD9\u91CC\u4F1A\u5B9E\u65F6\u9884\u89C8");
+      }, body || t.previewPlaceholder || "输入内容，这里会实时预览");
       return h("div", { className: "wbdm-pv", "data-open": "1", style: props.height ? { height: props.height } : void 0 }, [
         props.foldable ? h("button", {
           key: "fold",
@@ -1417,10 +1417,10 @@ var require_preview = __commonJS({
           "aria-expanded": "true",
           onClick: props.onToggle
         }, [
-          h("span", { key: "label", className: "wbdm-pv-fold-label" }, t.previewCollapsed || "\u9884\u89C8"),
+          h("span", { key: "label", className: "wbdm-pv-fold-label" }, t.previewCollapsed || "预览"),
           h("span", { key: "sum", className: "wbdm-pv-fold-sum" }, summaryOf(style, t)),
-          h("span", { key: "chev", className: "wbdm-pv-chev", "aria-hidden": "true" }, "\u25B4")
-        ]) : h("div", { key: "cap", className: "wbdm-pv-cap" }, t.previewStage || "\u5B9E\u65F6\u9884\u89C8"),
+          h("span", { key: "chev", className: "wbdm-pv-chev", "aria-hidden": "true" }, "▴")
+        ]) : h("div", { key: "cap", className: "wbdm-pv-cap" }, t.previewStage || "实时预览"),
         h("div", { key: "stage", className: "wbdm-pv-stage" }, chip)
       ]);
     }
@@ -1898,12 +1898,12 @@ var require_layer = __commonJS({
 var require_config_client = __commonJS({
   "wb-shared:config-client"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aconfig-client \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：config-client 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "config-client")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 config-client\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 config-client，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["config-client"];
@@ -2144,177 +2144,177 @@ var require_copy = __commonJS({
   "packages/addons/danmaku/client/ui/copy.cjs"(exports2, module2) {
     "use strict";
     var ZH = {
-      title: "\u5F39\u5E55",
-      titleShort: "\u5F39\u5E55",
-      hint: "\u6574\u4E2A DSH \u7A97\u53E3 \xB7 \u684C\u9762\u900F\u660E\u5C42 \xB7 \u81EA\u5DF1\u7EF4\u62A4\u5F39\u5E55\u5E93",
-      tabs: { library: "\u5F39\u5E55\u5E93", config: "\u914D\u7F6E", data: "\u6570\u636E", actions: "Action" },
-      loading: "\u6B63\u5728\u8BFB\u53D6\u5F39\u5E55\u2026",
-      loadFail: "\u5F39\u5E55\u8BFB\u53D6\u5931\u8D25",
-      retry: "\u91CD\u8BD5",
-      addPlaceholder: "\u5199\u4E00\u6761\u4F1A\u53CD\u590D\u98D8\u8FC7\u7684\u5F39\u5E55\uFF0C\u6700\u591A 100 \u5B57",
-      add: "\u6DFB\u52A0\u5F39\u5E55",
-      adding: "\u6DFB\u52A0\u4E2D\u2026",
-      added: "\u5DF2\u6DFB\u52A0",
-      duplicate: "\u8FD9\u6761\u5F39\u5E55\u5DF2\u7ECF\u5728\u5E93\u91CC\u4E86",
-      empty: "\u5F39\u5E55\u5E93\u8FD8\u662F\u7A7A\u7684\u3002\u5148\u52A0\u4E00\u6761\uFF0C\u5B83\u4F1A\u6309\u914D\u7F6E\u7684\u8282\u594F\u5728\u6574\u4E2A\u7A97\u53E3\u91CC\u5FAA\u73AF\u98D8\u8FC7\u3002",
-      enabled: "\u542F\u7528\u4E2D",
-      pausedTag: "\u5DF2\u505C\u7528",
-      enable: "\u542F\u7528",
-      disable: "\u505C\u7528",
-      preview: "\u9884\u89C8",
-      previewing: "\u5DF2\u53D1\u51FA",
-      previewTooOften: "\u9884\u89C8\u592A\u9891\u7E41\uFF0C\u8BF7\u7A0D\u540E\u518D\u8BD5",
-      edit: "\u7F16\u8F91",
-      save: "\u4FDD\u5B58",
-      cancel: "\u53D6\u6D88",
-      remove: "\u5220\u9664",
-      confirmRemove: "\u5220\u9664\u540E\u4E0D\u518D\u53C2\u4E0E\u8F6E\u64AD\uFF08\u53EF\u91CD\u65B0\u6DFB\u52A0\u76F8\u540C\u5185\u5BB9\uFF09\uFF0C\u786E\u5B9A\u5220\u9664\uFF1F",
-      removed: "\u5DF2\u5220\u9664",
-      moveUp: "\u4E0A\u79FB",
-      moveDown: "\u4E0B\u79FB",
-      tone: "\u989C\u8272",
-      tones: { normal: "\u5E38\u89C4", accent: "\u4E3B\u9898\u8272", success: "\u6210\u529F", warn: "\u63D0\u9192", danger: "\u8B66\u793A" },
-      card: "\u80CC\u666F",
-      createTitle: "\u65B0\u5EFA\u5F39\u5E55",
-      createHint: "\u65B0\u5EFA\u4E00\u6761\u5F39\u5E55\uFF0C\u53EF\u9009\u914D\u7F6E\u5916\u89C2\uFF1B\u4FDD\u5B58\u540E\u7ACB\u5373\u8FDB\u5165\u8F6E\u64AD\u3002",
-      createSave: "\u6DFB\u52A0",
-      detailTitle: "\u5F39\u5E55\u8BE6\u60C5",
-      detailHint: "\u8FD9\u6761\u5F39\u5E55\u81EA\u5DF1\u7684\u5916\u89C2\uFF0C\u6539\u5B8C\u53EA\u5F71\u54CD\u5B83\u4E00\u6761\u3002",
-      previewStage: "\u5B9E\u65F6\u9884\u89C8 \xB7 \u6539\u53C2\u6570\u7ACB\u5373\u751F\u6548\uFF0C\u4E0D\u5199\u5E93\u4E0D\u53D1\u5C4F",
-      previewPlaceholder: "\u8F93\u5165\u5185\u5BB9\uFF0C\u8FD9\u91CC\u4F1A\u5B9E\u65F6\u9884\u89C8",
-      sectionContent: "\u5185\u5BB9",
-      sectionLook: "\u5916\u89C2",
-      sectionMotion: "\u52A8\u6548",
-      sectionRotate: "\u8F6E\u64AD",
-      followGlobal: "\u8DDF\u968F\u5168\u5C40",
-      fontSize: "\u5B57\u53F7",
-      speed: "\u901F\u5EA6",
-      opacity: "\u4E0D\u900F\u660E\u5EA6",
-      weight: "\u5B57\u91CD",
-      family: "\u5B57\u4F53",
-      band: "\u6CF3\u9053\u533A\u57DF",
-      prefix: "\u524D\u7F00",
-      chance: "\u51FA\u73B0\u6743\u91CD",
-      chanceHint: "\u8D8A\u5927\u8D8A\u5E38\u51FA\u73B0",
-      weights: { 400: "\u5E38\u89C4", 500: "\u4E2D\u7B49", 600: "\u534A\u7C97", 700: "\u7C97" },
-      families: { "": "\u7CFB\u7EDF\u9ED8\u8BA4", rounded: "\u5706\u6DA6", serif: "\u886C\u7EBF", mono: "\u7B49\u5BBD" },
-      bands: { "": "\u8DDF\u968F\u5168\u5C40", full: "\u6574\u5C4F", upper: "\u4E0A\u534A\u5C4F", lower: "\u4E0B\u534A\u5C4F" },
-      saveDetail: "\u4FDD\u5B58",
-      saving: "\u4FDD\u5B58\u4E2D\u2026",
-      prefixHint: "\u53EF\u9009\uFF0C\u6BD4\u5982 emoji \u524D\u7F00",
-      bandHint: "\u8FD9\u6761\u5F39\u5E55\u8D70\u6574\u5C4F\u8FD8\u662F\u534A\u5C4F",
-      saveAndPreview: "\u4FDD\u5B58\u5E76\u9884\u89C8",
+      title: "弹幕",
+      titleShort: "弹幕",
+      hint: "整个 DSH 窗口 · 桌面透明层 · 自己维护弹幕库",
+      tabs: { library: "弹幕库", config: "配置", data: "数据", actions: "Action" },
+      loading: "正在读取弹幕…",
+      loadFail: "弹幕读取失败",
+      retry: "重试",
+      addPlaceholder: "写一条会反复飘过的弹幕，最多 100 字",
+      add: "添加弹幕",
+      adding: "添加中…",
+      added: "已添加",
+      duplicate: "这条弹幕已经在库里了",
+      empty: "弹幕库还是空的。先加一条，它会按配置的节奏在整个窗口里循环飘过。",
+      enabled: "启用中",
+      pausedTag: "已停用",
+      enable: "启用",
+      disable: "停用",
+      preview: "预览",
+      previewing: "已发出",
+      previewTooOften: "预览太频繁，请稍后再试",
+      edit: "编辑",
+      save: "保存",
+      cancel: "取消",
+      remove: "删除",
+      confirmRemove: "删除后不再参与轮播（可重新添加相同内容），确定删除？",
+      removed: "已删除",
+      moveUp: "上移",
+      moveDown: "下移",
+      tone: "颜色",
+      tones: { normal: "常规", accent: "主题色", success: "成功", warn: "提醒", danger: "警示" },
+      card: "背景",
+      createTitle: "新建弹幕",
+      createHint: "新建一条弹幕，可选配置外观；保存后立即进入轮播。",
+      createSave: "添加",
+      detailTitle: "弹幕详情",
+      detailHint: "这条弹幕自己的外观，改完只影响它一条。",
+      previewStage: "实时预览 · 改参数立即生效，不写库不发屏",
+      previewPlaceholder: "输入内容，这里会实时预览",
+      sectionContent: "内容",
+      sectionLook: "外观",
+      sectionMotion: "动效",
+      sectionRotate: "轮播",
+      followGlobal: "跟随全局",
+      fontSize: "字号",
+      speed: "速度",
+      opacity: "不透明度",
+      weight: "字重",
+      family: "字体",
+      band: "泳道区域",
+      prefix: "前缀",
+      chance: "出现权重",
+      chanceHint: "越大越常出现",
+      weights: { 400: "常规", 500: "中等", 600: "半粗", 700: "粗" },
+      families: { "": "系统默认", rounded: "圆润", serif: "衬线", mono: "等宽" },
+      bands: { "": "跟随全局", full: "整屏", upper: "上半屏", lower: "下半屏" },
+      saveDetail: "保存",
+      saving: "保存中…",
+      prefixHint: "可选，比如 emoji 前缀",
+      bandHint: "这条弹幕走整屏还是半屏",
+      saveAndPreview: "保存并预览",
       unitPx: "px",
       unitSpeed: "px/s",
-      deleteLine: "\u5220\u9664\u8FD9\u6761",
-      cardOn: "\u5361\u7247",
-      cardOff: "\u7EAF\u6587\u5B57",
-      cardHint: "\u53EA\u662F\u4E2A\u80CC\u666F\u5F00\u5173\uFF1A\u5173\u6389\u53EA\u7559\u6587\u5B57\uFF0C\u538B\u5728\u56FE\u4E0A\u66F4\u5E72\u51C0\uFF1B\u5F00\u4E0E\u5173\u90FD\u4E0D\u662F\u300C\u7C7B\u578B\u300D\uFF0C\u5176\u4F59\u5916\u89C2\u53C2\u6570\u7167\u6837\u81EA\u7531\u7EC4\u5408",
-      stats: "\u5171 {total} \u6761 \xB7 \u542F\u7528 {enabled} \u6761 \xB7 \u505C\u7528 {paused} \u6761",
-      kpiTotal: "\u5168\u90E8",
-      kpiEnabled: "\u542F\u7528",
-      kpiPaused: "\u505C\u7528",
+      deleteLine: "删除这条",
+      cardOn: "卡片",
+      cardOff: "纯文字",
+      cardHint: "只是个背景开关：关掉只留文字，压在图上更干净；开与关都不是「类型」，其余外观参数照样自由组合",
+      stats: "共 {total} 条 · 启用 {enabled} 条 · 停用 {paused} 条",
+      kpiTotal: "全部",
+      kpiEnabled: "启用",
+      kpiPaused: "停用",
       charCount: "{n}/100",
-      configTitle: "\u5F39\u5E55\u914D\u7F6E",
-      configHint: "\u914D\u7F6E\u5B58\u5BBF\u4E3B meta \u8868\uFF0C\u968F\u5DE5\u4F5C\u53F0\u4E00\u8D77\u8D70\uFF1B\u4FEE\u6539\u5373\u751F\u6548\u3002",
-      resetAll: "\u5168\u90E8\u6062\u590D\u9ED8\u8BA4",
-      resetDone: "\u5DF2\u6062\u590D\u9ED8\u8BA4\u914D\u7F6E",
-      saved: "\u5DF2\u4FDD\u5B58",
-      saveFail: "\u4FDD\u5B58\u5931\u8D25",
-      desktopTitle: "\u684C\u9762\u5F39\u5E55",
-      desktopHint: "\u684C\u9762\u5C42\u662F\u4E00\u4E2A\u900F\u660E\u3001\u7F6E\u9876\u3001\u9F20\u6807\u7A7F\u900F\u7684\u72EC\u7ACB\u7A97\u53E3\uFF1B\u9996\u6B21\u4F7F\u7528\u4F1A\u590D\u7528 ~/.dsh/electron\uFF0C\u627E\u4E0D\u5230\u624D\u4E0B\u8F7D\u4E00\u6B21\u3002",
+      configTitle: "弹幕配置",
+      configHint: "配置存宿主 meta 表，随工作台一起走；修改即生效。",
+      resetAll: "全部恢复默认",
+      resetDone: "已恢复默认配置",
+      saved: "已保存",
+      saveFail: "保存失败",
+      desktopTitle: "桌面弹幕",
+      desktopHint: "桌面层是一个透明、置顶、鼠标穿透的独立窗口；首次使用会复用 ~/.dsh/electron，找不到才下载一次。",
       desktopPhase: {
-        stopped: "\u672A\u8FD0\u884C",
-        resolving: "\u51C6\u5907\u8FD0\u884C\u65F6",
-        installing: "\u4E0B\u8F7D\u8FD0\u884C\u65F6",
-        starting: "\u542F\u52A8\u4E2D",
-        running: "\u8FD0\u884C\u4E2D",
-        retrying: "\u7B49\u5F85\u91CD\u8BD5",
-        error: "\u51FA\u9519"
+        stopped: "未运行",
+        resolving: "准备运行时",
+        installing: "下载运行时",
+        starting: "启动中",
+        running: "运行中",
+        retrying: "等待重试",
+        error: "出错"
       },
-      desktopDisplays: "\u8986\u76D6 {n} \u5757\u5C4F\u5E55",
-      desktopRestart: "\u91CD\u542F\u684C\u9762\u5F39\u5E55",
-      desktopStop: "\u672C\u6B21\u505C\u6B62",
-      desktopResume: "\u6062\u590D\u684C\u9762\u5F39\u5E55",
-      desktopSuppressed: "\u5DF2\u901A\u8FC7\u6258\u76D8\u505C\u6B62\uFF08\u70B9\u300C\u6062\u590D\u300D\u91CD\u65B0\u62C9\u8D77\uFF09",
-      desktopProtocol: "\u534F\u8BAE v{n}",
-      desktopTheme: "\u4E3B\u9898\u5DF2\u540C\u6B65",
-      desktopThemeMissing: "\u4E3B\u9898\u5C1A\u672A\u540C\u6B65\uFF08\u6253\u5F00\u4E00\u6B21\u8BBE\u7F6E\u9875\u5373\u53EF\uFF09",
-      dataTitle: "\u6570\u636E",
+      desktopDisplays: "覆盖 {n} 块屏幕",
+      desktopRestart: "重启桌面弹幕",
+      desktopStop: "本次停止",
+      desktopResume: "恢复桌面弹幕",
+      desktopSuppressed: "已通过托盘停止（点「恢复」重新拉起）",
+      desktopProtocol: "协议 v{n}",
+      desktopTheme: "主题已同步",
+      desktopThemeMissing: "主题尚未同步（打开一次设置页即可）",
+      dataTitle: "数据",
       actionsTitle: "Action",
-      charLimit: "\u6700\u591A 100 \u5B57\uFF0C\u7A7A\u767D\u4F1A\u5408\u5E76",
-      loadAgain: "\u5237\u65B0",
+      charLimit: "最多 100 字，空白会合并",
+      loadAgain: "刷新",
       // —— 窄屏 v2：编辑即预览、发送条常驻底部 ——
-      send: "\u53D1\u9001",
-      sending: "\u53D1\u9001\u4E2D\u2026",
-      sendHint: "\u5199\u70B9\u4EC0\u4E48\u518D\u53D1",
-      newLine: "\u65B0\u5EFA",
-      editingLine: "\u6B63\u5728\u7F16\u8F91\u7B2C {n} \u6761",
-      filter: "\u7B5B\u9009",
-      filterTitle: "\u7B5B\u9009\u5F39\u5E55",
-      filterKeyword: "\u5173\u952E\u8BCD",
-      filterKeywordHint: "\u6309\u5185\u5BB9\u91CC\u7684\u5B57\u7B5B",
-      filterMode: "\u72B6\u6001",
-      modeAll: "\u5168\u90E8",
-      modeOn: "\u542F\u7528",
-      modeOff: "\u505C\u7528",
-      filterTone: "\u989C\u8272",
-      filterBand: "\u6CF3\u9053",
-      filterReset: "\u91CD\u7F6E",
-      filterView: "\u67E5\u770B {n} \u6761",
-      sortTitle: "\u6392\u5E8F",
-      sortOrder: "\u5E93\u987A\u5E8F",
-      sortOrderHint: "\u8F6E\u64AD\u987A\u5E8F\uFF1B\u4E0A\u4E0B\u79FB\u5199\u5728\u5E93\u91CC",
-      sortRecent: "\u6700\u8FD1\u521B\u5EFA",
-      sortText: "\u6309\u6587\u672C",
-      more: "\u66F4\u591A",
-      moreStyle: "\u66F4\u591A\u6837\u5F0F",
-      moreTitle: "\u66F4\u591A\u6837\u5F0F",
-      copyText: "\u590D\u5236\u6587\u672C",
-      copyStyle: "\u590D\u5236\u6837\u5F0F",
-      styleCopied: "\u6837\u5F0F\u5DF2\u590D\u5236\uFF0C\u4E0B\u6B21\u53D1\u9001\u6CBF\u7528",
-      textCopied: "\u6587\u672C\u5DF2\u590D\u5236",
-      copyUnavailable: "\u5F53\u524D\u73AF\u5883\u4E0D\u80FD\u5199\u526A\u8D34\u677F",
-      rowTitle: "\u8FD9\u6761\u5F39\u5E55",
-      importTitle: "\u6279\u91CF\u5BFC\u5165",
-      importHint: "\u4E00\u884C\u4E00\u6761\uFF0C\u7A7A\u884C\u81EA\u52A8\u5FFD\u7565\uFF1B\u5BFC\u5165\u524D\u5148\u6821\u9A8C\u518D\u5199\u5E93",
-      importPlaceholder: "\u65E9\u5B89\uFF0C\u4ECA\u5929\u4E5F\u8981\u52A0\u6CB9\n\u4E0B\u5348\u4E09\u70B9\u5F00\u4F1A\n\u8BB0\u5F97\u559D\u6C34",
-      importPreview: "\u5C06\u5BFC\u5165 {n} \u6761",
-      importEmpty: "\u8FD8\u6CA1\u6709\u53EF\u5BFC\u5165\u7684\u5185\u5BB9",
-      importErrors: "{n} \u884C\u6709\u95EE\u9898",
-      importConfirm: "\u5BFC\u5165 {n} \u6761",
-      importDone: "\u5DF2\u5BFC\u5165 {n} \u6761",
-      back: "\u8FD4\u56DE",
-      kpiLine: "\u5171 {total} \u6761 \xB7 \u542F\u7528 {on} \u6761",
-      emptyTitle: "\u5E93\u91CC\u8FD8\u6CA1\u6709\u5F39\u5E55",
-      emptyHint: "\u5728\u4E0B\u9762\u5199\u4E00\u6761\uFF0C\u53D1\u9001\u540E\u7ACB\u523B\u4E0A\u5C4F",
-      emptyAction: "\u5199\u4E00\u6761",
-      errorTitle: "\u6CA1\u52A0\u8F7D\u51FA\u6765",
-      errorHint: "\u68C0\u67E5\u8FDE\u63A5\u540E\u91CD\u8BD5",
-      offlineTitle: "\u5DF2\u79BB\u7EBF",
-      offlineHint: "\u53D1\u9001\u4F1A\u5931\u8D25\uFF0C\u6062\u590D\u540E\u518D\u8BD5",
-      gotIt: "\u77E5\u9053\u4E86",
-      previewCollapsed: "\u9884\u89C8",
-      previewCollapseHint: "\u70B9\u5F00\u770B\u5F53\u524D\u6837\u5F0F",
-      listEnd: "\u6CA1\u6709\u66F4\u591A\u4E86",
-      selectMode: "\u9009\u62E9",
-      selectModeOff: "\u9000\u51FA\u9009\u62E9",
-      selectAll: "\u5168\u9009",
-      selected: "\u5DF2\u9009 {n} \u6761",
-      desktopStatus: "\u684C\u9762\u5C42",
-      refresh: "\u5237\u65B0"
+      send: "发送",
+      sending: "发送中…",
+      sendHint: "写点什么再发",
+      newLine: "新建",
+      editingLine: "正在编辑第 {n} 条",
+      filter: "筛选",
+      filterTitle: "筛选弹幕",
+      filterKeyword: "关键词",
+      filterKeywordHint: "按内容里的字筛",
+      filterMode: "状态",
+      modeAll: "全部",
+      modeOn: "启用",
+      modeOff: "停用",
+      filterTone: "颜色",
+      filterBand: "泳道",
+      filterReset: "重置",
+      filterView: "查看 {n} 条",
+      sortTitle: "排序",
+      sortOrder: "库顺序",
+      sortOrderHint: "轮播顺序；上下移写在库里",
+      sortRecent: "最近创建",
+      sortText: "按文本",
+      more: "更多",
+      moreStyle: "更多样式",
+      moreTitle: "更多样式",
+      copyText: "复制文本",
+      copyStyle: "复制样式",
+      styleCopied: "样式已复制，下次发送沿用",
+      textCopied: "文本已复制",
+      copyUnavailable: "当前环境不能写剪贴板",
+      rowTitle: "这条弹幕",
+      importTitle: "批量导入",
+      importHint: "一行一条，空行自动忽略；导入前先校验再写库",
+      importPlaceholder: "早安，今天也要加油\n下午三点开会\n记得喝水",
+      importPreview: "将导入 {n} 条",
+      importEmpty: "还没有可导入的内容",
+      importErrors: "{n} 行有问题",
+      importConfirm: "导入 {n} 条",
+      importDone: "已导入 {n} 条",
+      back: "返回",
+      kpiLine: "共 {total} 条 · 启用 {on} 条",
+      emptyTitle: "库里还没有弹幕",
+      emptyHint: "在下面写一条，发送后立刻上屏",
+      emptyAction: "写一条",
+      errorTitle: "没加载出来",
+      errorHint: "检查连接后重试",
+      offlineTitle: "已离线",
+      offlineHint: "发送会失败，恢复后再试",
+      gotIt: "知道了",
+      previewCollapsed: "预览",
+      previewCollapseHint: "点开看当前样式",
+      listEnd: "没有更多了",
+      selectMode: "选择",
+      selectModeOff: "退出选择",
+      selectAll: "全选",
+      selected: "已选 {n} 条",
+      desktopStatus: "桌面层",
+      refresh: "刷新"
     };
     var EN = {
       title: "Danmaku",
       titleShort: "Danmaku",
-      hint: "Whole DSH window \xB7 desktop overlay \xB7 your own library",
+      hint: "Whole DSH window · desktop overlay · your own library",
       tabs: { library: "Library", config: "Config", data: "Data", actions: "Actions" },
-      loading: "Loading danmaku\u2026",
+      loading: "Loading danmaku…",
       loadFail: "Failed to load danmaku",
       retry: "Retry",
       addPlaceholder: "Write a line that keeps flying by (max 100 chars)",
       add: "Add",
-      adding: "Adding\u2026",
+      adding: "Adding…",
       added: "Added",
       duplicate: "That line is already in the library",
       empty: "The library is empty. Add one line and it will loop across the whole window.",
@@ -2341,7 +2341,7 @@ var require_copy = __commonJS({
       createSave: "Add",
       detailTitle: "Danmaku details",
       detailHint: "Per-line look and motion; only this line changes.",
-      previewStage: "Live preview \xB7 updates as you tweak, nothing is saved or sent",
+      previewStage: "Live preview · updates as you tweak, nothing is saved or sent",
       previewPlaceholder: "Type something to preview it here",
       sectionContent: "Content",
       sectionLook: "Look",
@@ -2361,7 +2361,7 @@ var require_copy = __commonJS({
       families: { "": "System", rounded: "Rounded", serif: "Serif", mono: "Mono" },
       bands: { "": "Follow global", full: "Full", upper: "Upper half", lower: "Lower half" },
       saveDetail: "Save",
-      saving: "Saving\u2026",
+      saving: "Saving…",
       prefixHint: "Optional emoji or tag prefix",
       bandHint: "Lanes this line may use",
       saveAndPreview: "Save & preview",
@@ -2371,7 +2371,7 @@ var require_copy = __commonJS({
       cardOn: "Card",
       cardOff: "Text only",
       cardHint: 'Just a background switch: off keeps the text only, which reads cleaner over a picture. Neither state is a "type"; the other appearance options compose freely',
-      stats: "{total} total \xB7 {enabled} on \xB7 {paused} off",
+      stats: "{total} total · {enabled} on · {paused} off",
       kpiTotal: "Total",
       kpiEnabled: "Live",
       kpiPaused: "Paused",
@@ -2407,7 +2407,7 @@ var require_copy = __commonJS({
       loadAgain: "Refresh",
       // —— narrow v2: edit-is-preview, persistent send bar ——
       send: "Send",
-      sending: "Sending\u2026",
+      sending: "Sending…",
       sendHint: "Write something first",
       newLine: "New",
       editingLine: "Editing line {n}",
@@ -2446,9 +2446,9 @@ var require_copy = __commonJS({
       importConfirm: "Import {n}",
       importDone: "Imported {n}",
       back: "Back",
-      kpiLine: "{total} total \xB7 {on} on",
+      kpiLine: "{total} total · {on} on",
       emptyTitle: "No lines yet",
-      emptyHint: "Write one below \u2014 it goes live on send",
+      emptyHint: "Write one below — it goes live on send",
       emptyAction: "Write one",
       errorTitle: "Couldn't load",
       errorHint: "Check the connection and retry",
@@ -2510,11 +2510,11 @@ var require_store = __commonJS({
     }
     function payloadOf(reply) {
       if (!reply) return {};
-      if (reply.ok === false) throw new Error(reply.error || "\u8BF7\u6C42\u5931\u8D25");
+      if (reply.ok === false) throw new Error(reply.error || "请求失败");
       return reply.result === void 0 ? reply : reply.result;
     }
     function errText(error) {
-      if (!error) return "\u8BF7\u6C42\u5931\u8D25";
+      if (!error) return "请求失败";
       return String(error.message || error);
     }
     function numberOrNull(value) {
@@ -2563,14 +2563,14 @@ var require_store = __commonJS({
     }
     function validate(draft, rows, lang) {
       var text = String(draft.body || "").trim();
-      if (!text) return { field: "body", text: lang === "en" ? "Type something first" : "\u5199\u70B9\u4EC0\u4E48\u518D\u53D1" };
+      if (!text) return { field: "body", text: lang === "en" ? "Type something first" : "写点什么再发" };
       if (text.length > MAX_BODY) {
-        return { field: "body", text: (lang === "en" ? "At most " : "\u6700\u591A ") + MAX_BODY + (lang === "en" ? " characters" : " \u5B57") };
+        return { field: "body", text: (lang === "en" ? "At most " : "最多 ") + MAX_BODY + (lang === "en" ? " characters" : " 字") };
       }
       var clash = (rows || []).some(function(row) {
         return String(row.id) !== String(draft.id) && sameBody(row.body, text);
       });
-      if (clash) return { field: "body", text: lang === "en" ? "This line is already in the library" : "\u5E93\u91CC\u5DF2\u6709\u540C\u5185\u5BB9\u7684\u5F39\u5E55" };
+      if (clash) return { field: "body", text: lang === "en" ? "This line is already in the library" : "库里已有同内容的弹幕" };
       var keys = Object.keys(LIMITS);
       for (var i = 0; i < keys.length; i += 1) {
         var key = keys[i];
@@ -2581,7 +2581,7 @@ var require_store = __commonJS({
         if (!isFinite(n) || n < limit.min || n > limit.max) {
           return {
             field: key,
-            text: (lang === "en" ? "Out of range: " : "\u8D85\u51FA\u8303\u56F4\uFF1A") + limit.min + "\u2013" + limit.max
+            text: (lang === "en" ? "Out of range: " : "超出范围：") + limit.min + "–" + limit.max
           };
         }
       }
@@ -2624,7 +2624,7 @@ var require_store = __commonJS({
           try {
             list[i](state);
           } catch (error) {
-            if (typeof console !== "undefined") console.error("[danmaku-store] \u8BA2\u9605\u8005\u629B\u9519", error);
+            if (typeof console !== "undefined") console.error("[danmaku-store] 订阅者抛错", error);
           }
         }
       }
@@ -2780,7 +2780,7 @@ var require_store = __commonJS({
           if (!editing) {
             state.draft = blankDraft(state.styleClip);
           }
-          notify(editing ? state.lang === "en" ? "Saved" : "\u5DF2\u4FDD\u5B58" : state.lang === "en" ? "Sent" : "\u5DF2\u53D1\u9001");
+          notify(editing ? state.lang === "en" ? "Saved" : "已保存" : state.lang === "en" ? "Sent" : "已发送");
           return refresh().then(function() {
             return true;
           });
@@ -2813,7 +2813,7 @@ var require_store = __commonJS({
             state.draft = blankDraft(state.styleClip);
             state.err = null;
           }
-          notify(state.lang === "en" ? "Deleted" : "\u5DF2\u5220\u9664");
+          notify(state.lang === "en" ? "Deleted" : "已删除");
           return refresh().then(function() {
             return true;
           });
@@ -2859,14 +2859,14 @@ var require_store = __commonJS({
         var text = String(row.body || "");
         var clip = typeof navigator !== "undefined" && navigator.clipboard;
         if (!clip || typeof clip.writeText !== "function") {
-          notify(state.lang === "en" ? "Clipboard unavailable" : "\u5F53\u524D\u73AF\u5883\u4E0D\u80FD\u5199\u526A\u8D34\u677F", "warn");
+          notify(state.lang === "en" ? "Clipboard unavailable" : "当前环境不能写剪贴板", "warn");
           return Promise.resolve(false);
         }
         return clip.writeText(text).then(function() {
-          notify(state.lang === "en" ? "Text copied" : "\u6587\u672C\u5DF2\u590D\u5236");
+          notify(state.lang === "en" ? "Text copied" : "文本已复制");
           return true;
         }).catch(function() {
-          notify(state.lang === "en" ? "Clipboard unavailable" : "\u5F53\u524D\u73AF\u5883\u4E0D\u80FD\u5199\u526A\u8D34\u677F", "warn");
+          notify(state.lang === "en" ? "Clipboard unavailable" : "当前环境不能写剪贴板", "warn");
           return false;
         });
       }
@@ -2876,7 +2876,7 @@ var require_store = __commonJS({
         })[0];
         if (!row) return false;
         state.styleClip = styleOf(row);
-        notify(state.lang === "en" ? "Style copied" : "\u6837\u5F0F\u5DF2\u590D\u5236\uFF0C\u4E0B\u6B21\u53D1\u9001\u6CBF\u7528");
+        notify(state.lang === "en" ? "Style copied" : "样式已复制，下次发送沿用");
         return true;
       }
       function setFilter(patch2) {
@@ -2912,11 +2912,11 @@ var require_store = __commonJS({
         var seen = /* @__PURE__ */ new Set();
         lines.forEach(function(line) {
           if (line.length > MAX_BODY) {
-            errors.push({ line, text: (state.lang === "en" ? "Too long: " : "\u8D85\u957F\uFF1A") + line.slice(0, 12) });
+            errors.push({ line, text: (state.lang === "en" ? "Too long: " : "超长：") + line.slice(0, 12) });
             return;
           }
           if (seen.has(line.toLowerCase())) {
-            errors.push({ line, text: state.lang === "en" ? "Duplicated in batch" : "\u672C\u6279\u91CD\u590D" });
+            errors.push({ line, text: state.lang === "en" ? "Duplicated in batch" : "本批重复" });
             return;
           }
           seen.add(line.toLowerCase());
@@ -2928,7 +2928,7 @@ var require_store = __commonJS({
         if (!records || !records.length) return Promise.resolve(false);
         return api.call("danmaku.bulkCreate", { records }).then(function(reply) {
           payloadOf(reply);
-          notify((state.lang === "en" ? "Imported " : "\u5DF2\u5BFC\u5165 ") + records.length);
+          notify((state.lang === "en" ? "Imported " : "已导入 ") + records.length);
           return refresh().then(function() {
             return true;
           });
@@ -2978,7 +2978,7 @@ var require_store = __commonJS({
           }
           state.selecting = false;
           state.selection = [];
-          notify((state.lang === "en" ? "Deleted " : "\u5DF2\u5220\u9664 ") + ids.length);
+          notify((state.lang === "en" ? "Deleted " : "已删除 ") + ids.length);
           return refresh().then(function() {
             return true;
           });
@@ -3106,20 +3106,20 @@ var require_parts = __commonJS({
       var store = props.store;
       var state = store.state;
       var filters = store.activeFilters();
-      var sub = t.kpiLine ? copy.fmt(t.kpiLine, { total: state.total, on: state.enabledTotal }) : state.total + " \u6761";
+      var sub = t.kpiLine ? copy.fmt(t.kpiLine, { total: state.total, on: state.enabledTotal }) : state.total + " 条";
       return h("div", { className: "wbdm-top" }, [
         h("div", { key: "row", className: "wbdm-top-row" }, [
-          h("h2", { key: "title", className: "wbdm-title" }, t.title || "\u5F39\u5E55\u5E93"),
+          h("h2", { key: "title", className: "wbdm-title" }, t.title || "弹幕库"),
           h("div", { key: "acts", className: "wbdm-top-acts" }, [
             iconBtn(
               h,
               "sliders-horizontal",
-              t.filter || "\u7B5B\u9009",
+              t.filter || "筛选",
               props.onFilter,
               { "aria-pressed": filters ? "true" : "false", "data-on": filters ? "1" : "0" }
             ),
-            iconBtn(h, "arrow-down", t.sortTitle || "\u6392\u5E8F", props.onSort),
-            iconBtn(h, "more-horizontal", t.more || "\u66F4\u591A", props.onMore)
+            iconBtn(h, "arrow-down", t.sortTitle || "排序", props.onSort),
+            iconBtn(h, "more-horizontal", t.more || "更多", props.onMore)
           ])
         ]),
         h("div", { key: "sub", className: "wbdm-top-sub" }, [
@@ -3131,7 +3131,7 @@ var require_parts = __commonJS({
             onClick: function() {
               store.resetFilter();
             }
-          }, t.filterReset || "\u6E05\u9664\u7B5B\u9009") : null
+          }, t.filterReset || "清除筛选") : null
         ])
       ]);
     }
@@ -3142,8 +3142,8 @@ var require_parts = __commonJS({
       var style = storeMod.styleOf(row);
       var meta = ["#" + (props.index + 1), props.timeText || ""].filter(Boolean);
       var badges = [
-        { text: style.fontSize ? style.fontSize + "px" : t.followGlobal || "\u9ED8\u8BA4" },
-        { text: style.card ? t.cardOn || "\u5361\u7247" : t.cardOff || "\u7EAF\u6587\u5B57" }
+        { text: style.fontSize ? style.fontSize + "px" : t.followGlobal || "默认" },
+        { text: style.card ? t.cardOn || "卡片" : t.cardOff || "纯文字" }
       ];
       return h(CL.Card, {
         h,
@@ -3186,9 +3186,9 @@ var require_parts = __commonJS({
           React: React2,
           kind: "empty",
           lang: state.lang,
-          title: t.filterTitle || "\u6CA1\u6709\u5339\u914D\u7ED3\u679C",
-          description: t.filterReset || "\u6E05\u9664\u7B5B\u9009",
-          actionLabel: t.filterReset || "\u6E05\u9664\u7B5B\u9009",
+          title: t.filterTitle || "没有匹配结果",
+          description: t.filterReset || "清除筛选",
+          actionLabel: t.filterReset || "清除筛选",
           onAction: function() {
             store.resetFilter();
           }
@@ -3197,9 +3197,9 @@ var require_parts = __commonJS({
           React: React2,
           kind: "empty",
           lang: state.lang,
-          title: t.emptyTitle || "\u8FD8\u6CA1\u6709\u5F39\u5E55",
-          description: t.emptyHint || "\u5728\u4E0B\u9762\u5199\u4E00\u53E5\uFF0C\u53D1\u51FA\u53BB\u5C31\u6709\u4E86",
-          actionLabel: t.emptyAction || "\u5199\u4E00\u6761",
+          title: t.emptyTitle || "还没有弹幕",
+          description: t.emptyHint || "在下面写一句，发出去就有了",
+          actionLabel: t.emptyAction || "写一条",
           onAction: function() {
             store.newDraft("");
           }
@@ -3243,8 +3243,8 @@ var require_parts = __commonJS({
         onRefresh: function() {
           return store.refresh();
         },
-        refreshingLabel: t.loading || "\u5237\u65B0\u4E2D\u2026",
-        releaseLabel: t.retry || "\u677E\u5F00\u5237\u65B0"
+        refreshingLabel: t.loading || "刷新中…",
+        releaseLabel: t.retry || "松开刷新"
       }, list);
       return h("div", { className: "wbdm-list" }, [
         props.errorBar || null,
@@ -3257,9 +3257,9 @@ var require_parts = __commonJS({
           onChange: function(next) {
             store.setPage(next);
           },
-          label: t.title || "\u5F39\u5E55\u5E93",
-          prevText: t.back || "\u2039 \u4E0A\u4E00\u9875",
-          nextText: t.more || "\u4E0B\u4E00\u9875 \u203A"
+          label: t.title || "弹幕库",
+          prevText: t.back || "‹ 上一页",
+          nextText: t.more || "下一页 ›"
         })) : null
       ]);
     }
@@ -3275,7 +3275,7 @@ var require_parts = __commonJS({
       var editingIndex = editing ? (state.rows || []).findIndex(function(item) {
         return String(item.id) === String(state.draft.id);
       }) + 1 : 0;
-      var hint = editing ? copy.fmt(t.editingLine || "\u6B63\u5728\u7F16\u8F91\u7B2C {n} \u6761", { n: editingIndex > 0 ? editingIndex : "" }) : t.sendHint || "";
+      var hint = editing ? copy.fmt(t.editingLine || "正在编辑第 {n} 条", { n: editingIndex > 0 ? editingIndex : "" }) : t.sendHint || "";
       var input = h("input", {
         key: "input",
         className: "wbdm-send-input",
@@ -3285,7 +3285,7 @@ var require_parts = __commonJS({
         maxLength: storeMod.MAX_BODY,
         value: String(draft.body || ""),
         placeholder: editing ? hint : t.addPlaceholder,
-        "aria-label": t.sectionContent || "\u5F39\u5E55\u5185\u5BB9",
+        "aria-label": t.sectionContent || "弹幕内容",
         "aria-invalid": err ? "true" : void 0,
         disabled: state.busy,
         onChange: function(event) {
@@ -3308,7 +3308,7 @@ var require_parts = __commonJS({
         }
       }, [
         I.Icon({ key: "i", name: editing ? "check" : "send", size: 16 }),
-        h("span", { key: "l" }, editing ? state.busy ? t.saving || "\u4FDD\u5B58\u4E2D\u2026" : t.save || "\u4FDD\u5B58" : state.busy ? t.sending || "\u53D1\u9001\u4E2D\u2026" : t.send || "\u53D1\u9001")
+        h("span", { key: "l" }, editing ? state.busy ? t.saving || "保存中…" : t.save || "保存" : state.busy ? t.sending || "发送中…" : t.send || "发送")
       ]);
       var lines = [
         h("div", { key: "row", className: "wbdm-send-row" }, [
@@ -3320,7 +3320,7 @@ var require_parts = __commonJS({
             onClick: function() {
               store.newDraft("");
             }
-          }, t.newLine || "\u65B0\u5EFA") : null,
+          }, t.newLine || "新建") : null,
           primary
         ]),
         err ? h("p", { key: "err", className: "wbdm-send-err", role: "alert" }, err.text) : h("p", { key: "hint", className: "wbdm-send-hint" }, hint)
@@ -3329,7 +3329,7 @@ var require_parts = __commonJS({
         h,
         className: "wbdm-send",
         flow: props.flow === "inline" ? "inline" : "fixed",
-        label: editing ? t.edit || "\u7F16\u8F91\u5F39\u5E55" : t.send || "\u53D1\u9001\u5F39\u5E55"
+        label: editing ? t.edit || "编辑弹幕" : t.send || "发送弹幕"
       }, [h("div", { key: "in", className: "wbdm-send-in" }, lines)]);
     }
     function ErrorBar(props) {
@@ -3346,7 +3346,7 @@ var require_parts = __commonJS({
           onClick: function() {
             props.store.refresh();
           }
-        }, t.retry || "\u91CD\u8BD5")
+        }, t.retry || "重试")
       ]);
     }
     function OfflineNotice(props) {
@@ -3358,12 +3358,12 @@ var require_parts = __commonJS({
       if (state.online !== false || hidden[0]) return null;
       return h("div", { className: "wbdm-notice", role: "status" }, [
         h("span", { key: "d", className: "wbdm-notice-dot", "aria-hidden": "true" }),
-        h("span", { key: "t", className: "wbdm-notice-text" }, (t.offlineTitle || "\u79BB\u7EBF") + " \xB7 " + (t.offlineHint || "\u5199\u64CD\u4F5C\u6682\u4E0D\u53EF\u7528")),
+        h("span", { key: "t", className: "wbdm-notice-text" }, (t.offlineTitle || "离线") + " · " + (t.offlineHint || "写操作暂不可用")),
         h("button", {
           key: "x",
           type: "button",
           className: "wbdm-ibtn sm",
-          "aria-label": t.gotIt || "\u77E5\u9053\u4E86",
+          "aria-label": t.gotIt || "知道了",
           onClick: function() {
             hidden[1](true);
           }
@@ -3380,9 +3380,9 @@ var require_parts = __commonJS({
         h,
         className: "wbdm-select",
         flow: "fixed",
-        label: t.selectMode || "\u9009\u62E9\u6A21\u5F0F"
+        label: t.selectMode || "选择模式"
       }, [h("div", { key: "in", className: "wbdm-select-in" }, [
-        h("span", { key: "n", className: "wbdm-select-n" }, copy.fmt(t.selected || "\u5DF2\u9009 {n} \u6761", { n })),
+        h("span", { key: "n", className: "wbdm-select-n" }, copy.fmt(t.selected || "已选 {n} 条", { n })),
         h("button", {
           key: "all",
           type: "button",
@@ -3390,7 +3390,7 @@ var require_parts = __commonJS({
           onClick: function() {
             store.selectAllVisible();
           }
-        }, t.selectAll || "\u5168\u9009"),
+        }, t.selectAll || "全选"),
         h("button", {
           key: "done",
           type: "button",
@@ -3398,7 +3398,7 @@ var require_parts = __commonJS({
           onClick: function() {
             store.exitSelect();
           }
-        }, t.cancel || "\u53D6\u6D88"),
+        }, t.cancel || "取消"),
         h("button", {
           key: "rm",
           type: "button",
@@ -3407,7 +3407,7 @@ var require_parts = __commonJS({
           onClick: function() {
             store.removeSelected();
           }
-        }, t.remove || "\u5220\u9664")
+        }, t.remove || "删除")
       ])]);
     }
     function Toast(props) {
@@ -3439,12 +3439,12 @@ var require_parts = __commonJS({
 var require_client_common = __commonJS({
   "wb-shared:client-common"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aclient-common \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：client-common 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "client-common")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 client-common\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 client-common，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["client-common"];
@@ -3469,7 +3469,7 @@ var require_form = __commonJS({
       var value = props.value || "normal";
       return h(
         "div",
-        { className: "wbdm-tones", role: "group", "aria-label": t.tone || "\u989C\u8272" },
+        { className: "wbdm-tones", role: "group", "aria-label": t.tone || "颜色" },
         storeMod.TONES.map(function(tone) {
           var label = t.tones && t.tones[tone] || tone;
           return h("button", {
@@ -3533,7 +3533,7 @@ var require_form = __commonJS({
           props.onPatch("tone", tone);
         } }),
         h("div", { key: "num", className: "wbdm-strip-num" }, [
-          h("span", { key: "l", className: "wbdm-strip-label" }, t.fontSize || "\u5B57\u53F7"),
+          h("span", { key: "l", className: "wbdm-strip-label" }, t.fontSize || "字号"),
           h(NumberInput, {
             key: "f",
             h,
@@ -3550,7 +3550,7 @@ var require_form = __commonJS({
           })
         ]),
         props.speed ? h("div", { key: "speed", className: "wbdm-strip-num" }, [
-          h("span", { key: "l", className: "wbdm-strip-label" }, t.speed || "\u901F\u5EA6"),
+          h("span", { key: "l", className: "wbdm-strip-label" }, t.speed || "速度"),
           h(NumberInput, {
             key: "s",
             h,
@@ -3567,18 +3567,18 @@ var require_form = __commonJS({
           })
         ]) : null,
         h("div", { key: "card", className: "wbdm-strip-card" }, [
-          h("span", { key: "l", className: "wbdm-strip-label" }, draft.card === false ? t.cardOff || "\u7EAF\u6587\u5B57" : t.cardOn || "\u5361\u7247"),
+          h("span", { key: "l", className: "wbdm-strip-label" }, draft.card === false ? t.cardOff || "纯文字" : t.cardOn || "卡片"),
           h(SW.Switch, {
             key: "s",
             h,
             checked: draft.card !== false,
-            ariaLabel: t.card || "\u80CC\u666F",
+            ariaLabel: t.card || "背景",
             onChange: function(next) {
               props.onPatch("card", next);
             }
           })
         ]),
-        props.onMore ? h("button", { key: "more", type: "button", className: "wbdm-btn ghost wbdm-strip-more", onClick: props.onMore }, t.moreStyle || "\u66F4\u591A\u6837\u5F0F") : null
+        props.onMore ? h("button", { key: "more", type: "button", className: "wbdm-btn ghost wbdm-strip-more", onClick: props.onMore }, t.moreStyle || "更多样式") : null
       ]);
     }
     function MoreFields(props) {
@@ -3588,7 +3588,7 @@ var require_form = __commonJS({
       return h("div", { className: "wbdm-fields" + (props.columns === 2 ? " is-two" : "") }, [
         h(
           Field,
-          { key: "speed", h, label: t.speed || "\u901F\u5EA6" },
+          { key: "speed", h, label: t.speed || "速度" },
           h(NumberInput, {
             h,
             t,
@@ -3604,7 +3604,7 @@ var require_form = __commonJS({
         ),
         h(
           Field,
-          { key: "opacity", h, label: t.opacity || "\u4E0D\u900F\u660E\u5EA6" },
+          { key: "opacity", h, label: t.opacity || "不透明度" },
           h(NumberInput, {
             h,
             t,
@@ -3621,7 +3621,7 @@ var require_form = __commonJS({
         ),
         h(
           Field,
-          { key: "weight", h, label: t.weight || "\u5B57\u91CD" },
+          { key: "weight", h, label: t.weight || "字重" },
           h(SelectInput, {
             h,
             t,
@@ -3635,7 +3635,7 @@ var require_form = __commonJS({
         ),
         h(
           Field,
-          { key: "family", h, label: t.family || "\u5B57\u4F53" },
+          { key: "family", h, label: t.family || "字体" },
           h(SelectInput, {
             h,
             t,
@@ -3649,7 +3649,7 @@ var require_form = __commonJS({
         ),
         h(
           Field,
-          { key: "band", h, label: t.band || "\u6CF3\u9053\u533A\u57DF", hint: t.bandHint },
+          { key: "band", h, label: t.band || "泳道区域", hint: t.bandHint },
           h(SelectInput, {
             h,
             t,
@@ -3663,7 +3663,7 @@ var require_form = __commonJS({
         ),
         h(
           Field,
-          { key: "prefix", h, label: t.prefix || "\u524D\u7F00", hint: t.prefixHint },
+          { key: "prefix", h, label: t.prefix || "前缀", hint: t.prefixHint },
           h("input", {
             className: "wbdm-input",
             type: "text",
@@ -3677,7 +3677,7 @@ var require_form = __commonJS({
         ),
         h(
           Field,
-          { key: "chance", h, label: t.chance || "\u51FA\u73B0\u6743\u91CD", hint: t.chanceHint },
+          { key: "chance", h, label: t.chance || "出现权重", hint: t.chanceHint },
           h(NumberInput, {
             h,
             t,
@@ -3699,7 +3699,7 @@ var require_form = __commonJS({
       var len = String(draft.body || "").length;
       return h(
         Field,
-        { h, label: t.sectionContent || "\u5185\u5BB9", hint: t.charLimit },
+        { h, label: t.sectionContent || "内容", hint: t.charLimit },
         h("div", { className: "wbdm-content" }, [
           h("textarea", {
             key: "ta",
@@ -3708,7 +3708,7 @@ var require_form = __commonJS({
             maxLength: storeMod.MAX_BODY,
             rows: props.rows || 2,
             placeholder: t.addPlaceholder,
-            "aria-label": t.sectionContent || "\u5185\u5BB9",
+            "aria-label": t.sectionContent || "内容",
             onChange: function(event) {
               props.onPatch("body", event.target.value);
             }
@@ -3764,28 +3764,28 @@ var require_panels = __commonJS({
       return {
         id: "filter",
         kind: "bottom",
-        title: t.filterTitle || "\u7B5B\u9009\u5F39\u5E55",
+        title: t.filterTitle || "筛选弹幕",
         height: "62%",
         render: function(panel) {
           var state = store.state;
           var f = state.filter;
           var count = store.visibleRows().length;
-          var tones = [{ value: "", label: t.modeAll || "\u5168\u90E8" }].concat(storeMod.TONES.map(function(tone) {
+          var tones = [{ value: "", label: t.modeAll || "全部" }].concat(storeMod.TONES.map(function(tone) {
             return { value: tone, label: t.tones && t.tones[tone] || tone };
           }));
-          var bands = [{ value: "", label: t.modeAll || "\u5168\u90E8" }].concat(storeMod.BANDS.filter(Boolean).map(function(band) {
+          var bands = [{ value: "", label: t.modeAll || "全部" }].concat(storeMod.BANDS.filter(Boolean).map(function(band) {
             return { value: band, label: t.bands && t.bands[band] || band };
           }));
           return [
             h("div", { key: "kw", className: "wbdm-panel-sec" }, [
-              h("label", { key: "l", className: "wbdm-label", htmlFor: "wbdm-filter-kw" }, t.filterKeyword || "\u5173\u952E\u8BCD"),
+              h("label", { key: "l", className: "wbdm-label", htmlFor: "wbdm-filter-kw" }, t.filterKeyword || "关键词"),
               h("input", {
                 key: "i",
                 id: "wbdm-filter-kw",
                 className: "wbdm-input",
                 type: "search",
                 value: f.keyword || "",
-                placeholder: t.filterKeywordHint || "\u6309\u5185\u5BB9\u641C\u7D22",
+                placeholder: t.filterKeywordHint || "按内容搜索",
                 onChange: function(event) {
                   store.setFilter({ keyword: event.target.value });
                 }
@@ -3794,10 +3794,10 @@ var require_panels = __commonJS({
             h(
               "div",
               { key: "mode", className: "wbdm-panel-sec" },
-              choiceRow(h, t.filterMode || "\u72B6\u6001", [
-                { value: "all", label: t.modeAll || "\u5168\u90E8" },
-                { value: "enabled", label: t.modeOn || "\u542F\u7528" },
-                { value: "paused", label: t.modeOff || "\u6682\u505C" }
+              choiceRow(h, t.filterMode || "状态", [
+                { value: "all", label: t.modeAll || "全部" },
+                { value: "enabled", label: t.modeOn || "启用" },
+                { value: "paused", label: t.modeOff || "暂停" }
               ], f.mode || "all", function(next) {
                 store.setFilter({ mode: next });
               })
@@ -3805,14 +3805,14 @@ var require_panels = __commonJS({
             h(
               "div",
               { key: "tone", className: "wbdm-panel-sec" },
-              choiceRow(h, t.filterTone || "\u989C\u8272", tones, f.tone || "", function(next) {
+              choiceRow(h, t.filterTone || "颜色", tones, f.tone || "", function(next) {
                 store.setFilter({ tone: next });
               })
             ),
             h(
               "div",
               { key: "band", className: "wbdm-panel-sec" },
-              choiceRow(h, t.filterBand || "\u6CF3\u9053", bands, f.band || "", function(next) {
+              choiceRow(h, t.filterBand || "泳道", bands, f.band || "", function(next) {
                 store.setFilter({ band: next });
               })
             ),
@@ -3824,7 +3824,7 @@ var require_panels = __commonJS({
                 onClick: function() {
                   store.resetFilter();
                 }
-              }, t.filterReset || "\u91CD\u7F6E"),
+              }, t.filterReset || "重置"),
               h("button", {
                 key: "view",
                 type: "button",
@@ -3833,7 +3833,7 @@ var require_panels = __commonJS({
                   store.setPage(1);
                   panel.close();
                 }
-              }, copy.fmt(t.filterView || "\u67E5\u770B {n} \u6761", { n: count }))
+              }, copy.fmt(t.filterView || "查看 {n} 条", { n: count }))
             ])
           ];
         }
@@ -3847,8 +3847,8 @@ var require_panels = __commonJS({
       return {
         id: "style",
         kind: "bottom",
-        title: t.moreStyle || "\u66F4\u591A\u6837\u5F0F",
-        subtitle: t.moreTitle || "\u6539\u5B8C\u7ACB\u5373\u5728\u9884\u89C8\u533A\u751F\u6548",
+        title: t.moreStyle || "更多样式",
+        subtitle: t.moreTitle || "改完立即在预览区生效",
         height: "87%",
         render: function() {
           return h("div", { className: "wbdm-panel-sec" }, h(form.MoreFields, {
@@ -3872,20 +3872,20 @@ var require_panels = __commonJS({
       return {
         id: "more",
         kind: "bottom",
-        title: t.more || "\u66F4\u591A",
+        title: t.more || "更多",
         height: "half",
         render: function(panel) {
           var state = store.state;
           var sorts = [
-            { value: "order", label: t.sortOrder || "\u5E93\u987A\u5E8F" },
-            { value: "recent", label: t.sortRecent || "\u6700\u8FD1\u521B\u5EFA" },
-            { value: "text", label: t.sortText || "\u6309\u6587\u672C" }
+            { value: "order", label: t.sortOrder || "库顺序" },
+            { value: "recent", label: t.sortRecent || "最近创建" },
+            { value: "text", label: t.sortText || "按文本" }
           ];
           return [
             h(
               "div",
               { key: "sort", className: "wbdm-panel-sec" },
-              choiceRow(h, t.sortTitle || "\u6392\u5E8F", sorts, state.sort || "order", function(next) {
+              choiceRow(h, t.sortTitle || "排序", sorts, state.sort || "order", function(next) {
                 store.setSort(next);
               })
             ),
@@ -3898,7 +3898,7 @@ var require_panels = __commonJS({
                   panel.close();
                   store.enterSelect();
                 }
-              }, t.selectMode || "\u9009\u62E9\u6A21\u5F0F"),
+              }, t.selectMode || "选择模式"),
               h("button", {
                 key: "imp",
                 type: "button",
@@ -3907,7 +3907,7 @@ var require_panels = __commonJS({
                   panel.close();
                   ctx.onImport();
                 }
-              }, t.importTitle || "\u6279\u91CF\u5BFC\u5165"),
+              }, t.importTitle || "批量导入"),
               h("button", {
                 key: "ref",
                 type: "button",
@@ -3916,7 +3916,7 @@ var require_panels = __commonJS({
                   panel.close();
                   store.refresh();
                 }
-              }, t.refresh || "\u5237\u65B0\u5217\u8868")
+              }, t.refresh || "刷新列表")
             ]),
             h("p", { key: "hint", className: "wbdm-hint-line" }, t.desktopStatus || "")
           ];
@@ -3932,8 +3932,8 @@ var require_panels = __commonJS({
         id: "import",
         kind: "full",
         hideBase: true,
-        title: t.importTitle || "\u6279\u91CF\u5BFC\u5165",
-        subtitle: t.importHint || "\u4E00\u884C\u4E00\u6761\uFF0C\u5BFC\u5165\u524D\u4F1A\u5148\u6821\u9A8C",
+        title: t.importTitle || "批量导入",
+        subtitle: t.importHint || "一行一条，导入前会先校验",
         render: function(panel) {
           var draft = React2.useState("");
           var text = draft[0];
@@ -3947,8 +3947,8 @@ var require_panels = __commonJS({
                 className: "wbdm-textarea wbdm-import-area",
                 value: text,
                 rows: 8,
-                placeholder: t.importPlaceholder || "\u4E00\u884C\u4E00\u6761\u5F39\u5E55",
-                "aria-label": t.importTitle || "\u6279\u91CF\u5BFC\u5165",
+                placeholder: t.importPlaceholder || "一行一条弹幕",
+                "aria-label": t.importTitle || "批量导入",
                 onChange: function(event) {
                   setText(event.target.value);
                 }
@@ -3956,7 +3956,7 @@ var require_panels = __commonJS({
               h(
                 "div",
                 { key: "sum", className: "wbdm-import-sum" },
-                copy.fmt(t.importPreview || "\u53EF\u5BFC\u5165 {n} \u6761", { n: parsed.records.length })
+                copy.fmt(t.importPreview || "可导入 {n} 条", { n: parsed.records.length })
               ),
               parsed.errors.length ? h("ul", { key: "err", className: "wbdm-import-errs", role: "alert" }, parsed.errors.slice(0, 12).map(function(item) {
                 return h("li", { key: item.line + item.text }, item.text);
@@ -3967,8 +3967,8 @@ var require_panels = __commonJS({
                 React: React2,
                 kind: "empty",
                 lang: store.state.lang,
-                title: t.importEmpty || "\u8FD8\u6CA1\u6709\u5185\u5BB9",
-                description: t.importHint || "\u4E00\u884C\u4E00\u6761\uFF0C\u5BFC\u5165\u524D\u4F1A\u5148\u6821\u9A8C"
+                title: t.importEmpty || "还没有内容",
+                description: t.importHint || "一行一条，导入前会先校验"
               }) : null
             ]),
             h("div", { key: "foot", className: "wbdm-panel-actions" }, [
@@ -3979,7 +3979,7 @@ var require_panels = __commonJS({
                 onClick: function() {
                   panel.close();
                 }
-              }, t.back || "\u8FD4\u56DE"),
+              }, t.back || "返回"),
               h("button", {
                 key: "go",
                 type: "button",
@@ -3992,7 +3992,7 @@ var require_panels = __commonJS({
                     if (ok) panel.close();
                   });
                 }
-              }, busy[0] ? t.saving || "\u5BFC\u5165\u4E2D\u2026" : copy.fmt(t.importConfirm || "\u5BFC\u5165 {n} \u6761", { n: parsed.records.length }))
+              }, busy[0] ? t.saving || "导入中…" : copy.fmt(t.importConfirm || "导入 {n} 条", { n: parsed.records.length }))
             ])
           ];
         }
@@ -4062,7 +4062,7 @@ var require_shell = __commonJS({
         return h(SW.Switch, {
           h,
           checked: row.enabled !== false,
-          ariaLabel: (row.enabled !== false ? t.disable : t.enable) || "\u542F\u7528",
+          ariaLabel: (row.enabled !== false ? t.disable : t.enable) || "启用",
           onChange: function() {
             store.toggle(row.id);
           }
@@ -4179,7 +4179,7 @@ var require_shell = __commonJS({
         React: React2,
         x: menu[0].point && menu[0].point.clientX,
         y: menu[0].point && menu[0].point.clientY,
-        label: t.rowTitle || "\u5F39\u5E55\u64CD\u4F5C",
+        label: t.rowTitle || "弹幕操作",
         items: [
           { key: "edit", label: t.edit, icon: function() {
             return I.Icon({ name: "pencil", size: 15 });
@@ -4420,7 +4420,7 @@ function definition() {
       {
         id: "library",
         icon: tab("list"),
-        title: { zh: "\u5F39\u5E55\u5E93", en: "Library" },
+        title: { zh: "弹幕库", en: "Library" },
         // 兜底 component = 最宽档（未命中 display 时用它，≥900 也是它）。
         component: DanmakuLibraryWide,
         display: [

@@ -873,12 +873,12 @@ var require_icons2 = __commonJS({
 var require_client_base_styles = __commonJS({
   "wb-shared:client-base-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aclient-base-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：client-base-styles 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "client-base-styles")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 client-base-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 client-base-styles，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["client-base-styles"];
@@ -889,12 +889,12 @@ var require_client_base_styles = __commonJS({
 var require_scroll_strip = __commonJS({
   "wb-shared:scroll-strip"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Ascroll-strip \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：scroll-strip 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "scroll-strip")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 scroll-strip\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 scroll-strip，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["scroll-strip"];
@@ -905,12 +905,12 @@ var require_scroll_strip = __commonJS({
 var require_sticky_bar = __commonJS({
   "wb-shared:sticky-bar"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Asticky-bar \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：sticky-bar 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "sticky-bar")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 sticky-bar\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 sticky-bar，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["sticky-bar"];
@@ -921,12 +921,12 @@ var require_sticky_bar = __commonJS({
 var require_panel_host = __commonJS({
   "wb-shared:panel-host"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Apanel-host \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：panel-host 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "panel-host")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 panel-host\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 panel-host，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["panel-host"];
@@ -943,7 +943,7 @@ var require_skeleton = __commonJS({
       var opts = options || {};
       var prefix = opts.prefix;
       var text = opts.text || function(lang) {
-        return lang === "en" ? "Loading\u2026" : "\u8BFB\u53D6\u4E2D\u2026";
+        return lang === "en" ? "Loading…" : "读取中…";
       };
       return function Skeleton(props) {
         var label = props.label || text(props.lang);
@@ -988,11 +988,11 @@ var require_state_panel = __commonJS({
       ".wbstate[data-kind=locked] .wbstate-dot{background:var(--wb-muted)}"
     ].join("\n");
     var TEXT = {
-      empty: { title: { zh: "\u8FD8\u6CA1\u6709\u5185\u5BB9", en: "Nothing here" }, desc: { zh: "", en: "" }, action: { zh: "\u65B0\u5EFA", en: "Create" } },
-      error: { title: { zh: "\u52A0\u8F7D\u5931\u8D25", en: "Couldn't load" }, desc: { zh: "\u7F51\u7EDC\u4F3C\u4E4E\u4E0D\u592A\u7A33\u5B9A\uFF0C\u7A0D\u540E\u518D\u8BD5\u3002", en: "The network looks unstable. Try again." }, action: { zh: "\u91CD\u8BD5", en: "Retry" } },
-      offline: { title: { zh: "\u5F53\u524D\u79BB\u7EBF", en: "Offline" }, desc: { zh: "\u6062\u590D\u7F51\u7EDC\u540E\u4F1A\u81EA\u52A8\u7EE7\u7EED\u3002", en: "It will resume when you're back online." }, action: { zh: "\u91CD\u8BD5", en: "Retry" } },
-      locked: { title: { zh: "\u5185\u5BB9\u5DF2\u9501\u5B9A", en: "Locked" }, desc: { zh: "\u89E3\u9501\u540E\u624D\u80FD\u67E5\u770B\u3002", en: "Unlock to view." }, action: { zh: "\u89E3\u9501", en: "Unlock" } },
-      skeleton: { title: { zh: "\u8BFB\u53D6\u4E2D", en: "Loading" }, desc: { zh: "", en: "" }, action: { zh: "", en: "" } }
+      empty: { title: { zh: "还没有内容", en: "Nothing here" }, desc: { zh: "", en: "" }, action: { zh: "新建", en: "Create" } },
+      error: { title: { zh: "加载失败", en: "Couldn't load" }, desc: { zh: "网络似乎不太稳定，稍后再试。", en: "The network looks unstable. Try again." }, action: { zh: "重试", en: "Retry" } },
+      offline: { title: { zh: "当前离线", en: "Offline" }, desc: { zh: "恢复网络后会自动继续。", en: "It will resume when you're back online." }, action: { zh: "重试", en: "Retry" } },
+      locked: { title: { zh: "内容已锁定", en: "Locked" }, desc: { zh: "解锁后才能查看。", en: "Unlock to view." }, action: { zh: "解锁", en: "Unlock" } },
+      skeleton: { title: { zh: "读取中", en: "Loading" }, desc: { zh: "", en: "" }, action: { zh: "", en: "" } }
     };
     var KINDS = { empty: true, error: true, offline: true, locked: true, skeleton: true };
     var SKELETONS = {};
@@ -1002,7 +1002,7 @@ var require_state_panel = __commonJS({
         SKELETONS[name] = createSkeleton({
           prefix: name,
           text: function(lang) {
-            return lang === "en" ? "Loading\u2026" : "\u8BFB\u53D6\u4E2D\u2026";
+            return lang === "en" ? "Loading…" : "读取中…";
           }
         });
       }
@@ -1200,7 +1200,7 @@ var require_section_fold = __commonJS({
         else {
           meta = h("span", { className: "wbfold-meta" }, [
             props.hint ? h("span", { className: "wbfold-hint", key: "hint", title: typeof props.hint === "string" ? props.hint : void 0 }, props.hint) : null,
-            h("span", { className: "wbfold-count", key: "count", "aria-label": (props.countLabel || "\u6761\u6570") + " " + props.count }, String(props.count))
+            h("span", { className: "wbfold-count", key: "count", "aria-label": (props.countLabel || "条数") + " " + props.count }, String(props.count))
           ]);
         }
         return h(D.Disclosure, {
@@ -1236,12 +1236,12 @@ var require_section_fold = __commonJS({
 var require_number_field = __commonJS({
   "wb-shared:number-field"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Anumber-field \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：number-field 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "number-field")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 number-field\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 number-field，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["number-field"];
@@ -1252,12 +1252,12 @@ var require_number_field = __commonJS({
 var require_card_list = __commonJS({
   "wb-shared:card-list"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Acard-list \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：card-list 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "card-list")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 card-list\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 card-list，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["card-list"];
@@ -1444,9 +1444,9 @@ var require_view_props = __commonJS({
       return lang === "en" ? "en" : LANG_FALLBACK;
     }
     module2.exports = function createWithProps(h, React, Slot) {
-      if (typeof h !== "function") throw new TypeError("view-props: h \u5FC5\u987B\u662F\u51FD\u6570\uFF0C\u6CE8\u518C\u58F3\u5E94\u4F20\u5404\u81EA\u7684 h");
+      if (typeof h !== "function") throw new TypeError("view-props: h 必须是函数，注册壳应传各自的 h");
       return function withProps(Inner, title) {
-        if (typeof Inner !== "function") throw new TypeError("view-props: Inner \u5FC5\u987B\u662F\u7EC4\u4EF6\u51FD\u6570");
+        if (typeof Inner !== "function") throw new TypeError("view-props: Inner 必须是组件函数");
         function Wrapped(props) {
           var p = props || {};
           var next = Object.assign({}, p, {
@@ -1470,12 +1470,12 @@ var require_view_props = __commonJS({
 var require_inject_styles = __commonJS({
   "wb-shared:inject-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Ainject-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：inject-styles 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "inject-styles")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 inject-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 inject-styles，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["inject-styles"];
@@ -1501,7 +1501,7 @@ var require_store = __commonJS({
           try {
             list[i]();
           } catch (error) {
-            if (typeof console !== "undefined") console.error("[calendar-store] \u8BA2\u9605\u8005\u629B\u9519", error);
+            if (typeof console !== "undefined") console.error("[calendar-store] 订阅者抛错", error);
           }
         }
       }
@@ -1534,12 +1534,12 @@ var require_store = __commonJS({
 var require_client_common = __commonJS({
   "wb-shared:client-common"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aclient-common \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：client-common 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "client-common")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 client-common\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 client-common，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["client-common"];
@@ -1612,37 +1612,37 @@ var require_format = __commonJS({
       return key === todayKey();
     }
     function fmtTime(ts, lang) {
-      if (!ts) return "\u2014";
+      if (!ts) return "—";
       var d = new Date(Number(ts));
       if (lang === "en") return pad(d.getHours()) + ":" + pad(d.getMinutes());
       return pad(d.getHours()) + ":" + pad(d.getMinutes());
     }
     function weekdayLabel(key, lang) {
-      var names = lang === "en" ? ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] : ["\u4E00", "\u4E8C", "\u4E09", "\u56DB", "\u4E94", "\u516D", "\u65E5"];
+      var names = lang === "en" ? ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] : ["一", "二", "三", "四", "五", "六", "日"];
       var d = new Date(startOfDay(key));
       return names[(d.getDay() + 6) % 7];
     }
     function fmtDay(key, lang) {
       var d = new Date(startOfDay(key));
       if (lang === "en") return d.toLocaleDateString("en-US", { month: "short", day: "numeric" }) + " " + weekdayLabel(key, lang);
-      return d.getMonth() + 1 + "\u6708" + d.getDate() + "\u65E5 \u5468" + weekdayLabel(key, lang);
+      return d.getMonth() + 1 + "月" + d.getDate() + "日 周" + weekdayLabel(key, lang);
     }
     function fmtMonth(key, lang) {
       var parts = String(key).split("-");
       if (lang === "en") return new Date(Number(parts[0]), Number(parts[1]) - 1, 1).toLocaleDateString("en-US", { month: "long", year: "numeric" });
-      return parts[0] + "\u5E74" + Number(parts[1]) + "\u6708";
+      return parts[0] + "年" + Number(parts[1]) + "月";
     }
     function fmtWeekRange(key, lang) {
       var days = weekDays(key);
       var from = days[0];
       var to = days[6];
       if (lang === "en") {
-        return new Date(startOfDay(from)).toLocaleDateString("en-US", { month: "short", day: "numeric" }) + " \u2013 " + new Date(startOfDay(to)).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+        return new Date(startOfDay(from)).toLocaleDateString("en-US", { month: "short", day: "numeric" }) + " – " + new Date(startOfDay(to)).toLocaleDateString("en-US", { month: "short", day: "numeric" });
       }
       var a = String(from).split("-");
       var b = String(to).split("-");
-      var head = a[1] === b[1] ? a[1] + "\u6708" + Number(a[2]) : a[1] + "\u6708" + Number(a[2]);
-      return head + "\u65E5 \u2013 " + (a[1] === b[1] ? "" : b[1] + "\u6708") + Number(b[2]) + "\u65E5";
+      var head = a[1] === b[1] ? a[1] + "月" + Number(a[2]) : a[1] + "月" + Number(a[2]);
+      return head + "日 – " + (a[1] === b[1] ? "" : b[1] + "月") + Number(b[2]) + "日";
     }
     function toLocalInput(ts) {
       var d = new Date(Number(ts) || Date.now());
@@ -1869,13 +1869,13 @@ var require_store2 = __commonJS({
       loadWindow(api, true);
     }
     function createEvent(api, input) {
-      if (!api) return Promise.reject(new Error("\u5BBF\u4E3B\u672A\u5C31\u7EEA"));
+      if (!api) return Promise.reject(new Error("宿主未就绪"));
       bus.set({ saving: true });
       return common.call(api, "calendar.eventCreate", input).then(function(res) {
         bus.set({ saving: false });
         if (res && res.startAt !== void 0) bus.set({ anchor: F.keyOf(res.startAt) });
         loadWindow(api, true);
-        note("ok", "\u5DF2\u521B\u5EFA");
+        note("ok", "已创建");
         return res;
       }).catch(function(e) {
         bus.set({ saving: false });
@@ -1883,7 +1883,7 @@ var require_store2 = __commonJS({
       });
     }
     function updateEvent(api, id, patch) {
-      if (!api) return Promise.reject(new Error("\u5BBF\u4E3B\u672A\u5C31\u7EEA"));
+      if (!api) return Promise.reject(new Error("宿主未就绪"));
       bus.set({ saving: true });
       return common.call(api, "calendar.eventUpdate", Object.assign({ id }, patch)).then(function(res) {
         bus.set({ saving: false });
@@ -1897,11 +1897,11 @@ var require_store2 = __commonJS({
       });
     }
     function removeEvent(api, id) {
-      if (!api) return Promise.reject(new Error("\u5BBF\u4E3B\u672A\u5C31\u7EEA"));
+      if (!api) return Promise.reject(new Error("宿主未就绪"));
       return common.call(api, "calendar.eventDelete", { id }).then(function() {
         panels.closeAll();
         loadWindow(api, true);
-        note("ok", "\u5DF2\u5220\u9664");
+        note("ok", "已删除");
       }).catch(function(e) {
         throw e;
       });
@@ -2129,9 +2129,9 @@ var require_frame = __commonJS({
     function Segmented(props) {
       var h = props.h;
       var items = [
-        { key: "day", label: "\u65E5" },
-        { key: "week", label: "\u5468" },
-        { key: "month", label: "\u6708" }
+        { key: "day", label: "日" },
+        { key: "week", label: "周" },
+        { key: "month", label: "月" }
       ];
       if (props.lang === "en") {
         items = [
@@ -2142,7 +2142,7 @@ var require_frame = __commonJS({
       }
       return h(
         "div",
-        { className: "wbca-seg", role: "tablist", "aria-label": props.lang === "en" ? "Range" : "\u8DE8\u5EA6" },
+        { className: "wbca-seg", role: "tablist", "aria-label": props.lang === "en" ? "Range" : "跨度" },
         items.map(function(item) {
           return h(
             "button",
@@ -2170,12 +2170,12 @@ var require_frame = __commonJS({
 var require_dropdown_select = __commonJS({
   "wb-shared:dropdown-select"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adropdown-select \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：dropdown-select 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "dropdown-select")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 dropdown-select\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 dropdown-select，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["dropdown-select"];
@@ -2186,12 +2186,12 @@ var require_dropdown_select = __commonJS({
 var require_config_client = __commonJS({
   "wb-shared:config-client"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aconfig-client \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：config-client 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "config-client")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 config-client\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 config-client，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["config-client"];
@@ -2218,26 +2218,26 @@ var require_panels = __commonJS({
     }
     function detailRows(h, detail, event, calendar, lang) {
       var rows = [];
-      rows.push(["\u65F6\u95F4", h("span", { key: "t" }, F.fmtDay(F.keyOf(event.startAt), lang) + " " + (event.allDay ? lang === "en" ? "All day" : "\u5168\u5929" : F.fmtTime(event.startAt, lang) + (event.endAt > event.startAt ? " \u2013 " + F.fmtTime(event.endAt, lang) : "")))]);
-      if (event.location) rows.push([lang === "en" ? "Where" : "\u5730\u70B9", event.location]);
-      if (calendar) rows.push([lang === "en" ? "Calendar" : "\u65E5\u5386", calendar.name]);
-      if (event.description) rows.push([lang === "en" ? "Notes" : "\u8BF4\u660E", event.description]);
+      rows.push(["时间", h("span", { key: "t" }, F.fmtDay(F.keyOf(event.startAt), lang) + " " + (event.allDay ? lang === "en" ? "All day" : "全天" : F.fmtTime(event.startAt, lang) + (event.endAt > event.startAt ? " – " + F.fmtTime(event.endAt, lang) : "")))]);
+      if (event.location) rows.push([lang === "en" ? "Where" : "地点", event.location]);
+      if (calendar) rows.push([lang === "en" ? "Calendar" : "日历", calendar.name]);
+      if (event.description) rows.push([lang === "en" ? "Notes" : "说明", event.description]);
       var attendees = detail && detail.attendees || [];
       if (attendees.length) {
         rows.push([
-          lang === "en" ? "People" : "\u53C2\u4E0E\u4EBA",
+          lang === "en" ? "People" : "参与人",
           attendees.map(function(person) {
-            return (person.name || person.email || "?") + (person.status && person.status !== "accepted" ? lang === "en" ? " (" + person.status + ")" : "\uFF08" + person.status + "\uFF09" : "");
-          }).join("\u3001")
+            return (person.name || person.email || "?") + (person.status && person.status !== "accepted" ? lang === "en" ? " (" + person.status + ")" : "（" + person.status + "）" : "");
+          }).join("、")
         ]);
       }
       var reminders = detail && detail.reminders || [];
       if (reminders.length) {
         rows.push([
-          lang === "en" ? "Remind" : "\u63D0\u9192",
+          lang === "en" ? "Remind" : "提醒",
           reminders.map(function(item) {
-            return item.minutesBefore + (lang === "en" ? " min" : " \u5206\u949F");
-          }).join("\u3001")
+            return item.minutesBefore + (lang === "en" ? " min" : " 分钟");
+          }).join("、")
         ]);
       }
       return rows.map(function(row) {
@@ -2256,20 +2256,20 @@ var require_panels = __commonJS({
       var detail = cached.data;
       var calendar = ctx.ctrl.calendarOf(event.calendarId);
       return h("div", { className: "wbca-detail" }, [
-        h("div", { key: "title", className: "wbca-detail-title" }, event.title || "\uFF08\u672A\u547D\u540D\uFF09"),
-        cached.loading && !detail ? h(SP.StatePanel, { key: "load", h, React: ctx.React, kind: "skeleton", prefix: "wbca", label: lang === "en" ? "Loading" : "\u52A0\u8F7D\u8BE6\u60C5" }) : null,
+        h("div", { key: "title", className: "wbca-detail-title" }, event.title || "（未命名）"),
+        cached.loading && !detail ? h(SP.StatePanel, { key: "load", h, React: ctx.React, kind: "skeleton", prefix: "wbca", label: lang === "en" ? "Loading" : "加载详情" }) : null,
         cached.error ? h("div", { key: "err", className: "wbca-form-error" }, cached.error) : null,
         h("div", { key: "rows", className: "wbca-detail" }, detailRows(h, detail, event, calendar, lang)),
         h("div", { key: "acts", className: "wbca-detail-actions" }, [
           h("button", { key: "edit", type: "button", className: "wbca-btn", onClick: function() {
             openEdit(ctx, event, detail);
-          } }, lang === "en" ? "Edit" : "\u7F16\u8F91"),
+          } }, lang === "en" ? "Edit" : "编辑"),
           h("button", { key: "del", type: "button", className: "wbca-btn", onClick: function() {
             openDelete(ctx, event);
-          } }, lang === "en" ? "Delete" : "\u5220\u9664"),
+          } }, lang === "en" ? "Delete" : "删除"),
           h("button", { key: "close", type: "button", className: "wbca-btn", onClick: function() {
             props.close();
-          } }, lang === "en" ? "Close" : "\u5173\u95ED")
+          } }, lang === "en" ? "Close" : "关闭")
         ])
       ]);
     }
@@ -2299,17 +2299,17 @@ var require_panels = __commonJS({
       var setErr = errS[1];
       function submit() {
         if (!String(title).trim()) {
-          setErr(lang === "en" ? "Title is required" : "\u8BF7\u586B\u5199\u6807\u9898");
+          setErr(lang === "en" ? "Title is required" : "请填写标题");
           return;
         }
         var startTs = F.fromLocalInput(start);
         if (!isFinite(startTs)) {
-          setErr(lang === "en" ? "Pick a valid time" : "\u5F00\u59CB\u65F6\u95F4\u4E0D\u5408\u6CD5");
+          setErr(lang === "en" ? "Pick a valid time" : "开始时间不合法");
           return;
         }
         var span = Number(minutes);
         if (!(span >= 5 && span <= 1440)) {
-          setErr(lang === "en" ? "Duration 5\u20131440 min" : "\u65F6\u957F\u9700\u5728 5\u20131440 \u5206\u949F");
+          setErr(lang === "en" ? "Duration 5–1440 min" : "时长需在 5–1440 分钟");
           return;
         }
         setErr("");
@@ -2326,20 +2326,20 @@ var require_panels = __commonJS({
       }
       return h("div", { className: "wbca-form" }, [
         h("label", { key: "title", className: "wbca-field" }, [
-          h("span", { key: "l", className: "wbca-label" }, lang === "en" ? "Title" : "\u6807\u9898"),
+          h("span", { key: "l", className: "wbca-label" }, lang === "en" ? "Title" : "标题"),
           h("input", {
             key: "i",
             className: "wbca-input",
             value: title,
             autoFocus: true,
-            placeholder: lang === "en" ? "What is it?" : "\u8981\u505A\u4EC0\u4E48",
+            placeholder: lang === "en" ? "What is it?" : "要做什么",
             onChange: function(e) {
               setTitle(e.target.value);
             }
           })
         ]),
         h("label", { key: "start", className: "wbca-field" }, [
-          h("span", { key: "l", className: "wbca-label" }, lang === "en" ? "Starts" : "\u5F00\u59CB"),
+          h("span", { key: "l", className: "wbca-label" }, lang === "en" ? "Starts" : "开始"),
           h("input", {
             key: "i",
             className: "wbca-input",
@@ -2351,7 +2351,7 @@ var require_panels = __commonJS({
           })
         ]),
         h("label", { key: "dur", className: "wbca-field" }, [
-          h("span", { key: "l", className: "wbca-label" }, lang === "en" ? "Minutes" : "\u65F6\u957F"),
+          h("span", { key: "l", className: "wbca-label" }, lang === "en" ? "Minutes" : "时长"),
           h(ctx.C.NumberField, {
             key: "i",
             h,
@@ -2361,25 +2361,25 @@ var require_panels = __commonJS({
             min: 5,
             max: 1440,
             step: 5,
-            unit: lang === "en" ? "min" : "\u5206\u949F",
-            ariaLabel: lang === "en" ? "Duration in minutes" : "\u65F6\u957F\uFF08\u5206\u949F\uFF09",
+            unit: lang === "en" ? "min" : "分钟",
+            ariaLabel: lang === "en" ? "Duration in minutes" : "时长（分钟）",
             onCommit: function(next) {
               setMinutes(next === null ? "" : next);
             }
           })
         ]),
         calendars.length > 1 ? h("label", { key: "cal", className: "wbca-field" }, [
-          h("span", { key: "l", className: "wbca-label" }, lang === "en" ? "Calendar" : "\u65E5\u5386"),
+          h("span", { key: "l", className: "wbca-label" }, lang === "en" ? "Calendar" : "日历"),
           h(DS.Select, { key: "s", value: calId, options: calendarOptions(calendars, lang), onChange: function(e) {
             setCalId(e.target.value);
           } })
         ]) : null,
         err ? h("div", { key: "err", className: "wbca-form-error", role: "alert" }, err) : null,
         h("div", { key: "acts", className: "wbca-detail-actions" }, [
-          h("button", { key: "save", type: "button", className: "wbca-btn", onClick: submit }, lang === "en" ? "Add" : "\u6DFB\u52A0"),
+          h("button", { key: "save", type: "button", className: "wbca-btn", onClick: submit }, lang === "en" ? "Add" : "添加"),
           h("button", { key: "cancel", type: "button", className: "wbca-btn", onClick: function() {
             props.close();
-          } }, lang === "en" ? "Cancel" : "\u53D6\u6D88")
+          } }, lang === "en" ? "Cancel" : "取消")
         ])
       ]);
     }
@@ -2415,11 +2415,11 @@ var require_panels = __commonJS({
         var startTs = F.fromLocalInput(start);
         var endTs = F.fromLocalInput(end);
         if (!String(title).trim()) {
-          setErr(lang === "en" ? "Title is required" : "\u8BF7\u586B\u5199\u6807\u9898");
+          setErr(lang === "en" ? "Title is required" : "请填写标题");
           return;
         }
         if (!isFinite(startTs) || !isFinite(endTs) || endTs < startTs) {
-          setErr(lang === "en" ? "End must be after start" : "\u7ED3\u675F\u65F6\u95F4\u5FC5\u987B\u4E0D\u65E9\u4E8E\u5F00\u59CB\u65F6\u95F4");
+          setErr(lang === "en" ? "End must be after start" : "结束时间必须不早于开始时间");
           return;
         }
         setErr("");
@@ -2438,20 +2438,20 @@ var require_panels = __commonJS({
       }
       return h("div", { className: "wbca-form" }, [
         h("label", { key: "title", className: "wbca-field" }, [
-          h("span", { key: "l", className: "wbca-label" }, lang === "en" ? "Title" : "\u6807\u9898"),
+          h("span", { key: "l", className: "wbca-label" }, lang === "en" ? "Title" : "标题"),
           h("input", { key: "i", className: "wbca-input", value: title, onChange: function(e) {
             setTitle(e.target.value);
           } })
         ]),
         h("div", { key: "time", className: "wbca-form-grid" }, [
           h("label", { key: "s", className: "wbca-field" }, [
-            h("span", { key: "l", className: "wbca-label" }, lang === "en" ? "Starts" : "\u5F00\u59CB"),
+            h("span", { key: "l", className: "wbca-label" }, lang === "en" ? "Starts" : "开始"),
             h("input", { key: "i", className: "wbca-input", type: "datetime-local", value: start, onChange: function(e) {
               setStart(e.target.value);
             } })
           ]),
           h("label", { key: "e", className: "wbca-field" }, [
-            h("span", { key: "l", className: "wbca-label" }, lang === "en" ? "Ends" : "\u7ED3\u675F"),
+            h("span", { key: "l", className: "wbca-label" }, lang === "en" ? "Ends" : "结束"),
             h("input", { key: "i", className: "wbca-input", type: "datetime-local", value: end, onChange: function(e) {
               setEnd(e.target.value);
             } })
@@ -2461,27 +2461,27 @@ var require_panels = __commonJS({
           h("input", { key: "i", type: "checkbox", checked: allDay, onChange: function(e) {
             setAllDay(e.target.checked);
           } }),
-          h("span", { key: "t" }, lang === "en" ? "All day" : "\u5168\u5929")
+          h("span", { key: "t" }, lang === "en" ? "All day" : "全天")
         ]),
         h("label", { key: "loc", className: "wbca-field" }, [
-          h("span", { key: "l", className: "wbca-label" }, lang === "en" ? "Location" : "\u5730\u70B9"),
+          h("span", { key: "l", className: "wbca-label" }, lang === "en" ? "Location" : "地点"),
           h("input", { key: "i", className: "wbca-input", value: loc, onChange: function(e) {
             setLoc(e.target.value);
           } })
         ]),
-        cal ? h("div", { key: "cal", className: "wbca-form-hint" }, (lang === "en" ? "Calendar: " : "\u65E5\u5386\uFF1A") + cal.name) : null,
+        cal ? h("div", { key: "cal", className: "wbca-form-hint" }, (lang === "en" ? "Calendar: " : "日历：") + cal.name) : null,
         h("label", { key: "desc", className: "wbca-field" }, [
-          h("span", { key: "l", className: "wbca-label" }, lang === "en" ? "Notes" : "\u8BF4\u660E"),
+          h("span", { key: "l", className: "wbca-label" }, lang === "en" ? "Notes" : "说明"),
           h("textarea", { key: "i", className: "wbca-textarea", value: desc, onChange: function(e) {
             setDesc(e.target.value);
           } })
         ]),
         err ? h("div", { key: "err", className: "wbca-form-error", role: "alert" }, err) : null,
         h("div", { key: "acts", className: "wbca-detail-actions" }, [
-          h("button", { key: "save", type: "button", className: "wbca-btn", onClick: submit }, lang === "en" ? "Save" : "\u4FDD\u5B58"),
+          h("button", { key: "save", type: "button", className: "wbca-btn", onClick: submit }, lang === "en" ? "Save" : "保存"),
           h("button", { key: "del", type: "button", className: "wbca-btn", onClick: function() {
             openDelete(ctx, event);
-          } }, lang === "en" ? "Delete" : "\u5220\u9664")
+          } }, lang === "en" ? "Delete" : "删除")
         ])
       ]);
     }
@@ -2491,10 +2491,10 @@ var require_panels = __commonJS({
       ctx.ctrl.panels.push({
         id: "confirm-delete-" + event.id,
         kind: "dialog",
-        title: lang === "en" ? "Delete event" : "\u5220\u9664\u4E8B\u4EF6",
+        title: lang === "en" ? "Delete event" : "删除事件",
         render: function(api) {
           return h("div", { className: "wbca-detail" }, [
-            h("div", { key: "q" }, lang === "en" ? "Delete \u201C" + (event.title || "") + "\u201D? This cannot be undone." : "\u5220\u9664\u300C" + (event.title || "") + "\u300D\uFF1F\u5220\u9664\u540E\u65E0\u6CD5\u6062\u590D\u3002"),
+            h("div", { key: "q" }, lang === "en" ? "Delete “" + (event.title || "") + "”? This cannot be undone." : "删除「" + (event.title || "") + "」？删除后无法恢复。"),
             h("div", { key: "acts", className: "wbca-detail-actions" }, [
               h("button", { key: "ok", type: "button", className: "wbca-btn", onClick: function() {
                 ctx.ctrl.actions.removeEvent(event.id).then(function() {
@@ -2502,10 +2502,10 @@ var require_panels = __commonJS({
                 }).catch(function() {
                   api.close();
                 });
-              } }, lang === "en" ? "Delete" : "\u5220\u9664"),
+              } }, lang === "en" ? "Delete" : "删除"),
               h("button", { key: "no", type: "button", className: "wbca-btn", onClick: function() {
                 api.close();
-              } }, lang === "en" ? "Cancel" : "\u53D6\u6D88")
+              } }, lang === "en" ? "Cancel" : "取消")
             ])
           ]);
         }
@@ -2519,7 +2519,7 @@ var require_panels = __commonJS({
       var state = ctx.ctrl.state;
       var calendars = ctx.ctrl.calendars;
       if (!calendars.length) {
-        return h(SP.StatePanel, { h, React, kind: "empty", title: lang === "en" ? "No calendars" : "\u8FD8\u6CA1\u6709\u65E5\u5386", description: lang === "en" ? "Create one on the Calendars page." : "\u53BB\u300C\u65E5\u5386\u300D\u9875\u65B0\u5EFA\u4E00\u4E2A", actionLabel: lang === "en" ? "Close" : "\u5173\u95ED", onAction: props.close });
+        return h(SP.StatePanel, { h, React, kind: "empty", title: lang === "en" ? "No calendars" : "还没有日历", description: lang === "en" ? "Create one on the Calendars page." : "去「日历」页新建一个", actionLabel: lang === "en" ? "Close" : "关闭", onAction: props.close });
       }
       return h(
         "div",
@@ -2543,7 +2543,7 @@ var require_panels = __commonJS({
         id: "detail-" + event.id,
         kind: "bottom",
         height: "half",
-        title: ctx.lang === "en" ? "Event" : "\u4E8B\u4EF6\u8BE6\u60C5",
+        title: ctx.lang === "en" ? "Event" : "事件详情",
         render: function(api) {
           return h(DetailPanel, { ctx, event, close: api.close });
         }
@@ -2555,7 +2555,7 @@ var require_panels = __commonJS({
         id: "quick-create",
         kind: "bottom",
         height: "half",
-        title: ctx.lang === "en" ? "New event" : "\u5FEB\u901F\u65B0\u5EFA",
+        title: ctx.lang === "en" ? "New event" : "快速新建",
         render: function(api) {
           return h(QuickCreatePanel, { ctx, close: api.close });
         }
@@ -2567,7 +2567,7 @@ var require_panels = __commonJS({
         id: "edit-" + event.id,
         kind: "full",
         mask: "strong",
-        title: ctx.lang === "en" ? "Edit event" : "\u7F16\u8F91\u4E8B\u4EF6",
+        title: ctx.lang === "en" ? "Edit event" : "编辑事件",
         render: function(api) {
           return h(EditPanel, { ctx, event, detail, close: api.close });
         }
@@ -2579,7 +2579,7 @@ var require_panels = __commonJS({
         id: "calendar-pick",
         kind: "bottom",
         height: "half",
-        title: ctx.lang === "en" ? "Calendars" : "\u663E\u793A\u54EA\u4E9B\u65E5\u5386",
+        title: ctx.lang === "en" ? "Calendars" : "显示哪些日历",
         render: function(api) {
           return h(CalendarPickPanel, { ctx, close: api.close });
         }
@@ -2607,13 +2607,13 @@ var require_agenda = __commonJS({
     var SP = require_state_panel();
     var SF = require_section_fold();
     function timeText(event, lang) {
-      if (event.allDay) return lang === "en" ? "All day" : "\u5168\u5929";
+      if (event.allDay) return lang === "en" ? "All day" : "全天";
       return F.fmtTime(event.startAt, lang);
     }
     function rangeText(event, lang) {
-      if (event.allDay) return lang === "en" ? "All day" : "\u5168\u5929";
+      if (event.allDay) return lang === "en" ? "All day" : "全天";
       if (!event.endAt || event.endAt <= event.startAt) return F.fmtTime(event.startAt, lang);
-      return F.fmtTime(event.startAt, lang) + " \u2013 " + F.fmtTime(event.endAt, lang);
+      return F.fmtTime(event.startAt, lang) + " – " + F.fmtTime(event.endAt, lang);
     }
     function EventCard(props) {
       var h = props.h;
@@ -2657,7 +2657,7 @@ var require_agenda = __commonJS({
           cal && cal.color ? h("span", { key: "bar", className: "wbca-ev-bar", style: { background: cal.color } }) : null,
           h("span", { key: "time", className: "wbca-ev-time" }, timeText(event, lang)),
           h("div", { key: "main", className: "wbca-ev-main" }, [
-            h("span", { key: "title", className: "wbca-ev-title" }, event.title || (lang === "en" ? "(untitled)" : "\uFF08\u672A\u547D\u540D\uFF09")),
+            h("span", { key: "title", className: "wbca-ev-title" }, event.title || (lang === "en" ? "(untitled)" : "（未命名）")),
             meta.length ? h("div", { key: "meta", className: "wbca-ev-meta" }, meta) : null,
             extra,
             props.onToggle ? h(
@@ -2671,7 +2671,7 @@ var require_agenda = __commonJS({
                   props.onToggle(event);
                 }
               },
-              expanded ? lang === "en" ? "Less" : "\u6536\u8D77" : lang === "en" ? "More" : "\u5C55\u5F00"
+              expanded ? lang === "en" ? "Less" : "收起" : lang === "en" ? "More" : "展开"
             ) : null
           ])
         ]
@@ -2696,8 +2696,8 @@ var require_agenda = __commonJS({
       return out;
     }
     function countText(n, lang) {
-      if (!n) return lang === "en" ? "No events" : "\u6CA1\u6709\u5B89\u6392";
-      return lang === "en" ? n + (n === 1 ? " event" : " events") : n + " \u4EF6\u5B89\u6392";
+      if (!n) return lang === "en" ? "No events" : "没有安排";
+      return lang === "en" ? n + (n === 1 ? " event" : " events") : n + " 件安排";
     }
     function DayAgenda(props) {
       var h = props.h;
@@ -2725,9 +2725,9 @@ var require_agenda = __commonJS({
             h,
             React: props.React,
             kind: "empty",
-            title: props.emptyTitle || (lang === "en" ? "No plans today" : "\u4ECA\u5929\u6CA1\u6709\u5B89\u6392"),
-            description: lang === "en" ? "Pick another day above, or add one now." : "\u70B9\u65E5\u671F\u6761\u6362\u4E00\u5929\uFF0C\u6216\u73B0\u5728\u52A0\u4E00\u4EF6",
-            actionLabel: lang === "en" ? "New" : "\u65B0\u5EFA",
+            title: props.emptyTitle || (lang === "en" ? "No plans today" : "今天没有安排"),
+            description: lang === "en" ? "Pick another day above, or add one now." : "点日期条换一天，或现在加一件",
+            actionLabel: lang === "en" ? "New" : "新建",
             onAction: props.onCreate
           })
         );
@@ -2754,8 +2754,8 @@ var require_agenda = __commonJS({
               }
             },
             [
-              h("span", { key: "tag", className: "wbca-allday-tag" }, lang === "en" ? "All day" : "\u5168\u5929"),
-              h("span", { key: "title", className: "wbca-ev-title" }, event.title || "\uFF08\u672A\u547D\u540D\uFF09")
+              h("span", { key: "tag", className: "wbca-allday-tag" }, lang === "en" ? "All day" : "全天"),
+              h("span", { key: "title", className: "wbca-ev-title" }, event.title || "（未命名）")
             ]
           )
         );
@@ -2807,7 +2807,7 @@ var require_agenda = __commonJS({
                   props.onToggleCluster(cluster.key);
                 }
               },
-              lang === "en" ? "Less" : "\u6536\u8D77"
+              lang === "en" ? "Less" : "收起"
             )
           );
         }
@@ -2821,7 +2821,7 @@ var require_agenda = __commonJS({
       });
       if (items.length > 20) {
         nodes.push(
-          h("div", { key: "foot", className: "wbca-form-hint" }, lang === "en" ? "Only the first 20 shown; pick another day." : "\u8FD8\u6709\u66F4\u591A\u5B89\u6392\uFF0C\u70B9\u65E5\u671F\u6761\u770B\u5176\u4ED6\u5929")
+          h("div", { key: "foot", className: "wbca-form-hint" }, lang === "en" ? "Only the first 20 shown; pick another day." : "还有更多安排，点日期条看其他天")
         );
       }
       return h("div", { className: "wbca-agenda" }, nodes);
@@ -2863,7 +2863,7 @@ var require_agenda = __commonJS({
                 events: items,
                 density: props.density,
                 showHead: false,
-                emptyTitle: lang === "en" ? "Nothing planned" : "\u8FD9\u5929\u6CA1\u6709\u5B89\u6392",
+                emptyTitle: lang === "en" ? "Nothing planned" : "这天没有安排",
                 expanded: props.expanded,
                 clusterOpen: props.clusterOpen,
                 calendarOf: props.calendarOf,
@@ -2886,9 +2886,9 @@ var require_agenda = __commonJS({
           h,
           React: props.React,
           kind: "empty",
-          title: lang === "en" ? "Nothing this month" : "\u672C\u6708\u8FD8\u6CA1\u6709\u5B89\u6392",
-          description: lang === "en" ? "Switch month, or add one now." : "\u6362\u4E2A\u6708\u770B\u770B\uFF0C\u6216\u73B0\u5728\u52A0\u4E00\u4EF6",
-          actionLabel: lang === "en" ? "New" : "\u65B0\u5EFA",
+          title: lang === "en" ? "Nothing this month" : "本月还没有安排",
+          description: lang === "en" ? "Switch month, or add one now." : "换个月看看，或现在加一件",
+          actionLabel: lang === "en" ? "New" : "新建",
           onAction: props.onCreate
         });
       }
@@ -2896,7 +2896,7 @@ var require_agenda = __commonJS({
         "div",
         { className: "wbca-month" },
         [
-          h("div", { key: "cap", className: "wbca-form-hint" }, lang === "en" ? "Days with events" : "\u6709\u5B89\u6392\u7684\u65E5\u5B50")
+          h("div", { key: "cap", className: "wbca-form-hint" }, lang === "en" ? "Days with events" : "有安排的日子")
         ].concat(
           days.map(function(day) {
             return h(
@@ -2957,12 +2957,12 @@ var require_agenda = __commonJS({
               },
               [
                 h("span", { key: "t", className: "wbca-block-time" }, timeText(event, lang)),
-                h("span", { key: "n", className: "wbca-block-title" }, event.title || "\uFF08\u672A\u547D\u540D\uFF09")
+                h("span", { key: "n", className: "wbca-block-title" }, event.title || "（未命名）")
               ]
             );
           });
           if (!blocks.length) {
-            blocks.push(h("span", { key: "none", className: "wbca-form-hint" }, "\u2014"));
+            blocks.push(h("span", { key: "none", className: "wbca-form-hint" }, "—"));
           }
           return h(
             "div",
@@ -3061,7 +3061,7 @@ var require_events = __commonJS({
       function submit() {
         var startTs = F.fromLocalInput(start);
         if (!String(title).trim() || !isFinite(startTs)) {
-          setErr(lang === "en" ? "Title and a valid time are required" : "\u8BF7\u586B\u5199\u6807\u9898\u4E0E\u5408\u6CD5\u65F6\u95F4");
+          setErr(lang === "en" ? "Title and a valid time are required" : "请填写标题与合法时间");
           return;
         }
         ctrl.actions.createEvent({ title: String(title).trim(), startAt: startTs, endAt: startTs + spanMinutes * 6e4, location: loc }).then(function() {
@@ -3075,20 +3075,20 @@ var require_events = __commonJS({
       }
       var form = open ? h("div", { className: "wbca-form", key: "form" }, [
         h("label", { key: "t", className: "wbca-field" }, [
-          h("span", { key: "l", className: "wbca-label" }, lang === "en" ? "Title" : "\u6807\u9898"),
+          h("span", { key: "l", className: "wbca-label" }, lang === "en" ? "Title" : "标题"),
           h("input", { key: "i", className: "wbca-input", value: title, autoFocus: true, onChange: function(e) {
             setTitle(e.target.value);
           } })
         ]),
         h("div", { key: "row", className: "wbca-form-grid" }, [
           h("label", { key: "s", className: "wbca-field" }, [
-            h("span", { key: "l", className: "wbca-label" }, lang === "en" ? "Starts" : "\u5F00\u59CB"),
+            h("span", { key: "l", className: "wbca-label" }, lang === "en" ? "Starts" : "开始"),
             h("input", { key: "i", className: "wbca-input", type: "datetime-local", value: start, onChange: function(e) {
               setStart(e.target.value);
             } })
           ]),
           h("label", { key: "l", className: "wbca-field" }, [
-            h("span", { key: "l2", className: "wbca-label" }, lang === "en" ? "Location" : "\u5730\u70B9"),
+            h("span", { key: "l2", className: "wbca-label" }, lang === "en" ? "Location" : "地点"),
             h("input", { key: "i", className: "wbca-input", value: loc, onChange: function(e) {
               setLoc(e.target.value);
             } })
@@ -3096,10 +3096,10 @@ var require_events = __commonJS({
         ]),
         err ? h("div", { key: "e", className: "wbca-form-error" }, err) : null,
         h("div", { key: "acts", className: "wbca-detail-actions" }, [
-          h("button", { key: "ok", type: "button", className: "wbca-btn", onClick: submit }, lang === "en" ? "Add" : "\u6DFB\u52A0"),
+          h("button", { key: "ok", type: "button", className: "wbca-btn", onClick: submit }, lang === "en" ? "Add" : "添加"),
           h("button", { key: "no", type: "button", className: "wbca-btn", onClick: function() {
             setOpen(false);
-          } }, lang === "en" ? "Cancel" : "\u53D6\u6D88")
+          } }, lang === "en" ? "Cancel" : "取消")
         ])
       ]) : null;
       var days = [];
@@ -3120,15 +3120,15 @@ var require_events = __commonJS({
       }).filter(Boolean);
       var top = frame.TopBar({
         h,
-        title: lang === "en" ? "Calendar" : "\u65E5\u7A0B",
+        title: lang === "en" ? "Calendar" : "日程",
         sub: F.fmtWeekRange(st.anchor, lang),
         children: [
           h("button", { key: "cal", type: "button", className: "wbca-iconbtn", onClick: function() {
             panels.openCalendarPick(ctx);
-          } }, h(I.Icon, { h, name: "calendar", size: 16 }), h("span", null, lang === "en" ? "Calendars" : "\u65E5\u5386")),
+          } }, h(I.Icon, { h, name: "calendar", size: 16 }), h("span", null, lang === "en" ? "Calendars" : "日历")),
           h("button", { key: "add", type: "button", className: "wbca-iconbtn", "data-primary": "1", onClick: open ? function() {
             setOpen(false);
-          } : begin }, h(I.Icon, { h, name: open ? "chevron-left" : "plus", size: 16 }), h("span", null, open ? lang === "en" ? "Back" : "\u6536\u8D77" : lang === "en" ? "New" : "\u65B0\u5EFA"))
+          } : begin }, h(I.Icon, { h, name: open ? "chevron-left" : "plus", size: 16 }), h("span", null, open ? lang === "en" ? "Back" : "收起" : lang === "en" ? "New" : "新建"))
         ]
       });
       return h(frame.Frame, {
@@ -3157,7 +3157,7 @@ var require_datebar = __commonJS({
           key: "dot",
           className: "wbca-day-dot",
           "data-n": count > 9 ? "9+" : String(count),
-          "aria-label": lang === "en" ? count + " events" : count + " \u4EF6"
+          "aria-label": lang === "en" ? count + " events" : count + " 件"
         });
       }
       return h("span", { className: "wbca-day", key: day }, [
@@ -3200,10 +3200,10 @@ var require_datebar = __commonJS({
         var a = String(from).split("-");
         var b = String(to).split("-");
         if (lang === "en") {
-          return new Date(F.startOfDay(from)).toLocaleDateString("en-US", { month: "short", day: "numeric" }) + " \u2013 " + new Date(F.startOfDay(to)).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+          return new Date(F.startOfDay(from)).toLocaleDateString("en-US", { month: "short", day: "numeric" }) + " – " + new Date(F.startOfDay(to)).toLocaleDateString("en-US", { month: "short", day: "numeric" });
         }
-        if (a[1] === b[1]) return Number(a[1]) + "\u6708" + Number(a[2]) + "\u65E5 \u2013 " + Number(b[2]) + "\u65E5";
-        return Number(a[1]) + "\u6708" + Number(a[2]) + "\u65E5 \u2013 " + Number(b[1]) + "\u6708" + Number(b[2]) + "\u65E5";
+        if (a[1] === b[1]) return Number(a[1]) + "月" + Number(a[2]) + "日 – " + Number(b[2]) + "日";
+        return Number(a[1]) + "月" + Number(a[2]) + "日 – " + Number(b[1]) + "月" + Number(b[2]) + "日";
       }
       return h("div", { className: "wbca-datebar" }, [
         h("div", { key: "tools", className: "wbca-datetools" }, [
@@ -3213,7 +3213,7 @@ var require_datebar = __commonJS({
               key: "prev",
               type: "button",
               className: "wbca-iconbtn",
-              "aria-label": lang === "en" ? "Previous week" : "\u4E0A\u4E00\u5468",
+              "aria-label": lang === "en" ? "Previous week" : "上一周",
               onClick: function() {
                 props.onStep(-1);
               }
@@ -3231,7 +3231,7 @@ var require_datebar = __commonJS({
               key: "next",
               type: "button",
               className: "wbca-iconbtn",
-              "aria-label": lang === "en" ? "Next week" : "\u4E0B\u4E00\u5468",
+              "aria-label": lang === "en" ? "Next week" : "下一周",
               onClick: function() {
                 props.onStep(1);
               }
@@ -3244,7 +3244,7 @@ var require_datebar = __commonJS({
           h,
           React,
           snap: true,
-          label: lang === "en" ? "Dates" : "\u65E5\u671F",
+          label: lang === "en" ? "Dates" : "日期",
           activeKey: anchor
         }, stripChildren)
       ]);
@@ -3260,7 +3260,7 @@ var require_datebar = __commonJS({
               key: "prev",
               type: "button",
               className: "wbca-iconbtn",
-              "aria-label": lang === "en" ? "Previous month" : "\u4E0A\u4E00\u6708",
+              "aria-label": lang === "en" ? "Previous month" : "上一月",
               onClick: function() {
                 props.onStep(-1);
               }
@@ -3274,7 +3274,7 @@ var require_datebar = __commonJS({
               key: "next",
               type: "button",
               className: "wbca-iconbtn",
-              "aria-label": lang === "en" ? "Next month" : "\u4E0B\u4E00\u6708",
+              "aria-label": lang === "en" ? "Next month" : "下一月",
               onClick: function() {
                 props.onStep(1);
               }
@@ -3315,7 +3315,7 @@ var require_wide = __commonJS({
       }
       var top = frame.TopBar({
         h,
-        title: lang === "en" ? "Calendar" : "\u65E5\u7A0B",
+        title: lang === "en" ? "Calendar" : "日程",
         sub: st.span === "week" ? F.fmtWeekRange(st.anchor, lang) : F.fmtDay(st.anchor, lang),
         children: [
           h(frame.Segmented, { key: "seg", h, lang, span: st.span, onPick: ctrl.actions.setSpan }),
@@ -3328,7 +3328,7 @@ var require_wide = __commonJS({
               disabled: F.isToday(st.anchor) && st.span === "day",
               onClick: ctrl.actions.goToday
             },
-            lang === "en" ? "Today" : "\u4ECA\u5929"
+            lang === "en" ? "Today" : "今天"
           ),
           h(
             "button",
@@ -3336,7 +3336,7 @@ var require_wide = __commonJS({
               key: "cal",
               type: "button",
               className: "wbca-iconbtn",
-              "aria-label": lang === "en" ? "Visible calendars" : "\u663E\u793A\u54EA\u4E9B\u65E5\u5386",
+              "aria-label": lang === "en" ? "Visible calendars" : "显示哪些日历",
               onClick: function() {
                 panels.openCalendarPick(ctx);
               }
@@ -3350,7 +3350,7 @@ var require_wide = __commonJS({
               type: "button",
               className: "wbca-iconbtn",
               "data-primary": "1",
-              "aria-label": lang === "en" ? "New event" : "\u65B0\u5EFA\u4E8B\u4EF6",
+              "aria-label": lang === "en" ? "New event" : "新建事件",
               onClick: openCreate
             },
             h(I.Icon, { h, name: "plus", size: 18 })
@@ -3442,7 +3442,7 @@ var require_compact = __commonJS({
       }
       var top = frame.TopBar({
         h,
-        title: lang === "en" ? "Calendar" : "\u65E5\u7A0B",
+        title: lang === "en" ? "Calendar" : "日程",
         sub: st.span === "week" ? F.fmtWeekRange(st.anchor, lang) : F.fmtDay(st.anchor, lang),
         children: [
           h(frame.Segmented, {
@@ -3461,7 +3461,7 @@ var require_compact = __commonJS({
               disabled: F.isToday(st.anchor) && st.span === "day",
               onClick: ctrl.actions.goToday
             },
-            lang === "en" ? "Today" : "\u4ECA\u5929"
+            lang === "en" ? "Today" : "今天"
           ),
           h(
             "button",
@@ -3469,7 +3469,7 @@ var require_compact = __commonJS({
               key: "cal",
               type: "button",
               className: "wbca-iconbtn",
-              "aria-label": lang === "en" ? "Visible calendars" : "\u663E\u793A\u54EA\u4E9B\u65E5\u5386",
+              "aria-label": lang === "en" ? "Visible calendars" : "显示哪些日历",
               onClick: function() {
                 panels.openCalendarPick(ctx);
               }
@@ -3483,7 +3483,7 @@ var require_compact = __commonJS({
               type: "button",
               className: "wbca-iconbtn",
               "data-primary": "1",
-              "aria-label": lang === "en" ? "New event" : "\u65B0\u5EFA\u4E8B\u4EF6",
+              "aria-label": lang === "en" ? "New event" : "新建事件",
               onClick: openCreate
             },
             h(I.Icon, { h, name: "plus", size: 18 })
@@ -3580,7 +3580,7 @@ var require_narrow = __commonJS({
       }
       var top = frame.TopBar({
         h,
-        title: lang === "en" ? "Calendar" : "\u65E5\u7A0B",
+        title: lang === "en" ? "Calendar" : "日程",
         sub: F.fmtDay(st.anchor, lang),
         children: [
           h(
@@ -3589,7 +3589,7 @@ var require_narrow = __commonJS({
               key: "cal",
               type: "button",
               className: "wbca-iconbtn",
-              "aria-label": lang === "en" ? "Visible calendars" : "\u663E\u793A\u54EA\u4E9B\u65E5\u5386",
+              "aria-label": lang === "en" ? "Visible calendars" : "显示哪些日历",
               onClick: function() {
                 panels.openCalendarPick(ctx);
               }
@@ -3603,7 +3603,7 @@ var require_narrow = __commonJS({
               type: "button",
               className: "wbca-iconbtn",
               "data-primary": "1",
-              "aria-label": lang === "en" ? "New event" : "\u65B0\u5EFA\u4E8B\u4EF6",
+              "aria-label": lang === "en" ? "New event" : "新建事件",
               onClick: openCreate
             },
             h(I.Icon, { h, name: "plus", size: 18 })
@@ -3687,13 +3687,13 @@ var require_narrow = __commonJS({
           actions: [
             {
               key: "today",
-              label: lang === "en" ? "Today" : "\u4ECA\u5929",
+              label: lang === "en" ? "Today" : "今天",
               disabled: F.isToday(st.anchor) && st.span === "day",
               onClick: ctrl.actions.goToday
             },
             {
               key: "create",
-              label: lang === "en" ? "New" : "\u65B0\u5EFA",
+              label: lang === "en" ? "New" : "新建",
               primary: true,
               onClick: openCreate
             }
@@ -3733,7 +3733,7 @@ var require_calendars = __commonJS({
       }
       function add() {
         if (!String(name).trim()) {
-          setErr(lang === "en" ? "Name is required" : "\u8BF7\u586B\u5199\u540D\u79F0");
+          setErr(lang === "en" ? "Name is required" : "请填写名称");
           return;
         }
         C.call(api, "calendar.calendarCreate", { name: String(name).trim(), color }).then(function() {
@@ -3752,13 +3752,13 @@ var require_calendars = __commonJS({
       }
       return h("div", { className: "wbca-shell", "data-shell": "calendars-desktop" }, [
         h("div", { key: "top", className: "wbca-top" }, [
-          h("div", { key: "t", className: "wbca-top-title" }, lang === "en" ? "Calendars" : "\u65E5\u5386"),
-          h("span", { key: "s", className: "wbca-top-sub" }, (stats.data && stats.data.events !== void 0 ? stats.data.events : items.length) + (lang === "en" ? " events" : " \u4E2A\u4E8B\u4EF6")),
-          h("button", { key: "r", type: "button", className: "wbca-iconbtn", onClick: refresh, "aria-label": lang === "en" ? "Refresh" : "\u5237\u65B0" }, h(I.Icon, { h, name: "refresh-cw", size: 16 }))
+          h("div", { key: "t", className: "wbca-top-title" }, lang === "en" ? "Calendars" : "日历"),
+          h("span", { key: "s", className: "wbca-top-sub" }, (stats.data && stats.data.events !== void 0 ? stats.data.events : items.length) + (lang === "en" ? " events" : " 个事件")),
+          h("button", { key: "r", type: "button", className: "wbca-iconbtn", onClick: refresh, "aria-label": lang === "en" ? "Refresh" : "刷新" }, h(I.Icon, { h, name: "refresh-cw", size: 16 }))
         ]),
         h("div", { key: "page", className: "wbca-page" }, [
           h("div", { key: "form", className: "wbca-form-grid" }, [
-            h("input", { key: "n", className: "wbca-input", value: name, placeholder: lang === "en" ? "Calendar name" : "\u65E5\u5386\u540D\u79F0", onChange: function(e) {
+            h("input", { key: "n", className: "wbca-input", value: name, placeholder: lang === "en" ? "Calendar name" : "日历名称", onChange: function(e) {
               setName(e.target.value);
             } }),
             h("input", { key: "c", className: "wbca-input", value: color, placeholder: "#11a89b", onChange: function(e) {
@@ -3767,7 +3767,7 @@ var require_calendars = __commonJS({
           ]),
           err ? h("div", { key: "err", className: "wbca-form-error" }, err) : null,
           h("div", { key: "acts", className: "wbca-detail-actions" }, [
-            h("button", { key: "add", type: "button", className: "wbca-btn", onClick: add }, lang === "en" ? "Add calendar" : "\u6DFB\u52A0\u65E5\u5386")
+            h("button", { key: "add", type: "button", className: "wbca-btn", onClick: add }, lang === "en" ? "Add calendar" : "添加日历")
           ]),
           load.error ? h(C.Notice, { key: "err2", h, kind: "error", text: String(load.error) }) : null,
           h("div", { key: "list", className: "wbca-agenda" }, items.length ? items.map(function(cal) {
@@ -3775,15 +3775,15 @@ var require_calendars = __commonJS({
               cal.color ? h("span", { key: "s", className: "wbca-cal-swatch", style: { background: cal.color } }) : null,
               h("div", { key: "m", className: "wbca-cal-main" }, [
                 h("div", { key: "n", className: "wbca-cal-name" }, cal.name || cal.id),
-                h("div", { key: "t", className: "wbca-cal-meta" }, (cal.tz || "Asia/Shanghai") + " \xB7 " + cal.id)
+                h("div", { key: "t", className: "wbca-cal-meta" }, (cal.tz || "Asia/Shanghai") + " · " + cal.id)
               ]),
               h("div", { key: "a", className: "wbca-cal-acts" }, [
                 h("button", { key: "del", type: "button", className: "wbca-btn", onClick: function() {
                   remove(cal);
-                } }, lang === "en" ? "Delete" : "\u5220\u9664")
+                } }, lang === "en" ? "Delete" : "删除")
               ])
             ]);
-          }) : h(C.Empty, { key: "none", h, text: lang === "en" ? "No calendars yet" : "\u8FD8\u6CA1\u6709\u65E5\u5386" }))
+          }) : h(C.Empty, { key: "none", h, text: lang === "en" ? "No calendars yet" : "还没有日历" }))
         ])
       ]);
     };
@@ -3821,7 +3821,7 @@ var require_narrow2 = __commonJS({
       var setErr = errS[1];
       function submit() {
         if (!String(name).trim()) {
-          setErr(lang === "en" ? "Name is required" : "\u8BF7\u586B\u5199\u540D\u79F0");
+          setErr(lang === "en" ? "Name is required" : "请填写名称");
           return;
         }
         var payload = { name: String(name).trim(), color, tz };
@@ -3835,29 +3835,29 @@ var require_narrow2 = __commonJS({
       }
       return h("div", { className: "wbca-form" }, [
         h("label", { key: "name", className: "wbca-field" }, [
-          h("span", { key: "l", className: "wbca-label" }, lang === "en" ? "Name" : "\u540D\u79F0"),
+          h("span", { key: "l", className: "wbca-label" }, lang === "en" ? "Name" : "名称"),
           h("input", { key: "i", className: "wbca-input", value: name, autoFocus: true, onChange: function(e) {
             setName(e.target.value);
           } })
         ]),
         h("label", { key: "color", className: "wbca-field" }, [
-          h("span", { key: "l", className: "wbca-label" }, lang === "en" ? "Color" : "\u989C\u8272\uFF08\u5982 #11a89b\uFF09"),
+          h("span", { key: "l", className: "wbca-label" }, lang === "en" ? "Color" : "颜色（如 #11a89b）"),
           h("input", { key: "i", className: "wbca-input", value: color, placeholder: "#11a89b", onChange: function(e) {
             setColor(e.target.value);
           } })
         ]),
         h("label", { key: "tz", className: "wbca-field" }, [
-          h("span", { key: "l", className: "wbca-label" }, lang === "en" ? "Time zone" : "\u65F6\u533A"),
+          h("span", { key: "l", className: "wbca-label" }, lang === "en" ? "Time zone" : "时区"),
           h("input", { key: "i", className: "wbca-input", value: tz, onChange: function(e) {
             setTz(e.target.value);
           } })
         ]),
         err ? h("div", { key: "err", className: "wbca-form-error", role: "alert" }, err) : null,
         h("div", { key: "acts", className: "wbca-detail-actions" }, [
-          h("button", { key: "ok", type: "button", className: "wbca-btn", onClick: submit }, cal.id ? lang === "en" ? "Save" : "\u4FDD\u5B58" : lang === "en" ? "Create" : "\u521B\u5EFA"),
+          h("button", { key: "ok", type: "button", className: "wbca-btn", onClick: submit }, cal.id ? lang === "en" ? "Save" : "保存" : lang === "en" ? "Create" : "创建"),
           h("button", { key: "no", type: "button", className: "wbca-btn", onClick: function() {
             props.close();
-          } }, lang === "en" ? "Cancel" : "\u53D6\u6D88")
+          } }, lang === "en" ? "Cancel" : "取消")
         ])
       ]);
     }
@@ -3867,7 +3867,7 @@ var require_narrow2 = __commonJS({
         id: calendar && calendar.id ? "cal-edit-" + calendar.id : "cal-create",
         kind: "bottom",
         height: "half",
-        title: calendar && calendar.id ? ctx.lang === "en" ? "Rename calendar" : "\u7F16\u8F91\u65E5\u5386" : ctx.lang === "en" ? "New calendar" : "\u65B0\u5EFA\u65E5\u5386",
+        title: calendar && calendar.id ? ctx.lang === "en" ? "Rename calendar" : "编辑日历" : ctx.lang === "en" ? "New calendar" : "新建日历",
         render: function(api) {
           return h(CalFormPanel, { ctx, calendar, onDone, close: api.close });
         }
@@ -3879,10 +3879,10 @@ var require_narrow2 = __commonJS({
       panels.push({
         id: "cal-del-" + calendar.id,
         kind: "dialog",
-        title: lang === "en" ? "Delete calendar" : "\u5220\u9664\u65E5\u5386",
+        title: lang === "en" ? "Delete calendar" : "删除日历",
         render: function(api) {
           return h("div", { className: "wbca-detail" }, [
-            h("div", { key: "q" }, lang === "en" ? "Delete \u201C" + (calendar.name || "") + "\u201D? Its events stay but are hidden." : "\u5220\u9664\u300C" + (calendar.name || "") + "\u300D\uFF1F\u5176\u4E2D\u4E8B\u4EF6\u4F1A\u4FDD\u7559\u4F46\u4E0D\u518D\u663E\u793A\u3002"),
+            h("div", { key: "q" }, lang === "en" ? "Delete “" + (calendar.name || "") + "”? Its events stay but are hidden." : "删除「" + (calendar.name || "") + "」？其中事件会保留但不再显示。"),
             h("div", { key: "a", className: "wbca-detail-actions" }, [
               h("button", { key: "ok", type: "button", className: "wbca-btn", onClick: function() {
                 C.call(ctx.api, "calendar.calendarDelete", { id: calendar.id }).then(function() {
@@ -3891,10 +3891,10 @@ var require_narrow2 = __commonJS({
                 }).catch(function() {
                   api.close();
                 });
-              } }, lang === "en" ? "Delete" : "\u5220\u9664"),
+              } }, lang === "en" ? "Delete" : "删除"),
               h("button", { key: "no", type: "button", className: "wbca-btn", onClick: function() {
                 api.close();
-              } }, lang === "en" ? "Cancel" : "\u53D6\u6D88")
+              } }, lang === "en" ? "Cancel" : "取消")
             ])
           ]);
         }
@@ -3914,25 +3914,25 @@ var require_narrow2 = __commonJS({
         stats.refresh();
       }
       var top = h("div", { className: "wbca-top" }, [
-        h("div", { key: "t", className: "wbca-top-title" }, lang === "en" ? "Calendars" : "\u65E5\u5386"),
-        h("button", { key: "r", type: "button", className: "wbca-iconbtn", "aria-label": lang === "en" ? "Refresh" : "\u5237\u65B0", onClick: refresh }, h(I.Icon, { h, name: "refresh-cw", size: 16 })),
+        h("div", { key: "t", className: "wbca-top-title" }, lang === "en" ? "Calendars" : "日历"),
+        h("button", { key: "r", type: "button", className: "wbca-iconbtn", "aria-label": lang === "en" ? "Refresh" : "刷新", onClick: refresh }, h(I.Icon, { h, name: "refresh-cw", size: 16 })),
         h("button", { key: "add", type: "button", className: "wbca-iconbtn", "data-primary": "1", onClick: function() {
           openForm(ctx, null, refresh);
-        } }, h(I.Icon, { h, name: "plus", size: 18 }), h("span", null, lang === "en" ? "New" : "\u65B0\u5EFA"))
+        } }, h(I.Icon, { h, name: "plus", size: 18 }), h("span", null, lang === "en" ? "New" : "新建"))
       ]);
       var body;
       if (load.loading && !items.length) {
-        body = h(SP.StatePanel, { h, React, kind: "skeleton", prefix: "wbca", label: lang === "en" ? "Loading calendars" : "\u52A0\u8F7D\u65E5\u5386" });
+        body = h(SP.StatePanel, { h, React, kind: "skeleton", prefix: "wbca", label: lang === "en" ? "Loading calendars" : "加载日历" });
       } else if (load.error && !items.length) {
-        body = h(SP.StatePanel, { h, React, kind: "error", title: lang === "en" ? "Load failed" : "\u52A0\u8F7D\u5931\u8D25", description: String(load.error).slice(0, 40), onRetry: refresh });
+        body = h(SP.StatePanel, { h, React, kind: "error", title: lang === "en" ? "Load failed" : "加载失败", description: String(load.error).slice(0, 40), onRetry: refresh });
       } else if (!items.length) {
         body = h(SP.StatePanel, {
           h,
           React,
           kind: "empty",
-          title: lang === "en" ? "No calendars" : "\u8FD8\u6CA1\u6709\u65E5\u5386",
-          description: lang === "en" ? "Create one to start adding events." : "\u5EFA\u4E00\u4E2A\u65E5\u5386\uFF0C\u5C31\u80FD\u5F00\u59CB\u52A0\u4E8B\u4EF6\u4E86",
-          actionLabel: lang === "en" ? "New" : "\u65B0\u5EFA",
+          title: lang === "en" ? "No calendars" : "还没有日历",
+          description: lang === "en" ? "Create one to start adding events." : "建一个日历，就能开始加事件了",
+          actionLabel: lang === "en" ? "New" : "新建",
           onAction: function() {
             openForm(ctx, null, refresh);
           }
@@ -3947,7 +3947,7 @@ var require_narrow2 = __commonJS({
           keyOf: function(cal) {
             return cal.id;
           },
-          footnote: (lang === "en" ? "Calendars: " : "\u5171 ") + overall + (lang === "en" ? "" : " \u4E2A\u65E5\u5386"),
+          footnote: (lang === "en" ? "Calendars: " : "共 ") + overall + (lang === "en" ? "" : " 个日历"),
           onItemClick: function(cal) {
             openForm(ctx, cal, refresh);
           },
@@ -3955,17 +3955,17 @@ var require_narrow2 = __commonJS({
             return h(CL.Card, {
               h,
               title: cal.name || cal.id,
-              meta: [cal.tz || "Asia/Shanghai", (lang === "en" ? "ID " : "\u7F16\u53F7 ") + cal.id],
+              meta: [cal.tz || "Asia/Shanghai", (lang === "en" ? "ID " : "编号 ") + cal.id],
               body: cal.color ? h("span", { className: "wbca-cal-swatch", style: { background: cal.color } }) : null,
               actions: [
                 h("button", { key: "edit", type: "button", className: "wbca-btn", onClick: function(e) {
                   if (e && e.stopPropagation) e.stopPropagation();
                   openForm(ctx, cal, refresh);
-                } }, lang === "en" ? "Edit" : "\u7F16\u8F91"),
+                } }, lang === "en" ? "Edit" : "编辑"),
                 h("button", { key: "del", type: "button", className: "wbca-btn", onClick: function(e) {
                   if (e && e.stopPropagation) e.stopPropagation();
                   openDelete(ctx, cal, refresh);
-                } }, lang === "en" ? "Delete" : "\u5220\u9664")
+                } }, lang === "en" ? "Delete" : "删除")
               ]
             });
           }
@@ -3988,15 +3988,15 @@ var require_config = __commonJS({
     var C = require_common();
     var I = require_icons2();
     var BOUNDARY = [
-      "\u4E8B\u4EF6\u65F6\u95F4\u4EE5 UTC \u6BEB\u79D2\u5B58\u50A8\uFF0C\u754C\u9762\u6309\u672C\u673A\u65F6\u533A\u663E\u793A\u4E0E\u5207\u5929\u3002",
-      "\u91CD\u590D\u89C4\u5219\uFF08RRULE\uFF09\u53EA\u5B58\u539F\u6587\uFF0C\u4E0D\u5728\u5BA2\u6237\u7AEF\u5C55\u5F00\u3002",
-      "\u65E5\u5386\u5220\u9664\u662F\u8F6F\u5220\uFF1A\u4E8B\u4EF6\u4FDD\u7559\uFF0C\u4F46\u4E0D\u518D\u51FA\u73B0\u5728\u4EFB\u4F55\u89C6\u56FE\u3002",
-      "\u5355\u6B21\u67E5\u8BE2\u4E0A\u9650 500 \u6761\uFF0C\u65E5\u7A0B\u6309\u300C\u5F53\u524D\u8DE8\u5EA6\u524D\u540E\u5404\u4E00\u5468\u300D\u53D6\u7A97\u53E3\u3002"
+      "事件时间以 UTC 毫秒存储，界面按本机时区显示与切天。",
+      "重复规则（RRULE）只存原文，不在客户端展开。",
+      "日历删除是软删：事件保留，但不再出现在任何视图。",
+      "单次查询上限 500 条，日程按「当前跨度前后各一周」取窗口。"
     ];
     function kv(h, label, value) {
       return h("div", { key: label, className: "wbca-kv-row" }, [
         h("span", { key: "k", className: "wbca-kv-key" }, label),
-        h("strong", { key: "v", className: "wbca-kv-val" }, value === void 0 || value === null ? "\u2014" : String(value))
+        h("strong", { key: "v", className: "wbca-kv-val" }, value === void 0 || value === null ? "—" : String(value))
       ]);
     }
     module2.exports = function DesktopConfig(props) {
@@ -4008,28 +4008,28 @@ var require_config = __commonJS({
       var stats = load.data || {};
       return h("div", { className: "wbca-shell", "data-shell": "config-desktop" }, [
         h("div", { key: "top", className: "wbca-top" }, [
-          h("div", { key: "t", className: "wbca-top-title" }, lang === "en" ? "Settings" : "\u8BBE\u7F6E"),
-          h("button", { key: "r", type: "button", className: "wbca-iconbtn", "aria-label": lang === "en" ? "Refresh" : "\u5237\u65B0", onClick: load.refresh }, h(I.Icon, { h, name: "refresh-cw", size: 16 }))
+          h("div", { key: "t", className: "wbca-top-title" }, lang === "en" ? "Settings" : "设置"),
+          h("button", { key: "r", type: "button", className: "wbca-iconbtn", "aria-label": lang === "en" ? "Refresh" : "刷新", onClick: load.refresh }, h(I.Icon, { h, name: "refresh-cw", size: 16 }))
         ]),
         h("div", { key: "page", className: "wbca-page" }, [
           load.error ? h(C.Notice, { key: "e", h, kind: "error", text: String(load.error) }) : null,
           h("div", { key: "s", className: "wbca-config" }, [
             h("section", { key: "overview", className: "wbca-config-sec" }, [
-              h("h3", { key: "h" }, lang === "en" ? "Overview" : "\u6982\u51B5"),
-              kv(h, lang === "en" ? "Version" : "\u6570\u636E\u7248\u672C", stats.version),
-              kv(h, lang === "en" ? "Calendars" : "\u65E5\u5386\u6570", stats.calendars),
-              kv(h, lang === "en" ? "Events" : "\u4E8B\u4EF6\u6570", stats.events),
-              kv(h, lang === "en" ? "Upcoming" : "\u5F85\u5F00\u59CB", stats.upcoming),
-              kv(h, lang === "en" ? "Next 7 days" : "\u672A\u6765 7 \u5929", stats.next7d)
+              h("h3", { key: "h" }, lang === "en" ? "Overview" : "概况"),
+              kv(h, lang === "en" ? "Version" : "数据版本", stats.version),
+              kv(h, lang === "en" ? "Calendars" : "日历数", stats.calendars),
+              kv(h, lang === "en" ? "Events" : "事件数", stats.events),
+              kv(h, lang === "en" ? "Upcoming" : "待开始", stats.upcoming),
+              kv(h, lang === "en" ? "Next 7 days" : "未来 7 天", stats.next7d)
             ]),
             h("section", { key: "sync", className: "wbca-config-sec" }, [
-              h("h3", { key: "h" }, lang === "en" ? "Data & sync" : "\u6570\u636E\u4E0E\u540C\u6B65"),
+              h("h3", { key: "h" }, lang === "en" ? "Data & sync" : "数据与同步"),
               h("ul", { key: "u", className: "wbca-ul" }, BOUNDARY.map(function(line, index) {
                 return h("li", { key: index }, line);
               }))
             ]),
             h("section", { key: "raw", className: "wbca-config-sec" }, [
-              h("h3", { key: "h" }, lang === "en" ? "Raw" : "\u5F53\u524D\u6570\u636E"),
+              h("h3", { key: "h" }, lang === "en" ? "Raw" : "当前数据"),
               h(C.Json, { key: "j", h, value: stats })
             ])
           ])
@@ -4049,24 +4049,24 @@ var require_narrow3 = __commonJS({
     var I = require_icons2();
     function kvRows(h, stats, lang) {
       var rows = [
-        [lang === "en" ? "Version" : "\u6570\u636E\u7248\u672C", stats.version || "\u2014"],
-        [lang === "en" ? "Calendars" : "\u65E5\u5386\u6570", stats.calendars],
-        [lang === "en" ? "Events" : "\u4E8B\u4EF6\u6570", stats.events],
-        [lang === "en" ? "Upcoming" : "\u5F85\u5F00\u59CB", stats.upcoming],
-        [lang === "en" ? "Next 7 days" : "\u672A\u6765 7 \u5929", stats.next7d]
+        [lang === "en" ? "Version" : "数据版本", stats.version || "—"],
+        [lang === "en" ? "Calendars" : "日历数", stats.calendars],
+        [lang === "en" ? "Events" : "事件数", stats.events],
+        [lang === "en" ? "Upcoming" : "待开始", stats.upcoming],
+        [lang === "en" ? "Next 7 days" : "未来 7 天", stats.next7d]
       ];
       return h("dl", { className: "wbca-kv" }, rows.map(function(row) {
         return h("div", { key: row[0], style: { display: "contents" } }, [
           h("dt", { key: "k" }, row[0]),
-          h("dd", { key: "v" }, row[1] === void 0 || row[1] === null ? "\u2014" : String(row[1]))
+          h("dd", { key: "v" }, row[1] === void 0 || row[1] === null ? "—" : String(row[1]))
         ]);
       }));
     }
     var BOUNDARY = [
-      "\u4E8B\u4EF6\u65F6\u95F4\u4EE5 UTC \u6BEB\u79D2\u5B58\u50A8\uFF0C\u754C\u9762\u6309\u672C\u673A\u65F6\u533A\u663E\u793A\u4E0E\u5207\u5929\u3002",
-      "\u91CD\u590D\u89C4\u5219\uFF08RRULE\uFF09\u53EA\u5B58\u539F\u6587\uFF0C\u4E0D\u5728\u5BA2\u6237\u7AEF\u5C55\u5F00\u3002",
-      "\u65E5\u5386\u5220\u9664\u662F\u8F6F\u5220\uFF1A\u4E8B\u4EF6\u4FDD\u7559\uFF0C\u4F46\u4E0D\u518D\u51FA\u73B0\u5728\u4EFB\u4F55\u89C6\u56FE\u3002",
-      "\u5355\u6B21\u67E5\u8BE2\u4E0A\u9650 500 \u6761\uFF0C\u65E5\u7A0B\u6309\u300C\u5F53\u524D\u8DE8\u5EA6\u524D\u540E\u5404\u4E00\u5468\u300D\u53D6\u7A97\u53E3\u3002"
+      "事件时间以 UTC 毫秒存储，界面按本机时区显示与切天。",
+      "重复规则（RRULE）只存原文，不在客户端展开。",
+      "日历删除是软删：事件保留，但不再出现在任何视图。",
+      "单次查询上限 500 条，日程按「当前跨度前后各一周」取窗口。"
     ];
     module2.exports = function NarrowConfig(props) {
       var h = props.h;
@@ -4077,21 +4077,21 @@ var require_narrow3 = __commonJS({
       var Folds = SF.createSectionFold(React);
       var stats = load.data || {};
       var top = h("div", { className: "wbca-top" }, [
-        h("div", { key: "t", className: "wbca-top-title" }, lang === "en" ? "Settings" : "\u8BBE\u7F6E"),
-        h("button", { key: "r", type: "button", className: "wbca-iconbtn", "aria-label": lang === "en" ? "Refresh" : "\u5237\u65B0", onClick: load.refresh }, h(I.Icon, { h, name: "refresh-cw", size: 16 }))
+        h("div", { key: "t", className: "wbca-top-title" }, lang === "en" ? "Settings" : "设置"),
+        h("button", { key: "r", type: "button", className: "wbca-iconbtn", "aria-label": lang === "en" ? "Refresh" : "刷新", onClick: load.refresh }, h(I.Icon, { h, name: "refresh-cw", size: 16 }))
       ]);
       var body;
       if (load.loading && !load.data) {
-        body = h(SP.StatePanel, { h, React, kind: "skeleton", prefix: "wbca", label: lang === "en" ? "Loading" : "\u52A0\u8F7D\u8BBE\u7F6E" });
+        body = h(SP.StatePanel, { h, React, kind: "skeleton", prefix: "wbca", label: lang === "en" ? "Loading" : "加载设置" });
       } else if (load.error && !load.data) {
-        body = h(SP.StatePanel, { h, React, kind: "error", title: lang === "en" ? "Load failed" : "\u52A0\u8F7D\u5931\u8D25", description: String(load.error).slice(0, 40), onRetry: load.refresh });
+        body = h(SP.StatePanel, { h, React, kind: "error", title: lang === "en" ? "Load failed" : "加载失败", description: String(load.error).slice(0, 40), onRetry: load.refresh });
       } else {
         body = h("div", { className: "wbca-config" }, [
           h(Folds.SectionFold, {
             key: "overview",
             h,
             id: "overview",
-            title: lang === "en" ? "Overview" : "\u6982\u51B5",
+            title: lang === "en" ? "Overview" : "概况",
             strategy: "always",
             storageKey: "wbca-config"
           }, kvRows(h, stats, lang)),
@@ -4099,7 +4099,7 @@ var require_narrow3 = __commonJS({
             key: "sync",
             h,
             id: "sync",
-            title: lang === "en" ? "Data & sync" : "\u6570\u636E\u4E0E\u540C\u6B65",
+            title: lang === "en" ? "Data & sync" : "数据与同步",
             strategy: "never",
             storageKey: "wbca-config"
           }, h("ul", { className: "wbca-ul" }, BOUNDARY.map(function(line, index) {
@@ -4109,7 +4109,7 @@ var require_narrow3 = __commonJS({
             key: "raw",
             h,
             id: "raw",
-            title: lang === "en" ? "Raw" : "\u5F53\u524D\u6570\u636E",
+            title: lang === "en" ? "Raw" : "当前数据",
             strategy: "never",
             storageKey: "wbca-config"
           }, h(C.Json, { h, value: stats }))
@@ -4132,7 +4132,7 @@ var GLYPHS = require_icons2().ICONS;
   var root = typeof window !== "undefined" ? window : null;
   var host = root && root.__WB_HOST__;
   if (!host) {
-    if (typeof console !== "undefined") console.error("[dsh-workbench-calendar] \u5BBF\u4E3B\u524D\u7AEF\u672A\u5C31\u7EEA");
+    if (typeof console !== "undefined") console.error("[dsh-workbench-calendar] 宿主前端未就绪");
     module.exports = { name: "dsh-workbench-calendar", inject: [], apply: function() {
     } };
     return;
@@ -4161,14 +4161,14 @@ var GLYPHS = require_icons2().ICONS;
     injectStyles({ id: "wb-calendar-style", css: CSS, addon: "wb-addon-calendar" });
   }
   ensureStyles();
-  var EventsDesktop = withProps(require_events(), "\u65E5\u7A0B");
-  var EventsWide = withProps(require_wide(), "\u65E5\u7A0B");
-  var EventsCompact = withProps(require_compact(), "\u65E5\u7A0B");
-  var EventsNarrow = withProps(require_narrow(), "\u65E5\u7A0B");
-  var CalendarsDesktop = withProps(require_calendars(), "\u65E5\u5386");
-  var CalendarsNarrow = withProps(require_narrow2(), "\u65E5\u5386");
-  var ConfigDesktop = withProps(require_config(), "\u8BBE\u7F6E");
-  var ConfigNarrow = withProps(require_narrow3(), "\u8BBE\u7F6E");
+  var EventsDesktop = withProps(require_events(), "日程");
+  var EventsWide = withProps(require_wide(), "日程");
+  var EventsCompact = withProps(require_compact(), "日程");
+  var EventsNarrow = withProps(require_narrow(), "日程");
+  var CalendarsDesktop = withProps(require_calendars(), "日历");
+  var CalendarsNarrow = withProps(require_narrow2(), "日历");
+  var ConfigDesktop = withProps(require_config(), "设置");
+  var ConfigNarrow = withProps(require_narrow3(), "设置");
   host.registerAddon({
     id: "wb-addon-calendar",
     version: "0.2.2",
@@ -4177,7 +4177,7 @@ var GLYPHS = require_icons2().ICONS;
       {
         id: "events",
         icon: tabIcon("calendar"),
-        title: { zh: "\u65E5\u7A0B", en: "Agenda" },
+        title: { zh: "日程", en: "Agenda" },
         component: EventsDesktop,
         display: [
           { id: "wide", when: { maxWidth: 899 }, component: EventsWide },
@@ -4188,14 +4188,14 @@ var GLYPHS = require_icons2().ICONS;
       {
         id: "calendars",
         icon: tabIcon("grid"),
-        title: { zh: "\u65E5\u5386", en: "Calendars" },
+        title: { zh: "日历", en: "Calendars" },
         component: CalendarsDesktop,
         display: [{ id: "narrow", when: { maxWidth: 759 }, component: CalendarsNarrow }]
       },
       {
         id: "config",
         icon: tabIcon("sliders"),
-        title: { zh: "\u8BBE\u7F6E", en: "Settings" },
+        title: { zh: "设置", en: "Settings" },
         component: ConfigDesktop,
         display: [{ id: "narrow", when: { maxWidth: 759 }, component: ConfigNarrow }]
       }

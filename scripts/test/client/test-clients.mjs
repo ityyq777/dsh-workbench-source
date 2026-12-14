@@ -2,7 +2,7 @@
  * 客户端模块冒烟：用最小 DOM/React stub 加载宿主与三个业务客户端。
  * 不启动浏览器，只验证 DSH 模块形态、__WB_HOST__ 桥和 registerAddon。
  */
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { createContext, runInContext } from "node:vm";
 import { installSharedTable } from "../../shared/shared-table.mjs";
 
@@ -46,6 +46,16 @@ const errors = [];
 const origError = console.error;
 console.error = (...a) => { errors.push(a.join(" ")); origError(...a); };
 
+// 签入仓库的客户端产物必须保留中文原文：esbuild 默认 charset=ascii，会把所有文案写成
+// "\u8FD8\u6CA1\u6709\u5185\u5BB9"，产物进仓库后没人读得懂，改文案只能靠解码猜。
+// 正则里的码位区间（[\u4e00-\u9fff]）本来就该写转义，所以只拦「引号后紧跟中文转义」这一种形态，
+// 控制字符、BOM、双向控制符也照旧用转义。构建脚本里另有一道同规则的断言，这里是产物侧的复核。
+const ESCAPED_CJK = /"\\u[4-9][0-9a-fA-F]{3}/;
+function assertReadable(file) {
+  const hit = readFileSync(file, "utf8").match(ESCAPED_CJK);
+  if (hit) throw new Error(file + " 里的中文被写成了转义：" + hit[0] + "（构建时 charset 没写 utf8？）");
+}
+
 function load(file, id) {
   runInContext(readFileSync(file, "utf8"), sandbox, { filename: file });
   const factory = sandbox.__ModuleLoader__.modules[id];
@@ -54,6 +64,13 @@ function load(file, id) {
 }
 
 try {
+  const clientFiles = ["packages/shell/client/client.js"].concat(
+    readdirSync("packages/addons")
+      .map((name) => "packages/addons/" + name + "/lib/client.js")
+      .filter((file) => existsSync(file)),
+  );
+  for (const file of clientFiles) assertReadable(file);
+
   const hostMod = load("packages/shell/client/client.js", "dsh-workbench");
   if (!hostMod || hostMod.name !== "workbench") throw new Error("bad host module");
   // 宿主客户端必须把 react-dom 留给运行时共享表（DSH 18.3.1）：

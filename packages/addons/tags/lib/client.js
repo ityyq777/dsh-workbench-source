@@ -757,12 +757,12 @@ var require_icons2 = __commonJS({
 var require_stats_charts = __commonJS({
   "wb-shared:stats-charts"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Astats-charts \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：stats-charts 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "stats-charts")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 stats-charts\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 stats-charts，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["stats-charts"];
@@ -835,7 +835,7 @@ var require_bus = __commonJS({
             try {
               fn(state);
             } catch (e) {
-              console.error("[tags-stats-store] \u8BA2\u9605\u8005\u629B\u9519", e);
+              console.error("[tags-stats-store] 订阅者抛错", e);
             }
           });
           return state;
@@ -871,12 +871,12 @@ var require_bus = __commonJS({
 var require_config_client = __commonJS({
   "wb-shared:config-client"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aconfig-client \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：config-client 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "config-client")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 config-client\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 config-client，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["config-client"];
@@ -1149,12 +1149,12 @@ var require_top_tags = __commonJS({
       }
       return h2(
         "section",
-        { className: "wbg-scard wbg-top-card", "aria-label": en ? "Top 100 tags" : "Top 100 \u6807\u7B7E" },
+        { className: "wbg-scard wbg-top-card", "aria-label": en ? "Top 100 tags" : "Top 100 标签" },
         h2(
           "div",
           { className: "wbg-chead" },
-          h2("span", { className: "wbg-ctitle" }, en ? "Top 100 tags" : "Top 100 \u6807\u7B7E"),
-          h2("span", { className: "wbg-cnote" }, en ? props.total + " tags total" : "\u5171 " + props.total + " \u4E2A\u6807\u7B7E")
+          h2("span", { className: "wbg-ctitle" }, en ? "Top 100 tags" : "Top 100 标签"),
+          h2("span", { className: "wbg-cnote" }, en ? props.total + " tags total" : "共 " + props.total + " 个标签")
         ),
         h2(
           "div",
@@ -1163,8 +1163,8 @@ var require_top_tags = __commonJS({
             "div",
             { className: "wbg-top-head", "aria-hidden": true },
             h2("span", null, "#"),
-            h2("span", null, en ? "Tag" : "\u6807\u7B7E"),
-            h2("span", null, en ? "Uses" : "\u6B21\u6570")
+            h2("span", null, en ? "Tag" : "标签"),
+            h2("span", null, en ? "Uses" : "次数")
           ),
           h2("div", { className: "wbg-top-rows" }, rows.map(function(row, index) {
             return h2(
@@ -1174,7 +1174,7 @@ var require_top_tags = __commonJS({
                 type: "button",
                 className: "wbg-top-row",
                 tabIndex: index === active ? 0 : -1,
-                "aria-label": en ? "Rank " + (index + 1) + ", " + row.name + ", " + row.count + " uses" : "\u7B2C" + (index + 1) + "\u540D\uFF0C" + row.name + "\uFF0C" + row.count + "\u6B21",
+                "aria-label": en ? "Rank " + (index + 1) + ", " + row.name + ", " + row.count + " uses" : "第" + (index + 1) + "名，" + row.name + "，" + row.count + "次",
                 onFocus: function() {
                   setActive(index);
                 },
@@ -1213,63 +1213,63 @@ var require_stats = __commonJS({
     var TopTags = require_top_tags().TopTags;
     var COPY = {
       zh: {
-        range7: "\u8FD1 7 \u5929",
-        range30: "\u8FD1 30 \u5929",
-        range90: "\u8FD1 90 \u5929",
-        range365: "\u8FD1 1 \u5E74",
-        rangeAll: "\u5168\u90E8",
-        refresh: "\u5237\u65B0",
-        asOf: "\u622A\u81F3",
-        retry: "\u91CD\u8BD5",
-        loadFail: "\u7EDF\u8BA1\u670D\u52A1\u672A\u5C31\u7EEA\uFF0C\u8BF7\u5347\u7EA7\u63D2\u4EF6\u540E\u91CD\u8BD5",
-        rangeFrom: "\u8D77\u59CB\u65E5\u671F",
-        rangeTo: "\u7EC8\u6B62\u65E5\u671F",
-        rangeClear: "\u6E05\u9664\u81EA\u5B9A\u4E49\u8303\u56F4",
-        rangeCustom: "\u81EA\u5B9A\u4E49\u65E5\u671F\u8303\u56F4",
-        rangeIncomplete: "\u8BF7\u9009\u62E9\u5B8C\u6574\u7684\u8D77\u59CB\u4E0E\u7EC8\u6B62\u65E5\u671F",
-        rangeInvalid: "\u8D77\u59CB\u65E5\u671F\u4E0D\u80FD\u665A\u4E8E\u7EC8\u6B62\u65E5\u671F",
-        tags: "\u6807\u7B7E\u603B\u6570",
-        used: "\u5DF2\u4F7F\u7528",
-        mappings: "\u5173\u8054\u603B\u6570",
-        items: "\u8986\u76D6\u5BF9\u8C61",
-        avgPerItem: "\u5E73\u5747\u6BCF\u5BF9\u8C61",
-        newTags: "\u8303\u56F4\u5185\u65B0\u589E\u6807\u7B7E",
-        newMappings: "\u8303\u56F4\u5185\u65B0\u589E\u5173\u8054",
-        times: "\u6761",
-        current: "\u5F53\u524D",
-        inRange: "\u8303\u56F4\u5185",
-        ofTotal: "\u5360\u603B\u91CF",
-        usage: "\u4F7F\u7528\u6B21\u6570\u5206\u5E03",
-        usageNote: "\u6309\u6807\u7B7E\u7684\u5173\u8054\u6761\u6570\u5206\u6876",
-        bin0: "0 \u6B21",
-        bin1: "1\u20132 \u6B21",
-        bin2: "3\u20135 \u6B21",
-        bin3: "6\u201310 \u6B21",
-        bin4: ">10 \u6B21",
-        types: "\u5173\u8054\u5BF9\u8C61\u7C7B\u578B",
-        typesNote: "\u6761\u6570=\u5173\u8054\u6761\u6570\uFF0C\u5BF9\u8C61=\u53BB\u91CD\u5BF9\u8C61\uFF1B\u7269\u54C1\u5373\u50A8\u7269\u6A21\u5757\u4E2D\u7684\u7269\u4EF6",
-        trend: "\u65B0\u589E\u6807\u7B7E / \u5173\u8054\u8D8B\u52BF",
-        trendNote: "\u5305\u542B\u540E\u6765\u89E3\u9664\u7684\u5173\u8054\uFF08\u5386\u53F2\u65B0\u589E\uFF09",
-        newTagSeries: "\u65B0\u589E\u6807\u7B7E",
-        newMapSeries: "\u65B0\u589E\u5173\u8054",
-        stale: "\u6C89\u7761\u6807\u7B7E",
-        staleNote: "\u4ECE\u672A\u4F7F\u7528\u6216 90 \u5929\u672A\u4F7F\u7528",
-        recent: "\u6700\u8FD1\u4F7F\u7528",
-        recentNote: "\u6309\u6700\u8FD1\u4F7F\u7528\u65F6\u95F4\u964D\u5E8F",
-        colName: "\u6807\u7B7E",
-        colCount: "\u4F7F\u7528\u6B21\u6570",
-        colLast: "\u6700\u8FD1\u4F7F\u7528",
-        colShare: "\u5360\u6BD4",
-        colIdle: "\u95F2\u7F6E",
-        idleUnit: "\u5929",
-        never: "\u4ECE\u672A\u4F7F\u7528",
-        noStale: "\u6CA1\u6709\u6C89\u7761\u6807\u7B7E",
-        noRecent: "\u8FD8\u6CA1\u6709\u4F7F\u7528\u8BB0\u5F55",
-        noData: "\u8FD8\u6CA1\u6709\u6807\u7B7E\u3002\u5728\u300C\u6807\u7B7E\u300D\u9875\u521B\u5EFA\u540E\uFF0C\u8FD9\u91CC\u4F1A\u81EA\u52A8\u6C47\u603B",
-        typeSite: "\u7AD9\u70B9",
-        typeTask: "\u4EFB\u52A1",
-        typeStorage: "\u7269\u54C1",
-        typeOther: "\u5176\u4ED6"
+        range7: "近 7 天",
+        range30: "近 30 天",
+        range90: "近 90 天",
+        range365: "近 1 年",
+        rangeAll: "全部",
+        refresh: "刷新",
+        asOf: "截至",
+        retry: "重试",
+        loadFail: "统计服务未就绪，请升级插件后重试",
+        rangeFrom: "起始日期",
+        rangeTo: "终止日期",
+        rangeClear: "清除自定义范围",
+        rangeCustom: "自定义日期范围",
+        rangeIncomplete: "请选择完整的起始与终止日期",
+        rangeInvalid: "起始日期不能晚于终止日期",
+        tags: "标签总数",
+        used: "已使用",
+        mappings: "关联总数",
+        items: "覆盖对象",
+        avgPerItem: "平均每对象",
+        newTags: "范围内新增标签",
+        newMappings: "范围内新增关联",
+        times: "条",
+        current: "当前",
+        inRange: "范围内",
+        ofTotal: "占总量",
+        usage: "使用次数分布",
+        usageNote: "按标签的关联条数分桶",
+        bin0: "0 次",
+        bin1: "1–2 次",
+        bin2: "3–5 次",
+        bin3: "6–10 次",
+        bin4: ">10 次",
+        types: "关联对象类型",
+        typesNote: "条数=关联条数，对象=去重对象；物品即储物模块中的物件",
+        trend: "新增标签 / 关联趋势",
+        trendNote: "包含后来解除的关联（历史新增）",
+        newTagSeries: "新增标签",
+        newMapSeries: "新增关联",
+        stale: "沉睡标签",
+        staleNote: "从未使用或 90 天未使用",
+        recent: "最近使用",
+        recentNote: "按最近使用时间降序",
+        colName: "标签",
+        colCount: "使用次数",
+        colLast: "最近使用",
+        colShare: "占比",
+        colIdle: "闲置",
+        idleUnit: "天",
+        never: "从未使用",
+        noStale: "没有沉睡标签",
+        noRecent: "还没有使用记录",
+        noData: "还没有标签。在「标签」页创建后，这里会自动汇总",
+        typeSite: "站点",
+        typeTask: "任务",
+        typeStorage: "物品",
+        typeOther: "其他"
       },
       en: {
         range7: "7 days",
@@ -1301,9 +1301,9 @@ var require_stats = __commonJS({
         usage: "Usage distribution",
         usageNote: "Tags bucketed by mapping count",
         bin0: "0",
-        bin1: "1\u20132",
-        bin2: "3\u20135",
-        bin3: "6\u201310",
+        bin1: "1–2",
+        bin2: "3–5",
+        bin3: "6–10",
         bin4: ">10",
         types: "Object types",
         typesNote: "Links vs distinct objects; Items are storage-module records",
@@ -1417,14 +1417,14 @@ var require_stats = __commonJS({
             key: x.key,
             label: typeName[x.key] || x.label,
             count: x.mappings,
-            note: lang === "en" ? items + " objects" : items + " \u5BF9\u8C61",
+            note: lang === "en" ? items + " objects" : items + " 对象",
             color: ch.colors[i]
           };
         });
         var donutAria = types.map(function(x) {
           var items = Number(x.items) || 0;
-          return lang === "en" ? (typeName[x.key] || x.label) + " " + x.mappings + " links, " + items + " objects" : (typeName[x.key] || x.label) + " " + x.mappings + " \u6761\u5173\u8054\uFF0C" + items + " \u4E2A\u5BF9\u8C61";
-        }).join(lang === "en" ? "; " : "\uFF1B");
+          return lang === "en" ? (typeName[x.key] || x.label) + " " + x.mappings + " links, " + items + " objects" : (typeName[x.key] || x.label) + " " + x.mappings + " 条关联，" + items + " 个对象";
+        }).join(lang === "en" ? "; " : "；");
         nodes.kpi = h2(
           "div",
           { key: "kpi", className: opts.kpiClass || "wbg-kpis" },
@@ -1615,12 +1615,12 @@ var require_compact = __commonJS({
 var require_panel_host = __commonJS({
   "wb-shared:panel-host"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Apanel-host \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：panel-host 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "panel-host")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 panel-host\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 panel-host，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["panel-host"];
@@ -1631,12 +1631,12 @@ var require_panel_host = __commonJS({
 var require_inject_styles = __commonJS({
   "wb-shared:inject-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Ainject-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：inject-styles 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "inject-styles")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 inject-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 inject-styles，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["inject-styles"];
@@ -1699,36 +1699,36 @@ var require_narrow = __commonJS({
     ].join("");
     var COPY = {
       zh: {
-        title: "\u6807\u7B7E\u7EDF\u8BA1",
-        range: { "7d": "\u8FD1 7 \u5929", "30d": "\u8FD1 30 \u5929", "90d": "\u8FD1 90 \u5929", "365d": "\u8FD1\u4E00\u5E74", all: "\u5168\u90E8" },
-        caliber: "\u53E3\u5F84",
-        panelTitle: "\u8303\u56F4\u4E0E\u53E3\u5F84",
-        rangeTitle: "\u65F6\u95F4\u8303\u56F4",
-        customTitle: "\u81EA\u5B9A\u4E49\u533A\u95F4",
-        customFrom: "\u5F00\u59CB\u65E5\u671F",
-        customTo: "\u7ED3\u675F\u65E5\u671F",
-        apply: "\u5E94\u7528",
-        clear: "\u6E05\u9664",
-        noteTitle: "\u53E3\u5F84\u8BF4\u660E",
-        noteTags: "\u53EA\u7EDF\u8BA1\u672A\u5220\u9664\u7684\u6807\u7B7E\u3002",
-        noteMappings: "\u5173\u8054\u603B\u6570 = \u6807\u7B7E\u4E0E\u5BF9\u8C61\u7684\u6620\u5C04\u6761\u6570\u3002",
-        noteItems: "\u8986\u76D6\u5BF9\u8C61 = \u53BB\u91CD\u540E\u7684\u5BF9\u8C61\u6570\u91CF\u3002",
-        updated: "\u66F4\u65B0\u65F6\u95F4",
-        refresh: "\u5237\u65B0",
-        retry: "\u91CD\u8BD5",
-        loadFail: "\u52A0\u8F7D\u5931\u8D25\uFF1A",
-        tags: "\u6807\u7B7E\u603B\u6570",
-        used: "\u5DF2\u4F7F\u7528",
-        mappings: "\u5173\u8054\u603B\u6570",
-        items: "\u8986\u76D6\u5BF9\u8C61",
-        top: "\u4F7F\u7528\u6392\u884C",
-        topNote: "\u6309\u5F15\u7528\u6B21\u6570\u6392\u5E8F\uFF0C\u70B9\u4E00\u6761\u770B\u8BE5\u6807\u7B7E\u7684\u8BB0\u5F55",
-        noTop: "\u8FD8\u6CA1\u6709\u5F15\u7528\u6570\u636E",
-        noData: "\u6682\u65E0\u7EDF\u8BA1\u6570\u636E",
-        loading: "\u52A0\u8F7D\u4E2D",
-        empty: "\u8FD1 30 \u5929\u5185\u6CA1\u6709\u65B0\u589E",
-        rank: "\u7B2C",
-        times: "\u6B21"
+        title: "标签统计",
+        range: { "7d": "近 7 天", "30d": "近 30 天", "90d": "近 90 天", "365d": "近一年", all: "全部" },
+        caliber: "口径",
+        panelTitle: "范围与口径",
+        rangeTitle: "时间范围",
+        customTitle: "自定义区间",
+        customFrom: "开始日期",
+        customTo: "结束日期",
+        apply: "应用",
+        clear: "清除",
+        noteTitle: "口径说明",
+        noteTags: "只统计未删除的标签。",
+        noteMappings: "关联总数 = 标签与对象的映射条数。",
+        noteItems: "覆盖对象 = 去重后的对象数量。",
+        updated: "更新时间",
+        refresh: "刷新",
+        retry: "重试",
+        loadFail: "加载失败：",
+        tags: "标签总数",
+        used: "已使用",
+        mappings: "关联总数",
+        items: "覆盖对象",
+        top: "使用排行",
+        topNote: "按引用次数排序，点一条看该标签的记录",
+        noTop: "还没有引用数据",
+        noData: "暂无统计数据",
+        loading: "加载中",
+        empty: "近 30 天内没有新增",
+        rank: "第",
+        times: "次"
       },
       en: {
         title: "Tag stats",
@@ -1764,7 +1764,7 @@ var require_narrow = __commonJS({
       }
     };
     function rangeLabel(t, range, custom) {
-      if (custom && custom.from && custom.to) return custom.from + " \u2192 " + custom.to;
+      if (custom && custom.from && custom.to) return custom.from + " → " + custom.to;
       return t.range && t.range[range] || range;
     }
     function CaliberPanel(props) {
@@ -2012,12 +2012,12 @@ var require_narrow = __commonJS({
 var require_quick_menu = __commonJS({
   "wb-shared:quick-menu"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aquick-menu \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：quick-menu 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "quick-menu")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 quick-menu\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 quick-menu，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["quick-menu"];
@@ -2029,122 +2029,122 @@ var require_copy = __commonJS({
   "packages/addons/tags/client/records/copy.cjs"(exports2, module2) {
     var COPY = {
       zh: {
-        title: "\u6807\u7B7E",
-        hint: "\u6807\u7B7E\u7528\u4E8E\u7ED9\u7AD9\u70B9\u7B49\u4E1A\u52A1\u5F52\u7C7B\uFF1B\u6240\u6709\u6570\u636E\u4FDD\u5B58\u5728\u672C\u5730\u3002",
-        search: "\u641C\u7D22\u6807\u7B7E\u540D\u79F0",
-        find: "\u641C\u7D22",
-        clear: "\u6E05\u7A7A",
-        create: "\u65B0\u5EFA\u6807\u7B7E",
-        name: "\u6807\u7B7E\u540D\u79F0",
-        namePlaceholder: "\u8F93\u5165\u6807\u7B7E\u540D\u79F0\uFF0C\u6700\u591A 64 \u5B57",
-        createTime: "\u521B\u5EFA\u65F6\u95F4",
-        ops: "\u64CD\u4F5C",
-        empty: "\u8FD8\u6CA1\u6709\u6807\u7B7E\uFF0C\u5148\u521B\u5EFA\u4E00\u4E2A\u5427",
-        noMatch: "\u6CA1\u6709\u5339\u914D\u7684\u6807\u7B7E",
-        loading: "\u52A0\u8F7D\u4E2D\u2026",
-        error: "\u52A0\u8F7D\u5931\u8D25\uFF1A",
-        retry: "\u91CD\u8BD5",
-        save: "\u521B\u5EFA",
-        cancel: "\u53D6\u6D88",
-        del: "\u5220\u9664",
-        confirmDel: "\u786E\u8BA4\u5220\u9664",
-        confirmBatch: "\u786E\u8BA4\u5220\u9664\u9009\u4E2D",
-        selected: "\u5DF2\u9009",
-        selectAll: "\u5168\u9009",
-        total: "\u5171",
-        items: "\u4E2A\u6807\u7B7E",
-        page: "\u7B2C",
-        pageUnit: "\u9875",
-        prev: "\u4E0A\u4E00\u9875",
-        next: "\u4E0B\u4E00\u9875",
-        created: "\u5DF2\u521B\u5EFA",
-        deleted: "\u5DF2\u5220\u9664",
-        needName: "\u6807\u7B7E\u540D\u79F0\u4E0D\u80FD\u4E3A\u7A7A",
-        tooLong: "\u6807\u7B7E\u540D\u79F0\u4E0D\u80FD\u8D85\u8FC7 64 \u4E2A\u5B57\u7B26",
-        rename: "\u91CD\u547D\u540D",
-        renameSave: "\u4FDD\u5B58",
-        renameHint: "\u56DE\u8F66\u4FDD\u5B58\uFF0CEsc \u53D6\u6D88\uFF1B\u540D\u79F0\u4E0D\u80FD\u4E0E\u5176\u5B83\u6807\u7B7E\u91CD\u590D",
-        renamed: "\u5DF2\u91CD\u547D\u540D",
-        dupExisting: "\u6807\u7B7E\u5DF2\u5B58\u5728\uFF0C\u5DF2\u9009\u4E2D",
-        refresh: "\u5237\u65B0",
-        batchHint: "\u5220\u9664\u53EA\u79FB\u9664\u6807\u7B7E\uFF0C\u5173\u8054\u6570\u636E\u4FDD\u7559\u5728\u4E1A\u52A1\u8868\u4E2D",
+        title: "标签",
+        hint: "标签用于给站点等业务归类；所有数据保存在本地。",
+        search: "搜索标签名称",
+        find: "搜索",
+        clear: "清空",
+        create: "新建标签",
+        name: "标签名称",
+        namePlaceholder: "输入标签名称，最多 64 字",
+        createTime: "创建时间",
+        ops: "操作",
+        empty: "还没有标签，先创建一个吧",
+        noMatch: "没有匹配的标签",
+        loading: "加载中…",
+        error: "加载失败：",
+        retry: "重试",
+        save: "创建",
+        cancel: "取消",
+        del: "删除",
+        confirmDel: "确认删除",
+        confirmBatch: "确认删除选中",
+        selected: "已选",
+        selectAll: "全选",
+        total: "共",
+        items: "个标签",
+        page: "第",
+        pageUnit: "页",
+        prev: "上一页",
+        next: "下一页",
+        created: "已创建",
+        deleted: "已删除",
+        needName: "标签名称不能为空",
+        tooLong: "标签名称不能超过 64 个字符",
+        rename: "重命名",
+        renameSave: "保存",
+        renameHint: "回车保存，Esc 取消；名称不能与其它标签重复",
+        renamed: "已重命名",
+        dupExisting: "标签已存在，已选中",
+        refresh: "刷新",
+        batchHint: "删除只移除标签，关联数据保留在业务表中",
         // 三字段就地编辑
-        color: "\u989C\u8272",
-        changeColor: "\u6539\u8272",
-        followName: "\u8DDF\u968F\u540D\u79F0",
-        group: "\u5206\u7EC4",
-        changeGroup: "\u6539\u5206\u7EC4",
-        moveGroup: "\u79FB\u52A8\u5206\u7EC4",
-        groupPlaceholder: "\u8F93\u5165\u5206\u7EC4\u540D\uFF0C\u7559\u7A7A\u8868\u793A\u672A\u5206\u7EC4",
-        newGroup: "\u65B0\u5206\u7EC4",
-        ungrouped: "\u672A\u5206\u7EC4",
-        allGroups: "\u5168\u90E8\u6807\u7B7E",
-        groups: "\u5206\u7EC4",
-        groupEmptyHint: "\u8FD8\u6CA1\u6709\u5206\u7EC4\uFF0C\u8F93\u5165\u540D\u79F0\u5373\u53EF\u65B0\u5EFA",
-        saved: "\u5DF2\u4FDD\u5B58",
-        saveFailed: "\u4FDD\u5B58\u5931\u8D25\uFF1A",
+        color: "颜色",
+        changeColor: "改色",
+        followName: "跟随名称",
+        group: "分组",
+        changeGroup: "改分组",
+        moveGroup: "移动分组",
+        groupPlaceholder: "输入分组名，留空表示未分组",
+        newGroup: "新分组",
+        ungrouped: "未分组",
+        allGroups: "全部标签",
+        groups: "分组",
+        groupEmptyHint: "还没有分组，输入名称即可新建",
+        saved: "已保存",
+        saveFailed: "保存失败：",
         // 引用
-        references: "\u5F15\u7528",
-        refCount: "\u6761\u5F15\u7528",
-        viewAll: "\u67E5\u770B\u5168\u90E8",
-        toggleRefs: "\u5C55\u5F00\u5F15\u7528",
-        collapseRefs: "\u6536\u8D77\u5F15\u7528",
-        refsEmpty: "\u8FD8\u6CA1\u6709\u5BF9\u8C61\u5F15\u7528\u8FD9\u4E2A\u6807\u7B7E",
-        refTypeAll: "\u5168\u90E8",
-        refTypeSite: "\u7AD9\u70B9",
-        refTypeTask: "\u4EFB\u52A1",
-        refTypeStorage: "\u5B58\u50A8",
-        refTypeOther: "\u5176\u5B83",
-        refLoading: "\u5F15\u7528\u52A0\u8F7D\u4E2D\u2026",
-        noRefsOfType: "\u8BE5\u7C7B\u578B\u4E0B\u6CA1\u6709\u5F15\u7528",
+        references: "引用",
+        refCount: "条引用",
+        viewAll: "查看全部",
+        toggleRefs: "展开引用",
+        collapseRefs: "收起引用",
+        refsEmpty: "还没有对象引用这个标签",
+        refTypeAll: "全部",
+        refTypeSite: "站点",
+        refTypeTask: "任务",
+        refTypeStorage: "存储",
+        refTypeOther: "其它",
+        refLoading: "引用加载中…",
+        noRefsOfType: "该类型下没有引用",
         // 长按菜单与确认
-        more: "\u66F4\u591A",
-        menuHint: "\u957F\u6309\u6807\u7B7E\u53EF\u4EE5\u91CD\u547D\u540D\u3001\u6539\u8272\u3001\u79FB\u52A8\u5206\u7EC4\u3001\u5408\u5E76\u6216\u5220\u9664",
-        merge: "\u5408\u5E76",
-        mergeTitle: "\u5408\u5E76\u6807\u7B7E",
-        mergeInto: "\u5408\u5E76\u5230",
-        mergeWarn: "\u5408\u5E76\u4F1A\u5220\u9664\u6E90\u6807\u7B7E\uFF0C\u5E76\u628A\u5B83\u7684\u5F15\u7528\u8F6C\u5230\u76EE\u6807\u6807\u7B7E\uFF1B\u76EE\u6807\u5DF2\u6709\u7684\u540C\u540D\u5F15\u7528\u4F1A\u88AB\u8DF3\u8FC7\u3002",
-        mergeSource: "\u6E90\u6807\u7B7E",
-        mergeTarget: "\u76EE\u6807\u6807\u7B7E",
-        mergePick: "\u9009\u62E9\u76EE\u6807\u6807\u7B7E",
-        merged: "\u5DF2\u5408\u5E76\u6807\u7B7E",
-        confirmMerge: "\u786E\u8BA4\u5408\u5E76",
-        deleteWarn: "\u5220\u9664\u53EA\u79FB\u9664\u6807\u7B7E\uFF0C\u5F15\u7528\u5B83\u7684\u4E1A\u52A1\u6570\u636E\u4F1A\u4FDD\u7559\u3002",
-        danger: "\u5371\u9669\u64CD\u4F5C",
-        noTarget: "\u8BF7\u9009\u62E9\u8981\u5408\u5E76\u5230\u7684\u6807\u7B7E",
+        more: "更多",
+        menuHint: "长按标签可以重命名、改色、移动分组、合并或删除",
+        merge: "合并",
+        mergeTitle: "合并标签",
+        mergeInto: "合并到",
+        mergeWarn: "合并会删除源标签，并把它的引用转到目标标签；目标已有的同名引用会被跳过。",
+        mergeSource: "源标签",
+        mergeTarget: "目标标签",
+        mergePick: "选择目标标签",
+        merged: "已合并标签",
+        confirmMerge: "确认合并",
+        deleteWarn: "删除只移除标签，引用它的业务数据会保留。",
+        danger: "危险操作",
+        noTarget: "请选择要合并到的标签",
         // 面板与筛选
-        filter: "\u7B5B\u9009",
-        sort: "\u6392\u5E8F",
-        sortUpdated: "\u6700\u8FD1\u66F4\u65B0",
-        sortName: "\u540D\u79F0",
-        sortCount: "\u5F15\u7528\u6700\u591A",
-        apply: "\u5E94\u7528",
-        reset: "\u91CD\u7F6E",
-        done: "\u5B8C\u6210",
-        close: "\u5173\u95ED",
-        back: "\u8FD4\u56DE",
-        searchTitle: "\u641C\u7D22\u6807\u7B7E",
-        searchPlaceholder: "\u8F93\u5165\u6807\u7B7E\u540D\u79F0",
-        noMatchHint: "\u6362\u4E2A\u5173\u952E\u8BCD\uFF0C\u6216\u6E05\u7A7A\u641C\u7D22\u6761\u4EF6",
+        filter: "筛选",
+        sort: "排序",
+        sortUpdated: "最近更新",
+        sortName: "名称",
+        sortCount: "引用最多",
+        apply: "应用",
+        reset: "重置",
+        done: "完成",
+        close: "关闭",
+        back: "返回",
+        searchTitle: "搜索标签",
+        searchPlaceholder: "输入标签名称",
+        noMatchHint: "换个关键词，或清空搜索条件",
         // 列表加载
-        loadMore: "\u52A0\u8F7D\u66F4\u591A",
-        noMore: "\u6CA1\u6709\u66F4\u591A\u4E86",
-        totalCount: "\u4E2A",
-        expand: "\u5C55\u5F00",
-        collapse: "\u6536\u8D77",
+        loadMore: "加载更多",
+        noMore: "没有更多了",
+        totalCount: "个",
+        expand: "展开",
+        collapse: "收起",
         // 六态
-        offline: "\u5F53\u524D\u79BB\u7EBF",
-        offlineHint: "\u8054\u7F51\u540E\u624D\u80FD\u4FEE\u6539\u6807\u7B7E",
-        countUnit: "\u6B21",
+        offline: "当前离线",
+        offlineHint: "联网后才能修改标签",
+        countUnit: "次",
         // 统计窄档
-        statsTitle: "\u7EDF\u8BA1",
-        statsRange: "\u65F6\u95F4\u8303\u56F4",
-        statsCaliber: "\u53E3\u5F84",
-        statsUsage: "\u4F7F\u7528\u6392\u884C",
-        statsMore: "\u66F4\u591A\u6307\u6807",
-        statsUpdatedAt: "\u66F4\u65B0\u4E8E",
-        statsEmpty: "\u8FD9\u6BB5\u65F6\u95F4\u8FD8\u6CA1\u6709\u6807\u7B7E\u4F7F\u7528\u8BB0\u5F55",
-        statsTop10: "\u4F7F\u7528\u6700\u591A\u7684 10 \u4E2A\u6807\u7B7E"
+        statsTitle: "统计",
+        statsRange: "时间范围",
+        statsCaliber: "口径",
+        statsUsage: "使用排行",
+        statsMore: "更多指标",
+        statsUpdatedAt: "更新于",
+        statsEmpty: "这段时间还没有标签使用记录",
+        statsTop10: "使用最多的 10 个标签"
       },
       en: {
         title: "Tags",
@@ -2159,7 +2159,7 @@ var require_copy = __commonJS({
         ops: "Actions",
         empty: "No tags yet. Create the first one.",
         noMatch: "No matching tags",
-        loading: "Loading\u2026",
+        loading: "Loading…",
         error: "Failed to load: ",
         retry: "Retry",
         save: "Create",
@@ -2211,7 +2211,7 @@ var require_copy = __commonJS({
         refTypeTask: "Tasks",
         refTypeStorage: "Storage",
         refTypeOther: "Other",
-        refLoading: "Loading references\u2026",
+        refLoading: "Loading references…",
         noRefsOfType: "No references of this type",
         more: "More",
         menuHint: "Long-press a tag to rename, recolor, move, merge or delete it",
@@ -2591,7 +2591,7 @@ var require_store2 = __commonJS({
         return call("tags.update", { id, name: value }).then(function(r) {
           s.renaming = false;
           if (r && r.ok) {
-            say(t.renamed + "\uFF1A" + value);
+            say(t.renamed + "：" + value);
             return load(s.page, false).then(function() {
               return true;
             });
@@ -2726,7 +2726,7 @@ var require_store2 = __commonJS({
           }
           return Promise.all(extra).then(function() {
             var existed = r.result && r.result.existing;
-            say((existed ? t.dupExisting : t.created) + "\uFF1A" + value);
+            say((existed ? t.dupExisting : t.created) + "：" + value);
             s.text = "";
             s.query = "";
             return load(1, false).then(function() {
@@ -2793,7 +2793,7 @@ var require_store2 = __commonJS({
             });
           });
         }, Promise.resolve(0)).then(function(done) {
-          say(t.deleted + (done ? "\uFF08" + done + "\uFF09" : ""));
+          say(t.deleted + (done ? "（" + done + "）" : ""));
           return load(1, false).then(function() {
             return done;
           });
@@ -2912,12 +2912,12 @@ var require_store2 = __commonJS({
 var require_gestures = __commonJS({
   "wb-shared:gestures"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Agestures \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：gestures 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "gestures")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 gestures\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 gestures，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["gestures"];
@@ -2928,12 +2928,12 @@ var require_gestures = __commonJS({
 var require_button = __commonJS({
   "wb-shared:button"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Abutton \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：button 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "button")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 button\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 button，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["button"];
@@ -2944,12 +2944,12 @@ var require_button = __commonJS({
 var require_skeleton = __commonJS({
   "wb-shared:skeleton"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Askeleton \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：skeleton 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "skeleton")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 skeleton\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 skeleton，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["skeleton"];
@@ -3157,7 +3157,7 @@ var require_parts = __commonJS({
       });
       var more = slot.total > 3 || props.onViewAll && slot.total ? h2("button", { className: "wbg-refs-more", type: "button", onClick: function() {
         if (props.onViewAll) props.onViewAll(row);
-      } }, t.viewAll + " " + slot.total + " " + t.refCount + " \u203A") : null;
+      } }, t.viewAll + " " + slot.total + " " + t.refCount + " ›") : null;
       return h2("div", { className: "wbg-refs" }, rows, more);
     }
     function TagCard(props) {
@@ -3302,7 +3302,7 @@ var require_parts = __commonJS({
               store.toggleGroup(section.name);
             }
           },
-          h2("span", { className: "wbg-chev", "aria-hidden": "true" }, "\u203A"),
+          h2("span", { className: "wbg-chev", "aria-hidden": "true" }, "›"),
           h2("span", { className: "wbg-ghead-name" }, section.label),
           h2("span", { className: "wbg-ghead-count" }, String(section.rows.length))
         ),
@@ -3331,7 +3331,7 @@ var require_parts = __commonJS({
       );
     }
     var Skeleton = makeSkeleton({ prefix: "wbg", text: function(lang) {
-      return lang === "en" ? "Loading\u2026" : "\u8BFB\u53D6\u4E2D\u2026";
+      return lang === "en" ? "Loading…" : "读取中…";
     } });
     function ErrorBar(props) {
       var t = props.t;
@@ -3400,12 +3400,12 @@ var require_parts = __commonJS({
 var require_list_pager = __commonJS({
   "wb-shared:list-pager"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Alist-pager \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：list-pager 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "list-pager")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 list-pager\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 list-pager，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["list-pager"];
@@ -3687,7 +3687,7 @@ var require_panels = __commonJS({
           "div",
           { className: "wbg-field" },
           h2("span", { className: "wbg-label" }, t.mergeSource),
-          h2("div", null, String(row.name || "") + " \xB7 " + String(row.count || 0) + " " + t.refCount)
+          h2("div", null, String(row.name || "") + " · " + String(row.count || 0) + " " + t.refCount)
         ),
         h2(
           "div",
@@ -3740,7 +3740,7 @@ var require_panels = __commonJS({
       return h2(
         "div",
         { className: "wbg-panel" },
-        h2("div", { className: "wbg-panel-title" }, t.del + " \xB7 " + String(row && row.name || "")),
+        h2("div", { className: "wbg-panel-title" }, t.del + " · " + String(row && row.name || "")),
         h2("div", { className: "wbg-warn" }, t.deleteWarn),
         h2("div", { className: "wbg-hint" }, String(row && row.count || 0) + " " + t.refCount),
         h2(
@@ -3880,7 +3880,7 @@ var require_panels = __commonJS({
       openPanel(store, {
         id: "wb-tags-refs",
         kind: "full",
-        title: t.references + " \xB7 " + String(row.name || ""),
+        title: t.references + " · " + String(row.name || ""),
         hideBase: true,
         render: function() {
           return h2(RefsPanel, { store, t, row });
@@ -3931,12 +3931,12 @@ var require_panels = __commonJS({
 var require_date_picker_styles = __commonJS({
   "wb-shared:date-picker-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adate-picker-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：date-picker-styles 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "date-picker-styles")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 date-picker-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 date-picker-styles，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["date-picker-styles"];
@@ -3947,12 +3947,12 @@ var require_date_picker_styles = __commonJS({
 var require_switch = __commonJS({
   "wb-shared:switch"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aswitch \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：switch 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "switch")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 switch\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 switch，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["switch"];
@@ -4607,7 +4607,7 @@ var require_narrow2 = __commonJS({
 var React = require("react");
 var h = React.createElement;
 var host = typeof window !== "undefined" ? window.__WB_HOST__ : null;
-if (!host) throw new Error("[tags] window.__WB_HOST__ \u4E0D\u5B58\u5728");
+if (!host) throw new Error("[tags] window.__WB_HOST__ 不存在");
 var icons = require_icons2();
 var ICONS = icons.ICONS;
 var tabIcon = icons.tabIcon;
@@ -4627,7 +4627,7 @@ host.registerAddon({
     {
       id: "stats",
       icon: tabIcon("chart"),
-      title: { zh: "\u7EDF\u8BA1", en: "Stats" },
+      title: { zh: "统计", en: "Stats" },
       component: TagsStatsWide,
       display: [
         { id: "mid", when: { maxWidth: 899 }, component: TagsStatsMid },
@@ -4638,7 +4638,7 @@ host.registerAddon({
     {
       id: "tags",
       icon: tabIcon("tags"),
-      title: { zh: "\u8BB0\u5F55", en: "Records" },
+      title: { zh: "记录", en: "Records" },
       component: TagsRecordsWide,
       display: [
         { id: "mid", when: { maxWidth: 899 }, component: TagsRecordsMid },

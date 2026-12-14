@@ -1056,12 +1056,12 @@ var require_icons2 = __commonJS({
 var require_switch = __commonJS({
   "wb-shared:switch"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aswitch \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：switch 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "switch")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 switch\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 switch，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["switch"];
@@ -1072,12 +1072,12 @@ var require_switch = __commonJS({
 var require_number_field = __commonJS({
   "wb-shared:number-field"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Anumber-field \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：number-field 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "number-field")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 number-field\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 number-field，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["number-field"];
@@ -1088,12 +1088,12 @@ var require_number_field = __commonJS({
 var require_client_base_styles = __commonJS({
   "wb-shared:client-base-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aclient-base-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：client-base-styles 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "client-base-styles")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 client-base-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 client-base-styles，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["client-base-styles"];
@@ -1104,12 +1104,12 @@ var require_client_base_styles = __commonJS({
 var require_vault_lock = __commonJS({
   "wb-shared:vault-lock"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Avault-lock \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：vault-lock 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "vault-lock")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 vault-lock\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 vault-lock，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["vault-lock"];
@@ -1120,12 +1120,12 @@ var require_vault_lock = __commonJS({
 var require_icon_label2 = __commonJS({
   "wb-shared:icon-label"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aicon-label \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：icon-label 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "icon-label")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 icon-label\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 icon-label，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["icon-label"];
@@ -1136,12 +1136,12 @@ var require_icon_label2 = __commonJS({
 var require_disclosure_styles = __commonJS({
   "wb-shared:disclosure-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adisclosure-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：disclosure-styles 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "disclosure-styles")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 disclosure-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 disclosure-styles，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["disclosure-styles"];
@@ -1152,12 +1152,12 @@ var require_disclosure_styles = __commonJS({
 var require_panel_host = __commonJS({
   "wb-shared:panel-host"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Apanel-host \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：panel-host 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "panel-host")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 panel-host\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 panel-host，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["panel-host"];
@@ -1495,9 +1495,9 @@ var require_view_props = __commonJS({
       return lang === "en" ? "en" : LANG_FALLBACK;
     }
     module2.exports = function createWithProps(h, React, Slot) {
-      if (typeof h !== "function") throw new TypeError("view-props: h \u5FC5\u987B\u662F\u51FD\u6570\uFF0C\u6CE8\u518C\u58F3\u5E94\u4F20\u5404\u81EA\u7684 h");
+      if (typeof h !== "function") throw new TypeError("view-props: h 必须是函数，注册壳应传各自的 h");
       return function withProps(Inner, title) {
-        if (typeof Inner !== "function") throw new TypeError("view-props: Inner \u5FC5\u987B\u662F\u7EC4\u4EF6\u51FD\u6570");
+        if (typeof Inner !== "function") throw new TypeError("view-props: Inner 必须是组件函数");
         function Wrapped(props) {
           var p = props || {};
           var next = Object.assign({}, p, {
@@ -1521,12 +1521,12 @@ var require_view_props = __commonJS({
 var require_client_common = __commonJS({
   "wb-shared:client-common"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aclient-common \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：client-common 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "client-common")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 client-common\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 client-common，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["client-common"];
@@ -1549,9 +1549,9 @@ var require_lock_gate = __commonJS({
       prefix: "wbml",
       wrapClass: "wbml-page",
       Icon: require_icons2().ICONS.lock,
-      title: { zh: "\u4FDD\u9669\u7BB1\u5DF2\u9501\u5B9A\uFF0C\u90AE\u4EF6\u6682\u4E0D\u53EF\u67E5\u770B", en: "The vault is locked" },
+      title: { zh: "保险箱已锁定，邮件暂不可查看", en: "The vault is locked" },
       hint: {
-        zh: "\u9501\u5B9A\u671F\u95F4\u4E0D\u663E\u793A\u53D1\u4EF6\u4EBA\u3001\u4E3B\u9898\u3001\u6B63\u6587\u4E0E\u9644\u4EF6\u3002\u8BF7\u5148\u5728\u300C\u4FDD\u9669\u7BB1\u300D\u9875\u89E3\u9501\uFF1B\u89E3\u9501\u540E\u672C\u9875\u4F1A\u81EA\u52A8\u6062\u590D\u3002",
+        zh: "锁定期间不显示发件人、主题、正文与附件。请先在「保险箱」页解锁；解锁后本页会自动恢复。",
         en: "Sender, subject, body and attachments stay hidden while the vault is locked. Unlock it on the Vault page and this page recovers automatically."
       }
     });
@@ -1578,12 +1578,12 @@ var require_attachments = __commonJS({
       var binary = atob(file.base64), bytes = Uint8Array.from(binary, function(c) {
         return c.charCodeAt(0);
       });
-      if (bytes.length !== file.size) throw new Error("\u9644\u4EF6\u4F20\u8F93\u4E0D\u5B8C\u6574\uFF0C\u8BF7\u91CD\u8BD5");
+      if (bytes.length !== file.size) throw new Error("附件传输不完整，请重试");
       var url = URL.createObjectURL(new Blob([bytes], { type: "application/octet-stream" }));
       var a = document.createElement("a");
       try {
         a.href = url;
-        a.download = String(file.filename || "\u9644\u4EF6").split(/[\\/]/).pop().replace(/[\u0000-\u001f\u007f<>:"|?*\u202a-\u202e\u2066-\u2069]/g, "_").replace(/^[. ]+|[. ]+$/g, "") || "\u9644\u4EF6";
+        a.download = String(file.filename || "附件").split(/[\\/]/).pop().replace(/[\u0000-\u001f\u007f<>:"|?*\u202a-\u202e\u2066-\u2069]/g, "_").replace(/^[. ]+|[. ]+$/g, "") || "附件";
         document.body.appendChild(a);
         a.click();
       } finally {
@@ -1611,15 +1611,15 @@ var require_attachments = __commonJS({
       return h(
         "div",
         { className: "wbml-attach" },
-        h("strong", { className: "wbml-attach-title" }, "\u9644\u4EF6\uFF08" + items.length + "\uFF09"),
+        h("strong", { className: "wbml-attach-title" }, "附件（" + items.length + "）"),
         h("div", { className: "wbml-attach-list" }, items.map(function(item) {
           return h(
             "div",
             { className: "wbml-row", key: item.id },
-            h("span", { title: item.mime }, item.filename + " \xB7 " + (item.section ? "\u4F20\u8F93 " : "") + size(item.size)),
+            h("span", { title: item.mime }, item.filename + " · " + (item.section ? "传输 " : "") + size(item.size)),
             h(C.Btn, { h, disabled: !!busy[0] || props.localOnly || !item.section, onClick: function() {
               download(item);
-            } }, props.localOnly ? "\u4EC5\u9644\u4EF6\u4FE1\u606F" : !item.section ? "\u8BF7\u91CD\u65B0\u4E0B\u8F7D\u6B63\u6587" : busy[0] === item.id ? "\u4E0B\u8F7D\u4E2D\u2026" : "\u4FDD\u5B58\u9644\u4EF6")
+            } }, props.localOnly ? "仅附件信息" : !item.section ? "请重新下载正文" : busy[0] === item.id ? "下载中…" : "保存附件")
           );
         })),
         h(C.Notice, { h, kind: "error", text: error[0] })
@@ -1632,7 +1632,7 @@ var require_attachments = __commonJS({
 var require_compose_model = __commonJS({
   "packages/addons/mail/client/ui/compose-model.cjs"(exports2, module2) {
     "use strict";
-    var labels = { new: "\u5199\u4FE1", reply: "\u56DE\u590D", replyAll: "\u5168\u90E8\u56DE\u590D", forward: "\u8F6C\u53D1" };
+    var labels = { new: "写信", reply: "回复", replyAll: "全部回复", forward: "转发" };
     function addresses(value, strict) {
       const out = [];
       let token = "", quoted = false, angle = false, escaped = false;
@@ -1643,7 +1643,7 @@ var require_compose_model = __commonJS({
         const hit = /<([^<>]+)>$/.exec(s);
         const addr = (hit ? hit[1] : s).trim();
         if (!/^[^\s<>,;@\x00-\x1f]+@[^\s<>,;@\x00-\x1f]+$/.test(addr)) {
-          if (strict) throw new Error("\u90AE\u7BB1\u5730\u5740\u683C\u5F0F\u65E0\u6548\uFF1A" + s);
+          if (strict) throw new Error("邮箱地址格式无效：" + s);
           return;
         }
         out.push(addr);
@@ -1695,7 +1695,7 @@ var require_compose_model = __commonJS({
         to: to.join(", "),
         cc: cc.join(", "),
         subject: (forward ? /^(fwd?|转发):/i : /^(re|回复):/i).test(subject) ? subject : prefix + " " + subject,
-        text: forward ? "\n\n---------- \u8F6C\u53D1\u90AE\u4EF6 ----------\n\u53D1\u4EF6\u4EBA\uFF1A" + m.from + "\n\u6536\u4EF6\u4EBA\uFF1A" + m.to + "\n\u4E3B\u9898\uFF1A" + subject + "\n\n" + body : ""
+        text: forward ? "\n\n---------- 转发邮件 ----------\n发件人：" + m.from + "\n收件人：" + m.to + "\n主题：" + subject + "\n\n" + body : ""
       };
     }
     module2.exports = { labels, addresses, unique, initial };
@@ -1706,12 +1706,12 @@ var require_compose_model = __commonJS({
 var require_dropdown_select = __commonJS({
   "wb-shared:dropdown-select"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adropdown-select \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：dropdown-select 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "dropdown-select")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 dropdown-select\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 dropdown-select，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["dropdown-select"];
@@ -1722,12 +1722,12 @@ var require_dropdown_select = __commonJS({
 var require_disclosure = __commonJS({
   "wb-shared:disclosure"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adisclosure \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：disclosure 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "disclosure")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 disclosure\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 disclosure，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["disclosure"];
@@ -1746,11 +1746,11 @@ var require_send_attachments = __commonJS({
     function readFile(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onerror = reader.onabort = () => reject(new Error("\u65E0\u6CD5\u8BFB\u53D6\u9644\u4EF6\uFF1A" + file.name));
+        reader.onerror = reader.onabort = () => reject(new Error("无法读取附件：" + file.name));
         reader.onload = () => {
           const result = String(reader.result || "");
           const marker = result.indexOf(",");
-          if (marker < 0) return reject(new Error("\u65E0\u6CD5\u8BFB\u53D6\u9644\u4EF6\uFF1A" + file.name));
+          if (marker < 0) return reject(new Error("无法读取附件：" + file.name));
           resolve({ filename: file.name, mime: file.type, secretBase64: result.slice(marker + 1) });
         };
         reader.readAsDataURL(file);
@@ -1774,10 +1774,10 @@ var require_send_attachments = __commonJS({
       }, [origin, original, api]);
       const available = origin ? (original || remote.data?.attachments || []).filter((f) => f.section) : [];
       const chosen = available.filter((f) => ids.includes(f.id));
-      const limit = "\u9644\u4EF6\u5408\u8BA1\u6700\u591A 10 \u4E2A\u30018 MiB";
+      const limit = "附件合计最多 10 个、8 MiB";
       return {
         async read() {
-          if (chosen.length !== ids.length) throw new Error("\u9009\u4E2D\u7684\u539F\u9644\u4EF6\u5DF2\u53D8\u5316\uFF0C\u8BF7\u91CD\u65B0\u9009\u62E9");
+          if (chosen.length !== ids.length) throw new Error("选中的原附件已变化，请重新选择");
           if (!fits(files, chosen)) throw new Error(limit);
           return { uploads: await Promise.all(files.map(readFile)), originalAttachmentIds: ids };
         },
@@ -1785,7 +1785,7 @@ var require_send_attachments = __commonJS({
           return h(
             "section",
             null,
-            h(C.Field, { h, label: "\u6DFB\u52A0\u672C\u673A\u9644\u4EF6", hint: limit }, h("input", { type: "file", multiple: true, disabled: busy, onChange: (e) => {
+            h(C.Field, { h, label: "添加本机附件", hint: limit }, h("input", { type: "file", multiple: true, disabled: busy, onChange: (e) => {
               const next = files.concat(Array.from(e.target.files || []));
               e.target.value = "";
               if (fits(next, chosen)) {
@@ -1793,11 +1793,11 @@ var require_send_attachments = __commonJS({
                 setError("");
               } else setError(limit);
             } })),
-            files.map((file, i) => h("div", { key: i, className: "wbml-actions" }, h("span", null, file.name), h(C.Btn, { h, disabled: busy, "aria-label": "\u79FB\u9664 " + file.name, onClick: () => {
+            files.map((file, i) => h("div", { key: i, className: "wbml-actions" }, h("span", null, file.name), h(C.Btn, { h, disabled: busy, "aria-label": "移除 " + file.name, onClick: () => {
               setFiles(files.filter((_, j) => j !== i));
               setError("");
-            } }, "\u79FB\u9664"))),
-            origin && available.length ? h("fieldset", { disabled: busy }, h("legend", null, "\u968F\u4FE1\u8F6C\u53D1\u7684\u539F\u9644\u4EF6"), available.map((f) => h("div", { key: f.id }, h("label", null, h("input", { type: "checkbox", checked: ids.includes(f.id), onChange: (e) => {
+            } }, "移除"))),
+            origin && available.length ? h("fieldset", { disabled: busy }, h("legend", null, "随信转发的原附件"), available.map((f) => h("div", { key: f.id }, h("label", null, h("input", { type: "checkbox", checked: ids.includes(f.id), onChange: (e) => {
               if (!e.target.checked) {
                 setIds(ids.filter((id) => id !== f.id));
                 setError("");
@@ -1806,7 +1806,7 @@ var require_send_attachments = __commonJS({
                 setError("");
               } else setError(limit);
             } }), " " + f.filename)))) : null,
-            h(C.Notice, { h, kind: "error", text: error || (origin && remote.error ? "\u65E0\u6CD5\u8BFB\u53D6\u539F\u4FE1\u9644\u4EF6\uFF1A" + remote.error : "") })
+            h(C.Notice, { h, kind: "error", text: error || (origin && remote.error ? "无法读取原信附件：" + remote.error : "") })
           );
         }
       };
@@ -1820,7 +1820,7 @@ var require_delivery_log = __commonJS({
   "packages/addons/mail/client/ui/delivery-log.cjs"(exports2, module2) {
     "use strict";
     var C = require_common();
-    var labels = { sending: "\u6B63\u5728\u53D1\u9001", accepted: "\u670D\u52A1\u5668\u5DF2\u63A5\u6536\uFF0C\u5C1A\u672A\u7559\u6863", archived: "\u5DF2\u53D1\u9001\u5E76\u7559\u6863", rejected: "\u670D\u52A1\u5668\u660E\u786E\u62D2\u6536", not_sent: "\u672A\u63D0\u4EA4\u5230\u670D\u52A1\u5668", unknown: "\u6295\u9012\u7ED3\u679C\u672A\u77E5\uFF0C\u8BF7\u6838\u5BF9\u90AE\u7BB1\uFF0C\u52FF\u91CD\u53D1" };
+    var labels = { sending: "正在发送", accepted: "服务器已接收，尚未留档", archived: "已发送并留档", rejected: "服务器明确拒收", not_sent: "未提交到服务器", unknown: "投递结果未知，请核对邮箱，勿重发" };
     function DeliveryLog({ h, React: R, api, refreshKey, open }) {
       const rows = C.useLoad(R, api, "mail.deliveryList", {}, [refreshKey]);
       const [busy, setBusy] = R.useState(""), [error, setError] = R.useState("");
@@ -1839,15 +1839,15 @@ var require_delivery_log = __commonJS({
       return h(
         "details",
         { className: "wbml-card", open: open || void 0 },
-        h("summary", null, "\u6295\u9012\u8BB0\u5F55"),
+        h("summary", null, "投递记录"),
         h(C.Notice, { h, kind: "error", text: error || rows.error }),
-        rows.loading ? h("p", { role: "status" }, "\u8BFB\u53D6\u4E2D\u2026") : rows.data?.items.length === 0 ? h("p", null, "\u6CA1\u6709\u5F85\u5904\u7406\u7684\u6295\u9012\u8BB0\u5F55") : null,
+        rows.loading ? h("p", { role: "status" }, "读取中…") : rows.data?.items.length === 0 ? h("p", null, "没有待处理的投递记录") : null,
         (rows.data?.items || []).map((r) => h(
           "div",
           { key: r.id, className: "wbml-actions" },
-          h("span", null, (r.subject || "(\u65E0\u4E3B\u9898)") + " \xB7 " + (labels[r.status] || r.status)),
+          h("span", null, (r.subject || "(无主题)") + " · " + (labels[r.status] || r.status)),
           h("small", null, r.messageId),
-          r.status === "accepted" ? h(C.Btn, { h, disabled: !!busy, onClick: () => archive(r.id) }, "\u8865\u8BB0\u672C\u5730\u5DF2\u53D1\u9001") : null
+          r.status === "accepted" ? h(C.Btn, { h, disabled: !!busy, onClick: () => archive(r.id) }, "补记本地已发送") : null
         ))
       );
     }
@@ -1925,18 +1925,18 @@ var require_compose_parts = __commonJS({
               h("button", {
                 type: "button",
                 className: "wbml-chip-x",
-                "aria-label": "\u79FB\u9664 " + addr,
+                "aria-label": "移除 " + addr,
                 disabled: p.disabled,
                 onClick: function() {
                   drop(i);
                 }
-              }, "\xD7")
+              }, "×")
             );
           }),
           h("input", {
             className: "wbml-chip-input",
             value: draft,
-            placeholder: list.length ? "" : "\u59D3\u540D\u6216\u90AE\u7BB1\uFF0C\u56DE\u8F66\u6DFB\u52A0",
+            placeholder: list.length ? "" : "姓名或邮箱，回车添加",
             disabled: p.disabled,
             onChange: function(e) {
               var v = e.target.value;
@@ -1957,19 +1957,19 @@ var require_compose_parts = __commonJS({
           h("button", {
             type: "button",
             className: "wbml-chip-add",
-            "aria-label": "\u4ECE\u8D26\u6237\u5730\u5740\u9009\u62E9",
+            "aria-label": "从账户地址选择",
             disabled: p.disabled,
             onClick: function() {
               setOpen(!open);
             }
-          }, "\uFF0B")
+          }, "＋")
         ),
         open ? h(
           "div",
-          { className: "wbml-chip-panel", role: "group", "aria-label": "\u9009\u62E9\u6536\u4EF6\u4EBA" },
+          { className: "wbml-chip-panel", role: "group", "aria-label": "选择收件人" },
           h("input", {
             className: "wbml-input",
-            placeholder: "\u641C\u7D22\u8D26\u6237\u6216\u90AE\u7BB1",
+            placeholder: "搜索账户或邮箱",
             value: q,
             onChange: function(e) {
               setQ(e.target.value);
@@ -1987,7 +1987,7 @@ var require_compose_parts = __commonJS({
                 setQ("");
               }
             }, (a.name || a.email) + " <" + a.email + ">");
-          }) : h("span", { className: "wbml-muted" }, "\u6CA1\u6709\u5339\u914D\u7684\u8D26\u6237\u5730\u5740")
+          }) : h("span", { className: "wbml-muted" }, "没有匹配的账户地址")
         ) : null
       );
     }
@@ -2014,11 +2014,11 @@ var require_compose_parts = __commonJS({
         return queued(key, function() {
           return C.call(api, "mail.draftSave", draft);
         }).then(function() {
-          if (alive.current && revision.current === rev) setStatus("\u8349\u7A3F\u5DF2\u4FDD\u5B58");
+          if (alive.current && revision.current === rev) setStatus("草稿已保存");
         }, function(e) {
           if (revision.current === rev) {
             pending.current = draft;
-            if (alive.current) setStatus("\u8349\u7A3F\u672A\u4FDD\u5B58\uFF1A" + C.errText(e));
+            if (alive.current) setStatus("草稿未保存：" + C.errText(e));
           }
           throw e;
         });
@@ -2033,9 +2033,9 @@ var require_compose_parts = __commonJS({
           if (!current) return;
           latest.current = r.draft || p.initial;
           setValue(latest.current);
-          if (!latest.current) setNotice("\u8349\u7A3F\u5DF2\u4E0D\u5B58\u5728");
+          if (!latest.current) setNotice("草稿已不存在");
         }).catch(function(e) {
-          if (current) setNotice("\u8349\u7A3F\u8BFB\u53D6\u5931\u8D25\uFF1A" + C.errText(e));
+          if (current) setNotice("草稿读取失败：" + C.errText(e));
         });
         var onHide = function() {
           flush().catch(function() {
@@ -2057,7 +2057,7 @@ var require_compose_parts = __commonJS({
         pending.current = next;
         revision.current++;
         setValue(next);
-        setStatus("\u6B63\u5728\u4FDD\u5B58\u8349\u7A3F\u2026");
+        setStatus("正在保存草稿…");
         clearTimeout(timer.current);
         timer.current = setTimeout(function() {
           flush().catch(function() {
@@ -2074,7 +2074,7 @@ var require_compose_parts = __commonJS({
           var d = latest.current;
           var seen = /* @__PURE__ */ new Set();
           var to = M.unique(M.addresses(d.to, true), seen), cc = M.unique(M.addresses(d.cc, true), seen);
-          if (!d.accountId || !to.length) throw new Error("\u8BF7\u9009\u62E9\u8D26\u6237\u5E76\u586B\u5199\u6536\u4EF6\u4EBA");
+          if (!d.accountId || !to.length) throw new Error("请选择账户并填写收件人");
           await flush();
           var files = await attachments.read();
           var r;
@@ -2090,17 +2090,17 @@ var require_compose_parts = __commonJS({
               ...files
             });
           } catch (e) {
-            throw new Error(C.errText(e) + "\uFF1B\u672A\u53D6\u5F97\u6295\u9012\u7ED3\u679C\u65F6\u8BF7\u5148\u6838\u5BF9\u6295\u9012\u8BB0\u5F55");
+            throw new Error(C.errText(e) + "；未取得投递结果时请先核对投递记录");
           }
           p.onDelivery?.();
-          if (!r.sent && r.status !== "unknown") throw new Error((labels[r.status] || "\u53D1\u9001\u5931\u8D25") + "\uFF1A" + (r.reason || ""));
+          if (!r.sent && r.status !== "unknown") throw new Error((labels[r.status] || "发送失败") + "：" + (r.reason || ""));
           terminal = true;
           await queued(key, function() {
             return C.call(api, "mail.draftDelete", { key });
           });
           p.onSent(labels[r.status]);
         })().catch(function(e) {
-          if (alive.current) setNotice((terminal ? "\u672C\u6B21\u6295\u9012\u8BF7\u52FF\u91CD\u53D1\uFF0C\u4F46\u672A\u80FD\u6E05\u7406\u8349\u7A3F\uFF1A" : "") + C.errText(e));
+          if (alive.current) setNotice((terminal ? "本次投递请勿重发，但未能清理草稿：" : "") + C.errText(e));
         }).finally(function() {
           if (!terminal) {
             locked.current = false;
@@ -2136,26 +2136,26 @@ var require_compose_parts = __commonJS({
           }
         }));
       };
-      if (!value) return h("p", { role: "status" }, notice || "\u6B63\u5728\u8BFB\u53D6\u8349\u7A3F\u2026");
+      if (!value) return h("p", { role: "status" }, notice || "正在读取草稿…");
       return h(
         "div",
         { className: "wbml-card wbml-compose" + (p.hideActions ? " is-panel" : "") },
         // 屏式壳的顶栏已经有模式标题，卡片里不再重复一遍。
         p.hideActions ? null : h("strong", null, M.labels[value.mode]),
-        h(C.Field, { h, label: "\u53D1\u4EF6\u8D26\u6237" }, h(DS.Select, {
+        h(C.Field, { h, label: "发件账户" }, h(DS.Select, {
           className: "wbml-input",
           value: value.accountId,
           disabled: busy || value.mode !== "new",
           onChange: function(e) {
             change("accountId", e.target.value);
           }
-        }, h("option", { value: "" }, "\u8BF7\u9009\u62E9"), accounts.map(function(a) {
+        }, h("option", { value: "" }, "请选择"), accounts.map(function(a) {
           return h("option", { key: a.id, value: a.id }, a.name + " <" + a.email + ">");
         }))),
         h(AddressChips, {
           h,
           React: R,
-          label: "\u6536\u4EF6\u4EBA",
+          label: "收件人",
           value: value.to,
           accounts,
           disabled: busy,
@@ -2163,12 +2163,12 @@ var require_compose_parts = __commonJS({
             change("to", v);
           }
         }),
-        field("cc", "\u6284\u9001"),
-        field("subject", "\u4E3B\u9898"),
-        field("text", "\u6B63\u6587", true),
+        field("cc", "抄送"),
+        field("subject", "主题"),
+        field("text", "正文", true),
         h(
           Disclosure,
-          { className: "wbml-attach-fold", title: "\u9644\u4EF6" },
+          { className: "wbml-attach-fold", title: "附件" },
           attachments.render(h, busy)
         ),
         h(C.Notice, { h, kind: "error", text: notice }),
@@ -2177,11 +2177,11 @@ var require_compose_parts = __commonJS({
           { className: "wbml-actions" },
           h(C.Btn, { h, kind: "primary", disabled: busy, onClick: function() {
             send();
-          } }, busy ? "\u5904\u7406\u4E2D\u2026" : "\u53D1\u9001"),
+          } }, busy ? "处理中…" : "发送"),
           h(C.Btn, { h, disabled: busy || !pending.current, onClick: function() {
             flush().catch(function() {
             });
-          } }, "\u4FDD\u5B58\u8349\u7A3F"),
+          } }, "保存草稿"),
           h("span", { role: "status" }, status)
         )
       );
@@ -2227,20 +2227,20 @@ var require_compose_parts = __commonJS({
     function draftPicker(c) {
       var h = c.h;
       var drafts = c.drafts;
-      return h(C.Field, { h, label: "\u672C\u5730\u8349\u7A3F" }, h(DS.Select, {
+      return h(C.Field, { h, label: "本地草稿" }, h(DS.Select, {
         className: "wbml-input",
         value: c.key,
         onChange: function(e) {
           c.setKey(e.target.value);
           c.setMessage("");
         }
-      }, h("option", { value: "new" }, "\u65B0\u90AE\u4EF6\u8349\u7A3F"), c.draftItems.filter(function(d) {
+      }, h("option", { value: "new" }, "新邮件草稿"), c.draftItems.filter(function(d) {
         return d.key !== "new";
       }).map(function(d) {
         return h(
           "option",
           { key: d.key, value: d.key },
-          M.labels[d.mode] + " \xB7 " + (d.subject || "(\u65E0\u4E3B\u9898)")
+          M.labels[d.mode] + " · " + (d.subject || "(无主题)")
         );
       })));
     }
@@ -2277,8 +2277,8 @@ var require_compose_parts = __commonJS({
         "div",
         { className: "wbml-actions wbmlc-foot-actions" },
         h("span", { className: "wbml-muted", role: "status" }, state.status || ""),
-        h(C.Btn, { h, disabled: state.busy, onClick: state.save }, "\u4FDD\u5B58\u8349\u7A3F"),
-        h(C.Btn, { h, kind: "primary", disabled: state.busy, onClick: state.send }, state.busy ? "\u5904\u7406\u4E2D\u2026" : "\u53D1\u9001")
+        h(C.Btn, { h, disabled: state.busy, onClick: state.save }, "保存草稿"),
+        h(C.Btn, { h, kind: "primary", disabled: state.busy, onClick: state.send }, state.busy ? "处理中…" : "发送")
       );
     }
     function composeFooter(c, store) {
@@ -2309,7 +2309,7 @@ var require_compose = __commonJS({
       return h(
         "div",
         { className: "wbml-shell wbml-shell-compose wbml-shell-compose-wide wbml-page", "data-wb-layout": "wide" },
-        h("h2", null, "\u5199\u4FE1"),
+        h("h2", null, "写信"),
         CP.statusNotice(c),
         CP.errorNotice(c),
         h(
@@ -2360,8 +2360,8 @@ var require_reply_tools = __commonJS({
         "div",
         { className: "wbml-compose-foot" },
         h("span", { className: "wbml-muted", role: "status" }, state.status || ""),
-        h(C.Btn, { h, disabled: state.busy, onClick: state.save }, "\u4FDD\u5B58\u8349\u7A3F"),
-        h(C.Btn, { h, kind: "primary", disabled: state.busy, onClick: state.send }, state.busy ? "\u5904\u7406\u4E2D\u2026" : "\u53D1\u9001")
+        h(C.Btn, { h, disabled: state.busy, onClick: state.save }, "保存草稿"),
+        h(C.Btn, { h, kind: "primary", disabled: state.busy, onClick: state.send }, state.busy ? "处理中…" : "发送")
       );
     }
     module2.exports = function ReplyTools(p) {
@@ -2409,7 +2409,7 @@ var require_reply_tools = __commonJS({
             { key: v, h, disabled: !owner || v === "forward" && !p.bodyReady, onClick: () => start(v) },
             iconLabel(h, icons[v], M.labels[v])
           )),
-          mode ? h(C.Btn, { h, onClick: () => setMode("") }, "\u6536\u8D77\u8349\u7A3F") : null
+          mode ? h(C.Btn, { h, onClick: () => setMode("") }, "收起草稿") : null
         ),
         h(C.Notice, { h, kind: "error", text: accounts.error }),
         h(C.Notice, { h, kind: "ok", text: sent }),
@@ -2757,14 +2757,14 @@ var require_mail_html = __commonJS({
         h(
           "div",
           { className: "wbml-htmlbar" },
-          h("span", { className: "wbml-muted" }, expanded[0] ? hasRemote ? "\u5DF2\u52A0\u8F7D\u8FDC\u7A0B\u56FE\u7247\uFF0C\u5185\u5BB9\u7531\u53D1\u4EF6\u65B9\u670D\u52A1\u5668\u63D0\u4F9B\u3002" : "\u5DF2\u6309\u539F\u4FE1\u6392\u7248\u663E\u793A\uFF0C\u56FE\u7247\u6765\u81EA\u672C\u5730\u9644\u4EF6\u3002" : "\u6B64\u90AE\u4EF6\u542B " + hasRemote + " \u4E2A\u8FDC\u7A0B\u56FE\u7247\uFF0C\u5DF2\u6309\u8BBE\u7F6E\u62E6\u622A\u3002"),
-          h(C.Btn, { h, onClick: toggleMode }, mode[0] === "app" ? "\u6309\u539F\u4FE1\u914D\u8272" : "\u8DDF\u968F\u754C\u9762\u4E3B\u9898"),
+          h("span", { className: "wbml-muted" }, expanded[0] ? hasRemote ? "已加载远程图片，内容由发件方服务器提供。" : "已按原信排版显示，图片来自本地附件。" : "此邮件含 " + hasRemote + " 个远程图片，已按设置拦截。"),
+          h(C.Btn, { h, onClick: toggleMode }, mode[0] === "app" ? "按原信配色" : "跟随界面主题"),
           h(C.Btn, { h, onClick: function() {
             wide[1](!wide[0]);
-          }, "aria-pressed": wide[0] ? "true" : "false" }, wide[0] ? "\u9002\u5E94\u5BBD\u5EA6" : "\u539F\u4FE1\u5BBD\u5EA6"),
+          }, "aria-pressed": wide[0] ? "true" : "false" }, wide[0] ? "适应宽度" : "原信宽度"),
           hasRemote ? h(C.Btn, { h, onClick: function() {
             expanded[1](!expanded[0]);
-          } }, expanded[0] ? "\u672C\u6B21\u4E0D\u52A0\u8F7D" : "\u663E\u793A\u56FE\u7247") : null
+          } }, expanded[0] ? "本次不加载" : "显示图片") : null
         ),
         // 纸面与界面主题不同色时，外面这层 --wb-card 内边距把白块/暗块与边框隔开，避免贴边。
         h(
@@ -2773,7 +2773,7 @@ var require_mail_html = __commonJS({
           h("iframe", {
             ref: frame,
             className: "wbml-htmlframe",
-            title: props.title || "\u90AE\u4EF6\u6B63\u6587",
+            title: props.title || "邮件正文",
             sandbox: "allow-same-origin allow-popups allow-popups-to-escape-sandbox",
             referrerPolicy: "no-referrer",
             srcDoc: doc,
@@ -2812,15 +2812,15 @@ var require_message_rows = __commonJS({
       for (const m of items) {
         const date = new Date(m.dateAt);
         const valid = !!m.dateAt && Number.isFinite(date.getTime());
-        const day = valid ? dayFormat.format(date) : "\u672A\u77E5\u65E5\u671F";
+        const day = valid ? dayFormat.format(date) : "未知日期";
         const isToday = day === todayKey, isYesterday = day === yesterdayKey;
-        const yesterdayLabel = lang === "en" ? "Yesterday" : "\u6628\u5929";
+        const yesterdayLabel = lang === "en" ? "Yesterday" : "昨天";
         if (day !== lastDay) {
-          const label = isToday ? lang === "en" ? "Today" : "\u4ECA\u5929" : isYesterday ? yesterdayLabel : day;
+          const label = isToday ? lang === "en" ? "Today" : "今天" : isYesterday ? yesterdayLabel : day;
           rows.push(h("h3", { key: "day:" + m.id, className: "wbml-date-group", title: day }, label));
           lastDay = day;
         }
-        let shortDate = "\u2014";
+        let shortDate = "—";
         if (isToday || isYesterday) shortDate = (isYesterday ? yesterdayLabel + " " : "") + timeFormat.format(date);
         else if (valid) {
           const prefix = date.getFullYear() === today.getFullYear() ? "" : date.getFullYear() + "/";
@@ -2828,7 +2828,7 @@ var require_message_rows = __commonJS({
         }
         const active = current?.id === m.id;
         const unread = isUnread(m);
-        const statusText = unread ? lang === "en" ? "Unread" : "\u672A\u8BFB" : lang === "en" ? "Read" : "\u5DF2\u8BFB";
+        const statusText = unread ? lang === "en" ? "Unread" : "未读" : lang === "en" ? "Read" : "已读";
         const { hasAttachment, attachmentName } = attachmentUpdates.get(m.id) ?? m;
         const statusNode = h(
           "span",
@@ -2843,13 +2843,13 @@ var require_message_rows = __commonJS({
             key: m.id,
             "data-mail-id": m.id,
             "aria-current": active || void 0,
-            title: senderDetail(m) + " \xB7 " + (m.subject || "(\u65E0\u4E3B\u9898)"),
+            title: senderDetail(m) + " · " + (m.subject || "(无主题)"),
             className: "wbml-list-row wbml-row-slim" + (active ? " on" : "") + (unread ? " unread" : " read"),
             onClick: () => open(m)
           },
           statusNode,
           h("span", { className: "wbml-who" }, h("span", { className: "wbml-sender", title: senderDetail(m) }, sender(m))),
-          h("span", { className: "wbml-subject" }, m.subject || "(\u65E0\u4E3B\u9898)"),
+          h("span", { className: "wbml-subject" }, m.subject || "(无主题)"),
           timeNode
         ) : h(
           "button",
@@ -2858,16 +2858,16 @@ var require_message_rows = __commonJS({
             key: m.id,
             "data-mail-id": m.id,
             "aria-current": active || void 0,
-            title: senderDetail(m) + " \xB7 " + (m.subject || "(\u65E0\u4E3B\u9898)"),
+            title: senderDetail(m) + " · " + (m.subject || "(无主题)"),
             className: "wbml-list-row" + (active ? " on" : "") + (unread ? " unread" : " read"),
             onClick: () => open(m)
           },
           statusNode,
           h("span", { className: "wbml-who" }, h("span", { className: "wbml-sender", title: senderDetail(m) }, sender(m)), showSource && m.accountName ? h("span", { className: "wbml-source", title: m.accountName }, m.accountName) : null),
-          h("span", { className: "wbml-line" }, h("span", { className: "wbml-subject" }, m.subject || "(\u65E0\u4E3B\u9898)"), h("span", { className: "wbml-snippet" }, m.preview)),
+          h("span", { className: "wbml-line" }, h("span", { className: "wbml-subject" }, m.subject || "(无主题)"), h("span", { className: "wbml-snippet" }, m.preview)),
           hasAttachment === true ? h(
             "span",
-            { className: "wbml-attachment", title: attachmentName || "\u6709\u9644\u4EF6", role: "img", "aria-label": attachmentName ? "\u9644\u4EF6\uFF1A" + attachmentName : "\u6709\u9644\u4EF6" },
+            { className: "wbml-attachment", title: attachmentName || "有附件", role: "img", "aria-label": attachmentName ? "附件：" + attachmentName : "有附件" },
             h(Paperclip2, { size: 14, "aria-hidden": true }),
             attachmentName ? h("span", { className: "wbml-attachment-name" }, attachmentName) : null
           ) : null,
@@ -2918,25 +2918,25 @@ var require_detail_pane = __commonJS({
     var styles = require_reader_styles();
     module2.exports = function detailPane(h, options, tools, content) {
       const { current, compact, back, toggle, previous, next, expanded, accountLabel, time, expandable } = options;
-      const subject = current.subject || "(\u65E0\u4E3B\u9898)";
-      const sender = current.fromName || current.from || "\u672A\u77E5\u53D1\u4EF6\u4EBA";
+      const subject = current.subject || "(无主题)";
+      const sender = current.fromName || current.from || "未知发件人";
       const action = (label, onClick) => h(C.Btn, { h, onClick, disabled: !onClick }, label);
       return h(
         "section",
         {
           className: "wbml-pane wbml-detailpane" + (expanded ? " is-expanded" : "") + (compact ? " is-compact" : ""),
-          "aria-label": "\u90AE\u4EF6\u8BE6\u60C5"
+          "aria-label": "邮件详情"
         },
         h("style", null, styles),
         // 窄档不渲染这条阅读导航：返回在屏顶栏、上一封/下一封在屏底动作条，
         // 这里再放一份只会把正文往下压一行，还多出两个重复的可聚焦按钮。
         compact ? null : h(
           "nav",
-          { className: "wbml-read-bar", "aria-label": "\u9605\u8BFB\u5BFC\u822A" },
-          action("\u8FD4\u56DE\u5217\u8868", back),
+          { className: "wbml-read-bar", "aria-label": "阅读导航" },
+          action("返回列表", back),
           // 只有「列表与详情同屏」的壳才需要展开阅读；屏式壳与详情独占主列的壳传 expandable:false。
-          expandable === false ? null : h("button", { className: "wbml-btn wbml-expand", type: "button", onClick: toggle, "aria-pressed": expanded }, expanded ? "\u6536\u8D77\u9605\u8BFB" : "\u5C55\u5F00\u9605\u8BFB"),
-          h("div", { className: "wbml-reader-nav" }, action("\u4E0A\u4E00\u5C01", previous), action("\u4E0B\u4E00\u5C01", next))
+          expandable === false ? null : h("button", { className: "wbml-btn wbml-expand", type: "button", onClick: toggle, "aria-pressed": expanded }, expanded ? "收起阅读" : "展开阅读"),
+          h("div", { className: "wbml-reader-nav" }, action("上一封", previous), action("下一封", next))
         ),
         h(
           "div",
@@ -2951,13 +2951,13 @@ var require_detail_pane = __commonJS({
               h("strong", null, sender),
               current.from && current.from !== sender ? h("span", null, "<" + current.from + ">") : null
             ),
-            h("div", null, "\u6536\u4EF6\u8D26\u6237\uFF1A" + accountLabel),
-            h("div", { className: "wbml-read-stamp" }, time, current.mailbox ? " \xB7 " + current.mailbox : ""),
-            current.to && !current.cc && current.to.length <= 64 && !/[,;\n]/.test(current.to.replace(/"(?:\\.|[^"\\])*"/g, "")) ? h("div", null, "\u6536\u4EF6\u4EBA\uFF1A" + current.to) : current.to || current.cc ? h(
+            h("div", null, "收件账户：" + accountLabel),
+            h("div", { className: "wbml-read-stamp" }, time, current.mailbox ? " · " + current.mailbox : ""),
+            current.to && !current.cc && current.to.length <= 64 && !/[,;\n]/.test(current.to.replace(/"(?:\\.|[^"\\])*"/g, "")) ? h("div", null, "收件人：" + current.to) : current.to || current.cc ? h(
               Disclosure,
-              { title: current.cc ? "\u6536\u4EF6\u4EBA\u548C\u6284\u9001" : "\u6536\u4EF6\u4EBA" },
-              current.to ? h("div", null, "\u6536\u4EF6\u4EBA\uFF1A" + current.to) : null,
-              current.cc ? h("div", null, "\u6284\u9001\uFF1A" + current.cc) : null
+              { title: current.cc ? "收件人和抄送" : "收件人" },
+              current.to ? h("div", null, "收件人：" + current.to) : null,
+              current.cc ? h("div", null, "抄送：" + current.cc) : null
             ) : null
           ),
           tools,
@@ -2982,7 +2982,7 @@ var require_detail_tools = __commonJS({
         "div",
         { className: "wbml-tools" },
         button(
-          unread ? "\u6807\u4E3A\u5DF2\u8BFB" : "\u6807\u4E3A\u672A\u8BFB",
+          unread ? "标为已读" : "标为未读",
           function() {
             o.mutate("mail.messageMarkRead", { id: current.id, read: unread }, false, o.selected);
           },
@@ -2993,14 +2993,14 @@ var require_detail_tools = __commonJS({
         h(
           DS.Select,
           {
-            "aria-label": "\u76EE\u6807\u6587\u4EF6\u5939",
+            "aria-label": "目标文件夹",
             className: "wbml-input",
             value: o.target,
             onChange: function(e) {
               o.setTarget(e.target.value);
             }
           },
-          h("option", { value: "" }, "\u9009\u62E9\u76EE\u6807\u6587\u4EF6\u5939"),
+          h("option", { value: "" }, "选择目标文件夹"),
           o.folders.filter(function(f) {
             return !f.localOnly && f.account_id === current.accountId && f.name !== current.mailbox;
           }).map(function(f) {
@@ -3008,7 +3008,7 @@ var require_detail_tools = __commonJS({
           })
         ),
         button(
-          "\u79FB\u52A8",
+          "移动",
           function() {
             o.mutate("mail.messageMove", { id: current.id, mailbox: o.target }, true, o.selected);
           },
@@ -3017,7 +3017,7 @@ var require_detail_tools = __commonJS({
           o.Move
         ),
         button(
-          "\u79FB\u5165\u5E9F\u7EB8\u7BD3",
+          "移入废纸篓",
           function() {
             o.mutate("mail.messageDelete", { id: current.id }, true, o.selected);
           },
@@ -3071,8 +3071,8 @@ var require_reader_context = __commonJS({
     }
     function accountLabel(accounts, m) {
       const a = accounts.find((it) => it.id === m.accountId);
-      if (!a) return m.accountName || "\u672A\u77E5\u8D26\u6237";
-      return a.name && a.email && a.name !== a.email ? a.name + " <" + a.email + ">" : a.email || a.name || "\u672A\u77E5\u8D26\u6237";
+      if (!a) return m.accountName || "未知账户";
+      return a.name && a.email && a.name !== a.email ? a.name + " <" + a.email + ">" : a.email || a.name || "未知账户";
     }
     module2.exports = { neighbor, capture, restore, accountLabel };
   }
@@ -3082,15 +3082,15 @@ var require_reader_context = __commonJS({
 var require_folder_shortcuts = __commonJS({
   "packages/addons/mail/client/views/folder-shortcuts.cjs"(exports2, module2) {
     "use strict";
-    var roleLabels = { inbox: "\u6536\u4EF6\u7BB1", drafts: "\u8349\u7A3F\u7BB1", sent: "\u5DF2\u53D1\u9001", trash: "\u5E9F\u7EB8\u7BD3" };
+    var roleLabels = { inbox: "收件箱", drafts: "草稿箱", sent: "已发送", trash: "废纸篓" };
     module2.exports = function FolderShortcuts({ h, folders, accountId, selected, onChange }) {
       const entries = [];
       for (const role of Object.keys(roleLabels)) {
         const boxes = folders.filter((box) => box.account_id === accountId && box.name && (box.role === role || role === "sent" && box.localOnly && box.name === "Sent"));
         for (const box of boxes) {
           let label = roleLabels[role];
-          if (boxes.length > 1) label += " \xB7 " + box.name;
-          if (box.localOnly) label += "\uFF08\u4EC5\u672C\u5730\uFF09";
+          if (boxes.length > 1) label += " · " + box.name;
+          if (box.localOnly) label += "（仅本地）";
           const active = box.name === selected;
           entries.push(h("button", {
             type: "button",
@@ -3104,7 +3104,7 @@ var require_folder_shortcuts = __commonJS({
           }, label));
         }
       }
-      return entries.length ? h("nav", { className: "wbml-body-tools", "aria-label": "\u5E38\u7528\u6587\u4EF6\u5939" }, entries) : null;
+      return entries.length ? h("nav", { className: "wbml-body-tools", "aria-label": "常用文件夹" }, entries) : null;
     };
   }
 });
@@ -3162,7 +3162,7 @@ var require_mail_rail = __commonJS({
           { className: "wbml-rail-card" },
           h(
             C.Field,
-            { h, label: "\u6536\u4EF6\u8D26\u6237" },
+            { h, label: "收件账户" },
             h(
               DS.Select,
               {
@@ -3173,13 +3173,13 @@ var require_mail_rail = __commonJS({
                   applied();
                 }
               },
-              h("option", { value: "" }, "\u5168\u90E8\u8D26\u6237"),
+              h("option", { value: "" }, "全部账户"),
               accs.map(function(a) {
                 return h("option", { key: a.id, value: a.id }, a.name);
               })
             )
           ),
-          !canSync && h(C.Field, { h, label: "\u90AE\u4EF6\u8303\u56F4" }, h(DS.Select, {
+          !canSync && h(C.Field, { h, label: "邮件范围" }, h(DS.Select, {
             className: "wbml-input",
             value: unified[0] ? "inbox" : "all",
             onChange: function(e) {
@@ -3187,7 +3187,7 @@ var require_mail_rail = __commonJS({
               reset();
               applied();
             }
-          }, h("option", { value: "inbox" }, "\u7EDF\u4E00\u6536\u4EF6\u7BB1"), h("option", { value: "all" }, "\u5168\u90E8\u90AE\u4EF6"))),
+          }, h("option", { value: "inbox" }, "统一收件箱"), h("option", { value: "all" }, "全部邮件"))),
           canSync && h(require_folder_shortcuts(), {
             h,
             folders,
@@ -3197,7 +3197,7 @@ var require_mail_rail = __commonJS({
           }),
           canSync && h(
             C.Field,
-            { h, label: iconLabel(h, Folder2, "\u6587\u4EF6\u5939") },
+            { h, label: iconLabel(h, Folder2, "文件夹") },
             h(
               DS.Select,
               {
@@ -3208,7 +3208,7 @@ var require_mail_rail = __commonJS({
                   pickFolder(e.target.value);
                 }
               },
-              !canSync ? h("option", { value: "" }, "\u5168\u90E8\u6587\u4EF6\u5939") : null,
+              !canSync ? h("option", { value: "" }, "全部文件夹") : null,
               names.map(function(n) {
                 return h("option", { key: n, value: n }, n);
               })
@@ -3218,7 +3218,7 @@ var require_mail_rail = __commonJS({
             "div",
             { className: "wbml-body-tools" },
             button(
-              "\u66F4\u65B0\u6587\u4EF6\u5939",
+              "更新文件夹",
               function() {
                 sync(false, true);
               },
@@ -3227,7 +3227,7 @@ var require_mail_rail = __commonJS({
               Folder2
             ),
             button(
-              "\u540C\u6B65\u6700\u65B0\u90AE\u4EF6",
+              "同步最新邮件",
               function() {
                 sync(false, false);
               },
@@ -3237,13 +3237,13 @@ var require_mail_rail = __commonJS({
             )
           ),
           canRemote && remote[0] ? button(
-            remote[0].nextBeforeUid ? "\u4ECE\u670D\u52A1\u5668\u52A0\u8F7D\u66F4\u65E9\u90AE\u4EF6" : "\u5DF2\u5230\u670D\u52A1\u5668\u6700\u65E9\u90AE\u4EF6",
+            remote[0].nextBeforeUid ? "从服务器加载更早邮件" : "已到服务器最早邮件",
             function() {
               sync(true, false);
             },
             !remote[0].nextBeforeUid || busy[0]
           ) : null,
-          localOnly ? h("small", { className: "wbml-muted" }, "\u6B64\u6587\u4EF6\u5939\u4EC5\u4FDD\u7559\u672C\u5730\u526F\u672C") : !canSync ? h("small", { className: "wbml-muted" }, "\u9009\u62E9\u5177\u4F53\u8D26\u6237\u540E\u53EF\u540C\u6B65") : null,
+          localOnly ? h("small", { className: "wbml-muted" }, "此文件夹仅保留本地副本") : !canSync ? h("small", { className: "wbml-muted" }, "选择具体账户后可同步") : null,
           h(
             "form",
             {
@@ -3257,7 +3257,7 @@ var require_mail_rail = __commonJS({
             },
             h(
               C.Field,
-              { h, label: "\u641C\u7D22\u672C\u5730\u526F\u672C", hint: "\u4EC5\u5339\u914D\u5DF2\u4E0B\u8F7D\u4FE1\u5934\u7684\u4E3B\u9898\u548C\u53D1\u4EF6\u5730\u5740" },
+              { h, label: "搜索本地副本", hint: "仅匹配已下载信头的主题和发件地址" },
               h("input", {
                 className: "wbml-input",
                 type: "search",
@@ -3270,17 +3270,17 @@ var require_mail_rail = __commonJS({
                 }
               })
             ),
-            h(C.Btn, { h, type: "submit" }, iconLabel(h, Search2, "\u641C\u7D22", { short: true })),
-            h(C.Btn, { h, title: "\u5728\u670D\u52A1\u5668\u641C\u7D22", "aria-label": "\u5728\u670D\u52A1\u5668\u641C\u7D22", disabled: !canRemote || !folder[0] || !search[0].trim() || !!server[0]?.loading, onClick: searchServer }, ML.label("server", "\u5728\u670D\u52A1\u5668\u641C\u7D22")),
-            server[0] && h(C.Btn, { h, title: "\u8FD4\u56DE\u672C\u5730\u5217\u8868", "aria-label": "\u8FD4\u56DE\u672C\u5730\u5217\u8868", onClick: function() {
+            h(C.Btn, { h, type: "submit" }, iconLabel(h, Search2, "搜索", { short: true })),
+            h(C.Btn, { h, title: "在服务器搜索", "aria-label": "在服务器搜索", disabled: !canRemote || !folder[0] || !search[0].trim() || !!server[0]?.loading, onClick: searchServer }, ML.label("server", "在服务器搜索")),
+            server[0] && h(C.Btn, { h, title: "返回本地列表", "aria-label": "返回本地列表", onClick: function() {
               clearServer();
               close();
-            } }, ML.label("arrow-left", "\u8FD4\u56DE", { short: true }))
+            } }, ML.label("arrow-left", "返回", { short: true }))
           ),
           h(SW.Switch, {
             h,
             checked: unseen[0],
-            label: "\u672A\u8BFB",
+            label: "未读",
             onChange: function(next) {
               unseen[1](next);
               reset();
@@ -3297,12 +3297,12 @@ var require_mail_rail = __commonJS({
 var require_gestures = __commonJS({
   "wb-shared:gestures"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Agestures \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：gestures 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "gestures")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 gestures\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 gestures，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["gestures"];
@@ -3313,12 +3313,12 @@ var require_gestures = __commonJS({
 var require_quick_menu = __commonJS({
   "wb-shared:quick-menu"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aquick-menu \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：quick-menu 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "quick-menu")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 quick-menu\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 quick-menu，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["quick-menu"];
@@ -3329,12 +3329,12 @@ var require_quick_menu = __commonJS({
 var require_config_client = __commonJS({
   "wb-shared:config-client"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aconfig-client \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：config-client 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "config-client")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 config-client\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 config-client，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["config-client"];
@@ -3411,7 +3411,7 @@ var require_state = __commonJS({
       return !/\\Seen/.test(String(m.flags || ""));
     }
     function sender(m) {
-      return m.fromName || m.from || "\u672A\u77E5\u53D1\u4EF6\u4EBA";
+      return m.fromName || m.from || "未知发件人";
     }
     function senderDetail(m) {
       return m.from && m.fromName && m.from !== m.fromName ? m.fromName + " <" + m.from + ">" : sender(m);
@@ -3579,7 +3579,7 @@ var require_state = __commonJS({
         emit(st);
         C.call(st.api, "mail.messageBody", { id: m.id, force: !!force }).then(function(r) {
           if (rev !== st.selected) return;
-          if (!r || r.ok === false) throw new Error(r && r.message || "\u6B63\u6587\u4E0B\u8F7D\u5931\u8D25");
+          if (!r || r.ok === false) throw new Error(r && r.message || "正文下载失败");
           if (Array.isArray(r.attachments)) {
             st.attachmentUpdates.set(m.id, {
               hasAttachment: r.attachments.length > 0,
@@ -3648,7 +3648,7 @@ var require_state = __commonJS({
         if (!m || !m.id) return;
         var box = archiveBox();
         if (!box) {
-          st.notice = { kind: "warn", text: "\u5F53\u524D\u8D26\u6237\u6CA1\u6709\u53EF\u8BC6\u522B\u7684\u5F52\u6863\u6587\u4EF6\u5939\uFF0C\u8BF7\u5148\u540C\u6B65\u6587\u4EF6\u5939" };
+          st.notice = { kind: "warn", text: "当前账户没有可识别的归档文件夹，请先同步文件夹" };
           emit(st);
           return;
         }
@@ -3684,7 +3684,7 @@ var require_state = __commonJS({
           }
           st.remote = r;
           refreshList();
-          st.notice = { kind: "ok", text: "\u6293\u53D6 " + r.fetched + " \u5C01\uFF0C\u65B0\u589E " + r.inserted + " \u5C01" };
+          st.notice = { kind: "ok", text: "抓取 " + r.fetched + " 封，新增 " + r.inserted + " 封" };
           emit(st);
         }).catch(function(e) {
           if (epoch !== st.generation) return;
@@ -3717,7 +3717,7 @@ var require_state = __commonJS({
           emit(st);
           refreshList();
         }).catch(function(e) {
-          st.server = { error: "\u670D\u52A1\u5668\u641C\u7D22\u5931\u8D25\uFF1A" + C.errText(e) };
+          st.server = { error: "服务器搜索失败：" + C.errText(e) };
           emit(st);
         });
       }
@@ -3828,7 +3828,7 @@ var require_state = __commonJS({
             loadBody(d, false, rev);
           }).catch(function(e) {
             if (rev !== st.selected) return;
-            st.bodyState = { error: "\u6253\u5F00\u6765\u6E90\u90AE\u4EF6\u5931\u8D25\uFF1A" + C.errText(e) };
+            st.bodyState = { error: "打开来源邮件失败：" + C.errText(e) };
             emit(st);
           });
         },
@@ -3906,8 +3906,8 @@ var require_query = __commonJS({
     }
     function unwrapResult(response, domain, action) {
       if (response && response.ok === false) {
-        var message = response.error || response.message || "\u670D\u52A1\u7AEF\u62D2\u7EDD\u4E86\u8FD9\u6B21\u8C03\u7528";
-        var err = new Error("\u57DF " + domain + " \u7684 action " + action + " \u8C03\u7528\u5931\u8D25\uFF1A" + message);
+        var message = response.error || response.message || "服务端拒绝了这次调用";
+        var err = new Error("域 " + domain + " 的 action " + action + " 调用失败：" + message);
         err.payload = response;
         if (response.code !== void 0) err.code = response.code;
         throw err;
@@ -3996,7 +3996,7 @@ var require_query = __commonJS({
         if (controller) callArgs.push({ signal: controller.signal });
         var started;
         try {
-          if (!entry.api) throw new Error("\u67E5\u8BE2\u5C42\u672A\u7ED1\u5B9A\u5BBF\u4E3B\u7684 api\uFF0C\u65E0\u6CD5\u8C03\u7528 action " + entry.action);
+          if (!entry.api) throw new Error("查询层未绑定宿主的 api，无法调用 action " + entry.action);
           started = Promise.resolve(entry.api.call.apply(entry.api, callArgs));
         } catch (e) {
           started = Promise.reject(e);
@@ -4028,7 +4028,7 @@ var require_query = __commonJS({
         return promise;
       }
       function readableError(e) {
-        if (!e) return "\u67E5\u8BE2\u5931\u8D25";
+        if (!e) return "查询失败";
         if (typeof e === "string") return e;
         return e.message || e.error || String(e);
       }
@@ -4425,7 +4425,7 @@ var require_bulk = __commonJS({
     var C = require_common();
     var Disclosure = require_disclosure().createDisclosure(React).Disclosure;
     var icons = require_icons2();
-    var labels = { trash: "\u79FB\u5165\u5E9F\u7EB8\u7BD3", read: "\u6807\u4E3A\u5DF2\u8BFB", archive: "\u5F52\u6863" };
+    var labels = { trash: "移入废纸篓", read: "标为已读", archive: "归档" };
     var SELECT_ALL_CAP = 2e3;
     var remote = (m) => Boolean(m?.id && m.accountId && m.mailbox && m.uid > 0 && m.uidValidity > 0);
     var unread = (m) => !/\\Seen\b/i.test(String(m.flags || ""));
@@ -4433,7 +4433,7 @@ var require_bulk = __commonJS({
       id: m.id,
       accountId: m.accountId,
       accountName: m.accountName || m.accountId,
-      subject: m.subject || "(\u65E0\u4E3B\u9898)",
+      subject: m.subject || "(无主题)",
       mailbox: m.mailbox,
       uid: m.uid,
       uidValidity: m.uidValidity,
@@ -4456,19 +4456,19 @@ var require_bulk = __commonJS({
           const m = await C.call(api, "mail.messageGet", { id: item.id });
           if (!active()) break;
           if (!remote(m) || ["id", "accountId", "mailbox", "uid", "uidValidity"].some((k) => m[k] !== item[k])) {
-            throw new Error("\u90AE\u4EF6\u4F4D\u7F6E\u6216\u8FDC\u7AEF\u8EAB\u4EFD\u5DF2\u53D8\u5316\uFF0C\u8BF7\u5237\u65B0\u5217\u8868");
+            throw new Error("邮件位置或远端身份已变化，请刷新列表");
           }
           if (kind === "read" && unread(m)) {
             const ack = await C.call(api, "mail.messageMarkRead", { id: item.id, read: true });
-            if (ack?.updated !== 1) throw new Error("\u672A\u6536\u5230\u5DF2\u8BFB\u56DE\u6267");
+            if (ack?.updated !== 1) throw new Error("未收到已读回执");
           } else if (kind === "trash") {
             const ack = await C.call(api, "mail.messageDelete", { id: item.id });
-            if (ack?.trashed !== true) throw new Error("\u672A\u6536\u5230\u79FB\u5165\u5E9F\u7EB8\u7BD3\u56DE\u6267");
+            if (ack?.trashed !== true) throw new Error("未收到移入废纸篓回执");
           } else if (kind === "archive") {
             const box = hooks.archiveBox;
-            if (!box) throw new Error("\u6CA1\u6709\u53EF\u8BC6\u522B\u7684\u5F52\u6863\u6587\u4EF6\u5939");
+            if (!box) throw new Error("没有可识别的归档文件夹");
             const ack = await C.call(api, "mail.messageMove", { id: item.id, mailbox: box });
-            if (!ack || ack.mailbox !== box) throw new Error("\u672A\u6536\u5230\u5F52\u6863\u56DE\u6267");
+            if (!ack || ack.mailbox !== box) throw new Error("未收到归档回执");
           }
           done.push(item.id);
         } catch (error) {
@@ -4487,7 +4487,7 @@ var require_bulk = __commonJS({
         const entry = counts.get(m.accountId) || { name, count: 0 };
         counts.set(m.accountId, { name, count: entry.count + 1 });
       }
-      return [...counts.values()].map(({ name, count }) => `${name} ${count} \u5C01`).join("\u3001");
+      return [...counts.values()].map(({ name, count }) => `${name} ${count} 封`).join("、");
     }
     function createBulkScope(opts) {
       const filterArgs = {
@@ -4503,7 +4503,7 @@ var require_bulk = __commonJS({
         scope: JSON.stringify([opts.accountId || "", opts.folder || "", !!opts.unified, opts.q || "", !!opts.unread, serverActive ? 1 : 0]),
         fetchAll: serverActive || typeof opts.call !== "function" ? null : (cursor) => opts.call("mail.messageList", Object.assign({}, filterArgs, { limit: 200, cursor })),
         canSelectAll: !serverActive,
-        selectAllReason: "\u670D\u52A1\u5668\u641C\u7D22\u7ED3\u679C\u53EF\u80FD\u88AB\u622A\u65AD\uFF0C\u8BF7\u5148\u6E05\u9664\u670D\u52A1\u5668\u641C\u7D22\u518D\u7528\u672C\u5730\u7B5B\u9009\u5168\u9009"
+        selectAllReason: "服务器搜索结果可能被截断，请先清除服务器搜索再用本地筛选全选"
       };
     }
     function useBulk(opts) {
@@ -4511,7 +4511,7 @@ var require_bulk = __commonJS({
       const filterArgs = opts.filterArgs || null;
       const fetchAll = typeof opts.fetchAll === "function" ? opts.fetchAll : null;
       const canFetchAll = opts.canSelectAll !== false;
-      const fetchAllReason = opts.selectAllReason || "\u5F53\u524D\u7B5B\u9009\u4E0D\u652F\u6301\u4E00\u6B21\u9009\u5168";
+      const fetchAllReason = opts.selectAllReason || "当前筛选不支持一次选全";
       const archiveBox = String(opts.archiveBox || "");
       const [, setRev] = React2.useState(0);
       const ref = React2.useRef(null), mounted = React2.useRef(true);
@@ -4523,7 +4523,7 @@ var require_bulk = __commonJS({
       }, []);
       if (!ref.current || ref.current.scope !== scope) {
         const stale = ref.current && ref.current.checked.size > 0;
-        const notice = stale ? "\u7B5B\u9009\u6761\u4EF6\u5DF2\u53D8\u5316\uFF0C\u5DF2\u6E05\u7A7A\u4E4B\u524D\u7684\u52FE\u9009" : "";
+        const notice = stale ? "筛选条件已变化，已清空之前的勾选" : "";
         ref.current = { scope, checked: /* @__PURE__ */ new Map(), selecting: false, notice };
       }
       const state = ref.current;
@@ -4570,9 +4570,9 @@ var require_bulk = __commonJS({
             if (!r || !r.hasMore || !r.nextCursor) break;
             cursor = r.nextCursor;
           }
-          state.notice = capped ? `\u5DF2\u9009\u4E2D\u524D ${SELECT_ALL_CAP} \u5C01\uFF08\u547D\u4E2D\u66F4\u591A\uFF0C\u8BF7\u7F29\u5C0F\u7B5B\u9009\u8303\u56F4\uFF09` : "";
+          state.notice = capped ? `已选中前 ${SELECT_ALL_CAP} 封（命中更多，请缩小筛选范围）` : "";
         } catch (error) {
-          if (active()) state.notice = "\u9009\u4E2D\u5168\u90E8\u5931\u8D25\uFF1A" + C.errText(error);
+          if (active()) state.notice = "选中全部失败：" + C.errText(error);
         } finally {
           if (active()) {
             state.filling = false;
@@ -4609,19 +4609,19 @@ var require_bulk = __commonJS({
       }
       const plan = state.plan, report = state.report;
       const confirm = plan ? [
-        h("strong", { key: "ask" }, `\u786E\u8BA4\u5C06 ${plan.targets.length} \u5C01\u90AE\u4EF6${labels[plan.kind]}\uFF1F`),
+        h("strong", { key: "ask" }, `确认将 ${plan.targets.length} 封邮件${labels[plan.kind]}？`),
         h("span", { key: "who" }, accountCounts(plan.targets, accounts)),
         h(
           C.Btn,
           { key: "go", h, onClick: run, disabled: blocked || state.running },
-          state.running ? state.progress ? `\u6B63\u5728\u5904\u7406 ${state.progress.done}/${state.progress.total}\u2026` : "\u6B63\u5728\u5904\u7406\u2026" : "\u786E\u8BA4" + labels[plan.kind]
+          state.running ? state.progress ? `正在处理 ${state.progress.done}/${state.progress.total}…` : "正在处理…" : "确认" + labels[plan.kind]
         ),
         h(C.Btn, { key: "cancel", h, onClick: () => {
           state.plan = null;
           redraw();
-        }, disabled: state.running }, "\u53D6\u6D88")
+        }, disabled: state.running }, "取消")
       ] : null;
-      const summary = state.selecting && selected.length > 0 ? h("span", { key: "sum", className: "wbml-muted" }, `\u5DF2\u9009 ${selected.length} \u5C01` + (offPage ? `\uFF08\u5176\u4E2D ${offPage} \u5C01\u5728\u5176\u4ED6\u9875\uFF09` : "")) : null;
+      const summary = state.selecting && selected.length > 0 ? h("span", { key: "sum", className: "wbml-muted" }, `已选 ${selected.length} 封` + (offPage ? `（其中 ${offPage} 封在其他页）` : "")) : null;
       const noticeNode = state.notice ? h("span", { key: "notice", className: "wbml-muted", role: "status" }, state.notice) : null;
       const checkedUnread = selected.filter(unread).length;
       const readTargets = state.selecting ? selected.filter(unread) : snapshot(items, "read", state.checked);
@@ -4636,13 +4636,13 @@ var require_bulk = __commonJS({
         h(
           C.Btn,
           { key: "pick", h, disabled: blocked || !available.length, onClick: toggleSelect },
-          icons.label("square-check", state.selecting ? "\u9000\u51FA\u9009\u62E9" : "\u9009\u62E9\u90AE\u4EF6")
+          icons.label("square-check", state.selecting ? "退出选择" : "选择邮件")
         ),
-        state.selecting && button(pageAll ? "\u6E05\u9664\u9009\u62E9" : "\u672C\u9875\u5168\u9009", togglePage, blocked || !available.length),
+        state.selecting && button(pageAll ? "清除选择" : "本页全选", togglePage, blocked || !available.length),
         state.selecting && fetchAll && h(
           C.Btn,
           { key: "all", h, disabled: blocked || !canFetchAll || state.filling, onClick: selectAllFiltered },
-          state.filling ? "\u6B63\u5728\u9009\u4E2D\u2026" : "\u9009\u4E2D\u5168\u90E8\u7B5B\u9009\u7ED3\u679C"
+          state.filling ? "正在选中…" : "选中全部筛选结果"
         ),
         state.selecting && !canFetchAll ? h("span", { key: "nofetch", className: "wbml-muted" }, fetchAllReason) : null,
         state.selecting && summary,
@@ -4650,34 +4650,34 @@ var require_bulk = __commonJS({
         state.selecting && archiveBox ? h(
           C.Btn,
           { key: "archive", h, disabled: blocked || !selected.length, onClick: () => prepare("archive", selected) },
-          icons.label("folder-input", `\u5F52\u6863\uFF08${selected.length}\uFF09`)
+          icons.label("folder-input", `归档（${selected.length}）`)
         ) : null,
         state.selecting && h(
           C.Btn,
           { key: "trash", h, disabled: blocked || !selected.length, onClick: () => prepare("trash", selected) },
-          icons.label("trash-2", `\u79FB\u5165\u5E9F\u7EB8\u7BD3\uFF08${selected.length}\uFF09`)
+          icons.label("trash-2", `移入废纸篓（${selected.length}）`)
         ),
         h(
           C.Btn,
           { key: "read", h, disabled: blocked || !readTargets.length, onClick: () => prepare("read", readTargets) },
-          icons.label("check-check", state.selecting ? `\u6807\u4E3A\u5DF2\u8BFB\uFF08${checkedUnread}\uFF09` : "\u5168\u90E8\u6807\u4E3A\u5DF2\u8BFB")
+          icons.label("check-check", state.selecting ? `标为已读（${checkedUnread}）` : "全部标为已读")
         ),
-        state.selecting && items.length > available.length ? h("span", { key: "hint", className: "wbml-muted" }, "\u672C\u5730\u526F\u672C\u6216\u8FDC\u7AEF\u8EAB\u4EFD\u672A\u786E\u8BA4\u7684\u90AE\u4EF6\u4E0D\u53EF\u9009\u62E9") : null
+        state.selecting && items.length > available.length ? h("span", { key: "hint", className: "wbml-muted" }, "本地副本或远端身份未确认的邮件不可选择") : null
       ];
       const reportNode = report ? h(
         "div",
         { className: "wbml-bulk-report", role: "status" },
-        `${labels[report.kind]}\uFF1A\u6210\u529F ${report.done} \u5C01\uFF0C\u5931\u8D25 ${report.failed.length} \u5C01`,
+        `${labels[report.kind]}：成功 ${report.done} 封，失败 ${report.failed.length} 封`,
         report.failed.length > 0 && h(
           Disclosure,
-          { title: "\u67E5\u770B\u5931\u8D25\u539F\u56E0" },
-          report.failed.map(({ item, error }) => h("div", { key: item.id }, `${item.accountName} \xB7 ${item.subject}\uFF1A${error}`))
+          { title: "查看失败原因" },
+          report.failed.map(({ item, error }) => h("div", { key: item.id }, `${item.accountName} · ${item.subject}：${error}`))
         ),
-        report.failed.length > 0 && button("\u4EC5\u91CD\u8BD5\u5931\u8D25\u9879", () => {
+        report.failed.length > 0 && button("仅重试失败项", () => {
           state.plan = { kind: report.kind, targets: report.failed.map((f) => f.item), done: report.done };
           redraw();
         }, blocked),
-        button("\u6536\u8D77\u7ED3\u679C", () => {
+        button("收起结果", () => {
           state.report = null;
           redraw();
         })
@@ -4690,7 +4690,7 @@ var require_bulk = __commonJS({
           { className: "wbml-bulk-row", key: m.id },
           h("input", {
             type: "checkbox",
-            "aria-label": "\u9009\u62E9\u90AE\u4EF6\uFF1A" + (m.subject || "(\u65E0\u4E3B\u9898)"),
+            "aria-label": "选择邮件：" + (m.subject || "(无主题)"),
             checked: state.checked.has(m.id),
             disabled: blocked || !remote(m) || !!plan,
             onChange: (e) => toggle(m, e.target.checked)
@@ -4852,7 +4852,7 @@ var require_session = __commonJS({
         archiveBox: st.actions.archiveBox(),
         previous: current ? Reader.neighbor(order, items, current.id, -1) : null,
         next: current ? Reader.neighbor(order, items, current.id, 1) : null,
-        errors: [st.accountsQ && st.accountsQ.error, st.boxesQ && st.boxesQ.error].filter(Boolean).join("\uFF1B")
+        errors: [st.accountsQ && st.accountsQ.error, st.boxesQ && st.boxesQ.error].filter(Boolean).join("；")
       };
     }
     function useMessages(props) {
@@ -5029,7 +5029,7 @@ var require_conversation = __commonJS({
       var unread = unreadOf(row);
       items.push({
         key: "read",
-        label: unread ? "\u6807\u4E3A\u5DF2\u8BFB" : "\u6807\u4E3A\u672A\u8BFB",
+        label: unread ? "标为已读" : "标为未读",
         icon: function() {
           return I.Icon({ name: "mail", size: 16 });
         },
@@ -5040,7 +5040,7 @@ var require_conversation = __commonJS({
       });
       items.push({
         key: "star",
-        label: flaggedOf(row) ? "\u53D6\u6D88\u661F\u6807" : "\u661F\u6807",
+        label: flaggedOf(row) ? "取消星标" : "星标",
         icon: function() {
           return I.Icon({ name: "star", size: 16 });
         },
@@ -5052,7 +5052,7 @@ var require_conversation = __commonJS({
       if (m.archiveBox) {
         items.push({
           key: "archive",
-          label: "\u5F52\u6863",
+          label: "归档",
           icon: function() {
             return I.Icon({ name: "folder-input", size: 16 });
           },
@@ -5064,7 +5064,7 @@ var require_conversation = __commonJS({
       }
       items.push({
         key: "select",
-        label: "\u9009\u62E9\u90AE\u4EF6",
+        label: "选择邮件",
         icon: function() {
           return I.Icon({ name: "square-check", size: 16 });
         },
@@ -5114,7 +5114,7 @@ var require_conversation = __commonJS({
               h("span", { className: "wbml-conv-who" }, Session.sender(row)),
               timeOf(h, row, m.lang)
             ),
-            h("span", { className: "wbml-subject" }, row.subject || "(\u65E0\u4E3B\u9898)"),
+            h("span", { className: "wbml-subject" }, row.subject || "(无主题)"),
             props.preview && row.preview ? h("span", { className: "wbml-snippet wbml-conv-preview" }, row.preview) : null,
             m.showSource && row.accountName ? h("span", { className: "wbml-conv-source" }, row.accountName) : null
           ),
@@ -5123,7 +5123,7 @@ var require_conversation = __commonJS({
         h("button", {
           type: "button",
           className: "wbml-star" + (flagged ? " is-on" : ""),
-          "aria-label": flagged ? "\u53D6\u6D88\u661F\u6807" : "\u661F\u6807",
+          "aria-label": flagged ? "取消星标" : "星标",
           "aria-pressed": flagged ? "true" : "false",
           onClick: function(event) {
             event.stopPropagation();
@@ -5146,7 +5146,7 @@ var require_conversation = __commonJS({
         if (!index[key]) {
           index[key] = {
             key,
-            label: isNaN(d.getTime()) ? "" : d.getMonth() + 1 + "\u6708" + d.getDate() + "\u65E5",
+            label: isNaN(d.getTime()) ? "" : d.getMonth() + 1 + "月" + d.getDate() + "日",
             rows: []
           };
           groups.push(index[key]);
@@ -5186,7 +5186,7 @@ var require_conversation = __commonJS({
           y: menu.point.clientY,
           anchorRect: menu.point.target ? menu.point.target.getBoundingClientRect() : void 0,
           width: 200,
-          label: "\u90AE\u4EF6\u64CD\u4F5C",
+          label: "邮件操作",
           items: rowMenuItems(m, menu.row, function() {
             setMenu(null);
           }),
@@ -5257,13 +5257,13 @@ var require_parts = __commonJS({
       return m.server ? Search2 : m.folder && m.folder !== "INBOX" ? Folder2 : m.folder || m.unified ? InboxIcon : Mail2;
     }
     function headTitle(m) {
-      return m.server ? "\u670D\u52A1\u5668\u641C\u7D22 \xB7 " + m.folder : m.folder || (m.unified ? "\u7EDF\u4E00\u6536\u4EF6\u7BB1" : "\u5168\u90E8\u90AE\u4EF6");
+      return m.server ? "服务器搜索 · " + m.folder : m.folder || (m.unified ? "统一收件箱" : "全部邮件");
     }
     function countText(m) {
       if (m.result.error || m.result.loading) return null;
       var unread = m.items.filter(Session.isUnread).length;
-      var truncated = m.server && m.server.data && m.server.data.truncated ? " \xB7 \u4EC5\u663E\u793A\u6700\u8FD1 50 \u5C01" : "";
-      return (m.server ? "\u663E\u793A " : "\u672C\u9875 ") + m.items.length + " \u5C01 \xB7 " + unread + " \u672A\u8BFB" + truncated;
+      var truncated = m.server && m.server.data && m.server.data.truncated ? " · 仅显示最近 50 封" : "";
+      return (m.server ? "显示 " : "本页 ") + m.items.length + " 封 · " + unread + " 未读" + truncated;
     }
     function paneHead(m, opts) {
       var h = m.h;
@@ -5281,21 +5281,21 @@ var require_parts = __commonJS({
           "div",
           { className: "wbml-pane-tools" },
           !m.current ? m.bulk.tools : null,
-          button(m, "\u5237\u65B0\u672C\u5730\u5217\u8868", function() {
+          button(m, "刷新本地列表", function() {
             m.actions.reset();
           }, void 0, void 0, Refresh)
         ) : null
       );
     }
     function emptyText(m) {
-      if (m.server) return "\u670D\u52A1\u5668\u6CA1\u6709\u5339\u914D\u7684\u90AE\u4EF6";
-      if (!m.accounts.length) return "\u8FD8\u6CA1\u6709\u8D26\u6237";
-      return m.q || m.unseen ? "\u672A\u627E\u5230\u7B26\u5408\u6761\u4EF6\u7684\u672C\u5730\u90AE\u4EF6" : "\u6CA1\u6709\u672C\u5730\u90AE\u4EF6";
+      if (m.server) return "服务器没有匹配的邮件";
+      if (!m.accounts.length) return "还没有账户";
+      return m.q || m.unseen ? "未找到符合条件的本地邮件" : "没有本地邮件";
     }
     function listRows(m, opts) {
       var h = m.h;
       var result = m.result;
-      if (result.loading) return h("div", { className: "wbml-state" }, "\u52A0\u8F7D\u4E2D\u2026");
+      if (result.loading) return h("div", { className: "wbml-state" }, "加载中…");
       if (result.error) return h(C.Notice, { h, kind: "error", text: result.error });
       if (opts.rowLayout === "conv" || opts.rowLayout === "conv-compact") {
         return h(
@@ -5342,11 +5342,11 @@ var require_parts = __commonJS({
       return h(
         "div",
         { className: "wbml-paging" },
-        button(m, "\u4E0A\u4E00\u9875", function() {
+        button(m, "上一页", function() {
           m.actions.changePage(m.tokens.slice(0, -1));
         }, !m.tokens.length),
-        h("span", null, "\u7B2C " + m.page + " \u9875"),
-        button(m, "\u4E0B\u4E00\u9875", function() {
+        h("span", null, "第 " + m.page + " 页"),
+        button(m, "下一页", function() {
           m.actions.changePage(m.tokens.concat(data.nextCursor));
         }, !data.hasMore)
       );
@@ -5377,14 +5377,14 @@ var require_parts = __commonJS({
       var html = picked.html;
       var files = picked.files;
       var hasText = picked.hasText;
-      if (state.loading && !html && !hasText) return h("div", { className: "wbml-state" }, "\u6B63\u6587\u4E0B\u8F7D\u4E2D\u2026");
+      if (state.loading && !html && !hasText) return h("div", { className: "wbml-state" }, "正文下载中…");
       if (state.error && !html && !hasText) {
         return h(
           "div",
           { className: "wbml-body-fail" },
-          "\u6B63\u6587\u4E0B\u8F7D\u5931\u8D25\uFF1A" + state.error,
+          "正文下载失败：" + state.error,
           // 失败多半是服务器声明的分段尺寸与真实字节不一致，重新同步会整段重抓并重新解析结构。
-          button(m, "\u91CD\u65B0\u540C\u6B65", function() {
+          button(m, "重新同步", function() {
             m.actions.loadBody(current, true, m.st.selected);
           })
         );
@@ -5402,7 +5402,7 @@ var require_parts = __commonJS({
           mailId: current.id,
           remoteDefault: m.prefs["images.remote"] !== false,
           mailTheme: m.prefs["display.mailTheme"]
-        }) : h("pre", { className: "wbml-body" }, data.body || current.body || "\u6B64\u90AE\u4EF6\u65E0\u6587\u5B57\u6B63\u6587"),
+        }) : h("pre", { className: "wbml-body" }, data.body || current.body || "此邮件无文字正文"),
         h(Attachments, {
           h,
           React: m.React,
@@ -5410,8 +5410,8 @@ var require_parts = __commonJS({
           localOnly: current.uid <= 0 || !current.uidValidity,
           items: files
         }),
-        data.truncated || current.bodyTruncated ? h("p", { className: "wbml-body-note" }, "\u6B63\u6587\u8F83\u957F\uFF0C\u5DF2\u622A\u65AD\u663E\u793A\u3002") : null,
-        current.uid > 0 ? button(m, "\u91CD\u65B0\u4E0B\u8F7D\u6B63\u6587", function() {
+        data.truncated || current.bodyTruncated ? h("p", { className: "wbml-body-note" }, "正文较长，已截断显示。") : null,
+        current.uid > 0 ? button(m, "重新下载正文", function() {
           m.actions.loadBody(current, true, ++m.st.selected);
         }) : null
       );
@@ -5531,7 +5531,7 @@ var require_parts = __commonJS({
       m.panels.push({
         id: "mail-folders",
         kind: "bottom",
-        title: "\u6587\u4EF6\u5939\u4E0E\u7B5B\u9009",
+        title: "文件夹与筛选",
         render: function(ctx) {
           return m.h("div", { className: "wbmlc-sheet" }, railNode(m, {
             onApplied: function() {
@@ -5558,7 +5558,7 @@ var require_parts = __commonJS({
               m.panels.pop("mail-menu");
               bulk.toggleSelect();
             }
-          }, iconLabel(h, GLYPHS2["square-check"], "\u9009\u62E9\u90AE\u4EF6")),
+          }, iconLabel(h, GLYPHS2["square-check"], "选择邮件")),
           h(C.Btn, {
             key: "refresh",
             h,
@@ -5566,7 +5566,7 @@ var require_parts = __commonJS({
               m.panels.pop("mail-menu");
               m.actions.reset();
             }
-          }, iconLabel(h, Refresh, "\u5237\u65B0\u672C\u5730\u5217\u8868"))
+          }, iconLabel(h, Refresh, "刷新本地列表"))
         ]));
       }
       return h("div", { className: "wbmlc-sheet wbmlc-menu" }, rows);
@@ -5575,7 +5575,7 @@ var require_parts = __commonJS({
       m.panels.push({
         id: "mail-menu",
         kind: "bottom",
-        title: m.bulk.selecting ? "\u6279\u91CF\u64CD\u4F5C" : "\u66F4\u591A",
+        title: m.bulk.selecting ? "批量操作" : "更多",
         render: function() {
           return menuSheet(m);
         }
@@ -5589,32 +5589,32 @@ var require_parts = __commonJS({
           h("button", {
             key: "exit",
             className: "wbmlc-icon",
-            "aria-label": "\u9000\u51FA\u9009\u62E9",
+            "aria-label": "退出选择",
             onClick: m.bulk.toggleSelect
-          }, "\xD7"),
+          }, "×"),
           h(
             "strong",
             { className: "wbmlc-title", key: "count" },
-            "\u5DF2\u9009 " + m.bulk.count + " \u5C01" + (m.bulk.offPage ? "\uFF08" + m.bulk.offPage + " \u5C01\u5728\u5176\u4ED6\u9875\uFF09" : "")
+            "已选 " + m.bulk.count + " 封" + (m.bulk.offPage ? "（" + m.bulk.offPage + " 封在其他页）" : "")
           ),
           h("button", {
             key: "more",
             className: "wbmlc-icon",
-            "aria-label": "\u6279\u91CF\u64CD\u4F5C",
+            "aria-label": "批量操作",
             onClick: function() {
               openMenu(m);
             }
-          }, "\u22EF")
+          }, "⋯")
         ]);
       }
-      var label = m.server ? "\u670D\u52A1\u5668\u641C\u7D22" : m.folder || (m.unified ? "\u7EDF\u4E00\u6536\u4EF6\u7BB1" : "\u5168\u90E8\u90AE\u4EF6");
-      if (opts.count && !m.result.loading && !m.result.error) label += " \xB7 " + m.items.length + " \u5C01";
+      var label = m.server ? "服务器搜索" : m.folder || (m.unified ? "统一收件箱" : "全部邮件");
+      if (opts.count && !m.result.loading && !m.result.error) label += " · " + m.items.length + " 封";
       return h("div", { className: "wbmlc-bar" }, [
         h("button", {
           key: "folders",
           className: "wbmlc-folder",
-          title: "\u6587\u4EF6\u5939\u4E0E\u7B5B\u9009",
-          "aria-label": "\u6587\u4EF6\u5939\u4E0E\u7B5B\u9009",
+          title: "文件夹与筛选",
+          "aria-label": "文件夹与筛选",
           onClick: function() {
             openFolders(m, false);
           }
@@ -5622,8 +5622,8 @@ var require_parts = __commonJS({
         h("button", {
           key: "search",
           className: "wbmlc-icon",
-          "aria-label": "\u641C\u7D22\u90AE\u4EF6",
-          title: "\u641C\u7D22\u90AE\u4EF6",
+          "aria-label": "搜索邮件",
+          title: "搜索邮件",
           onClick: function() {
             openFolders(m, true);
           }
@@ -5631,12 +5631,12 @@ var require_parts = __commonJS({
         h("button", {
           key: "more",
           className: "wbmlc-icon",
-          "aria-label": "\u66F4\u591A\u64CD\u4F5C",
-          title: "\u66F4\u591A",
+          "aria-label": "更多操作",
+          title: "更多",
           onClick: function() {
             openMenu(m);
           }
-        }, "\u22EF")
+        }, "⋯")
       ]);
     }
     function listScreen(m, opts) {
@@ -5674,15 +5674,15 @@ var require_parts = __commonJS({
           opts.back === false ? null : h("button", {
             key: "back",
             className: "wbmlc-icon",
-            "aria-label": "\u8FD4\u56DE\u5217\u8868",
+            "aria-label": "返回列表",
             onClick: m.actions.back
           }, h(GLYPHS2["arrow-left"], { size: 18, "aria-hidden": true })),
-          h("strong", { className: "wbmlc-title", key: "t" }, current.subject || "\u65E0\u4E3B\u9898")
+          h("strong", { className: "wbmlc-title", key: "t" }, current.subject || "无主题")
         ]),
         h("div", { className: "wbmlc-body", key: "body" }, h("div", { className: "wbml-state-box" }, detailNode(m, { compact: true }))),
         prev || next ? h("div", { className: "wbmlc-foot", key: "foot" }, [
-          button(m, "\u4E0A\u4E00\u5C01", prev),
-          button(m, "\u4E0B\u4E00\u5C01", next)
+          button(m, "上一封", prev),
+          button(m, "下一封", next)
         ]) : null
       ]);
     }
@@ -5693,30 +5693,30 @@ var require_parts = __commonJS({
           h("button", {
             key: "exit",
             className: "wbmlc-icon",
-            "aria-label": "\u9000\u51FA\u9009\u62E9",
+            "aria-label": "退出选择",
             onClick: m.bulk.toggleSelect
-          }, "\xD7"),
-          h("strong", { className: "wbmlc-title", key: "count" }, "\u5DF2\u9009 " + m.bulk.count + " \u5C01"),
+          }, "×"),
+          h("strong", { className: "wbmlc-title", key: "count" }, "已选 " + m.bulk.count + " 封"),
           h("div", { className: "wbmlc-bulk-actions", key: "acts" }, [
-            h("button", { key: "all", className: "wbmlc-textbtn", onClick: m.bulk.togglePage }, "\u5168\u9009"),
+            h("button", { key: "all", className: "wbmlc-textbtn", onClick: m.bulk.togglePage }, "全选"),
             h("button", {
               key: "archive",
               className: "wbmlc-textbtn",
               disabled: !m.bulk.archiveBox,
-              title: m.bulk.archiveBox ? "\u79FB\u5230 " + m.bulk.archiveBox : "\u6CA1\u6709\u53EF\u8BC6\u522B\u7684\u5F52\u6863\u6587\u4EF6\u5939",
+              title: m.bulk.archiveBox ? "移到 " + m.bulk.archiveBox : "没有可识别的归档文件夹",
               onClick: m.bulk.archiveSelected
-            }, "\u5F52\u6863"),
-            h("button", { key: "trash", className: "wbmlc-textbtn is-danger", onClick: m.bulk.trashSelected }, "\u5220\u9664")
+            }, "归档"),
+            h("button", { key: "trash", className: "wbmlc-textbtn is-danger", onClick: m.bulk.trashSelected }, "删除")
           ])
         ]);
       }
-      var label = m.server ? "\u670D\u52A1\u5668\u641C\u7D22" : m.folder || (m.unified ? "\u7EDF\u4E00\u6536\u4EF6\u7BB1" : "\u5168\u90E8\u90AE\u4EF6");
+      var label = m.server ? "服务器搜索" : m.folder || (m.unified ? "统一收件箱" : "全部邮件");
       return h("div", { className: "wbmlc-bar" }, [
         h("button", {
           key: "folders",
           className: "wbmlc-folder",
-          title: "\u6587\u4EF6\u5939\u4E0E\u7B5B\u9009",
-          "aria-label": "\u6587\u4EF6\u5939\u4E0E\u7B5B\u9009",
+          title: "文件夹与筛选",
+          "aria-label": "文件夹与筛选",
           onClick: function() {
             openFolders(m, false);
           }
@@ -5724,8 +5724,8 @@ var require_parts = __commonJS({
         h("button", {
           key: "search",
           className: "wbmlc-icon",
-          "aria-label": "\u641C\u7D22\u90AE\u4EF6",
-          title: "\u641C\u7D22\u90AE\u4EF6",
+          "aria-label": "搜索邮件",
+          title: "搜索邮件",
           onClick: function() {
             openFolders(m, true);
           }
@@ -5733,12 +5733,12 @@ var require_parts = __commonJS({
         h("button", {
           key: "more",
           className: "wbmlc-icon",
-          "aria-label": "\u66F4\u591A\u64CD\u4F5C",
-          title: "\u66F4\u591A",
+          "aria-label": "更多操作",
+          title: "更多",
           onClick: function() {
             openMenu(m);
           }
-        }, "\u22EF")
+        }, "⋯")
       ]);
     }
     function detailMenuItems(m) {
@@ -5747,7 +5747,7 @@ var require_parts = __commonJS({
       var items = [];
       items.push({
         key: "read",
-        label: Session.isUnread(current) ? "\u6807\u4E3A\u5DF2\u8BFB" : "\u6807\u4E3A\u672A\u8BFB",
+        label: Session.isUnread(current) ? "标为已读" : "标为未读",
         icon: function() {
           return h(GLYPHS2.mail, { size: 16 });
         },
@@ -5757,7 +5757,7 @@ var require_parts = __commonJS({
       });
       items.push({
         key: "star",
-        label: Conv.flaggedOf(current) ? "\u53D6\u6D88\u661F\u6807" : "\u661F\u6807",
+        label: Conv.flaggedOf(current) ? "取消星标" : "星标",
         icon: function() {
           return h(GLYPHS2.star, { size: 16 });
         },
@@ -5768,7 +5768,7 @@ var require_parts = __commonJS({
       if (m.archiveBox) {
         items.push({
           key: "archive",
-          label: "\u5F52\u6863",
+          label: "归档",
           icon: function() {
             return h(GLYPHS2["folder-input"], { size: 16 });
           },
@@ -5779,7 +5779,7 @@ var require_parts = __commonJS({
       }
       items.push({
         key: "move",
-        label: "\u79FB\u52A8\u5230\u6587\u4EF6\u5939\u2026",
+        label: "移动到文件夹…",
         icon: function() {
           return h(GLYPHS2.folder, { size: 16 });
         },
@@ -5829,28 +5829,28 @@ var require_parts = __commonJS({
           h("button", {
             key: "back",
             className: "wbmlc-icon",
-            "aria-label": "\u8FD4\u56DE\u5217\u8868",
+            "aria-label": "返回列表",
             onClick: m.actions.back
           }, h(GLYPHS2["arrow-left"], { size: 18, "aria-hidden": true })),
           h("strong", { className: "wbmlc-title wbmlc-detail-sender", key: "t" }, Session.sender(current)),
           h("button", {
             key: "star",
             className: "wbmlc-icon" + (Conv.flaggedOf(current) ? " is-on" : ""),
-            "aria-label": Conv.flaggedOf(current) ? "\u53D6\u6D88\u661F\u6807" : "\u661F\u6807",
+            "aria-label": Conv.flaggedOf(current) ? "取消星标" : "星标",
             "aria-pressed": Conv.flaggedOf(current) ? "true" : "false",
             onClick: function() {
               m.actions.star(current, !Conv.flaggedOf(current));
             }
-          }, GLYPHS2.star ? h(GLYPHS2.star, { size: 18 }) : "\u2605"),
+          }, GLYPHS2.star ? h(GLYPHS2.star, { size: 18 }) : "★"),
           h("button", {
             key: "more",
             className: "wbmlc-icon",
-            "aria-label": "\u66F4\u591A\u64CD\u4F5C",
+            "aria-label": "更多操作",
             onClick: function(event) {
               var r = event.currentTarget.getBoundingClientRect();
               setMenu({ x: r.right - 8, y: r.bottom + 8 });
             }
-          }, "\u22EF")
+          }, "⋯")
         ]),
         h(
           "div",
@@ -5860,10 +5860,10 @@ var require_parts = __commonJS({
         h("div", { className: "wbmlc-detail-actions", key: "foot" }, [
           h("button", { key: "reply", className: "wbmlc-reply", onClick: function() {
             openCompose(m, "reply");
-          } }, "\u56DE\u590D"),
+          } }, "回复"),
           h("button", { key: "forward", className: "wbmlc-reply is-quiet", onClick: function() {
             openCompose(m, "forward");
-          } }, "\u8F6C\u53D1")
+          } }, "转发")
         ]),
         menu ? h(QM.QuickMenu, {
           h,
@@ -5871,7 +5871,7 @@ var require_parts = __commonJS({
           x: menu.x,
           y: menu.y,
           width: 190,
-          label: "\u90AE\u4EF6\u64CD\u4F5C",
+          label: "邮件操作",
           items: detailMenuItems(m).map(function(item) {
             return Object.assign({}, item, {
               onSelect: function() {
@@ -5895,7 +5895,7 @@ var require_parts = __commonJS({
       m.panels.push({
         id,
         kind: "full",
-        title: CM.labels[mode] || "\u5199\u4FE1",
+        title: CM.labels[mode] || "写信",
         render: function() {
           return m.h(
             "div",
@@ -5912,7 +5912,7 @@ var require_parts = __commonJS({
               hideActions: true,
               onSent: function() {
                 m.panels.pop(id);
-                m.st.notice = { kind: "ok", text: "\u5DF2\u53D1\u9001" };
+                m.st.notice = { kind: "ok", text: "已发送" };
                 m.actions.refreshList();
               }
             })
@@ -5965,7 +5965,7 @@ var require_messages = __commonJS({
         "div",
         { className: "wbml-shell wbml-shell-wide wbml-page is-split wb-fill", "data-wb-layout": "wide" },
         // 页内不再重复渲染「邮件」大标题：宿主顶栏已有视图名，这里只保留一个可访问名。
-        h("h2", { className: "wbml-sr-only" }, "\u90AE\u4EF6"),
+        h("h2", { className: "wbml-sr-only" }, "邮件"),
         P.notices(m),
         h(
           "div",
@@ -6002,7 +6002,7 @@ var require_mid = __commonJS({
           className: "wbml-shell wbml-shell-mid wbml-page is-split wb-fill",
           "data-wb-layout": "mid"
         },
-        h("h2", { className: "sr-only" }, "\u90AE\u4EF6"),
+        h("h2", { className: "sr-only" }, "邮件"),
         P.notices(m),
         h(
           "div",
@@ -6025,8 +6025,8 @@ var require_mid = __commonJS({
             "div",
             { className: "wbml-mid-detail" },
             m.current ? P.detailScreen(m, { layout: "mid", back: false }) : h("div", { className: "wbmlc-detail-empty" }, [
-              h("strong", { key: "t" }, "\u9009\u4E00\u5C01\u90AE\u4EF6"),
-              h("span", { key: "s" }, "\u9605\u8BFB\u4E0E\u672C\u5C01\u64CD\u4F5C\u90FD\u5728\u8FD9\u91CC")
+              h("strong", { key: "t" }, "选一封邮件"),
+              h("span", { key: "s" }, "阅读与本封操作都在这里")
             ])
           )
         )
@@ -6056,7 +6056,7 @@ var require_compact = __commonJS({
             { className: "wbmlc-split-body" },
             h(
               "section",
-              { className: "wbmlc-listcol", "aria-label": "\u90AE\u4EF6\u5217\u8868" },
+              { className: "wbmlc-listcol", "aria-label": "邮件列表" },
               P.narrowBar(m),
               h(
                 "div",
@@ -6076,10 +6076,10 @@ var require_compact = __commonJS({
             ),
             h(
               "section",
-              { className: "wbmlc-detailcol", "aria-label": "\u90AE\u4EF6\u8BE6\u60C5" },
+              { className: "wbmlc-detailcol", "aria-label": "邮件详情" },
               m.current ? P.detailScreen(m, { layout: "compact", back: false }) : h("div", { className: "wbmlc-detail-empty" }, [
-                h("strong", { key: "t" }, "\u9009\u4E00\u5C01\u90AE\u4EF6"),
-                h("span", { key: "s" }, "\u5DE6\u4FA7\u5217\u8868\u70B9\u9009\u540E\u5728\u8FD9\u91CC\u9605\u8BFB")
+                h("strong", { key: "t" }, "选一封邮件"),
+                h("span", { key: "s" }, "左侧列表点选后在这里阅读")
               ])
             )
           )
@@ -6149,7 +6149,7 @@ var require_compose_mid = __commonJS({
           h(
             "div",
             { className: "wbmlc-bar", key: "bar" },
-            h("strong", { className: "wbmlc-title" }, "\u5199\u4FE1")
+            h("strong", { className: "wbmlc-title" }, "写信")
           ),
           h(
             "div",
@@ -6165,7 +6165,7 @@ var require_compose_mid = __commonJS({
                 CP.draftPicker(c),
                 CP.editorNode(c, { footerStore: store, hideActions: true })
               ),
-              h("aside", { className: "wbml-compose-midlog", "aria-label": "\u6295\u9012\u8BB0\u5F55" }, CP.logNode(c, void 0, { open: true }))
+              h("aside", { className: "wbml-compose-midlog", "aria-label": "投递记录" }, CP.logNode(c, void 0, { open: true }))
             )
           ),
           h(
@@ -6242,7 +6242,7 @@ var require_compose_narrow = __commonJS({
           h(
             "div",
             { className: "wbmlc-bar", key: "bar" },
-            h("strong", { className: "wbmlc-title" }, "\u5199\u4FE1")
+            h("strong", { className: "wbmlc-title" }, "写信")
           ),
           h(
             "div",
@@ -6366,8 +6366,8 @@ var require_vault_gate = __commonJS({
           id,
           autoComplete,
           disabled: busy,
-          showLabel: t(lang, "\u663E\u793A\u660E\u6587", "Show plain text"),
-          hideLabel: t(lang, "\u9690\u85CF\u660E\u6587", "Hide plain text")
+          showLabel: t(lang, "显示明文", "Show plain text"),
+          hideLabel: t(lang, "隐藏明文", "Hide plain text")
         });
       }
       var body;
@@ -6375,33 +6375,33 @@ var require_vault_gate = __commonJS({
         body = h(
           "div",
           { className: "wbml-gate" },
-          h("div", { className: "wbml-gate-title" }, t(lang, "\u4FDD\u9669\u7BB1\u63D2\u4EF6\u672A\u5B89\u88C5", "Vault plugin is not installed")),
+          h("div", { className: "wbml-gate-title" }, t(lang, "保险箱插件未安装", "Vault plugin is not installed")),
           h(
             "p",
             { className: "wbml-gate-text" },
             t(
               lang,
-              "\u90AE\u4EF6\u6388\u6743\u7801\u53EA\u80FD\u4FDD\u5B58\u5728\u4FDD\u9669\u7BB1\u91CC\u3002\u5148\u5B89\u88C5\u5E76\u521D\u59CB\u5316\u300C\u51ED\u636E\u4FDD\u9669\u7BB1\u300D\u63D2\u4EF6\uFF0C\u518D\u56DE\u5230\u672C\u9875\u9009\u62E9\u51ED\u636E\u3002",
+              "邮件授权码只能保存在保险箱里。先安装并初始化「凭据保险箱」插件，再回到本页选择凭据。",
               "Mail credentials can only live in the vault. Install and initialise the Vault plugin, then come back and pick one."
             )
           ),
           h(
             "button",
             { type: "button", className: "wbml-btn", onClick: props.onRetry },
-            t(lang, "\u91CD\u65B0\u68C0\u6D4B", "Check again")
+            t(lang, "重新检测", "Check again")
           )
         );
       } else if (vault === "init") {
         body = h(
           "div",
           { className: "wbml-gate" },
-          h("div", { className: "wbml-gate-title" }, t(lang, "\u4FDD\u9669\u7BB1\u8FD8\u6CA1\u6709\u4E3B\u53E3\u4EE4", "The vault has no master password yet")),
+          h("div", { className: "wbml-gate-title" }, t(lang, "保险箱还没有主口令", "The vault has no master password yet")),
           h(
             "p",
             { className: "wbml-gate-text" },
             t(
               lang,
-              "\u8BBE\u7F6E\u4E00\u4E2A\u4E3B\u53E3\u4EE4\uFF08\u81F3\u5C11 12 \u4F4D\uFF09\uFF0C\u7528\u4E8E\u52A0\u5BC6\u8FD9\u53F0\u673A\u5668\u4E0A\u7684\u6240\u6709\u51ED\u636E\u3002\u8BBE\u7F6E\u540E\u4E0D\u80FD\u627E\u56DE\uFF0C\u8BF7\u8BB0\u7262\u3002",
+              "设置一个主口令（至少 12 位），用于加密这台机器上的所有凭据。设置后不能找回，请记牢。",
               "Set a master password (12+ characters) that encrypts every credential on this machine. It cannot be recovered, so keep it safe."
             )
           ),
@@ -6410,20 +6410,20 @@ var require_vault_gate = __commonJS({
           h(
             "button",
             { type: "button", className: "wbml-btn primary", disabled: busy, onClick: props.onSubmit },
-            busy ? t(lang, "\u5904\u7406\u4E2D\u2026", "Working\u2026") : t(lang, "\u521D\u59CB\u5316\u4FDD\u9669\u7BB1\u5E76\u7EE7\u7EED", "Initialize vault and continue")
+            busy ? t(lang, "处理中…", "Working…") : t(lang, "初始化保险箱并继续", "Initialize vault and continue")
           )
         );
       } else {
         body = h(
           "div",
           { className: "wbml-gate" },
-          h("div", { className: "wbml-gate-title" }, t(lang, "\u4FDD\u9669\u7BB1\u5DF2\u9501\u5B9A", "The vault is locked")),
-          h("p", { className: "wbml-gate-text" }, t(lang, "\u8F93\u5165\u4E3B\u53E3\u4EE4\u89E3\u9501\u540E\u5373\u53EF\u4FDD\u5B58\u8D26\u6237\u3002", "Unlock with your master password to save the account.")),
+          h("div", { className: "wbml-gate-title" }, t(lang, "保险箱已锁定", "The vault is locked")),
+          h("p", { className: "wbml-gate-text" }, t(lang, "输入主口令解锁后即可保存账户。", "Unlock with your master password to save the account.")),
           h("div", { className: "wbml-gate-row" }, secret(props.pass, props.onPass, props.showPass, props.onTogglePass, "wbml-vault-pass", "current-password")),
           h(
             "button",
             { type: "button", className: "wbml-btn primary", disabled: busy, onClick: props.onSubmit },
-            busy ? t(lang, "\u89E3\u9501\u4E2D\u2026", "Unlocking\u2026") : t(lang, "\u89E3\u9501\u5E76\u7EE7\u7EED", "Unlock and continue")
+            busy ? t(lang, "解锁中…", "Unlocking…") : t(lang, "解锁并继续", "Unlock and continue")
           )
         );
       }
@@ -6436,12 +6436,12 @@ var require_vault_gate = __commonJS({
 var require_filter_checklist = __commonJS({
   "wb-shared:filter-checklist"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Afilter-checklist \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：filter-checklist 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "filter-checklist")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 filter-checklist\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 filter-checklist，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["filter-checklist"];
@@ -6556,7 +6556,7 @@ var require_set_picker = __commonJS({
       }, [open]);
       var picked = knownS[0][value] || null;
       var missing = !!value && !picked && !loadS[0];
-      var label = !value ? t(lang, "\u9009\u62E9\u96C6\u5408\uFF08\u542B\u8D26\u53F7\u51ED\u636E\uFF09", "Choose a set with an account") : picked ? picked.name + (picked.secretCount ? " \xB7 " + picked.secretCount + " \u6761\u51ED\u636E" : "") : t(lang, "\u96C6\u5408 " + value.slice(0, 8), "Set " + value.slice(0, 8));
+      var label = !value ? t(lang, "选择集合（含账号凭据）", "Choose a set with an account") : picked ? picked.name + (picked.secretCount ? " · " + picked.secretCount + " 条凭据" : "") : t(lang, "集合 " + value.slice(0, 8), "Set " + value.slice(0, 8));
       if (vault === "missing") {
         return h(
           "div",
@@ -6566,7 +6566,7 @@ var require_set_picker = __commonJS({
             { className: "wbml-picker-note", role: "status" },
             t(
               lang,
-              "\u6CA1\u6709\u68C0\u6D4B\u5230\u51ED\u636E\u4FDD\u9669\u7BB1\uFF0C\u65E0\u6CD5\u9009\u62E9\u96C6\u5408\u3002\u5B89\u88C5\u5E76\u521D\u59CB\u5316\u4FDD\u9669\u7BB1\u540E\u5237\u65B0\u672C\u9875\u3002",
+              "没有检测到凭据保险箱，无法选择集合。安装并初始化保险箱后刷新本页。",
               "No vault plugin detected. Install and initialise the vault, then reload."
             )
           )
@@ -6576,7 +6576,7 @@ var require_set_picker = __commonJS({
         return h(
           "div",
           { className: "wbml-picker" },
-          h("div", { className: "wbml-picker-note", role: "status" }, t(lang, "\u6B63\u5728\u68C0\u67E5\u4FDD\u9669\u7BB1\u72B6\u6001\u2026", "Checking the vault\u2026"))
+          h("div", { className: "wbml-picker-note", role: "status" }, t(lang, "正在检查保险箱状态…", "Checking the vault…"))
         );
       }
       function pick(id) {
@@ -6591,7 +6591,7 @@ var require_set_picker = __commonJS({
         var host = typeof window !== "undefined" ? window.__WB_HOST__ : null;
         if (host && typeof host.navigateAddon === "function") host.navigateAddon("wb-addon-vault");
       }
-      var emptyText = qS[0] ? t(lang, "\u6CA1\u6709\u5339\u914D\u7684\u8D26\u53F7\u96C6\u5408", "No matching account set") : t(lang, "\u8FD8\u6CA1\u6709\u8D26\u53F7\u96C6\u5408", "No account sets yet");
+      var emptyText = qS[0] ? t(lang, "没有匹配的账号集合", "No matching account set") : t(lang, "还没有账号集合", "No account sets yet");
       return h(
         "div",
         { className: "wbml-picker", ref: boxRef },
@@ -6608,20 +6608,20 @@ var require_set_picker = __commonJS({
             }
           },
           h("span", { className: "wbml-picker-label" }, label),
-          h("span", { className: "wbml-picker-caret", "aria-hidden": "true" }, "\u25BE")
+          h("span", { className: "wbml-picker-caret", "aria-hidden": "true" }, "▾")
         ),
         missing ? h(
           "p",
           { className: "wbml-picker-warn" },
-          t(lang, "\u539F\u8D26\u53F7\u96C6\u5408\u5DF2\u5931\u6548\uFF0C\u8BF7\u91CD\u65B0\u9009\u62E9", "The bound account set is gone \u2014 pick another one")
+          t(lang, "原账号集合已失效，请重新选择", "The bound account set is gone — pick another one")
         ) : null,
         open ? h(
           "div",
-          { className: "wbml-picker-panel", role: "listbox", "aria-label": t(lang, "\u9009\u62E9\u96C6\u5408\uFF08\u542B\u8D26\u53F7\u51ED\u636E\uFF09", "Choose a set with an account") },
+          { className: "wbml-picker-panel", role: "listbox", "aria-label": t(lang, "选择集合（含账号凭据）", "Choose a set with an account") },
           h(FilterChecklist, {
             mode: "single",
             items: rows.map(function(x) {
-              return { id: x.id, name: x.name, meta: t(lang, x.secretCount + " \u6761\u51ED\u636E", x.secretCount + " credentials") };
+              return { id: x.id, name: x.name, meta: t(lang, x.secretCount + " 条凭据", x.secretCount + " credentials") };
             }),
             selected: value ? [value] : [],
             onPick: pick,
@@ -6629,25 +6629,25 @@ var require_set_picker = __commonJS({
             onQuery: function(v) {
               qS[1](v);
             },
-            title: t(lang, "\u51ED\u636E\u96C6\u5408", "Credential sets"),
+            title: t(lang, "凭据集合", "Credential sets"),
             total: rows.length,
-            searchPlaceholder: t(lang, "\u641C\u7D22\u96C6\u5408\u540D", "Search set name"),
-            groupLabel: t(lang, "\u51ED\u636E\u96C6\u5408", "Credential sets"),
+            searchPlaceholder: t(lang, "搜索集合名", "Search set name"),
+            groupLabel: t(lang, "凭据集合", "Credential sets"),
             loading: loadS[0],
             emptyText,
-            noMatchText: t(lang, "\u6CA1\u6709\u5339\u914D\u7684\u96C6\u5408", "No matching set"),
-            loadingText: t(lang, "\u52A0\u8F7D\u4E2D\u2026", "Loading\u2026"),
+            noMatchText: t(lang, "没有匹配的集合", "No matching set"),
+            loadingText: t(lang, "加载中…", "Loading…"),
             disabled
           }),
           errS[0] ? h(C.Notice, { h, kind: "error", text: errS[0] }) : null,
           !rows.length && !loadS[0] ? h(
             "div",
             { className: "wbml-picker-empty" },
-            h("span", null, t(lang, "\u8FD8\u6CA1\u6709\u96C6\u5408\uFF0C\u53BB\u4FDD\u9669\u7BB1\u65B0\u5EFA\u4E00\u4E2A\u5E76\u653E\u5165\u4E00\u6761\u300C\u8D26\u53F7\u300D\u7C7B\u578B\u7684\u51ED\u636E", "No sets yet \u2014 create one in the vault and add an account credential")),
+            h("span", null, t(lang, "还没有集合，去保险箱新建一个并放入一条「账号」类型的凭据", "No sets yet — create one in the vault and add an account credential")),
             h(
               "button",
               { type: "button", className: "wbml-btn", onClick: goVault },
-              t(lang, "\u53BB\u4FDD\u9669\u7BB1", "Open vault")
+              t(lang, "去保险箱", "Open vault")
             )
           ) : null
         ) : null
@@ -6663,13 +6663,13 @@ var require_secret_picker = __commonJS({
     var FilterChecklist = require_filter_checklist();
     var PAGE = 20;
     var KIND_LABEL = {
-      password: "\u5BC6\u7801",
-      phone: "\u624B\u673A\u53F7",
-      id_card: "\u8EAB\u4EFD\u8BC1\u53F7",
+      password: "密码",
+      phone: "手机号",
+      id_card: "身份证号",
       token: "Token | Key",
-      app_password: "\u6388\u6743\u7801",
-      text: "\u6587\u672C",
-      other: "\u5176\u5B83"
+      app_password: "授权码",
+      text: "文本",
+      other: "其它"
     };
     var KIND_LABEL_EN = {
       password: "Password",
@@ -6685,7 +6685,7 @@ var require_secret_picker = __commonJS({
     }
     function kindText(lang, kind) {
       var map = lang === "en" ? KIND_LABEL_EN : KIND_LABEL;
-      return map[kind] || kind || t(lang, "\u51ED\u636E", "Credential");
+      return map[kind] || kind || t(lang, "凭据", "Credential");
     }
     function metaOf(item) {
       var m = item && item.meta;
@@ -6811,7 +6811,7 @@ var require_secret_picker = __commonJS({
       var known = knownS[0];
       var picked = known[value] || null;
       var missing = !!value && !picked && !loadS[0];
-      var label = !value ? accountSetId ? t(lang, "\u9009\u62E9\u96C6\u5408\u91CC\u7684\u6388\u6743\u7801", "Choose a credential in this set") : t(lang, "\u9009\u62E9\u4FDD\u9669\u7BB1\u51ED\u636E", "Choose a vault credential") : picked ? picked.name + " \xB7 " + kindText(lang, picked.kind) : t(lang, "\u51ED\u636E " + value.slice(0, 8), "Credential " + value.slice(0, 8));
+      var label = !value ? accountSetId ? t(lang, "选择集合里的授权码", "Choose a credential in this set") : t(lang, "选择保险箱凭据", "Choose a vault credential") : picked ? picked.name + " · " + kindText(lang, picked.kind) : t(lang, "凭据 " + value.slice(0, 8), "Credential " + value.slice(0, 8));
       if (vault === "missing") {
         return h(
           "div",
@@ -6821,7 +6821,7 @@ var require_secret_picker = __commonJS({
             { className: "wbml-picker-note", role: "status" },
             t(
               lang,
-              "\u6CA1\u6709\u68C0\u6D4B\u5230\u51ED\u636E\u4FDD\u9669\u7BB1\uFF0C\u65E0\u6CD5\u9009\u62E9\u51ED\u636E\u3002\u5B89\u88C5\u5E76\u521D\u59CB\u5316\u4FDD\u9669\u7BB1\u540E\u5237\u65B0\u672C\u9875\u3002",
+              "没有检测到凭据保险箱，无法选择凭据。安装并初始化保险箱后刷新本页。",
               "No vault plugin detected. Install and initialise the vault, then reload."
             )
           )
@@ -6834,10 +6834,10 @@ var require_secret_picker = __commonJS({
           h(
             "div",
             { className: "wbml-picker-note", role: "status" },
-            vault === "loading" ? t(lang, "\u6B63\u5728\u68C0\u67E5\u4FDD\u9669\u7BB1\u72B6\u6001\u2026", "Checking the vault\u2026") : t(
+            vault === "loading" ? t(lang, "正在检查保险箱状态…", "Checking the vault…") : t(
               lang,
-              "\u4FDD\u9669\u7BB1\u5DF2\u9501\u5B9A\u6216\u672A\u521D\u59CB\u5316\uFF0C\u5148\u5728\u90A3\u91CC\u5EFA\u597D\u51ED\u636E\uFF1B\u89E3\u9501\u540E\u5373\u53EF\u5728\u8FD9\u91CC\u9009\u62E9\u3002",
-              "The vault is locked or uninitialised \u2014 create the credential there first, then unlock to pick it."
+              "保险箱已锁定或未初始化，先在那里建好凭据；解锁后即可在这里选择。",
+              "The vault is locked or uninitialised — create the credential there first, then unlock to pick it."
             )
           )
         );
@@ -6871,21 +6871,21 @@ var require_secret_picker = __commonJS({
             }
           },
           h("span", { className: "wbml-picker-label" }, label),
-          h("span", { className: "wbml-picker-caret", "aria-hidden": "true" }, "\u25BE")
+          h("span", { className: "wbml-picker-caret", "aria-hidden": "true" }, "▾")
         ),
         missing ? h(
           "p",
           { className: "wbml-picker-warn" },
-          t(lang, "\u539F\u51ED\u636E\u5DF2\u5931\u6548\uFF0C\u8BF7\u91CD\u65B0\u9009\u62E9", "The bound credential is gone \u2014 pick another one")
+          t(lang, "原凭据已失效，请重新选择", "The bound credential is gone — pick another one")
         ) : null,
         open ? h(
           "div",
-          { className: "wbml-picker-panel", role: "dialog", "aria-label": t(lang, "\u9009\u62E9\u51ED\u636E", "Choose a credential") },
+          { className: "wbml-picker-panel", role: "dialog", "aria-label": t(lang, "选择凭据", "Choose a credential") },
           h(FilterChecklist, {
             mode: "single",
             items: shown.map(function(x) {
               var sub = metaOf(x);
-              return { id: x.id, name: x.name, meta: kindText(lang, x.kind) + (sub ? " \xB7 " + sub : "") };
+              return { id: x.id, name: x.name, meta: kindText(lang, x.kind) + (sub ? " · " + sub : "") };
             }),
             selected: value ? [value] : [],
             onPick: pick,
@@ -6893,19 +6893,19 @@ var require_secret_picker = __commonJS({
             onQuery: function(v) {
               qS[1](v);
             },
-            title: t(lang, "\u4FDD\u9669\u7BB1\u51ED\u636E", "Vault credentials"),
+            title: t(lang, "保险箱凭据", "Vault credentials"),
             total: rows.length,
-            searchPlaceholder: t(lang, "\u641C\u7D22\u51ED\u636E\u540D\u79F0\u6216\u5907\u6CE8", "Search by name or note"),
-            groupLabel: t(lang, "\u4FDD\u9669\u7BB1\u51ED\u636E", "Vault credentials"),
+            searchPlaceholder: t(lang, "搜索凭据名称或备注", "Search by name or note"),
+            groupLabel: t(lang, "保险箱凭据", "Vault credentials"),
             loading: loadS[0],
             hasMore,
             onLoadMore: function() {
               pageS[1](pageS[0] + 1);
             },
-            emptyText: accountSetId ? t(lang, "\u8FD9\u4E2A\u8D26\u53F7\u96C6\u5408\u91CC\u8FD8\u6CA1\u6709\u51ED\u636E", "This account set has no credentials yet") : t(lang, "\u8FD8\u6CA1\u6709\u51ED\u636E", "No credentials yet"),
-            noMatchText: t(lang, "\u6CA1\u6709\u5339\u914D\u7684\u51ED\u636E", "No matching credential"),
-            noMoreText: rows.length > PAGE ? t(lang, "\u6CA1\u6709\u66F4\u591A", "No more") : "",
-            loadingText: t(lang, "\u52A0\u8F7D\u4E2D\u2026", "Loading\u2026"),
+            emptyText: accountSetId ? t(lang, "这个账号集合里还没有凭据", "This account set has no credentials yet") : t(lang, "还没有凭据", "No credentials yet"),
+            noMatchText: t(lang, "没有匹配的凭据", "No matching credential"),
+            noMoreText: rows.length > PAGE ? t(lang, "没有更多", "No more") : "",
+            loadingText: t(lang, "加载中…", "Loading…"),
             disabled
           }),
           errS[0] ? h(C.Notice, { h, kind: "error", text: errS[0] }) : null,
@@ -6914,18 +6914,18 @@ var require_secret_picker = __commonJS({
             { className: "wbml-picker-foot" },
             t(
               lang,
-              "\u5DF2\u52A0\u8F7D " + shown.length + " / \u5171 " + rows.length,
+              "已加载 " + shown.length + " / 共 " + rows.length,
               "Loaded " + shown.length + " of " + rows.length
             )
           ) : null,
           noRows && !qS[0] && !accountSetId ? h(
             "div",
             { className: "wbml-picker-empty" },
-            h("span", null, t(lang, "\u8FD8\u6CA1\u6709\u51ED\u636E\uFF0C\u53BB\u4FDD\u9669\u7BB1\u65B0\u5EFA", "No credentials yet \u2014 create one in the vault")),
+            h("span", null, t(lang, "还没有凭据，去保险箱新建", "No credentials yet — create one in the vault")),
             h(
               "button",
               { type: "button", className: "wbml-btn", onClick: goVault },
-              t(lang, "\u53BB\u4FDD\u9669\u7BB1", "Open vault")
+              t(lang, "去保险箱", "Open vault")
             )
           ) : null
         ) : null
@@ -6975,35 +6975,35 @@ var init_probe_error = __esm({
     DNS_CODE = /* @__PURE__ */ new Set(["ENOTFOUND", "EAI_AGAIN", "EAI_FAIL"]);
     ERROR_TEXT = {
       auth: {
-        zh: "\u8D26\u53F7\u6216\u6388\u6743\u7801\u4E0D\u5BF9\u3002QQ/\u7F51\u6613/Gmail/iCloud \u9700\u8981\u300C\u6388\u6743\u7801\u300D\uFF0C\u4E0D\u662F\u7F51\u9875\u767B\u5F55\u5BC6\u7801\u3002",
+        zh: "账号或授权码不对。QQ/网易/Gmail/iCloud 需要「授权码」，不是网页登录密码。",
         en: "Wrong account or password. QQ/NetEase/Gmail/iCloud need an app password, not your web login password."
       },
       dns: {
-        zh: "\u670D\u52A1\u5668\u5730\u5740\u89E3\u6790\u5931\u8D25\uFF0C\u68C0\u67E5\u4E3B\u673A\u540D\u662F\u5426\u5199\u9519\uFF08\u4F8B\u5982 imap.qq.com\uFF09\u3002",
+        zh: "服务器地址解析失败，检查主机名是否写错（例如 imap.qq.com）。",
         en: "Host name could not be resolved; check the server address (for example imap.qq.com)."
       },
       refused: {
-        zh: "\u7AEF\u53E3\u6CA1\u6709\u54CD\u5E94\uFF0C\u68C0\u67E5\u7AEF\u53E3\u53F7\u4E0E\u670D\u52A1\u5668\u662F\u5426\u7981\u7528\u4E86\u8BE5\u534F\u8BAE\u3002",
+        zh: "端口没有响应，检查端口号与服务器是否禁用了该协议。",
         en: "The port did not answer; check the port number and whether the server disables that protocol."
       },
       timeout: {
-        zh: "\u8FDE\u63A5\u8D85\u65F6\uFF0C\u53EF\u80FD\u662F\u7F51\u7EDC\u6216\u9632\u706B\u5899\u62E6\u622A\u4E86 993/465/587 \u7AEF\u53E3\u3002",
+        zh: "连接超时，可能是网络或防火墙拦截了 993/465/587 端口。",
         en: "Connection timed out; the network or firewall may block ports 993/465/587."
       },
       tls: {
-        zh: "TLS \u63E1\u624B\u5931\u8D25\uFF0C\u68C0\u67E5\u7AEF\u53E3\u4E0E\u52A0\u5BC6\u65B9\u5F0F\u662F\u5426\u5339\u914D\uFF08993 \u7528 SSL/TLS\uFF0C587 \u7528 STARTTLS\uFF09\u3002",
+        zh: "TLS 握手失败，检查端口与加密方式是否匹配（993 用 SSL/TLS，587 用 STARTTLS）。",
         en: "TLS handshake failed; check that port and encryption match (993 uses SSL/TLS, 587 uses STARTTLS)."
       },
       starttls: {
-        zh: "\u670D\u52A1\u5668\u4E0D\u652F\u6301 STARTTLS\uFF0C\u8BF7\u6539\u7528 993/465 \u7684\u9690\u5F0F TLS \u7AEF\u53E3\u3002",
+        zh: "服务器不支持 STARTTLS，请改用 993/465 的隐式 TLS 端口。",
         en: "The server does not support STARTTLS; use an implicit-TLS port such as 993 or 465."
       },
       eframe: {
-        zh: "\u670D\u52A1\u5668\u8FD4\u56DE\u7684\u6B63\u6587\u5C3A\u5BF8\u4E0E\u5B83\u58F0\u660E\u7684\u7ED3\u6784\u4E0D\u4E00\u81F4\uFF0C\u8FD9\u5C01\u90AE\u4EF6\u9700\u8981\u91CD\u65B0\u540C\u6B65\u4E00\u6B21\u3002",
+        zh: "服务器返回的正文尺寸与它声明的结构不一致，这封邮件需要重新同步一次。",
         en: "The server returned body bytes that do not match the declared structure; re-sync this mail."
       },
       unknown: {
-        zh: "\u8FDE\u63A5\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u670D\u52A1\u5668\u5730\u5740\u3001\u7AEF\u53E3\u4E0E\u6388\u6743\u7801\u3002",
+        zh: "连接失败，请检查服务器地址、端口与授权码。",
         en: "Connection failed; check the server address, port and app password."
       }
     };
@@ -7021,7 +7021,7 @@ var require_provider_chips = __commonJS({
       var arr = props.providers && props.providers.providers || [];
       return h(
         "div",
-        { className: "wbml-chips", role: "radiogroup", "aria-label": lang === "en" ? "Mail provider" : "\u90AE\u7BB1\u670D\u52A1\u5546" },
+        { className: "wbml-chips", role: "radiogroup", "aria-label": lang === "en" ? "Mail provider" : "邮箱服务商" },
         arr.map(function(p) {
           var on = p.id === props.value;
           return h(
@@ -7222,17 +7222,17 @@ var require_account_form = __commonJS({
         });
       }
       function validate() {
-        if (!String(f.accountSetId || "").trim()) return t(lang, "\u8BF7\u5148\u9009\u62E9\u4FDD\u9669\u7BB1\u91CC\u7684\u96C6\u5408\uFF08\u91CC\u9762\u8981\u6709\u300C\u8D26\u53F7\u300D\u7C7B\u578B\u7684\u51ED\u636E\uFF09", "Pick a vault set that holds an account credential first");
-        if (!/^\S+@\S+\.\S+$/.test(String(f.email || "").trim())) return t(lang, "\u6240\u9009\u96C6\u5408\u6CA1\u6709\u53EF\u7528\u7684\u90AE\u7BB1\u8D26\u53F7\uFF0C\u8BF7\u786E\u8BA4\u96C6\u5408\u91CC\u6709\u7C7B\u578B\u4E3A\u300C\u8D26\u53F7\u300D\u7684\u51ED\u636E\u4E14\u5185\u5BB9\u50CF\u90AE\u7BB1", "The selected set has no usable email account");
-        if (!String(f.name || "").trim()) return t(lang, "\u8BF7\u586B\u5199\u8D26\u6237\u540D\u79F0", "Enter an account name");
-        if (!String(f.imapHost || "").trim()) return t(lang, "\u8BF7\u586B\u5199 IMAP \u670D\u52A1\u5668", "Enter the IMAP server");
+        if (!String(f.accountSetId || "").trim()) return t(lang, "请先选择保险箱里的集合（里面要有「账号」类型的凭据）", "Pick a vault set that holds an account credential first");
+        if (!/^\S+@\S+\.\S+$/.test(String(f.email || "").trim())) return t(lang, "所选集合没有可用的邮箱账号，请确认集合里有类型为「账号」的凭据且内容像邮箱", "The selected set has no usable email account");
+        if (!String(f.name || "").trim()) return t(lang, "请填写账户名称", "Enter an account name");
+        if (!String(f.imapHost || "").trim()) return t(lang, "请填写 IMAP 服务器", "Enter the IMAP server");
         if (!String(f.secretId || "").trim()) {
-          return t(lang, "\u8BF7\u5148\u5728\u4FDD\u9669\u7BB1\u65B0\u5EFA\u5E76\u9009\u62E9\u51ED\u636E", "Create a credential in the vault and pick it here");
+          return t(lang, "请先在保险箱新建并选择凭据", "Create a credential in the vault and pick it here");
         }
         var ports = [f.imapPort, f.smtpPort];
         for (var i = 0; i < ports.length; i += 1) {
           var n = Number(ports[i]);
-          if (!(n >= 1 && n <= 65535)) return t(lang, "\u7AEF\u53E3\u9700\u5728 1\u201365535 \u4E4B\u95F4", "Port must be between 1 and 65535");
+          if (!(n >= 1 && n <= 65535)) return t(lang, "端口需在 1–65535 之间", "Port must be between 1 and 65535");
         }
         return "";
       }
@@ -7255,7 +7255,7 @@ var require_account_form = __commonJS({
         var step = editing ? C.call(api, "mail.accountUpdate", Object.assign({ id: editing.id }, payload)) : C.call(api, "mail.accountCreate", payload);
         step.then(function() {
           setBusy("save", false);
-          setNotice(t(lang, "\u5DF2\u4FDD\u5B58", "Saved"));
+          setNotice(t(lang, "已保存", "Saved"));
           if (props.onSaved) props.onSaved();
         }).catch(function(e) {
           setBusy("save", false);
@@ -7264,7 +7264,7 @@ var require_account_form = __commonJS({
       }
       function submit() {
         if (!portOk()) {
-          setErr(t(lang, "\u7AEF\u53E3\u9700\u5728 1\u201365535 \u4E4B\u95F4", "Port must be between 1 and 65535"));
+          setErr(t(lang, "端口需在 1–65535 之间", "Port must be between 1 and 65535"));
           return;
         }
         var msg = validate();
@@ -7284,11 +7284,11 @@ var require_account_form = __commonJS({
       function onVaultSubmit() {
         var p = passS[0];
         if (!p) {
-          vaultErrS[1](t(lang, "\u8BF7\u8F93\u5165\u4E3B\u53E3\u4EE4", "Enter the master password"));
+          vaultErrS[1](t(lang, "请输入主口令", "Enter the master password"));
           return;
         }
         if (vault === "init" && p !== pass2S[0]) {
-          vaultErrS[1](t(lang, "\u4E24\u6B21\u8F93\u5165\u7684\u4E3B\u53E3\u4EE4\u4E0D\u4E00\u81F4", "The two passwords do not match"));
+          vaultErrS[1](t(lang, "两次输入的主口令不一致", "The two passwords do not match"));
           return;
         }
         vaultErrS[1]("");
@@ -7310,7 +7310,7 @@ var require_account_form = __commonJS({
       }
       function runProbe() {
         if (!portOk()) {
-          setErr(t(lang, "\u7AEF\u53E3\u9700\u5728 1\u201365535 \u4E4B\u95F4", "Port must be between 1 and 65535"));
+          setErr(t(lang, "端口需在 1–65535 之间", "Port must be between 1 and 65535"));
           return;
         }
         var msg = validate();
@@ -7364,7 +7364,7 @@ var require_account_form = __commonJS({
           integer: PORT.integer,
           wide: true,
           ariaLabel: label,
-          hint: t(lang, "1\u201365535", "1\u201365535"),
+          hint: t(lang, "1–65535", "1–65535"),
           onCommit: function(next) {
             upd({ [key]: next });
           },
@@ -7391,11 +7391,11 @@ var require_account_form = __commonJS({
       var probeText = "";
       if (probeS[0]) {
         var r = probeS[0];
-        if (r.ok) probeText = t(lang, "\u81EA\u68C0\u901A\u8FC7\uFF1AIMAP \u767B\u5F55\u6210\u529F" + (r.imap ? "\uFF0C\u5217\u51FA " + r.imap.mailboxes + " \u4E2A\u6587\u4EF6\u5939" : "") + (r.smtp ? "\uFF1BSMTP \u8BA4\u8BC1\u6210\u529F" : ""), "Check passed: IMAP login succeeded" + (r.smtp ? " and SMTP authenticated" : ""));
+        if (r.ok) probeText = t(lang, "自检通过：IMAP 登录成功" + (r.imap ? "，列出 " + r.imap.mailboxes + " 个文件夹" : "") + (r.smtp ? "；SMTP 认证成功" : ""), "Check passed: IMAP login succeeded" + (r.smtp ? " and SMTP authenticated" : ""));
         else {
           var cls = r.errorClass || "unknown";
           var tx = probe.ERROR_TEXT[cls] || probe.ERROR_TEXT.unknown;
-          probeText = (lang === "en" ? tx.en : tx.zh) + " " + t(lang, "\uFF08" + cls + "\uFF09", "(" + cls + ")");
+          probeText = (lang === "en" ? tx.en : tx.zh) + " " + t(lang, "（" + cls + "）", "(" + cls + ")");
         }
       }
       return h(
@@ -7404,15 +7404,15 @@ var require_account_form = __commonJS({
         h(
           "div",
           { className: "wbml-acct-head" },
-          h("strong", null, editing ? t(lang, "\u7F16\u8F91\u8D26\u6237", "Edit account") : t(lang, "\u65B0\u589E\u8D26\u6237", "New account")),
-          h("button", { type: "button", className: "wbml-icon-btn", onClick: props.onCancel, title: t(lang, "\u5173\u95ED", "Close") }, "\xD7")
+          h("strong", null, editing ? t(lang, "编辑账户", "Edit account") : t(lang, "新增账户", "New account")),
+          h("button", { type: "button", className: "wbml-icon-btn", onClick: props.onCancel, title: t(lang, "关闭", "Close") }, "×")
         ),
         h(require_provider_chips(), { h, lang, providers, value: f.provider, onPick }),
-        !f.accountSetId && editing ? h("p", { className: "wbml-hint-line" }, t(lang, "\u8FD9\u4E2A\u8D26\u6237\u662F\u65E7\u7248\u8D26\u6237\uFF0C\u8FD8\u6CA1\u6709\u7ED1\u5B9A\u4FDD\u9669\u7BB1\u96C6\u5408\uFF1B\u4FDD\u5B58\u524D\u8BF7\u5148\u9009\u62E9\u4E00\u4E2A\u3002", "This legacy account has no account set yet \u2014 pick one before saving.")) : null,
+        !f.accountSetId && editing ? h("p", { className: "wbml-hint-line" }, t(lang, "这个账户是旧版账户，还没有绑定保险箱集合；保存前请先选择一个。", "This legacy account has no account set yet — pick one before saving.")) : null,
         h(
           "div",
           { className: "wbml-acct-grid" },
-          field(t(lang, "\u4FDD\u9669\u7BB1\u96C6\u5408", "Vault set"), h(SetPicker, {
+          field(t(lang, "保险箱集合", "Vault set"), h(SetPicker, {
             h,
             C,
             api,
@@ -7422,22 +7422,22 @@ var require_account_form = __commonJS({
             value: f.accountSetId,
             disabled: busy.save,
             onChange: onPickSet
-          }), t(lang, "\u5148\u9009\u4E00\u4E2A\u96C6\u5408\uFF1B\u90AE\u7BB1\u5730\u5740\u7531\u96C6\u5408\u91CC\u7C7B\u578B\u4E3A\u300C\u8D26\u53F7\u300D\u7684\u51ED\u636E\u81EA\u52A8\u5E26\u51FA\u3002", "Pick an account set; the email address comes from its account.")),
-          field(t(lang, "\u8D26\u6237\u540D\u79F0", "Account name"), textInput("name", { placeholder: t(lang, "\u4F8B\u5982 \u5DE5\u4F5C\u90AE\u7BB1", "e.g. Work mail") }))
+          }), t(lang, "先选一个集合；邮箱地址由集合里类型为「账号」的凭据自动带出。", "Pick an account set; the email address comes from its account.")),
+          field(t(lang, "账户名称", "Account name"), textInput("name", { placeholder: t(lang, "例如 工作邮箱", "e.g. Work mail") }))
         ),
         field(
-          t(lang, "\u90AE\u7BB1\u8D26\u53F7\uFF08\u81EA\u52A8\u5E26\u51FA\uFF09", "Email account (auto)"),
+          t(lang, "邮箱账号（自动带出）", "Email account (auto)"),
           h("input", {
             className: "wbml-input",
             type: "text",
             value: f.email,
             readOnly: true,
-            placeholder: t(lang, "\u9009\u62E9\u96C6\u5408\u540E\u81EA\u52A8\u586B\u5165", "Filled after picking a set")
+            placeholder: t(lang, "选择集合后自动填入", "Filled after picking a set")
           }),
-          f.accountSetId ? t(lang, "\u5730\u5740\u6765\u81EA\u6240\u9009\u96C6\u5408\u91CC\u7C7B\u578B\u4E3A\u300C\u8D26\u53F7\u300D\u7684\u51ED\u636E\uFF0C\u8981\u6539\u8BF7\u53BB\u4FDD\u9669\u7BB1\u6539\u90A3\u6761\u51ED\u636E\u3002", "The address comes from the account credential in the selected set \u2014 edit that credential in the vault.") : null
+          f.accountSetId ? t(lang, "地址来自所选集合里类型为「账号」的凭据，要改请去保险箱改那条凭据。", "The address comes from the account credential in the selected set — edit that credential in the vault.") : null
         ),
         f.accountSetId ? field(
-          t(lang, "\u6388\u6743\u7801\uFF08\u96C6\u5408\u5185\u51ED\u636E\uFF09", "App password (in this set)"),
+          t(lang, "授权码（集合内凭据）", "App password (in this set)"),
           h(SecretPicker, {
             h,
             React,
@@ -7455,26 +7455,26 @@ var require_account_form = __commonJS({
           }),
           t(
             lang,
-            "\u53EA\u5217\u8FD9\u4E2A\u96C6\u5408\u91CC\u7684\u51ED\u636E\uFF1B\u5148\u628A\u6388\u6743\u7801\u653E\u8FDB\u8FD9\u4E2A\u96C6\u5408\u3002",
+            "只列这个集合里的凭据；先把授权码放进这个集合。",
             "Only credentials in this set are listed here."
           )
         ) : field(
-          t(lang, "\u6388\u6743\u7801\uFF08\u96C6\u5408\u5185\u51ED\u636E\uFF09", "App password (in this set)"),
-          h("p", { className: "wbml-hint-line" }, t(lang, "\u8BF7\u5148\u9009\u62E9\u8D26\u53F7\u96C6\u5408\uFF0C\u518D\u4ECE\u96C6\u5408\u91CC\u9009\u6388\u6743\u7801\u3002", "Pick an account set first, then choose a credential."))
+          t(lang, "授权码（集合内凭据）", "App password (in this set)"),
+          h("p", { className: "wbml-hint-line" }, t(lang, "请先选择账号集合，再从集合里选授权码。", "Pick an account set first, then choose a credential."))
         ),
         provider && util.hintOf(provider, lang) ? h("p", { className: "wbml-hint-line" }, util.hintOf(provider, lang)) : null,
-        !f.advanced && f.imapHost ? h("p", { className: "wbml-hint-line" }, "IMAP " + f.imapHost + ":" + f.imapPort + (f.imapTls ? " TLS" : "") + " \xB7 SMTP " + (f.smtpHost || "\u2014") + ":" + f.smtpPort + (f.smtpTls ? " TLS" : " STARTTLS")) : null,
+        !f.advanced && f.imapHost ? h("p", { className: "wbml-hint-line" }, "IMAP " + f.imapHost + ":" + f.imapPort + (f.imapTls ? " TLS" : "") + " · SMTP " + (f.smtpHost || "—") + ":" + f.smtpPort + (f.smtpTls ? " TLS" : " STARTTLS")) : null,
         !f.advanced ? h("button", { type: "button", className: "wbml-btn", onClick: function() {
           upd({ advanced: true });
-        } }, t(lang, "\u5176\u4ED6\u8BBE\u7F6E\uFF08\u4E3B\u673A / \u7AEF\u53E3\uFF09", "Advanced (hosts / ports)")) : h(
+        } }, t(lang, "其他设置（主机 / 端口）", "Advanced (hosts / ports)")) : h(
           "div",
           { className: "wbml-acct-grid" },
-          field(t(lang, "IMAP \u670D\u52A1\u5668", "IMAP server"), textInput("imapHost")),
-          field(t(lang, "IMAP \u7AEF\u53E3", "IMAP port"), portField("imapPort", t(lang, "IMAP \u7AEF\u53E3", "IMAP port"))),
-          field("", tlsRow("imapTls", t(lang, "IMAP \u9690\u5F0F TLS", "IMAP implicit TLS"))),
-          field(t(lang, "SMTP \u670D\u52A1\u5668", "SMTP server"), textInput("smtpHost")),
-          field(t(lang, "SMTP \u7AEF\u53E3", "SMTP port"), portField("smtpPort", t(lang, "SMTP \u7AEF\u53E3", "SMTP port"))),
-          field("", tlsRow("smtpTls", t(lang, "SMTP \u9690\u5F0F TLS\uFF08\u5173\u6389\u8D70 STARTTLS\uFF09", "SMTP implicit TLS (off = STARTTLS)")))
+          field(t(lang, "IMAP 服务器", "IMAP server"), textInput("imapHost")),
+          field(t(lang, "IMAP 端口", "IMAP port"), portField("imapPort", t(lang, "IMAP 端口", "IMAP port"))),
+          field("", tlsRow("imapTls", t(lang, "IMAP 隐式 TLS", "IMAP implicit TLS"))),
+          field(t(lang, "SMTP 服务器", "SMTP server"), textInput("smtpHost")),
+          field(t(lang, "SMTP 端口", "SMTP port"), portField("smtpPort", t(lang, "SMTP 端口", "SMTP port"))),
+          field("", tlsRow("smtpTls", t(lang, "SMTP 隐式 TLS（关掉走 STARTTLS）", "SMTP implicit TLS (off = STARTTLS)")))
         ),
         h(VaultGate, {
           h,
@@ -7508,13 +7508,13 @@ var require_account_form = __commonJS({
         probeS[0] ? h(C.Notice, { h, text: probeText, kind: probeS[0].ok ? "ok" : "warn" }) : null,
         errS[0] ? h(C.Notice, { h, text: errS[0], kind: "warn" }) : null,
         noticeS[0] ? h(C.Notice, { h, text: noticeS[0], kind: "ok" }) : null,
-        !f.accountSetId ? h("p", { className: "wbml-hint-line" }, t(lang, "\u8BF7\u5148\u9009\u62E9\u96C6\u5408\uFF0C\u672A\u9009\u65F6\u4E0D\u80FD\u4FDD\u5B58\u3002", "Pick an account set before saving.")) : !f.secretId ? h("p", { className: "wbml-hint-line" }, t(lang, "\u8BF7\u4ECE\u6240\u9009\u96C6\u5408\u91CC\u9009\u4E00\u6761\u6388\u6743\u7801\uFF0C\u672A\u9009\u65F6\u4E0D\u80FD\u4FDD\u5B58\u3002", "Pick a credential from the selected set before saving.")) : null,
+        !f.accountSetId ? h("p", { className: "wbml-hint-line" }, t(lang, "请先选择集合，未选时不能保存。", "Pick an account set before saving.")) : !f.secretId ? h("p", { className: "wbml-hint-line" }, t(lang, "请从所选集合里选一条授权码，未选时不能保存。", "Pick a credential from the selected set before saving.")) : null,
         h(
           "div",
           { className: "wbml-acct-foot" },
-          h(C.Btn, { h, onClick: runProbe, disabled: busy.probe || busy.save || !f.accountSetId || !f.secretId || !portOk() }, busy.probe ? t(lang, "\u81EA\u68C0\u4E2D\u2026", "Checking\u2026") : t(lang, "\u4FDD\u5B58\u524D\u81EA\u68C0", "Check connection")),
-          h(C.Btn, { h, kind: "primary", onClick: submit, disabled: busy.save || !f.accountSetId || !f.secretId || !portOk() }, busy.save ? t(lang, "\u4FDD\u5B58\u4E2D\u2026", "Saving\u2026") : t(lang, "\u4FDD\u5B58", "Save")),
-          h(C.Btn, { h, onClick: props.onCancel }, t(lang, "\u53D6\u6D88", "Cancel"))
+          h(C.Btn, { h, onClick: runProbe, disabled: busy.probe || busy.save || !f.accountSetId || !f.secretId || !portOk() }, busy.probe ? t(lang, "自检中…", "Checking…") : t(lang, "保存前自检", "Check connection")),
+          h(C.Btn, { h, kind: "primary", onClick: submit, disabled: busy.save || !f.accountSetId || !f.secretId || !portOk() }, busy.save ? t(lang, "保存中…", "Saving…") : t(lang, "保存", "Save")),
+          h(C.Btn, { h, onClick: props.onCancel }, t(lang, "取消", "Cancel"))
         )
       );
     };
@@ -7531,10 +7531,10 @@ var require_account_card = __commonJS({
     }
     function resultText(res, lang) {
       if (!res) return "";
-      if (res.ok) return t(lang, "\u8FDE\u63A5\u6B63\u5E38\uFF0C\u5DF2\u5217\u51FA\u6587\u4EF6\u5939", "Connected; folders listed");
+      if (res.ok) return t(lang, "连接正常，已列出文件夹", "Connected; folders listed");
       var cls = res.errorClass || "unknown";
       var text = probe.ERROR_TEXT[cls] || probe.ERROR_TEXT.unknown;
-      return (lang === "en" ? text.en : text.zh) + (res.message ? "\uFF08" + res.message + "\uFF09" : "");
+      return (lang === "en" ? text.en : text.zh) + (res.message ? "（" + res.message + "）" : "");
     }
     module2.exports = function AccountCard(props) {
       var h = props.h;
@@ -7547,13 +7547,13 @@ var require_account_card = __commonJS({
       var compact = !!props.compact;
       var setName = props.accountSetName || a.accountSetName || "";
       var D = require_disclosure().createDisclosure(React);
-      var last = a.lastMessageAt ? C.fmtTime(a.lastMessageAt, lang) : t(lang, "\u8FD8\u6CA1\u6709\u672C\u5730\u6765\u4FE1", "No local mail yet");
+      var last = a.lastMessageAt ? C.fmtTime(a.lastMessageAt, lang) : t(lang, "还没有本地来信", "No local mail yet");
       var params = h(
         "div",
         { className: "wbml-card-params" },
-        h("div", { className: "wbml-card-meta" }, "IMAP " + (a.imapHost || "\u2014") + ":" + a.imapPort + " \xB7 TLS " + (a.imapTls ? "\u5F00" : "\u5173")),
-        h("div", { className: "wbml-card-meta" }, "SMTP " + (a.smtpHost || "\u2014") + ":" + a.smtpPort + " \xB7 TLS " + (a.smtpTls ? "\u5F00" : "\u5173")),
-        h("div", { className: "wbml-card-meta" }, t(lang, "\u6700\u8FD1\u6765\u4FE1\uFF1A", "Last mail: ") + last)
+        h("div", { className: "wbml-card-meta" }, "IMAP " + (a.imapHost || "—") + ":" + a.imapPort + " · TLS " + (a.imapTls ? "开" : "关")),
+        h("div", { className: "wbml-card-meta" }, "SMTP " + (a.smtpHost || "—") + ":" + a.smtpPort + " · TLS " + (a.smtpTls ? "开" : "关")),
+        h("div", { className: "wbml-card-meta" }, t(lang, "最近来信：", "Last mail: ") + last)
       );
       return h(
         "div",
@@ -7565,33 +7565,33 @@ var require_account_card = __commonJS({
             "div",
             { className: "wbml-card-title" },
             a.name || a.email,
-            props.isDefault ? h("span", { className: "wbml-card-default" }, t(lang, "\u9ED8\u8BA4", "Default")) : null
+            props.isDefault ? h("span", { className: "wbml-card-default" }, t(lang, "默认", "Default")) : null
           ),
-          compact ? h("div", { className: "wbml-card-meta" }, (a.email || "") + (a.username && a.username !== a.email ? " \xB7 " + a.username : "")) : null,
-          h("div", { className: "wbml-card-sub" }, a.email, a.username && a.username !== a.email ? " \xB7 " + a.username : ""),
+          compact ? h("div", { className: "wbml-card-meta" }, (a.email || "") + (a.username && a.username !== a.email ? " · " + a.username : "")) : null,
+          h("div", { className: "wbml-card-sub" }, a.email, a.username && a.username !== a.email ? " · " + a.username : ""),
           h(
             "div",
             { className: "wbml-card-meta" },
-            setName ? t(lang, "\u8D26\u53F7\u96C6\u5408\uFF1A", "Account set: ") + setName : a.accountSetId ? t(lang, "\u8D26\u53F7\u96C6\u5408\u5DF2\u5931\u6548\uFF0C\u8BF7\u91CD\u9009", "The account set is gone \u2014 pick another one") : t(lang, "\u672A\u7ED1\u5B9A\u8D26\u53F7\u96C6\u5408", "No account set bound")
+            setName ? t(lang, "账号集合：", "Account set: ") + setName : a.accountSetId ? t(lang, "账号集合已失效，请重选", "The account set is gone — pick another one") : t(lang, "未绑定账号集合", "No account set bound")
           ),
-          compact ? h(D.Disclosure, { className: "wbml-card-disc", title: t(lang, "\u8FDE\u63A5\u53C2\u6570", "Connection"), meta: t(lang, "IMAP / SMTP", "IMAP / SMTP") }, params) : h(
+          compact ? h(D.Disclosure, { className: "wbml-card-disc", title: t(lang, "连接参数", "Connection"), meta: t(lang, "IMAP / SMTP", "IMAP / SMTP") }, params) : h(
             "div",
             null,
-            h("div", { className: "wbml-card-meta" }, (a.imapHost || "\u2014") + ":" + a.imapPort + " \xB7 " + (a.smtpHost || "\u2014") + ":" + a.smtpPort),
-            h("div", { className: "wbml-card-meta" }, t(lang, "\u6700\u8FD1\u6765\u4FE1\uFF1A", "Last mail: ") + last)
+            h("div", { className: "wbml-card-meta" }, (a.imapHost || "—") + ":" + a.imapPort + " · " + (a.smtpHost || "—") + ":" + a.smtpPort),
+            h("div", { className: "wbml-card-meta" }, t(lang, "最近来信：", "Last mail: ") + last)
           )
         ),
         h(
           "div",
           { className: "wbml-card-actions" },
-          h(C.Btn, { h, onClick: props.onEdit, disabled: busy }, t(lang, "\u7F16\u8F91", "Edit")),
-          h(C.Btn, { h, onClick: props.onTest, disabled: busy }, busy ? t(lang, "\u6D4B\u8BD5\u4E2D\u2026", "Testing\u2026") : t(lang, "\u6D4B\u8BD5", "Test")),
-          h(C.Btn, { h, kind: "danger", onClick: props.onDelete, disabled: busy }, t(lang, "\u5220\u9664", "Delete"))
+          h(C.Btn, { h, onClick: props.onEdit, disabled: busy }, t(lang, "编辑", "Edit")),
+          h(C.Btn, { h, onClick: props.onTest, disabled: busy }, busy ? t(lang, "测试中…", "Testing…") : t(lang, "测试", "Test")),
+          h(C.Btn, { h, kind: "danger", onClick: props.onDelete, disabled: busy }, t(lang, "删除", "Delete"))
         ),
         res ? h(
           "div",
           { className: "wbml-card-result " + (res.ok ? "ok" : "fail"), role: "status" },
-          h(C.Pill, { h, kind: res.ok ? "ok" : "error" }, res.ok ? t(lang, "\u901A\u8FC7", "OK") : t(lang, "\u5931\u8D25", "Failed")),
+          h(C.Pill, { h, kind: res.ok ? "ok" : "error" }, res.ok ? t(lang, "通过", "OK") : t(lang, "失败", "Failed")),
           h("span", null, resultText(res, lang))
         ) : null
       );
@@ -7603,12 +7603,12 @@ var require_account_card = __commonJS({
 var require_secret_field = __commonJS({
   "wb-shared:secret-field"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Asecret-field \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：secret-field 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "secret-field")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 secret-field\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 secret-field，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["secret-field"];
@@ -7673,7 +7673,7 @@ var require_accounts = __commonJS({
         });
       }
       function remove(a) {
-        var text = lang === "en" ? "Delete account \u201C" + (a.name || a.email) + "\u201D? The vault credential is kept." : "\u5220\u9664\u8D26\u6237\u300C" + (a.name || a.email) + "\u300D\uFF1F\u4FDD\u9669\u7BB1\u91CC\u7684\u51ED\u636E\u4F1A\u4FDD\u7559\u3002";
+        var text = lang === "en" ? "Delete account “" + (a.name || a.email) + "”? The vault credential is kept." : "删除账户「" + (a.name || a.email) + "」？保险箱里的凭据会保留。";
         if (typeof window !== "undefined" && window.confirm && !window.confirm(text)) return;
         C.call(api, "mail.accountDelete", { id: a.id }).then(function() {
           refresh();
@@ -7727,10 +7727,10 @@ var require_accounts = __commonJS({
         h(
           "div",
           { className: "wbml-head" },
-          h("div", null, h("h2", null, lang === "en" ? "Mail accounts" : "\u90AE\u7BB1\u8D26\u6237"), h("p", { className: "wbml-sub" }, lang === "en" ? "Pick a provider, then choose an app-password credential from the vault; this page only stores its id." : "\u5148\u9009\u4FDD\u9669\u7BB1\u91CC\u7684\u8D26\u53F7\u96C6\u5408\uFF0C\u8D26\u53F7\u81EA\u52A8\u5E26\u51FA\uFF0C\u518D\u4ECE\u96C6\u5408\u91CC\u6311\u4E00\u6761\u6388\u6743\u7801\uFF1B\u90AE\u4EF6\u9875\u53EA\u4FDD\u5B58\u51ED\u636E id\u3002")),
+          h("div", null, h("h2", null, lang === "en" ? "Mail accounts" : "邮箱账户"), h("p", { className: "wbml-sub" }, lang === "en" ? "Pick a provider, then choose an app-password credential from the vault; this page only stores its id." : "先选保险箱里的账号集合，账号自动带出，再从集合里挑一条授权码；邮件页只保存凭据 id。")),
           h(C.Btn, { h, kind: "primary", onClick: function() {
             openS[1]({});
-          } }, lang === "en" ? "Add account" : "\u6DFB\u52A0\u8D26\u6237")
+          } }, lang === "en" ? "Add account" : "添加账户")
         ),
         msgS[0] ? h(C.Notice, { h, text: msgS[0].text, kind: msgS[0].kind }) : null,
         editing ? h(AccountForm, {
@@ -7748,7 +7748,7 @@ var require_accounts = __commonJS({
             refresh();
           }
         }) : null,
-        loading ? h(C.Empty, { h, text: lang === "en" ? "Loading\u2026" : "\u52A0\u8F7D\u4E2D\u2026" }) : items.length === 0 ? h(C.Empty, { h, text: lang === "en" ? "No accounts yet" : "\u8FD8\u6CA1\u6709\u8D26\u6237\uFF0C\u70B9\u53F3\u4E0A\u89D2\u6DFB\u52A0\u3002" }) : h(
+        loading ? h(C.Empty, { h, text: lang === "en" ? "Loading…" : "加载中…" }) : items.length === 0 ? h(C.Empty, { h, text: lang === "en" ? "No accounts yet" : "还没有账户，点右上角添加。" }) : h(
           "div",
           { className: "wbml-cards" },
           items.map(function(a2) {
@@ -7802,19 +7802,19 @@ var require_accounts_narrow = __commonJS({
             h("button", {
               key: "back",
               className: "wbmlc-icon",
-              "aria-label": "\u8FD4\u56DE\u8D26\u6237\u5217\u8868",
+              "aria-label": "返回账户列表",
               onClick: a.close
-            }, "\u2039"),
-            h("strong", { className: "wbmlc-title", key: "t" }, a.editing.id ? "\u7F16\u8F91\u8D26\u6237" : "\u6DFB\u52A0\u8D26\u6237")
+            }, "‹"),
+            h("strong", { className: "wbmlc-title", key: "t" }, a.editing.id ? "编辑账户" : "添加账户")
           ]) : h("div", { className: "wbmlc-bar" }, [
-            h("strong", { className: "wbmlc-title", key: "t" }, "\u90AE\u7BB1\u8D26\u6237"),
+            h("strong", { className: "wbmlc-title", key: "t" }, "邮箱账户"),
             h("button", {
               key: "add",
               className: "wbmlc-textbtn",
               onClick: function() {
                 a.setOpen({});
               }
-            }, "\u6DFB\u52A0")
+            }, "添加")
           ]),
           h(
             "div",
@@ -7834,7 +7834,7 @@ var require_accounts_narrow = __commonJS({
                 a.close();
                 a.refresh();
               }
-            }) : a.loading ? h(C.Empty, { h, text: "\u52A0\u8F7D\u4E2D\u2026" }) : a.items.length === 0 ? h(C.Empty, { h, text: "\u8FD8\u6CA1\u6709\u8D26\u6237\uFF0C\u70B9\u53F3\u4E0A\u89D2\u300C\u6DFB\u52A0\u300D\u3002" }) : h(
+            }) : a.loading ? h(C.Empty, { h, text: "加载中…" }) : a.items.length === 0 ? h(C.Empty, { h, text: "还没有账户，点右上角「添加」。" }) : h(
               "div",
               { className: "wbml-accounts-list" },
               a.items.map(function(account, index) {
@@ -7873,12 +7873,12 @@ var require_accounts_narrow = __commonJS({
 var require_inject_styles = __commonJS({
   "wb-shared:inject-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Ainject-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：inject-styles 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "inject-styles")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 inject-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 inject-styles，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["inject-styles"];
@@ -7914,9 +7914,9 @@ var require_slot_back_to_message = __commonJS({
           },
           h(
             "span",
-            { className: "wbml-slot-back", title: en ? "Back to the message this task came from" : "\u56DE\u5230\u521B\u5EFA\u8FD9\u6761\u4EFB\u52A1\u7684\u90AE\u4EF6" },
+            { className: "wbml-slot-back", title: en ? "Back to the message this task came from" : "回到创建这条任务的邮件" },
             h(Icon2, { name: "mail" }),
-            en ? "Original mail" : "\u539F\u90AE\u4EF6"
+            en ? "Original mail" : "原邮件"
           )
         );
       };
@@ -7953,15 +7953,15 @@ var GLYPHS = require_icons2().ICONS;
   function gated(Inner, title) {
     return Gate.gate(withProps(Inner, title), h, React, C);
   }
-  var MessagesView = gated(require_messages(), "\u90AE\u4EF6");
-  var MessagesMid = gated(require_mid(), "\u90AE\u4EF6");
-  var MessagesCompact = gated(require_compact(), "\u90AE\u4EF6");
-  var MessagesNarrow = gated(require_narrow(), "\u90AE\u4EF6");
-  var ComposeView = gated(require_compose(), "\u5199\u4FE1");
-  var ComposeMid = gated(require_compose_mid(), "\u5199\u4FE1");
-  var ComposeCompact = gated(require_compose_compact(), "\u5199\u4FE1");
-  var ComposeNarrow = gated(require_compose_narrow(), "\u5199\u4FE1");
-  var AccountsNarrow = gated(require_accounts_narrow(), "\u8D26\u6237");
+  var MessagesView = gated(require_messages(), "邮件");
+  var MessagesMid = gated(require_mid(), "邮件");
+  var MessagesCompact = gated(require_compact(), "邮件");
+  var MessagesNarrow = gated(require_narrow(), "邮件");
+  var ComposeView = gated(require_compose(), "写信");
+  var ComposeMid = gated(require_compose_mid(), "写信");
+  var ComposeCompact = gated(require_compose_compact(), "写信");
+  var ComposeNarrow = gated(require_compose_narrow(), "写信");
+  var AccountsNarrow = gated(require_accounts_narrow(), "账户");
   require_inject_styles()({ id: "wb-mail-style", css: CSS, addon: "wb-addon-mail" });
   var slotBackToMessage = require_slot_back_to_message()({ React, h, C, Icon: Icon2 });
   host.registerAddon({
@@ -7976,7 +7976,7 @@ var GLYPHS = require_icons2().ICONS;
       {
         id: "messages",
         icon: tab("mail"),
-        title: { zh: "\u90AE\u4EF6", en: "Messages" },
+        title: { zh: "邮件", en: "Messages" },
         component: MessagesView,
         display: [
           { id: "mid", when: { maxWidth: 899 }, component: MessagesMid },
@@ -7988,7 +7988,7 @@ var GLYPHS = require_icons2().ICONS;
       {
         id: "compose",
         icon: tab("send"),
-        title: { zh: "\u5199\u4FE1", en: "Compose" },
+        title: { zh: "写信", en: "Compose" },
         component: ComposeView,
         display: [
           { id: "mid", when: { maxWidth: 899 }, component: ComposeMid },
@@ -7999,11 +7999,11 @@ var GLYPHS = require_icons2().ICONS;
       {
         id: "accounts",
         icon: tab("users"),
-        title: { zh: "\u8D26\u6237", en: "Accounts" },
+        title: { zh: "账户", en: "Accounts" },
         display: [
           { id: "narrow", when: { maxWidth: 519 }, component: AccountsNarrow }
         ],
-        component: gated(require_accounts(), "\u8D26\u6237")
+        component: gated(require_accounts(), "账户")
       }
     ]
   });

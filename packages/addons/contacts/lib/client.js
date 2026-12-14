@@ -909,12 +909,12 @@ var require_icons2 = __commonJS({
 var require_client_base_styles = __commonJS({
   "wb-shared:client-base-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aclient-base-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：client-base-styles 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "client-base-styles")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 client-base-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 client-base-styles，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["client-base-styles"];
@@ -925,12 +925,12 @@ var require_client_base_styles = __commonJS({
 var require_panel_host = __commonJS({
   "wb-shared:panel-host"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Apanel-host \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：panel-host 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "panel-host")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 panel-host\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 panel-host，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["panel-host"];
@@ -941,12 +941,12 @@ var require_panel_host = __commonJS({
 var require_sticky_bar = __commonJS({
   "wb-shared:sticky-bar"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Asticky-bar \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：sticky-bar 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "sticky-bar")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 sticky-bar\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 sticky-bar，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["sticky-bar"];
@@ -957,12 +957,12 @@ var require_sticky_bar = __commonJS({
 var require_scroll_strip = __commonJS({
   "wb-shared:scroll-strip"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Ascroll-strip \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：scroll-strip 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "scroll-strip")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 scroll-strip\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 scroll-strip，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["scroll-strip"];
@@ -979,7 +979,7 @@ var require_skeleton = __commonJS({
       var opts = options || {};
       var prefix = opts.prefix;
       var text = opts.text || function(lang) {
-        return lang === "en" ? "Loading\u2026" : "\u8BFB\u53D6\u4E2D\u2026";
+        return lang === "en" ? "Loading…" : "读取中…";
       };
       return function Skeleton(props) {
         var label = props.label || text(props.lang);
@@ -1024,11 +1024,11 @@ var require_state_panel = __commonJS({
       ".wbstate[data-kind=locked] .wbstate-dot{background:var(--wb-muted)}"
     ].join("\n");
     var TEXT = {
-      empty: { title: { zh: "\u8FD8\u6CA1\u6709\u5185\u5BB9", en: "Nothing here" }, desc: { zh: "", en: "" }, action: { zh: "\u65B0\u5EFA", en: "Create" } },
-      error: { title: { zh: "\u52A0\u8F7D\u5931\u8D25", en: "Couldn't load" }, desc: { zh: "\u7F51\u7EDC\u4F3C\u4E4E\u4E0D\u592A\u7A33\u5B9A\uFF0C\u7A0D\u540E\u518D\u8BD5\u3002", en: "The network looks unstable. Try again." }, action: { zh: "\u91CD\u8BD5", en: "Retry" } },
-      offline: { title: { zh: "\u5F53\u524D\u79BB\u7EBF", en: "Offline" }, desc: { zh: "\u6062\u590D\u7F51\u7EDC\u540E\u4F1A\u81EA\u52A8\u7EE7\u7EED\u3002", en: "It will resume when you're back online." }, action: { zh: "\u91CD\u8BD5", en: "Retry" } },
-      locked: { title: { zh: "\u5185\u5BB9\u5DF2\u9501\u5B9A", en: "Locked" }, desc: { zh: "\u89E3\u9501\u540E\u624D\u80FD\u67E5\u770B\u3002", en: "Unlock to view." }, action: { zh: "\u89E3\u9501", en: "Unlock" } },
-      skeleton: { title: { zh: "\u8BFB\u53D6\u4E2D", en: "Loading" }, desc: { zh: "", en: "" }, action: { zh: "", en: "" } }
+      empty: { title: { zh: "还没有内容", en: "Nothing here" }, desc: { zh: "", en: "" }, action: { zh: "新建", en: "Create" } },
+      error: { title: { zh: "加载失败", en: "Couldn't load" }, desc: { zh: "网络似乎不太稳定，稍后再试。", en: "The network looks unstable. Try again." }, action: { zh: "重试", en: "Retry" } },
+      offline: { title: { zh: "当前离线", en: "Offline" }, desc: { zh: "恢复网络后会自动继续。", en: "It will resume when you're back online." }, action: { zh: "重试", en: "Retry" } },
+      locked: { title: { zh: "内容已锁定", en: "Locked" }, desc: { zh: "解锁后才能查看。", en: "Unlock to view." }, action: { zh: "解锁", en: "Unlock" } },
+      skeleton: { title: { zh: "读取中", en: "Loading" }, desc: { zh: "", en: "" }, action: { zh: "", en: "" } }
     };
     var KINDS = { empty: true, error: true, offline: true, locked: true, skeleton: true };
     var SKELETONS = {};
@@ -1038,7 +1038,7 @@ var require_state_panel = __commonJS({
         SKELETONS[name] = createSkeleton({
           prefix: name,
           text: function(lang) {
-            return lang === "en" ? "Loading\u2026" : "\u8BFB\u53D6\u4E2D\u2026";
+            return lang === "en" ? "Loading…" : "读取中…";
           }
         });
       }
@@ -1115,12 +1115,12 @@ var require_state_panel = __commonJS({
 var require_card_list = __commonJS({
   "wb-shared:card-list"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Acard-list \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：card-list 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "card-list")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 card-list\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 card-list，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["card-list"];
@@ -1188,7 +1188,7 @@ var require_styles = __commonJS({
     var cardList = require_card_list();
     var cardDensity = require_card_density();
     var OWN = `
-/* \u2500\u2500 \u5C4F\u9AA8\u67B6 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+/* ── 屏骨架 ─────────────────────────────────────────────── */
 .wbct-shell{display:flex;flex-direction:column;height:100%;min-height:0;padding:0;gap:0;overflow:hidden}
 .wbct-bar{display:flex;align-items:center;gap:8px;flex:none;min-height:52px;padding:8px 12px;border-bottom:1px solid var(--wb-line);background:var(--wb-card)}
 .wbct-bar h2{margin:0;font-size:16px;font-weight:650;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1202,14 +1202,14 @@ var require_styles = __commonJS({
 .wbct-note{flex:none;padding:6px 12px;font-size:12px;color:var(--wb-muted)}
 .wbct-notice{margin:8px 12px 0}
 
-/* \u2500\u2500 \u5217\u8868\u91CC\u7684\u5361\u7247 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+/* ── 列表里的卡片 ───────────────────────────────────────── */
 .wbct-list{padding-bottom:4px}
-/* \u7D27\u51D1\u6863\uFF08520\u2013759\uFF09\u5217\u8868\u4E24\u5217\uFF1A\u5BBD\u5EA6\u591F\u653E\u4E0B\u4E24\u5F20\u4EBA\u5361\uFF0C\u4E00\u5C4F\u770B\u5230\u66F4\u591A\u4EBA */
+/* 紧凑档（520–759）列表两列：宽度够放下两张人卡，一屏看到更多人 */
 .wbct-grid-two .wbcard-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
 .wbct-contact-card .wbcard-title{font-weight:650}
 .wbct-contact-line{color:var(--wb-muted);overflow-wrap:anywhere}
 .wbct-card-picked{outline:2px solid var(--wb-accent);outline-offset:-2px}
-.wbct-card-picked .wbcard-title:before{content:"\u2713 ";color:var(--wb-accent)}
+.wbct-card-picked .wbcard-title:before{content:"✓ ";color:var(--wb-accent)}
 .wbct-shell[data-bar=true] .wbct-scroll{padding-bottom:calc(76px + var(--wb-safe-bottom,0px))}
 .wbct-rowact{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:38px;padding:0;border:1px solid var(--wb-line);border-radius:8px;background:var(--wb-surface);color:var(--wb-text);cursor:pointer;text-decoration:none}
 .wbct-rowact:hover,.wbct-rowact:focus-visible{border-color:var(--wb-accent);color:var(--wb-accent);outline:0}
@@ -1218,7 +1218,7 @@ var require_styles = __commonJS({
 .wbct-picked[data-on=true]{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--wb-card)}
 .wbct-sel-head{display:flex;align-items:center;gap:8px;flex:none;padding:8px 12px;border-bottom:1px solid var(--wb-line);background:color-mix(in oklab,var(--wb-accent) 8%,var(--wb-card));font-size:13px}
 
-/* \u2500\u2500 \u8BE6\u60C5\uFF1A\u9996\u5C4F\u52A8\u4F5C\u533A \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+/* ── 详情：首屏动作区 ───────────────────────────────────── */
 .wbct-detail{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
 .wbct-detail-scroll{flex:1 1 auto;min-height:0;overflow:auto;padding:14px 16px 20px}
 .wbct-hero{display:flex;align-items:center;gap:12px;margin-bottom:12px}
@@ -1248,7 +1248,7 @@ var require_styles = __commonJS({
 .wbct-detail-foot{flex:none;display:flex;gap:8px;padding:8px 16px calc(8px + var(--wb-safe-bottom,0px));border-top:1px solid var(--wb-line);background:var(--wb-card)}
 .wbct-detail-foot .wbct-btn{min-height:40px;flex:1 1 0}
 
-/* \u2500\u2500 \u7F16\u8F91\uFF1A\u4E00\u5C4F\u4E00\u8868\u5355 + \u5E95\u90E8\u4FDD\u5B58 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+/* ── 编辑：一屏一表单 + 底部保存 ───────────────────────── */
 .wbct-editor{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
 .wbct-editor-scroll{flex:1 1 auto;min-height:0;overflow:auto;padding:14px 16px 20px;display:flex;flex-direction:column;gap:12px}
 .wbct-editor .wbct-field input,.wbct-editor .wbct-field select,.wbct-editor .wbct-field textarea{min-height:40px;font-size:14px}
@@ -1261,7 +1261,7 @@ var require_styles = __commonJS({
 .wbct-check[data-on=true]{border-color:var(--wb-accent);color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 12%,var(--wb-surface))}
 .wbct-err{color:var(--wb-danger);font-size:12px}
 
-/* \u2500\u2500 \u641C\u7D22\u9875 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+/* ── 搜索页 ─────────────────────────────────────────────── */
 .wbct-search-form{flex:none;display:flex;gap:8px;padding:10px 12px;border-bottom:1px solid var(--wb-line)}
 .wbct-search-form input{flex:1 1 auto;min-width:0;min-height:40px;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-surface);color:inherit;font:inherit;font-size:14px;padding:0 10px}
 .wbct-hit{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 4px;border:0;border-bottom:1px solid var(--wb-line);background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
@@ -1270,7 +1270,7 @@ var require_styles = __commonJS({
 .wbct-hit-name{font-size:14px;font-weight:600}
 .wbct-hit-sub{font-size:12px;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-/* \u2500\u2500 \u4E2D\u6863/\u5BBD\u6863\u5E76\u5B58\u5E03\u5C40 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+/* ── 中档/宽档并存布局 ─────────────────────────────────── */
 .wbct-mid{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);flex:1 1 auto;min-height:0}
 .wbct-wide{display:grid;grid-template-columns:180px minmax(280px,380px) minmax(0,1fr);flex:1 1 auto;min-height:0}
 .wbct-pane{display:flex;flex-direction:column;min-height:0;min-width:0;border-right:1px solid var(--wb-line);background:var(--wb-card)}
@@ -1295,14 +1295,14 @@ var require_styles = __commonJS({
 .wbct-namecell b{overflow-wrap:anywhere}
 .wbct-paneempty{padding:24px 18px}
 
-/* \u2500\u2500 \u5206\u7EC4\u89C6\u56FE \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+/* ── 分组视图 ───────────────────────────────────────────── */
 .wbct-groupcard{display:flex;align-items:center;gap:10px}
 .wbct-swatch{display:inline-block;flex:none;width:12px;height:12px;border-radius:50%;border:1px solid var(--wb-line);background:var(--wb-surface)}
 .wbct-groupname{font-weight:600;font-size:14px;min-width:0;overflow-wrap:anywhere}
 .wbct-groupcount{font-size:12px;color:var(--wb-muted);font-variant-numeric:tabular-nums}
 .wbct-grouptools{display:flex;align-items:center;gap:6px;flex:none}
 
-/* \u2500\u2500 \u5BFC\u5165\u5BFC\u51FA\uFF1A\u4E00\u5C4F\u4E00\u6B65 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+/* ── 导入导出：一屏一步 ─────────────────────────────────── */
 .wbct-steps{display:flex;gap:6px;padding:4px 0 10px}
 .wbct-step{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 10px;border:1px solid var(--wb-line);border-radius:999px;font-size:12px;color:var(--wb-muted);background:var(--wb-surface)}
 .wbct-step[data-on=true]{border-color:var(--wb-accent);color:var(--wb-accent)}
@@ -1317,7 +1317,7 @@ var require_styles = __commonJS({
 .wbct-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .wbct-kpi{padding:12px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-surface)}
 
-/* \u2500\u2500 \u5206\u7EC4 \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+/* ── 分组 ───────────────────────────────────────────────── */
 .wbct-overlays{position:relative;display:flex;flex-direction:column;height:100%;min-height:0}
 .wbct-bar-title{font-size:16px;font-weight:650;flex:1;min-width:0}
 .wbct-bartitle{flex:1;min-width:0;font-size:16px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1340,7 +1340,7 @@ var require_styles = __commonJS({
 .wbct-groups-wide{display:grid;grid-template-columns:minmax(240px,0.9fr) minmax(0,1.1fr);gap:0;flex:1;min-height:0}
 .wbct-groups-wide>.wbct-pane+.wbct-pane{border-left:1px solid var(--wb-line)}
 
-/* \u2500\u2500 \u8F7B\u63D0\u793A \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+/* ── 轻提示 ─────────────────────────────────────────────── */
 .wbct-toast{position:fixed;left:50%;bottom:calc(72px + var(--wb-safe-bottom,0px));z-index:1200;transform:translateX(-50%);max-width:calc(100% - 32px);padding:8px 14px;border:1px solid var(--wb-border);border-radius:999px;background:var(--wb-card);color:var(--wb-text);font-size:13px;box-shadow:0 6px 24px color-mix(in oklab,var(--wb-text) 18%,transparent)}
 `;
     module2.exports = [].concat(
@@ -1360,12 +1360,12 @@ var require_styles = __commonJS({
 var require_client_common = __commonJS({
   "wb-shared:client-common"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aclient-common \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：client-common 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "client-common")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 client-common\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 client-common，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["client-common"];
@@ -1585,7 +1585,7 @@ var require_state = __commonJS({
         var action = payload && payload.id ? "contacts.update" : "contacts.create";
         return call(action, payload).then(function(saved) {
           return load().then(function() {
-            toast("\u5DF2\u4FDD\u5B58");
+            toast("已保存");
             return saved;
           });
         });
@@ -1594,7 +1594,7 @@ var require_state = __commonJS({
         return call("contacts.delete", { id }).then(function() {
           if (state.activeId === id) state.activeId = "";
           return load().then(function() {
-            toast("\u5DF2\u5220\u9664");
+            toast("已删除");
           });
         });
       }
@@ -1608,7 +1608,7 @@ var require_state = __commonJS({
           state.selecting = false;
           state.activeId = "";
           return load().then(function() {
-            toast("\u5DF2\u5220\u9664 " + ids.length + " \u4F4D\u8054\u7CFB\u4EBA");
+            toast("已删除 " + ids.length + " 位联系人");
           });
         });
       }
@@ -1630,7 +1630,7 @@ var require_state = __commonJS({
             var g = state.groups.filter(function(x) {
               return x.id === groupId;
             })[0];
-            toast("\u5DF2\u52A0\u5165\u300C" + (g && g.name || "\u5206\u7EC4") + "\u300D");
+            toast("已加入「" + (g && g.name || "分组") + "」");
           });
         });
       }
@@ -1723,12 +1723,12 @@ var require_state = __commonJS({
 var require_quick_menu = __commonJS({
   "wb-shared:quick-menu"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aquick-menu \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：quick-menu 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "quick-menu")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 quick-menu\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 quick-menu，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["quick-menu"];
@@ -1739,12 +1739,12 @@ var require_quick_menu = __commonJS({
 var require_clipboard = __commonJS({
   "wb-shared:clipboard"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aclipboard \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：clipboard 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "clipboard")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 clipboard\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 clipboard，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["clipboard"];
@@ -1767,79 +1767,79 @@ var require_parts = __commonJS({
     var Card = cardList.Card;
     var TEXT = {
       zh: {
-        search: "\u641C\u7D22",
-        more: "\u66F4\u591A",
-        back: "\u8FD4\u56DE",
-        title: "\u8054\u7CFB\u4EBA",
-        contactsTitle: "\u8054\u7CFB\u4EBA",
-        all: "\u5168\u90E8",
-        groups: "\u5206\u7EC4",
-        select: "\u591A\u9009",
-        done: "\u5B8C\u6210",
-        add: "\u65B0\u5EFA",
-        addContact: "\u65B0\u5EFA\u8054\u7CFB\u4EBA",
-        noName: "\u672A\u547D\u540D",
-        noPhone: "\u6682\u65E0\u7535\u8BDD",
-        noEmail: "\u6682\u65E0\u90AE\u7BB1",
-        call: "\u62E8\u53F7",
-        copy: "\u590D\u5236",
-        copyPhone: "\u590D\u5236\u53F7\u7801",
-        copyEmail: "\u590D\u5236\u90AE\u7BB1",
-        mail: "\u53D1\u90AE\u4EF6",
-        copied: "\u5DF2\u590D\u5236",
-        copyFail: "\u590D\u5236\u5931\u8D25\uFF0C\u8BF7\u624B\u52A8\u9009\u62E9",
-        fields: "\u8054\u7CFB\u65B9\u5F0F",
-        info: "\u8D44\u6599",
-        note: "\u5907\u6CE8",
-        groupsLabel: "\u6240\u5728\u5206\u7EC4",
-        organization: "\u7EC4\u7EC7",
-        jobTitle: "\u804C\u4F4D",
-        birthday: "\u751F\u65E5",
-        edit: "\u7F16\u8F91",
-        remove: "\u5220\u9664",
-        deleteConfirm: "\u5220\u9664\u540E\u8BE5\u8054\u7CFB\u4EBA\u53CA\u5176\u8054\u7CFB\u65B9\u5F0F\u4F1A\u4ECE\u5217\u8868\u79FB\u9664\uFF0C\u4E14\u4E0D\u53EF\u5728\u672C\u673A\u6062\u590D\u3002",
-        deletePicked: "\u5220\u9664\u6240\u9009\u8054\u7CFB\u4EBA",
-        deletePickedConfirm: "\u5C06\u5220\u9664\u6240\u9009\u7684 {n} \u4F4D\u8054\u7CFB\u4EBA\uFF0C\u5220\u9664\u540E\u4E0D\u53EF\u5728\u672C\u673A\u6062\u590D\u3002",
-        cancel: "\u53D6\u6D88",
-        confirm: "\u786E\u8BA4\u5220\u9664",
-        empty: "\u8FD8\u6CA1\u6709\u8054\u7CFB\u4EBA",
-        emptyHint: "\u65B0\u5EFA\u4E00\u4F4D\uFF0C\u6216\u7528\u5BFC\u5165\u628A\u901A\u8BAF\u5F55\u5E26\u8FDB\u6765\u3002",
-        emptySearch: "\u6CA1\u6709\u5339\u914D\u7684\u8054\u7CFB\u4EBA",
-        emptyGroup: "\u8FD9\u4E2A\u5206\u7EC4\u8FD8\u6CA1\u6709\u4EBA",
-        error: "\u52A0\u8F7D\u5931\u8D25",
-        retry: "\u91CD\u65B0\u52A0\u8F7D",
-        offline: "\u5F53\u524D\u79BB\u7EBF",
-        locked: "\u901A\u8BAF\u5F55\u5DF2\u9501\u5B9A",
-        lockedHint: "\u9700\u8981\u5728\u8BBE\u7F6E\u4E2D\u89E3\u9501\u540E\u518D\u67E5\u770B\u8054\u7CFB\u4EBA\u3002",
-        searchPlaceholder: "\u641C\u59D3\u540D\u3001\u7EC4\u7EC7\u3001\u7535\u8BDD\u6216\u90AE\u7BB1",
-        searchEmpty: "\u8F93\u5165\u5173\u952E\u8BCD\u5F00\u59CB\u641C\u7D22",
-        searchNo: "\u6CA1\u6709\u627E\u5230\u7ED3\u679C",
-        searchError: "\u641C\u7D22\u5931\u8D25",
-        selected: "\u5DF2\u9009 {n} \u4EBA",
-        selectAll: "\u5168\u9009",
-        clear: "\u53D6\u6D88\u9009\u62E9",
-        addToGroup: "\u52A0\u5165\u5206\u7EC4",
-        pickGroup: "\u9009\u62E9\u5206\u7EC4",
-        newGroup: "\u65B0\u5EFA\u5206\u7EC4",
-        groupName: "\u5206\u7EC4\u540D\u79F0",
-        create: "\u521B\u5EFA",
-        noGroups: "\u8FD8\u6CA1\u6709\u5206\u7EC4",
-        filterAll: "\u5168\u90E8\u8054\u7CFB\u4EBA",
-        unnamedGroup: "\u672A\u547D\u540D\u5206\u7EC4",
-        loading: "\u52A0\u8F7D\u4E2D",
-        pickHint: "\u70B9\u4E00\u884C\u9009\u4E2D\uFF0C\u957F\u6309\u4E5F\u53EF\u8FDB\u5165\u591A\u9009\u3002",
-        detailTitle: "\u8054\u7CFB\u4EBA\u8BE6\u60C5",
-        editTitle: "\u7F16\u8F91\u8054\u7CFB\u4EBA",
-        newTitle: "\u65B0\u5EFA\u8054\u7CFB\u4EBA",
-        save: "\u4FDD\u5B58",
-        saving: "\u4FDD\u5B58\u4E2D\u2026",
-        name: "\u59D3\u540D",
-        phone: "\u7535\u8BDD",
-        email: "\u90AE\u7BB1",
-        other: "\u5176\u4ED6",
-        required: "\u8BF7\u586B\u5199\u59D3\u540D",
-        open: "\u6253\u5F00",
-        selectedOne: "\u5DF2\u9009\u62E9 1 \u4EBA"
+        search: "搜索",
+        more: "更多",
+        back: "返回",
+        title: "联系人",
+        contactsTitle: "联系人",
+        all: "全部",
+        groups: "分组",
+        select: "多选",
+        done: "完成",
+        add: "新建",
+        addContact: "新建联系人",
+        noName: "未命名",
+        noPhone: "暂无电话",
+        noEmail: "暂无邮箱",
+        call: "拨号",
+        copy: "复制",
+        copyPhone: "复制号码",
+        copyEmail: "复制邮箱",
+        mail: "发邮件",
+        copied: "已复制",
+        copyFail: "复制失败，请手动选择",
+        fields: "联系方式",
+        info: "资料",
+        note: "备注",
+        groupsLabel: "所在分组",
+        organization: "组织",
+        jobTitle: "职位",
+        birthday: "生日",
+        edit: "编辑",
+        remove: "删除",
+        deleteConfirm: "删除后该联系人及其联系方式会从列表移除，且不可在本机恢复。",
+        deletePicked: "删除所选联系人",
+        deletePickedConfirm: "将删除所选的 {n} 位联系人，删除后不可在本机恢复。",
+        cancel: "取消",
+        confirm: "确认删除",
+        empty: "还没有联系人",
+        emptyHint: "新建一位，或用导入把通讯录带进来。",
+        emptySearch: "没有匹配的联系人",
+        emptyGroup: "这个分组还没有人",
+        error: "加载失败",
+        retry: "重新加载",
+        offline: "当前离线",
+        locked: "通讯录已锁定",
+        lockedHint: "需要在设置中解锁后再查看联系人。",
+        searchPlaceholder: "搜姓名、组织、电话或邮箱",
+        searchEmpty: "输入关键词开始搜索",
+        searchNo: "没有找到结果",
+        searchError: "搜索失败",
+        selected: "已选 {n} 人",
+        selectAll: "全选",
+        clear: "取消选择",
+        addToGroup: "加入分组",
+        pickGroup: "选择分组",
+        newGroup: "新建分组",
+        groupName: "分组名称",
+        create: "创建",
+        noGroups: "还没有分组",
+        filterAll: "全部联系人",
+        unnamedGroup: "未命名分组",
+        loading: "加载中",
+        pickHint: "点一行选中，长按也可进入多选。",
+        detailTitle: "联系人详情",
+        editTitle: "编辑联系人",
+        newTitle: "新建联系人",
+        save: "保存",
+        saving: "保存中…",
+        name: "姓名",
+        phone: "电话",
+        email: "邮箱",
+        other: "其他",
+        required: "请填写姓名",
+        open: "打开",
+        selectedOne: "已选择 1 人"
       },
       en: {
         search: "Search",
@@ -1907,7 +1907,7 @@ var require_parts = __commonJS({
         editTitle: "Edit contact",
         newTitle: "New contact",
         save: "Save",
-        saving: "Saving\u2026",
+        saving: "Saving…",
         name: "Name",
         phone: "Phone",
         email: "Email",
@@ -2015,7 +2015,7 @@ var require_parts = __commonJS({
         h,
         density: props.density || "D2",
         title: row.name || L(lang, "noName"),
-        meta: [row.org || row.title ? [row.org, row.title].filter(Boolean).join(" \xB7 ") : ""].filter(Boolean),
+        meta: [row.org || row.title ? [row.org, row.title].filter(Boolean).join(" · ") : ""].filter(Boolean),
         badges,
         body: h("div", { className: "wbct-contact-line" }, line),
         actions,
@@ -2150,7 +2150,7 @@ var require_parts = __commonJS({
               "div",
               { className: "wbct-hero-main" },
               h("h2", { className: "wbct-hero-name" }, row.name || L(lang, "noName")),
-              h("p", { className: "wbct-hero-sub" }, [row.org, row.title].filter(Boolean).join(" \xB7 ") || L(lang, "noPhone"))
+              h("p", { className: "wbct-hero-sub" }, [row.org, row.title].filter(Boolean).join(" · ") || L(lang, "noPhone"))
             )
           ),
           h(ActionArea, { row, lang, store }),
@@ -2169,7 +2169,7 @@ var require_parts = __commonJS({
             h(InfoRow, { label: L(lang, "organization"), value: row.org }),
             h(InfoRow, { label: L(lang, "jobTitle"), value: row.title }),
             h(InfoRow, { label: L(lang, "birthday"), value: row.birthday }),
-            groups.length ? h(InfoRow, { label: L(lang, "groupsLabel"), value: groups.join("\u3001") }) : null,
+            groups.length ? h(InfoRow, { label: L(lang, "groupsLabel"), value: groups.join("、") }) : null,
             h(InfoRow, { label: L(lang, "note"), value: row.note })
           ),
           confirm[0] ? h(
@@ -2313,7 +2313,7 @@ var require_parts = __commonJS({
                 }
               },
               h("span", { className: "wbct-swatch", style: { background: g.color || "var(--wb-muted)" } }),
-              h("span", { className: "wbct-grow" }, h("b", null, g.name || L(lang, "unnamedGroup")), h("span", null, String(g.count || 0) + " \u4EBA")),
+              h("span", { className: "wbct-grow" }, h("b", null, g.name || L(lang, "unnamedGroup")), h("span", null, String(g.count || 0) + " 人")),
               g.id === store.state.groupId ? h(Icon2, { name: "check", size: 16 }) : null
             );
           }))),
@@ -2434,12 +2434,12 @@ var require_parts = __commonJS({
 var require_dropdown_select = __commonJS({
   "wb-shared:dropdown-select"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Adropdown-select \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：dropdown-select 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "dropdown-select")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 dropdown-select\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 dropdown-select，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["dropdown-select"];
@@ -2592,7 +2592,7 @@ var require_editor = __commonJS({
                 h("input", {
                   value: field.value,
                   "aria-label": "value " + (index + 1),
-                  placeholder: field.kind === "phone" ? "138\u2026" : field.kind === "email" ? "name@example.com" : "",
+                  placeholder: field.kind === "phone" ? "138…" : field.kind === "email" ? "name@example.com" : "",
                   onChange: function(e) {
                     setField(index, "value", e.target.value);
                   }
@@ -2686,7 +2686,7 @@ var require_panels = __commonJS({
         kind: "full",
         hideBase: true,
         title: row.name || parts.L(lang, "noName"),
-        subtitle: [row.org, row.title].filter(Boolean).join(" \xB7 "),
+        subtitle: [row.org, row.title].filter(Boolean).join(" · "),
         back: { label: parts.L(lang, "back"), onClick: closeOf(store, id) },
         render: function(ctx) {
           var live = store.rowById(row.id) || row;
@@ -2841,7 +2841,7 @@ var require_shell_common = __commonJS({
       var g = (st.groups || []).filter(function(x) {
         return x.id === st.groupId;
       })[0];
-      return g && g.name ? parts.L(lang, "contactsTitle") + " \xB7 " + g.name : parts.L(lang, "contactsTitle");
+      return g && g.name ? parts.L(lang, "contactsTitle") + " · " + g.name : parts.L(lang, "contactsTitle");
     }
     function TopBar(props) {
       var lang = props.lang;
@@ -3070,9 +3070,9 @@ var require_wide = __commonJS({
                 }
               }, h(Icon2, { name: "check", size: 12 }))) : null,
               h("td", null, h("div", { className: "wbct-namecell" }, h("b", null, row.name || parts.L(lang, "noName")))),
-              h("td", null, phone ? phone.value : email ? email.value : "\u2014"),
-              h("td", null, parts.groupNames(row).join("\u3001") || "\u2014"),
-              h("td", null, [row.org, row.title].filter(Boolean).join(" \xB7 ") || "\u2014"),
+              h("td", null, phone ? phone.value : email ? email.value : "—"),
+              h("td", null, parts.groupNames(row).join("、") || "—"),
+              h("td", null, [row.org, row.title].filter(Boolean).join(" · ") || "—"),
               h("td", null, h(
                 "div",
                 { className: "wbct-grouptools" },
@@ -3379,7 +3379,7 @@ var require_parts2 = __commonJS({
     var Icon2 = icons.Icon;
     var Card = cardList.Card;
     function memberLine(m) {
-      return m.phone || "\u6682\u65E0\u7535\u8BDD";
+      return m.phone || "暂无电话";
     }
     function GroupCard(props) {
       var group = props.group;
@@ -3390,8 +3390,8 @@ var require_parts2 = __commonJS({
           key: "del",
           type: "button",
           className: "wbct-rowact",
-          "aria-label": "\u5220\u9664\u5206\u7EC4 " + group.name,
-          title: "\u5220\u9664\u5206\u7EC4",
+          "aria-label": "删除分组 " + group.name,
+          title: "删除分组",
           onClick: function(e) {
             if (e && e.stopPropagation) e.stopPropagation();
             props.onAskDelete(group.id);
@@ -3401,20 +3401,20 @@ var require_parts2 = __commonJS({
       var body = confirming ? h(
         "div",
         { className: "wbct-confirm" },
-        h("p", null, "\u5220\u9664\u5206\u7EC4\u300C" + group.name + "\u300D\u4E0D\u4F1A\u5220\u9664\u8054\u7CFB\u4EBA\uFF0C\u53EA\u79FB\u9664\u5206\u7EC4\u672C\u8EAB\u3002"),
+        h("p", null, "删除分组「" + group.name + "」不会删除联系人，只移除分组本身。"),
         h(
           "div",
           { className: "wbct-confirm-acts" },
           h(C.Btn, { h, onClick: function(e) {
             if (e && e.stopPropagation) e.stopPropagation();
             props.onAskDelete("");
-          } }, "\u53D6\u6D88"),
+          } }, "取消"),
           h(C.Btn, { h, kind: "danger", onClick: function(e) {
             if (e && e.stopPropagation) e.stopPropagation();
             props.onDelete(group);
-          } }, "\u786E\u8BA4\u5220\u9664")
+          } }, "确认删除")
         )
-      ) : h("div", { className: "wbct-groupcount" }, String(group.count) + " \u4EBA");
+      ) : h("div", { className: "wbct-groupcount" }, String(group.count) + " 人");
       return h(Card, {
         h,
         density: props.density || "D2",
@@ -3422,7 +3422,7 @@ var require_parts2 = __commonJS({
           "span",
           { className: "wbct-groupname" },
           h("span", { className: "wbct-swatch", style: group.color ? { background: group.color } : null, "aria-hidden": "true" }),
-          group.name || "\u672A\u547D\u540D\u5206\u7EC4"
+          group.name || "未命名分组"
         ),
         body,
         actions,
@@ -3437,8 +3437,8 @@ var require_parts2 = __commonJS({
           key: "call",
           className: "wbct-rowact",
           href: "tel:" + String(member.phone).replace(/[^\d+]/g, ""),
-          "aria-label": "\u62E8\u53F7 " + member.name,
-          title: "\u62E8\u53F7",
+          "aria-label": "拨号 " + member.name,
+          title: "拨号",
           onClick: function(e) {
             if (e && e.stopPropagation) e.stopPropagation();
           }
@@ -3447,28 +3447,28 @@ var require_parts2 = __commonJS({
           key: "copy",
           type: "button",
           className: "wbct-rowact",
-          "aria-label": "\u590D\u5236 " + member.phone,
-          title: "\u590D\u5236",
+          "aria-label": "复制 " + member.phone,
+          title: "复制",
           onClick: function(e) {
             if (e && e.stopPropagation) e.stopPropagation();
             Promise.resolve(clipboard.copyText(member.phone)).then(function(ok) {
-              props.onToast(ok ? "\u5DF2\u590D\u5236" : "\u590D\u5236\u5931\u8D25\uFF0C\u8BF7\u624B\u52A8\u9009\u62E9");
+              props.onToast(ok ? "已复制" : "复制失败，请手动选择");
             });
           }
         }, h(Icon2, { name: "copy", size: 16 })));
       }
-      return h(Card, { h, density: "D2", title: member.name || "\u672A\u547D\u540D", meta: [memberLine(member)], actions });
+      return h(Card, { h, density: "D2", title: member.name || "未命名", meta: [memberLine(member)], actions });
     }
     function MemberPane(props) {
       var store = props.store;
       var box = store.membersFor(props.group.id);
       var rows = box.rows || [];
       var body;
-      if (box.loading) body = h(statePanel.StatePanel, { h, kind: "skeleton", prefix: "wbct", label: "\u52A0\u8F7D\u4E2D" });
-      else if (box.error) body = h(statePanel.StatePanel, { h, kind: "error", prefix: "wbct", title: "\u52A0\u8F7D\u5931\u8D25", description: box.error, onRetry: function() {
+      if (box.loading) body = h(statePanel.StatePanel, { h, kind: "skeleton", prefix: "wbct", label: "加载中" });
+      else if (box.error) body = h(statePanel.StatePanel, { h, kind: "error", prefix: "wbct", title: "加载失败", description: box.error, onRetry: function() {
         store.loadMembers(props.group.id);
       } });
-      else if (!rows.length) body = h(statePanel.StatePanel, { h, kind: "empty", prefix: "wbct", title: "\u8FD9\u4E2A\u5206\u7EC4\u8FD8\u6CA1\u6709\u4EBA", description: "\u5728\u8054\u7CFB\u4EBA\u8BE6\u60C5\u91CC\u628A TA \u52A0\u5165\u5206\u7EC4\u3002" });
+      else if (!rows.length) body = h(statePanel.StatePanel, { h, kind: "empty", prefix: "wbct", title: "这个分组还没有人", description: "在联系人详情里把 TA 加入分组。" });
       else body = h(cardList.CardList, {
         h,
         React,
@@ -3498,9 +3498,9 @@ var require_parts2 = __commonJS({
         },
         h("input", {
           className: "wbct-input",
-          placeholder: "\u65B0\u5206\u7EC4\u540D\u79F0",
+          placeholder: "新分组名称",
           value: st.name,
-          "aria-label": "\u65B0\u5206\u7EC4\u540D\u79F0",
+          "aria-label": "新分组名称",
           onChange: function(e) {
             store.setName(e.target.value);
           }
@@ -3509,34 +3509,34 @@ var require_parts2 = __commonJS({
           className: "wbct-input wbct-color",
           type: "color",
           value: st.color,
-          "aria-label": "\u5206\u7EC4\u989C\u8272",
+          "aria-label": "分组颜色",
           onChange: function(e) {
             store.setColor(e.target.value);
           }
         }),
-        h(C.Btn, { h, kind: "primary", type: "submit", disabled: st.busy }, st.busy ? "\u521B\u5EFA\u4E2D\u2026" : "\u65B0\u5EFA"),
+        h(C.Btn, { h, kind: "primary", type: "submit", disabled: st.busy }, st.busy ? "创建中…" : "新建"),
         st.formError ? h("span", { className: "wbct-form-error" }, st.formError) : null
       );
     }
     function MemberTable(props) {
       var rows = props.rows || [];
-      if (!rows.length) return h("div", { className: "wbct-paneempty" }, "\u8FD9\u4E2A\u5206\u7EC4\u8FD8\u6CA1\u6709\u4EBA");
+      if (!rows.length) return h("div", { className: "wbct-paneempty" }, "这个分组还没有人");
       return h(
         "div",
         { className: "wbct-tablewrap" },
         h(
           "table",
           { className: "wbct-table" },
-          h("thead", null, h("tr", null, ["\u59D3\u540D", "\u7535\u8BDD", "\u64CD\u4F5C"].map(function(x) {
+          h("thead", null, h("tr", null, ["姓名", "电话", "操作"].map(function(x) {
             return h("th", { key: x }, x);
           }))),
           h("tbody", null, rows.map(function(m) {
             return h(
               "tr",
               { key: m.id },
-              h("td", null, m.name || "\u672A\u547D\u540D"),
-              h("td", null, m.phone || "\u2014"),
-              h("td", null, m.phone ? h("a", { className: "wbct-rowact", href: "tel:" + String(m.phone).replace(/[^\d+]/g, ""), "aria-label": "\u62E8\u53F7 " + m.name, title: "\u62E8\u53F7" }, h(Icon2, { name: "phone", size: 16 })) : null)
+              h("td", null, m.name || "未命名"),
+              h("td", null, m.phone || "—"),
+              h("td", null, m.phone ? h("a", { className: "wbct-rowact", href: "tel:" + String(m.phone).replace(/[^\d+]/g, ""), "aria-label": "拨号 " + m.name, title: "拨号" }, h(Icon2, { name: "phone", size: 16 })) : null)
             );
           }))
         )
@@ -3639,14 +3639,14 @@ var require_state2 = __commonJS({
       function create() {
         var name = String(state.name || "").trim();
         if (!name) {
-          set({ formError: "\u8BF7\u586B\u5199\u5206\u7EC4\u540D\u79F0" });
+          set({ formError: "请填写分组名称" });
           return Promise.resolve(null);
         }
         set({ busy: true, formError: "" });
         return call("contacts.groupCreate", { name, color: state.color }).then(function() {
           set({ busy: false, name: "" });
           return load().then(function() {
-            set({ createOpen: false, toast: "\u5206\u7EC4\u5DF2\u521B\u5EFA" });
+            set({ createOpen: false, toast: "分组已创建" });
             return true;
           });
         }).catch(function(e) {
@@ -3660,7 +3660,7 @@ var require_state2 = __commonJS({
         return call("contacts.groupDelete", { id: group.id }).then(function() {
           var members = Object.assign({}, state.members);
           delete members[group.id];
-          set({ busy: false, members, toast: "\u5206\u7EC4\u5DF2\u5220\u9664\uFF0C\u8054\u7CFB\u4EBA\u672C\u8EAB\u4FDD\u7559" });
+          set({ busy: false, members, toast: "分组已删除，联系人本身保留" });
           (panels.list() || []).forEach(function(p) {
             if (p.kind === "group-members" && p.groupId === group.id) panels.pop(p.id);
           });
@@ -3680,8 +3680,8 @@ var require_state2 = __commonJS({
           groupId: group.id,
           hideBase: true,
           title: group.name,
-          subtitle: group.count ? group.count + " \u4EBA" : "",
-          back: { label: "\u8FD4\u56DE", onClick: function() {
+          subtitle: group.count ? group.count + " 人" : "",
+          back: { label: "返回", onClick: function() {
             panels.pop(id);
           } },
           render: function(ctx) {
@@ -3828,7 +3828,7 @@ var require_wide2 = __commonJS({
           h(
             "div",
             { className: "wbct-bar" },
-            h("div", { className: "wbct-bartitle" }, "\u5206\u7EC4"),
+            h("div", { className: "wbct-bartitle" }, "分组"),
             h("div", { className: "wbct-toolbar" }, h(parts.CreateForm, { store }))
           ),
           h(
@@ -3837,18 +3837,18 @@ var require_wide2 = __commonJS({
             h(
               "div",
               { className: "wbct-pane" },
-              st.loading ? h(statePanel.StatePanel, { h, kind: "skeleton", prefix: "wbct", label: "\u52A0\u8F7D\u4E2D" }) : null,
-              st.error ? h(statePanel.StatePanel, { h, kind: "error", prefix: "wbct", title: "\u52A0\u8F7D\u5931\u8D25", description: st.error, onRetry: function() {
+              st.loading ? h(statePanel.StatePanel, { h, kind: "skeleton", prefix: "wbct", label: "加载中" }) : null,
+              st.error ? h(statePanel.StatePanel, { h, kind: "error", prefix: "wbct", title: "加载失败", description: st.error, onRetry: function() {
                 store.load();
               } }) : null,
-              !st.loading && !st.error && !st.groups.length ? h(statePanel.StatePanel, { h, kind: "empty", prefix: "wbct", title: "\u8FD8\u6CA1\u6709\u5206\u7EC4" }) : null,
+              !st.loading && !st.error && !st.groups.length ? h(statePanel.StatePanel, { h, kind: "empty", prefix: "wbct", title: "还没有分组" }) : null,
               !st.loading && !st.error && st.groups.length ? h(
                 "div",
                 { className: "wbct-tablewrap" },
                 h(
                   "table",
                   { className: "wbct-table" },
-                  h("thead", null, h("tr", null, ["\u540D\u79F0", "\u4EBA\u6570", "\u64CD\u4F5C"].map(function(x) {
+                  h("thead", null, h("tr", null, ["名称", "人数", "操作"].map(function(x) {
                     return h("th", { key: x }, x);
                   }))),
                   h("tbody", null, st.groups.map(function(g) {
@@ -3858,7 +3858,7 @@ var require_wide2 = __commonJS({
                       { key: g.id, className: g.id === st.activeId ? "wbct-tr-active" : "", onClick: function() {
                         store.loadMembers(g.id);
                       } },
-                      h("td", null, h("span", { className: "wbct-swatch", style: g.color ? { background: g.color } : null, "aria-hidden": "true" }), g.name || "\u672A\u547D\u540D\u5206\u7EC4"),
+                      h("td", null, h("span", { className: "wbct-swatch", style: g.color ? { background: g.color } : null, "aria-hidden": "true" }), g.name || "未命名分组"),
                       h("td", null, String(g.count)),
                       h("td", null, confirming ? h(
                         "span",
@@ -3866,15 +3866,15 @@ var require_wide2 = __commonJS({
                         h(C.Btn, { h, onClick: function(e) {
                           if (e) e.stopPropagation();
                           store.askDelete("");
-                        } }, "\u53D6\u6D88"),
+                        } }, "取消"),
                         h(C.Btn, { h, kind: "danger", onClick: function(e) {
                           if (e) e.stopPropagation();
                           store.remove(g);
-                        } }, "\u786E\u8BA4\u5220\u9664")
+                        } }, "确认删除")
                       ) : h(C.Btn, { h, onClick: function(e) {
                         if (e) e.stopPropagation();
                         store.askDelete(g.id);
-                      } }, "\u5220\u9664"))
+                      } }, "删除"))
                     );
                   }))
                 )
@@ -3883,9 +3883,9 @@ var require_wide2 = __commonJS({
             h(
               "div",
               { className: "wbct-pane" },
-              !active ? h("div", { className: "wbct-paneempty" }, "\u9009\u4E00\u4E2A\u5206\u7EC4\u67E5\u770B\u6210\u5458") : null,
-              active && box.loading ? h(statePanel.StatePanel, { h, kind: "skeleton", prefix: "wbct", label: "\u52A0\u8F7D\u4E2D" }) : null,
-              active && box.error ? h(statePanel.StatePanel, { h, kind: "error", prefix: "wbct", title: "\u52A0\u8F7D\u5931\u8D25", description: box.error, onRetry: function() {
+              !active ? h("div", { className: "wbct-paneempty" }, "选一个分组查看成员") : null,
+              active && box.loading ? h(statePanel.StatePanel, { h, kind: "skeleton", prefix: "wbct", label: "加载中" }) : null,
+              active && box.error ? h(statePanel.StatePanel, { h, kind: "error", prefix: "wbct", title: "加载失败", description: box.error, onRetry: function() {
                 store.loadMembers(active.id);
               } }) : null,
               active && !box.loading && !box.error ? h(parts.MemberTable, { rows: box.rows }) : null
@@ -3921,7 +3921,7 @@ var require_mid2 = __commonJS({
         h(
           "div",
           { className: "wbct-shell wbct-mid-shell", "data-variant": "mid" },
-          h("div", { className: "wbct-bar" }, h("div", { className: "wbct-bartitle" }, "\u5206\u7EC4")),
+          h("div", { className: "wbct-bar" }, h("div", { className: "wbct-bartitle" }, "分组")),
           h(
             "div",
             { className: "wbct-mid" },
@@ -3929,10 +3929,10 @@ var require_mid2 = __commonJS({
               "div",
               { className: "wbct-pane" },
               h(parts.CreateForm, { store }),
-              st.error ? h(statePanel.StatePanel, { h, kind: "error", prefix: "wbct", title: "\u52A0\u8F7D\u5931\u8D25", description: st.error, onRetry: function() {
+              st.error ? h(statePanel.StatePanel, { h, kind: "error", prefix: "wbct", title: "加载失败", description: st.error, onRetry: function() {
                 store.load();
               } }) : null,
-              !st.loading && !st.error && !st.groups.length ? h(statePanel.StatePanel, { h, kind: "empty", prefix: "wbct", title: "\u8FD8\u6CA1\u6709\u5206\u7EC4" }) : null,
+              !st.loading && !st.error && !st.groups.length ? h(statePanel.StatePanel, { h, kind: "empty", prefix: "wbct", title: "还没有分组" }) : null,
               h("div", { className: "wbct-grouplist" }, st.groups.map(function(g) {
                 var confirming = st.confirmId === g.id;
                 return h(
@@ -3944,19 +3944,19 @@ var require_mid2 = __commonJS({
                       store.loadMembers(g.id);
                     } },
                     h("span", { className: "wbct-swatch", style: g.color ? { background: g.color } : null, "aria-hidden": "true" }),
-                    h("span", { className: "wbct-groupname" }, g.name || "\u672A\u547D\u540D\u5206\u7EC4"),
-                    h("span", { className: "wbct-groupcount" }, String(g.count) + " \u4EBA")
+                    h("span", { className: "wbct-groupname" }, g.name || "未命名分组"),
+                    h("span", { className: "wbct-groupcount" }, String(g.count) + " 人")
                   ),
                   confirming ? h(
                     "span",
                     { className: "wbct-confirm-acts" },
                     h(C.Btn, { h, onClick: function() {
                       store.askDelete("");
-                    } }, "\u53D6\u6D88"),
+                    } }, "取消"),
                     h(C.Btn, { h, kind: "danger", onClick: function() {
                       store.remove(g);
-                    } }, "\u786E\u8BA4\u5220\u9664")
-                  ) : h("button", { type: "button", className: "wbct-ico", "aria-label": "\u5220\u9664\u5206\u7EC4 " + g.name, onClick: function() {
+                    } }, "确认删除")
+                  ) : h("button", { type: "button", className: "wbct-ico", "aria-label": "删除分组 " + g.name, onClick: function() {
                     store.askDelete(g.id);
                   } }, h(icons.Icon, { name: "trash-2", size: 16 }))
                 );
@@ -3965,9 +3965,9 @@ var require_mid2 = __commonJS({
             h(
               "div",
               { className: "wbct-pane" },
-              !active ? h("div", { className: "wbct-paneempty" }, "\u9009\u4E00\u4E2A\u5206\u7EC4\u67E5\u770B\u6210\u5458") : null,
-              active && box.loading ? h(statePanel.StatePanel, { h, kind: "skeleton", prefix: "wbct", label: "\u52A0\u8F7D\u4E2D" }) : null,
-              active && box.error ? h(statePanel.StatePanel, { h, kind: "error", prefix: "wbct", title: "\u52A0\u8F7D\u5931\u8D25", description: box.error, onRetry: function() {
+              !active ? h("div", { className: "wbct-paneempty" }, "选一个分组查看成员") : null,
+              active && box.loading ? h(statePanel.StatePanel, { h, kind: "skeleton", prefix: "wbct", label: "加载中" }) : null,
+              active && box.error ? h(statePanel.StatePanel, { h, kind: "error", prefix: "wbct", title: "加载失败", description: box.error, onRetry: function() {
                 store.loadMembers(active.id);
               } }) : null,
               active && !box.loading && !box.error ? h(parts.MemberTable, { rows: box.rows }) : null
@@ -3996,11 +3996,11 @@ var require_compact2 = __commonJS({
       var st = store.state;
       var rows = st.groups;
       var body;
-      if (st.loading) body = h(statePanel.StatePanel, { h, kind: "skeleton", prefix: "wbct", label: "\u52A0\u8F7D\u4E2D" });
-      else if (st.error) body = h(statePanel.StatePanel, { h, kind: "error", prefix: "wbct", title: "\u52A0\u8F7D\u5931\u8D25", description: st.error, onRetry: function() {
+      if (st.loading) body = h(statePanel.StatePanel, { h, kind: "skeleton", prefix: "wbct", label: "加载中" });
+      else if (st.error) body = h(statePanel.StatePanel, { h, kind: "error", prefix: "wbct", title: "加载失败", description: st.error, onRetry: function() {
         store.load();
       } });
-      else if (!rows.length) body = h(statePanel.StatePanel, { h, kind: "empty", prefix: "wbct", title: "\u8FD8\u6CA1\u6709\u5206\u7EC4", description: "\u5148\u5728\u4E0A\u9762\u5EFA\u4E00\u4E2A\u5206\u7EC4\u3002" });
+      else if (!rows.length) body = h(statePanel.StatePanel, { h, kind: "empty", prefix: "wbct", title: "还没有分组", description: "先在上面建一个分组。" });
       else {
         body = h(cardList.CardList, {
           h,
@@ -4036,7 +4036,7 @@ var require_compact2 = __commonJS({
         h(
           "div",
           { className: "wbct-shell wbct-compact", "data-variant": "compact" },
-          h("div", { className: "wbct-bar" }, h("div", { className: "wbct-bartitle" }, "\u5206\u7EC4")),
+          h("div", { className: "wbct-bar" }, h("div", { className: "wbct-bartitle" }, "分组")),
           h(
             "div",
             { className: "wbct-scroll" },
@@ -4065,13 +4065,13 @@ var require_narrow2 = __commonJS({
       var st = store.state;
       var rows = st.groups;
       var body;
-      if (st.loading) body = h(statePanel.StatePanel, { h, kind: "skeleton", prefix: "wbct", label: "\u52A0\u8F7D\u4E2D" });
-      else if (st.error) body = h(statePanel.StatePanel, { h, kind: "error", prefix: "wbct", title: "\u52A0\u8F7D\u5931\u8D25", description: st.error, onRetry: function() {
+      if (st.loading) body = h(statePanel.StatePanel, { h, kind: "skeleton", prefix: "wbct", label: "加载中" });
+      else if (st.error) body = h(statePanel.StatePanel, { h, kind: "error", prefix: "wbct", title: "加载失败", description: st.error, onRetry: function() {
         store.load();
       } });
-      else if (!rows.length) body = h(statePanel.StatePanel, { h, kind: "empty", prefix: "wbct", title: "\u8FD8\u6CA1\u6709\u5206\u7EC4", description: "\u5EFA\u4E00\u4E2A\u5206\u7EC4\uFF0C\u628A\u5E38\u8054\u7CFB\u7684\u4EBA\u653E\u8FDB\u53BB\u3002", onAction: function() {
+      else if (!rows.length) body = h(statePanel.StatePanel, { h, kind: "empty", prefix: "wbct", title: "还没有分组", description: "建一个分组，把常联系的人放进去。", onAction: function() {
         openCreate(store);
-      }, actionLabel: "\u65B0\u5EFA\u5206\u7EC4" });
+      }, actionLabel: "新建分组" });
       else {
         body = h(cardList.CardList, {
           h,
@@ -4110,8 +4110,8 @@ var require_narrow2 = __commonJS({
           h(
             "div",
             { className: "wbct-bar" },
-            h("div", { className: "wbct-bartitle" }, "\u5206\u7EC4"),
-            h("button", { type: "button", className: "wbct-ico", "aria-label": "\u65B0\u5EFA\u5206\u7EC4", onClick: function() {
+            h("div", { className: "wbct-bartitle" }, "分组"),
+            h("button", { type: "button", className: "wbct-ico", "aria-label": "新建分组", onClick: function() {
               openCreate(store);
             } }, h(require_icons2().Icon, { name: "plus", size: 18 }))
           ),
@@ -4127,9 +4127,9 @@ var require_narrow2 = __commonJS({
       store.panels.push({
         id,
         kind: "group-create",
-        title: "\u65B0\u5EFA\u5206\u7EC4",
+        title: "新建分组",
         height: "42%",
-        back: { label: "\u53D6\u6D88", onClick: function() {
+        back: { label: "取消", onClick: function() {
           store.panels.pop(id);
         } },
         render: function(ctx) {
@@ -4137,7 +4137,7 @@ var require_narrow2 = __commonJS({
             "div",
             { className: "wbct-body" },
             React.createElement(parts.CreateForm, { store, onDone: ctx.close }),
-            React.createElement(C.Btn, { h, onClick: ctx.close }, "\u53D6\u6D88")
+            React.createElement(C.Btn, { h, onClick: ctx.close }, "取消")
           );
         }
       });
@@ -4169,7 +4169,7 @@ var require_state3 = __commonJS({
       function importText() {
         set({ busy: true, error: "", msg: "" });
         return C.call(api, "contacts.importVcf", { text: state.text }).then(function(r) {
-          set({ busy: false, step: "done", msg: "\u5BFC\u5165 " + r.imported + " \u6761\uFF0C\u8DF3\u8FC7 " + r.skipped + " \u6761" });
+          set({ busy: false, step: "done", msg: "导入 " + r.imported + " 条，跳过 " + r.skipped + " 条" });
         }).catch(function(e) {
           set({ busy: false, error: C.errText(e) });
         });
@@ -4177,7 +4177,7 @@ var require_state3 = __commonJS({
       function exportAll() {
         set({ busy: true, error: "", msg: "" });
         return C.call(api, "contacts.exportVcf", {}).then(function(r) {
-          set({ busy: false, out: r.vcf || "", msg: "\u5BFC\u51FA " + r.count + " \u6761" });
+          set({ busy: false, out: r.vcf || "", msg: "导出 " + r.count + " 条" });
         }).catch(function(e) {
           set({ busy: false, error: C.errText(e) });
         });
@@ -4221,12 +4221,12 @@ var require_state3 = __commonJS({
 var require_config_client = __commonJS({
   "wb-shared:config-client"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Aconfig-client \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：config-client 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "config-client")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 config-client\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 config-client，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["config-client"];
@@ -4253,32 +4253,32 @@ var require_wide3 = __commonJS({
       return h(
         "div",
         { className: "wbct-shell wbct-wide-shell", "data-variant": "wide" },
-        h("div", { className: "wbct-bar" }, h("div", { className: "wbct-bartitle" }, "\u5BFC\u5165\u5BFC\u51FA")),
+        h("div", { className: "wbct-bar" }, h("div", { className: "wbct-bartitle" }, "导入导出")),
         h(
           "div",
           { className: "wbct-body wbct-wide-two" },
           h(
             "section",
             { className: "wbct-section" },
-            h("h3", null, "\u5BFC\u5165 vCard"),
-            h("p", { className: "wbct-muted" }, "\u7C98\u8D34 vCard 3.0 \u6587\u672C\uFF1B\u6BCF\u5F20\u5361\u7247\u9700\u6709 FN \u4E0E\u81F3\u5C11\u4E00\u4E2A EMAIL/TEL/URL\u3002\u6700\u591A " + importMax + " \u6761\u3002"),
-            h("textarea", { className: "wbct-input wbct-code", rows: 8, value: st.text, "aria-label": "vCard \u6587\u672C", placeholder: "BEGIN:VCARD...", onChange: function(e) {
+            h("h3", null, "导入 vCard"),
+            h("p", { className: "wbct-muted" }, "粘贴 vCard 3.0 文本；每张卡片需有 FN 与至少一个 EMAIL/TEL/URL。最多 " + importMax + " 条。"),
+            h("textarea", { className: "wbct-input wbct-code", rows: 8, value: st.text, "aria-label": "vCard 文本", placeholder: "BEGIN:VCARD...", onChange: function(e) {
               store.setText(e.target.value);
             } }),
             h(C.Btn, { h, kind: "primary", onClick: function() {
               store.importText();
-            }, disabled: st.busy }, st.busy ? "\u5BFC\u5165\u4E2D\u2026" : "\u5BFC\u5165"),
+            }, disabled: st.busy }, st.busy ? "导入中…" : "导入"),
             st.msg ? h("p", { className: "wbct-muted" }, st.msg) : null,
             st.error ? h(C.Notice, { h, kind: "error", text: st.error }) : null
           ),
           h(
             "section",
             { className: "wbct-section" },
-            h("h3", null, "\u5BFC\u51FA vCard"),
+            h("h3", null, "导出 vCard"),
             h(C.Btn, { h, onClick: function() {
               store.exportAll();
-            } }, "\u5BFC\u51FA\u5168\u90E8\uFF08\u6700\u591A " + exportMax + " \u6761\uFF09"),
-            h("textarea", { className: "wbct-input wbct-code", rows: 10, value: st.out, readOnly: true, "aria-label": "\u5BFC\u51FA\u7684 vCard" })
+            } }, "导出全部（最多 " + exportMax + " 条）"),
+            h("textarea", { className: "wbct-input wbct-code", rows: 10, value: st.out, readOnly: true, "aria-label": "导出的 vCard" })
           )
         )
       );
@@ -4318,7 +4318,7 @@ var require_narrow3 = __commonJS({
               store.go("import");
             } },
             h(icons.Icon, { name: "upload", size: 20 }),
-            h("span", { className: "wbct-choice-main" }, h("strong", null, "\u5BFC\u5165 vCard"), h("span", null, "\u628A\u522B\u5904\u7684\u901A\u8BAF\u5F55\u7C98\u8D34\u8FDB\u6765")),
+            h("span", { className: "wbct-choice-main" }, h("strong", null, "导入 vCard"), h("span", null, "把别处的通讯录粘贴进来")),
             h(icons.Icon, { name: "chevron-right", size: 16 })
           ),
           h(
@@ -4328,7 +4328,7 @@ var require_narrow3 = __commonJS({
               store.exportAll();
             } },
             h(icons.Icon, { name: "download", size: 20 }),
-            h("span", { className: "wbct-choice-main" }, h("strong", null, "\u5BFC\u51FA vCard"), h("span", null, "\u751F\u6210\u53EF\u5E26\u8D70\u7684\u5907\u4EFD\u6587\u672C")),
+            h("span", { className: "wbct-choice-main" }, h("strong", null, "导出 vCard"), h("span", null, "生成可带走的备份文本")),
             h(icons.Icon, { name: "chevron-right", size: 16 })
           )
         );
@@ -4342,29 +4342,29 @@ var require_narrow3 = __commonJS({
               store.importText();
             }
           },
-          h("p", { className: "wbct-muted" }, "\u7C98\u8D34 vCard 3.0 \u6587\u672C\uFF1B\u6BCF\u5F20\u5361\u7247\u9700\u6709 FN \u4E0E\u81F3\u5C11\u4E00\u4E2A EMAIL/TEL/URL\uFF0C\u6700\u591A " + importMax + " \u6761\u3002"),
-          h("textarea", { className: "wbct-input wbct-code", rows: 12, value: st.text, "aria-label": "vCard \u6587\u672C", placeholder: "BEGIN:VCARD...", onChange: function(e) {
+          h("p", { className: "wbct-muted" }, "粘贴 vCard 3.0 文本；每张卡片需有 FN 与至少一个 EMAIL/TEL/URL，最多 " + importMax + " 条。"),
+          h("textarea", { className: "wbct-input wbct-code", rows: 12, value: st.text, "aria-label": "vCard 文本", placeholder: "BEGIN:VCARD...", onChange: function(e) {
             store.setText(e.target.value);
           } }),
-          st.error ? h(statePanel.StatePanel, { h, kind: "error", prefix: "wbct", title: "\u5BFC\u5165\u5931\u8D25", description: st.error }) : null,
-          h(C.Btn, { h, kind: "primary", type: "submit", disabled: st.busy }, st.busy ? "\u5BFC\u5165\u4E2D\u2026" : "\u5F00\u59CB\u5BFC\u5165"),
-          h(C.Btn, { h, onClick: back }, "\u8FD4\u56DE")
+          st.error ? h(statePanel.StatePanel, { h, kind: "error", prefix: "wbct", title: "导入失败", description: st.error }) : null,
+          h(C.Btn, { h, kind: "primary", type: "submit", disabled: st.busy }, st.busy ? "导入中…" : "开始导入"),
+          h(C.Btn, { h, onClick: back }, "返回")
         );
       } else if (st.step === "export") {
         body = h(
           "div",
           { className: "wbct-body" },
-          h("p", null, st.msg || "\u6B63\u5728\u751F\u6210\u2026"),
-          st.error ? h(statePanel.StatePanel, { h, kind: "error", prefix: "wbct", title: "\u5BFC\u51FA\u5931\u8D25", description: st.error }) : null,
-          st.out ? h("textarea", { className: "wbct-input wbct-code", rows: 12, value: st.out, readOnly: true, "aria-label": "\u5BFC\u51FA\u7684 vCard" }) : null,
-          h(C.Btn, { h, onClick: back }, "\u8FD4\u56DE")
+          h("p", null, st.msg || "正在生成…"),
+          st.error ? h(statePanel.StatePanel, { h, kind: "error", prefix: "wbct", title: "导出失败", description: st.error }) : null,
+          st.out ? h("textarea", { className: "wbct-input wbct-code", rows: 12, value: st.out, readOnly: true, "aria-label": "导出的 vCard" }) : null,
+          h(C.Btn, { h, onClick: back }, "返回")
         );
       } else {
         body = h(
           "div",
           { className: "wbct-body" },
-          h(statePanel.StatePanel, { h, kind: "empty", prefix: "wbct", title: "\u5BFC\u5165\u5B8C\u6210", description: st.msg }),
-          h(C.Btn, { h, kind: "primary", onClick: back }, "\u518D\u5BFC\u4E00\u4EFD")
+          h(statePanel.StatePanel, { h, kind: "empty", prefix: "wbct", title: "导入完成", description: st.msg }),
+          h(C.Btn, { h, kind: "primary", onClick: back }, "再导一份")
         );
       }
       return h(
@@ -4373,8 +4373,8 @@ var require_narrow3 = __commonJS({
         h(
           "div",
           { className: "wbct-bar" },
-          st.step !== "pick" ? h("button", { type: "button", className: "wbct-ico", "aria-label": "\u8FD4\u56DE", onClick: back }, h(icons.Icon, { name: "arrow-left", size: 18 })) : null,
-          h("div", { className: "wbct-bartitle" }, "\u5BFC\u5165\u5BFC\u51FA")
+          st.step !== "pick" ? h("button", { type: "button", className: "wbct-ico", "aria-label": "返回", onClick: back }, h(icons.Icon, { name: "arrow-left", size: 18 })) : null,
+          h("div", { className: "wbct-bartitle" }, "导入导出")
         ),
         h("div", { className: "wbct-scroll" }, body)
       );
@@ -4458,18 +4458,18 @@ var require_wide4 = __commonJS({
       return h(
         "div",
         { className: "wbct-shell wbct-wide-shell", "data-variant": "wide" },
-        h("div", { className: "wbct-bar" }, h("div", { className: "wbct-bartitle" }, "\u8BBE\u7F6E")),
+        h("div", { className: "wbct-bar" }, h("div", { className: "wbct-bartitle" }, "设置")),
         h(
           "div",
           { className: "wbct-body" },
-          st.loading ? h(statePanel.StatePanel, { h, kind: "skeleton", prefix: "wbct", label: "\u52A0\u8F7D\u4E2D" }) : null,
+          st.loading ? h(statePanel.StatePanel, { h, kind: "skeleton", prefix: "wbct", label: "加载中" }) : null,
           st.error ? h(C.Notice, { h, kind: "error", text: st.error }) : null,
           h(
             "div",
             { className: "wbct-kpis" },
-            h("div", { className: "wbct-kpi" }, h("strong", null, String(data.contacts || 0)), h("span", null, "\u8054\u7CFB\u4EBA")),
-            h("div", { className: "wbct-kpi" }, h("strong", null, String(data.groups || 0)), h("span", null, "\u5206\u7EC4")),
-            h("div", { className: "wbct-kpi" }, h("strong", null, String(data.fields || 0)), h("span", null, "\u5B57\u6BB5"))
+            h("div", { className: "wbct-kpi" }, h("strong", null, String(data.contacts || 0)), h("span", null, "联系人")),
+            h("div", { className: "wbct-kpi" }, h("strong", null, String(data.groups || 0)), h("span", null, "分组")),
+            h("div", { className: "wbct-kpi" }, h("strong", null, String(data.fields || 0)), h("span", null, "字段"))
           ),
           h(
             "div",
@@ -4477,15 +4477,15 @@ var require_wide4 = __commonJS({
             h(
               "section",
               { className: "wbct-section" },
-              h("h3", null, "\u6570\u636E"),
-              h("p", null, "\u8054\u7CFB\u4EBA\u53EA\u5728\u672C\u673A\u4FDD\u5B58\uFF0C\u4E0D\u53C2\u4E0E\u4E91\u540C\u6B65\uFF1B\u5907\u4EFD\u5305\u542B\u8054\u7CFB\u4EBA\u4E0E\u5206\u7EC4\u3002")
+              h("h3", null, "数据"),
+              h("p", null, "联系人只在本机保存，不参与云同步；备份包含联系人与分组。")
             ),
             h(
               "section",
               { className: "wbct-section" },
-              h("h3", null, "\u5BFC\u5165\u5BFC\u51FA"),
-              h("p", null, "vCard 3.0\uFF1B\u5BFC\u5165\u6309 FN \u4E0E EMAIL/TEL/URL \u8BC6\u522B\uFF0C\u7A7A\u59D3\u540D\u6216\u7A7A\u8054\u7CFB\u65B9\u5F0F\u4F1A\u8DF3\u8FC7\u3002"),
-              h("p", { className: "wbct-muted" }, "CardDAV \u540C\u6B65\u4E0D\u5728\u672C\u63D2\u4EF6\uFF1B\u7531\u8FDE\u63A5\u5668\u9A71\u52A8\u53E6\u884C\u5904\u7406\u3002")
+              h("h3", null, "导入导出"),
+              h("p", null, "vCard 3.0；导入按 FN 与 EMAIL/TEL/URL 识别，空姓名或空联系方式会跳过。"),
+              h("p", { className: "wbct-muted" }, "CardDAV 同步不在本插件；由连接器驱动另行处理。")
             )
           )
         )
@@ -4508,8 +4508,8 @@ var require_narrow4 = __commonJS({
       store.useStore(React);
       var data = st.data || {};
       var body;
-      if (st.loading) body = h(statePanel.StatePanel, { h, kind: "skeleton", prefix: "wbct", label: "\u52A0\u8F7D\u4E2D" });
-      else if (st.error) body = h(statePanel.StatePanel, { h, kind: "error", prefix: "wbct", title: "\u52A0\u8F7D\u5931\u8D25", description: st.error, onRetry: store.load });
+      if (st.loading) body = h(statePanel.StatePanel, { h, kind: "skeleton", prefix: "wbct", label: "加载中" });
+      else if (st.error) body = h(statePanel.StatePanel, { h, kind: "error", prefix: "wbct", title: "加载失败", description: st.error, onRetry: store.load });
       else {
         body = h(
           "div",
@@ -4517,29 +4517,29 @@ var require_narrow4 = __commonJS({
           h(
             "div",
             { className: "wbct-kpis" },
-            kpi("\u8054\u7CFB\u4EBA", data.contacts || 0),
-            kpi("\u5206\u7EC4", data.groups || 0),
-            kpi("\u5B57\u6BB5", data.fields || 0)
+            kpi("联系人", data.contacts || 0),
+            kpi("分组", data.groups || 0),
+            kpi("字段", data.fields || 0)
           ),
           h(
             "section",
             { className: "wbct-section" },
-            h("h3", null, "\u6570\u636E"),
-            h("p", null, "\u8054\u7CFB\u4EBA\u53EA\u5728\u672C\u673A\u4FDD\u5B58\uFF0C\u4E0D\u53C2\u4E0E\u4E91\u540C\u6B65\uFF1B\u5907\u4EFD\u5305\u542B\u8054\u7CFB\u4EBA\u4E0E\u5206\u7EC4\u3002")
+            h("h3", null, "数据"),
+            h("p", null, "联系人只在本机保存，不参与云同步；备份包含联系人与分组。")
           ),
           h(
             "section",
             { className: "wbct-section" },
-            h("h3", null, "\u5BFC\u5165\u5BFC\u51FA"),
-            h("p", null, "vCard 3.0\uFF1B\u5BFC\u5165\u6309 FN \u4E0E EMAIL/TEL/URL \u8BC6\u522B\uFF0C\u7A7A\u59D3\u540D\u6216\u7A7A\u8054\u7CFB\u65B9\u5F0F\u4F1A\u8DF3\u8FC7\u3002"),
-            h("p", { className: "wbct-muted" }, "CardDAV \u540C\u6B65\u4E0D\u5728\u672C\u63D2\u4EF6\uFF1B\u7531\u8FDE\u63A5\u5668\u9A71\u52A8\u53E6\u884C\u5904\u7406\u3002")
+            h("h3", null, "导入导出"),
+            h("p", null, "vCard 3.0；导入按 FN 与 EMAIL/TEL/URL 识别，空姓名或空联系方式会跳过。"),
+            h("p", { className: "wbct-muted" }, "CardDAV 同步不在本插件；由连接器驱动另行处理。")
           )
         );
       }
       return h(
         "div",
         { className: "wbct-shell wbct-narrow", "data-variant": "narrow" },
-        h("div", { className: "wbct-bar" }, h("div", { className: "wbct-bartitle" }, "\u8BBE\u7F6E")),
+        h("div", { className: "wbct-bar" }, h("div", { className: "wbct-bartitle" }, "设置")),
         h("div", { className: "wbct-scroll" }, body)
       );
     };
@@ -4558,12 +4558,12 @@ var require_narrow4 = __commonJS({
 var require_inject_styles = __commonJS({
   "wb-shared:inject-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] \u5BBF\u4E3B\u6CA1\u6709\u63D0\u4F9B\u5171\u4EAB\u5C42 window.__WB_SHARED__\uFF1Ainject-styles \u65E0\u6CD5\u52A0\u8F7D");
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：inject-styles 无法加载");
     if (t.version !== 3) {
-      throw new Error("[wb-shared] \u5171\u4EAB\u8868\u7248\u672C\u4E0D\u5339\u914D\uFF1A\u63D2\u4EF6\u9700\u8981 v3\uFF0C\u5BBF\u4E3B\u662F v" + t.version);
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "inject-styles")) {
-      throw new Error("[wb-shared] \u5BBF\u4E3B\u5171\u4EAB\u8868\u7F3A\u5C11\u6A21\u5757 inject-styles\uFF0C\u8868\u7248\u672C " + (t.version || "?"));
+      throw new Error("[wb-shared] 宿主共享表缺少模块 inject-styles，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["inject-styles"];
@@ -4576,7 +4576,7 @@ var GLYPHS = require_icons2().ICONS;
   var root = typeof window !== "undefined" ? window : null;
   var host = root && root.__WB_HOST__;
   if (!host) {
-    if (typeof console !== "undefined") console.error("[dsh-workbench-contacts] \u5BBF\u4E3B\u524D\u7AEF\u672A\u5C31\u7EEA");
+    if (typeof console !== "undefined") console.error("[dsh-workbench-contacts] 宿主前端未就绪");
     module.exports = { name: "dsh-workbench-contacts", inject: [], apply: function() {
     } };
     return;
@@ -4625,7 +4625,7 @@ var GLYPHS = require_icons2().ICONS;
       {
         id: "contacts",
         icon: tabIcon("users"),
-        title: { zh: "\u8054\u7CFB\u4EBA", en: "Contacts" },
+        title: { zh: "联系人", en: "Contacts" },
         // 一个尺寸段一个变体；同组谓词从宽到窄，最窄档写最后。
         component: ContactsWide,
         display: [
@@ -4637,7 +4637,7 @@ var GLYPHS = require_icons2().ICONS;
       {
         id: "groups",
         icon: tabIcon("folder"),
-        title: { zh: "\u5206\u7EC4", en: "Groups" },
+        title: { zh: "分组", en: "Groups" },
         component: GroupsWide,
         display: [
           { id: "mid", when: { maxWidth: 899 }, component: GroupsMid },
@@ -4648,14 +4648,14 @@ var GLYPHS = require_icons2().ICONS;
       {
         id: "importExport",
         icon: tabIcon("upload"),
-        title: { zh: "\u5BFC\u5165\u5BFC\u51FA", en: "Import / Export" },
+        title: { zh: "导入导出", en: "Import / Export" },
         component: ImportWide,
         display: [{ id: "narrow", when: { maxWidth: 759 }, component: ImportNarrow }]
       },
       {
         id: "config",
         icon: tabIcon("sliders"),
-        title: { zh: "\u8BBE\u7F6E", en: "Settings" },
+        title: { zh: "设置", en: "Settings" },
         component: ConfigWide,
         display: [{ id: "narrow", when: { maxWidth: 759 }, component: ConfigNarrow }]
       }
