@@ -1380,6 +1380,61 @@ var init_key_round = __esm({
   }
 });
 
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/regex.mjs
+var regex_exports = {};
+__export(regex_exports, {
+  __iconData: () => __iconData37,
+  default: () => Regex
+});
+var __iconData37, Regex;
+var init_regex = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/regex.mjs"() {
+    init_createLucideIcon();
+    __iconData37 = {
+      name: "regex",
+      size: 24,
+      node: [
+        ["path", { d: "M17 3v10", key: "15fgeh" }],
+        ["path", { d: "m12.67 5.5 8.66 5", key: "1gpheq" }],
+        ["path", { d: "m12.67 10.5 8.66-5", key: "1dkfa6" }],
+        [
+          "path",
+          {
+            d: "M9 17a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-2z",
+            key: "swwfx4"
+          }
+        ]
+      ]
+    };
+    __iconData37.node;
+    Regex = createLucideIcon(__iconData37);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/workflow.mjs
+var workflow_exports = {};
+__export(workflow_exports, {
+  __iconData: () => __iconData38,
+  default: () => Workflow
+});
+var __iconData38, Workflow;
+var init_workflow = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/workflow.mjs"() {
+    init_createLucideIcon();
+    __iconData38 = {
+      name: "workflow",
+      size: 24,
+      node: [
+        ["rect", { width: "8", height: "8", x: "3", y: "3", rx: "2", key: "by2w9f" }],
+        ["path", { d: "M7 11v4a2 2 0 0 0 2 2h4", key: "xkn7yn" }],
+        ["rect", { width: "8", height: "8", x: "13", y: "13", rx: "2", key: "1cgmvn" }]
+      ]
+    };
+    __iconData38.node;
+    Workflow = createLucideIcon(__iconData38);
+  }
+});
+
 // packages/addons/devtools/client/ui/icons.cjs
 var require_icons2 = __commonJS({
   "packages/addons/devtools/client/ui/icons.cjs"(exports2, module2) {
@@ -1423,7 +1478,9 @@ var require_icons2 = __commonJS({
         "file-text": (init_file_text(), __toCommonJS(file_text_exports)).default,
         "table-2": (init_table_2(), __toCommonJS(table_2_exports)).default,
         lock: (init_lock(), __toCommonJS(lock_exports)).default,
-        key: (init_key_round(), __toCommonJS(key_round_exports)).default
+        key: (init_key_round(), __toCommonJS(key_round_exports)).default,
+        regex: (init_regex(), __toCommonJS(regex_exports)).default,
+        workflow: (init_workflow(), __toCommonJS(workflow_exports)).default
       },
       { fallback: "braces", classNameAppend: true, tabIcon: true }
     );
@@ -1637,6 +1694,22 @@ var require_sticky_bar = __commonJS({
   }
 });
 
+// wb-shared:disclosure-styles
+var require_disclosure_styles = __commonJS({
+  "wb-shared:disclosure-styles"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：disclosure-styles 无法加载");
+    if (t.version !== 3) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "disclosure-styles")) {
+      throw new Error("[wb-shared] 宿主共享表缺少模块 disclosure-styles，表版本 " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["disclosure-styles"];
+  }
+});
+
 // packages/addons/devtools/client/ui/styles.cjs
 var require_styles = __commonJS({
   "packages/addons/devtools/client/ui/styles.cjs"(exports2, module2) {
@@ -1821,8 +1894,64 @@ var require_styles = __commonJS({
       ".wbdt-pwd-meta .wbdt-pill-medium{color:var(--wb-warn);border-color:var(--wb-warn)}",
       ".wbdt-pwd-meta .wbdt-pill-strong{color:var(--wb-ok);border-color:var(--wb-ok)}",
       ".wbdt-delim-input{width:74px;border:1px solid var(--wb-border);border-radius:7px;background:var(--wb-card);color:inherit;padding:5px 8px;font-family:" + MONO + ";font-size:12px;outline:none}",
-      ".wbdt-delim-input:focus-visible{border-color:var(--wb-accent)}"
-    ].concat(shared.numberFieldStyles || []).concat(shared.switchStyles || []).concat(require_card_list().styles).concat(require_state_panel().styles).concat(require_sticky_bar().styles));
+      ".wbdt-delim-input:focus-visible{border-color:var(--wb-accent)}",
+      // ---- 正则测试 ----
+      ".wbdt-regex{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;overflow:auto;padding-right:2px}",
+      ".wbdt-regex-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
+      ".wbdt-regex-pattern{flex:1 1 280px;min-width:160px;border:1px solid var(--wb-border);border-radius:7px;background:var(--wb-card);color:inherit;padding:6px 9px;font-family:" + MONO + ";font-size:12px;outline:none}",
+      ".wbdt-regex-pattern:focus-visible{border-color:var(--wb-accent)}",
+      ".wbdt-regex-flag{min-width:26px;justify-content:center;padding:0 6px;font-family:" + MONO + "}",
+      ".wbdt-regex-grid{flex:1 1 260px;min-height:220px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}",
+      ".wbdt-regex-grid.is-stacked{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(120px,0.8fr) minmax(140px,1.2fr);flex:0 0 auto}",
+      ".wbdt-regex-pane{display:flex;flex-direction:column;min-height:0;min-width:0;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-card);overflow:hidden}",
+      ".wbdt-regex-pane-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-bottom:1px solid var(--wb-border);font-size:11px;color:var(--wb-muted)}",
+      ".wbdt-regex-pane-title{font-weight:600;color:inherit}",
+      ".wbdt-regex-editor{flex:1;min-height:0;display:flex}",
+      ".wbdt-regex-text{flex:1;min-height:0;width:100%;resize:none;border:0;outline:none;background:transparent;color:inherit;padding:9px 11px;font-family:" + MONO + ";font-size:12px;line-height:1.65;white-space:pre-wrap;overflow:auto}",
+      ".wbdt-regex-result{flex:1;min-height:0;overflow:auto;padding:9px 11px}",
+      ".wbdt-regex-hl{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-family:" + MONO + ";font-size:12px;line-height:1.65}",
+      ".wbdt-regex-mark{background:color-mix(in oklab,var(--wb-accent) 24%,transparent);color:inherit;border-radius:3px;padding:0 1px}",
+      ".wbdt-regex-list{display:flex;flex-direction:column;gap:4px;max-height:200px;overflow:auto;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-surface);padding:6px}",
+      ".wbdt-regex-match{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:4px 8px;padding:5px 6px;border-radius:7px}",
+      ".wbdt-regex-match:hover{background:var(--wb-card)}",
+      ".wbdt-regex-n{font-family:" + MONO + ";font-size:11px;color:var(--wb-muted);padding-top:1px}",
+      ".wbdt-regex-value{justify-self:start;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:0;background:transparent;color:inherit;padding:0;font-family:" + MONO + ";font-size:12px;cursor:pointer;text-align:left}",
+      ".wbdt-regex-value:hover{color:var(--wb-accent)}",
+      ".wbdt-regex-pos{font-family:" + MONO + ";font-size:10px;color:var(--wb-muted);white-space:nowrap}",
+      ".wbdt-regex-groups{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;color:var(--wb-muted);padding-left:2px}",
+      ".wbdt-regex-group{display:inline-flex;align-items:center;gap:4px;min-width:0}",
+      ".wbdt-regex-group code{font-family:" + MONO + ";color:inherit;background:color-mix(in oklab,currentColor 6%,transparent);padding:0 4px;border-radius:4px;overflow:hidden;text-overflow:ellipsis;max-width:220px}",
+      ".wbdt-regex-cheat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;padding-top:4px}",
+      ".wbdt-regex-cheat-group{display:flex;flex-direction:column;gap:5px}",
+      ".wbdt-regex-cheat-title{font-size:11px;font-weight:600;color:var(--wb-muted)}",
+      ".wbdt-regex-cheat-items{display:flex;flex-wrap:wrap;gap:4px}",
+      ".wbdt-regex-cheat-item{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--wb-border);background:var(--wb-surface);color:inherit;border-radius:6px;padding:3px 6px;font-size:11px;cursor:pointer;text-align:left}",
+      ".wbdt-regex-cheat-item:hover{border-color:var(--wb-accent)}",
+      ".wbdt-regex-cheat-item code{font-family:" + MONO + ";font-size:11px;color:var(--wb-accent)}",
+      ".wbdt-regex-cheat-item span{color:var(--wb-muted)}",
+      // ---- Mermaid 图表 ----
+      ".wbdt-mmd{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0}",
+      ".wbdt-mmd-templates{display:flex;flex-wrap:wrap;gap:4px}",
+      ".wbdt-mmd-template{border:1px solid var(--wb-border);background:var(--wb-surface);color:inherit;border-radius:999px;padding:3px 8px;font-size:11px;cursor:pointer;white-space:nowrap}",
+      ".wbdt-mmd-template:hover{border-color:var(--wb-accent)}",
+      ".wbdt-mmd-template.is-on{border-color:var(--wb-accent);color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 10%,transparent)}",
+      ".wbdt-mmd-grid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:10px}",
+      ".wbdt-mmd-grid.is-stacked{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(120px,0.75fr) minmax(160px,1.25fr)}",
+      ".wbdt-mmd-pane{display:flex;flex-direction:column;min-height:0;min-width:0;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-card);overflow:hidden}",
+      ".wbdt-mmd-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 8px;border-bottom:1px solid var(--wb-border);font-size:11px;color:var(--wb-muted)}",
+      ".wbdt-mmd-title{font-weight:600;color:inherit;margin-right:auto}",
+      ".wbdt-mmd-editor{flex:1;min-height:0;display:flex}",
+      ".wbdt-mmd-text{flex:1;min-height:0;width:100%;resize:none;border:0;outline:none;background:transparent;color:inherit;padding:9px 11px;font-family:" + MONO + ";font-size:12px;line-height:1.65;white-space:pre;overflow:auto;tab-size:2}",
+      ".wbdt-mmd-preview{flex:1;min-height:0;overflow:auto;display:flex;align-items:center;justify-content:center;align-items:safe center;justify-content:safe center;padding:10px;background:var(--wb-surface)}",
+      ".wbdt-mmd-preview.is-transparent{background-color:transparent;background-image:linear-gradient(45deg,color-mix(in oklab,var(--wb-border) 55%,transparent) 25%,transparent 25%,transparent 75%,color-mix(in oklab,var(--wb-border) 55%,transparent) 75%),linear-gradient(45deg,color-mix(in oklab,var(--wb-border) 55%,transparent) 25%,transparent 25%,transparent 75%,color-mix(in oklab,var(--wb-border) 55%,transparent) 75%);background-size:16px 16px;background-position:0 0,8px 8px}",
+      ".wbdt-mmd-canvas{position:relative;flex:0 0 auto}",
+      ".wbdt-mmd-canvas svg{display:block;width:100%!important;height:100%!important;max-width:none!important}",
+      ".wbdt-mmd-status{display:flex;align-items:center;justify-content:center;color:var(--wb-muted);font-size:12px;padding:16px;text-align:center}",
+      ".wbdt-mmd-zoom{display:inline-flex;align-items:center;gap:2px}",
+      ".wbdt-mmd-zoom-value{min-width:42px;text-align:center;font-family:" + MONO + ";font-size:11px}",
+      ".wbdt-mmd-error{color:var(--wb-danger);font-family:" + MONO + ";font-size:11px;white-space:pre-wrap;overflow:auto;max-height:100%;padding:8px;margin:0}",
+      ".wbdt-mmd-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:11px;color:var(--wb-muted)}"
+    ].concat(shared.numberFieldStyles || []).concat(shared.switchStyles || []).concat(require_card_list().styles).concat(require_state_panel().styles).concat(require_sticky_bar().styles).concat(require_disclosure_styles()));
   }
 });
 
@@ -2208,7 +2337,7 @@ var require_i18n = __commonJS({
       convNote: "六种格式共用同一个转换内核：左侧选源格式，右侧点目标格式就能看到结果；表格类格式可切换首行表头与分隔符。",
       // 窄屏 v2：清单 / 工具页 / 执行条 / 状态条
       listTitle: "工具清单",
-      listSub: "10 个本地小工具，点一个进入全屏",
+      listSub: "12 个本地小工具，点一个进入全屏",
       listCount: "%s 个工具",
       back: "返回",
       backToList: "回到工具清单",
@@ -2225,7 +2354,56 @@ var require_i18n = __commonJS({
       unsupportedText: "它要同时看两块实时内容，请在 900px 以上的窗口里使用。",
       scrollHint: "输出区可上下滚动",
       foldInput: "输入",
-      foldOutput: "结果"
+      foldOutput: "结果",
+      // 文本与图表
+      groupText: "文本与图表",
+      unitRegex: "正则测试",
+      unitRegexDesc: "实时高亮、捕获组与位置，支持 g/i/m/s 标志",
+      unitMermaid: "Mermaid 图表",
+      unitMermaidDesc: "流程图、时序图等 14 种图表实时渲染与导出",
+      regexPattern: "正则表达式",
+      regexPatternPlaceholder: "例如 \\b\\d+\\b",
+      regexText: "测试文本",
+      regexTextPlaceholder: "粘贴要匹配的文本…",
+      regexFlags: "匹配标志",
+      regexFlagG: "全局匹配",
+      regexFlagI: "忽略大小写",
+      regexFlagM: "多行",
+      regexFlagS: "点号匹配换行",
+      regexCount: "%s 个匹配",
+      regexNoMatch: "没有匹配",
+      regexEmpty: "输入表达式后开始匹配",
+      regexInvalid: "正则表达式无效",
+      regexTruncated: "匹配超过 %s 个，仅显示前 %s 个",
+      regexHighlightOff: "文本超过 200 KB，已关闭高亮，仍列出匹配详情",
+      regexDetails: "匹配详情",
+      regexPosition: "位置",
+      regexGroup: "组 %s",
+      regexGroupEmpty: "空",
+      regexCheat: "语法速查",
+      regexCheatHint: "点击插入表达式",
+      regexSample: "填入示例",
+      regexZeroWidth: "零宽匹配",
+      mmdCode: "图表代码",
+      mmdCodePlaceholder: "flowchart TD\n  A[开始] --> B[结束]",
+      mmdPreview: "预览",
+      mmdTemplates: "模板",
+      mmdRendering: "渲染中…",
+      mmdLoading: "正在加载渲染器…",
+      mmdLoadFail: "渲染器加载失败",
+      mmdError: "渲染失败",
+      mmdEmpty: "输入 Mermaid 代码后这里显示预览",
+      mmdCopyCode: "复制 MMD",
+      mmdCopySvg: "复制 SVG",
+      mmdExportSvg: "导出 SVG",
+      mmdExportPng: "导出 PNG",
+      mmdTransparent: "透明背景",
+      mmdZoomIn: "放大",
+      mmdZoomOut: "缩小",
+      mmdFit: "适应宽度",
+      mmdReset: "100%",
+      mmdDownloadFail: "导出失败",
+      mmdPngFail: "PNG 导出失败"
     };
     var EN = {
       addonTitle: "Dev Tools",
@@ -2432,7 +2610,7 @@ var require_i18n = __commonJS({
       convNote: "All six formats share one conversion core. Pick a source format on the left, then click a target format on the right; table formats support header and delimiter options.",
       // Narrow-screen v2: list / tool page / run bar / status strip
       listTitle: "Tools",
-      listSub: "Ten local utilities — tap one to open it full screen",
+      listSub: "Twelve local utilities — tap one to open it full screen",
       listCount: "%s tools",
       back: "Back",
       backToList: "Back to tools",
@@ -2449,7 +2627,56 @@ var require_i18n = __commonJS({
       unsupportedText: "It shows two live panes side by side — use a window 900px or wider.",
       scrollHint: "Output scrolls here",
       foldInput: "Input",
-      foldOutput: "Result"
+      foldOutput: "Result",
+      // Text & diagrams
+      groupText: "Text & diagrams",
+      unitRegex: "Regex tester",
+      unitRegexDesc: "Live highlighting, capture groups and offsets with g/i/m/s flags",
+      unitMermaid: "Mermaid diagrams",
+      unitMermaidDesc: "Render 14 diagram types live, then export SVG or PNG",
+      regexPattern: "Regular expression",
+      regexPatternPlaceholder: "e.g. \\b\\d+\\b",
+      regexText: "Test text",
+      regexTextPlaceholder: "Paste the text to match…",
+      regexFlags: "Flags",
+      regexFlagG: "Global",
+      regexFlagI: "Ignore case",
+      regexFlagM: "Multiline",
+      regexFlagS: "Dot matches newline",
+      regexCount: "%s matches",
+      regexNoMatch: "No match",
+      regexEmpty: "Type an expression to start matching",
+      regexInvalid: "Invalid regular expression",
+      regexTruncated: "More than %s matches; showing the first %s",
+      regexHighlightOff: "Text exceeds 200 KB, highlighting is off but matches are still listed",
+      regexDetails: "Matches",
+      regexPosition: "Offset",
+      regexGroup: "Group %s",
+      regexGroupEmpty: "empty",
+      regexCheat: "Syntax cheat sheet",
+      regexCheatHint: "Click to insert",
+      regexSample: "Load sample",
+      regexZeroWidth: "Zero-width match",
+      mmdCode: "Diagram code",
+      mmdCodePlaceholder: "flowchart TD\n  A[Start] --> B[End]",
+      mmdPreview: "Preview",
+      mmdTemplates: "Templates",
+      mmdRendering: "Rendering…",
+      mmdLoading: "Loading renderer…",
+      mmdLoadFail: "Failed to load the renderer",
+      mmdError: "Render failed",
+      mmdEmpty: "The preview appears here once you type Mermaid code",
+      mmdCopyCode: "Copy MMD",
+      mmdCopySvg: "Copy SVG",
+      mmdExportSvg: "Export SVG",
+      mmdExportPng: "Export PNG",
+      mmdTransparent: "Transparent background",
+      mmdZoomIn: "Zoom in",
+      mmdZoomOut: "Zoom out",
+      mmdFit: "Fit width",
+      mmdReset: "100%",
+      mmdDownloadFail: "Export failed",
+      mmdPngFail: "PNG export failed"
     };
     function pick(lang) {
       return lang === "en" ? EN : ZH;
@@ -4736,9 +4963,9 @@ var require_xml = __commonJS({
   }
 });
 
-// packages/addons/devtools/client/units/shared/table.cjs
+// packages/addons/devtools/client/units/convert/table.cjs
 var require_table = __commonJS({
-  "packages/addons/devtools/client/units/shared/table.cjs"(exports2, module2) {
+  "packages/addons/devtools/client/units/convert/table.cjs"(exports2, module2) {
     "use strict";
     function coerce(word) {
       if (word === "") return null;
@@ -11083,6 +11310,1133 @@ var require_timestamp = __commonJS({
   }
 });
 
+// packages/addons/devtools/client/units/text/regex-engine.cjs
+var require_regex_engine = __commonJS({
+  "packages/addons/devtools/client/units/text/regex-engine.cjs"(exports2, module2) {
+    "use strict";
+    var INDICES_SUPPORTED = (function() {
+      try {
+        new RegExp("", "d");
+        return true;
+      } catch (error) {
+        return false;
+      }
+    })();
+    var DEFAULT_MAX_MATCHES = 800;
+    function supportsIndices() {
+      return INDICES_SUPPORTED;
+    }
+    function analyze(pattern, flags, text, options) {
+      var opts = options || {};
+      var maxMatches = opts.maxMatches || DEFAULT_MAX_MATCHES;
+      var source = String(pattern == null ? "" : pattern);
+      var input = String(text == null ? "" : text);
+      var flagText = String(flags || "");
+      var userGlobal = flagText.indexOf("g") >= 0;
+      if (!source) {
+        return { ok: true, empty: true, error: "", matches: [], truncated: false };
+      }
+      var compileFlags = flagText;
+      if (!userGlobal) compileFlags += "g";
+      if (INDICES_SUPPORTED && compileFlags.indexOf("d") < 0) compileFlags += "d";
+      var re;
+      try {
+        re = new RegExp(source, compileFlags);
+      } catch (error) {
+        return {
+          ok: false,
+          empty: false,
+          error: String(error && error.message || error),
+          matches: [],
+          truncated: false
+        };
+      }
+      var matches = [];
+      var truncated = false;
+      var match;
+      while ((match = re.exec(input)) !== null) {
+        if (matches.length >= maxMatches) {
+          truncated = true;
+          break;
+        }
+        var end = match.index + match[0].length;
+        var groups = [];
+        for (var i = 1; i < match.length; i += 1) {
+          var span = match.indices && match.indices[i] ? match.indices[i] : null;
+          groups.push({
+            index: i,
+            value: match[i] === void 0 ? null : match[i],
+            start: span ? span[0] : -1,
+            end: span ? span[1] : -1
+          });
+        }
+        matches.push({ index: match.index, end, value: match[0], groups });
+        if (!userGlobal) break;
+        if (match[0] === "") re.lastIndex = end + 1;
+      }
+      return { ok: true, empty: false, error: "", matches, truncated };
+    }
+    function highlightSegments(text, matches) {
+      var input = String(text == null ? "" : text);
+      var parts = [];
+      var cursor = 0;
+      for (var i = 0; i < matches.length; i += 1) {
+        var match = matches[i];
+        if (match.index < cursor) continue;
+        if (match.index > cursor) parts.push({ text: input.slice(cursor, match.index), match: -1 });
+        if (match.end > match.index) parts.push({ text: input.slice(match.index, match.end), match: i });
+        if (match.end > cursor) cursor = match.end;
+      }
+      if (cursor < input.length) parts.push({ text: input.slice(cursor), match: -1 });
+      return parts;
+    }
+    module2.exports = {
+      DEFAULT_MAX_MATCHES,
+      analyze,
+      highlightSegments,
+      supportsIndices
+    };
+  }
+});
+
+// wb-shared:disclosure
+var require_disclosure = __commonJS({
+  "wb-shared:disclosure"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：disclosure 无法加载");
+    if (t.version !== 3) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "disclosure")) {
+      throw new Error("[wb-shared] 宿主共享表缺少模块 disclosure，表版本 " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["disclosure"];
+  }
+});
+
+// packages/addons/devtools/client/units/text/regex.cjs
+var require_regex = __commonJS({
+  "packages/addons/devtools/client/units/text/regex.cjs"(exports2, module2) {
+    "use strict";
+    var React2 = require("react");
+    var engine = require_regex_engine();
+    var C = require_common();
+    var i18n = require_i18n();
+    var session = require_session();
+    var copyText = require_clipboard().copyText;
+    var Disclosure = require_disclosure().createDisclosure(React2).Disclosure;
+    var DEFAULT_PATTERN = "\\b\\d+\\b";
+    var DEFAULT_TEXT = "订单 2024 已发货，共 3 件；\n另一单 2025 等待付款，共 12 件。\n联系电话 13800138000，请在 48 小时内确认。";
+    var FLAGS = ["g", "i", "m", "s"];
+    var HIGHLIGHT_LIMIT = 200 * 1024;
+    var CHEATS = [
+      {
+        label: { zh: "元字符", en: "Metacharacters" },
+        items: [
+          { token: ".", zh: "任意字符（不含换行）", en: "Any char except newline" },
+          { token: "\\d", zh: "数字", en: "Digit" },
+          { token: "\\w", zh: "字母、数字或下划线", en: "Word character" },
+          { token: "\\s", zh: "空白", en: "Whitespace" },
+          { token: "[abc]", zh: "字符集合", en: "Character set" },
+          { token: "[^abc]", zh: "排除集合", en: "Negated set" }
+        ]
+      },
+      {
+        label: { zh: "量词", en: "Quantifiers" },
+        items: [
+          { token: "*", zh: "0 次或多次", en: "Zero or more" },
+          { token: "+", zh: "1 次或多次", en: "One or more" },
+          { token: "?", zh: "0 次或 1 次", en: "Zero or one" },
+          { token: "{n,m}", zh: "n 到 m 次", en: "Between n and m" },
+          { token: "*?", zh: "懒惰匹配", en: "Lazy match" }
+        ]
+      },
+      {
+        label: { zh: "锚点与边界", en: "Anchors" },
+        items: [
+          { token: "^", zh: "行首", en: "Start of line" },
+          { token: "$", zh: "行尾", en: "End of line" },
+          { token: "\\b", zh: "单词边界", en: "Word boundary" },
+          { token: "\\B", zh: "非单词边界", en: "Non-word boundary" }
+        ]
+      },
+      {
+        label: { zh: "分组与断言", en: "Groups & assertions" },
+        items: [
+          { token: "(...)", zh: "捕获组", en: "Capture group" },
+          { token: "(?:...)", zh: "非捕获组", en: "Non-capturing group" },
+          { token: "(?<name>...)", zh: "具名捕获组", en: "Named capture group" },
+          { token: "(?=...)", zh: "正向先行断言", en: "Positive lookahead" },
+          { token: "(?!...)", zh: "负向先行断言", en: "Negative lookahead" },
+          { token: "|", zh: "或", en: "Alternation" }
+        ]
+      }
+    ];
+    module2.exports = function RegexUnit(props) {
+      var h = props.h || React2.createElement;
+      var lang = props.lang === "en" ? "en" : "zh";
+      var T = i18n.pick(lang);
+      var [pattern, setPattern] = session.useStored(React2, "regex.pattern", DEFAULT_PATTERN);
+      var [flags, setFlags] = session.useStored(React2, "regex.flags", "g");
+      var [text, setText] = session.useStored(React2, "regex.text", DEFAULT_TEXT);
+      var [copied, setCopied] = React2.useState("");
+      var patternRef = React2.useRef(null);
+      var result = React2.useMemo(function() {
+        return engine.analyze(pattern, flags, text);
+      }, [pattern, flags, text]);
+      var canHighlight = text.length <= HIGHLIGHT_LIMIT;
+      var parts = result.ok && !result.empty && canHighlight ? engine.highlightSegments(text, result.matches) : null;
+      function toggleFlag(flag) {
+        var next = flags.indexOf(flag) >= 0 ? flags.replace(flag, "") : flags + flag;
+        setFlags(
+          next.split("").filter(function(item, index, all) {
+            return FLAGS.indexOf(item) >= 0 && all.indexOf(item) === index;
+          }).sort().join("")
+        );
+      }
+      function insertToken(token) {
+        var input = patternRef.current;
+        var start = input && typeof input.selectionStart === "number" ? input.selectionStart : pattern.length;
+        var end = input && typeof input.selectionEnd === "number" ? input.selectionEnd : start;
+        var next = pattern.slice(0, start) + token + pattern.slice(end);
+        setPattern(next);
+        if (input) {
+          input.focus();
+          var pos = start + token.length;
+          input.setSelectionRange(pos, pos);
+        }
+      }
+      function copyMatch(match) {
+        copyText(match.value).then(function(ok) {
+          if (!ok) return;
+          setCopied(String(match.index));
+          setTimeout(function() {
+            setCopied("");
+          }, 1200);
+        });
+      }
+      function loadSample() {
+        setPattern(DEFAULT_PATTERN);
+        setFlags("g");
+        setText(DEFAULT_TEXT);
+      }
+      var flagButtons = FLAGS.map(function(flag) {
+        var on = flags.indexOf(flag) >= 0;
+        var label = T["regexFlag" + flag.toUpperCase()];
+        return h(
+          "button",
+          {
+            key: flag,
+            type: "button",
+            className: "wbdt-seg wbdt-regex-flag" + (on ? " is-on" : ""),
+            "aria-pressed": on,
+            "aria-label": label,
+            title: label,
+            onClick: function() {
+              toggleFlag(flag);
+            }
+          },
+          flag
+        );
+      });
+      var body;
+      if (result.error) {
+        body = h(C.Notice, { h, kind: "error", text: T.regexInvalid + "：" + result.error });
+      } else if (result.empty) {
+        body = h("div", { className: "wbdt-empty" }, T.regexEmpty);
+      } else if (result.matches.length === 0) {
+        body = h("div", { className: "wbdt-empty" }, T.regexNoMatch);
+      } else {
+        body = h("pre", { className: "wbdt-regex-hl" }, parts.map(function(part, index) {
+          return part.match >= 0 ? h("mark", { key: index, className: "wbdt-regex-mark" }, part.text) : h("span", { key: index }, part.text);
+        }));
+      }
+      var rows = result.matches.map(function(match, index) {
+        return h(
+          "div",
+          { key: index, className: "wbdt-regex-match" + (copied === String(match.index) ? " is-copied" : "") },
+          h("span", { className: "wbdt-regex-n" }, "#" + (index + 1)),
+          h(
+            "button",
+            {
+              type: "button",
+              className: "wbdt-regex-value",
+              title: T.copy,
+              onClick: function() {
+                copyMatch(match);
+              }
+            },
+            match.value === "" ? T.regexZeroWidth : match.value
+          ),
+          h("span", { className: "wbdt-regex-pos" }, "@" + match.index + "–" + match.end),
+          match.groups.length ? h("div", { className: "wbdt-regex-groups" }, match.groups.map(function(group) {
+            return h(
+              "span",
+              { key: group.index, className: "wbdt-regex-group" },
+              h("span", { className: "wbdt-regex-group-name" }, T.regexGroup.replace("%s", group.index)),
+              h("code", null, group.value === null ? T.regexGroupEmpty : group.value),
+              group.start >= 0 ? h("span", { className: "wbdt-regex-pos" }, "@" + group.start + "–" + group.end) : null
+            );
+          })) : null
+        );
+      });
+      var cheat = h(
+        "div",
+        { className: "wbdt-regex-cheat" },
+        CHEATS.map(function(group, groupIndex) {
+          return h(
+            "section",
+            { key: groupIndex, className: "wbdt-regex-cheat-group" },
+            h("div", { className: "wbdt-regex-cheat-title" }, group.label[lang]),
+            h("div", { className: "wbdt-regex-cheat-items" }, group.items.map(function(item) {
+              return h(
+                "button",
+                {
+                  key: item.token,
+                  type: "button",
+                  className: "wbdt-regex-cheat-item",
+                  title: item[lang],
+                  onClick: function() {
+                    insertToken(item.token);
+                  }
+                },
+                h("code", null, item.token),
+                h("span", null, item[lang])
+              );
+            }))
+          );
+        })
+      );
+      return h(
+        "div",
+        { className: "wbdt-regex" },
+        h(
+          "div",
+          { className: "wbdt-regex-bar" },
+          h("input", {
+            ref: patternRef,
+            className: "wbdt-regex-pattern",
+            value: pattern,
+            placeholder: T.regexPatternPlaceholder,
+            spellCheck: false,
+            autoCapitalize: "off",
+            autoComplete: "off",
+            "aria-label": T.regexPattern,
+            onChange: function(event) {
+              setPattern(event.target.value);
+            }
+          }),
+          h("div", { className: "wbdt-seg-group", role: "group", "aria-label": T.regexFlags }, flagButtons),
+          h("div", { className: "wbdt-toolbar-grow" }),
+          h(C.Btn, { h, kind: "ghost", title: T.regexSample, onClick: loadSample }, T.regexSample),
+          h(
+            C.Btn,
+            {
+              h,
+              kind: "ghost",
+              title: T.clear,
+              disabled: !pattern && !text,
+              onClick: function() {
+                setPattern("");
+                setText("");
+              }
+            },
+            T.clear
+          )
+        ),
+        h(
+          "div",
+          { className: "wbdt-regex-grid" + (props.stacked ? " is-stacked" : "") },
+          h(
+            "section",
+            { className: "wbdt-regex-pane" },
+            h(
+              "div",
+              { className: "wbdt-regex-pane-head" },
+              h("span", { className: "wbdt-regex-pane-title" }, T.regexText),
+              h("span", { className: "wbdt-hint" }, String(text.length) + " " + (lang === "en" ? "chars" : "字符"))
+            ),
+            h("div", { className: "wbdt-regex-editor" }, h("textarea", {
+              className: "wbdt-regex-text",
+              value: text,
+              placeholder: T.regexTextPlaceholder,
+              spellCheck: false,
+              onChange: function(event) {
+                setText(event.target.value);
+              }
+            }))
+          ),
+          h(
+            "section",
+            { className: "wbdt-regex-pane" },
+            h(
+              "div",
+              { className: "wbdt-regex-pane-head" },
+              h("span", { className: "wbdt-regex-pane-title" }, T.regexDetails),
+              result.ok && !result.empty ? h(C.Pill, { h, kind: result.matches.length ? "ok" : "" }, T.regexCount.replace("%s", result.matches.length)) : null
+            ),
+            h("div", { className: "wbdt-regex-result" }, body)
+          )
+        ),
+        result.truncated ? h(C.Notice, { h, text: T.regexTruncated.replace("%s", engine.DEFAULT_MAX_MATCHES).replace("%s", result.matches.length) }) : null,
+        result.ok && !result.empty && !canHighlight ? h(C.Notice, { h, text: T.regexHighlightOff }) : null,
+        result.matches.length ? h("div", { className: "wbdt-regex-list" }, rows) : null,
+        h(Disclosure, { title: T.regexCheat, meta: T.regexCheatHint }, cheat)
+      );
+    };
+  }
+});
+
+// packages/addons/devtools/client/units/text/mermaid-templates.cjs
+var require_mermaid_templates = __commonJS({
+  "packages/addons/devtools/client/units/text/mermaid-templates.cjs"(exports2, module2) {
+    "use strict";
+    var templates = [
+      {
+        id: "flow",
+        zh: "流程图",
+        en: "Flowchart",
+        code: [
+          "flowchart TD",
+          "    A[开始] --> B{是否登录?}",
+          "    B -- 是 --> C[加载首页]",
+          "    B -- 否 --> D[跳转登录]",
+          "    D --> E[输入账号密码]",
+          "    E --> F{校验通过?}",
+          "    F -- 是 --> C",
+          "    F -- 否 --> D",
+          "    C --> G[结束]"
+        ].join("\n")
+      },
+      {
+        id: "sequence",
+        zh: "时序图",
+        en: "Sequence",
+        code: [
+          "sequenceDiagram",
+          "    autonumber",
+          "    participant U as 用户",
+          "    participant W as 浏览器",
+          "    participant S as 服务器",
+          "    U->>W: 输入用户名/密码",
+          "    W->>S: POST /login",
+          "    S-->>W: 200 + JWT",
+          "    W-->>U: 跳转首页",
+          "    Note right of W: token 存 localStorage"
+        ].join("\n")
+      },
+      {
+        id: "class",
+        zh: "类图",
+        en: "Class",
+        code: [
+          "classDiagram",
+          "    class Animal {",
+          "      +String name",
+          "      +int age",
+          "      +eat() void",
+          "    }",
+          "    class Dog {",
+          "      +String breed",
+          "      +bark() void",
+          "    }",
+          "    class Cat {",
+          "      +meow() void",
+          "    }",
+          "    Animal <|-- Dog",
+          "    Animal <|-- Cat"
+        ].join("\n")
+      },
+      {
+        id: "state",
+        zh: "状态图",
+        en: "State",
+        code: [
+          "stateDiagram-v2",
+          "    [*] --> 待支付",
+          "    待支付 --> 已支付 : 用户支付",
+          "    待支付 --> 已取消 : 超时/手动取消",
+          "    已支付 --> 已发货 : 商家发货",
+          "    已发货 --> 已签收 : 用户签收",
+          "    已签收 --> [*]",
+          "    已取消 --> [*]"
+        ].join("\n")
+      },
+      {
+        id: "er",
+        zh: "ER 图",
+        en: "ER diagram",
+        code: [
+          "erDiagram",
+          "    USER ||--o{ ORDER : places",
+          "    ORDER ||--|{ ORDER_ITEM : contains",
+          '    PRODUCT ||--o{ ORDER_ITEM : "in"',
+          "    USER {",
+          "      string id PK",
+          "      string name",
+          "      string email",
+          "    }",
+          "    ORDER {",
+          "      string id PK",
+          "      string user_id FK",
+          "      datetime created_at",
+          "    }",
+          "    ORDER_ITEM {",
+          "      string order_id FK",
+          "      string product_id FK",
+          "      int qty",
+          "    }"
+        ].join("\n")
+      },
+      {
+        id: "gantt",
+        zh: "甘特图",
+        en: "Gantt",
+        code: [
+          "gantt",
+          "    title 项目排期",
+          "    dateFormat YYYY-MM-DD",
+          "    section 设计",
+          "    需求评审       :done, des1, 2026-01-01, 5d",
+          "    UI 设计        :active, des2, after des1, 7d",
+          "    section 开发",
+          "    前端开发       :dev1, after des2, 14d",
+          "    后端开发       :dev2, after des2, 14d",
+          "    section 测试",
+          "    联调测试       :test1, after dev1, 5d",
+          "    上线           :milestone, after test1, 1d"
+        ].join("\n")
+      },
+      {
+        id: "pie",
+        zh: "饼图",
+        en: "Pie",
+        code: [
+          "pie title 2025 销售占比",
+          '    "线上自营" : 42',
+          '    "天猫旗舰" : 28',
+          '    "京东" : 18',
+          '    "抖音" : 8',
+          '    "其他" : 4'
+        ].join("\n")
+      },
+      {
+        id: "git",
+        zh: "Git 分支",
+        en: "Git graph",
+        code: [
+          "gitGraph",
+          '    commit id: "init"',
+          '    commit id: "v0.1"',
+          "    branch develop",
+          '    commit id: "dev-1"',
+          '    commit id: "dev-2"',
+          "    checkout main",
+          "    merge develop",
+          '    commit id: "v1.0"'
+        ].join("\n")
+      },
+      {
+        id: "mindmap",
+        zh: "思维导图",
+        en: "Mindmap",
+        code: [
+          "mindmap",
+          "  root((Mermaid))",
+          "    图表类型",
+          "      流程图",
+          "      时序图",
+          "      类图",
+          "      状态图",
+          "    集成",
+          "      Markdown",
+          "      GitHub",
+          "      GitLab",
+          "      Notion",
+          "    导出",
+          "      SVG",
+          "      PNG"
+        ].join("\n")
+      },
+      {
+        id: "timeline",
+        zh: "时间轴",
+        en: "Timeline",
+        code: [
+          "timeline",
+          "    title 编程语言里程碑",
+          "    1972 : C",
+          "    1983 : C++",
+          "    1995 : Java",
+          "         : JavaScript",
+          "         : PHP",
+          "    2009 : Go",
+          "    2014 : Swift",
+          "    2015 : Rust 1.0"
+        ].join("\n")
+      },
+      {
+        id: "quadrant",
+        zh: "象限图",
+        en: "Quadrant",
+        code: [
+          "quadrantChart",
+          '    title "优先级矩阵"',
+          '    x-axis "Low Urgency" --> "High Urgency"',
+          '    y-axis "Low Importance" --> "High Importance"',
+          '    quadrant-1 "立刻做"',
+          '    quadrant-2 "安排时间"',
+          '    quadrant-3 "委托/删除"',
+          '    quadrant-4 "顺手处理"',
+          '    "需求评审": [0.85, 0.85]',
+          '    "回邮件": [0.8, 0.3]',
+          '    "学新技术": [0.2, 0.8]',
+          '    "刷短视频": [0.3, 0.15]'
+        ].join("\n")
+      },
+      {
+        id: "journey",
+        zh: "用户旅程",
+        en: "User journey",
+        code: [
+          "journey",
+          "    title 用户下单旅程",
+          "    section 浏览",
+          "      打开 App: 5: 用户",
+          "      浏览商品: 4: 用户",
+          "      加购物车: 3: 用户",
+          "    section 结算",
+          "      填地址: 2: 用户",
+          "      选支付: 3: 用户",
+          "      完成支付: 5: 用户, 系统"
+        ].join("\n")
+      },
+      {
+        id: "xy",
+        zh: "折线柱图",
+        en: "XY chart",
+        code: [
+          "xychart-beta",
+          '    title "月度销售额"',
+          '    x-axis ["1月", "2月", "3月", "4月", "5月", "6月"]',
+          '    y-axis "金额（万元）" 0 --> 100',
+          "    bar [50, 62, 45, 78, 88, 92]",
+          "    line [50, 62, 45, 78, 88, 92]"
+        ].join("\n")
+      },
+      {
+        id: "sankey",
+        zh: "桑基图",
+        en: "Sankey",
+        code: [
+          "sankey-beta",
+          "",
+          "%% source,target,value",
+          "Visit,Home,1000",
+          "Visit,Detail,500",
+          "Home,Cart,400",
+          "Home,Bounce,600",
+          "Detail,Cart,300",
+          "Detail,Bounce,200",
+          "Cart,Pay,500",
+          "Cart,Abandon,200",
+          ""
+        ].join("\n")
+      }
+    ];
+    var byId = {};
+    templates.forEach(function(template) {
+      byId[template.id] = template;
+    });
+    module2.exports = {
+      templates,
+      byId,
+      DEFAULT_ID: "flow",
+      DEFAULT_CODE: byId.flow.code
+    };
+  }
+});
+
+// packages/addons/devtools/client/units/text/mermaid-export.cjs
+var require_mermaid_export = __commonJS({
+  "packages/addons/devtools/client/units/text/mermaid-export.cjs"(exports2, module2) {
+    "use strict";
+    function parseViewBox(svg) {
+      var match = /viewBox\s*=\s*["']([^"']+)["']/i.exec(String(svg || ""));
+      if (!match) return null;
+      var nums = match[1].trim().split(/[\s,]+/).map(function(item) {
+        return Number(item);
+      });
+      if (nums.length !== 4 || nums.some(function(item) {
+        return !isFinite(item);
+      })) return null;
+      if (!(nums[2] > 0) || !(nums[3] > 0)) return null;
+      return { x: nums[0], y: nums[1], width: nums[2], height: nums[3] };
+    }
+    function prepareSvg(svgText, width, height) {
+      var text = String(svgText || "");
+      var w = Math.max(1, Math.round(Number(width) || 0));
+      var h = Math.max(1, Math.round(Number(height) || 0));
+      return text.replace(/<svg\b([^>]*)>/i, function(all, attrs) {
+        var next = String(attrs || "").replace(/\s(width|height|style)\s*=\s*("[^"]*"|'[^']*')/gi, "").replace(/\s+xmlns(:xlink)?\s*=\s*("[^"]*"|'[^']*')/gi, "");
+        return "<svg" + next + ' xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="' + w + '" height="' + h + '">';
+      });
+    }
+    function stamp(date) {
+      var d = date || /* @__PURE__ */ new Date();
+      function pad(value) {
+        return String(value).padStart(2, "0");
+      }
+      return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "-" + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds());
+    }
+    function fileName(ext, date) {
+      return "mermaid-" + stamp(date) + "." + ext;
+    }
+    function downloadBlob(name, blob) {
+      if (typeof document === "undefined") return false;
+      var url = URL.createObjectURL(blob);
+      var link = document.createElement("a");
+      link.href = url;
+      link.download = name;
+      link.style.display = "none";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(function() {
+        URL.revokeObjectURL(url);
+      }, 1e3);
+      return true;
+    }
+    function downloadText(name, mime, text) {
+      return downloadBlob(name, new Blob([String(text || "")], { type: mime + ";charset=utf-8" }));
+    }
+    function svgToPng(svgText, width, height, options) {
+      var opts = options || {};
+      var scale = Math.min(4, Math.max(1, Number(opts.scale) || 2));
+      return new Promise(function(resolve, reject) {
+        var source = new Blob([String(svgText || "")], { type: "image/svg+xml;charset=utf-8" });
+        var url = URL.createObjectURL(source);
+        var image = new Image();
+        image.onload = function() {
+          try {
+            var canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(width * scale));
+            canvas.height = Math.max(1, Math.round(height * scale));
+            var ctx = canvas.getContext("2d");
+            if (opts.background) {
+              ctx.fillStyle = opts.background;
+              ctx.fillRect(0, 0, canvas.width, canvas.height);
+            }
+            ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+            URL.revokeObjectURL(url);
+            canvas.toBlob(function(blob) {
+              if (blob) resolve(blob);
+              else reject(new Error("toBlob failed"));
+            }, "image/png");
+          } catch (error) {
+            URL.revokeObjectURL(url);
+            reject(error);
+          }
+        };
+        image.onerror = function() {
+          URL.revokeObjectURL(url);
+          reject(new Error("SVG image load failed"));
+        };
+        image.src = url;
+      });
+    }
+    module2.exports = {
+      parseViewBox,
+      prepareSvg,
+      fileName,
+      downloadBlob,
+      downloadText,
+      svgToPng
+    };
+  }
+});
+
+// packages/addons/devtools/client/units/text/mermaid.cjs
+var require_mermaid = __commonJS({
+  "packages/addons/devtools/client/units/text/mermaid.cjs"(exports2, module2) {
+    "use strict";
+    var React2 = require("react");
+    var C = require_common();
+    var i18n = require_i18n();
+    var session = require_session();
+    var templates = require_mermaid_templates();
+    var exporter = require_mermaid_export();
+    var copyText = require_clipboard().copyText;
+    var loadPromise = null;
+    var renderSeq = 0;
+    var initializedTheme = "";
+    function loadMermaid() {
+      if (!loadPromise) {
+        loadPromise = require.async("./client.mermaid.js").then(function(mod) {
+          var api = mod && (mod.mermaid || mod.default || mod);
+          if (!api || typeof api.render !== "function") throw new Error("invalid mermaid chunk");
+          return api;
+        }).catch(function(error) {
+          loadPromise = null;
+          throw error;
+        });
+      }
+      return loadPromise;
+    }
+    function detectDark() {
+      if (typeof document === "undefined") return false;
+      var root = document.documentElement;
+      if (root.getAttribute("data-theme") === "dark") return true;
+      if (root.classList && root.classList.contains("dark")) return true;
+      return !!document.querySelector('[data-theme="dark"], [data-dsh-theme="dark"]');
+    }
+    module2.exports = function MermaidUnit(props) {
+      var h = props.h || React2.createElement;
+      var lang = props.lang === "en" ? "en" : "zh";
+      var T = i18n.pick(lang);
+      var [code, setCode] = session.useStored(React2, "mermaid.code", templates.DEFAULT_CODE);
+      var [activeId, setActiveId] = React2.useState(templates.DEFAULT_ID);
+      var [svg, setSvg] = React2.useState("");
+      var [box, setBox] = React2.useState({ width: 0, height: 0 });
+      var [zoom, setZoom] = React2.useState(1);
+      var [busy, setBusy] = React2.useState(!code.trim() ? false : true);
+      var [error, setError] = React2.useState("");
+      var [toast, setToast] = React2.useState("");
+      var [dark, setDark] = React2.useState(detectDark);
+      var [transparent, setTransparent] = React2.useState(false);
+      var [copied, setCopied] = React2.useState("");
+      var previewRef = React2.useRef(null);
+      React2.useEffect(function() {
+        function sync() {
+          setDark(detectDark());
+        }
+        var observer = new MutationObserver(sync);
+        observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
+        if (document.body) observer.observe(document.body, { attributes: true, attributeFilter: ["data-theme", "class"] });
+        var mq = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
+        if (mq && mq.addEventListener) mq.addEventListener("change", sync);
+        return function() {
+          observer.disconnect();
+          if (mq && mq.removeEventListener) mq.removeEventListener("change", sync);
+        };
+      }, []);
+      React2.useEffect(
+        function() {
+          if (!String(code || "").trim()) {
+            setSvg("");
+            setBusy(false);
+            setError("");
+            return void 0;
+          }
+          var cancelled = false;
+          setBusy(true);
+          setError("");
+          var timer = setTimeout(function() {
+            loadMermaid().then(function(api) {
+              if (cancelled) return null;
+              var theme = dark ? "dark" : "default";
+              if (initializedTheme !== theme) {
+                var config = {
+                  startOnLoad: false,
+                  theme,
+                  securityLevel: "strict",
+                  // PNG 走 canvas 时 foreignObject 里的 HTML 标签画不出来，统一用 <text>。
+                  flowchart: { htmlLabels: false, curve: "basis" },
+                  class: { htmlLabels: false }
+                };
+                var fontFamily = "";
+                try {
+                  fontFamily = getComputedStyle(previewRef.current || document.body).fontFamily || "";
+                } catch (ignore) {
+                  fontFamily = "";
+                }
+                if (fontFamily) {
+                  config.fontFamily = fontFamily;
+                  config.themeVariables = { fontFamily };
+                }
+                api.initialize(config);
+                initializedTheme = theme;
+              }
+              renderSeq += 1;
+              return api.render("wbdt-mmd-" + renderSeq, code).then(function(result) {
+                if (cancelled) return;
+                var text = result && result.svg || "";
+                if (!text) throw new Error("empty SVG");
+                var boxValue = exporter.parseViewBox(text);
+                setSvg(text);
+                setBox({
+                  width: boxValue ? Math.max(1, boxValue.width) : 800,
+                  height: boxValue ? Math.max(1, boxValue.height) : 600
+                });
+                setBusy(false);
+              });
+            }).catch(function(cause) {
+              if (cancelled) return;
+              setBusy(false);
+              setError(String(cause && cause.message || cause));
+            });
+          }, 350);
+          return function() {
+            cancelled = true;
+            clearTimeout(timer);
+          };
+        },
+        [code, dark]
+      );
+      React2.useEffect(
+        function() {
+          if (!svg || !box.width) return;
+          var el = previewRef.current;
+          if (!el) return;
+          var avail = el.clientWidth - 24;
+          if (avail <= 0) return;
+          var ratio = Math.min(1, avail / box.width);
+          setZoom(Math.max(0.2, Math.round(ratio * 20) / 20));
+        },
+        [svg, box.width]
+      );
+      function clampZoom(value) {
+        return Math.min(4, Math.max(0.2, Math.round(value * 20) / 20));
+      }
+      function fitWidth() {
+        var el = previewRef.current;
+        if (!el || !box.width) return;
+        setZoom(clampZoom((el.clientWidth - 24) / box.width));
+      }
+      function pickTemplate(template) {
+        setCode(template.code);
+        setActiveId(template.id);
+        setToast("");
+      }
+      function copyTextTo(type, text) {
+        copyText(text).then(function(ok) {
+          if (!ok) {
+            setToast(T.copyFail);
+            return;
+          }
+          setCopied(type);
+          setTimeout(function() {
+            setCopied("");
+          }, 1200);
+        });
+      }
+      function svgForExport() {
+        return exporter.prepareSvg(svg, box.width, box.height);
+      }
+      function exportSvg() {
+        if (!svg) return;
+        exporter.downloadText(exporter.fileName("svg"), "image/svg+xml", svgForExport());
+      }
+      function exportPng() {
+        if (!svg) return;
+        var background = null;
+        if (!transparent && previewRef.current) {
+          var color = getComputedStyle(previewRef.current).backgroundColor;
+          if (color && color !== "rgba(0, 0, 0, 0)" && color !== "transparent") background = color;
+        }
+        exporter.svgToPng(svgForExport(), box.width, box.height, { scale: 2, background }).then(function(blob) {
+          exporter.downloadBlob(exporter.fileName("png"), blob);
+        }).catch(function(cause) {
+          setToast(T.mmdPngFail + ": " + String(cause && cause.message || cause));
+        });
+      }
+      function clearAll() {
+        setCode("");
+        setActiveId("");
+        setSvg("");
+        setError("");
+        setToast("");
+      }
+      var templateButtons = templates.templates.map(function(template) {
+        return h(
+          "button",
+          {
+            key: template.id,
+            type: "button",
+            className: "wbdt-mmd-template" + (activeId === template.id ? " is-on" : ""),
+            onClick: function() {
+              pickTemplate(template);
+            }
+          },
+          template[lang]
+        );
+      });
+      var preview;
+      if (busy) {
+        preview = h("div", { className: "wbdt-mmd-status" }, T.mmdRendering);
+      } else if (error) {
+        preview = h("pre", { className: "wbdt-mmd-error" }, T.mmdError + "：\n" + error);
+      } else if (!svg) {
+        preview = h("div", { className: "wbdt-mmd-status" }, T.mmdEmpty);
+      } else {
+        preview = h("div", {
+          className: "wbdt-mmd-canvas",
+          style: { width: Math.max(1, Math.round(box.width * zoom)) + "px", height: Math.max(1, Math.round(box.height * zoom)) + "px" },
+          dangerouslySetInnerHTML: { __html: svg }
+        });
+      }
+      return h(
+        "div",
+        { className: "wbdt-mmd" },
+        h("div", { className: "wbdt-mmd-templates", role: "group", "aria-label": T.mmdTemplates }, templateButtons),
+        toast ? h(C.Notice, { h, kind: "error", text: toast }) : null,
+        h(
+          "div",
+          { className: "wbdt-mmd-grid" + (props.stacked ? " is-stacked" : "") },
+          h(
+            "section",
+            { className: "wbdt-mmd-pane" },
+            h(
+              "div",
+              { className: "wbdt-mmd-head" },
+              h("span", { className: "wbdt-mmd-title" }, T.mmdCode),
+              h(
+                C.Btn,
+                {
+                  h,
+                  kind: "ghost",
+                  disabled: !code,
+                  title: T.mmdCopyCode,
+                  onClick: function() {
+                    copyTextTo("code", code);
+                  }
+                },
+                copied === "code" ? T.copied : T.mmdCopyCode
+              ),
+              h(
+                C.Btn,
+                {
+                  h,
+                  kind: "ghost",
+                  disabled: !code,
+                  title: T.clear,
+                  onClick: clearAll
+                },
+                T.clear
+              )
+            ),
+            h("div", { className: "wbdt-mmd-editor" }, h("textarea", {
+              className: "wbdt-mmd-text",
+              value: code,
+              placeholder: T.mmdCodePlaceholder,
+              spellCheck: false,
+              onChange: function(event) {
+                setCode(event.target.value);
+                setActiveId("");
+              }
+            }))
+          ),
+          h(
+            "section",
+            { className: "wbdt-mmd-pane" },
+            h(
+              "div",
+              { className: "wbdt-mmd-head" },
+              h("span", { className: "wbdt-mmd-title" }, T.mmdPreview),
+              h(
+                "div",
+                { className: "wbdt-mmd-zoom" },
+                h(
+                  C.Btn,
+                  {
+                    h,
+                    kind: "ghost",
+                    disabled: !svg,
+                    title: T.mmdZoomOut,
+                    "aria-label": T.mmdZoomOut,
+                    onClick: function() {
+                      setZoom(clampZoom(zoom - 0.25));
+                    }
+                  },
+                  "−"
+                ),
+                h(
+                  C.Btn,
+                  {
+                    h,
+                    kind: "ghost",
+                    disabled: !svg,
+                    title: T.mmdFit,
+                    onClick: fitWidth
+                  },
+                  Math.round(zoom * 100) + "%"
+                ),
+                h(
+                  C.Btn,
+                  {
+                    h,
+                    kind: "ghost",
+                    disabled: !svg,
+                    title: T.mmdZoomIn,
+                    "aria-label": T.mmdZoomIn,
+                    onClick: function() {
+                      setZoom(clampZoom(zoom + 0.25));
+                    }
+                  },
+                  "+"
+                )
+              ),
+              h(
+                C.Btn,
+                {
+                  h,
+                  kind: "ghost",
+                  disabled: !svg,
+                  title: T.mmdCopySvg,
+                  onClick: function() {
+                    copyTextTo("svg", svgForExport());
+                  }
+                },
+                copied === "svg" ? T.copied : T.mmdCopySvg
+              ),
+              h(
+                C.Btn,
+                {
+                  h,
+                  kind: "ghost",
+                  disabled: !svg,
+                  title: T.mmdExportSvg,
+                  onClick: exportSvg
+                },
+                T.mmdExportSvg
+              ),
+              h(
+                C.Btn,
+                {
+                  h,
+                  kind: "ghost",
+                  disabled: !svg,
+                  title: T.mmdExportPng,
+                  onClick: exportPng
+                },
+                T.mmdExportPng
+              )
+            ),
+            h(
+              "div",
+              { ref: previewRef, className: "wbdt-mmd-preview" + (transparent ? " is-transparent" : "") },
+              preview
+            )
+          )
+        ),
+        h(
+          "div",
+          { className: "wbdt-mmd-foot" },
+          h(C.Switch, {
+            h,
+            checked: transparent,
+            label: T.mmdTransparent,
+            onChange: function(next) {
+              setTransparent(!!next);
+            }
+          })
+        )
+      );
+    };
+  }
+});
+
 // packages/addons/devtools/client/units/registry.cjs
 var require_registry = __commonJS({
   "packages/addons/devtools/client/units/registry.cjs"(exports2, module2) {
@@ -11167,6 +12521,22 @@ var require_registry = __commonJS({
         descKey: "unitTsDesc",
         icon: "clock",
         component: require_timestamp()
+      },
+      {
+        id: "regex",
+        group: "text",
+        titleKey: "unitRegex",
+        descKey: "unitRegexDesc",
+        icon: "regex",
+        component: require_regex()
+      },
+      {
+        id: "mermaid",
+        group: "text",
+        titleKey: "unitMermaid",
+        descKey: "unitMermaidDesc",
+        icon: "workflow",
+        component: require_mermaid()
       }
     ];
   }
@@ -11184,7 +12554,8 @@ var require_tools = __commonJS({
       { id: "json", labelKey: "groupJson" },
       { id: "enc", labelKey: "groupEnc" },
       { id: "crypto", labelKey: "groupCrypto" },
-      { id: "time", labelKey: "groupTime" }
+      { id: "time", labelKey: "groupTime" },
+      { id: "text", labelKey: "groupText" }
     ];
     var RUN_TOOLS = { bcrypt: true, rsa: true, pwd: true };
     function unitById(id) {
@@ -11785,7 +13156,7 @@ function withHost(Inner) {
 function definition() {
   return {
     id: ADDON_ID,
-    version: "0.6.2",
+    version: "0.7.0",
     icon: ui.ICONS["braces"],
     views: [
       {

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
-const table = require("../client/units/shared/table.cjs");
+const table = require("../client/units/convert/table.cjs");
 
 test("CSV 解析：引号、逗号与换行都在单元格内", () => {
   const text = 'name,note\n"张三, 李四","他说 ""你好""\n第二行"\n';

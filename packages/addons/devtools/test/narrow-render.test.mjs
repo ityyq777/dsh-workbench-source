@@ -123,8 +123,8 @@ test("窄档：首屏是工具清单，点一项进单工具全屏", async () =>
   assert.equal(tier(tree), "narrow");
   assert.equal(byClass(tree, "wbdt-screen-list").length, 1);
   assert.equal(byClass(tree, "wbdt-screen-tool").length, 0);
-  assert.equal(byClass(tree, "wbcard-item").length, 10, "十个工具都应出现在清单里");
-  assert.equal(byClass(tree, "wbcard-group").length, 4, "清单按四个用途分组");
+  assert.equal(byClass(tree, "wbcard-item").length, 12, "十二个工具都应出现在清单里");
+  assert.equal(byClass(tree, "wbcard-group").length, 5, "清单按五个用途分组");
 
   pickTool(tree, "bcrypt");
   const tool = await s.step();

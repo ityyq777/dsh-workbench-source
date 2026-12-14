@@ -32,18 +32,46 @@ function wrapper(id) {
   };
 }
 
+// 懒加载 chunk 的包装与主包不同：DSH 的模块加载器用 `chunk` 字段把注册表键
+// 定为 `<包名>/<文件名>`，`require.async("./client.xxx.js")` 才能命中。
+// 官方 chunk（如 dsh-client-ui-sidebar-documentpreview 的 client.excel.js）就是这个形状。
+function chunkWrapper(id, fileName) {
+  return {
+    banner: {
+      js: [
+        "// 由 scripts/build/build-addon-clients.mjs 生成；懒加载 chunk，请修改对应 client/chunks/*.chunk.cjs 后重新构建。",
+        "window.__ModuleLoader__ = window.__ModuleLoader__ || { modules: {}, load: function (m) { this.modules[m.id] = m.factory; } };",
+        "window.__ModuleLoader__.load({",
+        '  id: ' + JSON.stringify(id) + ",",
+        '  chunk: ' + JSON.stringify(fileName) + ",",
+        "  factory: function (require) {",
+        "    var module = { exports: {} };",
+        "    var exports = module.exports;",
+      ].join("\n"),
+    },
+    footer: {
+      js: "    return module.exports;\n  },\n});",
+    },
+  };
+}
+
 
 // 统一约束：react 只能以 require("react") 的形式留给运行时。产物里一旦出现内联的 react
 // 模块（node_modules/.pnpm/react@…），说明 external 名单被改坏或漏配，直接让构建失败。
-function assertReactExternal(file) {
+function assertNoInlinedReact(file) {
   const text = readFileSync(file, "utf8");
   const inlined = text.match(/node_modules\/\.pnpm\/react@[^/]*\/node_modules\/react\//);
   if (inlined) throw new Error(relative(ROOT, file) + " 内联了 react：" + inlined[0]);
+}
+
+function assertReactExternal(file) {
+  assertNoInlinedReact(file);
+  const text = readFileSync(file, "utf8");
   if (text.indexOf('require("react")') < 0) throw new Error(relative(ROOT, file) + ' 没有通过 require("react") 取 React');
 }
 
 // 可选：--only=a,b 只重建指定插件（改一个小插件时不必把别人未提交的改动烘进产物）。
-// 不带 --only 时按全量构建宿主 + 12 个插件；带 --only 时宿主默认跳过，可用 --with-shell 带上。
+// 不带 --only 时按全量构建宿主 + 全部插件；带 --only 时宿主默认跳过，可用 --with-shell 带上。
 const argv = process.argv.slice(2);
 const onlyArg = argv.find((a) => a.startsWith("--only="));
 const ONLY = onlyArg ? new Set(onlyArg.slice("--only=".length).split(",").map((s) => s.trim()).filter(Boolean)) : null;
@@ -205,6 +233,7 @@ const sharedShimPlugin = {
 const CHARSET = "utf8";
 
 const results = [];
+const chunkResults = [];
 const shellDir = join(ROOT, "packages/shell");
 if (withShell) {
 await build({
@@ -255,6 +284,42 @@ for (const name of names) {
   assertPlainChinese(outfile);
   if (SHARED_ADDONS.has(name)) assertSharedExternal(outfile, name);
   results.push({ addon: name, package: pkg.name, version: pkg.wb?.addon?.version, outfile, shared: SHARED_ADDONS.has(name) });
+
+  // 可选懒加载 chunk：wb.clientChunks 列出短名，源码放 client/chunks/<短名>.chunk.cjs，
+  // 产物固定为 lib/client.<短名>.js。chunk 不参与主包预算（它不在首屏图里），
+  // 但单独卡上限，避免有人把整棵依赖树塞进「懒加载」绕开主包闸门。
+  for (const chunk of pkg.wb?.clientChunks || []) {
+    if (!/^[a-z0-9][a-z0-9-]*$/.test(chunk)) {
+      throw new Error(name + " 的 wb.clientChunks 短名不合法：" + chunk + "（只允许小写字母、数字、短横线）");
+    }
+    const chunkFile = "client." + chunk + ".js";
+    const chunkEntry = join(dir, "client/chunks", chunk + ".chunk.cjs");
+    const chunkOutfile = join(dir, "lib", chunkFile);
+    const chunkWrap = chunkWrapper(pkg.name, chunkFile);
+    await build({
+      entryPoints: [chunkEntry],
+      outfile: chunkOutfile,
+      bundle: true,
+      write: true,
+      format: "cjs",
+      platform: "browser",
+      target: ["es2020"],
+      charset: CHARSET,
+      external: ["react", "react/jsx-runtime", "react-dom", "react-dom/client"],
+      legalComments: "none",
+      logLevel: "warning",
+      // 懒加载 chunk 只承载第三方运行时（如 mermaid），不参与首屏，按可读性换体积没有意义；
+      // 主包仍不 minify，中文字符串照旧按原字符落盘。
+      minify: true,
+      define: { __ADDON_VERSION__: JSON.stringify(pkg.version) },
+      plugins: SHARED_ADDONS.has(name) ? [sharedShimPlugin] : undefined,
+      banner: { js: chunkWrap.banner.js },
+      footer: { js: chunkWrap.footer.js },
+    });
+    assertNoInlinedReact(chunkOutfile);
+    assertPlainChinese(chunkOutfile);
+    chunkResults.push({ addon: name, chunk: chunkFile, size: statSync(chunkOutfile).size });
+  }
 }
 
 // ── 体积预算：拦住「悄悄退回内联」────────────────────────────────────────────
@@ -284,6 +349,17 @@ const BUDGET_KB = Number(process.env.WB_CLIENT_BUDGET_KB || 4000);
       "）：检查是不是有产物又内联了共享控件（SHARED_MODULES / sharedShimPlugin）。");
   }
   console.log("[size] 插件客户端合计 " + totalKb + "KB（预算 " + BUDGET_KB + "KB）");
+}
+
+// 懒加载 chunk 的单文件上限：主包预算不统计它们，但「懒加载」不是无上限口袋。
+// 默认 4MB 足够放一份完整 mermaid；真要超过，应重新评估是否该换渲染方案。
+const CHUNK_BUDGET_KB = Number(process.env.WB_CLIENT_CHUNK_BUDGET_KB || 4096);
+for (const r of chunkResults) {
+  const kb = Math.round(r.size / 1024);
+  if (kb > CHUNK_BUDGET_KB) {
+    throw new Error(r.addon + " 的懒加载 chunk " + r.chunk + " 为 " + kb + "KB，超过单 chunk 预算 " + CHUNK_BUDGET_KB + "KB");
+  }
+  console.log("[size] 懒加载 chunk " + r.addon + "/" + r.chunk + " " + kb + "KB（上限 " + CHUNK_BUDGET_KB + "KB）");
 }
 
 console.log(JSON.stringify({ ok: true, clients: results }, null, 2));

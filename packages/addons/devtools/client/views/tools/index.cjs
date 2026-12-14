@@ -14,6 +14,7 @@ var GROUPS = [
   { id: "enc", labelKey: "groupEnc" },
   { id: "crypto", labelKey: "groupCrypto" },
   { id: "time", labelKey: "groupTime" },
+  { id: "text", labelKey: "groupText" },
 ];
 
 // 只有这三个工具是「按一下才算」，其余 7 个输入即算、结果实时跟着输入变，

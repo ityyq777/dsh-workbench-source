@@ -11,7 +11,7 @@
  */
 var yaml = require("./yaml.cjs");
 var xml = require("../xml/xml.cjs");
-var table = require("../shared/table.cjs");
+var table = require("./table.cjs");
 
 var FORMATS = [
   { id: "json", label: "JSON", kind: "value" },

@@ -84,4 +84,20 @@ module.exports = [
     icon: "clock",
     component: require("./timestamp/index.cjs"),
   },
+  {
+    id: "regex",
+    group: "text",
+    titleKey: "unitRegex",
+    descKey: "unitRegexDesc",
+    icon: "regex",
+    component: require("./text/regex.cjs"),
+  },
+  {
+    id: "mermaid",
+    group: "text",
+    titleKey: "unitMermaid",
+    descKey: "unitMermaidDesc",
+    icon: "workflow",
+    component: require("./text/mermaid.cjs"),
+  },
 ];

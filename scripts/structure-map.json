@@ -518,11 +518,13 @@
         "index.js"
       ],
       "generated": [
-        "client.js"
+        "client.js",
+        "client.mermaid.js"
       ],
       "files": {
         "index.js": "index.js",
         "client.js": "client.js",
+        "client.mermaid.js": "client.mermaid.js",
         "infra/config.js": "infra/config.js"
       }
     },
@@ -534,6 +536,7 @@
       "generated": [],
       "files": {
         "client.src.cjs": "client.src.cjs",
+        "chunks/mermaid.chunk.cjs": "chunks/mermaid.chunk.cjs",
         "ui/common.cjs": "ui/common.cjs",
         "ui/i18n.cjs": "ui/i18n.cjs",
         "ui/icons.cjs": "ui/icons.cjs",
@@ -545,6 +548,7 @@
         "units/bcrypt/index.cjs": "units/bcrypt/index.cjs",
         "units/convert/index.cjs": "units/convert/index.cjs",
         "units/convert/model.cjs": "units/convert/model.cjs",
+        "units/convert/table.cjs": "units/convert/table.cjs",
         "units/convert/yaml.cjs": "units/convert/yaml.cjs",
         "units/encoding/codec.cjs": "units/encoding/codec.cjs",
         "units/encoding/index.cjs": "units/encoding/index.cjs",
@@ -569,7 +573,11 @@
         "units/registry.cjs": "units/registry.cjs",
         "units/rsa/index.cjs": "units/rsa/index.cjs",
         "units/rsa/keys.cjs": "units/rsa/keys.cjs",
-        "units/shared/table.cjs": "units/shared/table.cjs",
+        "units/text/mermaid-export.cjs": "units/text/mermaid-export.cjs",
+        "units/text/mermaid-templates.cjs": "units/text/mermaid-templates.cjs",
+        "units/text/mermaid.cjs": "units/text/mermaid.cjs",
+        "units/text/regex-engine.cjs": "units/text/regex-engine.cjs",
+        "units/text/regex.cjs": "units/text/regex.cjs",
         "units/timestamp/index.cjs": "units/timestamp/index.cjs",
         "units/timestamp/ts.cjs": "units/timestamp/ts.cjs",
         "units/xml/index.cjs": "units/xml/index.cjs",
