@@ -91,7 +91,7 @@ var require_narrow_locale = __commonJS({
       "auto_narrow_openRuns": "运行记录",
       "auto_narrow_emptyList": "还没有规则",
       "auto_narrow_emptyListBody": "从底条新建一条：定时、域事件或手动触发。",
-      "auto_narrow_lockedBody": "允许清单为空，只能查看已存在的规则。先去设置里允许一个动作。",
+      "auto_narrow_lockedBody": "当前没有 plugin 来源可调用的 action，只能查看已存在的规则。先去「Action 权限」页打开来源。",
       "auto_narrow_settingsSave": "保存设置",
       "auto_narrow_back": "返回",
       "auto_narrow_stepPrompt": "提示词",
@@ -146,7 +146,7 @@ var require_narrow_locale = __commonJS({
       "auto_narrow_openRuns": "Runs",
       "auto_narrow_emptyList": "No rules yet",
       "auto_narrow_emptyListBody": "Create one from the bottom bar: schedule, domain event or manual.",
-      "auto_narrow_lockedBody": "The allow list is empty, so rules are read-only. Allow an action in settings first.",
+      "auto_narrow_lockedBody": "No action is callable for the plugin origin, so rules are read-only. Turn on a source in Action access first.",
       "auto_narrow_settingsSave": "Save settings",
       "auto_narrow_back": "Back",
       "auto_narrow_stepPrompt": "Prompt",
@@ -185,7 +185,7 @@ var require_locale = __commonJS({
         "auto_common_none": "—",
         "auto_common_saved": "已保存",
         "auto_rules_title": "规则",
-        "auto_rules_subtitle": "定时、域事件或手动触发；只调用白名单 action；每规则每小时限频、全局并发 2。",
+        "auto_rules_subtitle": "定时、域事件或手动触发；规则以 plugin 来源调用 action，能否调用看「Action 权限」；每规则每小时限频、全局并发 2。",
         "auto_rules_searchPh": "搜索名称或 action",
         "auto_rules_filterStatus": "状态",
         "auto_rules_filterTrigger": "触发方式",
@@ -208,7 +208,7 @@ var require_locale = __commonJS({
         "auto_rules_col_lastRun": "上次运行",
         "auto_rules_col_ops": "操作",
         "auto_rules_empty_title": "还没有规则",
-        "auto_rules_empty_body": "创建一条规则，把定时或域事件接到白名单 action 上。",
+        "auto_rules_empty_body": "创建一条规则，把定时或域事件接到 plugin 来源已开启的 action 上。",
         "auto_rules_empty_backup": "规则可以随备份导入导出；运行记录只保留在本机。",
         "auto_rules_empty_filtered": "没有匹配的规则",
         "auto_rules_empty_filteredBody": "换个关键词，或清除过滤条件。",
@@ -397,7 +397,7 @@ var require_locale = __commonJS({
         "auto_upcoming_note": "另有 {event} 条事件规则、{manual} 条手动规则不按时间触发；{disabled} 条已停用。AI 规则只显示宿主排程的下一次投递。",
         "auto_upcoming_poll": "另有 {n} 条常驻轮询规则按秒检查到期项，不占时间线：{names}。可在「设置 → 限流」里打开「排期包含秒级轮询」。",
         "auto_stats_title": "自动化",
-        "auto_stats_subtitle": "把定时、域事件或手动操作接到已启用的 action：模板、条件、限频与运行记录。",
+        "auto_stats_subtitle": "把定时、域事件或手动操作接到可调用的 action：模板、条件、限频与运行记录。",
         "auto_stats_kpi_total": "规则总数",
         "auto_stats_kpi_totalHint": "未删除的规则",
         "auto_stats_kpi_enabled": "已启用",
@@ -420,30 +420,13 @@ var require_locale = __commonJS({
         "auto_stats_allowed": "规则可调用的 action",
         "auto_stats_allowedHint": "按 plugin 来源权限实时计算",
         "auto_stats_allowedEmpty": "当前没有 plugin 来源可调用的 action，去「Action 权限」页打开来源。",
-        "auto_stats_gotoSettings": "去设置",
         "auto_stats_denied": "不允许调用",
         "auto_stats_deniedHint": "vault / automation / audit 与任何删除、备份类 action",
         "auto_stats_triggers": "触发方式",
         "auto_stats_trigger_interval": "每 N 分钟按 next_run_at 到期执行。",
         "auto_stats_trigger_dailyAt": "按时间与时区计算下一次，可选星期。",
         "auto_stats_trigger_event": "宿主 domain-event 命中 domainId + event 时执行。",
-        "auto_stats_trigger_manual": "在规则页点「运行」，仍受已启用清单、条件与限频约束。",
-        "auto_config_title": "设置",
-        "auto_config_subtitle": "限流参数存在本机；规则与其它业务数据一起参与备份。",
-        "auto_config_limit_title": "限流",
-        "auto_config_limit_maxRules": "规则数量上限",
-        "auto_config_limit_perHour": "每规则每小时上限",
-        "auto_config_limit_hint": "规则上限 1–500；每小时上限 1–600。超限的创建被拒，超频的运行记 skipped。",
-        "auto_config_limit_poll": "排期包含秒级轮询",
-        "auto_config_limit_pollHint": "默认关闭：每 30 秒检查到期项的常驻轮询规则只计数、不进「排期」时间线；打开后按实际秒级时刻展开（仍受单规则 48 条上限约束）。",
-        "auto_config_limit_unchanged": "当前值与已保存一致",
-        "auto_config_constraints_title": "运行约束",
-        "auto_config_c_strategy": "定时器每 30 秒检查一次，单次最多取 3 条到期规则。",
-        "auto_config_c_concurrency": "全局并发 2；并发已满时定时触发记 skipped，不排队重试。",
-        "auto_config_c_event": "事件触发由宿主 domain-event 驱动，payload 为 {domainId,event,data}。",
-        "auto_config_c_condition": "条件不满足记 skipped，不调用 action。",
-        "auto_config_c_backup": "规则随备份迁移；运行记录只在本机，不参与云同步。",
-        "auto_config_c_safety": "硬底线不可配置：vault.*、automation.*、host.automation.*、audit.* 与任何 delete/backup action 永远不允许被自动化调用。",
+        "auto_stats_trigger_manual": "在规则页点「运行」，仍受 action 可调用状态、条件与限频约束。",
         // 页面骨架与「Action」页签（原插件没有这些键）
         "auto_common_listSep": "、",
         "auto_editor_ex_message_title": "自动化提醒",
@@ -478,7 +461,7 @@ var require_locale = __commonJS({
         "auto_common_none": "—",
         "auto_common_saved": "Saved",
         "auto_rules_title": "Rules",
-        "auto_rules_subtitle": "Interval, domain event or manual; whitelisted actions only; per-rule hourly limit, global concurrency 2.",
+        "auto_rules_subtitle": "Interval, domain event or manual; rules call actions as the plugin origin, gated by Action access; per-rule hourly limit, global concurrency 2.",
         "auto_rules_searchPh": "Search name or action",
         "auto_rules_filterStatus": "Status",
         "auto_rules_filterTrigger": "Trigger",
@@ -501,7 +484,7 @@ var require_locale = __commonJS({
         "auto_rules_col_lastRun": "Last run",
         "auto_rules_col_ops": "Actions",
         "auto_rules_empty_title": "No rules yet",
-        "auto_rules_empty_body": "Create a rule to connect a schedule or domain event to a whitelisted action.",
+        "auto_rules_empty_body": "Create a rule to connect a schedule or domain event to an action enabled for the plugin origin.",
         "auto_rules_empty_backup": "Rules travel with backups; run history stays on this device.",
         "auto_rules_empty_filtered": "No matching rules",
         "auto_rules_empty_filteredBody": "Try another keyword, or clear the filters.",
@@ -690,7 +673,7 @@ var require_locale = __commonJS({
         "auto_upcoming_note": "{event} event and {manual} manual rules do not run on a clock; {disabled} disabled. AI rules show only the next host delivery.",
         "auto_upcoming_poll": '{n} polling rules check due items every few seconds and stay off the timeline: {names}. Turn on "Include second-level polling in timeline" in Settings → Rate limits to show them.',
         "auto_stats_title": "Automation",
-        "auto_stats_subtitle": "Connect schedules, domain events or manual actions to whitelisted actions: templates, conditions, limits and history.",
+        "auto_stats_subtitle": "Connect schedules, domain events or manual actions to callable actions: templates, conditions, limits and history.",
         "auto_stats_kpi_total": "Rules",
         "auto_stats_kpi_totalHint": "Not deleted",
         "auto_stats_kpi_enabled": "Enabled",
@@ -713,30 +696,13 @@ var require_locale = __commonJS({
         "auto_stats_allowed": "Callable by rules",
         "auto_stats_allowedHint": "Computed live from the plugin origin",
         "auto_stats_allowedEmpty": "No action has the plugin origin enabled; open Action permissions to enable it.",
-        "auto_stats_gotoSettings": "Open settings",
         "auto_stats_denied": "Denied",
         "auto_stats_deniedHint": "vault / automation / audit and any delete or backup action",
         "auto_stats_triggers": "Triggers",
         "auto_stats_trigger_interval": "Runs when next_run_at is due every N minutes.",
         "auto_stats_trigger_dailyAt": "Next run from time and time zone, optional weekdays.",
         "auto_stats_trigger_event": "A host domain-event matching domainId + event.",
-        "auto_stats_trigger_manual": '"Run now" on the rules page, still subject to whitelist, conditions and limits.',
-        "auto_config_title": "Settings",
-        "auto_config_subtitle": "Limits stay on this device; rules are part of regular backups.",
-        "auto_config_limit_title": "Rate limits",
-        "auto_config_limit_maxRules": "Max rules",
-        "auto_config_limit_perHour": "Runs per rule per hour",
-        "auto_config_limit_hint": "Rules 1–500; runs per hour 1–600. Excess creation is rejected, excess runs are recorded as skipped.",
-        "auto_config_limit_poll": "Include second-level polling in timeline",
-        "auto_config_limit_pollHint": "Off by default: polling rules that check due items every 30 seconds are counted but kept off the timeline; turn this on to show their real times (still capped at 48 per rule).",
-        "auto_config_limit_unchanged": "Matches the saved value",
-        "auto_config_constraints_title": "Runtime constraints",
-        "auto_config_c_strategy": "The timer checks every 30 seconds and picks at most 3 due rules.",
-        "auto_config_c_concurrency": "Global concurrency 2; when full, scheduled triggers are recorded as skipped without retry.",
-        "auto_config_c_event": "Events come from the host domain-event bus; payload is {domainId,event,data}.",
-        "auto_config_c_condition": "A false condition records skipped and does not call the action.",
-        "auto_config_c_backup": "Rules travel with backups; run history stays on this device.",
-        "auto_config_c_safety": "Hard limits are not configurable: vault.*, automation.*, host.automation.*, audit.* and any delete/backup action can never be called.",
+        "auto_stats_trigger_manual": '"Run now" on the rules page, still subject to action availability, conditions and limits.',
         "auto_common_listSep": ", ",
         "auto_editor_ex_message_title": "Automation reminder",
         "auto_editor_ex_message_body": "Rule {{rule.name}} has run",
@@ -4043,15 +4009,12 @@ var require_styles2 = __commonJS({
       // AI 投递历史行：时间列不等宽撑开正文，正文允许在长 id 处换行。
       ".wba-hist-time{font-size:11px;color:var(--wb-muted);white-space:nowrap}",
       ".wba-hist-body{font-size:12px;min-width:0;overflow-wrap:anywhere}",
-      // 中档（520–759）：真两栏网格，页签用宿主 .wb-tabs 一行分段。
+      // 中档（520–759）：页签用宿主 .wb-tabs 一行分段，列表仍是整行卡片。
       ".wba-m-shell{display:flex;flex-direction:column;gap:12px;min-width:0}",
-      ".wba-m-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}",
-      ".wba-m-cell{min-width:0}",
       ".wba-m-tl{display:grid;grid-template-columns:56px 1fr;gap:8px;list-style:none;margin:0;padding:0}",
       ".wba-m-tl-item{display:grid;grid-template-columns:56px 1fr;gap:8px;padding:10px 12px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-card);min-width:0;cursor:pointer;text-align:left}",
       ".wba-m-tl-time{font-size:11px;color:var(--wb-muted);white-space:nowrap}",
       ".wba-m-tl-main{display:flex;flex-direction:column;gap:4px;min-width:0}",
-      ".wba-m-page{display:flex;flex-direction:column;gap:10px}",
       // 桌面档（≥760）沿用现有 .wba-wrap/.wba-grid 样式，无需新增。
       // 「排期」时间线：三档共用；窄档靠 flex-wrap 把徽标换到第二行，不做 JS 分支。
       ".wba-up-page{display:flex;flex-direction:column;gap:14px;min-width:0}",
@@ -23506,7 +23469,7 @@ var require_rules = __commonJS({
           "span",
           { className: "wba-inline" },
           h2("code", { className: "wba-ellipsis", title: r.actionName }, r.actionName),
-          props.allowed.length > 0 && props.allowed.indexOf(r.actionName) === -1 ? h2(C.Pill, { h: h2, kind: "warn" }, t("rules.actionDisabled")) : null
+          !builtin && props.allowed.length > 0 && props.allowed.indexOf(r.actionName) === -1 ? h2(C.Pill, { h: h2, kind: "warn" }, t("rules.actionDisabled")) : null
         )),
         h2("td", null, agentRule ? h2(C.Pill, { h: h2, kind: r.scheduleMissing ? "error" : scheduleKind(r.scheduleStatus) }, t("rules.schedule." + (r.scheduleMissing ? "missing" : r.scheduleStatus || "paused"))) : h2(C.Pill, { h: h2, kind: r.enabled ? "ok" : "" }, r.enabled ? t("rules.status.on") : t("rules.status.off"))),
         h2("td", { className: "wba-nowrap" }, agentRule ? h2("span", null, deliveredAt ? C.fmtTime(deliveredAt, props.lang) : t("common.none")) : h2(
@@ -23648,8 +23611,7 @@ var require_rules = __commonJS({
           title: props.hasRules ? t("rules.empty.filtered") : props.noActions ? t("rules.empty.noActionTitle") : t("rules.empty.title"),
           body: props.hasRules ? t("rules.empty.filteredBody") : props.noActions ? t("rules.empty.noActionBody") : t("rules.empty.body"),
           noActions: !props.hasRules && props.noActions,
-          onNew: props.onNew,
-          onSettings: props.onSettings
+          onNew: props.onNew
         }) : h2(
           "div",
           { className: "wba-table-wrap" },
@@ -23792,9 +23754,6 @@ var require_rules = __commonJS({
           allowed: actions,
           agentStatus,
           noActions: actions.length === 0,
-          onSettings: function() {
-            if (props.onNavigate) props.onNavigate("config");
-          },
           filters: filterS[0],
           runningId: runningS[0],
           onFilter: function(patch) {
@@ -24178,336 +24137,6 @@ var require_runs = __commonJS({
   }
 });
 
-// packages/shell/client/automation/config.cjs
-var require_config = __commonJS({
-  "packages/shell/client/automation/config.cjs"(exports2, module2) {
-    "use strict";
-    var C = require_common();
-    var NF = require_number_field();
-    var SW = require_switch();
-    var CONSTRAINTS = ["strategy", "concurrency", "event", "condition", "backup", "safety"];
-    function ConfigBody(props) {
-      var h2 = props.h;
-      var t = props.t;
-      var icon = props.icon;
-      var form = props.form || {};
-      return h2(
-        "div",
-        { className: "wba-stack" },
-        h2(
-          "div",
-          { className: "wba-panel" },
-          h2(
-            "div",
-            { className: "wba-panel-h" },
-            h2("p", { className: "wba-panel-title" }, t("config.limit.title")),
-            props.saved && !props.dirty ? h2(C.Pill, { h: h2, kind: "ok" }, t("common.saved")) : null
-          ),
-          h2(
-            "div",
-            { className: "wba-grid-2" },
-            h2(
-              "label",
-              { className: "wba-field" },
-              h2("span", { className: "wba-label" }, t("config.limit.maxRules")),
-              h2(NF.NumberField, {
-                h: h2,
-                lang: props.lang,
-                value: form.maxRules === void 0 ? "" : form.maxRules,
-                min: 1,
-                max: 500,
-                integer: true,
-                ariaLabel: t("config.limit.maxRules"),
-                onCommit: function(next) {
-                  props.onChange("maxRules", next);
-                }
-              })
-            ),
-            h2(
-              "label",
-              { className: "wba-field" },
-              h2("span", { className: "wba-label" }, t("config.limit.perHour")),
-              h2(NF.NumberField, {
-                h: h2,
-                lang: props.lang,
-                value: form.perHour === void 0 ? "" : form.perHour,
-                min: 1,
-                max: 600,
-                integer: true,
-                ariaLabel: t("config.limit.perHour"),
-                onCommit: function(next) {
-                  props.onChange("perHour", next);
-                }
-              })
-            )
-          ),
-          h2(
-            "label",
-            { className: "wba-field" },
-            h2("span", { className: "wba-label" }, t("config.limit.poll")),
-            h2(SW.Switch, {
-              h: h2,
-              checked: form.pollInTimeline === true,
-              onChange: function(next) {
-                props.onChange("pollInTimeline", next);
-              }
-            })
-          ),
-          h2("p", { className: "wba-sub" }, t("config.limit.pollHint")),
-          h2("p", { className: "wba-sub" }, t("config.limit.hint")),
-          h2(
-            "div",
-            { className: "wba-inline" },
-            h2(C.Btn, {
-              h: h2,
-              kind: "primary",
-              disabled: props.busy || !props.dirty,
-              onClick: function() {
-                props.onSave({ maxRules: Number(form.maxRules), perHour: Number(form.perHour), pollInTimeline: form.pollInTimeline === true });
-              }
-            }, props.busy ? t("common.loading") : t("common.save")),
-            props.dirty ? null : h2("span", { className: "wba-hint" }, t("config.limit.unchanged"))
-          ),
-          h2("hr", { className: "wba-sep" }),
-          h2(
-            "div",
-            { className: "wba-panel-h" },
-            h2("p", { className: "wba-panel-title" }, t("config.constraints.title")),
-            icon ? h2("span", { className: "wba-card-ico" }, icon("shield-check", 16)) : null
-          ),
-          h2("ul", { className: "wba-list" }, CONSTRAINTS.map(function(k) {
-            return h2("li", { key: k }, t("config.c." + k));
-          }))
-        )
-      );
-    }
-    module2.exports = function ConfigView(props) {
-      var h2 = props.h;
-      var api = props.api;
-      var React = props.React;
-      var lang = props.lang === "en" ? "en" : "zh";
-      var t = props.t;
-      var cfg = C.useLoad(React, api, "host.automation.configGet", {}, []);
-      var formS = React.useState(null);
-      var busyS = React.useState(false);
-      var msgS = React.useState(null);
-      var savedS = React.useState(false);
-      React.useEffect(function() {
-        if (cfg.data && !formS[0]) {
-          formS[1]({
-            maxRules: String(cfg.data.maxRules),
-            perHour: String(cfg.data.perHour),
-            pollInTimeline: cfg.data.pollInTimeline === true
-          });
-        }
-      }, [cfg.data]);
-      var form = formS[0] || { maxRules: "", perHour: "", pollInTimeline: false };
-      var base = cfg.data || {};
-      var dirty = String(form.maxRules) !== String(base.maxRules) || String(form.perHour) !== String(base.perHour) || form.pollInTimeline === true !== (base.pollInTimeline === true);
-      function save(payload) {
-        busyS[1](true);
-        msgS[1](null);
-        C.call(api, "host.automation.configSet", payload).then(function() {
-          busyS[1](false);
-          savedS[1](true);
-          msgS[1]({ kind: "ok", text: t("common.saved") });
-          cfg.refresh();
-        }).catch(function(e) {
-          busyS[1](false);
-          msgS[1]({ kind: "error", text: C.errText(e) });
-        });
-      }
-      return h2(
-        "div",
-        { className: "wba-wrap" },
-        h2(
-          "div",
-          { className: "wba-head" },
-          h2(
-            "div",
-            null,
-            h2("h2", { className: "wba-title" }, t("config.title")),
-            h2("p", { className: "wba-sub" }, t("config.subtitle"))
-          ),
-          h2(
-            "div",
-            { className: "wba-row" },
-            h2(C.Btn, { h: h2, onClick: function() {
-              cfg.refresh();
-            } }, t("common.refresh"))
-          )
-        ),
-        msgS[0] ? h2(C.Notice, { h: h2, kind: msgS[0].kind, text: msgS[0].text }) : null,
-        cfg.error ? h2(C.Notice, { h: h2, kind: "error", text: cfg.error }) : null,
-        cfg.loading && !cfg.data ? h2("div", { className: "wba-panel" }, h2("div", { className: "wba-skel" }), h2("div", { className: "wba-skel" })) : h2(ConfigBody, {
-          h: h2,
-          lang,
-          t,
-          icon: props.icon,
-          form,
-          React,
-          busy: busyS[0],
-          dirty,
-          saved: savedS[0],
-          onChange: function(k, v) {
-            formS[1](Object.assign({}, form, { [k]: v }));
-          },
-          onSave: save
-        })
-      );
-    };
-    module2.exports.ConfigBody = ConfigBody;
-    module2.exports.CONSTRAINTS = CONSTRAINTS;
-  }
-});
-
-// packages/shell/client/automation/shells/narrow-config.cjs
-var require_narrow_config = __commonJS({
-  "packages/shell/client/automation/shells/narrow-config.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var C = require_common();
-    var SB = require_sticky_bar();
-    var NF = require_number_field();
-    var SW = require_switch();
-    var D = require_disclosure().createDisclosure(React);
-    function ConfigTab(ctx) {
-      var h2 = ctx.h;
-      var t = ctx.t;
-      return h2(
-        "div",
-        { className: "wba-n-page" },
-        h2(
-          "div",
-          { className: "wba-n-body", style: SB.spacerStyle() },
-          ctx.cfg.error ? h2(C.Notice, { h: h2, kind: "error", text: ctx.cfg.error }) : null,
-          LimitGroup(ctx),
-          ConstraintsGroup(ctx)
-        ),
-        h2(ConfigStickyBar, { ctx })
-      );
-    }
-    function LimitGroup(ctx) {
-      var h2 = ctx.h;
-      var t = ctx.t;
-      var cfg = ctx.cfg;
-      if (!cfg.base) return null;
-      return h2(
-        D.Disclosure,
-        {
-          title: t("config.limit.title"),
-          meta: "",
-          defaultOpen: true,
-          className: "wba-n-disc"
-        },
-        h2(
-          "div",
-          { className: "wba-field" },
-          h2("label", { className: "wba-label" }, t("config.limit.maxRules")),
-          h2(NF.NumberField, {
-            h: h2,
-            lang: ctx.lang,
-            wide: true,
-            integer: true,
-            min: 1,
-            max: 500,
-            value: cfg.form.maxRules,
-            ariaLabel: t("config.limit.maxRules"),
-            onCommit: function(v) {
-              cfg.onChange("maxRules", v);
-            }
-          })
-        ),
-        h2(
-          "div",
-          { className: "wba-field" },
-          h2("label", { className: "wba-label" }, t("config.limit.perHour")),
-          h2(NF.NumberField, {
-            h: h2,
-            lang: ctx.lang,
-            wide: true,
-            integer: true,
-            min: 1,
-            max: 600,
-            value: cfg.form.perHour,
-            ariaLabel: t("config.limit.perHour"),
-            onCommit: function(v) {
-              cfg.onChange("perHour", v);
-            }
-          })
-        ),
-        h2(
-          "div",
-          { className: "wba-field" },
-          h2("label", { className: "wba-label" }, t("config.limit.poll")),
-          h2(SW.Switch, {
-            h: h2,
-            checked: cfg.form.pollInTimeline === true,
-            onChange: function(v) {
-              cfg.onChange("pollInTimeline", v);
-            }
-          })
-        ),
-        h2("p", { className: "wba-hint" }, t("config.limit.pollHint")),
-        h2("p", { className: "wba-hint" }, t("config.limit.hint"))
-      );
-    }
-    function ConstraintsGroup(ctx) {
-      var h2 = ctx.h;
-      var t = ctx.t;
-      var cfg = ctx.cfg;
-      if (!cfg.base) return null;
-      return h2(
-        D.Disclosure,
-        {
-          title: t("config.constraints.title"),
-          meta: "",
-          defaultOpen: false,
-          className: "wba-n-disc"
-        },
-        configConstraints().map(function(key) {
-          return h2(
-            "div",
-            { key, className: "wba-n-cons" },
-            h2("span", { className: "wba-n-cons-t" }, t("config.c." + key))
-          );
-        })
-      );
-    }
-    function configConstraints() {
-      return require_config().CONSTRAINTS;
-    }
-    function ConfigStickyBar(props) {
-      var ctx = props.ctx;
-      var h2 = ctx.h;
-      var t = ctx.t;
-      return h2(SB.StickyBar, {
-        h: h2,
-        React,
-        actions: [
-          {
-            key: "save",
-            label: t("auto_narrow_settingsSave"),
-            primary: true,
-            disabled: !ctx.cfg.dirty || ctx.cfg.busy,
-            onClick: ctx.cfg.onSave
-          },
-          { key: "refresh", label: t("auto_common_refresh"), onClick: ctx.cfg.refresh }
-        ],
-        maxVisible: 1,
-        moreLabel: t("auto_narrow_moreActions"),
-        label: t("config.title")
-      });
-    }
-    module2.exports = {
-      ConfigTab,
-      LimitGroup,
-      ConstraintsGroup,
-      ConfigStickyBar
-    };
-  }
-});
-
 // packages/shell/client/automation/shells/upcoming.cjs
 var require_upcoming = __commonJS({
   "packages/shell/client/automation/shells/upcoming.cjs"(exports2, module2) {
@@ -24790,7 +24419,6 @@ var require_narrow = __commonJS({
     var rulesLib = require_rules();
     var trig = require_trigger_fields();
     var agents = require_agent_timing();
-    var narrowConfig = require_narrow_config();
     var runsLib = require_runs();
     var SW = require_switch();
     var SB = require_sticky_bar();
@@ -24801,23 +24429,20 @@ var require_narrow = __commonJS({
       overview: "auto_tab_overview",
       upcoming: "auto_tab_upcoming",
       rules: "rules.title",
-      runs: "runs.title",
-      config: "config.title"
+      runs: "runs.title"
     };
     var TAB_ICONS = {
       overview: "activity",
       upcoming: "calendar-clock",
       rules: "list",
-      runs: "history",
-      config: "sliders-horizontal"
+      runs: "history"
     };
-    var TAB_KEYS = ["overview", "upcoming", "rules", "runs", "config"];
+    var TAB_KEYS = ["overview", "upcoming", "rules", "runs"];
     function NarrowShell(ctx) {
       var h2 = ctx.h;
       var body = null;
       if (ctx.tab === "rules") body = h2(RulesTab, ctx);
       else if (ctx.tab === "runs") body = h2(RunsTab, ctx);
-      else if (ctx.tab === "config") body = h2(narrowConfig.ConfigTab, ctx);
       else if (ctx.tab === "upcoming") body = h2(upcomingLib, ctx);
       else body = h2(OverviewTab, ctx);
       return h2(
@@ -25451,9 +25076,6 @@ var require_narrow = __commonJS({
       filterRuns,
       RulesTab,
       TimelineList,
-      LimitGroup: narrowConfig.LimitGroup,
-      ConstraintsGroup: narrowConfig.ConstraintsGroup,
-      ConfigStickyBar: narrowConfig.ConfigStickyBar,
       TAB_KEYS,
       TAB_TITLES,
       TAB_ICONS
@@ -25477,7 +25099,6 @@ var require_mid = __commonJS({
       var body = null;
       if (ctx.tab === "rules") body = h2(narrow.RulesTab, ctx);
       else if (ctx.tab === "runs") body = h2(narrow.RunsTab, ctx);
-      else if (ctx.tab === "config") body = h2(MidConfig, ctx);
       else if (ctx.tab === "upcoming") body = h2(upcomingLib, ctx);
       else body = h2(narrow.OverviewTab, ctx);
       return h2(
@@ -25508,25 +25129,6 @@ var require_mid = __commonJS({
         body
       );
     };
-    function MidConfig(ctx) {
-      var h2 = ctx.h;
-      return h2(
-        "div",
-        { className: "wba-m-page" },
-        h2(
-          "div",
-          { className: "wba-n-body", style: SB.spacerStyle() },
-          ctx.cfg.error ? h2(C.Notice, { h: h2, kind: "error", text: ctx.cfg.error }) : null,
-          h2(
-            "div",
-            { className: "wba-m-grid" },
-            h2("div", { className: "wba-m-cell" }, h2(narrow.LimitGroup, ctx)),
-            h2("div", { className: "wba-m-cell" }, h2(narrow.ConstraintsGroup, ctx))
-          )
-        ),
-        h2(narrow.ConfigStickyBar, { ctx })
-      );
-    }
   }
 });
 
@@ -25634,8 +25236,7 @@ var require_stats = __commonJS({
           })) : h2(
             "div",
             { className: "wba-empty-inline" },
-            h2("p", { className: "wba-hint" }, t("stats.allowedEmpty")),
-            h2(C.Btn, { h: h2, onClick: props.onSettings }, t("stats.gotoSettings"))
+            h2("p", { className: "wba-hint" }, t("stats.allowedEmpty"))
           )
         ),
         h2(
@@ -25708,10 +25309,7 @@ var require_stats = __commonJS({
           icon: props.icon,
           s,
           actions: opts.data && opts.data.actions || [],
-          denied: opts.data && opts.data.denied || DENIED,
-          onSettings: function() {
-            if (props.onNavigate) props.onNavigate("config");
-          }
+          denied: opts.data && opts.data.denied || DENIED
         })
       );
     };
@@ -25994,18 +25592,6 @@ var require_panels = __commonJS({
           denied.map(function(name) {
             return h2("span", { key: name, className: "wba-chip muted" }, icon("shield-off", 12), " ", name);
           })
-        ),
-        h2(
-          "div",
-          { className: "wba-nactions" },
-          h2(
-            C.Btn,
-            { h: h2, kind: "primary", onClick: function() {
-              props.close();
-              props.onTab("config");
-            } },
-            t("auto_stats.gotoSettings")
-          )
         )
       );
     }
@@ -26629,7 +26215,6 @@ var require_wide = __commonJS({
     "use strict";
     var rules = require_rules();
     var runsLib = require_runs();
-    var configLib = require_config();
     var statsLib = require_stats();
     var narrow = require_narrow();
     var upcomingLib = require_upcoming();
@@ -26651,8 +26236,6 @@ var require_wide = __commonJS({
         });
       } else if (tab === "runs") {
         body = h2(runsLib, { h: h2, api: props.api, React: props.React, lang: props.lang, t, icon });
-      } else if (tab === "config") {
-        body = h2(configLib, { h: h2, api: props.api, React: props.React, lang: props.lang, t, icon });
       } else if (tab === "upcoming") {
         body = h2(upcomingLib, {
           h: h2,
@@ -26779,8 +26362,7 @@ var require_automation_page = __commonJS({
       ["overview", "auto_tab_overview", "activity"],
       ["upcoming", "auto_tab_upcoming", "calendar-clock"],
       ["rules", "rules.title", "list"],
-      ["runs", "runs.title", "history"],
-      ["config", "config.title", "sliders-horizontal"]
+      ["runs", "runs.title", "history"]
     ];
     function useShellData(React, api, action, args, active) {
       var state = React.useState({ loading: true, data: null, error: "", done: false, tick: 0 });
@@ -26835,42 +26417,11 @@ var require_automation_page = __commonJS({
         return PanelHost.createStore();
       })[0];
       var editorS = React.useState(null);
-      var cfgFormS = React.useState(null);
       var ruleList = useShellData(React, api, "host.automation.ruleList", {}, inNarrow);
       var opts = useShellData(React, api, "host.automation.actionOptions", {}, inNarrow);
       var agentStatus = useShellData(React, api, "host.automation.agentStatus", {}, inNarrow);
       var runs = useShellData(React, api, "host.automation.runList", { limit: runsLib.LIMIT }, inNarrow);
       var statsData = useShellData(React, api, "host.automation.stats", {}, inNarrow && tab === "overview");
-      var cfg = useShellData(React, api, "host.automation.configGet", {}, inNarrow && tab === "config");
-      React.useEffect(function() {
-        if (cfg.data && !cfgFormS[0]) {
-          cfgFormS[1]({
-            maxRules: String(cfg.data.maxRules),
-            perHour: String(cfg.data.perHour),
-            pollInTimeline: cfg.data.pollInTimeline === true
-          });
-        }
-      }, [cfg.data]);
-      var cfgForm = cfgFormS[0] || { maxRules: "", perHour: "", pollInTimeline: false };
-      var cfgDirty = String(cfgForm.maxRules) !== String((cfg.data || {}).maxRules) || String(cfgForm.perHour) !== String((cfg.data || {}).perHour) || cfgForm.pollInTimeline === true !== ((cfg.data || {}).pollInTimeline === true);
-      function setCfg(key, value) {
-        var next = Object.assign({}, cfgFormS[0] || cfgForm);
-        next[key] = value;
-        cfgFormS[1](next);
-      }
-      function saveCfg() {
-        msgS[1]({ kind: "info", text: t("auto_common_loading") });
-        C.call(api, "host.automation.configSet", {
-          maxRules: Number(cfgForm.maxRules),
-          perHour: Number(cfgForm.perHour),
-          pollInTimeline: cfgForm.pollInTimeline === true
-        }).then(function() {
-          msgS[1]({ kind: "ok", text: t("auto_common_saved") });
-          cfg.refresh();
-        }).catch(function(e) {
-          msgS[1]({ kind: "error", text: C.errText(e) });
-        });
-      }
       function openEditor(form) {
         editorS[1]({
           form,
@@ -27028,7 +26579,6 @@ var require_automation_page = __commonJS({
           tabS[1]("rules");
           return;
         }
-        if (name === "config") tabS[1]("config");
       }
       function getCtx() {
         var ed = editorS[0];
@@ -27061,16 +26611,6 @@ var require_automation_page = __commonJS({
           actions: opts.data && opts.data.actions || [],
           agentStatus: st,
           agentAvailable: !(st && st.available === false),
-          cfg: {
-            base: cfg.data || null,
-            form: cfgForm,
-            dirty: cfgDirty,
-            busy: false,
-            error: cfg.error,
-            onChange: setCfg,
-            onSave: saveCfg,
-            refresh: cfg.refresh
-          },
           // 筛选与面板回调
           filters: ruleFilterS[0],
           onFilter: setRuleFilter,

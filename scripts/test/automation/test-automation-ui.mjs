@@ -19,7 +19,6 @@ const Rules = require("../../../packages/shell/client/automation/rules.cjs");
 const Editor = require("../../../packages/shell/client/automation/rule-editor.cjs");
 const Trigger = require("../../../packages/shell/client/automation/trigger-fields.cjs");
 const Runs = require("../../../packages/shell/client/automation/runs.cjs");
-const Picker = require("../../../packages/shell/client/automation/action-picker.cjs");
 
 const dir = path.join(process.cwd(), "packages/shell/client/automation");
 const pageFile = path.join(process.cwd(), "packages/shell/client/pages/automation/automation-page.cjs");
@@ -65,10 +64,10 @@ test("规则页空态只渲染一张空态卡，不渲染表格", () => {
   assert.ok(html.includes(t("rules.empty.title")));
 });
 
-test("没有启用任何 action 时，空态引导去设置", () => {
+test("没有可调用的 action 时，空态说明来源口径", () => {
   const html = rulesBody({ allowed: [], noActions: true });
   assert.ok(html.includes(t("rules.empty.noActionTitle")));
-  assert.ok(html.includes(t("rules.empty.noActionCta")));
+  assert.ok(html.includes(t("rules.empty.noActionBody")));
   assert.ok(!html.includes(t("rules.empty.body")));
 });
 
@@ -188,30 +187,11 @@ test("合法表单保存按钮可用，条件关闭时 payload.condition 为 nul
   assert.deepEqual(payload.actionArgs, { title: "hi" });
 });
 
-test("未选 action 时保存禁用，空清单下拉给出提示", () => {
+test("未选 action 时保存禁用，没有可调用 action 时给出提示", () => {
   const form = Object.assign(Rules.emptyForm(), { name: "缺 action" });
   const html = editorHtml({ form, actions: [], initialStep: 2 });
   assert.ok(html.includes(t("editor.noActions")));
   assert.ok(primaryBtn(editorHtml({ form, actions: [], initialStep: 2 })).includes('disabled=""'));
-});
-
-test("action 多选：搜索过滤与按域分组", () => {
-  const items = [
-    { name: "message.send", domain: "wb-addon-message", description: "发消息" },
-    { name: "tasks.create", domain: "wb-addon-tasks", description: "建任务" },
-    { name: "sites.create", domain: "wb-addon-sites", description: "建站点" },
-  ];
-  assert.equal(Picker.filterCatalog(items, "task").length, 1);
-  assert.equal(Picker.filterCatalog(items, "建").length, 2);
-  assert.equal(Picker.filterCatalog(items, "").length, 3);
-  const groups = Picker.groupByDomain(items);
-  assert.deepEqual(groups.map((g) => g.domain), ["wb-addon-message", "wb-addon-tasks", "wb-addon-sites"]);
-  const html = renderToStaticMarkup(h(Picker.ActionPicker, {
-    h, t, React, icon: null, items, selected: ["message.send"], loading: false, error: "", onChange: noop,
-  }));
-  assert.ok(html.includes("wb-addon-message"));
-  assert.ok(html.includes('type="checkbox"'));
-  assert.ok(html.includes(t("config.allowed.deniedNote")));
 });
 
 test("条件开启但 JSON 非法时同样禁用保存", () => {

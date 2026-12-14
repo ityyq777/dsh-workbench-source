@@ -19,7 +19,7 @@ import { DatabaseSync } from "node:sqlite";
 const { openDb } = await import("../../../packages/core/lib/index.js");
 const { registerAutomationActions } = await import("../../../packages/shell/lib/infra/automation/index.js");
 const { canonicalModuleId } = await import("../../../packages/shell/lib/infra/backup.js");
-const { isDenied, DENIED_PATTERNS } = await import("../../../packages/shell/lib/infra/automation/whitelist.js");
+const { isDenied, DENIED_PATTERNS } = await import("../../../packages/shell/lib/infra/automation/guard.js");
 
 /** 收集宿主注册了哪些 action 名。 */
 function registeredNames() {
@@ -30,7 +30,7 @@ function registeredNames() {
 
 test("宿主 action 全部带 host 前缀，且没有 automation.* 残留", () => {
   const names = registeredNames();
-  assert.equal(names.length, 22, "宿主应有 22 个自动化 action（含规则清单对账 host.automation.refresh / manifestList）");
+  assert.equal(names.length, 19, "宿主应有 19 个自动化 action（设置读写已并进宿主配置页 wb.configGet/Set）");
   for (const name of names) assert.ok(name.startsWith("host.automation."), "应带 host 前缀：" + name);
   assert.equal(
     names.filter((name) => /^automation\./.test(name)).length,

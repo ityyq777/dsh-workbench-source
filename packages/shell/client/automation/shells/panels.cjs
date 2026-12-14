@@ -221,10 +221,7 @@ function PermsPanel(props) {
     h("div", { className: "wba-pills" },
       denied.map(function (name) {
         return h("span", { key: name, className: "wba-chip muted" }, icon("shield-off", 12), " ", name);
-      })),
-    h("div", { className: "wba-nactions" },
-      h(C.Btn, { h, kind: "primary", onClick: function () { props.close(); props.onTab("config"); } },
-        t("auto_stats.gotoSettings"))));
+      })));
 }
 
 /** 可用与禁用动作 bottom 62%。 */

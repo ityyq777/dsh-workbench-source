@@ -198,7 +198,6 @@ function hostConfigPane(deps, view) {
     values: state.values,
     overrides: state.overrides,
     busy: view.busy,
-    actionOptions: state.actionOptions || [],
     modules: (deps.addons || []).filter(function (a) { return a.backup && a.backup.export; }),
     tables: backupTablesOf(deps),
     resetLabel: t("reset_default"),
@@ -256,20 +255,6 @@ function configBody(deps, view) {
   ]);
 }
 
-/**
- * 自动化「允许调用的 action」候选项：复用宿主已有的 actionCatalog（已过滤硬底线与 automation 自身）。
- * 取不到时返回空数组，配置页退化成「只显示已选值」但不阻塞保存。
- */
-function configActionCatalog(api) {
-  return hostApi(api).call("host.automation.actionCatalog", {}).then(function (reply) {
-    var body = reply && reply.result !== undefined ? reply.result : reply;
-    var items = body && Array.isArray(body.items) ? body.items : [];
-    return items.map(function (row) {
-      return { name: String(row.name || ""), domain: String(row.domain || ""), description: String(row.description || "") };
-    }).filter(function (row) { return row.name; });
-  }).catch(function () { return []; });
-}
-
 function configPage(deps) {
   var React = deps.React;
   var api = deps.api;
@@ -281,9 +266,8 @@ function configPage(deps) {
   var toast = toastS[0], setToast = toastS[1];
   React.useEffect(function () {
     var active = true;
-    Promise.all([configAction(api, "wb.configGet", {}, deps.t), configActionCatalog(api)]).then(function (both) {
-      var data = both[0];
-      if (active) setState(Object.assign({}, data, { actionOptions: both[1] }));
+    configAction(api, "wb.configGet", {}, deps.t).then(function (data) {
+      if (active) setState(data);
     }).catch(function (e) {
       if (active) setState({ ready: true, error: String(e.message || e) });
     });
@@ -294,7 +278,7 @@ function configPage(deps) {
     setBusy(true);
     try {
       var next = await configAction(api, action, args, deps.t);
-      setState(Object.assign({}, next, { actionOptions: state.actionOptions }));
+      setState(next);
       if (deps.onHostValues) deps.onHostValues(next.values);
       setToast(deps.t("config_saved"));
     } catch (e) { setToast(String(e.message || e)); }

@@ -189,7 +189,7 @@ function EmptyCard(props) {
     h("p", { className: "wba-empty-body" }, props.body),
     h("div", { className: "wba-inline" },
       props.noActions
-        ? h(C.Btn, { h: h, kind: "primary", onClick: props.onSettings }, t("rules.empty.noActionCta"))
+        ? null
         : h(C.Btn, { h: h, kind: "primary", onClick: props.onNew }, icons.label("plus", t("common.createShort"), { short: true }))),
     h("p", { className: "wba-empty-body" }, props.noActions ? t("rules.empty.noActionHint") : t("rules.empty.backup")));
 }
@@ -221,7 +221,9 @@ function RuleRow(props) {
           h("span", { className: "wba-ellipsis" , title: snap.prompt || "" }, String(snap.prompt || "").slice(0, 48)))
       : h("span", { className: "wba-inline" },
           h("code", { className: "wba-ellipsis", title: r.actionName }, r.actionName),
-          props.allowed.indexOf(r.actionName) === -1 ? h(C.Pill, { h: h, kind: "warn" }, t("rules.actionDisabled")) : null)),
+          !builtin && props.allowed.length > 0 && props.allowed.indexOf(r.actionName) === -1
+            ? h(C.Pill, { h: h, kind: "warn" }, t("rules.actionDisabled"))
+            : null)),
     h("td", null, agentRule
       ? h(C.Pill, { h: h, kind: r.scheduleMissing ? "error" : scheduleKind(r.scheduleStatus) }, t("rules.schedule." + (r.scheduleMissing ? "missing" : r.scheduleStatus || "paused")))
       : h(C.Pill, { h: h, kind: r.enabled ? "ok" : "" }, r.enabled ? t("rules.status.on") : t("rules.status.off"))),
@@ -305,7 +307,6 @@ function RulesBody(props) {
             body: props.hasRules ? t("rules.empty.filteredBody") : (props.noActions ? t("rules.empty.noActionBody") : t("rules.empty.body")),
             noActions: !props.hasRules && props.noActions,
             onNew: props.onNew,
-            onSettings: props.onSettings,
           })
         : h("div", { className: "wba-table-wrap" },
             h("table", { className: "wba-table" },
@@ -437,7 +438,6 @@ module.exports = function RulesView(props) {
       allowed: actions,
       agentStatus: agentStatus,
       noActions: actions.length === 0,
-      onSettings: function () { if (props.onNavigate) props.onNavigate("config"); },
       filters: filterS[0],
       runningId: runningS[0],
       onFilter: function (patch) { filterS[1](Object.assign({}, filterS[0], patch)); },

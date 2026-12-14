@@ -12,7 +12,6 @@
 import type { ActionOrigin } from "@wb/sdk";
 import { newId, now as dbNow, type AutomationRule } from "./db.js";
 import { conditionPass, nextAt, render } from "./rule.js";
-import { checkAction } from "./whitelist.js";
 import { actionBelongsTo } from "./builtin.js";
 
 /** 引擎侧 action 调用入口：宿主 invoke 的等价物（plugin 来源）。 */
@@ -25,7 +24,6 @@ export type InvokeFn = (
 /** 执行器需要的配置子集。 */
 export interface ActionExecutorConfig {
   perHour: number;
-  allowedActions: string[];
 }
 
 /** 执行器依赖。 */
@@ -36,7 +34,7 @@ export interface ActionExecutorDeps {
   config: () => ActionExecutorConfig;
   /** 可选的本地时钟；缺省用 db.ts 的宿主时钟。 */
   now?: () => number;
-  /** 内置规则豁免白名单，调用必须留痕 */
+  /** 内置规则调用必须留痕 */
   audit?: (entry: { action: string; domain: string; ok: boolean; args?: unknown; error?: string }) => void;
   /**
    * 内置规则的状态回写：它们不落 host_automation_rule（定义在内存注册表），
@@ -162,19 +160,11 @@ export function createActionExecutor({
       if (trigger === "schedule") setNext(rule);
       return { skipped: true, reason: "busy" };
     }
-    // 内置规则：只允许调声明方本域 action（注册时已校验，这里再兜一道），
-    // 且豁免用户白名单——等价于插件调用自己，调用另记审计。
+    // 内置规则：只允许调声明方本域 action（注册时已校验，这里再兜一道），调用另记审计。
+    // 用户规则不再查自动化自己的名单：调用固定落成 plugin 来源，能不能调由分发器按来源判定。
     if (rule.origin === "plugin") {
       if (!actionBelongsTo(rule.ownerDomain, rule.actionName)) {
         record(rule, trigger, "skipped", "", "内置规则跨域调用被拒绝：" + rule.actionName, now());
-        if (trigger === "schedule") setNext(rule);
-        return { skipped: true, reason: "disabled" };
-      }
-    } else {
-      // 执行时复核：配置收紧后，老规则立即停跑而不是继续调用。
-      const allowedNow = config().allowedActions;
-      if (checkAction(rule.actionName, allowedNow)) {
-        record(rule, trigger, "skipped", "", "action 未启用：" + rule.actionName, now());
         if (trigger === "schedule") setNext(rule);
         return { skipped: true, reason: "disabled" };
       }

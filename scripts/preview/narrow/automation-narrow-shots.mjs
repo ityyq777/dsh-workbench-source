@@ -30,7 +30,7 @@ const SIZES = [
   [390, 844],
   [834, 1112],
 ];
-const TABS = ["overview", "rules", "runs", "config"];
+const TABS = ["overview", "rules", "runs"];
 const THEMES = ["light", "dark"];
 
 const jobs = [];

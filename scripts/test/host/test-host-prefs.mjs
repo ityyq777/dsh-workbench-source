@@ -221,7 +221,8 @@ try {
     assert.ok(hostPages.includes(needle), "host-pages.cjs 应映射 " + needle);
   }
   const configForm = readFileSync(join(root, "packages/shell/client/pages/config/config-form.cjs"), "utf8");
-  assert.ok(configForm.includes('ui === "actions"'), "config-form 应有 actions 控件分支");
+  // 自动化允许清单已删掉，宿主配置页不再需要 actions 专用控件。
+  assert.ok(!configForm.includes('ui === "actions"'), "config-form 不应再有 actions 控件分支");
   const queueSrc = readFileSync(join(root, "packages/shell/client/pages/queue/event-queue-page.cjs"), "utf8");
   assert.ok(!queueSrc.includes("olderThanDays: 7"), "清理天数不应再写死 7");
   assert.ok(!queueSrc.includes("5000)"), "轮询间隔不应再写死 5000");

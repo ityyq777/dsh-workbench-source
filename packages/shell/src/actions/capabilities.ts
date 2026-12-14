@@ -197,12 +197,12 @@ export function createCapabilities({ domains, SHELL_VERSION, actionEntry, taskTa
       ],
       notFor: ["不允许调用 vault.*、automation.*、host.automation.*、audit.* 或 delete/backup 类 action（硬底线，不可配置）"],
       notes: [
-        "允许调用的 action 在宿主「自动化」页的「设置」里勾选，默认空；只对本机生效。",
+        "规则以 plugin 来源调用 action：能调哪些由「Action 权限」页的 plugin 来源开关决定，自动化不再有自己的允许清单。",
         "规则随备份迁移；运行记录只在本机，不参与云同步。",
         "自动化所需的三张表（host_automation_rule / host_automation_run / host_automation_meta）是宿主平台表，可在「数据」页查看。",
         "事件队列的两种投递语义见 wb.eventDomains：广播按订阅表投递，定向按发布方白名单点名投递。",
       ],
-      actions: ["host.automation.ruleCreate", "host.automation.ruleList", "host.automation.ruleRun", "host.automation.runList", "host.automation.configSet"],
+      actions: ["host.automation.ruleCreate", "host.automation.ruleList", "host.automation.ruleRun", "host.automation.runList"],
     };
   }
 

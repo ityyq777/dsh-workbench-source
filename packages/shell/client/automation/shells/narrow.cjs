@@ -15,7 +15,6 @@ var C = require("../common.cjs");
 var rulesLib = require("../rules.cjs");
 var trig = require("../trigger-fields.cjs");
 var agents = require("../agent-timing.cjs");
-var narrowConfig = require("./narrow-config.cjs");
 var runsLib = require("../runs.cjs");
 var SW = require("../../../../addons/lib/switch.cjs");
 var SB = require("../../../../addons/lib/sticky-bar.cjs");
@@ -29,16 +28,14 @@ var TAB_TITLES = {
   upcoming: "auto_tab_upcoming",
   rules: "rules.title",
   runs: "runs.title",
-  config: "config.title",
 };
 var TAB_ICONS = {
   overview: "activity",
   upcoming: "calendar-clock",
   rules: "list",
   runs: "history",
-  config: "sliders-horizontal",
 };
-var TAB_KEYS = ["overview", "upcoming", "rules", "runs", "config"];
+var TAB_KEYS = ["overview", "upcoming", "rules", "runs"];
 
 
 /* ------------------------------------------------------------------- 壳根 */
@@ -48,7 +45,6 @@ function NarrowShell(ctx) {
   var body = null;
   if (ctx.tab === "rules") body = h(RulesTab, ctx);
   else if (ctx.tab === "runs") body = h(RunsTab, ctx);
-  else if (ctx.tab === "config") body = h(narrowConfig.ConfigTab, ctx);
   else if (ctx.tab === "upcoming") body = h(upcomingLib, ctx);
   else body = h(OverviewTab, ctx);
   return h("div", { className: "wba-n-shell" },
@@ -210,9 +206,7 @@ function RulesTab(ctx) {
             ? h(SP.StatePanel, {
                 h: h, kind: "empty", label: t,
                 title: t("auto_narrow_emptyList"),
-                description: noActions ? t("auto_narrow_lockedBody") : t("auto_narrow_emptyListBody"),
-                actionLabel: noActions ? t("auto_stats.gotoSettings") : undefined,
-                onAction: noActions ? function () { ctx.onTab("config"); } : undefined,
+                description: noActions ? t("rules.empty.noActionBody") : t("auto_narrow_emptyListBody"),
               })
             : groups.map(function (group, i) {
                 return h("div", { key: i, className: "wba-n-group" },
@@ -533,7 +527,7 @@ function summaryText(run) {
   try { return JSON.stringify(v); } catch (e) { return String(v); }
 }
 
-/* 供中档壳复用的导出：规则行、时间线、设置分组、底条。 */
+/* 供中档壳复用的导出：规则行与时间线。 */
 module.exports = {
   NarrowShell: NarrowShell,
   OverviewTab: OverviewTab,
@@ -544,10 +538,6 @@ module.exports = {
   filterRuns: filterRuns,
   RulesTab: RulesTab,
   TimelineList: TimelineList,
-  LimitGroup: narrowConfig.LimitGroup,
-  PickerGroup: narrowConfig.PickerGroup,
-  ConstraintsGroup: narrowConfig.ConstraintsGroup,
-  ConfigStickyBar: narrowConfig.ConfigStickyBar,
   TAB_KEYS: TAB_KEYS,
   TAB_TITLES: TAB_TITLES,
   TAB_ICONS: TAB_ICONS,

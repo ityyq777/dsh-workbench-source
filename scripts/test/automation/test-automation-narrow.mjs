@@ -73,14 +73,7 @@ function makeApi(opts) {
       if (action === "host.automation.actionOptions") return wrap({ actions: ["message.send", "tasks.create"] });
       if (action === "host.automation.agentStatus") return wrap({ available: true, orphans: [] });
       if (action === "host.automation.stats") {
-        return wrap({ total: 2, enabled: 2, today: { ok: 3, error: 1, skipped: 0 }, staleCount: 0, userRules: 2, builtinRules: 0 });
-      }
-      if (action === "host.automation.configGet") return wrap({ maxRules: 50, perHour: 120, allowedActions: ["message.send"] });
-      if (action === "host.automation.actionCatalog") {
-        return wrap({ items: [
-          { name: "message.send", domain: "wb-addon-message" },
-          { name: "tasks.create", domain: "wb-addon-tasks" },
-        ] });
+        return wrap({ total: 2, enabled: 2, today: { ok: 3, error: 1, skipped: 0 }, userRules: 2, builtinRules: 0 });
       }
       if (action === "host.automation.ruleUpdate") {
         if (bus.api.toggleFails) return Promise.resolve({ ok: false, error: "宿主拒绝" });
@@ -357,13 +350,11 @@ await check("页签窄档收进顶栏 ⋯ 且菜单能切换页签", async () =>
   assert.ok(more, "顶栏应有 ⋯（aria-haspopup=menu）");
   await asyncClick(more);
   await settle(booted);
-  const menuItems = byText(booted.rt.tree, t("config.title"));
-  assert.ok(menuItems.length >= 1, "⋯ 菜单应列出四个页签");
+  const menuItems = byText(booted.rt.tree, t("runs.title"));
+  assert.ok(menuItems.length >= 1, "⋯ 菜单应列出四个页签（设置页已并进宿主配置页）");
   await asyncClick(menuItems[0]);
   await settle(booted);
-  assert.ok(anyByClass(booted.rt.tree, "wba-n-body"), "切到设置后应渲染窄档设置清单");
-  const limit = byText(booted.rt.tree, t("config.limit.maxRules"));
-  assert.ok(limit.length >= 1 || textOf(booted.rt.tree).indexOf(t("config.limit.maxRules")) !== -1, "设置页应显示上限分组");
+  assert.ok(anyByClass(booted.rt.tree, "wba-n-body"), "切到运行记录后应渲染窄档内容");
 });
 
 /* --------------------------------------------------- 类名与样式一致性（任务 03） */

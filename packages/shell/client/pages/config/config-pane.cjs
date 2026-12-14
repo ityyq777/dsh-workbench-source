@@ -43,7 +43,6 @@ function rowPropsOf(props) {
     context: props.context || null,
     modules: props.modules,
     tables: props.tables,
-    actionOptions: props.actionOptions,
     resetLabel: props.resetLabel,
     onSave: props.onSave,
     onReset: props.onReset,

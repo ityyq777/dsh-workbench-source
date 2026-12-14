@@ -9,7 +9,6 @@
  */
 var rules = require("../rules.cjs");
 var runsLib = require("../runs.cjs");
-var configLib = require("../config.cjs");
 var statsLib = require("../stats.cjs");
 var narrow = require("./narrow.cjs");
 var upcomingLib = require("./upcoming.cjs");
@@ -26,8 +25,6 @@ module.exports = function WideShell(props) {
     });
   } else if (tab === "runs") {
     body = h(runsLib, { h: h, api: props.api, React: props.React, lang: props.lang, t: t, icon: icon });
-  } else if (tab === "config") {
-    body = h(configLib, { h: h, api: props.api, React: props.React, lang: props.lang, t: t, icon: icon });
   } else if (tab === "upcoming") {
     // 桌面档视图自取数据，这里把宿主 /workbench/api 客户端包成 call(action,args)。
     body = h(upcomingLib, {

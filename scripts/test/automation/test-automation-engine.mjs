@@ -15,8 +15,6 @@ const { createAutomation, setActionOwnerResolver } = await import(
 // 内置规则定义只活在内存注册表：测试里直接操作它来模拟「到点」与重启。
 const registry = await import("../../../packages/shell/lib/infra/automation/registry.js");
 
-const DEFAULT_ALLOW = ["message.send", "tasks.create", "tags.create", "sites.create", "connector.sourceRun"];
-
 // 归属表：action → 登记它的域。真实环境由宿主 action 注册表提供，这里只模拟 mail 一个域。
 const OWNERS = { "mail.messageList": "wb-addon-mail", "mail.eventSubscriptions": "wb-addon-mail" };
 setActionOwnerResolver((name) => OWNERS[String(name)] || "");
@@ -39,8 +37,7 @@ function engineOn(db, options = {}) {
   });
 }
 
-// 允许清单默认空，测试按需显式启用，避免依赖隐式授权。
-function make(allow = DEFAULT_ALLOW, options = {}) {
+function make(options = {}) {
   // 宿主平台表由 core schema 建：自动化三张表已内化进 @wb/core。
   // 内置规则注册表是进程级内存，测试之间要清空，否则会互相看到对方的声明。
   registry.reset();
@@ -48,7 +45,6 @@ function make(allow = DEFAULT_ALLOW, options = {}) {
   const db = openDb(":memory:");
   const calls = [];
   const engine = engineOn(db, { calls, getSchedule: options.getSchedule, hasDomain: options.hasDomain });
-  if (allow.length) engine.saveConfig({ allowedActions: allow });
   return { db, engine, calls };
 }
 
@@ -164,38 +160,6 @@ test("拒绝 vault 与删除类 action", async () => {
   const { engine } = make();
   await assert.rejects(engine.createRule({ name: "坏", actionName: "vault.secretReveal" }), /不允许/);
   await assert.rejects(engine.createRule({ name: "坏", actionName: "tasks.delete" }), /不允许/);
-  await assert.rejects(engine.createRule({ name: "坏", actionName: "unknown.action" }), /未在设置中启用/);
-});
-
-test("默认不允许任何 action，勾选后才能创建规则", async () => {
-  const { engine } = make([]);
-  assert.deepEqual(engine.config().allowedActions, []);
-  await assert.rejects(engine.createRule({ name: "空", actionName: "message.send" }), /未在设置中启用/);
-  engine.saveConfig({ allowedActions: ["message.send"] });
-  const rule = await engine.createRule({ name: "勾选后", triggerType: "manual", actionName: "message.send" });
-  assert.equal(rule.actionName, "message.send");
-});
-
-test("允许清单去重排序，硬底线与非法名写入被拒", () => {
-  const { engine } = make([]);
-  const saved = engine.saveConfig({ allowedActions: ["tasks.create", "message.send", "tasks.create"] });
-  assert.deepEqual(saved.allowedActions, ["message.send", "tasks.create"]);
-  assert.throws(() => engine.saveConfig({ allowedActions: ["vault.secretReveal"] }), /不允许/);
-  assert.throws(() => engine.saveConfig({ allowedActions: ["automation.ruleRun"] }), /不允许/);
-  assert.throws(() => engine.saveConfig({ allowedActions: ["not a name"] }), /不合法/);
-  assert.throws(() => engine.saveConfig({ allowedActions: ["tasks.delete"] }), /不允许/);
-});
-
-test("收紧配置后老规则执行记 skipped 且不调用 action", async () => {
-  const { engine, calls } = make();
-  const rule = await engine.createRule({ name: "老规则", triggerType: "manual", actionName: "message.send", actionArgs: { title: "x" } });
-  engine.saveConfig({ allowedActions: [] });
-  const out = await engine.runRule(rule.id);
-  assert.equal(out.skipped, true);
-  assert.equal(out.reason, "disabled");
-  assert.equal(calls.length, 0);
-  assert.equal(engine.runList({})[0].status, "skipped");
-  assert.equal(engine.stats().staleCount, 1);
 });
 
 test("导出只含规则，导入按 id 跳过", async () => {
@@ -235,7 +199,7 @@ test("定时规则到期后执行并重算下一次", async () => {
 
 test("AI 规则把定时交给宿主并保留本地快照", async () => {
   const schedule = makeSchedule();
-  const { engine, calls } = make(DEFAULT_ALLOW, { getSchedule: () => schedule });
+  const { engine, calls } = make({ getSchedule: () => schedule });
   const rule = await engine.createRule({ name: "每日汇总", execMode: "agent", agent: AGENT });
   assert.equal(rule.execMode, "agent");
   assert.ok(rule.scheduleId);
@@ -259,7 +223,7 @@ test("宿主没有 schedule 时拒绝创建 AI 规则", async () => {
 
 test("AI 规则校验时间与提示词", async () => {
   const schedule = makeSchedule();
-  const { engine } = make(DEFAULT_ALLOW, { getSchedule: () => schedule });
+  const { engine } = make({ getSchedule: () => schedule });
   await assert.rejects(
     engine.createRule({ name: "太快", execMode: "agent", agent: { ...AGENT, timing: { kind: "every", every_seconds: 30 } } }),
     /不能小于 1 分钟/,
@@ -274,7 +238,7 @@ test("AI 规则校验时间与提示词", async () => {
 
 test("AI 规则暂停、立即执行与删除都转发给宿主", async () => {
   const schedule = makeSchedule();
-  const { engine } = make(DEFAULT_ALLOW, { getSchedule: () => schedule });
+  const { engine } = make({ getSchedule: () => schedule });
   const rule = await engine.createRule({ name: "转发", execMode: "agent", agent: AGENT });
   const paused = await engine.updateRule({ id: rule.id, enabled: false });
   assert.equal(paused.enabled, false);
@@ -289,14 +253,14 @@ test("AI 规则暂停、立即执行与删除都转发给宿主", async () => {
 
 test("AI 规则不能切换执行方式", async () => {
   const schedule = makeSchedule();
-  const { engine } = make(DEFAULT_ALLOW, { getSchedule: () => schedule });
+  const { engine } = make({ getSchedule: () => schedule });
   const rule = await engine.createRule({ name: "锁定", execMode: "agent", agent: AGENT });
   await assert.rejects(engine.updateRule({ id: rule.id, execMode: "action" }), /不能切换执行方式/);
 });
 
 test("宿主任务被删除后列表标记为缺失", async () => {
   const schedule = makeSchedule();
-  const { engine } = make(DEFAULT_ALLOW, { getSchedule: () => schedule });
+  const { engine } = make({ getSchedule: () => schedule });
   const rule = await engine.createRule({ name: "丢任务", execMode: "agent", agent: AGENT });
   schedule.tasks.delete(rule.scheduleId);
   const live = await engine.listRulesLive();
@@ -318,7 +282,7 @@ const MAIL_DECL = {
 
 /** 带内置规则的引擎：域 wb-addon-mail 视为已安装。 */
 function makeBuiltin(options = {}) {
-  const ctx = make(options.allow || DEFAULT_ALLOW, options);
+  const ctx = make(options);
   const installed = new Set(options.installed || ["wb-addon-mail"]);
   // hasDomain 在 make 里注入，这里换成一个可变的集合，模拟卸载/重装。
   return Object.assign(ctx, { installed });
@@ -440,7 +404,8 @@ test("内置规则不计入每小时次数上限，用户规则照旧受限", as
   const ctx = make();
   await registerMail(ctx);
   // 把用户级配额压到 1：用户规则第二次就被拦，内置规则不受影响。
-  ctx.engine.saveConfig({ perHour: 1 });
+  // 限流参数现在只有宿主配置页一处写入（同一份 meta），测试直接写同一行。
+  ctx.db.prepare("INSERT INTO meta(domain,key,v) VALUES(?,'automation.perHour','1') ON CONFLICT(domain,key) DO UPDATE SET v='1'").run("wb-shell");
   const builtin = ctx.engine.listRules().find((rule) => rule.origin === "plugin");
   for (let i = 0; i < 3; i += 1) {
     const out = await ctx.engine.runRule(builtin.id);
@@ -538,7 +503,7 @@ test("旧库升级后所有规则 origin 回填 user，统计按来源拆分", a
 });
 
 test("配置与宿主配置页同一份值：旧 host_automation_meta.config 一次性迁入后删除", async () => {
-  const { db, engine } = make([]);
+  const { db, engine } = make();
   // 模拟 0.25.0 之前的库：引擎自己存了一份 config。
   db.prepare("INSERT INTO host_automation_meta(key,value) VALUES(?,?)").run(
     "config",
@@ -547,12 +512,12 @@ test("配置与宿主配置页同一份值：旧 host_automation_meta.config 一
   const cfg = engine.config();
   assert.equal(cfg.maxRules, 12);
   assert.equal(cfg.perHour, 30);
-  assert.deepEqual(cfg.allowedActions, ["message.send"]);
   // 迁到 wb-shell 域的宿主 meta，旧键删掉，避免两套值互相覆盖。
   const read = (key) => db.prepare("SELECT v FROM meta WHERE domain='wb-shell' AND key=?").get(key)?.v;
   assert.equal(String(read("automation.maxRules")), "12");
   assert.equal(String(read("automation.perHour")), "30");
-  assert.equal(String(read("automation.allowedActions")), '["message.send"]');
+  // 允许清单已从配置里删掉：老库里的这个键不再迁移，也不再被读回。
+  assert.equal(read("automation.allowedActions"), undefined);
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM host_automation_meta WHERE key='config'").get().n, 0);
   // 幂等：再读一次不报错、不重复写。
   assert.equal(engine.config().maxRules, 12);

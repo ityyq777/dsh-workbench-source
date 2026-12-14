@@ -32,7 +32,7 @@ import {
   normalizeTrigger,
   plainObject,
 } from "./rule.js";
-import { checkAction, normalizeAllowedList } from "./whitelist.js";
+import { checkAction } from "./guard.js";
 import {
   applyManifest,
   builtinStateOf,
@@ -52,7 +52,7 @@ import {
 import * as registry from "./registry.js";
 
 /** 本机配置默认值（与源码完全一致）。 */
-const DEFAULT_CONFIG = { maxRules: 50, perHour: 60, allowedActions: [] as string[], pollInTimeline: false };
+const DEFAULT_CONFIG = { maxRules: 50, perHour: 60, pollInTimeline: false };
 
 /** 清单拉取的合并窗口：启动期多个域连续登记时合并成一次。 */
 const PULL_DEBOUNCE_MS = 50;
@@ -66,7 +66,6 @@ const PULL_TIMEOUT_MS = 2000;
 const CONFIG_KEYS = {
   maxRules: "automation.maxRules",
   perHour: "automation.perHour",
-  allowedActions: "automation.allowedActions",
   pollInTimeline: "automation.pollInTimeline",
 } as const;
 
@@ -74,7 +73,6 @@ const CONFIG_KEYS = {
 export interface AutomationConfig {
   maxRules: number;
   perHour: number;
-  allowedActions: string[];
   /** 是否把每 30 秒检查到期项的常驻轮询规则也展开进「排期」时间线；默认关闭。 */
   pollInTimeline: boolean;
 }
@@ -131,14 +129,13 @@ export interface AutomationEngineOptions {
   now?: () => number;
   /** 判断域是否仍安装（内置规则的调度与状态都靠它） */
   hasDomain?: (id: string) => boolean;
-  /** 审计入口：内置规则豁免白名单，调用必须留痕 */
+  /** 审计入口：内置规则不走 action 来源开关，调用必须留痕 */
   audit?: (entry: { action: string; domain: string; ok: boolean; args?: unknown; error?: string }) => void;
 }
 
 /** createAutomation 返回的引擎。 */
 export interface AutomationEngine {
   config(): AutomationConfig;
-  saveConfig(patch?: Record<string, any>): AutomationConfig;
   getRule(id: unknown): AutomationRule | null;
   listRules(): AutomationRuleWithLastRun[];
   createRule(input: any): Promise<AutomationRule | null>;
@@ -251,7 +248,6 @@ export function createAutomation({
     const pairs: Array<[string, unknown]> = [
       [CONFIG_KEYS.maxRules, parsed.maxRules],
       [CONFIG_KEYS.perHour, parsed.perHour],
-      [CONFIG_KEYS.allowedActions, parsed.allowedActions],
       [CONFIG_KEYS.pollInTimeline, parsed.pollInTimeline],
     ];
     for (const [key, value] of pairs) {
@@ -263,31 +259,11 @@ export function createAutomation({
 
   function config(): AutomationConfig {
     migrateLegacyConfig();
-    const rawList = hostMetaGet(db, HOST_META_DOMAIN, CONFIG_KEYS.allowedActions);
-    const parsedList = rawList === null ? DEFAULT_CONFIG.allowedActions : parseJson(rawList, DEFAULT_CONFIG.allowedActions);
     const next: any = {
       maxRules: Math.max(1, Math.min(500, Math.floor(hostNumber(CONFIG_KEYS.maxRules, DEFAULT_CONFIG.maxRules)) || DEFAULT_CONFIG.maxRules)),
       perHour: Math.max(1, Math.min(600, Math.floor(hostNumber(CONFIG_KEYS.perHour, DEFAULT_CONFIG.perHour)) || DEFAULT_CONFIG.perHour)),
-      allowedActions: normalizeAllowedList(parsedList, false),
       pollInTimeline: hostMetaGet(db, HOST_META_DOMAIN, CONFIG_KEYS.pollInTimeline) === "1",
     };
-    return next as AutomationConfig;
-  }
-
-  function saveConfig(patch?: Record<string, any>): AutomationConfig {
-    const next: any = Object.assign({}, config(), patch);
-    next.maxRules = Math.max(1, Math.min(500, Math.floor(Number(next.maxRules)) || DEFAULT_CONFIG.maxRules));
-    next.perHour = Math.max(1, Math.min(600, Math.floor(Number(next.perHour)) || DEFAULT_CONFIG.perHour));
-    if (patch && Object.prototype.hasOwnProperty.call(patch, "allowedActions")) {
-      next.allowedActions = normalizeAllowedList(patch.allowedActions, true);
-    }
-    if (patch && Object.prototype.hasOwnProperty.call(patch, "pollInTimeline")) {
-      next.pollInTimeline = next.pollInTimeline === true || next.pollInTimeline === "true" || next.pollInTimeline === 1;
-    }
-    hostMetaSet(db, HOST_META_DOMAIN, CONFIG_KEYS.maxRules, String(next.maxRules));
-    hostMetaSet(db, HOST_META_DOMAIN, CONFIG_KEYS.perHour, String(next.perHour));
-    hostMetaSet(db, HOST_META_DOMAIN, CONFIG_KEYS.allowedActions, JSON.stringify(next.allowedActions));
-    hostMetaSet(db, HOST_META_DOMAIN, CONFIG_KEYS.pollInTimeline, next.pollInTimeline ? "1" : "0");
     return next as AutomationConfig;
   }
 
@@ -332,7 +308,7 @@ export function createAutomation({
     if (listRules().length >= config().maxRules) throw bad("规则数量已达上限");
     if (data.execMode === "agent") return agentRules.createAgentRule(data, name);
     const trigger = normalizeTrigger(data);
-    const action = normalizeAction(data.actionName, data.actionArgs, config().allowedActions);
+    const action = normalizeAction(data.actionName, data.actionArgs);
     const condition = normalizeCondition(data.condition);
     const id = newId("rule");
     const ts = nowFn();
@@ -412,7 +388,7 @@ export function createAutomation({
     if (existing.execMode === "agent") return agentRules.updateAgentRule(existing, data, name);
     const merged: any = Object.assign({}, existing, data);
     const trigger = normalizeTrigger({ triggerType: merged.triggerType, triggerConfig: merged.triggerConfig });
-    const action = normalizeAction(merged.actionName, merged.actionArgs, config().allowedActions);
+    const action = normalizeAction(merged.actionName, merged.actionArgs);
     const condition = normalizeCondition(merged.condition);
     const enabled = merged.enabled !== false;
     const ts = nowFn();
@@ -481,7 +457,7 @@ export function createAutomation({
     return row ? runRow(row) : null;
   }
 
-  function stats(): AutomationStats<AutomationConfig> {
+  function stats(): AutomationStats {
     return computeStats({ db, now: nowFn, config, hasDomain });
   }
 
@@ -716,7 +692,6 @@ export function createAutomation({
 
   return {
     config,
-    saveConfig,
     registerManifest,
     pullManifest,
     pullAll,
@@ -746,12 +721,11 @@ export function createAutomation({
   };
 }
 
-export interface AutomationStats<TConfig extends { allowedActions: string[] } = { allowedActions: string[] }> {
+export interface AutomationStats {
   total: number;
   enabled: number;
   today: Record<string, number>;
-  config: TConfig;
-  staleCount: number;
+  config: AutomationConfig;
   agentRules: number;
   agentEnabled: number;
   /** 用户自定义规则条数 */
@@ -765,12 +739,12 @@ export interface AutomationStats<TConfig extends { allowedActions: string[] } = 
   builtinUninstalled: number;
 }
 
-export function computeStats<TConfig extends { allowedActions: string[] }>(input: {
+export function computeStats(input: {
   db: any;
   now: () => number;
-  config: () => TConfig;
+  config: () => AutomationConfig;
   hasDomain: (domainId: string) => boolean;
-}): AutomationStats<TConfig> {
+}): AutomationStats {
   const { db, now, config, hasDomain } = input;
   const builtinAll = registry.listRules();
   const total =
@@ -782,12 +756,6 @@ export function computeStats<TConfig extends { allowedActions: string[] }>(input
   const runs = db.prepare("SELECT status, COUNT(*) AS n FROM host_automation_run WHERE started_at>=? GROUP BY status").all(today);
   const map: Record<string, number> = {};
   for (const row of runs) map[row.status] = row.n;
-  const cfg = config();
-  // 用户规则里引用了白名单外的 action：页面要提示「有规则已失效」。
-  const stale = db
-    .prepare("SELECT action_name FROM host_automation_rule WHERE deleted_at IS NULL AND exec_mode='action'")
-    .all()
-    .filter((row: any) => checkAction(row.action_name, cfg.allowedActions)).length;
   const agentRuleCount = db
     .prepare("SELECT COUNT(*) AS n FROM host_automation_rule WHERE deleted_at IS NULL AND exec_mode='agent'")
     .get().n;
@@ -812,8 +780,7 @@ export function computeStats<TConfig extends { allowedActions: string[] }>(input
     total,
     enabled,
     today: map,
-    config: cfg,
-    staleCount: stale,
+    config: config(),
     agentRules: agentRuleCount,
     agentEnabled,
     userRules,

@@ -28,7 +28,6 @@ var TABS = [
   ["upcoming", "auto_tab_upcoming", "calendar-clock"],
   ["rules", "rules.title", "list"],
   ["runs", "runs.title", "history"],
-  ["config", "config.title", "sliders-horizontal"],
 ];
 
 /**
@@ -88,7 +87,6 @@ module.exports = function AutomationView(props) {
   var runDetailS = React.useState(null);
   var panelStore = React.useState(function () { return PanelHost.createStore(); })[0];
   var editorS = React.useState(null);
-  var cfgFormS = React.useState(null);
 
   // —— 窄/中档容器提升的取数（桌面档休眠） ——
   var ruleList = useShellData(React, api, "host.automation.ruleList", {}, inNarrow);
@@ -96,48 +94,6 @@ module.exports = function AutomationView(props) {
   var agentStatus = useShellData(React, api, "host.automation.agentStatus", {}, inNarrow);
   var runs = useShellData(React, api, "host.automation.runList", { limit: runsLib.LIMIT }, inNarrow);
   var statsData = useShellData(React, api, "host.automation.stats", {}, inNarrow && tab === "overview");
-  var cfg = useShellData(React, api, "host.automation.configGet", {}, inNarrow && tab === "config");
-  var catalog = useShellData(React, api, "host.automation.actionCatalog", {}, inNarrow && tab === "config");
-
-  // 设置表单：configGet 到了才建一次；换档保留。
-  React.useEffect(function () {
-    if (cfg.data && !cfgFormS[0]) {
-      cfgFormS[1]({
-        maxRules: String(cfg.data.maxRules),
-        perHour: String(cfg.data.perHour),
-        allowedActions: (cfg.data.allowedActions || []).slice(),
-        pollInTimeline: cfg.data.pollInTimeline === true,
-      });
-    }
-  }, [cfg.data]);
-
-  var cfgForm = cfgFormS[0] || { maxRules: "", perHour: "", allowedActions: [], pollInTimeline: false };
-  var cfgDirty = String(cfgForm.maxRules) !== String((cfg.data || {}).maxRules) ||
-    String(cfgForm.perHour) !== String((cfg.data || {}).perHour) ||
-    JSON.stringify(cfgForm.allowedActions || []) !== JSON.stringify((cfg.data || {}).allowedActions || []) ||
-    (cfgForm.pollInTimeline === true) !== ((cfg.data || {}).pollInTimeline === true);
-
-  function setCfg(key, value) {
-    var next = Object.assign({}, cfgFormS[0] || cfgForm);
-    next[key] = value;
-    cfgFormS[1](next);
-  }
-
-  function saveCfg() {
-    msgS[1]({ kind: "info", text: t("auto_common_loading") });
-    C.call(api, "host.automation.configSet", {
-      maxRules: Number(cfgForm.maxRules),
-      perHour: Number(cfgForm.perHour),
-      allowedActions: cfgForm.allowedActions || [],
-      pollInTimeline: cfgForm.pollInTimeline === true,
-    }).then(function () {
-      msgS[1]({ kind: "ok", text: t("auto_common_saved") });
-      cfg.refresh();
-    }).catch(function (e) {
-      msgS[1]({ kind: "error", text: C.errText(e) });
-    });
-  }
-
   // —— 编辑器（唯一的多步整屏） ——
   function openEditor(form) {
     editorS[1]({
@@ -323,7 +279,6 @@ module.exports = function AutomationView(props) {
       tabS[1]("rules");
       return;
     }
-    if (name === "config") tabS[1]("config");
   }
 
   // —— 面板/壳共用的实时上下文（getter 读容器最新值） ——
@@ -358,17 +313,6 @@ module.exports = function AutomationView(props) {
       actions: (opts.data && opts.data.actions) || [],
       agentStatus: st,
       agentAvailable: !(st && st.available === false),
-      catalog: { items: (catalog.data && catalog.data.items) || [], loading: catalog.loading, error: catalog.error },
-      cfg: {
-        base: cfg.data || null,
-        form: cfgForm,
-        dirty: cfgDirty,
-        busy: false,
-        error: cfg.error,
-        onChange: setCfg,
-        onSave: saveCfg,
-        refresh: cfg.refresh,
-      },
       // 筛选与面板回调
       filters: ruleFilterS[0],
       onFilter: setRuleFilter,

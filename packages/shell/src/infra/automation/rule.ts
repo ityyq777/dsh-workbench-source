@@ -7,7 +7,7 @@
  */
 
 import { nextDailyAt, validTimeZone } from "./time.js";
-import { checkAction } from "./whitelist.js";
+import { checkAction } from "./guard.js";
 
 /** 支持的条件运算符。 */
 const OPS = new Set(["eq", "neq", "contains", "gt", "lt"]);
@@ -167,10 +167,10 @@ export function normalizeCondition(input: any): NormalizedCondition | null {
   return { field: String(raw.field), op: String(raw.op), value: raw.value };
 }
 
-/** 校验 action 是否在白名单内，并检查参数对象与 20KB 上限。 */
-export function normalizeAction(name: unknown, args: unknown, allowed: unknown): NormalizedAction {
+/** 校验 action 是否违反硬底线，并检查参数对象与 20KB 上限。 */
+export function normalizeAction(name: unknown, args: unknown): NormalizedAction {
   const action = String(name || "").trim();
-  const problem = checkAction(action, allowed);
+  const problem = checkAction(action);
   if (problem) throw bad(problem);
   const actionArgs = args == null ? {} : args;
   if (!plainObject(actionArgs)) throw bad("actionArgs 必须是对象");

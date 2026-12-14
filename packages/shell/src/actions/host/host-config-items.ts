@@ -8,7 +8,7 @@
  * 约定：
  * - `id` 同时是 meta 的键（domain=wb-shell），改 id 等于丢用户设置，别改；
  * - `type` 是值类型（boolean / number / string / string[]），`uiType` 是控件类型
- *   （switch / slider / select / multiselect / actions），客户端 config-form.cjs 只认 uiType；
+ *   （switch / slider / select / multiselect / input），客户端 config-form.cjs 只认 uiType；
  * - `options` 的 value 统一用字符串或数字，展示文案放 label；
  * - `condition` 与服务端 config-condition.ts、客户端 config-condition.cjs 同一语义。
  */
@@ -34,7 +34,7 @@ export interface HostConfigCondition {
 export interface HostConfigItemDecl {
   id: string;
   type: "boolean" | "number" | "string" | "string[]";
-  uiType: "switch" | "slider" | "select" | "multiselect" | "actions" | "input";
+  uiType: "switch" | "slider" | "select" | "multiselect" | "input";
   defaultValue: HostConfigValue;
   min: number;
   max: number;
@@ -455,18 +455,6 @@ const AUTOMATION_ITEMS: HostConfigItemDecl[] = [
     step: 1,
     label: "每规则每小时上限",
     description: "同一条规则一小时内最多运行几次，范围 1–600 次，默认 60 次。统计窗口是最近 60 分钟，被跳过（条件不满足、并发已满等）的运行不计入；超过上限的触发会记一条超出上限的跳过记录，定时规则仍会排下一次。",
-  },
-
-  {
-    id: "automation.allowedActions",
-    type: "string[]",
-    uiType: "actions",
-    defaultValue: [] as string[],
-    min: 0,
-    max: 0,
-    step: 0,
-    label: "允许调用的 action",
-    description: "允许被自动化规则调用的 action 列表，默认空。只有列在这里的 action 才会执行，空列表时用户建的规则一条也跑不起来（插件内置规则豁免）；vault、automation、audit 三个域与 delete/backup 类 action 是硬底线，写进列表也会在保存时报错。",
   },
 
   {

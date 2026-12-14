@@ -159,7 +159,6 @@ test("三种触发都能到点执行，运行记录落合成 id", async () => {
   registry.reset();
   const db = openDb(":memory:");
   const { engine, calls } = makeEngine(db);
-  engine.saveConfig({ allowedActions: ["mail.messageList"] });
   await register(engine, [
     { ...DECL, key: "interval-rule", trigger: { kind: "interval", everyMinutes: 30 } },
     { ...DECL, key: "daily-rule" },

@@ -74,6 +74,12 @@ module.exports = require("../../../addons/lib/client-base-styles.cjs")("wba").jo
   ".wba-modal-body{padding:16px;overflow:auto;display:flex;flex-direction:column;gap:16px}",
   ".wba-modal-foot{position:sticky;bottom:0;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:12px 16px;border-top:1px solid var(--wb-border);background:var(--wb-surface)}",
   ".wba-modal-foot .wba-grow{flex:1}",
+  // 三步外壳由 lib/staged-dialog.cjs 提供，它自己的正文只有 2px 内边距，
+  // 步骤条与页脚完全贴到圆角边上；这里按标题栏的 16px 补齐，窄档再收窄。
+  ".wba-modal-box .wbctl-steps{padding:12px 16px 0}",
+  ".wba-modal-box .wbctl-dialog-body{padding:14px 16px 12px}",
+  ".wba-modal-box .wbctl-dialog-foot{padding:12px 16px}",
+  ".wba-modal-box .wbctl-dialog-err{margin:0 16px 12px}",
   // 编辑器分段与栅格
   ".wba-section{display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:1px solid var(--wb-border)}",
   ".wba-section:first-child{border-top:0;padding-top:0}",
@@ -252,16 +258,12 @@ module.exports = require("../../../addons/lib/client-base-styles.cjs")("wba").jo
   // AI 投递历史行：时间列不等宽撑开正文，正文允许在长 id 处换行。
   ".wba-hist-time{font-size:11px;color:var(--wb-muted);white-space:nowrap}",
   ".wba-hist-body{font-size:12px;min-width:0;overflow-wrap:anywhere}",
-  // 中档（520–759）：真两栏网格，页签用宿主 .wb-tabs 一行分段。
+  // 中档（520–759）：页签用宿主 .wb-tabs 一行分段，列表仍是整行卡片。
   ".wba-m-shell{display:flex;flex-direction:column;gap:12px;min-width:0}",
-  ".wba-m-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}",
-  ".wba-m-cell{min-width:0}",
-  ".wba-m-wide{grid-column:1 / -1;min-width:0}",
   ".wba-m-tl{display:grid;grid-template-columns:56px 1fr;gap:8px;list-style:none;margin:0;padding:0}",
   ".wba-m-tl-item{display:grid;grid-template-columns:56px 1fr;gap:8px;padding:10px 12px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-card);min-width:0;cursor:pointer;text-align:left}",
   ".wba-m-tl-time{font-size:11px;color:var(--wb-muted);white-space:nowrap}",
   ".wba-m-tl-main{display:flex;flex-direction:column;gap:4px;min-width:0}",
-  ".wba-m-page{display:flex;flex-direction:column;gap:10px}",
   // 桌面档（≥760）沿用现有 .wba-wrap/.wba-grid 样式，无需新增。
   // 「排期」时间线：三档共用；窄档靠 flex-wrap 把徽标换到第二行，不做 JS 分支。
   ".wba-up-page{display:flex;flex-direction:column;gap:14px;min-width:0}",

@@ -69,18 +69,8 @@ function useSettingsModel(props) {
   if (!storeRef.current) storeRef.current = PM.createStore();
 
   function loadHost() {
-    Promise.all([
-      readConfig(call, "wb.configGet", {}),
-      // 自动化候选 action：取不到就退化成空列表，不阻塞保存。
-      call("host.automation.actionCatalog", {}).then(function (reply) {
-        var body = unwrap(reply, "host.automation.actionCatalog");
-        var items = (body && Array.isArray(body.items) ? body.items : []).map(function (row) {
-          return { name: String(row.name || ""), domain: String(row.domain || ""), description: String(row.description || "") };
-        }).filter(function (row) { return row.name; });
-        return items;
-      }).catch(function () { return []; }),
-    ]).then(function (both) {
-      setHostState(Object.assign({}, both[0], { actionOptions: both[1] }));
+    readConfig(call, "wb.configGet", {}).then(function (next) {
+      setHostState(next);
     }).catch(function (e) {
       setHostState({ ready: true, error: String(e.message || e) });
     });
@@ -99,7 +89,7 @@ function useSettingsModel(props) {
   function mutateHost(action, args) {
     setBusy(true);
     return readConfig(call, action, args).then(function (next) {
-      setHostState(Object.assign({}, next, { actionOptions: hostState.actionOptions }));
+      setHostState(next);
       if (props.onHostValues) props.onHostValues(next.values);
       setToast(t("config_saved"));
     }).catch(function (e) {

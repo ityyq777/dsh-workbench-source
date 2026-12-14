@@ -13,7 +13,7 @@
  * 1. 内置规则只允许调用**声明方本域**的 action；归属查宿主 action 注册表、
  *    按 action 登记的 domainId 判定（不靠名字前缀，也不给任何域开特例），
  *    跨域声明在清单落地阶段直接报错、零写入。
- *    理由：内置规则可豁免用户白名单，跨域就等于任何插件都能点燃别的插件。
+ *    理由：内置规则以 plugin 来源登记，跨域就等于任何插件都能点燃别的插件。
  * 2. trigger.kind=event 只对声明了 events.subscriptionAction 的域开放：事件类型由
  *    运行时订阅集合判定，注册期不做静态白名单校验（静态订阅数组已整体移除）。
  * 3. 内置规则的 trigger / action / condition 由代码决定，用户只能启停（editableArgs 时还能改参数）。
@@ -21,7 +21,7 @@
 
 import { metaGet, metaSet, now as dbNow, parseJson, type AutomationRule } from "./db.js";
 import { bad, normalizeCondition, normalizeTrigger, plainObject } from "./rule.js";
-import { validActionName } from "./whitelist.js";
+import { validActionName } from "./guard.js";
 import * as registry from "./registry.js";
 
 export { builtinRuleId, isBuiltinId } from "./registry.js";
@@ -128,10 +128,10 @@ function normalizeDecl(raw: any, domainId: string, subscriptionAction?: string):
         (owner ? "它登记在 " + owner : "它还没有登记在任何域") +
         "，声明的域是 " +
         domainId +
-        "（跨域调用会绕过用户白名单，已拒绝）",
+        "（内置规则只能调用本域 action，跨域已拒绝）",
     );
   }
-  // 内置规则由插件自己声明，等价于插件调用自己，因此豁免白名单与硬底线；
+  // 内置规则由插件自己声明，等价于插件调用自己，因此豁免 plugin 来源开关与硬底线；
   // 但仍然校验参数结构与体积，避免把脏数据塞进内存。
   const actionArgs = actionInput.args == null ? {} : actionInput.args;
   if (!plainObject(actionArgs)) throw bad("内置规则 action.args 必须是对象：" + key);

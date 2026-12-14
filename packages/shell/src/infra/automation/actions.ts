@@ -12,7 +12,7 @@ import type { ActionOrigin, DomainActionContext, DomainActionDef } from "@wb/sdk
 import type { AutomationEngine } from "./engine.js";
 import { now } from "./db.js";
 import { buildUpcoming } from "./rule.js";
-import { DENIED_PATTERNS, isDenied } from "./whitelist.js";
+import { DENIED_PATTERNS, isDenied } from "./guard.js";
 
 /**
  * action 归属域：内化后归宿主的元 action 域 wb-shell（与 wb.eventList / wb.dataTables 一致），
@@ -108,7 +108,7 @@ export function registerAutomationActions(
     origins: ["ui", "agent", "plugin"],
     originsDefault: ["ui", "agent", "plugin"],
     description:
-      "创建规则；写操作仅 UI。execMode=action 时直接调用白名单 action，execMode=agent 时由宿主「自动化任务」按时把提示词投给会话",
+      "创建规则；写操作仅 UI。execMode=action 时以 plugin 来源直接调用 action，execMode=agent 时由宿主「自动化任务」按时把提示词投给会话",
     input: {
       type: "object",
       properties: {
@@ -216,7 +216,7 @@ export function registerAutomationActions(
   action("host.automation.ruleRun", {
     origins: ["ui", "agent"],
     originsDefault: ["ui"],
-    description: "立即执行一次规则；action 规则仍受白名单、条件和频率限制，AI 规则会请求宿主立即投递一次",
+    description: "立即执行一次规则；action 规则仍受来源权限、条件和频率限制，AI 规则会请求宿主立即投递一次",
     input: { type: "object", properties: { id: { type: "string" } }, required: ["id"] },
     execute: (args: any, ctx: DomainActionContext) => {
       deny(ctx.origin, ["ui", "agent"]);
@@ -311,72 +311,39 @@ export function registerAutomationActions(
     execute: () => engine.stats(),
   });
 
-  action("host.automation.configGet", {
-    description: "读取自动化配置",
-    input: { type: "object", properties: {} },
-    execute: () => engine.config(),
-  });
-
-  action("host.automation.configSet", {
-    origins: ["ui", "agent"],
-    originsDefault: ["ui"],
-    description: "修改最大规则数、每小时上限、允许调用的 action 与排期是否展开秒级轮询；仅 UI",
-    input: {
-      type: "object",
-      properties: {
-        maxRules: { type: "number" },
-        perHour: { type: "number" },
-        allowedActions: { type: "array", items: { type: "string" } },
-        pollInTimeline: { type: "boolean" },
-      },
-    },
-    execute: (args: any, ctx: DomainActionContext) => {
-      deny(ctx.origin, ["ui", "agent"]);
-      const patch: Record<string, unknown> = {};
-      if (args && args.maxRules !== undefined) patch.maxRules = args.maxRules;
-      if (args && args.perHour !== undefined) patch.perHour = args.perHour;
-      if (args && args.allowedActions !== undefined) patch.allowedActions = args.allowedActions;
-      if (args && args.pollInTimeline !== undefined) patch.pollInTimeline = args.pollInTimeline;
-      return engine.saveConfig(patch);
-    },
-  });
+  /**
+   * 规则自动化可调用的 action：取分发器口径下 plugin 来源生效的集合。
+   * 与真正执行时的判定同源（都看 actions.list 的 origins），自动化不再维护自己的名单。
+   */
+  async function pluginActions(): Promise<string[]> {
+    try {
+      const raw: any = await api.call("actions.list", {}, "plugin");
+      // 宿主 invoke 返回 { result, text, domainId }，业务插件 api.call 返回裸结果；
+      // 两种形状都取一次，避免内化后永远拿到空候选。
+      const res = raw && raw.result !== undefined ? raw.result : raw;
+      const rows = Array.isArray(res && res.actions) ? res.actions : [];
+      return rows
+        .filter(
+          (row: any) =>
+            row && row.name && !isDenied(row.name) && Array.isArray(row.origins) && row.origins.includes("plugin"),
+        )
+        .map((row: any) => String(row.name))
+        .sort((a: string, b: string) => a.localeCompare(b));
+    } catch {
+      // actions.list 不可用时退化为空集合，规则编辑器会提示没有可用的 action。
+      return [];
+    }
+  }
 
   action("host.automation.actionOptions", {
-    description: "本机已启用的 action 清单、硬底线、action 触发类型与执行方式",
+    description: "规则自动化可调用的 action（plugin 来源生效的集合）、硬底线、action 触发类型与执行方式",
     input: { type: "object", properties: {} },
-    execute: () => ({
-      actions: engine.config().allowedActions,
+    execute: async () => ({
+      actions: await pluginActions(),
       denied: DENIED_PATTERNS,
       triggers: ["interval", "dailyAt", "event", "manual"],
       execModes: ["action", "agent"],
     }),
-  });
-
-  action("host.automation.actionCatalog", {
-    description: "列出宿主全部可被自动化调用的 action（过滤硬底线与 automation 自身）",
-    input: { type: "object", properties: {} },
-    execute: async () => {
-      try {
-        const raw: any = await api.call("actions.list", {}, "plugin");
-        // 宿主 invoke 返回 { result, text, domainId }，业务插件 api.call 返回裸结果；
-        // 两种形状都取一次，避免内化后永远拿到空候选。
-        const res = raw && raw.result !== undefined ? raw.result : raw;
-        const rows = Array.isArray(res && res.actions) ? res.actions : [];
-        const items = rows
-          .map((row: any) => ({
-            name: String((row && row.name) || ""),
-            domain: String((row && row.domain) || ""),
-            description: String((row && row.description) || ""),
-            origins: row && Array.isArray(row.origins) ? row.origins : [],
-          }))
-          .filter((row: any) => row.name && !isDenied(row.name))
-          .sort((a: any, b: any) => a.name.localeCompare(b.name));
-        return { items, error: "" };
-      } catch (error) {
-        // actions.list 不可用时退化为空候选，设置页仍可手动添加。
-        return { items: [], error: String((error && (error as Error).message) || error) };
-      }
-    },
   });
 
   action("host.automation.actionSchema", {

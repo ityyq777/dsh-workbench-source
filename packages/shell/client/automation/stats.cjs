@@ -1,5 +1,5 @@
 "use strict";
-/** 概览：5 张 KPI 卡、允许/硬底线 chips、触发方式说明与新建入口。 */
+/** 概览：5 张 KPI 卡、可调用 action/硬底线 chips、触发方式说明与新建入口。 */
 var C = require("./common.cjs");
 var icons = require("./common.cjs").icons;
 
@@ -50,8 +50,7 @@ function StatsBody(props) {
             return h("span", { key: a, className: "wba-chip static" }, h("code", null, a));
           }))
         : h("div", { className: "wba-empty-inline" },
-            h("p", { className: "wba-hint" }, t("stats.allowedEmpty")),
-            h(C.Btn, { h: h, onClick: props.onSettings }, t("stats.gotoSettings")))),
+            h("p", { className: "wba-hint" }, t("stats.allowedEmpty")))),
     h("div", { className: "wba-panel" },
       h("div", { className: "wba-panel-h" },
         h("p", { className: "wba-panel-title" }, t("stats.denied")),
@@ -84,7 +83,6 @@ module.exports = function StatsView(props) {
         h(C.Btn, { h: h, onClick: function () { stats.refresh(); opts.refresh(); } }, t("common.refresh")),
         h(C.Btn, { h: h, kind: "primary", onClick: function () { if (props.onNavigate) props.onNavigate("rules", { new: true }); } }, icons.label("plus", t("common.createShort"), { short: true })))),
     stats.error ? h(C.Notice, { h: h, kind: "error", text: stats.error }) : null,
-    s.staleCount ? h(C.Notice, { h: h, kind: "warn", text: t("stats.staleWarning", { n: s.staleCount }) }) : null,
     (s.builtinStale || s.builtinUninstalled)
       ? h(C.Notice, {
           h: h,
@@ -103,7 +101,6 @@ module.exports = function StatsView(props) {
           s: s,
           actions: (opts.data && opts.data.actions) || [],
           denied: (opts.data && opts.data.denied) || DENIED,
-          onSettings: function () { if (props.onNavigate) props.onNavigate("config"); },
         }));
 };
 

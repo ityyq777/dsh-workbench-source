@@ -95,14 +95,7 @@ export {
   localTimeText,
 } from "./time.js";
 
-export {
-  DENIED,
-  DENIED_PATTERNS,
-  isDenied,
-  validActionName,
-  normalizeAllowedList,
-  checkAction,
-} from "./whitelist.js";
+export { DENIED, DENIED_PATTERNS, isDenied, validActionName, checkAction } from "./guard.js";
 
 export {
   pickPath,

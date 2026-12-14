@@ -138,7 +138,7 @@ try {
   const newIds = [
     "ui.homeCardMode", "ui.homeCardOrder", "ui.homeCardPins", "ui.homeTransparent", "ui.pageShell", "ui.dataPageSize", "ui.dataShowSystemColumns", "ui.dataIncludeDeleted", "ui.auditPageSize",
     "ui.queuePageSize", "ui.queueAutoRefresh", "ui.queueRefreshSeconds", "ui.queueRetentionDays",
-    "automation.maxRules", "automation.perHour", "automation.allowedActions",
+    "automation.maxRules", "automation.perHour",
   ];
   for (const id of newIds) assert(config.items.some((i) => i.id === id), "缺少配置项 " + id);
   assert(Number(config.values["audit.retentionDays"]) === 7, "审计保留期默认应为 7 天（实际 " + config.values["audit.retentionDays"] + "）");
@@ -147,7 +147,6 @@ try {
   assert(JSON.stringify(config.values["ui.homeCardPins"]) === "[]", "首页置顶默认空数组");
   assert(config.values["ui.homeTransparent"] === true, "首页背景透明默认开（实际 " + JSON.stringify(config.values["ui.homeTransparent"]) + "）");
   assert(config.values["ui.pageShell"] === "follow", "宿主页面呈现方式默认跟随首页（实际 " + JSON.stringify(config.values["ui.pageShell"]) + "）");
-  assert(JSON.stringify(config.values["automation.allowedActions"]) === "[]", "allowedActions 默认空数组");
   // 分组是两层树：分组键是稳定英文 id（标题只是展示文案，改文案不该影响任何逻辑），
   // 父分组只做导航、自身不承载配置项，配置项挂在叶分组上，叶子单组最多 6 项。
   const groupById = new Map(config.groups.map((g) => [g.id, g]));
@@ -191,7 +190,6 @@ try {
   }
   const refresh = config.items.find((i) => i.id === "ui.queueRefreshSeconds");
   assert(refresh.condition && refresh.condition.dependent_config_key === "ui.queueAutoRefresh", "刷新间隔应挂在自动刷新开关上：" + JSON.stringify(refresh.condition));
-  assert(config.items.some((i) => i.id === "automation.allowedActions" && i.uiType === "actions"), "allowedActions 应声明 actions 控件");
 
   // 5. 写配置并回读
   const setRes = (await uiCall("wb.configSet", { values: { "audit.retentionDays": 120 } })).payload;
@@ -211,13 +209,8 @@ try {
   config = (await uiCall("wb.configGet", {})).payload.result;
   assert(Number(config.values["audit.retentionDays"]) === 7 && !config.overrides["audit.retentionDays"], "恢复默认后应回到默认值 7");
 
-  // 7b. 数组与枚举：allowedActions 去重后落 meta（JSON），非法 action 名拒绝；卡片密度只认三档
-  await uiCall("wb.configSet", { values: { "automation.allowedActions": ["tasks.create", "message.send", "tasks.create"] } });
-  config = (await uiCall("wb.configGet", {})).payload.result;
-  assert(config.values["automation.allowedActions"].join(",") === "tasks.create,message.send", "allowedActions 应去重保序：" + JSON.stringify(config.values["automation.allowedActions"]));
-  let rejected = await uiCall("wb.configSet", { values: { "automation.allowedActions": ["not a name"] } });
-  assert(/不合法/.test(String(rejected.payload.text) + String(rejected.payload.error)), "非法 action 名应被拒绝");
-  rejected = await uiCall("wb.configSet", { values: { "ui.homeCardMode": "huge" } });
+  // 7b. 枚举：卡片密度只认三档，呈现方式只认两类
+  let rejected = await uiCall("wb.configSet", { values: { "ui.homeCardMode": "huge" } });
   assert(/standard/.test(String(rejected.payload.text) + String(rejected.payload.error)), "卡片密度只认三档");
   rejected = await uiCall("wb.configSet", { values: { "ui.pageShell": "windowed" } });
   assert(/fullscreen/.test(String(rejected.payload.text) + String(rejected.payload.error)), "呈现方式只认 follow / fullscreen");
@@ -228,7 +221,7 @@ try {
   await uiCall("wb.configSet", { values: { "ui.homeCardMode": "list" } });
   config = (await uiCall("wb.configGet", {})).payload.result;
   assert(config.values["ui.homeCardMode"] === "list" && config.overrides["ui.homeCardMode"] === "list", "卡片密度应回读 list");
-  await uiCall("wb.configReset", { ids: ["automation.allowedActions", "ui.homeCardMode"] });
+  await uiCall("wb.configReset", { ids: ["ui.homeCardMode"] });
 
   // 7c. 云端连接项走桥：读的是 cloud-config 内存副本，写也交给桥、不进 meta。
   {

@@ -258,7 +258,6 @@ console.error = function () { try { window.__LOGS.push("[cerr] " + Array.prototy
         store.runs.unshift(run);
         return Promise.resolve(run);
       }
-      if (action === "host.automation.configSet") return Promise.resolve(Object.assign({}, args));
       if (action === "host.automation.ruleCreate") return Promise.resolve(Object.assign({ id: "r" + (store.rules.length + 1) }, args));
       // 函数过不了 JSON：查询动作在页面侧现算（数据本体已内联进 store 与 ACTIONS）。
       var res;
@@ -273,14 +272,6 @@ console.error = function () { try { window.__LOGS.push("[cerr] " + Array.prototy
       } else if (action === "host.automation.stats") {
         res = { total: store.rules.length, enabled: store.rules.filter(function (r) { return r.enabled; }).length,
           today: { ok: 3, error: 1, skipped: 1 }, userRules: 6, builtinRules: 1 };
-      } else if (action === "host.automation.configGet") {
-        res = { maxRules: 200, perHour: 30,
-          allowedActions: ["message.send", "tasks.create", "tasks.update", "notes.create"] };
-      } else if (action === "host.automation.actionCatalog") {
-        res = { items: ACTIONS.map(function (name) {
-          return { name: name, domain: name.split(".")[0],
-            description: name === "message.send" ? "发送一条消息" : "创建或更新一条记录" };
-        }) };
       } else if (action === "host.automation.ruleHistory") {
         res = { records: store.runs.filter(function (r) { return r.ruleId === args.id; }).map(function (r) {
           return { messageId: "m" + r.id, deliveredAt: r.startedAt, prompt: r.error || r.result || "已触发" };

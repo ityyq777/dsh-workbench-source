@@ -407,7 +407,7 @@
         "infra/automation/registry.ts": "infra/automation/registry.ts",
         "infra/automation/rule.ts": "infra/automation/rule.ts",
         "infra/automation/time.ts": "infra/automation/time.ts",
-        "infra/automation/whitelist.ts": "infra/automation/whitelist.ts",
+        "infra/automation/guard.ts": "infra/automation/guard.ts",
         "infra/backup-export.ts": "infra/backup-export.ts",
         "infra/categories.ts": "infra/categories.ts",
         "infra/cloud-config.ts": "infra/cloud-config.ts",
@@ -727,10 +727,8 @@
         "client.js"
       ],
       "files": {
-        "automation/action-picker.cjs": "automation/action-picker.cjs",
         "automation/agent-timing.cjs": "automation/agent-timing.cjs",
         "automation/common.cjs": "automation/common.cjs",
-        "automation/config.cjs": "automation/config.cjs",
         "automation/json-editor.cjs": "automation/json-editor.cjs",
         "automation/locale.cjs": "automation/locale.cjs",
         "automation/parts/narrow-rule-editor.cjs": "automation/parts/narrow-rule-editor.cjs",
@@ -739,7 +737,6 @@
         "automation/runs.cjs": "automation/runs.cjs",
         "automation/shells/index.cjs": "automation/shells/index.cjs",
         "automation/shells/mid.cjs": "automation/shells/mid.cjs",
-        "automation/shells/narrow-config.cjs": "automation/shells/narrow-config.cjs",
         "automation/shells/narrow-locale.cjs": "automation/shells/narrow-locale.cjs",
         "automation/shells/narrow.cjs": "automation/shells/narrow.cjs",
         "automation/shells/panels.cjs": "automation/shells/panels.cjs",

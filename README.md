@@ -112,7 +112,7 @@ npm 上的 `latest` 可能晚于发布树，等发版后才对齐。`minShell` �
 
 | 插件 | 包名 | 版本 | minShell |
 | --- | --- | --- | --- |
-| 宿主 | `dsh-workbench-host` | 0.40.1 | — |
+| 宿主 | `dsh-workbench-host` | 0.40.3 | — |
 | 任务 | `dsh-workbench-tasks` | 5.20.11 | 0.21.0 |
 | 标签 | `dsh-workbench-tags` | 1.10.21 | 0.8.0 |
 | 站点 | `dsh-workbench-sites` | 1.23.10 | 0.21.0 |

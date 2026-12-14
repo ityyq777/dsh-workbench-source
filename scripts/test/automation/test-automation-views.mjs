@@ -20,7 +20,6 @@ const locale = require("../../../packages/shell/client/automation/locale.cjs");
 const Stats = require("../../../packages/shell/client/automation/stats.cjs");
 const Rules = require("../../../packages/shell/client/automation/rules.cjs");
 const Runs = require("../../../packages/shell/client/automation/runs.cjs");
-const Config = require("../../../packages/shell/client/automation/config.cjs");
 const Upcoming = require("../../../packages/shell/client/automation/shells/upcoming.cjs");
 const Page = require("../../../packages/shell/client/pages/automation/automation-page.cjs");
 
@@ -49,7 +48,6 @@ function statsData() {
     total: 3,
     enabled: 2,
     today: { ok: 5, error: 1, skipped: 2 },
-    staleCount: 0,
     userRules: 2,
     builtinRules: 1,
     builtinEnabled: 1,
@@ -139,18 +137,6 @@ test("运行记录页 RunsBody 空态与带数据都能渲染", () => {
   assert.ok(full.includes("保险箱已锁定") || full.length > 0);
 });
 
-test("设置页 ConfigBody 能渲染（含白名单 chips）", () => {
-  const html = renderToStaticMarkup(
-    h(Config.ConfigBody, {
-      h, React, t, lang: "zh", icon,
-      form: { maxRules: 50, perHour: 20, allowedActions: ["message.send", "tasks.create"] },
-      catalog: { items: [{ name: "message.send", description: "发消息" }], error: "", loading: false },
-      dirty: true, busy: false, saved: false, onChange: noop, onSave: noop,
-    }),
-  );
-  assert.ok(html.includes("wba-panel"), "设置页应渲染出面板");
-});
-
 test("排期页在没有数据时渲染骨架，不崩", () => {
   // 静态渲染不跑 effect，页面停在首帧骨架；这里拦的是导入链与 JSX 结构错误。
   const html = renderToStaticMarkup(
@@ -160,15 +146,15 @@ test("排期页在没有数据时渲染骨架，不崩", () => {
   assert.ok(html.includes("wbstate"), "首帧应出骨架占位");
 });
 
-test("整页 AutomationView 五个页签都能挂载渲染", () => {
+test("整页 AutomationView 四个页签都能挂载渲染", () => {
   // 页签内部数据走 api 桩，静态渲染只出 loading 骨架；
   // 但页面骨架、页签按钮与「数据页去向」提示必须都在。
   const html = renderToStaticMarkup(
     h(Page, { h, React, api, lang: "zh", t, head: (title, desc) => h("div", null, title, desc) }),
   );
-  assert.equal(html.split('role="tab"').length - 1, Page.TABS.length, "五个页签按钮都在");
+  assert.equal(html.split('role="tab"').length - 1, Page.TABS.length, "四个页签按钮都在");
   // 「Action」页签已删：宿主「Action 权限」页（route=actions）统一按域列出全部 action。
-  assert.equal(Page.TABS.length, 5, "页签是 概览/排期/规则/运行记录/设置");
+  assert.equal(Page.TABS.length, 4, "页签是 概览/排期/规则/运行记录（设置已并进宿主配置页）");
   assert.ok(!Page.TABS.some((x) => x[0] === "actions"), "不应再有 actions 页签");
   assert.ok(Page.TABS.some((x) => x[0] === "upcoming"), "应有排期页签");
   for (const [, key] of Page.TABS) {

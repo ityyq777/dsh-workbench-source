@@ -1,7 +1,37 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.40.1（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.40.3（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.40.3 — 2026-12-14
+
+删除自动化的「设置」页：限流三项（规则数量上限、每小时上限、排期是否展开秒级轮询）本来就在宿主
+「配置」页有同名同值的配置项，同一份 `wb-shell` meta 被两个界面各写一遍，属于重复。
+
+- 删除 `host.automation.configGet` / `host.automation.configSet` 与引擎的 `saveConfig`；
+  宿主的 `host.automation.*` action 由 21 个减为 19 个。读写统一走宿主配置页的
+  `wb.configGet` / `wb.configSet`，引擎仍读同一份 `automation.*` 键。
+- 删除 `packages/shell/client/automation/config.cjs` 与 `shells/narrow-config.cjs`：三个档位的
+  设置分支、只服务设置页的文案与 CSS 一并删除；概览页「可调用的 action」面板里指向设置页的
+  「去设置」按钮不再出现（来源开关在宿主「Action 权限」页）。
+- 旧 `host_automation_meta.config` 的一次性迁移保留不动；`capabilities.list` 里自动化不再列出
+  `configSet`。
+- 测试、预览桩与文档同步到新口径（宿主 automation action 数断言 21 → 19）。
+
+## 0.40.2 — 2026-12-14
+
+删除自动化自己的「允许调用的 action」白名单：规则能不能调某个 action，只由分发器的来源权限回答，
+同一个问题不再有两处真相（破坏性变更，无兼容期）。
+
+- 删除配置项 `automation.allowedActions`、`host.automation.actionCatalog` 与宿主配置页的
+  `uiType: "actions"` 控件（含 `packages/shell/client/automation/action-picker.cjs`）；
+  `host.automation.configSet` 不再收 `allowedActions`，`host.automation` 的 action 由 22 个减为 21 个。
+- 规则自动化的 action 候选改为现算 `actions.list` 里 `plugin` 来源生效、且不在硬底线里的 action
+  （`host.automation.actionOptions` 变成 async）；执行时不再做名单复核，也不再因名单未开而跳过。
+- AI 自动化（`execMode: "agent"`）不在自动化侧增加任何 action 配置：它只把排期登记给宿主，
+  跑起来后按 `agent` 来源权限判定。
+- 硬底线仍由 `guard.ts`（原 `whitelist.ts` 改名）的 `DENIED` 兜住；统计里的 `staleCount` 随白名单一起删除。
+- 老库里存在 `automation.allowedActions` 的值不再迁移（读不到也不报错）；文档、i18n 与测试同步到新口径。
 
 ## 0.40.1 — 2026-12-14
 
