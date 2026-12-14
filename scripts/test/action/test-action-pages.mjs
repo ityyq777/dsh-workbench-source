@@ -43,10 +43,10 @@ const deps = {
 assert.equal(typeof ActionPages.ActionPagesView, "function", "必须导出 ActionPagesView 组件壳");
 assert.deepEqual(ActionPages.TAB_IDS, ["list", "audit"], "页签顺序：列表在前、审计在后");
 const clientSource = fs.readFileSync(
-  new URL("../../../packages/shell/client/client.src.cjs", import.meta.url),
+  new URL("../../../packages/shell/client/pages/workbench/page.cjs", import.meta.url),
   "utf8",
 );
-assert.ok(clientSource.includes("require(\"./pages/action/action-page.cjs\").ActionPagesView"), "路由分支必须按组件挂载 ActionPagesView");
+assert.ok(clientSource.includes("require(\"../action/action-page.cjs\").ActionPagesView"), "路由分支必须按组件挂载 ActionPagesView");
 assert.ok(/route === "actions" \|\| route === "audit"/.test(clientSource), "actions 与 audit 两个旧路径必须落到同一个合并页");
 assert.ok(!/ActionPages\.actionPages\(\s*\{/.test(clientSource), "路由分支不得直接调用工厂（会抛 React #310）");
 const systemPages = fs.readFileSync(

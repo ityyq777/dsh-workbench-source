@@ -33,6 +33,7 @@ const ROOTS = [
 const SKIP = [
   /^packages\/addons\/[^/]+\/lib\/client\.js$/, // 仅根入口构建产物；嵌套同名文件仍审计
   /^packages\/shell\/client\/client\.js$/, // 宿主客户端构建产物
+  /^packages\/addons\/[^/]+\/lib\/client\.[a-z0-9-]+\.js$/, // wb.clientChunks 懒加载产物（如 devtools 的 mermaid）
   /\.d\.ts$/,
 ];
 

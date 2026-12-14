@@ -17,7 +17,10 @@ import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../../..", import.meta.url));
 const styles = readFileSync(join(root, "packages/shell/client/styles/styles.cjs"), "utf8");
-const clientSrc = readFileSync(join(root, "packages/shell/client/client.src.cjs"), "utf8");
+const clientSrc = [
+  readFileSync(join(root, "packages/shell/client/client.src.cjs"), "utf8"),
+  readFileSync(join(root, "packages/shell/client/pages/workbench/page.cjs"), "utf8"),
+].join("\n");
 const bundle = readFileSync(join(root, "packages/shell/client/client.js"), "utf8");
 
 function rule(source, selector) {

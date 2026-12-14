@@ -104,7 +104,11 @@ test("旧库升级：老表搬进新表、老表改名留档、重复启动不�
 });
 
 test("备份模块 id 改成 wb-shell，老备份的 wb-addon-automation 仍能导回", () => {
-  const source = readFileSync(new URL("../../../packages/shell/src/index.ts", import.meta.url), "utf8");
+  // 备份清单随域生命周期搬进 infra/domains/lifecycle.ts，断言跟着改动去找属主文件。
+  const source = readFileSync(
+    new URL("../../../packages/shell/src/infra/domains/lifecycle.ts", import.meta.url),
+    "utf8",
+  );
   assert.match(source, /id: "wb-shell",\s*\n\s*title: "自动化"/, "备份模块 id 应是 wb-shell");
   assert.equal(canonicalModuleId("wb-addon-automation"), "wb-shell");
   assert.equal(canonicalModuleId("wb-shell"), "wb-shell");
