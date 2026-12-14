@@ -1,11 +1,13 @@
 /**
  * 宿主「数据」「配置」两页的自测：不启动 DSH，直接以原生插件形态加载宿主，
  * 走真实 UI 入口 POST /workbench/api/domains/wb-shell/actions/<action>。
- * 覆盖：14 张平台表（含事件队列三张、自动化三张与角色三张；变更日志表已下线）、白名单拦截、分页与关键字、配置读写与恢复默认。
+ * 覆盖：23 张平台表（原 14 张：含事件队列三张、自动化三张与角色三张，加上并入的宿主资源库 9 张；变更日志表已下线）、
+ * 白名单拦截、分页与关键字、配置读写与恢复默认。
  */
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { RESOURCE_TABLES } from "../../../packages/shell/lib/resources/schema.js";
 
 const home = mkdtempSync(join(tmpdir(), "wb-hostdata-"));
 process.env.WB_HOME = home;
@@ -58,7 +60,7 @@ try {
   if (!probe.payload || !probe.payload.result) {
     throw new Error("wb.dataTables 未返回 result，HTTP " + probe.status + "：" + JSON.stringify(probe.payload));
   }
-  // 1. 表清单：14 张平台表（含事件队列三张、自动化三张、角色三张；sync_change_log 已下线），带列信息
+  // 1. 表清单：23 张平台表（原 14 张 + 资源库 9 张；sync_change_log 已下线），带列信息
   const tables = (await uiCall("wb.dataTables", {})).payload.result.tables;
   const names = tables.map((t) => t.name);
   for (const name of [
@@ -76,13 +78,18 @@ try {
     "host_automation_rule",
     "host_automation_run",
     "host_automation_meta",
+    ...RESOURCE_TABLES.map((t) => t.name),
   ]) {
     assert(names.includes(name), "缺少平台表 " + name + "（实际 " + names.join(",") + "）");
   }
   assert(!names.includes("task"), "业务表不应出现在宿主数据页");
-  // 数据性质下发：平台表一律临时（只在本机，不进同步与备份），未声明才允许是 undeclared
-  // 平台表默认临时；只有确实进备份的自动化规则/设置声明为持久（按表备份后重定的口径）。
-  const persistentPlatform = new Set(["user_role", "host_automation_rule", "host_automation_meta"]);
+  // 数据性质下发：平台表默认临时；只有确实进备份的自动化规则/设置与资源库两张持久表声明为持久。
+  const persistentPlatform = new Set([
+    "user_role",
+    "host_automation_rule",
+    "host_automation_meta",
+    ...RESOURCE_TABLES.filter((t) => t.persistence === "persistent").map((t) => t.name),
+  ]);
   const notEph = tables.filter((t) => t.persistence !== (persistentPlatform.has(t.name) ? "persistent" : "ephemeral")).map((t) => t.name);
   assert(!notEph.length, "平台表应全部声明为临时（实际仍有：" + notEph.join(",") + "）");
   assert(!names.includes("sync_change_log"), "变更日志表应已下线");
@@ -110,6 +117,30 @@ try {
   assert(rolePage && Array.isArray(rolePage.rows) && rolePage.table === "user_role", "user_role 应能只读查询：" + JSON.stringify(rolePage).slice(0, 200));
   const msgRolePage = (await uiCall("wb.dataQuery", { table: "session_message_role", page: 1, pageSize: 10 })).payload.result;
   assert(msgRolePage && Array.isArray(msgRolePage.rows), "session_message_role 应能只读查询");
+
+  // 1a-2. 资源库 9 张表并入「宿主平台表」分组：逐张可只读分页查询，空库返回空页不报错
+  const platformPayload = (await uiCall("wb.dataTables", {})).payload.result;
+  const platformGroup = platformPayload.groups.find((g) => g.id === "wb-shell");
+  assert(platformGroup, "应有 wb-shell 宿主平台表分组");
+  assert(platformGroup.title === "宿主平台表", "资源库表应挂进现有「宿主平台表」分组，不另开分组：" + platformGroup.title);
+  for (const decl of RESOURCE_TABLES) {
+    const entry = platformGroup.tables.find((t) => t.name === decl.name);
+    assert(entry, "宿主平台表分组缺少资源库表 " + decl.name);
+    assert(entry.label === decl.label && entry.persistence === decl.persistence, "资源库表应与 RESOURCE_TABLES 声明一致：" + decl.name);
+    assert(entry.readonly && entry.exists && typeof entry.count === "number", "资源库表应存在、只读并带行数：" + decl.name);
+    assert(entry.columns.length > 0 && entry.columns.every((c) => typeof c.kind === "string" && c.kind), "资源库表应有真实列元信息：" + decl.name);
+    const res = await uiCall("wb.dataQuery", { table: decl.name, page: 1, pageSize: 10 });
+    const page2 = res.payload && res.payload.result;
+    assert(
+      page2 && page2.table === decl.name && Array.isArray(page2.rows) && typeof page2.total === "number" && page2.total >= page2.rows.length,
+      decl.name + " 应能只读分页查询不报错：" + JSON.stringify(res.payload).slice(0, 200),
+    );
+  }
+  assert(platformPayload.whitelist === 14 + RESOURCE_TABLES.length, "白名单应含资源库 9 张表，实际 " + platformPayload.whitelist);
+  assert(
+    platformPayload.tables.every((t) => t.name.startsWith("resource") ? t.group === "wb-shell" && t.domain === "wb-shell" : true),
+    "资源库表分组归属应为 wb-shell",
+  );
 
   // 1b. 目录按域分组：宿主平台表自己一组，表项同时出现在扁平列表里（老口径兼容）
   const payload = (await uiCall("wb.dataTables", {})).payload.result;

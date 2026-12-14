@@ -7,11 +7,16 @@
  *   3. 可选发现：域仍提供 dataTables 时，把它列出来的表并进目录，但**只读得到**
  *      走该域自己的 dataQuery（未声明的表不进白名单，宿主绝不直读）。
  *
+ * 资源库是宿主内置能力、不注册业务域，但它的 9 张表同样要能在数据页浏览：
+ * 表清单直接取 resources/schema.ts 的 RESOURCE_TABLES（唯一来源，不另抄一份），
+ * 归到「宿主平台表」分组下，属主记 wb-shell，由宿主直读。
+ *
  * 只读与掩码都在这一层收口：SQL 只拼 SELECT，列名只认 PRAGMA 的真实列，
  * 声明了 mask 的列在输出前统一替换成 ***（插件返回的行也会再过一遍）。
  */
 import type { DomainTableDecl, DomainTableColumnDecl } from "@wb/sdk";
 import { readPersistence, type TablePersistence } from "../infra/data/persistence.js";
+import { RESOURCE_TABLES } from "../resources/schema.js";
 
 /** 目录里的一个表项。 */
 export interface CatalogTable {
@@ -37,7 +42,19 @@ export interface CatalogGroup {
   tables: CatalogTable[];
 }
 
-/** 宿主内置平台表：列 shell 自己的库、审计、同步、事件队列与自动化运行记录。 */
+/**
+ * 资源库 9 张表并进「宿主平台表」：它们是宿主内置能力（不是业务插件），
+ * 结构由 resources/schema.ts 的 RESOURCE_SCHEMA 建、清单取自 RESOURCE_TABLES。
+ */
+export const RESOURCE_CATALOG: DomainTableDecl[] = RESOURCE_TABLES.map((table) => ({
+  name: table.name,
+  persistence: table.persistence,
+  label: table.label,
+  desc: table.desc,
+  sort: table.sort,
+}));
+
+/** 宿主内置平台表：列 shell 自己的库、审计、同步、事件队列、自动化运行记录与资源库。 */
 export const PLATFORM_TABLES: DomainTableDecl[] = [
   { persistence: "ephemeral", name: "meta", label: "键值（meta）", sort: "domain", desc: "按 domain 分区的本机键值记忆（不参与同步与备份）", columns: [{ name: "domain", label: "归属域" }, { name: "key", label: "键" }, { name: "v", label: "值" }] },
   { persistence: "ephemeral", name: "conflict_shadow", label: "冲突留档", sort: "id", desc: "LWW 输方版本留档" },
@@ -53,6 +70,7 @@ export const PLATFORM_TABLES: DomainTableDecl[] = [
   { persistence: "persistent", name: "host_automation_rule", label: "自动化规则", sort: "created_at", desc: "触发条件 + 已启用 action（或交给 AI 的提示词）" },
   { persistence: "ephemeral", name: "host_automation_run", label: "自动化运行记录", sort: "started_at", desc: "每次触发的成败与错误，仅本机" },
   { persistence: "persistent", name: "host_automation_meta", label: "自动化设置", sort: "key", desc: "可调用 action 白名单等本机配置" },
+  ...RESOURCE_CATALOG,
 ];
 
 const TABLE_NAME_RE = /^[A-Za-z_][A-Za-z0-9_]{0,63}$/;

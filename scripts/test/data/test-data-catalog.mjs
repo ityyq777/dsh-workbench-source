@@ -12,6 +12,7 @@
 import { DatabaseSync } from "node:sqlite";
 import { createHostDataActions } from "../../../packages/shell/lib/actions/host/host-data.js";
 import { PLATFORM_TABLES, declaredCatalog, declaredTablesOf, findCatalogTable, mergeDiscovered } from "../../../packages/shell/lib/actions/data-catalog.js";
+import { RESOURCE_SCHEMA, RESOURCE_TABLES } from "../../../packages/shell/lib/resources/schema.js";
 
 function ok(cond, message) {
   if (!cond) throw new Error("断言失败：" + message);
@@ -23,6 +24,8 @@ db.exec("CREATE TABLE probe_item (id INTEGER PRIMARY KEY, name TEXT, token TEXT,
 db.prepare("INSERT INTO meta (k, v) VALUES (?, ?)").run("demo", "值");
 db.prepare("INSERT INTO probe_item (id, name, token, note) VALUES (?, ?, ?, ?)").run(1, "甲", "明文令牌", "备注");
 db.prepare("INSERT INTO probe_item (id, name, token, note) VALUES (?, ?, ?, ?)").run(2, "乙", "第二个令牌", null);
+// 资源库是宿主内置表：建好结构但保持空库，验证空库可浏览、空页不报错
+db.exec(RESOURCE_SCHEMA);
 
 // 声明表的域：不提供任何 dataTables/dataQuery，宿主只能靠声明读它。
 const probeDef = {
@@ -120,6 +123,16 @@ ok(item.columns.every((c) => typeof c.kind === "string" && c.kind), "每列都�
 ok(probeGroup.tables.some((t) => t.name === "probe_extra" && t.source === "declared" && t.exists === false), "字符串写法应等价于只给表名，库里没有也要列出以便发现声明漂移");
 const platformGroup = payload.groups.find((g) => g.id === "wb-shell");
 ok(platformGroup && platformGroup.tables.length === PLATFORM_TABLES.length, "宿主平台表应单独成组");
+// 1a. 资源库 9 张表并入「宿主平台表」：表名、标签、数据性质都以 RESOURCE_TABLES 为唯一来源
+const resourceTables = platformGroup.tables.filter((t) => RESOURCE_TABLES.some((r) => r.name === t.name));
+ok(resourceTables.length === RESOURCE_TABLES.length, "资源库 9 张表应出现在宿主平台表分组，实际 " + resourceTables.length);
+ok(
+  RESOURCE_TABLES.every((r) => resourceTables.some((t) => t.name === r.name && t.label === r.label && t.persistence === r.persistence)),
+  "资源库表的表名/标签/数据性质应与 RESOURCE_TABLES 一致",
+);
+ok(platformGroup.tables.every((t) => t.domain === "wb-shell" && t.source === "declared"), "宿主平台组含资源库表，均声明为 wb-shell 直读");
+const emptyResource = await call("wb.dataQuery", { table: "resource", pageSize: 10 });
+ok(Array.isArray(emptyResource.rows) && emptyResource.rows.length === 0 && emptyResource.total === 0, "空库查 resource 应返回空页而不是报错");
 
 // 2. 只靠声明即可浏览
 const rows = await call("wb.dataQuery", { table: "probe_item", domain: probeDef.id, pageSize: 10 });
@@ -188,9 +201,14 @@ ok(findCatalogTable(dupGroups, "dup_name", dupDef.id).domainId === dupDef.id, "�
 ok(findCatalogTable(dupGroups, "dup_name") === null || findCatalogTable(dupGroups, "dup_name").domainId === dupDef.id, "全目录唯一时可不给域");
 
 // 8. 数据性质：不设默认值——字符串写法与对象缺字段都归「未声明」，平台表一律临时
-ok(PLATFORM_TABLES.length === 14, "宿主平台表应为 14 张，实际 " + PLATFORM_TABLES.length);
-const persistentPlatform = new Set(["user_role", "host_automation_rule", "host_automation_meta"]);
-ok(PLATFORM_TABLES.every((t) => t.persistence === (persistentPlatform.has(t.name) ? "persistent" : "ephemeral")), "宿主平台表默认 ephemeral；用户角色与自动化规则/设置确实进同步与备份，是 persistent");
+ok(PLATFORM_TABLES.length === 14 + RESOURCE_TABLES.length, "宿主平台表应为 14 + " + RESOURCE_TABLES.length + " 张，实际 " + PLATFORM_TABLES.length);
+const persistentPlatform = new Set([
+  "user_role",
+  "host_automation_rule",
+  "host_automation_meta",
+  ...RESOURCE_TABLES.filter((t) => t.persistence === "persistent").map((t) => t.name),
+]);
+ok(PLATFORM_TABLES.every((t) => t.persistence === (persistentPlatform.has(t.name) ? "persistent" : "ephemeral")), "宿主平台表默认 ephemeral；用户角色、自动化规则/设置与资源库两张持久表确实进同步与备份，是 persistent");
 const persisted = declaredTablesOf("wb-addon-p", ["bare_name", { name: "row_ok", persistence: "persistent" }, { name: "row_local", persistence: "ephemeral" }, { name: "row_none" }]);
 ok(persisted.map((t) => t.name + ":" + t.persistence).join(",") === "bare_name:undeclared,row_ok:persistent,row_local:ephemeral,row_none:undeclared", "数据性质归一不对：" + JSON.stringify(persisted.map((t) => [t.name, t.persistence])));
 const discoveredGroups = declaredCatalog(new Map());
