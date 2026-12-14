@@ -144,9 +144,9 @@ module.exports = function NodeScopePicker(props) {
           onClick: function () { pick(row); },
         },
           h("span", { className: "wbt-nsp-ic", "aria-hidden": true },
-            h(Icon, { name: row.type === "1" ? "table" : row.type === "0" ? "folder" : "tree", size: 13 })),
+            h(Icon, { name: row.type === "1" ? "table" : row.type === "0" ? "folder" : "tree" })),
           h("span", { className: "wbt-nsp-name" }, row.name),
-          selected ? h("span", { className: "wbt-nsp-check" }, h(Icon, { name: "check", size: 13 })) : null);
+          selected ? h("span", { className: "wbt-nsp-check" }, h(Icon, { name: "check" })) : null);
       }), !shown.length ? h("div", { className: "wbt-nsp-empty", role: "status" }, labels.empty || "没有匹配的任务节点") : null)));
 };
 module.exports.flatten = flatten;

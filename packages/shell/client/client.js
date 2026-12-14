@@ -30271,7 +30271,8 @@ var require_stats_charts = __commonJS({
         ".@-ghost{appearance:none;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary);border-radius:8px;font-size:12px;padding:6px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font-family:inherit}",
         ".@-ghost:disabled{opacity:.6;cursor:progress}",
         ".@-ico{display:block;flex:none}",
-        ".@-kpi-l .@-ico{opacity:.7}",
+        // 12px×1.35 行高约 16px，14px 图标抬 1px 与文字中线对齐；标签折行时图标停在首行。
+        ".@-kpi-l .@-ico{opacity:.7;margin-top:1px}",
         ".@-ghost:hover{border-color:var(--dsw-alias-brand-primary);color:var(--dsw-alias-brand-primary)}",
         ".@-muted{color:var(--dsw-alias-label-tertiary);font-size:12px}",
         ".@-sgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}",
@@ -30282,7 +30283,9 @@ var require_stats_charts = __commonJS({
         ".@-cnote{font-size:11px;color:var(--dsw-alias-label-tertiary)}",
         ".@-kpis{grid-column:span 12;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}",
         ".@-kpi{background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);border-radius:12px;padding:12px 14px;min-width:0}",
-        ".@-kpi-l{font-size:12px;color:var(--dsw-alias-label-tertiary);display:flex;align-items:center;gap:6px}",
+        // 图标与 label 首行对齐：align-items:flex-start 让标签折行时图标停在首行，
+        // 不再浮在两行中间（窄档 320/390 两列、三列时最常见的「错位」）。
+        ".@-kpi-l{font-size:12px;color:var(--dsw-alias-label-tertiary);display:flex;align-items:flex-start;gap:6px;min-width:0;line-height:1.35}",
         ".@-kpi-v{font-size:26px;line-height:1.25;font-weight:650;margin-top:4px;font-variant-numeric:tabular-nums}",
         ".@-kpi-u{font-size:12px;font-weight:400;color:var(--dsw-alias-label-tertiary);margin-left:3px}",
         ".@-kpi-h{font-size:11px;color:var(--dsw-alias-label-tertiary);margin-top:3px}",
@@ -30339,14 +30342,16 @@ var require_stats_charts = __commonJS({
         ".@-sk{height:14px;border-radius:6px;background:var(--dsw-alias-bg-skeleton);margin:7px 0;animation:@-pulse 1.2s ease-in-out infinite}",
         "@keyframes @-pulse{0%,100%{opacity:.55}50%{opacity:1}}",
         ":where([data-wb-lt900]) .@-scard{grid-column:span 12}:where([data-wb-lt900]) .@-span-3, :where([data-wb-lt900]) .@-span-4, :where([data-wb-lt900]) .@-span-6, :where([data-wb-lt900]) .@-span-8{grid-column:span 12}:where([data-wb-lt900]) .@-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}",
-        ":where([data-wb-lt600]) .@-stats{padding-bottom:16px}:where([data-wb-lt600]) .@-hist{height:130px}:where([data-wb-lt600]) .@-kpi-v{font-size:22px}",
+        ":where([data-wb-lt600]) .@-stats{padding-bottom:16px}:where([data-wb-lt600]) .@-hist{height:130px}:where([data-wb-lt600]) .@-kpi-v{font-size:22px}:where([data-wb-lt600]) .@-kpi-l{gap:4px}",
+        // 圆环图在 320 档的卡片里等比缩到可用宽度，不横向溢出卡片（短屏档半宽卡只有 ~150px）。
+        ":where([data-wb-lt600]) .@-donut svg{max-width:100%;height:auto}",
         "@media (prefers-reduced-motion:reduce){.@-sk{animation:none}}"
       ].concat(extra || []).concat([require_date_picker_styles()(prefix)]).join("\n").replace(/@-/g, prefix + "-");
     }
     function primitives(prefix, options) {
       var opts = options || {};
       var ICONS = opts.icons || {};
-      var ICO_SIZE = opts.icoSize || 13;
+      var ICO_SIZE = opts.icoSize || 14;
       var showNote = !!opts.showNote;
       function ico(name, size) {
         var C = ICONS[name];

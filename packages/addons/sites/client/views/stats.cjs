@@ -35,6 +35,8 @@ var NARROW = {
   lists: true, stale: true, dup: true, orphan: true, emptyNodes: true,
   rangesShort: true, toolbarMode: "panel",
   frameCls: "wbs-stats-narrow", gridCls: "wbs-sgrid-1",
+  // 圆环卡整宽也只有 ~280px：图例移到圆环下方，不再和圆环抢同一行。
+  donutLegendBottom: true,
 };
 
 // 短屏档：高度换信息——砍掉趋势图，图表两列成对，明细用折叠清单，头区压缩。
@@ -44,6 +46,8 @@ var SHORT = {
   lists: true, stale: true, dup: true, orphan: true, emptyNodes: true,
   rangesShort: true, toolbarMode: "panel",
   frameCls: "wbs-stats-short", gridCls: "wbs-sgrid-2",
+  // 短屏档半宽卡（约 150px）放不下「圆环 + 右侧图例」，同样改到底部。
+  donutLegendBottom: true,
 };
 
 function StatsWide(props) {

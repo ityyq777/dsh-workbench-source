@@ -2577,6 +2577,8 @@ var require_stats_parts = __commonJS({
           total: data.totals.sites,
           lang: m.lang,
           centerLabel: t.sites,
+          // 图例摆哪一侧是结构差异：由壳在 spec 里声明，宽档留在右侧，窄档/短屏档移到圆环下方。
+          legendBottom: !!spec.donutLegendBottom,
           aria: (b.links || []).map(function(x) {
             return x.label + " " + x.count;
           }).join("\uFF0C")
@@ -2784,7 +2786,9 @@ var require_stats = __commonJS({
       rangesShort: true,
       toolbarMode: "panel",
       frameCls: "wbs-stats-narrow",
-      gridCls: "wbs-sgrid-1"
+      gridCls: "wbs-sgrid-1",
+      // 圆环卡整宽也只有 ~280px：图例移到圆环下方，不再和圆环抢同一行。
+      donutLegendBottom: true
     };
     var SHORT = {
       kpis: true,
@@ -2802,7 +2806,9 @@ var require_stats = __commonJS({
       rangesShort: true,
       toolbarMode: "panel",
       frameCls: "wbs-stats-short",
-      gridCls: "wbs-sgrid-2"
+      gridCls: "wbs-sgrid-2",
+      // 短屏档半宽卡（约 150px）放不下「圆环 + 右侧图例」，同样改到底部。
+      donutLegendBottom: true
     };
     function StatsWide(props) {
       var m = useStats(props);
@@ -7405,7 +7411,7 @@ var staged = require_staged_dialog();
   injectStyles({ id: "wb-addon-sites-css", css: cssText });
   host.registerAddon({
     id: "wb-addon-sites",
-    version: "1.23.9",
+    version: "1.23.10",
     icon: icons.ICONS["globe"],
     views: [
       // 每个尺寸段一个独立壳：宿主用 resolveVariant 裁决命中哪一个，只挂载那一个组件。

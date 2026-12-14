@@ -291,6 +291,8 @@ function ChartCards(m, spec) {
     h(ch.Donut, {
       data: (b.links || []).map(function (x, i) { return { key: x.key, label: x.label, count: x.count, color: ch.colors[i] }; }),
       total: data.totals.sites, lang: m.lang, centerLabel: t.sites,
+      // 图例摆哪一侧是结构差异：由壳在 spec 里声明，宽档留在右侧，窄档/短屏档移到圆环下方。
+      legendBottom: !!spec.donutLegendBottom,
       aria: (b.links || []).map(function (x) { return x.label + " " + x.count; }).join("，"),
     })));
   if (spec.fresh !== false) out.push(h(ch.Card, { key: "fresh", span: spec.fresh, title: t.freshness, note: t.freshnessNote },

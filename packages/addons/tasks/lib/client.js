@@ -3285,7 +3285,7 @@ var require_timeline_section = __commonJS({
                         toggle(line);
                       }
                     },
-                    h(Icon2, { name: expanded ? "down" : "right", size: 13 }),
+                    h(Icon2, { name: expanded ? "down" : "right" }),
                     h("span", { className: "wbt-tl-title" }, line.title || line.id)
                   )),
                   numCell(line.taskCount),
@@ -3634,10 +3634,10 @@ var require_node_scope_picker = __commonJS({
               h(
                 "span",
                 { className: "wbt-nsp-ic", "aria-hidden": true },
-                h(Icon2, { name: row.type === "1" ? "table" : row.type === "0" ? "folder" : "tree", size: 13 })
+                h(Icon2, { name: row.type === "1" ? "table" : row.type === "0" ? "folder" : "tree" })
               ),
               h("span", { className: "wbt-nsp-name" }, row.name),
-              selected ? h("span", { className: "wbt-nsp-check" }, h(Icon2, { name: "check", size: 13 })) : null
+              selected ? h("span", { className: "wbt-nsp-check" }, h(Icon2, { name: "check" })) : null
             );
           }), !shown.length ? h("div", { className: "wbt-nsp-empty", role: "status" }, labels.empty || "\u6CA1\u6709\u5339\u914D\u7684\u4EFB\u52A1\u8282\u70B9") : null)
         )
@@ -14910,7 +14910,7 @@ var require_narrow_shell4 = __commonJS({
   var TimelineNarrowView = require_narrow_shell4()({ React, COPY, statusInfo, Icon: Icon2, injectCss });
   host.registerAddon({
     id: "wb-addon-tasks",
-    version: "5.20.10",
+    version: "5.20.11",
     icon: ICONS["list-checks"],
     // 贡献声明写在 registerAddon 里：卸载任务插件时宿主按 addonId 一起撤销，
     // 不会在邮件里留一个渲染即报错的孤儿按钮。

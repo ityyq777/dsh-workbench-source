@@ -142,7 +142,7 @@ function buildSection(data, ctx) {
                 "aria-label": (expanded ? t.closeLabel : t.openLabel) + "：" + (line.title || line.id),
                 onClick: function () { toggle(line); },
               },
-                h(Icon, { name: expanded ? "down" : "right", size: 13 }),
+                h(Icon, { name: expanded ? "down" : "right" }),
                 h("span", { className: "wbt-tl-title" }, line.title || line.id))),
               numCell(line.taskCount),
               numCell(line.openCount),
