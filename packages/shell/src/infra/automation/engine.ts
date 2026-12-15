@@ -7,6 +7,10 @@
  *
  * 依赖全部注入：db、invoke（宿主 action 调用入口）、getSchedule（宿主
  * 「自动化任务」服务）、log 与可选时钟。本模块不 import 任何宿主实现。
+ *
+ * 本文件只留装配与规则读写：域清单的登记/拉取/对账在
+ * infra/automation-engine/engine-manifest.ts，用量统计口径在
+ * infra/automation-engine/engine-stats.ts，两块都由这里再导出，调用方仍只认 engine.ts。
  */
 
 import {
@@ -34,8 +38,6 @@ import {
 } from "./rule.js";
 import { checkAction } from "./guard.js";
 import {
-  applyManifest,
-  builtinStateOf,
   builtinEditableArgs,
   builtinSchedulable,
   countBuiltinRules,
@@ -43,21 +45,24 @@ import {
   exportBuiltinOverrides,
   importBuiltinOverrides,
   migrateLegacyBuiltins,
-  normalizeManifest,
   setBuiltinArgs,
   setBuiltinEnabled,
-  unregisterBuiltinRules,
-  type BuiltinRegisterResult,
 } from "./builtin.js";
 import * as registry from "./registry.js";
+import {
+  createManifestHub,
+  type ManifestPointer,
+  type ManifestPullResult,
+  type ManifestState,
+} from "../automation-engine/engine-manifest.js";
+import { computeStats, type AutomationStats } from "../automation-engine/engine-stats.js";
+
+// 搬走的两块仍从本文件导出，外部调用方（含 infra/automation/index.ts）不用跟着改。
+export type { ManifestPointer, ManifestPullResult } from "../automation-engine/engine-manifest.js";
+export { computeStats, type AutomationStats } from "../automation-engine/engine-stats.js";
 
 /** 本机配置默认值（与源码完全一致）。 */
 const DEFAULT_CONFIG = { maxRules: 50, perHour: 60, pollInTimeline: false };
-
-/** 清单拉取的合并窗口：启动期多个域连续登记时合并成一次。 */
-const PULL_DEBOUNCE_MS = 50;
-/** 清单 action 的超时：域自己写的查询 action 不该慢过 2 秒，超时就保留上一版。 */
-const PULL_TIMEOUT_MS = 2000;
 
 /**
  * 三家配置项的 meta 键：与宿主配置页（packages/shell/src/actions/host/host-config-items.ts）
@@ -98,24 +103,6 @@ export type RunRuleResult =
   | ActionExecuteResult
   | { ok: true; delivered: true }
   | { skipped: true; reason: "busy" };
-
-/** 清单拉取结果（日志与诊断用）。 */
-export interface ManifestPullResult {
-  ok: boolean;
-  domainId: string;
-  registered?: string[];
-  paused?: string[];
-  error?: string;
-}
-
-/** 清单 action 的调用形状：域在注册阶段只登记这个名字。 */
-export interface ManifestPointer {
-  domainId: string;
-  domainVersion: string;
-  manifestAction: string;
-  /** 声明了运行时订阅查询入口的域才允许事件触发；事件类型交给运行期集合判定。 */
-  subscriptionAction?: string;
-}
 
 /** createAutomation 的依赖。 */
 export interface AutomationEngineOptions {
@@ -166,24 +153,9 @@ export interface AutomationEngine {
   /** 域注销：停止调度并标「插件已卸载」（定义留在内存，重装后同 key 接回）。 */
   unregisterManifest(domainId: string): void;
   /** 某域清单拉取状态（诊断与能力清单用）。 */
-  manifestState(domainId: string): {
-    action: string;
-    state: string;
-    version: string;
-    pulledAt: number;
-    lastError: string;
-    rules: number;
-  };
+  manifestState(domainId: string): ManifestState;
   /** 所有已登记清单的域的拉取状态。 */
-  manifestList(): Array<{
-    domainId: string;
-    action: string;
-    state: string;
-    version: string;
-    pulledAt: number;
-    lastError: string;
-    rules: number;
-  }>;
+  manifestList(): Array<{ domainId: string } & ManifestState>;
   /** 某域内置规则条数（能力目录用）。 */
   builtinCount(domainId: string): number;
 }
@@ -227,6 +199,9 @@ export function createAutomation({
 
   // 「交给 AI」规则的宿主登记与对账单独成模块，规则引擎只负责 action 模式。
   const agentRules = createAgentRules({ db, agent, log, getRule, listRules, now: nowFn });
+
+  // 域清单的登记、拉取与对账也单独成模块：只收 db/invoke/log/now，不碰规则 CRUD 与调度。
+  const manifestHub = createManifestHub({ db, invoke, log, now: nowFn });
 
   function hostNumber(key: string, fallback: number): number {
     const raw = Number(hostMetaGet(db, HOST_META_DOMAIN, key));
@@ -576,128 +551,14 @@ export function createAutomation({
     };
   }
 
-  /** 同一域的重复登记合并成一次拉取；启动期十几个域一起登记时只多跑一轮。 */
-  const pullTimers = new Map<string, any>();
-  /** 单飞：同一域同一时刻只允许一次拉取在飞，后来的直接复用。 */
-  const pulling = new Map<string, Promise<ManifestPullResult>>();
-
-  function schedulePull(domainId: string): void {
-    const existing = pullTimers.get(domainId);
-    if (existing) clearTimeout(existing);
-    const timer = setTimeout(() => {
-      pullTimers.delete(domainId);
-      void pullManifest(domainId);
-    }, PULL_DEBOUNCE_MS);
-    timer.unref?.();
-    pullTimers.set(domainId, timer);
-  }
-
-  /**
-   * 调清单 action 拉规则。
-   *
-   * 拉取失败（域还没 setup 完、action 报错、超时、返回形状不对）一律保留上一版定义：
-   * 规则是持久偏好，不能因为一次抖动把在跑的规则变成幽灵。
-   */
-  async function pullManifest(domainId: string): Promise<ManifestPullResult> {
-    const id = String(domainId || "");
-    const manifest = registry.manifestOf(id);
-    if (!manifest) return { ok: false, domainId: id, error: "该域没有登记规则清单" };
-    const inflight = pulling.get(id);
-    if (inflight) return inflight;
-
-    const task = (async (): Promise<ManifestPullResult> => {
-      registry.markPullStart(id);
-      try {
-        const response = await Promise.race([
-          Promise.resolve(invoke(manifest.action, {}, "plugin")),
-          new Promise((_resolve, reject) => {
-            const timer = setTimeout(() => reject(new Error("清单 action 超时（" + PULL_TIMEOUT_MS + "ms）")), PULL_TIMEOUT_MS);
-            timer.unref?.();
-          }),
-        ]);
-        // 宿主 invoke 包了一层 { ok, result }，清单 action 的返回值在 result 上。
-        const payload = response && (response as any).result !== undefined ? (response as any).result : response;
-        const decls = normalizeManifest(payload, id, manifest.subscriptionAction);
-        const out: BuiltinRegisterResult = applyManifest({
-          db,
-          domainId: id,
-          domainVersion: manifest.version,
-          decls,
-          now: nowFn(),
-        });
-        registry.markPullOk(id, nowFn());
-        if (out.registered.length) log("内置自动化规则已注册", id, out.registered.join(","));
-        if (out.paused.length) log("内置自动化规则清单里已消失，已停用", id, out.paused.join(","));
-        return { ok: true, domainId: id, registered: out.registered, paused: out.paused };
-      } catch (error) {
-        const message = error && (error as Error).message ? (error as Error).message : String(error);
-        registry.markPullFailed(id, message, nowFn());
-        log("内置自动化规则清单拉取失败（保留上一版）", id, message);
-        return { ok: false, domainId: id, error: message };
-      } finally {
-        pulling.delete(id);
-      }
-    })();
-
-    pulling.set(id, task);
-    return task;
-  }
-
-  async function pullAll(): Promise<void> {
-    const domains = registry.manifestDomains();
-    await Promise.all(domains.map((domainId: string) => pullManifest(domainId)));
-  }
-
-  function registerManifest(input: ManifestPointer): void {
-    const domainId = String(input.domainId || "");
-    if (!domainId) return;
-    registry.setManifestPointer({
-      domainId,
-      manifestAction: String(input.manifestAction || ""),
-      version: String(input.domainVersion || ""),
-      subscriptionAction: input.subscriptionAction,
-    });
-    log("已登记内置自动化规则清单", domainId, input.manifestAction);
-    schedulePull(domainId);
-  }
-
-  function unregisterManifest(domainId: string): void {
-    const timer = pullTimers.get(domainId);
-    if (timer) {
-      clearTimeout(timer);
-      pullTimers.delete(domainId);
-    }
-    pulling.delete(domainId);
-    unregisterBuiltinRules(db, domainId);
-  }
-
-  function manifestState(domainId: string) {
-    const manifest = registry.manifestOf(domainId);
-    const pull = registry.pullStateOf(domainId);
-    return {
-      action: manifest ? manifest.action : "",
-      state: pull.state,
-      version: manifest ? manifest.version : "",
-      pulledAt: pull.pulledAt,
-      lastError: pull.lastError,
-      rules: registry.declaredKeys(domainId).length,
-    };
-  }
-
-  function manifestList() {
-    return registry
-      .manifestDomains()
-      .map((domainId: string) => ({ domainId, ...manifestState(domainId) }));
-  }
-
   return {
     config,
-    registerManifest,
-    pullManifest,
-    pullAll,
-    unregisterManifest,
-    manifestState,
-    manifestList,
+    registerManifest: manifestHub.registerManifest,
+    pullManifest: manifestHub.pullManifest,
+    pullAll: manifestHub.pullAll,
+    unregisterManifest: manifestHub.unregisterManifest,
+    manifestState: manifestHub.manifestState,
+    manifestList: manifestHub.manifestList,
     builtinCount: (domainId: string) => countBuiltinRules(db, domainId),
     getRule,
     listRules,
@@ -718,76 +579,5 @@ export function createAutomation({
     agentStatus: () => agentRules.agentStatus(),
     agentHistory: (scheduleId: any, limit?: any, before?: any) =>
       agentRules.agentHistory(scheduleId, limit, before),
-  };
-}
-
-export interface AutomationStats {
-  total: number;
-  enabled: number;
-  today: Record<string, number>;
-  config: AutomationConfig;
-  agentRules: number;
-  agentEnabled: number;
-  /** 用户自定义规则条数 */
-  userRules: number;
-  /** 插件内置规则条数 */
-  builtinRules: number;
-  builtinEnabled: number;
-  builtinDisabled: number;
-  /** 声明已消失 / 插件已卸载的内置规则条数 */
-  builtinStale: number;
-  builtinUninstalled: number;
-}
-
-export function computeStats(input: {
-  db: any;
-  now: () => number;
-  config: () => AutomationConfig;
-  hasDomain: (domainId: string) => boolean;
-}): AutomationStats {
-  const { db, now, config, hasDomain } = input;
-  const builtinAll = registry.listRules();
-  const total =
-    db.prepare("SELECT COUNT(*) AS n FROM host_automation_rule WHERE deleted_at IS NULL").get().n + builtinAll.length;
-  const enabled =
-    db.prepare("SELECT COUNT(*) AS n FROM host_automation_rule WHERE deleted_at IS NULL AND enabled=1").get().n +
-    builtinAll.filter((rule: AutomationRule) => rule.enabled).length;
-  const today = now() - 86400000;
-  const runs = db.prepare("SELECT status, COUNT(*) AS n FROM host_automation_run WHERE started_at>=? GROUP BY status").all(today);
-  const map: Record<string, number> = {};
-  for (const row of runs) map[row.status] = row.n;
-  const agentRuleCount = db
-    .prepare("SELECT COUNT(*) AS n FROM host_automation_rule WHERE deleted_at IS NULL AND exec_mode='agent'")
-    .get().n;
-  const agentEnabled = db
-    .prepare("SELECT COUNT(*) AS n FROM host_automation_rule WHERE deleted_at IS NULL AND exec_mode='agent' AND enabled=1")
-    .get().n;
-  const userRules = db
-    .prepare("SELECT COUNT(*) AS n FROM host_automation_rule WHERE deleted_at IS NULL AND origin='user'")
-    .get().n;
-  let builtinEnabled = 0;
-  let builtinDisabled = 0;
-  let builtinStale = 0;
-  let builtinUninstalled = 0;
-  for (const rule of builtinAll) {
-    const state = builtinStateOf(rule, hasDomain);
-    if (state === "stale") builtinStale += 1;
-    else if (state === "uninstalled") builtinUninstalled += 1;
-    else if (rule.enabled) builtinEnabled += 1;
-    else builtinDisabled += 1;
-  }
-  return {
-    total,
-    enabled,
-    today: map,
-    config: config(),
-    agentRules: agentRuleCount,
-    agentEnabled,
-    userRules,
-    builtinRules: builtinAll.length,
-    builtinEnabled,
-    builtinDisabled,
-    builtinStale,
-    builtinUninstalled,
   };
 }

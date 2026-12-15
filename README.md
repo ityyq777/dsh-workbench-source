@@ -112,20 +112,20 @@ npm 上的 `latest` 可能晚于发布树，等发版后才对齐。`minShell` �
 
 | 插件 | 包名 | 版本 | minShell |
 | --- | --- | --- | --- |
-| 宿主 | `dsh-workbench-host` | 0.45.0 | — |
-| 任务 | `dsh-workbench-tasks` | 5.21.0 | 0.21.0 |
-| 标签 | `dsh-workbench-tags` | 1.11.0 | 0.8.0 |
-| 站点 | `dsh-workbench-sites` | 1.24.0 | 0.21.0 |
-| 储物 | `dsh-workbench-storage` | 1.9.0 | 0.8.0 |
-| 消息 | `dsh-workbench-message` | 0.8.0 | 0.40.0 |
-| 凭据保险箱 | `dsh-workbench-vault` | 0.12.0 | 0.8.0 |
-| 连接器 | `dsh-workbench-connector` | 0.4.0 | 0.40.0 |
-| 联系人 | `dsh-workbench-contacts` | 0.3.0 | 0.8.0 |
-| 日历 | `dsh-workbench-calendar` | 0.3.0 | 0.8.0 |
-| 工资 | `dsh-workbench-salary` | 0.7.0 | 0.8.0 |
-| 邮件 | `dsh-workbench-mail` | 0.17.0 | 0.40.0 |
-| 开发者工具 | `dsh-workbench-devtools` | 0.7.1 | 0.31.0 |
-| 弹幕 | `dsh-workbench-danmaku` | 0.4.27 | 0.8.0 |
+| 宿主 | `dsh-workbench-host` | 0.46.3 | — |
+| 任务 | `dsh-workbench-tasks` | 5.21.3 | 0.21.0 |
+| 标签 | `dsh-workbench-tags` | 1.11.3 | 0.8.0 |
+| 站点 | `dsh-workbench-sites` | 1.24.3 | 0.21.0 |
+| 储物 | `dsh-workbench-storage` | 1.9.3 | 0.8.0 |
+| 消息 | `dsh-workbench-message` | 0.8.3 | 0.40.0 |
+| 凭据保险箱 | `dsh-workbench-vault` | 0.12.4 | 0.8.0 |
+| 连接器 | `dsh-workbench-connector` | 0.4.3 | 0.40.0 |
+| 联系人 | `dsh-workbench-contacts` | 0.3.3 | 0.8.0 |
+| 日历 | `dsh-workbench-calendar` | 0.3.3 | 0.8.0 |
+| 工资 | `dsh-workbench-salary` | 0.7.3 | 0.8.0 |
+| 邮件 | `dsh-workbench-mail` | 0.17.3 | 0.40.0 |
+| 开发者工具 | `dsh-workbench-devtools` | 0.7.3 | 0.31.0 |
+| 弹幕 | `dsh-workbench-danmaku` | 0.4.30 | 0.8.0 |
 | 自动化（兼容保留） | `dsh-workbench-automation` | 0.5.4 | — |
 
 源码目录与发布包名不一样：`packages/shell` 与 `packages/shell-dist` 的 `name` 是 `dsh-workbench`，

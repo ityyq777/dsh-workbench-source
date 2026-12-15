@@ -140,6 +140,7 @@ const SHARED_MODULES = [
   "description",
   "disclosure",
   "disclosure-styles",
+  "density-layout",
   "display-variants",
   "dropdown-select",
   "filter-checklist",

@@ -1,4 +1,6 @@
+
 "use strict";
+var L = require("../../lib/density-layout.cjs").createLadder({ short: { maxHeight: 560 } });
 var GLYPHS = require("./ui/icons.cjs").ICONS;
 
 (function () {
@@ -51,9 +53,9 @@ var GLYPHS = require("./ui/icons.cjs").ICONS;
         // 宽度三档：谓词都是单叶 maxWidth，具体度相同，引擎同分取后写者。
         // 因此从宽到窄依次书写，≤519 才会落到 narrow。
         display: [
-          { id: "mid", when: { maxWidth: 899 }, component: StatsMid },
-          { id: "compact", when: { maxWidth: 759 }, component: StatsCompact },
-          { id: "narrow", when: { maxWidth: 519 }, component: StatsNarrow },
+          { id: "mid", when: L.when("pad"), component: StatsMid },
+          { id: "compact", when: L.when("compact"), component: StatsCompact },
+          { id: "narrow", when: L.when("narrow"), component: StatsNarrow },
         ],
       },
       {
@@ -63,10 +65,10 @@ var GLYPHS = require("./ui/icons.cjs").ICONS;
         // 同分时压过宽度档；宽度不足 760 时 short 不命中，让位给 compact/narrow 的卡片流。
         // 宽度档仍按从宽到窄书写，窄档最后写，保证 ≤519 命中 narrow。
         display: [
-          { id: "short", when: { maxHeight: 560, minWidth: 760 }, component: RecordsShort },
-          { id: "mid", when: { maxWidth: 899 }, component: RecordsMid },
-          { id: "compact", when: { maxWidth: 759 }, component: RecordsCompact },
-          { id: "narrow", when: { maxWidth: 519 }, component: RecordsNarrow },
+          { id: "short", when: Object.assign(L.when("short"), { minWidth: 760 }), component: RecordsShort },
+          { id: "mid", when: L.when("pad"), component: RecordsMid },
+          { id: "compact", when: L.when("compact"), component: RecordsCompact },
+          { id: "narrow", when: L.when("narrow"), component: RecordsNarrow },
         ],
       },
     ],

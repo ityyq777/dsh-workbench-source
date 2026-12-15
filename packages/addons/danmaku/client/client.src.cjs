@@ -1,4 +1,5 @@
 "use strict";
+var L = require("../../lib/density-layout.cjs");
 var GLYPHS = require("./ui/icons.cjs").ICONS;
 // React 从宿主共享模块表取：构建 external 掉 react，运行时由 factory(require) 解析。
 var React = require("react");
@@ -75,9 +76,9 @@ function definition() {
         // 兜底 component = 最宽档（未命中 display 时用它，≥900 也是它）。
         component: DanmakuLibraryWide,
         display: [
-          { id: "pad", when: { maxWidth: 899 }, component: DanmakuLibraryPad },
-          { id: "compact", when: { maxWidth: 759 }, component: DanmakuLibraryCompact },
-          { id: "narrow", when: { maxWidth: 519 }, component: DanmakuLibraryNarrow },
+          { id: "pad", when: L.when("pad"), component: DanmakuLibraryPad },
+          { id: "compact", when: L.when("compact"), component: DanmakuLibraryCompact },
+          { id: "narrow", when: L.when("narrow"), component: DanmakuLibraryNarrow },
         ],
       },
     ],

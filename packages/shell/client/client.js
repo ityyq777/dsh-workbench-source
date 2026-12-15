@@ -9919,6 +9919,67 @@ var require_description = __commonJS({
   }
 });
 
+// packages/addons/lib/density-layout.cjs
+var require_density_layout = __commonJS({
+  "packages/addons/lib/density-layout.cjs"(exports2, module2) {
+    "use strict";
+    var DEFAULT_BANDS = {
+      wide: null,
+      // 兜底档：壳写在组件的 component 上，不进 display 数组
+      pad: { maxWidth: 899 },
+      // 平板竖屏 / 窄窗口：多列收成两列
+      compact: { maxWidth: 759 },
+      // 大手机与桌面窄栏：单列阅读宽度
+      narrow: { maxWidth: 519 },
+      // 手机竖屏：一次一件事
+      short: { maxHeight: 420 }
+      // 矮屏（横屏手机）：按高度判定，放在最后写
+    };
+    var ORDER = ["pad", "compact", "narrow", "short"];
+    function buildLadder(overrides, extra) {
+      var bands = Object.assign({}, DEFAULT_BANDS, overrides || {});
+      var extras = extra || {};
+      function when(id) {
+        if (!(id in bands)) {
+          throw new Error("未知密度档位 " + JSON.stringify(String(id)) + "，可用：" + Object.keys(bands).join(" / "));
+        }
+        var base = bands[id];
+        var add = extras[id] || null;
+        if (!base && !add) return null;
+        return Object.assign({}, base || {}, add || {});
+      }
+      function bandOf(display) {
+        var d = display || {};
+        if (typeof d.height === "number" && d.height <= 420) return "short";
+        if (typeof d.width !== "number" || !isFinite(d.width)) return "wide";
+        if (d.width <= 519) return "narrow";
+        if (d.width <= 759) return "compact";
+        if (d.width <= 899) return "pad";
+        return "wide";
+      }
+      return {
+        bands,
+        when,
+        bandOf,
+        ordered: function() {
+          return ORDER.filter(function(id) {
+            return !!bands[id];
+          });
+        }
+      };
+    }
+    var shared = buildLadder(null, null);
+    module2.exports = {
+      DEFAULT_BANDS,
+      ORDER,
+      createLadder: buildLadder,
+      when: shared.when,
+      bandOf: shared.bandOf,
+      ordered: shared.ordered
+    };
+  }
+});
+
 // packages/addons/lib/display-variants.cjs
 var require_display_variants = __commonJS({
   "packages/addons/lib/display-variants.cjs"(exports2, module2) {
@@ -13084,6 +13145,7 @@ var require_shared_runtime = __commonJS({
       "description": require_description(),
       "disclosure": require_disclosure(),
       "disclosure-styles": require_disclosure_styles(),
+      "density-layout": require_density_layout(),
       "display-variants": require_display_variants(),
       "dropdown-select": require_dropdown_select(),
       "filter-checklist": require_filter_checklist(),
@@ -13114,7 +13176,7 @@ var require_shared_runtime = __commonJS({
       "vault-lock": require_vault_lock(),
       "visual-tokens": require_visual_tokens()
     };
-    var VERSION = 3;
+    var VERSION = 4;
     function install() {
       var modules = {};
       Object.keys(MODULES).forEach(function(name) {
@@ -25183,6 +25245,7 @@ var require_host_variants = __commonJS({
     var ActionsNarrow = require_actions_narrow();
     var ActionsCompact = require_actions_compact();
     var ActionShells = require_action_shells();
+    var L = require_density_layout().createLadder({ short: { maxHeight: 560 } });
     var PAGES = {
       home: {
         id: "home",
@@ -25190,8 +25253,8 @@ var require_host_variants = __commonJS({
         icon: "home",
         component: HomeWide.homeWide,
         display: [
-          { id: "compact", when: { maxWidth: 759 }, component: HomeCompact.homeCompact },
-          { id: "narrow", when: { maxWidth: 519 }, component: HomeNarrow.homeNarrow }
+          { id: "compact", when: L.when("compact"), component: HomeCompact.homeCompact },
+          { id: "narrow", when: L.when("narrow"), component: HomeNarrow.homeNarrow }
         ]
       },
       data: {
@@ -25200,9 +25263,9 @@ var require_host_variants = __commonJS({
         icon: "data",
         component: DataWide.dataWide,
         display: [
-          { id: "pad", when: { maxWidth: 899 }, component: DataPad.dataPad },
-          { id: "compact", when: { maxWidth: 759 }, component: DataCompact.dataCompact },
-          { id: "narrow", when: { maxWidth: 519 }, component: DataNarrow.dataNarrow }
+          { id: "pad", when: L.when("pad"), component: DataPad.dataPad },
+          { id: "compact", when: L.when("compact"), component: DataCompact.dataCompact },
+          { id: "narrow", when: L.when("narrow"), component: DataNarrow.dataNarrow }
         ]
       },
       queue: {
@@ -25211,10 +25274,10 @@ var require_host_variants = __commonJS({
         icon: "queue",
         component: QueueWide.queueWide,
         display: [
-          { id: "pad", when: { maxWidth: 899 }, component: QueuePad.queuePad },
-          { id: "compact", when: { maxWidth: 759 }, component: QueueCompact.queueCompact },
-          { id: "narrow", when: { maxWidth: 519 }, component: QueueNarrow.queueNarrow },
-          { id: "short", when: { maxHeight: 560 }, component: QueueShort.queueShort }
+          { id: "pad", when: L.when("pad"), component: QueuePad.queuePad },
+          { id: "compact", when: L.when("compact"), component: QueueCompact.queueCompact },
+          { id: "narrow", when: L.when("narrow"), component: QueueNarrow.queueNarrow },
+          { id: "short", when: L.when("short"), component: QueueShort.queueShort }
         ]
       },
       config: {
@@ -25223,9 +25286,9 @@ var require_host_variants = __commonJS({
         icon: "config",
         component: SettingsWide.settingsWide,
         display: [
-          { id: "pad", when: { maxWidth: 899 }, component: SettingsPad.settingsPad },
-          { id: "compact", when: { maxWidth: 759 }, component: SettingsCompact.settingsCompact },
-          { id: "narrow", when: { maxWidth: 519 }, component: SettingsNarrow.settingsNarrow }
+          { id: "pad", when: L.when("pad"), component: SettingsPad.settingsPad },
+          { id: "compact", when: L.when("compact"), component: SettingsCompact.settingsCompact },
+          { id: "narrow", when: L.when("narrow"), component: SettingsNarrow.settingsNarrow }
         ]
       },
       theme: {
@@ -25234,8 +25297,8 @@ var require_host_variants = __commonJS({
         icon: "theme",
         component: ThemeWide.themeWide,
         display: [
-          { id: "compact", when: { maxWidth: 899 }, component: ThemeCompact.themeCompact },
-          { id: "narrow", when: { maxWidth: 519 }, component: ThemeNarrow.themeNarrow }
+          { id: "compact", when: L.when("pad"), component: ThemeCompact.themeCompact },
+          { id: "narrow", when: L.when("narrow"), component: ThemeNarrow.themeNarrow }
         ]
       },
       account: {
@@ -25244,8 +25307,8 @@ var require_host_variants = __commonJS({
         icon: "account",
         component: AccountWide.accountWide,
         display: [
-          { id: "compact", when: { maxWidth: 759 }, component: AccountCompact.accountCompact },
-          { id: "narrow", when: { maxWidth: 519 }, component: AccountNarrow.accountNarrow }
+          { id: "compact", when: L.when("compact"), component: AccountCompact.accountCompact },
+          { id: "narrow", when: L.when("narrow"), component: AccountNarrow.accountNarrow }
         ]
       },
       action: {
@@ -25254,8 +25317,8 @@ var require_host_variants = __commonJS({
         icon: "actions",
         component: ActionShells.actionWide,
         display: [
-          { id: "compact", when: { maxWidth: 759 }, component: ActionShells.actionCompact },
-          { id: "narrow", when: { maxWidth: 519 }, component: ActionShells.actionNarrow }
+          { id: "compact", when: L.when("compact"), component: ActionShells.actionCompact },
+          { id: "narrow", when: L.when("narrow"), component: ActionShells.actionNarrow }
         ]
       },
       views: {
@@ -25264,9 +25327,9 @@ var require_host_variants = __commonJS({
         icon: "views",
         component: ViewsWide.viewsWide,
         display: [
-          { id: "pad", when: { maxWidth: 899 }, component: ViewsPad.viewsPad },
-          { id: "compact", when: { maxWidth: 759 }, component: ViewsCompact.viewsCompact },
-          { id: "narrow", when: { maxWidth: 519 }, component: ViewsNarrow.viewsNarrow }
+          { id: "pad", when: L.when("pad"), component: ViewsPad.viewsPad },
+          { id: "compact", when: L.when("compact"), component: ViewsCompact.viewsCompact },
+          { id: "narrow", when: L.when("narrow"), component: ViewsNarrow.viewsNarrow }
         ]
       }
     };
@@ -25276,16 +25339,16 @@ var require_host_variants = __commonJS({
         id: "actions",
         component: ActionsWide.actionsWide,
         display: [
-          { id: "compact", when: { maxWidth: 759 }, component: ActionsCompact.actionsCompact },
-          { id: "narrow", when: { maxWidth: 519 }, component: ActionsNarrow.actionsNarrow }
+          { id: "compact", when: L.when("compact"), component: ActionsCompact.actionsCompact },
+          { id: "narrow", when: L.when("narrow"), component: ActionsNarrow.actionsNarrow }
         ]
       },
       audit: {
         id: "audit",
         component: AuditWide.auditWide,
         display: [
-          { id: "compact", when: { maxWidth: 759 }, component: AuditCompact.auditCompact },
-          { id: "narrow", when: { maxWidth: 519 }, component: AuditNarrow.auditNarrow }
+          { id: "compact", when: L.when("compact"), component: AuditCompact.auditCompact },
+          { id: "narrow", when: L.when("narrow"), component: AuditNarrow.auditNarrow }
         ]
       }
     };

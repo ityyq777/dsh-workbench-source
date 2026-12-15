@@ -1,4 +1,6 @@
+
 "use strict";
+var L = require("../../lib/density-layout.cjs");
 var GLYPHS = require("./ui/icons.cjs").ICONS;
 
 // 连接器客户端：概览 / 来源 / 内容 / 运行记录 / 设置 / 数据 / Action 七个视图。
@@ -50,7 +52,6 @@ var GLYPHS = require("./ui/icons.cjs").ICONS;
   var ConfigWide = withProps(require("./views/config.cjs"), "设置");
   var ConfigNarrowView = withProps(ConfigNarrow, "设置");
 
-
   var ICONS = {
     activity: GLYPHS["activity"],
     rss: GLYPHS["rss"],
@@ -83,7 +84,7 @@ var GLYPHS = require("./ui/icons.cjs").ICONS;
         title: { zh: "概览", en: "Overview" },
         component: StatsWide,
         // 窄中合并档：≤759 都用同一套 KPI 两列 + 趋势单列，再窄没有结构差异可做。
-        display: [{ id: "narrow", when: { maxWidth: 759 }, component: StatsNarrowView }],
+        display: [{ id: "narrow", when: L.when("compact"), component: StatsNarrowView }],
       },
       {
         id: "sources",
@@ -91,9 +92,9 @@ var GLYPHS = require("./ui/icons.cjs").ICONS;
         title: { zh: "来源", en: "Sources" },
         component: SourcesWide,
         display: [
-          { id: "mid", when: { maxWidth: 899 }, component: SourcesMidView },
-          { id: "compact", when: { maxWidth: 759 }, component: SourcesCompactView },
-          { id: "narrow", when: { maxWidth: 519 }, component: SourcesNarrowView },
+          { id: "mid", when: L.when("pad"), component: SourcesMidView },
+          { id: "compact", when: L.when("compact"), component: SourcesCompactView },
+          { id: "narrow", when: L.when("narrow"), component: SourcesNarrowView },
         ],
       },
       {
@@ -102,9 +103,9 @@ var GLYPHS = require("./ui/icons.cjs").ICONS;
         title: { zh: "内容", en: "Items" },
         component: ItemsWide,
         display: [
-          { id: "mid", when: { maxWidth: 899 }, component: ItemsMidView },
-          { id: "compact", when: { maxWidth: 759 }, component: ItemsCompactView },
-          { id: "narrow", when: { maxWidth: 519 }, component: ItemsNarrowView },
+          { id: "mid", when: L.when("pad"), component: ItemsMidView },
+          { id: "compact", when: L.when("compact"), component: ItemsCompactView },
+          { id: "narrow", when: L.when("narrow"), component: ItemsNarrowView },
         ],
       },
       {
@@ -113,9 +114,9 @@ var GLYPHS = require("./ui/icons.cjs").ICONS;
         title: { zh: "运行记录", en: "Runs" },
         component: RunsWide,
         display: [
-          { id: "mid", when: { maxWidth: 899 }, component: RunsMidView },
-          { id: "compact", when: { maxWidth: 759 }, component: RunsCompactView },
-          { id: "narrow", when: { maxWidth: 519 }, component: RunsNarrowView },
+          { id: "mid", when: L.when("pad"), component: RunsMidView },
+          { id: "compact", when: L.when("compact"), component: RunsCompactView },
+          { id: "narrow", when: L.when("narrow"), component: RunsNarrowView },
         ],
       },
       {
@@ -123,7 +124,7 @@ var GLYPHS = require("./ui/icons.cjs").ICONS;
         icon: tabIcon("sliders"),
         title: { zh: "设置", en: "Settings" },
         component: ConfigWide,
-        display: [{ id: "narrow", when: { maxWidth: 899 }, component: ConfigNarrowView }],
+        display: [{ id: "narrow", when: L.when("pad"), component: ConfigNarrowView }],
       },
     ],
   });

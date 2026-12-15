@@ -90,6 +90,13 @@
   见 [`UI/10-验证与常见错误.md`](docs/AGENTS规范/UI/10-验证与常见错误.md) 第 5 节。
 - **改控件后跑 `pnpm test:shared-ui`**：它会拦住回退到自研 `Button`/`Skeleton`/`Modal` 或内联 lucide
   require 的改动，见 [`UI/03-共享组件复用.md`](docs/AGENTS规范/UI/03-共享组件复用.md)。
+- **密度断点只有一份**：切哪一档由 `display-variants.cjs` 裁决，断点数字只写在
+  `packages/addons/lib/density-layout.cjs`；声明写 `when: L.when("narrow")`，某个域确实与默认
+  阶梯不同时用 `createLadder({ narrow: { maxWidth: 759 } })` 在文件顶部声明一行偏差。
+  不要手写 `when: { maxWidth: 759 }`——写错不报错，只表现为「某档永不出现」或「390px 用了桌面
+  版式」。`scripts/test/ui/test-density-tokens.mjs` 扫源码拦截；共享表加模块要同时改
+  `packages/shell/client/host/shared-runtime.cjs` 的 `MODULES`、`scripts/build/build-addon-clients.mjs`
+  的 `SHARED_MODULES` 并升 `VERSION`。见 [`UI/08-窄屏与移动端.md`](docs/AGENTS规范/UI/08-窄屏与移动端.md) 第 6 节。
 - **React 只有一条取法**：宿主与各插件的客户端一律 `require("react")`（构建时 external，
   运行时取 DSH 共享模块表）；禁止 `__WB_HOST__.react` / `host.h`，禁止把 react / react-dom
   打进产物——`pnpm build` 会逐个产物断言，内联即失败。测试桩与预览脚本要用同一份 require

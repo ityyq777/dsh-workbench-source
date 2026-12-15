@@ -1,4 +1,5 @@
 "use strict";
+var L = require("../../lib/density-layout.cjs");
 /**
  * 开发者工具客户端入口。
  *
@@ -53,9 +54,9 @@ function definition() {
         component: ToolsWide,
         keepAlive: true,
         display: [
-          { id: "mid", when: { maxWidth: 899 }, component: ToolsMid },
-          { id: "compact", when: { maxWidth: 759 }, component: ToolsCompact },
-          { id: "narrow", when: { maxWidth: 519 }, component: ToolsNarrow },
+          { id: "mid", when: L.when("pad"), component: ToolsMid },
+          { id: "compact", when: L.when("compact"), component: ToolsCompact },
+          { id: "narrow", when: L.when("narrow"), component: ToolsNarrow },
         ],
       },
     ],

@@ -18,6 +18,7 @@ import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
 const engine = require("../../../packages/addons/lib/display-variants.cjs");
+const ladderModule = require("../../../packages/addons/lib/density-layout.cjs");
 
 const argRoot = process.argv.indexOf("--root");
 const ROOT =
@@ -94,10 +95,10 @@ function scanStructuralBlocks(text) {
   return out;
 }
 
-/** 从 position 处的 `[` 或 `{` 起做配对，返回闭合处的下标（跳过字符串里的括号）。 */
+/** 从 position 处的 `[`、`{` 或 `(` 起做配对，返回闭合处的下标（跳过字符串里的括号）。 */
 function matchBracket(text, from) {
   const open = text[from];
-  const close = open === "[" ? "]" : "}";
+  const close = open === "[" ? "]" : open === "(" ? ")" : "}";
   let depth = 0;
   let quote = null;
   for (let i = from; i < text.length; i += 1) {
@@ -115,6 +116,21 @@ function matchBracket(text, from) {
     }
   }
   return -1;
+}
+
+/**
+ * 断点数字只写在 packages/addons/lib/density-layout.cjs；入口里 `when: L.when("pad")` 引用的是
+ * 本文件处 require 出来的阶梯实例。审计要按入口自己声明的 createLadder(...) 重建同一份阶梯，
+ * 否则域偏差（如短屏 560）会被当成默认 420 去算矩阵。
+ */
+function ladderOf(source) {
+  const declared = source.match(/\.createLadder\((\{[\s\S]*?\})\);/);
+  if (!declared) return ladderModule.createLadder();
+  try {
+    return ladderModule.createLadder(new Function("return (" + declared[1] + ");")());
+  } catch {
+    return ladderModule.createLadder();
+  }
 }
 
 /**
@@ -142,31 +158,44 @@ function readDeclarations(source) {
     const compMatches = [...before.matchAll(/component:\s*([A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*)/g)];
     const fallbackComponent = compMatches.length ? compMatches[compMatches.length - 1][1] : null;
     const arrayText = source.slice(openAt, closeAt + 1);
-    out.push({ viewId, arrayText, variants: parseVariants(arrayText), fallbackComponent });
+    out.push({ viewId, arrayText, variants: parseVariants(arrayText, ladderOf(source)), fallbackComponent });
   }
   return out;
 }
 
-/** 解析 `[{ id, when, component }]`：只支持字面量谓词，遇到函数调用或变量就记问题。 */
-function parseVariants(arrayText) {
+/** 解析 `[{ id, when, component }]`：谓词可以是字面量对象，也可以是共享阶梯的 `L.when("档位")`。 */
+function parseVariants(arrayText, ladder) {
   const variants = [];
   for (const found of arrayText.matchAll(/\{\s*id:\s*"([^"]+)"/g)) {
     const objAt = found.index;
     const objEnd = matchBracket(arrayText, objAt);
     const body = objEnd > objAt ? arrayText.slice(objAt, objEnd + 1) : arrayText.slice(objAt);
-    const whenAt = body.search(/when:\s*\{/);
+    const whenLitAt = body.search(/when:\s*\{/);
+    const whenCallAt = body.search(/when:\s*(?:Object\.assign\(\s*)?L\.when\(/);
+    const whenAt = whenLitAt >= 0 ? whenLitAt : whenCallAt;
     // 组件引用允许成员表达式（statsView.TasksStatsView 这类再导出写法），不再只认裸标识符。
     const componentAt = /component:\s*([A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*)/.exec(body);
     if (whenAt < 0 || !componentAt) {
       variants.push({ ok: false, raw: body.trim().slice(0, 80) });
       continue;
     }
-    const braceAt = body.indexOf("{", whenAt);
-    const whenEnd = matchBracket(body, braceAt);
-    const whenSrc = body.slice(braceAt, whenEnd + 1);
     let when = null;
     try {
-      when = new Function("return (" + whenSrc + ");")();
+      if (whenLitAt >= 0) {
+        const braceAt = body.indexOf("{", whenAt);
+        const whenEnd = matchBracket(body, braceAt);
+        if (whenEnd < 0) throw new Error("谓词没配对");
+        // 字面量里也可能嵌 L.when("pad")（any/all 组合），同样在阶梯作用域里求值。
+        when = new Function("L", "return (" + body.slice(braceAt, whenEnd + 1) + ");")(ladder);
+      } else {
+        // 复合形态 `Object.assign(L.when("pad"), { minWidth: 760 })` 要整段求值，不能只截 L.when(...)。
+        const callAt = body.indexOf("L.when(", whenAt);
+        const assignAt = body.lastIndexOf("Object.assign(", callAt);
+        const start = assignAt >= whenAt - 20 && assignAt >= 0 ? assignAt : callAt;
+        const parenEnd = matchBracket(body, body.indexOf("(", start));
+        if (parenEnd < 0) throw new Error("谓词没配对");
+        when = new Function("L", "return (" + body.slice(start, parenEnd + 1) + ");")(ladder);
+      }
     } catch (error) {
       variants.push({ ok: false, raw: body.trim().slice(0, 80), error: String(error.message || error) });
       continue;

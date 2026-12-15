@@ -1,4 +1,6 @@
+
 // Browser entry; generated output is lib/client.js.
+var L = require("../../lib/density-layout.cjs");
 var host = window.__WB_HOST__;
 if (host) {
   var styleId = "wb-addon-storage-style";
@@ -31,8 +33,8 @@ if (host) {
         title: { zh: "统计", en: "Statistics" },
         component: StatsWide,
         display: [
-          { id: "mid", when: { maxWidth: 759 }, component: StatsMid },
-          { id: "narrow", when: { maxWidth: 519 }, component: StatsNarrow },
+          { id: "mid", when: L.when("compact"), component: StatsMid },
+          { id: "narrow", when: L.when("narrow"), component: StatsNarrow },
         ],
       },
       {
@@ -41,9 +43,9 @@ if (host) {
         title: { zh: "记录", en: "Records" },
         component: RecordsWide,
         display: [
-          { id: "table", when: { maxWidth: 899 }, component: RecordsTable },
-          { id: "mid", when: { maxWidth: 759 }, component: RecordsMid },
-          { id: "narrow", when: { maxWidth: 519 }, component: RecordsNarrow },
+          { id: "table", when: L.when("pad"), component: RecordsTable },
+          { id: "mid", when: L.when("compact"), component: RecordsMid },
+          { id: "narrow", when: L.when("narrow"), component: RecordsNarrow },
         ],
       },
     ],

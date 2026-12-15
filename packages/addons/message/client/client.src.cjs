@@ -1,4 +1,6 @@
+
 "use strict";
+var L = require("../../lib/density-layout.cjs");
 // 消息插件客户端入口：收件箱 / 统计两个视图（配置已交给宿主配置页），
 // 并在加载时启动提示音监听（只监听本域事件，不订阅其他插件的数据）。
 //
@@ -80,9 +82,9 @@
         title: { zh: "统计", en: "Stats" },
         component: Stats,
         display: [
-          { id: "mid", when: { minWidth: 760, maxWidth: 899 }, component: StatsMidView },
-          { id: "compact", when: { minWidth: 520, maxWidth: 759 }, component: StatsCompactView },
-          { id: "narrow", when: { maxWidth: 519 }, component: StatsNarrowView },
+          { id: "mid", when: Object.assign(L.when("pad"), { minWidth: 760 }), component: StatsMidView },
+          { id: "compact", when: Object.assign(L.when("compact"), { minWidth: 520 }), component: StatsCompactView },
+          { id: "narrow", when: L.when("narrow"), component: StatsNarrowView },
         ],
       },
       {
@@ -91,9 +93,9 @@
         title: { zh: "收件箱", en: "Inbox" },
         component: Inbox,
         display: [
-          { id: "mid", when: { minWidth: 760, maxWidth: 899 }, component: InboxMidView },
-          { id: "compact", when: { minWidth: 520, maxWidth: 759 }, component: InboxCompactView },
-          { id: "narrow", when: { maxWidth: 519 }, component: InboxNarrowView },
+          { id: "mid", when: Object.assign(L.when("pad"), { minWidth: 760 }), component: InboxMidView },
+          { id: "compact", when: Object.assign(L.when("compact"), { minWidth: 520 }), component: InboxCompactView },
+          { id: "narrow", when: L.when("narrow"), component: InboxNarrowView },
         ],
       },
     ],

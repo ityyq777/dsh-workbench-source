@@ -204,10 +204,11 @@ test("秒级间隔：everySeconds 30 能算出下次时间，低于 30 秒直接
 
 test("云同步面看不到内置规则：自动化表不进任何插件的同步清单", async () => {
   const fs = await import("node:fs");
-  const networkTs = fs.readFileSync(new URL("../../../packages/shell/src/infra/network.ts", import.meta.url), "utf8");
+  // network 已按职责拆到 infra/network/ 子目录，同步清单在 sync-core.ts。
+  const syncCoreTs = fs.readFileSync(new URL("../../../packages/shell/src/infra/network/sync-core.ts", import.meta.url), "utf8");
   const indexTs = fs.readFileSync(new URL("../../../packages/shell/src/index.ts", import.meta.url), "utf8");
   // 同步只遍历已注册业务域（插件 DomainDef），宿主的自动化备份伪域不在其中。
-  assert.ok(networkTs.indexOf("domains.values()") >= 0, "同步清单只来自己注册的域");
+  assert.ok(syncCoreTs.indexOf("domains.values()") >= 0, "同步清单只来自己注册的域");
   assert.ok(!/registerDomain\(\s*(function\s+)?automationBackupDomain/.test(indexTs), "备份伪域不得被注册成真实域");
   // 没有任何业务插件的表清单里出现自动化三张表。
   const dir = new URL("../../../packages/addons/", import.meta.url);

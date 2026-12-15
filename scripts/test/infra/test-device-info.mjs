@@ -117,10 +117,11 @@ const sync = {
 
 // 5) 路由与页面接线：/device 走本机组装，页面显示脱敏值、复制时才拿全文
 {
-  const network = readFileSync(resolve(ROOT, "packages/shell/src/infra/network.ts"), "utf8");
-  assert.match(network, /p === "\/device" && m === "GET"/, "network.ts 应注册 GET /device");
-  assert.match(network, /buildDeviceInfo\(\{/, "路由应复用 device-info 的组装函数");
-  assert.match(network, /env: process\.env/, "环境信息由路由注入");
+  // network 已按职责拆到 infra/network/ 子目录，/device 落在账号面 api-account.ts。
+  const accountApi = readFileSync(resolve(ROOT, "packages/shell/src/infra/network/api-account.ts"), "utf8");
+  assert.match(accountApi, /p === "\/device" && m === "GET"/, "账号路由应注册 GET /device");
+  assert.match(accountApi, /buildDeviceInfo\(\{/, "路由应复用 device-info 的组装函数");
+  assert.match(accountApi, /env: process\.env/, "环境信息由路由注入");
 
   // 账号页的状态容器拆成独立文件后，取数在 account-page.cjs；这里按容器断言接线。
   const tabs = readFileSync(resolve(ROOT, "packages/shell/client/pages/account/account-page.cjs"), "utf8");

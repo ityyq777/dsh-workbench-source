@@ -158,7 +158,12 @@ function hostDescriptions(file) {
   return found;
 }
 
-const hostItems = hostDescriptions(join(ROOT, "packages/shell/src/actions/host/host-config-items.ts"));
+// 宿主配置项已按域拆到 actions/host/host-config-decls-*.ts（host-config-items.ts 只做装配门面），
+// 说明文字全部落在这些声明文件里；这里按声明顺序逐个读，口径与拆分前一致：
+// 只读声明、不读门面与取值逻辑（取值逻辑里的 label 拼接不是说明文字）。
+const HOST_DECL_FILES = ["host-config-decls-pages.ts", "host-config-decls-store.ts", "host-config-decls-cloud.ts"];
+const HOST_ACTION_DIR = join(ROOT, "packages/shell/src/actions/host");
+const hostItems = HOST_DECL_FILES.flatMap((name) => hostDescriptions(join(HOST_ACTION_DIR, name)));
 const hostPrefs = hostDescriptions(join(ROOT, "packages/shell/src/actions/backup-schemes.ts"));
 assert.ok(hostItems.length >= 25, "宿主配置项说明应有 25 条以上，实际 " + hostItems.length);
 assert.ok(hostPrefs.length >= 5, "备份偏好说明应有 5 条以上，实际 " + hostPrefs.length);

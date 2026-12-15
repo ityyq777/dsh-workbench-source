@@ -354,6 +354,8 @@ async function main() {
             mod = () => () => null;
           } else if (name === "./ui/styles.cjs") mod = "";
           else if (name === "../../lib/inject-styles.cjs") mod = () => {};
+          // 密度断点来自共享阶梯模块（断点数字只写这一份），入口 require 它，测试里直接给真实模块。
+          else if (name === "../../lib/density-layout.cjs") mod = require("../../../packages/addons/lib/density-layout.cjs");
           else if (name === "./ui/copy.cjs") mod = { t: (k) => k };
           // 文案取值桩：withCopy 只用到字典，本用例关心的是浮层启动顺序。
           else if (name === "./ui/copy-pick.cjs") mod = { pick: () => ({ unreadCount: "{n}", total: "{n}", pageInfo: "{page}" }) };

@@ -4,6 +4,7 @@ var h = React.createElement;
 var TagFilter = require("./ui/tagfilter.cjs");
 var IT = require("../../lib/icon-toggle.cjs");
 var SP = require("../../lib/split-panel.cjs");
+var L = require("../../lib/density-layout.cjs").createLadder({ short: { maxHeight: 560 } });
 
 (function () {
   var host = window.__WB_HOST__;
@@ -48,18 +49,18 @@ var SP = require("../../lib/split-panel.cjs");
         // 窄档单列且把表格换成折叠清单；短屏档砍趋势、图表成对。窄档在前、short 在后，
         // 390×500 同时命中两档时让「更矮」的 short 赢。
         display: [
-          { id: "mid", when: { maxWidth: 899 }, component: SitesStatsMid },
-          { id: "narrow", when: { maxWidth: 519 }, component: SitesStatsNarrow },
-          { id: "short", when: { maxHeight: 560 }, component: SitesStatsShort },
+          { id: "mid", when: L.when("pad"), component: SitesStatsMid },
+          { id: "narrow", when: L.when("narrow"), component: SitesStatsNarrow },
+          { id: "short", when: L.when("short"), component: SitesStatsShort },
         ],
       },
       {
         id: "sites", icon: tabIcon("globe"), title: { zh: "记录", en: "Records" }, component: SitesWide,
         display: [
           // 声明按宽度降序：同分时后写者胜，narrow 必须放最后，390 宽才会选到它。
-          { id: "mid", when: { maxWidth: 899 }, component: SitesMid },
-          { id: "compact", when: { maxWidth: 759 }, component: SitesCompact },
-          { id: "narrow", when: { maxWidth: 519 }, component: SitesNarrow },
+          { id: "mid", when: L.when("pad"), component: SitesMid },
+          { id: "compact", when: L.when("compact"), component: SitesCompact },
+          { id: "narrow", when: L.when("narrow"), component: SitesNarrow },
         ],
       },
     ],

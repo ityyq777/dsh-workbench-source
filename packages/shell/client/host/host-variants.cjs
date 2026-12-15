@@ -45,6 +45,7 @@ var ActionsWide = require("../pages/actions/actions-wide.cjs");
 var ActionsNarrow = require("../pages/actions/actions-narrow.cjs");
 var ActionsCompact = require("../pages/actions/actions-compact.cjs");
 var ActionShells = require("../pages/action/action-shells.cjs");
+var L = require("../../../addons/lib/density-layout.cjs").createLadder({ short: { maxHeight: 560 } });
 
 /**
  * 页面 id → 变体声明。`id` 同时是页面标识（写进 `data-wb-variant` 的前缀），
@@ -57,8 +58,8 @@ var PAGES = {
     icon: "home",
     component: HomeWide.homeWide,
     display: [
-      { id: "compact", when: { maxWidth: 759 }, component: HomeCompact.homeCompact },
-      { id: "narrow", when: { maxWidth: 519 }, component: HomeNarrow.homeNarrow },
+      { id: "compact", when: L.when("compact"), component: HomeCompact.homeCompact },
+      { id: "narrow", when: L.when("narrow"), component: HomeNarrow.homeNarrow },
     ],
   },
   data: {
@@ -67,9 +68,9 @@ var PAGES = {
     icon: "data",
     component: DataWide.dataWide,
     display: [
-      { id: "pad", when: { maxWidth: 899 }, component: DataPad.dataPad },
-      { id: "compact", when: { maxWidth: 759 }, component: DataCompact.dataCompact },
-      { id: "narrow", when: { maxWidth: 519 }, component: DataNarrow.dataNarrow },
+      { id: "pad", when: L.when("pad"), component: DataPad.dataPad },
+      { id: "compact", when: L.when("compact"), component: DataCompact.dataCompact },
+      { id: "narrow", when: L.when("narrow"), component: DataNarrow.dataNarrow },
     ],
   },
   queue: {
@@ -78,10 +79,10 @@ var PAGES = {
     icon: "queue",
     component: QueueWide.queueWide,
     display: [
-      { id: "pad", when: { maxWidth: 899 }, component: QueuePad.queuePad },
-      { id: "compact", when: { maxWidth: 759 }, component: QueueCompact.queueCompact },
-      { id: "narrow", when: { maxWidth: 519 }, component: QueueNarrow.queueNarrow },
-      { id: "short", when: { maxHeight: 560 }, component: QueueShort.queueShort },
+      { id: "pad", when: L.when("pad"), component: QueuePad.queuePad },
+      { id: "compact", when: L.when("compact"), component: QueueCompact.queueCompact },
+      { id: "narrow", when: L.when("narrow"), component: QueueNarrow.queueNarrow },
+      { id: "short", when: L.when("short"), component: QueueShort.queueShort },
     ],
   },
   config: {
@@ -90,9 +91,9 @@ var PAGES = {
     icon: "config",
     component: SettingsWide.settingsWide,
     display: [
-      { id: "pad", when: { maxWidth: 899 }, component: SettingsPad.settingsPad },
-      { id: "compact", when: { maxWidth: 759 }, component: SettingsCompact.settingsCompact },
-      { id: "narrow", when: { maxWidth: 519 }, component: SettingsNarrow.settingsNarrow },
+      { id: "pad", when: L.when("pad"), component: SettingsPad.settingsPad },
+      { id: "compact", when: L.when("compact"), component: SettingsCompact.settingsCompact },
+      { id: "narrow", when: L.when("narrow"), component: SettingsNarrow.settingsNarrow },
     ],
   },
   theme: {
@@ -101,8 +102,8 @@ var PAGES = {
     icon: "theme",
     component: ThemeWide.themeWide,
     display: [
-      { id: "compact", when: { maxWidth: 899 }, component: ThemeCompact.themeCompact },
-      { id: "narrow", when: { maxWidth: 519 }, component: ThemeNarrow.themeNarrow },
+      { id: "compact", when: L.when("pad"), component: ThemeCompact.themeCompact },
+      { id: "narrow", when: L.when("narrow"), component: ThemeNarrow.themeNarrow },
     ],
   },
   account: {
@@ -111,8 +112,8 @@ var PAGES = {
     icon: "account",
     component: AccountWide.accountWide,
     display: [
-      { id: "compact", when: { maxWidth: 759 }, component: AccountCompact.accountCompact },
-      { id: "narrow", when: { maxWidth: 519 }, component: AccountNarrow.accountNarrow },
+      { id: "compact", when: L.when("compact"), component: AccountCompact.accountCompact },
+      { id: "narrow", when: L.when("narrow"), component: AccountNarrow.accountNarrow },
     ],
   },
   action: {
@@ -121,8 +122,8 @@ var PAGES = {
     icon: "actions",
     component: ActionShells.actionWide,
     display: [
-      { id: "compact", when: { maxWidth: 759 }, component: ActionShells.actionCompact },
-      { id: "narrow", when: { maxWidth: 519 }, component: ActionShells.actionNarrow },
+      { id: "compact", when: L.when("compact"), component: ActionShells.actionCompact },
+      { id: "narrow", when: L.when("narrow"), component: ActionShells.actionNarrow },
     ],
   },
   views: {
@@ -131,9 +132,9 @@ var PAGES = {
     icon: "views",
     component: ViewsWide.viewsWide,
     display: [
-      { id: "pad", when: { maxWidth: 899 }, component: ViewsPad.viewsPad },
-      { id: "compact", when: { maxWidth: 759 }, component: ViewsCompact.viewsCompact },
-      { id: "narrow", when: { maxWidth: 519 }, component: ViewsNarrow.viewsNarrow },
+      { id: "pad", when: L.when("pad"), component: ViewsPad.viewsPad },
+      { id: "compact", when: L.when("compact"), component: ViewsCompact.viewsCompact },
+      { id: "narrow", when: L.when("narrow"), component: ViewsNarrow.viewsNarrow },
     ],
   },
 };
@@ -152,16 +153,16 @@ var PANEL_VARIANTS = {
     id: "actions",
     component: ActionsWide.actionsWide,
     display: [
-      { id: "compact", when: { maxWidth: 759 }, component: ActionsCompact.actionsCompact },
-      { id: "narrow", when: { maxWidth: 519 }, component: ActionsNarrow.actionsNarrow },
+      { id: "compact", when: L.when("compact"), component: ActionsCompact.actionsCompact },
+      { id: "narrow", when: L.when("narrow"), component: ActionsNarrow.actionsNarrow },
     ],
   },
   audit: {
     id: "audit",
     component: AuditWide.auditWide,
     display: [
-      { id: "compact", when: { maxWidth: 759 }, component: AuditCompact.auditCompact },
-      { id: "narrow", when: { maxWidth: 519 }, component: AuditNarrow.auditNarrow },
+      { id: "compact", when: L.when("compact"), component: AuditCompact.auditCompact },
+      { id: "narrow", when: L.when("narrow"), component: AuditNarrow.auditNarrow },
     ],
   },
 };

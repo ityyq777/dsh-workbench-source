@@ -187,10 +187,17 @@ for (const file of addonFiles) {
       fail(head, "只有首页与插件显式接管能把底色改成只剩 base");
     }
   }
-  // 首页的开关是宿主自己的配置项，不再有第二个全局页面透明配置项（用户明确否决）
-  const items = readFileSync(join(root, "packages", "shell", "src", "actions", "host", "host-config-items.ts"), "utf8");
-  if (!items.includes('id: "ui.homeTransparent"')) fail("host-config-items.ts", "首页透明开关必须由宿主配置项管理");
-  if (items.includes("pageTransparent")) fail("host-config-items.ts", "不能再加第二个全局页面透明配置项");
+  // 首页的开关是宿主自己的配置项，不再有第二个全局页面透明配置项（用户明确否决）。
+  // 宿主配置项已按域拆成 actions/host/host-config-*.ts（门面只做装配），所以整组一起读：
+  // 断言语义不变——声明里必须有 ui.homeTransparent，且任何声明文件都不许出现第二个页面透明键。
+  const hostConfigDir = join(root, "packages", "shell", "src", "actions", "host");
+  const hostConfigSources = readdirSync(hostConfigDir)
+    .filter((name) => /^host-config-[\w-]+\.ts$/.test(name))
+    .sort()
+    .map((name) => readFileSync(join(hostConfigDir, name), "utf8"))
+    .join("\n");
+  if (!hostConfigSources.includes('id: "ui.homeTransparent"')) fail("actions/host/host-config-*.ts", "首页透明开关必须由宿主配置项管理");
+  if (hostConfigSources.includes("pageTransparent")) fail("actions/host/host-config-*.ts", "不能再加第二个全局页面透明配置项");
 }
 
 if (failures.length) {

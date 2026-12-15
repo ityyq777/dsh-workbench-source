@@ -1,5 +1,7 @@
 "use strict";
+var L = require("../../lib/density-layout.cjs");
 var ICONSET = require("./ui/icons.cjs");
+
 var GLYPHS = ICONSET.ICONS;
 
 // 凭据保险箱客户端：首页 / 凭据 / 凭据集组 / 设置 / 数据 / Action 六个视图。
@@ -103,24 +105,24 @@ var GLYPHS = ICONSET.ICONS;
         // 锁定态在每一档都用同一份整屏锁页，但放在各壳自己的分支里（不是壳内按宽度判断）。
         display: [
           { id: "wide", when: { minWidth: 900 }, component: StatusWideView },
-          { id: "compact", when: { maxWidth: 899 }, component: StatusCompactView },
-          { id: "narrow", when: { maxWidth: 519 }, component: StatusNarrowView },
+          { id: "compact", when: L.when("pad"), component: StatusCompactView },
+          { id: "narrow", when: L.when("narrow"), component: StatusNarrowView },
         ],
       },
       {
         id: "secrets", icon: tabIcon("key-round"), title: { zh: "凭据", en: "Secrets" }, component: SecretsView,
         display: [
-          { id: "mid", when: { maxWidth: 899 }, component: SecretsMidView },
-          { id: "compact", when: { maxWidth: 759 }, component: SecretsCompactView },
-          { id: "narrow", when: { maxWidth: 519 }, component: SecretsNarrowView },
+          { id: "mid", when: L.when("pad"), component: SecretsMidView },
+          { id: "compact", when: L.when("compact"), component: SecretsCompactView },
+          { id: "narrow", when: L.when("narrow"), component: SecretsNarrowView },
         ],
       },
       {
         id: "sets", icon: tabIcon("layers"), title: { zh: "凭据集", en: "Sets" }, component: SetsView,
         display: [
-          { id: "mid", when: { maxWidth: 899 }, component: SetsMidView },
-          { id: "compact", when: { maxWidth: 759 }, component: SetsCompactView },
-          { id: "narrow", when: { maxWidth: 519 }, component: SetsNarrowView },
+          { id: "mid", when: L.when("pad"), component: SetsMidView },
+          { id: "compact", when: L.when("compact"), component: SetsCompactView },
+          { id: "narrow", when: L.when("narrow"), component: SetsNarrowView },
         ],
       },
       {
@@ -128,8 +130,8 @@ var GLYPHS = ICONSET.ICONS;
         display: [
           // 组页只有两块真内容（列表 / 组明细），所以 520–899 合成一档两栏：
           // 再拆一档只是同一份版面换宽度，属于「为分档而分档」。
-          { id: "mid", when: { maxWidth: 899 }, component: GroupsMidView },
-          { id: "narrow", when: { maxWidth: 519 }, component: GroupsNarrowView },
+          { id: "mid", when: L.when("pad"), component: GroupsMidView },
+          { id: "narrow", when: L.when("narrow"), component: GroupsNarrowView },
         ],
       },
       { id: "config", icon: tabIcon("sliders-horizontal"), title: { zh: "设置", en: "Settings" }, component: ConfigView },

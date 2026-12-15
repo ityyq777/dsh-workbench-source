@@ -1,4 +1,6 @@
+
 // dsh-workbench-tasks 浏览器侧源码。构建：node scripts/build/build-addon-clients.mjs → lib/client.js
+var L = require("../../lib/density-layout.cjs").createLadder({ short: { maxHeight: 560 } });
 (function () {
   "use strict";
 
@@ -406,9 +408,9 @@ var tasksViewDeps = { React: React, statusInfo: statusInfo, stars: stars, pClass
         //   ≤899 → mid；≤759 → compact；≤519 → narrow；更宽回落 StatsWide。
         // 阈值只在这里出现一次；各壳内不读宽度，结构差异写在壳自己的类名上。
         display: [
-          { id: "mid", when: { maxWidth: 899 }, component: TasksStatsMidShell },
-          { id: "compact", when: { maxWidth: 759 }, component: TasksStatsCompactShell },
-          { id: "narrow", when: { maxWidth: 519 }, component: TasksStatsNarrowShell },
+          { id: "mid", when: L.when("pad"), component: TasksStatsMidShell },
+          { id: "compact", when: L.when("compact"), component: TasksStatsCompactShell },
+          { id: "narrow", when: L.when("narrow"), component: TasksStatsNarrowShell },
         ],
       },
       {
@@ -424,12 +426,12 @@ var tasksViewDeps = { React: React, statusInfo: statusInfo, stars: stars, pClass
         //   844×390 与 1280×520 → short；1280 及以上 → 不声明，回落 TasksWideView。
         // 阈值只在这里出现一次；各壳内不读宽度、不量容器，结构差异写在壳自己的类名上。
         display: [
-          { id: "pad", when: { any: [{ maxWidth: 899 }, { all: [{ pointer: "coarse" }, { minWidth: 900 }] }] }, component: TasksPadView },
+          { id: "pad", when: { any: [L.when("pad"), { all: [{ pointer: "coarse" }, { minWidth: 900 }] }] }, component: TasksPadView },
           // 宽度组按「同分后写者胜」降序书写：760–899 写 pad、520–759 写 compact、≤519 写 narrow，
           // 三档都命中时最窄的那条最后落笔，避免 390 宽被 759 的分组抢走。
-          { id: "compact", when: { maxWidth: 759 }, component: TasksCompactView },
-          { id: "narrow", when: { maxWidth: 519 }, component: TasksNarrowView },
-          { id: "short", when: { maxHeight: 560 }, component: TasksShortView },
+          { id: "compact", when: L.when("compact"), component: TasksCompactView },
+          { id: "narrow", when: L.when("narrow"), component: TasksNarrowView },
+          { id: "short", when: L.when("short"), component: TasksShortView },
         ],
       },
       // 时间线/工作区窄档（≤519）各有一个独立壳：宽档是两列/多列工作台，单列放不下两件事，
@@ -437,11 +439,11 @@ var tasksViewDeps = { React: React, statusInfo: statusInfo, stars: stars, pClass
       // （结构只差层叠，不另立壳），避免为「只改间距」造空壳。
       {
         id: "timeline", icon: tabIcon("timeline"), title: { zh: "时间线", en: "Timeline" }, component: TimelineView,
-        display: [{ id: "narrow", when: { maxWidth: 519 }, component: TimelineNarrowView }],
+        display: [{ id: "narrow", when: L.when("narrow"), component: TimelineNarrowView }],
       },
       {
         id: "workspace", icon: tabIcon("folder"), title: { zh: "工作区", en: "Workspaces" }, component: workspaceView.WorkspaceView,
-        display: [{ id: "narrow", when: { maxWidth: 519 }, component: WorkspaceNarrowView }],
+        display: [{ id: "narrow", when: L.when("narrow"), component: WorkspaceNarrowView }],
       },
     ],
   });

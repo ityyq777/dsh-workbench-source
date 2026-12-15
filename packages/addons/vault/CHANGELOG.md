@@ -1,7 +1,15 @@
 # 凭据保险箱插件 CHANGELOG
 
-> 包名：`dsh-workbench-vault`；当前版本：0.12.2（以 `package.json` 为准）。
+> 包名：`dsh-workbench-vault`；当前版本：0.12.4（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.12.4 — 2026-12-15
+
+- 后端域模块拆分（单文件红线）：`lib/domain/vault.js` 790 → 124 行，按职责拆成 `vault-lock.js`（锁定/解锁/改口令/重置）、`vault-secrets.js`（密钥增删改查、reveal、lease、集合读写、导入导出）、`vault-repair.js`（结构修补、AAD 修复、旧数据自愈）。三个工厂都由 `createVault` 注入 db/log/state 与所需端口，对外 20 个方法的名称、顺序与行为一字未改，锁与修复之间的晚绑定仍由 `createVault` 闭包注入，不引入静态循环依赖。
+
+## 0.12.3 — 2026-12-15
+
+- 密度断点改走共享阶梯 `packages/addons/lib/density-layout.cjs`：视图壳里的 `when: { maxWidth: 759 }` 之类手写数字换成 `L.when("compact")`，客户端源码里不再有断点字面量。此前 107 处字面量里同一个档位名在不同插件落在不同宽度上，写错既不报错也看不出来（那一档永不出现，或 390px 走了桌面版式）。
 
 ## 0.12.2 — 2026-12-15
 

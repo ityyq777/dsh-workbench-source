@@ -1,7 +1,21 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.46.1（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.46.3（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.46.3 — 2026-12-15
+
+- 拆掉 5 个超过单文件红线的宿主文件（均改写为「装配门面 + 按职责子模块」，行为与导出面不变）：
+  - `config/config-center.ts` 670 → 487 行，声明校验、取值强制、形状检查移入 `config/config-decl.ts`。
+  - `actions/host/host-config-items.ts` 820 → 138 行，按域拆成 `host-config-types.ts`、`host-config-decls-pages.ts`、`host-config-decls-store.ts`、`host-config-decls-cloud.ts`、`host-config-values.ts`，`hostConfigSchemaProperties()` 留在门面以免形成 import 环。
+  - `infra/network.ts` 818 → 10 行薄壳 + 新目录 `infra/network/`（11 个文件）：云请求、同步内核、hooks 与按路由族拆分的 handler 各归一处，`/workbench/api` 的注册顺序保持原样。
+  - `infra/automation/engine.ts` 793 → 583 行，清单子系统与统计移入 `infra/automation-engine/`（`infra/automation/` 已到单目录 12 个文件上限）。
+
+## 0.46.2 — 2026-12-15
+
+- 密度断点改走共享阶梯 `packages/addons/lib/density-layout.cjs`：视图壳里的 `when: { maxWidth: 759 }` 之类手写数字换成 `L.when("compact")`，客户端源码里不再有断点字面量。此前 107 处字面量里同一个档位名在不同插件落在不同宽度上，写错既不报错也看不出来（那一档永不出现，或 390px 走了桌面版式）。
+- 宿主内建页的变体表（`packages/shell/client/host/host-variants.cjs`）同步改用 `L.when(...)`；队列页的矮屏档用 `createLadder({ short: { maxHeight: 560 } })` 声明偏差。
+- 共享表新增 `density-layout` 模块并把 `VERSION` 从 3 升到 4（插件产物与宿主共享表必须同代）。
 
 ## 0.46.1 — 2026-12-15
 

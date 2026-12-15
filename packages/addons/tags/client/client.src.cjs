@@ -1,6 +1,7 @@
 // 标签插件客户端入口：注册「统计」「记录」两个视图与它们的尺寸变体。
 // 变体只声明结构差异，壳内不判断宽度；三档 + 宽档兜底的 component 全部互不相同。
 "use strict";
+var L = require("../../lib/density-layout.cjs");
 
 var React = require("react");
 var h = React.createElement;
@@ -32,9 +33,9 @@ host.registerAddon({
       title: { zh: "统计", en: "Stats" },
       component: TagsStatsWide,
       display: [
-        { id: "mid", when: { maxWidth: 899 }, component: TagsStatsMid },
-        { id: "compact", when: { maxWidth: 759 }, component: TagsStatsCompact },
-        { id: "narrow", when: { maxWidth: 519 }, component: TagsStatsNarrow },
+        { id: "mid", when: L.when("pad"), component: TagsStatsMid },
+        { id: "compact", when: L.when("compact"), component: TagsStatsCompact },
+        { id: "narrow", when: L.when("narrow"), component: TagsStatsNarrow },
       ],
     },
     {
@@ -43,9 +44,9 @@ host.registerAddon({
       title: { zh: "记录", en: "Records" },
       component: TagsRecordsWide,
       display: [
-        { id: "mid", when: { maxWidth: 899 }, component: TagsRecordsMid },
-        { id: "compact", when: { maxWidth: 759 }, component: TagsRecordsCompact },
-        { id: "narrow", when: { maxWidth: 519 }, component: TagsRecordsNarrow },
+        { id: "mid", when: L.when("pad"), component: TagsRecordsMid },
+        { id: "compact", when: L.when("compact"), component: TagsRecordsCompact },
+        { id: "narrow", when: L.when("narrow"), component: TagsRecordsNarrow },
       ],
     },
   ],

@@ -1,4 +1,6 @@
+
 "use strict";
+var L = require("../../lib/density-layout.cjs");
 var GLYPHS = require("./ui/icons.cjs").ICONS;
 
 (function () {
@@ -48,23 +50,23 @@ var GLYPHS = require("./ui/icons.cjs").ICONS;
     // 逆序会让 390 命中 mid。这里的数字是全仓唯一一份：样式侧不再出现 [data-wb-ltN] 的结构规则。
     { id: "messages", icon: tab("mail"), title: { zh: "邮件", en: "Messages" }, component: MessagesView,
       display: [
-        { id: "mid", when: { maxWidth: 899 }, component: MessagesMid },
-        { id: "compact", when: { maxWidth: 759 }, component: MessagesCompact },
-        { id: "narrow", when: { maxWidth: 519 }, component: MessagesNarrow },
+        { id: "mid", when: L.when("pad"), component: MessagesMid },
+        { id: "compact", when: L.when("compact"), component: MessagesCompact },
+        { id: "narrow", when: L.when("narrow"), component: MessagesNarrow },
       ] },
     // 写信：中档两栏变一栏，紧凑/窄档把编辑器推成整屏面板、主操作进屏底。
     { id: "compose", icon: tab("send"), title: { zh: "写信", en: "Compose" }, component: ComposeView,
       display: [
-        { id: "mid", when: { maxWidth: 899 }, component: ComposeMid },
-        { id: "compact", when: { maxWidth: 759 }, component: ComposeCompact },
-        { id: "narrow", when: { maxWidth: 519 }, component: ComposeNarrow },
+        { id: "mid", when: L.when("pad"), component: ComposeMid },
+        { id: "compact", when: L.when("compact"), component: ComposeCompact },
+        { id: "narrow", when: L.when("narrow"), component: ComposeNarrow },
       ] },
     {
       id: "accounts",
       icon: tab("users"),
       title: { zh: "账户", en: "Accounts" },
       display: [
-        { id: "narrow", when: { maxWidth: 519 }, component: AccountsNarrow },
+        { id: "narrow", when: L.when("narrow"), component: AccountsNarrow },
       ],
       component: gated(require("./views/accounts.cjs"), "账户"),
     },

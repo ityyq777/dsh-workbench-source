@@ -1,4 +1,6 @@
+
 "use strict";
+var L = require("../../lib/density-layout.cjs");
 var GLYPHS = require("./ui/icons.cjs").ICONS;
 
 (function () {
@@ -49,9 +51,9 @@ var GLYPHS = require("./ui/icons.cjs").ICONS;
         title: { zh: "日程", en: "Agenda" },
         component: EventsDesktop,
         display: [
-          { id: "wide", when: { maxWidth: 899 }, component: EventsWide },
-          { id: "compact", when: { maxWidth: 759 }, component: EventsCompact },
-          { id: "narrow", when: { maxWidth: 519 }, component: EventsNarrow },
+          { id: "wide", when: L.when("pad"), component: EventsWide },
+          { id: "compact", when: L.when("compact"), component: EventsCompact },
+          { id: "narrow", when: L.when("narrow"), component: EventsNarrow },
         ],
       },
       {
@@ -59,14 +61,14 @@ var GLYPHS = require("./ui/icons.cjs").ICONS;
         icon: tabIcon("grid"),
         title: { zh: "日历", en: "Calendars" },
         component: CalendarsDesktop,
-        display: [{ id: "narrow", when: { maxWidth: 759 }, component: CalendarsNarrow }],
+        display: [{ id: "narrow", when: L.when("compact"), component: CalendarsNarrow }],
       },
       {
         id: "config",
         icon: tabIcon("sliders"),
         title: { zh: "设置", en: "Settings" },
         component: ConfigDesktop,
-        display: [{ id: "narrow", when: { maxWidth: 759 }, component: ConfigNarrow }],
+        display: [{ id: "narrow", when: L.when("compact"), component: ConfigNarrow }],
       },
     ],
   });

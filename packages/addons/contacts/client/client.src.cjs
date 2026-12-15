@@ -1,4 +1,6 @@
+
 "use strict";
+var L = require("../../lib/density-layout.cjs");
 var GLYPHS = require("./ui/icons.cjs").ICONS;
 
 // 联系人客户端：联系人 / 分组 / 导入导出 / 设置 / 数据 / Action 六个视图。
@@ -54,9 +56,9 @@ var GLYPHS = require("./ui/icons.cjs").ICONS;
         // 一个尺寸段一个变体；同组谓词从宽到窄，最窄档写最后。
         component: ContactsWide,
         display: [
-          { id: "mid", when: { maxWidth: 899 }, component: ContactsMid },
-          { id: "compact", when: { maxWidth: 759 }, component: ContactsCompact },
-          { id: "narrow", when: { maxWidth: 519 }, component: ContactsNarrow },
+          { id: "mid", when: L.when("pad"), component: ContactsMid },
+          { id: "compact", when: L.when("compact"), component: ContactsCompact },
+          { id: "narrow", when: L.when("narrow"), component: ContactsNarrow },
         ],
       },
       {
@@ -65,9 +67,9 @@ var GLYPHS = require("./ui/icons.cjs").ICONS;
         title: { zh: "分组", en: "Groups" },
         component: GroupsWide,
         display: [
-          { id: "mid", when: { maxWidth: 899 }, component: GroupsMid },
-          { id: "compact", when: { maxWidth: 759 }, component: GroupsCompact },
-          { id: "narrow", when: { maxWidth: 519 }, component: GroupsNarrow },
+          { id: "mid", when: L.when("pad"), component: GroupsMid },
+          { id: "compact", when: L.when("compact"), component: GroupsCompact },
+          { id: "narrow", when: L.when("narrow"), component: GroupsNarrow },
         ],
       },
       {
@@ -75,14 +77,14 @@ var GLYPHS = require("./ui/icons.cjs").ICONS;
         icon: tabIcon("upload"),
         title: { zh: "导入导出", en: "Import / Export" },
         component: ImportWide,
-        display: [{ id: "narrow", when: { maxWidth: 759 }, component: ImportNarrow }],
+        display: [{ id: "narrow", when: L.when("compact"), component: ImportNarrow }],
       },
       {
         id: "config",
         icon: tabIcon("sliders"),
         title: { zh: "设置", en: "Settings" },
         component: ConfigWide,
-        display: [{ id: "narrow", when: { maxWidth: 759 }, component: ConfigNarrow }],
+        display: [{ id: "narrow", when: L.when("compact"), component: ConfigNarrow }],
       },
     ],
   });

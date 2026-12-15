@@ -16,6 +16,13 @@ import { createReact, loadCjs } from '../../shared/data-ui-harness.mjs';
 const ROOT = new URL('../../..', import.meta.url).pathname;
 const TASKS = join(ROOT, 'packages/addons/tasks/client');
 const engine = loadCjs(join(ROOT, 'packages/addons/lib/display-variants.cjs'));
+// 断点数字只写在共享阶梯模块里，client.src.cjs 里的 when: L.when("pad") 要在同一份实现上求值。
+const ladderModule = loadCjs(join(ROOT, 'packages/addons/lib/density-layout.cjs'));
+/** 按入口里真实声明的那一行 createLadder(...) 建阶梯：域偏差与运行时同一份，测试不再抄数字。 */
+function ladderOf(source) {
+  const declared = source.match(/\.createLadder\((\{[\s\S]*?\})\);/);
+  return declared ? ladderModule.createLadder(new Function('return (' + declared[1] + ');')()) : ladderModule.createLadder();
+}
 
 function findAll(node, test, out = []) {
   if (!node || typeof node === 'string' || typeof node === 'number') return out;
@@ -57,7 +64,7 @@ function displayOf(source, viewId) {
   }
   return items.map((item) => ({
     id: item.match(/id: "([^"]+)"/)[1],
-    when: eval('(' + item.match(/when: ([\s\S]*),\s*component:/)[1].trim() + ')'),
+    when: new Function('L', 'return (' + item.match(/when: ([\s\S]*),\s*component:/)[1].trim() + ');')(ladderOf(source)),
     componentName: item.match(/component: (\w+)/)[1],
     component: function variantPlaceholder() {},
   }));
@@ -89,7 +96,7 @@ for (const v of variants) assert.ok(hit.has(v.id), '每条声明都要有设备�
 // timeline/workspace 也各补了 ≤519 的独立窄壳（宽档是两列/多列，压不成一列）。
 for (const id of ['timeline', 'workspace']) {
   const block = clientSrc.slice(clientSrc.indexOf('id: "' + id + '"'), clientSrc.indexOf('id: "' + id + '"') + 1200);
-  assert.match(block, /display: \[\{ id: "narrow", when: \{ maxWidth: 519 \}, component: (\w+) \}\]/, id + ' 应声明窄档变体');
+  assert.match(block, /display: \[\{ id: "narrow", when: L\.when\("narrow"\), component: (\w+) \}\]/, id + ' 应声明窄档变体');
   const name = block.match(/component: (\w+) \}\]/)[1];
   assert.match(clientSrc, new RegExp('var ' + name + ' = require\\('), id + ' 窄壳要在入口里真的定义：' + name);
 }

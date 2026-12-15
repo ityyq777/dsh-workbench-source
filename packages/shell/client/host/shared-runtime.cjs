@@ -34,6 +34,7 @@ var MODULES = {
   "description":               require("../../../addons/lib/description.cjs"),
   "disclosure":                require("../../../addons/lib/disclosure.cjs"),
   "disclosure-styles":         require("../../../addons/lib/disclosure-styles.cjs"),
+  "density-layout":            require("../../../addons/lib/density-layout.cjs"),
   "display-variants":          require("../../../addons/lib/display-variants.cjs"),
   "dropdown-select":           require("../../../addons/lib/dropdown-select.cjs"),
   "filter-checklist":          require("../../../addons/lib/filter-checklist.cjs"),
@@ -67,7 +68,7 @@ var MODULES = {
 
 // 表版本：以后某个共享模块改了导出形状（不是加字段，是换形状），就在这里 +1，
 // 老的插件产物拿到不匹配的版本时显式报错，而不是在某个视图里悄悄崩。
-var VERSION = 3;
+var VERSION = 4;
 
 function install() {
   var modules = {};

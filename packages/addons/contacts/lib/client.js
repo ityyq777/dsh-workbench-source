@@ -39,6 +39,22 @@ var __copyProps = (to, from, except, desc) => {
 };
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
+// wb-shared:density-layout
+var require_density_layout = __commonJS({
+  "wb-shared:density-layout"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：density-layout 无法加载");
+    if (t.version !== 4) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "density-layout")) {
+      throw new Error("[wb-shared] 宿主共享表缺少模块 density-layout，表版本 " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["density-layout"];
+  }
+});
+
 // packages/addons/lib/icon-label.cjs
 var require_icon_label = __commonJS({
   "packages/addons/lib/icon-label.cjs"(exports2, module2) {
@@ -910,8 +926,8 @@ var require_client_base_styles = __commonJS({
   "wb-shared:client-base-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：client-base-styles 无法加载");
-    if (t.version !== 3) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
+    if (t.version !== 4) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "client-base-styles")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 client-base-styles，表版本 " + (t.version || "?"));
@@ -926,8 +942,8 @@ var require_panel_host = __commonJS({
   "wb-shared:panel-host"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：panel-host 无法加载");
-    if (t.version !== 3) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
+    if (t.version !== 4) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "panel-host")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 panel-host，表版本 " + (t.version || "?"));
@@ -942,8 +958,8 @@ var require_sticky_bar = __commonJS({
   "wb-shared:sticky-bar"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：sticky-bar 无法加载");
-    if (t.version !== 3) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
+    if (t.version !== 4) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "sticky-bar")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 sticky-bar，表版本 " + (t.version || "?"));
@@ -958,8 +974,8 @@ var require_scroll_strip = __commonJS({
   "wb-shared:scroll-strip"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：scroll-strip 无法加载");
-    if (t.version !== 3) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
+    if (t.version !== 4) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "scroll-strip")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 scroll-strip，表版本 " + (t.version || "?"));
@@ -1116,8 +1132,8 @@ var require_card_list = __commonJS({
   "wb-shared:card-list"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：card-list 无法加载");
-    if (t.version !== 3) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
+    if (t.version !== 4) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "card-list")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 card-list，表版本 " + (t.version || "?"));
@@ -1361,8 +1377,8 @@ var require_client_common = __commonJS({
   "wb-shared:client-common"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：client-common 无法加载");
-    if (t.version !== 3) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
+    if (t.version !== 4) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "client-common")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 client-common，表版本 " + (t.version || "?"));
@@ -1724,8 +1740,8 @@ var require_quick_menu = __commonJS({
   "wb-shared:quick-menu"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：quick-menu 无法加载");
-    if (t.version !== 3) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
+    if (t.version !== 4) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "quick-menu")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 quick-menu，表版本 " + (t.version || "?"));
@@ -1740,8 +1756,8 @@ var require_clipboard = __commonJS({
   "wb-shared:clipboard"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：clipboard 无法加载");
-    if (t.version !== 3) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
+    if (t.version !== 4) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "clipboard")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 clipboard，表版本 " + (t.version || "?"));
@@ -1917,7 +1933,7 @@ var require_parts = __commonJS({
         selectedOne: "1 selected"
       }
     };
-    function L(lang, key, vars) {
+    function L2(lang, key, vars) {
       var pack = TEXT[lang === "en" ? "en" : "zh"] || TEXT.zh;
       var text = pack[key] || TEXT.zh[key] || key;
       if (vars) {
@@ -1947,7 +1963,7 @@ var require_parts = __commonJS({
       var email = primaryEmail(row);
       if (phone) return phone.value;
       if (email) return email.value;
-      return L(lang, "noPhone");
+      return L2(lang, "noPhone");
     }
     function initials(name) {
       var text = String(name || "").trim();
@@ -1967,9 +1983,9 @@ var require_parts = __commonJS({
     }
     function copyTo(store, text, lang) {
       Promise.resolve(clipboard.copyText(String(text || ""))).then(function(ok) {
-        store.toast(ok ? L(lang, "copied") : L(lang, "copyFail"));
+        store.toast(ok ? L2(lang, "copied") : L2(lang, "copyFail"));
       }).catch(function() {
-        store.toast(L(lang, "copyFail"));
+        store.toast(L2(lang, "copyFail"));
       });
     }
     function ContactCard(props) {
@@ -1979,7 +1995,7 @@ var require_parts = __commonJS({
       var picked = props.picked;
       var phone = primaryPhone(row);
       var email = primaryEmail(row);
-      var line = phone ? phone.value : email ? email.value : L(lang, "noPhone");
+      var line = phone ? phone.value : email ? email.value : L2(lang, "noPhone");
       var actions = [];
       if (!selecting) {
         if (phone) {
@@ -1987,8 +2003,8 @@ var require_parts = __commonJS({
             key: "call",
             className: "wbct-rowact",
             href: telHref(phone.value),
-            "aria-label": L(lang, "call") + " " + row.name,
-            title: L(lang, "call"),
+            "aria-label": L2(lang, "call") + " " + row.name,
+            title: L2(lang, "call"),
             onClick: function(e) {
               if (e && e.stopPropagation) e.stopPropagation();
             }
@@ -1999,8 +2015,8 @@ var require_parts = __commonJS({
             key: "copy",
             type: "button",
             className: "wbct-rowact",
-            "aria-label": L(lang, "copy") + " " + (phone || email).value,
-            title: L(lang, "copy"),
+            "aria-label": L2(lang, "copy") + " " + (phone || email).value,
+            title: L2(lang, "copy"),
             onClick: function(e) {
               if (e && e.stopPropagation) e.stopPropagation();
               copyTo(props.store, (phone || email).value, lang);
@@ -2014,7 +2030,7 @@ var require_parts = __commonJS({
       return h(Card, {
         h,
         density: props.density || "D2",
-        title: row.name || L(lang, "noName"),
+        title: row.name || L2(lang, "noName"),
         meta: [row.org || row.title ? [row.org, row.title].filter(Boolean).join(" · ") : ""].filter(Boolean),
         badges,
         body: h("div", { className: "wbct-contact-line" }, line),
@@ -2036,7 +2052,7 @@ var require_parts = __commonJS({
           className: "wbct-actbtn",
           "data-primary": "true",
           href: telHref(phone.value)
-        }, h(Icon2, { name: "phone", size: 16 }), L(lang, "call")));
+        }, h(Icon2, { name: "phone", size: 16 }), L2(lang, "call")));
         acts.push(h("button", {
           key: "copyPhone",
           type: "button",
@@ -2044,7 +2060,7 @@ var require_parts = __commonJS({
           onClick: function() {
             copyTo(store, phone.value, lang);
           }
-        }, h(Icon2, { name: "copy", size: 16 }), L(lang, "copyPhone")));
+        }, h(Icon2, { name: "copy", size: 16 }), L2(lang, "copyPhone")));
       }
       if (email) {
         acts.push(h("a", {
@@ -2052,7 +2068,7 @@ var require_parts = __commonJS({
           className: "wbct-actbtn",
           "data-primary": phone ? "false" : "true",
           href: mailHref(email.value)
-        }, h(Icon2, { name: "mail", size: 16 }), L(lang, "mail")));
+        }, h(Icon2, { name: "mail", size: 16 }), L2(lang, "mail")));
         acts.push(h("button", {
           key: "copyEmail",
           type: "button",
@@ -2060,12 +2076,12 @@ var require_parts = __commonJS({
           onClick: function() {
             copyTo(store, email.value, lang);
           }
-        }, h(Icon2, { name: "copy", size: 16 }), L(lang, "copyEmail")));
+        }, h(Icon2, { name: "copy", size: 16 }), L2(lang, "copyEmail")));
       }
       if (!acts.length) {
-        return h("p", { className: "wbct-note" }, L(lang, "noPhone"));
+        return h("p", { className: "wbct-note" }, L2(lang, "noPhone"));
       }
-      return h("div", { className: "wbct-acts", role: "group", "aria-label": L(lang, "fields") }, acts);
+      return h("div", { className: "wbct-acts", role: "group", "aria-label": L2(lang, "fields") }, acts);
     }
     function FieldRow(props) {
       var f = props.field;
@@ -2073,7 +2089,7 @@ var require_parts = __commonJS({
       var store = props.store;
       var isPhone = f.kind === "phone";
       var isEmail = f.kind === "email";
-      var kindLabel = isPhone ? L(lang, "phone") : isEmail ? L(lang, "email") : f.kind === "url" ? "URL" : f.label || L(lang, "other");
+      var kindLabel = isPhone ? L2(lang, "phone") : isEmail ? L2(lang, "email") : f.kind === "url" ? "URL" : f.label || L2(lang, "other");
       var main;
       if (isPhone || isEmail) {
         main = h(
@@ -2102,8 +2118,8 @@ var require_parts = __commonJS({
       return h("div", { className: "wbct-fieldrow" }, h(Icon2, { name: isPhone ? "phone" : isEmail ? "mail" : "copy", size: 15 }), main, h("button", {
         type: "button",
         className: "wbct-rowact",
-        "aria-label": L(lang, "copy") + " " + kindLabel,
-        title: L(lang, "copy"),
+        "aria-label": L2(lang, "copy") + " " + kindLabel,
+        title: L2(lang, "copy"),
         onClick: function() {
           copyTo(store, f.value, lang);
         }
@@ -2121,7 +2137,7 @@ var require_parts = __commonJS({
       var busy = React.useState(false);
       var err = React.useState("");
       if (!row) {
-        return h(statePanel.StatePanel, { h, kind: "empty", prefix: "wbct", title: L(lang, "empty"), description: L(lang, "emptyHint") });
+        return h(statePanel.StatePanel, { h, kind: "empty", prefix: "wbct", title: L2(lang, "empty"), description: L2(lang, "emptyHint") });
       }
       var groups = groupNames(row);
       function doRemove() {
@@ -2149,41 +2165,41 @@ var require_parts = __commonJS({
             h(
               "div",
               { className: "wbct-hero-main" },
-              h("h2", { className: "wbct-hero-name" }, row.name || L(lang, "noName")),
-              h("p", { className: "wbct-hero-sub" }, [row.org, row.title].filter(Boolean).join(" · ") || L(lang, "noPhone"))
+              h("h2", { className: "wbct-hero-name" }, row.name || L2(lang, "noName")),
+              h("p", { className: "wbct-hero-sub" }, [row.org, row.title].filter(Boolean).join(" · ") || L2(lang, "noPhone"))
             )
           ),
           h(ActionArea, { row, lang, store }),
           h(
             "section",
-            { className: "wbct-section", "aria-label": L(lang, "fields") },
-            h("h3", null, L(lang, "fields")),
+            { className: "wbct-section", "aria-label": L2(lang, "fields") },
+            h("h3", null, L2(lang, "fields")),
             (row.fields || []).length ? h("div", { className: props.twoCol ? "wbct-fields-two" : null }, row.fields.map(function(f) {
               return h(FieldRow, { key: f.id, field: f, lang, store });
-            })) : h("p", { className: "wbct-note" }, L(lang, "noPhone"))
+            })) : h("p", { className: "wbct-note" }, L2(lang, "noPhone"))
           ),
           h(
             "section",
-            { className: "wbct-section", "aria-label": L(lang, "info") },
-            h("h3", null, L(lang, "info")),
-            h(InfoRow, { label: L(lang, "organization"), value: row.org }),
-            h(InfoRow, { label: L(lang, "jobTitle"), value: row.title }),
-            h(InfoRow, { label: L(lang, "birthday"), value: row.birthday }),
-            groups.length ? h(InfoRow, { label: L(lang, "groupsLabel"), value: groups.join("、") }) : null,
-            h(InfoRow, { label: L(lang, "note"), value: row.note })
+            { className: "wbct-section", "aria-label": L2(lang, "info") },
+            h("h3", null, L2(lang, "info")),
+            h(InfoRow, { label: L2(lang, "organization"), value: row.org }),
+            h(InfoRow, { label: L2(lang, "jobTitle"), value: row.title }),
+            h(InfoRow, { label: L2(lang, "birthday"), value: row.birthday }),
+            groups.length ? h(InfoRow, { label: L2(lang, "groupsLabel"), value: groups.join("、") }) : null,
+            h(InfoRow, { label: L2(lang, "note"), value: row.note })
           ),
           confirm[0] ? h(
             "div",
-            { className: "wbct-confirm", role: "alertdialog", "aria-label": L(lang, "remove") },
-            h("p", null, L(lang, "deleteConfirm")),
+            { className: "wbct-confirm", role: "alertdialog", "aria-label": L2(lang, "remove") },
+            h("p", null, L2(lang, "deleteConfirm")),
             err[0] ? h("p", { className: "wbct-err" }, err[0]) : null,
             h(
               "div",
               { className: "wbct-detail-foot" },
               h(C.Btn, { h, onClick: function() {
                 confirm[1](false);
-              } }, L(lang, "cancel")),
-              h(C.Btn, { h, kind: "danger", disabled: busy[0], onClick: doRemove }, busy[0] ? L(lang, "saving") : L(lang, "confirm"))
+              } }, L2(lang, "cancel")),
+              h(C.Btn, { h, kind: "danger", disabled: busy[0], onClick: doRemove }, busy[0] ? L2(lang, "saving") : L2(lang, "confirm"))
             )
           ) : null
         ),
@@ -2192,10 +2208,10 @@ var require_parts = __commonJS({
           { className: "wbct-detail-foot" },
           h(C.Btn, { h, kind: "primary", onClick: function() {
             props.onEdit(row, props.close);
-          } }, L(lang, "edit")),
+          } }, L2(lang, "edit")),
           h(C.Btn, { h, kind: "danger", onClick: function() {
             confirm[1](true);
-          } }, L(lang, "remove"))
+          } }, L2(lang, "remove"))
         )
       );
     }
@@ -2210,10 +2226,10 @@ var require_parts = __commonJS({
       }
       var rows = box.rows || [];
       var body;
-      if (box.loading) body = h(statePanel.StatePanel, { h, kind: "skeleton", prefix: "wbct", label: L(lang, "loading") });
-      else if (box.error) body = h(statePanel.StatePanel, { h, kind: "error", prefix: "wbct", title: L(lang, "searchError"), description: box.error, onRetry: submit, actionLabel: L(lang, "retry") });
-      else if (!box.q) body = h(statePanel.StatePanel, { h, kind: "empty", prefix: "wbct", title: L(lang, "search"), description: L(lang, "searchEmpty") });
-      else if (!rows.length) body = h(statePanel.StatePanel, { h, kind: "empty", prefix: "wbct", title: L(lang, "searchNo"), description: L(lang, "searchPlaceholder") });
+      if (box.loading) body = h(statePanel.StatePanel, { h, kind: "skeleton", prefix: "wbct", label: L2(lang, "loading") });
+      else if (box.error) body = h(statePanel.StatePanel, { h, kind: "error", prefix: "wbct", title: L2(lang, "searchError"), description: box.error, onRetry: submit, actionLabel: L2(lang, "retry") });
+      else if (!box.q) body = h(statePanel.StatePanel, { h, kind: "empty", prefix: "wbct", title: L2(lang, "search"), description: L2(lang, "searchEmpty") });
+      else if (!rows.length) body = h(statePanel.StatePanel, { h, kind: "empty", prefix: "wbct", title: L2(lang, "searchNo"), description: L2(lang, "searchPlaceholder") });
       else {
         body = h("div", null, rows.map(function(hit) {
           return h(
@@ -2230,7 +2246,7 @@ var require_parts = __commonJS({
             h(
               "span",
               { className: "wbct-hit-main" },
-              h("span", { className: "wbct-hit-name" }, hit.name || L(lang, "noName")),
+              h("span", { className: "wbct-hit-name" }, hit.name || L2(lang, "noName")),
               hit.snippet ? h("span", { className: "wbct-hit-sub" }, hit.snippet) : null
             ),
             h(Icon2, { name: "chevron-right", size: 16 })
@@ -2246,14 +2262,14 @@ var require_parts = __commonJS({
           h("input", {
             type: "search",
             value: value[0],
-            placeholder: L(lang, "searchPlaceholder"),
-            "aria-label": L(lang, "searchPlaceholder"),
+            placeholder: L2(lang, "searchPlaceholder"),
+            "aria-label": L2(lang, "searchPlaceholder"),
             autoFocus: true,
             onChange: function(e) {
               value[1](e.target.value);
             }
           }),
-          h(C.Btn, { h, kind: "primary", type: "submit", onClick: submit }, L(lang, "search"))
+          h(C.Btn, { h, kind: "primary", type: "submit", onClick: submit }, L2(lang, "search"))
         ),
         h("div", { className: "wbct-scroll" }, body)
       );
@@ -2274,7 +2290,7 @@ var require_parts = __commonJS({
         }).then(function() {
           busy[1](false);
           name[1]("");
-          store.toast(L(lang, "create"));
+          store.toast(L2(lang, "create"));
         }).catch(function(e) {
           busy[1](false);
           err[1](C.errText(e));
@@ -2298,7 +2314,7 @@ var require_parts = __commonJS({
                 }
               },
               h("span", { className: "wbct-swatch", style: { background: "var(--wb-muted)" } }),
-              h("span", { className: "wbct-grow" }, h("b", null, L(lang, "all"))),
+              h("span", { className: "wbct-grow" }, h("b", null, L2(lang, "all"))),
               !store.state.groupId ? h(Icon2, { name: "check", size: 16 }) : null
             )
           ].concat(groups.map(function(g) {
@@ -2313,22 +2329,22 @@ var require_parts = __commonJS({
                 }
               },
               h("span", { className: "wbct-swatch", style: { background: g.color || "var(--wb-muted)" } }),
-              h("span", { className: "wbct-grow" }, h("b", null, g.name || L(lang, "unnamedGroup")), h("span", null, String(g.count || 0) + " 人")),
+              h("span", { className: "wbct-grow" }, h("b", null, g.name || L2(lang, "unnamedGroup")), h("span", null, String(g.count || 0) + " 人")),
               g.id === store.state.groupId ? h(Icon2, { name: "check", size: 16 }) : null
             );
           }))),
-          groups.length ? null : h("p", { className: "wbct-note" }, L(lang, "noGroups")),
+          groups.length ? null : h("p", { className: "wbct-note" }, L2(lang, "noGroups")),
           h(
             "div",
             { className: "wbct-section" },
-            h("h3", null, L(lang, "newGroup")),
+            h("h3", null, L2(lang, "newGroup")),
             h(
               "div",
               { className: "wbct-editrow" },
-              h("input", { value: name[0], placeholder: L(lang, "groupName"), "aria-label": L(lang, "groupName"), onChange: function(e) {
+              h("input", { value: name[0], placeholder: L2(lang, "groupName"), "aria-label": L2(lang, "groupName"), onChange: function(e) {
                 name[1](e.target.value);
               } }),
-              h(C.Btn, { h, kind: "primary", disabled: busy[0] || !String(name[0]).trim(), onClick: create }, L(lang, "create"))
+              h(C.Btn, { h, kind: "primary", disabled: busy[0] || !String(name[0]).trim(), onClick: create }, L2(lang, "create"))
             ),
             err[0] ? h("p", { className: "wbct-err" }, err[0]) : null
           )
@@ -2368,14 +2384,14 @@ var require_parts = __commonJS({
         content = h(
           "div",
           { className: "wbct-scroll" },
-          h("p", null, L(lang, "deletePickedConfirm", { n: count })),
+          h("p", null, L2(lang, "deletePickedConfirm", { n: count })),
           err[0] ? h("p", { className: "wbct-err" }, err[0]) : null
         );
       } else {
         content = h(
           "div",
           { className: "wbct-scroll" },
-          h("h3", { className: "wbct-rail-title" }, L(lang, "addToGroup")),
+          h("h3", { className: "wbct-rail-title" }, L2(lang, "addToGroup")),
           h("div", { className: "wbct-choice" }, groups.map(function(g) {
             return h(
               "button",
@@ -2383,32 +2399,32 @@ var require_parts = __commonJS({
                 add(g.id);
               } },
               h("span", { className: "wbct-swatch", style: { background: g.color || "var(--wb-muted)" } }),
-              h("span", { className: "wbct-grow" }, g.name || L(lang, "unnamedGroup"))
+              h("span", { className: "wbct-grow" }, g.name || L2(lang, "unnamedGroup"))
             );
           })),
-          groups.length ? null : h("p", { className: "wbct-note" }, L(lang, "noGroups")),
+          groups.length ? null : h("p", { className: "wbct-note" }, L2(lang, "noGroups")),
           err[0] ? h("p", { className: "wbct-err" }, err[0]) : null
         );
       }
       var actions = confirm[0] ? [
-        { key: "cancel", label: L(lang, "cancel"), onClick: function() {
+        { key: "cancel", label: L2(lang, "cancel"), onClick: function() {
           confirm[1](false);
         } },
-        { key: "delete", label: L(lang, "confirm"), tone: "danger", disabled: busy[0], onClick: remove }
-      ] : [{ key: "delete", label: L(lang, "deletePicked"), tone: "danger", disabled: busy[0], onClick: function() {
+        { key: "delete", label: L2(lang, "confirm"), tone: "danger", disabled: busy[0], onClick: remove }
+      ] : [{ key: "delete", label: L2(lang, "deletePicked"), tone: "danger", disabled: busy[0], onClick: function() {
         confirm[1](true);
       } }];
       return h("div", { className: "wbct-body" }, content, h(stickyBar.StickyBar, {
         h,
         React,
         flow: "inline",
-        label: L(lang, "selected", { n: count }),
+        label: L2(lang, "selected", { n: count }),
         actions
       }));
     }
     module2.exports = {
       TEXT,
-      L,
+      L: L2,
       Icon: Icon2,
       ContactCard,
       ActionArea,
@@ -2435,8 +2451,8 @@ var require_dropdown_select = __commonJS({
   "wb-shared:dropdown-select"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：dropdown-select 无法加载");
-    if (t.version !== 3) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
+    if (t.version !== 4) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "dropdown-select")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 dropdown-select，表版本 " + (t.version || "?"));
@@ -2787,46 +2803,46 @@ var require_shell_common = __commonJS({
     var parts = require_parts();
     var panels = require_panels();
     var Icon2 = icons.Icon;
-    var L = parts.L;
+    var L2 = parts.L;
     function topActions(store, lang, event) {
       var rect = event && event.currentTarget && event.currentTarget.getBoundingClientRect ? event.currentTarget.getBoundingClientRect() : null;
       return [
-        { key: "search", icon: "search", label: L(lang, "search"), onClick: function() {
+        { key: "search", icon: "search", label: L2(lang, "search"), onClick: function() {
           panels.openSearch(store, lang);
         } },
-        { key: "groups", icon: "folder", label: L(lang, "groups"), pressed: Boolean(store.state.groupId), onClick: function() {
+        { key: "groups", icon: "folder", label: L2(lang, "groups"), pressed: Boolean(store.state.groupId), onClick: function() {
           panels.openGroups(store, lang);
         } },
-        { key: "add", icon: "user-plus", label: L(lang, "addContact"), onClick: function() {
+        { key: "add", icon: "user-plus", label: L2(lang, "addContact"), onClick: function() {
           panels.openEditor(store, null, lang);
         } },
-        { key: "select", icon: "check", label: L(lang, "select"), onClick: function() {
+        { key: "select", icon: "check", label: L2(lang, "select"), onClick: function() {
           store.beginSelect(null);
         } },
-        { key: "more", icon: "more-horizontal", label: L(lang, "more"), onClick: function(e) {
+        { key: "more", icon: "more-horizontal", label: L2(lang, "more"), onClick: function(e) {
           var box = e && e.currentTarget && e.currentTarget.getBoundingClientRect ? e.currentTarget.getBoundingClientRect() : rect;
           store.setMenu({
             x: box ? box.left : 0,
             y: box ? box.bottom : 0,
             anchorRect: box || null,
             items: [
-              { key: "search", label: L(lang, "search"), onSelect: function() {
+              { key: "search", label: L2(lang, "search"), onSelect: function() {
                 store.closeMenu();
                 panels.openSearch(store, lang);
               } },
-              { key: "groups", label: L(lang, "groups"), onSelect: function() {
+              { key: "groups", label: L2(lang, "groups"), onSelect: function() {
                 store.closeMenu();
                 panels.openGroups(store, lang);
               } },
-              { key: "add", label: L(lang, "addContact"), onSelect: function() {
+              { key: "add", label: L2(lang, "addContact"), onSelect: function() {
                 store.closeMenu();
                 panels.openEditor(store, null, lang);
               } },
-              { key: "select", label: L(lang, "select"), onSelect: function() {
+              { key: "select", label: L2(lang, "select"), onSelect: function() {
                 store.closeMenu();
                 store.beginSelect(null);
               } },
-              { key: "refresh", label: L(lang, "retry"), onSelect: function() {
+              { key: "refresh", label: L2(lang, "retry"), onSelect: function() {
                 store.closeMenu();
                 store.refresh();
               } }
@@ -2849,7 +2865,7 @@ var require_shell_common = __commonJS({
       return h(
         "header",
         { className: "wbct-bar" },
-        props.onBack ? h("button", { type: "button", className: "wbct-ico", "aria-label": L(lang, "back"), onClick: props.onBack }, h(Icon2, { name: "arrow-left", size: 18 })) : null,
+        props.onBack ? h("button", { type: "button", className: "wbct-ico", "aria-label": L2(lang, "back"), onClick: props.onBack }, h(Icon2, { name: "arrow-left", size: 18 })) : null,
         props.title ? h("h2", null, props.title) : null,
         h("span", { className: "wbct-grow" }),
         actions.map(function(action) {
@@ -2872,10 +2888,10 @@ var require_shell_common = __commonJS({
       return h(
         "div",
         { className: "wbct-sel-head" },
-        h("b", null, count ? L(lang, "selected", { n: count }) : L(lang, "select")),
+        h("b", null, count ? L2(lang, "selected", { n: count }) : L2(lang, "select")),
         h("span", { className: "wbct-grow" }),
-        h(C.Btn, { h, onClick: store.selectAll }, L(lang, "selectAll")),
-        h(C.Btn, { h, onClick: store.cancelSelect }, L(lang, "clear"))
+        h(C.Btn, { h, onClick: store.selectAll }, L2(lang, "selectAll")),
+        h(C.Btn, { h, onClick: store.cancelSelect }, L2(lang, "clear"))
       );
     }
     function ListBody(props) {
@@ -2891,19 +2907,19 @@ var require_shell_common = __commonJS({
       var offline = typeof navigator !== "undefined" && navigator.onLine === false;
       var body;
       if (st.loading && !st.rows.length) {
-        body = h(statePanel.StatePanel, { h, kind: "skeleton", prefix: "wbct", label: L(lang, "loading") });
+        body = h(statePanel.StatePanel, { h, kind: "skeleton", prefix: "wbct", label: L2(lang, "loading") });
       } else if (st.errorKind === "locked") {
-        body = h(statePanel.StatePanel, { h, kind: "locked", prefix: "wbct", title: L(lang, "locked"), description: st.error || L(lang, "lockedHint"), onAction: props.onSettings, actionLabel: L(lang, "open") });
+        body = h(statePanel.StatePanel, { h, kind: "locked", prefix: "wbct", title: L2(lang, "locked"), description: st.error || L2(lang, "lockedHint"), onAction: props.onSettings, actionLabel: L2(lang, "open") });
       } else if (st.error) {
-        body = h(statePanel.StatePanel, { h, kind: "error", prefix: "wbct", title: L(lang, "error"), description: st.error, onRetry: store.refresh, actionLabel: L(lang, "retry") });
+        body = h(statePanel.StatePanel, { h, kind: "error", prefix: "wbct", title: L2(lang, "error"), description: st.error, onRetry: store.refresh, actionLabel: L2(lang, "retry") });
       } else if (offline) {
-        body = h(statePanel.StatePanel, { h, kind: "offline", prefix: "wbct", title: L(lang, "offline"), description: L(lang, "emptyHint"), onRetry: store.refresh, actionLabel: L(lang, "retry") });
+        body = h(statePanel.StatePanel, { h, kind: "offline", prefix: "wbct", title: L2(lang, "offline"), description: L2(lang, "emptyHint"), onRetry: store.refresh, actionLabel: L2(lang, "retry") });
       } else if (!rows.length && st.groupId) {
-        body = h(statePanel.StatePanel, { h, kind: "empty", prefix: "wbct", title: L(lang, "emptyGroup"), description: L(lang, "emptyHint") });
+        body = h(statePanel.StatePanel, { h, kind: "empty", prefix: "wbct", title: L2(lang, "emptyGroup"), description: L2(lang, "emptyHint") });
       } else if (!rows.length) {
-        body = h(statePanel.StatePanel, { h, kind: "empty", prefix: "wbct", title: L(lang, "empty"), description: L(lang, "emptyHint"), onAction: function() {
+        body = h(statePanel.StatePanel, { h, kind: "empty", prefix: "wbct", title: L2(lang, "empty"), description: L2(lang, "emptyHint"), onAction: function() {
           panels.openEditor(store, null, lang);
-        }, actionLabel: L(lang, "addContact") });
+        }, actionLabel: L2(lang, "addContact") });
       } else {
         body = h(cardList.CardList, {
           h,
@@ -2949,7 +2965,7 @@ var require_shell_common = __commonJS({
       var lang = props.lang;
       var row = store.state.activeId ? store.rowById(store.state.activeId) : null;
       if (!row) {
-        return h("div", { className: "wbct-paneempty" }, h(statePanel.StatePanel, { h, kind: "empty", prefix: "wbct", title: L(lang, "contactsTitle"), description: L(lang, "pickHint") }));
+        return h("div", { className: "wbct-paneempty" }, h(statePanel.StatePanel, { h, kind: "empty", prefix: "wbct", title: L2(lang, "contactsTitle"), description: L2(lang, "pickHint") }));
       }
       return h(parts.DetailBody, {
         store,
@@ -4222,8 +4238,8 @@ var require_config_client = __commonJS({
   "wb-shared:config-client"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：config-client 无法加载");
-    if (t.version !== 3) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
+    if (t.version !== 4) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "config-client")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 config-client，表版本 " + (t.version || "?"));
@@ -4559,8 +4575,8 @@ var require_inject_styles = __commonJS({
   "wb-shared:inject-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：inject-styles 无法加载");
-    if (t.version !== 3) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
+    if (t.version !== 4) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "inject-styles")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 inject-styles，表版本 " + (t.version || "?"));
@@ -4571,6 +4587,7 @@ var require_inject_styles = __commonJS({
 });
 
 // packages/addons/contacts/client/client.src.cjs
+var L = require_density_layout();
 var GLYPHS = require_icons2().ICONS;
 (function() {
   var root = typeof window !== "undefined" ? window : null;
@@ -4619,7 +4636,7 @@ var GLYPHS = require_icons2().ICONS;
   ensureStyles();
   host.registerAddon({
     id: "wb-addon-contacts",
-    version: "0.3.2",
+    version: "0.3.3",
     icon: GLYPHS["users"],
     views: [
       {
@@ -4629,9 +4646,9 @@ var GLYPHS = require_icons2().ICONS;
         // 一个尺寸段一个变体；同组谓词从宽到窄，最窄档写最后。
         component: ContactsWide,
         display: [
-          { id: "mid", when: { maxWidth: 899 }, component: ContactsMid },
-          { id: "compact", when: { maxWidth: 759 }, component: ContactsCompact },
-          { id: "narrow", when: { maxWidth: 519 }, component: ContactsNarrow }
+          { id: "mid", when: L.when("pad"), component: ContactsMid },
+          { id: "compact", when: L.when("compact"), component: ContactsCompact },
+          { id: "narrow", when: L.when("narrow"), component: ContactsNarrow }
         ]
       },
       {
@@ -4640,9 +4657,9 @@ var GLYPHS = require_icons2().ICONS;
         title: { zh: "分组", en: "Groups" },
         component: GroupsWide,
         display: [
-          { id: "mid", when: { maxWidth: 899 }, component: GroupsMid },
-          { id: "compact", when: { maxWidth: 759 }, component: GroupsCompact },
-          { id: "narrow", when: { maxWidth: 519 }, component: GroupsNarrow }
+          { id: "mid", when: L.when("pad"), component: GroupsMid },
+          { id: "compact", when: L.when("compact"), component: GroupsCompact },
+          { id: "narrow", when: L.when("narrow"), component: GroupsNarrow }
         ]
       },
       {
@@ -4650,14 +4667,14 @@ var GLYPHS = require_icons2().ICONS;
         icon: tabIcon("upload"),
         title: { zh: "导入导出", en: "Import / Export" },
         component: ImportWide,
-        display: [{ id: "narrow", when: { maxWidth: 759 }, component: ImportNarrow }]
+        display: [{ id: "narrow", when: L.when("compact"), component: ImportNarrow }]
       },
       {
         id: "config",
         icon: tabIcon("sliders"),
         title: { zh: "设置", en: "Settings" },
         component: ConfigWide,
-        display: [{ id: "narrow", when: { maxWidth: 759 }, component: ConfigNarrow }]
+        display: [{ id: "narrow", when: L.when("compact"), component: ConfigNarrow }]
       }
     ]
   });

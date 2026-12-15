@@ -119,6 +119,88 @@ check("paint 把密度与指针同时写到视图容器与 <html>（弹层与顶
   assert.equal(html.dataset.wbDensity, "compact");
 });
 
+// ── 密度阶梯：断点数字只有一处 ───────────────────────────────────────────────
+// 视图壳自己不读宽度（裁决在 display-variants），但声明要写断点。断点写错不会报错：
+// 谓词只是永不命中（那一档永远不出现），或者命中过宽（390px 用了桌面版式），
+// 只能靠人肉在真机上才看出来。所以断点必须来自 packages/addons/lib/density-layout.cjs，
+// 源码里不再允许出现 `when: { maxWidth: 数字 }` 这种手写字面量。
+const ladder = require("../../../packages/addons/lib/density-layout.cjs");
+const fsMod = require("node:fs");
+const pathMod = require("node:path");
+const ROOT = pathMod.resolve(import.meta.dirname, "../../..");
+
+function clientSources() {
+  const out = [];
+  const walk = (dir) => {
+    if (!fsMod.existsSync(dir)) return;
+    for (const name of fsMod.readdirSync(dir)) {
+      const full = pathMod.join(dir, name);
+      const stat = fsMod.statSync(full);
+      if (stat.isDirectory()) {
+        if (name === "node_modules" || name === "lib") continue;
+        walk(full);
+      } else if (name.endsWith(".cjs")) out.push(full);
+    }
+  };
+  walk(pathMod.join(ROOT, "packages/shell/client"));
+  walk(pathMod.join(ROOT, "packages/addons"));
+  return out;
+}
+
+check("密度阶梯给出五档断点，宽档是兜底（无谓词）", () => {
+  assert.deepEqual(ladder.when("narrow"), { maxWidth: 519 });
+  assert.deepEqual(ladder.when("compact"), { maxWidth: 759 });
+  assert.deepEqual(ladder.when("pad"), { maxWidth: 899 });
+  assert.deepEqual(ladder.when("short"), { maxHeight: 420 });
+  assert.equal(ladder.when("wide"), null, "宽档是兜底档，壳写在 component 上，不进 display 数组");
+  assert.deepEqual(ladder.ordered(), ["pad", "compact", "narrow", "short"], "写 display 时必须宽 → 窄");
+});
+
+check("when() 返回新对象且未知档位显式报错", () => {
+  const a = ladder.when("narrow");
+  a.maxWidth = 1;
+  assert.equal(ladder.when("narrow").maxWidth, 519, "改返回值不能污染共享阶梯");
+  assert.throws(() => ladder.when("phone"), /未知密度档位/);
+});
+
+check("createLadder 允许按域偏离默认阶梯，且不影响其它调用方", () => {
+  const tall = ladder.createLadder({ short: { maxHeight: 560 } });
+  assert.deepEqual(tall.when("short"), { maxHeight: 560 });
+  assert.deepEqual(ladder.when("short"), { maxHeight: 420 }, "偏离只对该域生效");
+  assert.deepEqual(tall.when("narrow"), { maxWidth: 519 }, "未覆盖的档位沿用默认阶梯");
+});
+
+check("bandOf 与 display-variants 的裁决同序", () => {
+  assert.equal(ladder.bandOf({ width: 390, height: 844 }), "narrow");
+  assert.equal(ladder.bandOf({ width: 519, height: 844 }), "narrow");
+  assert.equal(ladder.bandOf({ width: 520, height: 844 }), "compact");
+  assert.equal(ladder.bandOf({ width: 759, height: 844 }), "compact");
+  assert.equal(ladder.bandOf({ width: 760, height: 844 }), "pad");
+  assert.equal(ladder.bandOf({ width: 899, height: 844 }), "pad");
+  assert.equal(ladder.bandOf({ width: 900, height: 844 }), "wide");
+  assert.equal(ladder.bandOf({ width: 1200, height: 420 }), "short", "矮屏优先按高度判");
+});
+
+check("客户端源码里不再有手写断点字面量（一律走 density-layout）", () => {
+  const files = clientSources();
+  assert.ok(files.length > 100, "客户端源码数量异常：" + files.length);
+  const bad = [];
+  for (const file of files) {
+    const text = fsMod.readFileSync(file, "utf8");
+    const hit = text.match(/when:\s*\{[^}]*max(?:Width|Height):\s*\d+/);
+    if (hit) bad.push(pathMod.relative(ROOT, file) + " → " + hit[0].replace(/\s+/g, " "));
+  }
+  assert.deepEqual(bad, [], "断点必须来自 density-layout.cjs 的 when()，不要手写数字");
+});
+
+check("共享表登记了 density-layout 且版本号已升（构建期会比对两边一致）", () => {
+  const runtime = fsMod.readFileSync(pathMod.join(ROOT, "packages/shell/client/host/shared-runtime.cjs"), "utf8");
+  assert.match(runtime, /"density-layout":\s*require\("\.\.\/\.\.\/\.\.\/addons\/lib\/density-layout\.cjs"\)/);
+  assert.match(runtime, /var VERSION = 4;/, "共享表加了模块必须升 VERSION，否则老产物不报错而是查表失败");
+  const build = fsMod.readFileSync(pathMod.join(ROOT, "scripts/build/build-addon-clients.mjs"), "utf8");
+  assert.match(build, /^ {2}"density-layout",$/m, "构建脚本的 SHARED_MODULES 必须与宿主共享表一致");
+});
+
 if (failures.length) {
   console.error("\n失败 " + failures.length + " 项");
   for (const item of failures) console.error("- " + item.name + ": " + (item.error && item.error.stack));
