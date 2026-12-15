@@ -1,7 +1,12 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.45.0（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.46.0（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.46.0 — 2026-12-15
+
+- 共享后端随宿主发布：`dist:shell` 把 `packages/addons/lib/backend/` 拷进 `lib/backend/`，新包声明 `./backend/*` 子路径导出。插件发布时的相对引用改写成 `dsh-workbench-host/backend/*.js`，插件包内不再各留一份副本（此前 13 个插件各带一份 `schema.js` / `lww.js`，装了两个不同时期的插件时这两份可能不是同一份实现）。
+- `stage-release` 不再复制共享后端，改为只改写引用，并在宿发包缺少 `lib/backend` 时直接中止；新增 `test-shared-backend` 按发布形态验证解析。
 
 ## 0.45.0 — 2026-12-15
 

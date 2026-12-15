@@ -1,10 +1,12 @@
 /** 日历域数据层。事件时间存 UTC 毫秒，另存 IANA 时区；RRULE 只存原文。 */
 import { defineTable, ensureTable } from "../../../lib/backend/schema.js";
+import { createDbCore, makeRowMapper } from "../../../lib/backend/db-core.js";
 
-let clock = () => Date.now();
-export function bindClock(fn) { clock = typeof fn === "function" ? fn : () => Date.now(); }
-export function now() { return clock(); }
-export function newId(prefix) { return prefix + "_" + now().toString(36) + Math.random().toString(36).slice(2, 8); }
+const core = createDbCore();
+/** 宿主注入同步时钟；未注入时退回本地单调时钟，同一毫秒内的两次写入不会撞 updated_at。 */
+export const bindClock = core.bindClock;
+export const now = core.now;
+export const newId = core.newId;
 
 const CALENDAR_TABLE = defineTable({
   name: "calendar",
@@ -88,8 +90,6 @@ export const SCHEMA_TABLES = [CALENDAR_TABLE, EVENT_TABLE, ATTENDEE_TABLE, REMIN
 export function ensureSchema(db) {
   for (const table of SCHEMA_TABLES) ensureTable(db, table);
 }
-export function calRow(r) { return r ? { id: r.id, name: r.name, color: r.color, tz: r.tz, createdAt: r.created_at, updatedAt: r.updated_at } : null; }
-export function eventRow(r) {
-  if (!r) return null;
-  return { id: r.id, calendarId: r.calendar_id, title: r.title, description: r.description, location: r.location, startAt: r.start_at, endAt: r.end_at, allDay: !!r.all_day, tz: r.tz, rrule: r.rrule, status: r.status, createdAt: r.created_at, updatedAt: r.updated_at };
-}
+/** 行映射由列声明生成：改列不用再改一遍映射。 */
+export const calRow = makeRowMapper(CALENDAR_TABLE, { omit: ["rev", "deleted_at"] });
+export const eventRow = makeRowMapper(EVENT_TABLE, { omit: ["rev", "deleted_at"], booleans: ["all_day"] });

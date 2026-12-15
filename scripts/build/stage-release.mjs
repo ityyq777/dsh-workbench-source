@@ -313,13 +313,15 @@ for (const [key, meta] of Object.entries(ADDON_META)) {
   const dir = join(out, "packages", key);
   copyDir(pkgDirs[key], dir);
   // 服务端共享代码（packages/addons/lib/backend/*）不在单个插件目录里，npm 包安装后
-  // ../../../lib/backend 会指到 node_modules/lib 而解析失败。发布时复制进 <插件>/lib/backend，
-  // 并把源码里的相对路径按文件真实深度改写成包内路径（插件入口在 lib/ 还是 lib/infra/
-  // 不一样，不能只压一层）；只有真正引用了共享代码的插件才复制。
-  const sharedBackend = join(addonsRoot, "lib", "backend");
-  if (existsSync(sharedBackend)) {
-    const files = walkModuleFiles(join(dir, "lib"));
-    if (rewriteSharedBackendImports(dir, files) > 0) copyDir(sharedBackend, join(dir, "lib", "backend"));
+  // ../../../lib/backend 会指到 node_modules/lib 而解析失败。它随宿主发布为
+  // dsh-workbench-host/backend/*.js（见 scripts/build/dist-shell.mjs），发布时只把源码里的
+  // 相对引用改写成这个子路径——插件包内不再留第二份副本，免得同一台机器上两个不同时期
+  // 发布的插件各带一份语义不同的 schema.js / lww.js。
+  if (rewriteSharedBackendImports(walkModuleFiles(join(dir, "lib")), HOST_NAME) > 0) {
+    // 宿主没跑 dist:shell 时 lib/backend 还不存在，发出去的插件会在加载时 ERR_MODULE_NOT_FOUND。
+    if (!existsSync(join(pkgDirs.host, "lib", "backend", "schema.js"))) {
+      throw new Error(`插件 ${key} 引用了共享后端，但 packages/shell-dist 里没有 lib/backend：先跑 pnpm dist:shell`);
+    }
   }
   // 发布包里出现解析不到的相对引用，装到用户机器上就是「加载时报 Cannot find module」。
   // 这里当场拦下，而不是等发版后从用户那里知道。

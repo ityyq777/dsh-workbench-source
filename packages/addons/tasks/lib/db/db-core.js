@@ -5,6 +5,7 @@
  */
 
 import { createTableSql, defineTable, ensureColumns, ensureTable, tableColumns, tableExists as sharedTableExists, hasColumn as sharedHasColumn } from "../../../lib/backend/schema.js";
+import { createDbCore, idOf as sharedIdOf } from "../../../lib/backend/db-core.js";
 import { TIMELINE_SCHEMA_TABLES } from "./timeline-schema.js";
 import { WORKSPACE_SCHEMA_TABLES } from "./workspace-schema.js";
 export { ensureColumns };
@@ -83,45 +84,12 @@ export const NODE_DDL = [createTableSql(NODE_TABLE_DEF)].concat(NODE_TABLE_DEF.i
 /** 任务模块全部表声明（含时间线、工作区），供结构审计读取。 */
 export const SCHEMA_TABLES = [TASK_TABLE_DEF, NODE_TABLE_DEF].concat(TIMELINE_SCHEMA_TABLES, WORKSPACE_SCHEMA_TABLES);
 
-let lastTs = 0;
-let clockNow = null;
-
+const core = createDbCore({ idKind: "uuidv7" });
 /** 宿主注入同步时钟；未注入时退回本地单调时钟。 */
-export function bindClock(fn) {
-  clockNow = typeof fn === "function" ? fn : null;
-}
-
-export function now() {
-  if (clockNow) return clockNow();
-  const t = Date.now();
-  if (t <= lastTs) {
-    lastTs += 1;
-    return lastTs;
-  }
-  lastTs = t;
-  return t;
-}
-
-export function newId() {
-  const bytes = new Uint8Array(16);
-  globalThis.crypto.getRandomValues(bytes);
-  let ts = Date.now();
-  for (let i = 5; i >= 0; i--) {
-    bytes[i] = ts % 256;
-    ts = Math.floor(ts / 256);
-  }
-  bytes[6] = (bytes[6] & 0x0f) | 0x70;
-  bytes[8] = (bytes[8] & 0x3f) | 0x80;
-  const hex = Array.from(bytes, function (b) {
-    return b.toString(16).padStart(2, "0");
-  }).join("");
-  return hex.slice(0, 8) + "-" + hex.slice(8, 12) + "-" + hex.slice(12, 16) + "-" + hex.slice(16, 20) + "-" + hex.slice(20);
-}
-
-export function idOf(v) {
-  if (v === undefined || v === null || v === "") return "";
-  return String(v);
-}
+export const bindClock = core.bindClock;
+export const now = core.now;
+export const newId = core.newId;
+export const idOf = sharedIdOf;
 
 export function todayStr() {
   const d = new Date();

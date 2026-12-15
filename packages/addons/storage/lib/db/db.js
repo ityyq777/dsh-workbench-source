@@ -1,18 +1,14 @@
 /** Storage owns its rows; tags owns tag and tag_mapping. */
-import { randomUUID } from "node:crypto";
 import { defineTable, ensureTable } from "../../../lib/backend/schema.js";
-export const newId = randomUUID;
-let clock = null,
-  last = 0;
-export function bindClock(fn) {
-  clock = fn;
-}
-export function now() {
-  return clock ? clock() : (last = Math.max(Date.now(), last + 1));
-}
-export function tableExists(db, name) {
-  return !!db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?").get(name);
-}
+import { createDbCore, tableExists as sharedTableExists, tx as sharedTx } from "../../../lib/backend/db-core.js";
+
+const core = createDbCore({ idKind: "uuidv7" });
+/** 宿主注入同步时钟；未注入时退回本地单调时钟。 */
+export const bindClock = core.bindClock;
+export const now = core.now;
+/** 主键改成 UUIDv7：与其它域同一形态，按时间有序，云端合并时可直接当排序键。 */
+export const newId = core.newId;
+export const tableExists = sharedTableExists;
 const STORAGE_TABLE = defineTable({
   name: "storage",
   columns: [
@@ -41,17 +37,8 @@ export const SCHEMA_TABLES = [STORAGE_TABLE];
 export function ensureSchema(db) {
   for (const table of SCHEMA_TABLES) ensureTable(db, table);
 }
-export function tx(db, fn) {
-  db.exec("BEGIN IMMEDIATE");
-  try {
-    const result = fn();
-    db.exec("COMMIT");
-    return result;
-  } catch (error) {
-    db.exec("ROLLBACK");
-    throw error;
-  }
-}
+/** 事务：顶层 BEGIN IMMEDIATE，已在事务里时退到 SAVEPOINT。 */
+export const tx = sharedTx;
 export function tagsOn(api) {
   const has = !!(api && api.caps && typeof api.caps.has === "function" && api.caps.has("wb-addon-tags"));
   return !!has && tableExists(api.db, "tag") && tableExists(api.db, "tag_mapping");

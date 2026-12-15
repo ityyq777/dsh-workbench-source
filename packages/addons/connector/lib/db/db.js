@@ -3,6 +3,7 @@
  * 详见 docs/specs/46-连接器与凭据保险箱方案.md 第 8 节。
  */
 import { createTableSql, defineTable, ensureTable } from "../../../lib/backend/schema.js";
+import { createDbCore, parseJson as sharedParseJson, tx as sharedTx } from "../../../lib/backend/db-core.js";
 
 const SOURCE_TABLE = defineTable({
   name: "connector_source",
@@ -92,53 +93,18 @@ export const CONNECTOR_DDL = SCHEMA_TABLES.flatMap(function (table) {
   return [createTableSql(table)].concat(table.indexes);
 });
 
-let clock = null;
-let last = 0;
-
-export function bindClock(fn) {
-  clock = typeof fn === "function" ? fn : null;
-}
-
-export function now() {
-  if (clock) return clock();
-  const t = Date.now();
-  last = t > last ? t : last + 1;
-  return last;
-}
-
-export function newId(prefix) {
-  let tail = "";
-  for (let i = 0; i < 10; i += 1) tail += Math.floor(Math.random() * 36).toString(36);
-  return String(prefix || "id") + "_" + now().toString(36) + "_" + tail;
-}
+const core = createDbCore();
+/** 宿主注入同步时钟；未注入时退回本地单调时钟，同一毫秒内的两次写入不会撞 updated_at。 */
+export const bindClock = core.bindClock;
+export const now = core.now;
+export const newId = core.newId;
 
 export function ensureSchema(db) {
   for (const table of SCHEMA_TABLES) ensureTable(db, table);
 }
 
-export function tx(db, fn) {
-  db.exec("BEGIN IMMEDIATE");
-  try {
-    const value = fn();
-    db.exec("COMMIT");
-    return value;
-  } catch (error) {
-    try {
-      db.exec("ROLLBACK");
-    } catch {
-      /* ignore */
-    }
-    throw error;
-  }
-}
-
-export function parseJson(raw, fallback) {
-  try {
-    return JSON.parse(String(raw));
-  } catch {
-    return fallback;
-  }
-}
+export const tx = sharedTx;
+export const parseJson = sharedParseJson;
 
 export function sourceRow(row, state) {
   return {

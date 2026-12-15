@@ -14,9 +14,16 @@ import {
   createTableSql,
   defineTable,
   ensureIndexes,
-  tableColumns,
   hasColumn as sharedHasColumn,
 } from "../../../lib/backend/schema.js";
+import {
+  columnNames as sharedColumnNames,
+  createDbCore,
+  formatTime as sharedFormatTime,
+  idOf as sharedIdOf,
+  tableExists as sharedTableExists,
+  tx as sharedTx,
+} from "../../../lib/backend/db-core.js";
 
 export const TAG_TABLE = "tag";
 export const MAPPING_TABLE = "tag_mapping";
@@ -75,99 +82,28 @@ export const TAG_INDEX_DDL = TAG_SCHEMA.flatMap(function (table) {
   return table.indexes;
 });
 
-let lastTs = 0;
-let clockNow = null;
-
+const core = createDbCore({ idKind: "uuidv7" });
 /** 宿主注入同步时钟；未注入时退回本地单调时钟。 */
-export function bindClock(fn) {
-  clockNow = typeof fn === "function" ? fn : null;
+export const bindClock = core.bindClock;
+export const now = core.now;
+export const newId = core.newId;
+export const idOf = sharedIdOf;
+export const tableExists = sharedTableExists;
+export const columnsOf = sharedColumnNames;
+/** 标签列表只显示到分钟。 */
+export function formatTime(ms) {
+  return sharedFormatTime(ms, { seconds: false });
 }
+export const tx = sharedTx;
 
-export function now() {
-  if (clockNow) return clockNow();
-  const t = Date.now();
-  if (t <= lastTs) {
-    lastTs += 1;
-    return lastTs;
-  }
-  lastTs = t;
-  return t;
-}
-
-export function newId() {
-  const bytes = new Uint8Array(16);
-  globalThis.crypto.getRandomValues(bytes);
-  let ts = Date.now();
-  for (let i = 5; i >= 0; i--) {
-    bytes[i] = ts % 256;
-    ts = Math.floor(ts / 256);
-  }
-  bytes[6] = (bytes[6] & 0x0f) | 0x70;
-  bytes[8] = (bytes[8] & 0x3f) | 0x80;
-  const hex = Array.from(bytes, function (b) {
-    return b.toString(16).padStart(2, "0");
-  }).join("");
-  return hex.slice(0, 8) + "-" + hex.slice(8, 12) + "-" + hex.slice(12, 16) + "-" + hex.slice(16, 20) + "-" + hex.slice(20);
-}
-
-export function idOf(v) {
-  if (v === undefined || v === null || v === "") return "";
-  return String(v);
-}
-
-export function tableExists(db, name) {
-  try {
-    return !!db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name=?").get(String(name));
-  } catch {
-    return false;
-  }
-}
-
+/** 表名/索引名进 DDL 前统一加引号：名字来自声明与 PRAGMA，不做转义会被特殊字符截断。 */
 function quoteIdent(name) {
   return '"' + String(name).replace(/"/g, '""') + '"';
 }
 
-export function columnsOf(db, name) {
-  return tableColumns(db, name).map(function (item) {
-    return item.name;
-  });
-}
-
+/** 列在不在：老库补列/迁移判断都走这里。 */
 export function hasColumn(db, table, column) {
   return sharedHasColumn(db, table, column);
-}
-
-export function tx(db, fn) {
-  db.exec("BEGIN IMMEDIATE");
-  try {
-    const result = fn();
-    db.exec("COMMIT");
-    return result;
-  } catch (e) {
-    try {
-      db.exec("ROLLBACK");
-    } catch {
-      /* ignore rollback failure */
-    }
-    throw e;
-  }
-}
-
-export function formatTime(ms) {
-  if (!ms) return "";
-  const d = new Date(Number(ms));
-  if (Number.isNaN(d.getTime())) return "";
-  return (
-    d.getFullYear() +
-    "-" +
-    String(d.getMonth() + 1).padStart(2, "0") +
-    "-" +
-    String(d.getDate()).padStart(2, "0") +
-    " " +
-    String(d.getHours()).padStart(2, "0") +
-    ":" +
-    String(d.getMinutes()).padStart(2, "0")
-  );
 }
 
 export function rowTag(row) {

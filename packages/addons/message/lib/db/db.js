@@ -7,6 +7,11 @@
  */
 
 import { createTableSql, defineTable, ensureTable } from "../../../lib/backend/schema.js";
+import {
+  createDbCore,
+  tableExists as sharedTableExists,
+  tx as sharedTx,
+} from "../../../lib/backend/db-core.js";
 
 export const MESSAGE_TABLE = "message";
 
@@ -41,51 +46,13 @@ export const SCHEMA_TABLES = [MESSAGE_TABLE_DEF];
 export const MESSAGE_DDL = [createTableSql(MESSAGE_TABLE_DEF)];
 export const MESSAGE_INDEX_DDL = MESSAGE_TABLE_DEF.indexes;
 
-let clockNow = null;
-let lastTs = 0;
-
+const core = createDbCore({ prefix: "msg" });
 /** 宿主注入同步时钟；未注入时退回本地单调时钟，保证同一毫秒内创建的多条消息有序。 */
-export function bindClock(fn) {
-  clockNow = typeof fn === "function" ? fn : null;
-}
-
-export function now() {
-  if (clockNow) return clockNow();
-  const t = Date.now();
-  lastTs = t > lastTs ? t : lastTs + 1;
-  return lastTs;
-}
-
-export function newId(prefix) {
-  const head = prefix || "msg";
-  let tail = "";
-  for (let i = 0; i < 8; i += 1) tail += Math.floor(Math.random() * 36).toString(36);
-  return head + "_" + now().toString(36) + "_" + tail;
-}
-
-export function tableExists(db, name) {
-  try {
-    return !!db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name=?").get(String(name));
-  } catch {
-    return false;
-  }
-}
-
-export function tx(db, fn) {
-  db.exec("BEGIN IMMEDIATE");
-  try {
-    const result = fn();
-    db.exec("COMMIT");
-    return result;
-  } catch (error) {
-    try {
-      db.exec("ROLLBACK");
-    } catch {
-      /* ignore rollback failure */
-    }
-    throw error;
-  }
-}
+export const bindClock = core.bindClock;
+export const now = core.now;
+export const newId = core.newId;
+export const tableExists = sharedTableExists;
+export const tx = sharedTx;
 
 /** 行 → 对外对象。时间统一用毫秒时间戳，由客户端本地化显示。 */
 export function rowMessage(row) {

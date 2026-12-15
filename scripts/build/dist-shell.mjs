@@ -30,6 +30,13 @@ for (const pkg of ["shell", "core", "sdk"]) {
   } });
 }
 
+// 共享后端（源码在 packages/addons/lib/backend）随宿主发布：插件发布后统一写成
+// `dsh-workbench-host/backend/*.js`，包内不再各留一份副本，版本跟着宿主走。
+// 与客户端 shared-runtime.cjs 的共享表对称：只有一份实现，失配由包版本暴露。
+cpSync(join(root, "packages", "addons", "lib", "backend"), join(out, "lib", "backend"), {
+  recursive: true,
+});
+
 function inlinePackages(dir) {
   for (const name of readdirSync(dir, { withFileTypes: true })) {
     const p = join(dir, name.name);

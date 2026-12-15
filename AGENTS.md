@@ -104,8 +104,14 @@
 - **注册表不导出共享助手**：`lib/index.js` 与 `lib/<域>.js` 只做注册与再导出，行级 IO、notices、
   幂等写下沉到 `lib/<域>/kernel.js`；跨域复用的后端代码放 `packages/addons/lib/backend/` 并用
   hooks 接收域差异。改完跑 `pnpm audit:cycles`（0 环）——`tasks.js↔task-query/task-bulk` 那两条
-  环就是这么来的。发布时共享后端由 `stage-release` 复制进插件包，新增共享模块必须在发布树里
+  环就是这么来的。共享后端**只随宿主发布一份**（`dsh-workbench-host/backend/*`，由 `dist:shell`
+  拷进宿发包），`stage-release` 只改写插件的相对引用、不再复制副本；新增共享模块必须在发布树里
   实测 `import()`。见 [`08-后端域模块与迁移.md`](docs/AGENTS规范/08-后端域模块与迁移.md)。
+- **数据层只用共享内核的时钟与主键**：各域 `lib/db/db.js` 的 `bindClock`/`now`/`newId`/`tx`/
+  `formatTime`/`tableExists` 一律来自 `packages/addons/lib/backend/db-core.js`，不要再抄一份。
+  时钟未注入时必须单调（同一毫秒两次写入不能得到相同 `updated_at`，否则 LWW 合并会让本机改动
+  静默输给远端）；行映射用 `makeRowMapper` 按 `defineTable` 的列声明生成，别再手写第二份
+  snake→camel。见 [`08-后端域模块与迁移.md`](docs/AGENTS规范/08-后端域模块与迁移.md)。
 - **结构迁移不依赖同步版本号**：`schema_version` 会被云同步写高，拿它门控「补列/建表」必然
   在某台设备上永不执行（保险箱缺 `vault_set_secret.note` 事故）。结构补齐靠 `PRAGMA` 形状探测、
   事务内幂等执行；入站更高版本用 `normalizeIncoming` 收口、只记录不采纳；`migrateV*` 只搬数据。
@@ -168,6 +174,6 @@
 | [`05-发布与插件市场.md`](docs/AGENTS规范/05-发布与插件市场.md)           | 版本升级、构建发布树、npm 发布、GitHub 镜像、市场收录 | 发版、更新市场条目时               |
 | [`06-仓库结构与cloud子模块.md`](docs/AGENTS规范/06-仓库结构与cloud子模块.md) | 宿主与 cloud 子模块的提交、构建、部署关系                        | 改云端代码、更新子模块时           |
 | [`07-客户端构建与共享运行时.md`](docs/AGENTS规范/07-客户端构建与共享运行时.md) | React 取法与 external、构建断言、产物字符集（中文不转义）、测试桩、共享层外置的可行边界、客户端查询层 | 改客户端构建、插件入口、产物可读性、查询层时 |
-| [`08-后端域模块与迁移.md`](docs/AGENTS规范/08-后端域模块与迁移.md)         | 注册表/kernel 边界、循环审计、共享后端发布复制、结构迁移形状探测与迁移守卫、备份导入列对齐、domain 自检、断言防漂移 | 拆后端模块、加共享后端、改结构迁移或备份导入时 |
+| [`08-后端域模块与迁移.md`](docs/AGENTS规范/08-后端域模块与迁移.md)         | 注册表/kernel 边界、循环审计、共享后端随宿主发布、结构迁移形状探测与迁移守卫、备份导入列对齐、domain 自检、断言防漂移 | 拆后端模块、加共享后端、改结构迁移或备份导入时 |
 | [`09-内置浏览器调试.md`](docs/AGENTS规范/09-内置浏览器调试.md)             | 测试 profile 的 token 入口、console/network/DOM 取证、截图限制与常见故障排查 | 起测试服务、进真宿主自测、抓浏览器报错时 |
 | [`10-CHANGELOG维护.md`](docs/AGENTS规范/10-CHANGELOG维护.md)              | 版本史的唯一去处、文件头与条目格式、三处版本同步、审计报错与事故 | 升版、发版、补版本史时 |

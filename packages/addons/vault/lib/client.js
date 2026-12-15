@@ -10599,7 +10599,7 @@ var GLYPHS = ICONSET.ICONS;
   var ConfigView = withProps(require_config(), "设置");
   host.registerAddon({
     id: "wb-addon-vault",
-    version: "0.12.0",
+    version: "0.12.1",
     icon: GLYPHS["shield-check"],
     slots: [
       { slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups },

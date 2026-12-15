@@ -1,11 +1,13 @@
 /** 工资域数据层：pay_date 存 YYYY-MM-DD，金额 REAL 两位小数；软删除 + rev。 */
 import { MONEY_FIELDS } from "../domain/model.js";
 import { defineTable, ensureTable } from "../../../lib/backend/schema.js";
+import { createDbCore } from "../../../lib/backend/db-core.js";
 
-let clock = () => Date.now();
-export function bindClock(fn) { clock = typeof fn === "function" ? fn : () => Date.now(); }
-export function now() { return clock(); }
-export function newId(prefix) { return prefix + "_" + now().toString(36) + Math.random().toString(36).slice(2, 8); }
+const core = createDbCore();
+/** 宿主注入同步时钟；未注入时退回本地单调时钟，同一毫秒内的两次写入不会撞 updated_at。 */
+export const bindClock = core.bindClock;
+export const now = core.now;
+export const newId = core.newId;
 
 export const MONEY_COLUMNS = MONEY_FIELDS.map((f) => f.column);
 

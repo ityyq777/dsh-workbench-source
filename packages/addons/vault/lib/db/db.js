@@ -4,6 +4,7 @@
  * 表结构见 docs/specs/46-连接器与凭据保险箱方案.md 7.3。
  */
 import { backupDatabase } from "./backup.js";
+import { columnNames as sharedColumnNames, createDbCore } from "../../../lib/backend/db-core.js";
 import { ensureColumns, ensureTable, tableColumns, tableExists as sharedTableExists, hasColumn as sharedHasColumn } from "../../../lib/backend/schema.js";
 import { VAULT_DDL, VAULT_HEADER_TABLE, VAULT_SCHEMA_TABLES, VAULT_SET_SECRET_TABLE } from "./tables.js";
 
@@ -38,39 +39,18 @@ export const VAULT_META_LEGACY = "vault_meta_legacy";
  */
 export const SCHEMA_VERSION = 10;
 
-let clock = null;
-let last = 0;
-
-export function bindClock(fn) {
-  clock = typeof fn === "function" ? fn : null;
-}
-
-export function now() {
-  if (clock) return clock();
-  const t = Date.now();
-  last = t > last ? t : last + 1;
-  return last;
-}
-
-export function newId(prefix = "sec") {
-  let tail = "";
-  for (let i = 0; i < 10; i += 1) tail += Math.floor(Math.random() * 36).toString(36);
-  return prefix + "_" + now().toString(36) + "_" + tail;
-}
+const core = createDbCore({ prefix: "sec" });
+/** 宿主注入同步时钟；未注入时退回本地单调时钟，同一毫秒内的两次写入不会撞 updated_at。 */
+export const bindClock = core.bindClock;
+export const now = core.now;
+export const newId = core.newId;
 
 export function hasColumn(db, table, column) {
   return sharedHasColumn(db, table, column);
 }
 
-export function tableExists(db, table) {
-  return sharedTableExists(db, table);
-}
-
-export function columnNames(db, table) {
-  return tableColumns(db, table).map(function (row) {
-    return row.name;
-  });
-}
+export const tableExists = sharedTableExists;
+export const columnNames = sharedColumnNames;
 
 export function ensureSchema(db) {
   for (const table of VAULT_SCHEMA_TABLES) ensureTable(db, table);

@@ -5206,7 +5206,7 @@ if (host) {
   RecordsNarrow = require_narrow2().RecordsNarrow;
   host.registerAddon({
     id: "wb-addon-storage",
-    version: "1.9.0",
+    version: "1.9.1",
     icon: GLYPHS["stock"],
     views: [
       {

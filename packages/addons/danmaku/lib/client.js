@@ -4470,7 +4470,7 @@ function definition() {
   var tab = makeTab(React);
   return {
     id: ADDON_ID,
-    version: "0.4.27",
+    version: "0.4.28",
     icon: tab("megaphone"),
     views: [
       {

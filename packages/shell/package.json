@@ -1,6 +1,6 @@
 {
   "name": "dsh-workbench",
-  "version": "0.45.0",
+  "version": "0.46.0",
   "type": "module",
   "main": "lib/index.js",
   "scripts": {
@@ -32,6 +32,7 @@
   },
   "exports": {
     ".": "./lib/index.js",
+    "./backend/*": "./lib/backend/*",
     "./client": "./client/client.js",
     "./package.json": "./package.json"
   }

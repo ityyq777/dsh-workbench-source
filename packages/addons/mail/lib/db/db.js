@@ -1,12 +1,14 @@
 /** 邮件域数据层：账户、文件夹、邮件、附件；密码只存 vault secretId。 */
 import { defineTable, ensureTable } from "../../../lib/backend/schema.js";
+import { createDbCore, makeRowMapper } from "../../../lib/backend/db-core.js";
 import { DRAFT_TABLE, ensureDraftSchema } from "./drafts.js";
 import { DELIVERY_TABLE, ensureDeliverySchema } from "./delivery.js";
 
-let clock = () => Date.now();
-export function bindClock(fn) { clock = typeof fn === "function" ? fn : () => Date.now(); }
-export function now() { return clock(); }
-export function newId(p) { return p + "_" + now().toString(36) + Math.random().toString(36).slice(2, 8); }
+const core = createDbCore();
+/** 宿主注入同步时钟；未注入时退回本地单调时钟，同一毫秒内的两次写入不会撞 updated_at。 */
+export const bindClock = core.bindClock;
+export const now = core.now;
+export const newId = core.newId;
 
 const ACCOUNT_TABLE = defineTable({
   name: "mail_account",
@@ -107,5 +109,14 @@ export function ensureSchema(db) {
   ensureDeliverySchema(db);
 }
 
-export function accountRow(r) { return r ? { id: r.id, name: r.name, email: r.email, accountSetId: r.account_set_id || "", imapHost: r.imap_host, imapPort: r.imap_port, imapTls: !!r.imap_tls, smtpHost: r.smtp_host, smtpPort: r.smtp_port, smtpTls: !!r.smtp_tls, username: r.username, secretId: r.secret_id, enabled: !!r.enabled, createdAt: r.created_at, updatedAt: r.updated_at } : null; }
-export function messageRow(r) { return r ? { id: r.id, accountId: r.account_id, mailbox: r.mailbox, uid: r.uid, uidValidity: r.uid_validity, replyTo: r.reply_to, references: r.thread_refs, messageId: r.message_id, subject: r.subject, from: r.from_addr, fromName: r.from_name, to: r.to_addr, cc: r.cc_addr, dateAt: r.date_at, preview: r.preview, body: r.body, bodyAt: r.body_at, bodyTruncated: !!r.body_truncated, flags: r.flags, createdAt: r.created_at } : null; }
+/** 行映射由列声明生成：改列不用再改一遍映射。 */
+export const accountRow = makeRowMapper(ACCOUNT_TABLE, {
+  omit: ["rev", "deleted_at"],
+  booleans: ["imap_tls", "smtp_tls", "enabled"],
+  defaults: { account_set_id: "" },
+});
+export const messageRow = makeRowMapper(MESSAGE_TABLE, {
+  omit: ["html", "html_at", "updated_at"],
+  booleans: ["body_truncated"],
+  renames: { thread_refs: "references", from_addr: "from", to_addr: "to", cc_addr: "cc" },
+});

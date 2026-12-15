@@ -1,10 +1,12 @@
 /** 联系人域数据层：联系人、分组、多值字段、分组成员。 */
 import { defineTable, ensureTable } from "../../../lib/backend/schema.js";
+import { createDbCore, makeRowMapper } from "../../../lib/backend/db-core.js";
 
-let clock = () => Date.now();
-export function bindClock(fn) { clock = typeof fn === "function" ? fn : () => Date.now(); }
-export function now() { return clock(); }
-export function newId(prefix) { return prefix + "_" + now().toString(36) + Math.random().toString(36).slice(2, 8); }
+const core = createDbCore();
+/** 宿主注入同步时钟；未注入时退回本地单调时钟，同一毫秒内的两次写入不会撞 updated_at。 */
+export const bindClock = core.bindClock;
+export const now = core.now;
+export const newId = core.newId;
 
 const CONTACT_TABLE = defineTable({
   name: "contact",
@@ -83,11 +85,6 @@ export function ensureSchema(db) {
   for (const table of SCHEMA_TABLES) ensureTable(db, table);
 }
 
-export function contactRow(row) {
-  if (!row) return null;
-  return { id: row.id, name: row.name, org: row.org, title: row.title, note: row.note, birthday: row.birthday, createdAt: row.created_at, updatedAt: row.updated_at };
-}
-export function groupRow(row) {
-  if (!row) return null;
-  return { id: row.id, name: row.name, color: row.color, createdAt: row.created_at, updatedAt: row.updated_at };
-}
+/** 行映射由列声明生成：改列不用再改一遍映射。 */
+export const contactRow = makeRowMapper(CONTACT_TABLE, { omit: ["rev", "deleted_at"] });
+export const groupRow = makeRowMapper(GROUP_TABLE, { omit: ["rev", "deleted_at"] });

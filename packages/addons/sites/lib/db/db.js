@@ -6,7 +6,15 @@
  * 标签本体与 tag_mapping 归 wb-addon-tags 所有；本插件只读写 item_type='site' 的映射。
  */
 
-import { createTableSql, defineTable, ensureTable, tableColumns } from "../../../lib/backend/schema.js";
+import { createTableSql, defineTable, ensureTable } from "../../../lib/backend/schema.js";
+import {
+  columnNames as sharedColumnNames,
+  createDbCore,
+  formatTime as sharedFormatTime,
+  idOf as sharedIdOf,
+  tableExists as sharedTableExists,
+  tx as sharedTx,
+} from "../../../lib/backend/db-core.js";
 
 export const SITE_TABLE = "site";
 export const NODE_TABLE = "site_node";
@@ -80,87 +88,16 @@ export const SITE_DDL = [createTableSql(SITE_SCHEMA[0])].concat(SITE_SCHEMA[0].i
 export const NODE_DDL = [createTableSql(SITE_SCHEMA[1])].concat(SITE_SCHEMA[1].indexes);
 export const NODE_MAPPING_DDL = [createTableSql(SITE_SCHEMA[2])].concat(SITE_SCHEMA[2].indexes);
 
-let lastTs = 0;
-let clockNow = null;
-
+const core = createDbCore({ idKind: "uuidv7" });
 /** 宿主注入同步时钟；未注入时退回本地单调时钟。 */
-export function bindClock(fn) {
-  clockNow = typeof fn === "function" ? fn : null;
-}
-
-export function now() {
-  if (clockNow) return clockNow();
-  const t = Date.now();
-  if (t <= lastTs) {
-    lastTs += 1;
-    return lastTs;
-  }
-  lastTs = t;
-  return t;
-}
-
-export function newId() {
-  const bytes = new Uint8Array(16);
-  globalThis.crypto.getRandomValues(bytes);
-  let ts = Date.now();
-  for (let i = 5; i >= 0; i--) {
-    bytes[i] = ts % 256;
-    ts = Math.floor(ts / 256);
-  }
-  bytes[6] = (bytes[6] & 0x0f) | 0x70;
-  bytes[8] = (bytes[8] & 0x3f) | 0x80;
-  const hex = Array.from(bytes, function (b) {
-    return b.toString(16).padStart(2, "0");
-  }).join("");
-  return hex.slice(0, 8) + "-" + hex.slice(8, 12) + "-" + hex.slice(12, 16) + "-" + hex.slice(16, 20) + "-" + hex.slice(20);
-}
-
-export function idOf(v) {
-  if (v === undefined || v === null || v === "") return "";
-  return String(v);
-}
-
-export function tableExists(db, name) {
-  try {
-    return !!db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name=?").get(String(name));
-  } catch {
-    return false;
-  }
-}
-
-function quoteIdent(name) {
-  return '"' + String(name).replace(/"/g, '""') + '"';
-}
-
-export function columnsOf(db, name) {
-  return tableColumns(db, name).map(function (item) {
-    return item.name;
-  });
-}
-
-export function tx(db, fn) {
-  db.exec("BEGIN IMMEDIATE");
-  try {
-    const result = fn();
-    db.exec("COMMIT");
-    return result;
-  } catch (e) {
-    try {
-      db.exec("ROLLBACK");
-    } catch {
-      /* ignore rollback failure */
-    }
-    throw e;
-  }
-}
-
-export function formatTime(ms) {
-  const n = Number(ms);
-  if (!Number.isFinite(n) || n <= 0) return "";
-  const d = new Date(n);
-  const pad = function (x) { return String(x).padStart(2, "0"); };
-  return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
-}
+export const bindClock = core.bindClock;
+export const now = core.now;
+export const newId = core.newId;
+export const idOf = sharedIdOf;
+export const tableExists = sharedTableExists;
+export const columnsOf = sharedColumnNames;
+export const tx = sharedTx;
+export const formatTime = sharedFormatTime;
 
 export function parseLinks(raw) {
   if (!raw) return [];

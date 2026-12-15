@@ -1,7 +1,11 @@
 # 邮件插件 CHANGELOG
 
-> 包名：`dsh-workbench-mail`；当前版本：0.17.0（以 `package.json` 为准）。
+> 包名：`dsh-workbench-mail`；当前版本：0.17.1（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.17.1 — 2026-12-15
+
+- 数据层时钟改走共享内核 `db-core.js`（同一毫秒内两次写入不再撞 `updated_at`）；`accountRow` / `messageRow` 改为按列声明生成，布尔与字段改名用参数表达。
 
 ## 0.17.0 — 2026-12-15
 

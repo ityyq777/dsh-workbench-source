@@ -2,6 +2,11 @@
 // 弹幕库的表结构与基础工具（node:sqlite DatabaseSync）。
 
 import { createTableSql, defineTable, ensureTable } from "../../../lib/backend/schema.js";
+import {
+  createDbCore,
+  tableExists as sharedTableExists,
+  tx as sharedTx,
+} from "../../../lib/backend/db-core.js";
 
 const DANMAKU_TABLE = defineTable({
   name: "danmaku",
@@ -38,74 +43,19 @@ export const SCHEMA_TABLES = [DANMAKU_TABLE];
 export const DANMAKU_DDL = [createTableSql(DANMAKU_TABLE)];
 export const DANMAKU_INDEX_DDL = DANMAKU_TABLE.indexes;
 
-let clock = null;
-let last = 0;
-
-export function bindClock(fn) {
-  clock = typeof fn === "function" ? fn : null;
-}
-
-export function now() {
-  const raw = clock ? Number(clock()) : Date.now();
-  const value = Number.isFinite(raw) ? raw : Date.now();
-  last = value > last ? value : last + 1;
-  return last;
-}
-
-export function newId(prefix) {
-  return `${prefix}_${now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
-}
-
-export function tableExists(db, name) {
-  try {
-    return Boolean(db.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name = ?").get(name));
-  } catch (error) {
-    return false;
-  }
-}
+const core = createDbCore();
+/** 宿主注入同步时钟；未注入时退回本地单调时钟，同一毫秒内的两次写入不会撞 updated_at。 */
+export const bindClock = core.bindClock;
+export const now = core.now;
+export const newId = core.newId;
+export const tableExists = sharedTableExists;
 
 export function ensureSchema(db) {
   for (const table of SCHEMA_TABLES) ensureTable(db, table);
 }
 
-let savepointSeq = 0;
-
-/**
- * 事务：顶层用 BEGIN IMMEDIATE；宿主迁移守卫已经在事务里时退到 SAVEPOINT。
- * 迁移期 setup 被宿主单事务包住，内层再 BEGIN 会直接报
- * 「cannot start a transaction within a transaction」，而运行期 action 仍需要真事务。
- */
-export function tx(db, fn) {
-  if (db.isTransaction) {
-    const name = "wb_danmaku_tx_" + ++savepointSeq;
-    db.exec("SAVEPOINT " + name);
-    try {
-      const value = fn();
-      db.exec("RELEASE " + name);
-      return value;
-    } catch (error) {
-      try {
-        db.exec("ROLLBACK TO " + name + "; RELEASE " + name);
-      } catch (rollbackError) {
-        /* 事务可能已结束 */
-      }
-      throw error;
-    }
-  }
-  db.exec("BEGIN IMMEDIATE");
-  try {
-    const value = fn();
-    db.exec("COMMIT");
-    return value;
-  } catch (error) {
-    try {
-      db.exec("ROLLBACK");
-    } catch (rollbackError) {
-      /* 事务可能已结束 */
-    }
-    throw error;
-  }
-}
+/** 事务：顶层 BEGIN IMMEDIATE，已在事务里（迁移守卫会包一层）时退到 SAVEPOINT。 */
+export const tx = sharedTx;
 
 function numeric(value) {
   if (value === undefined || value === null || value === "") return null;

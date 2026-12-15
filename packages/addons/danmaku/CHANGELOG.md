@@ -1,7 +1,11 @@
 # 弹幕插件 CHANGELOG
 
-> 包名：`dsh-workbench-danmaku`；当前版本：0.4.27（以 `package.json` 为准）。
+> 包名：`dsh-workbench-danmaku`；当前版本：0.4.28（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.4.28 — 2026-12-15
+
+- 数据层助手改走共享内核 `db-core.js`：时钟、主键、`tableExists`、事务（含 SAVEPOINT 退让）统一，弹幕主键与其它域同一形态。
 
 ## 0.4.27 — 2026-12-15
 
