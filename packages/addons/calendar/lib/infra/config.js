@@ -7,7 +7,7 @@
  * 默认值仍留在本文件——默认值与改造前的硬编码常量一致，升级后行为不变。
  */
 
-import { configDeclNodes, flattenConfigNodes } from "../../../lib/backend/config-nodes.js";
+import { createConfigAdapter } from "../../../lib/backend/config-adapter.js";
 
 export const DOMAIN = "calendar";
 
@@ -51,121 +51,10 @@ export const CONFIG_NODES = [
   },
 ];
 
-/**
- * 旧 type 映射：enum 的 valueType 由选项值的实际类型决定（数字枚举保持 number）。
- * 与宿主配置中心的 uiType/valueType 一一对应，配置页据此选共享控件。
- */
-function valueTypeOf(item) {
-  if (item.type === "bool") return "boolean";
-  if (item.type === "int") return "number";
-  if (item.type === "multi") return "string[]";
-  if (item.type === "enum") {
-    const first = (item.values || [])[0];
-    return first && typeof first.value === "number" ? "number" : "string";
-  }
-  return "string";
-}
+// 声明映射、绑定宿主句柄与读取缓存统一走共享适配器；本文件只留节点树与域策略。
+const adapter = createConfigAdapter({ domain: DOMAIN, nodes: CONFIG_NODES });
 
-function uiTypeOf(item) {
-  if (item.type === "bool") return "switch";
-  if (item.type === "int") return "slider";
-  if (item.type === "multi") return "multiselect";
-  if (item.type === "enum") return "select";
-  return item.longText ? "textarea" : "input";
-}
-
-/** 单个配置项的声明；order 由宿主按它在声明树里的深度优先位置填。 */
-function declItem(item) {
-  const valueType = valueTypeOf(item);
-  const decl = {
-    key: item.id,
-    name: item.zh,
-    description: item.hintZh || item.hintEn || "",
-    uiType: uiTypeOf(item),
-    valueType: valueType,
-    default: item.default,
-  };
-  if (valueType === "number") {
-    if (item.min !== undefined) decl.min = item.min;
-    if (item.max !== undefined) decl.max = item.max;
-    decl.step = 1;
-  }
-  if (valueType === "string") {
-    if (item.minLength !== undefined) decl.minLength = item.minLength;
-    if (item.maxLength !== undefined) decl.maxLength = item.maxLength;
-  }
-  if (item.values) {
-    decl.options = item.values.map(function (option) {
-      return { value: valueType === "number" ? Number(option.value) : String(option.value), label: option.zh };
-    });
-  }
-  return decl;
-}
-
-/**
- * 宿主 DomainConfigDecl：registerDomain({ config: configDecl() }) 用。
- * 树原样交给宿主，parent / group / order 由宿主按深度优先顺序一次性推导。
- */
-export function configDecl() {
-  return { nodes: configDeclNodes(CONFIG_NODES, declItem) };
-}
-
-
-// ---- 宿主配置句柄与生效值缓存 ----
-
-let hostApi = null;
-let hostUnsubscribe = null;
-let cachedValues = null;
-
-/**
- * 绑定宿主配置句柄：api.config 提供 values()/scheme()/onChange(cb)。
- * 变更事件只清缓存，下一次读取自然拿到新值；返回退订函数便于测试清理。
- */
-export function bindHostConfig(api) {
-  // 重复绑定（测试或热重载）时先退掉旧订阅，避免旧句柄继续接收通知。
-  if (typeof hostUnsubscribe === "function") {
-    try { hostUnsubscribe(); } catch { /* 旧订阅已失效 */ }
-  }
-  hostUnsubscribe = null;
-  hostApi = api && api.config && typeof api.config.values === "function" ? api.config : null;
-  cachedValues = null;
-  if (!hostApi || typeof hostApi.onChange !== "function") return null;
-  hostUnsubscribe = hostApi.onChange(function () { cachedValues = null; });
-  return typeof hostUnsubscribe === "function" ? hostUnsubscribe : null;
-}
-
-function defaults() {
-  const values = Object.create(null);
-  for (const item of flattenConfigNodes(CONFIG_NODES).items) {
-    values[item.id] = item.default;
-  }
-  return values;
-}
-
-/** 生效值：声明默认值 + 当前方案覆盖项，由宿主计算；这里只缓存一次。 */
-function currentValues() {
-  if (cachedValues) return cachedValues;
-  const values = defaults();
-  let live = null;
-  if (hostApi) {
-    try { live = hostApi.values(); } catch { live = null; }
-  }
-  if (live && typeof live === "object") Object.assign(values, live);
-  cachedValues = values;
-  return cachedValues;
-}
-
-/** 读取配置。保留 values/overrides/warnings/scheme 结构，覆盖项与方案元数据归宿主。 */
-export function loadConfig() {
-  const scheme = hostApi && typeof hostApi.scheme === "function" ? hostApi.scheme() : null;
-  return {
-    values: Object.assign(Object.create(null), currentValues()),
-    overrides: Object.create(null),
-    warnings: [],
-    scheme: scheme ? { id: String(scheme.id), name: String(scheme.name) } : null,
-  };
-}
-
-export function configValues() {
-  return loadConfig().values;
-}
+export const configDecl = adapter.configDecl;
+export const bindHostConfig = adapter.bindHostConfig;
+export const loadConfig = adapter.loadConfig;
+export const configValues = adapter.configValues;

@@ -9,7 +9,7 @@
  * 读取失败时回退到视图里的 fallback，与声明默认值保持一致。
  */
 
-import { configDeclNodes, flattenConfigNodes } from "../../../lib/backend/config-nodes.js";
+import { createConfigAdapter } from "../../../lib/backend/config-adapter.js";
 
 export const DOMAIN = "devtools";
 export const SCHEMA_VERSION = 1;
@@ -34,47 +34,7 @@ export const CONFIG_NODES = [
   },
 ];
 
-/** 单个配置项的宿主声明；order 由宿主按它在声明树里的深度优先位置填。 */
-function declItem(item) {
-  const first = (item.values || [])[0];
-  const valueType =
-    item.type === "bool" ? "boolean"
-      : item.type === "int" ? "number"
-        : item.type === "multi" ? "string[]"
-          : item.type === "enum" && first && typeof first.value === "number" ? "number"
-            : "string";
-  const uiType =
-    item.type === "bool" ? "switch"
-      : item.type === "int" ? "slider"
-        : item.type === "multi" ? "multiselect"
-          : item.type === "enum" ? "select"
-            : "input";
-  const decl = {
-    key: item.id,
-    name: item.zh,
-    description: item.hintZh || item.hintEn || "",
-    uiType: uiType,
-    valueType: valueType,
-    default: item.default,
-  };
-  if (valueType === "number") {
-    if (item.min !== undefined) decl.min = item.min;
-    if (item.max !== undefined) decl.max = item.max;
-    decl.step = 1;
-  }
-  if (item.values) {
-    decl.options = item.values.map(function (option) {
-      return { value: valueType === "number" ? Number(option.value) : String(option.value), label: option.zh };
-    });
-  }
-  return decl;
-}
+// 只声明不读取的域：configDecl 由共享适配器生成，绑定与缓存那一层本域用不上。
+const adapter = createConfigAdapter({ domain: DOMAIN, schemaVersion: SCHEMA_VERSION, nodes: CONFIG_NODES });
 
-/**
- * 宿主 DomainConfigDecl：registerDomain({ config: configDecl() }) 用。
- * 树原样交给宿主，parent / group / order 由宿主按深度优先顺序一次性推导。
- */
-export function configDecl() {
-  return { nodes: configDeclNodes(CONFIG_NODES, declItem) };
-}
-
+export const configDecl = adapter.configDecl;

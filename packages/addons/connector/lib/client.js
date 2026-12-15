@@ -4611,7 +4611,7 @@ var GLYPHS = require_icons2().ICONS;
   ensureStyles();
   host.registerAddon({
     id: "wb-addon-connector",
-    version: "0.4.1",
+    version: "0.4.2",
     icon: GLYPHS["rss"],
     views: [
       {

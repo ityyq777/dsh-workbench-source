@@ -1,7 +1,12 @@
 # 弹幕插件 CHANGELOG
 
-> 包名：`dsh-workbench-danmaku`；当前版本：0.4.28（以 `package.json` 为准）。
+> 包名：`dsh-workbench-danmaku`；当前版本：0.4.29（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.4.29 — 2026-12-15
+
+- 配置层改走共享适配器 `packages/addons/lib/backend/config-adapter.js`（本文件 472 → 284 行）：配置项声明、宿主绑定、值缓存、类型强制与告警都交给 `createConfigAdapter`，13 个域的 `coerceValue` 边界处理不再是各写一份。
+- 保留弹幕独有的两处口径：数字越界按 `clamp` 夹取到区间（不是回退默认），`lenientBool` 仍认 `"true"` / `"1"` / `"on"`，`configState().host` 仍报告是否已绑定宿主。
 
 ## 0.4.28 — 2026-12-15
 
@@ -104,6 +109,7 @@
 - 客户端产物改用宿主共享层：弹幕视图 import 的共享控件（`packages/addons/lib/*.cjs`）不再
   各打一份，构建期换成读 `window.__WB_SHARED__` 的小壳（缺表/缺模块/版本不匹配都显式报错）。
   行为不变，体积明显下降；本轮改动只发生在产物侧，源码视图没有语义变化。
+
 ## 0.4.14 — 2026-12-07
 
 - 取消「卡片 / 纯文字」二选一式类型：`card` 从此只是普通的背景外观开关（开 = 带底卡片，

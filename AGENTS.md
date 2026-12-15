@@ -112,6 +112,13 @@
   时钟未注入时必须单调（同一毫秒两次写入不能得到相同 `updated_at`，否则 LWW 合并会让本机改动
   静默输给远端）；行映射用 `makeRowMapper` 按 `defineTable` 的列声明生成，别再手写第二份
   snake→camel。见 [`08-后端域模块与迁移.md`](docs/AGENTS规范/08-后端域模块与迁移.md)。
+- **配置适配器只有一份**：各域 `lib/infra/config.js`（danmaku 是 `lib/config.js`）只保留
+  `CONFIG_NODES` 声明与域差异参数（`toItemDecl`/`aliases`/`decorateItem`/`onHostChange`/
+  `stateExtras`），绑定、缓存、默认值合并、类型强制与告警一律来自
+  `packages/addons/lib/backend/config-adapter.js` 的 `createConfigAdapter`；不要再手写
+  `loadConfig`/`configState`/`coerceValue`。读取严格度用 `readMode`、越界用 `clamp`、布尔宽容用
+  `lenientBool` 表达，别在域里另写一套边界判断（同一个 int 在 13 个域必须得到同一个结果）。
+  见 [`08-后端域模块与迁移.md`](docs/AGENTS规范/08-后端域模块与迁移.md)。
 - **结构迁移不依赖同步版本号**：`schema_version` 会被云同步写高，拿它门控「补列/建表」必然
   在某台设备上永不执行（保险箱缺 `vault_set_secret.note` 事故）。结构补齐靠 `PRAGMA` 形状探测、
   事务内幂等执行；入站更高版本用 `normalizeIncoming` 收口、只记录不采纳；`migrateV*` 只搬数据。
@@ -174,6 +181,6 @@
 | [`05-发布与插件市场.md`](docs/AGENTS规范/05-发布与插件市场.md)           | 版本升级、构建发布树、npm 发布、GitHub 镜像、市场收录 | 发版、更新市场条目时               |
 | [`06-仓库结构与cloud子模块.md`](docs/AGENTS规范/06-仓库结构与cloud子模块.md) | 宿主与 cloud 子模块的提交、构建、部署关系                        | 改云端代码、更新子模块时           |
 | [`07-客户端构建与共享运行时.md`](docs/AGENTS规范/07-客户端构建与共享运行时.md) | React 取法与 external、构建断言、产物字符集（中文不转义）、测试桩、共享层外置的可行边界、客户端查询层 | 改客户端构建、插件入口、产物可读性、查询层时 |
-| [`08-后端域模块与迁移.md`](docs/AGENTS规范/08-后端域模块与迁移.md)         | 注册表/kernel 边界、循环审计、共享后端随宿主发布、结构迁移形状探测与迁移守卫、备份导入列对齐、domain 自检、断言防漂移 | 拆后端模块、加共享后端、改结构迁移或备份导入时 |
+| [`08-后端域模块与迁移.md`](docs/AGENTS规范/08-后端域模块与迁移.md)         | 注册表/kernel 边界、循环审计、共享后端随宿主发布、数据层共享内核、配置适配器、结构迁移形状探测与迁移守卫、备份导入列对齐、domain 自检、断言防漂移 | 拆后端模块、加共享后端、改结构迁移或备份导入时 |
 | [`09-内置浏览器调试.md`](docs/AGENTS规范/09-内置浏览器调试.md)             | 测试 profile 的 token 入口、console/network/DOM 取证、截图限制与常见故障排查 | 起测试服务、进真宿主自测、抓浏览器报错时 |
 | [`10-CHANGELOG维护.md`](docs/AGENTS规范/10-CHANGELOG维护.md)              | 版本史的唯一去处、文件头与条目格式、三处版本同步、审计报错与事故 | 升版、发版、补版本史时 |

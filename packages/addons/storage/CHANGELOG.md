@@ -1,7 +1,12 @@
 # 储物插件 CHANGELOG
 
-> 包名：`dsh-workbench-storage`；当前版本：1.9.1（以 `package.json` 为准）。
+> 包名：`dsh-workbench-storage`；当前版本：1.9.2（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 1.9.2 — 2026-12-15
+
+- 配置层改走共享适配器 `packages/addons/lib/backend/config-adapter.js`（本文件 415 → 208 行）：配置项声明、宿主绑定、值缓存、类型强制与告警都交给 `createConfigAdapter`，13 个域的 `coerceValue` 边界处理不再是各写一份。
+- 严格读取；`decorateItem` 继续给配置项补 `surface: "ui"` / `apply: "mount"`；不再导出无人调用的 `coerceValue`。
 
 ## 1.9.1 — 2026-12-15
 
@@ -91,6 +96,7 @@
 - 客户端产物改用宿主共享层：存储记录 import 的共享控件（`packages/addons/lib/*.cjs`）不再
   各打一份，构建期换成读 `window.__WB_SHARED__` 的小壳（缺表/缺模块/版本不匹配都显式报错）。
   行为不变，体积明显下降；本轮改动只发生在产物侧，源码视图没有语义变化。
+
 ## 1.7.9 — 2026-12-07
 
 - 下拉控件收口：记录页筛选与表单下拉（2 处）改用共享下拉 `lib/dropdown-select.cjs`。

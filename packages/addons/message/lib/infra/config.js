@@ -13,7 +13,7 @@
  * 内部原样转调宿主 wb.configCenter* 的 action 并返回宿主结果。
  */
 
-import { configDeclNodes, flattenConfigNodes } from "../../../lib/backend/config-nodes.js";
+import { createConfigAdapter, defaultItemDecl } from "../../../lib/backend/config-adapter.js";
 
 export const CONFIG_DOMAIN = "wb-addon-message";
 export const SCHEMA_VERSION = 1;
@@ -193,205 +193,34 @@ export const CONFIG_NODES = [
   },
 ];
 
-/** 派生视图：只取分组 / 只取配置项（元素与 CONFIG_NODES 里的同名字段一致）。 */
-const FLAT = flattenConfigNodes(CONFIG_NODES);
-export const CONFIG_GROUPS = FLAT.groups;
-export const CONFIG_ITEMS = FLAT.items;
-
-/** 时间型配置统一用 24 小时制 HH:MM，交给宿主按字符串 + pattern 校验。 */
+/** 时间型配置统一用 24 小时制 HH:MM：声明里写 pattern，读取期也按同一份规则校验。 */
 const HHMM_PATTERN = "^([01][0-9]|2[0-3]):[0-5][0-9]$";
 
-function options(item) {
-  return (item.values || []).map((option) => ({ value: option.value, label: option.zh }));
-}
-
-/**
- * 单个配置项 → 宿主声明的映射。
- *
- * 与规格里的旧类型映射有一处有意偏离：number 型里的小数项（音量 0–1，默认 0.4）不能声明成
- * slider——宿主的 coerceItemValue 对 slider 一律 Math.round，0.4 会被抹成 0；这类项改用
- * input + step 0.1 保住小数，整数型仍按「int → slider」声明。
- */
-function declItem(item) {
-  const decl = {
-    key: item.id,
-    name: item.zh,
-    description: item.hintZh || "",
-    default: Array.isArray(item.default) ? item.default.slice() : item.default,
-  };
-  if (item.type === "bool") {
-    decl.uiType = "switch";
-    decl.valueType = "boolean";
-  } else if (item.type === "int") {
-    decl.uiType = "slider";
-    decl.valueType = "number";
-  } else if (item.type === "number") {
-    const integral = Number.isInteger(item.default) && Number.isInteger(item.min) && Number.isInteger(item.max);
-    decl.uiType = integral ? "slider" : "input";
-    if (!integral) decl.step = 0.1;
-    decl.valueType = "number";
-  } else if (item.type === "enum") {
-    decl.uiType = "select";
-    const numeric = (item.values || []).every((option) => typeof option.value === "number");
-    decl.valueType = numeric ? "number" : "string";
-    decl.options = options(item);
-  } else if (item.type === "multi") {
-    decl.uiType = "multiselect";
-    decl.valueType = "string[]";
-    decl.options = options(item);
-  } else if (item.type === "time") {
-    decl.uiType = "input";
-    decl.valueType = "string";
-    decl.pattern = HHMM_PATTERN;
-    decl.maxLength = 5;
-  } else {
-    decl.uiType = "input";
-    decl.valueType = "string";
-  }
-  if (item.min !== undefined) decl.min = item.min;
-  if (item.max !== undefined) decl.max = item.max;
-  if (item.maxLength !== undefined && decl.maxLength === undefined) decl.maxLength = item.maxLength;
-  // 条件展示由宿主统一执行：声明里写依赖，页面不再逐处手写判断。
-  if (item.condition) decl.condition = item.condition;
-
+function declItem(node) {
+  if (node.type !== "time") return defaultItemDecl(node);
+  const decl = defaultItemDecl(node);
+  decl.uiType = "input";
+  decl.valueType = "string";
+  decl.pattern = HHMM_PATTERN;
+  decl.maxLength = 5;
   return decl;
 }
 
-/**
- * 宿主 DomainConfigDecl：registerDomain({ config: configDecl() }) 用。
- * 树原样交给宿主，parent / group / order 由宿主按深度优先顺序一次性推导。
- */
-export function configDecl() {
-  return { nodes: configDeclNodes(CONFIG_NODES, declItem) };
-}
+// 严格读取：宿主写入的值按声明校验，坏值回退默认值并留下 warning（读取不抛错）。
+const adapter = createConfigAdapter({
+  domain: CONFIG_DOMAIN,
+  schemaVersion: SCHEMA_VERSION,
+  nodes: CONFIG_NODES,
+  toItemDecl: declItem,
+  itemRules: function (item) {
+    return item.type === "time" ? { pattern: HHMM_PATTERN, maxLength: 5 } : null;
+  },
+});
 
-
-// ---------------------------------------------------------------------------
-// 宿主配置中心的只读句柄 + 内存缓存
-// ---------------------------------------------------------------------------
-
-let hostConfig = null;
-let stopListening = null;
-let valuesCache = null;
-
-/** 声明里的默认值（数组按值复制，避免调用方改到 CONFIG_NODES）。 */
-function declaredValues() {
-  const values = {};
-  for (const item of CONFIG_ITEMS) {
-    values[item.id] = Array.isArray(item.default) ? item.default.slice() : item.default;
-  }
-  return values;
-}
-
-/**
- * setup 里接上宿主配置中心：读当前生效值并订阅变更。
- * 之后所有同步读取都命中 valuesCache，只有宿主写入（或方案切换/重置/远端应用）才让缓存失效。
- */
-export function bindHostConfig(api) {
-  if (typeof stopListening === "function") {
-    try { stopListening(); } catch { /* 旧句柄可能已随宿主卸载，忽略 */ }
-  }
-  stopListening = null;
-  valuesCache = null;
-  hostConfig = api && api.config && typeof api.config.values === "function" ? api.config : null;
-  if (!hostConfig || typeof hostConfig.onChange !== "function") return;
-  try {
-    const off = hostConfig.onChange(function () { valuesCache = null; });
-    if (typeof off === "function") stopListening = off;
-  } catch {
-    stopListening = null;
-  }
-}
-
-/** 宿主的当前生效值；声明注册失败时值为空对象，读取侧回落到声明默认值。 */
-function hostValues() {
-  if (!hostConfig) return null;
-  try {
-    const values = hostConfig.values();
-    return values && typeof values === "object" ? values : null;
-  } catch {
-    return null;
-  }
-}
-
-function readValues() {
-  if (!valuesCache) {
-    const values = declaredValues();
-    const current = hostValues();
-    if (current) {
-      for (const item of CONFIG_ITEMS) {
-        if (current[item.id] !== undefined) values[item.id] = current[item.id];
-      }
-    }
-    valuesCache = values;
-  }
-  return valuesCache;
-}
-
-function activeScheme() {
-  if (!hostConfig || typeof hostConfig.scheme !== "function") return null;
-  try {
-    const scheme = hostConfig.scheme();
-    return scheme && scheme.id ? { id: String(scheme.id), name: String(scheme.name || "") } : null;
-  } catch {
-    return null;
-  }
-}
-
-// ---------------------------------------------------------------------------
-// 兼容读取面：其它模块仍按 loadConfig(db) / configValues(db) 调用，db 参数已废弃
-// ---------------------------------------------------------------------------
-
-/** 兼容旧签名：db 参数不再读取，配置全部来自宿主配置中心。 */
-export function loadConfig(_db) {
-  const values = readValues();
-  const defaults = declaredValues();
-  const overrides = {};
-  for (const item of CONFIG_ITEMS) {
-    if (JSON.stringify(values[item.id]) !== JSON.stringify(defaults[item.id])) overrides[item.id] = values[item.id];
-  }
-  // 宿主写入前已按声明校验，读路径不再产生 warnings。
-  return { values: { ...values }, overrides: overrides, warnings: [], scheme: activeScheme() };
-}
-
-/** 兼容旧签名：业务代码只关心生效值（返回副本，避免调用方改到缓存）。 */
-export function configValues(_db) {
-  return { ...readValues() };
-}
-
-function publicItem(item) {
-  return {
-    id: item.id,
-    group: item.group,
-    type: item.type,
-    surface: item.surface,
-    apply: item.apply,
-    default: item.default,
-    zh: item.zh,
-    en: item.en,
-    hintZh: item.hintZh,
-    hintEn: item.hintEn,
-    min: item.min,
-    max: item.max,
-    values: item.values,
-  };
-}
-
-/**
- * 兼容旧的 configState 结构。方案列表由宿主配置页维护，本机不再缓存副本，
- * 需要方案时请直接用宿主 wb.configCenterGet。
- */
-export function configState(_db) {
-  const loaded = loadConfig();
-  return {
-    domain: CONFIG_DOMAIN,
-    schemaVersion: SCHEMA_VERSION,
-    groups: CONFIG_GROUPS,
-    items: CONFIG_ITEMS.map(publicItem),
-    values: loaded.values,
-    overrides: loaded.overrides,
-    warnings: loaded.warnings,
-    scheme: loaded.scheme,
-    schemes: [],
-  };
-}
+export const CONFIG_GROUPS = adapter.CONFIG_GROUPS;
+export const CONFIG_ITEMS = adapter.CONFIG_ITEMS;
+export const configDecl = adapter.configDecl;
+export const bindHostConfig = adapter.bindHostConfig;
+export const loadConfig = adapter.loadConfig;
+export const configValues = adapter.configValues;
+export const configState = adapter.configState;

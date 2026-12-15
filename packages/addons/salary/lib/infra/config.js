@@ -10,7 +10,7 @@
  * 升级后统计结果不变。
  */
 
-import { configDeclNodes, flattenConfigNodes } from "../../../lib/backend/config-nodes.js";
+import { createConfigAdapter } from "../../../lib/backend/config-adapter.js";
 
 export const DOMAIN = "salary";
 export const SCHEMA_VERSION = 1;
@@ -54,92 +54,9 @@ export const CONFIG_NODES = [
   },
 ];
 
-/** 单个配置项的宿主声明；order 由宿主按它在声明树里的深度优先位置填。 */
-function declItem(item) {
-  const first = (item.values || [])[0];
-  const valueType =
-    item.type === "bool" ? "boolean"
-      : item.type === "int" ? "number"
-        : item.type === "multi" ? "string[]"
-          : item.type === "enum" && first && typeof first.value === "number" ? "number"
-            : "string";
-  const uiType =
-    item.type === "bool" ? "switch"
-      : item.type === "int" ? "slider"
-        : item.type === "multi" ? "multiselect"
-          : item.type === "enum" ? "select"
-            : "input";
-  const decl = {
-    key: item.id,
-    name: item.zh,
-    description: item.hintZh || item.hintEn || "",
-    uiType: uiType,
-    valueType: valueType,
-    default: item.default,
-  };
-  if (valueType === "number") {
-    if (item.min !== undefined) decl.min = item.min;
-    if (item.max !== undefined) decl.max = item.max;
-    decl.step = 1;
-  }
-  if (item.values) {
-    decl.options = item.values.map(function (option) {
-      return { value: valueType === "number" ? Number(option.value) : String(option.value), label: option.zh };
-    });
-  }
-  return decl;
-}
+// 声明映射、绑定宿主句柄与读取缓存统一走共享适配器；本文件只留节点树与域策略。
+const adapter = createConfigAdapter({ domain: DOMAIN, schemaVersion: SCHEMA_VERSION, nodes: CONFIG_NODES });
 
-/**
- * 宿主 DomainConfigDecl：registerDomain({ config: configDecl() }) 用。
- * 树原样交给宿主，parent / group / order 由宿主按深度优先顺序一次性推导。
- */
-export function configDecl() {
-  return { nodes: configDeclNodes(CONFIG_NODES, declItem) };
-}
-
-
-let hostApi = null;
-let unsubscribe = null;
-let cachedValues = null;
-
-/** setup 时绑定 api.config；重复绑定先退订旧监听，返回退订函数。 */
-export function bindHostConfig(api) {
-  if (unsubscribe) {
-    try { unsubscribe(); } catch (error) { /* 旧订阅已失效，忽略 */ }
-  }
-  unsubscribe = null;
-  hostApi = api && api.config && typeof api.config.values === "function" ? api.config : null;
-  cachedValues = null;
-  if (hostApi && typeof hostApi.onChange === "function") {
-    unsubscribe = hostApi.onChange(function () { cachedValues = null; });
-  }
-  return unsubscribe;
-}
-
-function defaults() {
-  const values = Object.create(null);
-  for (const item of flattenConfigNodes(CONFIG_NODES).items) {
-    values[item.id] = Array.isArray(item.default) ? item.default.slice() : item.default;
-  }
-  return values;
-}
-
-/** 生效值：声明默认值 + 当前方案覆盖项；宿主读失败就退回默认值，不影响已有记录。 */
-function currentValues() {
-  if (cachedValues) return cachedValues;
-  const values = defaults();
-  if (hostApi) {
-    try {
-      const live = hostApi.values();
-      if (live && typeof live === "object") Object.assign(values, live);
-    } catch (error) { /* 宿主配置未就绪，按默认值算 */ }
-  }
-  cachedValues = values;
-  return cachedValues;
-}
-
-/** 服务端读取入口；调用方只读，不要改返回值。 */
-export function configValues() {
-  return currentValues();
-}
+export const configDecl = adapter.configDecl;
+export const bindHostConfig = adapter.bindHostConfig;
+export const configValues = adapter.configValues;

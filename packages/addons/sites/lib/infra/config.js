@@ -11,7 +11,7 @@
  * 插件不再注册 sites.config* 兼容 action：读写只走宿主 wb.configCenter*。
  */
 
-import { configDeclNodes, flattenConfigNodes } from "../../../lib/backend/config-nodes.js";
+import { createConfigAdapter } from "../../../lib/backend/config-adapter.js";
 
 export const DOMAIN = "sites";
 export const SCHEMA_VERSION = 1;
@@ -223,206 +223,17 @@ export const CONFIG_NODES = [
   },
 ];
 
-function optionsOf(item) {
-  return (item.values || []).map(function (o) {
-    return { value: o.value, zh: o.zh, en: o.en };
-  });
-}
+// 严格读取：每个生效值都按声明校验，坏值回退默认值并留下 warning（读取不抛错）。
+const adapter = createConfigAdapter({
+  domain: DOMAIN,
+  schemaVersion: SCHEMA_VERSION,
+  nodes: CONFIG_NODES,
+});
 
-function publicItem(item) {
-  const out = {
-    id: item.id, group: item.group, surface: item.surface, apply: item.apply,
-    type: item.type, default: item.default, zh: item.zh, en: item.en,
-    hintZh: item.hintZh || "", hintEn: item.hintEn || "",
-  };
-  if (item.values) out.options = optionsOf(item);
-  if (item.min !== undefined) out.min = item.min;
-  if (item.max !== undefined) out.max = item.max;
-  return out;
-}
-
-/** 校验并规整一个值；失败时抛错（消息里带 id 与原因）。 */
-export function coerceValue(item, raw) {
-  if (!item) throw new Error("未知配置项：" + String(raw));
-  const label = item.id;
-  if (raw === undefined) throw new Error("配置项缺少值：" + label);
-  if (item.type === "bool") {
-    if (typeof raw !== "boolean") throw new Error(label + " 需要布尔值");
-    return raw;
-  }
-  if (item.type === "int") {
-    const n = Number(raw);
-    if (!Number.isInteger(n)) throw new Error(label + " 需要整数");
-    if (item.min !== undefined && n < item.min) throw new Error(label + " 不能小于 " + item.min);
-    if (item.max !== undefined && n > item.max) throw new Error(label + " 不能大于 " + item.max);
-    return n;
-  }
-  if (item.type === "enum") {
-    const allowed = (item.values || []).map(function (o) { return o.value; });
-    if (allowed.indexOf(raw) < 0) throw new Error(label + " 取值非法：" + JSON.stringify(raw));
-    return raw;
-  }
-  if (item.type === "multi") {
-    if (!Array.isArray(raw)) throw new Error(label + " 需要数组");
-    const allowed = (item.values || []).map(function (o) { return o.value; });
-    const seen = [];
-    for (const v of raw) {
-      if (allowed.indexOf(v) < 0) throw new Error(label + " 含非法取值：" + JSON.stringify(v));
-      if (seen.indexOf(v) < 0) seen.push(v);
-    }
-    if (!seen.length) throw new Error(label + " 至少保留一项");
-    return seen;
-  }
-  if (item.type === "string") {
-    if (typeof raw !== "string") throw new Error(label + " 需要字符串");
-    const max = item.maxLength || 200;
-    if (raw.length > max) throw new Error(label + " 不能超过 " + max + " 个字符");
-    return raw;
-  }
-  throw new Error(label + " 的类型不受支持：" + item.type);
-}
-
-
-/** 旧 type 映射：enum 的 valueType 由选项值的实际类型决定（数字枚举保持 number）。 */
-function valueTypeOf(item) {
-  if (item.type === "bool") return "boolean";
-  if (item.type === "int") return "number";
-  if (item.type === "multi") return "string[]";
-  if (item.type === "enum") {
-    const first = (item.values || [])[0];
-    return first && typeof first.value === "number" ? "number" : "string";
-  }
-  return "string";
-}
-
-function uiTypeOf(item) {
-  if (item.type === "bool") return "switch";
-  if (item.type === "int") return "slider";
-  if (item.type === "multi") return "multiselect";
-  if (item.type === "enum") return "select";
-  return item.longText ? "textarea" : "input";
-}
-
-function declOptions(item, valueType) {
-  return (item.values || []).map(function (option) {
-    return { value: valueType === "number" ? Number(option.value) : String(option.value), label: option.zh };
-  });
-}
-
-/** 单个配置项的声明；order 由宿主按它在声明树里的深度优先位置填。 */
-function declItem(item) {
-  const valueType = valueTypeOf(item);
-  const decl = {
-    key: item.id,
-    name: item.zh,
-    description: item.hintZh || item.hintEn || "",
-    uiType: uiTypeOf(item),
-    valueType: valueType,
-    default: item.default,
-  };
-  if (valueType === "number") {
-    if (item.min !== undefined) decl.min = item.min;
-    if (item.max !== undefined) decl.max = item.max;
-    decl.step = 1;
-  }
-  if (valueType === "string") {
-    if (item.minLength !== undefined) decl.minLength = item.minLength;
-    if (item.maxLength !== undefined) decl.maxLength = item.maxLength;
-  }
-  if (item.values) decl.options = declOptions(item, valueType);
-  // 条件展示由宿主统一执行：声明里写依赖，页面不再逐处手写判断。
-  if (item.condition) decl.condition = item.condition;
-
-  return decl;
-}
-
-/**
- * 宿主 DomainConfigDecl：registerDomain({ config: configDecl() }) 用。
- * 树原样交给宿主，parent / group / order 由宿主按深度优先顺序一次性推导。
- */
-export function configDecl() {
-  return { nodes: configDeclNodes(CONFIG_NODES, declItem) };
-}
-
-
-// ---- 宿主配置句柄与生效值缓存 ----
-
-let hostApi = null;
-let hostUnsubscribe = null;
-let cachedValues = null;
-
-/**
- * 绑定宿主配置句柄：api.config 提供 values()/scheme()/onChange(cb)。
- * 变更事件只清缓存，下一次读取自然拿到新值；返回退订函数便于测试清理。
- */
-export function bindHostConfig(api) {
-  // 重复绑定（测试或热重载）时先退掉旧订阅，避免旧句柄继续接收通知。
-  if (typeof hostUnsubscribe === "function") {
-    try { hostUnsubscribe(); } catch { /* 旧订阅已失效 */ }
-  }
-  hostUnsubscribe = null;
-  hostApi = api && api.config && typeof api.config.values === "function" ? api.config : null;
-  cachedValues = null;
-  if (!hostApi || typeof hostApi.onChange !== "function") return null;
-  hostUnsubscribe = hostApi.onChange(function () { cachedValues = null; });
-  return typeof hostUnsubscribe === "function" ? hostUnsubscribe : null;
-}
-
-function defaults() {
-  const values = Object.create(null);
-  for (const item of CONFIG_ITEMS) values[item.id] = item.default;
-  return values;
-}
-
-/** 生效值：声明默认值 + 当前方案覆盖项，由宿主计算；这里只缓存一次。 */
-function currentValues() {
-  if (cachedValues) return cachedValues;
-  const values = defaults();
-  let live = null;
-  if (hostApi) {
-    try { live = hostApi.values(); } catch { live = null; }
-  }
-  if (live && typeof live === "object") Object.assign(values, live);
-  cachedValues = values;
-  return cachedValues;
-}
-
-/**
- * 读取配置。保留旧返回结构（values/overrides/warnings/scheme），
- * 但覆盖项与方案元数据现在归宿主，插件不再自己计算 overrides。
- */
-export function loadConfig() {
-  const scheme = hostApi && typeof hostApi.scheme === "function" ? hostApi.scheme() : null;
-  return {
-    values: Object.assign(Object.create(null), currentValues()),
-    overrides: Object.create(null),
-    warnings: [],
-    scheme: scheme ? { id: String(scheme.id), name: String(scheme.name) } : null,
-  };
-}
-
-export function configValues() {
-  return loadConfig().values;
-}
-
-export function configState() {
-  const loaded = loadConfig();
-  return {
-    domain: DOMAIN,
-    schemaVersion: SCHEMA_VERSION,
-    groups: CONFIG_GROUPS,
-    items: CONFIG_ITEMS.map(publicItem),
-    values: loaded.values,
-    overrides: loaded.overrides,
-    warnings: loaded.warnings,
-    // 方案表归宿主，这里只保留旧字段名便于旧调用方与日志辨认。
-    table: "host_config_scheme",
-    scheme: loaded.scheme,
-    schemes: [],
-  };
-}
-
-// 旧调用方仍按「分组表 + 配置项表」取数据，这里由声明树展开派生，与节点表同序同源。
-const FLAT = flattenConfigNodes(CONFIG_NODES);
-export const CONFIG_GROUPS = FLAT.groups;
-export const CONFIG_ITEMS = FLAT.items;
+export const CONFIG_GROUPS = adapter.CONFIG_GROUPS;
+export const CONFIG_ITEMS = adapter.CONFIG_ITEMS;
+export const configDecl = adapter.configDecl;
+export const bindHostConfig = adapter.bindHostConfig;
+export const loadConfig = adapter.loadConfig;
+export const configValues = adapter.configValues;
+export const configState = adapter.configState;

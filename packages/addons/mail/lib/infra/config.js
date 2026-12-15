@@ -17,7 +17,7 @@
  * （自动同步用），界面不必刷新。
  */
 
-import { configDeclNodes, flattenConfigNodes } from "../../../lib/backend/config-nodes.js";
+import { createConfigAdapter, defaultItemDecl } from "../../../lib/backend/config-adapter.js";
 
 export const DOMAIN = "wb-addon-mail";
 export const SCHEMA_VERSION = 1;
@@ -167,101 +167,10 @@ export const CONFIG_NODES = [
   },
 ];
 
-/** 分组与配置项的派生视图：别处仍按「两张表」读取，语义与合并前一致。 */
-const FLAT = flattenConfigNodes(CONFIG_NODES);
-export const CONFIG_GROUPS = FLAT.groups;
-export const CONFIG_ITEMS = FLAT.items;
-
 /** 枚举项的中文/英文标签：界面与回执都从这里取，避免两处各写一份。 */
 export function valueLabels(item, id) {
   const labels = (item && item.valueLabels) || {};
   return labels[id] || { zh: id, en: id };
-}
-
-// ── 宿主配置中心的声明映射 ────────────────────────────────────────────────
-
-function declItem(item) {
-  const decl = {
-    key: item.id,
-    name: item.zh,
-    default: item.default,
-  };
-  if (item.hintZh) decl.description = item.hintZh;
-  if (item.type === "bool") {
-    decl.uiType = "switch";
-    decl.valueType = "boolean";
-  } else if (item.type === "int") {
-    decl.uiType = "slider";
-    decl.valueType = "number";
-    decl.step = 1;
-    decl.min = item.min;
-    decl.max = item.max;
-  } else if (item.type === "multi") {
-    // 本插件的 multi 是单选枚举（值存单个字符串），映射成 select + string。
-    decl.uiType = "select";
-    decl.valueType = "string";
-    decl.options = (item.values || []).map(function (value) {
-      return { value: value, label: valueLabels(item, value).zh };
-    });
-  } else {
-    throw new Error("配置项 " + item.id + " 的类型无法映射到宿主配置中心：" + item.type);
-  }
-  // 条件展示由宿主统一执行：声明里写依赖，页面不再逐处手写判断。
-  if (item.condition) decl.condition = item.condition;
-
-  return decl;
-}
-
-/**
- * 宿主 DomainConfigDecl：registerDomain({ config: configDecl() }) 用。
- * 树原样交给宿主，parent / group / order 由宿主按深度优先顺序一次性推导。
- */
-export function configDecl() {
-  return { nodes: configDeclNodes(CONFIG_NODES, declItem) };
-}
-
-
-// ── 宿主配置句柄与读取缓存 ────────────────────────────────────────────────
-
-// setup 时由 bindHostConfig 注入；之后所有读取都走这里，不再直接碰数据库。
-let hostConfig = null;
-// 缓存的是「默认值 + 宿主覆盖值」合并后的完整值；宿主 onChange 时整份作废。
-let cachedValues = null;
-let unsubscribe = null;
-
-function itemDefaults() {
-  const out = {};
-  for (const item of CONFIG_ITEMS) out[item.id] = item.default;
-  return out;
-}
-
-function hostValues() {
-  if (cachedValues) return cachedValues;
-  const values = itemDefaults();
-  let raw = null;
-  try {
-    raw = hostConfig ? hostConfig.values() : null;
-  } catch {
-    // 宿主拿不到值（例如迁移还没跑完）时按默认值继续，不让界面起不来。
-    raw = null;
-  }
-  if (raw && typeof raw === "object") {
-    for (const item of CONFIG_ITEMS) {
-      if (Object.prototype.hasOwnProperty.call(raw, item.id)) values[item.id] = raw[item.id];
-    }
-  }
-  cachedValues = values;
-  return cachedValues;
-}
-
-function currentScheme() {
-  if (!hostConfig || typeof hostConfig.scheme !== "function") return null;
-  try {
-    const scheme = hostConfig.scheme();
-    return scheme && scheme.id ? { id: String(scheme.id), name: String(scheme.name || "") } : null;
-  } catch {
-    return null;
-  }
 }
 
 // 配置写入后要让后台重新排期（例如把间隔从 5 分钟改成 15 分钟），
@@ -287,94 +196,48 @@ function notifyChange(changed) {
   }
 }
 
-/** 退订宿主变更通知并丢掉缓存；重复调用安全。 */
-export function unbindHostConfig() {
-  if (typeof unsubscribe === "function") {
-    try {
-      unsubscribe();
-    } catch {
-      // 退订失败不影响重新绑定。
-    }
-  }
-  unsubscribe = null;
-  hostConfig = null;
-  cachedValues = null;
-}
-
 /**
- * 接住宿主统一配置中心（setup 里调用一次）。
- * 保存 `api.config` 与 `api.call`，订阅变更通知：宿主改值/重置/换方案后立刻作废缓存，
- * 再把变更广播给后台排期（auto-sync）。
+ * 本插件的 multi 是单选枚举（值存单个字符串），映射成 select + string；
+ * 其余类型沿用共享默认映射。枚举标签走 valueLabels，界面与回执同源。
  */
-export function bindHostConfig(api) {
-  if (!api || typeof api !== "object") throw new Error("bindHostConfig 需要 setup 注入的 api");
-  unbindHostConfig();
-  const handle = api.config || null;
-  hostConfig = handle && typeof handle.values === "function" ? handle : null;
-  if (hostConfig && typeof hostConfig.onChange === "function") {
-    unsubscribe = hostConfig.onChange(function (change) {
-      cachedValues = null;
-      notifyChange((change && change.itemKeys) || []);
-    });
-  }
-  return unbindHostConfig;
-}
-
-/**
- * 生效中的配置值（含默认值）。
- * 读取走宿主配置中心缓存，返回拷贝，调用方改它不会污染缓存。
- */
-export function loadConfig() {
-  const values = Object.assign({}, hostValues());
-  const overrides = {};
-  for (const item of CONFIG_ITEMS) {
-    if (JSON.stringify(values[item.id]) !== JSON.stringify(item.default)) overrides[item.id] = values[item.id];
-  }
-  return {
-    values: values,
-    overrides: overrides,
-    warnings: [],
-    scheme: currentScheme(),
-  };
-}
-
-export function configValues() {
-  return loadConfig().values;
-}
-
-/**
- * 兼容旧的读取形状（配置视图隐藏后只剩测试与内部排查用）。
- * 旧字段 `table`/`schemes` 随 `mail_config_scheme` 一起退场，方案列表由宿主配置页负责。
- */
-export function configState() {
-  const loaded = loadConfig();
-  return {
-    domain: DOMAIN,
-    schemaVersion: SCHEMA_VERSION,
-    groups: CONFIG_GROUPS,
-    items: CONFIG_ITEMS.map(publicItem),
-    values: loaded.values,
-    overrides: loaded.overrides,
-    warnings: loaded.warnings,
-    scheme: loaded.scheme,
-  };
-}
-
-function publicItem(item) {
-  return {
-    id: item.id,
-    group: item.group,
-    type: item.type,
-    surface: item.surface,
-    apply: item.apply,
+function declItem(item) {
+  if (item.type !== "multi") return defaultItemDecl(item);
+  const decl = {
+    key: item.id,
+    name: item.zh,
+    description: item.hintZh || "",
+    uiType: "select",
+    valueType: "string",
     default: item.default,
-    zh: item.zh,
-    en: item.en,
-    hintZh: item.hintZh,
-    hintEn: item.hintEn,
-    min: item.min,
-    max: item.max,
-    values: item.values,
-    valueLabels: item.valueLabels,
+    options: (item.values || []).map(function (value) {
+      return { value: value, label: valueLabels(item, value).zh };
+    }),
   };
+  // 条件展示由宿主统一执行：声明里写依赖，页面不再逐处手写判断。
+  if (item.condition) decl.condition = item.condition;
+  return decl;
 }
+
+// 读取用 loose：本域的 multi 存单值，不做类型强制，越界值由宿主写入口负责；
+// 未声明的键照旧丢弃，避免别域的残留键混进 configValues()。
+const adapter = createConfigAdapter({
+  domain: DOMAIN,
+  schemaVersion: SCHEMA_VERSION,
+  nodes: CONFIG_NODES,
+  toItemDecl: declItem,
+  readMode: "loose",
+  requireApi: true,
+  schemes: null,
+  onHostChange: function (change) {
+    notifyChange((change && change.itemKeys) || []);
+  },
+});
+
+export const CONFIG_GROUPS = adapter.CONFIG_GROUPS;
+export const CONFIG_ITEMS = adapter.CONFIG_ITEMS;
+export const configDecl = adapter.configDecl;
+export const bindHostConfig = adapter.bindHostConfig;
+export const unbindHostConfig = adapter.unbindHostConfig;
+export const loadConfig = adapter.loadConfig;
+export const configValues = adapter.configValues;
+export const configState = adapter.configState;

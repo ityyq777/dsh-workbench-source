@@ -7,7 +7,7 @@
 // 读写 meta 里的覆盖项。组节点支持 parent 形成多级分组（子组 id 统一写作
 // 「父组.含义」），只影响配置页的层级导航，不改变配置项的取值与读取路径。
 
-import { configDeclNodes, flattenConfigNodes } from "../../lib/backend/config-nodes.js";
+import { createConfigAdapter, defaultItemDecl } from "../../lib/backend/config-adapter.js";
 
 export const DOMAIN = "wb-addon-danmaku";
 export const SCHEMA_VERSION = 1;
@@ -253,220 +253,31 @@ export const CONFIG_NODES = [
   },
 ];
 
-// 两个筛选视图供读取路径与诊断快照使用；顺序沿用节点表次序，不另立事实源。
-const FLAT = flattenConfigNodes(CONFIG_NODES);
-export const CONFIG_GROUPS = FLAT.groups;
-export const CONFIG_ITEMS = FLAT.items;
-
-const ITEM_BY_ID = new Map(CONFIG_ITEMS.map((item) => [item.id, item]));
-
-// ── 宿主统一配置中心 ───────────────────────────────────────────────────────
-
-/** 模块级宿主句柄：setup 里由 bindHostConfig 注入。 */
-let hostConfig = null;
-let unsubscribe = null;
-/** 生效值缓存：null 表示需要重新读一次（首次读取或宿主通知变更后）。 */
-let cache = null;
-
-/**
- * 节点上的 type → 宿主 DomainConfigDecl 的 uiType / valueType。
- * 注意：小数项不能声明成 slider——宿主对 slider 一律取整（0.92 会被抹成 1），
- * 所以 number 走 input 控件 + step 0.01，由宿主按 valueType=number 校验范围。
- */
-function declTypes(item) {
-  if (item.type === "bool") return { uiType: "switch", valueType: "boolean" };
-  if (item.type === "int") return { uiType: "slider", valueType: "number" };
-  if (item.type === "number") return { uiType: "input", valueType: "number" };
-  if (item.type === "enum") return { uiType: "select", valueType: "string" };
-  if (item.type === "multi") return { uiType: "multiselect", valueType: "string[]" };
-  if (item.type === "textarea") return { uiType: "textarea", valueType: "string" };
-  return { uiType: "input", valueType: "string" };
-}
-
-/**
- * 单个项节点 → 宿主 DomainConfigDecl 的 item 字段。
- * 不含 order：宿主按声明树的先序位置决定渲染顺序，不另写一份顺序。
- */
-function declItem(item) {
-  const types = declTypes(item);
-  const decl = {
-    key: item.id,
-    name: item.zh,
-    description: item.hintZh || "",
-    uiType: types.uiType,
-    valueType: types.valueType,
-    default: item.default,
-  };
-  if (typeof item.min === "number") decl.min = item.min;
-  if (typeof item.max === "number") decl.max = item.max;
-  if (types.valueType === "number") decl.step = types.uiType === "slider" ? 1 : 0.01;
-  if (Array.isArray(item.values) && item.values.length) {
-    decl.options = item.values.map((option) => ({ value: option.value, label: option.zh }));
-  }
+/** 小数项用 input + step 0.01：宿主对 slider 一律取整，0.92 会被抹成 1。 */
+function declItem(node) {
+  const decl = defaultItemDecl(node);
+  if (node.type === "number" && decl.uiType === "input") decl.step = 0.01;
   return decl;
 }
 
-/**
- * 宿主 DomainConfigDecl：registerDomain({ config: configDecl() }) 用。
- * 树原样交给宿主，parent / group / order 由宿主按深度优先顺序一次性推导。
- */
-export function configDecl() {
-  return { nodes: configDeclNodes(CONFIG_NODES, declItem) };
-}
+// clamp：越界数值夹到边界而不是回退默认——弹幕宁可慢一点、淡一点，也不因为一条脏配置罢工；
+// lenientBool：旧库里可能直接写着 "true"/"on"，读取时一并认。
+const adapter = createConfigAdapter({
+  domain: DOMAIN,
+  schemaVersion: SCHEMA_VERSION,
+  nodes: CONFIG_NODES,
+  toItemDecl: declItem,
+  clamp: true,
+  lenientBool: true,
+  stateExtras: function (state, internals) {
+    return { host: internals.bound };
+  },
+});
 
-
-/**
- * 绑定宿主配置句柄：保存 api.config（读生效值）与 api.call（兼容 action 转调用），
- * 订阅本域变更并在通知时清缓存。onChange 可选，在缓存失效之后调用（此时读到的是新值）。
- * 返回退订函数，setup 的 dispose 里调用。
- */
-export function bindHostConfig(api, onChange) {
-  if (typeof unsubscribe === "function") {
-    try {
-      unsubscribe();
-    } catch (error) {
-      /* 旧订阅已失效，继续重绑 */
-    }
-  }
-  unsubscribe = null;
-  hostConfig = api && api.config && typeof api.config.values === "function" ? api.config : null;
-  cache = null;
-  if (hostConfig && typeof hostConfig.onChange === "function") {
-    unsubscribe = hostConfig.onChange((change) => {
-      cache = null;
-      if (typeof onChange !== "function") return;
-      try {
-        onChange(change || {});
-      } catch (error) {
-        /* 监听方异常不能影响配置中心自己的通知循环 */
-      }
-    });
-  }
-  // 退订句柄只认本次订阅：重绑过之后旧句柄不会误杀新订阅。
-  const own = unsubscribe;
-  let released = false;
-  return function unbind() {
-    if (released) return;
-    released = true;
-    if (typeof own === "function") {
-      try {
-        own();
-      } catch (error) {
-        /* 已退订 */
-      }
-    }
-    if (unsubscribe === own) unsubscribe = null;
-    cache = null;
-  };
-}
-
-function coerce(item, raw) {
-  if (raw === undefined || raw === null) return { value: item.default, warning: "" };
-  if (item.type === "bool") {
-    if (typeof raw === "boolean") return { value: raw };
-    const text = String(raw).toLowerCase();
-    if (text === "true" || text === "1" || text === "on") return { value: true };
-    if (text === "false" || text === "0" || text === "off") return { value: false };
-    return { value: item.default, warning: `${item.id}: 需要布尔值` };
-  }
-  if (item.type === "int" || item.type === "number") {
-    const num = Number(raw);
-    if (!Number.isFinite(num)) return { value: item.default, warning: `${item.id}: 需要数字` };
-    const min = item.min === undefined ? num : item.min;
-    const max = item.max === undefined ? num : item.max;
-    const bounded = Math.min(max, Math.max(min, num));
-    return { value: item.type === "int" ? Math.round(bounded) : bounded };
-  }
-  if (item.type === "enum") {
-    const allowed = (item.values || []).map((option) => option.value);
-    return allowed.includes(raw) ? { value: raw } : { value: item.default, warning: `${item.id}: 取值不在选项内` };
-  }
-  return { value: String(raw) };
-}
-
-export function publicItem(item) {
-  return {
-    id: item.id,
-    group: item.group,
-    type: item.type,
-    surface: item.surface,
-    default: item.default,
-    min: item.min,
-    max: item.max,
-    values: item.values,
-    zh: item.zh,
-    en: item.en,
-    hintZh: item.hintZh,
-    hintEn: item.hintEn,
-  };
-}
-
-/** 从宿主的生效值重建缓存；坏值/未知项都退化为 warning，不抛错。 */
-function readState() {
-  const values = Object.create(null);
-  const overrides = Object.create(null);
-  const warnings = [];
-  for (const item of CONFIG_ITEMS) values[item.id] = item.default;
-  if (hostConfig) {
-    let raw = null;
-    try {
-      raw = hostConfig.values();
-    } catch (error) {
-      warnings.push({ code: "config_read_failed", message: "读取宿主配置失败：" + String((error && error.message) || error) });
-    }
-    if (raw && typeof raw === "object") {
-      for (const id of Object.keys(raw)) {
-        const item = ITEM_BY_ID.get(id);
-        if (!item) {
-          warnings.push({ code: "config_unknown_key", id: id, message: "未知配置项已忽略：" + id });
-          continue;
-        }
-        const got = coerce(item, raw[id]);
-        if (got.warning) warnings.push({ code: "config_invalid", id: id, message: got.warning + "，已回退默认" });
-        values[id] = got.value;
-      }
-    }
-  }
-  // 覆盖项按「生效值 ≠ 声明默认值」推断：宿主句柄不暴露覆盖项明细，这里只求兼容旧读法。
-  for (const item of CONFIG_ITEMS) {
-    if (JSON.stringify(values[item.id]) !== JSON.stringify(item.default)) overrides[item.id] = values[item.id];
-  }
-  let scheme = null;
-  if (hostConfig && typeof hostConfig.scheme === "function") {
-    try {
-      scheme = hostConfig.scheme() || null;
-    } catch (error) {
-      scheme = null;
-    }
-  }
-  return { values: values, overrides: overrides, warnings: warnings, scheme: scheme };
-}
-
-/**
- * 读取当前生效配置：声明默认值 ← 宿主当前方案的覆盖项，再附 warnings。
- * 返回结构沿用旧版 { values, overrides, warnings, scheme }，调用点不用改。
- */
-export function loadConfig() {
-  if (!cache) cache = readState();
-  return cache;
-}
-
-export function configValues() {
-  return loadConfig().values;
-}
-
-/** 配置页/诊断用的快照（兼容旧读法；宿主配置页读的是 wb.configCenterGet）。 */
-export function configState() {
-  const loaded = loadConfig();
-  return {
-    domain: DOMAIN,
-    schemaVersion: SCHEMA_VERSION,
-    host: Boolean(hostConfig),
-    groups: CONFIG_GROUPS,
-    items: CONFIG_ITEMS.map(publicItem),
-    values: loaded.values,
-    overrides: loaded.overrides,
-    warnings: loaded.warnings,
-    scheme: loaded.scheme,
-  };
-}
+export const CONFIG_GROUPS = adapter.CONFIG_GROUPS;
+export const CONFIG_ITEMS = adapter.CONFIG_ITEMS;
+export const configDecl = adapter.configDecl;
+export const bindHostConfig = adapter.bindHostConfig;
+export const loadConfig = adapter.loadConfig;
+export const configValues = adapter.configValues;
+export const configState = adapter.configState;
