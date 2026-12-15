@@ -4,8 +4,6 @@ var h = React.createElement;
 var TagFilter = require("./ui/tagfilter.cjs");
 var IT = require("../../lib/icon-toggle.cjs");
 var SP = require("../../lib/split-panel.cjs");
-var createOverlay = require("../../lib/overlay.cjs");
-var staged = require("../../lib/staged-dialog.cjs");
 
 (function () {
   var host = window.__WB_HOST__;
@@ -16,9 +14,8 @@ var staged = require("../../lib/staged-dialog.cjs");
   }
   var React = require("react");
   var h = React.createElement;
-  // 图标、文案、请求助手、配置注入与对话框外壳都收在 client/shared/kit.cjs。
-  var kit = require("./shared/kit.cjs");
-  var icons = kit.icons, tabIcon = kit.tabIcon;
+  var icons = require("./ui/icons.cjs");
+  var tabIcon = icons.tabIcon;
   var statsView = require("./views/stats.cjs");
   var sitesView = require("./views/sites-body.cjs");
 

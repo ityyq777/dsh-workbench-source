@@ -1598,17 +1598,52 @@ var require_dropdown_select = __commonJS({
   }
 });
 
+// packages/addons/lib/client/envelope.cjs
+var require_envelope = __commonJS({
+  "packages/addons/lib/client/envelope.cjs"(exports2, module2) {
+    "use strict";
+    var DEFAULT_ERROR = "操作失败";
+    function unwrap(reply) {
+      if (reply && reply.ok === false) {
+        var error = new Error(reply.error || reply.message || DEFAULT_ERROR);
+        if (reply.code !== void 0) error.code = reply.code;
+        error.payload = reply;
+        throw error;
+      }
+      return reply && reply.result !== void 0 ? reply.result : reply;
+    }
+    function asEnvelope(reply) {
+      if (reply && typeof reply.ok === "boolean") return reply;
+      return { ok: true, result: reply };
+    }
+    function call(api, action, args) {
+      return Promise.resolve(api.call(action, args || {})).then(unwrap);
+    }
+    function errText(error, fallback) {
+      if (!error) return fallback || DEFAULT_ERROR;
+      if (typeof error === "string") return error;
+      return error.message || error.error || String(error);
+    }
+    module2.exports = {
+      unwrap,
+      call,
+      asEnvelope,
+      errText,
+      DEFAULT_ERROR
+    };
+  }
+});
+
 // packages/addons/message/client/views/inbox/store.cjs
 var require_store = __commonJS({
   "packages/addons/message/client/views/inbox/store.cjs"(exports2, module2) {
     "use strict";
     var PS = require_panel_host();
+    var envelope = require_envelope();
+    var unwrap = envelope.unwrap;
     var PAGE_SIZE = 20;
     var byApi = /* @__PURE__ */ new WeakMap();
     var detached = null;
-    function unwrap(r) {
-      return r && typeof r === "object" && Object.prototype.hasOwnProperty.call(r, "result") ? r.result : r;
-    }
     function call(api, name, args) {
       if (!api || typeof api.call !== "function") return Promise.reject(new Error("宿主接口不可用"));
       return Promise.resolve(api.call(name, args)).then(function(r) {
@@ -3122,11 +3157,10 @@ var require_store2 = __commonJS({
   "packages/addons/message/client/views/stats/store.cjs"(exports2, module2) {
     "use strict";
     var PS = require_panel_host();
+    var envelope = require_envelope();
+    var unwrap = envelope.unwrap;
     var byApi = /* @__PURE__ */ new WeakMap();
     var detached = null;
-    function unwrap(res) {
-      return res && res.result !== void 0 ? res.result : res;
-    }
     function createStore(api) {
       var st = {
         api,
@@ -3164,7 +3198,7 @@ var require_store2 = __commonJS({
         }).catch(function(err) {
           if (seq !== st.seq) return null;
           st.loading = false;
-          st.error = err && err.message || String(err || "stats failed");
+          st.error = envelope.errText(err, "stats failed");
           emit();
           return null;
         });
@@ -4733,7 +4767,7 @@ var require_inject_styles = __commonJS({
   ensureStyles();
   host.registerAddon({
     id: "wb-addon-message",
-    version: "0.7.1",
+    version: "0.7.2",
     icon: ICONS["message-square"],
     views: [
       {

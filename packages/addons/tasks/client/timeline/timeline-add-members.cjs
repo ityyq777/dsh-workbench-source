@@ -1,5 +1,6 @@
 "use strict";
 var createOverlay = require("../../../lib/overlay.cjs");
+var ListPager = require("../../../lib/list-pager.cjs");
 module.exports = function (React) {
   var h = React.createElement, result = require("./timeline-controls.cjs")(React).result;
   var Overlay = createOverlay({
@@ -31,7 +32,12 @@ module.exports = function (React) {
       h("h3", null, tr("添加已有任务")), h("p", null, tr("选中的任务将关联到此时间线；原有关联会被替换。")),
       h("input", { className: "wbt-input", "aria-label": tr("搜索已有任务"), value: query, onChange: function (e) { setQuery(e.target.value); setPage(1); } }),
       h("div", { style: { maxHeight: "40vh", overflow: "auto" } }, (data.records || []).map(function (x) { return h("label", { key: x.id, className: "wbt-bpick" }, h("input", { type: "checkbox", checked: selected.indexOf(x.id) >= 0, onChange: function (e) { setSelected(e.target.checked ? selected.concat(x.id) : selected.filter(function (id) { return id !== x.id; })); } }), x.title); })),
-      h("div", { className: "wbt-timeline-pager" }, h("button", { disabled: page <= 1, onClick: function () { setPage(page - 1); } }, tr("上一页")), h("span", null, page), h("button", { disabled: page * 20 >= data.total, onClick: function () { setPage(page + 1); } }, tr("下一页"))),
+      h(ListPager, {
+        h: h, prefix: "wbt", className: "wbt-timeline-pager", buttonClass: "wbt-btn",
+        page: page, pageSize: 20, total: data.total, onChange: setPage,
+        prevText: tr("上一页"), nextText: tr("下一页"),
+        infoText: function (c) { return String(c.page); },
+      }),
       error ? h("p", { role: "alert" }, error) : null,
       h("div", { className: "wbt-modal-foot" }, h("button", { className: "wbt-btn", disabled: busy, onClick: p.onClose }, tr("取消")), h("button", { className: "wbt-btn primary", disabled: busy || !selected.length, onClick: submit }, tr("关联任务 (") + selected.length + ")")));
   };

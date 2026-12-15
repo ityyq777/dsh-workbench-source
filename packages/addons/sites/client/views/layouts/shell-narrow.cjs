@@ -6,14 +6,13 @@
 var React = require("react");
 var h = React.createElement;
 var PS = require("../../../../lib/panel-host.cjs");
-var kit = require("../../shared/kit.cjs");
-var text = kit.text;
 var TB = require("../parts/topbar.cjs");
 var CardsGrid = require("../parts/cards-view.cjs").CardsGrid;
 var LoadMore = require("../parts/list-view.cjs").LoadMore;
 var SParts = require("./shell-parts.cjs");
 var useSitesState = require("./sites-state.cjs").useSitesState;
 
+var text = require("../../ui/copy.cjs").text;
 function SitesNarrow(props) {
   var lang = props.lang || "zh";
   var cfg = props.cfg || {};

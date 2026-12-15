@@ -5,11 +5,11 @@
 var React = require("react");
 var useState = React.useState;
 var useRef = React.useRef;
-var kit = require("../../shared/kit.cjs");
-var text = kit.text;
-var errText = kit.errText;
-var callApi = kit.callApi;
 
+var text = require("../../ui/copy.cjs").text;
+var envelope = require("../../../../lib/client/envelope.cjs");
+var errText = envelope.errText;
+var callApi = envelope.call;
 function useTree(d) {
   var api = d.api;
   var lang = d.lang;

@@ -4,6 +4,9 @@
 // 不同实例互不串数据。
 var configClient = require("../../../lib/config-client.cjs");
 var panelsMod = require("../../../lib/panel-host.cjs");
+// 信封归一与错误文案只有一份实现（lib/client/envelope.cjs）。
+var envelope = require("../../../lib/client/envelope.cjs");
+var unwrap = envelope.asEnvelope;
 var COPY = require("./copy.cjs");
 var palette = require("./palette.cjs");
 
@@ -20,11 +23,6 @@ function bucketKey(api) {
 function numberOr(value, fallback, min) {
   var n = Math.floor(Number(value));
   return n >= min ? n : fallback;
-}
-
-function unwrap(r) {
-  if (r && typeof r.ok === "boolean") return r;
-  return { ok: true, result: r };
 }
 
 function createStore(api, opts) {

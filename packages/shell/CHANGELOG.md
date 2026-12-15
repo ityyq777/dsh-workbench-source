@@ -1,7 +1,12 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.44.1（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.44.2（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.44.2 — 2026-12-15
+
+- 宿主共享运行时随插件产物重建：`lib/client-common.cjs` 改用新的 `lib/client/envelope.cjs`，插件侧 `errText`/`unwrap`/`callApi` 不再各自维护副本。
+- 删除已无引用的共享件 `lib/toolbar-collapse.cjs`（0 采纳）。
 
 ## 0.44.1 — 2026-12-15
 

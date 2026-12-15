@@ -2024,6 +2024,42 @@ var require_quick_menu = __commonJS({
   }
 });
 
+// packages/addons/lib/client/envelope.cjs
+var require_envelope = __commonJS({
+  "packages/addons/lib/client/envelope.cjs"(exports2, module2) {
+    "use strict";
+    var DEFAULT_ERROR = "操作失败";
+    function unwrap(reply) {
+      if (reply && reply.ok === false) {
+        var error = new Error(reply.error || reply.message || DEFAULT_ERROR);
+        if (reply.code !== void 0) error.code = reply.code;
+        error.payload = reply;
+        throw error;
+      }
+      return reply && reply.result !== void 0 ? reply.result : reply;
+    }
+    function asEnvelope(reply) {
+      if (reply && typeof reply.ok === "boolean") return reply;
+      return { ok: true, result: reply };
+    }
+    function call(api, action, args) {
+      return Promise.resolve(api.call(action, args || {})).then(unwrap);
+    }
+    function errText(error, fallback) {
+      if (!error) return fallback || DEFAULT_ERROR;
+      if (typeof error === "string") return error;
+      return error.message || error.error || String(error);
+    }
+    module2.exports = {
+      unwrap,
+      call,
+      asEnvelope,
+      errText,
+      DEFAULT_ERROR
+    };
+  }
+});
+
 // packages/addons/tags/client/records/copy.cjs
 var require_copy = __commonJS({
   "packages/addons/tags/client/records/copy.cjs"(exports2, module2) {
@@ -2305,6 +2341,8 @@ var require_store2 = __commonJS({
   "packages/addons/tags/client/records/store.cjs"(exports2, module2) {
     var configClient = require_config_client();
     var panelsMod = require_panel_host();
+    var envelope = require_envelope();
+    var unwrap = envelope.asEnvelope;
     var COPY = require_copy();
     var palette = require_palette();
     var CFG_FALLBACK = {
@@ -2320,10 +2358,6 @@ var require_store2 = __commonJS({
     function numberOr(value, fallback, min) {
       var n = Math.floor(Number(value));
       return n >= min ? n : fallback;
-    }
-    function unwrap(r) {
-      if (r && typeof r.ok === "boolean") return r;
-      return { ok: true, result: r };
     }
     function createStore(api, opts) {
       var t = COPY.copyFor(opts.lang);
@@ -4621,7 +4655,7 @@ var TagsRecordsCompact = require_compact2();
 var TagsRecordsNarrow = require_narrow2();
 host.registerAddon({
   id: "wb-addon-tags",
-  version: "1.10.21",
+  version: "1.10.22",
   icon: ICONS.tag,
   views: [
     {

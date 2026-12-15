@@ -6,16 +6,12 @@
 "use strict";
 
 var React = require("react");
+var h = React.createElement;
 var useState = React.useState;
 var useEffect = React.useEffect;
 var useRef = React.useRef;
 var useCallback = React.useCallback;
 var PS = require("../../../../lib/panel-host.cjs");
-var kit = require("../../shared/kit.cjs");
-var text = kit.text;
-var hostHasAddon = kit.hostHasAddon;
-var errText = kit.errText;
-var callApi = kit.callApi;
 var useTree = require("../parts/tree-data.cjs").useTree;
 var morePanel = require("../panels/more-panel.cjs");
 var filterPanel = require("../panels/filter-panel.cjs");
@@ -24,11 +20,17 @@ var openDirScreen = require("../parts/dir-browser.cjs").openDirScreen;
 var openSearchScreen = require("../parts/search-screen.cjs").openSearchScreen;
 var Overlays = require("../panels/modals.cjs").Overlays;
 var MP = require("../parts/main-parts.cjs");
+var Icon = require("../../ui/icons.cjs").Icon;
+var text = require("../../ui/copy.cjs").text;
+var envelope = require("../../../../lib/client/envelope.cjs");
+var errText = envelope.errText;
+var callApi = envelope.call;
+var hostEnv = require("../../../../lib/client/host-env.cjs");
+var hostHasAddon = hostEnv.hostHasAddon;
 
 // 每个 api 实例一份缓存：请求在途表、界面状态快照、抽屉栈。
 var CACHE = typeof WeakMap === "function" ? new WeakMap() : null;
 var FALLBACK = { request: {}, ui: {} };
-
 function bucket(api) {
   if (!CACHE || !api || typeof api !== "object") return FALLBACK;
   var st = CACHE.get(api);
@@ -397,7 +399,7 @@ function useSitesState(d) {
   function sortIcon(col) {
     var on = sortCol === col;
     var name = !on ? "arrow-up-down" : sortOrder === "asc" ? "arrow-up" : "arrow-down";
-    return kit.h(kit.Icon, { name: name, size: 12, className: "wbs-sort-ico" });
+    return h(Icon, { name: name, size: 12, className: "wbs-sort-ico" });
   }
 
   function toggleSelected(site) {
@@ -536,7 +538,7 @@ function useSitesState(d) {
   }
 
   function overlays() {
-    return kit.h(Overlays, {
+    return h(Overlays, {
       api: api, lang: lang, current: current, tagOn: tagsVisible,
       editing: editing, dirDlg: dirDlg, deleting: deleting, toast: toast,
       onCloseForm: function () { setEditingCached(null); },

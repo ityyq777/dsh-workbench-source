@@ -4,14 +4,14 @@
 
 var React = require("react");
 var h = React.createElement;
-var kit = require("../../shared/kit.cjs");
-var Icon = kit.Icon;
-var text = kit.text;
 var gestures = require("../../../../lib/gestures.cjs");
 var SiteCard = require("./site-card.cjs").SiteCard;
 
 // 长按与点击共用一个手势通道：长按后紧随的 click 由 consume() 吞掉，
 // 否则一进选择模式就顺手把卡片点开了。
+var uiIcons = require("../../ui/icons.cjs");
+var Icon = uiIcons.Icon;
+var text = require("../../ui/copy.cjs").text;
 function usePress(p) {
   var pressed = React.useRef(null);
   var lp = gestures.useLongPress(React, {

@@ -30,6 +30,7 @@ function nearBottom(el, threshold) {
 }
 
 function FilterChecklist(props) {
+    var h = props.h || React.createElement;
     var items = props.items || [];
     var selected = props.selected || [];
     var disabled = props.disabled === true;
@@ -67,7 +68,7 @@ function FilterChecklist(props) {
 
     function scroll(e) {
         if (disabled || loading || !hasMore || !onLoadMore) return;
-        if (nearBottom(e.currentTarget)) onLoadMore();
+        if (nearBottom(e && (e.currentTarget || e.target))) onLoadMore();
     }
 
     var head = h("div", { className: "wbck-head" },

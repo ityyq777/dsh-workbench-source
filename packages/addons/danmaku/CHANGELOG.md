@@ -1,7 +1,11 @@
 # 弹幕插件 CHANGELOG
 
-> 包名：`dsh-workbench-danmaku`；当前版本：0.4.25（以 `package.json` 为准）。
+> 包名：`dsh-workbench-danmaku`；当前版本：0.4.26（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.4.26 — 2026-12-15
+
+- 弹幕库客户端改用共享 `lib/client/envelope.cjs` 的 `errText` 与 `unwrap`，去掉本地重复实现；产物随共享层一起重建。
 
 ## 0.4.25 — 2026-12-13
 

@@ -9,14 +9,44 @@ var h = React.createElement;
 var useState = React.useState;
 var useEffect = React.useEffect;
 var useMemo = React.useMemo;
-var kit = require("../../shared/kit.cjs");
-var Icon = kit.Icon;
-var text = kit.text;
-var errText = kit.errText;
-var callApi = kit.callApi;
-var Modal = kit.Modal;
-var SiteFormDialog = kit.SiteFormDialog;
+var Icon = require("../../ui/icons.cjs").Icon;
+var text = require("../../ui/copy.cjs").text;
+var envelope = require("../../../../lib/client/envelope.cjs");
+var errText = envelope.errText;
+var callApi = envelope.call;
+var createOverlay = require("../../../../lib/overlay.cjs");
+var staged = require("../../../../lib/staged-dialog.cjs");
 var createFormModel = require("../panels/form-steps.cjs").createFormModel;
+
+// 对话框外壳（遮罩点击关闭、Esc、Tab 焦点循环、关闭后焦点归位）来自 lib/overlay.cjs；
+// 以前这两个常量挂在 sites/client/shared/kit.cjs 上，而全仓只有本文件用它们。
+var Modal = createOverlay({
+  tag: "div",
+  maskClass: "wbs-mask",
+  dialogClass: "wbs-modal",
+  dialogClassOf: function (props) {
+    return props.small ? " small" : "";
+  },
+});
+
+// 站点表单外壳：宽表单 + 步骤条都走共享实现（lib/staged-dialog.cjs、lib/stepper.cjs），
+// 这里只声明三步的字段与校验，不再自己画步骤点。
+var SiteFormDialog = staged.createStagedDialog({
+  React: React,
+  tag: "div",
+  displayName: "SiteFormDialog",
+  maskClass: "wbs-mask",
+  dialogClass: "wbs-modal",
+  header: function (p) {
+    return h("div", { className: "wbs-modal-title" },
+      h(Icon, { name: p.mode === "edit" ? "edit" : "plus", size: 15 }),
+      p.title,
+      h("button", { type: "button", className: "wbs-mini wbs-modal-x", title: p.cancelLabel, disabled: !!p.submitting, onClick: p.onClose }, h(Icon, { name: "x", size: 15 })),
+    );
+  },
+  closeOnEscape: function (p) { return !p.submitting; },
+  closeOnMask: function (p) { return !p.submitting; },
+});
 
 function SiteFormModal(props) {
   // 表单模型只建一次：props 变化不该把用户已经填好的字段冲掉。

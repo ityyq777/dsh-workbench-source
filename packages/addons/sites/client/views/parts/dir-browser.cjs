@@ -5,14 +5,14 @@
 
 var React = require("react");
 var h = React.createElement;
-var kit = require("../../shared/kit.cjs");
-var Icon = kit.Icon;
-var text = kit.text;
 var QM = require("../../../../lib/quick-menu.cjs");
 
 var ROOT = { id: "0", name: "" };
 
 // 起点是当前列表所在路径：进目录屏时用户看到的就是「我现在在哪」。
+var uiIcons = require("../../ui/icons.cjs");
+var Icon = uiIcons.Icon;
+var text = require("../../ui/copy.cjs").text;
 function crumbList(m) {
   var path = m.current.path || [];
   if (!path.length) return [ROOT];

@@ -4,11 +4,11 @@
 
 var React = require("react");
 var h = React.createElement;
-var kit = require("../shared/kit.cjs");
 var wide = require("./layouts/shell-wide.cjs");
 var mid = require("./layouts/shell-mid.cjs");
 var compact = require("./layouts/shell-compact.cjs");
 var narrow = require("./layouts/shell-narrow.cjs");
+var withConfig = require("../ui/config-shell.cjs").withConfig;
 
 // 配置中心里站点页的默认值；壳拿到的 cfg 是合并后的结果。
 var CFG_FALLBACK = {
@@ -20,9 +20,9 @@ var CFG_FALLBACK = {
 };
 
 module.exports = {
-  SitesView: kit.withConfig(wide.SitesWide, CFG_FALLBACK),
-  SitesMid: kit.withConfig(mid.SitesMid, CFG_FALLBACK),
-  SitesCompact: kit.withConfig(compact.SitesCompact, CFG_FALLBACK),
-  SitesNarrow: kit.withConfig(narrow.SitesNarrow, CFG_FALLBACK),
+  SitesView: withConfig(wide.SitesWide, CFG_FALLBACK),
+  SitesMid: withConfig(mid.SitesMid, CFG_FALLBACK),
+  SitesCompact: withConfig(compact.SitesCompact, CFG_FALLBACK),
+  SitesNarrow: withConfig(narrow.SitesNarrow, CFG_FALLBACK),
   CFG_FALLBACK: CFG_FALLBACK,
 };

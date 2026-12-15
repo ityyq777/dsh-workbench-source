@@ -5,13 +5,13 @@
 
 var React = require("react");
 var h = React.createElement;
-var kit = require("../../shared/kit.cjs");
-var Icon = kit.Icon;
-var text = kit.text;
 var DS = require("../../../../lib/dropdown-select.cjs");
 
 // p.columns = "wide"（全选 + 站点 + 标签 + 创建 + 更新 + 操作）| "mid"（无创建列）
 // p.expandable 为 true 时行下可展开详情行（只有宽档这么做）。
+var uiIcons = require("../../ui/icons.cjs");
+var Icon = uiIcons.Icon;
+var text = require("../../ui/copy.cjs").text;
 function TableView(p) {
   var lang = p.lang;
   var sites = p.sites || [];

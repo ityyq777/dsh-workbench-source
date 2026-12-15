@@ -5,19 +5,22 @@
 
 var React = require("react");
 var h = React.createElement;
-var kit = require("../../shared/kit.cjs");
-var Icon = kit.Icon;
-var text = kit.text;
-var Slot = kit.Slot;
-var flattenTree = kit.flattenTree;
-var cardVisibleLinks = kit.cardVisibleLinks;
-var errText = kit.errText;
-var callApi = kit.callApi;
 var SB = require("../../../../lib/sticky-bar.cjs");
 var FC = require("../../../../lib/filter-checklist.cjs");
 var morePanel = require("../panels/more-panel.cjs");
 
 // 宽档表格的行内操作：五枚常显按钮，顺序与旧版一致（链接 / 目录 / 插槽 / 编辑 / 删除）。
+var uiIcons = require("../../ui/icons.cjs");
+var Icon = uiIcons.Icon;
+var text = require("../../ui/copy.cjs").text;
+var envelope = require("../../../../lib/client/envelope.cjs");
+var errText = envelope.errText;
+var callApi = envelope.call;
+var hostEnv = require("../../../../lib/client/host-env.cjs");
+var Slot = hostEnv.Slot;
+var rules = require("../../ui/rules.cjs");
+var flattenTree = rules.flattenTree;
+var cardVisibleLinks = rules.cardVisibleLinks;
 function Actions(p) {
   var lang = p.lang;
   var s = p.site;

@@ -311,3 +311,7 @@ module.exports = {
       noFolder: "Unfiled",
     },
   };
+
+// 查表函数（缺键回退中文、支持 {k} 插值）只有一份实现：lib/client/i18n.cjs。
+// 各视图一律 require 本模块的 text，不再各自写一份 text(lang, key)。
+module.exports.text = require("../../../lib/client/i18n.cjs").createText(module.exports);

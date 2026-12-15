@@ -151,147 +151,131 @@ var require_tagfilter = __commonJS({
   }
 });
 
+// wb-shared:search-picker
+var require_search_picker = __commonJS({
+  "wb-shared:search-picker"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：search-picker 无法加载");
+    if (t.version !== 3) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "search-picker")) {
+      throw new Error("[wb-shared] 宿主共享表缺少模块 search-picker，表版本 " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["search-picker"];
+  }
+});
+
 // packages/addons/tasks/client/ui/workspacefilter.cjs
 var require_workspacefilter = __commonJS({
   "packages/addons/tasks/client/ui/workspacefilter.cjs"(exports2, module2) {
     var React = require("react");
     var h = React.createElement;
+    var SearchPicker = require_search_picker();
     var PAGE_SIZE = 20;
     module2.exports = function WorkspaceFilter(props) {
       var api = props.api, t = props.t, Icon2 = props.Icon;
-      var ids = props.ids || [], noWorkspace = props.noWorkspace === true;
-      var openState = React.useState(false), open = openState[0], setOpen = openState[1];
-      var queryState = React.useState(""), query = queryState[0], setQuery = queryState[1];
-      var viewState = React.useState({ records: [], total: 0, page: 0, hasMore: false }), view = viewState[0], setView = viewState[1];
-      var loadingState = React.useState(false), loading = loadingState[0], setLoading = loadingState[1];
-      var errorState = React.useState(""), error = errorState[0], setError = errorState[1];
-      var namesState = React.useState({}), names = namesState[0], setNames = namesState[1];
-      var load = React.useCallback(function(keyword, pageNumber, append) {
-        setLoading(true);
-        setError("");
+      var ids = (props.ids || []).map(String), noWorkspace = props.noWorkspace === true;
+      var namesS = React.useState({});
+      var names = namesS[0], setNames = namesS[1];
+      var fetchPage = React.useCallback(function(keyword, pageNumber) {
         return api.call("taskWorkspaces.list", { keyword: keyword || "", pageNumber, pageSize: PAGE_SIZE }).then(function(res) {
-          setLoading(false);
-          if (!res || res.ok === false) {
-            setError(res && res.error || "list failed");
-            return;
-          }
-          var out = res.result || {}, records2 = out.records || [], page = out.pageNumber || pageNumber, total = out.total || 0;
-          setView(function(prev) {
-            return { records: append ? prev.records.concat(records2) : records2, total, page, hasMore: page * PAGE_SIZE < total };
-          });
-          if (!records2.length) return;
-          setNames(function(prev) {
-            var next = Object.assign({}, prev);
-            records2.forEach(function(ws) {
-              next[String(ws.id)] = String(ws.title || ws.name || ws.id);
+          if (!res || res.ok === false) throw new Error(res && res.error || "list failed");
+          var out = res.result || {}, records = out.records || [];
+          if (records.length) {
+            setNames(function(prev) {
+              var next = Object.assign({}, prev);
+              records.forEach(function(ws) {
+                next[String(ws.id)] = String(ws.title || ws.name || ws.id);
+              });
+              return next;
             });
-            return next;
-          });
-        }).catch(function(e) {
-          setLoading(false);
-          setError(String(e && e.message || e));
+          }
+          return out;
         });
       }, [api]);
-      React.useEffect(function() {
-        if (!open) return void 0;
-        var timer = setTimeout(function() {
-          load(query, 1, false);
-        }, query ? 200 : 0);
-        return function() {
-          clearTimeout(timer);
-        };
-      }, [open, query, load, props.reloadKey]);
-      function onScroll(e) {
-        var el = e && e.target;
-        if (!el || !view.hasMore || loading) return;
-        if (el.scrollTop + el.clientHeight >= el.scrollHeight - 24) load(query, view.page + 1, true);
-      }
-      function name(id) {
-        return names[String(id)] || String(id);
-      }
-      var caption = t.workspaceFilter + (ids.length ? " · " + ids.length : "") + (noWorkspace && !ids.length ? " · " + t.noWorkspace : "");
-      var head = h(
-        "button",
-        {
-          type: "button",
-          className: "wbt-btn ghost" + (ids.length || noWorkspace ? " on" : ""),
-          "aria-expanded": open,
-          title: caption,
-          onClick: function() {
-            setOpen(!open);
-          }
+      var caption = t.workspaceFilter + (noWorkspace && !ids.length ? " · " + t.noWorkspace : "");
+      return SearchPicker({
+        React,
+        h,
+        mode: "multi",
+        selected: ids,
+        pageSize: PAGE_SIZE,
+        debounce: 200,
+        reloadKey: props.reloadKey,
+        fetchPage,
+        mapPage: function(out, pageNumber) {
+          var records = out.records || [], page = out.pageNumber || pageNumber, total = out.total || 0;
+          return {
+            rows: records.map(function(ws) {
+              return { id: String(ws.id), name: String(ws.title || ws.name || ws.id), meta: String(ws.taskCount || 0) };
+            }),
+            total,
+            page,
+            hasMore: page * PAGE_SIZE < total
+          };
         },
-        Icon2 ? h(Icon2, { name: "folder", size: 13 }) : null,
-        caption,
-        Icon2 ? h(Icon2, { name: "down", size: 12 }) : null
-      );
-      if (!open) return h("div", { className: "wbt-tagfilter wbt-wsfilter" }, head);
-      var records = view.records || [];
-      var menu = h(
-        "div",
-        { className: "wbt-tagmenu wbt-wsmenu", role: "menu" },
-        h("div", { className: "wbt-tagsearch" }, h("input", {
-          className: "wbt-input",
-          autoFocus: true,
-          value: query,
-          placeholder: t.workspaceSearchPlaceholder,
-          "aria-label": t.workspaceSearchPlaceholder,
-          onChange: function(e) {
-            setQuery(e.target.value);
-          },
-          onKeyDown: function(e) {
-            if (e.key === "Escape") setOpen(false);
-          }
-        })),
-        ids.length ? h(
-          "div",
-          { className: "wbt-tagsel" },
-          h("div", { className: "wbt-tagmenu-head" }, t.workspaceSelected + " " + ids.length),
-          h("div", { className: "wbt-tagsel-list" }, ids.map(function(id) {
-            return h(
-              "button",
-              { key: String(id), type: "button", className: "wbt-tagselitem", title: t.workspaceRemove, onClick: function() {
-                props.onToggle(String(id));
-              } },
-              h("span", { className: "wbt-tagnm" }, name(id)),
-              h("span", { className: "wbt-tagx" }, "×")
-            );
-          }))
-        ) : null,
-        h(
-          "div",
-          { className: "wbt-tagmenu-head" },
-          t.allWorkspaces + " " + view.total,
-          h("span", { className: "wbt-grow" }),
-          h("button", { type: "button", className: "wbt-mini", onClick: function() {
-            setQuery("");
-            props.onClear();
-          } }, t.clear)
-        ),
-        records.length ? h("div", { className: "wbt-taglist", onScroll }, records.map(function(ws) {
-          var id = String(ws.id), checked = ids.indexOf(id) >= 0;
+        classes: { root: "wbt-tagfilter wbt-wsfilter", btn: "wbt-btn ghost", btnOn: "on", menu: "wbt-tagmenu wbt-wsmenu" },
+        menuRole: "menu",
+        stopPropagation: true,
+        label: caption,
+        title: t.allWorkspaces,
+        icon: Icon2 ? h(Icon2, { name: "folder", size: 13 }) : null,
+        caret: Icon2 ? h(Icon2, { name: "down", size: 12 }) : "▾",
+        texts: {
+          all: t.allWorkspaces,
+          selected: t.workspaceSelected,
+          clear: t.clear,
+          searchPlaceholder: t.workspaceSearchPlaceholder,
+          empty: t.noWorkspaces,
+          noMatch: t.workspaceNoMatch,
+          loading: t.loadingMore,
+          noMore: t.noMore
+        },
+        onChange: function(next) {
+          var added = next.filter(function(id) {
+            return ids.indexOf(id) < 0;
+          });
+          var removed = ids.filter(function(id) {
+            return next.indexOf(id) < 0;
+          });
+          added.concat(removed).forEach(function(id) {
+            props.onToggle(id);
+          });
+        },
+        onClear: function() {
+          props.onClear();
+        },
+        nameOf: function(id) {
+          return names[String(id)] || String(id);
+        },
+        renderSelected: function(ctx) {
+          if (!ctx.ids.length) return null;
           return h(
-            "label",
-            { key: id, className: "wbt-tagopt" },
-            h("input", { type: "checkbox", checked, onChange: function() {
-              props.onToggle(id);
-            } }),
-            h("span", { className: "wbt-tagnm" }, String(ws.title || ws.name || id)),
-            h("span", { className: "wbt-tagcnt" }, String(ws.taskCount || 0))
+            "div",
+            { className: "wbt-tagsel" },
+            h("div", { className: "wbt-tagsel-list" }, ctx.ids.map(function(id) {
+              return h(
+                "button",
+                { key: id, type: "button", className: "wbt-tagselitem", title: t.workspaceRemove, onClick: function() {
+                  props.onToggle(id);
+                } },
+                h("span", { className: "wbt-tagnm" }, names[String(id)] || id),
+                h("span", { className: "wbt-tagx" }, "×")
+              );
+            }))
           );
-        })) : h("div", { className: "wbt-note" }, loading ? t.loadingMore : error ? error : query ? t.workspaceNoMatch : t.noWorkspaces),
-        error && records.length ? h("div", { className: "wbt-note" }, error) : null,
-        h(
+        },
+        footer: h(
           "label",
           { className: "wbt-tagopt wbt-wsnone" },
           h("input", { type: "checkbox", checked: noWorkspace, onChange: function() {
             props.onToggleNoWorkspace();
           } }),
           h("span", { className: "wbt-tagnm" }, t.noWorkspace)
-        ),
-        h("div", { className: "wbt-tagmore" }, loading ? t.loadingMore : view.hasMore ? "" : t.noMore)
-      );
-      return h("div", { className: "wbt-tagfilter wbt-wsfilter" }, head, menu);
+        )
+      });
     };
   }
 });
@@ -3038,6 +3022,28 @@ var require_icons2 = __commonJS({
   }
 });
 
+// packages/addons/lib/client/i18n.cjs
+var require_i18n = __commonJS({
+  "packages/addons/lib/client/i18n.cjs"(exports2, module2) {
+    "use strict";
+    function dictOf(COPY, lang) {
+      return COPY && (COPY[lang] || COPY.zh) || {};
+    }
+    function createText(COPY) {
+      var zh = COPY && COPY.zh || {};
+      return function text(lang, key, vars) {
+        var dict = dictOf(COPY, lang);
+        var value = dict[key] !== void 0 ? dict[key] : zh[key] !== void 0 ? zh[key] : key;
+        if (typeof value !== "string" || !vars) return value;
+        return value.replace(/\{(\w+)\}/g, function(whole, name) {
+          return vars[name] === void 0 ? whole : String(vars[name]);
+        });
+      };
+    }
+    module2.exports = { createText, dictOf };
+  }
+});
+
 // packages/addons/tasks/client/stats/timeline-section.cjs
 var require_timeline_section = __commonJS({
   "packages/addons/tasks/client/stats/timeline-section.cjs"(exports2, module2) {
@@ -3140,9 +3146,7 @@ var require_timeline_section = __commonJS({
         doneTasks: "Done tasks"
       }
     };
-    function text(lang) {
-      return COPY[lang === "en" ? "en" : "zh"];
-    }
+    var dictOf = require_i18n().dictOf;
     function fmt(v) {
       return v === null || v === void 0 ? "—" : v;
     }
@@ -3348,7 +3352,7 @@ var require_timeline_section = __commonJS({
       var api = props.api;
       var ch = props.ch;
       var lang = props.lang;
-      var t = text(lang);
+      var t = dictOf(COPY, lang);
       var state = React.useState(null);
       var data = state[0], setData = state[1];
       var failPair = React.useState("");
@@ -3423,7 +3427,9 @@ var require_timeline_section = __commonJS({
         onLimit: setLimit
       }));
     }
-    module2.exports = { TimelineSection, buildSection, text, LIMIT_OPTIONS, DEFAULT_LIMIT, MEMBER_CHIP_LIMIT };
+    module2.exports = { TimelineSection, buildSection, text: function(lang) {
+      return dictOf(COPY, lang);
+    }, LIMIT_OPTIONS, DEFAULT_LIMIT, MEMBER_CHIP_LIMIT };
   }
 });
 
@@ -5020,6 +5026,36 @@ var require_copy = __commonJS({
         needDifficulty: "Pick a difficulty"
       }
     };
+  }
+});
+
+// packages/addons/lib/client/host-env.cjs
+var require_host_env = __commonJS({
+  "packages/addons/lib/client/host-env.cjs"(exports2, module2) {
+    "use strict";
+    var h = require("react").createElement;
+    function bridge() {
+      if (typeof window === "undefined") return null;
+      return window.__WB_HOST__ || null;
+    }
+    function hostNow() {
+      var host = bridge();
+      return host && typeof host.now === "function" ? host.now() : Date.now();
+    }
+    function hostHasAddon(id) {
+      var host = bridge();
+      var list = host && host.addons;
+      if (!Array.isArray(list)) return true;
+      return list.some(function(item) {
+        return item && item.id === id && item.enabled !== false;
+      });
+    }
+    function Slot(props) {
+      var host = bridge();
+      if (!host || typeof host.Slot !== "function") return null;
+      return h(host.Slot, props);
+    }
+    module2.exports = { bridge, hostNow, hostHasAddon, Slot };
   }
 });
 
@@ -7124,15 +7160,14 @@ var require_timeline_controls = __commonJS({
 // packages/addons/tasks/client/workspace/workspace-select.cjs
 var require_workspace_select = __commonJS({
   "packages/addons/tasks/client/workspace/workspace-select.cjs"(exports2, module2) {
+    var createText = require_i18n().createText;
     module2.exports = function createWorkspaceSelect(React) {
       var h = React.createElement;
       var COPY = {
         zh: { label: "工作区", empty: "未关联工作区", search: "搜索工作区", none: "没有匹配的工作区", createHint: "新建工作区", title: "标题", dir: "目录（本机绝对路径，可空）", desc: "描述（可空）", create: "创建并关联", cancel: "取消", loading: "加载中…", fail: "工作区列表加载失败", remove: "移除", dirInvalid: "目录必须是本机绝对路径（/ 或 X:\\）" },
         en: { label: "Workspaces", empty: "No workspace", search: "Search workspaces", none: "No matching workspace", createHint: "New workspace", title: "Title", dir: "Directory (absolute local path, optional)", desc: "Description (optional)", create: "Create and link", cancel: "Cancel", loading: "Loading…", fail: "Failed to load workspaces", remove: "Remove", dirInvalid: "Directory must be an absolute local path (/ or X:\\)" }
       };
-      function text(lang, key) {
-        return (COPY[lang] || COPY.zh)[key];
-      }
+      var text = createText(COPY);
       function useWorkspaces(api) {
         var state = React.useState({ list: [], loading: true, error: "" });
         var snap = state[0], set = state[1];
@@ -8405,6 +8440,22 @@ var require_slot_task_from_message = __commonJS({
   }
 });
 
+// wb-shared:list-pager
+var require_list_pager = __commonJS({
+  "wb-shared:list-pager"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：list-pager 无法加载");
+    if (t.version !== 3) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "list-pager")) {
+      throw new Error("[wb-shared] 宿主共享表缺少模块 list-pager，表版本 " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["list-pager"];
+  }
+});
+
 // packages/addons/tasks/client/timeline/timeline-member-rows.cjs
 var require_timeline_member_rows = __commonJS({
   "packages/addons/tasks/client/timeline/timeline-member-rows.cjs"(exports2, module2) {
@@ -8467,6 +8518,7 @@ var require_task_timeline_modal = __commonJS({
     "use strict";
     module2.exports = function(React, statusInfo) {
       var h = React.createElement, controls = require_timeline_controls()(React);
+      var ListPager = require_list_pager();
       var MemberRows = require_timeline_member_rows()(React, statusInfo);
       var splitTitle = require_timeline_title();
       return function TaskTimelineModal(p) {
@@ -8570,7 +8622,6 @@ var require_task_timeline_modal = __commonJS({
           }
         }
         var title = splitTitle(task.timelineTitle || tr("未命名时间线"));
-        var pages = Math.max(1, Math.ceil(members.length / 20));
         var linked = !!task.timelineId;
         var showPicker = !linked || picking;
         var newButton = h("button", { type: "button", className: "wbt-btn", disabled: busy, onClick: function() {
@@ -8619,18 +8670,23 @@ var require_task_timeline_modal = __commonJS({
             )
           ) : null,
           h("div", { className: "wbt-timeline-member-scroll" }, members.length ? h(MemberRows, { rows: members.slice((page - 1) * 20, page * 20), lang, disabled: busy, onOpen: p.onOpen, onRemove: setRemoving }) : h("p", { className: "wbt-empty" }, tr("暂无可显示成员"))),
-          h(
-            "div",
-            { className: "wbt-timeline-pager" },
-            h("span", null, tr("按发布时间正序排列，点击任务打开预览")),
-            h("button", { type: "button", className: "wbt-btn", disabled: busy || page <= 1, onClick: function() {
-              setPage(page - 1);
-            } }, tr("上一页")),
-            h("span", null, page + " / " + pages),
-            h("button", { type: "button", className: "wbt-btn", disabled: busy || page >= pages, onClick: function() {
-              setPage(page + 1);
-            } }, tr("下一页"))
-          )
+          h(ListPager, {
+            h,
+            prefix: "wbt",
+            className: "wbt-timeline-pager",
+            buttonClass: "wbt-btn",
+            label: tr("成员"),
+            page,
+            pageSize: 20,
+            total: members.length,
+            disabled: busy,
+            onChange: setPage,
+            prevText: tr("上一页"),
+            nextText: tr("下一页"),
+            infoText: function(c) {
+              return tr("按发布时间正序排列，点击任务打开预览") + " · " + c.page + " / " + c.pages;
+            }
+          })
         );
         var linkedBody = h(React.Fragment, null, summaryBlock, membersBlock);
         var unlinkedBody = h("div", { className: "wbt-timeline-empty" }, h("strong", null, tr("当前未关联时间线")), h("p", null, tr("选择已有时间线，或新建一条；关闭弹窗不会自动关联。")));
@@ -11127,6 +11183,7 @@ var require_selection_bar = __commonJS({
 var require_tasks_wide_layout = __commonJS({
   "packages/addons/tasks/client/views/layouts/tasks-wide-layout.cjs"(exports2, module2) {
     var DS = require_dropdown_select();
+    var ListPager = require_list_pager();
     module2.exports = function createWideLayout(deps, options) {
       var opts = options || {};
       var React = deps.React;
@@ -11159,7 +11216,7 @@ var require_tasks_wide_layout = __commonJS({
         var m = props.model;
         var h2 = props.h || React.createElement;
         var IconToggle = IT.IconToggle;
-        var t = m.t, lang = m.lang, cfg = m.cfg, tree = m.tree, target = m.target, currentPath = m.currentPath, treeQuery = m.treeQuery, titleKey = m.titleKey, pageNumber = m.pageNumber, pageSize = m.pageSize, data = m.data, loading = m.loading, error = m.error, drawer = m.drawer, manager = m.manager, selectionMode = m.selectionMode, selectedIds = m.selectedIds, toast = m.toast, treeSearchRef = m.treeSearchRef, refreshTree = m.refreshTree, refreshTagNav = m.refreshTagNav, update = m.update, pickPath = m.pickPath, addNode = m.addNode, deleteTask = m.deleteTask, batchDelete = m.batchDelete, claimSelected = m.claimSelected, toggleTagId = m.toggleTagId, toggleSelect = m.toggleSelect, openSelected = m.openSelected, clearSelection = m.clearSelection, say = m.say, refreshList = m.refreshList, setPageNumber = m.setPageNumber, setPageSize = m.setPageSize, setTreeQuery = m.setTreeQuery, setDrawer = m.setDrawer, setManager = m.setManager, setSelectionMode = m.setSelectionMode, setBatchMode = m.setBatchMode, setCreateState = m.setCreateState, setTimelineTask = m.setTimelineTask, setDoneTask = m.setDoneTask, setEditTask = m.setEditTask, tables = m.tables, pageable = m.pageable, totalPages = m.totalPages, treeBody = m.treeBody, curDesc = m.curDesc, groupCount = m.groupCount, tableCount = m.tableCount, footGroupId = m.footGroupId, filterPanel = m.filterPanel;
+        var t = m.t, lang = m.lang, cfg = m.cfg, tree = m.tree, target = m.target, currentPath = m.currentPath, treeQuery = m.treeQuery, titleKey = m.titleKey, pageNumber = m.pageNumber, pageSize = m.pageSize, data = m.data, loading = m.loading, error = m.error, drawer = m.drawer, manager = m.manager, selectionMode = m.selectionMode, selectedIds = m.selectedIds, toast = m.toast, treeSearchRef = m.treeSearchRef, refreshTree = m.refreshTree, refreshTagNav = m.refreshTagNav, update = m.update, pickPath = m.pickPath, addNode = m.addNode, deleteTask = m.deleteTask, batchDelete = m.batchDelete, claimSelected = m.claimSelected, toggleTagId = m.toggleTagId, toggleSelect = m.toggleSelect, openSelected = m.openSelected, clearSelection = m.clearSelection, say = m.say, refreshList = m.refreshList, setPageNumber = m.setPageNumber, setPageSize = m.setPageSize, setTreeQuery = m.setTreeQuery, setDrawer = m.setDrawer, setManager = m.setManager, setSelectionMode = m.setSelectionMode, setBatchMode = m.setBatchMode, setCreateState = m.setCreateState, setTimelineTask = m.setTimelineTask, setDoneTask = m.setDoneTask, setEditTask = m.setEditTask, tables = m.tables, pageable = m.pageable, treeBody = m.treeBody, curDesc = m.curDesc, groupCount = m.groupCount, tableCount = m.tableCount, footGroupId = m.footGroupId, filterPanel = m.filterPanel;
         var listBody = loading ? h2("div", { className: "wbt-empty" }, t.loading) : error ? h2("div", { className: "wbt-err" }, t.error + error) : data.records.length === 0 ? h2("div", { className: "wbt-empty" }, t.empty) : h2("div", { className: "wbt-list" }, data.records.map(function(task) {
           return h2(TaskItem, {
             key: task.id,
@@ -11200,14 +11257,22 @@ var require_tasks_wide_layout = __commonJS({
             dep: pageNumber + ":" + pageSize,
             onScroll: m.setScrollTop
           }, listBody),
-          pageable ? h2(
-            "div",
-            { className: "wbt-pager" },
-            h2("button", { className: "wbt-btn ghost", disabled: pageNumber <= 1, onClick: function() {
-              setPageNumber(Math.max(1, pageNumber - 1));
-            } }, h2(Icon2, { name: "left", size: 14 })),
-            h2("span", null, t.page + " " + pageNumber + " / " + totalPages),
-            h2(
+          pageable ? ListPager({
+            h: h2,
+            prefix: "wbt",
+            buttonClass: "wbt-btn ghost",
+            page: pageNumber,
+            pageSize,
+            total: data.total,
+            label: t.newTask,
+            prevText: h2(Icon2, { name: "left", size: 14 }),
+            prevLabel: t.timelinePrevious,
+            nextText: h2(Icon2, { name: "right", size: 14 }),
+            nextLabel: t.timelineNext,
+            infoText: function(c) {
+              return t.page + " " + c.page + " / " + c.pages;
+            },
+            extra: h2(
               DS.Select,
               { className: "wbt-select", value: pageSize, onChange: function(e) {
                 setPageSize(Number(e.target.value));
@@ -11217,10 +11282,8 @@ var require_tasks_wide_layout = __commonJS({
                 return h2("option", { key: n, value: n }, n + " / " + t.page);
               })
             ),
-            h2("button", { className: "wbt-btn ghost", disabled: pageNumber >= totalPages, onClick: function() {
-              setPageNumber(Math.min(totalPages, pageNumber + 1));
-            } }, h2(Icon2, { name: "right", size: 14 }))
-          ) : null
+            onChange: setPageNumber
+          }) : null
         );
         var filterStrip = opts.panel === "top" ? h2("div", { className: "wbt-filterstrip" }, filterPanel) : null;
         var body = opts.panel === "top" ? h2("div", { className: "wbt-body wbt-body-stacked" }, contentPart) : h2("div", { className: "wbt-body" }, filterPanel, contentPart);
@@ -13567,6 +13630,7 @@ var require_timeline_add_members = __commonJS({
   "packages/addons/tasks/client/timeline/timeline-add-members.cjs"(exports2, module2) {
     "use strict";
     var createOverlay = require_overlay();
+    var ListPager = require_list_pager();
     module2.exports = function(React) {
       var h = React.createElement, result = require_timeline_controls()(React).result;
       var Overlay = createOverlay({
@@ -13621,11 +13685,21 @@ var require_timeline_add_members = __commonJS({
               }));
             } }), x.title);
           })),
-          h("div", { className: "wbt-timeline-pager" }, h("button", { disabled: page <= 1, onClick: function() {
-            setPage(page - 1);
-          } }, tr("上一页")), h("span", null, page), h("button", { disabled: page * 20 >= data.total, onClick: function() {
-            setPage(page + 1);
-          } }, tr("下一页"))),
+          h(ListPager, {
+            h,
+            prefix: "wbt",
+            className: "wbt-timeline-pager",
+            buttonClass: "wbt-btn",
+            page,
+            pageSize: 20,
+            total: data.total,
+            onChange: setPage,
+            prevText: tr("上一页"),
+            nextText: tr("下一页"),
+            infoText: function(c) {
+              return String(c.page);
+            }
+          }),
           error ? h("p", { role: "alert" }, error) : null,
           h("div", { className: "wbt-modal-foot" }, h("button", { className: "wbt-btn", disabled: busy, onClick: p.onClose }, tr("取消")), h("button", { className: "wbt-btn primary", disabled: busy || !selected.length, onClick: submit }, tr("关联任务 (") + selected.length + ")"))
         );
@@ -13723,25 +13797,13 @@ var require_timeline_view = __commonJS({
       var splitTitle = require_timeline_title();
       var Highlight = require_highlight2()(React);
       var SW = require_switch();
+      var ListPager = require_list_pager();
       function result(r) {
         if (!r || !r.ok) throw new Error(r && r.error || "Request failed");
         return r.result;
       }
       function pageData(r) {
         return { records: r.records || [], total: Number(r.total) || 0 };
-      }
-      function Pager(p) {
-        return h(
-          "nav",
-          { className: "wbt-timeline-pager", "aria-label": p.label },
-          h("button", { className: "wbt-btn", disabled: p.busy || p.page <= 1, onClick: function() {
-            p.set(p.page - 1);
-          }, "aria-label": p.t.timelinePrevious }, "‹"),
-          h("span", null, p.t.page + " " + p.page + " / " + Math.max(1, Math.ceil(p.total / 20)) + " · " + p.t.total + " " + p.total),
-          h("button", { className: "wbt-btn", disabled: p.busy || p.page * 20 >= p.total, onClick: function() {
-            p.set(p.page + 1);
-          }, "aria-label": p.t.timelineNext }, "›")
-        );
       }
       function TimelineView(props) {
         var lang = props.lang === "en" ? "en" : "zh", t = COPY[lang], api = props.api;
@@ -14024,7 +14086,25 @@ var require_timeline_view = __commonJS({
               busy ? h("p", { role: "status" }, t.loading) : !error && !data.records.length ? h("p", { className: "wbt-empty", role: "status" }, query ? t.timelineSearchEmpty.replace("{query}", function() {
                 return query;
               }) : t.timelineEmpty) : null,
-              h(Pager, { t, label: t.timeline, busy, page, total: data.total, set: setPage })
+              h(ListPager, {
+                h,
+                prefix: "wbt",
+                className: "wbt-timeline-pager",
+                buttonClass: "wbt-btn",
+                label: t.timeline,
+                page,
+                pageSize: 20,
+                total: data.total,
+                disabled: busy,
+                onChange: setPage,
+                prevText: "‹",
+                nextText: "›",
+                prevLabel: t.timelinePrevious,
+                nextLabel: t.timelineNext,
+                infoText: function(c) {
+                  return t.page + " " + c.page + " / " + c.pages + " · " + t.total + " " + c.total;
+                }
+              })
             ),
             h(
               "section",
@@ -14466,13 +14546,7 @@ var require_narrow_shell4 = __commonJS({
   var TasksStatsNarrowShell = require_narrow_shell();
   var configClient = require_config_client();
   var COPY = require_copy();
-  function hostHasAddon(id) {
-    var list = host.addons;
-    if (!Array.isArray(list)) return true;
-    return list.some(function(a) {
-      return a && a.id === id && a.enabled !== false;
-    });
-  }
+  var hostHasAddon = require_host_env().hostHasAddon;
   var STATUS = {
     "0": { zh: "已开启", en: "Active", cls: "active" },
     "1": { zh: "已关闭", en: "Closed", cls: "shutdown" },
@@ -14910,7 +14984,7 @@ var require_narrow_shell4 = __commonJS({
   var TimelineNarrowView = require_narrow_shell4()({ React, COPY, statusInfo, Icon: Icon2, injectCss });
   host.registerAddon({
     id: "wb-addon-tasks",
-    version: "5.20.11",
+    version: "5.20.12",
     icon: ICONS["list-checks"],
     // 贡献声明写在 registerAddon 里：卸载任务插件时宿主按 addonId 一起撤销，
     // 不会在邮件里留一个渲染即报错的孤儿按钮。

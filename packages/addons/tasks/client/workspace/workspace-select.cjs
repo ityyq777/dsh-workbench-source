@@ -1,11 +1,13 @@
 // 工作区多选：chip 列表 + 搜索候选 + 内联新建。状态由调用方持有，组件只负责取数、渲染与回传。
+// 文案查表走共享实现（lib/client/i18n.cjs），本文件只留字典。
+var createText = require("../../../lib/client/i18n.cjs").createText;
 module.exports = function createWorkspaceSelect(React) {
   var h = React.createElement;
   var COPY = {
     zh: { label: "工作区", empty: "未关联工作区", search: "搜索工作区", none: "没有匹配的工作区", createHint: "新建工作区", title: "标题", dir: "目录（本机绝对路径，可空）", desc: "描述（可空）", create: "创建并关联", cancel: "取消", loading: "加载中…", fail: "工作区列表加载失败", remove: "移除", dirInvalid: "目录必须是本机绝对路径（/ 或 X:\\）" },
     en: { label: "Workspaces", empty: "No workspace", search: "Search workspaces", none: "No matching workspace", createHint: "New workspace", title: "Title", dir: "Directory (absolute local path, optional)", desc: "Description (optional)", create: "Create and link", cancel: "Cancel", loading: "Loading…", fail: "Failed to load workspaces", remove: "Remove", dirInvalid: "Directory must be an absolute local path (/ or X:\\)" },
   };
-  function text(lang, key) { return (COPY[lang] || COPY.zh)[key]; }
+  var text = createText(COPY);
 
   function useWorkspaces(api) {
     var state = React.useState({ list: [], loading: true, error: "" });

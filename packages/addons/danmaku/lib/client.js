@@ -2477,11 +2477,49 @@ var require_copy = __commonJS({
   }
 });
 
+// packages/addons/lib/client/envelope.cjs
+var require_envelope = __commonJS({
+  "packages/addons/lib/client/envelope.cjs"(exports2, module2) {
+    "use strict";
+    var DEFAULT_ERROR = "操作失败";
+    function unwrap(reply) {
+      if (reply && reply.ok === false) {
+        var error = new Error(reply.error || reply.message || DEFAULT_ERROR);
+        if (reply.code !== void 0) error.code = reply.code;
+        error.payload = reply;
+        throw error;
+      }
+      return reply && reply.result !== void 0 ? reply.result : reply;
+    }
+    function asEnvelope(reply) {
+      if (reply && typeof reply.ok === "boolean") return reply;
+      return { ok: true, result: reply };
+    }
+    function call(api, action, args) {
+      return Promise.resolve(api.call(action, args || {})).then(unwrap);
+    }
+    function errText(error, fallback) {
+      if (!error) return fallback || DEFAULT_ERROR;
+      if (typeof error === "string") return error;
+      return error.message || error.error || String(error);
+    }
+    module2.exports = {
+      unwrap,
+      call,
+      asEnvelope,
+      errText,
+      DEFAULT_ERROR
+    };
+  }
+});
+
 // packages/addons/danmaku/client/library/store.cjs
 var require_store = __commonJS({
   "packages/addons/danmaku/client/library/store.cjs"(exports2, module2) {
     "use strict";
     var panelHost = require_panel_host();
+    var envelope = require_envelope();
+    var payloadOf = envelope.unwrap;
     var TONES = ["normal", "accent", "success", "warn", "danger"];
     var BANDS = ["", "full", "upper", "lower"];
     var WEIGHTS = [400, 500, 600, 700];
@@ -2507,15 +2545,6 @@ var require_store = __commonJS({
         }
       }
       return String(api.__wbdmBucket);
-    }
-    function payloadOf(reply) {
-      if (!reply) return {};
-      if (reply.ok === false) throw new Error(reply.error || "请求失败");
-      return reply.result === void 0 ? reply : reply.result;
-    }
-    function errText(error) {
-      if (!error) return "请求失败";
-      return String(error.message || error);
     }
     function numberOrNull(value) {
       if (value === "" || value === void 0 || value === null) return null;
@@ -2664,7 +2693,7 @@ var require_store = __commonJS({
           return state;
         }).catch(function(error) {
           state.loading = false;
-          state.error = errText(error);
+          state.error = envelope.errText(error, "请求失败");
           emit();
           return state;
         });
@@ -2786,7 +2815,7 @@ var require_store = __commonJS({
           });
         }).catch(function(error) {
           state.busy = false;
-          state.err = { field: "body", text: errText(error) };
+          state.err = { field: "body", text: envelope.errText(error, "请求失败") };
           emit();
           return false;
         });
@@ -2802,7 +2831,7 @@ var require_store = __commonJS({
             return true;
           });
         }).catch(function(error) {
-          notify(errText(error), "danger");
+          notify(envelope.errText(error, "请求失败"), "danger");
           return false;
         });
       }
@@ -2818,7 +2847,7 @@ var require_store = __commonJS({
             return true;
           });
         }).catch(function(error) {
-          notify(errText(error), "danger");
+          notify(envelope.errText(error, "请求失败"), "danger");
           return false;
         });
       }
@@ -2845,7 +2874,7 @@ var require_store = __commonJS({
             return true;
           });
         }).catch(function(error) {
-          notify(errText(error), "danger");
+          notify(envelope.errText(error, "请求失败"), "danger");
           return refresh().then(function() {
             return false;
           });
@@ -2933,7 +2962,7 @@ var require_store = __commonJS({
             return true;
           });
         }).catch(function(error) {
-          notify(errText(error), "danger");
+          notify(envelope.errText(error, "请求失败"), "danger");
           return false;
         });
       }
@@ -2984,7 +3013,7 @@ var require_store = __commonJS({
           });
         }).catch(function(error) {
           state.busy = false;
-          notify(errText(error), "danger");
+          notify(envelope.errText(error, "请求失败"), "danger");
           return false;
         });
       }
@@ -4414,7 +4443,7 @@ function definition() {
   var tab = makeTab(React);
   return {
     id: ADDON_ID,
-    version: "0.4.25",
+    version: "0.4.26",
     icon: tab("megaphone"),
     views: [
       {

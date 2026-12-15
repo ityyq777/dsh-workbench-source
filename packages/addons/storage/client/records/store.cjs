@@ -5,6 +5,9 @@ var React = require("react");
 var configClient = require("../../../lib/config-client.cjs");
 var bodyMode = require("../../../lib/body-mode.cjs");
 var panelsMod = require("../../../lib/panel-host.cjs");
+// 信封归一与错误文案只有一份实现（lib/client/envelope.cjs）。
+var envelope = require("../../../lib/client/envelope.cjs");
+var unwrap = envelope.asEnvelope;
 var COPY = require("./copy.cjs");
 
 var CFG_FALLBACK = {
@@ -25,11 +28,6 @@ function bucketKey(api) {
 function numberOr(value, fallback, min) {
   var n = Math.floor(Number(value));
   return isFinite(n) && n >= min ? n : fallback;
-}
-
-function unwrap(reply) {
-  if (reply && typeof reply.ok === "boolean") return reply;
-  return { ok: true, result: reply };
 }
 
 function sameId(a, b) {

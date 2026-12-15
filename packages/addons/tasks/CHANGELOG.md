@@ -1,7 +1,11 @@
 # 任务插件 CHANGELOG
 
-> 包名：`dsh-workbench-tasks`；当前版本：5.20.11（以 `package.json` 为准）。
+> 包名：`dsh-workbench-tasks`；当前版本：5.20.12（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 5.20.12 — 2026-12-15
+
+- 列表与时间线的 4 处分页条改用共享 `lib/list-pager.cjs`，由它统一上一页/下一页按钮、页码文案与禁用态；工作区筛选改用共享 `lib/search-picker.cjs`，支持搜索、分页与错误提示；`hostHasAddon`、`text` 等助手不再本地保留副本。
 
 ## 5.20.11 — 2026-12-14
 

@@ -5,13 +5,13 @@
 
 var React = require("react");
 var h = React.createElement;
-var kit = require("../../shared/kit.cjs");
-var text = kit.text;
-var Icon = kit.Icon;
 var MP = require("../parts/main-parts.cjs");
 var TB = require("../parts/topbar.cjs");
 
 // 壳根：宿主只挂命中的那一个壳，所以根节点上只标「哪一档」，不写宽度。
+var uiIcons = require("../../ui/icons.cjs");
+var Icon = uiIcons.Icon;
+var text = require("../../ui/copy.cjs").text;
 function Root(p) {
   var m = p.m;
   return h("div", { className: "wbs-root wb-fill wbs-" + p.layout + (p.cls ? " " + p.cls : ""), "data-wb-tier": p.layout },
@@ -94,7 +94,7 @@ function useListScroll(m) {
 function NewSiteButton(p) {
   var m = p.m;
   return h("button", { type: "button", className: "wbs-btn primary", onClick: m.openCreate },
-    h(kit.Icon, { name: "plus", size: 14 }), text(m.lang, "newSite"));
+    h(Icon, { name: "plus", size: 14 }), text(m.lang, "newSite"));
 }
 
 module.exports = {

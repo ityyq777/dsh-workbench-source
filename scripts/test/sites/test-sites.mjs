@@ -470,7 +470,7 @@ assert(new Set(collector.actions).size === collector.actions.length, "角色动�
 // 客户端契约：根节点行不再渲染、移动模式开关复用共享控件、根级放置区与拖拽语义存在。
 // 客户端已按目录树/弹窗/主体拆分（client.src.cjs 只剩注册），断言按整包拼接读取，避免拆一次就误报。
 const clientSrc = [
-  "client.src.cjs", "shared/kit.cjs", "views/sites-body.cjs",
+  "client.src.cjs", "ui/copy.cjs", "ui/icons.cjs", "ui/rules.cjs", "ui/config-shell.cjs", "views/sites-body.cjs",
   "views/layouts/sites-state.cjs", "views/parts/tree-pane.cjs",
   "views/parts/main-parts.cjs", "views/panels/modals.cjs",
 ]

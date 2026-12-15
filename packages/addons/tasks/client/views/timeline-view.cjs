@@ -12,14 +12,9 @@ var DV = require("../../../lib/display-variants.cjs");
   var splitTitle = require("../timeline/timeline-title.cjs");
   var Highlight = require("../ui/highlight.cjs")(React);
   var SW = require("../../../lib/switch.cjs");
+var ListPager = require("../../../lib/list-pager.cjs");
   function result(r) { if (!r || !r.ok) throw new Error(r && r.error || "Request failed"); return r.result; }
   function pageData(r) { return { records: r.records || [], total: Number(r.total) || 0 }; }
-  function Pager(p) {
-    return h("nav", { className: "wbt-timeline-pager", "aria-label": p.label },
-      h("button", { className: "wbt-btn", disabled: p.busy || p.page <= 1, onClick: function () { p.set(p.page - 1); }, "aria-label": p.t.timelinePrevious }, "‹"),
-      h("span", null, p.t.page + " " + p.page + " / " + Math.max(1, Math.ceil(p.total / 20)) + " · " + p.t.total + " " + p.total),
-      h("button", { className: "wbt-btn", disabled: p.busy || p.page * 20 >= p.total, onClick: function () { p.set(p.page + 1); }, "aria-label": p.t.timelineNext }, "›"));
-  }
   function TimelineView(props) {
     var lang = props.lang === "en" ? "en" : "zh", t = COPY[lang], api = props.api;
     // 窄档：两列改上下，时间线列表在上、成员在下，各自独立滚动。
@@ -153,7 +148,12 @@ var DV = require("../../../lib/display-variants.cjs");
                h("span", null, t.timelineTasks + " " + item.taskCount + " · " + t.timelineOpen + " " + item.openCount + " · " + t.timelineDone + " " + item.doneCount + " · " + t.timelineActivity + " " + (item.lastActivityDate || "—")));
           })),
           busy ? h("p", { role: "status" }, t.loading) : !error && !data.records.length ? h("p", { className: "wbt-empty", role: "status" }, query ? t.timelineSearchEmpty.replace("{query}", function () { return query; }) : t.timelineEmpty) : null,
-          h(Pager, { t: t, label: t.timeline, busy: busy, page: page, total: data.total, set: setPage })),
+          h(ListPager, {
+            h: h, prefix: "wbt", className: "wbt-timeline-pager", buttonClass: "wbt-btn", label: t.timeline,
+            page: page, pageSize: 20, total: data.total, disabled: busy, onChange: setPage,
+            prevText: "‹", nextText: "›", prevLabel: t.timelinePrevious, nextLabel: t.timelineNext,
+            infoText: function (c) { return t.page + " " + c.page + " / " + c.pages + " · " + t.total + " " + c.total; },
+          })),
         h("section", { className: "wbt-timeline-right", "aria-label": t.timelineMembers, "aria-busy": memberBusy },
           heading.eyebrow ? h("div", { className: "wbt-timeline-eyebrow" }, heading.eyebrow) : null,
            h("h3", null, active ? heading.title || tr("未命名时间线") : t.timelineMembers),

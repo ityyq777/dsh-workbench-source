@@ -8,6 +8,9 @@
 // 预览区当场重画，不写库、不发请求；只有「发送 / 保存」才落到 action。
 
 var panelHost = require("../../../lib/panel-host.cjs");
+// 信封拆解与错误文案走共享实现（lib/client/envelope.cjs）：本库的空错误文案按「请求失败」提示。
+var envelope = require("../../../lib/client/envelope.cjs");
+var payloadOf = envelope.unwrap;
 
 var TONES = ["normal", "accent", "success", "warn", "danger"];
 var BANDS = ["", "full", "upper", "lower"];
@@ -40,16 +43,6 @@ function bucketKey(api) {
   return String(api.__wbdmBucket);
 }
 
-function payloadOf(reply) {
-  if (!reply) return {};
-  if (reply.ok === false) throw new Error(reply.error || "请求失败");
-  return reply.result === undefined ? reply : reply.result;
-}
-
-function errText(error) {
-  if (!error) return "请求失败";
-  return String(error.message || error);
-}
 
 /** 空串 / undefined 表示「跟随全局」，交给后端存 null。 */
 function numberOrNull(value) {
@@ -204,7 +197,7 @@ function createStore(api, opts) {
       return state;
     }).catch(function (error) {
       state.loading = false;
-      state.error = errText(error);
+      state.error = envelope.errText(error, "请求失败");
       emit();
       return state;
     });
@@ -333,7 +326,7 @@ function createStore(api, opts) {
       return refresh().then(function () { return true; });
     }).catch(function (error) {
       state.busy = false;
-      state.err = { field: "body", text: errText(error) };
+      state.err = { field: "body", text: envelope.errText(error, "请求失败") };
       emit();
       return false;
     });
@@ -346,7 +339,7 @@ function createStore(api, opts) {
       payloadOf(reply);
       return refresh().then(function () { return true; });
     }).catch(function (error) {
-      notify(errText(error), "danger");
+      notify(envelope.errText(error, "请求失败"), "danger");
       return false;
     });
   }
@@ -361,7 +354,7 @@ function createStore(api, opts) {
       notify(state.lang === "en" ? "Deleted" : "已删除");
       return refresh().then(function () { return true; });
     }).catch(function (error) {
-      notify(errText(error), "danger");
+      notify(envelope.errText(error, "请求失败"), "danger");
       return false;
     });
   }
@@ -383,7 +376,7 @@ function createStore(api, opts) {
       payloadOf(reply);
       return refresh().then(function () { return true; });
     }).catch(function (error) {
-      notify(errText(error), "danger");
+      notify(envelope.errText(error, "请求失败"), "danger");
       return refresh().then(function () { return false; });
     });
   }
@@ -474,7 +467,7 @@ function createStore(api, opts) {
       notify((state.lang === "en" ? "Imported " : "已导入 ") + records.length);
       return refresh().then(function () { return true; });
     }).catch(function (error) {
-      notify(errText(error), "danger");
+      notify(envelope.errText(error, "请求失败"), "danger");
       return false;
     });
   }
@@ -525,7 +518,7 @@ function createStore(api, opts) {
       return refresh().then(function () { return true; });
     }).catch(function (error) {
       state.busy = false;
-      notify(errText(error), "danger");
+      notify(envelope.errText(error, "请求失败"), "danger");
       return false;
     });
   }

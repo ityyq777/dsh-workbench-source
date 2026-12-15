@@ -5,11 +5,11 @@
 
 var React = require("react");
 var h = React.createElement;
-var kit = require("../../shared/kit.cjs");
-var Icon = kit.Icon;
-var text = kit.text;
 
 // 默认链接 → 让人一眼认出的域名：去协议、去路径、去 www.。
+var uiIcons = require("../../ui/icons.cjs");
+var Icon = uiIcons.Icon;
+var text = require("../../ui/copy.cjs").text;
 function hostOf(link) {
   var raw = String(link || "").trim();
   if (!raw) return "";

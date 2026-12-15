@@ -41,7 +41,15 @@ function ListPager(props) {
   var from = total ? (page - 1) * size + 1 : 0;
   var to = Math.min(total, page * size);
   var label = props.label || "列表";
-  var info = "第 " + page + "/" + pages + " 页" + (total ? " · " + from + "–" + to + " / " + total : "");
+  var ctx = { page: page, pages: pages, total: total, pageSize: size, from: from, to: to };
+  // infoText 支持字符串或函数；函数拿到分页上下文，调用方可以自己拼语言与口径。
+  var info = typeof props.infoText === "function"
+    ? props.infoText(ctx)
+    : props.infoText != null
+      ? props.infoText
+      : "第 " + page + "/" + pages + " 页" + (total ? " · " + from + "–" + to + " / " + total : "");
+  var locked = props.disabled === true;
+  var buttonClass = props.buttonClass || prefix + "-pager-btn";
   function go(next) {
     var p = clampPage(next, total, size);
     if (p !== page && props.onChange) props.onChange(p);
@@ -49,17 +57,18 @@ function ListPager(props) {
   return h("div", { className: prefix + "-pager" + (props.className ? " " + props.className : "") },
     h("button", {
       type: "button",
-      className: prefix + "-pager-btn",
-      disabled: page <= 1,
-      "aria-label": "上一页",
+      className: buttonClass,
+      disabled: locked || page <= 1,
+      "aria-label": props.prevLabel || "上一页",
       onClick: function () { go(page - 1); },
     }, props.prevText || "‹ 上一页"),
     h("span", { className: prefix + "-pager-info", "aria-live": "polite", "aria-label": label + "分页" }, info),
+    props.extra != null ? props.extra : null,
     h("button", {
       type: "button",
-      className: prefix + "-pager-btn",
-      disabled: page >= pages,
-      "aria-label": "下一页",
+      className: buttonClass,
+      disabled: locked || page >= pages,
+      "aria-label": props.nextLabel || "下一页",
       onClick: function () { go(page + 1); },
     }, props.nextText || "下一页 ›"));
 }

@@ -1,7 +1,11 @@
 # 储物插件 CHANGELOG
 
-> 包名：`dsh-workbench-storage`；当前版本：1.8.8（以 `package.json` 为准）。
+> 包名：`dsh-workbench-storage`；当前版本：1.8.9（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 1.8.9 — 2026-12-15
+
+- 记录页列表分页继续使用共享 `lib/list-pager.cjs`，客户端 store 的错误归一改走共享 `lib/client/envelope.cjs`，去掉本地重复实现。
 
 ## 1.8.8 — 2026-12-14
 

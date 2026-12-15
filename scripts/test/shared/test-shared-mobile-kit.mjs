@@ -18,7 +18,6 @@ const SH = loadCjs(join(LIB, 'sheet.cjs'));
 const CL = loadCjs(join(LIB, 'card-list.cjs'));
 const SS = loadCjs(join(LIB, 'scroll-strip.cjs'));
 const SB = loadCjs(join(LIB, 'sticky-bar.cjs'));
-const TC = loadCjs(join(LIB, 'toolbar-collapse.cjs'));
 
 const rt = createReact();
 const h = rt.React.createElement;
@@ -176,43 +175,6 @@ ok('贴底条：留白带安全区变量', () => {
   assert.match(SB.spacerStyle(20).paddingBottom, /76px/);
 });
 
-// ── 工具条收窄：三档 ─────────────────────────────────────────────────
-const ITEMS = [
-  { id: 'new', label: '新建', priority: 10 },
-  { id: 'refresh', label: '刷新', priority: 5 },
-  { id: 'select', label: '多选', priority: 4 },
-  { id: 'more2', label: '批量', priority: 1 },
-];
-
-ok('工具条：够宽时全部带文字排出', () => {
-  const fitted = TC.fitItems(ITEMS, 900, {});
-  assert.equal(fitted.shown.length, 4);
-  assert.equal(fitted.hidden.length, 0);
-  assert.equal(fitted.iconOnly, false);
-});
-
-ok('工具条：中等宽度先只留图标，少的按优先级丢进隐藏', () => {
-  const fitted = TC.fitItems(ITEMS, 150, { iconWidth: 36, textWidth: 86, gap: 6 });
-  assert.ok(fitted.shown.length >= 1);
-  assert.ok(fitted.hidden.length >= 1);
-  assert.ok(fitted.shown.length + fitted.hidden.length === ITEMS.length);
-  // 高优先级必须留下
-  assert.ok(fitted.shown.some((item) => item.id === 'new'));
-});
-
-ok('工具条：极窄也至少保留一个动作', () => {
-  const fitted = TC.fitItems(ITEMS, 10, {});
-  assert.equal(fitted.shown.length, 1);
-  assert.equal(fitted.hidden.length, ITEMS.length - 1);
-});
-
-ok('工具条：空列表不炸', () => {
-  const fitted = TC.fitItems([], 400, {});
-  assert.equal(fitted.shown.length, 0);
-  assert.equal(fitted.hidden.length, 0);
-  assert.equal(fitted.iconOnly, false);
-});
-
 // ── 渲染冒烟：真的长出了节点 ─────────────────────────────────────────
 ok('渲染：卡片带标题、徽标与元信息', () => {
   const tree = rt.mount(CL.Card, { h, title: '修复横滑条', badges: ['P8', { text: '逾期', tone: 'warn' }], meta: ['2026-12-06'] });
@@ -243,7 +205,7 @@ ok('渲染：全屏面板隐藏基础内容，抽屉面板不隐藏', () => {
 });
 
 // ── 样式红线：只用主题 token，不写死色值 ─────────────────────────────
-const KITS = { 'panel-host.cjs': PS, 'sheet.cjs': SH, 'card-list.cjs': CL, 'scroll-strip.cjs': SS, 'sticky-bar.cjs': SB, 'toolbar-collapse.cjs': TC };
+const KITS = { 'panel-host.cjs': PS, 'sheet.cjs': SH, 'card-list.cjs': CL, 'scroll-strip.cjs': SS, 'sticky-bar.cjs': SB };
 
 ok('样式：每份都非空且至少用了一个主题 token', () => {
   Object.entries(KITS).forEach(([name, mod]) => {

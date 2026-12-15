@@ -6,8 +6,8 @@
 
 var React = require("react");
 var h = React.createElement;
-var kit = require("../shared/kit.cjs");
 var parts = require("./stats-parts.cjs");
+var withConfig = require("../ui/config-shell.cjs").withConfig;
 
 var useStats = parts.useStats;
 var StatsFrame = parts.StatsFrame;
@@ -71,8 +71,8 @@ function StatsShort(props) {
 }
 
 module.exports = {
-  SitesStatsView: kit.withConfig(StatsWide, CFG_FALLBACK),
-  SitesStatsMid: kit.withConfig(StatsMid, CFG_FALLBACK),
-  SitesStatsNarrow: kit.withConfig(StatsNarrow, CFG_FALLBACK),
-  SitesStatsShort: kit.withConfig(StatsShort, CFG_FALLBACK),
+  SitesStatsView: withConfig(StatsWide, CFG_FALLBACK),
+  SitesStatsMid: withConfig(StatsMid, CFG_FALLBACK),
+  SitesStatsNarrow: withConfig(StatsNarrow, CFG_FALLBACK),
+  SitesStatsShort: withConfig(StatsShort, CFG_FALLBACK),
 };

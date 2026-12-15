@@ -24,12 +24,8 @@
   var configClient = require("../../lib/config-client.cjs");
 
   var COPY = require("./ui/copy.cjs");
-  // 标签是可选子插件：以宿主已安装/启用列表为准；旧宿主没有列表时返回 true，交给后端降级。
-  function hostHasAddon(id) {
-    var list = host.addons;
-    if (!Array.isArray(list)) return true;
-    return list.some(function (a) { return a && a.id === id && a.enabled !== false; });
-  }
+  // 宿主能力探针（hostHasAddon 等）只有一份实现（lib/client/host-env.cjs）。
+  var hostHasAddon = require("../../lib/client/host-env.cjs").hostHasAddon;
 
   var STATUS = {
     "0": { zh: "已开启", en: "Active", cls: "active" },

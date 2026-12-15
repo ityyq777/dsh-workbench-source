@@ -1,6 +1,7 @@
 "use strict";
 module.exports = function (React, statusInfo) {
   var h = React.createElement, controls = require("./timeline-controls.cjs")(React);
+  var ListPager = require("../../../lib/list-pager.cjs");
   var MemberRows = require("./timeline-member-rows.cjs")(React, statusInfo);
   var splitTitle = require("./timeline-title.cjs");
   return function TaskTimelineModal(p) {
@@ -58,7 +59,6 @@ module.exports = function (React, statusInfo) {
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
     var title = splitTitle(task.timelineTitle || tr("未命名时间线"));
-    var pages = Math.max(1, Math.ceil(members.length / 20));
     var linked = !!task.timelineId;
     var showPicker = !linked || picking;
     var newButton = h("button", { type: "button", className: "wbt-btn", disabled: busy, onClick: function () { setCreating(true); } }, tr("新建时间线"));
@@ -78,10 +78,12 @@ module.exports = function (React, statusInfo) {
           h("button", { type: "button", className: "wbt-btn", disabled: busy, onClick: function () { setRemoving(null); } }, tr("取消")),
           h("button", { type: "button", className: "wbt-btn wbt-act-del", disabled: busy, onClick: function () { change("taskTimelines.detach", { taskId: removing.id }); } }, tr("确认移出")))) : null,
       h("div", { className: "wbt-timeline-member-scroll" }, members.length ? h(MemberRows, { rows: members.slice((page - 1) * 20, page * 20), lang: lang, disabled: busy, onOpen: p.onOpen, onRemove: setRemoving }) : h("p", { className: "wbt-empty" }, tr("暂无可显示成员"))),
-      h("div", { className: "wbt-timeline-pager" }, h("span", null, tr("按发布时间正序排列，点击任务打开预览")),
-        h("button", { type: "button", className: "wbt-btn", disabled: busy || page <= 1, onClick: function () { setPage(page - 1); } }, tr("上一页")),
-        h("span", null, page + " / " + pages),
-        h("button", { type: "button", className: "wbt-btn", disabled: busy || page >= pages, onClick: function () { setPage(page + 1); } }, tr("下一页"))));
+      h(ListPager, {
+        h: h, prefix: "wbt", className: "wbt-timeline-pager", buttonClass: "wbt-btn", label: tr("成员"),
+        page: page, pageSize: 20, total: members.length, disabled: busy, onChange: setPage,
+        prevText: tr("上一页"), nextText: tr("下一页"),
+        infoText: function (c) { return tr("按发布时间正序排列，点击任务打开预览") + " · " + c.page + " / " + c.pages; },
+      }));
     var linkedBody = h(React.Fragment, null, summaryBlock, membersBlock);
     var unlinkedBody = h("div", { className: "wbt-timeline-empty" }, h("strong", null, tr("当前未关联时间线")), h("p", null, tr("选择已有时间线，或新建一条；关闭弹窗不会自动关联。")));
     var attachButton = h("button", { type: "button", className: "wbt-btn primary", disabled: busy || !value, title: busy ? tr("加载中…") : !value ? tr("请选择已有时间线；无匹配时可新建") : selectedTitle, onClick: function () { change("taskTimelines.attach", { taskId: task.id, timelineId: value }); } }, tr("关联所选时间线"));

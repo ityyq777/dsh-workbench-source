@@ -4,13 +4,15 @@
 
 var React = require("react");
 var h = React.createElement;
-var kit = require("../../shared/kit.cjs");
-var Icon = kit.Icon;
-var text = kit.text;
-var Slot = kit.Slot;
-var cardVisibleLinks = kit.cardVisibleLinks;
 var clipboard = require("../../../../lib/clipboard.cjs");
 
+var uiIcons = require("../../ui/icons.cjs");
+var Icon = uiIcons.Icon;
+var text = require("../../ui/copy.cjs").text;
+var hostEnv = require("../../../../lib/client/host-env.cjs");
+var Slot = hostEnv.Slot;
+var rules = require("../../ui/rules.cjs");
+var cardVisibleLinks = rules.cardVisibleLinks;
 function Row(p) {
   return h("button", {
     type: "button",

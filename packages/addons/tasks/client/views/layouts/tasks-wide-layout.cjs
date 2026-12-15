@@ -1,4 +1,5 @@
 var DS = require("../../../../lib/dropdown-select.cjs");
+var ListPager = require("../../../../lib/list-pager.cjs");
 // 宽档布局：左筛选 + 列表 + 分页，保持改造前的结构与像素不变。
 //
 // 这里刻意只做「把模型字段绑回局部名」这一件事，渲染树与改造前逐行一致——窄屏改造
@@ -34,7 +35,7 @@ module.exports = function createWideLayout(deps, options) {
     var m = props.model;
     var h = props.h || React.createElement;
     var IconToggle = IT.IconToggle;
-    var t = m.t, lang = m.lang, cfg = m.cfg, tree = m.tree, target = m.target, currentPath = m.currentPath, treeQuery = m.treeQuery, titleKey = m.titleKey, pageNumber = m.pageNumber, pageSize = m.pageSize, data = m.data, loading = m.loading, error = m.error, drawer = m.drawer, manager = m.manager, selectionMode = m.selectionMode, selectedIds = m.selectedIds, toast = m.toast, treeSearchRef = m.treeSearchRef, refreshTree = m.refreshTree, refreshTagNav = m.refreshTagNav, update = m.update, pickPath = m.pickPath, addNode = m.addNode, deleteTask = m.deleteTask, batchDelete = m.batchDelete, claimSelected = m.claimSelected, toggleTagId = m.toggleTagId, toggleSelect = m.toggleSelect, openSelected = m.openSelected, clearSelection = m.clearSelection, say = m.say, refreshList = m.refreshList, setPageNumber = m.setPageNumber, setPageSize = m.setPageSize, setTreeQuery = m.setTreeQuery, setDrawer = m.setDrawer, setManager = m.setManager, setSelectionMode = m.setSelectionMode, setBatchMode = m.setBatchMode, setCreateState = m.setCreateState, setTimelineTask = m.setTimelineTask, setDoneTask = m.setDoneTask, setEditTask = m.setEditTask, tables = m.tables, pageable = m.pageable, totalPages = m.totalPages, treeBody = m.treeBody, curDesc = m.curDesc, groupCount = m.groupCount, tableCount = m.tableCount, footGroupId = m.footGroupId, filterPanel = m.filterPanel;
+    var t = m.t, lang = m.lang, cfg = m.cfg, tree = m.tree, target = m.target, currentPath = m.currentPath, treeQuery = m.treeQuery, titleKey = m.titleKey, pageNumber = m.pageNumber, pageSize = m.pageSize, data = m.data, loading = m.loading, error = m.error, drawer = m.drawer, manager = m.manager, selectionMode = m.selectionMode, selectedIds = m.selectedIds, toast = m.toast, treeSearchRef = m.treeSearchRef, refreshTree = m.refreshTree, refreshTagNav = m.refreshTagNav, update = m.update, pickPath = m.pickPath, addNode = m.addNode, deleteTask = m.deleteTask, batchDelete = m.batchDelete, claimSelected = m.claimSelected, toggleTagId = m.toggleTagId, toggleSelect = m.toggleSelect, openSelected = m.openSelected, clearSelection = m.clearSelection, say = m.say, refreshList = m.refreshList, setPageNumber = m.setPageNumber, setPageSize = m.setPageSize, setTreeQuery = m.setTreeQuery, setDrawer = m.setDrawer, setManager = m.setManager, setSelectionMode = m.setSelectionMode, setBatchMode = m.setBatchMode, setCreateState = m.setCreateState, setTimelineTask = m.setTimelineTask, setDoneTask = m.setDoneTask, setEditTask = m.setEditTask, tables = m.tables, pageable = m.pageable, treeBody = m.treeBody, curDesc = m.curDesc, groupCount = m.groupCount, tableCount = m.tableCount, footGroupId = m.footGroupId, filterPanel = m.filterPanel;
 
     var listBody = loading
       ? h("div", { className: "wbt-empty" }, t.loading)
@@ -63,13 +64,15 @@ module.exports = function createWideLayout(deps, options) {
         h: h, label: lang === "en" ? "Task list" : "任务列表", top: m.scrollTop, dep: pageNumber + ":" + pageSize,
         onScroll: m.setScrollTop,
       }, listBody),
-      pageable ? h("div", { className: "wbt-pager" },
-        h("button", { className: "wbt-btn ghost", disabled: pageNumber <= 1, onClick: function () { setPageNumber(Math.max(1, pageNumber - 1)); } }, h(Icon, { name: "left", size: 14 })),
-        h("span", null, t.page + " " + pageNumber + " / " + totalPages),
-        h(DS.Select, { className: "wbt-select", value: pageSize, onChange: function (e) { setPageSize(Number(e.target.value)); setPageNumber(1); } },
+      pageable ? ListPager({
+        h: h, prefix: "wbt", buttonClass: "wbt-btn ghost", page: pageNumber, pageSize: pageSize, total: data.total, label: t.newTask,
+        prevText: h(Icon, { name: "left", size: 14 }), prevLabel: t.timelinePrevious,
+        nextText: h(Icon, { name: "right", size: 14 }), nextLabel: t.timelineNext,
+        infoText: function (c) { return t.page + " " + c.page + " / " + c.pages; },
+        extra: h(DS.Select, { className: "wbt-select", value: pageSize, onChange: function (e) { setPageSize(Number(e.target.value)); setPageNumber(1); } },
           [6, 12, 24].map(function (n) { return h("option", { key: n, value: n }, n + " / " + t.page); })),
-        h("button", { className: "wbt-btn ghost", disabled: pageNumber >= totalPages, onClick: function () { setPageNumber(Math.min(totalPages, pageNumber + 1)); } }, h(Icon, { name: "right", size: 14 }))
-      ) : null
+        onChange: setPageNumber,
+      }) : null
     );
     // 中档：筛选面板收到顶部、主区单列；宽档：筛选常驻左栏与列表并排。
     var filterStrip = opts.panel === "top" ? h("div", { className: "wbt-filterstrip" }, filterPanel) : null;

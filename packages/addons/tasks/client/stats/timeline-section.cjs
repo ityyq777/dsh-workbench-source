@@ -50,7 +50,8 @@ var COPY = {
   },
 };
 
-function text(lang) { return COPY[lang === "en" ? "en" : "zh"]; }
+// 语言到字典的取法走共享实现（lib/client/i18n.cjs），不再各写一份 text(lang)。
+var dictOf = require("../../../lib/client/i18n.cjs").dictOf;
 function fmt(v) { return v === null || v === undefined ? "—" : v; }
 function fill(template, key, value) { return String(template).replace("{" + key + "}", String(value)); }
 
@@ -186,7 +187,7 @@ function TimelineSection(props) {
   var api = props.api;
   var ch = props.ch;
   var lang = props.lang;
-  var t = text(lang);
+  var t = dictOf(COPY, lang);
   var state = React.useState(null);
   var data = state[0], setData = state[1];
   var failPair = React.useState("");
@@ -239,4 +240,4 @@ function TimelineSection(props) {
   }));
 }
 
-module.exports = { TimelineSection: TimelineSection, buildSection: buildSection, text: text, LIMIT_OPTIONS: LIMIT_OPTIONS, DEFAULT_LIMIT: DEFAULT_LIMIT, MEMBER_CHIP_LIMIT: MEMBER_CHIP_LIMIT };
+module.exports = { TimelineSection: TimelineSection, buildSection: buildSection, text: function (lang) { return dictOf(COPY, lang); }, LIMIT_OPTIONS: LIMIT_OPTIONS, DEFAULT_LIMIT: DEFAULT_LIMIT, MEMBER_CHIP_LIMIT: MEMBER_CHIP_LIMIT };

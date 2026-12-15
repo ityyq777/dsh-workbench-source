@@ -58,15 +58,18 @@ function useRemoteSource(conf) {
   var pageS = RT.useState(0);
   var moreS = RT.useState(false);
   var loadS = RT.useState(false);
+  var errS = RT.useState("");
   var seq = RT.useRef ? RT.useRef(0) : { current: 0 };
 
   function load(q, pageNumber, append) {
     var mine = ++seq.current;
     loadS[1](true);
+    errS[1]("");
     return Promise.resolve(fetchPage(q, pageNumber))
       .then(function (raw) {
         if (mine !== seq.current) return;
         loadS[1](false);
+        errS[1]("");
         var next = mapPage ? mapPage(raw, pageNumber) : raw || {};
         var list = next.rows || [];
         rowsS[1](function (prev) {
@@ -85,8 +88,10 @@ function useRemoteSource(conf) {
         pageS[1](next.page || pageNumber);
         moreS[1](!!next.hasMore);
       })
-      .catch(function () {
-        if (mine === seq.current) loadS[1](false);
+      .catch(function (e) {
+        if (mine !== seq.current) return;
+        loadS[1](false);
+        errS[1](String((e && e.message) || e || ""));
       });
   }
 
@@ -112,6 +117,7 @@ function useRemoteSource(conf) {
     page: pageS[0],
     hasMore: moreS[0],
     loading: loadS[0],
+    error: errS[0],
     loadQuery: load,
     reset: function () {
       seq.current += 1;
@@ -120,12 +126,14 @@ function useRemoteSource(conf) {
       pageS[1](0);
       moreS[1](false);
       loadS[1](false);
+      errS[1]("");
     },
   };
 }
 
 function SearchPicker(props) {
   var RT = props.React || React;
+  var h = props.h || RT.createElement;
   var texts = Object.assign({}, DEFAULT_TEXTS, props.texts || {});
   var classes = props.classes || {};
   var mode = props.mode === "single" ? "single" : "multi";
@@ -158,6 +166,7 @@ function SearchPicker(props) {
   var loading = remote ? remote.loading : false;
   var total = remote ? remote.total : rows.length;
   var hasMore = remote ? remote.hasMore : false;
+  var loadError = remote ? remote.error : "";
 
   RT.useEffect(function () {
     if (!open || typeof document === "undefined") return undefined;
@@ -221,7 +230,7 @@ function SearchPicker(props) {
       "aria-expanded": open ? "true" : "false",
       disabled: disabled,
       onClick: function (e) {
-        if (props.stopPropagation) e.stopPropagation();
+        if (props.stopPropagation && e && typeof e.stopPropagation === "function") e.stopPropagation();
         openS[1](!open);
       },
     },
@@ -240,7 +249,8 @@ function SearchPicker(props) {
               }
             : undefined,
         },
-          h(FilterChecklist, {
+          FilterChecklist({
+            h: h,
             mode: mode,
             items: rows,
             selected: selected,
@@ -253,7 +263,8 @@ function SearchPicker(props) {
             selectedText: texts.selected,
             clearText: texts.clear,
             onClear: function () {
-              commit([]);
+              if (props.onClear) props.onClear();
+              else commit([]);
               queryS[1]("");
             },
             onSelectAll: props.selectAll
@@ -271,8 +282,8 @@ function SearchPicker(props) {
                   remote.loadQuery(query, (remote.page || 1) + 1, true);
                 }
               : undefined,
-            emptyText: texts.empty,
-            noMatchText: texts.noMatch,
+            emptyText: loadError || texts.empty,
+            noMatchText: loadError || texts.noMatch,
             loadingText: texts.loading,
             noMoreText: texts.noMore,
             groupLabel: props.title || label,

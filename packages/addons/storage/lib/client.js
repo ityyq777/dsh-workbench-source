@@ -2756,6 +2756,42 @@ var require_body_mode = __commonJS({
   }
 });
 
+// packages/addons/lib/client/envelope.cjs
+var require_envelope = __commonJS({
+  "packages/addons/lib/client/envelope.cjs"(exports2, module2) {
+    "use strict";
+    var DEFAULT_ERROR = "操作失败";
+    function unwrap(reply) {
+      if (reply && reply.ok === false) {
+        var error = new Error(reply.error || reply.message || DEFAULT_ERROR);
+        if (reply.code !== void 0) error.code = reply.code;
+        error.payload = reply;
+        throw error;
+      }
+      return reply && reply.result !== void 0 ? reply.result : reply;
+    }
+    function asEnvelope(reply) {
+      if (reply && typeof reply.ok === "boolean") return reply;
+      return { ok: true, result: reply };
+    }
+    function call(api, action, args) {
+      return Promise.resolve(api.call(action, args || {})).then(unwrap);
+    }
+    function errText(error, fallback) {
+      if (!error) return fallback || DEFAULT_ERROR;
+      if (typeof error === "string") return error;
+      return error.message || error.error || String(error);
+    }
+    module2.exports = {
+      unwrap,
+      call,
+      asEnvelope,
+      errText,
+      DEFAULT_ERROR
+    };
+  }
+});
+
 // packages/addons/storage/client/records/copy.cjs
 var require_copy2 = __commonJS({
   "packages/addons/storage/client/records/copy.cjs"(exports2, module2) {
@@ -3816,6 +3852,8 @@ var require_store2 = __commonJS({
     var configClient = require_config_client();
     var bodyMode = require_body_mode();
     var panelsMod = require_panel_host();
+    var envelope = require_envelope();
+    var unwrap = envelope.asEnvelope;
     var COPY = require_copy2();
     var CFG_FALLBACK = {
       "list.pageSize": 16,
@@ -3832,10 +3870,6 @@ var require_store2 = __commonJS({
     function numberOr(value, fallback, min) {
       var n = Math.floor(Number(value));
       return isFinite(n) && n >= min ? n : fallback;
-    }
-    function unwrap(reply) {
-      if (reply && typeof reply.ok === "boolean") return reply;
-      return { ok: true, result: reply };
     }
     function sameId(a, b) {
       return String(a) === String(b);
@@ -5173,7 +5207,7 @@ if (host) {
   RecordsNarrow = require_narrow2().RecordsNarrow;
   host.registerAddon({
     id: "wb-addon-storage",
-    version: "1.8.8",
+    version: "1.8.9",
     icon: GLYPHS["stock"],
     views: [
       {

@@ -4,11 +4,11 @@
 
 var React = require("react");
 var h = React.createElement;
-var kit = require("../../shared/kit.cjs");
-var Icon = kit.Icon;
-var text = kit.text;
 var hostOf = require("./site-card.cjs").hostOf;
 
+var uiIcons = require("../../ui/icons.cjs");
+var Icon = uiIcons.Icon;
+var text = require("../../ui/copy.cjs").text;
 function SearchScreen(p) {
   var m = p.m;
   var lang = m.lang;

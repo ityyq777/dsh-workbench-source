@@ -25,16 +25,28 @@ const flush = async () => {
   while (timers.length) (timers.shift())();
   for (let i = 0; i < 20; i++) await Promise.resolve();
 };
-function load(name, extra = {}) {
+// 沙箱加载：相对导入（含共享层 ../lib/*.cjs）也放进同一套 React/定时器垫片，
+// 否则共享组件会拿到真实 setTimeout 与真实 React，测试无法同步驱动。
+const sandboxCache = new Map();
+function loadFile(abs) {
+  if (sandboxCache.has(abs)) return sandboxCache.get(abs).exports;
   const mod = { exports: {} };
-  runInNewContext(readFileSync('packages/addons/tasks/client/' + name, 'utf8'), {
+  sandboxCache.set(abs, mod);
+  runInNewContext(readFileSync(abs, 'utf8'), {
     module: mod, console, navigator,
-    require: n => n === 'react' ? React : extra[n] !== undefined ? extra[n] : createRequire(require.resolve(dir + name))(n),
+    require: n => {
+      if (n === 'react') return React;
+      if (n.startsWith('.')) return loadFile(createRequire(abs).resolve(n));
+      return createRequire(abs)(n);
+    },
     document: { getElementById() { return true; }, addEventListener() {}, removeEventListener() {} },
     Date, isFinite,
     setTimeout: fn => { timers.push(fn); return timers.length; }, clearTimeout() {},
   });
   return mod.exports;
+}
+function load(name) {
+  return loadFile(createRequire(import.meta.url).resolve(dir + name));
 }
 const Filter = load('ui/workspacefilter.cjs');
 const model = load('views/task-filter-model.cjs');
@@ -57,7 +69,7 @@ await flush();
 assert.equal(walk(tree).filter(n => n.type === 'button').length, 1, 'collapsed state renders a single button');
 assert.equal(text(tree).includes(t.workspaceFilter), true);
 assert.equal(has(tree, n => n.props && n.props.role === 'menu'), false, 'menu stays closed');
-assert.equal(find(tree, n => n.type === 'button').props['aria-expanded'], false);
+assert.equal(find(tree, n => n.type === 'button').props['aria-expanded'], 'false');
 
 // 2) 展开：按 taskWorkspaces.list 取第一页，候选显示名称与任务数。
 reset();
@@ -69,17 +81,17 @@ find(tree, n => n.type === 'button').props.onClick();
 tree = mount(Filter, props({ api: listApi, ids: ['w1'], onToggle: id => picked.push(id), onToggleNoWorkspace: () => toggledNone.push(1) }));
 await flush();
 assert.deepEqual(plain(listApi.calls[0]), { action: 'taskWorkspaces.list', args: { keyword: '', pageNumber: 1, pageSize: 20 } });
-assert.equal(find(tree, n => n.type === 'button').props['aria-expanded'], true);
+assert.equal(find(tree, n => n.type === 'button').props['aria-expanded'], 'true');
 assert.deepEqual(listApi.calls.length, 1, 'opening loads once');
 tree = mount(Filter, props({ api: listApi, ids: ['w1'], onToggle: id => picked.push(id), onToggleNoWorkspace: () => toggledNone.push(1) }));
-const options = walk(tree).filter(n => n.type === 'label' && n.props && n.props.className === 'wbt-tagopt');
+const options = walk(tree).filter(n => n.type === 'label' && n.props && n.props.className && n.props.className.indexOf('wbck-opt') === 0);
 assert.equal(options.length, 2, 'one row per workspace');
 assert.equal(has(tree, n => n.props && n.props.className === 'wbt-tagopt wbt-wsnone'), true, 'no-workspace row lives inside the menu');
 assert.equal(text(options[0]), 'dsh-workbench 源码129');
 assert.equal(text(options[1]), '方案文档4');
 assert.equal(options[0].children[0].props.checked, true, 'selected workspace is checked');
 assert.equal(text(tree).includes(t.workspaceSelected + ' 1'), true, 'selected count is shown');
-assert.equal(text(tree).includes('全部工作区 2'), true, 'total is shown');
+assert.equal(text(tree).includes('全部工作区 · 2'), true, 'total is shown');
 // 已选 chip 点击移除、候选勾选切换都回到 model。
 find(tree, n => n.type === 'button' && n.props && n.props.className === 'wbt-tagselitem').props.onClick();
 assert.deepEqual(picked, ['w1']);
@@ -102,7 +114,7 @@ find(tree, n => n.type === 'button').props.onClick();
 tree = mount(Filter, props({ api: listApi, ids: ['w1'], noWorkspace: true, onClear: () => cleared++ }));
 await flush();
 tree = mount(Filter, props({ api: listApi, ids: ['w1'], noWorkspace: true, onClear: () => cleared++ }));
-find(tree, n => n.type === 'button' && n.props && n.props.className === 'wbt-mini').props.onClick();
+find(tree, n => n.type === 'button' && n.props && n.props.className === 'wbck-clear').props.onClick();
 assert.equal(cleared, 1);
 
 // 5) 搜索即时过滤（防抖后按 keyword 请求）。
@@ -134,12 +146,12 @@ tree = mount(Filter, props({ api: pagingApi }));
 await flush();
 tree = mount(Filter, props({ api: pagingApi }));
 assert.equal(text(tree).includes(t.noMore), false, 'more pages stay available');
-find(tree, n => n.props && n.props.className === 'wbt-taglist').props.onScroll({ target: { scrollTop: 200, clientHeight: 100, scrollHeight: 300 } });
+find(tree, n => n.props && n.props.className === 'wbck-list').props.onScroll({ target: { scrollTop: 200, clientHeight: 100, scrollHeight: 300 } });
 tree = mount(Filter, props({ api: pagingApi }));
 await flush();
 assert.equal(pageNo, 2);
 tree = mount(Filter, props({ api: pagingApi }));
-assert.equal(walk(tree).filter(n => n.type === 'label' && n.props && n.props.className === 'wbt-tagopt').length, 2);
+assert.equal(walk(tree).filter(n => n.type === 'label' && n.props && n.props.className && n.props.className.indexOf('wbck-opt') === 0).length, 2);
 assert.equal(text(tree).includes(t.noMore), true, 'last page reports no more');
 
 // 7) 空列表、加载失败都有文案。

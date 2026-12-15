@@ -163,50 +163,18 @@ var require_split_panel = __commonJS({
   }
 });
 
-// wb-shared:overlay
-var require_overlay = __commonJS({
-  "wb-shared:overlay"(exports2, module2) {
-    var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：overlay 无法加载");
-    if (t.version !== 3) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
-    }
-    if (!Object.prototype.hasOwnProperty.call(t.modules, "overlay")) {
-      throw new Error("[wb-shared] 宿主共享表缺少模块 overlay，表版本 " + (t.version || "?"));
-    }
-    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
-    module2.exports = t.modules["overlay"];
-  }
-});
-
-// wb-shared:staged-dialog
-var require_staged_dialog = __commonJS({
-  "wb-shared:staged-dialog"(exports2, module2) {
-    var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：staged-dialog 无法加载");
-    if (t.version !== 3) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
-    }
-    if (!Object.prototype.hasOwnProperty.call(t.modules, "staged-dialog")) {
-      throw new Error("[wb-shared] 宿主共享表缺少模块 staged-dialog，表版本 " + (t.version || "?"));
-    }
-    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
-    module2.exports = t.modules["staged-dialog"];
-  }
-});
-
 // packages/addons/lib/icon-label.cjs
 var require_icon_label = __commonJS({
   "packages/addons/lib/icon-label.cjs"(exports2, module2) {
     "use strict";
     var VISUALLY_HIDDEN = "position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap";
-    module2.exports = function iconLabel(h2, Icon2, text, options) {
+    module2.exports = function iconLabel(h2, Icon3, text, options) {
       var opts = options || {};
-      var cls = "wb-icon-label" + (opts.short ? " wb-icon-label-short" : "") + (Icon2 ? "" : " wb-icon-label-fallback");
+      var cls = "wb-icon-label" + (opts.short ? " wb-icon-label-short" : "") + (Icon3 ? "" : " wb-icon-label-fallback");
       return h2(
         "span",
         { className: cls, title: typeof text === "string" ? text : void 0 },
-        Icon2 ? h2(Icon2, { size: 14, strokeWidth: 2, "aria-hidden": true, focusable: false }) : null,
+        Icon3 ? h2(Icon3, { size: 14, strokeWidth: 2, "aria-hidden": true, focusable: false }) : null,
         h2("span", { className: "wb-icon-label-text" }, text)
       );
     };
@@ -222,7 +190,7 @@ var require_icons = __commonJS({
     function create(prefix, glyphs, options) {
       var opts = options || {};
       var ICONS = Object.assign({}, glyphs);
-      function Icon2(props) {
+      function Icon3(props) {
         var C = ICONS[props.name] || (opts.fallback ? ICONS[opts.fallback] : null);
         if (!C) return null;
         var size = typeof opts.sizeOf === "function" ? opts.sizeOf(props) : props.size || 14;
@@ -236,16 +204,16 @@ var require_icons = __commonJS({
         if (opts.focusable) attrs.focusable = false;
         return h2(C, attrs);
       }
-      var set = { ICONS, Icon: Icon2 };
+      var set = { ICONS, Icon: Icon3 };
       set.label = function(name, text, options2) {
         return require_icon_label()(h2, function NamedIcon(props) {
-          return h2(Icon2, Object.assign({ name }, props));
+          return h2(Icon3, Object.assign({ name }, props));
         }, text, options2);
       };
       if (opts.tabIcon) {
         set.tabIcon = function(name) {
           return function TabIcon() {
-            return h2(Icon2, { name, size: 14 });
+            return h2(Icon3, { name, size: 14 });
           };
         };
       }
@@ -452,7 +420,7 @@ var init_context = __esm({
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/Icon.mjs
-var import_react2, Icon;
+var import_react2, Icon2;
 var init_Icon = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/Icon.mjs"() {
     "use strict";
@@ -462,7 +430,7 @@ var init_Icon = __esm({
     init_buildLucideIconForReact();
     init_hasA11yProp();
     init_context();
-    Icon = (0, import_react2.forwardRef)(
+    Icon2 = (0, import_react2.forwardRef)(
       ({
         color,
         size,
@@ -521,7 +489,7 @@ var init_Icon = __esm({
 function createLucideIcon(iconDataOrName, iconNode = [], aliases = []) {
   const iconData = typeof iconDataOrName === "string" ? toLucideIconData(iconDataOrName, iconNode, aliases) : iconDataOrName;
   const Component = (0, import_react3.forwardRef)(
-    ({ className, ...props }, ref) => (0, import_react3.createElement)(Icon, {
+    ({ className, ...props }, ref) => (0, import_react3.createElement)(Icon2, {
       ref,
       icon: iconData,
       className,
@@ -1530,502 +1498,6 @@ var require_icons2 = __commonJS({
   }
 });
 
-// packages/addons/sites/client/ui/copy.cjs
-var require_copy = __commonJS({
-  "packages/addons/sites/client/ui/copy.cjs"(exports2, module2) {
-    "use strict";
-    module2.exports = {
-      zh: {
-        title: "站点",
-        all: "全部站点",
-        directory: "目录",
-        addDir: "新建目录",
-        addChild: "新建子目录",
-        rename: "重命名",
-        remove: "删除目录",
-        search: "搜索站点名称或描述",
-        newSite: "新建站点",
-        siteCol: "站点 / 平台",
-        tagCol: "标签",
-        createTime: "创建时间",
-        updateTime: "更新时间",
-        actions: "操作",
-        links: "链接",
-        dirs: "目录",
-        edit: "编辑",
-        del: "删除",
-        default: "默认",
-        noLink: "暂无链接",
-        noDesc: "暂无描述",
-        empty: "还没有站点",
-        emptyHint: "点击右上角“新建站点”，或在当前目录下创建第一条记录。",
-        loading: "加载中…",
-        prev: "上一页",
-        next: "下一页",
-        total: "共 {n} 个",
-        deleteTitle: "删除站点",
-        deleteText: "确定删除「{name}」吗？站点会被软删除，目录与标签关联也会清理。",
-        cancel: "取消",
-        confirm: "确定删除",
-        createTitle: "新建站点",
-        editTitle: "编辑站点",
-        step1: "基础信息",
-        step2: "关联目录",
-        step3: "关联标签",
-        siteName: "站点名称",
-        siteNamePh: "例如：MDN",
-        desc: "一句话描述",
-        descPh: "这个站点是做什么的",
-        linkList: "链接",
-        linkDesc: "描述",
-        linkUrl: "网址",
-        addLink: "添加链接",
-        setDefault: "设为默认",
-        removeLink: "移除",
-        chooseDirs: "选择目录（至少一个）",
-        chooseTags: "选择标签",
-        tagSearch: "搜索标签",
-        noTags: "没有匹配的标签",
-        noDirs: "还没有目录，请先在左侧新建目录",
-        back: "上一步",
-        nextStep: "下一步",
-        save: "保存",
-        saving: "保存中…",
-        requiredName: "请填写站点名称",
-        requiredDirs: "请至少选择一个目录",
-        tagFilter: "标签筛选",
-        tagSearchPlaceholder: "搜索标签…",
-        tagSelected: "已选",
-        tagNoMatch: "没有匹配的标签",
-        loadingMore: "加载中…",
-        noMore: "没有更多了",
-        allTags: "全部标签",
-        clear: "清除",
-        refresh: "刷新",
-        selected: "已选 {n} 项",
-        deleteSelected: "删除所选",
-        removeDirTitle: "删除目录",
-        removeDirText: "确定删除「{name}」及其所有子目录吗？目录下的站点不会被删除，只会解除目录关联。",
-        dirName: "目录名称",
-        create: "创建",
-        renameTitle: "重命名目录",
-        bulkConfirm: "确定删除选中的 {n} 个站点吗？",
-        opFail: "操作失败：{msg}",
-        loadFail: "加载失败：{msg}",
-        saved: "已保存",
-        deleted: "已删除",
-        moved: "已移动",
-        moveMode: "移动模式",
-        splitTip: "拖动调整目录宽度",
-        collapseTree: "收起目录",
-        showTree: "展开目录",
-        moveModeTip: "开启后拖拽目录：拖到折叠目录上成为其子目录，拖到展开目录上排到其后；拖到下方空白处移回根级",
-        rootDrop: "拖到这里移回根级",
-        rootDropEmpty: "根级没有可作为参照的目录，无法移回根级",
-        groupName: "分组",
-        groupSecrets: "凭据数",
-        close: "关闭",
-        sensitiveHint: "密码/手机号/身份证写库前加密，仅在界面解锁保险箱后可查看与复制。",
-        vaultInvalid: "凭据集合已失效（集合被删除），保存任一敏感字段即可重建。",
-        vaultNotSet: "账号保险箱尚未设置口令：设置口令后才能填写密码、手机号与身份证。",
-        vaultLocked: "账号保险箱已锁定：输入口令后即可查看与填写敏感字段。",
-        vaultUnlocked: "账号保险箱已解锁，空闲 {min} 分钟自动锁定。",
-        vaultSetup: "设置口令",
-        vaultUnlock: "解锁",
-        vaultLock: "立即锁定",
-        passphrase: "输入口令（至少 8 位）",
-        passphraseAgain: "再输一次口令",
-        passTooShort: "口令至少 8 位",
-        passMismatch: "两次口令不一致",
-        showPlain: "显示明文",
-        hidePlain: "隐藏明文",
-        // 窄屏二期：卡片操作收敛、筛选面板、多选、整屏表单与链接明细。
-        more: "更多",
-        loadMore: "加载更多",
-        shownItems: "已显示 {n} / {m}",
-        openLink: "打开默认链接",
-        pick: "选择",
-        selectTitle: "已选 {n} 条",
-        selectAll: "全选",
-        exitSelect: "取消选择",
-        moveTo: "移动到…",
-        movePickTitle: "移动到…",
-        movePickHint: "选一个目标目录，确认后逐条移动；当前目录与自身子目录不可选。",
-        movePicked: "已移动 {n} 条",
-        filter: "筛选",
-        filterTitle: "筛选与排序",
-        searchFilter: "搜索与筛选",
-        searchTitle: "搜索",
-        sortAsc: "升序",
-        sortDesc: "降序",
-        sortLabel: "排序",
-        perPage: "每页",
-        reset: "重置",
-        apply: "应用",
-        applyN: "应用（{n}）",
-        sortUpdate: "最近更新",
-        sortCreate: "创建时间",
-        sortName: "名称",
-        viewAllLinks: "查看全部 {n} 条",
-        linkListTitle: "全部链接",
-        dirsTitle: "所属目录",
-        filteredEmpty: "没有匹配的站点",
-        clearFilter: "清除筛选",
-        unsavedTitle: "放弃修改？",
-        unsavedText: "表单还有未保存的修改，关闭后会丢失。",
-        discard: "放弃修改",
-        keepEditing: "继续编辑",
-        noLinkYet: "该站点还没有链接",
-        copyLink: "复制网址",
-        copied: "已复制",
-        moreDirs: "还有 {n} 个目录",
-        linkCount: "{n} 个链接",
-        dirCount: "{n} 个目录",
-        // 窄屏 v2：目录整屏、搜索整屏、站点卡三层。
-        curDir: "当前目录",
-        useThisDir: "在此目录查看",
-        noSubDirs: "没有子目录",
-        noSubDirsHint: "新建一个子目录，或返回上一层换个目录。",
-        searchHint: "输入站点名称或描述里的关键词，回车开始搜索。",
-        openSite: "打开站点",
-        noFolder: "未归类"
-      },
-      en: {
-        title: "Sites",
-        all: "All sites",
-        directory: "Folders",
-        addDir: "New folder",
-        addChild: "New subfolder",
-        rename: "Rename",
-        remove: "Delete folder",
-        search: "Search site name or description",
-        newSite: "New site",
-        siteCol: "Site",
-        tagCol: "Tags",
-        createTime: "Created",
-        updateTime: "Updated",
-        actions: "Actions",
-        links: "Links",
-        dirs: "Folders",
-        edit: "Edit",
-        del: "Delete",
-        default: "Default",
-        noLink: "No link",
-        noDesc: "No description",
-        empty: "No sites yet",
-        emptyHint: "Use “New site” in the top right to add the first one.",
-        loading: "Loading…",
-        prev: "Prev",
-        next: "Next",
-        total: "{n} sites",
-        deleteTitle: "Delete site",
-        deleteText: "Delete “{name}”? The site is soft deleted and its folder/tag links are cleaned up.",
-        cancel: "Cancel",
-        confirm: "Delete",
-        createTitle: "New site",
-        editTitle: "Edit site",
-        step1: "Basics",
-        step2: "Folders",
-        step3: "Tags",
-        siteName: "Site name",
-        siteNamePh: "e.g. MDN",
-        desc: "Description",
-        descPh: "What is this site for?",
-        linkList: "Links",
-        linkDesc: "Label",
-        linkUrl: "URL",
-        addLink: "Add link",
-        setDefault: "Default",
-        removeLink: "Remove",
-        chooseDirs: "Choose at least one folder",
-        chooseTags: "Choose tags",
-        tagSearch: "Search tags",
-        noTags: "No matching tags",
-        noDirs: "No folders yet. Create one on the left first.",
-        back: "Back",
-        nextStep: "Next",
-        save: "Save",
-        saving: "Saving…",
-        requiredName: "Site name is required",
-        requiredDirs: "Choose at least one folder",
-        tagFilter: "Filter by tag",
-        tagSearchPlaceholder: "Search tags…",
-        tagSelected: "Selected",
-        tagNoMatch: "No matching tags",
-        loadingMore: "Loading…",
-        noMore: "No more",
-        allTags: "All tags",
-        clear: "Clear",
-        refresh: "Refresh",
-        selected: "{n} selected",
-        deleteSelected: "Delete selected",
-        removeDirTitle: "Delete folder",
-        removeDirText: "Delete “{name}” and all subfolders? Sites are kept; only folder links are removed.",
-        dirName: "Folder name",
-        create: "Create",
-        renameTitle: "Rename folder",
-        bulkConfirm: "Delete {n} selected sites?",
-        opFail: "Operation failed: {msg}",
-        loadFail: "Load failed: {msg}",
-        saved: "Saved",
-        deleted: "Deleted",
-        moved: "Moved",
-        moveMode: "Move mode",
-        splitTip: "Drag to resize the folder pane",
-        collapseTree: "Collapse folders",
-        showTree: "Show folders",
-        moveModeTip: "While on, drag a folder onto a collapsed folder to nest it, onto an expanded folder to place it after; drop on the blank area to move it back to root.",
-        rootDrop: "Drop here to move back to root",
-        rootDropEmpty: "No root folder to anchor on; cannot move back to root",
-        groupName: "Group",
-        groupSecrets: "Secrets",
-        close: "Close",
-        sensitiveHint: "Password / phone / ID card are encrypted before writing and can only be read after unlocking the vault.",
-        vaultInvalid: "The credential set is gone (deleted); saving any sensitive field rebuilds it.",
-        vaultNotSet: "Vault passphrase is not set yet: set one before filling in password, phone or ID card.",
-        vaultLocked: "Vault is locked: unlock to view or edit sensitive fields.",
-        vaultUnlocked: "Vault unlocked; it locks after {min} idle minutes.",
-        vaultSetup: "Set passphrase",
-        vaultUnlock: "Unlock",
-        vaultLock: "Lock now",
-        passphrase: "Passphrase (8+ characters)",
-        passphraseAgain: "Repeat passphrase",
-        passTooShort: "Passphrase must be at least 8 characters",
-        passMismatch: "Passphrases do not match",
-        showPlain: "Show plain text",
-        hidePlain: "Hide plain text",
-        more: "More",
-        loadMore: "Load more",
-        shownItems: "Showing {n} of {m}",
-        openLink: "Open default link",
-        pick: "Select",
-        selectTitle: "{n} selected",
-        selectAll: "Select all",
-        exitSelect: "Exit selection",
-        moveTo: "Move to…",
-        movePickTitle: "Move to…",
-        movePickHint: "Pick a target folder; items move one by one. The current folder and its subtree are unavailable.",
-        movePicked: "Moved {n}",
-        filter: "Filter",
-        filterTitle: "Filter and sort",
-        searchFilter: "Search and filter",
-        searchTitle: "Search",
-        sortAsc: "Ascending",
-        sortDesc: "Descending",
-        sortLabel: "Sort",
-        perPage: "Per page",
-        reset: "Reset",
-        apply: "Apply",
-        applyN: "Apply ({n})",
-        sortUpdate: "Recently updated",
-        sortCreate: "Created",
-        sortName: "Name",
-        viewAllLinks: "View all {n}",
-        linkListTitle: "All links",
-        dirsTitle: "Folders",
-        filteredEmpty: "No matching sites",
-        clearFilter: "Clear filter",
-        unsavedTitle: "Discard changes?",
-        unsavedText: "The form has unsaved changes that will be lost if you close it.",
-        discard: "Discard",
-        keepEditing: "Keep editing",
-        noLinkYet: "No links yet",
-        copyLink: "Copy URL",
-        copied: "Copied",
-        moreDirs: "{n} more folders",
-        linkCount: "{n} links",
-        dirCount: "{n} folders",
-        curDir: "Current",
-        useThisDir: "View this folder",
-        noSubDirs: "No subfolders",
-        noSubDirsHint: "Create a subfolder, or go back one level and pick another.",
-        searchHint: "Type part of a site name or description, then press Enter.",
-        openSite: "Open site",
-        noFolder: "Unfiled"
-      }
-    };
-  }
-});
-
-// wb-shared:config-client
-var require_config_client = __commonJS({
-  "wb-shared:config-client"(exports2, module2) {
-    var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：config-client 无法加载");
-    if (t.version !== 3) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
-    }
-    if (!Object.prototype.hasOwnProperty.call(t.modules, "config-client")) {
-      throw new Error("[wb-shared] 宿主共享表缺少模块 config-client，表版本 " + (t.version || "?"));
-    }
-    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
-    module2.exports = t.modules["config-client"];
-  }
-});
-
-// packages/addons/sites/client/shared/kit.cjs
-var require_kit = __commonJS({
-  "packages/addons/sites/client/shared/kit.cjs"(exports2, module2) {
-    var React2 = require("react");
-    var h2 = React2.createElement;
-    var icons = require_icons2();
-    var createOverlay2 = require_overlay();
-    var staged2 = require_staged_dialog();
-    var COPY = require_copy();
-    var Icon2 = icons.Icon;
-    var tabIcon = icons.tabIcon;
-    function text(lang, key, vars) {
-      var dict = COPY[lang] || COPY.zh;
-      var value = dict[key] !== void 0 ? dict[key] : COPY.zh[key] || key;
-      if (vars) {
-        Object.keys(vars).forEach(function(k) {
-          value = value.split("{" + k + "}").join(String(vars[k]));
-        });
-      }
-      return value;
-    }
-    function hostHasAddon(id) {
-      var host = typeof window !== "undefined" ? window.__WB_HOST__ : null;
-      var list = host && host.addons;
-      if (!Array.isArray(list)) return true;
-      return list.some(function(a) {
-        return a && a.id === id && a.enabled !== false;
-      });
-    }
-    function hostNow() {
-      return typeof window !== "undefined" ? window.__WB_HOST__ || null : null;
-    }
-    function Slot(props) {
-      var host = hostNow();
-      if (!host || typeof host.Slot !== "function") return null;
-      return h2(host.Slot, props);
-    }
-    function errText(e) {
-      if (!e) return "未知错误";
-      return String(e.message || e);
-    }
-    function callApi(api, name, args) {
-      return api.call(name, args || {}).then(function(r) {
-        if (!r || r.ok !== true) throw new Error(r && r.error || "请求失败");
-        return r.result;
-      });
-    }
-    function pathLabel(path) {
-      return (path || []).map(function(p) {
-        return p.name;
-      }).join(" / ");
-    }
-    function flattenTree(nodes, depth, out) {
-      out = out || [];
-      (nodes || []).forEach(function(node) {
-        out.push({ node, depth: depth || 0 });
-        if (node.children && node.children.length) flattenTree(node.children, (depth || 0) + 1, out);
-      });
-      return out;
-    }
-    function pickFirstError(steps) {
-      var list = steps || [];
-      for (var i = 0; i < list.length; i += 1) {
-        var step = list[i];
-        if (!step || typeof step.validate !== "function") continue;
-        var message = String(step.validate() || "");
-        if (!message) continue;
-        var raw = typeof step.field === "function" ? step.field() : step.field;
-        return {
-          index: i,
-          key: step.key || "",
-          message,
-          field: raw ? String(raw) : ""
-        };
-      }
-      return null;
-    }
-    var CARD_LINK_LIMIT = 5;
-    function cardVisibleLinks(site) {
-      var all = site && site.siteLinks || [];
-      var shown = all.slice(0, CARD_LINK_LIMIT);
-      return { links: shown, total: all.length, more: Math.max(0, all.length - shown.length) };
-    }
-    function canMoveTarget(source, target) {
-      if (!source || !target) return false;
-      var sid = String(source.id || "");
-      var tid = String(target.id || "");
-      if (!sid || !tid || sid === tid) return false;
-      var ancestors = (source.path || []).map(String);
-      if (ancestors.indexOf(tid) >= 0) return false;
-      var descendants = (source.descendants || []).map(String);
-      if (descendants.indexOf(tid) >= 0) return false;
-      return true;
-    }
-    function withConfig(shell, fallback) {
-      var configClient = require_config_client();
-      function ConfigShell(props) {
-        var lang = props.lang === "en" ? "en" : "zh";
-        var cfg = configClient.useConfig(props.api, "sites", fallback);
-        if (!cfg.ready) {
-          return h2("div", { style: { padding: "48px", textAlign: "center", fontSize: "12.5px", opacity: 0.6 } }, lang === "en" ? "Loading…" : "载入中…");
-        }
-        return h2(shell, Object.assign({}, props, { cfg: cfg.values }));
-      }
-      ConfigShell.displayName = "withConfig(" + (shell.displayName || shell.name || "shell") + ")";
-      return ConfigShell;
-    }
-    var Modal = createOverlay2({
-      tag: "div",
-      maskClass: "wbs-mask",
-      dialogClass: "wbs-modal",
-      dialogClassOf: function(props) {
-        return props.small ? " small" : "";
-      }
-    });
-    var SiteFormDialog = staged2.createStagedDialog({
-      React: React2,
-      tag: "div",
-      displayName: "SiteFormDialog",
-      maskClass: "wbs-mask",
-      dialogClass: "wbs-modal",
-      header: function(p) {
-        return h2(
-          "div",
-          { className: "wbs-modal-title" },
-          h2(Icon2, { name: p.mode === "edit" ? "edit" : "plus", size: 15 }),
-          p.title,
-          h2("button", { type: "button", className: "wbs-mini wbs-modal-x", title: p.cancelLabel, disabled: !!p.submitting, onClick: p.onClose }, h2(Icon2, { name: "x", size: 15 }))
-        );
-      },
-      closeOnEscape: function(p) {
-        return !p.submitting;
-      },
-      closeOnMask: function(p) {
-        return !p.submitting;
-      }
-    });
-    module2.exports = {
-      React: React2,
-      h: h2,
-      Icon: Icon2,
-      tabIcon,
-      icons,
-      COPY,
-      text,
-      hostNow,
-      Slot,
-      hostHasAddon,
-      errText,
-      callApi,
-      pathLabel,
-      flattenTree,
-      pickFirstError,
-      CARD_LINK_LIMIT,
-      cardVisibleLinks,
-      canMoveTarget,
-      withConfig,
-      Modal,
-      SiteFormDialog
-    };
-  }
-});
-
 // wb-shared:stats-charts
 var require_stats_charts = __commonJS({
   "wb-shared:stats-charts"(exports2, module2) {
@@ -2125,7 +1597,7 @@ var require_stats_parts = __commonJS({
     var charts = require_charts();
     var ScrollStrip = require_scroll_strip().ScrollStrip;
     var PanelHost = require_panel_host().PanelHost;
-    var Icon2 = require_icons2().Icon;
+    var Icon3 = require_icons2().Icon;
     var disclosureCache = null;
     function Disclosure() {
       if (!disclosureCache) disclosureCache = require_disclosure().createDisclosure(React2);
@@ -2450,7 +1922,7 @@ var require_stats_parts = __commonJS({
           h2(
             "button",
             { type: "button", className: "wbs-btn sm", onClick: openRange, "aria-label": t.rangeLabel || t.rangeCustom },
-            h2(Icon2, { name: "filter", size: 14 }),
+            h2(Icon3, { name: "filter", size: 14 }),
             h2("span", null, current)
           ),
           h2("button", {
@@ -2461,7 +1933,7 @@ var require_stats_parts = __commonJS({
             onClick: function() {
               m.reload(false);
             }
-          }, h2(Icon2, { name: "refresh", size: 15 })),
+          }, h2(Icon3, { name: "refresh", size: 15 })),
           m.data && m.data.generatedAt ? h2("span", { className: "wbs-muted" }, t.asOf + " " + m.ch.timeText(m.data.generatedAt)) : null,
           m.customHint ? h2("span", { className: "wbs-muted" }, m.customHint) : null
         );
@@ -2733,14 +2205,56 @@ var require_stats_parts = __commonJS({
   }
 });
 
+// wb-shared:config-client
+var require_config_client = __commonJS({
+  "wb-shared:config-client"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：config-client 无法加载");
+    if (t.version !== 3) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "config-client")) {
+      throw new Error("[wb-shared] 宿主共享表缺少模块 config-client，表版本 " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["config-client"];
+  }
+});
+
+// packages/addons/sites/client/ui/config-shell.cjs
+var require_config_shell = __commonJS({
+  "packages/addons/sites/client/ui/config-shell.cjs"(exports2, module2) {
+    "use strict";
+    var h2 = require("react").createElement;
+    var configClient = require_config_client();
+    function withConfig(shell, fallback) {
+      function ConfigShell(props) {
+        var lang = props.lang === "en" ? "en" : "zh";
+        var cfg = configClient.useConfig(props.api, "sites", fallback);
+        if (!cfg.ready) {
+          return h2(
+            "div",
+            { style: { padding: "48px", textAlign: "center", fontSize: "12.5px", opacity: 0.6 } },
+            lang === "en" ? "Loading…" : "载入中…"
+          );
+        }
+        return h2(shell, Object.assign({}, props, { cfg: cfg.values }));
+      }
+      ConfigShell.displayName = "withConfig(" + (shell.displayName || shell.name || "shell") + ")";
+      return ConfigShell;
+    }
+    module2.exports = { withConfig };
+  }
+});
+
 // packages/addons/sites/client/views/stats.cjs
 var require_stats = __commonJS({
   "packages/addons/sites/client/views/stats.cjs"(exports2, module2) {
     "use strict";
     var React2 = require("react");
     var h2 = React2.createElement;
-    var kit = require_kit();
     var parts = require_stats_parts();
+    var withConfig = require_config_shell().withConfig;
     var useStats = parts.useStats;
     var StatsFrame = parts.StatsFrame;
     var CFG_FALLBACK = parts.CFG_FALLBACK;
@@ -2827,11 +2341,351 @@ var require_stats = __commonJS({
       return StatsFrame(m, SHORT);
     }
     module2.exports = {
-      SitesStatsView: kit.withConfig(StatsWide, CFG_FALLBACK),
-      SitesStatsMid: kit.withConfig(StatsMid, CFG_FALLBACK),
-      SitesStatsNarrow: kit.withConfig(StatsNarrow, CFG_FALLBACK),
-      SitesStatsShort: kit.withConfig(StatsShort, CFG_FALLBACK)
+      SitesStatsView: withConfig(StatsWide, CFG_FALLBACK),
+      SitesStatsMid: withConfig(StatsMid, CFG_FALLBACK),
+      SitesStatsNarrow: withConfig(StatsNarrow, CFG_FALLBACK),
+      SitesStatsShort: withConfig(StatsShort, CFG_FALLBACK)
     };
+  }
+});
+
+// packages/addons/lib/client/i18n.cjs
+var require_i18n = __commonJS({
+  "packages/addons/lib/client/i18n.cjs"(exports2, module2) {
+    "use strict";
+    function dictOf(COPY, lang) {
+      return COPY && (COPY[lang] || COPY.zh) || {};
+    }
+    function createText(COPY) {
+      var zh = COPY && COPY.zh || {};
+      return function text(lang, key, vars) {
+        var dict = dictOf(COPY, lang);
+        var value = dict[key] !== void 0 ? dict[key] : zh[key] !== void 0 ? zh[key] : key;
+        if (typeof value !== "string" || !vars) return value;
+        return value.replace(/\{(\w+)\}/g, function(whole, name) {
+          return vars[name] === void 0 ? whole : String(vars[name]);
+        });
+      };
+    }
+    module2.exports = { createText, dictOf };
+  }
+});
+
+// packages/addons/sites/client/ui/copy.cjs
+var require_copy = __commonJS({
+  "packages/addons/sites/client/ui/copy.cjs"(exports2, module2) {
+    "use strict";
+    module2.exports = {
+      zh: {
+        title: "站点",
+        all: "全部站点",
+        directory: "目录",
+        addDir: "新建目录",
+        addChild: "新建子目录",
+        rename: "重命名",
+        remove: "删除目录",
+        search: "搜索站点名称或描述",
+        newSite: "新建站点",
+        siteCol: "站点 / 平台",
+        tagCol: "标签",
+        createTime: "创建时间",
+        updateTime: "更新时间",
+        actions: "操作",
+        links: "链接",
+        dirs: "目录",
+        edit: "编辑",
+        del: "删除",
+        default: "默认",
+        noLink: "暂无链接",
+        noDesc: "暂无描述",
+        empty: "还没有站点",
+        emptyHint: "点击右上角“新建站点”，或在当前目录下创建第一条记录。",
+        loading: "加载中…",
+        prev: "上一页",
+        next: "下一页",
+        total: "共 {n} 个",
+        deleteTitle: "删除站点",
+        deleteText: "确定删除「{name}」吗？站点会被软删除，目录与标签关联也会清理。",
+        cancel: "取消",
+        confirm: "确定删除",
+        createTitle: "新建站点",
+        editTitle: "编辑站点",
+        step1: "基础信息",
+        step2: "关联目录",
+        step3: "关联标签",
+        siteName: "站点名称",
+        siteNamePh: "例如：MDN",
+        desc: "一句话描述",
+        descPh: "这个站点是做什么的",
+        linkList: "链接",
+        linkDesc: "描述",
+        linkUrl: "网址",
+        addLink: "添加链接",
+        setDefault: "设为默认",
+        removeLink: "移除",
+        chooseDirs: "选择目录（至少一个）",
+        chooseTags: "选择标签",
+        tagSearch: "搜索标签",
+        noTags: "没有匹配的标签",
+        noDirs: "还没有目录，请先在左侧新建目录",
+        back: "上一步",
+        nextStep: "下一步",
+        save: "保存",
+        saving: "保存中…",
+        requiredName: "请填写站点名称",
+        requiredDirs: "请至少选择一个目录",
+        tagFilter: "标签筛选",
+        tagSearchPlaceholder: "搜索标签…",
+        tagSelected: "已选",
+        tagNoMatch: "没有匹配的标签",
+        loadingMore: "加载中…",
+        noMore: "没有更多了",
+        allTags: "全部标签",
+        clear: "清除",
+        refresh: "刷新",
+        selected: "已选 {n} 项",
+        deleteSelected: "删除所选",
+        removeDirTitle: "删除目录",
+        removeDirText: "确定删除「{name}」及其所有子目录吗？目录下的站点不会被删除，只会解除目录关联。",
+        dirName: "目录名称",
+        create: "创建",
+        renameTitle: "重命名目录",
+        bulkConfirm: "确定删除选中的 {n} 个站点吗？",
+        opFail: "操作失败：{msg}",
+        loadFail: "加载失败：{msg}",
+        saved: "已保存",
+        deleted: "已删除",
+        moved: "已移动",
+        moveMode: "移动模式",
+        splitTip: "拖动调整目录宽度",
+        collapseTree: "收起目录",
+        showTree: "展开目录",
+        moveModeTip: "开启后拖拽目录：拖到折叠目录上成为其子目录，拖到展开目录上排到其后；拖到下方空白处移回根级",
+        rootDrop: "拖到这里移回根级",
+        rootDropEmpty: "根级没有可作为参照的目录，无法移回根级",
+        groupName: "分组",
+        groupSecrets: "凭据数",
+        close: "关闭",
+        sensitiveHint: "密码/手机号/身份证写库前加密，仅在界面解锁保险箱后可查看与复制。",
+        vaultInvalid: "凭据集合已失效（集合被删除），保存任一敏感字段即可重建。",
+        vaultNotSet: "账号保险箱尚未设置口令：设置口令后才能填写密码、手机号与身份证。",
+        vaultLocked: "账号保险箱已锁定：输入口令后即可查看与填写敏感字段。",
+        vaultUnlocked: "账号保险箱已解锁，空闲 {min} 分钟自动锁定。",
+        vaultSetup: "设置口令",
+        vaultUnlock: "解锁",
+        vaultLock: "立即锁定",
+        passphrase: "输入口令（至少 8 位）",
+        passphraseAgain: "再输一次口令",
+        passTooShort: "口令至少 8 位",
+        passMismatch: "两次口令不一致",
+        showPlain: "显示明文",
+        hidePlain: "隐藏明文",
+        // 窄屏二期：卡片操作收敛、筛选面板、多选、整屏表单与链接明细。
+        more: "更多",
+        loadMore: "加载更多",
+        shownItems: "已显示 {n} / {m}",
+        openLink: "打开默认链接",
+        pick: "选择",
+        selectTitle: "已选 {n} 条",
+        selectAll: "全选",
+        exitSelect: "取消选择",
+        moveTo: "移动到…",
+        movePickTitle: "移动到…",
+        movePickHint: "选一个目标目录，确认后逐条移动；当前目录与自身子目录不可选。",
+        movePicked: "已移动 {n} 条",
+        filter: "筛选",
+        filterTitle: "筛选与排序",
+        searchFilter: "搜索与筛选",
+        searchTitle: "搜索",
+        sortAsc: "升序",
+        sortDesc: "降序",
+        sortLabel: "排序",
+        perPage: "每页",
+        reset: "重置",
+        apply: "应用",
+        applyN: "应用（{n}）",
+        sortUpdate: "最近更新",
+        sortCreate: "创建时间",
+        sortName: "名称",
+        viewAllLinks: "查看全部 {n} 条",
+        linkListTitle: "全部链接",
+        dirsTitle: "所属目录",
+        filteredEmpty: "没有匹配的站点",
+        clearFilter: "清除筛选",
+        unsavedTitle: "放弃修改？",
+        unsavedText: "表单还有未保存的修改，关闭后会丢失。",
+        discard: "放弃修改",
+        keepEditing: "继续编辑",
+        noLinkYet: "该站点还没有链接",
+        copyLink: "复制网址",
+        copied: "已复制",
+        moreDirs: "还有 {n} 个目录",
+        linkCount: "{n} 个链接",
+        dirCount: "{n} 个目录",
+        // 窄屏 v2：目录整屏、搜索整屏、站点卡三层。
+        curDir: "当前目录",
+        useThisDir: "在此目录查看",
+        noSubDirs: "没有子目录",
+        noSubDirsHint: "新建一个子目录，或返回上一层换个目录。",
+        searchHint: "输入站点名称或描述里的关键词，回车开始搜索。",
+        openSite: "打开站点",
+        noFolder: "未归类"
+      },
+      en: {
+        title: "Sites",
+        all: "All sites",
+        directory: "Folders",
+        addDir: "New folder",
+        addChild: "New subfolder",
+        rename: "Rename",
+        remove: "Delete folder",
+        search: "Search site name or description",
+        newSite: "New site",
+        siteCol: "Site",
+        tagCol: "Tags",
+        createTime: "Created",
+        updateTime: "Updated",
+        actions: "Actions",
+        links: "Links",
+        dirs: "Folders",
+        edit: "Edit",
+        del: "Delete",
+        default: "Default",
+        noLink: "No link",
+        noDesc: "No description",
+        empty: "No sites yet",
+        emptyHint: "Use “New site” in the top right to add the first one.",
+        loading: "Loading…",
+        prev: "Prev",
+        next: "Next",
+        total: "{n} sites",
+        deleteTitle: "Delete site",
+        deleteText: "Delete “{name}”? The site is soft deleted and its folder/tag links are cleaned up.",
+        cancel: "Cancel",
+        confirm: "Delete",
+        createTitle: "New site",
+        editTitle: "Edit site",
+        step1: "Basics",
+        step2: "Folders",
+        step3: "Tags",
+        siteName: "Site name",
+        siteNamePh: "e.g. MDN",
+        desc: "Description",
+        descPh: "What is this site for?",
+        linkList: "Links",
+        linkDesc: "Label",
+        linkUrl: "URL",
+        addLink: "Add link",
+        setDefault: "Default",
+        removeLink: "Remove",
+        chooseDirs: "Choose at least one folder",
+        chooseTags: "Choose tags",
+        tagSearch: "Search tags",
+        noTags: "No matching tags",
+        noDirs: "No folders yet. Create one on the left first.",
+        back: "Back",
+        nextStep: "Next",
+        save: "Save",
+        saving: "Saving…",
+        requiredName: "Site name is required",
+        requiredDirs: "Choose at least one folder",
+        tagFilter: "Filter by tag",
+        tagSearchPlaceholder: "Search tags…",
+        tagSelected: "Selected",
+        tagNoMatch: "No matching tags",
+        loadingMore: "Loading…",
+        noMore: "No more",
+        allTags: "All tags",
+        clear: "Clear",
+        refresh: "Refresh",
+        selected: "{n} selected",
+        deleteSelected: "Delete selected",
+        removeDirTitle: "Delete folder",
+        removeDirText: "Delete “{name}” and all subfolders? Sites are kept; only folder links are removed.",
+        dirName: "Folder name",
+        create: "Create",
+        renameTitle: "Rename folder",
+        bulkConfirm: "Delete {n} selected sites?",
+        opFail: "Operation failed: {msg}",
+        loadFail: "Load failed: {msg}",
+        saved: "Saved",
+        deleted: "Deleted",
+        moved: "Moved",
+        moveMode: "Move mode",
+        splitTip: "Drag to resize the folder pane",
+        collapseTree: "Collapse folders",
+        showTree: "Show folders",
+        moveModeTip: "While on, drag a folder onto a collapsed folder to nest it, onto an expanded folder to place it after; drop on the blank area to move it back to root.",
+        rootDrop: "Drop here to move back to root",
+        rootDropEmpty: "No root folder to anchor on; cannot move back to root",
+        groupName: "Group",
+        groupSecrets: "Secrets",
+        close: "Close",
+        sensitiveHint: "Password / phone / ID card are encrypted before writing and can only be read after unlocking the vault.",
+        vaultInvalid: "The credential set is gone (deleted); saving any sensitive field rebuilds it.",
+        vaultNotSet: "Vault passphrase is not set yet: set one before filling in password, phone or ID card.",
+        vaultLocked: "Vault is locked: unlock to view or edit sensitive fields.",
+        vaultUnlocked: "Vault unlocked; it locks after {min} idle minutes.",
+        vaultSetup: "Set passphrase",
+        vaultUnlock: "Unlock",
+        vaultLock: "Lock now",
+        passphrase: "Passphrase (8+ characters)",
+        passphraseAgain: "Repeat passphrase",
+        passTooShort: "Passphrase must be at least 8 characters",
+        passMismatch: "Passphrases do not match",
+        showPlain: "Show plain text",
+        hidePlain: "Hide plain text",
+        more: "More",
+        loadMore: "Load more",
+        shownItems: "Showing {n} of {m}",
+        openLink: "Open default link",
+        pick: "Select",
+        selectTitle: "{n} selected",
+        selectAll: "Select all",
+        exitSelect: "Exit selection",
+        moveTo: "Move to…",
+        movePickTitle: "Move to…",
+        movePickHint: "Pick a target folder; items move one by one. The current folder and its subtree are unavailable.",
+        movePicked: "Moved {n}",
+        filter: "Filter",
+        filterTitle: "Filter and sort",
+        searchFilter: "Search and filter",
+        searchTitle: "Search",
+        sortAsc: "Ascending",
+        sortDesc: "Descending",
+        sortLabel: "Sort",
+        perPage: "Per page",
+        reset: "Reset",
+        apply: "Apply",
+        applyN: "Apply ({n})",
+        sortUpdate: "Recently updated",
+        sortCreate: "Created",
+        sortName: "Name",
+        viewAllLinks: "View all {n}",
+        linkListTitle: "All links",
+        dirsTitle: "Folders",
+        filteredEmpty: "No matching sites",
+        clearFilter: "Clear filter",
+        unsavedTitle: "Discard changes?",
+        unsavedText: "The form has unsaved changes that will be lost if you close it.",
+        discard: "Discard",
+        keepEditing: "Keep editing",
+        noLinkYet: "No links yet",
+        copyLink: "Copy URL",
+        copied: "Copied",
+        moreDirs: "{n} more folders",
+        linkCount: "{n} links",
+        dirCount: "{n} folders",
+        curDir: "Current",
+        useThisDir: "View this folder",
+        noSubDirs: "No subfolders",
+        noSubDirsHint: "Create a subfolder, or go back one level and pick another.",
+        searchHint: "Type part of a site name or description, then press Enter.",
+        openSite: "Open site",
+        noFolder: "Unfiled"
+      }
+    };
+    module2.exports.text = require_i18n().createText(module2.exports);
   }
 });
 
@@ -2841,9 +2695,9 @@ var require_topbar = __commonJS({
     "use strict";
     var React2 = require("react");
     var h2 = React2.createElement;
-    var kit = require_kit();
-    var Icon2 = kit.Icon;
-    var text = kit.text;
+    var uiIcons = require_icons2();
+    var Icon3 = uiIcons.Icon;
+    var text = require_copy().text;
     function Crumbs(p) {
       var lang = p.lang;
       var current = p.current || { id: "0", path: [] };
@@ -2868,20 +2722,20 @@ var require_topbar = __commonJS({
           onClick: function() {
             p.onHome();
           }
-        }, h2(Icon2, { name: "house", size: 13 })),
+        }, h2(Icon3, { name: "house", size: 13 })),
         path.map(function(node, i) {
           var last = i === path.length - 1;
           return h2(
             React2.Fragment,
             { key: String(node.id) },
-            h2("span", { className: "wbs-sep", "aria-hidden": "true" }, h2(Icon2, { name: "chevron-right", size: 11 })),
+            h2("span", { className: "wbs-sep", "aria-hidden": "true" }, h2(Icon3, { name: "chevron-right", size: 11 })),
             h2("button", {
               className: "wbs-crumb" + (last ? " cur" : ""),
               title: node.name,
               onClick: function() {
                 p.onCrumb(node, i);
               }
-            }, h2(Icon2, { name: last ? "folder-open" : "folder", size: 12 }), h2("span", null, node.name))
+            }, h2(Icon3, { name: last ? "folder-open" : "folder", size: 12 }), h2("span", null, node.name))
           );
         })
       );
@@ -2902,8 +2756,8 @@ var require_topbar = __commonJS({
             if (e.key === "Enter") p.onSubmit();
           }
         }),
-        h2("button", { type: "button", title: text(lang, "search"), "aria-label": text(lang, "search"), onClick: p.onSubmit }, h2(Icon2, { name: "search", size: 14 })),
-        p.value ? h2("button", { type: "button", title: text(lang, "close"), "aria-label": text(lang, "close"), onClick: p.onClear }, h2(Icon2, { name: "x", size: 14 })) : null
+        h2("button", { type: "button", title: text(lang, "search"), "aria-label": text(lang, "search"), onClick: p.onSubmit }, h2(Icon3, { name: "search", size: 14 })),
+        p.value ? h2("button", { type: "button", title: text(lang, "close"), "aria-label": text(lang, "close"), onClick: p.onClear }, h2(Icon3, { name: "x", size: 14 })) : null
       );
     }
     function IconAction(p) {
@@ -2919,7 +2773,7 @@ var require_topbar = __commonJS({
           ref: p.btnRef,
           onClick: p.onClick
         },
-        h2(Icon2, { name: p.icon, size: 16 }),
+        h2(Icon3, { name: p.icon, size: 16 }),
         h2("span", { className: "wbs-sr" }, p.label),
         p.badge ? h2("span", { className: "wbs-badge", "aria-hidden": "true" }, p.badge) : null
       );
@@ -2932,7 +2786,7 @@ var require_topbar = __commonJS({
         h2(
           "button",
           { type: "button", className: "wbs-btn icononly wbs-iconbtn", title: text(lang, "exitSelect"), "aria-label": text(lang, "exitSelect"), onClick: p.onExit },
-          h2(Icon2, { name: "x", size: 16 }),
+          h2(Icon3, { name: "x", size: 16 }),
           h2("span", { className: "wbs-sr" }, text(lang, "exitSelect"))
         ),
         h2("span", { className: "wbs-selcount", "aria-live": "polite" }, text(lang, "selectTitle", { n: p.count })),
@@ -2940,7 +2794,7 @@ var require_topbar = __commonJS({
         h2(
           "button",
           { type: "button", className: "wbs-btn sm", onClick: p.onToggleAll },
-          h2(Icon2, { name: p.allSelected ? "check" : "check-square", size: 13 }),
+          h2(Icon3, { name: p.allSelected ? "check" : "check-square", size: 13 }),
           text(lang, "selectAll")
         )
       );
@@ -2956,9 +2810,9 @@ var require_tree_pane = __commonJS({
     var React2 = require("react");
     var h2 = React2.createElement;
     var IT2 = require_icon_toggle();
-    var kit = require_kit();
-    var Icon2 = kit.Icon;
-    var text = kit.text;
+    var uiIcons = require_icons2();
+    var Icon3 = uiIcons.Icon;
+    var text = require_copy().text;
     function nodeOf(m, node, depth, pick) {
       var lang = m.lang;
       var open = !!m.tree.expanded[node.id];
@@ -2979,8 +2833,8 @@ var require_tree_pane = __commonJS({
           h2("span", { className: "wbs-caret" + (open ? " open" : ""), onClick: function(e) {
             e.stopPropagation();
             m.tree.toggleNode(node);
-          } }, h2(Icon2, { name: "chevron-right", size: 13 })),
-          h2("span", { className: "wbs-node-ico" }, h2(Icon2, { name: open ? "folder-open" : "folder", size: 13 })),
+          } }, h2(Icon3, { name: "chevron-right", size: 13 })),
+          h2("span", { className: "wbs-node-ico" }, h2(Icon3, { name: open ? "folder-open" : "folder", size: 13 })),
           h2("span", { className: "wbs-node-name", onClick: function() {
             choose(String(node.id));
           }, title: node.name }, node.name),
@@ -2990,15 +2844,15 @@ var require_tree_pane = __commonJS({
             h2("button", { className: "wbs-mini", title: text(lang, "addChild"), "aria-label": text(lang, "addChild"), onClick: function(e) {
               e.stopPropagation();
               m.openDirDlg({ mode: "create", parentId: String(node.id), name: "" });
-            } }, h2(Icon2, { name: "plus", size: 13 })),
+            } }, h2(Icon3, { name: "plus", size: 13 })),
             h2("button", { className: "wbs-mini", title: text(lang, "rename"), "aria-label": text(lang, "rename"), onClick: function(e) {
               e.stopPropagation();
               m.openDirDlg({ mode: "rename", id: String(node.id), name: node.name });
-            } }, h2(Icon2, { name: "edit", size: 13 })),
+            } }, h2(Icon3, { name: "edit", size: 13 })),
             h2("button", { className: "wbs-mini", title: text(lang, "remove"), "aria-label": text(lang, "remove"), onClick: function(e) {
               e.stopPropagation();
               m.openDirDlg({ mode: "delete", id: String(node.id), name: node.name });
-            } }, h2(Icon2, { name: "trash", size: 13 }))
+            } }, h2(Icon3, { name: "trash", size: 13 }))
           )
         ),
         open ? list.map(function(child) {
@@ -3015,12 +2869,12 @@ var require_tree_pane = __commonJS({
         h2(
           "div",
           { className: "wbs-tree-top" },
-          h2("span", { className: "wbs-tree-title" }, h2(Icon2, { name: "folder-tree", size: 13 }), text(lang, "directory")),
+          h2("span", { className: "wbs-tree-title" }, h2(Icon3, { name: "folder-tree", size: 13 }), text(lang, "directory")),
           h2("span", { className: "wbs-grow" }),
           h2(IT2.IconToggle, {
             h: h2,
             on: m.move.moveMode,
-            icon: h2(Icon2, { name: "move", size: 14 }),
+            icon: h2(Icon3, { name: "move", size: 14 }),
             label: text(lang, "moveMode"),
             title: text(lang, "moveModeTip"),
             onClick: function(next) {
@@ -3029,11 +2883,11 @@ var require_tree_pane = __commonJS({
           }),
           h2("button", { className: "wbs-mini", title: text(lang, "addDir"), "aria-label": text(lang, "addDir"), onClick: function() {
             m.openDirDlg({ mode: "create", parentId: "0", name: "" });
-          } }, h2(Icon2, { name: "folder-plus", size: 13 })),
-          h2("button", { className: "wbs-mini", title: text(lang, "refresh"), "aria-label": text(lang, "refresh"), onClick: m.tree.refreshTree }, h2(Icon2, { name: "refresh", size: 13 })),
+          } }, h2(Icon3, { name: "folder-plus", size: 13 })),
+          h2("button", { className: "wbs-mini", title: text(lang, "refresh"), "aria-label": text(lang, "refresh"), onClick: m.tree.refreshTree }, h2(Icon3, { name: "refresh", size: 13 })),
           p.showCollapse ? h2("button", { className: "wbs-mini", title: text(lang, "collapseTree"), "aria-label": text(lang, "collapseTree"), onClick: function() {
             m.collapseTree(true);
-          } }, h2(Icon2, { name: "chevron-left", size: 13 })) : null
+          } }, h2(Icon3, { name: "chevron-left", size: 13 })) : null
         ),
         h2(
           "div",
@@ -3073,7 +2927,7 @@ var require_tree_pane = __commonJS({
               pick("0");
             }
           },
-          h2("span", { className: "wbs-node-ico" }, h2(Icon2, { name: "house", size: 13 })),
+          h2("span", { className: "wbs-node-ico" }, h2(Icon3, { name: "house", size: 13 })),
           h2("span", { className: "wbs-node-name" }, text(lang, "all"))
         ),
         TreePane({ m, pick })
@@ -3105,10 +2959,10 @@ var require_list_view = __commonJS({
     "use strict";
     var React2 = require("react");
     var h2 = React2.createElement;
-    var kit = require_kit();
-    var Icon2 = kit.Icon;
-    var text = kit.text;
     var DS = require_dropdown_select();
+    var uiIcons = require_icons2();
+    var Icon3 = uiIcons.Icon;
+    var text = require_copy().text;
     function TableView(p) {
       var lang = p.lang;
       var sites = p.sites || [];
@@ -3167,7 +3021,7 @@ var require_list_view = __commonJS({
               h2(
                 "div",
                 { className: "wbs-empty" },
-                h2("span", { className: "wbs-empty-ico" }, h2(Icon2, { name: p.filtered ? "filter" : "folder-open", size: 24 })),
+                h2("span", { className: "wbs-empty-ico" }, h2(Icon3, { name: p.filtered ? "filter" : "folder-open", size: 24 })),
                 h2("b", null, p.filtered ? text(lang, "filteredEmpty") : text(lang, "empty")),
                 p.filtered ? h2("button", { type: "button", className: "wbs-btn sm", onClick: p.onClearFilter }, text(lang, "clearFilter")) : h2("span", null, text(lang, "emptyHint"))
               )
@@ -3187,7 +3041,7 @@ var require_list_view = __commonJS({
                   h2(
                     "div",
                     { className: "wbs-site-line" },
-                    h2("span", { className: "wbs-site-ico" }, h2(Icon2, { name: s.defaultLink ? "globe" : "link", size: 13 })),
+                    h2("span", { className: "wbs-site-ico" }, h2(Icon3, { name: s.defaultLink ? "globe" : "link", size: 13 })),
                     p.onOpenName ? h2("button", { type: "button", className: "wbs-site-name as-link", title: s.siteName, onClick: function() {
                       p.onOpenName(s);
                     } }, s.siteName) : s.defaultLink ? h2("a", { className: "wbs-site-name", href: s.defaultLink, target: "_blank", rel: "noreferrer noopener", title: s.defaultLink }, s.siteName) : h2("div", { className: "wbs-site-name", title: s.siteName }, s.siteName)
@@ -3236,7 +3090,7 @@ var require_list_view = __commonJS({
           onClick: function() {
             p.onPage(Math.max(1, p.page - 1));
           }
-        }, h2(Icon2, { name: "chevron-left", size: 14 })),
+        }, h2(Icon3, { name: "chevron-left", size: 14 })),
         h2("span", { className: "wbs-pager-pos" }, p.page + " / " + p.pages),
         h2("button", {
           type: "button",
@@ -3247,7 +3101,7 @@ var require_list_view = __commonJS({
           onClick: function() {
             p.onPage(Math.min(p.pages, p.page + 1));
           }
-        }, h2(Icon2, { name: "chevron-right", size: 14 })),
+        }, h2(Icon3, { name: "chevron-right", size: 14 })),
         p.showPageSize === false ? null : h2(DS.Select, {
           value: p.pageSize,
           "aria-label": text(lang, "perPage"),
@@ -3268,7 +3122,7 @@ var require_list_view = __commonJS({
         p.hasMore ? h2(
           "button",
           { type: "button", className: "wbs-btn sm", disabled: !!p.loading, onClick: p.onLoadMore },
-          h2(Icon2, { name: p.loading ? "loader" : "chevron-down", size: 13 }),
+          h2(Icon3, { name: p.loading ? "loader" : "chevron-down", size: 13 }),
           text(lang, "loadMore")
         ) : null
       );
@@ -3325,18 +3179,89 @@ var require_clipboard = __commonJS({
   }
 });
 
+// packages/addons/lib/client/host-env.cjs
+var require_host_env = __commonJS({
+  "packages/addons/lib/client/host-env.cjs"(exports2, module2) {
+    "use strict";
+    var h2 = require("react").createElement;
+    function bridge() {
+      if (typeof window === "undefined") return null;
+      return window.__WB_HOST__ || null;
+    }
+    function hostNow() {
+      var host = bridge();
+      return host && typeof host.now === "function" ? host.now() : Date.now();
+    }
+    function hostHasAddon(id) {
+      var host = bridge();
+      var list = host && host.addons;
+      if (!Array.isArray(list)) return true;
+      return list.some(function(item) {
+        return item && item.id === id && item.enabled !== false;
+      });
+    }
+    function Slot(props) {
+      var host = bridge();
+      if (!host || typeof host.Slot !== "function") return null;
+      return h2(host.Slot, props);
+    }
+    module2.exports = { bridge, hostNow, hostHasAddon, Slot };
+  }
+});
+
+// packages/addons/sites/client/ui/rules.cjs
+var require_rules = __commonJS({
+  "packages/addons/sites/client/ui/rules.cjs"(exports2, module2) {
+    "use strict";
+    function flattenTree(nodes, depth, out) {
+      out = out || [];
+      (nodes || []).forEach(function(node) {
+        out.push({ node, depth: depth || 0 });
+        if (node.children && node.children.length) flattenTree(node.children, (depth || 0) + 1, out);
+      });
+      return out;
+    }
+    function pickFirstError(steps) {
+      var list = steps || [];
+      for (var i = 0; i < list.length; i += 1) {
+        var step = list[i];
+        if (!step || typeof step.validate !== "function") continue;
+        var message = String(step.validate() || "");
+        if (!message) continue;
+        var raw = typeof step.field === "function" ? step.field() : step.field;
+        return { index: i, key: step.key || "", message, field: raw ? String(raw) : "" };
+      }
+      return null;
+    }
+    var CARD_LINK_LIMIT = 5;
+    function cardVisibleLinks(site) {
+      var all = site && site.siteLinks || [];
+      var shown = all.slice(0, CARD_LINK_LIMIT);
+      return { links: shown, total: all.length, more: Math.max(0, all.length - shown.length) };
+    }
+    module2.exports = {
+      flattenTree,
+      pickFirstError,
+      CARD_LINK_LIMIT,
+      cardVisibleLinks
+    };
+  }
+});
+
 // packages/addons/sites/client/views/panels/more-panel.cjs
 var require_more_panel = __commonJS({
   "packages/addons/sites/client/views/panels/more-panel.cjs"(exports2, module2) {
     "use strict";
     var React2 = require("react");
     var h2 = React2.createElement;
-    var kit = require_kit();
-    var Icon2 = kit.Icon;
-    var text = kit.text;
-    var Slot = kit.Slot;
-    var cardVisibleLinks = kit.cardVisibleLinks;
     var clipboard = require_clipboard();
+    var uiIcons = require_icons2();
+    var Icon3 = uiIcons.Icon;
+    var text = require_copy().text;
+    var hostEnv = require_host_env();
+    var Slot = hostEnv.Slot;
+    var rules = require_rules();
+    var cardVisibleLinks = rules.cardVisibleLinks;
     function Row(p) {
       return h2(
         "button",
@@ -3346,7 +3271,7 @@ var require_more_panel = __commonJS({
           disabled: !!p.disabled,
           onClick: p.onClick
         },
-        h2("span", { className: "wbs-panelrow-ico" }, h2(Icon2, { name: p.icon, size: 16 })),
+        h2("span", { className: "wbs-panelrow-ico" }, h2(Icon3, { name: p.icon, size: 16 })),
         h2("span", { className: "wbs-panelrow-label" }, p.label),
         p.meta ? h2("span", { className: "wbs-panelrow-meta" }, p.meta) : null
       );
@@ -3364,7 +3289,7 @@ var require_more_panel = __commonJS({
             if (p.onAfter) p.onAfter();
           }
         },
-        h2("span", { className: "wbs-panelrow-ico" }, h2(Icon2, { name: "external", size: 16 })),
+        h2("span", { className: "wbs-panelrow-ico" }, h2(Icon3, { name: "external", size: 16 })),
         h2("span", { className: "wbs-panelrow-label" }, p.label),
         h2("span", { className: "wbs-panelrow-meta" }, p.meta || "")
       );
@@ -3421,7 +3346,7 @@ var require_more_panel = __commonJS({
                   h2(
                     "div",
                     { className: "wbs-linkrow-desc" },
-                    l.isDefault ? h2(Icon2, { name: "star", size: 12 }) : null,
+                    l.isDefault ? h2(Icon3, { name: "star", size: 12 }) : null,
                     h2("span", null, l.description || "—")
                   ),
                   h2(
@@ -3439,7 +3364,7 @@ var require_more_panel = __commonJS({
                         }).catch(function() {
                         });
                       }
-                    }, h2(Icon2, { name: "copy", size: 13 })) : null
+                    }, h2(Icon3, { name: "copy", size: 13 })) : null
                   )
                 );
               })) : h2("div", { className: "wbs-muted" }, text(lang, "noLinkYet"))
@@ -3452,7 +3377,7 @@ var require_more_panel = __commonJS({
                 var label = (d.path || []).map(function(x) {
                   return x.name;
                 }).join(" / ");
-                return h2("div", { key: d.id }, h2(Icon2, { name: "folder", size: 12 }), h2("span", null, label || d.name || "—"));
+                return h2("div", { key: d.id }, h2(Icon3, { name: "folder", size: 12 }), h2("span", null, label || d.name || "—"));
               })) : h2("div", { className: "wbs-muted" }, text(lang, "noDirs"))
             ),
             h2(Slot, {
@@ -3474,19 +3399,19 @@ var require_more_panel = __commonJS({
             h2(
               "button",
               { type: "button", className: "wbs-btn", onClick: run(p.onSelect) },
-              h2(Icon2, { name: "check-square", size: 13 }),
+              h2(Icon3, { name: "check-square", size: 13 }),
               text(lang, "pick")
             ),
             h2(
               "button",
               { type: "button", className: "wbs-btn", onClick: run(p.onEdit) },
-              h2(Icon2, { name: "edit", size: 13 }),
+              h2(Icon3, { name: "edit", size: 13 }),
               text(lang, "edit")
             ),
             h2(
               "button",
               { type: "button", className: "wbs-btn danger", onClick: run(p.onDelete) },
-              h2(Icon2, { name: "trash", size: 13 }),
+              h2(Icon3, { name: "trash", size: 13 }),
               text(lang, "del")
             )
           );
@@ -3549,7 +3474,7 @@ var require_more_panel = __commonJS({
                 h2(
                   "div",
                   { className: "wbs-linkrow-desc" },
-                  l.isDefault ? h2(Icon2, { name: "star", size: 12 }) : null,
+                  l.isDefault ? h2(Icon3, { name: "star", size: 12 }) : null,
                   h2("span", null, l.description || "—")
                 ),
                 h2(
@@ -3567,7 +3492,7 @@ var require_more_panel = __commonJS({
                       }).catch(function() {
                       });
                     }
-                  }, h2(Icon2, { name: "copy", size: 13 })) : null
+                  }, h2(Icon3, { name: "copy", size: 13 })) : null
                 )
               );
             }),
@@ -3611,7 +3536,7 @@ var require_more_panel = __commonJS({
               return h2(
                 "div",
                 { className: "wbs-linkrow-line", key: d.id },
-                h2("div", { className: "wbs-linkrow-desc" }, h2(Icon2, { name: "folder", size: 12 }), h2("span", null, label || d.name || "—"))
+                h2("div", { className: "wbs-linkrow-desc" }, h2(Icon3, { name: "folder", size: 12 }), h2("span", null, label || d.name || "—"))
               );
             })
           );
@@ -3632,23 +3557,62 @@ var require_more_panel = __commonJS({
   }
 });
 
+// packages/addons/lib/client/envelope.cjs
+var require_envelope = __commonJS({
+  "packages/addons/lib/client/envelope.cjs"(exports2, module2) {
+    "use strict";
+    var DEFAULT_ERROR = "操作失败";
+    function unwrap(reply) {
+      if (reply && reply.ok === false) {
+        var error = new Error(reply.error || reply.message || DEFAULT_ERROR);
+        if (reply.code !== void 0) error.code = reply.code;
+        error.payload = reply;
+        throw error;
+      }
+      return reply && reply.result !== void 0 ? reply.result : reply;
+    }
+    function asEnvelope(reply) {
+      if (reply && typeof reply.ok === "boolean") return reply;
+      return { ok: true, result: reply };
+    }
+    function call(api, action, args) {
+      return Promise.resolve(api.call(action, args || {})).then(unwrap);
+    }
+    function errText(error, fallback) {
+      if (!error) return fallback || DEFAULT_ERROR;
+      if (typeof error === "string") return error;
+      return error.message || error.error || String(error);
+    }
+    module2.exports = {
+      unwrap,
+      call,
+      asEnvelope,
+      errText,
+      DEFAULT_ERROR
+    };
+  }
+});
+
 // packages/addons/sites/client/views/parts/main-parts.cjs
 var require_main_parts = __commonJS({
   "packages/addons/sites/client/views/parts/main-parts.cjs"(exports2, module2) {
     "use strict";
     var React2 = require("react");
     var h2 = React2.createElement;
-    var kit = require_kit();
-    var Icon2 = kit.Icon;
-    var text = kit.text;
-    var Slot = kit.Slot;
-    var flattenTree = kit.flattenTree;
-    var cardVisibleLinks = kit.cardVisibleLinks;
-    var errText = kit.errText;
-    var callApi = kit.callApi;
     var SB = require_sticky_bar();
     var FC = require_filter_checklist();
     var morePanel = require_more_panel();
+    var uiIcons = require_icons2();
+    var Icon3 = uiIcons.Icon;
+    var text = require_copy().text;
+    var envelope = require_envelope();
+    var errText = envelope.errText;
+    var callApi = envelope.call;
+    var hostEnv = require_host_env();
+    var Slot = hostEnv.Slot;
+    var rules = require_rules();
+    var flattenTree = rules.flattenTree;
+    var cardVisibleLinks = rules.cardVisibleLinks;
     function Actions(p) {
       var lang = p.lang;
       var s = p.site;
@@ -3670,7 +3634,7 @@ var require_main_parts = __commonJS({
           onClick: function() {
             toggle("links");
           }
-        }, h2(Icon2, { name: "link", size: 12 })),
+        }, h2(Icon3, { name: "link", size: 12 })),
         h2("button", {
           className: "wbs-btn sm",
           title: text(lang, "dirs") + " · " + String((s.dirs || []).length),
@@ -3678,7 +3642,7 @@ var require_main_parts = __commonJS({
           onClick: function() {
             toggle("dirs");
           }
-        }, h2(Icon2, { name: "folder", size: 12 })),
+        }, h2(Icon3, { name: "folder", size: 12 })),
         h2(Slot, {
           slot: "item.actions",
           item: { kind: "site", id: s.id, title: s.siteName },
@@ -3692,7 +3656,7 @@ var require_main_parts = __commonJS({
           onClick: function() {
             p.onEdit(s);
           }
-        }, h2(Icon2, { name: "edit", size: 13 })),
+        }, h2(Icon3, { name: "edit", size: 13 })),
         h2("button", {
           className: "wbs-btn sm danger icononly",
           title: text(lang, "del"),
@@ -3700,7 +3664,7 @@ var require_main_parts = __commonJS({
           onClick: function() {
             p.onDelete(s);
           }
-        }, h2(Icon2, { name: "trash", size: 13 }))
+        }, h2(Icon3, { name: "trash", size: 13 }))
       );
     }
     function Detail(p) {
@@ -3730,7 +3694,7 @@ var require_main_parts = __commonJS({
                 h2(
                   "td",
                   null,
-                  l.isDefault ? h2("span", { className: "wbs-def", title: text(lang, "default") }, h2(Icon2, { name: "star", size: 11 })) : null,
+                  l.isDefault ? h2("span", { className: "wbs-def", title: text(lang, "default") }, h2(Icon3, { name: "star", size: 11 })) : null,
                   l.description || "—"
                 ),
                 h2("td", null, l.link ? h2("a", { href: l.link, target: "_blank", rel: "noreferrer noopener" }, l.link) : "—")
@@ -3757,7 +3721,7 @@ var require_main_parts = __commonJS({
           var label = (d.path || []).map(function(x) {
             return x.name;
           }).join(" / ");
-          return h2("div", { key: d.id }, h2(Icon2, { name: "folder", size: 12 }), label || d.name);
+          return h2("div", { key: d.id }, h2(Icon3, { name: "folder", size: 12 }), label || d.name);
         })),
         p.compact && dirs.length > shown.length ? h2("button", {
           type: "button",
@@ -3779,7 +3743,7 @@ var require_main_parts = __commonJS({
           className: "wbs-btn",
           disabled: off,
           onClick: p.onMove
-        }, h2(Icon2, { name: "move", size: 14 }), text(lang, "moveTo")),
+        }, h2(Icon3, { name: "move", size: 14 }), text(lang, "moveTo")),
         h2("div", { key: "grow", className: "wbs-grow" }),
         h2("button", {
           key: "del",
@@ -3787,7 +3751,7 @@ var require_main_parts = __commonJS({
           className: "wbs-btn danger",
           disabled: off,
           onClick: p.onDelete
-        }, h2(Icon2, { name: "trash", size: 14 }), text(lang, "deleteSelected"))
+        }, h2(Icon3, { name: "trash", size: 14 }), text(lang, "deleteSelected"))
       ]);
     }
     function openMoveTo(d, ids) {
@@ -3866,11 +3830,11 @@ var require_shell_parts = __commonJS({
     "use strict";
     var React2 = require("react");
     var h2 = React2.createElement;
-    var kit = require_kit();
-    var text = kit.text;
-    var Icon2 = kit.Icon;
     var MP = require_main_parts();
     var TB = require_topbar();
+    var uiIcons = require_icons2();
+    var Icon3 = uiIcons.Icon;
+    var text = require_copy().text;
     function Root(p) {
       var m = p.m;
       return h2(
@@ -3913,7 +3877,7 @@ var require_shell_parts = __commonJS({
       return h2(
         "div",
         { className: "wbs-filtersum" },
-        h2(Icon2, { name: "filter", size: 12 }),
+        h2(Icon3, { name: "filter", size: 12 }),
         h2("span", { className: "wbs-filtersum-text" }, bits.join(" · ")),
         h2("button", { type: "button", className: "wbs-mini", onClick: m.clearFilter }, text(lang, "clearFilter"))
       );
@@ -3948,7 +3912,7 @@ var require_shell_parts = __commonJS({
       return h2(
         "button",
         { type: "button", className: "wbs-btn primary", onClick: m.openCreate },
-        h2(kit.Icon, { name: "plus", size: 14 }),
+        h2(Icon3, { name: "plus", size: 14 }),
         text(m.lang, "newSite")
       );
     }
@@ -3972,10 +3936,10 @@ var require_tree_data = __commonJS({
     var React2 = require("react");
     var useState = React2.useState;
     var useRef = React2.useRef;
-    var kit = require_kit();
-    var text = kit.text;
-    var errText = kit.errText;
-    var callApi = kit.callApi;
+    var text = require_copy().text;
+    var envelope = require_envelope();
+    var errText = envelope.errText;
+    var callApi = envelope.call;
     function useTree(d) {
       var api = d.api;
       var lang = d.lang;
@@ -4051,11 +4015,12 @@ var require_filter_panel = __commonJS({
     "use strict";
     var React2 = require("react");
     var h2 = React2.createElement;
-    var kit = require_kit();
-    var Icon2 = kit.Icon;
-    var text = kit.text;
-    var callApi = kit.callApi;
     var FilterChecklist = require_filter_checklist();
+    var uiIcons = require_icons2();
+    var Icon3 = uiIcons.Icon;
+    var text = require_copy().text;
+    var envelope = require_envelope();
+    var callApi = envelope.call;
     var SORTS = [
       { key: "update_time", label: "sortUpdate" },
       { key: "create_time", label: "sortCreate" },
@@ -4110,7 +4075,7 @@ var require_filter_panel = __commonJS({
         h2(
           "div",
           { className: "wbs-filter-sec" },
-          h2("div", { className: "wbs-filter-title" }, h2(Icon2, { name: "arrow-up-down", size: 13 }), text(lang, "sortLabel")),
+          h2("div", { className: "wbs-filter-title" }, h2(Icon3, { name: "arrow-up-down", size: 13 }), text(lang, "sortLabel")),
           h2(
             "div",
             { className: "wbs-seg", role: "group", "aria-label": text(lang, "sortLabel") },
@@ -4124,7 +4089,7 @@ var require_filter_panel = __commonJS({
                 onClick: function() {
                   p.setSort(o.key);
                 }
-              }, text(lang, o.label), on ? h2(Icon2, { name: draft.sortOrder === "asc" ? "arrow-up" : "arrow-down", size: 11 }) : null);
+              }, text(lang, o.label), on ? h2(Icon3, { name: draft.sortOrder === "asc" ? "arrow-up" : "arrow-down", size: 11 }) : null);
             })
           ),
           h2(
@@ -4137,14 +4102,14 @@ var require_filter_panel = __commonJS({
                 p.setOrder(draft.sortOrder === "asc" ? "desc" : "asc");
               }
             },
-            h2(Icon2, { name: draft.sortOrder === "asc" ? "arrow-up" : "arrow-down", size: 12 }),
+            h2(Icon3, { name: draft.sortOrder === "asc" ? "arrow-up" : "arrow-down", size: 12 }),
             draft.sortOrder === "asc" ? text(lang, "sortAsc") : text(lang, "sortDesc")
           )
         ),
         h2(
           "div",
           { className: "wbs-filter-sec" },
-          h2("div", { className: "wbs-filter-title" }, h2(Icon2, { name: "arrow-up-down", size: 13 }), text(lang, "perPage")),
+          h2("div", { className: "wbs-filter-title" }, h2(Icon3, { name: "arrow-up-down", size: 13 }), text(lang, "perPage")),
           h2(
             "div",
             { className: "wbs-seg", role: "group", "aria-label": text(lang, "perPage") },
@@ -4165,7 +4130,7 @@ var require_filter_panel = __commonJS({
         h2(
           "div",
           { className: "wbs-filter-sec" },
-          h2("div", { className: "wbs-filter-title" }, h2(Icon2, { name: "tag", size: 13 }), text(lang, "tagFilter")),
+          h2("div", { className: "wbs-filter-title" }, h2(Icon3, { name: "tag", size: 13 }), text(lang, "tagFilter")),
           h2(FilterChecklist, {
             items: draft.items,
             selected: draft.tags,
@@ -4309,13 +4274,15 @@ var require_form_steps = __commonJS({
     "use strict";
     var React2 = require("react");
     var h2 = React2.createElement;
-    var kit = require_kit();
-    var Icon2 = kit.Icon;
-    var text = kit.text;
-    var errText = kit.errText;
-    var callApi = kit.callApi;
-    var flattenTree = kit.flattenTree;
-    var pickFirstError = kit.pickFirstError;
+    var uiIcons = require_icons2();
+    var Icon3 = uiIcons.Icon;
+    var text = require_copy().text;
+    var envelope = require_envelope();
+    var errText = envelope.errText;
+    var callApi = envelope.call;
+    var rules = require_rules();
+    var flattenTree = rules.flattenTree;
+    var pickFirstError = rules.pickFirstError;
     function str(v) {
       return String(v === void 0 || v === null ? "" : v);
     }
@@ -4461,12 +4428,12 @@ var require_form_steps = __commonJS({
                     ),
                     hh("button", { type: "button", className: "wbs-mini", title: text(lang, "removeLink"), onClick: function() {
                       m.removeLink(i);
-                    } }, hh(Icon2, { name: "x", size: 13 }))
+                    } }, hh(Icon3, { name: "x", size: 13 }))
                   );
                 }),
                 hh("button", { type: "button", className: "wbs-btn sm", onClick: function() {
                   m.addLink();
-                } }, hh(Icon2, { name: "plus", size: 13 }), text(lang, "addLink"))
+                } }, hh(Icon3, { name: "plus", size: 13 }), text(lang, "addLink"))
               )
             );
           },
@@ -4522,7 +4489,7 @@ var require_form_steps = __commonJS({
                   t.name,
                   hh("button", { type: "button", onClick: function() {
                     m.toggleTag(t);
-                  }, title: text(lang, "remove") }, hh(Icon2, { name: "x", size: 12 }))
+                  }, title: text(lang, "remove") }, hh(Icon3, { name: "x", size: 12 }))
                 );
               })) : hh("div", { className: "wbs-note" }, "暂未选择标签"),
               hh(
@@ -4547,7 +4514,7 @@ var require_form_steps = __commonJS({
                   { key: t.id, type: "button", className: "wbs-tagresult" + (on ? " on" : ""), onClick: function() {
                     m.toggleTag(t);
                   } },
-                  hh(Icon2, { name: on ? "check" : "plus", size: 12 }),
+                  hh(Icon3, { name: on ? "check" : "plus", size: 12 }),
                   hh("span", null, t.name)
                 );
               }) : hh("div", { className: "wbs-note", style: { padding: 6 } }, text(lang, "noTags"))),
@@ -4727,12 +4694,11 @@ var require_form_panel = __commonJS({
     "use strict";
     var React2 = require("react");
     var h2 = React2.createElement;
-    var kit = require_kit();
-    var text = kit.text;
     var Steps = require_stepper().Steps;
     var formSteps = require_form_steps();
     var createFormModel = formSteps.createFormModel;
     var useWatch = formSteps.useWatch;
+    var text = require_copy().text;
     function FormBody(p) {
       var m = useWatch(p.m);
       var step = m.steps[m.idx];
@@ -4872,7 +4838,7 @@ var require_form_panel = __commonJS({
           title: text(lang, "cancel"),
           "aria-label": text(lang, "cancel"),
           onClick: requestClose
-        }, h2(kit.Icon, { name: "x", size: 16 })),
+        }, h2(Icon, { name: "x", size: 16 })),
         render: function() {
           return h2(FormBody, { m: model });
         },
@@ -4908,11 +4874,11 @@ var require_dir_browser = __commonJS({
     "use strict";
     var React2 = require("react");
     var h2 = React2.createElement;
-    var kit = require_kit();
-    var Icon2 = kit.Icon;
-    var text = kit.text;
     var QM = require_quick_menu();
     var ROOT = { id: "0", name: "" };
+    var uiIcons = require_icons2();
+    var Icon3 = uiIcons.Icon;
+    var text = require_copy().text;
     function crumbList(m) {
       var path = m.current.path || [];
       if (!path.length) return [ROOT];
@@ -4929,10 +4895,10 @@ var require_dir_browser = __commonJS({
         h2(
           "button",
           { type: "button", className: "wbs-dirrow-main", onClick: p.onEnter },
-          h2(Icon2, { name: "folder", size: 16 }),
+          h2(Icon3, { name: "folder", size: 16 }),
           h2("span", { className: "wbs-dirrow-name", title: node.name }, node.name),
           p.active ? h2("span", { className: "wbs-dirrow-cur" }, text(lang, "curDir")) : null,
-          h2(Icon2, { name: "chevron-right", size: 14 })
+          h2(Icon3, { name: "chevron-right", size: 14 })
         ),
         h2("button", {
           type: "button",
@@ -4940,7 +4906,7 @@ var require_dir_browser = __commonJS({
           title: text(lang, "more"),
           "aria-label": text(lang, "more"),
           onClick: p.onMenu
-        }, h2(Icon2, { name: "more-horizontal", size: 16 }))
+        }, h2(Icon3, { name: "more-horizontal", size: 16 }))
       );
     }
     function DirBrowser(p) {
@@ -5004,7 +4970,7 @@ var require_dir_browser = __commonJS({
             return h2(
               React2.Fragment,
               { key: node.id + "-" + i },
-              i > 0 ? h2("span", { className: "wbs-sep", "aria-hidden": "true" }, h2(Icon2, { name: "chevron-right", size: 11 })) : null,
+              i > 0 ? h2("span", { className: "wbs-sep", "aria-hidden": "true" }, h2(Icon3, { name: "chevron-right", size: 11 })) : null,
               h2(
                 "button",
                 {
@@ -5015,7 +4981,7 @@ var require_dir_browser = __commonJS({
                     setDrill(drill.slice(0, i + 1));
                   }
                 },
-                h2(Icon2, { name: i === 0 ? "house" : last ? "folder-open" : "folder", size: 12 }),
+                h2(Icon3, { name: i === 0 ? "house" : last ? "folder-open" : "folder", size: 12 }),
                 h2("span", null, node.name || text(lang, "all"))
               )
             );
@@ -5024,7 +4990,7 @@ var require_dir_browser = __commonJS({
         rows.length ? h2("div", { className: "wbs-dirlayer" }, rows) : h2(
           "div",
           { className: "wbs-dirrow-empty" },
-          h2(Icon2, { name: "folder-open", size: 22 }),
+          h2(Icon3, { name: "folder-open", size: 22 }),
           h2("b", null, text(lang, "noSubDirs")),
           h2("span", null, text(lang, "noSubDirsHint"))
         ),
@@ -5037,12 +5003,12 @@ var require_dir_browser = __commonJS({
             onClick: function() {
               m.openDirDlg({ mode: "create", parentId: here.id, name: "" });
             }
-          }, h2(Icon2, { name: "folder-plus", size: 14 }), text(lang, "addChild")),
+          }, h2(Icon3, { name: "folder-plus", size: 14 }), text(lang, "addChild")),
           h2("div", { className: "wbs-grow" }),
           h2(
             "button",
             { type: "button", className: "wbs-btn primary", onClick: pickHere },
-            h2(Icon2, { name: "check", size: 14 }),
+            h2(Icon3, { name: "check", size: 14 }),
             text(lang, "useThisDir")
           )
         ),
@@ -5110,9 +5076,9 @@ var require_site_card = __commonJS({
     "use strict";
     var React2 = require("react");
     var h2 = React2.createElement;
-    var kit = require_kit();
-    var Icon2 = kit.Icon;
-    var text = kit.text;
+    var uiIcons = require_icons2();
+    var Icon3 = uiIcons.Icon;
+    var text = require_copy().text;
     function hostOf(link) {
       var raw = String(link || "").trim();
       if (!raw) return "";
@@ -5198,7 +5164,7 @@ var require_site_card = __commonJS({
             h2(
               "div",
               { className: "wbs-sitecard-name", title: s.siteName },
-              h2("span", { className: "wbs-sitecard-ico" }, h2(Icon2, { name: s.defaultLink ? "globe" : "link", size: 13 })),
+              h2("span", { className: "wbs-sitecard-ico" }, h2(Icon3, { name: s.defaultLink ? "globe" : "link", size: 13 })),
               h2("span", { className: "wbs-sitecard-name-text" }, s.siteName)
             ),
             h2("div", { className: "wbs-sitecard-host", title: s.defaultLink || "" }, host || text(lang, "noLink"))
@@ -5213,12 +5179,12 @@ var require_site_card = __commonJS({
             onClick: function(e) {
               if (e && e.stopPropagation) e.stopPropagation();
             }
-          }, h2(Icon2, { name: "external", size: 15 })) : h2("span", { className: "wbs-sitecard-open is-disabled", "aria-hidden": "true" }, h2(Icon2, { name: "external", size: 15 }))
+          }, h2(Icon3, { name: "external", size: 15 })) : h2("span", { className: "wbs-sitecard-open is-disabled", "aria-hidden": "true" }, h2(Icon3, { name: "external", size: 15 }))
         ),
         h2(
           "div",
           { className: "wbs-sitecard-path" },
-          h2(Icon2, { name: "folder", size: 12 }),
+          h2(Icon3, { name: "folder", size: 12 }),
           dirs.names.length ? dirs.names.map(function(name, i) {
             return h2(
               React2.Fragment,
@@ -5258,10 +5224,10 @@ var require_search_screen = __commonJS({
     "use strict";
     var React2 = require("react");
     var h2 = React2.createElement;
-    var kit = require_kit();
-    var Icon2 = kit.Icon;
-    var text = kit.text;
     var hostOf = require_site_card().hostOf;
+    var uiIcons = require_icons2();
+    var Icon3 = uiIcons.Icon;
+    var text = require_copy().text;
     function SearchScreen(p) {
       var m = p.m;
       var lang = m.lang;
@@ -5288,7 +5254,7 @@ var require_search_screen = __commonJS({
           h2(
             "div",
             { className: "wbs-searchbox" },
-            h2(Icon2, { name: "search", size: 16 }),
+            h2(Icon3, { name: "search", size: 16 }),
             h2("input", {
               ref,
               type: "search",
@@ -5309,16 +5275,16 @@ var require_search_screen = __commonJS({
                 setInput("");
                 m.clearSearch();
               }
-            }, h2(Icon2, { name: "x", size: 14 })) : null
+            }, h2(Icon3, { name: "x", size: 14 })) : null
           ),
           h2("button", { type: "submit", className: "wbs-btn primary" }, text(lang, "search"))
         ),
-        !input.trim() ? h2("div", { className: "wbs-searchhint" }, h2(Icon2, { name: "search", size: 18 }), h2("span", null, text(lang, "searchHint"))) : null,
+        !input.trim() ? h2("div", { className: "wbs-searchhint" }, h2(Icon3, { name: "search", size: 18 }), h2("span", null, text(lang, "searchHint"))) : null,
         m.loading && m.textQuery ? h2("div", { className: "wbs-loading" }, text(lang, "loading")) : null,
         showEmpty ? h2(
           "div",
           { className: "wbs-empty" },
-          h2("span", { className: "wbs-empty-ico" }, h2(Icon2, { name: "search", size: 22 })),
+          h2("span", { className: "wbs-empty-ico" }, h2(Icon3, { name: "search", size: 22 })),
           h2("b", null, text(lang, "filteredEmpty"))
         ) : null,
         results.length ? h2(
@@ -5344,7 +5310,7 @@ var require_search_screen = __commonJS({
                 rel: "noreferrer noopener",
                 title: text(lang, "openLink"),
                 "aria-label": text(lang, "openLink")
-              }, h2(Icon2, { name: "external", size: 15 })) : null
+              }, h2(Icon3, { name: "external", size: 15 })) : null
             );
           })
         ) : null
@@ -5365,6 +5331,38 @@ var require_search_screen = __commonJS({
   }
 });
 
+// wb-shared:overlay
+var require_overlay = __commonJS({
+  "wb-shared:overlay"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：overlay 无法加载");
+    if (t.version !== 3) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "overlay")) {
+      throw new Error("[wb-shared] 宿主共享表缺少模块 overlay，表版本 " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["overlay"];
+  }
+});
+
+// wb-shared:staged-dialog
+var require_staged_dialog = __commonJS({
+  "wb-shared:staged-dialog"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：staged-dialog 无法加载");
+    if (t.version !== 3) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "staged-dialog")) {
+      throw new Error("[wb-shared] 宿主共享表缺少模块 staged-dialog，表版本 " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["staged-dialog"];
+  }
+});
+
 // packages/addons/sites/client/views/panels/modals.cjs
 var require_modals = __commonJS({
   "packages/addons/sites/client/views/panels/modals.cjs"(exports2, module2) {
@@ -5374,14 +5372,44 @@ var require_modals = __commonJS({
     var useState = React2.useState;
     var useEffect = React2.useEffect;
     var useMemo2 = React2.useMemo;
-    var kit = require_kit();
-    var Icon2 = kit.Icon;
-    var text = kit.text;
-    var errText = kit.errText;
-    var callApi = kit.callApi;
-    var Modal = kit.Modal;
-    var SiteFormDialog = kit.SiteFormDialog;
+    var Icon3 = require_icons2().Icon;
+    var text = require_copy().text;
+    var envelope = require_envelope();
+    var errText = envelope.errText;
+    var callApi = envelope.call;
+    var createOverlay = require_overlay();
+    var staged = require_staged_dialog();
     var createFormModel = require_form_steps().createFormModel;
+    var Modal = createOverlay({
+      tag: "div",
+      maskClass: "wbs-mask",
+      dialogClass: "wbs-modal",
+      dialogClassOf: function(props) {
+        return props.small ? " small" : "";
+      }
+    });
+    var SiteFormDialog = staged.createStagedDialog({
+      React: React2,
+      tag: "div",
+      displayName: "SiteFormDialog",
+      maskClass: "wbs-mask",
+      dialogClass: "wbs-modal",
+      header: function(p) {
+        return h2(
+          "div",
+          { className: "wbs-modal-title" },
+          h2(Icon3, { name: p.mode === "edit" ? "edit" : "plus", size: 15 }),
+          p.title,
+          h2("button", { type: "button", className: "wbs-mini wbs-modal-x", title: p.cancelLabel, disabled: !!p.submitting, onClick: p.onClose }, h2(Icon3, { name: "x", size: 15 }))
+        );
+      },
+      closeOnEscape: function(p) {
+        return !p.submitting;
+      },
+      closeOnMask: function(p) {
+        return !p.submitting;
+      }
+    });
     function SiteFormModal(props) {
       var model = useMemo2(function() {
         return createFormModel(props);
@@ -5451,9 +5479,9 @@ var require_modals = __commonJS({
         h2(
           "div",
           { className: "wbs-modal-title" },
-          h2(Icon2, { name: isDelete ? "trash" : dlg.mode === "rename" ? "edit" : "folder-plus", size: 15 }),
+          h2(Icon3, { name: isDelete ? "trash" : dlg.mode === "rename" ? "edit" : "folder-plus", size: 15 }),
           title,
-          h2("button", { type: "button", className: "wbs-mini wbs-modal-x", title: text(lang, "cancel"), onClick: props.onClose }, h2(Icon2, { name: "x", size: 15 }))
+          h2("button", { type: "button", className: "wbs-mini wbs-modal-x", title: text(lang, "cancel"), onClick: props.onClose }, h2(Icon3, { name: "x", size: 15 }))
         ),
         isDelete ? h2("div", { className: "wbs-modal-sub" }, text(lang, "removeDirText", { name: dlg.name || "" })) : h2(
           "div",
@@ -5480,7 +5508,7 @@ var require_modals = __commonJS({
           h2(
             "button",
             { className: "wbs-btn primary" + (isDelete ? " danger" : ""), disabled: saving, onClick: submit },
-            h2(Icon2, { name: isDelete ? "trash" : dlg.mode === "rename" ? "check" : "plus", size: 13 }),
+            h2(Icon3, { name: isDelete ? "trash" : dlg.mode === "rename" ? "check" : "plus", size: 13 }),
             saving ? "…" : isDelete ? text(lang, "confirm") : dlg.mode === "rename" ? text(lang, "save") : text(lang, "create")
           )
         )
@@ -5509,9 +5537,9 @@ var require_modals = __commonJS({
         h2(
           "div",
           { className: "wbs-modal-title" },
-          h2(Icon2, { name: "trash", size: 15 }),
+          h2(Icon3, { name: "trash", size: 15 }),
           text(lang, "deleteTitle"),
-          h2("button", { type: "button", className: "wbs-mini wbs-modal-x", title: text(lang, "cancel"), onClick: props.onClose }, h2(Icon2, { name: "x", size: 15 }))
+          h2("button", { type: "button", className: "wbs-mini wbs-modal-x", title: text(lang, "cancel"), onClick: props.onClose }, h2(Icon3, { name: "x", size: 15 }))
         ),
         h2("div", { className: "wbs-modal-sub" }, text(lang, "deleteText", { name: site.siteName })),
         error ? h2("div", { className: "wbs-error" }, error) : null,
@@ -5520,7 +5548,7 @@ var require_modals = __commonJS({
           { className: "wbs-formfoot" },
           h2("div", { className: "wbs-grow" }),
           h2("button", { className: "wbs-btn", disabled: saving, onClick: props.onClose }, text(lang, "cancel")),
-          h2("button", { className: "wbs-btn danger", disabled: saving, onClick: submit }, h2(Icon2, { name: "trash", size: 13 }), saving ? "…" : text(lang, "confirm"))
+          h2("button", { className: "wbs-btn danger", disabled: saving, onClick: submit }, h2(Icon3, { name: "trash", size: 13 }), saving ? "…" : text(lang, "confirm"))
         )
       );
     }
@@ -5571,16 +5599,12 @@ var require_sites_state = __commonJS({
   "packages/addons/sites/client/views/layouts/sites-state.cjs"(exports2, module2) {
     "use strict";
     var React2 = require("react");
+    var h2 = React2.createElement;
     var useState = React2.useState;
     var useEffect = React2.useEffect;
     var useRef = React2.useRef;
     var useCallback = React2.useCallback;
     var PS = require_panel_host();
-    var kit = require_kit();
-    var text = kit.text;
-    var hostHasAddon = kit.hostHasAddon;
-    var errText = kit.errText;
-    var callApi = kit.callApi;
     var useTree = require_tree_data().useTree;
     var morePanel = require_more_panel();
     var filterPanel = require_filter_panel();
@@ -5589,6 +5613,13 @@ var require_sites_state = __commonJS({
     var openSearchScreen = require_search_screen().openSearchScreen;
     var Overlays = require_modals().Overlays;
     var MP = require_main_parts();
+    var Icon3 = require_icons2().Icon;
+    var text = require_copy().text;
+    var envelope = require_envelope();
+    var errText = envelope.errText;
+    var callApi = envelope.call;
+    var hostEnv = require_host_env();
+    var hostHasAddon = hostEnv.hostHasAddon;
     var CACHE = typeof WeakMap === "function" ? /* @__PURE__ */ new WeakMap() : null;
     var FALLBACK = { request: {}, ui: {} };
     function bucket(api) {
@@ -6015,7 +6046,7 @@ var require_sites_state = __commonJS({
       function sortIcon(col) {
         var on = sortCol === col;
         var name = !on ? "arrow-up-down" : sortOrder === "asc" ? "arrow-up" : "arrow-down";
-        return kit.h(kit.Icon, { name, size: 12, className: "wbs-sort-ico" });
+        return h2(Icon3, { name, size: 12, className: "wbs-sort-ico" });
       }
       function toggleSelected(site) {
         setSelected(function(prev) {
@@ -6155,7 +6186,7 @@ var require_sites_state = __commonJS({
         setTreeCollapsed(next);
       }
       function overlays() {
-        return kit.h(Overlays, {
+        return h2(Overlays, {
           api,
           lang,
           current,
@@ -6302,9 +6333,6 @@ var require_shell_wide = __commonJS({
     var React2 = require("react");
     var h2 = React2.createElement;
     var SP2 = require_split_panel();
-    var kit = require_kit();
-    var Icon2 = kit.Icon;
-    var text = kit.text;
     var TB = require_topbar();
     var TagFilter2 = require_tagfilter();
     var TreePane = require_tree_pane().TreePane;
@@ -6313,6 +6341,9 @@ var require_shell_wide = __commonJS({
     var MP = require_main_parts();
     var SParts = require_shell_parts();
     var useSitesState = require_sites_state().useSitesState;
+    var uiIcons = require_icons2();
+    var Icon3 = uiIcons.Icon;
+    var text = require_copy().text;
     function SitesWide(props) {
       var lang = props.lang || "zh";
       var cfg = props.cfg || {};
@@ -6334,7 +6365,7 @@ var require_shell_wide = __commonJS({
           m.treeCollapsed ? h2(
             "button",
             { type: "button", className: "wbs-btn sm", title: text(lang, "showTree"), onClick: m.showTree },
-            h2(Icon2, { name: "chevron-right", size: 13 }),
+            h2(Icon3, { name: "chevron-right", size: 13 }),
             text(lang, "showTree")
           ) : null,
           TB.SearchBox({
@@ -6349,7 +6380,7 @@ var require_shell_wide = __commonJS({
             text: function(k) {
               return text(lang, k);
             },
-            Icon: Icon2,
+            Icon: Icon3,
             visible: m.tagsVisible,
             ids: m.tagFilter,
             reloadKey: m.tagReload,
@@ -6359,7 +6390,7 @@ var require_shell_wide = __commonJS({
           m.selectedIds.length ? h2(
             "button",
             { type: "button", className: "wbs-btn danger", onClick: m.deleteSelected },
-            h2(Icon2, { name: "trash", size: 13 }),
+            h2(Icon3, { name: "trash", size: 13 }),
             text(lang, "deleteSelected") + " (" + m.selectedIds.length + ")"
           ) : null,
           SParts.NewSiteButton({ m })
@@ -6468,11 +6499,11 @@ var require_cards_view = __commonJS({
     "use strict";
     var React2 = require("react");
     var h2 = React2.createElement;
-    var kit = require_kit();
-    var Icon2 = kit.Icon;
-    var text = kit.text;
     var gestures = require_gestures();
     var SiteCard = require_site_card().SiteCard;
+    var uiIcons = require_icons2();
+    var Icon3 = uiIcons.Icon;
+    var text = require_copy().text;
     function usePress(p) {
       var pressed = React2.useRef(null);
       var lp = gestures.useLongPress(React2, {
@@ -6510,7 +6541,7 @@ var require_cards_view = __commonJS({
       return h2(
         "div",
         { className: "wbs-empty" },
-        h2("span", { className: "wbs-empty-ico" }, h2(Icon2, { name: p.filtered ? "filter" : "folder-open", size: 24 })),
+        h2("span", { className: "wbs-empty-ico" }, h2(Icon3, { name: p.filtered ? "filter" : "folder-open", size: 24 })),
         h2("b", null, p.filtered ? text(lang, "filteredEmpty") : text(lang, "empty")),
         p.filtered ? h2("button", { type: "button", className: "wbs-btn sm", onClick: p.onClearFilter }, text(lang, "clearFilter")) : h2("span", null, text(lang, "emptyHint"))
       );
@@ -6562,14 +6593,13 @@ var require_shell_mid = __commonJS({
     var React2 = require("react");
     var h2 = React2.createElement;
     var PS = require_panel_host();
-    var kit = require_kit();
-    var text = kit.text;
     var TB = require_topbar();
     var TreePane = require_tree_pane().TreePane;
     var CardsGrid = require_cards_view().CardsGrid;
     var Pager = require_list_view().Pager;
     var SParts = require_shell_parts();
     var useSitesState = require_sites_state().useSitesState;
+    var text = require_copy().text;
     function SitesMid(props) {
       var lang = props.lang || "zh";
       var cfg = props.cfg || {};
@@ -6656,13 +6686,12 @@ var require_shell_compact = __commonJS({
     var React2 = require("react");
     var h2 = React2.createElement;
     var PS = require_panel_host();
-    var kit = require_kit();
-    var text = kit.text;
     var TB = require_topbar();
     var CardsGrid = require_cards_view().CardsGrid;
     var Pager = require_list_view().Pager;
     var SParts = require_shell_parts();
     var useSitesState = require_sites_state().useSitesState;
+    var text = require_copy().text;
     function SitesCompact(props) {
       var lang = props.lang || "zh";
       var cfg = props.cfg || {};
@@ -6742,13 +6771,12 @@ var require_shell_narrow = __commonJS({
     var React2 = require("react");
     var h2 = React2.createElement;
     var PS = require_panel_host();
-    var kit = require_kit();
-    var text = kit.text;
     var TB = require_topbar();
     var CardsGrid = require_cards_view().CardsGrid;
     var LoadMore = require_list_view().LoadMore;
     var SParts = require_shell_parts();
     var useSitesState = require_sites_state().useSitesState;
+    var text = require_copy().text;
     function SitesNarrow(props) {
       var lang = props.lang || "zh";
       var cfg = props.cfg || {};
@@ -6825,11 +6853,11 @@ var require_sites_body = __commonJS({
     "use strict";
     var React2 = require("react");
     var h2 = React2.createElement;
-    var kit = require_kit();
     var wide = require_shell_wide();
     var mid = require_shell_mid();
     var compact = require_shell_compact();
     var narrow = require_shell_narrow();
+    var withConfig = require_config_shell().withConfig;
     var CFG_FALLBACK = {
       "list.pageSize": 16,
       "list.sortColumn": "update_time",
@@ -6838,10 +6866,10 @@ var require_sites_body = __commonJS({
       "ui.toastDuration": 2600
     };
     module2.exports = {
-      SitesView: kit.withConfig(wide.SitesWide, CFG_FALLBACK),
-      SitesMid: kit.withConfig(mid.SitesMid, CFG_FALLBACK),
-      SitesCompact: kit.withConfig(compact.SitesCompact, CFG_FALLBACK),
-      SitesNarrow: kit.withConfig(narrow.SitesNarrow, CFG_FALLBACK),
+      SitesView: withConfig(wide.SitesWide, CFG_FALLBACK),
+      SitesMid: withConfig(mid.SitesMid, CFG_FALLBACK),
+      SitesCompact: withConfig(compact.SitesCompact, CFG_FALLBACK),
+      SitesNarrow: withConfig(narrow.SitesNarrow, CFG_FALLBACK),
       CFG_FALLBACK
     };
   }
@@ -7382,8 +7410,6 @@ var h = React.createElement;
 var TagFilter = require_tagfilter();
 var IT = require_icon_toggle();
 var SP = require_split_panel();
-var createOverlay = require_overlay();
-var staged = require_staged_dialog();
 (function() {
   var host = window.__WB_HOST__;
   if (!host) {
@@ -7394,8 +7420,8 @@ var staged = require_staged_dialog();
   }
   var React2 = require("react");
   var h2 = React2.createElement;
-  var kit = require_kit();
-  var icons = kit.icons, tabIcon = kit.tabIcon;
+  var icons = require_icons2();
+  var tabIcon = icons.tabIcon;
   var statsView = require_stats();
   var sitesView = require_sites_body();
   var SitesStatsWide = statsView.SitesStatsView;
@@ -7411,7 +7437,7 @@ var staged = require_staged_dialog();
   injectStyles({ id: "wb-addon-sites-css", css: cssText });
   host.registerAddon({
     id: "wb-addon-sites",
-    version: "1.23.10",
+    version: "1.23.11",
     icon: icons.ICONS["globe"],
     views: [
       // 每个尺寸段一个独立壳：宿主用 resolveVariant 裁决命中哪一个，只挂载那一个组件。

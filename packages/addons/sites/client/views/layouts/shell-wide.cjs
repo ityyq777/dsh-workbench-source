@@ -6,9 +6,6 @@
 var React = require("react");
 var h = React.createElement;
 var SP = require("../../../../lib/split-panel.cjs");
-var kit = require("../../shared/kit.cjs");
-var Icon = kit.Icon;
-var text = kit.text;
 var TB = require("../parts/topbar.cjs");
 var TagFilter = require("../../ui/tagfilter.cjs");
 var TreePane = require("../parts/tree-pane.cjs").TreePane;
@@ -18,6 +15,9 @@ var MP = require("../parts/main-parts.cjs");
 var SParts = require("./shell-parts.cjs");
 var useSitesState = require("./sites-state.cjs").useSitesState;
 
+var uiIcons = require("../../ui/icons.cjs");
+var Icon = uiIcons.Icon;
+var text = require("../../ui/copy.cjs").text;
 function SitesWide(props) {
   var lang = props.lang || "zh";
   var cfg = props.cfg || {};

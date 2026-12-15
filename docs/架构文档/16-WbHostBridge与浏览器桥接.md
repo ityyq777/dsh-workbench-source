@@ -312,8 +312,8 @@ graph TB
    所以同一批贡献的顺序与安装顺序无关。
 3. **属主只放落点**：属主渲染 `Slot` 并传 `item`（`WbItemRef` 形状：`kind`、`id`、`title?`、`subtitle?`、`url?`，
    [`packages/sdk/src/index.ts`](../../packages/sdk/src/index.ts)）。
-   sites 的记录行（[`packages/addons/sites/client/views/sites-body.cjs`](../../packages/addons/sites/client/views/sites-body.cjs)，
-   经 `kit.cjs` 在宿主没提供 `Slot` 时降级为 `null`）与 mail 的详情动作条
+   sites 的记录行（[`packages/addons/sites/client/views/parts/main-parts.cjs`](../../packages/addons/sites/client/views/parts/main-parts.cjs)，
+   经共享探针 `lib/client/host-env.cjs` 的 `Slot` 在宿主没提供时降级为 `null`）与 mail 的详情动作条
    （[`packages/addons/mail/client/views/detail-tools.cjs`](../../packages/addons/mail/client/views/detail-tools.cjs)）
    都是这样做的。
 4. **卸载即撤销**：贡献声明写在 `registerAddon` 的 `slots` 里（tasks

@@ -8,14 +8,16 @@
 
 var React = require("react");
 var h = React.createElement;
-var kit = require("../../shared/kit.cjs");
-var Icon = kit.Icon;
-var text = kit.text;
-var errText = kit.errText;
-var callApi = kit.callApi;
-var flattenTree = kit.flattenTree;
-var pickFirstError = kit.pickFirstError;
 
+var uiIcons = require("../../ui/icons.cjs");
+var Icon = uiIcons.Icon;
+var text = require("../../ui/copy.cjs").text;
+var envelope = require("../../../../lib/client/envelope.cjs");
+var errText = envelope.errText;
+var callApi = envelope.call;
+var rules = require("../../ui/rules.cjs");
+var flattenTree = rules.flattenTree;
+var pickFirstError = rules.pickFirstError;
 function str(v) { return String(v === undefined || v === null ? "" : v); }
 
 function createFormModel(props) {

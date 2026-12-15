@@ -6,10 +6,10 @@
 var React = require("react");
 var h = React.createElement;
 var IT = require("../../../../lib/icon-toggle.cjs");
-var kit = require("../../shared/kit.cjs");
-var Icon = kit.Icon;
-var text = kit.text;
 
+var uiIcons = require("../../ui/icons.cjs");
+var Icon = uiIcons.Icon;
+var text = require("../../ui/copy.cjs").text;
 function nodeOf(m, node, depth, pick) {
   var lang = m.lang;
   var open = !!m.tree.expanded[node.id];

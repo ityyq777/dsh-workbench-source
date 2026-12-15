@@ -91,7 +91,7 @@
         "charts.cjs": "stats/charts.cjs",
         "client.src.cjs": "client.src.cjs",
         "config.cjs": "views/config.cjs",
-        "copy.cjs": "ui/copy.cjs",
+				"copy.cjs": "ui/copy.cjs",
         "create-modal.cjs": "modals/create-modal.cjs",
         "date-filter.cjs": "ui/date-filter.cjs",
         "difficulty-field.cjs": "item/difficulty-field.cjs",
@@ -226,7 +226,8 @@
         "list-view.cjs": "views/parts/list-view.cjs",
         "main-parts.cjs": "views/parts/main-parts.cjs",
         "more-panel.cjs": "views/panels/more-panel.cjs",
-        "shared/kit.cjs": "shared/kit.cjs",
+        "ui/rules.cjs": "ui/rules.cjs",
+        "ui/config-shell.cjs": "ui/config-shell.cjs",
         "stats.cjs": "views/stats.cjs",
         "styles.cjs": "ui/styles.cjs",
         "tagfilter.cjs": "ui/tagfilter.cjs",
@@ -599,10 +600,16 @@
     "addons/lib/client": {
       "root": "packages/addons/lib/client",
       "entries": [
+        "envelope.cjs",
+        "host-env.cjs",
+        "i18n.cjs",
         "query.cjs"
       ],
       "generated": [],
       "files": {
+        "envelope.cjs": "envelope.cjs",
+        "host-env.cjs": "host-env.cjs",
+        "i18n.cjs": "i18n.cjs",
         "query.cjs": "query.cjs"
       }
     },

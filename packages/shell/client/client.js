@@ -6768,6 +6768,42 @@ var require_addon_nav = __commonJS({
   }
 });
 
+// packages/addons/lib/client/envelope.cjs
+var require_envelope = __commonJS({
+  "packages/addons/lib/client/envelope.cjs"(exports2, module2) {
+    "use strict";
+    var DEFAULT_ERROR = "操作失败";
+    function unwrap(reply) {
+      if (reply && reply.ok === false) {
+        var error = new Error(reply.error || reply.message || DEFAULT_ERROR);
+        if (reply.code !== void 0) error.code = reply.code;
+        error.payload = reply;
+        throw error;
+      }
+      return reply && reply.result !== void 0 ? reply.result : reply;
+    }
+    function asEnvelope(reply) {
+      if (reply && typeof reply.ok === "boolean") return reply;
+      return { ok: true, result: reply };
+    }
+    function call(api, action, args) {
+      return Promise.resolve(api.call(action, args || {})).then(unwrap);
+    }
+    function errText(error, fallback) {
+      if (!error) return fallback || DEFAULT_ERROR;
+      if (typeof error === "string") return error;
+      return error.message || error.error || String(error);
+    }
+    module2.exports = {
+      unwrap,
+      call,
+      asEnvelope,
+      errText,
+      DEFAULT_ERROR
+    };
+  }
+});
+
 // packages/addons/lib/icon-toggle.cjs
 var require_icon_toggle = __commonJS({
   "packages/addons/lib/icon-toggle.cjs"(exports2, module2) {
@@ -6822,23 +6858,10 @@ var require_client_common = __commonJS({
     "use strict";
     module2.exports = function createCommon(prefix) {
       var p = String(prefix || "wb");
-      function unwrap(r) {
-        if (r && r.ok === false) {
-          var error = new Error(r.error || r.message || "操作失败");
-          if (r.code !== void 0) error.code = r.code;
-          error.payload = r;
-          throw error;
-        }
-        return r && r.result !== void 0 ? r.result : r;
-      }
-      function call(api, action, args) {
-        return Promise.resolve(api.call(action, args || {})).then(unwrap);
-      }
-      function errText(e) {
-        if (!e) return "操作失败";
-        if (typeof e === "string") return e;
-        return e.message || e.error || String(e);
-      }
+      var envelope = require_envelope();
+      var unwrap = envelope.unwrap;
+      var errText = envelope.errText;
+      var call = envelope.call;
       function fmtTime(ts, lang) {
         if (!ts) return "—";
         try {
@@ -10486,6 +10509,7 @@ var require_filter_checklist = __commonJS({
       return el.scrollTop + el.clientHeight >= el.scrollHeight - gap;
     }
     function FilterChecklist(props) {
+      var h3 = props.h || React.createElement;
       var items = props.items || [];
       var selected = props.selected || [];
       var disabled = props.disabled === true;
@@ -10524,14 +10548,14 @@ var require_filter_checklist = __commonJS({
       }
       function scroll(e) {
         if (disabled || loading || !hasMore || !onLoadMore) return;
-        if (nearBottom(e.currentTarget)) onLoadMore();
+        if (nearBottom(e && (e.currentTarget || e.target))) onLoadMore();
       }
-      var head = h2(
+      var head = h3(
         "div",
         { className: "wbck-head" },
-        h2("span", { className: "wbck-grow" }, title + (total ? " · " + total : "")),
-        !single && selected.length ? h2("span", { className: "wbck-sel" }, selectedText + " " + selected.length + selectedSuffix) : null,
-        !single && onSelectAll ? h2("button", {
+        h3("span", { className: "wbck-grow" }, title + (total ? " · " + total : "")),
+        !single && selected.length ? h3("span", { className: "wbck-sel" }, selectedText + " " + selected.length + selectedSuffix) : null,
+        !single && onSelectAll ? h3("button", {
           type: "button",
           className: "wbck-all",
           title: selectAllText,
@@ -10541,7 +10565,7 @@ var require_filter_checklist = __commonJS({
             onSelectAll();
           }
         }, selectAllText) : null,
-        !single && !hideClear && (selected.length || query) ? h2("button", {
+        !single && !hideClear && (selected.length || query) ? h3("button", {
           type: "button",
           className: "wbck-clear",
           title: clearText,
@@ -10554,12 +10578,12 @@ var require_filter_checklist = __commonJS({
       );
       var body;
       if (!items.length) {
-        body = h2("div", { className: "wbck-note", role: "status" }, loading ? loadingText : query ? noMatchText : emptyText);
+        body = h3("div", { className: "wbck-note", role: "status" }, loading ? loadingText : query ? noMatchText : emptyText);
       } else {
         body = items.map(function(x) {
           var on = selected.indexOf(String(x.id)) >= 0;
           if (single) {
-            return h2(
+            return h3(
               "button",
               {
                 key: x.id,
@@ -10573,14 +10597,14 @@ var require_filter_checklist = __commonJS({
                   onPick(x.id);
                 }
               },
-              h2("span", { className: "wbck-nm", title: x.name }, x.name),
-              x.meta ? h2("span", { className: "wbck-meta" }, x.meta) : null
+              h3("span", { className: "wbck-nm", title: x.name }, x.name),
+              x.meta ? h3("span", { className: "wbck-meta" }, x.meta) : null
             );
           }
-          return h2(
+          return h3(
             "label",
             { key: x.id, className: "wbck-opt" + (on ? " is-on" : "") },
-            h2("input", {
+            h3("input", {
               type: "checkbox",
               checked: on,
               disabled: rowDisabled(x.id),
@@ -10588,25 +10612,25 @@ var require_filter_checklist = __commonJS({
                 toggle(x.id);
               }
             }),
-            x.dot ? h2("span", {
+            x.dot ? h3("span", {
               className: "wbck-dot",
               style: { background: x.dot },
               "aria-hidden": "true"
             }) : null,
-            h2("span", { className: "wbck-nm", title: x.name }, x.name),
-            x.meta ? h2("span", { className: "wbck-meta" }, x.meta) : null
+            h3("span", { className: "wbck-nm", title: x.name }, x.name),
+            x.meta ? h3("span", { className: "wbck-meta" }, x.meta) : null
           );
         });
         var more = loading ? loadingText : hasMore ? "" : noMoreText;
-        if (more) body = body.concat([h2("div", { key: "__more", className: "wbck-more", role: "status" }, more)]);
+        if (more) body = body.concat([h3("div", { key: "__more", className: "wbck-more", role: "status" }, more)]);
       }
-      return h2(
+      return h3(
         "div",
         { className: "wbck", "data-role": "checklist" },
-        h2(
+        h3(
           "div",
           { className: "wbck-search" },
-          h2("input", {
+          h3("input", {
             type: "search",
             autoFocus: props.autoFocus !== false,
             className: "wbck-input",
@@ -10621,7 +10645,7 @@ var require_filter_checklist = __commonJS({
         ),
         props.beforeHead || null,
         head,
-        h2("div", {
+        h3("div", {
           className: "wbck-list",
           onScroll: scroll,
           role: single ? "radiogroup" : void 0,
@@ -10739,7 +10763,10 @@ var require_list_pager = __commonJS({
       var from = total ? (page - 1) * size + 1 : 0;
       var to = Math.min(total, page * size);
       var label = props.label || "列表";
-      var info = "第 " + page + "/" + pages + " 页" + (total ? " · " + from + "–" + to + " / " + total : "");
+      var ctx = { page, pages, total, pageSize: size, from, to };
+      var info = typeof props.infoText === "function" ? props.infoText(ctx) : props.infoText != null ? props.infoText : "第 " + page + "/" + pages + " 页" + (total ? " · " + from + "–" + to + " / " + total : "");
+      var locked = props.disabled === true;
+      var buttonClass = props.buttonClass || prefix + "-pager-btn";
       function go(next) {
         var p = clampPage(next, total, size);
         if (p !== page && props.onChange) props.onChange(p);
@@ -10749,19 +10776,20 @@ var require_list_pager = __commonJS({
         { className: prefix + "-pager" + (props.className ? " " + props.className : "") },
         h2("button", {
           type: "button",
-          className: prefix + "-pager-btn",
-          disabled: page <= 1,
-          "aria-label": "上一页",
+          className: buttonClass,
+          disabled: locked || page <= 1,
+          "aria-label": props.prevLabel || "上一页",
           onClick: function() {
             go(page - 1);
           }
         }, props.prevText || "‹ 上一页"),
         h2("span", { className: prefix + "-pager-info", "aria-live": "polite", "aria-label": label + "分页" }, info),
+        props.extra != null ? props.extra : null,
         h2("button", {
           type: "button",
-          className: prefix + "-pager-btn",
-          disabled: page >= pages,
-          "aria-label": "下一页",
+          className: buttonClass,
+          disabled: locked || page >= pages,
+          "aria-label": props.nextLabel || "下一页",
           onClick: function() {
             go(page + 1);
           }
@@ -11612,13 +11640,16 @@ var require_search_picker = __commonJS({
       var pageS = RT.useState(0);
       var moreS = RT.useState(false);
       var loadS = RT.useState(false);
+      var errS = RT.useState("");
       var seq = RT.useRef ? RT.useRef(0) : { current: 0 };
       function load(q, pageNumber, append) {
         var mine = ++seq.current;
         loadS[1](true);
+        errS[1]("");
         return Promise.resolve(fetchPage(q, pageNumber)).then(function(raw) {
           if (mine !== seq.current) return;
           loadS[1](false);
+          errS[1]("");
           var next = mapPage ? mapPage(raw, pageNumber) : raw || {};
           var list = next.rows || [];
           rowsS[1](function(prev) {
@@ -11636,8 +11667,10 @@ var require_search_picker = __commonJS({
           totalS[1](typeof next.total === "number" ? next.total : list.length);
           pageS[1](next.page || pageNumber);
           moreS[1](!!next.hasMore);
-        }).catch(function() {
-          if (mine === seq.current) loadS[1](false);
+        }).catch(function(e) {
+          if (mine !== seq.current) return;
+          loadS[1](false);
+          errS[1](String(e && e.message || e || ""));
         });
       }
       RT.useEffect(
@@ -11661,6 +11694,7 @@ var require_search_picker = __commonJS({
         page: pageS[0],
         hasMore: moreS[0],
         loading: loadS[0],
+        error: errS[0],
         loadQuery: load,
         reset: function() {
           seq.current += 1;
@@ -11669,11 +11703,13 @@ var require_search_picker = __commonJS({
           pageS[1](0);
           moreS[1](false);
           loadS[1](false);
+          errS[1]("");
         }
       };
     }
     function SearchPicker(props) {
       var RT = props.React || React;
+      var h3 = props.h || RT.createElement;
       var texts = Object.assign({}, DEFAULT_TEXTS, props.texts || {});
       var classes = props.classes || {};
       var mode = props.mode === "single" ? "single" : "multi";
@@ -11704,6 +11740,7 @@ var require_search_picker = __commonJS({
       var loading = remote ? remote.loading : false;
       var total = remote ? remote.total : rows.length;
       var hasMore = remote ? remote.hasMore : false;
+      var loadError = remote ? remote.error : "";
       RT.useEffect(function() {
         if (!open || typeof document === "undefined") return void 0;
         function onDown(e) {
@@ -11751,10 +11788,10 @@ var require_search_picker = __commonJS({
       var caret = props.caret === void 0 ? "▾" : props.caret;
       var count = selected.length;
       var chips = props.renderSelected ? props.renderSelected({ ids: selected, toggle, nameOf: props.nameOf || rowOf, texts }) : null;
-      return h2(
+      return h3(
         "div",
         { className: classes.root, ref: boxRef },
-        h2(
+        h3(
           "button",
           {
             type: "button",
@@ -11763,7 +11800,7 @@ var require_search_picker = __commonJS({
             "aria-expanded": open ? "true" : "false",
             disabled,
             onClick: function(e) {
-              if (props.stopPropagation) e.stopPropagation();
+              if (props.stopPropagation && e && typeof e.stopPropagation === "function") e.stopPropagation();
               openS[1](!open);
             }
           },
@@ -11772,7 +11809,7 @@ var require_search_picker = __commonJS({
           typeof caret === "function" ? caret : caret
         ),
         chips,
-        open ? h2(
+        open ? h3(
           "div",
           {
             className: classes.menu,
@@ -11782,7 +11819,8 @@ var require_search_picker = __commonJS({
               e.stopPropagation();
             } : void 0
           },
-          h2(FilterChecklist, {
+          FilterChecklist({
+            h: h3,
             mode,
             items: rows,
             selected,
@@ -11795,7 +11833,8 @@ var require_search_picker = __commonJS({
             selectedText: texts.selected,
             clearText: texts.clear,
             onClear: function() {
-              commit([]);
+              if (props.onClear) props.onClear();
+              else commit([]);
               queryS[1]("");
             },
             onSelectAll: props.selectAll ? function() {
@@ -11811,8 +11850,8 @@ var require_search_picker = __commonJS({
             onLoadMore: remote ? function() {
               remote.loadQuery(query, (remote.page || 1) + 1, true);
             } : void 0,
-            emptyText: texts.empty,
-            noMatchText: texts.noMatch,
+            emptyText: loadError || texts.empty,
+            noMatchText: loadError || texts.noMatch,
             loadingText: texts.loading,
             noMoreText: texts.noMore,
             groupLabel: props.title || label,

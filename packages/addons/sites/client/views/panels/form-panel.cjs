@@ -4,14 +4,13 @@
 
 var React = require("react");
 var h = React.createElement;
-var kit = require("../../shared/kit.cjs");
-var text = kit.text;
 var Steps = require("../../../../lib/stepper.cjs").Steps;
 var formSteps = require("../panels/form-steps.cjs");
 var createFormModel = formSteps.createFormModel;
 var useWatch = formSteps.useWatch;
 
 // 正文：步骤条 + 当前步字段。模型变了就重绘（底栏订阅的是同一份模型）。
+var text = require("../../ui/copy.cjs").text;
 function FormBody(p) {
   var m = useWatch(p.m);
   var step = m.steps[m.idx];
@@ -132,7 +131,7 @@ function openSiteForm(p) {
       title: text(lang, "cancel"),
       "aria-label": text(lang, "cancel"),
       onClick: requestClose,
-    }, h(kit.Icon, { name: "x", size: 16 })),
+    }, h(Icon, { name: "x", size: 16 })),
     render: function () { return h(FormBody, { m: model }); },
     footer: function () { return h(FormFoot, { m: model, onCancel: requestClose }); },
   });
