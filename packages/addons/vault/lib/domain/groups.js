@@ -5,6 +5,7 @@
 import { bindingRow, groupRow, newId, now, tx } from "../db/db.js";
 import { createSets } from "./sets.js";
 import { kindsMap } from "./kinds.js";
+import { normalizeListQuery } from "../../../lib/backend/list-page.js";
 
 function parseJson(value, fallback) {
   try {
@@ -229,23 +230,28 @@ export function createGroups({ db }) {
   function subjectsOf(args = {}) {
     const groupId = String(args.groupId || "");
     groupOrThrow(groupId);
-    const limit = Math.max(1, Math.min(200, Number(args.limit) || 100));
-    const offset = Math.max(0, Number(args.offset) || 0);
+    const page = normalizeListQuery(
+      { pageNumber: args.pageNumber, pageSize: args.pageSize },
+      { defaultPageSize: 100, maxPageSize: 200 },
+    );
+    const total = Number(db.prepare("SELECT COUNT(*) AS n FROM vault_binding WHERE group_id=? AND deleted_at IS NULL").get(groupId).n || 0);
     const rows = db
       .prepare(
         "SELECT b.subject_type, b.subject_id, t.title FROM vault_binding b " +
           "LEFT JOIN vault_subject_type t ON t.type = b.subject_type " +
           "WHERE b.group_id = ? AND b.deleted_at IS NULL ORDER BY b.updated_at DESC LIMIT ? OFFSET ?",
       )
-      .all(groupId, limit, offset);
+      .all(groupId, page.pageSize, page.offset);
     return {
       items: rows.map((row) => ({
         subjectType: row.subject_type,
         subjectId: row.subject_id,
         title: row.title || "",
       })),
-      limit,
-      offset,
+      total,
+      pageNumber: page.pageNumber,
+      pageSize: page.pageSize,
+      hasMore: page.offset + rows.length < total,
     };
   }
 

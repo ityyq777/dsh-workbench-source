@@ -1,7 +1,13 @@
 # SDK CHANGELOG
 
-> 包名：`@wb/sdk`；当前版本：0.16.0（以 `package.json` 为准）。
+> 包名：`@wb/sdk`；当前版本：0.17.0（以 `package.json` 为准）。
 > 本文件自 0.11.1 起维护；更早的版本史见 git 提交，不回填。
+
+## 0.17.0 — 2026-12-15
+
+- 统一跨插件能力探测：新增 `DomainCapabilities { has(domainId) }`，`DomainSetupApi` 与 `WorkbenchHost` 都收口到 `caps.has`。
+- 新增列表分页契约 `ListQuery` / `ListResult<T>`：只认 `pageNumber` / `pageSize`，返回 `items` / `total` / `pageNumber` / `pageSize` / `hasMore`。
+- 客户端槽位增加 `secret.picker`；`WbHostBridge` 暴露 `basePath`、`apiFor`、`caps`，`WbClientApi` 提供 `onDomainEvent`。
 
 ## 0.16.0 — 2026-12-13
 

@@ -19,7 +19,7 @@ const Dialog = require("../../../addons/lib/overlay.cjs")({
     h("h2", { className: "wb-role-title" }, props.title),
     props.subtitle ? h("p", { className: "wb-role-sub" }, props.subtitle) : null),
 });
-const endpoint = "/workbench/api/session-role";
+const endpoint = require("../shared/api-base.cjs").API_BASE + "/session-role";
 const listeners = new Set();
 
 // 角色由各域在 DomainDef.roles 里声明，装一个插件就多几条；这里把「按关键词找角色」

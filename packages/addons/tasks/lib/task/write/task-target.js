@@ -10,9 +10,9 @@ export function validateTargetArgs(db, args, api) {
   if (hasId && !['string','number'].includes(typeof args.tableId)) throw ownershipError('INVALID_TARGET_OPTIONS', 'tableId 必须是string或number');
   if (!hasId && !hasPath) {
     const query = [args.title, args.description].filter(Boolean).join(' ').trim();
-    const found = query ? resolveTable(db, { query, limit: 5 }, api).candidates : [];
+    const found = query ? resolveTable(db, { query, pageSize: 5 }, api).items : [];
     const browse = found.length ? found : tableCatalog(db, api).tables.slice(0,5);
-    throw ownershipError('TABLE_REQUIRED', '请先明确选择目标表。' + (found.length ? '以下是词项候选，需核对' : '以下是可浏览表，非推荐'), { candidateTables: browse.map(t => ({ id:t.id, path:t.path, description:t.description, taskCount:t.taskCount })), nextActions: ['tasks.resolveTable(' + JSON.stringify({ query: query || '任务主题' }) + ')', 'tasks.capabilities({limit:50})', '确认新建时使用 tablePath + createMissing:true + pathDescriptions；拿不准就问用户'] });
+    throw ownershipError('TABLE_REQUIRED', '请先明确选择目标表。' + (found.length ? '以下是词项候选，需核对' : '以下是可浏览表，非推荐'), { candidateTables: browse.map(t => ({ id:t.id, path:t.path, description:t.description, taskCount:t.taskCount })), nextActions: ['tasks.resolveTable(' + JSON.stringify({ query: query || '任务主题' }) + ')', 'tasks.capabilities({pageSize:50})', '确认新建时使用 tablePath + createMissing:true + pathDescriptions；拿不准就问用户'] });
   }
   if (args.createMissing !== undefined && typeof args.createMissing !== 'boolean') throw ownershipError('INVALID_TARGET_OPTIONS', 'createMissing 必须是 boolean');
   if (hasId && (args.createMissing === true || args.pathDescriptions !== undefined)) throw ownershipError('INVALID_TARGET_OPTIONS', 'createMissing/pathDescriptions 仅用于 tablePath');

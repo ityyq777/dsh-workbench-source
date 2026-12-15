@@ -2,17 +2,14 @@
 /**
  * 消息提示音：模块级常驻（client.src.cjs 的 apply 里启动），不依赖 React。
  *
- * 为什么自己订阅事件：宿主桥 `window.__WB_HOST__` 只暴露 react/jsx/registerAddon，
- * 不向插件模块提供 api 对象，所以提示音走工作台自己的 HTTP 契约：
- *   GET  /workbench/api/events                      （SSE，domain-event 里取 message.created）
- *   POST /workbench/api/domains/wb-shell/actions/wb.configCenterGet （读宿主统一配置）
+ * 通知器不自己开 SSE：通过宿主桥 apiFor(DOMAIN).onDomainEvent 订阅本域事件，
+ * 复用宿主唯一的那条事件流；配置读写经共享 config-client 走桥上的 action 调用。
  *
  * 声音用 WebAudio 现场合成，不打包音频文件；浏览器要求用户手势后才能出声，
  * 因此在第一次 pointerdown 时解锁 AudioContext（capture + once，不影响页面点击）。
  */
 
 var DOMAIN = "wb-addon-message";
-var BASE = "/workbench/api";
 var CFG_TTL = 30000;
 var configClient = require("../../../lib/config-client.cjs");
 var SUPPRESS_MS = 5000;
@@ -172,12 +169,11 @@ function start() {
   if (state.running) return;
   state.running = true;
   installUnlock();
-  if (typeof window === "undefined" || typeof window.EventSource !== "function") return;
+  if (typeof window === "undefined" || !window.__WB_HOST__ || typeof window.__WB_HOST__.apiFor !== "function") return;
   try {
-    state.source = new window.EventSource(BASE + "/events");
-    state.source.addEventListener("domain-event", function (event) {
+    state.source = window.__WB_HOST__.apiFor(DOMAIN).onDomainEvent(["message.created", "message.read"], function (payload) {
       try {
-        handleEvent(JSON.parse(event.data));
+        handleEvent(payload);
       } catch (e) {
         /* 单条事件解析失败不影响后续 */
       }
@@ -190,7 +186,11 @@ function start() {
 
 function stop() {
   state.running = false;
-  if (state.source && typeof state.source.close === "function") state.source.close();
+  if (typeof state.source === "function") {
+    try { state.source(); } catch (e) { /* 桥已卸载 */ }
+  } else if (state.source && typeof state.source.close === "function") {
+    state.source.close();
+  }
   state.source = null;
 }
 

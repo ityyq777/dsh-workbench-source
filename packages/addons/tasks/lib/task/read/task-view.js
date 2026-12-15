@@ -44,7 +44,7 @@ export function csvCell(v) {
 
 export function renderArray(rows) {
   const list = Array.isArray(rows) ? rows : [];
-  return renderList({ records: list, total: list.length });
+  return renderList({ items: list, total: list.length });
 }
 
 export const SORT_NOTES = {
@@ -94,15 +94,15 @@ export function renderList(result) {
     if (f.targetFrom) parts.push("target>=" + f.targetFrom);
     if (f.targetTo) parts.push("target<=" + f.targetTo);
     if (f.sort) parts.push("排序=" + f.sort + (SORT_NOTES[f.sort] ? "（" + SORT_NOTES[f.sort] + "）" : ""));
-    if (f.pageable) parts.push("第 " + f.pageNumber + "/" + f.totalPages + " 页，每页 " + f.pageSize);
+    if (f.pageSize) parts.push("第 " + f.pageNumber + " 页，每页 " + f.pageSize);
     if (f.pageSizeCapped) parts.push("pageSize 超过上限 200，已按 200 截断");
     lines.push("筛选：" + parts.join(" · "));
   }
-  const returned = result.returned === undefined ? result.records.length : result.returned;
+  const returned = result.items.length;
   lines.push(
-    "任务 " + returned + " 条（total " + result.total + (result.truncated ? "，已截断：只返回前 " + returned + " 条" : "") + "）",
+    "任务 " + returned + " 条（total " + result.total + (result.hasMore ? "，还有下一页" : "") + "）",
   );
-  for (const t of result.records) {
+  for (const t of result.items) {
     const mark = t.status === "2" ? "[x]" : t.status === "1" ? "[-]" : t.status === "3" ? "[~]" : t.status === "4" ? "[>]" : "[ ]";
     const path = (t.path || []).map(function (p) { return p.name; }).join(" / ");
     lines.push("- " + mark + " " + t.title + "（P" + t.priority + "，target " + (t.targetDate || "-") + "，id=" + t.id + (path ? "，" + path : "") + "）");

@@ -181,7 +181,7 @@ function useSitesState(d) {
     };
     cachedList(api, st, args, tick).then(function (r) {
       if (!alive) return;
-      var records = r.records || [];
+      var records = r.items || [];
       if (paging === "append" && page > 1) {
         var seen = {};
         var merged = [];

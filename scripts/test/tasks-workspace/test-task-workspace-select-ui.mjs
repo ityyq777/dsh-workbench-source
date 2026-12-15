@@ -38,7 +38,7 @@ function api(result) {
   const calls = [];
   return { calls, call: (action, args) => { calls.push({ action, args }); return Promise.resolve(result(action, args)); } };
 }
-const ok = records => () => ({ ok: true, result: { records } });
+const ok = items => () => ({ ok: true, result: { items } });
 const props = (over = {}) => Object.assign({ api: api(ok([])), lang: 'zh', value: [], onChange() {} }, over);
 
 // 1) 取数与列表结构：一次 pageSize 100，listbox + option 语义。

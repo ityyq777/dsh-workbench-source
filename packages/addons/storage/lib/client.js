@@ -3083,9 +3083,8 @@ var require_tagfilter = __commonJS({
       },
       caret: "▾",
       mapPage: function(out, pageNumber) {
-        var pages = out.pages || 0;
-        var current = out.current || pageNumber;
-        return { rows: out.records || [], total: out.total || 0, page: current, hasMore: current < pages };
+        var current = out.pageNumber || pageNumber;
+        return { rows: out.items || [], total: out.total || 0, page: current, hasMore: !!out.hasMore };
       },
       renderSelected: function(ctx) {
         if (!ctx.ids.length) return null;
@@ -3979,9 +3978,9 @@ var require_store2 = __commonJS({
         });
       }
       function applyData(data) {
-        s.rows = Array.isArray(data.records) ? data.records : [];
+        s.rows = Array.isArray(data.items) ? data.items : [];
         s.total = Number(data.total || 0);
-        s.pages = Number(data.pages || 0);
+        s.pages = Math.max(1, Math.ceil(s.total / s.pageSize));
         s.loaded = true;
         s.error = "";
       }
@@ -5207,7 +5206,7 @@ if (host) {
   RecordsNarrow = require_narrow2().RecordsNarrow;
   host.registerAddon({
     id: "wb-addon-storage",
-    version: "1.8.9",
+    version: "1.9.0",
     icon: GLYPHS["stock"],
     views: [
       {

@@ -85,7 +85,7 @@ test("邮件行按本地日历显示短日期并优先展示读信发现的附�
   assert.equal(buttons[0].kids.find(k => k?.props?.className === "wbml-attachment").kids[1].kids[0], "车票.pdf");
 });
 
-test("本地游标跨三页，同日同秒与期间新到邮件不会造成漏信或重信", () => {
+test("本地页码分页跨三页，返回规范字段且越界页为空", () => {
   const db = new DatabaseSync(":memory:");
   ensureSchema(db);
   const account = db.prepare("INSERT INTO mail_account (id,name,email,imap_host,smtp_host,created_at,updated_at) VALUES(?,?,?,'imap.test','smtp.test',1,1)");
@@ -95,20 +95,21 @@ test("本地游标跨三页，同日同秒与期间新到邮件不会造成漏�
   );
   for (let uid = 1; uid <= 120; uid++) insert.run("m" + uid, "a", "INBOX", uid, 1000, uid % 2 ? "" : "\\Seen", "100%_");
   insert.run("other", "b", "Archive", 1, 1001, "", "100xy");
-  const query = { accountId: "a", mailbox: "INBOX", q: "%_", limit: 50 };
+  const query = { accountId: "a", mailbox: "INBOX", q: "%_", pageSize: 50 };
   const first = listMessages(db, query);
   assert.equal(first.items.length, 50);
-  assert.throws(() => listMessages(db, { ...query, unread: true, cursor: first.nextCursor }), /游标/);
-  insert.run("new", "a", "INBOX", 121, 1002, "", "100%_");
-  const second = listMessages(db, { ...query, cursor: first.nextCursor });
-  const last = listMessages(db, { ...query, cursor: second.nextCursor });
+  assert.equal(first.total, 120);
+  assert.equal(first.pageNumber, 1);
+  assert.equal(first.pageSize, 50);
+  assert.equal(first.hasMore, true);
+  const second = listMessages(db, { ...query, pageNumber: 2 });
+  const last = listMessages(db, { ...query, pageNumber: 3 });
   assert.equal(second.items.length, 50);
   assert.equal(last.items.length, 20);
   assert.equal(last.hasMore, false);
-  assert.equal(last.nextCursor, null);
   assert.equal(new Set([...first.items, ...second.items, ...last.items].map((m) => m.id)).size, 120);
-  assert.equal(listMessages(db, { ...query, unread: true, limit: 200 }).items.length, 61);
-  assert.throws(() => listMessages(db, { cursor: "garbage" }), /游标/);
+  assert.equal(listMessages(db, { ...query, pageNumber: 4 }).items.length, 0);
+  assert.equal(listMessages(db, { ...query, unread: true, pageSize: 200 }).items.length, 60);
   db.close();
 });
 
@@ -197,8 +198,7 @@ test("消息页：真实控件事件调用、三栏结构、切换和正文竞�
       fetching: false,
       data: {
         items,
-        hasMore: !a.cursor,
-        nextCursor: "next",
+        hasMore: a.pageNumber < 2,
       },
     };
   };
@@ -209,7 +209,7 @@ test("消息页：真实控件事件调用、三栏结构、切换和正文竞�
       refresh() {},
       data:
         n === "mail.messageList"
-          ? { items, hasMore: !a.cursor, nextCursor: "next" }
+          ? { items, hasMore: a.pageNumber < 2 }
           : { items: [{ id: "a", name: "Archive", account_id: "a" }] },
     };
   };
@@ -291,7 +291,7 @@ test("消息页：真实控件事件调用、三栏结构、切换和正文竞�
     button("下一页").props.onClick();
     render();
     assert.equal(nodes("wbml-detailpane").length, 0);
-    assert.equal(calls.filter(([n]) => n === "mail.messageList").at(-1)[1].cursor, "next");
+    assert.equal(calls.filter(([n]) => n === "mail.messageList").at(-1)[1].pageNumber, 2);
     // 「只看未读」是共享开关组件：这个轻量渲染器不展函数组件，
     // 先取出组件节点再渲染成按钮，然后触发按钮的 onClick。
     const sw = walk(tree).find((x) => x.type === SW.Switch);
@@ -300,7 +300,7 @@ test("消息页：真实控件事件调用、三栏结构、切换和正文竞�
     render();
     const args = calls.filter(([n]) => n === "mail.messageList").at(-1)[1];
     assert.equal(args.unread, true);
-    assert.equal(args.cursor, undefined);
+    assert.equal(args.pageNumber, 1);
     assert.doesNotMatch(view, /dangerouslySetInnerHTML|innerHTML/);
   } finally {
     common.useLoad = prev;

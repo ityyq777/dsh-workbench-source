@@ -38,7 +38,9 @@ export function timelines(db, args) {
     "page AS (SELECT * FROM filtered ORDER BY lastActivityDate DESC,timelineKey ASC LIMIT ? OFFSET ?) " +
     "SELECT page.*,totals.total FROM (SELECT COUNT(*) AS total FROM filtered) totals LEFT JOIN page ON 1=1 ORDER BY page.lastActivityDate DESC,page.timelineKey ASC"
   ).all(args.includeSingletons === true ? 0 : 2,titleKey,titleKey,size,offset);
-  return { records: rows.filter(r => r.timelineKey !== null).map(({ total, ...row }) => ({ ...row })), total: Number(rows[0].total), current, size };
+  const items = rows.filter(r => r.timelineKey !== null).map(({ total, ...row }) => ({ ...row }));
+  const total = Number(rows[0].total);
+  return { items, total, pageNumber: current, pageSize: size, hasMore: (current - 1) * size + items.length < total };
 }
 
 /** api 可选：传入时按列表同口径补齐 tags/tagIds 与 workspaces，供只读预览复用同一张卡片。 */
@@ -46,7 +48,7 @@ export function timelineTasks(db, args, api) {
   const key = timelineIdArg(args, false);
   const paged = args.pageNumber !== undefined || args.pageSize !== undefined;
   const { current, size, offset } = pagination(args);
-  if (!key) return paged ? { records: [], total: 0, current, size } : [];
+  if (!key) return paged ? { items: [], total: 0, pageNumber: current, pageSize: size, hasMore: false } : [];
   const where = " WHERE l.timeline_id=? AND " + LIVE;
   const rows = db.prepare("SELECT t.* FROM " + MEMBERS + where + " ORDER BY t.publish_date ASC,t.id ASC" + (paged ? " LIMIT ? OFFSET ?" : "")).all(...(paged ? [key,size,offset] : [key]));
   const map = nodeMap(db);
@@ -57,7 +59,7 @@ export function timelineTasks(db, args, api) {
   }
   if (!paged) return records;
   const total = Number(db.prepare("SELECT COUNT(*) AS total FROM " + MEMBERS + where).get(key).total);
-  return { records, total, current, size };
+  return { items: records, total, pageNumber: current, pageSize: size, hasMore: (current - 1) * size + records.length < total };
 }
 
 export function timelineRefactor(db, args, origin, api) {
@@ -102,7 +104,7 @@ export function timelineRefactor(db, args, origin, api) {
 
 export function registerTimelineActions(api) {
   api.action("tasks.timelines", {
-    description: "分页列出时间线，默认20条、过滤单任务线；排除已重启和已删除任务。按独立实体标题或描述的字面子串搜索（不搜索成员任务标题）；includeSingletons=true 包含单成员及空线；openCount仅status0，doneCount仅status2。lastActivityDate为发布/完成/关闭日与创建/修改时间的本地日最大值，不计计划targetDate；按最近活动倒序、timelineKey正序稳定排序。返回{records,total,current,size}。",
+    description: "分页列出时间线，默认20条、过滤单任务线；排除已重启和已删除任务。按独立实体标题或描述的字面子串搜索（不搜索成员任务标题）；includeSingletons=true 包含单成员及空线；openCount仅status0，doneCount仅status2。lastActivityDate为发布/完成/关闭日与创建/修改时间的本地日最大值，不计计划targetDate；按最近活动倒序、timelineKey正序稳定排序。返回规范列表字段 items/total/pageNumber/pageSize/hasMore。",
     input: { type:"object", properties: { titleKey:{type:"string",description:"时间线实体标题或描述的字面子串搜索，ASCII 大小写不敏感，不搜索成员任务标题"}, ...TIMELINE_PAGE_SCHEMA, includeSingletons:{type:"boolean",default:false,description:"true 包含单成员及空线；默认仅列至少两个可见成员的线"} } },
     execute: args => timelines(api.db,args || {}),
     render: result => "时间线 " + result.total + " 条",

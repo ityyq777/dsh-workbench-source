@@ -39,6 +39,15 @@ var __copyProps = (to, from, except, desc) => {
 };
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
+// packages/shell/client/shared/api-base.cjs
+var require_api_base = __commonJS({
+  "packages/shell/client/shared/api-base.cjs"(exports2, module2) {
+    "use strict";
+    var API_BASE2 = "/workbench/api";
+    module2.exports = { API_BASE: API_BASE2 };
+  }
+});
+
 // packages/shell/client/automation/shells/narrow-locale.cjs
 var require_narrow_locale = __commonJS({
   "packages/shell/client/automation/shells/narrow-locale.cjs"(exports2, module2) {
@@ -2938,7 +2947,7 @@ var require_card_density = __commonJS({
       if (text === "1" || text === "2" || text === "3") text = "D" + text;
       return LEVELS[text] ? text : null;
     }
-    function caps(density) {
+    function caps2(density) {
       var name = levelOf(density);
       if (!name) return null;
       var level = LEVELS[name];
@@ -2956,7 +2965,7 @@ var require_card_density = __commonJS({
       LEVELS,
       CARD_DENSITIES,
       levelOf,
-      caps
+      caps: caps2
     };
   }
 });
@@ -7695,6 +7704,18 @@ var require_slot_catalog = __commonJS({
         title: { zh: "首页卡片底部", en: "Home card footer" },
         description: "工作台首页插件卡片底部的一行文字或按钮。",
         props: { card: "{addonId,title}：卡片对应的插件" }
+      },
+      {
+        id: "secret.picker",
+        title: { zh: "凭据选择", en: "Credential picker" },
+        description: "需要保险箱凭据的表单放这里；解锁、初始化、集合与凭据选择都由保险箱贡献组件完成。",
+        props: {
+          setId: "已选凭据集 id（可选）",
+          value: "已选凭据 id",
+          setType: "凭据集类型，如 account；不传则直接全库选凭据",
+          onSetChange: "(id, set) 集合选择回调",
+          onChange: "(id, secret) 凭据选择回调"
+        }
       }
     ];
     var INDEX = {};
@@ -8356,7 +8377,7 @@ var require_session_role = __commonJS({
         props.subtitle ? h2("p", { className: "wb-role-sub" }, props.subtitle) : null
       )
     });
-    var endpoint = "/workbench/api/session-role";
+    var endpoint = require_api_base().API_BASE + "/session-role";
     var listeners2 = /* @__PURE__ */ new Set();
     var TOKEN_SPLIT = /\s+/;
     function tokensOf(query) {
@@ -8726,7 +8747,7 @@ var require_action_routes = __commonJS({
     "use strict";
     var HOST_DOMAIN = "wb-shell";
     var ADDON_PREFIX = "wb-addon-";
-    var SCHEMA_PATH = "/workbench/api/schema";
+    var SCHEMA_PATH = require_api_base().API_BASE + "/schema";
     var SCHEMA_TTL = 6e4;
     var SCHEMA_TIMEOUT = 3e3;
     var FAILURE_COOLDOWN = 5e3;
@@ -8999,14 +9020,11 @@ var require_config_client = __commonJS({
   "packages/addons/lib/config-client.cjs"(exports2, module2) {
     "use strict";
     var React = require("react");
-    var BASE = "/workbench/api";
     var HOST_DOMAIN = "wb-shell";
     var DEFAULT_TTL = 3e4;
     var cache = /* @__PURE__ */ new Map();
     var inflight = /* @__PURE__ */ new Map();
     var listeners2 = /* @__PURE__ */ new Map();
-    var events = null;
-    var eventRefs = 0;
     function domainId(raw) {
       var id = String(raw == null ? "" : raw).trim();
       if (!id) return id;
@@ -9031,29 +9049,25 @@ var require_config_client = __commonJS({
       if (reply && typeof reply === "object" && Object.prototype.hasOwnProperty.call(reply, "result")) return reply.result;
       return reply;
     }
-    function fetchHost(action, args) {
-      return fetch(BASE + "/domains/" + HOST_DOMAIN + "/actions/" + encodeURIComponent(action), {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(args || {})
-      }).then(function(res) {
-        return res.json().catch(function() {
-          return { ok: false, error: "HTTP " + res.status };
-        });
-      });
+    function resolveApi(api) {
+      if (api && typeof api.call === "function") return api;
+      if (typeof window !== "undefined" && window.__WB_HOST__ && typeof window.__WB_HOST__.apiFor === "function") {
+        return window.__WB_HOST__.apiFor(HOST_DOMAIN) || null;
+      }
+      return null;
     }
     function callHost(api, action, args) {
-      if (api && typeof api.call === "function") {
+      var target = resolveApi(api);
+      if (target) {
         try {
-          return Promise.resolve(api.call(action, args)).catch(function(error) {
+          return Promise.resolve(target.call(action, args)).catch(function(error) {
             return { ok: false, error: String(error && error.message || error) };
           });
         } catch (error) {
           return Promise.resolve({ ok: false, error: String(error && error.message || error) });
         }
       }
-      if (typeof fetch !== "function") return Promise.reject(new Error("当前环境没有 fetch，读不到宿主配置中心"));
-      return fetchHost(action, args);
+      return Promise.resolve({ ok: false, error: "工作台桥尚未就绪" });
     }
     function toSnapshot(body) {
       var reply = unwrap(body);
@@ -9134,7 +9148,8 @@ var require_config_client = __commonJS({
     }
     function subscribeConfigChange(api, domain, cb) {
       domain = domainId(domain);
-      if (typeof window === "undefined" || typeof window.EventSource !== "function") return function() {
+      var source = api && typeof api.onDomainEvent === "function" ? api : resolveApi(api);
+      if (!source || typeof source.onDomainEvent !== "function") return function() {
       };
       var set = listeners2.get(domain);
       if (!set) {
@@ -9144,38 +9159,23 @@ var require_config_client = __commonJS({
       var handler = typeof cb === "function" ? cb : function() {
       };
       set.add(handler);
-      if (!events) {
-        events = new window.EventSource(BASE + "/events");
-        events.addEventListener("domain-event", function(event) {
-          var payload;
-          try {
-            payload = JSON.parse(event.data);
-          } catch (error) {
-            return;
-          }
-          if (!payload || payload.event !== "host.config-changed") return;
-          var data = payload.data || {};
-          var target = data.domain || payload.domainId;
-          if (!target) return;
-          invalidateConfig(target);
-          notify(target, data);
-        });
-      }
-      eventRefs += 1;
+      var unsubscribe = source.onDomainEvent(["host.config-changed"], function(payload) {
+        if (!payload || payload.event !== "host.config-changed") return;
+        var data = payload.data || {};
+        var target = data.domain || payload.domainId;
+        if (!target) return;
+        invalidateConfig(target);
+        notify(target, data);
+      });
       var closed = false;
       return function() {
         if (closed) return;
         closed = true;
         set.delete(handler);
         if (!set.size) listeners2.delete(domain);
-        eventRefs -= 1;
-        if (eventRefs <= 0 && events) {
-          try {
-            events.close();
-          } catch (error) {
-          }
-          events = null;
-          eventRefs = 0;
+        try {
+          unsubscribe();
+        } catch (error) {
         }
       };
     }
@@ -12846,10 +12846,10 @@ var require_tag_filter = __commonJS({
       var dedupe = conf.dedupe !== false;
       var mapPage = conf.mapPage || function(out, pageNumber) {
         return {
-          rows: out.records || [],
+          rows: out.items || [],
           total: out.total || 0,
-          page: out.current || pageNumber,
-          hasMore: !!out.hasNext
+          page: out.pageNumber || pageNumber,
+          hasMore: !!out.hasMore
         };
       };
       var items = conf.items || function(rows) {
@@ -13331,7 +13331,7 @@ var require_backup_tab = __commonJS({
           if (!clearArmed || busy) return;
           setBusy("clear");
           setClearMsg(null);
-          fetch("/workbench/api/data/clear", {
+          fetch(require_api_base().API_BASE + "/data/clear", {
             method: "POST",
             headers: { "content-type": "application/json" },
             body: JSON.stringify({ confirm: clearPhrase.trim() })
@@ -13381,7 +13381,7 @@ var require_backup_tab = __commonJS({
           setMsg(null);
           setReport(null);
           setExported(null);
-          var url = "/workbench/api/backup/export?tables=" + refs.map(encodeURIComponent).join(",") + "&format=" + encodeURIComponent(format);
+          var url = require_api_base().API_BASE + "/backup/export?tables=" + refs.map(encodeURIComponent).join(",") + "&format=" + encodeURIComponent(format);
           fetch(url).then(function(r) {
             if (!r.ok) {
               return r.json().catch(function() {
@@ -13429,7 +13429,7 @@ var require_backup_tab = __commonJS({
           backupable.forEach(function(x) {
             policyMap[x.ref] = policyOf(x.ref);
           });
-          fetch("/workbench/api/backup/import", { method: "POST", headers: { "content-type": "application/zip", "x-wb-backup-policy": JSON.stringify(policyMap) }, body: file }).then(function(r) {
+          fetch(require_api_base().API_BASE + "/backup/import", { method: "POST", headers: { "content-type": "application/zip", "x-wb-backup-policy": JSON.stringify(policyMap) }, body: file }).then(function(r) {
             if (r.status === 422) {
               return r.json().catch(function() {
                 return {};
@@ -13467,10 +13467,10 @@ var require_backup_tab = __commonJS({
           doImportFile(file);
         }
         function moduleCaps(a) {
-          var caps = [];
-          if (a.backup && a.backup.export) caps.push(t("backup_cap_export"));
-          if (a.backup && a.backup.import) caps.push(t("backup_cap_import"));
-          return caps.join(" · ");
+          var caps2 = [];
+          if (a.backup && a.backup.export) caps2.push(t("backup_cap_export"));
+          if (a.backup && a.backup.import) caps2.push(t("backup_cap_import"));
+          return caps2.join(" · ");
         }
         return jsx2.jsxs("div", { className: "wb-backup", children: [
           jsx2.jsxs("div", { className: "wb-card wb-backup-overview", children: [
@@ -21922,7 +21922,7 @@ var require_backup_flow = __commonJS({
           return;
         }
         patch({ busy: true, msg: null });
-        var url = "/workbench/api/backup/export?tables=" + chosenRefs.map(encodeURIComponent).join(",") + "&format=" + encodeURIComponent(state.format);
+        var url = require_api_base().API_BASE + "/backup/export?tables=" + chosenRefs.map(encodeURIComponent).join(",") + "&format=" + encodeURIComponent(state.format);
         fetch(url).then(function(r) {
           if (!r.ok) {
             return r.json().catch(function() {
@@ -21967,7 +21967,7 @@ var require_backup_flow = __commonJS({
         tables.forEach(function(item) {
           policyMap[item.ref] = POLICY;
         });
-        fetch("/workbench/api/backup/import", {
+        fetch(require_api_base().API_BASE + "/backup/import", {
           method: "POST",
           headers: { "content-type": "application/zip", "x-wb-backup-policy": JSON.stringify(policyMap) },
           body: state.file
@@ -31810,7 +31810,7 @@ var require_catalog = __commonJS({
       }
       React.useEffect(function() {
         refresh();
-        var stream2 = new EventSource("/workbench/api/events");
+        var stream2 = new EventSource(require_api_base().API_BASE + "/events");
         var events = ["role-catalog", "domains-changed", "open"];
         events.forEach(function(event) {
           stream2.addEventListener(event, refresh);
@@ -32472,7 +32472,7 @@ var require_audit_page = __commonJS({
         setPage(p || page);
         setBusy(true);
         setErr("");
-        fetch("/workbench/api/audit?" + querystring(p || page, size, selected || currentFilters.current)).then(function(r) {
+        fetch(require_api_base().API_BASE + "/audit?" + querystring(p || page, size, selected || currentFilters.current)).then(function(r) {
           return r.json();
         }).then(function(j) {
           if (request !== latest.current) return;
@@ -36118,7 +36118,7 @@ var require_account_page = __commonJS({
       }, []);
       react2.useEffect(function() {
         if (!me || !me.logged_in || !["shared", "private"].includes(me.mode)) return void 0;
-        var es = new EventSource("/workbench/api/events");
+        var es = new EventSource(require_api_base().API_BASE + "/events");
         function onSync() {
           refreshSync();
         }
@@ -36733,6 +36733,7 @@ var react = require("react");
 var jsx = require("react/jsx-runtime");
 var h = react.createElement;
 var NS = "workbench";
+var API_BASE = require_api_base().API_BASE;
 var LOCALE = require_locale2();
 var CSS = require_styles3();
 var createPanellistIcon = require_panellist_icon();
@@ -36745,6 +36746,7 @@ var slotRegistry = require_slot_registry()(slotCatalog, function() {
 });
 var registry = /* @__PURE__ */ new Map();
 var listeners = /* @__PURE__ */ new Set();
+var eventListeners = /* @__PURE__ */ new Set();
 var apiCache = /* @__PURE__ */ new Map();
 var addonState = { addons: [], categories: null, loaded: false, shellVersion: "" };
 var storeListeners = /* @__PURE__ */ new Set();
@@ -36801,6 +36803,29 @@ function broadcast(payload) {
       console.error(e);
     }
   });
+  eventListeners.forEach(function(entry) {
+    if (!entry.types.has(payload && payload.event)) return;
+    try {
+      entry.handler(payload);
+    } catch (e) {
+      console.error(e);
+    }
+  });
+}
+var caps = {
+  has: function(domainId) {
+    var id = String(domainId || "");
+    if (!addonState.loaded) return true;
+    return addonState.addons.some(function(item) {
+      return item && item.id === id && item.enabled !== false;
+    });
+  }
+};
+function normalizeEventTypes(types) {
+  var list = Array.isArray(types) ? types : [types];
+  return new Set(list.filter(function(item) {
+    return typeof item === "string" && item;
+  }));
 }
 function apiFor(id) {
   var cached = apiCache.get(id);
@@ -36808,6 +36833,8 @@ function apiFor(id) {
   var api = {
     // 当前实例所属域：共享查询层用它做缓存键的默认 domain。
     domainId: id,
+    basePath: API_BASE,
+    caps,
     /**
      * 调用 action。目标域由宿主注册表快照（/workbench/api/schema）里的
      * action→domain 映射决定，不再按 action 名前缀猜；映射缺失时
@@ -36823,7 +36850,7 @@ function apiFor(id) {
       };
       if (opts && opts.signal) init.signal = opts.signal;
       return actionRoutes.targetFor(id, name).then(function(targetId) {
-        return fetch("/workbench/api/domains/" + encodeURIComponent(targetId) + "/actions/" + encodeURIComponent(action), init).then(function(r) {
+        return fetch(API_BASE + "/domains/" + encodeURIComponent(targetId) + "/actions/" + encodeURIComponent(action), init).then(function(r) {
           return r.json();
         }).catch(function(e) {
           var message = String(e && e.message || e);
@@ -36837,7 +36864,7 @@ function apiFor(id) {
     // 供工作台 Action 页渲染运行时注册；不走 action 执行链路，也不会产生审计记录。
     schema: function(domain) {
       var q = domain ? "?domain=" + encodeURIComponent(domain) : "";
-      return fetch("/workbench/api/schema" + q).then(function(r) {
+      return fetch(API_BASE + "/schema" + q).then(function(r) {
         return r.json();
       }).catch(function(e) {
         return { ok: false, error: String(e && e.message || e) };
@@ -36847,6 +36874,21 @@ function apiFor(id) {
       listeners.add(fn);
       return function() {
         listeners.delete(fn);
+      };
+    },
+    /**
+     * 订阅宿主转发的域事件（走宿主唯一的那条 SSE，插件不再各开 EventSource）。
+     * 只按事件类型精确匹配，不按 api.domainId 过滤：host.config-changed 由 wb-shell
+     * 发出，目标域在 payload.data.domain 里，调用方按需自行判断。
+     */
+    onDomainEvent: function(types, handler) {
+      if (typeof handler !== "function") return function() {
+      };
+      var entry = { types: normalizeEventTypes(types), handler };
+      eventListeners.add(entry);
+      ensureStream();
+      return function() {
+        eventListeners.delete(entry);
       };
     },
     // 连接状态：共享查询层在「断→通」时补一轮兜底全量。
@@ -36896,7 +36938,7 @@ function setAddons(list) {
   notifyStore();
 }
 function refreshAddons() {
-  return fetch("/workbench/api/domains").then(function(r) {
+  return fetch(API_BASE + "/domains").then(function(r) {
     return r.json();
   }).then(function(j) {
     if (!j || !j.domains) return j;
@@ -36933,7 +36975,7 @@ function setStreamConnected(ok) {
 }
 function ensureStream() {
   if (stream) return;
-  stream = new EventSource("/workbench/api/events");
+  stream = new EventSource(API_BASE + "/events");
   stream.addEventListener("open", function() {
     var was = streamState.connected;
     setStreamConnected(true);
@@ -36986,6 +37028,10 @@ function useAddonStore() {
 }
 require_shared_runtime().install();
 window.__WB_HOST__ = {
+  basePath: API_BASE,
+  // 非 React 的插件模块（通知器、弹幕层、配置客户端）从这里取本域桥 API。
+  apiFor,
+  caps,
   registerAddon,
   get addons() {
     return addonState.addons;
@@ -37020,7 +37066,7 @@ window.__WB_HOST__ = {
   }
 };
 function useApi() {
-  var base = "/workbench/api";
+  var base = API_BASE;
   return react.useMemo(function() {
     return {
       get: function(p) {

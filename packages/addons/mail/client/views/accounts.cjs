@@ -5,7 +5,6 @@
  */
 var AccountForm = require("../ui/account-form.cjs");
 var AccountCard = require("../ui/account-card.cjs");
-var SecretField = require("../../../lib/secret-field.cjs");
 
 var providerCache = null;
 
@@ -21,18 +20,6 @@ function useAccounts(props) {
   var testS = React.useState({});
   var busyS = React.useState("");
   var msgS = React.useState(null);
-  var setNameS = React.useState({});
-
-  // 账户只存集合 id，卡片上的集合名要现查一次；读不到就退化成「未绑定/已失效」，不挡页面。
-  React.useEffect(function () {
-    C.call(api, "vault.setList", { type: "account", q: "" })
-      .then(function (r) {
-        var map = {};
-        ((r && r.items) || []).forEach(function (x) { map[x.id] = x.name; });
-        setNameS[1](map);
-      })
-      .catch(function () { setNameS[1]({}); });
-  }, []);
 
   React.useEffect(function () {
     if (tableS[0]) return;
@@ -83,7 +70,7 @@ function useAccounts(props) {
   return {
     h: h, React: React, api: api, lang: lang, C: C, load: load,
     items: items, editing: editing, providers: providers, loading: loading,
-    setName: setNameS[0], test: testS[0], busy: busyS[0], msg: msgS[0],
+    test: testS[0], busy: busyS[0], msg: msgS[0],
     setOpen: openS[1], close: close, refresh: refresh,
     setMsg: msgS[1], setTest: testS[1], setBusy: busyS[1], setEditing: openS[1],
     testAccount: test, removeAccount: remove,
@@ -97,7 +84,6 @@ function Accounts(props) {
   var testS = [a.test, a.setTest];
   var busyS = [a.busy, a.setBusy];
   var msgS = [a.msg, a.setMsg];
-  var setNameS = [a.setName, null];
   var load = a.load, items = a.items, editing = a.editing, providers = a.providers, loading = a.loading;
   var close = a.close, refresh = a.refresh, test = a.testAccount, remove = a.removeAccount;
   return h(
@@ -117,7 +103,7 @@ function Accounts(props) {
           api: api,
           C: C,
           lang: lang,
-          SecretField: SecretField,
+          Slot: props.Slot,
           providers: providers,
           account: editing.id ? editing : null,
           onCancel: close,
@@ -141,7 +127,6 @@ function Accounts(props) {
                 C: C,
                 lang: lang,
                 account: a,
-                accountSetName: setNameS[0][a.accountSetId] || "",
                 isDefault: items[0] && items[0].id === a.id,
                 test: testS[0][a.id] || null,
                 busy: busyS[0] === a.id,

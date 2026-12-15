@@ -136,7 +136,7 @@ function createStore(api) {
     var next = Object.assign({}, state.members);
     next[groupId] = { rows: [], loading: true, error: "" };
     set({ members: next });
-    return call("contacts.list", { groupId: groupId, limit: 200 }).then(function (out) {
+    return call("contacts.list", { groupId: groupId, pageSize: 200 }).then(function (out) {
       var patch = Object.assign({}, state.members);
       patch[groupId] = { rows: ((out && out.items) || []).map(normalizeMember), loading: false, error: "" };
       set({ members: patch });

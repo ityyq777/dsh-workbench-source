@@ -25,14 +25,14 @@ const silent = () => {};
 // ── A. 目录与注册表 ─────────────────────────────────────────────
 {
   const ids = catalog.ids();
-  ["item.actions", "view.toolbar", "settings.sections", "home.card.footer"].forEach((id) => {
+  ["item.actions", "view.toolbar", "settings.sections", "home.card.footer", "secret.picker"].forEach((id) => {
     assert.ok(ids.includes(id), `目录应包含 ${id}`);
     assert.equal(catalog.has(id), true);
   });
   assert.equal(catalog.has("item.nope"), false, "未知插槽不能出现在白名单里");
   assert.equal(catalog.get("item.actions").title.en, "Item actions");
 }
-console.log("A1 PASS 目录：四个白名单插槽");
+console.log("A1 PASS 目录：五个白名单插槽");
 
 {
   const registry = createSlotRegistry(catalog, () => {});
@@ -229,7 +229,7 @@ function loadShellHost() {
 {
   const host = loadShellHost();
   assert.equal(typeof host.Slot, "function", "宿主必须暴露 Slot 落点组件");
-  assert.ok(Array.isArray(host.slots) && host.slots.length === 4, "宿主必须暴露插槽目录");
+  assert.ok(Array.isArray(host.slots) && host.slots.length === 5, "宿主必须暴露插槽目录");
   assert.equal(typeof host.slotContributions, "function");
   assert.equal(typeof host.navigateAddon, "function");
 }

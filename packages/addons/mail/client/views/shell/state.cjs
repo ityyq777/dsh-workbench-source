@@ -132,7 +132,7 @@ function createStore(api) {
     search: saved.q || "",
     q: saved.q || "",
     unseen: !!saved.unseen,
-    tokens: [],
+    pageNumber: 1,
     server: null,
     // —— 阅读 ——
     selId: "",
@@ -202,7 +202,7 @@ function createStore(api) {
   function reset() {
     st.server = null;
     closeReader();
-    st.tokens = [];
+    st.pageNumber = 1;
     st.message = null;
     emit(st);
   }
@@ -395,9 +395,9 @@ function createStore(api) {
       });
   }
 
-  function changePage(stack) {
+  function changePage(pageNumber) {
     closeReader();
-    st.tokens = stack;
+    st.pageNumber = Math.max(1, Math.floor(Number(pageNumber) || 1));
     emit(st);
   }
 
@@ -551,7 +551,7 @@ function createStore(api) {
         unified: !!st.unified,
         q: st.q || "",
         unseen: !!st.unseen,
-        page: st.tokens.length,
+        page: st.pageNumber - 1,
         selId: st.message && st.message.id ? st.message.id : "",
         listScroll: st.listScroll,
       });

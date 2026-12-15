@@ -65,7 +65,7 @@ function makeApi() {
       }
       if (action === "storage.capabilities") return Promise.resolve({ ok: true, result: { tags: true } });
       if (action === "storage.list") {
-        return Promise.resolve({ ok: true, result: { records: [Object.assign({}, ROW)], total: 1, pages: 1, current: 1, pageSize: 16 } });
+        return Promise.resolve({ ok: true, result: { items: [Object.assign({}, ROW)], total: 1, pages: 1, current: 1, pageSize: 16 } });
       }
       return Promise.resolve({ ok: true, result: {} });
     },

@@ -45,7 +45,7 @@ test("RSS 来源抓取、去重与投递", async () => {
   const again = await c.sourceRun({ id });
   assert.equal(again.skipped, 1);
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM connector_item").get().n, 1);
-  assert.equal(c.listSources({}).sources[0].state.deliveryEnabled, true);
+  assert.equal(c.listSources({}).items[0].state.deliveryEnabled, true);
 });
 
 test("Webhook 入站校验 token、去重、投递", async () => {

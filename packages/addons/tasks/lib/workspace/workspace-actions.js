@@ -151,11 +151,11 @@ export function registerWorkspaceActions(api) {
         w.taskCount = taskCount(db, row.id);
         return w;
       });
-      return { records, total, returned: records.length, pageNumber, pageSize, filter: { keyword: keyword || null, directoryOnly: Boolean(args.directoryOnly) } };
+      return { items: records, total, pageNumber, pageSize, hasMore: (pageNumber - 1) * pageSize + records.length < total, filter: { keyword: keyword || null, directoryOnly: Boolean(args.directoryOnly) } };
     },
     render: function (r) {
-      const lines = ['工作区 ' + r.total + ' 个（返回 ' + r.returned + '）'];
-      for (const w of r.records) lines.push('- ' + (w.title || w.name || w.id) + ' · ' + w.taskCount + ' 个任务' + (w.dir ? ' · ' + w.dir : '') + ' · id=' + w.id);
+      const lines = ['工作区 ' + r.total + ' 个（本页 ' + r.items.length + ' 个）'];
+      for (const w of r.items) lines.push('- ' + (w.title || w.name || w.id) + ' · ' + w.taskCount + ' 个任务' + (w.dir ? ' · ' + w.dir : '') + ' · id=' + w.id);
       return lines.join('\n');
     },
   });

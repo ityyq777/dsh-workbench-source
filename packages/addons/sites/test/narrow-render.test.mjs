@@ -57,7 +57,7 @@ function mkApi() {
     subscribe() { return function () {}; },
     call(name, args) {
       calls.push({ name, args });
-      if (name === "sites.list") return Promise.resolve({ ok: true, result: { records: SITES, total: 2 } });
+      if (name === "sites.list") return Promise.resolve({ ok: true, result: { items: SITES, total: 2, pageNumber: 1, pageSize: 20, hasMore: false } });
       // capabilities 返回空：标签域未挂载时不应该渲染标签筛选控件（也避开 search-picker 的动画定时器）。
       if (name === "sites.capabilities") return Promise.resolve({ ok: true, result: null });
       if (name === "sites.statsReport") return Promise.resolve({ ok: true, result: STATS });

@@ -1,6 +1,33 @@
 import type { DomainSetupApi } from "./capabilities.js";
 
 /**
+ * 列表/分页的统一入参。
+ *
+ * 所有返回“一页列表”的 action 都只认这两个字段：`pageNumber` 从 1 开始，
+ * `pageSize` 由各域声明默认值与上限。不要再混用 limit / offset / cursor /
+ * page / pageSize 等多套名字——同一个“取下一页”在 agent 侧只能有一种写法。
+ * 时间范围、筛选条件等业务参数仍由各域自己声明。
+ */
+export interface ListQuery {
+  pageNumber?: number;
+  pageSize?: number;
+}
+
+/**
+ * 列表/分页的统一出参。
+ *
+ * `items` 是规范字段；各域可以继续返回业务附加字段，但列表本身必须放在
+ * `items` 里，并同时给出这四个分页元数据，便于页面与 agent 用同一套逻辑翻页。
+ */
+export interface ListResult<T> {
+  items: T[];
+  total: number;
+  pageNumber: number;
+  pageSize: number;
+  hasMore: boolean;
+}
+
+/**
  * 数据导出/导入上下文。
  * 宿主只负责压缩包与路由；业务插件用 version/schemaVersion 自己做兼容校验。
  */

@@ -8,10 +8,8 @@
  * 表单也不再持有任何明文密码，自检同样只传 secretId。
  */
 var util = require("./provider-util.cjs");
-var VaultGate = require("./vault-gate.cjs");
-var SetPicker = require("./set-picker.cjs");
-var SecretPicker = require("./secret-picker.cjs");
 var probe = require("../../lib/domain/probe-error.js");
+var hostHasAddon = require("../../../lib/client/host-env.cjs").hostHasAddon;
 // 布尔项统一使用共享开关控件。
 var SW = require("../../../lib/switch.cjs");
 // 端口这类数字项统一使用共享数字输入控件（输入自由、失焦校验、非法红字不提交）。
@@ -85,21 +83,16 @@ module.exports = function AccountForm(props) {
   var f = fs[0];
   var setF = fs[1];
   var touchedS = S(!!editing);
-  var vaultS = S("loading");
-  var passS = S("");
-  var pass2S = S("");
-  var showS = S({ pass: false, pass2: false });
-  var vaultErrS = S("");
-  var afterS = S("");
   var probeS = S(null);
-  var busyS = S({ save: false, probe: false, vault: false });
+  var busyS = S({ save: false, probe: false });
   var errS = S("");
   var noticeS = S("");
   // 端口数字框的草稿合法性：非法草稿不会写进 form，所以要单独记一份来禁用保存。
   var portS = S({ imap: true, smtp: true });
 
-  var vault = vaultS[0];
   var busy = busyS[0];
+  // 只问「保险箱装没装」；装了就交给 secret.picker 插槽处理解锁、初始化与选择。
+  var vaultAvailable = hostHasAddon("wb-addon-vault");
 
   function upd(patch) {
     setF(function (prev) {
@@ -134,23 +127,6 @@ module.exports = function AccountForm(props) {
   function portOk() {
     return portS[0].imap !== false && portS[0].smtp !== false;
   }
-
-  function checkVault() {
-    return C.call(api, "vault.status")
-      .then(function (r) {
-        var state = !r || !r.initialized ? "init" : r.locked ? "locked" : "ready";
-        vaultS[1](state);
-        return state;
-      })
-      .catch(function () {
-        vaultS[1]("missing");
-        return "missing";
-      });
-  }
-
-  React.useEffect(function () {
-    checkVault();
-  }, []);
 
   function applyPreset(id, email) {
     var doms = domainsOf(id);
@@ -264,43 +240,7 @@ module.exports = function AccountForm(props) {
       return;
     }
     setErr("");
-    if (vault !== "ready") {
-      afterS[1]("save");
-      setNotice("");
-      if (vault === "loading") checkVault();
-      return;
-    }
     persist();
-  }
-
-  function onVaultSubmit() {
-    var p = passS[0];
-    if (!p) {
-      vaultErrS[1](t(lang, "请输入主口令", "Enter the master password"));
-      return;
-    }
-    if (vault === "init" && p !== pass2S[0]) {
-      vaultErrS[1](t(lang, "两次输入的主口令不一致", "The two passwords do not match"));
-      return;
-    }
-    vaultErrS[1]("");
-    setBusy("vault", true);
-    var call = vault === "init" ? C.call(api, "vault.setup", { passphrase: p, mode: "A" }) : C.call(api, "vault.unlock", { passphrase: p });
-    call
-      .then(function () {
-        setBusy("vault", false);
-        passS[1]("");
-        pass2S[1]("");
-        vaultS[1]("ready");
-        if (afterS[0] === "save") {
-          afterS[1]("");
-          persist();
-        }
-      })
-      .catch(function (e) {
-        setBusy("vault", false);
-        vaultErrS[1](C.errText(e));
-      });
   }
 
   function runProbe() {
@@ -407,19 +347,26 @@ module.exports = function AccountForm(props) {
       ? h("p", { className: "wbml-hint-line" }, t(lang, "这个账户是旧版账户，还没有绑定保险箱集合；保存前请先选择一个。", "This legacy account has no account set yet — pick one before saving."))
       : null,
     h("div", { className: "wbml-acct-grid" },
-      field(t(lang, "保险箱集合", "Vault set"), h(SetPicker, {
-        h: h,
-        C: C,
-        api: api,
-        React: React,
-        lang: lang,
-        vault: vault,
-        value: f.accountSetId,
-        disabled: busy.save,
-        onChange: onPickSet,
-      }), t(lang, "先选一个集合；邮箱地址由集合里类型为「账号」的凭据自动带出。", "Pick an account set; the email address comes from its account.")),
       field(t(lang, "账户名称", "Account name"), textInput("name", { placeholder: t(lang, "例如 工作邮箱", "e.g. Work mail") })),
     ),
+    vaultAvailable && typeof props.Slot === "function"
+      ? h(props.Slot, {
+          slot: "secret.picker",
+          setType: "account",
+          setId: f.accountSetId,
+          value: f.secretId,
+          disabled: busy.save,
+          setLabel: t(lang, "保险箱集合", "Vault set"),
+          secretLabel: t(lang, "授权码（集合内凭据）", "App password (in this set)"),
+          onSetChange: onPickSet,
+          onChange: function (id, item) {
+            upd({ secretId: id, secretName: item ? item.name : "" });
+            setProbe(null);
+          },
+        })
+      : h("p", { className: "wbml-hint-line" },
+          t(lang, "没有检测到凭据保险箱。安装并启用保险箱插件后，这里会出现凭据选择器。",
+            "No vault plugin detected. Install and enable the vault plugin to pick a credential here.")),
     field(t(lang, "邮箱账号（自动带出）", "Email account (auto)"),
       h("input", {
         className: "wbml-input",
@@ -431,31 +378,6 @@ module.exports = function AccountForm(props) {
       f.accountSetId
         ? t(lang, "地址来自所选集合里类型为「账号」的凭据，要改请去保险箱改那条凭据。", "The address comes from the account credential in the selected set — edit that credential in the vault.")
         : null),
-    f.accountSetId
-      ? field(
-          t(lang, "授权码（集合内凭据）", "App password (in this set)"),
-          h(SecretPicker, {
-            h: h,
-            React: React,
-            C: C,
-            api: api,
-            lang: lang,
-            vault: vault,
-            accountSetId: f.accountSetId,
-            value: f.secretId,
-            disabled: busy.save || !f.accountSetId,
-            onChange: function (id, item) {
-              upd({ secretId: id, secretName: item ? item.name : "" });
-              setProbe(null);
-            },
-          }),
-          t(lang, "只列这个集合里的凭据；先把授权码放进这个集合。",
-            "Only credentials in this set are listed here."),
-        )
-      : field(
-          t(lang, "授权码（集合内凭据）", "App password (in this set)"),
-          h("p", { className: "wbml-hint-line" }, t(lang, "请先选择账号集合，再从集合里选授权码。", "Pick an account set first, then choose a credential.")),
-        ),
     provider && util.hintOf(provider, lang) ? h("p", { className: "wbml-hint-line" }, util.hintOf(provider, lang)) : null,
     !f.advanced && f.imapHost
       ? h("p", { className: "wbml-hint-line" }, "IMAP " + f.imapHost + ":" + f.imapPort + (f.imapTls ? " TLS" : "") + " · SMTP " + (f.smtpHost || "—") + ":" + f.smtpPort + (f.smtpTls ? " TLS" : " STARTTLS"))
@@ -470,19 +392,6 @@ module.exports = function AccountForm(props) {
           field(t(lang, "SMTP 端口", "SMTP port"), portField("smtpPort", t(lang, "SMTP 端口", "SMTP port"))),
           field("", tlsRow("smtpTls", t(lang, "SMTP 隐式 TLS（关掉走 STARTTLS）", "SMTP implicit TLS (off = STARTTLS)"))),
         ),
-    h(VaultGate, {
-      h: h, C: C, lang: lang, SecretField: SecretField, vault: vault,
-      pass: passS[0], pass2: pass2S[0],
-      showPass: showS[0].pass, showPass2: showS[0].pass2,
-      onPass: function (v) { passS[1](v); },
-      onPass2: function (v) { pass2S[1](v); },
-      onTogglePass: function () { showS[1](Object.assign({}, showS[0], { pass: !showS[0].pass })); },
-      onTogglePass2: function () { showS[1](Object.assign({}, showS[0], { pass2: !showS[0].pass2 })); },
-      onSubmit: onVaultSubmit,
-      busy: busy.vault,
-      error: vaultErrS[0],
-      onRetry: function () { checkVault(); },
-    }),
     probeS[0] ? h(C.Notice, { h: h, text: probeText, kind: probeS[0].ok ? "ok" : "warn" }) : null,
     errS[0] ? h(C.Notice, { h: h, text: errS[0], kind: "warn" }) : null,
     noticeS[0] ? h(C.Notice, { h: h, text: noticeS[0], kind: "ok" }) : null,

@@ -1,7 +1,13 @@
 # 邮件插件 CHANGELOG
 
-> 包名：`dsh-workbench-mail`；当前版本：0.16.11（以 `package.json` 为准）。
+> 包名：`dsh-workbench-mail`；当前版本：0.17.0（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.17.0 — 2026-12-15
+
+- 账户表单改为渲染保险箱贡献的 `secret.picker` 插槽，删除邮件内自带的保险箱门禁、集合与凭据选择器；安装级仍强依赖保险箱。
+- `mail.messageList` 从游标分页改为 `pageNumber` / `pageSize`，返回 `items` / `total` / `hasMore`；消息页、全选跨页拉取与测试同步改页码。
+- 账户列表回填保险箱集合名，账户卡片不再由前端直接查询保险箱。
 
 ## 0.16.11 — 2026-12-13
 

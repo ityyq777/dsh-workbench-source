@@ -18,8 +18,8 @@ var P = require("./parts.cjs");
 module.exports = function InboxMid(props) {
   var m = Store.useInbox(props);
   var current = null;
-  for (var i = 0; i < m.records.length; i += 1) {
-    if (m.records[i].id === m.midSel) current = m.records[i];
+  for (var i = 0; i < m.items.length; i += 1) {
+    if (m.items[i].id === m.midSel) current = m.items[i];
   }
   // 选中的那条被删除或翻页后不在当前页时，右列回到空态，不去改 store（渲染期不写状态）。
 

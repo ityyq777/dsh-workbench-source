@@ -89,7 +89,23 @@ export function registerMailActions(api, mail) {
   uiOnly("mail.deliveryArchive", "补记服务器已接收的本地已发送记录；不调用 SMTP，不保存附件字节（仅 UI，不可解锁）", obj({ id: S("投递记录 id") }, ["id"]), args => mail.deliveryArchive({ id: args.id }));
   uiOnly("mail.serverSearch", "指定一个账户和文件夹，从 IMAP 搜索主题或发件人并缓存至多 50 封信头（仅 UI，不可解锁）", obj({ accountId: S("账户 id"), mailbox: S("远端文件夹名"), q: S("主题或发件人关键词"), unread: B("只看未读") }, ["accountId", "mailbox", "q"]), args => mail.serverSearch({ accountId: args.accountId, mailbox: args.mailbox, q: args.q, unread: args.unread }));
   action("mail.status", { description: "只读：账户/邮件/未读/文件夹数量", input: obj({}), execute: () => mail.status() });
-  action("mail.accountList", { description: "只读：邮箱账户列表（不含密码，含 lastMessageAt）", input: obj({}), execute: () => mail.listAccounts() });
+  action("mail.accountList", {
+    description: "只读：邮箱账户列表（不含密码，含 lastMessageAt 与 accountSetName）",
+    input: obj({}),
+    execute: async () => {
+      const out = mail.listAccounts();
+      // 集合名是保险箱的元数据：由服务端补一份只读名称给卡片回显，客户端不再直连 vault.setList。
+      try {
+        const r = await api.call("vault.setList", { type: "account", q: "" }, "plugin");
+        const items = ((r && r.result !== undefined ? r.result : r) || {}).items || [];
+        const names = new Map(items.map((x) => [String(x.id), String(x.name || "")]));
+        out.items = out.items.map((a) => Object.assign({}, a, { accountSetName: names.get(String(a.accountSetId || "")) || "" }));
+      } catch {
+        // 保险箱没装或读失败时留空，卡片会退回「已失效/未绑定」提示，不挡账户列表。
+      }
+      return out;
+    },
+  });
   action("mail.providerList", { description: "只读：邮箱服务商预设（QQ/网易/微软/Gmail/iCloud/其他）与域名识别规则；客户端选服务商、自动填主机都读这份表", input: obj({}), execute: () => providerTable() });
   // 规则清单 action：宿主自动化服务在 setup 落定、配置变更与就绪对账时调用；只读、不用解锁保险箱。
   action("mail.automationRules", {
@@ -151,9 +167,9 @@ export function registerMailActions(api, mail) {
   action("mail.mailboxSync", { origins: ["ui", "agent"],
     originsDefault: ["ui"], description: "从 IMAP 同步文件夹（仅 UI）", input: obj({ id: S("账户 id") }, ["id"]), execute: (args, ctx) => { deny(ctx.origin); return mail.syncMailboxes(args.id); } });
   action("mail.messageList", {
-    description: "只读：列出本地邮件，可切换统一收件箱；关键词仅匹配本地主题或发件人。返回 items、hasMore、nextCursor，邮件带来源账户及本地已知附件名。",
-    input: obj({ accountId: S("账户 id"), mailbox: S("文件夹名"), unifiedInbox: B("仅合并启用账户的收件箱；不得同时指定账户或文件夹"), unread: B("只看未读"), q: S("本地主题或发件人关键词"), limit: N("1–200，默认 30"), cursor: S("上一页的 nextCursor，须沿用相同筛选条件") }),
-    execute: (args) => mail.messages({ accountId: args.accountId, mailbox: args.mailbox, unifiedInbox: args.unifiedInbox, unread: args.unread, q: args.q, limit: args.limit, cursor: args.cursor }),
+    description: "只读：列出本地邮件，可切换统一收件箱；关键词仅匹配本地主题或发件人。返回 items/total/pageNumber/pageSize/hasMore，邮件带来源账户及本地已知附件名。",
+    input: obj({ accountId: S("账户 id"), mailbox: S("文件夹名"), unifiedInbox: B("仅合并启用账户的收件箱；不得同时指定账户或文件夹"), unread: B("只看未读"), q: S("本地主题或发件人关键词"), pageNumber: N("页码，从1开始，默认1"), pageSize: N("每页 1–200，默认 30") }),
+    execute: (args) => mail.messages({ accountId: args.accountId, mailbox: args.mailbox, unifiedInbox: args.unifiedInbox, unread: args.unread, q: args.q, pageNumber: args.pageNumber, pageSize: args.pageSize }),
   });
   action("mail.messageGet", { description: "只读：邮件详情", input: obj({ id: S("邮件 id") }, ["id"]), execute: (args) => mail.message(args.id) });
   action("mail.messageBody", { description: "只读：按需下载并解码邮件正文（纯文本优先，HTML 邮件自动提正文），返回 body/html/preview/attachments；已在本地缓存时不重复拉取，force=true 强制重拉", input: obj({ id: S("邮件 id"), force: B("强制重新下载并解析") }, ["id"]), execute: (args) => mail.messageBody({ id: args.id, force: args.force }) });

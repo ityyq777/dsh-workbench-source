@@ -14,7 +14,7 @@ module.exports = function (React) {
   return function AddMembers(p) {
     var tr = require("./timeline-copy.cjs")(p.t);
     var qs = React.useState(""), query = qs[0], setQuery = qs[1];
-    var ds = React.useState({ records: [], total: 0 }), data = ds[0], setData = ds[1];
+    var ds = React.useState({ items: [], total: 0 }), data = ds[0], setData = ds[1];
     var ps = React.useState(1), page = ps[0], setPage = ps[1];
     var ss = React.useState([]), selected = ss[0], setSelected = ss[1];
     var es = React.useState(""), error = es[0], setError = es[1];
@@ -31,7 +31,7 @@ module.exports = function (React) {
     return h(Overlay, { onClose: p.onClose, closeOnEscape: !busy, closeOnMask: false},
       h("h3", null, tr("添加已有任务")), h("p", null, tr("选中的任务将关联到此时间线；原有关联会被替换。")),
       h("input", { className: "wbt-input", "aria-label": tr("搜索已有任务"), value: query, onChange: function (e) { setQuery(e.target.value); setPage(1); } }),
-      h("div", { style: { maxHeight: "40vh", overflow: "auto" } }, (data.records || []).map(function (x) { return h("label", { key: x.id, className: "wbt-bpick" }, h("input", { type: "checkbox", checked: selected.indexOf(x.id) >= 0, onChange: function (e) { setSelected(e.target.checked ? selected.concat(x.id) : selected.filter(function (id) { return id !== x.id; })); } }), x.title); })),
+      h("div", { style: { maxHeight: "40vh", overflow: "auto" } }, (data.items || []).map(function (x) { return h("label", { key: x.id, className: "wbt-bpick" }, h("input", { type: "checkbox", checked: selected.indexOf(x.id) >= 0, onChange: function (e) { setSelected(e.target.checked ? selected.concat(x.id) : selected.filter(function (id) { return id !== x.id; })); } }), x.title); })),
       h(ListPager, {
         h: h, prefix: "wbt", className: "wbt-timeline-pager", buttonClass: "wbt-btn",
         page: page, pageSize: 20, total: data.total, onChange: setPage,

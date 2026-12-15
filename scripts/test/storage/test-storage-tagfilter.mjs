@@ -61,15 +61,15 @@ const api = {
       const current = Math.min(pageNumber, pages);
       let pageTags = matched.slice((current - 1) * size, current * size);
       if (page2Duplicate && current === 2) pageTags = [allTags[0]].concat(pageTags);
-      result = { records: pageTags, total: matched.length, pages, current, size, pageable: true };
+      result = { items: pageTags, total: matched.length, pageNumber: current, pageSize: size, hasMore: current < pages };
     } else if (name === "storageTags.byIds") {
-      result = { records: allTags.filter(t => args.ids.includes(t.id)) };
+      result = { items: allTags.filter(t => args.ids.includes(t.id)) };
     } else if (name === "storage.capabilities") {
       result = { tags: true };
     } else if (name === "wb.configCenterGet") {
       result = { values: { "list.pageSize": 12, "ui.confirmDelete": true } };
     } else if (name === "storage.list") {
-      result = { records: [{ id: "r1", name: "物品一", tags: [{ id: "g0", name: "标签0" }] }], total: 1, pages: 1, current: 1 };
+      result = { items: [{ id: "r1", name: "物品一", tags: [{ id: "g0", name: "标签0" }] }], total: 1, pageNumber: 1, pageSize: 20, hasMore: false };
     } else if (name === "storage.stats") {
       result = { locations: [], total: 1, countedStock: 0, lowStock: 0, lowStockThreshold: 3 };
     } else if (name === "storage.update" || name === "storage.create") {

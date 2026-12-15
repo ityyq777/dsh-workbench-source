@@ -1,6 +1,7 @@
 /** 日历域引擎：本地日历、事件、参与人、提醒；RRULE 只存原文，不展开。 */
 import { calRow, eventRow, newId, now } from "../db/db.js";
 import { configValues } from "../infra/config.js";
+import { normalizeListQuery } from "../../../lib/backend/list-page.js";
 
 /** 默认事件跨度（毫秒）：取自配置项 calendar.defaultDuration，默认 60 分钟，读坏了退回 60。 */
 function defaultSpanMs() {
@@ -118,11 +119,17 @@ export function createCalendar({ db, host, log }) {
     const from = Number(input.from ?? now() - 86400000);
     const to = Number(input.to ?? now() + 7 * 86400000);
     if (!Number.isFinite(from) || !Number.isFinite(to) || to < from) throw new Error("时间范围不合法");
-    const limit = Math.min(Math.max(Number(input.limit) || 100, 1), 500);
+    const page = normalizeListQuery(input, { defaultPageSize: 100, maxPageSize: 500 });
+    const total = all(
+      "SELECT COUNT(*) AS n FROM calendar_event WHERE deleted_at IS NULL" + (input.calendarId ? " AND calendar_id=?" : "") + " AND start_at<? AND end_at>=?",
+      ...(input.calendarId ? [input.calendarId] : []),
+      to,
+      from,
+    )[0].n;
     const rows = input.calendarId
-      ? all("SELECT * FROM calendar_event WHERE deleted_at IS NULL AND calendar_id=? AND start_at<? AND end_at>=? ORDER BY start_at LIMIT ?", input.calendarId, to, from, limit)
-      : all("SELECT * FROM calendar_event WHERE deleted_at IS NULL AND start_at<? AND end_at>=? ORDER BY start_at LIMIT ?", to, from, limit);
-    return { items: rows.map(eventRow), from, to };
+      ? all("SELECT * FROM calendar_event WHERE deleted_at IS NULL AND calendar_id=? AND start_at<? AND end_at>=? ORDER BY start_at LIMIT ? OFFSET ?", input.calendarId, to, from, page.pageSize, page.offset)
+      : all("SELECT * FROM calendar_event WHERE deleted_at IS NULL AND start_at<? AND end_at>=? ORDER BY start_at LIMIT ? OFFSET ?", to, from, page.pageSize, page.offset);
+    return { items: rows.map(eventRow), total: Number(total || 0), pageNumber: page.pageNumber, pageSize: page.pageSize, hasMore: page.offset + rows.length < Number(total || 0), from, to };
   }
   function createEvent(input = {}) {
     const calendarId = String(input.calendarId || "");

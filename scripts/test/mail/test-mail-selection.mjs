@@ -103,17 +103,17 @@ const page2 = [message("d"), message("e"), message("f", { flags: "\\Seen" })];
 // 3) 选中全部筛选结果：分页拉取直到 hasMore=false，汇总成完整集合。
 {
   const pages = [
-    { items: page1, hasMore: true, nextCursor: "c1" },
+    { items: page1, hasMore: true },
     { items: page2, hasMore: false },
   ];
   const asked = [];
   const t = harness();
-  const fetchAll = (cursor) => { asked.push(cursor); return pages[cursor ? 1 : 0]; };
+  const fetchAll = (pageNumber) => { asked.push(pageNumber); return pages[pageNumber - 1]; };
   let ui = t.render({ items: page1, scope: "s1", filterArgs: { q: "发票" }, fetchAll });
   t.btn(ui, "选择邮件").onClick(); ui = t.render({ items: page1, scope: "s1", filterArgs: { q: "发票" }, fetchAll });
   await t.btn(ui, "选中全部筛选结果").onClick();
   ui = t.render({ items: page1, scope: "s1", filterArgs: { q: "发票" }, fetchAll });
-  assert.deepEqual(asked, [undefined, "c1"]);
+  assert.deepEqual(asked, [1, 2]);
   assert.ok(t.hasText(ui, "已选 6 封（其中 3 封在其他页）"), "两页 6 封应全部选中");
   console.log("选中全部筛选结果（分页拉取）：通过");
 }
@@ -121,7 +121,7 @@ const page2 = [message("d"), message("e"), message("f", { flags: "\\Seen" })];
 // 4) 上限：达到 2000 封要明说「已选中前 N 封」，不静默少选。
 {
   const many = Array.from({ length: bulk.SELECT_ALL_CAP + 50 }, (_, i) => message("m" + i, { accountId: "acc" }));
-  const fetchAll = () => ({ items: many, hasMore: true, nextCursor: "next" });
+  const fetchAll = () => ({ items: many, hasMore: true });
   const t = harness();
   let ui = t.render({ items: page1, scope: "cap", fetchAll });
   t.btn(ui, "选择邮件").onClick(); ui = t.render({ items: page1, scope: "cap", fetchAll });

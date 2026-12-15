@@ -1,7 +1,11 @@
 # 开发者工具插件 CHANGELOG
 
-> 包名：`dsh-workbench-devtools`；当前版本：0.7.0（以 `package.json` 为准）。
+> 包名：`dsh-workbench-devtools`；当前版本：0.7.1（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.7.1 — 2026-12-15
+
+- 客户端注册判断改用共享探针的 `loadedOnly` 模式，避免宿主目录未加载时跳过 `registerAddon`。
 
 ## 0.7.0 — 2026-12-14
 

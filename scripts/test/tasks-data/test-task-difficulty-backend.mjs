@@ -36,8 +36,8 @@ try {
   const replay = await create({ dedupeKey: 'estimated', description: 'replay' }); assert.ok(replay.deduped); assert.ok(!replay.notices);
   const missingReplay = await create({ dedupeKey: 'missing', description: 'replay' }); assert.deepEqual(missingReplay.notices, [notice]);
   const missing = await call('tasks.list', { tableId, difficultyMissing: true, pageSize: 2 });
-  assert.equal(missing.total, 6); assert.equal(missing.returned, 2); assert.equal(missing.filter.difficultyMissing, true);
-  assert.ok(missing.records.every(t => t.difficulty == null || t.difficulty === 0));
+  assert.equal(missing.total, 6); assert.equal(missing.items.length, 2); assert.equal(missing.filter.difficultyMissing, true);
+  assert.ok(missing.items.every(t => t.difficulty == null || t.difficulty === 0));
   assert.equal((await call('tasks.list', { tableId, difficultyMissing: false })).total, 8);
   assert.equal((await call('tasks.list', { tableId, difficultyMissing: true, status: 'done' })).total, 1);
   const exported = await call('tasks.export', { tableId, difficultyMissing: true }); assert.equal(exported.count, 6);
@@ -65,7 +65,7 @@ try {
   assert.equal(restartedUnset.count, 5, 'statistics include unset restarted tasks');
   const allUnset = await call('tasks.list', { difficultyMissing: true });
   assert.equal(allUnset.total, restartedUnset.count, 'statistics drilldown and list share the same scope');
-  assert.ok(allUnset.records.some(t => t.id === restarted.id));
+  assert.ok(allUnset.items.some(t => t.id === restarted.id));
   assert.equal((await call('tasks.list', { statuses: [0, 1, 2, 4], difficultyMissing: true })).total, restartedUnset.count - 1, 'excluding status 3 drops the restarted task');
   const caps = await call('tasks.capabilities'); assert.ok(caps.guidance.includes(DIFFICULTY_GUIDANCE));
   // Capture the registered contracts directly, independent of host help formatting.

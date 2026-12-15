@@ -343,11 +343,11 @@ try {
   db.exec("DELETE FROM task; DELETE FROM storage; DELETE FROM tag_mapping WHERE item_type = 'storage';");
   db.close();
   const empty = await host.invoke("tasks.list", {}, "agent");
-  if (empty.result.records.some((t) => t.id === taskId)) throw new Error("task should be gone after delete");
+  if (empty.result.items.some((t) => t.id === taskId)) throw new Error("task should be gone after delete");
   const restored = await call("POST", "/workbench/api/backup/import", exported.body);
   if (restored.status !== 200) throw new Error("restore import failed");
   const restoredList = await host.invoke("tasks.list", {}, "agent");
-  if (!restoredList.result.records.some((t) => t.id === taskId)) throw new Error("task was not restored");
+  if (!restoredList.result.items.some((t) => t.id === taskId)) throw new Error("task was not restored");
   const checkDb = new DatabaseSync(join(home, "workbench.db"));
   const noDepTable = !checkDb.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='task_dep'").get();
   const restoredColumns = checkDb.prepare("PRAGMA table_info(task)").all();
@@ -396,7 +396,7 @@ try {
   if (!String(taskResult.message || "").includes("taskDeps 已忽略")) throw new Error("taskDeps notice missing: " + JSON.stringify(depsReport));
   console.log("legacy taskDeps ignored with notice ok");
   const restoredInventory = await host.invoke("storage.list", { text: "备份验收物品" }, "agent");
-  if (!restoredInventory.result.records.some(r => r.id === inventoryId && r.stock === "1~2")) throw new Error("storage record was not restored");
+  if (!restoredInventory.result.items.some(r => r.id === inventoryId && r.stock === "1~2")) throw new Error("storage record was not restored");
   const restoredDb = new DatabaseSync(join(home, "workbench.db"));
   const inventoryMappings = restoredDb.prepare("SELECT COUNT(*) AS n FROM tag_mapping WHERE item_type = 'storage' AND item_id = ? AND deleted_at IS NULL").get(inventoryId);
   restoredDb.close();
@@ -498,7 +498,7 @@ try {
   console.log("incompatible guard ok:", incompatible.status);
 
   const siteList = await host.invoke("sites.list", {}, "agent");
-  if (!siteList.result.records.some((s) => s.id === site.result.site.id)) throw new Error("site not listed");
+  if (!siteList.result.items.some((s) => s.id === site.result.site.id)) throw new Error("site not listed");
   console.log("BACKUP TEST PASS", { modules: manifest.modules.length, home });
 } finally {
   for (const fn of cleanups.reverse()) { try { fn(); } catch {} }

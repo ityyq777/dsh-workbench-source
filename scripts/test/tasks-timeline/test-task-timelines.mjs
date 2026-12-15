@@ -13,7 +13,7 @@ const members=(key,args={})=>call('tasks.timeline',{timelineKey:key,...args});
 const totalChanges=()=>db.prepare('SELECT total_changes() n').get().n;
 try {
   db.exec("INSERT INTO task_node(id,name,type,parent_id,path,created_at,updated_at) VALUES('line-table','Lines','1','1','/1/',0,0)");
-  assert.deepEqual(list(),{records:[],total:0,current:1,size:20});
+  assert.deepEqual(list(),{items:[],total:0,pageNumber:1,pageSize:20,hasMore:false});
   for(const [id,title] of [['alpha','Alpha %_'],['beta','Beta']]) call('taskTimelines.create',{id,title});
   const a=create({source:1,timelineId:'alpha',title:'Alpha %_'}), b=create({source:1,timelineId:'beta',title:'Beta'});
   assert.equal(list().total,0,'singletons hidden');
@@ -24,7 +24,7 @@ try {
   const replacement=create({source:2,restartKey:retired.id,title:'Replacement'});
   const deleted=create({source:1,timelineKey:a.timelineKey,title:'Deleted'});
   call('tasks.delete',{id:deleted.id});
-  let line=list().records[0];
+  let line=list().items[0];
   assert.equal(line.timelineKey,a.timelineKey);
   assert.equal(line.title,'Alpha %_','entity title is authoritative');
   assert.equal(line.taskCount,4); assert.equal(line.openCount,2); assert.equal(line.doneCount,1);
@@ -42,20 +42,20 @@ try {
   assert.equal(list({titleKey:'é'}).total,0,'ASCII-only case folding');
   assert.equal(list({titleKey:'%x'}).total,0,'percent is literal');
   assert.equal(list({titleKey:''}).total,1,'clear restores unfiltered list');
-  assert.equal(list({titleKey:'独有专名'}).records[0].timelineKey,a.timelineKey,'sort unchanged');
+  assert.equal(list({titleKey:'独有专名'}).items[0].timelineKey,a.timelineKey,'sort unchanged');
   let queries=0;
   const wrapped={prepare(sql){queries++;assert.match(sql,/GROUP BY timeline_id/);return db.prepare(sql);}};
   assert.equal(timelines(wrapped,{}).total,1); assert.equal(queries,1,'single SQL, no per-line query');
   const before=totalChanges(); list(); assert.equal(totalChanges(),before,'read only');
   for(let i=0;i<23;i++) {call('taskTimelines.create',{id:'single-'+i,title:'Singleton '+i});create({source:1,timelineId:'single-'+i,title:'Singleton '+i});}
   const first=list({includeSingletons:true}), second=list({includeSingletons:true,pageNumber:2});
-  assert.equal(first.records.length,20); assert.equal(first.total,25); assert.equal(second.total,25); assert.equal(second.records.length,5);
-  assert.equal(new Set([...first.records,...second.records].map(r=>r.timelineKey)).size,25,'stable tie-breaker across pages');
-  const beyond=list({includeSingletons:true,pageNumber:100}); assert.equal(beyond.total,25); assert.deepEqual(beyond.records,[]);
-  assert.deepEqual(list({titleKey:'no matches',pageNumber:100}),{records:[],total:0,current:100,size:20});
+  assert.equal(first.items.length,20); assert.equal(first.total,25); assert.equal(second.total,25); assert.equal(second.items.length,5);
+  assert.equal(new Set([...first.items,...second.items].map(r=>r.timelineKey)).size,25,'stable tie-breaker across pages');
+  const beyond=list({includeSingletons:true,pageNumber:100}); assert.equal(beyond.total,25); assert.deepEqual(beyond.items,[]);
+  assert.deepEqual(list({titleKey:'no matches',pageNumber:100}),{items:[],total:0,pageNumber:100,pageSize:20,hasMore:false});
   const all=members(a.timelineKey), page=members(a.timelineKey,{pageNumber:2,pageSize:2});
-  assert.equal(page.total,all.length); assert.deepEqual(page.records,all.slice(2,4));
-  assert.deepEqual(members(a.timelineKey,{pageNumber:100}).records,[]);
+  assert.equal(page.total,all.length); assert.deepEqual(page.items,all.slice(2,4));
+  assert.deepEqual(members(a.timelineKey,{pageNumber:100}).items,[]);
   // More than the old tasks.list maximum: whole-line merge must not miss members.
   for(let i=0;i<510;i++) create({source:1,timelineKey:b.timelineKey,title:'Beta member '+i});
   const bRetired=create({source:1,timelineKey:b.timelineKey,title:'Old beta',status:1,shutdownDate:'2024-01-02'});
@@ -74,7 +74,7 @@ try {
   const result=call('tasks.timelineRefactor',input);
   assert.equal(result.updated,preview.wouldUpdate); assert.equal(result.total,preview.total);
   assert.equal(members(a.timelineKey).length,preview.total); assert.deepEqual(members(b.timelineKey),[]);
-  assert.equal(list({titleKey:'Alpha'}).records[0].taskCount,preview.total);
+  assert.equal(list({titleKey:'Alpha'}).items[0].taskCount,preview.total);
   assert.equal(db.prepare('SELECT timeline_key FROM task WHERE id=?').get(retired.id).timeline_key,a.timelineKey);
   assert.equal(db.prepare('SELECT timeline_key FROM task WHERE id=?').get(bRetired.id).timeline_key,b.timelineKey,'retired source row is not moved');
   assert.equal(db.prepare('SELECT timeline_key FROM task WHERE id=?').get(bReplacement.id).timeline_key,null,'deleted source detached');

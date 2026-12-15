@@ -111,7 +111,7 @@ function loadWindow(api, force) {
   var my = ++seq;
   bus.set({ list: { loading: true, error: st.list.error, items: st.list.items } });
   common
-    .call(api, "calendar.eventsBetween", { from: range.from, to: range.to, limit: 500 })
+    .call(api, "calendar.eventsBetween", { from: range.from, to: range.to, pageSize: 500 })
     .then(function (res) {
       if (my !== seq) return;
       bus.set({

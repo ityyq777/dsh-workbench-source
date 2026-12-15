@@ -1915,9 +1915,9 @@ var require_narrow = __commonJS({
     module2.exports = function StatsNarrow(props) {
       var h = props.h, React = props.React, api = props.api, lang = props.lang || "zh";
       var st = S.useQuery(React, api, "connector.stats", {});
-      var runQ = S.useQuery(React, api, "connector.runList", { limit: 100 });
+      var runQ = S.useQuery(React, api, "connector.runList", { pageSize: 100 });
       var srcQ = S.useQuery(React, api, "connector.sourceList", {});
-      var srcList = srcQ.data && srcQ.data.sources || [];
+      var srcList = srcQ.data && srcQ.data.items || [];
       var ps = S.panelsOf(api, "stats");
       var tick = React.useState(0);
       React.useEffect(function() {
@@ -1931,7 +1931,7 @@ var require_narrow = __commonJS({
         return charts.makeCharts("wbc");
       }, []);
       var d = st.data || {};
-      var runs = P.runsSorted(runQ.data && runQ.data.runs || []).slice().reverse();
+      var runs = P.runsSorted(runQ.data && runQ.data.items || []).slice().reverse();
       var now = Date.now();
       var trend = [];
       for (var i = 6; i >= 0; i--) {
@@ -2294,7 +2294,7 @@ var require_sources = __commonJS({
       var h = props.h, api = props.api, React2 = props.React, lang = props.lang || "zh";
       var s = C.useLoad(React2, api, "connector.sourceList", {}, []);
       var drvS = React2.useState([]), secS = React2.useState([]);
-      var rows = s.data && s.data.sources || [];
+      var rows = s.data && s.data.items || [];
       var formS = React2.useState(null), busyS = React2.useState(false), msgS = React2.useState(""), bindS = React2.useState({});
       React2.useEffect(function() {
         C.call(api, "connector.driverList").then(function(r) {
@@ -2599,10 +2599,10 @@ var require_source_panels = __commonJS({
     ];
     function SourceRunsPanel(props) {
       var h = props.h, React = props.React, api = props.api;
-      var q = S.useQuery(React, api, "connector.runList", { limit: 50 });
+      var q = S.useQuery(React, api, "connector.runList", { pageSize: 50 });
       if (q.loading && !q.hasData) return h(P.LoadingState, { h, React, lang: props.lang });
       if (q.error && !q.hasData) return h(P.ErrorState, { h, React, error: q.error, onRetry: q.refresh });
-      var runs = P.runsSorted(q.data && q.data.runs || []).filter(function(r) {
+      var runs = P.runsSorted(q.data && q.data.items || []).filter(function(r) {
         return r.sourceId === props.sourceId;
       });
       if (!runs.length) {
@@ -2774,7 +2774,7 @@ var require_mid = __commonJS({
       var pair = S.useViewState(React, api, "sources", { status: "all", q: "", selected: "", scroll: 0 });
       var vs = pair[0], patch = pair[1];
       var q = S.useQuery(React, api, "connector.sourceList", { q: vs.q });
-      var runQ = S.useQuery(React, api, "connector.runList", { limit: 50 });
+      var runQ = S.useQuery(React, api, "connector.runList", { pageSize: 50 });
       S.useQuery(React, api, "connector.driverList", {});
       S.useQuery(React, api, "vault.secretList", {});
       var ps = S.panelsOf(api, "sources");
@@ -2802,11 +2802,11 @@ var require_mid = __commonJS({
         lang,
         confirmS
       });
-      var all = q.data && q.data.sources || [];
+      var all = q.data && q.data.items || [];
       var rows = P.sortSources(all);
       var visible = P.filterSources(rows, { status: vs.status });
       var sum = P.summarize(rows);
-      var latestRuns = runQ.data && runQ.data.runs || [];
+      var latestRuns = runQ.data && runQ.data.items || [];
       var selected = visible.filter(function(x) {
         return x.id === vs.selected;
       })[0] || null;
@@ -2993,7 +2993,7 @@ var require_compact = __commonJS({
       var pair = S.useViewState(React, api, "sources", { status: "all", q: "", expanded: "", scroll: 0 });
       var vs = pair[0], patch = pair[1];
       var q = S.useQuery(React, api, "connector.sourceList", { q: vs.q });
-      var runQ = S.useQuery(React, api, "connector.runList", { limit: 50 });
+      var runQ = S.useQuery(React, api, "connector.runList", { pageSize: 50 });
       S.useQuery(React, api, "connector.driverList", {});
       S.useQuery(React, api, "vault.secretList", {});
       var ps = S.panelsOf(api, "sources");
@@ -3020,11 +3020,11 @@ var require_compact = __commonJS({
         lang,
         confirmS
       });
-      var all = q.data && q.data.sources || [];
+      var all = q.data && q.data.items || [];
       var rows = P.sortSources(all);
       var visible = P.filterSources(rows, { status: vs.status });
       var sum = P.summarize(rows);
-      var latestRuns = runQ.data && runQ.data.runs || [];
+      var latestRuns = runQ.data && runQ.data.items || [];
       function runOne(src) {
         S.runSource(api, src).catch(function() {
         });
@@ -3153,7 +3153,7 @@ var require_narrow2 = __commonJS({
       var pair = S.useViewState(React, api, "sources", { status: "all", q: "", expanded: "", scroll: 0 });
       var vs = pair[0], patch = pair[1];
       var q = S.useQuery(React, api, "connector.sourceList", { q: vs.q });
-      var runQ = S.useQuery(React, api, "connector.runList", { limit: 50 });
+      var runQ = S.useQuery(React, api, "connector.runList", { pageSize: 50 });
       S.useQuery(React, api, "connector.driverList", {});
       S.useQuery(React, api, "vault.secretList", {});
       var ps = S.panelsOf(api, "sources");
@@ -3181,11 +3181,11 @@ var require_narrow2 = __commonJS({
         lang,
         confirmS
       });
-      var all = q.data && q.data.sources || [];
+      var all = q.data && q.data.items || [];
       var rows = P.sortSources(all);
       var visible = P.filterSources(rows, { status: vs.status });
       var sum = P.summarize(rows);
-      var latestRuns = runQ.data && runQ.data.runs || [];
+      var latestRuns = runQ.data && runQ.data.items || [];
       function runOne(src) {
         S.runSource(api, src).catch(function() {
         });
@@ -3337,7 +3337,7 @@ var require_mid2 = __commonJS({
       var h = props.h, React = props.React, api = props.api, lang = props.lang || "zh";
       var pair = S.useViewState(React, api, "items", { source: "", status: "", days: "0", q: "", selected: "" });
       var vs = pair[0], patch = pair[1];
-      var args = { q: vs.q, limit: 100 };
+      var args = { q: vs.q, pageSize: 100 };
       if (vs.source) args.sourceId = vs.source;
       var q = S.useQuery(React, api, "connector.itemList", args);
       var srcQ = S.useQuery(React, api, "connector.sourceList", {});
@@ -3350,7 +3350,7 @@ var require_mid2 = __commonJS({
           });
         });
       }, [ps]);
-      var sources = srcQ.data && srcQ.data.sources || [];
+      var sources = srcQ.data && srcQ.data.items || [];
       var all = q.data && q.data.items || [];
       var rows = all.filter(function(it) {
         if (vs.status && P.itemTone(it) !== vs.status) return false;
@@ -3510,7 +3510,7 @@ var require_frame = __commonJS({
       var h = props.h, React = props.React, api = props.api, lang = props.lang || "zh";
       var pair = S.useViewState(React, api, "items", { source: "", status: "", days: "0", q: "" });
       var vs = pair[0], patch = pair[1];
-      var args = { q: vs.q, limit: 100 };
+      var args = { q: vs.q, pageSize: 100 };
       if (vs.source) args.sourceId = vs.source;
       var q = S.useQuery(React, api, "connector.itemList", args);
       var srcQ = S.useQuery(React, api, "connector.sourceList", {});
@@ -3523,7 +3523,7 @@ var require_frame = __commonJS({
           });
         });
       }, [ps]);
-      var sources = srcQ.data && srcQ.data.sources || [];
+      var sources = srcQ.data && srcQ.data.items || [];
       var all = q.data && q.data.items || [];
       var rows = all.filter(function(it) {
         if (vs.status && P.itemTone(it) !== vs.status) return false;
@@ -3694,7 +3694,7 @@ var require_mid3 = __commonJS({
       var h = props.h, React = props.React, api = props.api, lang = props.lang || "zh";
       var pair = S.useViewState(React, api, "runs", { status: "", source: "", open: "", detail: "" });
       var vs = pair[0], patch = pair[1];
-      var q = S.useQuery(React, api, "connector.runList", { limit: 100 });
+      var q = S.useQuery(React, api, "connector.runList", { pageSize: 100 });
       var srcQ = S.useQuery(React, api, "connector.sourceList", {});
       var ps = S.panelsOf(api, "runs");
       var tick = React.useState(0);
@@ -3705,8 +3705,8 @@ var require_mid3 = __commonJS({
           });
         });
       }, [ps]);
-      var sources = srcQ.data && srcQ.data.sources || [];
-      var all = P.runsSorted(q.data && q.data.runs || []);
+      var sources = srcQ.data && srcQ.data.items || [];
+      var all = P.runsSorted(q.data && q.data.items || []);
       var rows = all.filter(function(r) {
         if (vs.status && P.runTone(r.status) !== vs.status) return false;
         if (vs.source && r.sourceId !== vs.source) return false;
@@ -3870,7 +3870,7 @@ var require_compact3 = __commonJS({
       var h = props.h, React = props.React, api = props.api, lang = props.lang || "zh";
       var pair = S.useViewState(React, api, "runs", { status: "", source: "", open: "", detail: "" });
       var vs = pair[0], patch = pair[1];
-      var q = S.useQuery(React, api, "connector.runList", { limit: 100 });
+      var q = S.useQuery(React, api, "connector.runList", { pageSize: 100 });
       var srcQ = S.useQuery(React, api, "connector.sourceList", {});
       var ps = S.panelsOf(api, "runs");
       var tick = React.useState(0);
@@ -3881,8 +3881,8 @@ var require_compact3 = __commonJS({
           });
         });
       }, [ps]);
-      var sources = srcQ.data && srcQ.data.sources || [];
-      var all = P.runsSorted(q.data && q.data.runs || []);
+      var sources = srcQ.data && srcQ.data.items || [];
+      var all = P.runsSorted(q.data && q.data.items || []);
       var rows = all.filter(function(r) {
         if (vs.status && P.runTone(r.status) !== vs.status) return false;
         if (vs.source && r.sourceId !== vs.source) return false;
@@ -4041,7 +4041,7 @@ var require_narrow4 = __commonJS({
       var h = props.h, React = props.React, api = props.api, lang = props.lang || "zh";
       var pair = S.useViewState(React, api, "runs", { status: "", source: "", open: "", detail: "" });
       var vs = pair[0], patch = pair[1];
-      var q = S.useQuery(React, api, "connector.runList", { limit: 100 });
+      var q = S.useQuery(React, api, "connector.runList", { pageSize: 100 });
       var srcQ = S.useQuery(React, api, "connector.sourceList", {});
       var ps = S.panelsOf(api, "runs");
       var tick = React.useState(0);
@@ -4052,8 +4052,8 @@ var require_narrow4 = __commonJS({
           });
         });
       }, [ps]);
-      var sources = srcQ.data && srcQ.data.sources || [];
-      var all = P.runsSorted(q.data && q.data.runs || []);
+      var sources = srcQ.data && srcQ.data.items || [];
+      var all = P.runsSorted(q.data && q.data.items || []);
       var rows = all.filter(function(r) {
         if (vs.status && P.runTone(r.status) !== vs.status) return false;
         if (vs.source && r.sourceId !== vs.source) return false;
@@ -4238,7 +4238,7 @@ var require_narrow5 = __commonJS({
       var confirmS = React.useState(null);
       var busyS = React.useState(false);
       var d = st.data || {}, vault = vaultQ.data || {};
-      var sources = srcQ.data && srcQ.data.sources || [];
+      var sources = srcQ.data && srcQ.data.items || [];
       function doDelete() {
         var src = confirmS[0];
         if (!src) return;
@@ -4431,10 +4431,10 @@ var require_items = __commonJS({
     module2.exports = function ItemsView(props) {
       var h = props.h, api = props.api, React = props.React, lang = props.lang || "zh";
       var qS = React.useState(""), srcS = React.useState(""), selS = React.useState(null);
-      var s = C.useLoad(React, api, "connector.itemList", { q: qS[0], sourceId: srcS[0], limit: 100 }, [qS[0], srcS[0]]);
+      var s = C.useLoad(React, api, "connector.itemList", { q: qS[0], sourceId: srcS[0], pageSize: 100 }, [qS[0], srcS[0]]);
       var srcs = C.useLoad(React, api, "connector.sourceList", {}, []);
       var list = s.data && s.data.items || [];
-      var sources = srcs.data && srcs.data.sources || [];
+      var sources = srcs.data && srcs.data.items || [];
       return h(
         "div",
         { className: "wbc-wrap" },
@@ -4479,8 +4479,8 @@ var require_runs = __commonJS({
     var C = require_common();
     module2.exports = function RunsView(props) {
       var h = props.h, api = props.api, React = props.React, lang = props.lang || "zh";
-      var s = C.useLoad(React, api, "connector.runList", { limit: 50 }, []);
-      var rows = s.data && s.data.runs || [];
+      var s = C.useLoad(React, api, "connector.runList", { pageSize: 50 }, []);
+      var rows = s.data && s.data.items || [];
       return h(
         "div",
         { className: "wbc-wrap" },
@@ -4611,7 +4611,7 @@ var GLYPHS = require_icons2().ICONS;
   ensureStyles();
   host.registerAddon({
     id: "wb-addon-connector",
-    version: "0.3.2",
+    version: "0.4.0",
     icon: GLYPHS["rss"],
     views: [
       {

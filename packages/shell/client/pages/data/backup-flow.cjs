@@ -81,7 +81,7 @@ function BackupFlow(props) {
   function runExport() {
     if (!chosenRefs.length) { patch({ msg: { kind: "error", text: t("backup_export_pick_tables") } }); return; }
     patch({ busy: true, msg: null });
-    var url = "/workbench/api/backup/export?tables=" + chosenRefs.map(encodeURIComponent).join(",") + "&format=" + encodeURIComponent(state.format);
+    var url = require("../../shared/api-base.cjs").API_BASE + "/backup/export?tables=" + chosenRefs.map(encodeURIComponent).join(",") + "&format=" + encodeURIComponent(state.format);
     fetch(url).then(function (r) {
       if (!r.ok) {
         return r.json().catch(function () { return {}; }).then(function (j) {
@@ -116,7 +116,7 @@ function BackupFlow(props) {
     patch({ busy: true, msg: null });
     var policyMap = {};
     tables.forEach(function (item) { policyMap[item.ref] = POLICY; });
-    fetch("/workbench/api/backup/import", {
+    fetch(require("../../shared/api-base.cjs").API_BASE + "/backup/import", {
       method: "POST",
       headers: { "content-type": "application/zip", "x-wb-backup-policy": JSON.stringify(policyMap) },
       body: state.file,

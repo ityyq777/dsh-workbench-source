@@ -249,9 +249,9 @@ function RefsPanel(props) {
     store.fetchRefs(row.id, { pageNumber: page, pageSize: 20, itemType: itemType }).then(function (data) {
       setView({
         page: page, itemType: itemType,
-        rows: Array.isArray(data.records) ? data.records : [],
+        rows: Array.isArray(data.items) ? data.items : [],
         total: Number(data.total || 0),
-        pages: Number(data.pages || 0),
+        pages: Math.max(1, Math.ceil(Number(data.total || 0) / 20)),
         counts: Array.isArray(data.counts) ? data.counts : [],
         loading: false,
         error: data.error || "",

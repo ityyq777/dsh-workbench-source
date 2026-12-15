@@ -28,6 +28,21 @@
 6. **能力清单（capabilities）要跟着走**。新增记录域或桌面卡片时，
    `records[].primaryAction` 必须指向真实存在的 action，`warnings` 必须为空。
 
+### 列表分页契约
+
+所有面向 agent 的列表 action 只认一套分页参数，契约定义在 `packages/sdk/src/data.ts`
+的 `ListQuery` / `ListResult<T>`：
+
+- 入参只有 `pageNumber`（从 1 开始）与 `pageSize`，不再出现 `limit`、`offset`、`page`
+  或列表游标。分页默认值与上限由各域自己声明，但字段名不能变。
+- 出参必须带 `items`、`total`、`pageNumber`、`pageSize`、`hasMore`。`records`、`tags`、
+  `tables` 这类旧字段可以保留给现有界面读，但只能作为兼容别名，不能再作为 agent 的规范字段。
+- 后端用 `packages/addons/lib/backend/list-page.js` 的 `normalizeListQuery` / `listResult`
+  归一化参数与出参，不要在各域重写夹取逻辑。
+- `cursor` 只保留给同步语义（如邮件 IMAP 的 `beforeUid` / `uidValidity`），不能用于列表翻页。
+- 新增或修改列表 action 时同步更新 `packages/sdk/src/data.ts` 的契约注释、本文件、
+  对应插件 CHANGELOG，并跑 `pnpm test:action-schema` 与相关域测试。
+
 ### 运行时入参校验（0.31.0 起）
 
 schema 不只是给 agent 看的说明书，现在由宿主在分发口执行。`packages/shell/src/actions/validate-args.ts`
@@ -206,4 +221,3 @@ pnpm test:native && pnpm test:tags && pnpm test:sites && pnpm test:action-valida
 整页报 `no schema api`；后来改为各插件注册 `<域>.actionSchema` 自证清单（多 10 份要同步的
 副本，装饰逻辑还会替插件补全漏列项）。2026-12 再收敛回「页面读注册表」：Action 页是宿主
 自己的页面，注册表就是唯一数据源，既不再依赖宿主 schema 路由，也不需要插件自证。
-

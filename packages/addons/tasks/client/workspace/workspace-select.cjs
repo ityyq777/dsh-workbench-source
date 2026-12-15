@@ -16,7 +16,7 @@ module.exports = function createWorkspaceSelect(React) {
       set(function (prev) { return Object.assign({}, prev, { loading: true, error: "" }); });
       api.call("taskWorkspaces.list", { pageSize: 100 }).then(function (r) {
         if (!r || !r.ok) { set({ list: [], loading: false, error: (r && r.error) || "list failed" }); return; }
-        set({ list: (r.result && r.result.records) || [], loading: false, error: "" });
+        set({ list: (r.result && r.result.items) || [], loading: false, error: "" });
       }, function (e) { set({ list: [], loading: false, error: (e && e.message) || "list failed" }); });
     }
     React.useEffect(reload, []);

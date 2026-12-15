@@ -1,6 +1,6 @@
 import type { DomainDef } from "./domain-def.js";
 import type { ActionOrigin, DomainViewDecl, DomainViewTitle, HostEventPublisher } from "./views.js";
-import type { SearchProvider } from "./capabilities.js";
+import type { DomainCapabilities, SearchProvider } from "./capabilities.js";
 import type { DomainTableDecl } from "./domain-tables.js";
 import type { SyncMode } from "./data.js";
 
@@ -12,7 +12,8 @@ export interface WorkbenchHost {
   bindMessageRole(sessionId: string, messageId: string, roleId: string): () => void;
   /** 注册业务域；重复 id 会被拒绝。返回注销函数。 */
   registerDomain(def: DomainDef): () => void;
-  hasDomain(id: string): boolean;
+  /** 跨插件能力探测；传完整域 id，包 id→域 id 的映射由宿主负责 */
+  readonly caps: DomainCapabilities;
   /** 已注册业务域（给 HTTP / 客户端用） */
   listDomains(): DomainPublicInfo[];
   /** 以固定 plugin origin 执行一个 <namespace>.<action>；不接收 origin 参数。 */

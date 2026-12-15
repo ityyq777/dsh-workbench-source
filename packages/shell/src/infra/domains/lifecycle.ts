@@ -259,8 +259,8 @@ export function createDomainLifecycle(deps: DomainLifecycleDeps) {
       // 外层是迁移守卫——破坏性 SQL 首次出现前留快照，事务内的 VACUUM INTO 改写为 serialize。
       db: migrationGuard.wrap(def.id, createGuardedDb(state.db, def, { audit, actor: "plugin" })),
       shellVersion: SHELL_VERSION,
-      hasDomain: (id: string) => domains.has(id),
-      hasAddon: (id: string) => domains.has(id),
+      // 包 id→域 id 的映射由宿主负责；插件只拿完整域 id 问 caps.has。
+      caps: { has: (id: string) => domains.has(id) },
       config: configCenter.api(def.id),
       // meta 句柄的 domain 在这里固化成完整包名：插件拿到句柄也改不了归属，跨域读写结构上不可能。
       meta: createMetaHandle(state.db, def.id),

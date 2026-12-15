@@ -42,7 +42,7 @@ function harness(props) {
   const prevQuery = Query.useQuery;
   const prevLoad = common.useLoad;
   // 与共享查询层同形：只有 refetch/invalidate（没有 refresh），刷新链路走它才不会假绿。
-  Query.useQuery = () => ({ refetch() {}, invalidate() {}, loading: false, data: { items, hasMore: false, nextCursor: null } });
+    Query.useQuery = () => ({ refetch() {}, invalidate() {}, loading: false, data: { items, hasMore: false } });
   common.useLoad = (_R, _api, name) => ({ refresh() {}, data: { items: name === "mail.mailboxList" ? [{ id: "INBOX", name: "INBOX" }] : [{ id: "a", name: "工作邮箱" }] } });
   const render = (shell) => {
     idx = 0;

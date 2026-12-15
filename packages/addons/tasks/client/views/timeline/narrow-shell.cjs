@@ -32,7 +32,7 @@ module.exports = function createTimelineNarrowShell(deps) {
     var searchS = React.useState(false), searching = searchS[0], setSearching = searchS[1];
     var singleS = React.useState(true), single = singleS[0], setSingle = singleS[1];
     var pageS = React.useState(1), page = pageS[0], setPage = pageS[1];
-    var dataS = React.useState({ records: [], total: 0 }), data = dataS[0], setData = dataS[1];
+    var dataS = React.useState({ items: [], total: 0 }), data = dataS[0], setData = dataS[1];
     var busyS = React.useState(true), busy = busyS[0], setBusy = busyS[1];
     var errS = React.useState(""), error = errS[0], setError = errS[1];
     var tickS = React.useState(0), tick = tickS[0], setTick = tickS[1];
@@ -46,7 +46,7 @@ module.exports = function createTimelineNarrowShell(deps) {
         .then(result)
         .then(function (r) {
           if (cancelled) return;
-          setData({ records: (r && r.records) || [], total: Number(r && r.total) || 0 });
+          setData({ items: (r && r.items) || [], total: Number(r && r.total) || 0 });
           setBusy(false);
         })
         .catch(function (e) { if (!cancelled) { setBusy(false); setError(String((e && e.message) || e)); } });
@@ -87,7 +87,7 @@ module.exports = function createTimelineNarrowShell(deps) {
         .catch(function (e) { setMemberErr(String((e && e.message) || e)); });
     }
 
-    var records = data.records;
+    var items = data.items;
     var lastPage = Math.max(1, Math.ceil(data.total / 20));
 
     return h("div", { className: "wbn-root wbn-timeline", "data-wb-layout": "narrow" },
@@ -98,7 +98,7 @@ module.exports = function createTimelineNarrowShell(deps) {
         }, h(Icon, { name: "search", size: 16 })),
         h("div", { className: "wbn-topbar-title" },
           h("strong", null, t.timelineTitle),
-          h("span", { className: "wbn-path" }, records.length + " / " + data.total)),
+          h("span", { className: "wbn-path" }, items.length + " / " + data.total)),
         h("button", { type: "button", className: "wbn-icon", "aria-label": t.refresh, onClick: function () { setTick(tick + 1); } }, h(Icon, { name: "refresh", size: 16 }))),
       searching ? h("div", { className: "wbn-searchbar" },
         h("input", {
@@ -113,9 +113,9 @@ module.exports = function createTimelineNarrowShell(deps) {
         h("div", { className: "wbn-screen" },
           h("div", { className: "wbn-scroll wbn-tl-list", "data-wb-region": "timeline-list" },
             error ? h("div", { className: "wbn-error", role: "alert" }, error) : null,
-            busy && !records.length ? h("div", { className: "wbn-hint" }, t.loading) : null,
-            !busy && !error && !records.length ? h("div", { className: "wbn-hint" }, t.timelineEmpty) : null,
-            records.map(function (item) {
+            busy && !items.length ? h("div", { className: "wbn-hint" }, t.loading) : null,
+            !busy && !error && !items.length ? h("div", { className: "wbn-hint" }, t.timelineEmpty) : null,
+            items.map(function (item) {
               return h("button", {
                 key: item.timelineKey, type: "button",
                 className: "wbn-card wbn-tl-row",

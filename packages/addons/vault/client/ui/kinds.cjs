@@ -17,6 +17,17 @@ var KIND_LABEL = {
   other: "其它",
 };
 
+var KIND_LABEL_EN = {
+  password: "Password",
+  account: "Account",
+  phone: "Phone",
+  id_card: "ID card",
+  token: "Token | Key",
+  app_password: "App password",
+  text: "Text",
+  other: "Other",
+};
+
 /** 一类一图：八种类型各自的语义图标，胶囊与筛选清单共用。 */
 var KIND_ICON = {
   password: "key-round",
@@ -131,6 +142,7 @@ function kindChecks(hh, selected, onToggle, label) {
 
 module.exports = {
   KIND_LABEL: KIND_LABEL,
+  KIND_LABEL_EN: KIND_LABEL_EN,
   KIND_ICON: KIND_ICON,
   CREATABLE_KINDS: CREATABLE_KINDS,
   KIND_ALIAS: KIND_ALIAS,

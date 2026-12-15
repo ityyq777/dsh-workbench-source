@@ -27,7 +27,7 @@ const api = {
   emit: function (event, data) { events.push({ event, data }); },
   action: function (name, def) { defs[name] = def; },
   tool: function () {},
-  hasAddon: function (id) { return id === "wb-addon-tags" && tagAddon; },
+  caps: { has: function (id) { return id === "wb-addon-tags" && tagAddon; } },
 };
 function hostCall(name, args) {
   const def = defs[name];
@@ -54,7 +54,7 @@ vaultDomain.setup({
   tool: function () {},
   now: function () { return Date.now(); },
   call: hostCall,
-  hasAddon: function () { return false; },
+  caps: { has: function () { return false; } },
 });
 
 function call(name, args) {
@@ -92,7 +92,7 @@ assert(r.site.dirs.length === 1 && r.site.dirs[0].path.length === 2, "dirs path"
 assert(r.site.tags.length === 1 && r.site.tags[0].name === "工作", "tags attached");
 
 r = call("sites.list", { nodeId: 0, pageNumber: 1, pageSize: 16 });
-assert(r.total === 1 && r.records.length === 1, "list root");
+assert(r.total === 1 && r.items.length === 1, "list root");
 r = call("sites.list", { nodeId: workId });
 assert(r.total === 0, "list parent excludes child sites (direct association)");
 r = call("sites.list", { nodeId: backendId });
@@ -154,9 +154,9 @@ assert(siteRow && siteRow.deleted_at, "site soft deleted");
 
 // 标签搜索
 r = call("siteTags.search", { text: "工" });
-assert(r.total === 1 && r.records[0].name === "工作", "siteTags.search");
+assert(r.total === 1 && r.items[0].name === "工作", "siteTags.search");
 r = call("siteTags.byIds", { ids: ["tag-work", "tag-life"] });
-assert(r.records.length === 2, "siteTags.byIds");
+assert(r.items.length === 2, "siteTags.byIds");
 
 // 标签子插件卸载后：能力关闭、列表不再返回标签、表单传入的 tagIds 被忽略
 r = call("sites.capabilities");
@@ -197,7 +197,7 @@ r = call("sites.create", { siteName: "分组站点B", dirIds: [lifeId] });
 const accSiteB = r.site.id;
 
 r = call("sites.list", { text: "分组站点A" });
-assert(r.records[0].accountCount === undefined, "list no longer reports accountCount");
+assert(r.items[0].accountCount === undefined, "list no longer reports accountCount");
 
 let accErr = null;
 try { await call("sites.vaultGroups", {}); } catch (e) { accErr = e; }

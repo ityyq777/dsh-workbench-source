@@ -1766,7 +1766,7 @@ var require_store2 = __commonJS({
       var range = fetchRange(want);
       var my = ++seq;
       bus.set({ list: { loading: true, error: st.list.error, items: st.list.items } });
-      common.call(api, "calendar.eventsBetween", { from: range.from, to: range.to, limit: 500 }).then(function(res) {
+      common.call(api, "calendar.eventsBetween", { from: range.from, to: range.to, pageSize: 500 }).then(function(res) {
         if (my !== seq) return;
         bus.set({
           list: { loading: false, error: "", items: res && res.items || [] },
@@ -4171,7 +4171,7 @@ var GLYPHS = require_icons2().ICONS;
   var ConfigNarrow = withProps(require_narrow3(), "设置");
   host.registerAddon({
     id: "wb-addon-calendar",
-    version: "0.2.2",
+    version: "0.3.0",
     icon: GLYPHS["calendar-days"],
     views: [
       {

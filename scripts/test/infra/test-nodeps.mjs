@@ -96,16 +96,16 @@ async function runMode() {
     assert(bulk.result.updated === 1 && (bulk.result.notices || []).length === 1, "批量更新未降级");
 
     const byTags = await call("tasks.list", { tags: ["工作"] });
-    assert(byTags.result.records.length === 0 && (byTags.result.notices || []).length === 1, "按标签筛选未降级为空结果");
+    assert(byTags.result.items.length === 0 && (byTags.result.notices || []).length === 1, "按标签筛选未降级为空结果");
     const byIds = await call("tasks.list", { tagIds: ["t1"] });
-    assert(byIds.result.records.length === 0 && (byIds.result.notices || []).length === 1, "tagIds 过滤未降级");
+    assert(byIds.result.items.length === 0 && (byIds.result.notices || []).length === 1, "tagIds 过滤未降级");
 
     const group = await call("tasks.stats", { groupBy: "tag" });
     assert(group.result.available === false && (group.result.groups || []).length === 0, "groupBy=tag 未降级");
     assert((await call("tasks.tags", {})).result.available === false, "tasks.tags 应 available=false");
 
     const listed = await call("tasks.list", {});
-    assert(listed.result.records.length >= 1 && !listed.result.notices, "不传标签参数时 tasks.list 应正常返回且无 notice");
+    assert(listed.result.items.length >= 1 && !listed.result.notices, "不传标签参数时 tasks.list 应正常返回且无 notice");
     // 插件数据页已下线（数据浏览走宿主统一「数据」页），独立模式下也不该冒出来。
     await expectError("tasks.dataTables", {}, "没有业务插件注册 action");
   } else if (mode === "storage") {
@@ -123,7 +123,7 @@ async function runMode() {
     assert((await call("storage.list")).result.total === 0, "软删物品仍出现在列表");
   } else {
     const empty = await call("sites.list", {});
-    assert(Array.isArray(empty.result.records), "不传标签时 sites.list 应正常返回");
+    assert(Array.isArray(empty.result.items), "不传标签时 sites.list 应正常返回");
 
     const dir = await call("siteNodes.create", { parentId: 0, name: "无标签域目录" });
     assert(dir.result.node && dir.result.node.id, "siteNodes.create 应当正常");

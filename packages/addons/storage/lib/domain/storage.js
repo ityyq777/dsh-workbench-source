@@ -50,7 +50,8 @@ function list(api, args) {
   const rows = db
     .prepare("SELECT s.*" + sql + " ORDER BY s." + SORT[column] + " " + order + ",s.id ASC LIMIT ? OFFSET ?")
     .all(...params, size, page.pageable.offset);
-  return { ...page, records: rows.map((r) => rowStorage(api, r)) };
+  const records = rows.map((r) => rowStorage(api, r));
+  return { items: records, total, pageNumber: page.current, pageSize: size, hasMore: page.current < page.pages };
 }
 function save(api, args, origin, update) {
   const db = api.db,

@@ -14,7 +14,7 @@ module.exports = function SourcesCompact(props) {
   var pair = S.useViewState(React, api, "sources", { status: "all", q: "", expanded: "", scroll: 0 });
   var vs = pair[0], patch = pair[1];
   var q = S.useQuery(React, api, "connector.sourceList", { q: vs.q });
-  var runQ = S.useQuery(React, api, "connector.runList", { limit: 50 });
+  var runQ = S.useQuery(React, api, "connector.runList", { pageSize: 50 });
   S.useQuery(React, api, "connector.driverList", {});
   S.useQuery(React, api, "vault.secretList", {});
   var ps = S.panelsOf(api, "sources");
@@ -43,11 +43,11 @@ module.exports = function SourcesCompact(props) {
     confirmS: confirmS,
   });
 
-  var all = (q.data && q.data.sources) || [];
+  var all = (q.data && q.data.items) || [];
   var rows = P.sortSources(all);
   var visible = P.filterSources(rows, { status: vs.status });
   var sum = P.summarize(rows);
-  var latestRuns = (runQ.data && runQ.data.runs) || [];
+  var latestRuns = (runQ.data && runQ.data.items) || [];
 
   function runOne(src) {
     S.runSource(api, src).catch(function () {});

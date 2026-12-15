@@ -60,7 +60,7 @@ function listFlow(m, opts) {
       hasMore: m.hasMore,
       onLoadMore: function () { m.actions.more(); },
       moreLabel: m.loadingMore ? t.loading : t.more,
-      endLabel: m.records.length ? t.noMore : "",
+      endLabel: m.items.length ? t.noMore : "",
       skeletonCount: 3,
       renderItem: function (row) {
         if (!table[row.key]) return null;

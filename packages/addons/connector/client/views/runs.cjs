@@ -2,8 +2,8 @@
 var C = require("../ui/common.cjs");
 module.exports = function RunsView(props) {
   var h = props.h, api = props.api, React = props.React, lang = props.lang || "zh";
-  var s = C.useLoad(React, api, "connector.runList", { limit: 50 }, []);
-  var rows = (s.data && s.data.runs) || [];
+  var s = C.useLoad(React, api, "connector.runList", { pageSize: 50 }, []);
+  var rows = (s.data && s.data.items) || [];
   return h("div", { className: "wbc-wrap" },
     h("div", { className: "wbc-head" }, h("div", null, h("h2", { className: "wbc-title" }, "运行记录"), h("p", { className: "wbc-sub" }, "每次抓取/推送的计数与错误；失败会指数退避。")), h(C.Btn, { h: h, onClick: s.refresh }, "刷新")),
     s.error ? h(C.Notice, { h: h, kind: "error", text: s.error }) : null,

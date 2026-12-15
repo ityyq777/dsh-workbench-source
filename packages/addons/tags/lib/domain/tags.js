@@ -74,15 +74,15 @@ function listTags(db, args) {
   const groups = db.prepare(
     "SELECT COALESCE(group_name,'') AS g, COUNT(*) AS n FROM tag WHERE deleted_at IS NULL GROUP BY COALESCE(group_name,'') ORDER BY g",
   ).all();
+  const records = rows.map(function (row) {
+    return Object.assign(rowTag(row), { count: Number(row.mapping_count || 0) });
+  });
   return {
-    current: pageNumber,
-    size: pageSize,
+    items: records,
     total: total,
-    pages: total ? Math.ceil(total / pageSize) : 0,
-    pageable: true,
-    records: rows.map(function (row) {
-      return Object.assign(rowTag(row), { count: Number(row.mapping_count || 0) });
-    }),
+    pageNumber: pageNumber,
+    pageSize: pageSize,
+    hasMore: pageNumber * pageSize < total,
     // 分组口径随列表一起回：筛选面板与分区头都靠它，不用前端自己聚合当前页。
     groups: groups.map(function (row) {
       return { name: String(row.g || ""), count: Number(row.n || 0) };
@@ -173,10 +173,10 @@ function byIds(db, args) {
     const id = idOf(raw);
     if (id && clean.indexOf(id) < 0 && clean.length < 500) clean.push(id);
   }
-  if (!clean.length) return { records: [] };
+  if (!clean.length) return { items: [] };
   const marks = clean.map(function () { return "?"; }).join(",");
   const rows = db.prepare("SELECT * FROM tag WHERE deleted_at IS NULL AND id IN (" + marks + ") ORDER BY updated_at DESC").all(...clean);
-  return { records: rows.map(rowTag) };
+  return { items: rows.map(rowTag) };
 }
 
 function itemTypeArg(args) {
@@ -311,10 +311,10 @@ function tagsOfItems(db, args) {
 
 function renderList(result) {
   const r = result || {};
-  const records = Array.isArray(r.records) ? r.records : [];
-  if (!records.length) return "没有标签（共 0 个）";
-  const lines = ["标签：共 " + r.total + " 个，第 " + r.current + "/" + (r.pages || 1) + " 页"];
-  for (const t of records) {
+  const items = Array.isArray(r.items) ? r.items : [];
+  if (!items.length) return "没有标签（共 0 个）";
+  const lines = ["标签：共 " + r.total + " 个，第 " + r.pageNumber + "/" + (Math.ceil(r.total / r.pageSize) || 1) + " 页"];
+  for (const t of items) {
     lines.push("- " + t.name + " | id=" + t.id + " | 创建于 " + t.createTime);
   }
   return lines.join("\n");
@@ -511,8 +511,8 @@ export function registerTagActions(api) {
       return byIds(api.db, args);
     },
     render: function (r) {
-      const records = (r && r.records) || [];
-      return records.length ? records.map(function (t) { return t.name + "(" + t.id + ")"; }).join(", ") : "没有匹配的标签";
+      const items = (r && r.items) || [];
+      return items.length ? items.map(function (t) { return t.name + "(" + t.id + ")"; }).join(", ") : "没有匹配的标签";
     },
   });
 

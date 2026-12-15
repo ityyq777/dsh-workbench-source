@@ -9,7 +9,7 @@ setup({ db, addon: { version: 'test' }, log() {}, hasDomain: () => false, emit()
 const call = (name, args = {}) => actions.get(name).execute(args, { origin: 'agent' });
 const stats = (args = {}) => call('tasks.timelineStats', args);
 const line = (title) => call('taskTimelines.create', { title }).timeline.id;
-const tableId = () => call('tasks.capabilities', {}).tables[0].id;
+const tableId = () => call('tasks.capabilities', {}).items[0].id;
 const task = (title) => call('tasks.create', { title, tableId: tableId() }).id;
 const attach = (taskId, timelineId) => call('taskTimelines.attach', { taskId, timelineId });
 const sum = (rows, key) => rows.reduce((acc, row) => acc + row[key], 0);

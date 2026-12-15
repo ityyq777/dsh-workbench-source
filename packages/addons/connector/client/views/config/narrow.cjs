@@ -33,7 +33,7 @@ module.exports = function ConfigNarrow(props) {
   var confirmS = React.useState(null); // 待删除的来源
   var busyS = React.useState(false);
   var d = st.data || {}, vault = vaultQ.data || {};
-  var sources = (srcQ.data && srcQ.data.sources) || [];
+  var sources = (srcQ.data && srcQ.data.items) || [];
 
   function doDelete() {
     var src = confirmS[0];

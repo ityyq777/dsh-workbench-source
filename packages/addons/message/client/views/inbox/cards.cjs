@@ -156,7 +156,7 @@ function groupCard(m, group, opts) {
 /** 把记录折成「消息 / 组」两类行。搜索态不分组：用户要找的是某一条，组会把命中藏起来。 */
 function rowsOf(m, opts) {
   var options = opts || {};
-  var list = m.records.slice();
+  var list = m.items.slice();
   if (!options.group) {
     return list.map(function (rec) { return { kind: "msg", key: rec.id, rec: rec }; });
   }

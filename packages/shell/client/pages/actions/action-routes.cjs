@@ -15,7 +15,7 @@
 
 var HOST_DOMAIN = "wb-shell";
 var ADDON_PREFIX = "wb-addon-";
-var SCHEMA_PATH = "/workbench/api/schema";
+var SCHEMA_PATH = require("../../shared/api-base.cjs").API_BASE + "/schema";
 var SCHEMA_TTL = 60000;
 var SCHEMA_TIMEOUT = 3000;
 var FAILURE_COOLDOWN = 5000;

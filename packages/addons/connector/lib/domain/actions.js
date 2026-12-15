@@ -37,7 +37,11 @@ export function registerConnectorActions(api, connector) {
     description: "只读：列出来源定义、最近运行状态与投递开关；不返回 cursor/secret。",
     input: {
       type: "object",
-      properties: { q: { type: "string", description: "按名称/驱动过滤" } },
+      properties: {
+        q: { type: "string", description: "按名称/驱动过滤" },
+        pageNumber: { type: "number", description: "页码，从 1 开始，默认 1" },
+        pageSize: { type: "number", description: "每页条数，默认 50，上限 200" },
+      },
       additionalProperties: false,
     },
     execute: (args, ctx) => {
@@ -217,8 +221,8 @@ export function registerConnectorActions(api, connector) {
       properties: {
         sourceId: { type: "string" },
         q: { type: "string" },
-        limit: { type: "number", description: "默认 50，上限 200" },
-        offset: { type: "number" },
+        pageNumber: { type: "number", description: "页码，从 1 开始，默认 1" },
+        pageSize: { type: "number", description: "每页条数，默认 50，上限 200" },
       },
       additionalProperties: false,
     },
@@ -232,7 +236,11 @@ export function registerConnectorActions(api, connector) {
     description: "只读：最近运行记录与错误。",
     input: {
       type: "object",
-      properties: { sourceId: { type: "string" }, limit: { type: "number", description: "默认 20，上限 100" } },
+      properties: {
+        sourceId: { type: "string" },
+        pageNumber: { type: "number", description: "页码，从 1 开始，默认 1" },
+        pageSize: { type: "number", description: "每页条数，默认 20，上限 100" },
+      },
       additionalProperties: false,
     },
     execute: (args, ctx) => {

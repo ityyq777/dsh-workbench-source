@@ -129,7 +129,7 @@ function openFilterPanel(p) {
     draft.loading = true;
     draft.emit();
     callApi(p.api, "siteTags.search", { text: query || "", pageSize: 200 }).then(function (r) {
-      draft.items = ((r && r.records) || []).map(function (t) { return { id: String(t.id), name: t.name, meta: t.refCount }; });
+      draft.items = ((r && r.items) || []).map(function (t) { return { id: String(t.id), name: t.name, meta: t.refCount }; });
       draft.loading = false;
       draft.emit();
     }).catch(function () {

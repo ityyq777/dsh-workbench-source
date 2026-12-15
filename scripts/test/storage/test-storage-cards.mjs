@@ -74,7 +74,7 @@ function makeApi(rows) {
       }
       if (action === "storage.capabilities") return Promise.resolve({ ok: true, result: { tags: true } });
       if (action === "storage.list") {
-        return Promise.resolve({ ok: true, result: { records: rows.slice(), total: rows.length, pages: 1, current: 1, pageSize: 16 } });
+        return Promise.resolve({ ok: true, result: { items: rows.slice(), total: rows.length, pages: 1, current: 1, pageSize: 16 } });
       }
       if (action === "storage.get") {
         const hit = rows.find((row) => String(row.id) === String(params.id));

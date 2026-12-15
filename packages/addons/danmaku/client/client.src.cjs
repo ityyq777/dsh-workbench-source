@@ -10,6 +10,7 @@ var React = require("react");
  */
 var styles = require("./ui/styles.cjs");
 var overlay = require("./overlay/mount.cjs");
+var hostHasAddon = require("../../lib/client/host-env.cjs").hostHasAddon;
 
 var STYLE_ID = "wbdm-styles";
 
@@ -30,15 +31,7 @@ else document.addEventListener("DOMContentLoaded", function () {
 var ADDON_ID = "wb-addon-danmaku";
 
 function hasAddon(host) {
-  try {
-    var list = host.addons || [];
-    for (var i = 0; i < list.length; i += 1) {
-      if (list[i] && list[i].id === ADDON_ID) return true;
-    }
-  } catch (error) {
-    return false;
-  }
-  return false;
+  return hostHasAddon(ADDON_ID, { loadedOnly: true });
 }
 
 // 必须逐个静态 require：构建脚本只内联静态依赖，动态拼接的 require 会留到浏览器里执行，

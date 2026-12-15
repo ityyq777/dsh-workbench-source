@@ -60,11 +60,11 @@ assert.equal(env.db.prepare("SELECT COUNT(*) n FROM task WHERE title='坏关联'
 
 // 列表筛选：workspaceIds OR / noWorkspace
 const byWs = env.call('tasks.list', { workspaceIds: [w2.id] });
-assert.deepEqual(byWs.records.map(r => r.id), [t1.id]);
+assert.deepEqual(byWs.items.map(r => r.id), [t1.id]);
 assert.deepEqual(byWs.filter.workspaceIds, [w2.id]);
 const none = env.call('tasks.list', { noWorkspace: true });
-assert.ok(none.records.some(r => r.id === t3.id));
-assert.ok(!none.records.some(r => r.id === t1.id));
+assert.ok(none.items.some(r => r.id === t3.id));
+assert.ok(!none.items.some(r => r.id === t1.id));
 assert.throws(() => env.call('tasks.list', { workspaceIds: [ws.id], noWorkspace: true }), /互斥/);
 
 // update 整体替换关联
@@ -107,7 +107,7 @@ env.call('taskWorkspaces.attach', { workspaceId: w2.id, taskIds: [t1.id] });
 env.call('taskWorkspaces.delete', { id: w2.id });
 assert.equal(env.call('tasks.get', { id: t1.id }).task.workspaces.length, 0);
 assert.equal(env.call('tasks.list', { workspaceIds: [w2.id] }).total, 0);
-assert.equal(env.call('tasks.list', { noWorkspace: true }).records.some(r => r.id === t1.id), true);
+assert.equal(env.call('tasks.list', { noWorkspace: true }).items.some(r => r.id === t1.id), true);
 
 // 备份往返：导出带两表；旧版本缺键按空数组
 const { exportTasksData, importTasksData } = await import('../../../packages/addons/tasks/lib/infra/backup.js');

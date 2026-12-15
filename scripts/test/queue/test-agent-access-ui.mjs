@@ -322,10 +322,11 @@ const roster = {
 
 // ── 静态接线：宿主页面 / 文案 / 各插件声明 ───────────────────────────
 {
-  const shellClient = readFileSync(resolve(ROOT, "packages/shell/client/client.src.cjs"), "utf8");
+  // 页面路由已拆到 pages/workbench/page.cjs；client.src.cjs 只剩宿主入口与桥。
+  const shellClient = readFileSync(resolve(ROOT, "packages/shell/client/pages/workbench/page.cjs"), "utf8");
   const systemPages = readFileSync(resolve(ROOT, "packages/shell/client/chrome/system-pages.cjs"), "utf8");
   // 页面按屏宽裁决到三档壳：路由挂容器，容器再交给变体表，宽档兜底仍是共享双栏视图。
-  assert.match(shellClient, /require\("\.\/pages\/action\/action-page\.cjs"\)\.ActionPagesView/, "宿主路由应挂到 Action 合并页容器");
+  assert.match(shellClient, /require\("\.\.\/action\/action-page\.cjs"\)\.ActionPagesView/, "宿主路由应挂到 Action 合并页容器");
   assert.match(shellClient, /route === "actions" \|\| route === "audit"/, "旧 audit 深链保留为兼容入口");
   const actionsWideSrc = readFileSync(resolve(ROOT, "packages/shell/client/pages/actions/actions-wide.cjs"), "utf8");
   assert.match(actionsWideSrc, /createActionSchemaView\(\{\s*domain: "wb-shell",\s*source: "actions\.list",\s*multiDomain: true/, "宽档复用共享 Action 页的多域模式");

@@ -36,12 +36,12 @@ module.exports = createTagFilter({
     return h(props.Icon, { name: "chevron-down", size: 12 });
   },
   mapPage: function (out, pageNumber) {
-    var current = out.current || pageNumber;
+    var current = out.pageNumber || pageNumber;
     return {
-      rows: out.records || [],
+      rows: out.items || [],
       total: out.total || 0,
       page: current,
-      hasMore: !!out.hasNext || current * 20 < (out.total || 0),
+      hasMore: !!out.hasMore,
     };
   },
   renderSelected: function (ctx) {

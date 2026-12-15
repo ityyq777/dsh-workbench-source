@@ -880,6 +880,7 @@
         "pages/workbench/search.cjs": "pages/workbench/search.cjs",
         "parts/panellist-icon.cjs": "parts/panellist-icon.cjs",
         "parts/title-text.cjs": "parts/title-text.cjs",
+        "shared/api-base.cjs": "shared/api-base.cjs",
         "styles/narrow-shell-styles.cjs": "styles/narrow-shell-styles.cjs",
         "styles/pages-styles.cjs": "styles/pages-styles.cjs",
         "styles/styles.cjs": "styles/styles.cjs",

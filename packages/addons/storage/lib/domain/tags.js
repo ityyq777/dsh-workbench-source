@@ -65,7 +65,10 @@ function writeTags(api, itemId, ids, origin, ts) {
 export function searchTags(api, args) {
   const text = String(args.text || "").trim(),
     size = sizeOf(args.pageSize, 10, 100);
-  if (!tagsOn(api)) return { ...pageInfo(0, args.pageNumber, size), records: [], text };
+  if (!tagsOn(api)) {
+    const empty = pageInfo(0, args.pageNumber, size);
+    return { items: [], total: 0, pageNumber: empty.current, pageSize: size, hasMore: false, text };
+  }
   const where = " WHERE deleted_at IS NULL AND instr(lower(name),lower(?))>0";
   const total = Number(api.db.prepare("SELECT COUNT(*) n FROM tag" + where).get(text).n);
   const page = pageInfo(total, args.pageNumber, size);
@@ -73,13 +76,13 @@ export function searchTags(api, args) {
     .prepare("SELECT id,name FROM tag" + where + " ORDER BY updated_at DESC,id LIMIT ? OFFSET ?")
     .all(text, size, page.pageable.offset)
     .map((r) => ({ ...r }));
-  return { ...page, records, text };
+  return { items: records, total, pageNumber: page.current, pageSize: size, hasMore: page.current < page.pages, text };
 }
 export function tagsByIds(api, args) {
   const ids = idsOf(args.ids).slice(0, 500);
-  if (!tagsOn(api) || !ids.length) return { records: [] };
+  if (!tagsOn(api) || !ids.length) return { items: [] };
   return {
-    records: api.db
+    items: api.db
       .prepare(
         "SELECT id,name FROM tag WHERE deleted_at IS NULL AND id IN (" +
           ids.map(() => "?").join(",") +

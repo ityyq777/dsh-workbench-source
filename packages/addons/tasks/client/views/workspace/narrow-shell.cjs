@@ -39,7 +39,7 @@ module.exports = function createWorkspaceNarrowShell(deps) {
       setBusy(true); setError("");
       api.call("taskWorkspaces.list", { pageSize: 100 }).then(result).then(function (r) {
         if (cancelled) return;
-        setRecords(Array.isArray(r && r.records) ? r.records : []);
+        setRecords(Array.isArray(r && r.items) ? r.items : []);
         setBusy(false);
       }).catch(function (e) {
         if (!cancelled) { setBusy(false); setError(String((e && e.message) || e)); }

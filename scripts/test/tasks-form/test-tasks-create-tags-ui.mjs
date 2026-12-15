@@ -24,7 +24,7 @@ function mount(options) {
       if (name === 'tasks.tagOptions') {
         const query = String(args.query || '').trim();
         const rows = query ? ALL_TAGS.filter(t => t.name.includes(query)) : ALL_TAGS;
-        return { ok: true, result: { tags: rows, total: rows.length, hasMore: false } };
+        return { ok: true, result: { items: rows, total: rows.length, pageNumber: 1, pageSize: 20, hasMore: false } };
       }
       if (name === 'tasks.create') return { ok: true, result: { id: 'new-task' } };
       return { ok: true, result: {} };

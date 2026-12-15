@@ -109,7 +109,7 @@ var require_tagfilter = __commonJS({
       },
       mapPage: function(out, pageNumber) {
         return {
-          rows: out.tags || [],
+          rows: out.items || [],
           total: out.total || 0,
           page: out.pageNumber || pageNumber,
           hasMore: !!out.hasMore
@@ -182,7 +182,7 @@ var require_workspacefilter = __commonJS({
       var fetchPage = React.useCallback(function(keyword, pageNumber) {
         return api.call("taskWorkspaces.list", { keyword: keyword || "", pageNumber, pageSize: PAGE_SIZE }).then(function(res) {
           if (!res || res.ok === false) throw new Error(res && res.error || "list failed");
-          var out = res.result || {}, records = out.records || [];
+          var out = res.result || {}, records = out.items || [];
           if (records.length) {
             setNames(function(prev) {
               var next = Object.assign({}, prev);
@@ -206,7 +206,7 @@ var require_workspacefilter = __commonJS({
         reloadKey: props.reloadKey,
         fetchPage,
         mapPage: function(out, pageNumber) {
-          var records = out.records || [], page = out.pageNumber || pageNumber, total = out.total || 0;
+          var records = out.items || [], page = out.pageNumber || pageNumber, total = out.total || 0;
           return {
             rows: records.map(function(ws) {
               return { id: String(ws.id), name: String(ws.title || ws.name || ws.id), meta: String(ws.taskCount || 0) };
@@ -3401,7 +3401,7 @@ var require_timeline_section = __commonJS({
         }).then(function(r) {
           setMembers(function(prev) {
             var copy = Object.assign({}, prev);
-            copy[next] = r && r.records || [];
+            copy[next] = r && r.items || [];
             return copy;
           });
         }).catch(function() {
@@ -5042,8 +5042,22 @@ var require_host_env = __commonJS({
       var host = bridge();
       return host && typeof host.now === "function" ? host.now() : Date.now();
     }
-    function hostHasAddon(id) {
+    function hostHasAddon(id, options) {
       var host = bridge();
+      if (options && options.loadedOnly === true) {
+        var loaded = host && host.addons;
+        if (!Array.isArray(loaded)) return false;
+        return loaded.some(function(item) {
+          return item && item.id === id && item.enabled !== false;
+        });
+      }
+      if (host && host.caps && typeof host.caps.has === "function") {
+        try {
+          return host.caps.has(id) === true;
+        } catch (error) {
+          return false;
+        }
+      }
       var list = host && host.addons;
       if (!Array.isArray(list)) return true;
       return list.some(function(item) {
@@ -5334,7 +5348,7 @@ var require_workspace_view = __commonJS({
           setError("");
           api.call("taskWorkspaces.list", { pageSize: 100 }).then(result).then(function(r) {
             if (cancelled) return;
-            setRecords(Array.isArray(r.records) ? r.records : []);
+            setRecords(Array.isArray(r.items) ? r.items : []);
             setBusy(false);
           }).catch(function(e) {
             if (cancelled) return;
@@ -6313,7 +6327,7 @@ var require_narrow_shell2 = __commonJS({
           setError("");
           api.call("taskWorkspaces.list", { pageSize: 100 }).then(result).then(function(r) {
             if (cancelled) return;
-            setRecords(Array.isArray(r && r.records) ? r.records : []);
+            setRecords(Array.isArray(r && r.items) ? r.items : []);
             setBusy(false);
           }).catch(function(e) {
             if (!cancelled) {
@@ -6985,7 +6999,7 @@ var require_timeline_controls = __commonJS({
       function Picker(p) {
         var tr = require_timeline_copy()(p.t);
         var PAGE_SIZE = 20;
-        var ds = React.useState({ records: [], total: 0 }), data = ds[0], setData = ds[1];
+        var ds = React.useState({ items: [], total: 0 }), data = ds[0], setData = ds[1];
         var ps = React.useState(1), page = ps[0], setPage = ps[1];
         var qs = React.useState(""), query = qs[0], setQuery = qs[1];
         var es = React.useState(""), error = es[0], setError = es[1];
@@ -7006,7 +7020,7 @@ var require_timeline_controls = __commonJS({
             loading.current = false;
             setData(function(prev) {
               if (first) return r;
-              return { records: (prev.records || []).concat(r.records || []), total: r.total };
+              return { items: (prev.items || []).concat(r.items || []), total: r.total };
             });
             setActive(-1);
             setBusy(false);
@@ -7022,7 +7036,7 @@ var require_timeline_controls = __commonJS({
             cancelled = true;
           };
         }, [p.api, page, query, retry]);
-        var rows = data.records || [], pages = Math.max(1, Math.ceil(data.total / PAGE_SIZE));
+        var rows = data.items || [], pages = Math.max(1, Math.ceil(data.total / PAGE_SIZE));
         function choose(row) {
           if (row) p.onChange(row.timelineId || row.timelineKey, row.title || "");
         }
@@ -7180,7 +7194,7 @@ var require_workspace_select = __commonJS({
               set({ list: [], loading: false, error: r && r.error || "list failed" });
               return;
             }
-            set({ list: r.result && r.result.records || [], loading: false, error: "" });
+            set({ list: r.result && r.result.items || [], loading: false, error: "" });
           }, function(e) {
             set({ list: [], loading: false, error: e && e.message || "list failed" });
           });
@@ -7879,7 +7893,7 @@ var require_create_modal = __commonJS({
             args.doneDate = form.doneDate || today();
           }
           if (args.status === "1") args.shutdownDate = form.shutdownDate || today();
-          props.api.call("tasks.capabilities", { limit: 1 }).then(function(cap) {
+          props.api.call("tasks.capabilities", { pageSize: 1 }).then(function(cap) {
             if (!cap || !cap.ok) throw capabilityError(cap && cap.error);
             return props.api.call("tasks.create", args);
           }, function(e) {
@@ -8027,7 +8041,7 @@ var require_create_modal = __commonJS({
               p2.api.call("tasks.tagOptions", { query, pageNumber: 1, pageSize: 30 }).then(function(r) {
                 if (mine !== seq.current) return;
                 var out = r && r.ok ? r.result : {};
-                var list = out.tags || [];
+                var list = out.items || [];
                 setRows(list);
                 setTotal(out.total || list.length);
                 setPage(1);
@@ -8052,7 +8066,7 @@ var require_create_modal = __commonJS({
             p2.api.call("tasks.tagOptions", { query, pageNumber: next, pageSize: 30 }).then(function(r) {
               if (mine !== seq.current) return;
               var out = r && r.ok ? r.result : {};
-              setRows(rows.concat(out.tags || []));
+              setRows(rows.concat(out.items || []));
               setPage(next);
               setHasMore(!!out.hasMore);
               setLoading(false);
@@ -8506,7 +8520,7 @@ var require_timeline_members = __commonJS({
       if (task.timelineId == null || task.timelineId === "") return Promise.resolve([]);
       return api.call("tasks.timeline", { timelineId: String(task.timelineId) }).then(function(r) {
         if (!r || !r.ok) throw new Error(r && r.error || "load failed");
-        return Array.isArray(r.result) ? r.result : r.result.records || [];
+        return Array.isArray(r.result) ? r.result : r.result.items || [];
       });
     };
   }
@@ -10462,7 +10476,7 @@ var require_tasks_state = __commonJS({
         }, filters.args(filterValue)),
         invalidateOn: [{ event: "tasks-changed" }, { event: "task-workspaces-changed" }]
       }, { staleTime: booting ? 3e4 : 0 });
-      var data = listQ.data || { records: [], total: 0, current: 1, size: 0, pageable: false };
+      var data = listQ.data || { items: [], total: 0, pageNumber: 1, pageSize: 0, hasMore: false };
       var loading = listQ.loading;
       var treeErrorS = React.useState("");
       var error = listQ.error || treeErrorS[0];
@@ -11217,7 +11231,7 @@ var require_tasks_wide_layout = __commonJS({
         var h2 = props.h || React.createElement;
         var IconToggle = IT.IconToggle;
         var t = m.t, lang = m.lang, cfg = m.cfg, tree = m.tree, target = m.target, currentPath = m.currentPath, treeQuery = m.treeQuery, titleKey = m.titleKey, pageNumber = m.pageNumber, pageSize = m.pageSize, data = m.data, loading = m.loading, error = m.error, drawer = m.drawer, manager = m.manager, selectionMode = m.selectionMode, selectedIds = m.selectedIds, toast = m.toast, treeSearchRef = m.treeSearchRef, refreshTree = m.refreshTree, refreshTagNav = m.refreshTagNav, update = m.update, pickPath = m.pickPath, addNode = m.addNode, deleteTask = m.deleteTask, batchDelete = m.batchDelete, claimSelected = m.claimSelected, toggleTagId = m.toggleTagId, toggleSelect = m.toggleSelect, openSelected = m.openSelected, clearSelection = m.clearSelection, say = m.say, refreshList = m.refreshList, setPageNumber = m.setPageNumber, setPageSize = m.setPageSize, setTreeQuery = m.setTreeQuery, setDrawer = m.setDrawer, setManager = m.setManager, setSelectionMode = m.setSelectionMode, setBatchMode = m.setBatchMode, setCreateState = m.setCreateState, setTimelineTask = m.setTimelineTask, setDoneTask = m.setDoneTask, setEditTask = m.setEditTask, tables = m.tables, pageable = m.pageable, treeBody = m.treeBody, curDesc = m.curDesc, groupCount = m.groupCount, tableCount = m.tableCount, footGroupId = m.footGroupId, filterPanel = m.filterPanel;
-        var listBody = loading ? h2("div", { className: "wbt-empty" }, t.loading) : error ? h2("div", { className: "wbt-err" }, t.error + error) : data.records.length === 0 ? h2("div", { className: "wbt-empty" }, t.empty) : h2("div", { className: "wbt-list" }, data.records.map(function(task) {
+        var listBody = loading ? h2("div", { className: "wbt-empty" }, t.loading) : error ? h2("div", { className: "wbt-err" }, t.error + error) : data.items.length === 0 ? h2("div", { className: "wbt-empty" }, t.empty) : h2("div", { className: "wbt-list" }, data.items.map(function(task) {
           return h2(TaskItem, {
             key: task.id,
             task,
@@ -12899,7 +12913,7 @@ var require_flow_kit = __commonJS({
         var screens = snap.screens || [];
         var screen = screens.length ? screens[screens.length - 1] : null;
         function liveTask(id) {
-          var records = m.data && m.data.records || [];
+          var records = m.data && m.data.items || [];
           for (var i = 0; i < records.length; i += 1) if (String(records[i].id) === String(id)) return records[i];
           return null;
         }
@@ -13241,7 +13255,7 @@ var require_flow_kit = __commonJS({
           var Row = opts && opts.row || rows.NarrowRow;
           var onOpen = opts && opts.onOpen || openDetail;
           var checkable = !opts || opts.checkable !== false;
-          var records = m.data && m.data.records || [];
+          var records = m.data && m.data.items || [];
           if (!m.data && m.loading) return h("p", { className: "wbn-hint" }, t.loading);
           if (!records.length) return h("p", { className: "wbn-hint" }, t.noTask);
           return records.map(function(task) {
@@ -13644,7 +13658,7 @@ var require_timeline_add_members = __commonJS({
       return function AddMembers(p) {
         var tr = require_timeline_copy()(p.t);
         var qs = React.useState(""), query = qs[0], setQuery = qs[1];
-        var ds = React.useState({ records: [], total: 0 }), data = ds[0], setData = ds[1];
+        var ds = React.useState({ items: [], total: 0 }), data = ds[0], setData = ds[1];
         var ps = React.useState(1), page = ps[0], setPage = ps[1];
         var ss = React.useState([]), selected = ss[0], setSelected = ss[1];
         var es = React.useState(""), error = es[0], setError = es[1];
@@ -13678,7 +13692,7 @@ var require_timeline_add_members = __commonJS({
             setQuery(e.target.value);
             setPage(1);
           } }),
-          h("div", { style: { maxHeight: "40vh", overflow: "auto" } }, (data.records || []).map(function(x) {
+          h("div", { style: { maxHeight: "40vh", overflow: "auto" } }, (data.items || []).map(function(x) {
             return h("label", { key: x.id, className: "wbt-bpick" }, h("input", { type: "checkbox", checked: selected.indexOf(x.id) >= 0, onChange: function(e) {
               setSelected(e.target.checked ? selected.concat(x.id) : selected.filter(function(id) {
                 return id !== x.id;
@@ -13803,7 +13817,7 @@ var require_timeline_view = __commonJS({
         return r.result;
       }
       function pageData(r) {
-        return { records: r.records || [], total: Number(r.total) || 0 };
+        return { items: r.items || [], total: Number(r.total) || 0 };
       }
       function TimelineView(props) {
         var lang = props.lang === "en" ? "en" : "zh", t = COPY[lang], api = props.api;
@@ -13813,7 +13827,7 @@ var require_timeline_view = __commonJS({
         var draftS = React.useState(""), draft = draftS[0], setDraft = draftS[1];
         var singleS = React.useState(true), single = singleS[0], setSingle = singleS[1];
         var pageS = React.useState(1), page = pageS[0], setPage = pageS[1];
-        var dataS = React.useState({ records: [], total: 0 }), data = dataS[0], setData = dataS[1];
+        var dataS = React.useState({ items: [], total: 0 }), data = dataS[0], setData = dataS[1];
         var busyS = React.useState(true), busy = busyS[0], setBusy = busyS[1];
         var errorS = React.useState(""), error = errorS[0], setError = errorS[1];
         var activeS = React.useState(null), active = activeS[0], setActive = activeS[1];
@@ -13853,16 +13867,16 @@ var require_timeline_view = __commonJS({
             var next = pageData(r);
             setData(next);
             setBusy(false);
-            if (page > 1 && !next.records.length) {
+            if (page > 1 && !next.items.length) {
               setPage(Math.max(1, Math.ceil(next.total / 20)));
               return;
             }
             setActive(function(old) {
               var created = createdRef.current;
               createdRef.current = null;
-              return next.records.find(function(x) {
+              return next.items.find(function(x) {
                 return (created || old) && x.timelineKey === (created || old).timelineKey;
-              }) || created || next.records[0] || null;
+              }) || created || next.items[0] || null;
             });
           }).catch(function(e) {
             if (!cancelled) {
@@ -13937,17 +13951,17 @@ var require_timeline_view = __commonJS({
         function keyboard(e, index) {
           if (e.target.type === "checkbox") return;
           var next = index;
-          if (e.key === "ArrowDown") next = Math.min(data.records.length - 1, index + 1);
+          if (e.key === "ArrowDown") next = Math.min(data.items.length - 1, index + 1);
           else if (e.key === "ArrowUp") next = Math.max(0, index - 1);
           else if (e.key === "Home") next = 0;
-          else if (e.key === "End") next = data.records.length - 1;
+          else if (e.key === "End") next = data.items.length - 1;
           else if (e.key === " " || e.key === "Enter") {
             e.preventDefault();
-            choose(data.records[index], multi);
+            choose(data.items[index], multi);
             return;
           } else return;
           e.preventDefault();
-          choose(data.records[next], false);
+          choose(data.items[next], false);
           var node = listRef.current && listRef.current.querySelectorAll('[role="option"]')[next];
           if (node) {
             node.focus({ preventScroll: true });
@@ -14052,7 +14066,7 @@ var require_timeline_view = __commonJS({
               "section",
               { className: "wbt-timeline-left", "aria-label": t.timeline },
               error ? h("p", { role: "alert", className: "wbt-err" }, t.error + error) : null,
-              h("div", { ref: listRef, className: "wbt-timeline-list", role: "listbox", "aria-label": t.timeline, "aria-multiselectable": multi, "aria-busy": busy }, data.records.map(function(item, i) {
+              h("div", { ref: listRef, className: "wbt-timeline-list", role: "listbox", "aria-label": t.timeline, "aria-multiselectable": multi, "aria-busy": busy }, data.items.map(function(item, i) {
                 var excerpt = String(item.description || "").trim().split(/\r?\n/)[0];
                 var isActive = activeKey === item.timelineKey, checked = selected.some(function(x) {
                   return x.timelineKey === item.timelineKey;
@@ -14083,7 +14097,7 @@ var require_timeline_view = __commonJS({
                   h("span", null, t.timelineTasks + " " + item.taskCount + " · " + t.timelineOpen + " " + item.openCount + " · " + t.timelineDone + " " + item.doneCount + " · " + t.timelineActivity + " " + (item.lastActivityDate || "—"))
                 );
               })),
-              busy ? h("p", { role: "status" }, t.loading) : !error && !data.records.length ? h("p", { className: "wbt-empty", role: "status" }, query ? t.timelineSearchEmpty.replace("{query}", function() {
+              busy ? h("p", { role: "status" }, t.loading) : !error && !data.items.length ? h("p", { className: "wbt-empty", role: "status" }, query ? t.timelineSearchEmpty.replace("{query}", function() {
                 return query;
               }) : t.timelineEmpty) : null,
               h(ListPager, {
@@ -14350,7 +14364,7 @@ var require_narrow_shell4 = __commonJS({
         var searchS = React.useState(false), searching = searchS[0], setSearching = searchS[1];
         var singleS = React.useState(true), single = singleS[0], setSingle = singleS[1];
         var pageS = React.useState(1), page = pageS[0], setPage = pageS[1];
-        var dataS = React.useState({ records: [], total: 0 }), data = dataS[0], setData = dataS[1];
+        var dataS = React.useState({ items: [], total: 0 }), data = dataS[0], setData = dataS[1];
         var busyS = React.useState(true), busy = busyS[0], setBusy = busyS[1];
         var errS = React.useState(""), error = errS[0], setError = errS[1];
         var tickS = React.useState(0), tick = tickS[0], setTick = tickS[1];
@@ -14362,7 +14376,7 @@ var require_narrow_shell4 = __commonJS({
           setError("");
           api.call("tasks.timelines", { titleKey: query, includeSingletons: single, pageNumber: page, pageSize: 20 }).then(result).then(function(r) {
             if (cancelled) return;
-            setData({ records: r && r.records || [], total: Number(r && r.total) || 0 });
+            setData({ items: r && r.items || [], total: Number(r && r.total) || 0 });
             setBusy(false);
           }).catch(function(e) {
             if (!cancelled) {
@@ -14420,7 +14434,7 @@ var require_narrow_shell4 = __commonJS({
             setMemberErr(String(e && e.message || e));
           });
         }
-        var records = data.records;
+        var items = data.items;
         var lastPage = Math.max(1, Math.ceil(data.total / 20));
         return h(
           "div",
@@ -14441,7 +14455,7 @@ var require_narrow_shell4 = __commonJS({
               "div",
               { className: "wbn-topbar-title" },
               h("strong", null, t.timelineTitle),
-              h("span", { className: "wbn-path" }, records.length + " / " + data.total)
+              h("span", { className: "wbn-path" }, items.length + " / " + data.total)
             ),
             h("button", { type: "button", className: "wbn-icon", "aria-label": t.refresh, onClick: function() {
               setTick(tick + 1);
@@ -14480,9 +14494,9 @@ var require_narrow_shell4 = __commonJS({
                 "div",
                 { className: "wbn-scroll wbn-tl-list", "data-wb-region": "timeline-list" },
                 error ? h("div", { className: "wbn-error", role: "alert" }, error) : null,
-                busy && !records.length ? h("div", { className: "wbn-hint" }, t.loading) : null,
-                !busy && !error && !records.length ? h("div", { className: "wbn-hint" }, t.timelineEmpty) : null,
-                records.map(function(item) {
+                busy && !items.length ? h("div", { className: "wbn-hint" }, t.loading) : null,
+                !busy && !error && !items.length ? h("div", { className: "wbn-hint" }, t.timelineEmpty) : null,
+                items.map(function(item) {
                   return h(
                     "button",
                     {
@@ -14984,7 +14998,7 @@ var require_narrow_shell4 = __commonJS({
   var TimelineNarrowView = require_narrow_shell4()({ React, COPY, statusInfo, Icon: Icon2, injectCss });
   host.registerAddon({
     id: "wb-addon-tasks",
-    version: "5.20.12",
+    version: "5.21.0",
     icon: ICONS["list-checks"],
     // 贡献声明写在 registerAddon 里：卸载任务插件时宿主按 addonId 一起撤销，
     // 不会在邮件里留一个渲染即报错的孤儿按钮。

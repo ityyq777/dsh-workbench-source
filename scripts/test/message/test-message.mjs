@@ -96,10 +96,10 @@ try {
   await call("message.send", { title: "给 agent 的提示", level: "info", audience: "agent" });
   const all = (await call("message.list", { pageSize: 2 })).result;
   assert(all.total === 4, "应有 4 条消息，实际 " + all.total);
-  assert(all.records.length === 2 && all.pageNumber === 1, "第一页取 2 条");
-  assert(all.records[0].title === "给 agent 的提示", "按创建时间倒序");
+  assert(all.items.length === 2 && all.pageNumber === 1, "第一页取 2 条");
+  assert(all.items[0].title === "给 agent 的提示", "按创建时间倒序");
   const page2 = (await call("message.list", { pageSize: 2, pageNumber: 2 })).result;
-  assert(page2.records.length === 2 && page2.records[0].id !== all.records[0].id, "第二页不重复");
+  assert(page2.items.length === 2 && page2.items[0].id !== all.items[0].id, "第二页不重复");
   assert((await call("message.list", { level: "warning" })).result.total === 1, "按级别过滤");
   assert((await call("message.list", { source: "sites" })).result.total === 1, "按来源过滤");
   assert((await call("message.list", { audience: "agent" })).result.total === 1, "按收件人过滤");
@@ -247,7 +247,7 @@ try {
   db.prepare("UPDATE message SET read_at=? WHERE id=?").run(Date.now() - 8 * 86400000, old.id);
   const afterSend = (await call("message.send", { title: "触发清理" })).result;
   assert(afterSend.pruned >= 1, "应清理至少 1 条过期已读，实际 " + afterSend.pruned);
-  const ids = (await call("message.list", { pageSize: 100 })).result.records.map((m) => m.id);
+  const ids = (await call("message.list", { pageSize: 100 })).result.items.map((m) => m.id);
   assert(ids.indexOf(old.id) < 0, "过期已读消息应被物理删除");
   assert(ids.indexOf(firstId) >= 0, "未过期已读消息保留");
 

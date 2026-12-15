@@ -57,7 +57,7 @@ function api(handler) {
   return { calls, call: (action, args) => { calls.push({ action, args }); return Promise.resolve(handler(action, args)); } };
 }
 const plain = v => JSON.parse(JSON.stringify(v));
-const page = (records, total, pageNumber) => ({ ok: true, result: { records, total, pageNumber, pageSize: 20 } });
+const page = (items, total, pageNumber) => ({ ok: true, result: { items, total, pageNumber, pageSize: 20 } });
 const ws = (id, title, count) => ({ id, title, taskCount: count });
 const props = (over = {}) => Object.assign({ api: api(() => page([], 0, 1)), t, Icon, ids: [], noWorkspace: false,
   onToggle() {}, onToggleNoWorkspace() {}, onClear() {} }, over);

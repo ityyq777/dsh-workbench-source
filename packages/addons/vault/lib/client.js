@@ -2255,6 +2255,21 @@ var require_styles = __commonJS({
       ".wbv-lock-card{max-width:none;margin:0;padding:20px 18px;border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-surface)}",
       ".wbv-gate-form{display:flex;flex-direction:column;gap:10px;padding:16px 18px;border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-card);max-width:none}",
       ".wbv-gate-form .wbv-input{min-height:36px}",
+      // 插槽选择器（secret.picker）：触发器 + 下拉面板，面板里的列表复用共享 .wbck* 样式。
+      ".wbv-picker-stack{display:flex;flex-direction:column;gap:10px;min-width:0}",
+      ".wbv-picker{position:relative;display:flex;flex-direction:column;gap:6px;min-width:0}",
+      ".wbv-picker-trigger{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;font:inherit;font-size:13px;padding:7px 10px;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-surface);color:inherit;cursor:pointer;text-align:left}",
+      ".wbv-picker-trigger:hover:enabled{border-color:var(--wb-accent)}",
+      ".wbv-picker-trigger:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+      ".wbv-picker-trigger.is-set{font-weight:560}",
+      ".wbv-picker-trigger.is-missing{border-color:var(--wb-warn)}",
+      ".wbv-picker-trigger:disabled{opacity:.6;cursor:not-allowed}",
+      ".wbv-picker-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbv-picker-caret{flex:none;font-size:11px;color:var(--wb-muted)}",
+      ".wbv-picker-panel{margin-top:2px;padding:8px;max-height:320px;overflow:auto;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-card)}",
+      ".wbv-picker-foot{font-size:11px;color:var(--wb-muted);text-align:right;padding:4px 2px 0}",
+      ".wbv-picker-warn{margin:0;font-size:12px;color:var(--wb-warn)}",
+      ".wbv-picker-note{margin:0;font-size:12px;line-height:1.6;color:var(--wb-muted);border:1px dashed var(--wb-border);border-radius:8px;padding:8px 10px}",
       // 明文面板：倒计时贴顶，明文区可滚，按钮固定在脚部（面板 foot 自带 --wb-safe-bottom）。
       ".wbv-reveal{display:flex;flex-direction:column;gap:10px;min-height:0;padding:12px 14px 2px}",
       ".wbv-reveal-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}",
@@ -3056,6 +3071,736 @@ var require_slot_bind_site_groups = __commonJS({
   }
 });
 
+// wb-shared:secret-field
+var require_secret_field = __commonJS({
+  "wb-shared:secret-field"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：secret-field 无法加载");
+    if (t.version !== 3) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "secret-field")) {
+      throw new Error("[wb-shared] 宿主共享表缺少模块 secret-field，表版本 " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["secret-field"];
+  }
+});
+
+// packages/addons/vault/client/ui/lock.cjs
+var require_lock = __commonJS({
+  "packages/addons/vault/client/ui/lock.cjs"(exports2, module2) {
+    "use strict";
+    var L = require_vault_lock().create({
+      prefix: "wbv",
+      Icon: require_icons2().ICONS.lock,
+      title: { zh: "保险箱已锁定", en: "Vault is locked" },
+      hint: {
+        zh: "请先在「保险箱」页解锁；解锁后本页会自动恢复列表与详情。",
+        en: "Unlock it on the Vault page first; this page recovers automatically once unlocked."
+      }
+    });
+    var C = require_common();
+    var N = require_notice();
+    var SecretField = require_secret_field();
+    function Gate(props) {
+      var h = props.h;
+      var React = props.React;
+      var api = props.api;
+      var label = props.title || "保险箱已锁定";
+      var hint = props.hint || "输入主口令解锁。解锁状态只保存在当前进程内存，空闲超时会自动锁定。";
+      var valueS = React.useState("");
+      var showS = React.useState(false);
+      var busyS = React.useState(false);
+      var errS = React.useState(props.error || "");
+      function submit(e) {
+        if (e && typeof e.preventDefault === "function") e.preventDefault();
+        if (busyS[0] || !valueS[0]) return;
+        busyS[1](true);
+        errS[1]("");
+        C.call(api, "vault.unlock", { passphrase: valueS[0] }).then(function() {
+          busyS[1](false);
+          valueS[1]("");
+          if (props.onUnlocked) props.onUnlocked();
+        }).catch(function(err) {
+          busyS[1](false);
+          errS[1](C.errText(err));
+        });
+      }
+      return h(
+        "div",
+        { className: "wbv-gate" },
+        h("div", { className: "wbv-gate-title" }, label),
+        h("p", { className: "wbv-gate-hint" }, hint),
+        h(N.Notice, { h, kind: "error", text: errS[0] }),
+        h(
+          "form",
+          {
+            className: "wbv-gate-form",
+            onSubmit: submit
+          },
+          h(
+            C.Field,
+            { h, label: "主口令" },
+            h(SecretField, {
+              h,
+              show: showS[0],
+              value: valueS[0],
+              autoFocus: true,
+              autoComplete: "current-password",
+              placeholder: "输入主口令",
+              onChange: function(v) {
+                valueS[1](v);
+              },
+              onToggle: function() {
+                showS[1](!showS[0]);
+              }
+            })
+          ),
+          h(
+            "div",
+            { className: "wbv-gate-foot" },
+            h(C.Btn, { h, kind: "primary", type: "submit" }, busyS[0] ? "解锁中…" : "解锁")
+          )
+        )
+      );
+    }
+    var API = {
+      POLL_MS: L.POLL_MS,
+      prefix: L.prefix,
+      use: function(opts) {
+        return L.use(Object.assign({ pollMs: API.POLL_MS }, opts));
+      },
+      Panel: L.Panel,
+      Gate,
+      styles: L.styles
+    };
+    module2.exports = API;
+  }
+});
+
+// packages/addons/vault/client/ui/kinds.cjs
+var require_kinds = __commonJS({
+  "packages/addons/vault/client/ui/kinds.cjs"(exports2, module2) {
+    "use strict";
+    var Icons = require_icons2();
+    var KIND_LABEL = {
+      password: "密码",
+      account: "账号",
+      phone: "手机号",
+      id_card: "身份证号",
+      token: "Token | Key",
+      app_password: "授权码",
+      text: "文本",
+      other: "其它"
+    };
+    var KIND_LABEL_EN = {
+      password: "Password",
+      account: "Account",
+      phone: "Phone",
+      id_card: "ID card",
+      token: "Token | Key",
+      app_password: "App password",
+      text: "Text",
+      other: "Other"
+    };
+    var KIND_ICON = {
+      password: "key-round",
+      account: "user-round",
+      phone: "smartphone",
+      id_card: "id-card",
+      token: "ticket",
+      app_password: "book-key",
+      text: "align-left",
+      other: "tag"
+    };
+    var CREATABLE_KINDS = ["password", "account", "phone", "id_card", "token", "app_password", "text", "other"];
+    var KIND_ALIAS = { api_key: "token" };
+    function normalizeKind(kind) {
+      var value = String(kind == null ? "" : kind);
+      return KIND_ALIAS[value] || value;
+    }
+    function kindsOf(row) {
+      var list = [];
+      if (row && Array.isArray(row.kinds) && row.kinds.length) list = row.kinds.slice();
+      else if (row && row.kind) list = [row.kind];
+      var seen = [];
+      list.forEach(function(kind) {
+        var value = normalizeKind(kind);
+        if (value && seen.indexOf(value) < 0) seen.push(value);
+      });
+      return seen;
+    }
+    function kindEntries(list) {
+      var arr = Array.isArray(list) ? list : list ? [list] : [];
+      var seen = {};
+      var out = [];
+      arr.forEach(function(kind) {
+        var id = normalizeKind(kind);
+        if (!id || seen[id]) return;
+        seen[id] = true;
+        out.push({ id, label: KIND_LABEL[id] || id });
+      });
+      if (!out.length) return [{ id: "other", label: KIND_LABEL.other }];
+      return out;
+    }
+    function kindLabels(list) {
+      return kindEntries(list).map(function(entry) {
+        return entry.label;
+      });
+    }
+    function kindsText(list) {
+      return kindLabels(list).join(" / ");
+    }
+    function kindPills(hh, kinds) {
+      return hh("div", { className: "wbv-chips" }, kindEntries(kinds).map(function(entry) {
+        return hh(
+          "span",
+          { key: entry.id, className: "wbv-pill k-" + entry.id, title: entry.label },
+          hh(Icons.Icon, { name: KIND_ICON[entry.id] || KIND_ICON.other, size: "inline", "aria-hidden": true }),
+          hh("span", { className: "wbv-pill-text" }, entry.label)
+        );
+      }));
+    }
+    function matchesKinds(row, picked) {
+      var want = picked || [];
+      if (!want.length) return false;
+      var kinds = kindsOf(row);
+      if (!kinds.length) return want.indexOf("other") >= 0;
+      return kinds.some(function(kind) {
+        return want.indexOf(kind) >= 0;
+      });
+    }
+    function toggleKind(list, kind) {
+      var arr = (list || []).slice();
+      var at = arr.indexOf(kind);
+      if (at >= 0) arr.splice(at, 1);
+      else arr.push(kind);
+      return arr;
+    }
+    function kindChecks(hh, selected, onToggle, label) {
+      var picked = selected || [];
+      return hh("div", { className: "wbv-check-list", role: "group", "aria-label": label || "凭据类型（可多选）" }, CREATABLE_KINDS.map(function(kind) {
+        return hh(
+          "label",
+          { key: kind, className: "wbv-check" },
+          hh("input", {
+            type: "checkbox",
+            checked: picked.indexOf(kind) >= 0,
+            onChange: function() {
+              onToggle(kind);
+            }
+          }),
+          hh(
+            "span",
+            { className: "wbv-check-text" },
+            hh(Icons.Icon, { name: KIND_ICON[kind] || KIND_ICON.other, size: "inline", "aria-hidden": true }),
+            hh("span", null, KIND_LABEL[kind] || kind)
+          )
+        );
+      }));
+    }
+    module2.exports = {
+      KIND_LABEL,
+      KIND_LABEL_EN,
+      KIND_ICON,
+      CREATABLE_KINDS,
+      KIND_ALIAS,
+      kindsOf,
+      kindEntries,
+      kindLabels,
+      kindsText,
+      kindPills,
+      matchesKinds,
+      toggleKind,
+      kindChecks
+    };
+  }
+});
+
+// packages/addons/vault/client/ui/slot-secret-picker.cjs
+var require_slot_secret_picker = __commonJS({
+  "packages/addons/vault/client/ui/slot-secret-picker.cjs"(exports2, module2) {
+    "use strict";
+    var C = require_common();
+    var Lock2 = require_lock();
+    var Kinds = require_kinds();
+    var SecretField = require_secret_field();
+    var FilterChecklist = require_filter_checklist();
+    var PAGE = 20;
+    function t(lang, zh, en) {
+      return lang === "en" ? en : zh;
+    }
+    function kindText(lang, kind) {
+      var map = lang === "en" ? Kinds.KIND_LABEL_EN : Kinds.KIND_LABEL;
+      return map[kind] || kind || t(lang, "凭据", "Credential");
+    }
+    function SetupForm(props) {
+      var h = props.h;
+      var React = props.React;
+      var C2 = props.C;
+      var api = props.api;
+      var lang = props.lang;
+      var busyS = React.useState(false);
+      var passS = React.useState("");
+      var pass2S = React.useState("");
+      var showS = React.useState({ pass: false, pass2: false });
+      var errS = React.useState("");
+      function submit(e) {
+        if (e && typeof e.preventDefault === "function") e.preventDefault();
+        if (busyS[0]) return;
+        var p = passS[0];
+        if (p.length < 12) return errS[1](t(lang, "主口令至少 12 个字符", "The master password needs at least 12 characters"));
+        if (p !== pass2S[0]) return errS[1](t(lang, "两次输入的主口令不一致", "The two passwords do not match"));
+        busyS[1](true);
+        errS[1]("");
+        C2.call(api, "vault.setup", { passphrase: p }).then(function() {
+          busyS[1](false);
+          passS[1]("");
+          pass2S[1]("");
+          if (props.onDone) props.onDone();
+        }).catch(function(error) {
+          busyS[1](false);
+          errS[1](C2.errText(error));
+        });
+      }
+      function secretInput(value, show, onChange, onToggle, autoComplete) {
+        return h(SecretField, {
+          h,
+          value,
+          show,
+          autoComplete,
+          onChange,
+          onToggle
+        });
+      }
+      return h(
+        "div",
+        { className: "wbv-gate" },
+        h("div", { className: "wbv-gate-title" }, t(lang, "先初始化保险箱", "Set up the vault")),
+        h(
+          "p",
+          { className: "wbv-gate-hint" },
+          t(
+            lang,
+            "还没设置主口令。所有凭据都由它解锁，请在所有设备上使用同一个。",
+            "No master password yet. It unlocks every credential — use the same one on all devices."
+          )
+        ),
+        h(C2.Notice, { h, kind: "error", text: errS[0] }),
+        h(
+          "form",
+          { className: "wbv-gate-form", onSubmit: submit },
+          h(
+            C2.Field,
+            { h, label: t(lang, "主口令（至少 12 位）", "Master password (12+ chars)") },
+            secretInput(
+              passS[0],
+              showS[0].pass,
+              function(v) {
+                passS[1](v);
+              },
+              function() {
+                showS[1](Object.assign({}, showS[0], { pass: !showS[0].pass }));
+              },
+              "new-password"
+            )
+          ),
+          h(
+            C2.Field,
+            { h, label: t(lang, "再输一次", "Repeat password") },
+            secretInput(
+              pass2S[0],
+              showS[0].pass2,
+              function(v) {
+                pass2S[1](v);
+              },
+              function() {
+                showS[1](Object.assign({}, showS[0], { pass2: !showS[0].pass2 }));
+              },
+              "new-password"
+            )
+          ),
+          h(
+            "div",
+            { className: "wbv-gate-foot" },
+            h(
+              C2.Btn,
+              { h, kind: "primary", type: "submit" },
+              busyS[0] ? t(lang, "初始化中…", "Setting up…") : t(lang, "初始化", "Set up")
+            )
+          )
+        )
+      );
+    }
+    function PickerField(props) {
+      var h = props.h;
+      var React = props.React;
+      var C2 = props.C;
+      var lang = props.lang;
+      var disabled = props.disabled === true;
+      var scope = props.scope || "";
+      var S = React.useState;
+      var openS = S(false);
+      var qS = S("");
+      var rowsS = S([]);
+      var pageS = S(1);
+      var loadS = S(false);
+      var errS = S("");
+      var knownS = S({});
+      var boxRef = React.useRef ? React.useRef(null) : { current: null };
+      var open = openS[0];
+      var rows = rowsS[0];
+      var value = String(props.value || "");
+      function remember(items) {
+        knownS[1](function(prev) {
+          var next = Object.assign({}, prev);
+          items.forEach(function(item) {
+            next[item.id] = item;
+          });
+          return next;
+        });
+      }
+      function fetch(query) {
+        return Promise.resolve(props.load(query)).then(function(items) {
+          var list = (items || []).map(function(item) {
+            return { id: item.id, name: item.name, kind: item.kind, meta: item.meta, secretCount: item.secretCount };
+          });
+          remember(list);
+          return list;
+        });
+      }
+      React.useEffect(function() {
+        var alive = true;
+        loadS[1](true);
+        fetch("").then(function(items) {
+          if (!alive) return;
+          rowsS[1](items);
+          pageS[1](1);
+          loadS[1](false);
+        }).catch(function(error) {
+          if (!alive) return;
+          loadS[1](false);
+          errS[1](C2.errText(error));
+        });
+        return function() {
+          alive = false;
+        };
+      }, [scope]);
+      React.useEffect(function() {
+        if (!open) return;
+        var alive = true;
+        loadS[1](true);
+        errS[1]("");
+        var timer = setTimeout(function() {
+          fetch(qS[0]).then(function(items) {
+            if (!alive) return;
+            rowsS[1](items);
+            pageS[1](1);
+            loadS[1](false);
+          }).catch(function(error) {
+            if (!alive) return;
+            rowsS[1]([]);
+            loadS[1](false);
+            errS[1](C2.errText(error));
+          });
+        }, 180);
+        return function() {
+          alive = false;
+          clearTimeout(timer);
+        };
+      }, [open, qS[0], scope]);
+      React.useEffect(function() {
+        if (!open) return;
+        function onDown(e) {
+          var box = boxRef.current;
+          if (box && !box.contains(e.target)) openS[1](false);
+        }
+        function onKey(e) {
+          if (e.key === "Escape") {
+            e.preventDefault();
+            e.stopPropagation();
+            openS[1](false);
+          }
+        }
+        document.addEventListener("mousedown", onDown);
+        document.addEventListener("keydown", onKey);
+        return function() {
+          document.removeEventListener("mousedown", onDown);
+          document.removeEventListener("keydown", onKey);
+        };
+      }, [open]);
+      var picked = knownS[0][value] || null;
+      var missing = !!value && !picked && !loadS[0];
+      var label = !value ? props.placeholder : picked ? props.format(picked) : props.missingLabel(value);
+      var shown = rows.slice(0, pageS[0] * PAGE);
+      var hasMore = pageS[0] * PAGE < rows.length;
+      function pick(id) {
+        var item = knownS[0][id] || rows.filter(function(x) {
+          return x.id === id;
+        })[0] || null;
+        openS[1](false);
+        if (props.onPick) props.onPick(id, item);
+      }
+      return h(
+        "div",
+        { className: "wbv-picker", ref: boxRef },
+        h(
+          "button",
+          {
+            type: "button",
+            className: "wbv-picker-trigger" + (value && !missing ? " is-set" : "") + (missing ? " is-missing" : ""),
+            disabled,
+            "aria-haspopup": "listbox",
+            "aria-expanded": open ? "true" : "false",
+            onClick: function() {
+              openS[1](!open);
+            }
+          },
+          h("span", { className: "wbv-picker-label" }, label),
+          h("span", { className: "wbv-picker-caret", "aria-hidden": "true" }, "▾")
+        ),
+        missing ? h("p", { className: "wbv-picker-warn" }, props.missingText) : null,
+        open ? h(
+          "div",
+          { className: "wbv-picker-panel", role: "group", "aria-label": props.title },
+          h(FilterChecklist, {
+            h,
+            mode: "single",
+            items: shown.map(function(item) {
+              return { id: item.id, name: item.name, meta: props.meta(item) };
+            }),
+            selected: value ? [value] : [],
+            onPick: pick,
+            query: qS[0],
+            onQuery: function(v) {
+              qS[1](v);
+            },
+            title: props.title,
+            total: rows.length,
+            searchPlaceholder: props.searchPlaceholder,
+            groupLabel: props.title,
+            loading: loadS[0],
+            hasMore,
+            onLoadMore: function() {
+              pageS[1](pageS[0] + 1);
+            },
+            emptyText: props.emptyText,
+            noMatchText: props.noMatchText,
+            noMoreText: rows.length > PAGE ? t(lang, "没有更多", "No more") : "",
+            loadingText: t(lang, "加载中…", "Loading…"),
+            disabled
+          }),
+          errS[0] ? h(C2.Notice, { h, kind: "error", text: errS[0] }) : null,
+          rows.length ? h(
+            "div",
+            { className: "wbv-picker-foot" },
+            t(
+              lang,
+              "已加载 " + shown.length + " / 共 " + rows.length,
+              "Loaded " + shown.length + " of " + rows.length
+            )
+          ) : null
+        ) : null
+      );
+    }
+    module2.exports = function createSlotSecretPicker(deps) {
+      var React = deps.React;
+      var h = deps.h;
+      var injectCss = typeof deps.injectCss === "function" ? deps.injectCss : function() {
+      };
+      return function SlotSecretPicker(props) {
+        React.useEffect(function() {
+          injectCss();
+        }, []);
+        var api = props.api;
+        var lang = props.lang === "en" ? "en" : "zh";
+        var disabled = props.disabled === true;
+        var setType = String(props.setType || "");
+        var setId = String(props.setId || "");
+        var value = String(props.value || "");
+        var st = Lock2.use({ React, api, C });
+        if (!st.ready) {
+          return h(
+            "div",
+            { className: "wbv-picker" },
+            h(
+              "div",
+              { className: "wbv-picker-note", role: "status" },
+              t(lang, "正在检查保险箱状态…", "Checking the vault…")
+            )
+          );
+        }
+        if (!st.initialized) {
+          return h(SetupForm, {
+            h,
+            React,
+            C,
+            api,
+            lang,
+            onDone: function() {
+              st.refresh();
+            }
+          });
+        }
+        if (st.locked) {
+          return h(
+            "div",
+            { className: "wbv-picker" },
+            h(Lock2.Gate, {
+              h,
+              React,
+              api,
+              title: t(lang, "保险箱已锁定", "Vault is locked"),
+              hint: t(lang, "输入主口令解锁，解锁后就能在这里选凭据。", "Unlock with the master password to pick a credential here."),
+              onUnlocked: function() {
+                st.refresh();
+              }
+            }),
+            st.error ? h(C.Notice, { h, kind: "error", text: st.error }) : null
+          );
+        }
+        var setField = null;
+        if (setType) {
+          setField = h(PickerField, {
+            h,
+            React,
+            C,
+            lang,
+            disabled,
+            value: setId,
+            placeholder: t(lang, "选择凭据集", "Choose a credential set"),
+            title: t(lang, "凭据集", "Credential sets"),
+            searchPlaceholder: t(lang, "搜索集合名", "Search set name"),
+            emptyText: t(lang, "还没有这类凭据集", "No sets of this type yet"),
+            noMatchText: t(lang, "没有匹配的集合", "No matching set"),
+            missingText: t(lang, "原集合已失效，请重新选择", "The bound set is gone — pick another one"),
+            missingLabel: function(id) {
+              return t(lang, "集合 " + id.slice(0, 8), "Set " + id.slice(0, 8));
+            },
+            format: function(item) {
+              return item.name + (item.secretCount ? " · " + item.secretCount + t(lang, " 条凭据", " credentials") : "");
+            },
+            meta: function(item) {
+              return t(lang, (item.secretCount || 0) + " 条凭据", (item.secretCount || 0) + " credentials");
+            },
+            load: function(query) {
+              return C.call(api, "vault.setList", { type: setType, q: query || "" }).then(function(r) {
+                return r && Array.isArray(r.items) ? r.items : [];
+              });
+            },
+            onPick: function(id, item) {
+              if (props.onSetChange) props.onSetChange(id, item);
+            }
+          });
+        }
+        var secretLoad = null;
+        if (setType) {
+          if (!setId) {
+            secretLoad = h(
+              "div",
+              { className: "wbv-picker-note", role: "status" },
+              t(lang, "先选择凭据集，再从集合里挑一条凭据。", "Pick a credential set first, then choose a credential inside it.")
+            );
+          } else {
+            secretLoad = h(PickerField, {
+              h,
+              React,
+              C,
+              lang,
+              disabled,
+              scope: setId,
+              value,
+              placeholder: t(lang, "选择集合里的凭据", "Choose a credential in this set"),
+              title: t(lang, "凭据", "Credentials"),
+              searchPlaceholder: t(lang, "搜索凭据名称或备注", "Search by name or note"),
+              emptyText: t(lang, "这个集合里还没有凭据", "This set has no credentials yet"),
+              noMatchText: t(lang, "没有匹配的凭据", "No matching credential"),
+              missingText: t(lang, "原凭据已失效，请重新选择", "The bound credential is gone — pick another one"),
+              missingLabel: function(id) {
+                return t(lang, "凭据 " + id.slice(0, 8), "Credential " + id.slice(0, 8));
+              },
+              format: function(item) {
+                return item.name + " · " + kindText(lang, item.kind);
+              },
+              meta: function(item) {
+                var meta = item && item.meta;
+                var user = meta && (meta.username || meta.user || meta.login);
+                var sub = typeof user === "string" ? user : "";
+                return kindText(lang, item.kind) + (sub ? " · " + sub : "");
+              },
+              load: function(query) {
+                return C.call(api, "vault.setGet", { id: setId }).then(function(r) {
+                  var set = r && r.secrets ? r : r && r.result && r.result.secrets ? r.result : r;
+                  var secrets = set && Array.isArray(set.secrets) ? set.secrets : [];
+                  var q = String(query || "").trim().toLowerCase();
+                  return secrets.filter(function(x) {
+                    if (!q) return true;
+                    return (String(x.name || "") + " " + String(x.kind || "")).toLowerCase().indexOf(q) >= 0;
+                  }).map(function(x) {
+                    return { id: x.id, name: x.name, kind: x.kind, meta: x.meta };
+                  });
+                });
+              },
+              onPick: function(id, item) {
+                if (props.onChange) props.onChange(id, item);
+              }
+            });
+          }
+        } else {
+          secretLoad = h(PickerField, {
+            h,
+            React,
+            C,
+            lang,
+            disabled,
+            value,
+            placeholder: t(lang, "选择保险箱凭据", "Choose a vault credential"),
+            title: t(lang, "凭据", "Vault credentials"),
+            searchPlaceholder: t(lang, "搜索凭据名称或备注", "Search by name or note"),
+            emptyText: t(lang, "还没有凭据", "No credentials yet"),
+            noMatchText: t(lang, "没有匹配的凭据", "No matching credential"),
+            missingText: t(lang, "原凭据已失效，请重新选择", "The bound credential is gone — pick another one"),
+            missingLabel: function(id) {
+              return t(lang, "凭据 " + id.slice(0, 8), "Credential " + id.slice(0, 8));
+            },
+            format: function(item) {
+              return item.name + " · " + kindText(lang, item.kind);
+            },
+            meta: function(item) {
+              return kindText(lang, item.kind);
+            },
+            load: function(query) {
+              return C.call(api, "vault.secretList", { q: query || "" }).then(function(r) {
+                return r && Array.isArray(r.items) ? r.items : [];
+              });
+            },
+            onPick: function(id, item) {
+              if (props.onChange) props.onChange(id, item);
+            }
+          });
+        }
+        return h(
+          "div",
+          { className: "wbv-picker-stack" },
+          setType ? h(
+            "div",
+            { className: "wbv-field" },
+            h("span", { className: "wbv-label" }, props.setLabel || t(lang, "凭据集", "Credential set")),
+            setField
+          ) : null,
+          h(
+            "div",
+            { className: "wbv-field" },
+            h("span", { className: "wbv-label" }, props.secretLabel || t(lang, "凭据", "Credential")),
+            secretLoad
+          )
+        );
+      };
+    };
+  }
+});
+
 // packages/addons/lib/client/query.cjs
 var require_query = __commonJS({
   "packages/addons/lib/client/query.cjs"(exports2, module2) {
@@ -3785,22 +4530,6 @@ var require_state = __commonJS({
   }
 });
 
-// wb-shared:secret-field
-var require_secret_field = __commonJS({
-  "wb-shared:secret-field"(exports2, module2) {
-    var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：secret-field 无法加载");
-    if (t.version !== 3) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
-    }
-    if (!Object.prototype.hasOwnProperty.call(t.modules, "secret-field")) {
-      throw new Error("[wb-shared] 宿主共享表缺少模块 secret-field，表版本 " + (t.version || "?"));
-    }
-    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
-    module2.exports = t.modules["secret-field"];
-  }
-});
-
 // packages/addons/vault/client/ui/reset-guide.cjs
 var require_reset_guide = __commonJS({
   "packages/addons/vault/client/ui/reset-guide.cjs"(exports2, module2) {
@@ -4333,226 +5062,6 @@ var require_narrow = __commonJS({
         Parts.renderMsg(M)
       );
     };
-  }
-});
-
-// packages/addons/vault/client/ui/kinds.cjs
-var require_kinds = __commonJS({
-  "packages/addons/vault/client/ui/kinds.cjs"(exports2, module2) {
-    "use strict";
-    var Icons = require_icons2();
-    var KIND_LABEL = {
-      password: "密码",
-      account: "账号",
-      phone: "手机号",
-      id_card: "身份证号",
-      token: "Token | Key",
-      app_password: "授权码",
-      text: "文本",
-      other: "其它"
-    };
-    var KIND_ICON = {
-      password: "key-round",
-      account: "user-round",
-      phone: "smartphone",
-      id_card: "id-card",
-      token: "ticket",
-      app_password: "book-key",
-      text: "align-left",
-      other: "tag"
-    };
-    var CREATABLE_KINDS = ["password", "account", "phone", "id_card", "token", "app_password", "text", "other"];
-    var KIND_ALIAS = { api_key: "token" };
-    function normalizeKind(kind) {
-      var value = String(kind == null ? "" : kind);
-      return KIND_ALIAS[value] || value;
-    }
-    function kindsOf(row) {
-      var list = [];
-      if (row && Array.isArray(row.kinds) && row.kinds.length) list = row.kinds.slice();
-      else if (row && row.kind) list = [row.kind];
-      var seen = [];
-      list.forEach(function(kind) {
-        var value = normalizeKind(kind);
-        if (value && seen.indexOf(value) < 0) seen.push(value);
-      });
-      return seen;
-    }
-    function kindEntries(list) {
-      var arr = Array.isArray(list) ? list : list ? [list] : [];
-      var seen = {};
-      var out = [];
-      arr.forEach(function(kind) {
-        var id = normalizeKind(kind);
-        if (!id || seen[id]) return;
-        seen[id] = true;
-        out.push({ id, label: KIND_LABEL[id] || id });
-      });
-      if (!out.length) return [{ id: "other", label: KIND_LABEL.other }];
-      return out;
-    }
-    function kindLabels(list) {
-      return kindEntries(list).map(function(entry) {
-        return entry.label;
-      });
-    }
-    function kindsText(list) {
-      return kindLabels(list).join(" / ");
-    }
-    function kindPills(hh, kinds) {
-      return hh("div", { className: "wbv-chips" }, kindEntries(kinds).map(function(entry) {
-        return hh(
-          "span",
-          { key: entry.id, className: "wbv-pill k-" + entry.id, title: entry.label },
-          hh(Icons.Icon, { name: KIND_ICON[entry.id] || KIND_ICON.other, size: "inline", "aria-hidden": true }),
-          hh("span", { className: "wbv-pill-text" }, entry.label)
-        );
-      }));
-    }
-    function matchesKinds(row, picked) {
-      var want = picked || [];
-      if (!want.length) return false;
-      var kinds = kindsOf(row);
-      if (!kinds.length) return want.indexOf("other") >= 0;
-      return kinds.some(function(kind) {
-        return want.indexOf(kind) >= 0;
-      });
-    }
-    function toggleKind(list, kind) {
-      var arr = (list || []).slice();
-      var at = arr.indexOf(kind);
-      if (at >= 0) arr.splice(at, 1);
-      else arr.push(kind);
-      return arr;
-    }
-    function kindChecks(hh, selected, onToggle, label) {
-      var picked = selected || [];
-      return hh("div", { className: "wbv-check-list", role: "group", "aria-label": label || "凭据类型（可多选）" }, CREATABLE_KINDS.map(function(kind) {
-        return hh(
-          "label",
-          { key: kind, className: "wbv-check" },
-          hh("input", {
-            type: "checkbox",
-            checked: picked.indexOf(kind) >= 0,
-            onChange: function() {
-              onToggle(kind);
-            }
-          }),
-          hh(
-            "span",
-            { className: "wbv-check-text" },
-            hh(Icons.Icon, { name: KIND_ICON[kind] || KIND_ICON.other, size: "inline", "aria-hidden": true }),
-            hh("span", null, KIND_LABEL[kind] || kind)
-          )
-        );
-      }));
-    }
-    module2.exports = {
-      KIND_LABEL,
-      KIND_ICON,
-      CREATABLE_KINDS,
-      KIND_ALIAS,
-      kindsOf,
-      kindEntries,
-      kindLabels,
-      kindsText,
-      kindPills,
-      matchesKinds,
-      toggleKind,
-      kindChecks
-    };
-  }
-});
-
-// packages/addons/vault/client/ui/lock.cjs
-var require_lock = __commonJS({
-  "packages/addons/vault/client/ui/lock.cjs"(exports2, module2) {
-    "use strict";
-    var L = require_vault_lock().create({
-      prefix: "wbv",
-      Icon: require_icons2().ICONS.lock,
-      title: { zh: "保险箱已锁定", en: "Vault is locked" },
-      hint: {
-        zh: "请先在「保险箱」页解锁；解锁后本页会自动恢复列表与详情。",
-        en: "Unlock it on the Vault page first; this page recovers automatically once unlocked."
-      }
-    });
-    var C = require_common();
-    var N = require_notice();
-    var SecretField = require_secret_field();
-    function Gate(props) {
-      var h = props.h;
-      var React = props.React;
-      var api = props.api;
-      var label = props.title || "保险箱已锁定";
-      var hint = props.hint || "输入主口令解锁。解锁状态只保存在当前进程内存，空闲超时会自动锁定。";
-      var valueS = React.useState("");
-      var showS = React.useState(false);
-      var busyS = React.useState(false);
-      var errS = React.useState(props.error || "");
-      function submit(e) {
-        if (e && typeof e.preventDefault === "function") e.preventDefault();
-        if (busyS[0] || !valueS[0]) return;
-        busyS[1](true);
-        errS[1]("");
-        C.call(api, "vault.unlock", { passphrase: valueS[0] }).then(function() {
-          busyS[1](false);
-          valueS[1]("");
-          if (props.onUnlocked) props.onUnlocked();
-        }).catch(function(err) {
-          busyS[1](false);
-          errS[1](C.errText(err));
-        });
-      }
-      return h(
-        "div",
-        { className: "wbv-gate" },
-        h("div", { className: "wbv-gate-title" }, label),
-        h("p", { className: "wbv-gate-hint" }, hint),
-        h(N.Notice, { h, kind: "error", text: errS[0] }),
-        h(
-          "form",
-          {
-            className: "wbv-gate-form",
-            onSubmit: submit
-          },
-          h(
-            C.Field,
-            { h, label: "主口令" },
-            h(SecretField, {
-              h,
-              show: showS[0],
-              value: valueS[0],
-              autoFocus: true,
-              autoComplete: "current-password",
-              placeholder: "输入主口令",
-              onChange: function(v) {
-                valueS[1](v);
-              },
-              onToggle: function() {
-                showS[1](!showS[0]);
-              }
-            })
-          ),
-          h(
-            "div",
-            { className: "wbv-gate-foot" },
-            h(C.Btn, { h, kind: "primary", type: "submit" }, busyS[0] ? "解锁中…" : "解锁")
-          )
-        )
-      );
-    }
-    var API = {
-      POLL_MS: L.POLL_MS,
-      prefix: L.prefix,
-      use: function(opts) {
-        return L.use(Object.assign({ pollMs: API.POLL_MS }, opts));
-      },
-      Panel: L.Panel,
-      Gate,
-      styles: L.styles
-    };
-    module2.exports = API;
   }
 });
 
@@ -10067,6 +10576,11 @@ var GLYPHS = ICONSET.ICONS;
     h,
     injectCss: ensureStyles
   });
+  var slotSecretPicker = require_slot_secret_picker()({
+    React,
+    h,
+    injectCss: ensureStyles
+  });
   var StatusView = withProps(require_status(), "保险箱");
   var StatusWideView = withProps(require_wide(), "保险箱");
   var StatusCompactView = withProps(require_compact(), "保险箱");
@@ -10085,9 +10599,12 @@ var GLYPHS = ICONSET.ICONS;
   var ConfigView = withProps(require_config(), "设置");
   host.registerAddon({
     id: "wb-addon-vault",
-    version: "0.11.3",
+    version: "0.12.0",
     icon: GLYPHS["shield-check"],
-    slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
+    slots: [
+      { slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups },
+      { slot: "secret.picker", id: "vault.secret-picker", order: 10, component: slotSecretPicker }
+    ],
     views: [
       {
         id: "status",

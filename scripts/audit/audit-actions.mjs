@@ -32,7 +32,8 @@ const ADDONS = ["tasks", "tags", "sites", "storage", "message", "vault", "connec
  */
 const ALIASES = {
   tasks: ["taskId", "dependsOn", "on", "parent", "nodeId"],
-  tags: ["tagId", "itemId", "itemIds", "id", "ids", "current", "page", "size", "keyword", "q"],
+  // groupName：tags.setStyle / tags.list 的兼容写法，schema 统一暴露 group。
+  tags: ["tagId", "itemId", "itemIds", "id", "ids", "current", "page", "size", "keyword", "q", "groupName"],
   sites: ["siteId", "name", "links", "nodeId", "current", "size", "dirId", "titleKey", "sort_column", "sort_order", "parent"],
 };
 

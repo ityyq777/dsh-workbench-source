@@ -84,7 +84,7 @@ function createBulkScope(opts) {
     filterArgs,
     scope: JSON.stringify([opts.accountId || "", opts.folder || "", !!opts.unified, opts.q || "", !!opts.unread, serverActive ? 1 : 0]),
     fetchAll: serverActive || typeof opts.call !== "function" ? null
-      : cursor => opts.call("mail.messageList", Object.assign({}, filterArgs, { limit: 200, cursor })),
+      : pageNumber => opts.call("mail.messageList", Object.assign({}, filterArgs, { pageNumber, pageSize: 200 })),
     canSelectAll: !serverActive,
     selectAllReason: "服务器搜索结果可能被截断，请先清除服务器搜索再用本地筛选全选",
   };
@@ -140,15 +140,15 @@ function useBulk(opts) {
     state.filling = true;
     state.notice = "";
     redraw();
-    let cursor = undefined, capped = false;
+    let pageNumber = 1, capped = false;
     try {
       for (;;) {
-        const r = await fetchAll(cursor);
+        const r = await fetchAll(pageNumber);
         if (!active()) return;
         for (const m of (r && r.items) || []) if (remote(m)) state.checked.set(m.id, snap(m));
         if (state.checked.size >= SELECT_ALL_CAP) { capped = true; break; }
-        if (!r || !r.hasMore || !r.nextCursor) break;
-        cursor = r.nextCursor;
+        if (!r || !r.hasMore) break;
+        pageNumber += 1;
       }
       state.notice = capped ? `已选中前 ${SELECT_ALL_CAP} 封（命中更多，请缩小筛选范围）` : "";
     } catch (error) {

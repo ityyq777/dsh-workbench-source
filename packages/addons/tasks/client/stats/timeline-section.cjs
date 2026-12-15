@@ -226,7 +226,7 @@ function TimelineSection(props) {
     if (!next || members[next]) return;
     Promise.resolve(api.call("tasks.timeline", { timelineId: line.id, pageNumber: 1, pageSize: 100 }))
       .then(function (r) { return r && r.result !== undefined ? r.result : r; })
-      .then(function (r) { setMembers(function (prev) { var copy = Object.assign({}, prev); copy[next] = (r && r.records) || []; return copy; }); })
+      .then(function (r) { setMembers(function (prev) { var copy = Object.assign({}, prev); copy[next] = (r && r.items) || []; return copy; }); })
       .catch(function () { setMembers(function (prev) { var copy = Object.assign({}, prev); copy[next] = []; return copy; }); });
   }
 

@@ -418,8 +418,8 @@ export function registerVaultActions(api, vault, groups) {
       type: "object",
       properties: {
         groupId: { type: "string" },
-        limit: { type: "number" },
-        offset: { type: "number" },
+        pageNumber: { type: "number", description: "页码，从 1 开始，默认 1" },
+        pageSize: { type: "number", description: "每页条数，默认 100，上限 200" },
       },
       required: ["groupId"],
       additionalProperties: false,

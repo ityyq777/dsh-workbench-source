@@ -4,10 +4,10 @@ var C = require("../ui/common.cjs");
 module.exports = function ItemsView(props) {
   var h = props.h, api = props.api, React = props.React, lang = props.lang || "zh";
   var qS = React.useState(""), srcS = React.useState(""), selS = React.useState(null);
-  var s = C.useLoad(React, api, "connector.itemList", { q: qS[0], sourceId: srcS[0], limit: 100 }, [qS[0], srcS[0]]);
+  var s = C.useLoad(React, api, "connector.itemList", { q: qS[0], sourceId: srcS[0], pageSize: 100 }, [qS[0], srcS[0]]);
   var srcs = C.useLoad(React, api, "connector.sourceList", {}, []);
   var list = (s.data && s.data.items) || [];
-  var sources = (srcs.data && srcs.data.sources) || [];
+  var sources = (srcs.data && srcs.data.items) || [];
   return h("div", { className: "wbc-wrap" },
     h("div", { className: "wbc-head" }, h("div", null, h("h2", { className: "wbc-title" }, "内容"), h("p", { className: "wbc-sub" }, "按 external_id 去重；点标题看摘要与原始字段。")), h(C.Btn, { h: h, onClick: s.refresh }, "刷新")),
     h("div", { className: "wbc-row" },

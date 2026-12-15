@@ -121,7 +121,7 @@ try {
   assert(trap.text.startsWith("⚠"), "假字段未告警：" + trap.text);
   assert(trap.text.includes("due_at") && trap.text.includes("assignee") && trap.text.includes("parentId"), "假字段告警不完整：" + trap.text);
   const trapList = await call("tasks.list", { titleKey: "假字段任务" });
-  assert(trapList.result.records.length === 1, "假字段任务未创建成功");
+  assert(trapList.result.items.length === 1, "假字段任务未创建成功");
   const conflict = await toolDef.execute({ action: "tasks.create", args: { tableId: fixtureTableId, title: "A" }, title: "B" }, { agent: { session: { id: "fixture" } } });
   assert(conflict.text.includes("错误"), "args 与顶层冲突未报错");
 
@@ -129,7 +129,7 @@ try {
   const created = await call("tasks.create", { tableId: fixtureTableId, title: "native 测试任务", priority: 5, publishDate: today(-2), targetDate: today(-1) });
   const id = created.result.id;
   const list = await call("tasks.list", {});
-  assert(list.result.records.some((t) => t.id === id), "task not listed");
+  assert(list.result.items.some((t) => t.id === id), "task not listed");
   const got = await call("tasks.get", { id });
   assert(got.result.task.id === id && got.result.task.title === "native 测试任务", "tasks.get 未取到任务");
   let getErr = null;
@@ -139,9 +139,9 @@ try {
   // ── 4. list 过滤与排序 ──
   const p9 = await call("tasks.create", { tableId: fixtureTableId, title: "P9 任务", priority: 9, targetDate: today(3) });
   const filtered = await call("tasks.list", { status: "0", priorityMin: 8, sort: "-priority" });
-  assert(filtered.result.records.length === 1 && filtered.result.records[0].id === p9.result.id, "priorityMin 过滤不对：" + JSON.stringify(filtered.result.records.map((t) => t.title)));
+  assert(filtered.result.items.length === 1 && filtered.result.items[0].id === p9.result.id, "priorityMin 过滤不对：" + JSON.stringify(filtered.result.items.map((t) => t.title)));
   const byTarget = await call("tasks.list", { status: "0", targetFrom: today(-1), targetTo: today(0) });
-  assert(byTarget.result.records.some((t) => t.id === id), "targetFrom/targetTo 过滤漏了昨天到期的任务");
+  assert(byTarget.result.items.some((t) => t.id === id), "targetFrom/targetTo 过滤漏了昨天到期的任务");
 
   // ── 4.1 检索可用性：默认全部状态、旧参数报错、筛选回显、关键词搜描述、分页、标签增量 ──
   const noStatus = await call("tasks.list", {});
@@ -156,48 +156,48 @@ try {
   assert(legacyRestartErr && /filterRestarted 参数已移除/.test(String(legacyRestartErr.message || legacyRestartErr)), "旧 filterRestarted 参数未报错：" + String(legacyRestartErr && (legacyRestartErr.message || legacyRestartErr)));
   const descTask = await call("tasks.create", { tableId: fixtureTableId, title: "描述检索源", description: "正文里藏着一个独特词 zeta-flag" });
   const byDesc = await call("tasks.list", { titleKey: "zeta-flag" });
-  assert(byDesc.result.records.length === 1 && byDesc.result.records[0].id === descTask.result.id, "titleKey 未匹配描述：" + JSON.stringify(byDesc.result.records.map((t) => t.title)));
+  assert(byDesc.result.items.length === 1 && byDesc.result.items[0].id === descTask.result.id, "titleKey 未匹配描述：" + JSON.stringify(byDesc.result.items.map((t) => t.title)));
   // 4.1.1 关键词同样匹配任务 ID：完整值 / 前 8 位 / 中段片段 / 大小写，且与其它条件 AND
   const idProbe = descTask.result.id;
   const byFullId = await call("tasks.list", { titleKey: idProbe });
-  assert(byFullId.result.records.length === 1 && byFullId.result.records[0].id === idProbe, "titleKey 未命中完整任务 ID（或产生重复行）：" + JSON.stringify(byFullId.result.records.map((t) => t.title)));
+  assert(byFullId.result.items.length === 1 && byFullId.result.items[0].id === idProbe, "titleKey 未命中完整任务 ID（或产生重复行）：" + JSON.stringify(byFullId.result.items.map((t) => t.title)));
   const byIdHead = await call("tasks.list", { titleKey: idProbe.slice(0, 8) });
-  assert(byIdHead.result.records.some((t) => t.id === idProbe), "titleKey 未命中任务 ID 前 8 位");
+  assert(byIdHead.result.items.some((t) => t.id === idProbe), "titleKey 未命中任务 ID 前 8 位");
   const byIdMid = await call("tasks.list", { titleKey: idProbe.slice(10, 18) });
-  assert(byIdMid.result.records.some((t) => t.id === idProbe), "titleKey 未命中任务 ID 中段片段");
+  assert(byIdMid.result.items.some((t) => t.id === idProbe), "titleKey 未命中任务 ID 中段片段");
   const byIdUpper = await call("tasks.list", { titleKey: idProbe.toUpperCase() });
-  assert(byIdUpper.result.records.some((t) => t.id === idProbe), "大写任务 ID 未命中（应为 ASCII 大小写不敏感）");
+  assert(byIdUpper.result.items.some((t) => t.id === idProbe), "大写任务 ID 未命中（应为 ASCII 大小写不敏感）");
   const idWithFilter = await call("tasks.list", { titleKey: idProbe, statuses: [0] });
-  assert(idWithFilter.result.records.length === 1, "任务 ID 关键词未与状态筛选 AND：" + JSON.stringify(idWithFilter.result.records.map((t) => t.id)));
+  assert(idWithFilter.result.items.length === 1, "任务 ID 关键词未与状态筛选 AND：" + JSON.stringify(idWithFilter.result.items.map((t) => t.id)));
   const idWrongStatus = await call("tasks.list", { titleKey: idProbe, statuses: [2] });
-  assert(idWrongStatus.result.records.length === 0, "任务 ID 关键词绕过了状态筛选");
+  assert(idWrongStatus.result.items.length === 0, "任务 ID 关键词绕过了状态筛选");
   // 关键词里的 % / _ / 反斜杠仍是字面字符，不会变成通配符
   const wildcardTask = await call("tasks.create", { tableId: fixtureTableId, title: "字面通配符 100%_完成" });
   const byPercent = await call("tasks.list", { titleKey: "100%" });
-  assert(byPercent.result.records.length === 1 && byPercent.result.records[0].id === wildcardTask.result.id, "% 被当成通配符：" + JSON.stringify(byPercent.result.records.map((t) => t.title)));
+  assert(byPercent.result.items.length === 1 && byPercent.result.items[0].id === wildcardTask.result.id, "% 被当成通配符：" + JSON.stringify(byPercent.result.items.map((t) => t.title)));
   const byWildPair = await call("tasks.list", { titleKey: "%_" });
-  assert(byWildPair.result.records.length === 1 && byWildPair.result.records[0].id === wildcardTask.result.id, "%_ 未按字面匹配");
+  assert(byWildPair.result.items.length === 1 && byWildPair.result.items[0].id === wildcardTask.result.id, "%_ 未按字面匹配");
   const backslashTask = await call("tasks.create", { tableId: fixtureTableId, title: "反斜杠A\\B路径" });
   const byBackslash = await call("tasks.list", { titleKey: "A\\B" });
-  assert(byBackslash.result.records.length === 1 && byBackslash.result.records[0].id === backslashTask.result.id, "反斜杠未按字面匹配");
+  assert(byBackslash.result.items.length === 1 && byBackslash.result.items[0].id === backslashTask.result.id, "反斜杠未按字面匹配");
   const emptyKey = await call("tasks.list", { titleKey: "   " });
   assert(emptyKey.result.filter.titleKey === undefined, "空白关键词不应回显 titleKey");
-  assert(emptyKey.result.records.length === (await call("tasks.list", {})).result.records.length, "空白关键词误筛了任务");
+  assert(emptyKey.result.items.length === (await call("tasks.list", {})).result.items.length, "空白关键词误筛了任务");
   const pagedAll = await call("tasks.list", { status: "0", pageNumber: 1, pageSize: 2 });
-  assert(pagedAll.result.filter.pageable === true && pagedAll.result.records.length <= 2, "传 pageSize 未分页");
+  assert(pagedAll.result.filter.pageSize === 2 && pagedAll.result.items.length <= 2, "传 pageSize 未分页");
   assert(pagedAll.result.filter.pageSize === 2, "分页参数未回显");
-  assert(pagedAll.result.returned === pagedAll.result.records.length, "分页未回显 returned");
-  assert(typeof pagedAll.result.truncated === "boolean", "分页未回显 truncated");
+  assert(pagedAll.result.pageNumber === 1 && pagedAll.result.items.length === pagedAll.result.pageSize, "分页未回显页码/条数");
+  assert(typeof pagedAll.result.hasMore === "boolean", "分页未回显 hasMore");
   const capped = await call("tasks.list", { status: "0", pageNumber: 1, pageSize: 9999 });
   assert(capped.result.pageSize === 200 && capped.result.filter.pageSizeCapped === true, "pageSize 超上限未按 200 截断并回显");
   const unpagedAll = await call("tasks.list", { status: "0" });
-  assert(unpagedAll.result.pageSize === null && unpagedAll.result.returned === unpagedAll.result.records.length && unpagedAll.result.truncated === false, "未分页的 pageSize/returned/truncated 不对");
+  assert(unpagedAll.result.pageSize === unpagedAll.result.items.length && unpagedAll.result.hasMore === false, "未分页的 pageSize/hasMore 不对");
   // 标题允许重复：同名创建不判重，靠 id 区分
   const dupTitleA = await call("tasks.create", { tableId: fixtureTableId, title: "同名任务-契约" });
   const dupTitleB = await call("tasks.create", { tableId: fixtureTableId, title: "同名任务-契约" });
   assert(dupTitleA.result.id !== dupTitleB.result.id, "同名标题被错误判重");
   const dupTitleList = await call("tasks.list", { titleKey: "同名任务-契约" });
-  assert(dupTitleList.result.records.length === 2, "同名标题任务应各自存在：" + dupTitleList.result.records.length);
+  assert(dupTitleList.result.items.length === 2, "同名标题任务应各自存在：" + dupTitleList.result.items.length);
   const mergeTask = await call("tasks.create", { tableId: fixtureTableId, title: "标签增量任务" });
   await call("tasks.update", { id: mergeTask.result.id, addTags: ["增量A"] });
   await call("tasks.update", { id: mergeTask.result.id, addTags: ["增量B"], removeTags: ["增量A"] });
@@ -220,16 +220,16 @@ try {
   assert(nodeCreated.result.node.description.includes("zeta-table"), "新建表时 description 未保存");
   const picked = await call("tasks.create", { title: "描述表里的任务", tableId: descTableId });
   const byTableKey = await call("tasks.list", { tableKey: "zeta-table" });
-  assert(byTableKey.result.records.some((t) => t.id === picked.result.id), "tasks.list tableKey 未按表描述命中任务");
+  assert(byTableKey.result.items.some((t) => t.id === picked.result.id), "tasks.list tableKey 未按表描述命中任务");
   assert(byTableKey.result.filter.tableKey === "zeta-table", "tableKey 未回显");
-  const rec = byTableKey.result.records.find((t) => t.id === picked.result.id);
+  const rec = byTableKey.result.items.find((t) => t.id === picked.result.id);
   assert(rec.tableName === "描述表A" && rec.tableDescription.includes("zeta-table"), "任务记录未带所属表名与描述：" + JSON.stringify([rec.tableName, rec.tableDescription]));
   const byDescNode = await call("taskNodes.search", { keyword: "zeta-table" });
-  assert(byDescNode.result.nodes.length === 1 && byDescNode.result.nodes[0].id === descTableId, "taskNodes.search 未按描述命中表");
-  assert(Array.isArray(byDescNode.result.nodes[0].tasks) && byDescNode.result.nodes[0].tasks.some((x) => x.id === picked.result.id), "taskNodes.search 未返回命中表下的任务");
-  assert(byDescNode.result.nodes[0].taskCount >= 1, "taskNodes.search 未统计任务数");
+  assert(byDescNode.result.items.length === 1 && byDescNode.result.items[0].id === descTableId, "taskNodes.search 未按描述命中表");
+  assert(Array.isArray(byDescNode.result.items[0].tasks) && byDescNode.result.items[0].tasks.some((x) => x.id === picked.result.id), "taskNodes.search 未返回命中表下的任务");
+  assert(byDescNode.result.items[0].taskCount >= 1, "taskNodes.search 未统计任务数");
   const byNameNode = await call("taskNodes.search", { keyword: "描述表A" });
-  assert(byNameNode.result.nodes.some((n) => n.id === descTableId), "taskNodes.search 未按名称命中表");
+  assert(byNameNode.result.items.some((n) => n.id === descTableId), "taskNodes.search 未按名称命中表");
   const renamed = await call("taskNodes.update", { id: descTableId, name: "描述表B" });
   assert(renamed.result.node.name === "描述表B" && renamed.result.node.description.includes("zeta-table"), "taskNodes.update 改名时丢了描述");
   const descOnly = await call("taskNodes.update", { id: descTableId, description: "只改描述 alpha-beta" });
@@ -276,10 +276,10 @@ try {
   const lowP = await call("tasks.create", { tableId: fixtureTableId, title: "契约排序-低优先", priority: 3 });
   const highP = await call("tasks.create", { tableId: fixtureTableId, title: "契约排序-高优先", priority: 9 });
   const descSort = await call("tasks.list", { titleKey: "契约排序", sort: "-priority" });
-  assert(descSort.result.records[0].id === highP.result.id, "sort=-priority 未把数值大的排在前面");
+  assert(descSort.result.items[0].id === highP.result.id, "sort=-priority 未把数值大的排在前面");
   assert(/越大越紧急/.test(descSort.text), "排序回显未说明方向：" + descSort.text.split("\n")[0]);
   const ascSort = await call("tasks.list", { titleKey: "契约排序", sort: "priority" });
-  assert(ascSort.result.records[0].id === lowP.result.id, "sort=priority 升序不对");
+  assert(ascSort.result.items[0].id === lowP.result.id, "sort=priority 升序不对");
 
   // bulkUpdate 的 tags 整体替换语义（先给两条不同标签，再用同一 patch 覆盖）
   const cTagA = await call("tags.create", { name: "契约标签A" });
@@ -298,7 +298,7 @@ try {
   await call("wb.configCenterReset", { domain: "wb-addon-tasks" }); // 回到默认：form.autoCreateTags=true
   const autoTag = await call("tasks.create", { tableId: fixtureTableId, title: "标签校验-自动建", tags: ["自动建标签X"] });
   const allTags = await call("tags.list", {});
-  const tagNamesNow = (allTags.result.records || []).map((x) => x.name);
+  const tagNamesNow = (allTags.result.items || []).map((x) => x.name);
   assert(tagNamesNow.includes("自动建标签X"), "默认配置下未知标签名未自动创建：" + JSON.stringify(tagNamesNow));
 
   await call("wb.configCenterSet", { domain: "wb-addon-tasks", values: { "form.autoCreateTags": false } });
@@ -323,13 +323,13 @@ try {
   assert(/可用标签/.test(tvIdErr.message), "未知 tagIds 报错未列出可用标签：" + tvIdErr.message);
 
   // 批量写入口共用同一套校验，且失败时整批回滚
-  const btBefore = (await call("tasks.list", { titleKey: "标签校验-批量" })).result.records.length;
+  const btBefore = (await call("tasks.list", { titleKey: "标签校验-批量" })).result.items.length;
   let tvBulkErr = null;
   try {
     await call("tasks.bulkCreate", { records: [{ tableId: fixtureTableId, title: "标签校验-批量 A", tags: ["自动建标签X"] }, { tableId: fixtureTableId, title: "标签校验-批量 B", tags: ["不存在标签Z"] }] });
   } catch (e) { tvBulkErr = e; }
   assert(tvBulkErr && /标签不存在/.test(tvBulkErr.message), "bulkCreate 未校验未知标签名");
-  const btAfter = (await call("tasks.list", { titleKey: "标签校验-批量" })).result.records.length;
+  const btAfter = (await call("tasks.list", { titleKey: "标签校验-批量" })).result.items.length;
   assert(btAfter === btBefore, "bulkCreate 校验失败后仍写入了部分任务：" + btBefore + " -> " + btAfter);
 
   const tkForBulk = await call("tasks.create", { tableId: fixtureTableId, title: "标签校验-批量更新" });
@@ -347,7 +347,7 @@ try {
   // 关掉开关后重新打开，未知名字恢复自动创建
   await call("wb.configCenterReset", { domain: "wb-addon-tasks", keys: ["form.autoCreateTags"] });
   await call("tasks.create", { tableId: fixtureTableId, title: "标签校验-恢复自动", tags: ["恢复后标签R"] });
-  const tagsAfterReset = (await call("tags.list", {})).result.records.map((x) => x.name);
+  const tagsAfterReset = (await call("tags.list", {})).result.items.map((x) => x.name);
   assert(tagsAfterReset.includes("恢复后标签R"), "重置开关后未知标签名未恢复自动创建");
 
   // ── 5. bulkUpdate：dryRun 不落库，real 落库 ──
@@ -441,7 +441,7 @@ try {
   // ── 6. bulkCreate / bulkDelete ──
   const createDry = await call("tasks.bulkCreate", { records: [{ tableId: fixtureTableId, title: "预览A" }, { tableId: fixtureTableId, title: "预览B" }], dryRun: true });
   assert(createDry.result.dryRun === true && createDry.result.wouldCreate === 2, "bulkCreate dryRun 数量不对");
-  assert((await call("tasks.list", { titleKey: "预览A" })).result.records.length === 0, "bulkCreate dryRun 污染了数据");
+  assert((await call("tasks.list", { titleKey: "预览A" })).result.items.length === 0, "bulkCreate dryRun 污染了数据");
   const createReal = await call("tasks.bulkCreate", { records: [{ tableId: fixtureTableId, title: "批量A" }, { tableId: fixtureTableId, title: "批量B" }] });
   assert(createReal.result.created === 2, "bulkCreate real 数量不对");
   const idsBulk = createReal.result.tasks.map((t) => t.id);
@@ -473,7 +473,7 @@ try {
   const tagged = await call("tasks.get", { id });
   assert(tagged.result.task.tags && tagged.result.task.tags.length === 2, "tasks.get 未聚合标签");
   const byTag = await call("tasks.list", { tagIds: [tagA.result.id], statuses: [] });
-  assert(byTag.result.records.length >= 2, "tasks.list tagIds 过滤漏了任务");
+  assert(byTag.result.items.length >= 2, "tasks.list tagIds 过滤漏了任务");
   const unlinkRes = await call("tags.unlink", { tagIds: [tagA.result.id], itemIds: [id], itemType: "task" });
   assert(unlinkRes.result.unlinked === 1, "tags.unlink 数量不对");
   const itemsOf2 = await call("tags.itemsOf", { itemType: "task", itemIds: [id] });
@@ -702,31 +702,31 @@ try {
   tagIns.run("opt-bs", "back\\slash", nowMs, nowMs);
   const optTotal = 503;
   const p1 = (await call("tasks.tagOptions", { pageSize: 20 })).result;
-  assert(p1.available === true && p1.tags.length === 20, "tagOptions 第 1 页应为 20 条");
+  assert(p1.available === true && p1.items.length === 20, "tagOptions 第 1 页应为 20 条");
   assert(p1.total === optTotal, "tagOptions total 不对：" + p1.total);
   assert(p1.pageNumber === 1 && p1.pageSize === 20 && p1.hasMore === true, "tagOptions 分页字段不对");
   assert(p1.untagged && typeof p1.untagged.total === "number", "tagOptions 缺少 untagged");
   const p2 = (await call("tasks.tagOptions", { pageSize: 20, pageNumber: 2 })).result;
-  assert(p2.tags.length === 20 && p2.tags[0].id !== p1.tags[0].id, "第 2 页不应与第 1 页重复");
-  const overlap = p2.tags.filter((x) => p1.tags.some((y) => y.id === x.id));
+  assert(p2.items.length === 20 && p2.items[0].id !== p1.items[0].id, "第 2 页不应与第 1 页重复");
+  const overlap = p2.items.filter((x) => p1.items.some((y) => y.id === x.id));
   assert(overlap.length === 0, "分页出现重复标签");
   const optCapped = (await call("tasks.tagOptions", { pageSize: 9999 })).result;
   assert(optCapped.pageSize === 100, "pageSize 应夹到 100，实际 " + optCapped.pageSize);
   const beyond = (await call("tasks.tagOptions", { pageNumber: 999, pageSize: 20 })).result;
-  assert(beyond.tags.length === 0 && beyond.hasMore === false && beyond.total === optTotal, "越界页应空但 total 保持");
+  assert(beyond.items.length === 0 && beyond.hasMore === false && beyond.total === optTotal, "越界页应空但 total 保持");
   const zh = (await call("tasks.tagOptions", { text: "标签01", pageSize: 5 })).result;
-  assert(zh.total === 100 && zh.tags.every((x) => x.name.indexOf("标签01") >= 0), "中文子串搜索不对：" + zh.total);
+  assert(zh.total === 100 && zh.items.every((x) => x.name.indexOf("标签01") >= 0), "中文子串搜索不对：" + zh.total);
   const pct = (await call("tasks.tagOptions", { text: "%" })).result;
-  assert(pct.total === 1 && pct.tags[0].name === "50%_off", "% 应按字面匹配，实际 " + pct.total);
+  assert(pct.total === 1 && pct.items[0].name === "50%_off", "% 应按字面匹配，实际 " + pct.total);
   const und = (await call("tasks.tagOptions", { text: "_" })).result;
-  assert(und.total === 2 && und.tags.map(function (x) { return x.name; }).sort().join(",") === "50%_off,a_b", "_ 应按字面匹配，实际 " + und.total);
+  assert(und.total === 2 && und.items.map(function (x) { return x.name; }).sort().join(",") === "50%_off,a_b", "_ 应按字面匹配，实际 " + und.total);
   const bsl = (await call("tasks.tagOptions", { text: "\\" })).result;
-  assert(bsl.total === 1 && bsl.tags[0].name === "back\\slash", "反斜杠应按字面匹配，实际 " + bsl.total);
+  assert(bsl.total === 1 && bsl.items[0].name === "back\\slash", "反斜杠应按字面匹配，实际 " + bsl.total);
   const padded = (await call("tasks.tagOptions", { text: "  标签0002  " })).result;
   assert(padded.total === 1, "搜索词应 trim");
   const optAll = (await call("tasks.tagOptions", {})).result;
-  assert(optAll.total === optTotal && optAll.tags.length === 20, "空文本应返回第 1 页全量计数");
-  const sortedNames = optAll.tags.slice(0, 3).map((x) => x.name);
+  assert(optAll.total === optTotal && optAll.items.length === 20, "空文本应返回第 1 页全量计数");
+  const sortedNames = optAll.items.slice(0, 3).map((x) => x.name);
   assert(sortedNames.join(",") === sortedNames.slice().sort().join(","), "同 total 时应按名称升序：" + sortedNames.join(","));
   host.db.prepare("DELETE FROM tag WHERE id LIKE 'opt-%'").run();
 

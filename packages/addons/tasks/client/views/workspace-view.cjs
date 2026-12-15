@@ -126,7 +126,7 @@ module.exports = function (deps) {
       setBusy(true); setError("");
       api.call("taskWorkspaces.list", { pageSize: 100 }).then(result).then(function (r) {
         if (cancelled) return;
-        setRecords(Array.isArray(r.records) ? r.records : []);
+        setRecords(Array.isArray(r.items) ? r.items : []);
         setBusy(false);
       }).catch(function (e) {
         if (cancelled) return;

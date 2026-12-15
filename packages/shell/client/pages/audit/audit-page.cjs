@@ -75,7 +75,7 @@ function HostAuditPage(props) {
     setPage(p || page);
     setBusy(true);
     setErr("");
-    fetch("/workbench/api/audit?" + querystring(p || page, size, selected || currentFilters.current))
+    fetch(require("../../shared/api-base.cjs").API_BASE + "/audit?" + querystring(p || page, size, selected || currentFilters.current))
       .then(function (r) { return r.json(); })
       .then(function (j) {
         if (request !== latest.current) return;

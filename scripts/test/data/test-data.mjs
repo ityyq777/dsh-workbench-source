@@ -20,7 +20,7 @@ async function load(rel, id, opts) {
     emit: function () {},
     action: function (name, def) { defs[name] = def; },
     tool: function () {},
-    hasAddon: function (x) { return !!(opts && opts.tags) && x === "wb-addon-tags"; },
+    caps: { has: function (x) { return !!(opts && opts.tags) && x === "wb-addon-tags"; } },
   };
   const mod = await import(rel);
   mod.setup(api);

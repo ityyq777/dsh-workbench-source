@@ -212,11 +212,13 @@ export function listMessages(api, args) {
     )
     .all(...filter.params, page.pageSize, (page.pageNumber - 1) * page.pageSize);
   const unread = unreadSummary(db);
+  const records = rows.map(rowMessage);
   return {
-    records: rows.map(rowMessage),
+    items: records,
     total: Number(total),
     pageNumber: page.pageNumber,
     pageSize: page.pageSize,
+    hasMore: page.pageNumber * page.pageSize < Number(total),
     unread: unread.unread,
   };
 }
@@ -409,8 +411,8 @@ export function registerMessageActions(api) {
     },
     execute: (args) => listMessages(api, args),
     render: (r) =>
-      "消息 " + r.total + " 条（未读 " + r.unread + "），第 " + r.pageNumber + " 页返回 " + r.records.length + " 条：" +
-      r.records.slice(0, 5).map((m) => "[" + m.level + "] " + m.title).join("；"),
+      "消息 " + r.total + " 条（未读 " + r.unread + "），第 " + r.pageNumber + " 页返回 " + r.items.length + " 条：" +
+      r.items.slice(0, 5).map((m) => "[" + m.level + "] " + m.title).join("；"),
   });
 
   action("message.unreadCount", {

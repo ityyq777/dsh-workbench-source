@@ -1,7 +1,12 @@
 # 消息插件 CHANGELOG
 
-> 包名：`dsh-workbench-message`；当前版本：0.7.2（以 `package.json` 为准）。
+> 包名：`dsh-workbench-message`；当前版本：0.8.0（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.8.0 — 2026-12-15
+
+- 消息列表返回规范的 `items` / `hasMore`，保留 `records` 等旧字段。
+- 通知器不再自建 EventSource，改通过宿主桥 `onDomainEvent` 订阅 `message.created` / `message.read`。
 
 ## 0.7.2 — 2026-12-15
 

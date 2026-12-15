@@ -1,5 +1,6 @@
 /** 工资域引擎：日期维度的 CRUD、年度统计与数据浏览；同日允许多笔（日结）。 */
 import { newId, now, salaryRow } from "../db/db.js";
+import { normalizeListQuery } from "../../../lib/backend/list-page.js";
 import {
   MONEY_FIELDS,
   amount,
@@ -100,10 +101,10 @@ export function createSalary({ db, host, log }) {
       params.push(normalizeEmploymentType(input.employmentType));
     }
     const clause = where.join(" AND ");
-    const limit = Math.min(Math.max(Number(input.limit) || 200, 1), 500);
-    const rows = all(`SELECT * FROM salary_record WHERE ${clause} ORDER BY pay_date DESC, created_at DESC LIMIT ?`, ...params, limit);
+    const page = normalizeListQuery(input, { defaultPageSize: 200, maxPageSize: 500 });
+    const rows = all(`SELECT * FROM salary_record WHERE ${clause} ORDER BY pay_date DESC, created_at DESC LIMIT ? OFFSET ?`, ...params, page.pageSize, page.offset);
     const total = one(`SELECT COUNT(*) n FROM salary_record WHERE ${clause}`, ...params).n;
-    return { items: rows.map(salaryRow), total, year: hasValue(input.year) ? Number(input.year) : null, from: input.from || "", to: input.to || "" };
+    return { items: rows.map(salaryRow), total, pageNumber: page.pageNumber, pageSize: page.pageSize, hasMore: page.offset + rows.length < total, year: hasValue(input.year) ? Number(input.year) : null, from: input.from || "", to: input.to || "" };
   }
 
   function get(input = {}) {

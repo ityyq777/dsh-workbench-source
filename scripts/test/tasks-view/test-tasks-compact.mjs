@@ -130,7 +130,7 @@ function makeModel(extra = {}) {
     setTreeQuery() {},
     pickPath() {},
     toggleTagId() {},
-    data: { records: extra.records || makeRecords(), total: 5 },
+    data: { items: extra.items || makeRecords(), total: 5, pageNumber: 1, pageSize: 20, hasMore: false },
     ...extra,
   };
   return model;
@@ -315,7 +315,7 @@ const typeInto = (rt, node, value) => { node.props.onChange({ target: { value } 
 {
   const api = {
     calls: [],
-    call(action) { api.calls.push(action); return Promise.resolve({ ok: true, result: { records: [], total: 0 } }); },
+    call(action) { api.calls.push(action); return Promise.resolve({ ok: true, result: { items: [], total: 0, pageNumber: 1, pageSize: 20, hasMore: false } }); },
     subscribe() { return () => {}; },
   };
   const COPY = loadCjs(join(TASKS, 'ui/copy.cjs'), {});

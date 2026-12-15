@@ -148,9 +148,9 @@ function createStore(api, props) {
   }
 
   function applyData(data) {
-    s.rows = Array.isArray(data.records) ? data.records : [];
+    s.rows = Array.isArray(data.items) ? data.items : [];
     s.total = Number(data.total || 0);
-    s.pages = Number(data.pages || 0);
+    s.pages = Math.max(1, Math.ceil(s.total / s.pageSize));
     s.loaded = true;
     s.error = "";
   }

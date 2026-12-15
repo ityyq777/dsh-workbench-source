@@ -24,7 +24,7 @@ const api = {
     if (action === "siteNodes.children") return Promise.resolve({ ok: true, result: children[String(args.id)] || [] });
     if (action === "sites.capabilities") return Promise.resolve({ ok: true, result: { tags: false } });
     if (action === "siteNodes.path") return Promise.resolve({ ok: true, result: [{ id: String(args.id), name: args.id === "n-work" ? "工作" : "生活" }] });
-    if (action === "sites.list") return Promise.resolve({ ok: true, result: { records: [], total: 0 } });
+    if (action === "sites.list") return Promise.resolve({ ok: true, result: { items: [], total: 0, pageNumber: 1, pageSize: 20, hasMore: false } });
     if (action === "siteNodes.move") return Promise.resolve({ ok: true, result: { ok: true } });
     return Promise.resolve({ ok: true, result: {} });
   },
@@ -279,7 +279,10 @@ const rowApi = {
         ok: true,
         result: {
           total: 1,
-          records: [
+          pageNumber: 1,
+          pageSize: 20,
+          hasMore: false,
+          items: [
             {
               id: "s-row-1",
               siteName: "示例站点",

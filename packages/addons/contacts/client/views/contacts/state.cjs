@@ -87,7 +87,7 @@ function createStore(api) {
     state.error = "";
     emit();
     return Promise.all([
-      call("contacts.list", { limit: 200 }),
+      call("contacts.list", { pageSize: 200 }),
       call("contacts.groupList", {}),
     ]).then(function (out) {
       var list = out[0] || {};

@@ -282,12 +282,17 @@ function deleteAction(db, args, origin, api) {
 function searchNodesAction(db, args) {
   const keyword = String(args.keyword === undefined || args.keyword === null ? "" : args.keyword).trim();
   if (!keyword) throw new Error("keyword 不能为空");
-  const limit = Math.min(200, Math.max(1, Number(args.limit) || 20));
+  const pageNumber = Math.max(1, Math.floor(Number(args.pageNumber) || 1));
+  const pageSize = Math.min(200, Math.max(1, Math.floor(Number(args.pageSize) || 20)));
+  const offset = (pageNumber - 1) * pageSize;
   const withTasks = args.includeTasks !== false;
   const like = "%" + keyword.replace(/[\\%_]/g, function (c) { return "\\" + c; }) + "%";
   const rows = db.prepare(
-    "SELECT * FROM task_node WHERE deleted_at IS NULL AND (name LIKE ? ESCAPE '\\' OR description LIKE ? ESCAPE '\\') ORDER BY depth ASC, sort ASC, id ASC LIMIT ?",
-  ).all(like, like, limit);
+    "SELECT * FROM task_node WHERE deleted_at IS NULL AND (name LIKE ? ESCAPE '\\' OR description LIKE ? ESCAPE '\\') ORDER BY depth ASC, sort ASC, id ASC LIMIT ? OFFSET ?",
+  ).all(like, like, pageSize, offset);
+  const total = db.prepare(
+    "SELECT COUNT(*) AS n FROM task_node WHERE deleted_at IS NULL AND (name LIKE ? ESCAPE '\\' OR description LIKE ? ESCAPE '\\')",
+  ).get(like, like).n;
   const nodes = rows.map(function (row) {
     const out = {
       id: String(row.id),
@@ -301,11 +306,11 @@ function searchNodesAction(db, args) {
     if (withTasks && String(row.type) === "1") {
       out.tasks = db.prepare(
         "SELECT id, title, status, priority FROM task WHERE table_id=? AND deleted_at IS NULL ORDER BY publish_date DESC, id DESC LIMIT ?",
-      ).all(String(row.id), limit);
+      ).all(String(row.id), pageSize);
     }
     return out;
   });
-  return { keyword, total: nodes.length, nodes };
+  return { keyword, items: nodes, total: Number(total || 0), pageNumber: pageNumber, pageSize: pageSize, hasMore: offset + nodes.length < Number(total || 0) };
 }
 
 /** 某节点子树（含自身）下的任务数。 */
@@ -454,7 +459,8 @@ export function registerTreeActions(api) {
       type: "object",
       properties: {
         keyword: { type: "string", description: "关键词，匹配 name 与 description" },
-        limit: { type: "number", description: "最多返回多少个节点，默认 20，最大 200" },
+        pageNumber: { type: "number", description: "页码，从 1 开始" },
+        pageSize: { type: "number", description: "每页多少个节点，默认 20，最大 200" },
         includeTasks: { type: "boolean", description: "命中任务表时是否附带其下任务，默认 true" },
       },
       required: ["keyword"],
@@ -462,8 +468,8 @@ export function registerTreeActions(api) {
     execute: function (args) { return searchNodesAction(db, args || {}); },
     render: function (r) {
       if (!r) return "";
-      if (!r.nodes.length) return "未命中任务表/组：" + r.keyword;
-      return r.nodes.map(function (n) {
+      if (!r.items.length) return "未命中任务表/组：" + r.keyword;
+      return r.items.map(function (n) {
         const names = (n.path || []).map(function (p) { return p.name; }).join(" / ");
         return "- " + n.name + "（" + n.taskCount + " 条任务）" + (n.description ? "：" + String(n.description).slice(0, 80) : "") + "\n  路径：" + names + " · id=" + n.id;
       }).join("\n");

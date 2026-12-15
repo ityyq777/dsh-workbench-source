@@ -36,7 +36,7 @@ assert.equal(dates.validDate('2025-02-29'),false);assert.equal(dates.validDate('
 assert.equal(dates.validDate('2026-04-31'),false);assert.equal(dates.validDate('0000-01-01'),false);
 const noop=()=>null,config={useConfig:()=>({ready:true,values:{'ui.defaultTab':8}})};
 const View=require(dir+'views/tasks-view.cjs')({React,configClient:config,COPY:copy,TABS:[{id:8,en:'All'},{id:5,en:'Done'}],allTables:()=>[],treeWalk:()=>[],treeFlat:()=>[],cx:(...s)=>s.join(' '),injectCss:noop,Icon:noop,PathCrumbs:noop,TagFilter:noop});
-reset();const calls=[];const props={lang:'en',api:{subscribe:()=>noop,call:async(action,args)=>{calls.push({action,args});return {ok:true,result:action==='tasks.list'?{records:[],total:30,pageable:true}:[]};}}};
+reset();const calls=[];const props={lang:'en',api:{subscribe:()=>noop,call:async(action,args)=>{calls.push({action,args});return {ok:true,result:action==='tasks.list'?{items:[],total:30,pageNumber:1,pageSize:20,hasMore:true}:[]};}}};
 const outer=View(props),Body=outer.type;
 const draw=()=>render(Body,outer.props),list=()=>calls.filter(c=>c.action==='tasks.list').at(-1).args;
 draw();await flush();
@@ -139,7 +139,7 @@ const restored = model.load({});
 assert.equal(restored.missing,false,'difficulty range wins over the stored missing flag');
 assert.deepEqual(restored.value.difficulty,{min:'3',max:'5'});
 model.save(model.empty(),false,{});
-reset();const rangeCalls=[];const rangeProps={...props,api:{subscribe:()=>noop,call:async(action,args)=>{rangeCalls.push({action,args});return {ok:true,result:action==='tasks.list'?{records:[],total:0,pageable:true}:[]};}}};
+reset();const rangeCalls=[];const rangeProps={...props,api:{subscribe:()=>noop,call:async(action,args)=>{rangeCalls.push({action,args});return {ok:true,result:action==='tasks.list'?{items:[],total:0,pageNumber:1,pageSize:20,hasMore:false}:[]};}}};
 const rangeOuter=View(rangeProps),RangeBody=rangeOuter.type;
 const rangeDraw=()=>render(RangeBody,rangeOuter.props);
 const rangeList=()=>rangeCalls.filter(c=>c.action==='tasks.list').at(-1).args;

@@ -70,7 +70,7 @@ module.exports = function AccountsNarrow(props) {
                       compact: true,
                       isDefault: index === 0,
                       account: account,
-                      accountSetName: a.setName[account.accountSetId] || "",
+                      accountSetName: account.accountSetName || "",
                       test: a.test[account.id] || null,
                       busy: a.busy === account.id,
                       onEdit: function () { a.setOpen(account); },

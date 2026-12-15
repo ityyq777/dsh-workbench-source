@@ -13,6 +13,7 @@ import {
   tx,
 } from "../db/db.js";
 import { configValues } from "../infra/config.js";
+import { normalizeListQuery } from "../../../lib/backend/list-page.js";
 
 const LOOPBACK = new Set(["127.0.0.1", "::1", "::ffff:127.0.0.1"]);
 
@@ -48,15 +49,21 @@ export function createConnector({ db, host, log = () => {}, emit = null }) {
       where.push("(s.name LIKE ? OR s.driver LIKE ?)");
       params.push("%" + q + "%", "%" + q + "%");
     }
+    const page = normalizeListQuery(
+      { pageNumber: args.pageNumber, pageSize: args.pageSize },
+      { defaultPageSize: 50, maxPageSize: 200 },
+    );
+    const total = Number(db.prepare("SELECT COUNT(*) AS n FROM connector_source s WHERE " + where.join(" AND ")).get(...params).n || 0);
     const rows = db
       .prepare(
         "SELECT s.*, st.secret_id, st.cursor, st.next_run_at, st.last_run_at, st.last_status, st.last_error, " +
           "st.fail_count, st.delivery_enabled FROM connector_source s " +
           "LEFT JOIN connector_source_state st ON st.source_id = s.id " +
-          "WHERE " + where.join(" AND ") + " ORDER BY s.updated_at DESC",
+          "WHERE " + where.join(" AND ") + " ORDER BY s.updated_at DESC LIMIT ? OFFSET ?",
       )
-      .all(...params);
-    return { sources: rows.map((row) => sourceRow(row, row)), drivers: DRIVERS.map((d) => d.id) };
+      .all(...params, page.pageSize, page.offset);
+    const sources = rows.map((row) => sourceRow(row, row));
+    return { items: sources, total, pageNumber: page.pageNumber, pageSize: page.pageSize, hasMore: page.offset + sources.length < total, drivers: DRIVERS.map((d) => d.id) };
   }
 
   function sourceGet(args = {}) {
@@ -376,39 +383,54 @@ export function createConnector({ db, host, log = () => {}, emit = null }) {
       const q = "%" + String(args.q) + "%";
       params.push(q, q, q);
     }
-    const limit = Math.max(1, Math.min(200, Number(args.limit) || 50));
-    const offset = Math.max(0, Number(args.offset) || 0);
+    const page = normalizeListQuery(
+      { pageNumber: args.pageNumber, pageSize: args.pageSize },
+      { defaultPageSize: 50, maxPageSize: 200 },
+    );
     const rows = db
       .prepare(
         "SELECT * FROM connector_item" + (where.length ? " WHERE " + where.join(" AND ") : "") +
           " ORDER BY COALESCE(published_at, fetched_at) DESC LIMIT ? OFFSET ?",
       )
-      .all(...params, limit, offset);
+      .all(...params, page.pageSize, page.offset);
     const total = db
       .prepare("SELECT COUNT(*) AS n FROM connector_item" + (where.length ? " WHERE " + where.join(" AND ") : ""))
       .get(...params);
-    return { items: rows.map(itemRow), total: Number(total?.n || 0), limit, offset };
+    const items = rows.map(itemRow);
+    const all = Number(total?.n || 0);
+    return { items, total: all, pageNumber: page.pageNumber, pageSize: page.pageSize, hasMore: page.offset + items.length < all };
   }
 
   function listRuns(args = {}) {
-    const limit = Math.max(1, Math.min(100, Number(args.limit) || 20));
+    const page = normalizeListQuery(
+      { pageNumber: args.pageNumber, pageSize: args.pageSize },
+      { defaultPageSize: 20, maxPageSize: 100 },
+    );
+    const total = Number(args.sourceId
+      ? db.prepare("SELECT COUNT(*) AS n FROM connector_run WHERE source_id=?").get(String(args.sourceId)).n
+      : db.prepare("SELECT COUNT(*) AS n FROM connector_run").get().n || 0);
     const rows = args.sourceId
-      ? db.prepare("SELECT * FROM connector_run WHERE source_id=? ORDER BY started_at DESC LIMIT ?").all(String(args.sourceId), limit)
-      : db.prepare("SELECT * FROM connector_run ORDER BY started_at DESC LIMIT ?").all(limit);
+      ? db.prepare("SELECT * FROM connector_run WHERE source_id=? ORDER BY started_at DESC LIMIT ? OFFSET ?").all(String(args.sourceId), page.pageSize, page.offset)
+      : db.prepare("SELECT * FROM connector_run ORDER BY started_at DESC LIMIT ? OFFSET ?").all(page.pageSize, page.offset);
+    const runs = rows.map((r) => ({
+      id: r.id,
+      sourceId: r.source_id,
+      trigger: r.trigger,
+      startedAt: r.started_at,
+      finishedAt: r.finished_at,
+      status: r.status,
+      fetched: r.fetched,
+      inserted: r.inserted,
+      updated: r.updated,
+      skipped: r.skipped,
+      error: r.error || "",
+    }));
     return {
-      runs: rows.map((r) => ({
-        id: r.id,
-        sourceId: r.source_id,
-        trigger: r.trigger,
-        startedAt: r.started_at,
-        finishedAt: r.finished_at,
-        status: r.status,
-        fetched: r.fetched,
-        inserted: r.inserted,
-        updated: r.updated,
-        skipped: r.skipped,
-        error: r.error || "",
-      })),
+      items: runs,
+      total,
+      pageNumber: page.pageNumber,
+      pageSize: page.pageSize,
+      hasMore: page.offset + runs.length < total,
     };
   }
 

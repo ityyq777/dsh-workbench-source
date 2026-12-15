@@ -7,7 +7,7 @@ const db = new DatabaseSync(':memory:'), actions = new Map();
 setup({db, addon:{version:'test'}, log(){}, hasDomain:()=>false, action:(name,def)=>actions.set(name,def)});
 const call=(name,args={})=>actions.get(name).execute(args,{origin:'agent'});
 const list=args=>call('tasks.list',{statuses:[],...args});
-const ids=result=>result.records.map(r=>r.id);
+const ids=result=>result.items.map(r=>r.id);
 const leap='2024-02-29';
 // 5.6.0 起回执多一个 scope 回显节点范围；这里只关心活动本身，单独断言 scope 后剔除。
 const noScope = (value) => { const {scope, ...rest} = value; return rest; };

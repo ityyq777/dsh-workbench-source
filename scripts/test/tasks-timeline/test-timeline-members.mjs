@@ -10,7 +10,7 @@ assert.deepEqual(await members(api,{id:'task',timelineId:'linked'}),[]);
 assert.equal(calls,1);
 const single={async call(action,args){assert.equal(action,'tasks.timeline'); assert.equal(args.timelineId,'task'); return {ok:true,result:[{id:'task'}]}}};
 assert.equal((await members(single,{id:'task',timelineId:'task'})).length,1,'explicit self-id singleton remains linked');
-assert.deepEqual(await members({async call(){return {ok:true,result:{records:[{id:'a'}]}}}},{timelineId:'line'}),[{id:'a'}]);
+assert.deepEqual(await members({async call(){return {ok:true,result:{items:[{id:"a"}]}}}},{timelineId:'line'}),[{id:'a'}]);
 await assert.rejects(members({async call(){return {ok:false,error:'database failed'}}},{timelineId:'line'}),/database failed/);
 await assert.rejects(members({async call(){throw Error('network failed')}},{timelineId:'line'}),/network failed/);
 console.log('TIMELINE ENTITY MEMBERS PASS: no legacy inference, explicit singleton, empty entity, paged data, errors');

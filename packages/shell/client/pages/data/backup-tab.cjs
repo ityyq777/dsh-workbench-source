@@ -151,7 +151,7 @@ module.exports = function createBackupTab(react, jsx) {
       if (!clearArmed || busy) return;
       setBusy("clear");
       setClearMsg(null);
-      fetch("/workbench/api/data/clear", {
+      fetch(require("../../shared/api-base.cjs").API_BASE + "/data/clear", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ confirm: clearPhrase.trim() }),
@@ -192,7 +192,7 @@ module.exports = function createBackupTab(react, jsx) {
       setMsg(null);
       setReport(null);
       setExported(null);
-      var url = "/workbench/api/backup/export?tables=" + refs.map(encodeURIComponent).join(",") + "&format=" + encodeURIComponent(format);
+      var url = require("../../shared/api-base.cjs").API_BASE + "/backup/export?tables=" + refs.map(encodeURIComponent).join(",") + "&format=" + encodeURIComponent(format);
       fetch(url).then(function (r) {
         if (!r.ok) {
           return r.json().catch(function () { return {}; }).then(function (j) {
@@ -231,7 +231,7 @@ module.exports = function createBackupTab(react, jsx) {
       setReport(null);
       var policyMap = {};
       backupable.forEach(function (x) { policyMap[x.ref] = policyOf(x.ref); });
-      fetch("/workbench/api/backup/import", { method: "POST", headers: { "content-type": "application/zip", "x-wb-backup-policy": JSON.stringify(policyMap) }, body: file })
+      fetch(require("../../shared/api-base.cjs").API_BASE + "/backup/import", { method: "POST", headers: { "content-type": "application/zip", "x-wb-backup-policy": JSON.stringify(policyMap) }, body: file })
         .then(function (r) {
           if (r.status === 422) {
             return r.json().catch(function () { return {}; }).then(function () {

@@ -10,7 +10,7 @@
  *
  * 用法：node scripts/test/audit/test-audit-domains.mjs
  */
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
@@ -36,13 +36,14 @@ function check(name, ok, detail) {
 async function loadSdk() {
   const out = join(TMP, "sdk");
   mkdirSync(out, { recursive: true });
-  for (const name of ["index", "roles", "domain-tables", "display"]) {
+  const names = readdirSync(join(ROOT, "packages/sdk/src")).filter((f) => f.endsWith(".ts")).map((f) => f.slice(0, -3));
+  for (const name of names) {
     const source = readFileSyncSafe(join(ROOT, "packages/sdk/src", name + ".ts"));
     const js = ts.transpileModule(source, {
       compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
       fileName: name + ".ts",
     }).outputText;
-    writeFileSync(join(out, name + ".mjs"), js.replace(/from "\.\/([a-z-]+)\.js"/g, 'from "./$1.mjs"'), "utf8");
+    writeFileSync(join(out, name + ".mjs"), js.replace(/from "(\.\/[a-z-]+)\.js"/g, 'from "$1.mjs"'), "utf8");
   }
   return import(pathToFileURL(join(out, "index.mjs")).href);
 }

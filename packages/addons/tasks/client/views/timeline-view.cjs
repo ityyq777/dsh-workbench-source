@@ -14,7 +14,7 @@ var DV = require("../../../lib/display-variants.cjs");
   var SW = require("../../../lib/switch.cjs");
 var ListPager = require("../../../lib/list-pager.cjs");
   function result(r) { if (!r || !r.ok) throw new Error(r && r.error || "Request failed"); return r.result; }
-  function pageData(r) { return { records: r.records || [], total: Number(r.total) || 0 }; }
+  function pageData(r) { return { items: r.items || [], total: Number(r.total) || 0 }; }
   function TimelineView(props) {
     var lang = props.lang === "en" ? "en" : "zh", t = COPY[lang], api = props.api;
     // 窄档：两列改上下，时间线列表在上、成员在下，各自独立滚动。
@@ -24,7 +24,7 @@ var ListPager = require("../../../lib/list-pager.cjs");
     var draftS = React.useState(""), draft = draftS[0], setDraft = draftS[1];
     var singleS = React.useState(true), single = singleS[0], setSingle = singleS[1];
     var pageS = React.useState(1), page = pageS[0], setPage = pageS[1];
-    var dataS = React.useState({ records: [], total: 0 }), data = dataS[0], setData = dataS[1];
+    var dataS = React.useState({ items: [], total: 0 }), data = dataS[0], setData = dataS[1];
     var busyS = React.useState(true), busy = busyS[0], setBusy = busyS[1];
     var errorS = React.useState(""), error = errorS[0], setError = errorS[1];
     var activeS = React.useState(null), active = activeS[0], setActive = activeS[1];
@@ -58,8 +58,8 @@ var ListPager = require("../../../lib/list-pager.cjs");
       api.call("tasks.timelines", { titleKey: query, includeSingletons: single, pageNumber: page, pageSize: 20 }).then(result).then(function (r) {
         if (cancelled) return;
         var next = pageData(r); setData(next); setBusy(false);
-        if (page > 1 && !next.records.length) { setPage(Math.max(1, Math.ceil(next.total / 20))); return; }
-        setActive(function (old) { var created = createdRef.current; createdRef.current = null; return next.records.find(function (x) { return (created || old) && x.timelineKey === (created || old).timelineKey; }) || created || next.records[0] || null; });
+        if (page > 1 && !next.items.length) { setPage(Math.max(1, Math.ceil(next.total / 20))); return; }
+        setActive(function (old) { var created = createdRef.current; createdRef.current = null; return next.items.find(function (x) { return (created || old) && x.timelineKey === (created || old).timelineKey; }) || created || next.items[0] || null; });
       }).catch(function (e) { if (!cancelled) { setBusy(false); setError(String(e.message || e)); } });
       return function () { cancelled = true; };
     }, [api, query, single, page, refresh]);
@@ -87,13 +87,13 @@ var ListPager = require("../../../lib/list-pager.cjs");
     function keyboard(e, index) {
       if (e.target.type === "checkbox") return;
       var next = index;
-      if (e.key === "ArrowDown") next = Math.min(data.records.length - 1, index + 1);
+      if (e.key === "ArrowDown") next = Math.min(data.items.length - 1, index + 1);
       else if (e.key === "ArrowUp") next = Math.max(0, index - 1);
       else if (e.key === "Home") next = 0;
-      else if (e.key === "End") next = data.records.length - 1;
-      else if (e.key === " " || e.key === "Enter") { e.preventDefault(); choose(data.records[index], multi); return; }
+      else if (e.key === "End") next = data.items.length - 1;
+      else if (e.key === " " || e.key === "Enter") { e.preventDefault(); choose(data.items[index], multi); return; }
       else return;
-      e.preventDefault(); choose(data.records[next], false);
+      e.preventDefault(); choose(data.items[next], false);
       var node = listRef.current && listRef.current.querySelectorAll('[role="option"]')[next];
       if (node) { node.focus({ preventScroll: true }); node.scrollIntoView({ block: "nearest" }); }
     }
@@ -138,7 +138,7 @@ var ListPager = require("../../../lib/list-pager.cjs");
       h("div", { className: "wbt-timeline-columns" },
         h("section", { className: "wbt-timeline-left", "aria-label": t.timeline },
           error ? h("p", { role: "alert", className: "wbt-err" }, t.error + error) : null,
-          h("div", { ref: listRef, className: "wbt-timeline-list", role: "listbox", "aria-label": t.timeline, "aria-multiselectable": multi, "aria-busy": busy }, data.records.map(function (item, i) {
+          h("div", { ref: listRef, className: "wbt-timeline-list", role: "listbox", "aria-label": t.timeline, "aria-multiselectable": multi, "aria-busy": busy }, data.items.map(function (item, i) {
             var excerpt = String(item.description || "").trim().split(/\r?\n/)[0];
             var isActive = activeKey === item.timelineKey, checked = selected.some(function (x) { return x.timelineKey === item.timelineKey; });
             return h("div", { key: item.timelineKey, role: "option", tabIndex: isActive || !activeKey && i === 0 ? 0 : -1, "aria-selected": multi ? checked : isActive, "aria-current": isActive ? "true" : undefined,
@@ -147,7 +147,7 @@ var ListPager = require("../../../lib/list-pager.cjs");
               excerpt ? h("span", { className: "wbt-timeline-excerpt", title: item.description }, h(Highlight, { text: Array.from(excerpt).slice(0, 90).join(""), keyword: query })) : null,
                h("span", null, t.timelineTasks + " " + item.taskCount + " · " + t.timelineOpen + " " + item.openCount + " · " + t.timelineDone + " " + item.doneCount + " · " + t.timelineActivity + " " + (item.lastActivityDate || "—")));
           })),
-          busy ? h("p", { role: "status" }, t.loading) : !error && !data.records.length ? h("p", { className: "wbt-empty", role: "status" }, query ? t.timelineSearchEmpty.replace("{query}", function () { return query; }) : t.timelineEmpty) : null,
+          busy ? h("p", { role: "status" }, t.loading) : !error && !data.items.length ? h("p", { className: "wbt-empty", role: "status" }, query ? t.timelineSearchEmpty.replace("{query}", function () { return query; }) : t.timelineEmpty) : null,
           h(ListPager, {
             h: h, prefix: "wbt", className: "wbt-timeline-pager", buttonClass: "wbt-btn", label: t.timeline,
             page: page, pageSize: 20, total: data.total, disabled: busy, onChange: setPage,

@@ -71,7 +71,7 @@ const api={async call(name,args){calls.push({name,args});const values={};
   const result=(name==='wb.configCenterGet'||name.endsWith('configGet'))?{values,items:[{id:'list.pageSize',group:'list',type:'number',zh:'分页',en:'Page size',default:12}],groups:[{id:'list',zh:'列表',en:'List'}],overrides:{}}:
     name.endsWith('capabilities')?{tags:true}:name.endsWith('stats')?{total:1,tagged:1,withImages:1,recent:[item]}:
     name.endsWith('dataList')?{rows:[item],total:1,columns:[{name:'name',type:'TEXT'}]}:
-    name==='storageTags.search'?{records:[{id:'tag',name:'Tag'}],total:1,hasNext:false}:name.endsWith('list')?{records:[item],total:24,pages:2}:{};
+    name==='storageTags.search'?{items:[{id:"tag",name:"Tag"}],total:1,hasMore:false}:name.endsWith('list')?{items:[item],total:24,pageNumber:1,pageSize:16,hasMore:true}:{};
   return {ok:true,result};}};
 // 配置页已下线（1.7.0 起配置统一在宿主配置页），储物插件只剩「统计」「储物」两个视图。
 assert.deepEqual(Array.from(addon.views,v=>v.id),['stats','storage'],'Action 页签已收敛到宿主「Action 权限」页，自带配置页已下线');

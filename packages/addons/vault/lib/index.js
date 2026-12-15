@@ -1,7 +1,7 @@
 /**
  * wb-addon-vault：独立凭据保险箱域。
  * 明文只在 UI reveal 或 plugin lease 时短暂出现；agent 永远拿不到。
- * 当前版本：0.11.1（以 package.json 为准）。
+ * 当前版本：0.12.0（以 package.json 为准）。
  * 版本历史见 CHANGELOG.md。
  */
 import { ensureSchema, bindClock, SCHEMA_VERSION } from "./db/db.js";
@@ -137,7 +137,7 @@ export function createDomain(host) {
     },
     // 贡献声明：保险箱往「条目操作」插槽里挂「凭据分组」（见 client/views/slot-bind-site-groups.cjs）。
     // 站点用 slotHosts 提供落点；站点没装时 capabilities 会写「暂无落点」，不会静默不显示。
-    slots: ["item.actions"],
+    slots: ["item.actions", "secret.picker"],
     // 统一配置：保险箱自己声明可配项（空闲锁定分钟数、明文显示时长），由宿主配置页渲染。
     config: configDecl(),
     views: [

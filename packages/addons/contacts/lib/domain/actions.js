@@ -7,8 +7,8 @@ export function registerContactActions(api, engine) {
   action("contacts.status", { description: "联系人统计", input: { type: "object", properties: {} }, execute: () => engine.stats() });
   action("contacts.list", {
     description: "联系人列表，可按关键词或分组过滤",
-    input: { type: "object", properties: { q: { type: "string" }, groupId: { type: "string" }, limit: { type: "number" }, offset: { type: "number" } } },
-    execute: (args) => engine.list({ q: args.q, groupId: args.groupId, limit: args.limit, offset: args.offset }),
+    input: { type: "object", properties: { q: { type: "string" }, groupId: { type: "string" }, pageNumber: { type: "number", description: "页码，从1开始" }, pageSize: { type: "number", description: "每页条数，默认50，最大200" } } },
+    execute: (args) => engine.list({ q: args.q, groupId: args.groupId, pageNumber: args.pageNumber, pageSize: args.pageSize }),
   });
   action("contacts.get", { description: "联系人详情（含字段与分组）", input: { type: "object", properties: { id: { type: "string" } }, required: ["id"] }, execute: (args) => engine.one(args.id) });
   action("contacts.create", {
@@ -27,7 +27,7 @@ export function registerContactActions(api, engine) {
   });
   action("contacts.delete", { origins: ["ui", "agent"],
     originsDefault: ["ui"], description: "软删除联系人；仅 UI", input: { type: "object", properties: { id: { type: "string" } }, required: ["id"] }, execute: (args, ctx) => { deny(ctx.origin); return engine.remove(args.id); } });
-  action("contacts.search", { description: "按姓名/组织/字段搜索联系人", input: { type: "object", properties: { q: { type: "string" }, limit: { type: "number" } }, required: ["q"] }, execute: (args) => engine.search(args.q, { limit: args.limit }) });
+  action("contacts.search", { description: "按姓名/组织/字段搜索联系人", input: { type: "object", properties: { q: { type: "string" }, pageSize: { type: "number", description: "最多返回条数，默认20" } }, required: ["q"] }, execute: (args) => engine.search(args.q, { pageSize: args.pageSize }) });
   action("contacts.groupList", { description: "分组列表与人数", input: { type: "object", properties: {} }, execute: () => ({ items: engine.groups() }) });
   action("contacts.groupCreate", { origins: ["ui", "agent"],
     originsDefault: ["ui"], description: "新建分组；仅 UI", input: { type: "object", properties: { name: { type: "string" }, color: { type: "string" } }, required: ["name"] }, execute: (args, ctx) => { deny(ctx.origin); return engine.createGroup({ name: args.name, color: args.color }); } });

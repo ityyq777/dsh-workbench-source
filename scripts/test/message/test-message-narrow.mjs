@@ -87,7 +87,7 @@ function makeApi(calls) {
       calls.push({ action, params });
       if (action === "message.list") {
         // 每条记录给一份副本：store 会就地改 read 状态，共用原数组会让后一个用例看到前一个用例的副作用。
-        return Promise.resolve({ result: { records: RECORDS.map((rec) => Object.assign({}, rec)), total: RECORDS.length, pageNumber: 1, pageSize: 20, unread: 1 } });
+        return Promise.resolve({ result: { items: RECORDS.map((rec) => Object.assign({}, rec)), total: RECORDS.length, pageNumber: 1, pageSize: 20, unread: 1 } });
       }
       if (action === "message.stats") return Promise.resolve({ result: STATS });
       return Promise.resolve({ result: { updated: 1, unread: 0, ids: (params && params.ids) || [] } });

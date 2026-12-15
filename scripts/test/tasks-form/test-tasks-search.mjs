@@ -78,7 +78,7 @@ try {
   await call('tasks.create', { tableId: fixtureTableId, title: 'decoy' });
   for (const pageNumber of [1, 2, 3]) {
     const page = await call('tasks.list', { titleKey: 'uniqueneedle', pageSize: 1, pageNumber });
-    assert.equal(page.total, 3); assert.equal(page.returned, 1); assert.ok(ids.includes(page.records[0].id));
+    assert.equal(page.total, 3); assert.equal(page.items.length, 1); assert.ok(ids.includes(page.items[0].id));
   }
   const exported = await call('tasks.export', { titleKey: 'uniqueneedle' });
   assert.deepEqual(JSON.parse(exported.content).tasks.map(t => t.id).sort(), ids.sort());
@@ -91,7 +91,7 @@ try {
   }
   for (const keyword of ['%', '_', '\\', '.*+?^$' + '{}()|[]', '中文', '<script>alert(1)</script>']) {
     const id = (await call('tasks.create', { tableId: fixtureTableId, title: 'literal fixture', review: keyword })).id;
-    const result = await call('tasks.list', { titleKey: keyword }); assert.equal(result.total, 1); assert.equal(result.records[0].id, id);
+    const result = await call('tasks.list', { titleKey: keyword }); assert.equal(result.total, 1); assert.equal(result.items[0].id, id);
     assert.equal((await call('tasks.export', { titleKey: keyword })).count, 1);
     cases++;
   }
@@ -99,7 +99,7 @@ try {
   assert.equal((await call('tasks.list', { titleKey: 'absent' })).total, 0);
   for (let i = 0; i < 13; i++) await call('tasks.create', { tableId: fixtureTableId, title: 'cap fixture', review: 'CapNeedle', priority: 6 });
   const capped = await call('tasks.list', { titleKey: 'capneedle' });
-  assert.equal(capped.total, 13); assert.equal(capped.returned, 13); assert.equal(capped.truncated, false, 'unpaged list returns every match up to the 500 cap');
+  assert.equal(capped.total, 13); assert.equal(capped.items.length, 13); assert.equal(capped.hasMore, false, 'unpaged list returns every match up to the 500 cap');
   assert.equal((await call('tasks.export', { titleKey: 'capneedle' })).count, 13, 'export ignores the list page limit');
   assert.equal((await call('tasks.export', { titleKey: 'capneedle', statuses: [] })).count, 13);
   assert.equal((await call('tasks.export', { titleKey: 'capneedle', priorityMin: 7 })).count, 0);
@@ -107,10 +107,10 @@ try {
     const id = (await call('tasks.create', { tableId: fixtureTableId, title: upper, description: lower, review: upper })).id;
     await call('tasks.create', { tableId: fixtureTableId, title: upper, description: upper, review: upper });
     const result = await call('tasks.list', { titleKey: lower });
-    assert.equal(result.total, 1); assert.equal(result.records[0].id, id);
+    assert.equal(result.total, 1); assert.equal(result.items[0].id, id);
     for (const card of [false, true]) {
       state = []; cursor = 0;
-      const tree = TaskItem({ task: result.records[0], card, keyword: lower, t: copy.zh, update() {} });
+      const tree = TaskItem({ task: result.items[0], card, keyword: lower, t: copy.zh, update() {} });
       for (const [cls, expectedHits, original] of [['wbt-title', 0, upper], ['wbt-desc wb-desc', 1, lower], ['wbt-review', 0, upper]]) {
         const child = find(tree, cls).children.find(n => n && typeof n.type === 'function');
         const output = expand(child);

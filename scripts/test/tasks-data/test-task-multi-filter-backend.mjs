@@ -8,7 +8,7 @@ const db = new DatabaseSync(':memory:'), actions = new Map();
 setup({ db, addon: { version: 'test' }, log() {}, hasDomain: () => false, action: (name, def) => actions.set(name, def) });
 const call = (name, args = {}) => actions.get(name).execute(args, { origin: 'agent' });
 const list = args => call('tasks.list', { sort: 'created', pageSize: 200, ...args });
-const ids = result => result.records.map(r => r.id).sort();
+const ids = result => result.items.map(r => r.id).sort();
 const day = '2026-07-01';
 try {
   db.exec("INSERT INTO task_node(id,name,type,parent_id,path,created_at,updated_at) VALUES('filters','Filters','1','1','/1/filters/',0,0),('empty','Empty','0','1','/1/empty/',0,0)");
@@ -82,7 +82,7 @@ try {
   }
   const notices = list({ statuses: [], publishFrom: '2026-07-02', publishTo: day, doneFrom: '2026-07-02', doneTo: day, shutdownFrom: '2026-07-02', shutdownTo: day });
   assert.deepEqual(notices.notices.map(n => n.code), ['publish_range_swapped','done_range_swapped','shutdown_range_swapped']);
-  const page = list({ statuses: [2], doneFrom: day, pageSize: 1, pageNumber: 2 }); assert.equal(page.total, 2); assert.equal(page.returned, 1);
+  const page = list({ statuses: [2], doneFrom: day, pageSize: 1, pageNumber: 2 }); assert.equal(page.total, 2); assert.equal(page.items.length, 1);
   assert.equal(call('tasks.export', { statuses: [2], doneFrom: day }).count, 2);
   assert.equal(call('tasks.export', { ids: ['active'], statuses: 'invalid', doneFrom: 'invalid' }).count, 1, 'explicit ids still bypass filters');
   for (const action of ['tasks.list','tasks.export']) for (const field of ['statuses','urgent','doneFrom','doneTo','shutdownFrom','shutdownTo']) assert.ok(actions.get(action).input.properties[field], action + ' declares ' + field);

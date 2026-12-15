@@ -9,7 +9,7 @@ const db = new DatabaseSync(':memory:'), actions = new Map();
 const api = { addon: { version: 'test' }, log() {}, hasDomain: () => false, action: (name, def) => actions.set(name, def) };
 setup({ db, ...api });
 const call = (name, args = {}) => actions.get(name).execute(args, { origin: 'agent' });
-const ids = result => result.records.map(r => r.id).sort();
+const ids = result => result.items.map(r => r.id).sort();
 const day = '2026-07-01';
 
 /** 让某条 SQL 在参数里出现标记词时报错，用来验证「单个关键词失败不拖垮其它分组」。 */
@@ -52,32 +52,32 @@ try {
   assert.equal(single.groups, undefined, '单关键词不产生分组');
   assert.deepEqual(ids(single), ['a1', 'a2']);
 
-  // 2) 数组关键词：分组顺序与输入一致，各组自带 records/total/filter。
+  // 2) 数组关键词：分组顺序与输入一致，各组自带 items/total/filter。
   const multi = call('tasks.list', { titleKey: ['统计页', '热力图', '不存在的词'], statuses: [], sort: 'created', pageSize: 2 });
   assert.deepEqual(multi.keywords, ['统计页', '热力图', '不存在的词']);
   assert.equal(multi.groups.length, 3);
   assert.deepEqual(multi.groups.map(g => g.keyword), ['统计页', '热力图', '不存在的词']);
-  assert.deepEqual(multi.groups[0].records.map(r => r.id).sort(), ['a1', 'a3']);
+  assert.deepEqual(multi.groups[0].items.map(r => r.id).sort(), ['a1', 'a3']);
   assert.equal(multi.groups[0].total, 2);
   assert.equal(multi.groups[0].filter.titleKey, '统计页');
   assert.equal(multi.groups[0].filter.pageSize, 2, '分组保留各自分页元数据');
-  assert.deepEqual(multi.groups[1].records.map(r => r.id).sort(), ['a1', 'a2']);
-  assert.deepEqual(multi.groups[2].records, [], '零命中给空结果而不是报错');
+  assert.deepEqual(multi.groups[1].items.map(r => r.id).sort(), ['a1', 'a2']);
+  assert.deepEqual(multi.groups[2].items, [], '零命中给空结果而不是报错');
   assert.equal(multi.groups[2].total, 0);
   assert.equal(multi.total, 4, 'top.total 是各分组 total 之和');
-  assert.equal(multi.returned, 4);
+  assert.equal(multi.items.length, 4);
   assert.deepEqual(multi.filter, { multiKeyword: true, keywords: ['统计页', '热力图', '不存在的词'], pageNumber: 1, pageSize: 2 });
 
   // 3) 同一任务命中多个词时出现在每个对应分组。
   const shared = call('tasks.list', { titleKey: ['alpha', 'beta'], statuses: [], pageSize: 200 });
-  assert.deepEqual(shared.groups[0].records.map(r => r.id), ['b2']);
-  assert.deepEqual(shared.groups[1].records.map(r => r.id), ['b2']);
+  assert.deepEqual(shared.groups[0].items.map(r => r.id), ['b2']);
+  assert.deepEqual(shared.groups[1].items.map(r => r.id), ['b2']);
 
   // 4) 分页在每组独立生效：pageSize=1 时第一组只回 1 条但 total 仍是 2。
   const paged = call('tasks.list', { titleKey: ['统计页', '热力图'], statuses: [], sort: 'created', pageNumber: 1, pageSize: 1 });
-  assert.equal(paged.groups[0].returned, 1);
+  assert.equal(paged.groups[0].items.length, 1);
   assert.equal(paged.groups[0].total, 2);
-  assert.equal(paged.groups[0].truncated, true);
+  assert.equal(paged.groups[0].hasMore, true);
 
   // 5) 参数校验：空数组、空白项、超限、重复都要在查询前报错。
   for (const bad of [[], [''], ['ok', '   '], [null, 'x'], Array.from({ length: 11 }, (_, i) => 'k' + i), ['dup', 'dup']]) {
@@ -90,10 +90,10 @@ try {
   const broken = listTasks(boomOn(db, '模拟失败词'), { titleKey: ['统计页', '模拟失败词'], statuses: [], pageSize: 200 }, api);
   assert.equal(broken.groups[0].keyword, '统计页');
   assert.equal(broken.groups[0].failed, undefined);
-  assert.deepEqual(broken.groups[0].records.map(r => r.id).sort(), ['a1', 'a3']);
+  assert.deepEqual(broken.groups[0].items.map(r => r.id).sort(), ['a1', 'a3']);
   assert.equal(broken.groups[1].keyword, '模拟失败词');
   assert.equal(broken.groups[1].failed, true);
-  assert.deepEqual(broken.groups[1].records, []);
+  assert.deepEqual(broken.groups[1].items, []);
   assert.match(broken.groups[1].error, /模拟单关键词查询失败/);
   assert.equal(broken.notices.length, 1);
   assert.equal(broken.notices[0].code, 'keyword_failed');

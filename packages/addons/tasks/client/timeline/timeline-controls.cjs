@@ -18,7 +18,7 @@ module.exports = function (React) {
   function Picker(p) {
     var tr = require("./timeline-copy.cjs")(p.t);
     var PAGE_SIZE = 20;
-    var ds = React.useState({ records: [], total: 0 }), data = ds[0], setData = ds[1];
+    var ds = React.useState({ items: [], total: 0 }), data = ds[0], setData = ds[1];
     var ps = React.useState(1), page = ps[0], setPage = ps[1];
     var qs = React.useState(""), query = qs[0], setQuery = qs[1];
     var es = React.useState(""), error = es[0], setError = es[1];
@@ -38,7 +38,7 @@ module.exports = function (React) {
         loading.current = false;
         setData(function (prev) {
           if (first) return r;
-          return { records: (prev.records || []).concat(r.records || []), total: r.total };
+          return { items: (prev.items || []).concat(r.items || []), total: r.total };
         });
         setActive(-1); setBusy(false); setMore(false);
       }).catch(function (e) {
@@ -47,7 +47,7 @@ module.exports = function (React) {
       });
       return function () { cancelled = true; };
     }, [p.api, page, query, retry]);
-    var rows = data.records || [], pages = Math.max(1, Math.ceil(data.total / PAGE_SIZE));
+    var rows = data.items || [], pages = Math.max(1, Math.ceil(data.total / PAGE_SIZE));
     function choose(row) { if (row) p.onChange(row.timelineId || row.timelineKey, row.title || ""); }
     function optionAt(index) { var nodes = list.current ? list.current.querySelectorAll('[role="option"]') : []; return nodes[index]; }
     function move(next) {

@@ -2455,9 +2455,9 @@ var require_store2 = __commonJS({
         });
       }
       function applyData(data) {
-        s.rows = Array.isArray(data.records) ? data.records : [];
+        s.rows = Array.isArray(data.items) ? data.items : [];
         s.total = Number(data.total || 0);
-        s.pages = Number(data.pages || 0);
+        s.pages = Math.max(1, Math.ceil(s.total / s.pageSize));
         s.groups = Array.isArray(data.groups) ? data.groups : [];
         s.loaded = true;
         s.error = "";
@@ -2488,7 +2488,7 @@ var require_store2 = __commonJS({
             if (append) {
               var seen = {};
               var merged = [];
-              (s.rows || []).concat(data.records || []).forEach(function(row) {
+              (s.rows || []).concat(data.items || []).forEach(function(row) {
                 var key = String(row && row.id);
                 if (seen[key]) return;
                 seen[key] = 1;
@@ -2496,7 +2496,7 @@ var require_store2 = __commonJS({
               });
               s.rows = merged;
               s.total = Number(data.total || s.total);
-              s.pages = Number(data.pages || s.pages);
+              s.pages = Math.max(s.pages, Math.ceil(s.total / s.pageSize));
               s.page = target;
             } else {
               applyData(data);
@@ -2664,7 +2664,7 @@ var require_store2 = __commonJS({
             var data = r.result || {};
             slot.total = Number(data.total || 0);
             slot.counts = Array.isArray(data.counts) ? data.counts : [];
-            slot.rows = Array.isArray(data.records) ? data.records : [];
+            slot.rows = Array.isArray(data.items) ? data.items : [];
           } else {
             slot.error = r && r.error || "load failed";
           }
@@ -3805,9 +3805,9 @@ var require_panels = __commonJS({
           setView({
             page,
             itemType,
-            rows: Array.isArray(data.records) ? data.records : [],
+            rows: Array.isArray(data.items) ? data.items : [],
             total: Number(data.total || 0),
-            pages: Number(data.pages || 0),
+            pages: Math.max(1, Math.ceil(Number(data.total || 0) / 20)),
             counts: Array.isArray(data.counts) ? data.counts : [],
             loading: false,
             error: data.error || ""
@@ -4655,7 +4655,7 @@ var TagsRecordsCompact = require_compact2();
 var TagsRecordsNarrow = require_narrow2();
 host.registerAddon({
   id: "wb-addon-tags",
-  version: "1.10.22",
+  version: "1.11.0",
   icon: ICONS.tag,
   views: [
     {

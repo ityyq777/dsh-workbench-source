@@ -36,9 +36,8 @@ module.exports = createTagFilter({
   },
   caret: "▾",
   mapPage: function (out, pageNumber) {
-    var pages = out.pages || 0;
-    var current = out.current || pageNumber;
-    return { rows: out.records || [], total: out.total || 0, page: current, hasMore: current < pages };
+    var current = out.pageNumber || pageNumber;
+    return { rows: out.items || [], total: out.total || 0, page: current, hasMore: !!out.hasMore };
   },
   renderSelected: function (ctx) {
     if (!ctx.ids.length) return null;

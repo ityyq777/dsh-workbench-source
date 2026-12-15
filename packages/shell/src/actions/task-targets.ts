@@ -19,7 +19,7 @@ export function createTaskTargets(db: DatabaseSync, domains: Map<string, Registe
     const tasks = domains.get("wb-addon-tasks");
     if (!tasks || tasks.error || !tasks.actions.has("tasks.capabilities")) throw new Error("TASKS_UNAVAILABLE：任务发现能力不可用");
     const { result } = await invoke("tasks.capabilities", { tableId }, origin);
-    const table = result?.tables?.find((t: any) => String(t.id) === tableId);
+    const table = result?.items?.find((t: any) => String(t.id) === tableId);
     if (!table || !table.tablePath || !Array.isArray(table.pathSegments) || !table.pathSegments.length) {
       throw new Error("TABLE_NOT_FOUND：目标表不存在或路径无效");
     }

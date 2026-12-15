@@ -106,7 +106,7 @@ module.exports = function SourcesView(props) {
   var h = props.h, api = props.api, React = props.React, lang = props.lang || "zh";
   var s = C.useLoad(React, api, "connector.sourceList", {}, []);
   var drvS = React.useState([]), secS = React.useState([]);
-  var rows = (s.data && s.data.sources) || [];
+  var rows = (s.data && s.data.items) || [];
   var formS = React.useState(null), busyS = React.useState(false), msgS = React.useState(""), bindS = React.useState({});
 
   React.useEffect(function () {

@@ -1,6 +1,6 @@
 /**
  * wb-addon-calendar：本地日历、事件、参与人与提醒。
- * 当前版本：0.2.1（以 package.json 为准）。
+ * 当前版本：0.3.0（以 package.json 为准）。
  * 版本历史见 CHANGELOG.md。
  */
 import { bindClock, ensureSchema } from "./db/db.js";
@@ -74,7 +74,7 @@ export function apply(ctx) {
       notFor: ["不做 CalDAV 同步", "不展开 RRULE"],
       notes: ["日历、事件与参与人会随云同步在多台设备间收敛；备份同样包含日历与事件。", "提醒通过 message.send 发送，不新建通知通道。"],
     },
-    exportData: () => ({ calendars: engine.listCalendars().items, events: engine.eventsBetween({ from: 0, to: Number.MAX_SAFE_INTEGER, limit: 500 }).items }),
+    exportData: () => ({ calendars: engine.listCalendars().items, events: engine.eventsBetween({ from: 0, to: Number.MAX_SAFE_INTEGER, pageSize: 500 }).items }),
     importData: (payload, _ctx, options) => {
       // 逐行 UPSERT：同一份备份重复导入不产生第二份日历/事件（策略由宿主传入）。
       return engine.importBackup(payload, options && options.policy);

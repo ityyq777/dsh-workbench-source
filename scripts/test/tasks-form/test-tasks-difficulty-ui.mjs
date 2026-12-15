@@ -105,14 +105,14 @@ for(const lang of ['zh','en']) {
 }
 const noop=()=>null;
 const View=require(dir+'views/tasks-view.cjs')({React,configClient:config,COPY:copy,TABS:[],allTables:()=>[],treeWalk:()=>[],treeFlat:()=>[],cx:(...s)=>s.join(' '),injectCss:noop,Icon:noop,PathCrumbs:noop,TagFilter:noop});
-reset();const calls=[];const props={lang:'en',viewParams:{difficultyMissing:true},api:{subscribe:()=>noop,call:async(action,args)=>{calls.push({action,args});return {ok:true,result:action==='tasks.list'?{records:[],total:0}:[]};}}};
+reset();const calls=[];const props={lang:'en',viewParams:{difficultyMissing:true},api:{subscribe:()=>noop,call:async(action,args)=>{calls.push({action,args});return {ok:true,result:action==='tasks.list'?{items:[],total:0,pageNumber:1,pageSize:20,hasMore:false}:[]};}}};
 const outer=View(props), Body=outer.type;render(Body,outer.props);await flush();
 let list=calls.find(c=>c.action==='tasks.list');assert.deepEqual(list.args.statuses,[]);assert.ok(!('urgent' in list.args),'urgent is no longer sent');assert.equal(list.args.difficultyMissing,true);assert.equal(list.args.filterRestarted,undefined);
 let rendered=render(Body,outer.props);find(rendered,n=>n.props&&n.props.label===copy.en.difficultyMissing&&typeof n.props.onChange==='function').props.onChange(false);
 render(Body,outer.props);await flush();list=calls.filter(c=>c.action==='tasks.list').at(-1);assert.equal(list.args.difficultyMissing,false);assert.equal(list.args.pageNumber,1);
 // 统计柱形跳转：只带优先级/难度区间时按「全局范围」清空表、组、搜索词、标签与状态，分页回第 1 页。
 for(const viewParams of [{priorityMin:9,priorityMax:9},{difficultyMin:0.5,difficultyMax:0.5}]) {
-  reset();const listCalls=[];const p2={lang:'en',viewParams,api:{subscribe:()=>noop,call:async(action,args)=>{listCalls.push({action,args});return {ok:true,result:action==='tasks.list'?{records:[],total:0}:[]};}}};
+  reset();const listCalls=[];const p2={lang:'en',viewParams,api:{subscribe:()=>noop,call:async(action,args)=>{listCalls.push({action,args});return {ok:true,result:action==='tasks.list'?{items:[],total:0,pageNumber:1,pageSize:20,hasMore:false}:[]};}}};
   const outer2=View(p2),Body2=outer2.type;render(Body2,outer2.props);await flush();
   const list=listCalls.find(c=>c.action==='tasks.list');
   assert.deepEqual(list.args.statuses,[]);assert.equal(list.args.pageNumber,1);

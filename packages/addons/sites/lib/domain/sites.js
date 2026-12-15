@@ -88,8 +88,8 @@ function tagRow(row) {
 
 export function tagsOn(api, db) {
   if (!hasTagDomain(db)) return false;
-  if (api && typeof api.hasAddon === "function") return api.hasAddon("wb-addon-tags") === true;
-  // 旧壳没有 hasAddon 时退回表探测；客户端还会用 host.addons 再判一次。
+  if (api && api.caps && typeof api.caps.has === "function") return api.caps.has("wb-addon-tags") === true;
+  // 旧宿主没有 caps 时退回表探测；客户端还会用 host.caps.has 再判一次。
   return true;
 }
 
@@ -153,7 +153,7 @@ function listSites(db, args, tagsAvailable) {
     const node = nodeById(db, nodeId, false);
     if (!node) {
       const info = pageInfo(0, pageNumber, pageSize);
-      return Object.assign({ records: [] }, info);
+      return { items: [], total: 0, pageNumber: info.current, pageSize: info.size, hasMore: false };
     }
     // 只认直接关联：选中某个目录时只列挂在该目录上的站点，不展开子目录（与源系统 getSiteList 只传 nodeId 的口径一致）。
     where.push("EXISTS (SELECT 1 FROM " + NODE_MAPPING_TABLE + " m WHERE m.site_id=s.id AND m.deleted_at IS NULL AND m.node_id=?)");
@@ -183,7 +183,8 @@ function listSites(db, args, tagsAvailable) {
     "SELECT s.* FROM " + SITE_TABLE + " s" + whereSql + " ORDER BY " + resolveSort(args) + " LIMIT ? OFFSET ?",
   );
   const rows = rowsStmt.all(...params.concat([pageSize, (info.current - 1) * pageSize]));
-  return Object.assign({ records: rows.map(function (r) { return enrichSite(db, r, tagsAvailable); }) }, info);
+  const records = rows.map(function (r) { return enrichSite(db, r, tagsAvailable); });
+  return { items: records, total, pageNumber: info.current, pageSize: info.size, hasMore: info.current < info.pages };
 }
 
 function getSite(db, args, tagsAvailable) {
@@ -348,7 +349,7 @@ function searchTags(db, args, tagsAvailable) {
   const pageSize = clampPageSize(args.pageSize !== undefined ? args.pageSize : args.size, TAG_SEARCH_SIZE_DEFAULT, TAG_SEARCH_SIZE_MAX);
   const text = String(args.text || "").trim();
   if (!tagsAvailable || !hasTagDomain(db)) {
-    return Object.assign({ records: [], text: text }, pageInfo(0, pageNumber, pageSize));
+    return { items: [], total: 0, pageNumber, pageSize, hasMore: false, text: text };
   }
   const where = ["deleted_at IS NULL"];
   const params = [];
@@ -363,19 +364,19 @@ function searchTags(db, args, tagsAvailable) {
   const info = pageInfo(total, pageNumber, pageSize);
   const rowsSql = "SELECT * FROM tag" + whereSql + " ORDER BY updated_at DESC, created_at DESC LIMIT ? OFFSET ?";
   const rows = db.prepare(rowsSql).all(...params.concat([pageSize, (info.current - 1) * pageSize]));
-  return Object.assign({ records: rows.map(tagRow), text: text }, info);
+  return { items: rows.map(tagRow), total, pageNumber: info.current, pageSize: info.size, hasMore: info.current < info.pages, text: text };
 }
 
 function tagsByIds(db, args, tagsAvailable) {
   const ids = normalizeTagIds(args.ids !== undefined ? args.ids : args.tagIds).slice(0, 500);
-  if (!ids.length || !tagsAvailable || !hasTagDomain(db)) return { records: [] };
+  if (!ids.length || !tagsAvailable || !hasTagDomain(db)) return { items: [] };
   const sql = "SELECT * FROM tag WHERE deleted_at IS NULL AND id IN (" + ids.map(function () { return "?"; }).join(",") + ") ORDER BY updated_at DESC, id ASC";
-  return { records: db.prepare(sql).all(...ids).map(tagRow) };
+  return { items: db.prepare(sql).all(...ids).map(tagRow) };
 }
 
 function renderList(r) {
-  if (!r || !r.records || !r.records.length) return "共 " + (r ? r.total : 0) + " 个站点";
-  return r.records.map(function (s) {
+  if (!r || !r.items || !r.items.length) return "共 " + (r ? r.total : 0) + " 个站点";
+  return r.items.map(function (s) {
     return "- " + s.siteName + "（id=" + s.id + "，默认链接=" + (s.defaultLink || "无") + "）";
   }).join("\n");
 }
@@ -516,13 +517,13 @@ export function registerSiteActions(api) {
       },
     },
     execute: function (args) { return searchTags(db, args || {}, tagsAvailable()); },
-    render: function (r) { return (r.records || []).map(function (t) { return t.name; }).join("、") || "无匹配标签"; },
+    render: function (r) { return (r.items || []).map(function (t) { return t.name; }).join("、") || "无匹配标签"; },
   });
 
   action("siteTags.byIds", {
     description: "按 id 批量取标签（供站点列表拼装标签）",
     input: { type: "object", properties: { ids: { type: "array", items: { type: ["string", "number"] } } } },
     execute: function (args) { return tagsByIds(db, args || {}, tagsAvailable()); },
-    render: function (r) { return (r.records || []).map(function (t) { return t.name; }).join("、") || "无标签"; },
+    render: function (r) { return (r.items || []).map(function (t) { return t.name; }).join("、") || "无标签"; },
   });
 }

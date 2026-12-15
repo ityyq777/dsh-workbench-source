@@ -1461,7 +1461,7 @@ var require_state = __commonJS({
         state.error = "";
         emit();
         return Promise.all([
-          call("contacts.list", { limit: 200 }),
+          call("contacts.list", { pageSize: 200 }),
           call("contacts.groupList", {})
         ]).then(function(out) {
           var list = out[0] || {};
@@ -3700,7 +3700,7 @@ var require_state2 = __commonJS({
         var next = Object.assign({}, state.members);
         next[groupId] = { rows: [], loading: true, error: "" };
         set({ members: next });
-        return call("contacts.list", { groupId, limit: 200 }).then(function(out) {
+        return call("contacts.list", { groupId, pageSize: 200 }).then(function(out) {
           var patch = Object.assign({}, state.members);
           patch[groupId] = { rows: (out && out.items || []).map(normalizeMember), loading: false, error: "" };
           set({ members: patch });
@@ -4619,7 +4619,7 @@ var GLYPHS = require_icons2().ICONS;
   ensureStyles();
   host.registerAddon({
     id: "wb-addon-contacts",
-    version: "0.2.2",
+    version: "0.3.0",
     icon: GLYPHS["users"],
     views: [
       {

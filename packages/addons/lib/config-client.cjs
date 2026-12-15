@@ -10,13 +10,12 @@
  * - readConfig(api, domain, fallback, ttlMs)：非 React 模块（悬浮球、通知器、弹幕层）用，
  *   带进程内 TTL 缓存与同域并发去重，宿主未就绪时回退 fallback。
  *
- * api 允许为空：没有 api.call 的挂载点（如弹幕覆盖层）直接向 wb-shell 域发请求。
+ * api 允许为空：没有 api.call 的挂载点（如弹幕覆盖层）经宿主桥取 wb-shell 域的 API。
  * 本文件只依赖 react，不 import 任何业务域，避免共享层反向依赖插件。
  */
 
 var React = require("react");
 
-var BASE = "/workbench/api";
 var HOST_DOMAIN = "wb-shell";
 var DEFAULT_TTL = 30000;
 
@@ -26,8 +25,6 @@ var cache = new Map();
 var inflight = new Map();
 /** domain → Set<fn>，供 subscribeConfigChange 做本地缓存失效通知。 */
 var listeners = new Map();
-var events = null;
-var eventRefs = 0;
 
 /**
  * 域 id 归一：视图里习惯写短名（"sites"、"tasks"），宿主配置中心只认完整域 id
@@ -61,33 +58,30 @@ function unwrap(reply) {
   return reply;
 }
 
-function fetchHost(action, args) {
-  return fetch(BASE + "/domains/" + HOST_DOMAIN + "/actions/" + encodeURIComponent(action), {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify(args || {}),
-  }).then(function (res) {
-    return res.json().catch(function () {
-      return { ok: false, error: "HTTP " + res.status };
-    });
-  });
+/** 没有显式 api 时从宿主桥取 wb-shell 的 API；桥未就绪返回 null。 */
+function resolveApi(api) {
+  if (api && typeof api.call === "function") return api;
+  if (typeof window !== "undefined" && window.__WB_HOST__ && typeof window.__WB_HOST__.apiFor === "function") {
+    return window.__WB_HOST__.apiFor(HOST_DOMAIN) || null;
+  }
+  return null;
 }
 
-/** 调宿主 action：有 api.call 走它（宿主客户端已把 wb.* 路由到 wb-shell），否则直连 HTTP。 */
+/** 调宿主 action：优先用传入的 api，否则经宿主桥取 wb-shell 域的 API。 */
 function callHost(api, action, args) {
-  if (api && typeof api.call === "function") {
+  var target = resolveApi(api);
+  if (target) {
     // api.call 可能同步抛（动作未注册、宿主路由缺失、测试替身只认本域 action）：
     // 包一层，把它变成「失败回执」而不是让渲染期同步崩掉。
     try {
-      return Promise.resolve(api.call(action, args)).catch(function (error) {
+      return Promise.resolve(target.call(action, args)).catch(function (error) {
         return { ok: false, error: String((error && error.message) || error) };
       });
     } catch (error) {
       return Promise.resolve({ ok: false, error: String((error && error.message) || error) });
     }
   }
-  if (typeof fetch !== "function") return Promise.reject(new Error("当前环境没有 fetch，读不到宿主配置中心"));
-  return fetchHost(action, args);
+  return Promise.resolve({ ok: false, error: "工作台桥尚未就绪" });
 }
 
 /** 宿主快照 → 本模块内部统一形状。 */
@@ -178,7 +172,8 @@ function invalidateConfig(domain) {
  */
 function subscribeConfigChange(api, domain, cb) {
   domain = domainId(domain);
-  if (typeof window === "undefined" || typeof window.EventSource !== "function") return function () {};
+  var source = api && typeof api.onDomainEvent === "function" ? api : resolveApi(api);
+  if (!source || typeof source.onDomainEvent !== "function") return function () {};
   var set = listeners.get(domain);
   if (!set) {
     set = new Set();
@@ -186,36 +181,21 @@ function subscribeConfigChange(api, domain, cb) {
   }
   var handler = typeof cb === "function" ? cb : function () {};
   set.add(handler);
-  if (!events) {
-    events = new window.EventSource(BASE + "/events");
-    events.addEventListener("domain-event", function (event) {
-      var payload;
-      try {
-        payload = JSON.parse(event.data);
-      } catch (error) {
-        return;
-      }
+  var unsubscribe = source.onDomainEvent(["host.config-changed"], function (payload) {
       if (!payload || payload.event !== "host.config-changed") return;
       var data = payload.data || {};
       var target = data.domain || payload.domainId;
       if (!target) return;
       invalidateConfig(target);
       notify(target, data);
-    });
-  }
-  eventRefs += 1;
+  });
   var closed = false;
   return function () {
     if (closed) return;
     closed = true;
     set.delete(handler);
     if (!set.size) listeners.delete(domain);
-    eventRefs -= 1;
-    if (eventRefs <= 0 && events) {
-      try { events.close(); } catch (error) { /* 已断开 */ }
-      events = null;
-      eventRefs = 0;
-    }
+    try { unsubscribe(); } catch (error) { /* 桥已卸载 */ }
   };
 }
 

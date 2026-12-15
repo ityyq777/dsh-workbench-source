@@ -1950,15 +1950,12 @@ var require_mount = __commonJS({
       (document.head || document.documentElement).appendChild(style);
     }
     function call(action, args) {
-      return fetch("/workbench/api/domains/" + DOMAIN + "/actions/" + encodeURIComponent(ACTION_PREFIX + action), {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(args || {})
-      }).then(function(res) {
-        return res.json().catch(function() {
-          return { ok: false, error: "HTTP " + res.status };
-        });
-      });
+      var host = typeof window !== "undefined" ? window.__WB_HOST__ : null;
+      var api = host && typeof host.apiFor === "function" ? host.apiFor(DOMAIN) : null;
+      if (!api || typeof api.call !== "function") {
+        return Promise.resolve({ ok: false, error: "工作台桥尚未就绪" });
+      }
+      return api.call(ACTION_PREFIX + action, args || {});
     }
     function readTheme() {
       var probe = document.body || document.documentElement;
@@ -2084,14 +2081,10 @@ var require_mount = __commonJS({
       }
       function connect() {
         if (sse) return;
-        sse = new EventSource("/workbench/api/events");
-        sse.addEventListener("domain-event", function(event) {
-          var payload;
-          try {
-            payload = JSON.parse(event.data);
-          } catch (error) {
-            return;
-          }
+        var host = window.__WB_HOST__;
+        var api2 = host && typeof host.apiFor === "function" ? host.apiFor(DOMAIN) : null;
+        if (!api2 || typeof api2.onDomainEvent !== "function") return;
+        sse = api2.onDomainEvent(["play", "changed"], function(payload) {
           if (!payload || payload.domainId !== DOMAIN) return;
           if (payload.event === "play") {
             layer.play(payload.data || {});
@@ -2099,14 +2092,6 @@ var require_mount = __commonJS({
             refresh();
           }
         });
-        sse.onopen = function() {
-          if (!configLoaded) {
-            retries = 0;
-            refresh();
-          }
-        };
-        sse.onerror = function() {
-        };
       }
       document.addEventListener("input", onTyping, true);
       document.addEventListener("focusout", onFocusOut, true);
@@ -2119,7 +2104,12 @@ var require_mount = __commonJS({
       var themeObserver = new MutationObserver(syncTheme);
       themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "style", "data-theme"] });
       function destroy() {
-        if (sse) sse.close();
+        if (typeof sse === "function") {
+          try {
+            sse();
+          } catch (error) {
+          }
+        }
         themeObserver.disconnect();
         layer.destroy();
         if (root.parentNode) root.parentNode.removeChild(root);
@@ -2136,6 +2126,50 @@ var require_mount = __commonJS({
       return api;
     }
     module2.exports = { mount, call, DOMAIN };
+  }
+});
+
+// packages/addons/lib/client/host-env.cjs
+var require_host_env = __commonJS({
+  "packages/addons/lib/client/host-env.cjs"(exports2, module2) {
+    "use strict";
+    var h = require("react").createElement;
+    function bridge() {
+      if (typeof window === "undefined") return null;
+      return window.__WB_HOST__ || null;
+    }
+    function hostNow() {
+      var host = bridge();
+      return host && typeof host.now === "function" ? host.now() : Date.now();
+    }
+    function hostHasAddon2(id, options) {
+      var host = bridge();
+      if (options && options.loadedOnly === true) {
+        var loaded = host && host.addons;
+        if (!Array.isArray(loaded)) return false;
+        return loaded.some(function(item) {
+          return item && item.id === id && item.enabled !== false;
+        });
+      }
+      if (host && host.caps && typeof host.caps.has === "function") {
+        try {
+          return host.caps.has(id) === true;
+        } catch (error) {
+          return false;
+        }
+      }
+      var list = host && host.addons;
+      if (!Array.isArray(list)) return true;
+      return list.some(function(item) {
+        return item && item.id === id && item.enabled !== false;
+      });
+    }
+    function Slot(props) {
+      var host = bridge();
+      if (!host || typeof host.Slot !== "function") return null;
+      return h(host.Slot, props);
+    }
+    module2.exports = { bridge, hostNow, hostHasAddon: hostHasAddon2, Slot };
   }
 });
 
@@ -4396,6 +4430,7 @@ var GLYPHS = require_icons2().ICONS;
 var React = require("react");
 var styles = require_styles();
 var overlay = require_mount();
+var hostHasAddon = require_host_env().hostHasAddon;
 var STYLE_ID = "wbdm-styles";
 function injectStyles() {
   if (document.getElementById(STYLE_ID)) return;
@@ -4411,15 +4446,7 @@ else document.addEventListener("DOMContentLoaded", function() {
 });
 var ADDON_ID = "wb-addon-danmaku";
 function hasAddon(host) {
-  try {
-    var list = host.addons || [];
-    for (var i = 0; i < list.length; i += 1) {
-      if (list[i] && list[i].id === ADDON_ID) return true;
-    }
-  } catch (error) {
-    return false;
-  }
-  return false;
+  return hostHasAddon(ADDON_ID, { loadedOnly: true });
 }
 var DanmakuLibraryWide = require_wide();
 var DanmakuLibraryPad = require_pad();
@@ -4443,7 +4470,7 @@ function definition() {
   var tab = makeTab(React);
   return {
     id: ADDON_ID,
-    version: "0.4.26",
+    version: "0.4.27",
     icon: tab("megaphone"),
     views: [
       {

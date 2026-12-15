@@ -41,9 +41,9 @@ module.exports = function createWideLayout(deps, options) {
       ? h("div", { className: "wbt-empty" }, t.loading)
       : error
         ? h("div", { className: "wbt-err" }, t.error + error)
-        : data.records.length === 0
+        : data.items.length === 0
           ? h("div", { className: "wbt-empty" }, t.empty)
-          : h("div", { className: "wbt-list" }, data.records.map(function (task) {
+          : h("div", { className: "wbt-list" }, data.items.map(function (task) {
               return h(TaskItem, {
                 key: task.id, task: task, t: t, lang: lang, keyword: titleKey.trim(),
                 bodyMode: cfg["ui.bodyMode"], selectionMode: selectionMode, checked: selectedIds.has(String(task.id)),

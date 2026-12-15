@@ -1,7 +1,13 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.44.2（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.45.0（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.45.0 — 2026-12-15
+
+- 客户端桥只保留一条 SSE，新增 `api.onDomainEvent(types, handler)` 与 `api.basePath`，插件不再各自拼 `/workbench/api` 或自建 EventSource。
+- `window.__WB_HOST__` 暴露 `apiFor`、`basePath`、`caps`；宿主内建页统一从 `api-base.cjs` 取挂载前缀。
+- `WorkbenchHost` 与域 `setupApi` 的能力探测收敛为 `caps.has(domainId)`，包 id 到域 id 的映射由宿主负责。
 
 ## 0.44.2 — 2026-12-15
 

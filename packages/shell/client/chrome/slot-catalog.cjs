@@ -27,6 +27,18 @@ var SLOTS = [
     description: "工作台首页插件卡片底部的一行文字或按钮。",
     props: { card: "{addonId,title}：卡片对应的插件" },
   },
+  {
+    id: "secret.picker",
+    title: { zh: "凭据选择", en: "Credential picker" },
+    description: "需要保险箱凭据的表单放这里；解锁、初始化、集合与凭据选择都由保险箱贡献组件完成。",
+    props: {
+      setId: "已选凭据集 id（可选）",
+      value: "已选凭据 id",
+      setType: "凭据集类型，如 account；不传则直接全库选凭据",
+      onSetChange: "(id, set) 集合选择回调",
+      onChange: "(id, secret) 凭据选择回调",
+    },
+  },
 ];
 
 var INDEX = {};

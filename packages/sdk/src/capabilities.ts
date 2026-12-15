@@ -47,6 +47,17 @@ export interface SearchQueryResult {
   tookMs: number;
 }
 
+/**
+ * 宿主能力探测：判断某个业务域当前是否可用。
+ *
+ * 调用方传完整域 id（如 `wb-addon-tags`）；包 id 与域 id 的映射由宿主负责，
+ * 插件不要自己按包名前缀猜。旧版分散在宿主与 setupApi 上的 hasDomain/hasAddon
+ * 已收敛到这一处，避免一处按域 id、一处按包 id 的语义漂移。
+ */
+export interface DomainCapabilities {
+  has(domainId: string): boolean;
+}
+
 /** 业务插件在 setup 期间拿到的宿主 API（兼容旧 addon 的 setup 形态）。 */
 export interface DomainSetupApi {
   readonly addon: { id: string; version: string; dir: string };
@@ -64,10 +75,8 @@ export interface DomainSetupApi {
   readonly events: DomainEventBus;
   /** 手动标记某张表为脏（可选；一般由 change log 自动判定） */
   markSyncDirty?(table?: string): void;
-  /** 某个业务域是否已注册（用于跨插件能力探测，如站点检测标签） */
-  hasDomain(id: string): boolean;
-  /** 旧名兼容 */
-  hasAddon(id: string): boolean;
+  /** 跨插件能力探测（如站点检测标签）；包 id→域 id 由宿主映射 */
+  readonly caps: DomainCapabilities;
   /** 注册一个 action（同名再注册会覆盖，热重载友好） */
   action(name: string, def: DomainActionDef): void;
   /** 以固定 plugin origin 调用其它域的 action；不能指定 origin，避免伪装 ui。 */

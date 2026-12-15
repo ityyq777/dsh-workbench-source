@@ -96,7 +96,7 @@ function makeApi(options) {
       if (action === "storage.list") {
         if (opts.fail) return Promise.resolve({ ok: false, error: "列表挂了" });
         const rows = opts.rows || ROWS;
-        return Promise.resolve({ ok: true, result: { records: rows.slice(), total: rows.length, pages: 1, current: 1, pageSize: 16 } });
+        return Promise.resolve({ ok: true, result: { items: rows.slice(), total: rows.length, pages: 1, current: 1, pageSize: 16 } });
       }
       if (action === "storage.update") {
         if (opts.updateFails) return Promise.resolve({ ok: false, error: "写不进去" });

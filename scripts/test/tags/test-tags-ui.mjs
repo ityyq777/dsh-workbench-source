@@ -167,7 +167,7 @@ const api = {
   call(action, params) {
     calls.push({ action, params });
     if (action === "tags.list") {
-      return Promise.resolve({ ok: true, result: { records: ROWS.slice(), total: 2, pages: 1 } });
+      return Promise.resolve({ ok: true, result: { items: ROWS.slice(), total: 2, pageNumber: 1, pageSize: 20, hasMore: false } });
     }
     if (action === "tags.stats") return Promise.resolve({ ok: true, result: { total: 2, used: 2, unused: 0, links: 3, items: 2 } });
     if (action === "tags.update") {

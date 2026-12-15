@@ -170,7 +170,7 @@ export function exportTasks(db, args, api) {
     attachWorkspaces(db, records);
   } else {
     const listed = listTasks(db, Object.assign({}, args, { pageNumber: undefined, pageSize: undefined }), api);
-    records = listed.records;
+    records = listed.items;
     feedback = withNotices({ filter: listed.filter }, listed.notices);
   }
   if (format === "json") {
@@ -194,4 +194,3 @@ export function exportTasks(db, args, api) {
   }
   return { ...feedback, format: "markdown", count: records.length, content: lines.join("\n") };
 }
-

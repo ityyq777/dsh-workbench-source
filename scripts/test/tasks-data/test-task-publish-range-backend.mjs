@@ -8,7 +8,7 @@ setup({ db, addon: { version: 'test' }, log() {}, hasDomain: () => false, action
 const call = (name, args = {}) => actions.get(name).execute(args, { origin: 'agent' });
 const base = { statuses: [], sort: 'publish' };
 const list = args => call('tasks.list', { ...base, ...args });
-const ids = result => result.records.map(r => r.id);
+const ids = result => result.items.map(r => r.id);
 let cases = 0;
 try {
   db.exec("INSERT INTO task_node(id,name,type,parent_id,path,created_at,updated_at) VALUES('pub','Publish','1','1','/1/pub/',0,0),('empty','Empty','0','1','/1/empty/',0,0)");
@@ -58,7 +58,7 @@ try {
   assert.equal(list({...and,activityDate:'2024-03-06'}).total,0);
   const paged=[];
   for(const pageNumber of [1,2]) {
-    const page=list({...reversed,pageNumber,pageSize:2}); assert.equal(page.total,4); assert.equal(page.returned,2);
+    const page=list({...reversed,pageNumber,pageSize:2}); assert.equal(page.total,4); assert.equal(page.items.length,2);
     assert.deepEqual(page.notices,[notice]); paged.push(...ids(page));
   }
   assert.deepEqual(paged,ids(list(reversed)));

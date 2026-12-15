@@ -109,9 +109,9 @@ function createStore(api, opts) {
   }
 
   function applyData(data) {
-    s.rows = Array.isArray(data.records) ? data.records : [];
+    s.rows = Array.isArray(data.items) ? data.items : [];
     s.total = Number(data.total || 0);
-    s.pages = Number(data.pages || 0);
+    s.pages = Math.max(1, Math.ceil(s.total / s.pageSize));
     s.groups = Array.isArray(data.groups) ? data.groups : [];
     s.loaded = true;
     s.error = "";
@@ -142,7 +142,7 @@ function createStore(api, opts) {
         if (append) {
           var seen = {};
           var merged = [];
-          (s.rows || []).concat(data.records || []).forEach(function (row) {
+          (s.rows || []).concat(data.items || []).forEach(function (row) {
             var key = String(row && row.id);
             if (seen[key]) return;
             seen[key] = 1;
@@ -150,7 +150,7 @@ function createStore(api, opts) {
           });
           s.rows = merged;
           s.total = Number(data.total || s.total);
-          s.pages = Number(data.pages || s.pages);
+          s.pages = Math.max(s.pages, Math.ceil(s.total / s.pageSize));
           s.page = target;
         } else {
           applyData(data);
@@ -311,7 +311,7 @@ function createStore(api, opts) {
         var data = r.result || {};
         slot.total = Number(data.total || 0);
         slot.counts = Array.isArray(data.counts) ? data.counts : [];
-        slot.rows = Array.isArray(data.records) ? data.records : [];
+        slot.rows = Array.isArray(data.items) ? data.items : [];
       } else {
         slot.error = (r && r.error) || "load failed";
       }

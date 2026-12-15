@@ -44,15 +44,12 @@ function injectStyles() {
 }
 
 function call(action, args) {
-  return fetch("/workbench/api/domains/" + DOMAIN + "/actions/" + encodeURIComponent(ACTION_PREFIX + action), {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify(args || {}),
-  }).then(function (res) {
-    return res.json().catch(function () {
-      return { ok: false, error: "HTTP " + res.status };
-    });
-  });
+  var host = typeof window !== "undefined" ? window.__WB_HOST__ : null;
+  var api = host && typeof host.apiFor === "function" ? host.apiFor(DOMAIN) : null;
+  if (!api || typeof api.call !== "function") {
+    return Promise.resolve({ ok: false, error: "工作台桥尚未就绪" });
+  }
+  return api.call(ACTION_PREFIX + action, args || {});
 }
 
 function readTheme() {
@@ -194,16 +191,10 @@ function mount() {
 
   function connect() {
     if (sse) return;
-    sse = new EventSource("/workbench/api/events");
-    // 宿主用具名事件 domain-event 推送（不是默认 message），必须 addEventListener，
-    // 否则 onmessage 永远收不到 play/changed。
-    sse.addEventListener("domain-event", function (event) {
-      var payload;
-      try {
-        payload = JSON.parse(event.data);
-      } catch (error) {
-        return;
-      }
+    var host = window.__WB_HOST__;
+    var api = host && typeof host.apiFor === "function" ? host.apiFor(DOMAIN) : null;
+    if (!api || typeof api.onDomainEvent !== "function") return;
+    sse = api.onDomainEvent(["play", "changed"], function (payload) {
       if (!payload || payload.domainId !== DOMAIN) return;
       if (payload.event === "play") {
         layer.play(payload.data || {});
@@ -211,15 +202,6 @@ function mount() {
         refresh();
       }
     });
-    sse.onopen = function () {
-      if (!configLoaded) {
-        retries = 0;
-        refresh();
-      }
-    };
-    sse.onerror = function () {
-      /* EventSource 自带重连 */
-    };
   }
 
   document.addEventListener("input", onTyping, true);
@@ -235,7 +217,9 @@ function mount() {
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "style", "data-theme"] });
 
   function destroy() {
-    if (sse) sse.close();
+    if (typeof sse === "function") {
+      try { sse(); } catch (error) { /* 桥已卸载 */ }
+    }
     themeObserver.disconnect();
     layer.destroy();
     if (root.parentNode) root.parentNode.removeChild(root);

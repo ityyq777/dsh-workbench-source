@@ -2,8 +2,8 @@
 /**
  * 全局消息悬浮入口：可自由拖拽的浮动按钮（悬浮球式交互）。
  *
- * 数据流刻意不自己开 SSE——提示音模块（notify/notifier.cjs）已经订阅
- * `GET /workbench/api/events`，这里用它的 `subscribe()` 共用同一条事件流，
+ * 数据流刻意不自己开 SSE——提示音模块（notify/notifier.cjs）已经通过宿主桥订阅域事件，
+ * 这里用它的 `subscribe()` 共用同一条事件流，
  * 否则会出现双连接与重复声音。计数以服务端为准：
  *   - 初始：message.unreadCount
  *   - message.created：+1，并按 id 去重
@@ -26,7 +26,6 @@ var geo = require("./geometry.cjs");
 var configClient = require("../../../lib/config-client.cjs");
 
 var DOMAIN = "wb-addon-message";
-var BASE = "/workbench/api";
 var STYLE_ID = "wb-message-float-style";
 var ADDON_ID = "wb-addon-message";
 var INBOX_VIEW = "inbox";
@@ -48,9 +47,16 @@ function injectStyles(doc) {
   doc.head.appendChild(style);
 }
 
-function makeCall(fetchImpl) {
+function unwrapCall(reply) {
+  if (reply && typeof reply === "object" && reply.ok === false) {
+    throw new Error(String(reply.error || "action 调用失败"));
+  }
+  return reply && reply.result !== undefined ? reply.result : reply;
+}
+
+function makeCall(fetchImpl, base) {
   return function call(action, args) {
-    return fetchImpl(BASE + "/domains/" + DOMAIN + "/actions/" + action, {
+    return fetchImpl((base || "") + "/domains/" + DOMAIN + "/actions/" + action, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(args || {}),
@@ -61,10 +67,10 @@ function makeCall(fetchImpl) {
 }
 
 // 配置在宿主 wb-shell 域：悬浮球写位置、读开关都走统一配置中心，不再调插件自己的配置 action。
-function makeConfigApi(fetchImpl) {
+function makeConfigApi(fetchImpl, base) {
   return {
     call: function (action, args) {
-      return fetchImpl(BASE + "/domains/wb-shell/actions/" + encodeURIComponent(action), {
+      return fetchImpl((base || "") + "/domains/wb-shell/actions/" + encodeURIComponent(action), {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify(args || {}),
@@ -83,8 +89,12 @@ function createMount(options) {
   var host = opts.host || (win && win.__WB_HOST__) || null;
   var notifier = opts.notifier || null;
   var fetchImpl = opts.fetchImpl || (win && win.fetch ? win.fetch.bind(win) : null);
-  var call = fetchImpl ? makeCall(fetchImpl) : null;
-  var configApi = fetchImpl ? makeConfigApi(fetchImpl) : null;
+  var base = host && typeof host.basePath === "string" ? host.basePath : "";
+  var bridgeApi = host && typeof host.apiFor === "function" ? host.apiFor(DOMAIN) : null;
+  var call = bridgeApi
+    ? function (action, args) { return bridgeApi.call(action, args).then(unwrapCall); }
+    : (fetchImpl ? makeCall(fetchImpl, base) : null);
+  var configApi = bridgeApi || (fetchImpl ? makeConfigApi(fetchImpl, base) : null);
 
   var state = {
     mounted: false,

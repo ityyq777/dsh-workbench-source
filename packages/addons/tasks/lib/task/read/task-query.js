@@ -72,28 +72,31 @@ export function listTasks(db, args, api) {
   if (!words) return listTasksOnce(db, args, api);
   const groups = [];
   const notices = [];
+  const items = [];
   let total = 0;
-  let returned = 0;
   for (const word of words) {
     try {
       const out = listTasksOnce(db, Object.assign({}, args, { titleKey: word }), api);
       groups.push(Object.assign({ keyword: word }, out));
       total += out.total;
-      returned += out.returned;
+      items.push(...out.items);
     } catch (error) {
       // 单个关键词失败不影响其它分组，但要能认出是哪个词失败。
       const message = error && error.message ? error.message : String(error);
-      groups.push({ keyword: word, failed: true, error: message, records: [], total: 0, returned: 0, filter: {} });
+      groups.push({ keyword: word, failed: true, error: message, items: [], total: 0, pageNumber: 1, pageSize: 0, hasMore: false, filter: {} });
       notices.push({ code: "keyword_failed", field: "titleKey", keyword: word, message: "关键词「" + word + "」检索失败：" + message });
     }
   }
   const pageNumber = Math.max(1, Math.floor(Number(args.pageNumber) || 1));
-  const pageSize = Number(args.pageSize) > 0 ? Math.floor(Number(args.pageSize)) : null;
+  const pageSize = Number(args.pageSize) > 0 ? Math.floor(Number(args.pageSize)) : 0;
   return {
     keywords: words,
     groups: groups,
+    items: items,
     total: total,
-    returned: returned,
+    pageNumber: pageNumber,
+    pageSize: pageSize,
+    hasMore: groups.some(function (group) { return group.hasMore; }),
     filter: { multiKeyword: true, keywords: words.slice(), pageNumber: pageNumber, pageSize: pageSize },
     notices: notices,
   };
@@ -368,11 +371,8 @@ function rangeArg(clamp, value, label, span) {
   const filter = {
     pageNumber: pageable ? pageNumber : 1,
     pageSize: pageable ? pageSize : null,
-    pageable: pageable,
-    totalPages: pageable && pageSize ? Math.max(1, Math.ceil(total / pageSize)) : 1,
     total: total,
-    returned: returned,
-    truncated: truncated,
+    hasMore: pageable ? pageNumber * pageSize < total : truncated,
   };
   // 请求的 pageSize 超过上限时明确回显被截断，别让调用方以为按 500 取了 500 条。
   if (pageable && pageSizeRequested !== null && pageSizeRequested > pageSize) {
@@ -402,14 +402,11 @@ function rangeArg(clamp, value, label, span) {
   if (targetTo) filter.targetTo = targetTo;
   if (args.sort) filter.sort = String(args.sort) + (args.order ? " " + String(args.order) : "");
   return withNotices({
-    records,
-    current: pageable ? pageNumber : 1,
-    size: pageable ? pageSize : returned,
+    items: records,
     total: total,
-    returned: returned,
-    truncated: truncated,
-    pageable,
-    pageSize: pageable ? pageSize : null,
+    pageNumber: pageable ? pageNumber : 1,
+    pageSize: pageable ? pageSize : returned,
+    hasMore: pageable ? pageNumber * pageSize < total : truncated,
     filter,
   }, listNotices);
 }

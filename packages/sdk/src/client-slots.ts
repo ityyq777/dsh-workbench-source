@@ -2,7 +2,12 @@ import type { DomainViewTitle } from "./views.js";
 import type { ViewDensity, ViewVariantDecl } from "./display.js";
 
 /** 宿主声明的界面插槽 id；插件只能往这些槽贡献组件。 */
-export type WbSlotId = "item.actions" | "view.toolbar" | "settings.sections" | "home.card.footer";
+export type WbSlotId =
+  | "item.actions"
+  | "view.toolbar"
+  | "settings.sections"
+  | "home.card.footer"
+  | "secret.picker";
 
 /** 插槽目录项：宿主给出 id、中英文名、说明与 props 契约。 */
 export interface WbSlotCatalogEntry {
@@ -61,9 +66,12 @@ export interface WbSlotRenderProps {
 
 /** 浏览器侧宿主桥（宿主注入到 window.__WB_HOST__）。 */
 export interface WbHostBridge {
-  react: any;
-  jsx: any;
-  h: any;
+  /** 工作台 HTTP API 的挂载前缀；插件不要自己写死 /workbench/api */
+  readonly basePath: string;
+  /** 取某个域的客户端 API：call / schema / onDomainEvent / caps */
+  apiFor(domainId: string): WbClientApi;
+  /** 客户端能力探测；包 id→域 id 由宿主负责 */
+  readonly caps: { has(domainId: string): boolean };
   /** 业务客户端模块注册视图；宿主首页据此生成卡片 */
   registerAddon(mod: WbClientModule): void;
   /** 已注册的业务客户端模块（只读快照） */
@@ -81,6 +89,20 @@ export interface WbHostBridge {
   registerSlot(contrib: WbSlotContribution): boolean;
   /** 诊断快照 */
   slotContributions(slotId: string): { slot: string; id: string; addonId: string; order: number; title: string | DomainViewTitle | null; ok: boolean; error: string | null }[];
+}
+
+/** 业务域客户端 API：能力探测、action 调用与域事件订阅都走这一份。 */
+export interface WbClientApi {
+  readonly domainId: string;
+  readonly basePath: string;
+  readonly caps: { has(domainId: string): boolean };
+  call(action: string, args?: Record<string, unknown>, opts?: { signal?: AbortSignal }): Promise<any>;
+  schema(domain?: string): Promise<any>;
+  subscribe(fn: (payload: any) => void): () => void;
+  /** 订阅宿主转发的域事件；types 可为单个类型或类型数组，handler 收到 {domainId,event,data} */
+  onDomainEvent(types: string | string[], handler: (payload: any) => void): () => void;
+  isConnected(): boolean;
+  onConnection(fn: (connected: boolean) => void): () => void;
 }
 
 /** 业务客户端模块注册的视图。 */

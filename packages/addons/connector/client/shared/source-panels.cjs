@@ -19,10 +19,10 @@ var STATUS_OPTIONS = [
 /** 单来源运行记录面板正文：时间线，不是表格。 */
 function SourceRunsPanel(props) {
   var h = props.h, React = props.React, api = props.api;
-  var q = S.useQuery(React, api, "connector.runList", { limit: 50 });
+  var q = S.useQuery(React, api, "connector.runList", { pageSize: 50 });
   if (q.loading && !q.hasData) return h(P.LoadingState, { h: h, React: React, lang: props.lang });
   if (q.error && !q.hasData) return h(P.ErrorState, { h: h, React: React, error: q.error, onRetry: q.refresh });
-  var runs = P.runsSorted((q.data && q.data.runs) || []).filter(function (r) {
+  var runs = P.runsSorted((q.data && q.data.items) || []).filter(function (r) {
     return r.sourceId === props.sourceId;
   });
   if (!runs.length) {

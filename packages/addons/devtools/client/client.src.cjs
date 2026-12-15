@@ -6,6 +6,7 @@
  * 工作台壳热更新清空注册表后补注册（与其它插件的 boot 策略一致）。
  */
 var React = require("react");
+var hostHasAddon = require("../../lib/client/host-env.cjs").hostHasAddon;
 var ui = require("./ui/icons.cjs");
 var styles = require("./ui/styles.cjs");
 var injectStyles = require("../../lib/inject-styles.cjs");
@@ -62,15 +63,7 @@ function definition() {
 }
 
 function hasAddon(host) {
-  try {
-    var list = host.addons || [];
-    for (var i = 0; i < list.length; i += 1) {
-      if (list[i] && list[i].id === ADDON_ID) return true;
-    }
-  } catch (error) {
-    return false;
-  }
-  return false;
+  return hostHasAddon(ADDON_ID, { loadedOnly: true });
 }
 
 var tries = 0;

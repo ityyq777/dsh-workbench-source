@@ -73,7 +73,7 @@ module.exports = function createFlowKit(deps) {
 
     // 屏栈里存的是任务快照：分页/刷新把记录换掉后，详情屏不能突然变成「任务不存在」。
     function liveTask(id) {
-      var records = (m.data && m.data.records) || [];
+      var records = (m.data && m.data.items) || [];
       for (var i = 0; i < records.length; i += 1) if (String(records[i].id) === String(id)) return records[i];
       return null;
     }
@@ -399,7 +399,7 @@ module.exports = function createFlowKit(deps) {
       var onOpen = (opts && opts.onOpen) || openDetail;
       // 勾选框由版式显式决定，缺省保留（矮屏与平板三栏面板里各自决定）。
       var checkable = !opts || opts.checkable !== false;
-      var records = (m.data && m.data.records) || [];
+      var records = (m.data && m.data.items) || [];
       if (!m.data && m.loading) return h("p", { className: "wbn-hint" }, t.loading);
       if (!records.length) return h("p", { className: "wbn-hint" }, t.noTask);
       return records.map(function (task) {

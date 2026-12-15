@@ -147,7 +147,7 @@ module.exports = function useTasksState(ctx) {
       }, filters.args(filterValue)),
       invalidateOn: [{ event: "tasks-changed" }, { event: "task-workspaces-changed" }],
     }, { staleTime: booting ? 30000 : 0 });
-    var data = listQ.data || { records: [], total: 0, current: 1, size: 0, pageable: false };
+    var data = listQ.data || { items: [], total: 0, pageNumber: 1, pageSize: 0, hasMore: false };
     var loading = listQ.loading;
     // 树/路径仍是手写请求，失败沿用同一个 error 位提示；列表错误优先展示查询层的。
     // error 不进模块级缓存：换壳后旧的报错还在屏幕上比丢了更糟。

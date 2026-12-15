@@ -22,11 +22,28 @@ function hostNow() {
 /**
  * 某子插件是否已安装并启用。
  *
- * 老宿主不提供 addons 列表（不是数组）时返回 true：无从判断就交给后端 capabilities 兜底，
+ * 优先用宿主桥的 caps.has(domainId)；包 id→域 id 的映射由宿主负责，调用方传完整域 id。
+ * 老宿主没有 caps 时退回 addons 列表；列表也没有时返回 true，交给后端 capabilities 兜底，
  * 不要在前端提前把入口关掉——入口消失比多一次空面板更难排查。
  */
-function hostHasAddon(id) {
+function hostHasAddon(id, options) {
   var host = bridge();
+  // 只认已经加载到目录里的插件：插件自己判断「我要不要注册」时用。
+  // 目录未加载不能按可用处理，否则插件会在启动阶段误以为自己已注册而跳过 registerAddon。
+  if (options && options.loadedOnly === true) {
+    var loaded = host && host.addons;
+    if (!Array.isArray(loaded)) return false;
+    return loaded.some(function (item) {
+      return item && item.id === id && item.enabled !== false;
+    });
+  }
+  if (host && host.caps && typeof host.caps.has === "function") {
+    try {
+      return host.caps.has(id) === true;
+    } catch (error) {
+      return false;
+    }
+  }
   var list = host && host.addons;
   if (!Array.isArray(list)) return true;
   return list.some(function (item) {

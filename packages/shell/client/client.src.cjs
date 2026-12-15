@@ -4,6 +4,8 @@ var react = require("react");
 var jsx = require("react/jsx-runtime");
 var h = react.createElement;
 var NS = "workbench";
+// 工作台 HTTP API 挂载前缀：桥、插件与宿主页统一从这里取，换前缀只需要改这一处。
+var API_BASE = require("./shared/api-base.cjs").API_BASE;
 var LOCALE = require("./locale/locale.cjs");
 
 var CSS = require("./styles/styles.cjs");
@@ -20,6 +22,7 @@ var slotRegistry = require("./chrome/slot-registry.cjs")(slotCatalog, function (
 // ── 子插件宿主桥（必须在任何 addon client.js 之前就位）──
 var registry = new Map();     // addonId -> AddonClientModule
 var listeners = new Set();    // 子插件事件订阅者
+var eventListeners = new Set(); // 域事件订阅者（按事件类型过滤）
 var apiCache = new Map();
 var addonState = { addons: [], categories: null, loaded: false, shellVersion: "" };
 // store 订阅走 useSyncExternalStore：只暴露「订阅 + 版本号快照」，不再手工 useState 自增。
@@ -62,6 +65,22 @@ function notifyCloudStatus(patch) {
 }
 function broadcast(payload) {
   listeners.forEach(function (fn) { try { fn(payload); } catch (e) { console.error(e); } });
+  eventListeners.forEach(function (entry) {
+    if (!entry.types.has(payload && payload.event)) return;
+    try { entry.handler(payload); } catch (e) { console.error(e); }
+  });
+}
+// 客户端能力探测：目录尚未加载时按可用处理，避免页面在启动阶段把入口藏掉；后端仍会兜底。
+var caps = {
+  has: function (domainId) {
+    var id = String(domainId || "");
+    if (!addonState.loaded) return true;
+    return addonState.addons.some(function (item) { return item && item.id === id && item.enabled !== false; });
+  },
+};
+function normalizeEventTypes(types) {
+  var list = Array.isArray(types) ? types : [types];
+  return new Set(list.filter(function (item) { return typeof item === "string" && item; }));
 }
 function apiFor(id) {
   var cached = apiCache.get(id);
@@ -69,6 +88,8 @@ function apiFor(id) {
   var api = {
     // 当前实例所属域：共享查询层用它做缓存键的默认 domain。
     domainId: id,
+    basePath: API_BASE,
+    caps: caps,
     /**
      * 调用 action。目标域由宿主注册表快照（/workbench/api/schema）里的
      * action→domain 映射决定，不再按 action 名前缀猜；映射缺失时
@@ -84,7 +105,7 @@ function apiFor(id) {
       };
       if (opts && opts.signal) init.signal = opts.signal;
       return actionRoutes.targetFor(id, name).then(function (targetId) {
-        return fetch("/workbench/api/domains/" + encodeURIComponent(targetId) + "/actions/" + encodeURIComponent(action), init)
+        return fetch(API_BASE + "/domains/" + encodeURIComponent(targetId) + "/actions/" + encodeURIComponent(action), init)
           .then(function (r) { return r.json(); })
           .catch(function (e) {
             // 网络层失败（含 abort）补上目标域，日志里能直接看出打到哪去了。
@@ -97,11 +118,23 @@ function apiFor(id) {
     // 供工作台 Action 页渲染运行时注册；不走 action 执行链路，也不会产生审计记录。
     schema: function (domain) {
       var q = domain ? "?domain=" + encodeURIComponent(domain) : "";
-      return fetch("/workbench/api/schema" + q)
+      return fetch(API_BASE + "/schema" + q)
         .then(function (r) { return r.json(); })
         .catch(function (e) { return { ok: false, error: String((e && e.message) || e) }; });
     },
     subscribe: function (fn) { listeners.add(fn); return function () { listeners.delete(fn); }; },
+    /**
+     * 订阅宿主转发的域事件（走宿主唯一的那条 SSE，插件不再各开 EventSource）。
+     * 只按事件类型精确匹配，不按 api.domainId 过滤：host.config-changed 由 wb-shell
+     * 发出，目标域在 payload.data.domain 里，调用方按需自行判断。
+     */
+    onDomainEvent: function (types, handler) {
+      if (typeof handler !== "function") return function () {};
+      var entry = { types: normalizeEventTypes(types), handler: handler };
+      eventListeners.add(entry);
+      ensureStream();
+      return function () { eventListeners.delete(entry); };
+    },
     // 连接状态：共享查询层在「断→通」时补一轮兜底全量。
     isConnected: function () { return Boolean(streamState.connected); },
     onConnection: function (fn) {
@@ -145,7 +178,7 @@ function setAddons(list) {
   notifyStore();
 }
 function refreshAddons() {
-  return fetch("/workbench/api/domains")
+  return fetch(API_BASE + "/domains")
     .then(function (r) { return r.json(); })
     .then(function (j) {
       if (!j || !j.domains) return j;
@@ -186,7 +219,7 @@ function setStreamConnected(ok) {
 
 function ensureStream() {
   if (stream) return;
-  stream = new EventSource("/workbench/api/events");
+  stream = new EventSource(API_BASE + "/events");
   // 重连成功：插件目录与云端状态各补一次，补偿断线期间错过的事件。
   stream.addEventListener("open", function () {
     var was = streamState.connected;
@@ -234,6 +267,10 @@ require("./host/shared-runtime.cjs").install();
 // 插件取 React 一律走 require("react")（构建 external，运行时由 factory(require) 查共享模块表）；
 // 宿主桥这里只留注册、路由、插槽这些宿主能力，不再代发 React，避免两套取法并存。
 window.__WB_HOST__ = {
+  basePath: API_BASE,
+  // 非 React 的插件模块（通知器、弹幕层、配置客户端）从这里取本域桥 API。
+  apiFor: apiFor,
+  caps: caps,
   registerAddon: registerAddon,
   get addons() { return addonState.addons; },
   error: function () { return lastAddonError; },
@@ -259,7 +296,7 @@ window.__WB_HOST__ = {
 };
 
 function useApi() {
-  var base = "/workbench/api";
+  var base = API_BASE;
   return react.useMemo(function () {
     return {
       get: function (p) { return fetch(base + p).then(function (r) { return r.json(); }); },

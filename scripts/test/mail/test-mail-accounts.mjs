@@ -86,7 +86,6 @@ const C = require('../../../packages/addons/mail/client/ui/common.cjs');
 const SecretField = require('../../../packages/addons/lib/secret-field.cjs');
 const ProviderChips = require('../../../packages/addons/mail/client/ui/provider-chips.cjs');
 const AccountCard = require('../../../packages/addons/mail/client/ui/account-card.cjs');
-const VaultGate = require('../../../packages/addons/mail/client/ui/vault-gate.cjs');
 const AccountForm = require('../../../packages/addons/mail/client/ui/account-form.cjs');
 const table = { providers: PROVIDERS };
 
@@ -103,50 +102,27 @@ assert.ok(card.includes('编辑') && card.includes('测试') && card.includes('�
 assert.ok(card.includes('imap.163.com:993'), '卡片显示实际主机端口');
 assert.ok(card.includes('授权码'), '认证失败时给的是授权码提示，不是「网络错误」');
 
-assert.equal(renderToStaticMarkup(h(VaultGate, { h, C, lang: 'zh', vault: 'ready' })), '', '保险箱就绪时不占位');
-const locked = renderToStaticMarkup(h(VaultGate, { h, C, lang: 'zh', SecretField, vault: 'locked', pass: '', onPass: () => {} }));
-assert.ok(locked.includes('解锁并继续') && locked.includes('wb-secret-field'), '锁定态给解锁入口，口令框走共享明文控件');
-const missing = renderToStaticMarkup(h(VaultGate, { h, C, lang: 'zh', SecretField, vault: 'missing', onRetry: () => {} }));
-assert.ok(missing.includes('保险箱插件未安装') && missing.includes('重新检测'), '保险箱缺失时给安装引导与重新检测入口');
-assert.equal(missing.includes('手填凭据 id'), false, '不再提供手填 secretId 的旁路：授权码只能存保险箱');
-
+const Slot = (props) => h('div', { 'data-slot': props.slot, 'data-set-type': props.setType, 'data-set-id': props.setId, 'data-value': props.value }, 'secret.picker');
 const form = renderToStaticMarkup(h(AccountForm, {
-  h, React, api: { call: async () => ({}) }, C, lang: 'zh', SecretField, providers: table,
+  h, React, api: { call: async () => ({}) }, C, lang: 'zh', SecretField, providers: table, Slot,
   account: null, onCancel: () => {}, onSaved: () => {},
 }));
 assert.ok(form.includes('imap.qq.com:993'), '默认 QQ 预设直接填好 IMAP 主机，且摘要里看得见');
 assert.ok(form.includes('smtp.qq.com:465'), '默认 QQ 预设直接填好 SMTP 主机，且摘要里看得见');
-assert.ok(form.includes('保险箱集合'), '账户表单第一步是选保险箱集合');
-assert.ok(form.includes('先选一个集合'), '表单提示先选集合、账号自动带出');
+assert.ok(form.includes('data-slot="secret.picker"') && form.includes('data-set-type="account"'), '账户表单只把凭据选择交给保险箱贡献的 secret.picker 插槽');
 assert.equal(/placeholder="you@example\.com"/.test(form), false, '不再让用户手填整条地址');
 assert.equal(form.includes('wbml-addr'), false, '不再有「本地部分 + 域名」的拆分输入');
-assert.ok(form.includes('请先选择集合'), '未选集合时提示并禁用保存');
-
-const SetPicker = require('../../../packages/addons/mail/client/ui/set-picker.cjs');
-const setPicker = renderToStaticMarkup(h(SetPicker, {
-  h, React, C, api: { call: async () => ({ items: [] }) }, lang: 'zh', vault: 'ready', value: '', onChange: () => {},
-}));
-assert.ok(setPicker.includes('选择集合（含账号凭据）'), '集合选择器未选时显示占位文案');
-assert.ok(setPicker.includes('aria-haspopup="listbox"'), '集合选择器声明为下拉入口');
-
-const setPickerLocked = renderToStaticMarkup(h(SetPicker, {
-  h, React, C, api: { call: async () => ({ items: [] }) }, lang: 'zh', vault: 'locked', value: '', onChange: () => {},
-}));
-// 0.6.x：集合名与账号是明文元数据（vault.setList 不要求解锁），锁定态照常可选。
-assert.ok(setPickerLocked.includes('aria-haspopup="listbox"'), '保险箱锁定时集合选择器仍可展开');
-assert.equal(setPickerLocked.includes('保险箱已锁定或未初始化'), false, '锁定态不再退化成说明文案');
+assert.ok(form.includes('请先选择集合，未选时不能保存'), '未选集合时提示先选集合');
+assert.ok(form.includes('保存前自检'), '表单提供保存前自检');
 
 // 编辑老账户：邮箱账号从账户回填，并提示补选集合。
 const edit163 = renderToStaticMarkup(h(AccountForm, {
-  h, React, api: { call: async () => ({}) }, C, lang: 'zh', SecretField, providers: table,
+  h, React, api: { call: async () => ({}) }, C, lang: 'zh', SecretField, providers: table, Slot,
   account: { id: 'a3', name: '网易', email: 'QiSheng0417@163.com', imapHost: 'imap.163.com', imapPort: 993, smtpHost: 'smtp.163.com', smtpPort: 465, secretId: 'sec1' },
   onCancel: () => {}, onSaved: () => {},
 }));
 assert.ok(edit163.includes('value="QiSheng0417@163.com"'), '编辑时邮箱账号从账户回填到只读框');
 assert.ok(edit163.includes('旧版账户'), '未绑定集合的老账户在表单里提示补选');
-
-assert.ok(form.includes('保存前自检'), '表单提供保存前自检');
-// 未选集合/凭据时「保存」与「自检」都置灰，并给一句提示
 assert.match(form, /disabled=""[^>]*>保存<\/button>/, '未选集合时保存按钮禁用');
 
 // ---------- 源码特征：只走本插件 action，没有裸密码框 ----------
@@ -164,11 +140,10 @@ assert.equal(/type:\s*"password"/.test(formSrc), false, '表单不再出现裸�
 assert.equal(/f\.password/.test(formSrc), false, '表单不再持有明文密码字段');
 assert.match(formSrc, /NF\.NumberField/, '账户表单的数字项接入共享数字输入控件');
 assert.match(formSrc, /portOk\(\)/, '端口非法时保存与自检按钮禁用');
-const pickerSrc = src('client/ui/secret-picker.cjs');
-assert.ok(pickerSrc.includes('vault.setGet'), '传了账号集合时凭据选择器从 vault.setGet 取集合内凭据');
+const pickerSrc = src('../vault/client/ui/slot-secret-picker.cjs');
+assert.ok(pickerSrc.includes('vault.setGet'), '传了账号集合时保险箱贡献的凭据选择器从 vault.setGet 取集合内凭据');
 assert.match(pickerSrc, /Escape/, 'Esc 能收起选择器');
 assert.match(pickerSrc, /mousedown/, '点外部能收起选择器');
-assert.match(pickerSrc, /navigateAddon/, '无凭据时提供「去保险箱新建」的跳转');
 
 // ---------- 共享清单：单选变体 ----------
 const FilterChecklist = require('../../../packages/addons/lib/filter-checklist.cjs');
@@ -211,7 +186,7 @@ function assertSettersDeclared(file) {
     assert.ok(declared, `${file} 调用了未声明的 ${name}(`);
   }
 }
-for (const file of ['client/ui/account-form.cjs', 'client/ui/vault-gate.cjs', 'client/ui/account-card.cjs', 'client/views/accounts.cjs']) {
+for (const file of ['client/ui/account-form.cjs', 'client/ui/account-card.cjs', 'client/views/accounts.cjs']) {
   assertSettersDeclared(file);
 }
 

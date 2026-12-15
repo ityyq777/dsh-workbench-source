@@ -29,7 +29,7 @@ function call(api, name, args) {
 }
 
 function emptyData() {
-  return { records: [], total: 0, unread: 0, pageNumber: 1, pageSize: PAGE_SIZE };
+  return { items: [], total: 0, unread: 0, pageNumber: 1, pageSize: PAGE_SIZE };
 }
 
 function createStore(api) {
@@ -94,14 +94,14 @@ function createStore(api) {
     emit();
   }
 
-  function records() {
-    return (st.data && st.data.records) || [];
+  function items() {
+    return (st.data && st.data.items) || [];
   }
 
   function patch(ids, next) {
     var map = {};
     ids.forEach(function (id) { map[id] = true; });
-    records().forEach(function (rec) {
+    items().forEach(function (rec) {
       if (!map[rec.id]) return;
       Object.keys(next).forEach(function (key) { rec[key] = next[key]; });
     });
@@ -132,10 +132,10 @@ function createStore(api) {
     return call(st.api, "message.list", buildArgs(page)).then(function (body) {
       if (seq !== st.seq || st.disposed) return;
       body = body || {};
-      var next = body.records || [];
-      var prev = append ? records() : [];
+      var next = body.items || [];
+      var prev = append ? items() : [];
       st.data = {
-        records: prev.concat(next),
+        items: prev.concat(next),
         total: Number(body.total) || 0,
         unread: Number(body.unread) || 0,
         pageNumber: Number(body.pageNumber) || page,
@@ -182,7 +182,7 @@ function createStore(api) {
       var map = {};
       list.forEach(function (id) { map[id] = true; });
       if (st.data) {
-        st.data.records = records().filter(function (rec) { return !map[rec.id]; });
+        st.data.items = items().filter(function (rec) { return !map[rec.id]; });
         st.data.total = Math.max(0, (Number(st.data.total) || 0) - list.length);
       }
       list.forEach(function (id) {
@@ -191,7 +191,7 @@ function createStore(api) {
       });
       setUnread(Number(body.unread));
       notify("ok", fmt(t.deleted, { n: Number(body.deleted) || list.length }));
-      if (!records().length && (st.data ? st.data.total : 0) > 0) load(1, false);
+      if (!items().length && (st.data ? st.data.total : 0) > 0) load(1, false);
       emit();
       return Number(body.deleted) || list.length;
     }).catch(function (e) {
@@ -204,7 +204,7 @@ function createStore(api) {
     var t = st.t || {};
     return call(st.api, "message.markRead", { all: true }).then(function (body) {
       body = body || {};
-      records().forEach(function (rec) {
+      items().forEach(function (rec) {
         rec.read = true;
         rec.readAt = rec.readAt || body.at || Date.now();
       });
@@ -256,14 +256,14 @@ function createStore(api) {
   }
 
   function selectAll() {
-    records().forEach(function (rec) { st.selected[rec.id] = true; });
+    items().forEach(function (rec) { st.selected[rec.id] = true; });
     if (Object.keys(st.selected).length) st.selecting = true;
     emit();
   }
 
   function selectRead(unread) {
     var unreadOf = function (rec) { return !rec.read; };
-    records().forEach(function (rec) {
+    items().forEach(function (rec) {
       if (unread ? unreadOf(rec) : !unreadOf(rec)) st.selected[rec.id] = true;
     });
     if (Object.keys(st.selected).length) st.selecting = true;
@@ -295,7 +295,7 @@ function createStore(api) {
 
   function more() {
     var data = st.data || emptyData();
-    if (data.records.length >= data.total) return Promise.resolve();
+    if (data.items.length >= data.total) return Promise.resolve();
     return load(st.page + 1, true);
   }
 
@@ -411,7 +411,7 @@ function useInbox(props) {
     st.actions.ensure();
   }, [st]);
   var data = st.data || emptyData();
-  var list = data.records || [];
+  var list = data.items || [];
   return {
     h: h,
     React: React,
@@ -422,7 +422,7 @@ function useInbox(props) {
     st: st,
     panels: st.panels,
     actions: st.actions,
-    records: list,
+    items: list,
     total: data.total,
     unread: data.unread,
     loading: st.loading && !list.length,

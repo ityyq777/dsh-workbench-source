@@ -30,13 +30,7 @@ export function tagReferences(db, args) {
   ).all(id);
   return {
     tagId: id,
-    current: pageNumber,
-    size: pageSize,
-    total: total,
-    pages: total ? Math.ceil(total / pageSize) : 0,
-    itemType: itemType,
-    counts: counts.map(function (row) { return { itemType: String(row.item_type), count: Number(row.n || 0) }; }),
-    records: rows.map(function (row) {
+    items: rows.map(function (row) {
       return {
         id: String(row.id),
         itemId: String(row.item_id),
@@ -45,5 +39,11 @@ export function tagReferences(db, args) {
         createTime: formatTime(row.created_at),
       };
     }),
+    total: total,
+    pageNumber: pageNumber,
+    pageSize: pageSize,
+    hasMore: pageNumber * pageSize < total,
+    itemType: itemType,
+    counts: counts.map(function (row) { return { itemType: String(row.item_type), count: Number(row.n || 0) }; }),
   };
 }

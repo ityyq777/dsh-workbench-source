@@ -43,6 +43,12 @@ var GLYPHS = ICONSET.ICONS;
     h: h,
     injectCss: ensureStyles,
   });
+  // 凭据选择器插槽：解锁、初始化与集合/凭据选择都留在保险箱，邮件等属主只放落点。
+  var slotSecretPicker = require("./ui/slot-secret-picker.cjs")({
+    React: React,
+    h: h,
+    injectCss: ensureStyles,
+  });
 
   /*
    * 一个尺寸段一个变体、一个变体一个独立壳（docs/AGENTS规范/UI/08-窄屏与移动端.md 窄屏红线第 6 条）。
@@ -86,7 +92,10 @@ var GLYPHS = ICONSET.ICONS;
     id: "wb-addon-vault",
     version: __ADDON_VERSION__,
     icon: GLYPHS["shield-check"],
-    slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
+    slots: [
+      { slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups },
+      { slot: "secret.picker", id: "vault.secret-picker", order: 10, component: slotSecretPicker },
+    ],
     views: [
       {
         id: "status", icon: tabIcon("shield"), title: { zh: "保险箱", en: "Vault" }, component: StatusView,

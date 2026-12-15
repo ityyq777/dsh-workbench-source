@@ -91,7 +91,7 @@ function RoleCatalog(props) {
 
   React.useEffect(function () {
     refresh();
-    var stream = new EventSource("/workbench/api/events");
+    var stream = new EventSource(require("../shared/api-base.cjs").API_BASE + "/events");
     var events = ["role-catalog", "domains-changed", "open"];
     events.forEach(function (event) { stream.addEventListener(event, refresh); });
     return function () {

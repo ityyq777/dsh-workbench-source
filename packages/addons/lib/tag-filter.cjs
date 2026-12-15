@@ -19,10 +19,10 @@ module.exports = function createTagFilter(options) {
     conf.mapPage ||
     function (out, pageNumber) {
       return {
-        rows: out.records || [],
+        rows: out.items || [],
         total: out.total || 0,
-        page: out.current || pageNumber,
-        hasMore: !!out.hasNext,
+        page: out.pageNumber || pageNumber,
+        hasMore: !!out.hasMore,
       };
     };
   var items =

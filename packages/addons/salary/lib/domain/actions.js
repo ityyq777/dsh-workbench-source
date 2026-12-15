@@ -66,9 +66,10 @@ export function registerSalaryActions(api, salary) {
       to: str("结束日期 YYYY-MM-DD（含）"),
       cycle: { type: "string", enum: ["monthly", "daily"], description: "结算方式：月结 / 日结" },
       employmentType: { type: "string", enum: EMPLOYMENT_VALUES, description: "用工类型：临时/兼职/外快/实习/试用/正式（temp/parttime/side/intern/probation/regular）" },
-      limit: num("1–500，默认 200"),
+      pageNumber: num("页码，从 1 开始，默认 1"),
+      pageSize: num("每页 1–500，默认 200"),
     }),
-    execute: (args) => salary.list({ year: args.year, from: args.from, to: args.to, cycle: args.cycle, employmentType: args.employmentType, limit: args.limit }),
+    execute: (args) => salary.list({ year: args.year, from: args.from, to: args.to, cycle: args.cycle, employmentType: args.employmentType, pageNumber: args.pageNumber, pageSize: args.pageSize }),
   });
   action("salary.recordGet", {
     description: "只读：单笔工资详情（全部收入项与扣款项）",

@@ -11,7 +11,7 @@ module.exports = function ItemsMid(props) {
   var h = props.h, React = props.React, api = props.api, lang = props.lang || "zh";
   var pair = S.useViewState(React, api, "items", { source: "", status: "", days: "0", q: "", selected: "" });
   var vs = pair[0], patch = pair[1];
-  var args = { q: vs.q, limit: 100 };
+  var args = { q: vs.q, pageSize: 100 };
   if (vs.source) args.sourceId = vs.source;
   var q = S.useQuery(React, api, "connector.itemList", args);
   var srcQ = S.useQuery(React, api, "connector.sourceList", {});
@@ -25,7 +25,7 @@ module.exports = function ItemsMid(props) {
     });
   }, [ps]);
 
-  var sources = (srcQ.data && srcQ.data.sources) || [];
+  var sources = (srcQ.data && srcQ.data.items) || [];
   var all = (q.data && q.data.items) || [];
   var rows = all.filter(function (it) {
     if (vs.status && P.itemTone(it) !== vs.status) return false;

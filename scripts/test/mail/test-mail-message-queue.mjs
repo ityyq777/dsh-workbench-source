@@ -100,7 +100,7 @@ try {
   mailApi.events.push("mail.messages-synced", payload);
   const created = await waitFor(async () => {
     const listed = await host.invoke("message.list", { source: "mail", text: "新邮件" }, "agent");
-    return listed.result.records[0] || null;
+    return listed.result.items[0] || null;
   }, "邮件事件应生成一条消息");
   assert(created.source === "mail", "消息来源应为 mail");
   assert(created.title.includes("12306@rails.com.cn"), "标题带账户名，实际：" + created.title);
@@ -111,12 +111,12 @@ try {
   mailApi.events.push("mail.messages-synced", payload);
   await sleep(150);
   const again = await host.invoke("message.list", { source: "mail" }, "agent");
-  assert(again.result.records.length === 1, "同一 latestUid 不应重复提醒，实际 " + again.result.records.length + " 条");
+  assert(again.result.items.length === 1, "同一 latestUid 不应重复提醒，实际 " + again.result.items.length + " 条");
 
   mailApi.events.push("mail.messages-synced", Object.assign({}, payload, { latestUid: 9002, messages: [{ subject: "新的一封", fromName: "某人", uid: 9002 }] }));
   const second = await waitFor(async () => {
     const listed = await host.invoke("message.list", { source: "mail" }, "agent");
-    return listed.result.records.length >= 2 ? listed.result.records : null;
+    return listed.result.items.length >= 2 ? listed.result.items : null;
   }, "uid 变化后应新增一条提醒");
   assert(second.length === 2, "uid 变化后应有两条，实际 " + second.length);
 

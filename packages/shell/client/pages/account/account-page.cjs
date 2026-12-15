@@ -93,7 +93,7 @@ function HostAccountPage(props) {
   react.useEffect(function () { refresh(); }, []);
   react.useEffect(function () {
     if (!me || !me.logged_in || !["shared", "private"].includes(me.mode)) return undefined;
-    var es = new EventSource("/workbench/api/events");
+    var es = new EventSource(require("../../shared/api-base.cjs").API_BASE + "/events");
     function onSync() { refreshSync(); }
     es.addEventListener("sync-done", onSync);
     es.addEventListener("sync-status", onSync);

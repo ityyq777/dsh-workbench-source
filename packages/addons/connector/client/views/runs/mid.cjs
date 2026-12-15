@@ -11,7 +11,7 @@ module.exports = function RunsMid(props) {
   var h = props.h, React = props.React, api = props.api, lang = props.lang || "zh";
   var pair = S.useViewState(React, api, "runs", { status: "", source: "", open: "", detail: "" });
   var vs = pair[0], patch = pair[1];
-  var q = S.useQuery(React, api, "connector.runList", { limit: 100 });
+  var q = S.useQuery(React, api, "connector.runList", { pageSize: 100 });
   var srcQ = S.useQuery(React, api, "connector.sourceList", {});
   var ps = S.panelsOf(api, "runs");
   var tick = React.useState(0);
@@ -23,8 +23,8 @@ module.exports = function RunsMid(props) {
     });
   }, [ps]);
 
-  var sources = (srcQ.data && srcQ.data.sources) || [];
-  var all = P.runsSorted((q.data && q.data.runs) || []);
+  var sources = (srcQ.data && srcQ.data.items) || [];
+  var all = P.runsSorted((q.data && q.data.items) || []);
   var rows = all.filter(function (r) {
     if (vs.status && P.runTone(r.status) !== vs.status) return false;
     if (vs.source && r.sourceId !== vs.source) return false;

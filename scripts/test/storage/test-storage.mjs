@@ -25,7 +25,7 @@ const api = {
   action: (name, def) => (defs[name] = def),
   emit: (...args) => events.push(args),
   log: () => {},
-  hasAddon: (id) => id === "wb-addon-tags" && enabled,
+  caps: { has: (id) => id === "wb-addon-tags" && enabled },
   addon: { id: HOST_DOMAIN, version: "" },
   config: hostCenter.api(HOST_DOMAIN),
   call: async (name, args) => {
@@ -66,7 +66,7 @@ assert.equal(call("storage.list", { text: "新备注" }).total, 1);
 assert.equal(call("storage.list", { text: "测试品牌" }).total, 1);
 assert.throws(() => call("storage.list", { tagIds: ["t1"] }), /标签插件/);
 assert.equal(call("storageTags.search").total, 0);
-assert.deepEqual(call("storageTags.byIds", { ids: ["t1"] }), { records: [] });
+assert.deepEqual(call("storageTags.byIds", { ids: ["t1"] }), { items: [] });
 db.exec(
   "CREATE TABLE tag(id TEXT PRIMARY KEY,name TEXT,created_at INTEGER,updated_at INTEGER,deleted_at INTEGER,rev INTEGER); CREATE TABLE tag_mapping(id TEXT PRIMARY KEY,tag_id TEXT,item_id TEXT,item_type TEXT,created_at INTEGER,updated_at INTEGER,deleted_at INTEGER,rev INTEGER); CREATE UNIQUE INDEX mapping_unique ON tag_mapping(item_type,item_id,tag_id) WHERE deleted_at IS NULL; INSERT INTO tag VALUES('t1','电器',1,1,NULL,1),('t2','耗材',1,1,NULL,1)",
 );
@@ -75,8 +75,8 @@ assert.equal(call("storage.capabilities").tags, true);
 call("storage.update", { id: first.id, tagIds: ["t1", "t2"] });
 assert.equal(call("storage.get", { id: first.id }).tags.length, 2);
 assert.equal(call("storage.list", { tagIds: ["t1"] }).total, 1);
-assert.equal(call("storageTags.search", { text: "电", pageSize: 1 }).records[0].name, "电器");
-assert.equal(call("storageTags.byIds", { ids: ["t1"] }).records.length, 1);
+assert.equal(call("storageTags.search", { text: "电", pageSize: 1 }).items[0].name, "电器");
+assert.equal(call("storageTags.byIds", { ids: ["t1"] }).items.length, 1);
 call("storage.update", { id: first.id, tags: ["t1"] });
 assert.equal(count("tag_mapping"), 2);
 call("storage.update", { id: first.id, tagIds: ["t1", "t2"] });
@@ -89,10 +89,10 @@ enabled = true;
 assert.equal(call("storage.get", { id: first.id }).tags.length, 2);
 for (let i = 0; i < 20; i++) call("storage.create", { name: "物品" + String(i).padStart(2, "0") });
 const page = call("storage.list", { pageNumber: 2, pageSize: 8, sortColumn: "name", sortOrder: "asc" });
-assert.equal(page.records.length, 8);
+assert.equal(page.items.length, 8);
 assert.equal(page.total, 21);
-assert.equal(page.pages, 3);
-assert.equal(call("storage.list", { pageNumber: 999, pageSize: 8 }).current, 3);
+assert.equal(Math.ceil(page.total / page.pageSize), 3);
+assert.equal(call("storage.list", { pageNumber: 999, pageSize: 8 }).pageNumber, 3);
 assert.throws(() => call("storage.list", { sortColumn: "name;DROP TABLE storage" }), /排序/);
 const before = count("storage"),
   beforeMappings = count("tag_mapping"),
@@ -165,7 +165,7 @@ await hostCall("wb.configCenterSet", {
     "ui.bodyMode": "text",
   },
 });
-assert.equal(call("storage.list").size, 24);
+assert.equal(call("storage.list").pageSize, 24);
 state = await hostCall("wb.configCenterGet");
 assert.equal(state.values["ui.bodyMode"], "text");
 await assert.rejects(() => hostCall("wb.configCenterSet", { values: { "ui.bodyMode": "html" } }), /非法/);

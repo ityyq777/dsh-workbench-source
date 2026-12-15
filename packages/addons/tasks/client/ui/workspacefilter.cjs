@@ -13,7 +13,7 @@ module.exports = function WorkspaceFilter(props) {
   var fetchPage = React.useCallback(function (keyword, pageNumber) {
     return api.call("taskWorkspaces.list", { keyword: keyword || "", pageNumber: pageNumber, pageSize: PAGE_SIZE }).then(function (res) {
       if (!res || res.ok === false) throw new Error((res && res.error) || "list failed");
-      var out = res.result || {}, records = out.records || [];
+      var out = res.result || {}, records = out.items || [];
       if (records.length) {
         setNames(function (prev) {
           var next = Object.assign({}, prev);
@@ -32,7 +32,7 @@ module.exports = function WorkspaceFilter(props) {
     mode: "multi", selected: ids, pageSize: PAGE_SIZE, debounce: 200, reloadKey: props.reloadKey,
     fetchPage: fetchPage,
     mapPage: function (out, pageNumber) {
-      var records = out.records || [], page = out.pageNumber || pageNumber, total = out.total || 0;
+      var records = out.items || [], page = out.pageNumber || pageNumber, total = out.total || 0;
       return {
         rows: records.map(function (ws) {
           return { id: String(ws.id), name: String(ws.title || ws.name || ws.id), meta: String(ws.taskCount || 0) };

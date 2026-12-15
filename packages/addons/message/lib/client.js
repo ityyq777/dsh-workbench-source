@@ -1652,7 +1652,7 @@ var require_store = __commonJS({
       });
     }
     function emptyData() {
-      return { records: [], total: 0, unread: 0, pageNumber: 1, pageSize: PAGE_SIZE };
+      return { items: [], total: 0, unread: 0, pageNumber: 1, pageSize: PAGE_SIZE };
     }
     function createStore(api) {
       var st = {
@@ -1711,15 +1711,15 @@ var require_store = __commonJS({
         }, 2600);
         emit();
       }
-      function records() {
-        return st.data && st.data.records || [];
+      function items() {
+        return st.data && st.data.items || [];
       }
       function patch(ids, next) {
         var map = {};
         ids.forEach(function(id) {
           map[id] = true;
         });
-        records().forEach(function(rec) {
+        items().forEach(function(rec) {
           if (!map[rec.id]) return;
           Object.keys(next).forEach(function(key) {
             rec[key] = next[key];
@@ -1748,10 +1748,10 @@ var require_store = __commonJS({
         return call(st.api, "message.list", buildArgs(page)).then(function(body) {
           if (seq !== st.seq || st.disposed) return;
           body = body || {};
-          var next = body.records || [];
-          var prev = append ? records() : [];
+          var next = body.items || [];
+          var prev = append ? items() : [];
           st.data = {
-            records: prev.concat(next),
+            items: prev.concat(next),
             total: Number(body.total) || 0,
             unread: Number(body.unread) || 0,
             pageNumber: Number(body.pageNumber) || page,
@@ -1798,7 +1798,7 @@ var require_store = __commonJS({
             map[id] = true;
           });
           if (st.data) {
-            st.data.records = records().filter(function(rec) {
+            st.data.items = items().filter(function(rec) {
               return !map[rec.id];
             });
             st.data.total = Math.max(0, (Number(st.data.total) || 0) - list.length);
@@ -1809,7 +1809,7 @@ var require_store = __commonJS({
           });
           setUnread(Number(body.unread));
           notify("ok", fmt(t.deleted, { n: Number(body.deleted) || list.length }));
-          if (!records().length && (st.data ? st.data.total : 0) > 0) load(1, false);
+          if (!items().length && (st.data ? st.data.total : 0) > 0) load(1, false);
           emit();
           return Number(body.deleted) || list.length;
         }).catch(function(e) {
@@ -1821,7 +1821,7 @@ var require_store = __commonJS({
         var t = st.t || {};
         return call(st.api, "message.markRead", { all: true }).then(function(body) {
           body = body || {};
-          records().forEach(function(rec) {
+          items().forEach(function(rec) {
             rec.read = true;
             rec.readAt = rec.readAt || body.at || Date.now();
           });
@@ -1865,7 +1865,7 @@ var require_store = __commonJS({
         return Object.keys(st.selected);
       }
       function selectAll() {
-        records().forEach(function(rec) {
+        items().forEach(function(rec) {
           st.selected[rec.id] = true;
         });
         if (Object.keys(st.selected).length) st.selecting = true;
@@ -1875,7 +1875,7 @@ var require_store = __commonJS({
         var unreadOf = function(rec) {
           return !rec.read;
         };
-        records().forEach(function(rec) {
+        items().forEach(function(rec) {
           if (unread ? unreadOf(rec) : !unreadOf(rec)) st.selected[rec.id] = true;
         });
         if (Object.keys(st.selected).length) st.selecting = true;
@@ -1903,7 +1903,7 @@ var require_store = __commonJS({
       }
       function more() {
         var data = st.data || emptyData();
-        if (data.records.length >= data.total) return Promise.resolve();
+        if (data.items.length >= data.total) return Promise.resolve();
         return load(st.page + 1, true);
       }
       function pushPanel(panel) {
@@ -2011,7 +2011,7 @@ var require_store = __commonJS({
         st.actions.ensure();
       }, [st]);
       var data = st.data || emptyData();
-      var list = data.records || [];
+      var list = data.items || [];
       return {
         h,
         React,
@@ -2022,7 +2022,7 @@ var require_store = __commonJS({
         st,
         panels: st.panels,
         actions: st.actions,
-        records: list,
+        items: list,
         total: data.total,
         unread: data.unread,
         loading: st.loading && !list.length,
@@ -2166,7 +2166,7 @@ var require_panels = __commonJS({
         levels.push([name, t.level[name]]);
       });
       var sources = [];
-      m.records.forEach(function(rec) {
+      m.items.forEach(function(rec) {
         if (rec.source && sources.indexOf(rec.source) < 0) sources.push(rec.source);
       });
       return h("div", { className: "wbm-sheet" }, [
@@ -2227,22 +2227,22 @@ var require_panels = __commonJS({
       var textState = React.useState("");
       var text = textState[0];
       var setText = textState[1];
-      var resultState = React.useState({ loading: false, error: "", records: [] });
+      var resultState = React.useState({ loading: false, error: "", items: [] });
       var result = resultState[0];
       var setResult = resultState[1];
       var timer = React.useRef ? React.useRef(null) : { current: null };
       function run(value) {
         var query = String(value || "").trim();
         if (!query) {
-          setResult({ loading: false, error: "", records: [] });
+          setResult({ loading: false, error: "", items: [] });
           return;
         }
-        setResult({ loading: true, error: "", records: result.records });
+        setResult({ loading: true, error: "", items: result.items });
         Promise.resolve(m.api.call("message.list", { text: query, pageNumber: 1, pageSize: 30 })).then(function(r) {
           var body = r && r.result !== void 0 ? r.result : r;
-          setResult({ loading: false, error: "", records: body && body.records || [] });
+          setResult({ loading: false, error: "", items: body && body.items || [] });
         }).catch(function(e) {
-          setResult({ loading: false, error: String(e && e.message || e) || t.loadFail, records: [] });
+          setResult({ loading: false, error: String(e && e.message || e) || t.loadFail, items: [] });
         });
       }
       function onInput(event) {
@@ -2253,7 +2253,7 @@ var require_panels = __commonJS({
           run(value);
         }, 260);
       }
-      var rows = result.records.map(function(rec) {
+      var rows = result.items.map(function(rec) {
         var expanded = !!m.st.expanded[rec.id];
         return h("div", { className: "wbm-hit", key: rec.id }, [
           h("div", { className: "wbm-hit-top", key: "top" }, [
@@ -2298,7 +2298,7 @@ var require_panels = __commonJS({
         h(
           "div",
           { className: "wbm-search-meta", key: "meta" },
-          result.loading ? t.loading : text.trim() ? fmt(t.total, { n: result.records.length }) : t.searchHint
+          result.loading ? t.loading : text.trim() ? fmt(t.total, { n: result.items.length }) : t.searchHint
         ),
         result.error ? h("div", { className: "wbm-notice", key: "err", "data-kind": "error", role: "alert" }, result.error) : null,
         rows.length ? h("div", { className: "wbm-hits", key: "hits" }, rows) : null,
@@ -2582,7 +2582,7 @@ var require_cards = __commonJS({
     }
     function rowsOf(m, opts) {
       var options = opts || {};
-      var list = m.records.slice();
+      var list = m.items.slice();
       if (!options.group) {
         return list.map(function(rec) {
           return { kind: "msg", key: rec.id, rec };
@@ -2861,7 +2861,7 @@ var require_parts = __commonJS({
             m.actions.more();
           },
           moreLabel: m.loadingMore ? t.loading : t.more,
-          endLabel: m.records.length ? t.noMore : "",
+          endLabel: m.items.length ? t.noMore : "",
           skeletonCount: 3,
           renderItem: function(row) {
             if (!table[row.key]) return null;
@@ -3037,8 +3037,8 @@ var require_mid = __commonJS({
     module2.exports = function InboxMid(props) {
       var m = Store.useInbox(props);
       var current = null;
-      for (var i = 0; i < m.records.length; i += 1) {
-        if (m.records[i].id === m.midSel) current = m.records[i];
+      for (var i = 0; i < m.items.length; i += 1) {
+        if (m.items[i].id === m.midSel) current = m.items[i];
       }
       var reader = current ? h("div", { className: "wbm-mid-read", key: "read" }, [
         h("div", { className: "wbm-mid-read-head", key: "head" }, [
@@ -3678,7 +3678,6 @@ var require_notifier = __commonJS({
   "packages/addons/message/client/notify/notifier.cjs"(exports2, module2) {
     "use strict";
     var DOMAIN = "wb-addon-message";
-    var BASE = "/workbench/api";
     var CFG_TTL = 3e4;
     var configClient = require_config_client();
     var SUPPRESS_MS = 5e3;
@@ -3825,12 +3824,11 @@ var require_notifier = __commonJS({
       if (state.running) return;
       state.running = true;
       installUnlock();
-      if (typeof window === "undefined" || typeof window.EventSource !== "function") return;
+      if (typeof window === "undefined" || !window.__WB_HOST__ || typeof window.__WB_HOST__.apiFor !== "function") return;
       try {
-        state.source = new window.EventSource(BASE + "/events");
-        state.source.addEventListener("domain-event", function(event) {
+        state.source = window.__WB_HOST__.apiFor(DOMAIN).onDomainEvent(["message.created", "message.read"], function(payload) {
           try {
-            handleEvent(JSON.parse(event.data));
+            handleEvent(payload);
           } catch (e) {
           }
         });
@@ -3841,7 +3839,14 @@ var require_notifier = __commonJS({
     }
     function stop() {
       state.running = false;
-      if (state.source && typeof state.source.close === "function") state.source.close();
+      if (typeof state.source === "function") {
+        try {
+          state.source();
+        } catch (e) {
+        }
+      } else if (state.source && typeof state.source.close === "function") {
+        state.source.close();
+      }
       state.source = null;
     }
     function preview(level) {
@@ -4168,7 +4173,6 @@ var require_mount = __commonJS({
     var geo = require_geometry();
     var configClient = require_config_client();
     var DOMAIN = "wb-addon-message";
-    var BASE = "/workbench/api";
     var STYLE_ID = "wb-message-float-style";
     var ADDON_ID = "wb-addon-message";
     var INBOX_VIEW = "inbox";
@@ -4187,9 +4191,15 @@ var require_mount = __commonJS({
       style.textContent = styles().join("");
       doc.head.appendChild(style);
     }
-    function makeCall(fetchImpl) {
+    function unwrapCall(reply) {
+      if (reply && typeof reply === "object" && reply.ok === false) {
+        throw new Error(String(reply.error || "action 调用失败"));
+      }
+      return reply && reply.result !== void 0 ? reply.result : reply;
+    }
+    function makeCall(fetchImpl, base) {
       return function call(action, args) {
-        return fetchImpl(BASE + "/domains/" + DOMAIN + "/actions/" + action, {
+        return fetchImpl((base || "") + "/domains/" + DOMAIN + "/actions/" + action, {
           method: "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify(args || {})
@@ -4200,10 +4210,10 @@ var require_mount = __commonJS({
         });
       };
     }
-    function makeConfigApi(fetchImpl) {
+    function makeConfigApi(fetchImpl, base) {
       return {
         call: function(action, args) {
-          return fetchImpl(BASE + "/domains/wb-shell/actions/" + encodeURIComponent(action), {
+          return fetchImpl((base || "") + "/domains/wb-shell/actions/" + encodeURIComponent(action), {
             method: "POST",
             headers: { "content-type": "application/json" },
             body: JSON.stringify(args || {})
@@ -4220,8 +4230,12 @@ var require_mount = __commonJS({
       var host = opts.host || win && win.__WB_HOST__ || null;
       var notifier = opts.notifier || null;
       var fetchImpl = opts.fetchImpl || (win && win.fetch ? win.fetch.bind(win) : null);
-      var call = fetchImpl ? makeCall(fetchImpl) : null;
-      var configApi = fetchImpl ? makeConfigApi(fetchImpl) : null;
+      var base = host && typeof host.basePath === "string" ? host.basePath : "";
+      var bridgeApi = host && typeof host.apiFor === "function" ? host.apiFor(DOMAIN) : null;
+      var call = bridgeApi ? function(action, args) {
+        return bridgeApi.call(action, args).then(unwrapCall);
+      } : fetchImpl ? makeCall(fetchImpl, base) : null;
+      var configApi = bridgeApi || (fetchImpl ? makeConfigApi(fetchImpl, base) : null);
       var state = {
         mounted: false,
         root: null,
@@ -4334,8 +4348,8 @@ var require_mount = __commonJS({
         if (!state.btn) return;
         var m = metrics();
         if (state.collapsed) {
-          var base = basePoint(m);
-          var top = geo.clamp(base.y, 0, Math.max(0, m.height - m.size));
+          var base2 = basePoint(m);
+          var top = geo.clamp(base2.y, 0, Math.max(0, m.height - m.size));
           paint(geo.collapsedPoint(state.side, m.size, m.width, top), m);
         } else {
           paint(basePoint(m), m);
@@ -4352,9 +4366,9 @@ var require_mount = __commonJS({
         if (!state.enabled || state.collapsed || !state.edgeSnap || state.idleSeconds <= 0) return;
         if (state.hovered || state.focused || state.dragging || state.pressed) return;
         var m = metrics();
-        var base = basePoint(m);
-        if (!geo.nearEdge(base.x, m.size, m.width)) return;
-        state.side = geo.sideOf(base.x, m.size, m.width);
+        var base2 = basePoint(m);
+        if (!geo.nearEdge(base2.x, m.size, m.width)) return;
+        state.side = geo.sideOf(base2.x, m.size, m.width);
         state.collapsed = true;
         render();
         disarm();
@@ -4767,7 +4781,7 @@ var require_inject_styles = __commonJS({
   ensureStyles();
   host.registerAddon({
     id: "wb-addon-message",
-    version: "0.7.2",
+    version: "0.8.0",
     icon: ICONS["message-square"],
     views: [
       {

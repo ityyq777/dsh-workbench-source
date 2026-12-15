@@ -53,10 +53,7 @@ export function tx(db, fn) {
   }
 }
 export function tagsOn(api) {
-  const has =
-    typeof api.hasDomain === "function"
-      ? api.hasDomain("wb-addon-tags")
-      : typeof api.hasAddon === "function" && api.hasAddon("wb-addon-tags");
+  const has = !!(api && api.caps && typeof api.caps.has === "function" && api.caps.has("wb-addon-tags"));
   return !!has && tableExists(api.db, "tag") && tableExists(api.db, "tag_mapping");
 }
 export function idsOf(value) {

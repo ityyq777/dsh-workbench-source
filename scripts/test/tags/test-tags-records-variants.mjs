@@ -72,7 +72,7 @@ function makeApi(options) {
       if (action === "tags.list") {
         if (opts.fail) return Promise.resolve({ ok: false, error: "boom" });
         const rows = opts.rows || ROWS;
-        return Promise.resolve({ ok: true, result: { records: rows.slice(), total: rows.length, pages: 1, groups: [{ name: "项目", count: 1 }] } });
+        return Promise.resolve({ ok: true, result: { items: rows.slice(), total: rows.length, pageNumber: 1, pageSize: 20, hasMore: false, groups: [{ name: "项目", count: 1 }] } });
       }
       return Promise.resolve({ ok: true, result: {} });
     },

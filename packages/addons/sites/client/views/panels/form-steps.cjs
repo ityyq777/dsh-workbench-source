@@ -208,7 +208,7 @@ function createFormModel(props) {
     timer = setTimeout(function () {
       timer = null;
       callApi(api, "siteTags.search", { text: m.tagQuery, pageSize: 50 }).then(function (r) {
-        m.tagResults = (r && r.records) || [];
+        m.tagResults = (r && r.items) || [];
         m.emit();
       }).catch(function () { m.tagResults = []; m.emit(); });
     }, 220);

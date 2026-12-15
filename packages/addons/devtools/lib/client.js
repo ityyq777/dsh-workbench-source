@@ -39,6 +39,50 @@ var __copyProps = (to, from, except, desc) => {
 };
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
+// packages/addons/lib/client/host-env.cjs
+var require_host_env = __commonJS({
+  "packages/addons/lib/client/host-env.cjs"(exports2, module2) {
+    "use strict";
+    var h = require("react").createElement;
+    function bridge() {
+      if (typeof window === "undefined") return null;
+      return window.__WB_HOST__ || null;
+    }
+    function hostNow() {
+      var host = bridge();
+      return host && typeof host.now === "function" ? host.now() : Date.now();
+    }
+    function hostHasAddon2(id, options) {
+      var host = bridge();
+      if (options && options.loadedOnly === true) {
+        var loaded = host && host.addons;
+        if (!Array.isArray(loaded)) return false;
+        return loaded.some(function(item) {
+          return item && item.id === id && item.enabled !== false;
+        });
+      }
+      if (host && host.caps && typeof host.caps.has === "function") {
+        try {
+          return host.caps.has(id) === true;
+        } catch (error) {
+          return false;
+        }
+      }
+      var list = host && host.addons;
+      if (!Array.isArray(list)) return true;
+      return list.some(function(item) {
+        return item && item.id === id && item.enabled !== false;
+      });
+    }
+    function Slot(props) {
+      var host = bridge();
+      if (!host || typeof host.Slot !== "function") return null;
+      return h(host.Slot, props);
+    }
+    module2.exports = { bridge, hostNow, hostHasAddon: hostHasAddon2, Slot };
+  }
+});
+
 // packages/addons/lib/icon-label.cjs
 var require_icon_label = __commonJS({
   "packages/addons/lib/icon-label.cjs"(exports2, module2) {
@@ -13128,6 +13172,7 @@ var require_shell_narrow = __commonJS({
 
 // packages/addons/devtools/client/client.src.cjs
 var React = require("react");
+var hostHasAddon = require_host_env().hostHasAddon;
 var ui = require_icons2();
 var styles = require_styles();
 var injectStyles = require_inject_styles();
@@ -13156,7 +13201,7 @@ function withHost(Inner) {
 function definition() {
   return {
     id: ADDON_ID,
-    version: "0.7.0",
+    version: "0.7.1",
     icon: ui.ICONS["braces"],
     views: [
       {
@@ -13175,15 +13220,7 @@ function definition() {
   };
 }
 function hasAddon(host) {
-  try {
-    var list = host.addons || [];
-    for (var i = 0; i < list.length; i += 1) {
-      if (list[i] && list[i].id === ADDON_ID) return true;
-    }
-  } catch (error) {
-    return false;
-  }
-  return false;
+  return hostHasAddon(ADDON_ID, { loadedOnly: true });
 }
 var tries = 0;
 function boot() {

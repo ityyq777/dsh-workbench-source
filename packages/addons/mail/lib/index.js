@@ -1,6 +1,6 @@
 /**
  * 邮箱、文件夹、本地邮件、SMTP 发信与 IMAP 抓信。
- * 当前版本：0.16.11（以 package.json 为准）。
+ * 当前版本：0.17.0（以 package.json 为准）。
  * 版本历史见 CHANGELOG.md。
  */
 import { bindClock, ensureSchema } from "./db/db.js";
@@ -99,7 +99,7 @@ export function apply(ctx) {
     sync: { tables: [{ name: "mail_account" }] },
     // 提供落点：邮件详情动作条渲染 item.actions，别的插件可以把按钮挂进来。
     slots: ["item.actions"],
-    slotHosts: ["item.actions"],
+    slotHosts: ["item.actions", "secret.picker"],
     views: [
       { id: "messages", title: { zh: "邮件", en: "Messages" } },
       { id: "compose", title: { zh: "写信", en: "Compose" } },

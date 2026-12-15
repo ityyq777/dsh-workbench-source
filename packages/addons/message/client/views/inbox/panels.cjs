@@ -37,7 +37,7 @@ function FilterSheet(props) {
   var levels = [["", t.levelAll]];
   (Object.keys(t.level || {})).forEach(function (name) { levels.push([name, t.level[name]]); });
   var sources = [];
-  m.records.forEach(function (rec) {
+  m.items.forEach(function (rec) {
     if (rec.source && sources.indexOf(rec.source) < 0) sources.push(rec.source);
   });
 
@@ -93,7 +93,7 @@ function SearchPane(props) {
   var textState = React.useState("");
   var text = textState[0];
   var setText = textState[1];
-  var resultState = React.useState({ loading: false, error: "", records: [] });
+  var resultState = React.useState({ loading: false, error: "", items: [] });
   var result = resultState[0];
   var setResult = resultState[1];
   var timer = React.useRef ? React.useRef(null) : { current: null };
@@ -101,17 +101,17 @@ function SearchPane(props) {
   function run(value) {
     var query = String(value || "").trim();
     if (!query) {
-      setResult({ loading: false, error: "", records: [] });
+      setResult({ loading: false, error: "", items: [] });
       return;
     }
-    setResult({ loading: true, error: "", records: result.records });
+    setResult({ loading: true, error: "", items: result.items });
     Promise.resolve(m.api.call("message.list", { text: query, pageNumber: 1, pageSize: 30 }))
       .then(function (r) {
         var body = r && r.result !== undefined ? r.result : r;
-        setResult({ loading: false, error: "", records: (body && body.records) || [] });
+        setResult({ loading: false, error: "", items: (body && body.items) || [] });
       })
       .catch(function (e) {
-        setResult({ loading: false, error: String((e && e.message) || e) || t.loadFail, records: [] });
+        setResult({ loading: false, error: String((e && e.message) || e) || t.loadFail, items: [] });
       });
   }
 
@@ -122,7 +122,7 @@ function SearchPane(props) {
     timer.current = setTimeout(function () { run(value); }, 260);
   }
 
-  var rows = result.records.map(function (rec) {
+  var rows = result.items.map(function (rec) {
     var expanded = !!m.st.expanded[rec.id];
     return h("div", { className: "wbm-hit", key: rec.id }, [
       h("div", { className: "wbm-hit-top", key: "top" }, [
@@ -164,7 +164,7 @@ function SearchPane(props) {
       },
     }),
     h("div", { className: "wbm-search-meta", key: "meta" },
-      result.loading ? t.loading : (text.trim() ? fmt(t.total, { n: result.records.length }) : t.searchHint)),
+      result.loading ? t.loading : (text.trim() ? fmt(t.total, { n: result.items.length }) : t.searchHint)),
     result.error ? h("div", { className: "wbm-notice", key: "err", "data-kind": "error", role: "alert" }, result.error) : null,
     rows.length ? h("div", { className: "wbm-hits", key: "hits" }, rows) : null,
     text.trim() && !result.loading && !result.error && !rows.length

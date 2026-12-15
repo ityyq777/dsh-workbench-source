@@ -92,12 +92,12 @@ var require_tagfilter = __commonJS({
         return h2(props.Icon, { name: "chevron-down", size: 12 });
       },
       mapPage: function(out, pageNumber) {
-        var current = out.current || pageNumber;
+        var current = out.pageNumber || pageNumber;
         return {
-          rows: out.records || [],
+          rows: out.items || [],
           total: out.total || 0,
           page: current,
-          hasMore: !!out.hasNext || current * 20 < (out.total || 0)
+          hasMore: !!out.hasMore
         };
       },
       renderSelected: function(ctx) {
@@ -3192,8 +3192,22 @@ var require_host_env = __commonJS({
       var host = bridge();
       return host && typeof host.now === "function" ? host.now() : Date.now();
     }
-    function hostHasAddon(id) {
+    function hostHasAddon(id, options) {
       var host = bridge();
+      if (options && options.loadedOnly === true) {
+        var loaded = host && host.addons;
+        if (!Array.isArray(loaded)) return false;
+        return loaded.some(function(item) {
+          return item && item.id === id && item.enabled !== false;
+        });
+      }
+      if (host && host.caps && typeof host.caps.has === "function") {
+        try {
+          return host.caps.has(id) === true;
+        } catch (error) {
+          return false;
+        }
+      }
       var list = host && host.addons;
       if (!Array.isArray(list)) return true;
       return list.some(function(item) {
@@ -4168,7 +4182,7 @@ var require_filter_panel = __commonJS({
         draft.loading = true;
         draft.emit();
         callApi(p.api, "siteTags.search", { text: query || "", pageSize: 200 }).then(function(r) {
-          draft.items = (r && r.records || []).map(function(t) {
+          draft.items = (r && r.items || []).map(function(t) {
             return { id: String(t.id), name: t.name, meta: t.refCount };
           });
           draft.loading = false;
@@ -4563,7 +4577,7 @@ var require_form_steps = __commonJS({
         timer = setTimeout(function() {
           timer = null;
           callApi(api, "siteTags.search", { text: m.tagQuery, pageSize: 50 }).then(function(r) {
-            m.tagResults = r && r.records || [];
+            m.tagResults = r && r.items || [];
             m.emit();
           }).catch(function() {
             m.tagResults = [];
@@ -5803,7 +5817,7 @@ var require_sites_state = __commonJS({
         };
         cachedList(api, st, args, tick).then(function(r) {
           if (!alive) return;
-          var records = r.records || [];
+          var records = r.items || [];
           if (paging === "append" && page > 1) {
             var seen = {};
             var merged = [];
@@ -7437,7 +7451,7 @@ var SP = require_split_panel();
   injectStyles({ id: "wb-addon-sites-css", css: cssText });
   host.registerAddon({
     id: "wb-addon-sites",
-    version: "1.23.11",
+    version: "1.24.0",
     icon: icons.ICONS["globe"],
     views: [
       // 每个尺寸段一个独立壳：宿主用 resolveVariant 裁决命中哪一个，只挂载那一个组件。

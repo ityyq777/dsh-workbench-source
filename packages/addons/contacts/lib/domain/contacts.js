@@ -1,6 +1,7 @@
 /** 联系人域：本地联系人、分组、多值字段与 vCard 3.0 导入导出。 */
 import { contactRow, groupRow, newId, now } from "../db/db.js";
 import { configValues } from "../infra/config.js";
+import { normalizeListQuery } from "../../../lib/backend/list-page.js";
 
 const FIELD_KINDS = new Set(["email", "phone", "im", "url", "other"]);
 function bad(msg) { const e = new Error(msg); e.status = 400; return e; }
@@ -49,18 +50,24 @@ export function createContacts({ db, host, log = () => {} }) {
   }
   function list(input = {}) {
     const q = str(input.q, 100);
-    const limit = Math.max(1, Math.min(200, Number(input.limit) || 50));
-    const offset = Math.max(0, Number(input.offset) || 0);
+    const page = normalizeListQuery(input, { defaultPageSize: 50, maxPageSize: 200 });
+    const limit = page.pageSize;
+    const offset = page.offset;
+    let total = 0;
     let rows;
     if (input.groupId) {
+      total = Number(db.prepare("SELECT COUNT(*) AS n FROM contact c JOIN contact_group_member m ON m.contact_id=c.id WHERE c.deleted_at IS NULL AND m.deleted_at IS NULL AND m.group_id=?").get(String(input.groupId)).n || 0);
       rows = db.prepare("SELECT c.* FROM contact c JOIN contact_group_member m ON m.contact_id=c.id WHERE c.deleted_at IS NULL AND m.deleted_at IS NULL AND m.group_id=? ORDER BY c.name LIMIT ? OFFSET ?").all(String(input.groupId), limit, offset);
     } else if (q) {
       const like = "%" + escapeLike(q) + "%";
+      total = Number(db.prepare("SELECT COUNT(DISTINCT c.id) AS n FROM contact c LEFT JOIN contact_field f ON f.contact_id=c.id WHERE c.deleted_at IS NULL AND (c.name LIKE ? ESCAPE '\\' OR c.org LIKE ? ESCAPE '\\' OR f.value LIKE ? ESCAPE '\\')").get(like, like, like).n || 0);
       rows = db.prepare("SELECT DISTINCT c.* FROM contact c LEFT JOIN contact_field f ON f.contact_id=c.id WHERE c.deleted_at IS NULL AND (c.name LIKE ? ESCAPE '\\' OR c.org LIKE ? ESCAPE '\\' OR f.value LIKE ? ESCAPE '\\') ORDER BY c.name LIMIT ? OFFSET ?").all(like, like, like, limit, offset);
     } else {
+      total = Number(db.prepare("SELECT COUNT(*) AS n FROM contact WHERE deleted_at IS NULL").get().n || 0);
       rows = db.prepare("SELECT * FROM contact WHERE deleted_at IS NULL ORDER BY name LIMIT ? OFFSET ?").all(limit, offset);
     }
-    return { items: rows.map((r) => Object.assign(contactRow(r), { fields: loadFields(r.id), groups: loadGroups(r.id) })) };
+    const items = rows.map((r) => Object.assign(contactRow(r), { fields: loadFields(r.id), groups: loadGroups(r.id) }));
+    return { items: items, total: total, pageNumber: page.pageNumber, pageSize: page.pageSize, hasMore: page.offset + items.length < total };
   }
   function writeFields(id, fields) {
     const ts = now();
@@ -167,10 +174,10 @@ export function createContacts({ db, host, log = () => {} }) {
   function stats() {
     return { contacts: db.prepare("SELECT COUNT(*) AS n FROM contact WHERE deleted_at IS NULL").get().n, groups: groups().length, fields: db.prepare("SELECT COUNT(*) AS n FROM contact_field WHERE deleted_at IS NULL").get().n };
   }
-  function search(q, { limit = 20 } = {}) {
+  function search(q, { limit, pageSize } = {}) {
     const text = str(q, 100);
     if (!text) return [];
-    return list({ q: text, limit }).items.map((c) => ({ id: c.id, title: c.name, snippet: [c.org, c.title, ...c.fields.map((f) => f.value)].filter(Boolean).join(" · ").slice(0, 160), view: "contacts", at: c.updatedAt }));
+    return list({ q: text, pageSize: pageSize || limit || 20 }).items.map((c) => ({ id: c.id, title: c.name, snippet: [c.org, c.title, ...c.fields.map((f) => f.value)].filter(Boolean).join(" · ").slice(0, 160), view: "contacts", at: c.updatedAt }));
   }
 
   // ── vCard 3.0 ──
@@ -216,9 +223,10 @@ export function createContacts({ db, host, log = () => {} }) {
     const rows = [];
     while (rows.length < limit) {
       const size = Math.min(200, limit - rows.length);
-      const page = list({ limit: size, offset: rows.length }).items;
-      rows.push(...page);
-      if (page.length < size) break;
+      const pageNumber = Math.floor(rows.length / 200) + 1;
+      const items = list({ pageNumber, pageSize: size }).items;
+      rows.push(...items);
+      if (items.length < size) break;
     }
     return rows;
   }

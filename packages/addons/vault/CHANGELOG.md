@@ -1,7 +1,12 @@
 # 凭据保险箱插件 CHANGELOG
 
-> 包名：`dsh-workbench-vault`；当前版本：0.11.3（以 `package.json` 为准）。
+> 包名：`dsh-workbench-vault`；当前版本：0.12.0（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.12.0 — 2026-12-15
+
+- 新增 `secret.picker` 插槽贡献，封装未初始化、锁定、集合选择与凭据选择，供邮件等属主直接复用。
+- `vault.subjectsOf` 改为 `pageNumber` / `pageSize`，返回 `items` / `total` / `hasMore`。
 
 ## 0.11.3 — 2026-12-15
 

@@ -1,6 +1,6 @@
 import { DIFFICULTY_GUIDANCE } from "../model/task-difficulty.js";
-import { createHash } from 'node:crypto';
 import { nodeMap } from '../../db/db.js';
+import { normalizeListQuery } from '../../../../lib/backend/list-page.js';
 import { tagsAvailable } from '../../tagging/tagging.js';
 import { ownershipError, pathFromMap } from '../model/task-ownership-path.js';
 
@@ -14,7 +14,7 @@ export const GUIDANCE = [
 ];
 export const NO_MATCH_STEPS = [
   'taskNodes.overview({})：读取完整节点树（名称、类型、完整路径、职责描述、子树任务数），确认是否已有合适任务表',
-  'tasks.capabilities({limit:200})：分页浏览全部任务表；truncated=true 时按 nextCursor 继续，不能把一页当作全部',
+  'tasks.capabilities({pageSize:200})：分页浏览全部任务表；hasMore=true 时翻 pageNumber，不能把一页当作全部',
   '核对确属新路径且已获授权：tasks.create 传 tablePath + createMissing:true + pathDescriptions；不要每条任务新建表',
 ];
 export const EVIDENCE_NOTE = '本次结果来自当前实例运行时数据；未配置 domain→tableId 映射、关键词未命中、任务表不存在是三件不同的事，不能互相推断。';
@@ -45,7 +45,8 @@ function termsOf(query) {
 export function resolveTable(db, args, api) {
   if (typeof args.query !== 'string' || !args.query.trim()) throw ownershipError('INVALID_QUERY', 'query 必须是非空字符串');
   const query = args.query.trim(), terms = termsOf(query);
-  const limit = limitArg(args.limit, 5, 20);
+  const page = normalizeListQuery(args, { defaultPageSize: 5, maxPageSize: 20 });
+  const limit = page.pageSize;
   const catalog = tableCatalog(db, api);
   const candidates = [];
   for (const table of catalog.tables) {
@@ -64,7 +65,9 @@ export function resolveTable(db, args, api) {
     ? '本次关键词未命中，不代表不存在任务表：当前实例共有 ' + catalog.tables.length + ' 张存活任务表可浏览，请按 nextActions 只读核对后再决定是否新建。'
     : '候选按确定性词项打分，仅供核对；不存在自动选择或自动写入。';
   return {
-    candidates: candidates.slice(0,limit), total: candidates.length, truncated: candidates.length > limit,
+    items: candidates.slice(page.offset, page.offset + limit),
+    total: candidates.length,
+    pageNumber: page.pageNumber, pageSize: page.pageSize, hasMore: page.offset + limit < candidates.length,
     needsSelection: true, noMatch: noMatch, catalogSize: catalog.tables.length,
     terms: terms, matchMethod: 'deterministic-terms', matchRuleVersion: MATCH_RULE_VERSION,
     notice: notice, evidence: EVIDENCE_NOTE,
@@ -72,52 +75,39 @@ export function resolveTable(db, args, api) {
     diagnostics: catalog.diagnostics, guidance: GUIDANCE,
   };
 }
-function limitArg(value, fallback, max) {
-  if (value === undefined) return fallback;
-  if (!Number.isInteger(value) || value < 1) throw ownershipError('INVALID_LIMIT', 'limit 必须是正整数');
-  return Math.min(max, value);
-}
 export function taskCapabilities(db, args, api) {
   const { tables, diagnostics, tagDomainAvailable } = tableCatalog(db, api);
-  const limit = limitArg(args.limit, 50, 200);
+  const page = normalizeListQuery(args, { defaultPageSize: 50, maxPageSize: 200 });
   if (args.tableId !== undefined) {
-    if (args.cursor !== undefined) throw ownershipError('INVALID_TARGET_OPTIONS', 'tableId 与 cursor 互斥');
     const row = db.prepare('SELECT * FROM task_node WHERE id=? AND deleted_at IS NULL').get(String(args.tableId));
     if (!row) throw ownershipError('TABLE_NOT_FOUND', '任务表不存在：' + args.tableId);
     if (String(row.type) !== '1') throw ownershipError('TARGET_NOT_TABLE', '目标不是任务表：' + args.tableId);
     pathFromMap(row.id, nodeMap(db));
-    return { guidance: GUIDANCE, tables: tables.filter(t => t.id === String(args.tableId)), total: 1, nextCursor: null, truncated: false, tagDomainAvailable, diagnostics };
+    const rows = tables.filter(t => t.id === String(args.tableId));
+    return { guidance: GUIDANCE, items: rows, total: 1, pageNumber: 1, pageSize: page.pageSize, hasMore: false, tagDomainAvailable, diagnostics };
   }
-  const fingerprint = createHash('sha256').update(JSON.stringify(tables)).digest('hex');
-  let offset = 0;
-  if (args.cursor !== undefined) {
-    try {
-      const cursor = JSON.parse(Buffer.from(args.cursor, 'base64url').toString());
-      if (cursor.fingerprint !== fingerprint || !Number.isInteger(cursor.offset) || cursor.offset < 1 || cursor.offset >= tables.length) throw new Error('stale');
-      offset = cursor.offset;
-    } catch { throw ownershipError('INVALID_CURSOR', '游标已失效，请不带 cursor 重新查询 tasks.capabilities'); }
-  }
-  const end = Math.min(offset + limit, tables.length);
+  const end = Math.min(page.offset + page.pageSize, tables.length);
   const empty = tables.length === 0;
+  const rows = tables.slice(page.offset, end);
   return {
-    guidance: GUIDANCE, tables: tables.slice(offset,end), total: tables.length,
-    nextCursor: end < tables.length ? Buffer.from(JSON.stringify({ fingerprint, offset: end })).toString('base64url') : null,
-    truncated: end < tables.length, tagDomainAvailable, diagnostics,
+    guidance: GUIDANCE, items: rows, total: tables.length,
+    pageNumber: page.pageNumber, pageSize: page.pageSize, hasMore: end < tables.length,
+    tagDomainAvailable, diagnostics,
     notice: empty
       ? '当前没有任何存活任务表（节点树里 type=table 的节点为 0），这与「未配置 domain→tableId 映射」不同。先 taskNodes.overview 查看节点树；确需新表时用 tasks.create 的 tablePath + createMissing:true + pathDescriptions（先获授权）。'
-      : (end < tables.length ? '已分页：还有 ' + (tables.length - end) + ' 张表未返回，用 nextCursor 继续，不能把本页当作全部。' : '已返回全部 ' + tables.length + ' 张任务表。'),
+      : (end < tables.length ? '已分页：还有 ' + (tables.length - end) + ' 张表未返回，用 pageNumber 继续，不能把本页当作全部。' : '已返回全部 ' + tables.length + ' 张任务表。'),
     evidence: EVIDENCE_NOTE,
   };
 }
 export function registerDiscoveryActions(api) {
   api.action('tasks.capabilities', {
-    description: '只读任务归属发现：先核对职责、路径再创建。未配置 domain→tableId 映射不阻断在核对现有表职责后创建任务，也不是「没有任务表」。分页不能当作全部表，truncated 时用 nextCursor；tableId 精确查询与 cursor 互斥。' + GUIDANCE.join(' '),
-    input: { type: 'object', properties: { limit: { type: 'integer', minimum: 1, description: '默认50，最大200' }, cursor: { type: 'string', description: '上一页 nextCursor；失效时重新查询' }, tableId: { type: ['string','number'], description: '精确验证存活任务表与完整祖先链；与cursor互斥' } } },
+    description: '只读任务归属发现：先核对职责、路径再创建。未配置 domain→tableId 映射不阻断在核对现有表职责后创建任务，也不是「没有任务表」。分页不能当作全部表，hasMore=true 时翻 pageNumber；返回 items（兼容别名 tables）。' + GUIDANCE.join(' '),
+    input: { type: 'object', properties: { pageNumber: { type: 'integer', minimum: 1, description: '页码，从1开始' }, pageSize: { type: 'integer', minimum: 1, maximum: 200, description: '每页条数，默认50，最大200' }, tableId: { type: ['string','number'], description: '精确验证存活任务表与完整祖先链' } } },
     execute: args => taskCapabilities(api.db, args || {}, api), render: result => JSON.stringify(result),
   });
   api.action('tasks.resolveTable', {
-    description: '只读候选检索，确定性词项匹配（非语义推断），只返回合法任务表；即使唯一候选也需核对，不自动创建。候选为空时返回 noMatch、catalogSize、notice 与 nextActions：关键词未命中不代表没有任务表，先按下一步只读核对。' + GUIDANCE.join(' '),
-    input: { type: 'object', required: ['query'], properties: { query: { type: 'string', minLength: 1, description: '任务主题，SQL通配符按文字匹配' }, limit: { type: 'integer', minimum: 1, description: '默认5，最大20' } } },
+    description: '只读候选检索，确定性词项匹配（非语义推断），只返回合法任务表；即使唯一候选也需核对，不自动创建。候选为空时返回 noMatch、catalogSize、notice 与 nextActions：关键词未命中不代表没有任务表，先按下一步只读核对。返回 items（兼容别名 candidates）。' + GUIDANCE.join(' '),
+    input: { type: 'object', required: ['query'], properties: { query: { type: 'string', minLength: 1, description: '任务主题，SQL通配符按文字匹配' }, pageNumber: { type: 'integer', minimum: 1, description: '页码，从1开始' }, pageSize: { type: 'integer', minimum: 1, maximum: 20, description: '每页条数，默认5，最大20' } } },
     execute: args => resolveTable(api.db, args || {}, api), render: result => JSON.stringify(result),
   });
 }

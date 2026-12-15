@@ -158,7 +158,7 @@ const FIXTURE = {
 function makeApi(overrides = {}) {
   const calls = [];
   let handlers = {
-    "taskWorkspaces.list": () => ({ records: [FIXTURE], total: 1, returned: 1 }),
+    "taskWorkspaces.list": () => ({ items: [FIXTURE], total: 1, returned: 1 }),
     "taskWorkspaces.create": () => ({ workspace: { id: "w2", title: "新工作区" }, taskCount: 0 }),
     "taskWorkspaces.update": () => ({ workspace: FIXTURE }),
     "taskWorkspaces.delete": () => ({ id: "w1", affectedLinks: 3, affectedTasks: 3 }),
@@ -193,7 +193,7 @@ async function mount(api, extra = {}) {
   let ready;
   const api = makeApi();
   const pending = new Promise((r) => { ready = r; });
-  api.call = (name, args) => { api.calls.push([name, args]); return pending.then(() => ({ ok: true, result: { records: [FIXTURE] } })); };
+  api.call = (name, args) => { api.calls.push([name, args]); return pending.then(() => ({ ok: true, result: { items: [FIXTURE] } })); };
   const rt = await mount(api);
   assert.ok(text(rt.tree).includes("正在读取工作区"), "首屏应是加载态");
   ready();
@@ -209,7 +209,7 @@ async function mount(api, extra = {}) {
 
 // 空态。
 {
-  const api = makeApi({ "taskWorkspaces.list": () => ({ records: [] }) });
+  const api = makeApi({ "taskWorkspaces.list": () => ({ items: [] }) });
   const rt = await mount(api);
   assert.ok(text(await settle(rt)).includes("还没有工作区"), "空列表应显示空态");
 }
@@ -218,7 +218,7 @@ async function mount(api, extra = {}) {
 {
   let fail = true;
   const api = makeApi();
-  api.setHandler("taskWorkspaces.list", () => { if (fail) throw new Error("db locked"); return { records: [FIXTURE] }; });
+  api.setHandler("taskWorkspaces.list", () => { if (fail) throw new Error("db locked"); return { items: [FIXTURE] }; });
   const rt = await mount(api);
   let tree = await settle(rt);
   assert.ok(text(tree).includes("工作区加载失败"), "错误态应标明失败");

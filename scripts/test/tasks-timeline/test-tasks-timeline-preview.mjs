@@ -16,15 +16,15 @@ const h = React.createElement;
 const db = new DatabaseSync(':memory:');
 const actions = new Map();
 const api = { hasDomain: () => true, emit() {} };
-setup({ db, addon: { version: 'test' }, log() {}, hasDomain: (name) => String(name).includes('tags'), emit() {}, action: (name, def) => actions.set(name, def) });
+setup({ db, addon: { version: 'test' }, log() {}, caps: { has: (name) => String(name).includes('tags') }, emit() {}, action: (name, def) => actions.set(name, def) });
 const call = (name, args = {}) => actions.get(name).execute(args, { origin: 'agent' });
-const tableId = () => call('tasks.capabilities', {}).tables[0].id;
+const tableId = () => call('tasks.capabilities', {}).items[0].id;
 const timelineId = call('taskTimelines.create', { title: '预览线' }).timeline.id;
 const taskId = call('tasks.create', { title: '预览任务', tableId: tableId(), tags: ['预览标签'] }).id;
 call('taskTimelines.attach', { taskId, timelineId });
 
 const paged = call('tasks.timeline', { timelineKey: timelineId, pageNumber: 1, pageSize: 20 });
-const row = paged.records.find((r) => String(r.id) === String(taskId));
+const row = paged.items.find((r) => String(r.id) === String(taskId));
 assert.ok(row, '成员任务出现在 tasks.timeline 结果里');
 assert.ok(Array.isArray(row.workspaces), '每条任务都带 workspaces 数组，卡片才有一致的工作区行');
 assert.equal(Object.hasOwn(row, 'tags'), false, '标签域表不存在时省略 tags，不假装「没有标签」');

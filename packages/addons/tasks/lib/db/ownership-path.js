@@ -1,7 +1,7 @@
 /** 归属路径校验和邻接链派生；纯函数，不依赖任务业务模块。 */
 export function ownershipError(code, message, details = {}) {
   const candidateTables = (details.candidateTables || []).slice(0,5);
-  const nextActions = details.nextActions || ['tasks.capabilities({limit:50})', 'tasks.resolveTable({query:"任务主题"})', '确认后使用 tablePath + createMissing:true + pathDescriptions；拿不准就问用户'];
+  const nextActions = details.nextActions || ['tasks.capabilities({pageSize:50})', 'tasks.resolveTable({query:"任务主题"})', '确认后使用 tablePath + createMissing:true + pathDescriptions；拿不准就问用户'];
   const error = new Error(code + '：' + message + '；未执行本次写入。' + (candidateTables.length ? ' 候选：' + JSON.stringify(candidateTables) : '') + ' 下一步：' + nextActions.join('；') + (details.candidates ? ' 冲突：' + JSON.stringify(details.candidates) : ''));
   error.code = code;
   error.details = { code, message, candidateTables, nextActions, retryable: false, ...details };

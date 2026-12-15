@@ -37,7 +37,7 @@ assert.ok(!css.includes('48vh') && !css.includes('58vh'));
 const COPY = require('../../../packages/addons/tasks/client/ui/copy.cjs');
 function searchHtml(query, records, lang = 'zh') {
   let index = 0;
-  const state = { 0: query, 4: { records, total: records.length }, 5: false };
+  const state = { 0: query, 4: { items: records, total: records.length }, 5: false };
   const R = { ...React, useState(value) { const i = index++; return [i in state ? state[i] : value, () => {}]; }, useRef: () => ({current:null}), useEffect() {} };
   const View = require('../../../packages/addons/tasks/client/views/timeline-view.cjs')({React:R,COPY,statusInfo,injectCss() {},configClient:{useConfig:()=>({values:{}})}});
   return renderToStaticMarkup(React.createElement(View,{api:{},lang}));

@@ -45,7 +45,7 @@ async function harness(moduleFile, exportName) {
         const id = String(args && args.id != null ? args.id : "0");
         return Promise.resolve({ ok: true, result: id === "0" ? [{ id: "d1", name: "根", parentId: "0" }] : [] });
       }
-      if (name === "sites.list") return Promise.resolve({ ok: true, result: { records: sites, total: 2 } });
+      if (name === "sites.list") return Promise.resolve({ ok: true, result: { items: sites, total: 2, pageNumber: 1, pageSize: 20, hasMore: false } });
       if (name === "siteNodes.path") return Promise.resolve({ ok: true, result: [] });
       return Promise.resolve({ ok: true, result: null });
     },

@@ -109,8 +109,8 @@ function buildModel(props, st) {
     search: st.search,
     q: st.q,
     unseen: st.unseen,
-    tokens: st.tokens,
-    page: st.tokens.length + 1,
+    pageNumber: st.pageNumber,
+    page: st.pageNumber,
     server: st.server,
     remote: st.remote,
     // 能力判断
@@ -176,8 +176,8 @@ function useMessages(props) {
       unifiedInbox: !st.accountId && st.unified,
       q: st.q,
       unread: st.unseen,
-      limit: st.pageSize,
-      cursor: st.tokens[st.tokens.length - 1],
+      pageNumber: st.pageNumber,
+      pageSize: st.pageSize,
     },
     // 后台同步抓到新信只失效「当前账户 + 当前文件夹」这一条，不整页重取。
     invalidateOn: [
@@ -290,7 +290,7 @@ function useMessages(props) {
   // 所以页码不恢复——记在汇报里，不假装能还。
   React.useEffect(function () {
     st.actions.savePosition();
-  }, [st.accountId, st.folder, st.unified, st.q, st.unseen, st.tokens.length, model.current && model.current.id]);
+  }, [st.accountId, st.folder, st.unified, st.q, st.unseen, st.pageNumber, model.current && model.current.id]);
 
   return model;
 }

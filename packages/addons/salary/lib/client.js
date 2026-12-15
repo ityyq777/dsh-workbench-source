@@ -5349,7 +5349,7 @@ var GLYPHS = require_icons2().ICONS;
   ensureStyles();
   host.registerAddon({
     id: "wb-addon-salary",
-    version: "0.6.2",
+    version: "0.7.0",
     icon: GLYPHS["wallet"],
     views: [
       {

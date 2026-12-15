@@ -42,7 +42,7 @@ export function tagOptions(db, api, args) {
   const pageNumber = Math.max(1, Math.floor(Number(opt.pageNumber) || 1));
   const text = String(opt.text == null ? "" : opt.text).trim();
   if (!tagsAvailable(db, api)) {
-    return { available: false, text: text, tags: [], pageNumber: pageNumber, pageSize: pageSize, total: 0, hasMore: false, untagged: { total: 0, open: 0, shutdown: 0, done: 0, restarted: 0 } };
+    return { available: false, text: text, items: [], pageNumber: pageNumber, pageSize: pageSize, total: 0, hasMore: false, untagged: { total: 0, open: 0, shutdown: 0, done: 0, restarted: 0 } };
   }
   const like = text ? "%" + escapeLike(text) + "%" : null;
   const where = "g.deleted_at IS NULL" + (like ? " AND g.name LIKE ? ESCAPE '\\'" : "");
@@ -58,7 +58,7 @@ export function tagOptions(db, api, args) {
   return {
     available: true,
     text: text,
-    tags: tags,
+    items: tags,
     pageNumber: pageNumber,
     pageSize: pageSize,
     total: total,
@@ -93,7 +93,7 @@ export function registerTagOptionsAction(action, db, api, migrateLegacyTypes) {
     },
     render: function (r) {
       if (!r.available) return "标签域未安装";
-      return "标签 " + r.tags.length + " 个（共 " + r.total + "，第 " + r.pageNumber + " 页）" + (r.hasMore ? "，还有更多" : "");
+      return "标签 " + r.items.length + " 个（共 " + r.total + "，第 " + r.pageNumber + " 页）" + (r.hasMore ? "，还有更多" : "");
     },
   });
 }

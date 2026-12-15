@@ -133,7 +133,7 @@ module.exports = function createModal(deps) {
         args.doneDate = form.doneDate || today();
       }
       if (args.status === "1") args.shutdownDate = form.shutdownDate || today();
-      props.api.call("tasks.capabilities", { limit: 1 }).then(function (cap) {
+      props.api.call("tasks.capabilities", { pageSize: 1 }).then(function (cap) {
         if (!cap || !cap.ok) throw capabilityError(cap && cap.error);
         return props.api.call("tasks.create", args);
       }, function (e) { throw capabilityError(e && e.message || e); }).then(function (r) {
@@ -199,7 +199,7 @@ module.exports = function createModal(deps) {
           p2.api.call("tasks.tagOptions", { query: query, pageNumber: 1, pageSize: 30 }).then(function (r) {
             if (mine !== seq.current) return;
             var out = r && r.ok ? r.result : {};
-            var list = out.tags || [];
+            var list = out.items || [];
             setRows(list); setTotal(out.total || list.length); setPage(1); setHasMore(!!out.hasMore); setLoading(false);
           }).catch(function () {
             if (mine !== seq.current) return;
@@ -215,7 +215,7 @@ module.exports = function createModal(deps) {
         p2.api.call("tasks.tagOptions", { query: query, pageNumber: next, pageSize: 30 }).then(function (r) {
           if (mine !== seq.current) return;
           var out = r && r.ok ? r.result : {};
-          setRows(rows.concat(out.tags || [])); setPage(next); setHasMore(!!out.hasMore); setLoading(false);
+          setRows(rows.concat(out.items || [])); setPage(next); setHasMore(!!out.hasMore); setLoading(false);
         }).catch(function () { if (mine === seq.current) setLoading(false); });
       }
       function emit(next) { p2.onChange(next.join(", ")); }

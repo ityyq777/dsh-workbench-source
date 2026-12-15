@@ -1276,12 +1276,6 @@ var require_styles = __commonJS({
       ".wbml-acct-foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}",
       ".wbml-hint-line{margin:0;font-size:11px;line-height:1.6;color:var(--wb-muted)}",
       /* 保险箱门禁 */
-      ".wbml-gate-wrap{display:flex;flex-direction:column;gap:8px}",
-      ".wbml-gate{border:1px solid var(--wb-warn);border-radius:9px;padding:10px;display:flex;flex-direction:column;gap:8px;background:color-mix(in srgb, var(--wb-warn) 8%, transparent)}",
-      ".wbml-gate-title{font-size:13px;font-weight:650}",
-      ".wbml-gate-text{margin:0;font-size:12px;line-height:1.6;color:var(--wb-muted)}",
-      ".wbml-gate-row{max-width:320px}",
-      ".wbml-gate > .wbml-btn{align-self:flex-start;padding:0 14px}",
       /* 账户卡片：卡片本身就是竖排块（窄屏不再单独改方向），按钮行允许换行。 */
       ".wbml-cards{display:flex;flex-direction:column;gap:8px}",
       ".wbml-cards .wbml-card{display:flex;flex-direction:column;align-items:stretch;gap:8px}",
@@ -1298,20 +1292,6 @@ var require_styles = __commonJS({
       ".wbml-card-result .wbml-pill.error{background:color-mix(in srgb,var(--wb-danger) 16%,transparent);color:var(--wb-danger)}",
       ".wbml-card-actions .wbml-btn.danger{color:var(--wb-danger);border-color:color-mix(in srgb,var(--wb-danger) 45%,transparent)}",
       /* 凭据选择器：触发器 + 下拉面板（面板里的列表复用共享 .wbck* 样式） */
-      ".wbml-picker{position:relative;display:flex;flex-direction:column;gap:6px}",
-      ".wbml-picker-trigger{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;font:inherit;font-size:13px;padding:7px 10px;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-surface);color:inherit;cursor:pointer;text-align:left}",
-      ".wbml-picker-trigger:hover:enabled{border-color:var(--wb-accent)}",
-      ".wbml-picker-trigger:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
-      ".wbml-picker-trigger.is-set{font-weight:560}",
-      ".wbml-picker-trigger.is-missing{border-color:var(--wb-warn)}",
-      ".wbml-picker-trigger:disabled{opacity:.6;cursor:not-allowed}",
-      ".wbml-picker-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      ".wbml-picker-caret{flex:none;font-size:11px;color:var(--wb-muted)}",
-      ".wbml-picker-panel{margin-top:2px;padding:8px;max-height:320px;overflow:auto;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-card)}",
-      ".wbml-picker-foot{font-size:11px;color:var(--wb-muted);text-align:right;padding:4px 2px 0}",
-      ".wbml-picker-empty{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--wb-muted);padding:6px 2px 0}",
-      ".wbml-picker-warn{margin:0;font-size:12px;color:var(--wb-warn)}",
-      ".wbml-picker-note{margin:0;font-size:12px;line-height:1.6;color:var(--wb-muted);border:1px dashed var(--wb-border);border-radius:8px;padding:8px 10px}",
       /* ---------- 形态壳：一个尺寸段一个壳，结构只在壳自己的类名里表达 ---------- */
       // 宽档三栏：左栏 + 列表 + 详情。展开阅读时详情独占第二列，列表让位。
       ".wbml-shell-wide .wbml-layout.has-detail{grid-template-columns:clamp(232px,22%,300px) minmax(0,1fr) clamp(320px,34%,520px)}",
@@ -3471,7 +3451,7 @@ var require_state = __commonJS({
         search: saved.q || "",
         q: saved.q || "",
         unseen: !!saved.unseen,
-        tokens: [],
+        pageNumber: 1,
         server: null,
         // —— 阅读 ——
         selId: "",
@@ -3531,7 +3511,7 @@ var require_state = __commonJS({
       function reset() {
         st.server = null;
         closeReader();
-        st.tokens = [];
+        st.pageNumber = 1;
         st.message = null;
         emit(st);
       }
@@ -3697,9 +3677,9 @@ var require_state = __commonJS({
           emit(st);
         });
       }
-      function changePage(stack) {
+      function changePage(pageNumber) {
         closeReader();
-        st.tokens = stack;
+        st.pageNumber = Math.max(1, Math.floor(Number(pageNumber) || 1));
         emit(st);
       }
       function searchServer() {
@@ -3841,7 +3821,7 @@ var require_state = __commonJS({
             unified: !!st.unified,
             q: st.q || "",
             unseen: !!st.unseen,
-            page: st.tokens.length,
+            page: st.pageNumber - 1,
             selId: st.message && st.message.id ? st.message.id : "",
             listScroll: st.listScroll
           });
@@ -4501,7 +4481,7 @@ var require_bulk = __commonJS({
       return {
         filterArgs,
         scope: JSON.stringify([opts.accountId || "", opts.folder || "", !!opts.unified, opts.q || "", !!opts.unread, serverActive ? 1 : 0]),
-        fetchAll: serverActive || typeof opts.call !== "function" ? null : (cursor) => opts.call("mail.messageList", Object.assign({}, filterArgs, { limit: 200, cursor })),
+        fetchAll: serverActive || typeof opts.call !== "function" ? null : (pageNumber) => opts.call("mail.messageList", Object.assign({}, filterArgs, { pageNumber, pageSize: 200 })),
         canSelectAll: !serverActive,
         selectAllReason: "服务器搜索结果可能被截断，请先清除服务器搜索再用本地筛选全选"
       };
@@ -4557,18 +4537,18 @@ var require_bulk = __commonJS({
         state.filling = true;
         state.notice = "";
         redraw();
-        let cursor = void 0, capped = false;
+        let pageNumber = 1, capped = false;
         try {
           for (; ; ) {
-            const r = await fetchAll(cursor);
+            const r = await fetchAll(pageNumber);
             if (!active()) return;
             for (const m of r && r.items || []) if (remote(m)) state.checked.set(m.id, snap(m));
             if (state.checked.size >= SELECT_ALL_CAP) {
               capped = true;
               break;
             }
-            if (!r || !r.hasMore || !r.nextCursor) break;
-            cursor = r.nextCursor;
+            if (!r || !r.hasMore) break;
+            pageNumber += 1;
           }
           state.notice = capped ? `已选中前 ${SELECT_ALL_CAP} 封（命中更多，请缩小筛选范围）` : "";
         } catch (error) {
@@ -4824,8 +4804,8 @@ var require_session = __commonJS({
         search: st.search,
         q: st.q,
         unseen: st.unseen,
-        tokens: st.tokens,
-        page: st.tokens.length + 1,
+        pageNumber: st.pageNumber,
+        page: st.pageNumber,
         server: st.server,
         remote: st.remote,
         // 能力判断
@@ -4887,8 +4867,8 @@ var require_session = __commonJS({
           unifiedInbox: !st.accountId && st.unified,
           q: st.q,
           unread: st.unseen,
-          limit: st.pageSize,
-          cursor: st.tokens[st.tokens.length - 1]
+          pageNumber: st.pageNumber,
+          pageSize: st.pageSize
         },
         // 后台同步抓到新信只失效「当前账户 + 当前文件夹」这一条，不整页重取。
         invalidateOn: [
@@ -4986,7 +4966,7 @@ var require_session = __commonJS({
       }, [model.result.data]);
       React.useEffect(function() {
         st.actions.savePosition();
-      }, [st.accountId, st.folder, st.unified, st.q, st.unseen, st.tokens.length, model.current && model.current.id]);
+      }, [st.accountId, st.folder, st.unified, st.q, st.unseen, st.pageNumber, model.current && model.current.id]);
       return model;
     }
     module2.exports = {
@@ -5343,11 +5323,11 @@ var require_parts = __commonJS({
         "div",
         { className: "wbml-paging" },
         button(m, "上一页", function() {
-          m.actions.changePage(m.tokens.slice(0, -1));
-        }, !m.tokens.length),
+          m.actions.changePage(m.pageNumber - 1);
+        }, m.pageNumber <= 1),
         h("span", null, "第 " + m.page + " 页"),
         button(m, "下一页", function() {
-          m.actions.changePage(m.tokens.concat(data.nextCursor));
+          m.actions.changePage(m.pageNumber + 1);
         }, !data.hasMore)
       );
     }
@@ -6341,601 +6321,6 @@ var require_provider_util = __commonJS({
   }
 });
 
-// packages/addons/mail/client/ui/vault-gate.cjs
-var require_vault_gate = __commonJS({
-  "packages/addons/mail/client/ui/vault-gate.cjs"(exports2, module2) {
-    "use strict";
-    function t(lang, zh, en) {
-      return lang === "en" ? en : zh;
-    }
-    module2.exports = function VaultGate(props) {
-      var h = props.h;
-      var C = props.C;
-      var lang = props.lang;
-      var vault = props.vault || "loading";
-      if (vault === "ready" || vault === "loading") return null;
-      var SecretField = props.SecretField;
-      var busy = !!props.busy;
-      function secret(value, onChange, show, onToggle, id, autoComplete) {
-        return h(SecretField, {
-          h,
-          value,
-          onChange,
-          show,
-          onToggle,
-          id,
-          autoComplete,
-          disabled: busy,
-          showLabel: t(lang, "显示明文", "Show plain text"),
-          hideLabel: t(lang, "隐藏明文", "Hide plain text")
-        });
-      }
-      var body;
-      if (vault === "missing") {
-        body = h(
-          "div",
-          { className: "wbml-gate" },
-          h("div", { className: "wbml-gate-title" }, t(lang, "保险箱插件未安装", "Vault plugin is not installed")),
-          h(
-            "p",
-            { className: "wbml-gate-text" },
-            t(
-              lang,
-              "邮件授权码只能保存在保险箱里。先安装并初始化「凭据保险箱」插件，再回到本页选择凭据。",
-              "Mail credentials can only live in the vault. Install and initialise the Vault plugin, then come back and pick one."
-            )
-          ),
-          h(
-            "button",
-            { type: "button", className: "wbml-btn", onClick: props.onRetry },
-            t(lang, "重新检测", "Check again")
-          )
-        );
-      } else if (vault === "init") {
-        body = h(
-          "div",
-          { className: "wbml-gate" },
-          h("div", { className: "wbml-gate-title" }, t(lang, "保险箱还没有主口令", "The vault has no master password yet")),
-          h(
-            "p",
-            { className: "wbml-gate-text" },
-            t(
-              lang,
-              "设置一个主口令（至少 12 位），用于加密这台机器上的所有凭据。设置后不能找回，请记牢。",
-              "Set a master password (12+ characters) that encrypts every credential on this machine. It cannot be recovered, so keep it safe."
-            )
-          ),
-          h("div", { className: "wbml-gate-row" }, secret(props.pass, props.onPass, props.showPass, props.onTogglePass, "wbml-vault-pass", "new-password")),
-          h("div", { className: "wbml-gate-row" }, secret(props.pass2, props.onPass2, props.showPass2, props.onTogglePass2, "wbml-vault-pass2", "new-password")),
-          h(
-            "button",
-            { type: "button", className: "wbml-btn primary", disabled: busy, onClick: props.onSubmit },
-            busy ? t(lang, "处理中…", "Working…") : t(lang, "初始化保险箱并继续", "Initialize vault and continue")
-          )
-        );
-      } else {
-        body = h(
-          "div",
-          { className: "wbml-gate" },
-          h("div", { className: "wbml-gate-title" }, t(lang, "保险箱已锁定", "The vault is locked")),
-          h("p", { className: "wbml-gate-text" }, t(lang, "输入主口令解锁后即可保存账户。", "Unlock with your master password to save the account.")),
-          h("div", { className: "wbml-gate-row" }, secret(props.pass, props.onPass, props.showPass, props.onTogglePass, "wbml-vault-pass", "current-password")),
-          h(
-            "button",
-            { type: "button", className: "wbml-btn primary", disabled: busy, onClick: props.onSubmit },
-            busy ? t(lang, "解锁中…", "Unlocking…") : t(lang, "解锁并继续", "Unlock and continue")
-          )
-        );
-      }
-      return h("div", { className: "wbml-gate-wrap" }, body, props.error ? h(C.Notice, { h, text: props.error, kind: "warn" }) : null);
-    };
-  }
-});
-
-// wb-shared:filter-checklist
-var require_filter_checklist = __commonJS({
-  "wb-shared:filter-checklist"(exports2, module2) {
-    var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：filter-checklist 无法加载");
-    if (t.version !== 3) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
-    }
-    if (!Object.prototype.hasOwnProperty.call(t.modules, "filter-checklist")) {
-      throw new Error("[wb-shared] 宿主共享表缺少模块 filter-checklist，表版本 " + (t.version || "?"));
-    }
-    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
-    module2.exports = t.modules["filter-checklist"];
-  }
-});
-
-// packages/addons/mail/client/ui/set-picker.cjs
-var require_set_picker = __commonJS({
-  "packages/addons/mail/client/ui/set-picker.cjs"(exports2, module2) {
-    "use strict";
-    var FilterChecklist = require_filter_checklist();
-    function t(lang, zh, en) {
-      return lang === "en" ? en : zh;
-    }
-    module2.exports = function SetPicker(props) {
-      var h = props.h;
-      var C = props.C;
-      var api = props.api;
-      var lang = props.lang || "zh";
-      var React = props.React || require("react");
-      var vault = props.vault || "ready";
-      var disabled = props.disabled === true;
-      var S = React.useState;
-      var openS = S(false);
-      var qS = S("");
-      var rowsS = S([]);
-      var loadS = S(false);
-      var errS = S("");
-      var knownS = S({});
-      var boxRef = React.useRef ? React.useRef(null) : { current: null };
-      var open = openS[0];
-      var rows = rowsS[0];
-      var value = String(props.value || "");
-      function call(query) {
-        return C.call(api, "vault.setList", { type: "account", q: query || "" }).then(function(r) {
-          var items = (r && Array.isArray(r.items) ? r.items : []).map(function(x) {
-            return { id: x.id, name: x.name, secretCount: x.secretCount || 0 };
-          });
-          return items;
-        });
-      }
-      function remember(items) {
-        knownS[1](function(prev) {
-          var next = Object.assign({}, prev);
-          items.forEach(function(x) {
-            next[x.id] = x;
-          });
-          return next;
-        });
-      }
-      var canRead = vault !== "loading" && vault !== "missing";
-      React.useEffect(function() {
-        if (!canRead) return;
-        var alive = true;
-        loadS[1](true);
-        call("").then(function(items) {
-          if (!alive) return;
-          rowsS[1](items);
-          remember(items);
-          loadS[1](false);
-        }).catch(function(e) {
-          if (!alive) return;
-          loadS[1](false);
-          errS[1](C.errText(e));
-        });
-        return function() {
-          alive = false;
-        };
-      }, [vault, canRead]);
-      React.useEffect(function() {
-        if (!open) return;
-        var alive = true;
-        loadS[1](true);
-        errS[1]("");
-        var timer = setTimeout(function() {
-          call(qS[0]).then(function(items) {
-            if (!alive) return;
-            rowsS[1](items);
-            remember(items);
-            loadS[1](false);
-          }).catch(function(e) {
-            if (!alive) return;
-            rowsS[1]([]);
-            loadS[1](false);
-            errS[1](C.errText(e));
-          });
-        }, 180);
-        return function() {
-          alive = false;
-          clearTimeout(timer);
-        };
-      }, [open, qS[0]]);
-      React.useEffect(function() {
-        if (!open) return;
-        function onDown(e) {
-          var box = boxRef.current;
-          if (box && !box.contains(e.target)) openS[1](false);
-        }
-        function onKey(e) {
-          if (e.key === "Escape") {
-            e.preventDefault();
-            e.stopPropagation();
-            openS[1](false);
-          }
-        }
-        document.addEventListener("mousedown", onDown);
-        document.addEventListener("keydown", onKey);
-        return function() {
-          document.removeEventListener("mousedown", onDown);
-          document.removeEventListener("keydown", onKey);
-        };
-      }, [open]);
-      var picked = knownS[0][value] || null;
-      var missing = !!value && !picked && !loadS[0];
-      var label = !value ? t(lang, "选择集合（含账号凭据）", "Choose a set with an account") : picked ? picked.name + (picked.secretCount ? " · " + picked.secretCount + " 条凭据" : "") : t(lang, "集合 " + value.slice(0, 8), "Set " + value.slice(0, 8));
-      if (vault === "missing") {
-        return h(
-          "div",
-          { className: "wbml-picker" },
-          h(
-            "div",
-            { className: "wbml-picker-note", role: "status" },
-            t(
-              lang,
-              "没有检测到凭据保险箱，无法选择集合。安装并初始化保险箱后刷新本页。",
-              "No vault plugin detected. Install and initialise the vault, then reload."
-            )
-          )
-        );
-      }
-      if (vault === "loading") {
-        return h(
-          "div",
-          { className: "wbml-picker" },
-          h("div", { className: "wbml-picker-note", role: "status" }, t(lang, "正在检查保险箱状态…", "Checking the vault…"))
-        );
-      }
-      function pick(id) {
-        var item = knownS[0][id] || rows.filter(function(x) {
-          return x.id === id;
-        })[0] || null;
-        openS[1](false);
-        if (props.onChange) props.onChange(id, item);
-      }
-      function goVault() {
-        openS[1](false);
-        var host = typeof window !== "undefined" ? window.__WB_HOST__ : null;
-        if (host && typeof host.navigateAddon === "function") host.navigateAddon("wb-addon-vault");
-      }
-      var emptyText = qS[0] ? t(lang, "没有匹配的账号集合", "No matching account set") : t(lang, "还没有账号集合", "No account sets yet");
-      return h(
-        "div",
-        { className: "wbml-picker", ref: boxRef },
-        h(
-          "button",
-          {
-            type: "button",
-            className: "wbml-picker-trigger" + (value && !missing ? " is-set" : "") + (missing ? " is-missing" : ""),
-            disabled,
-            "aria-haspopup": "listbox",
-            "aria-expanded": open ? "true" : "false",
-            onClick: function() {
-              openS[1](!open);
-            }
-          },
-          h("span", { className: "wbml-picker-label" }, label),
-          h("span", { className: "wbml-picker-caret", "aria-hidden": "true" }, "▾")
-        ),
-        missing ? h(
-          "p",
-          { className: "wbml-picker-warn" },
-          t(lang, "原账号集合已失效，请重新选择", "The bound account set is gone — pick another one")
-        ) : null,
-        open ? h(
-          "div",
-          { className: "wbml-picker-panel", role: "listbox", "aria-label": t(lang, "选择集合（含账号凭据）", "Choose a set with an account") },
-          h(FilterChecklist, {
-            mode: "single",
-            items: rows.map(function(x) {
-              return { id: x.id, name: x.name, meta: t(lang, x.secretCount + " 条凭据", x.secretCount + " credentials") };
-            }),
-            selected: value ? [value] : [],
-            onPick: pick,
-            query: qS[0],
-            onQuery: function(v) {
-              qS[1](v);
-            },
-            title: t(lang, "凭据集合", "Credential sets"),
-            total: rows.length,
-            searchPlaceholder: t(lang, "搜索集合名", "Search set name"),
-            groupLabel: t(lang, "凭据集合", "Credential sets"),
-            loading: loadS[0],
-            emptyText,
-            noMatchText: t(lang, "没有匹配的集合", "No matching set"),
-            loadingText: t(lang, "加载中…", "Loading…"),
-            disabled
-          }),
-          errS[0] ? h(C.Notice, { h, kind: "error", text: errS[0] }) : null,
-          !rows.length && !loadS[0] ? h(
-            "div",
-            { className: "wbml-picker-empty" },
-            h("span", null, t(lang, "还没有集合，去保险箱新建一个并放入一条「账号」类型的凭据", "No sets yet — create one in the vault and add an account credential")),
-            h(
-              "button",
-              { type: "button", className: "wbml-btn", onClick: goVault },
-              t(lang, "去保险箱", "Open vault")
-            )
-          ) : null
-        ) : null
-      );
-    };
-  }
-});
-
-// packages/addons/mail/client/ui/secret-picker.cjs
-var require_secret_picker = __commonJS({
-  "packages/addons/mail/client/ui/secret-picker.cjs"(exports2, module2) {
-    "use strict";
-    var FilterChecklist = require_filter_checklist();
-    var PAGE = 20;
-    var KIND_LABEL = {
-      password: "密码",
-      phone: "手机号",
-      id_card: "身份证号",
-      token: "Token | Key",
-      app_password: "授权码",
-      text: "文本",
-      other: "其它"
-    };
-    var KIND_LABEL_EN = {
-      password: "Password",
-      phone: "Phone",
-      id_card: "ID card",
-      token: "Token | Key",
-      app_password: "App password",
-      text: "Text",
-      other: "Other"
-    };
-    function t(lang, zh, en) {
-      return lang === "en" ? en : zh;
-    }
-    function kindText(lang, kind) {
-      var map = lang === "en" ? KIND_LABEL_EN : KIND_LABEL;
-      return map[kind] || kind || t(lang, "凭据", "Credential");
-    }
-    function metaOf(item) {
-      var m = item && item.meta;
-      if (!m || typeof m !== "object") return "";
-      var u = m.username || m.user || m.login || "";
-      return typeof u === "string" ? u : "";
-    }
-    module2.exports = function SecretPicker(props) {
-      var h = props.h;
-      var C = props.C;
-      var api = props.api;
-      var lang = props.lang || "zh";
-      var React = props.React || require("react");
-      var vault = props.vault || "ready";
-      var disabled = props.disabled === true;
-      var accountSetId = String(props.accountSetId || "").trim();
-      var S = React.useState;
-      var openS = S(false);
-      var qS = S("");
-      var rowsS = S([]);
-      var allS = S([]);
-      var pageS = S(1);
-      var loadS = S(false);
-      var errS = S("");
-      var knownS = S({});
-      var boxRef = React.useRef ? React.useRef(null) : { current: null };
-      var open = openS[0];
-      var rows = rowsS[0];
-      var all = allS[0];
-      var value = String(props.value || "");
-      function call(query) {
-        if (accountSetId) {
-          return C.call(api, "vault.setGet", { id: accountSetId }).then(function(r) {
-            var set = r && r.result !== void 0 ? r.result : r;
-            var secrets = set && Array.isArray(set.secrets) ? set.secrets : [];
-            var q = String(query || "").trim().toLowerCase();
-            return secrets.filter(function(x) {
-              if (!q) return true;
-              return (String(x.name || "") + " " + String(x.kind || "")).toLowerCase().indexOf(q) >= 0;
-            }).map(function(x) {
-              return { id: x.id, name: x.name, kind: x.kind, meta: x.meta };
-            });
-          });
-        }
-        return C.call(api, "vault.secretList", { q: query || "" }).then(function(r) {
-          var items = (r && Array.isArray(r.items) ? r.items : []).map(function(x) {
-            return { id: x.id, name: x.name, kind: x.kind, meta: x.meta };
-          });
-          return items;
-        });
-      }
-      function remember(items) {
-        knownS[1](function(prev) {
-          var next = Object.assign({}, prev);
-          items.forEach(function(x) {
-            next[x.id] = x;
-          });
-          return next;
-        });
-      }
-      React.useEffect(function() {
-        if (vault !== "ready") return;
-        var alive = true;
-        loadS[1](true);
-        call("").then(function(items) {
-          if (!alive) return;
-          allS[1](items);
-          remember(items);
-          loadS[1](false);
-        }).catch(function(e) {
-          if (!alive) return;
-          loadS[1](false);
-          errS[1](C.errText(e));
-        });
-        return function() {
-          alive = false;
-        };
-      }, [vault, accountSetId]);
-      React.useEffect(function() {
-        if (!open) return;
-        var alive = true;
-        loadS[1](true);
-        errS[1]("");
-        var timer = setTimeout(function() {
-          call(qS[0]).then(function(items) {
-            if (!alive) return;
-            rowsS[1](items);
-            pageS[1](1);
-            remember(items);
-            loadS[1](false);
-          }).catch(function(e) {
-            if (!alive) return;
-            rowsS[1]([]);
-            loadS[1](false);
-            errS[1](C.errText(e));
-          });
-        }, 180);
-        return function() {
-          alive = false;
-          clearTimeout(timer);
-        };
-      }, [open, qS[0], accountSetId]);
-      React.useEffect(function() {
-        if (!open) return;
-        function onDown(e) {
-          var box = boxRef.current;
-          if (box && !box.contains(e.target)) openS[1](false);
-        }
-        function onKey(e) {
-          if (e.key === "Escape") {
-            e.preventDefault();
-            e.stopPropagation();
-            openS[1](false);
-          }
-        }
-        document.addEventListener("mousedown", onDown);
-        document.addEventListener("keydown", onKey);
-        return function() {
-          document.removeEventListener("mousedown", onDown);
-          document.removeEventListener("keydown", onKey);
-        };
-      }, [open]);
-      var known = knownS[0];
-      var picked = known[value] || null;
-      var missing = !!value && !picked && !loadS[0];
-      var label = !value ? accountSetId ? t(lang, "选择集合里的授权码", "Choose a credential in this set") : t(lang, "选择保险箱凭据", "Choose a vault credential") : picked ? picked.name + " · " + kindText(lang, picked.kind) : t(lang, "凭据 " + value.slice(0, 8), "Credential " + value.slice(0, 8));
-      if (vault === "missing") {
-        return h(
-          "div",
-          { className: "wbml-picker" },
-          h(
-            "div",
-            { className: "wbml-picker-note", role: "status" },
-            t(
-              lang,
-              "没有检测到凭据保险箱，无法选择凭据。安装并初始化保险箱后刷新本页。",
-              "No vault plugin detected. Install and initialise the vault, then reload."
-            )
-          )
-        );
-      }
-      if (vault === "locked" || vault === "init" || vault === "loading") {
-        return h(
-          "div",
-          { className: "wbml-picker" },
-          h(
-            "div",
-            { className: "wbml-picker-note", role: "status" },
-            vault === "loading" ? t(lang, "正在检查保险箱状态…", "Checking the vault…") : t(
-              lang,
-              "保险箱已锁定或未初始化，先在那里建好凭据；解锁后即可在这里选择。",
-              "The vault is locked or uninitialised — create the credential there first, then unlock to pick it."
-            )
-          )
-        );
-      }
-      var shown = rows.slice(0, pageS[0] * PAGE);
-      var hasMore = pageS[0] * PAGE < rows.length;
-      var noRows = !loadS[0] && !rows.length;
-      function pick(id) {
-        var item = known[id] || null;
-        openS[1](false);
-        if (props.onChange) props.onChange(id, item);
-      }
-      function goVault() {
-        openS[1](false);
-        var host = typeof window !== "undefined" ? window.__WB_HOST__ : null;
-        if (host && typeof host.navigateAddon === "function") host.navigateAddon("wb-addon-vault");
-      }
-      return h(
-        "div",
-        { className: "wbml-picker", ref: boxRef },
-        h(
-          "button",
-          {
-            type: "button",
-            className: "wbml-picker-trigger" + (value && !missing ? " is-set" : "") + (missing ? " is-missing" : ""),
-            disabled,
-            "aria-haspopup": "listbox",
-            "aria-expanded": open ? "true" : "false",
-            onClick: function() {
-              openS[1](!open);
-            }
-          },
-          h("span", { className: "wbml-picker-label" }, label),
-          h("span", { className: "wbml-picker-caret", "aria-hidden": "true" }, "▾")
-        ),
-        missing ? h(
-          "p",
-          { className: "wbml-picker-warn" },
-          t(lang, "原凭据已失效，请重新选择", "The bound credential is gone — pick another one")
-        ) : null,
-        open ? h(
-          "div",
-          { className: "wbml-picker-panel", role: "dialog", "aria-label": t(lang, "选择凭据", "Choose a credential") },
-          h(FilterChecklist, {
-            mode: "single",
-            items: shown.map(function(x) {
-              var sub = metaOf(x);
-              return { id: x.id, name: x.name, meta: kindText(lang, x.kind) + (sub ? " · " + sub : "") };
-            }),
-            selected: value ? [value] : [],
-            onPick: pick,
-            query: qS[0],
-            onQuery: function(v) {
-              qS[1](v);
-            },
-            title: t(lang, "保险箱凭据", "Vault credentials"),
-            total: rows.length,
-            searchPlaceholder: t(lang, "搜索凭据名称或备注", "Search by name or note"),
-            groupLabel: t(lang, "保险箱凭据", "Vault credentials"),
-            loading: loadS[0],
-            hasMore,
-            onLoadMore: function() {
-              pageS[1](pageS[0] + 1);
-            },
-            emptyText: accountSetId ? t(lang, "这个账号集合里还没有凭据", "This account set has no credentials yet") : t(lang, "还没有凭据", "No credentials yet"),
-            noMatchText: t(lang, "没有匹配的凭据", "No matching credential"),
-            noMoreText: rows.length > PAGE ? t(lang, "没有更多", "No more") : "",
-            loadingText: t(lang, "加载中…", "Loading…"),
-            disabled
-          }),
-          errS[0] ? h(C.Notice, { h, kind: "error", text: errS[0] }) : null,
-          rows.length ? h(
-            "div",
-            { className: "wbml-picker-foot" },
-            t(
-              lang,
-              "已加载 " + shown.length + " / 共 " + rows.length,
-              "Loaded " + shown.length + " of " + rows.length
-            )
-          ) : null,
-          noRows && !qS[0] && !accountSetId ? h(
-            "div",
-            { className: "wbml-picker-empty" },
-            h("span", null, t(lang, "还没有凭据，去保险箱新建", "No credentials yet — create one in the vault")),
-            h(
-              "button",
-              { type: "button", className: "wbml-btn", onClick: goVault },
-              t(lang, "去保险箱", "Open vault")
-            )
-          ) : null
-        ) : null
-      );
-    };
-    module2.exports.PAGE = PAGE;
-    module2.exports.KIND_LABEL = KIND_LABEL;
-  }
-});
-
 // packages/addons/mail/lib/domain/probe-error.js
 var probe_error_exports = {};
 __export(probe_error_exports, {
@@ -7010,6 +6395,50 @@ var init_probe_error = __esm({
   }
 });
 
+// packages/addons/lib/client/host-env.cjs
+var require_host_env = __commonJS({
+  "packages/addons/lib/client/host-env.cjs"(exports2, module2) {
+    "use strict";
+    var h = require("react").createElement;
+    function bridge() {
+      if (typeof window === "undefined") return null;
+      return window.__WB_HOST__ || null;
+    }
+    function hostNow() {
+      var host = bridge();
+      return host && typeof host.now === "function" ? host.now() : Date.now();
+    }
+    function hostHasAddon(id, options) {
+      var host = bridge();
+      if (options && options.loadedOnly === true) {
+        var loaded = host && host.addons;
+        if (!Array.isArray(loaded)) return false;
+        return loaded.some(function(item) {
+          return item && item.id === id && item.enabled !== false;
+        });
+      }
+      if (host && host.caps && typeof host.caps.has === "function") {
+        try {
+          return host.caps.has(id) === true;
+        } catch (error) {
+          return false;
+        }
+      }
+      var list = host && host.addons;
+      if (!Array.isArray(list)) return true;
+      return list.some(function(item) {
+        return item && item.id === id && item.enabled !== false;
+      });
+    }
+    function Slot(props) {
+      var host = bridge();
+      if (!host || typeof host.Slot !== "function") return null;
+      return h(host.Slot, props);
+    }
+    module2.exports = { bridge, hostNow, hostHasAddon, Slot };
+  }
+});
+
 // packages/addons/mail/client/ui/provider-chips.cjs
 var require_provider_chips = __commonJS({
   "packages/addons/mail/client/ui/provider-chips.cjs"(exports2, module2) {
@@ -7049,10 +6478,8 @@ var require_account_form = __commonJS({
   "packages/addons/mail/client/ui/account-form.cjs"(exports2, module2) {
     "use strict";
     var util = require_provider_util();
-    var VaultGate = require_vault_gate();
-    var SetPicker = require_set_picker();
-    var SecretPicker = require_secret_picker();
     var probe = (init_probe_error(), __toCommonJS(probe_error_exports));
+    var hostHasAddon = require_host_env().hostHasAddon;
     var SW = require_switch();
     var NF = require_number_field();
     var PORT = { min: 1, max: 65535, integer: true };
@@ -7116,19 +6543,13 @@ var require_account_form = __commonJS({
       var f = fs[0];
       var setF = fs[1];
       var touchedS = S(!!editing);
-      var vaultS = S("loading");
-      var passS = S("");
-      var pass2S = S("");
-      var showS = S({ pass: false, pass2: false });
-      var vaultErrS = S("");
-      var afterS = S("");
       var probeS = S(null);
-      var busyS = S({ save: false, probe: false, vault: false });
+      var busyS = S({ save: false, probe: false });
       var errS = S("");
       var noticeS = S("");
       var portS = S({ imap: true, smtp: true });
-      var vault = vaultS[0];
       var busy = busyS[0];
+      var vaultAvailable = hostHasAddon("wb-addon-vault");
       function upd(patch) {
         setF(function(prev) {
           return Object.assign({}, prev, patch);
@@ -7161,19 +6582,6 @@ var require_account_form = __commonJS({
       function portOk() {
         return portS[0].imap !== false && portS[0].smtp !== false;
       }
-      function checkVault() {
-        return C.call(api, "vault.status").then(function(r2) {
-          var state = !r2 || !r2.initialized ? "init" : r2.locked ? "locked" : "ready";
-          vaultS[1](state);
-          return state;
-        }).catch(function() {
-          vaultS[1]("missing");
-          return "missing";
-        });
-      }
-      React.useEffect(function() {
-        checkVault();
-      }, []);
       function applyPreset(id, email) {
         var doms = domainsOf(id);
         var local = util.localOf(email);
@@ -7273,40 +6681,7 @@ var require_account_form = __commonJS({
           return;
         }
         setErr("");
-        if (vault !== "ready") {
-          afterS[1]("save");
-          setNotice("");
-          if (vault === "loading") checkVault();
-          return;
-        }
         persist();
-      }
-      function onVaultSubmit() {
-        var p = passS[0];
-        if (!p) {
-          vaultErrS[1](t(lang, "请输入主口令", "Enter the master password"));
-          return;
-        }
-        if (vault === "init" && p !== pass2S[0]) {
-          vaultErrS[1](t(lang, "两次输入的主口令不一致", "The two passwords do not match"));
-          return;
-        }
-        vaultErrS[1]("");
-        setBusy("vault", true);
-        var call = vault === "init" ? C.call(api, "vault.setup", { passphrase: p, mode: "A" }) : C.call(api, "vault.unlock", { passphrase: p });
-        call.then(function() {
-          setBusy("vault", false);
-          passS[1]("");
-          pass2S[1]("");
-          vaultS[1]("ready");
-          if (afterS[0] === "save") {
-            afterS[1]("");
-            persist();
-          }
-        }).catch(function(e) {
-          setBusy("vault", false);
-          vaultErrS[1](C.errText(e));
-        });
       }
       function runProbe() {
         if (!portOk()) {
@@ -7412,18 +6787,29 @@ var require_account_form = __commonJS({
         h(
           "div",
           { className: "wbml-acct-grid" },
-          field(t(lang, "保险箱集合", "Vault set"), h(SetPicker, {
-            h,
-            C,
-            api,
-            React,
-            lang,
-            vault,
-            value: f.accountSetId,
-            disabled: busy.save,
-            onChange: onPickSet
-          }), t(lang, "先选一个集合；邮箱地址由集合里类型为「账号」的凭据自动带出。", "Pick an account set; the email address comes from its account.")),
           field(t(lang, "账户名称", "Account name"), textInput("name", { placeholder: t(lang, "例如 工作邮箱", "e.g. Work mail") }))
+        ),
+        vaultAvailable && typeof props.Slot === "function" ? h(props.Slot, {
+          slot: "secret.picker",
+          setType: "account",
+          setId: f.accountSetId,
+          value: f.secretId,
+          disabled: busy.save,
+          setLabel: t(lang, "保险箱集合", "Vault set"),
+          secretLabel: t(lang, "授权码（集合内凭据）", "App password (in this set)"),
+          onSetChange: onPickSet,
+          onChange: function(id, item) {
+            upd({ secretId: id, secretName: item ? item.name : "" });
+            setProbe(null);
+          }
+        }) : h(
+          "p",
+          { className: "wbml-hint-line" },
+          t(
+            lang,
+            "没有检测到凭据保险箱。安装并启用保险箱插件后，这里会出现凭据选择器。",
+            "No vault plugin detected. Install and enable the vault plugin to pick a credential here."
+          )
         ),
         field(
           t(lang, "邮箱账号（自动带出）", "Email account (auto)"),
@@ -7435,32 +6821,6 @@ var require_account_form = __commonJS({
             placeholder: t(lang, "选择集合后自动填入", "Filled after picking a set")
           }),
           f.accountSetId ? t(lang, "地址来自所选集合里类型为「账号」的凭据，要改请去保险箱改那条凭据。", "The address comes from the account credential in the selected set — edit that credential in the vault.") : null
-        ),
-        f.accountSetId ? field(
-          t(lang, "授权码（集合内凭据）", "App password (in this set)"),
-          h(SecretPicker, {
-            h,
-            React,
-            C,
-            api,
-            lang,
-            vault,
-            accountSetId: f.accountSetId,
-            value: f.secretId,
-            disabled: busy.save || !f.accountSetId,
-            onChange: function(id, item) {
-              upd({ secretId: id, secretName: item ? item.name : "" });
-              setProbe(null);
-            }
-          }),
-          t(
-            lang,
-            "只列这个集合里的凭据；先把授权码放进这个集合。",
-            "Only credentials in this set are listed here."
-          )
-        ) : field(
-          t(lang, "授权码（集合内凭据）", "App password (in this set)"),
-          h("p", { className: "wbml-hint-line" }, t(lang, "请先选择账号集合，再从集合里选授权码。", "Pick an account set first, then choose a credential."))
         ),
         provider && util.hintOf(provider, lang) ? h("p", { className: "wbml-hint-line" }, util.hintOf(provider, lang)) : null,
         !f.advanced && f.imapHost ? h("p", { className: "wbml-hint-line" }, "IMAP " + f.imapHost + ":" + f.imapPort + (f.imapTls ? " TLS" : "") + " · SMTP " + (f.smtpHost || "—") + ":" + f.smtpPort + (f.smtpTls ? " TLS" : " STARTTLS")) : null,
@@ -7476,35 +6836,6 @@ var require_account_form = __commonJS({
           field(t(lang, "SMTP 端口", "SMTP port"), portField("smtpPort", t(lang, "SMTP 端口", "SMTP port"))),
           field("", tlsRow("smtpTls", t(lang, "SMTP 隐式 TLS（关掉走 STARTTLS）", "SMTP implicit TLS (off = STARTTLS)")))
         ),
-        h(VaultGate, {
-          h,
-          C,
-          lang,
-          SecretField,
-          vault,
-          pass: passS[0],
-          pass2: pass2S[0],
-          showPass: showS[0].pass,
-          showPass2: showS[0].pass2,
-          onPass: function(v) {
-            passS[1](v);
-          },
-          onPass2: function(v) {
-            pass2S[1](v);
-          },
-          onTogglePass: function() {
-            showS[1](Object.assign({}, showS[0], { pass: !showS[0].pass }));
-          },
-          onTogglePass2: function() {
-            showS[1](Object.assign({}, showS[0], { pass2: !showS[0].pass2 }));
-          },
-          onSubmit: onVaultSubmit,
-          busy: busy.vault,
-          error: vaultErrS[0],
-          onRetry: function() {
-            checkVault();
-          }
-        }),
         probeS[0] ? h(C.Notice, { h, text: probeText, kind: probeS[0].ok ? "ok" : "warn" }) : null,
         errS[0] ? h(C.Notice, { h, text: errS[0], kind: "warn" }) : null,
         noticeS[0] ? h(C.Notice, { h, text: noticeS[0], kind: "ok" }) : null,
@@ -7599,29 +6930,12 @@ var require_account_card = __commonJS({
   }
 });
 
-// wb-shared:secret-field
-var require_secret_field = __commonJS({
-  "wb-shared:secret-field"(exports2, module2) {
-    var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：secret-field 无法加载");
-    if (t.version !== 3) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
-    }
-    if (!Object.prototype.hasOwnProperty.call(t.modules, "secret-field")) {
-      throw new Error("[wb-shared] 宿主共享表缺少模块 secret-field，表版本 " + (t.version || "?"));
-    }
-    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
-    module2.exports = t.modules["secret-field"];
-  }
-});
-
 // packages/addons/mail/client/views/accounts.cjs
 var require_accounts = __commonJS({
   "packages/addons/mail/client/views/accounts.cjs"(exports2, module2) {
     "use strict";
     var AccountForm = require_account_form();
     var AccountCard = require_account_card();
-    var SecretField = require_secret_field();
     var providerCache = null;
     function useAccounts(props) {
       var h = props.h;
@@ -7635,18 +6949,6 @@ var require_accounts = __commonJS({
       var testS = React.useState({});
       var busyS = React.useState("");
       var msgS = React.useState(null);
-      var setNameS = React.useState({});
-      React.useEffect(function() {
-        C.call(api, "vault.setList", { type: "account", q: "" }).then(function(r) {
-          var map = {};
-          (r && r.items || []).forEach(function(x) {
-            map[x.id] = x.name;
-          });
-          setNameS[1](map);
-        }).catch(function() {
-          setNameS[1]({});
-        });
-      }, []);
       React.useEffect(function() {
         if (tableS[0]) return;
         C.call(api, "mail.providerList", {}).then(function(r) {
@@ -7696,7 +6998,6 @@ var require_accounts = __commonJS({
         editing,
         providers,
         loading,
-        setName: setNameS[0],
         test: testS[0],
         busy: busyS[0],
         msg: msgS[0],
@@ -7718,7 +7019,6 @@ var require_accounts = __commonJS({
       var testS = [a.test, a.setTest];
       var busyS = [a.busy, a.setBusy];
       var msgS = [a.msg, a.setMsg];
-      var setNameS = [a.setName, null];
       var load = a.load, items = a.items, editing = a.editing, providers = a.providers, loading = a.loading;
       var close = a.close, refresh = a.refresh, test = a.testAccount, remove = a.removeAccount;
       return h(
@@ -7739,7 +7039,7 @@ var require_accounts = __commonJS({
           api,
           C,
           lang,
-          SecretField,
+          Slot: props.Slot,
           providers,
           account: editing.id ? editing : null,
           onCancel: close,
@@ -7758,7 +7058,6 @@ var require_accounts = __commonJS({
               C,
               lang,
               account: a2,
-              accountSetName: setNameS[0][a2.accountSetId] || "",
               isDefault: items[0] && items[0].id === a2.id,
               test: testS[0][a2.id] || null,
               busy: busyS[0] === a2.id,
@@ -7778,6 +7077,22 @@ var require_accounts = __commonJS({
     }
     module2.exports = Accounts;
     module2.exports.useAccounts = useAccounts;
+  }
+});
+
+// wb-shared:secret-field
+var require_secret_field = __commonJS({
+  "wb-shared:secret-field"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：secret-field 无法加载");
+    if (t.version !== 3) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "secret-field")) {
+      throw new Error("[wb-shared] 宿主共享表缺少模块 secret-field，表版本 " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["secret-field"];
   }
 });
 
@@ -7847,7 +7162,7 @@ var require_accounts_narrow = __commonJS({
                   compact: true,
                   isDefault: index === 0,
                   account,
-                  accountSetName: a.setName[account.accountSetId] || "",
+                  accountSetName: account.accountSetName || "",
                   test: a.test[account.id] || null,
                   busy: a.busy === account.id,
                   onEdit: function() {
@@ -7966,7 +7281,7 @@ var GLYPHS = require_icons2().ICONS;
   var slotBackToMessage = require_slot_back_to_message()({ React, h, C, Icon: Icon2 });
   host.registerAddon({
     id: "wb-addon-mail",
-    version: "0.16.11",
+    version: "0.17.0",
     icon: GLYPHS["mail"],
     slots: [{ slot: "item.actions", id: "mail.back-to-message", order: 100, component: slotBackToMessage }],
     views: [

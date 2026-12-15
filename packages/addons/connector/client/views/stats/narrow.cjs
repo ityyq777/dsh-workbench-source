@@ -10,9 +10,9 @@ var charts = require("../../stats/charts.cjs");
 module.exports = function StatsNarrow(props) {
   var h = props.h, React = props.React, api = props.api, lang = props.lang || "zh";
   var st = S.useQuery(React, api, "connector.stats", {});
-  var runQ = S.useQuery(React, api, "connector.runList", { limit: 100 });
+  var runQ = S.useQuery(React, api, "connector.runList", { pageSize: 100 });
   var srcQ = S.useQuery(React, api, "connector.sourceList", {});
-  var srcList = (srcQ.data && srcQ.data.sources) || [];
+  var srcList = (srcQ.data && srcQ.data.items) || [];
   var ps = S.panelsOf(api, "stats");
   var tick = React.useState(0);
   React.useEffect(function () {
@@ -27,7 +27,7 @@ module.exports = function StatsNarrow(props) {
   }, []);
 
   var d = st.data || {};
-  var runs = P.runsSorted((runQ.data && runQ.data.runs) || []).slice().reverse(); // 时间正序，喂趋势
+  var runs = P.runsSorted((runQ.data && runQ.data.items) || []).slice().reverse(); // 时间正序，喂趋势
   var now = Date.now();
   var trend = [];
   for (var i = 6; i >= 0; i--) {

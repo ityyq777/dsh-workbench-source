@@ -44,8 +44,8 @@ export function registerCalendarActions(api, cal) {
   });
   action("calendar.eventsBetween", {
     description: "只读：查询时间范围内的事件（毫秒时间戳，默认今天前后一天到未来 7 天）",
-    input: obj({ from: num("起始毫秒时间戳"), to: num("结束毫秒时间戳"), calendarId: str("限定日历 id"), limit: num("1–500，默认 100") }),
-    execute: (args) => cal.eventsBetween({ from: args.from, to: args.to, calendarId: args.calendarId, limit: args.limit }),
+    input: obj({ from: num("起始毫秒时间戳"), to: num("结束毫秒时间戳"), calendarId: str("限定日历 id"), pageNumber: num("页码，从 1 开始，默认 1"), pageSize: num("每页 1–500，默认 100") }),
+    execute: (args) => cal.eventsBetween({ from: args.from, to: args.to, calendarId: args.calendarId, pageNumber: args.pageNumber, pageSize: args.pageSize }),
   });
   action("calendar.eventGet", {
     description: "只读：事件详情（含参与人与提醒）",

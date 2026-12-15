@@ -20,7 +20,7 @@ export const LEGACY_TYPE_TAGS = { "0": "工作", "1": "生活", "2": "学习", "
 const MIGRATION_KEY = "tags_from_types_v1";
 
 export function tagsAvailable(db, api) {
-  return !!api && typeof api.hasDomain === "function" && api.hasDomain("wb-addon-tags") &&
+  return !!api && !!api.caps && typeof api.caps.has === "function" && api.caps.has("wb-addon-tags") &&
     tableExists(db, "tag_mapping") && tableExists(db, "tag");
 }
 

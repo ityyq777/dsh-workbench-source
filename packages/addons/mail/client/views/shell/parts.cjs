@@ -157,11 +157,11 @@ function paging(m) {
     "div",
     { className: "wbml-paging" },
     button(m, "上一页", function () {
-      m.actions.changePage(m.tokens.slice(0, -1));
-    }, !m.tokens.length),
+      m.actions.changePage(m.pageNumber - 1);
+    }, m.pageNumber <= 1),
     h("span", null, "第 " + m.page + " 页"),
     button(m, "下一页", function () {
-      m.actions.changePage(m.tokens.concat(data.nextCursor));
+      m.actions.changePage(m.pageNumber + 1);
     }, !data.hasMore),
   );
 }

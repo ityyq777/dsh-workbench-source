@@ -707,10 +707,14 @@ test("站点插槽贡献：保险箱声明贡献、站点声明落点，两边�
   const vaultClient = fs.readFileSync(path.join(dir, "client.src.cjs"), "utf8");
   assert.match(
     vaultClient,
-    /slots: \[\{ slot: "item\.actions", id: "vault\.bind-site-groups", order: 90, component: slotBindSiteGroups \}\]/,
+    /slot: "item\.actions", id: "vault\.bind-site-groups", order: 90, component: slotBindSiteGroups/,
+  );
+  assert.match(
+    vaultClient,
+    /slot: "secret\.picker", id: "vault\.secret-picker", order: 10, component: slotSecretPicker/,
   );
   const vaultLib = fs.readFileSync(path.join(process.cwd(), "packages/addons/vault/lib/index.js"), "utf8");
-  assert.match(vaultLib, /slots: \["item\.actions"\]/);
+  assert.match(vaultLib, /slots: \["item\.actions", "secret\.picker"\]/);
 
   // 站点客户端按行数规范拆成入口 + kit + views，插槽贡献搬到了 views/sites-body.cjs：断言扫整个目录。
   // 插槽落点会随站点页的拆分在 client 目录里搬家，所以扫整个目录，不列死文件名。

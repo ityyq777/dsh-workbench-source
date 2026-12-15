@@ -45,7 +45,7 @@ module.exports = createTagFilter({
   },
   mapPage: function (out, pageNumber) {
     return {
-      rows: out.tags || [],
+      rows: out.items || [],
       total: out.total || 0,
       page: out.pageNumber || pageNumber,
       hasMore: !!out.hasMore,

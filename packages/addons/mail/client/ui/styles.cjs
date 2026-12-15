@@ -110,12 +110,6 @@ module.exports = require("../../../lib/client-base-styles.cjs")("wbml").concat(r
   ".wbml-acct-foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}",
   ".wbml-hint-line{margin:0;font-size:11px;line-height:1.6;color:var(--wb-muted)}",
   /* 保险箱门禁 */
-  ".wbml-gate-wrap{display:flex;flex-direction:column;gap:8px}",
-  ".wbml-gate{border:1px solid var(--wb-warn);border-radius:9px;padding:10px;display:flex;flex-direction:column;gap:8px;background:color-mix(in srgb, var(--wb-warn) 8%, transparent)}",
-  ".wbml-gate-title{font-size:13px;font-weight:650}",
-  ".wbml-gate-text{margin:0;font-size:12px;line-height:1.6;color:var(--wb-muted)}",
-  ".wbml-gate-row{max-width:320px}",
-  ".wbml-gate > .wbml-btn{align-self:flex-start;padding:0 14px}",
   /* 账户卡片：卡片本身就是竖排块（窄屏不再单独改方向），按钮行允许换行。 */
   ".wbml-cards{display:flex;flex-direction:column;gap:8px}",
   ".wbml-cards .wbml-card{display:flex;flex-direction:column;align-items:stretch;gap:8px}",
@@ -132,20 +126,6 @@ module.exports = require("../../../lib/client-base-styles.cjs")("wbml").concat(r
   ".wbml-card-result .wbml-pill.error{background:color-mix(in srgb,var(--wb-danger) 16%,transparent);color:var(--wb-danger)}",
   ".wbml-card-actions .wbml-btn.danger{color:var(--wb-danger);border-color:color-mix(in srgb,var(--wb-danger) 45%,transparent)}",
   /* 凭据选择器：触发器 + 下拉面板（面板里的列表复用共享 .wbck* 样式） */
-  ".wbml-picker{position:relative;display:flex;flex-direction:column;gap:6px}",
-  ".wbml-picker-trigger{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;font:inherit;font-size:13px;padding:7px 10px;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-surface);color:inherit;cursor:pointer;text-align:left}",
-  ".wbml-picker-trigger:hover:enabled{border-color:var(--wb-accent)}",
-  ".wbml-picker-trigger:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
-  ".wbml-picker-trigger.is-set{font-weight:560}",
-  ".wbml-picker-trigger.is-missing{border-color:var(--wb-warn)}",
-  ".wbml-picker-trigger:disabled{opacity:.6;cursor:not-allowed}",
-  ".wbml-picker-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-  ".wbml-picker-caret{flex:none;font-size:11px;color:var(--wb-muted)}",
-  ".wbml-picker-panel{margin-top:2px;padding:8px;max-height:320px;overflow:auto;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-card)}",
-  ".wbml-picker-foot{font-size:11px;color:var(--wb-muted);text-align:right;padding:4px 2px 0}",
-  ".wbml-picker-empty{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--wb-muted);padding:6px 2px 0}",
-  ".wbml-picker-warn{margin:0;font-size:12px;color:var(--wb-warn)}",
-  ".wbml-picker-note{margin:0;font-size:12px;line-height:1.6;color:var(--wb-muted);border:1px dashed var(--wb-border);border-radius:8px;padding:8px 10px}",
   /* ---------- 形态壳：一个尺寸段一个壳，结构只在壳自己的类名里表达 ---------- */
   // 宽档三栏：左栏 + 列表 + 详情。展开阅读时详情独占第二列，列表让位。
   ".wbml-shell-wide .wbml-layout.has-detail{grid-template-columns:clamp(232px,22%,300px) minmax(0,1fr) clamp(320px,34%,520px)}",
