@@ -32,7 +32,7 @@ import { createMigrationGuard, type MigrationResult } from "./infra/migration/gu
 
 
 import type { WbState, RegisteredDomain } from "./types/host-types.js";
-import { createActions } from "./actions/actions.js";
+import { createActions, type ActionsApi } from "./actions/actions.js";
 import {
   createAutomation,
   registerAutomationActions,
@@ -41,7 +41,7 @@ import {
   HOST_AUTOMATION_DOMAIN,
   HOST_AUTOMATION_MANIFEST,
 } from "./infra/automation/index.js";
-import { createEventQueue } from "./infra/event-queue.js";
+import { createEventQueue, type EventQueue } from "./infra/event-queue.js";
 import { CONFIG_CHANGED_TYPE, HOST_EVENT_DECLS, HOST_READY_TYPE, configChangedDecl, type ConfigChangedPayload } from "./infra/host-events-decl.js";
 import { createConfigCenter } from "./config/config-center.js";
 import { hostConfigBackupDomain, hostConfigSyncDomain, migrateLegacyForDomain } from "./config/config-host-domain.js";
@@ -52,7 +52,7 @@ import { createHostReady } from "./infra/host-ready.js";
 import { createDomainLifecycle } from "./infra/domains/lifecycle.js";
 import { createCloudHostConfig } from "./config/cloud-host.js";
 import { installHostSessionServices } from "./session/host-services.js";
-import { createAgentRun } from "./actions/agent-run.js";
+import { createAgentRun, type SessionControllerPort } from "./actions/agent-run.js";
 import { installNetwork } from "./infra/network.js";
 import { persistentTableNames } from "./infra/data/persistence.js";
 import { createSyncScheduler, type SyncScheduleStatus } from "./infra/sync/schedule.js";
@@ -79,7 +79,7 @@ const CLOUD_DEFAULT = process.env.WB_CLOUD_URL ?? "http://127.0.0.1:8791";
  * 宿主 API 版本：业务插件用它做兼容判断，也是界面与备份 manifest 里显示的版本。
  * 必须与 packages/shell/package.json 的 version 一致（test:ownership-host 会拦）。
  */
-export const SHELL_VERSION = "0.46.0";
+export const SHELL_VERSION = "0.46.1";
 
 const DOMAIN_ID_RE = /^[a-z][a-z0-9_-]{2,63}$/;
 const ACTION_RE = /^[a-z][a-z0-9_-]*(?:\.[a-z][a-z0-9_-]*)+$/i;
@@ -184,18 +184,19 @@ export function apply(ctx: any): void {
 
   // host.agentRun 要用 DSH 的会话服务，但服务是在后面 installService 才拿到的：
   // 这里先给一个可写的持有者，action 定义通过闭包读它，拿到服务前后都能工作。
-  const sessionScope: { value: any } = { value: null };
+  const sessionScope: { value: SessionControllerPort | null } = { value: null };
   const agentRun = createAgentRun({ getSessionController: () => sessionScope.value });
 
   // 队列实例要在 createActions 之后才建（分发要用固定 plugin 来源的 invoke）：
   // 先给 action 层一个可写持有者，「事件队列」页读授权清单与重投都从这里取。
-  const queueRef: { value: any } = { value: null };
+  const queueRef: { value: EventQueue | null } = { value: null };
 
   // ── 自动化──
   // 引擎与 19 个 automation.* action 都归宿主：action 挂 wb-shell 元 action 表，
   // 页面在宿主客户端（client/automation-page.cjs）。旧的 wb-addon-automation 插件
   // 若仍安装，下面 startAutomation 会做双跑防护，只让其中一份引擎运行。
-  const invokeRef: { value: any } = {
+  /** action 分发的晚绑定持有者：自动化引擎先建，invoke 由 createActions 产出。 */
+  const invokeRef: { value: ActionsApi["invoke"] } = {
     value: async () => {
       throw new Error("自动化引擎在 action 分发就绪前被调用");
     },

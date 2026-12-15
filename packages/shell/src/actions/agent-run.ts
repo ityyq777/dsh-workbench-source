@@ -23,9 +23,25 @@ export const AGENT_RUN_MAX_CONCURRENT = 2;
 
 const SOURCE_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
 
+/**
+ * DSH 会话控制器的最小形状：工作台只用到「建会话」与「投提示词」两个方法。
+ *
+ * 故意不 import DSH 的类型：宿主这边只依赖行为（方法在不在、返回里有没有 sessionId），
+ * 版本升级时也不必跟着改签名。落到端口上，装配层就不用再传 any。
+ */
+export interface SessionControllerPort {
+  create(options?: { cwd?: string; agentPreset?: string }): Promise<{ sessionId?: unknown } | null | undefined>;
+  prompt(input: {
+    sessionId: string;
+    content: Array<{ type: "text"; text: string }>;
+    mode: "queue";
+    requestId: string;
+  }): Promise<unknown>;
+}
+
 export interface AgentRunDeps {
-  /** 取 DSH 会话服务；宿主没加载时为 null/undefined。 */
-  getSessionController: () => any;
+  /** 取 DSH 会话服务；宿主没加载时为 null。 */
+  getSessionController: () => SessionControllerPort | null;
   /** 生成请求 id（prompt 的幂等键），默认用随机串。 */
   newRequestId?: () => string;
   /** 时钟，默认 Date.now。 */

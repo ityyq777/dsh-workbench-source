@@ -11,6 +11,10 @@ import { createHostMetaActions } from "./host/host-meta.js";
 import { createHostEventActions } from "./host/host-events.js";
 import { createHostRoleActions } from "./host/host-roles.js";
 import { createArgsValidator } from "./validate-hook.js";
+import type { ActionNameEntry, ActionsApi, ActionsPorts } from "../types/host-ports.js";
+
+export type { ActionNameEntry, ActionsApi, ActionsPorts } from "../types/host-ports.js";
+
 export function createActions({
   domains,
   SHELL_VERSION,
@@ -22,9 +26,10 @@ export function createActions({
   search,
   extraMetaActions,
   builtinAutomations,
-  queueRef, sessionRoles,
+  queueRef,
+  sessionRoles,
   onHostPreferencesChanged,
-}: any) {
+}: ActionsPorts): ActionsApi {
   /** 宿主内置的元 action 归属域（不参与备份，也不是业务插件）。 */
   const META_DOMAIN = "wb-shell";
   const policy = createToolPolicy(sessionRoles);
@@ -87,7 +92,7 @@ export function createActions({
    */
   const META_ACTIONS = new Map<string, DomainActionDef>();
   // 由宿主外面造好的内置 action（例如 host.agentRun 需要拿会话服务）在这里并入同一张表。
-  for (const [name, def] of (extraMetaActions as Array<[string, DomainActionDef]> | undefined) ?? []) {
+  for (const [name, def] of extraMetaActions ?? []) {
     META_ACTIONS.set(name, def);
   }
   META_ACTIONS.set("audit.list", {
@@ -381,8 +386,8 @@ const { capabilityListMeta, renderCapabilityList, capabilityGetMeta, renderCapab
     };
   }
 
-  function actionNames() {
-    const out: { name: string; domainId: string; description?: string }[] = [];
+  function actionNames(): ActionNameEntry[] {
+    const out: ActionNameEntry[] = [];
     for (const rec of domains.values()) {
       for (const [action, def] of rec.actions) {
         out.push({ name: action, domainId: rec.def.id, description: def.description });

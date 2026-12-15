@@ -397,6 +397,7 @@
         "config/config-pointer.ts": "config/config-pointer.ts",
         "config/credentials.ts": "config/credentials.ts",
         "config/host-config-actions.ts": "config/host-config-actions.ts",
+        "host-ports.ts": "types/host-ports.ts",
         "host-types.ts": "types/host-types.ts",
         "index.ts": "index.ts",
         "infra/automation/actions.ts": "infra/automation/actions.ts",

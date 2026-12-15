@@ -5,6 +5,7 @@ import { getSyncStateText, setSyncStateText } from "@wb/core";
 import { SyncEngine, SyncHttpError, listConflicts, pruneConflicts, resolveConflict, type SyncTransport, type SyncDomain } from "../sync/sync.js";
 import { BackupError, createBackup, importBackup, normalizeBackupFormat, normalizeImportPolicy } from "./backup.js";
 import type { Subscriber } from "../types/host-types.js";
+import type { NetworkPorts } from "../types/host-ports.js";
 import { publicCategories } from "./categories.js";
 import { normalizeUrl } from "./cloud-config.js";
 import { buildDeviceInfo } from "./device/info.js";
@@ -29,7 +30,36 @@ function cloudRequestError(error: unknown, timeoutMs: number): Error {
   return Object.assign(new Error("cloud request failed: " + message + (cause ? " (" + cause + ")" : "")), { code: "CLOUD_UNREACHABLE" });
 }
 
-export function installNetwork({ ctx, state, saveCreds, clock, domains, emit, subscribers, listDomains, SHELL_VERSION, sessionRoles, audit, backupDomains, actionNames, invoke, log, schemaSnapshot, applyCloudConfig, reloadCloudConfigFromDisk, publicCloudConfig, clearAllData, extraSyncDomains, getSyncSchedule, onCredsChanged, dbPath, dataDir, resourcesContent }: any) {
+export type { NetworkContext, NetworkPorts, ResourceContentResult } from "../types/host-ports.js";
+
+export function installNetwork({
+  ctx,
+  state,
+  saveCreds,
+  clock,
+  domains,
+  emit,
+  subscribers,
+  listDomains,
+  SHELL_VERSION,
+  sessionRoles,
+  audit,
+  backupDomains,
+  actionNames,
+  invoke,
+  log,
+  schemaSnapshot,
+  applyCloudConfig,
+  reloadCloudConfigFromDisk,
+  publicCloudConfig,
+  clearAllData,
+  extraSyncDomains,
+  getSyncSchedule,
+  onCredsChanged,
+  dbPath,
+  dataDir,
+  resourcesContent,
+}: NetworkPorts) {
   /**
    * 云端 fetch 封装（带 access token；401 时尝试 refresh 一次）。
    * 第四个参数是超时预算：它保证请求一定有结果，调用方拿到的要么是数据、要么是带原因的异常。
@@ -177,7 +207,7 @@ export function installNetwork({ ctx, state, saveCreds, clock, domains, emit, su
   function syncDomains(): SyncDomain[] {
     // 业务域之后接上宿主自己的伪域（统一配置方案）：它们不是可注册插件，
     // 但同样需要按「域 → 表」参与同步。
-    const extra = typeof extraSyncDomains === "function" ? (extraSyncDomains() as SyncDomain[]) : [];
+    const extra = typeof extraSyncDomains === "function" ? extraSyncDomains() : [];
     return [
       ...[...domains.values()].map((rec) => ({
         id: rec.def.id,
@@ -234,7 +264,7 @@ export function installNetwork({ ctx, state, saveCreds, clock, domains, emit, su
   // 鉴权由业务插件负责（token/HMAC/IP）；宿主只保证默认只监听本机回环。
   ctx.effect?.(
     () =>
-      ctx.webServer?.register(
+      ctx.webServer?.register?.(
         {
           kind: "prefix" as const,
           path: "/workbench/hooks",
@@ -303,7 +333,7 @@ export function installNetwork({ ctx, state, saveCreds, clock, domains, emit, su
   // ── HTTP：/workbench/api/*（同域 cookie 之外的连接门由 host connection.requestRejection 兜底）──
   ctx.effect?.(
     () =>
-      ctx.webServer?.register(
+      ctx.webServer?.register?.(
         {
           kind: "prefix" as const,
           path: "/workbench/api",
@@ -411,11 +441,9 @@ export function installNetwork({ ctx, state, saveCreds, clock, domains, emit, su
                 if (typeof resourcesContent !== "function") return send(503, { ok: false, error: "resources unavailable" });
                 const out = await resourcesContent(Object.fromEntries(url.searchParams), req.headers.range);
                 res.writeHead(out.status, out.headers || {});
-                if (out.body && typeof out.body.pipe === "function") {
-                  out.body.pipe(res);
-                } else {
-                  res.end(out.body ? JSON.stringify(out.body) : "");
-                }
+                const body = out.body as { pipe?: (target: unknown) => unknown } | null | undefined;
+                if (body && typeof body.pipe === "function") body.pipe(res);
+                else res.end(out.body ? JSON.stringify(out.body) : "");
                 return;
               }
               if (p === "/schema" && m === "GET") {

@@ -1,7 +1,13 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.46.0（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.46.1（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.46.1 — 2026-12-15
+
+- 宿主装配层不再传 `any` 大对象：`installNetwork` 的 26 个依赖收成命名接口 `NetworkPorts`，`createActions` 的 13 个依赖收成 `ActionsPorts`，两个工厂各自返回显式接口（`ActionsApi`）而不是匿名对象。此前改一个依赖没人知道谁在用，测试也没法只装一部分依赖。
+- 顺带消掉装配层剩下的 `any`：`index.ts` 的会话控制器、事件队列、action 分发三个晚绑定持有者改用具名端口类型（`SessionControllerPort`、`EventQueue`、`ActionsApi["invoke"]`），DSH 侧只在 `actions/agent-run.ts` 定义最小结构，不 import DSH 类型。
+- 循环审计纳入宿主源码与共享后端：`scripts/audit/audit-cycles.mjs` 从「12 个业务插件」扩到 360 个源文件（12 插件 lib + `packages/addons/lib` + `packages/shell/src`）。共享后端改成只随宿主发布以后，「插件 → 共享后端 → 插件」这类环只有把两侧放进同一张图才看得见。同时修掉两处会把它变成假 PASS 的细节：宿主相对说明符写 `.js` 必须能解析到同名 `.ts`，`import type` 编译后擦除、不计入运行期环。
 
 ## 0.46.0 — 2026-12-15
 

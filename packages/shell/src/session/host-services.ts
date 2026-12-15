@@ -1,3 +1,4 @@
+import type { SessionControllerPort } from "../actions/agent-run.js";
 /**
  * 会话角色相关的宿主服务安装：会话控制器与系统提示段落。
  * 服务是否可用由 DSH 决定，缺服务时只记日志，不阻断宿主启动。
@@ -5,7 +6,8 @@
 export interface HostSessionDeps {
   ctx: any;
   log: (...args: unknown[]) => void;
-  sessionScope: { value: any };
+  /** DSH 会话服务的晚绑定持有者：服务在 installService 之后才拿到。 */
+  sessionScope: { value: SessionControllerPort | null };
   sessionRoles: { prompt(agent: any): string };
 }
 

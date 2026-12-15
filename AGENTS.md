@@ -103,7 +103,7 @@
   「产物要能读：中文必须是原字符」。
 - **注册表不导出共享助手**：`lib/index.js` 与 `lib/<域>.js` 只做注册与再导出，行级 IO、notices、
   幂等写下沉到 `lib/<域>/kernel.js`；跨域复用的后端代码放 `packages/addons/lib/backend/` 并用
-  hooks 接收域差异。改完跑 `pnpm audit:cycles`（0 环）——`tasks.js↔task-query/task-bulk` 那两条
+  hooks 接收域差异。改完跑 `pnpm audit:cycles`（0 环；扫描范围含 12 个插件 lib、共享后端 `packages/addons/lib` 与宿主 `packages/shell/src`）——`tasks.js↔task-query/task-bulk` 那两条
   环就是这么来的。共享后端**只随宿主发布一份**（`dsh-workbench-host/backend/*`，由 `dist:shell`
   拷进宿发包），`stage-release` 只改写插件的相对引用、不再复制副本；新增共享模块必须在发布树里
   实测 `import()`。见 [`08-后端域模块与迁移.md`](docs/AGENTS规范/08-后端域模块与迁移.md)。
@@ -119,6 +119,12 @@
   `loadConfig`/`configState`/`coerceValue`。读取严格度用 `readMode`、越界用 `clamp`、布尔宽容用
   `lenientBool` 表达，别在域里另写一套边界判断（同一个 int 在 13 个域必须得到同一个结果）。
   见 [`08-后端域模块与迁移.md`](docs/AGENTS规范/08-后端域模块与迁移.md)。
+- **宿主装配层用命名端口，不用 `any` 大对象**：`packages/shell/src/index.ts` 往各子系统注入的
+  依赖必须是命名接口（`NetworkPorts`、`ActionsPorts`），字段逐个有类型，可选依赖就地给默认值；
+  工厂返回显式接口（`ActionsApi`、`AutomationEngine`）而不是匿名对象。端口类型定义在消费方，
+  宿主不 import DSH 内部类型；晚绑定持有者（会话控制器、事件队列、action 分发）也要有类型，
+  不许写 `{ value: any }`。`any` 在 `strict` 下不告警，这条只能靠 review 把关。
+  见 [`01-代码风格与目录.md`](docs/AGENTS规范/01-代码风格与目录.md) 的「宿主装配层」。
 - **结构迁移不依赖同步版本号**：`schema_version` 会被云同步写高，拿它门控「补列/建表」必然
   在某台设备上永不执行（保险箱缺 `vault_set_secret.note` 事故）。结构补齐靠 `PRAGMA` 形状探测、
   事务内幂等执行；入站更高版本用 `normalizeIncoming` 收口、只记录不采纳；`migrateV*` 只搬数据。
@@ -174,7 +180,7 @@
 
 | 文档                                                                  | 覆盖内容                                                             | 何时读                             |
 | --------------------------------------------------------------------- | -------------------------------------------------------------------- | ---------------------------------- |
-| [`01-代码风格与目录.md`](docs/AGENTS规范/01-代码风格与目录.md)           | ESLint/格式化、目录分层与纯路径迁移、单文件规模与拆分、测试闸门与断言写法 | 写代码、迁目录、拆文件、改测试前   |
+| [`01-代码风格与目录.md`](docs/AGENTS规范/01-代码风格与目录.md)           | ESLint/格式化、目录分层与纯路径迁移、单文件规模与拆分、宿主装配层端口、测试闸门与断言写法 | 写代码、迁目录、拆文件、改测试前   |
 | [`02-ActionSchema与页面数据.md`](docs/AGENTS规范/02-ActionSchema与页面数据.md) | Action schema 硬规则、改完必跑、文档同步、插件页面自证数据源    | 增删改 action、写插件页面时        |
 | [`03-安装与交付.md`](docs/AGENTS规范/03-安装与交付.md)                   | profile 版本核对、本地重装、桌面端 CLI、测试 profile 验收、避免手工拷一半 | 交付插件、改客户端、准备重启前   |
 | [`UI/README.md`](docs/AGENTS规范/UI/README.md) | UI 十一维索引：布局骨架、主题配色、共享组件、图标按钮、弹层、查询输入、列表展示、窄屏移动端、跨插件插槽、验证排错、窄屏容器选型 | 改布局、样式、图标、主题、写插件视图、加跨插件入口时 |
