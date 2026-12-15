@@ -20,6 +20,8 @@
   var icons = require("./ui/icons.cjs"), ICONS = icons.ICONS, Icon = icons.Icon, tabIcon = icons.tabIcon;
 
   var COPY = require("./ui/copy.cjs");
+  // 文案字典只认插件自己的 COPY：宿主 viewProps 的 t 是 locale 绑定函数，不是字典。
+  var pickCopy = require("./ui/copy-pick.cjs").pick;
   var CSS = require("./ui/styles.cjs");
   var InboxWide = require("./views/inbox.cjs");
   var InboxMid = require("./views/inbox/mid.cjs");
@@ -44,7 +46,7 @@
       return h(Inner, Object.assign({}, p, {
         api: p.api,
         lang: lang,
-        t: p.t || COPY[lang] || COPY.zh,
+        t: pickCopy(lang, p.t),
         Icon: p.Icon || Icon,
       }));
     };

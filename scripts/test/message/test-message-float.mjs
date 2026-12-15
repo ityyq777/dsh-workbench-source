@@ -355,6 +355,8 @@ async function main() {
           } else if (name === "./ui/styles.cjs") mod = "";
           else if (name === "../../lib/inject-styles.cjs") mod = () => {};
           else if (name === "./ui/copy.cjs") mod = { t: (k) => k };
+          // 文案取值桩：withCopy 只用到字典，本用例关心的是浮层启动顺序。
+          else if (name === "./ui/copy-pick.cjs") mod = { pick: () => ({ unreadCount: "{n}", total: "{n}", pageInfo: "{page}" }) };
           else if (name === "./ui/icons.cjs") {
             mod = { ICONS: { "message-square": () => null }, Icon: () => null, tabIcon: () => () => null };
           } else if (name.startsWith("./views/")) mod = () => () => null; // 窄屏 v2 后视图拆成多档壳，入口只 require 组件，测试里统一打桩

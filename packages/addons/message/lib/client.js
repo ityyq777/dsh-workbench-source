@@ -1327,6 +1327,23 @@ var require_copy = __commonJS({
   }
 });
 
+// packages/addons/message/client/ui/copy-pick.cjs
+var require_copy_pick = __commonJS({
+  "packages/addons/message/client/ui/copy-pick.cjs"(exports2, module2) {
+    "use strict";
+    var COPY = require_copy();
+    function isDict(value) {
+      if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+      return typeof value.unreadCount === "string" && typeof value.total === "string" && typeof value.pageInfo === "string";
+    }
+    function pick(lang, candidate) {
+      var dict = COPY[lang === "en" ? "en" : "zh"] || COPY.zh;
+      return isDict(candidate) ? candidate : dict;
+    }
+    module2.exports = { pick, isDict };
+  }
+});
+
 // wb-shared:switch
 var require_switch = __commonJS({
   "wb-shared:switch"(exports2, module2) {
@@ -1944,7 +1961,7 @@ var require_store = __commonJS({
       var st = storeFor(props.api);
       var lang = props.lang === "en" ? "en" : "zh";
       st.lang = lang;
-      st.t = props.t || st.t || {};
+      st.t = require_copy_pick().pick(lang, props.t);
       st.pageSize = Number(props.pageSize) || st.pageSize;
       var tick = React.useState(0)[1];
       React.useEffect(function() {
@@ -2899,7 +2916,7 @@ var require_inbox = __commonJS({
             m.actions.setText(event.target.value);
           }
         }),
-        h("span", { className: "wbm-sumbox", key: "sum" }, t.unreadCount.replace("{n}", String(m.unread)) + " · " + t.total.replace("{n}", String(m.total))),
+        h("span", { className: "wbm-sumbox", key: "sum" }, P.fmt(t.unreadCount, { n: m.unread }) + " · " + P.fmt(t.total, { n: m.total })),
         h("span", { className: "wbm-grow", key: "grow" }),
         m.selecting ? h(P.Btn, { key: "selnone", onClick: function() {
           m.actions.setSelecting(false);
@@ -2946,7 +2963,7 @@ var require_inbox = __commonJS({
             m.actions.load(m.st.page - 1, false);
           }
         }, t.prev),
-        h("span", { className: "wbm-pageinfo", key: "info" }, t.pageInfo.replace("{page}", String(m.st.page)).replace("{pages}", String(pages))),
+        h("span", { className: "wbm-pageinfo", key: "info" }, P.fmt(t.pageInfo, { page: m.st.page, pages })),
         h(P.Btn, {
           key: "next",
           disabled: m.st.page >= pages,
@@ -3209,7 +3226,7 @@ var require_store2 = __commonJS({
       React.useEffect(function() {
         store.ensure();
       }, [api]);
-      var t = props.t || {};
+      var t = require_copy_pick().pick(props.lang === "en" ? "en" : "zh", props.t);
       return {
         h: React.createElement,
         React,
@@ -4674,6 +4691,7 @@ var require_inject_styles = __commonJS({
   var h = React.createElement;
   var icons = require_icons2(), ICONS = icons.ICONS, Icon2 = icons.Icon, tabIcon = icons.tabIcon;
   var COPY = require_copy();
+  var pickCopy = require_copy_pick().pick;
   var CSS = require_styles();
   var InboxWide = require_inbox();
   var InboxMid = require_mid();
@@ -4695,7 +4713,7 @@ var require_inject_styles = __commonJS({
       return h(Inner, Object.assign({}, p, {
         api: p.api,
         lang,
-        t: p.t || COPY[lang] || COPY.zh,
+        t: pickCopy(lang, p.t),
         Icon: p.Icon || Icon2
       }));
     };
@@ -4715,7 +4733,7 @@ var require_inject_styles = __commonJS({
   ensureStyles();
   host.registerAddon({
     id: "wb-addon-message",
-    version: "0.7.0",
+    version: "0.7.1",
     icon: ICONS["message-square"],
     views: [
       {

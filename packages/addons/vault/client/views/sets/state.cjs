@@ -41,9 +41,10 @@ function init() {
     page: 1,
     msg: "",
     busy: false,
-    draft: null, // { id?, name, description, secretIds, prevSecretIds, notes }
+    draft: null, // { id?, name, description, secretIds, prevSecretIds, notes, groupIds, prevGroupIds }
     del: null, // { set } 删除确认
     pickQ: "", // 弹窗第二步的凭据搜索词
+    groupPickQ: "", // 弹窗第三步的凭据集组搜索词
     groupFilter: "", // 中档左栏的凭据集组筛选（空串 = 全部）
     guard: null, // 上一次壳记下的守卫快照
   };
@@ -182,12 +183,21 @@ function useModel(props, tier) {
   }
 
   function startCreate() {
-    set({ draft: { name: "", description: "", secretIds: [], prevSecretIds: [], notes: {} }, pickQ: "", msg: "" });
+    set({
+      draft: { name: "", description: "", secretIds: [], prevSecretIds: [], notes: {}, groupIds: [], prevGroupIds: [] },
+      pickQ: "",
+      groupPickQ: "",
+      msg: "",
+    });
   }
 
   function startEdit(setRow) {
     // 已挂凭据回填到草稿：编辑面板既是唯一入口，就得先显示现状，否则「取消已选」无从操作。
-    var current = now().detail.setId === setRow.id ? now().detail.secrets : [];
+    var detail = now().detail;
+    var matched = detail.setId === setRow.id;
+    var current = matched ? detail.secrets : [];
+    // 挂靠组同样回填：第三步是唯一入口，不回填就等于每次编辑都静默清空挂靠。
+    var groupIds = matched ? (detail.groups || []).slice() : [];
     var ids = current.map(function (s) { return s.id; });
     var notes = {};
     current.forEach(function (s) { if (s.note) notes[s.id] = s.note; });
@@ -199,8 +209,11 @@ function useModel(props, tier) {
         secretIds: ids,
         prevSecretIds: ids.slice(),
         notes: notes,
+        groupIds: groupIds,
+        prevGroupIds: groupIds.slice(),
       },
       pickQ: "",
+      groupPickQ: "",
       msg: "",
     });
   }
@@ -227,7 +240,10 @@ function useModel(props, tier) {
     var req = d.id
       ? C.call(api, "vault.setUpdate", Object.assign({ id: d.id }, body))
       : C.call(api, "vault.setCreate", body);
-    req.then(function () {
+    var createdId = "";
+    req.then(function (res) {
+      // 新建时后端把新凭据集原样回传（含 id），第三步的挂靠要用它；编辑时用草稿里的 id。
+      if (!d.id) createdId = res && res.id ? String(res.id) : "";
       // setUpdate 只负责「挂上」，被取消勾选的要在保存后逐个摘除：同一个写操作集中在这里，
       // 详情页不再提供「移出」按钮，能力本身（vault.setDetachSecret）保持不动。
       var removed = (d.prevSecretIds || []).filter(function (id) { return next.indexOf(id) < 0; });
@@ -237,6 +253,28 @@ function useModel(props, tier) {
       });
       return Promise.all(jobs).catch(function (e) {
         set({ msg: "凭据集已保存，但有凭据没能移出：" + C.errText(e) });
+      });
+    }).then(function () {
+      // 第三步的挂靠关系：setCreate/setUpdate 都不收组，保存后按差集补挂/摘除。
+      // 新建时用返回体里的 id；拿不到 id 就跳过并在提示里说清楚，不猜一个 id 去写库。
+      var wanted = d.groupIds || [];
+      var before = d.prevGroupIds || [];
+      console.error("DBG save", JSON.stringify({ id: d.id, wanted: wanted, before: before }));
+      var added = wanted.filter(function (id) { return before.indexOf(id) < 0; });
+      var dropped = before.filter(function (id) { return wanted.indexOf(id) < 0; });
+      if (!added.length && !dropped.length) return null;
+      var setId = d.id || createdId;
+      if (!setId) {
+        set({ msg: "凭据集已保存，但没有拿到 id，挂靠凭据集组未写入，请编辑后再试一次" });
+        return null;
+      }
+      var jobs = added.map(function (groupId) {
+        return C.call(api, "vault.groupAttachSet", { groupId: groupId, setId: setId });
+      }).concat(dropped.map(function (groupId) {
+        return C.call(api, "vault.groupDetachSet", { groupId: groupId, setId: setId });
+      }));
+      return Promise.all(jobs).catch(function (e) {
+        set({ msg: "凭据集已保存，但挂靠凭据集组没有全部写入：" + C.errText(e) });
       });
     }).then(function () {
       set({ busy: false, draft: null });
@@ -262,23 +300,10 @@ function useModel(props, tier) {
     });
   }
 
-  function toggleGroup(groupId, on) {
-    var active = now().active;
-    if (!active) return;
-    set({ busy: true, msg: "" });
-    var action = on ? "vault.groupAttachSet" : "vault.groupDetachSet";
-    C.call(api, action, { groupId: groupId, setId: active.id }).then(function () {
-      set({ busy: false });
-      openSet(active);
-      load();
-    }).catch(function (e) {
-      set({ busy: false, msg: C.errText(e) });
-    });
-  }
-
   function setQ(v) { set({ q: v, page: 1 }); }
   function setPage(v) { set({ page: v }); }
   function setPickQ(v) { set({ pickQ: v }); }
+  function setGroupPickQ(v) { set({ groupPickQ: v }); }
   function setDel(v) { set({ del: v }); }
 
   // 换档重挂载：凭据集四档的详情都长在正文里（宽档右栏、中档第三栏、两栏档右栏、窄档整屏），
@@ -331,10 +356,10 @@ function useModel(props, tier) {
     saveDraft: saveDraft,
     removeSet: removeSet,
     confirmRemoveSet: confirmRemoveSet,
-    toggleGroup: toggleGroup,
     setQ: setQ,
     setPage: setPage,
     setPickQ: setPickQ,
+    setGroupPickQ: setGroupPickQ,
     clearActive: clearActive,
     setGroupFilter: setGroupFilter,
     groups: snap.groups || [],

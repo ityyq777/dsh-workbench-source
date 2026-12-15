@@ -1676,6 +1676,22 @@ var require_staged_dialog = __commonJS({
   }
 });
 
+// wb-shared:overlay
+var require_overlay = __commonJS({
+  "wb-shared:overlay"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：overlay 无法加载");
+    if (t.version !== 3) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "overlay")) {
+      throw new Error("[wb-shared] 宿主共享表缺少模块 overlay，表版本 " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["overlay"];
+  }
+});
+
 // wb-shared:vault-lock
 var require_vault_lock = __commonJS({
   "wb-shared:vault-lock"(exports2, module2) {
@@ -2150,6 +2166,36 @@ var require_styles = __commonJS({
       ".wbv-modal-body{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto}",
       ".wbv-modal-foot{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;padding-top:2px}",
       ".wbv-modal-foot .wbv-grow{flex:1 1 auto}",
+      /* ---------- 窄档弹层 ---------- */
+      // 窄档的弹窗形态不在这里改：新建/编辑凭据集给 FormDialog 传 sheet，由 overlay.cjs 的
+      // .wbov-sheet 铺满可用高度（壳内按宽度属性改列数/方向/折行会被 audit-display-variants 判红）。
+      // 这里只留一处像素级微调：不让弹窗里再套一个 220px 的小滚动区。
+      ":where([data-wb-lt600]) .wbv-modal-body .wbck-list{max-height:none}",
+      // sheet 形态的分区内边距与底栏分隔线，和工资/任务的分步弹窗同一口径：壳铺满整屏、
+      // 内容区各段自己留 16px，底栏贴底并带一条分隔线。这些规则都挂在 .wbov-sheet 类上，
+      // 由壳按结构传 props.sheet 决定，不看宽度。
+      ".wbv-modal.is-sheet{align-items:stretch;justify-content:stretch;padding:0;background:var(--wb-card);backdrop-filter:none;-webkit-backdrop-filter:none}",
+      ".wbv-modal-box.wbov-sheet.wbov-sheet{width:100%;max-width:none;max-height:none;height:100%;gap:0;padding:0;border:0;border-radius:0;box-shadow:none;padding-bottom:0}",
+      ".wbv-modal-box.wbov-sheet:focus-visible{outline:none}",
+      ".wbv-modal-box.wbov-sheet .wbv-modal-head{padding:12px 16px 4px}",
+      ".wbv-modal-box.wbov-sheet .wbv-modal-body{gap:10px;padding:4px 0 0}",
+      // 步骤条在窄档只给当前步写标题，其余只留序号：三段中文标题并排会在 375 档把第三段截掉，
+      // 折行又会把表单往下推。序号 + 底栏「2 / 3」已经能说清进度，点击跳步仍按整颗胶囊命中。
+      ".wbv-modal-box.wbov-sheet .wbctl-steps{padding:0 12px}",
+      ".wbv-modal-box.wbov-sheet .wbctl-step-list{flex-wrap:nowrap;gap:6px;margin:8px 0 2px}",
+      ".wbv-modal-box.wbov-sheet .wbctl-step-item{flex:0 0 auto}",
+      ".wbv-modal-box.wbov-sheet .wbctl-step{padding:6px 9px;font-size:11.5px;gap:5px}",
+      ".wbv-modal-box.wbov-sheet .wbctl-step-label{white-space:nowrap}",
+      ".wbv-modal-box.wbov-sheet .wbctl-step:not([data-state=current]) .wbctl-step-label{display:none}",
+      ".wbv-modal-box.wbov-sheet .wbctl-dialog-body{padding:4px 16px 12px;flex:1 1 auto}",
+      ".wbv-modal-box.wbov-sheet .wbctl-dialog-foot{padding:10px 16px;border-top:1px solid var(--wb-line);background:var(--wb-card)}",
+      ".wbv-step-groups,.wbv-step-secrets{display:flex;flex-direction:column;gap:8px;min-height:0}",
+      ".wbv-step-groups>p,.wbv-step-secrets>p{margin:0;font-size:12px;line-height:1.5}",
+      ".wbv-note-block{margin-top:2px}",
+      // 清单占满整屏剩下的高度：短列表时留白落在清单里，不再是「上面挤一坨、下面一大片空」。
+      ".wbv-modal-box.wbov-sheet .wbv-step-secrets,.wbv-modal-box.wbov-sheet .wbv-step-groups{flex:1 1 auto;min-height:0}",
+      ".wbv-modal-box.wbov-sheet .wbv-step-secrets>.wbck,.wbv-modal-box.wbov-sheet .wbv-step-groups>.wbck{flex:1 1 auto;min-height:0}",
+      ".wbv-modal-box.wbov-sheet .wbv-modal-body .wbck-list{flex:1 1 auto;max-height:none}",
       /* ---------- 分栏、列表、标签 ---------- */
       // 单屏滚动叶子：页头与工具条固定，只有 .wbv-body 滚。宽档两栏时左右各一个叶子。
       // 只给读屏和单测看的文本：视觉隐藏但仍参与可读名称。
@@ -2229,6 +2275,8 @@ var require_styles = __commonJS({
       ".wbv-chips{display:flex;align-items:center;gap:6px;flex-wrap:wrap}",
       ".wbv-chip{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border:1px solid var(--wb-border);border-radius:999px;background:var(--wb-surface);font-size:11px;line-height:1.6;max-width:100%}",
       ".wbv-chip>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      // 详情里的挂靠组是只读回显：没有勾选态、没有指针光标，别让用户以为能点。
+      ".wbv-chip-ro{cursor:default;color:var(--wb-muted)}",
       ".wbv-pill{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:999px;font-size:11px;line-height:1.7;background:color-mix(in srgb,var(--wb-muted) 14%,transparent);color:inherit;white-space:nowrap}",
       ".wbv-pill>svg{flex:none}",
       ".wbv-pill-text{min-width:0}",
@@ -2367,7 +2415,13 @@ var require_styles = __commonJS({
       ".wbv-set-section>summary .wbfold-meta{min-width:0;overflow:hidden}",
       // 组里只有一个凭据集时没有折叠头，那一行自己成段。
       ".wbv-sec-single{min-width:0}"
-    ].concat(require_stepper().styles, require_staged_dialog().styles).concat(require_vault_lock().create({ prefix: "wbv" }).styles()).concat(require_filter_checklist_styles(), require_list_pager().styles).concat(require_client_base_styles().secretFieldStyles, require_icon_label2().styles, require_switch().styles, require_panel_host().styles, require_section_fold().css, require_sticky_bar().styles, require_quick_menu().styles);
+    ].concat(
+      require_stepper().styles,
+      require_staged_dialog().styles,
+      // 窄档 sheet 形态来自共享 overlay：插件侧皮肤（.wbv-modal-box / .wbctl-dialog）会按宽度
+      // 或最大高度把它改回去，所以这份样式必须排在它们之后，且它自己用双类抬权重。
+      require_overlay().sheetStyles
+    ).concat(require_vault_lock().create({ prefix: "wbv" }).styles()).concat(require_filter_checklist_styles(), require_list_pager().styles).concat(require_client_base_styles().secretFieldStyles, require_icon_label2().styles, require_switch().styles, require_panel_host().styles, require_section_fold().css, require_sticky_bar().styles, require_quick_menu().styles);
   }
 });
 
@@ -2676,22 +2730,6 @@ var require_page = __commonJS({
       },
       Textarea: control("textarea")
     };
-  }
-});
-
-// wb-shared:overlay
-var require_overlay = __commonJS({
-  "wb-shared:overlay"(exports2, module2) {
-    var t = window.__WB_SHARED__;
-    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：overlay 无法加载");
-    if (t.version !== 3) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v3，宿主是 v" + t.version);
-    }
-    if (!Object.prototype.hasOwnProperty.call(t.modules, "overlay")) {
-      throw new Error("[wb-shared] 宿主共享表缺少模块 overlay，表版本 " + (t.version || "?"));
-    }
-    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
-    module2.exports = t.modules["overlay"];
   }
 });
 
@@ -7544,27 +7582,31 @@ var require_parts3 = __commonJS({
           h(Icon2, { name: "folder-tree", size: "card", "aria-hidden": true }),
           "挂靠凭据集组"
         ),
-        h(
-          "div",
-          { className: "wbv-chips" },
-          (M.snap.groups || []).length === 0 ? h("span", { className: "wbv-muted" }, "还没有凭据集组。") : (M.snap.groups || []).map(function(grp) {
-            var on = (detail.groups || []).indexOf(grp.id) >= 0;
-            return h(
-              "label",
-              { key: grp.id, className: "wbv-chip", style: { cursor: "pointer" } },
-              h("input", {
-                type: "checkbox",
-                checked: on,
-                disabled: M.snap.busy,
-                onChange: function(e) {
-                  M.toggleGroup(grp.id, e.target.checked);
-                }
-              }),
-              h("span", null, grp.name)
-            );
-          })
-        )
+        // 预览只读：挂靠关系属于编辑态，勾选入口统一收进「编辑」面板的第三步，
+        // 详情页只回答「现在挂在哪些组下」，避免在阅读态顺手改库。
+        renderGroupChips(M, detail.groups || [])
       );
+    }
+    function renderGroupChips(M, ids) {
+      var h = M.h;
+      var groups = M.snap.groups || [];
+      if (!ids.length) {
+        return h(
+          "div",
+          { className: "wbv-muted" },
+          groups.length === 0 ? "还没有凭据集组。" : "未挂靠任何凭据集组，点「编辑」在第三步里挂靠。"
+        );
+      }
+      return h("div", { className: "wbv-chips" }, ids.map(function(id) {
+        var hit = groups.filter(function(grp) {
+          return grp.id === id;
+        })[0];
+        return h(
+          "span",
+          { key: id, className: "wbv-chip wbv-chip-ro", title: hit ? hit.name : id },
+          h("span", null, hit ? hit.name : id)
+        );
+      }));
     }
     function renderDetailFoot(M) {
       var h = M.h;
@@ -7606,6 +7648,9 @@ var require_parts3 = __commonJS({
         titleId: "wbv-set-form-title",
         icon: draft.id ? "pencil" : "plus",
         bodyClassName: "wbv-modal-body",
+        // 窄档把三步表单铺成整屏 sheet：390 档的居中小弹窗只剩一条缝，字段与步骤条都被压扁。
+        // 形态交给共享 overlay 的 sheet（.wbov-sheet），不在插件样式里按宽度改结构。
+        sheet: M.tier === "narrow",
         steps: [
           {
             key: "basic",
@@ -7679,14 +7724,45 @@ var require_parts3 = __commonJS({
               }
               return hh(
                 "div",
-                { className: "wbctl-form" },
+                { className: "wbv-step-secrets" },
                 hh(
+                  "p",
+                  { className: "wbv-muted" },
+                  "勾选要放进本凭据集的凭据；可跳过，保存后也能再关联。"
+                ),
+                hh(FilterChecklist, {
+                  items: rows.map(function(sec) {
+                    return { id: sec.id, name: sec.name, meta: K.KIND_LABEL[sec.kind] || sec.kind };
+                  }),
+                  selected: draft.secretIds || [],
+                  onToggle: toggleSecret,
+                  query: M.snap.pickQ,
+                  onQuery: function(v) {
+                    M.setPickQ(v);
+                  },
+                  title: "保险箱里的凭据",
+                  total: (M.snap.secrets || []).length,
+                  selectedText: "已选",
+                  clearText: "清空",
+                  onClear: function() {
+                    if (M.snap.busy) return;
+                    patch({ secretIds: [] });
+                  },
+                  searchPlaceholder: "搜索凭据名或类型",
+                  emptyText: "保险箱还没有凭据，先去凭据页新建一条",
+                  noMatchText: "没有匹配的凭据",
+                  noMoreText: "",
+                  loadingText: "读取中…",
+                  disabled: M.snap.busy,
+                  autoFocus: false
+                }),
+                picked.length ? hh(
                   "div",
-                  { className: "full" },
-                  picked.length ? hh(C.Field, {
+                  { className: "wbv-note-block" },
+                  hh(C.Field, {
                     h: hh,
                     label: "本凭据集的备注",
-                    hint: "可选：每行只作用于「这条凭据 + 这个凭据集」，不影响凭据本体的备注"
+                    hint: "可选：只写在「这条凭据 + 本凭据集」的关联上"
                   }, picked.map(function(item) {
                     return hh(
                       "div",
@@ -7703,37 +7779,79 @@ var require_parts3 = __commonJS({
                         }
                       })
                     );
-                  })) : null,
-                  hh(
-                    C.Field,
-                    { h: hh, label: "凭据", hint: "上面直接搜、下面直接勾；空凭据集也能保存，稍后再挂" },
-                    hh(FilterChecklist, {
-                      items: rows.map(function(sec) {
-                        return { id: sec.id, name: sec.name, meta: K.KIND_LABEL[sec.kind] || sec.kind };
-                      }),
-                      selected: draft.secretIds || [],
-                      onToggle: toggleSecret,
-                      query: M.snap.pickQ,
-                      onQuery: function(v) {
-                        M.setPickQ(v);
-                      },
-                      title: "保险箱里的凭据",
-                      total: (M.snap.secrets || []).length,
-                      selectedText: "已选",
-                      clearText: "清空",
-                      onClear: function() {
-                        if (M.snap.busy) return;
-                        patch({ secretIds: [] });
-                      },
-                      searchPlaceholder: "搜索凭据名或类型",
-                      emptyText: "保险箱还没有凭据，先去凭据页新建一条",
-                      noMatchText: "没有匹配的凭据",
-                      loadingText: "读取中…",
-                      disabled: M.snap.busy,
-                      autoFocus: false
-                    })
-                  )
-                )
+                  }))
+                ) : null
+              );
+            },
+            validate: function() {
+              return "";
+            }
+          },
+          {
+            key: "groups",
+            label: "挂靠凭据集组",
+            hint: "可跳过；决定组内能看到的凭据",
+            optional: true,
+            render: function(hh) {
+              var groups = M.snap.groups || [];
+              var picked = draft.groupIds || [];
+              function toggleGroup(id) {
+                var ids = picked.slice();
+                var at = ids.indexOf(id);
+                if (at >= 0) ids.splice(at, 1);
+                else ids.push(id);
+                patch({ groupIds: ids });
+              }
+              if (!groups.length) {
+                return hh(
+                  "div",
+                  { className: "wbv-muted" },
+                  "还没有凭据集组。可以先保存凭据集，之后到「凭据集组」页把它挂进去。"
+                );
+              }
+              var gq = (M.snap.groupPickQ || "").trim().toLowerCase();
+              var hits = groups.filter(function(grp) {
+                if (!gq) return true;
+                return (grp.name || "").toLowerCase().indexOf(gq) >= 0 || (grp.description || "").toLowerCase().indexOf(gq) >= 0;
+              });
+              return hh(
+                "div",
+                { className: "wbv-step-groups" },
+                hh(
+                  "p",
+                  { className: "wbv-muted" },
+                  "可跳过。挂靠后该组内能看到本凭据集的凭据；要新建组请到「凭据集组」页。"
+                ),
+                hh(FilterChecklist, {
+                  items: hits.map(function(grp) {
+                    return {
+                      id: grp.id,
+                      name: grp.name,
+                      meta: typeof grp.setCount === "number" ? grp.setCount + " 个凭据集" : ""
+                    };
+                  }),
+                  selected: picked,
+                  onToggle: toggleGroup,
+                  query: M.snap.groupPickQ,
+                  onQuery: function(v) {
+                    M.setGroupPickQ(v);
+                  },
+                  title: "凭据集组",
+                  total: groups.length,
+                  selectedText: "已选",
+                  clearText: "清空",
+                  onClear: function() {
+                    if (M.snap.busy) return;
+                    patch({ groupIds: [] });
+                  },
+                  searchPlaceholder: "搜索凭据集组名",
+                  emptyText: "还没有凭据集组",
+                  noMatchText: "没有匹配的凭据集组",
+                  noMoreText: "",
+                  loadingText: "读取中…",
+                  disabled: M.snap.busy,
+                  autoFocus: false
+                })
               );
             },
             validate: function() {
@@ -7844,11 +7962,13 @@ var require_state3 = __commonJS({
         msg: "",
         busy: false,
         draft: null,
-        // { id?, name, description, secretIds, prevSecretIds, notes }
+        // { id?, name, description, secretIds, prevSecretIds, notes, groupIds, prevGroupIds }
         del: null,
         // { set } 删除确认
         pickQ: "",
         // 弹窗第二步的凭据搜索词
+        groupPickQ: "",
+        // 弹窗第三步的凭据集组搜索词
         groupFilter: "",
         // 中档左栏的凭据集组筛选（空串 = 全部）
         guard: null
@@ -7980,10 +8100,18 @@ var require_state3 = __commonJS({
         });
       }
       function startCreate() {
-        set({ draft: { name: "", description: "", secretIds: [], prevSecretIds: [], notes: {} }, pickQ: "", msg: "" });
+        set({
+          draft: { name: "", description: "", secretIds: [], prevSecretIds: [], notes: {}, groupIds: [], prevGroupIds: [] },
+          pickQ: "",
+          groupPickQ: "",
+          msg: ""
+        });
       }
       function startEdit(setRow) {
-        var current = now().detail.setId === setRow.id ? now().detail.secrets : [];
+        var detail = now().detail;
+        var matched = detail.setId === setRow.id;
+        var current = matched ? detail.secrets : [];
+        var groupIds = matched ? (detail.groups || []).slice() : [];
         var ids = current.map(function(s) {
           return s.id;
         });
@@ -7998,9 +8126,12 @@ var require_state3 = __commonJS({
             description: setRow.description || "",
             secretIds: ids,
             prevSecretIds: ids.slice(),
-            notes
+            notes,
+            groupIds,
+            prevGroupIds: groupIds.slice()
           },
           pickQ: "",
+          groupPickQ: "",
           msg: ""
         });
       }
@@ -8026,7 +8157,9 @@ var require_state3 = __commonJS({
         var body = { name: String(d.name).trim(), description: d.description || "" };
         if (secrets.length) body.secrets = secrets;
         var req = d.id ? C.call(api, "vault.setUpdate", Object.assign({ id: d.id }, body)) : C.call(api, "vault.setCreate", body);
-        req.then(function() {
+        var createdId = "";
+        req.then(function(res) {
+          if (!d.id) createdId = res && res.id ? String(res.id) : "";
           var removed = (d.prevSecretIds || []).filter(function(id) {
             return next.indexOf(id) < 0;
           });
@@ -8036,6 +8169,30 @@ var require_state3 = __commonJS({
           });
           return Promise.all(jobs).catch(function(e) {
             set({ msg: "凭据集已保存，但有凭据没能移出：" + C.errText(e) });
+          });
+        }).then(function() {
+          var wanted = d.groupIds || [];
+          var before = d.prevGroupIds || [];
+          console.error("DBG save", JSON.stringify({ id: d.id, wanted, before }));
+          var added = wanted.filter(function(id) {
+            return before.indexOf(id) < 0;
+          });
+          var dropped = before.filter(function(id) {
+            return wanted.indexOf(id) < 0;
+          });
+          if (!added.length && !dropped.length) return null;
+          var setId = d.id || createdId;
+          if (!setId) {
+            set({ msg: "凭据集已保存，但没有拿到 id，挂靠凭据集组未写入，请编辑后再试一次" });
+            return null;
+          }
+          var jobs = added.map(function(groupId) {
+            return C.call(api, "vault.groupAttachSet", { groupId, setId });
+          }).concat(dropped.map(function(groupId) {
+            return C.call(api, "vault.groupDetachSet", { groupId, setId });
+          }));
+          return Promise.all(jobs).catch(function(e) {
+            set({ msg: "凭据集已保存，但挂靠凭据集组没有全部写入：" + C.errText(e) });
           });
         }).then(function() {
           set({ busy: false, draft: null });
@@ -8059,19 +8216,6 @@ var require_state3 = __commonJS({
           set({ busy: false, msg: C.errText(e) });
         });
       }
-      function toggleGroup(groupId, on) {
-        var active = now().active;
-        if (!active) return;
-        set({ busy: true, msg: "" });
-        var action = on ? "vault.groupAttachSet" : "vault.groupDetachSet";
-        C.call(api, action, { groupId, setId: active.id }).then(function() {
-          set({ busy: false });
-          openSet(active);
-          load();
-        }).catch(function(e) {
-          set({ busy: false, msg: C.errText(e) });
-        });
-      }
       function setQ(v) {
         set({ q: v, page: 1 });
       }
@@ -8080,6 +8224,9 @@ var require_state3 = __commonJS({
       }
       function setPickQ(v) {
         set({ pickQ: v });
+      }
+      function setGroupPickQ(v) {
+        set({ groupPickQ: v });
       }
       function setDel(v) {
         set({ del: v });
@@ -8130,10 +8277,10 @@ var require_state3 = __commonJS({
         saveDraft,
         removeSet,
         confirmRemoveSet,
-        toggleGroup,
         setQ,
         setPage,
         setPickQ,
+        setGroupPickQ,
         clearActive,
         setGroupFilter,
         groups: snap.groups || [],
@@ -9938,7 +10085,7 @@ var GLYPHS = ICONSET.ICONS;
   var ConfigView = withProps(require_config(), "设置");
   host.registerAddon({
     id: "wb-addon-vault",
-    version: "0.11.2",
+    version: "0.11.3",
     icon: GLYPHS["shield-check"],
     slots: [{ slot: "item.actions", id: "vault.bind-site-groups", order: 90, component: slotBindSiteGroups }],
     views: [

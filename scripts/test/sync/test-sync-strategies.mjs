@@ -12,6 +12,7 @@ import {
   strategyIdOf,
 } from "../../../packages/shell/lib/sync/sync.js";
 import { emptyDelta } from "../../../packages/shell/lib/sync/sync-delta.js";
+import { reconcileResourceTree } from "../../../packages/shell/lib/resources/sync.js";
 import { createFakeCloud } from "../../shared/sync-fake-cloud.mjs";
 
 /** 每张测试表都给同一套列：id/name/parent_id/sort/updated_at/deleted_at/rev。 */
@@ -221,4 +222,132 @@ function emptyDeltaOutcome() {
   assert.deepEqual(engine.progress.tables.map((t) => t.strategy), ["probe", "row", "whole", "probe"]);
 }
 
-console.log("SYNC STRATEGIES TEST PASS：默认行级、整体策略、未知策略报错、旧 mode 兼容与只提示一次、自定义第三策略、逐表执行顺序");
+// 7) 整体策略：reconcile 返回裸数组（历史事故形状）必须整表失败，且不得写本机、不得推云端
+{
+  const cloud = createFakeCloud();
+  const db = hostDb(["node"]);
+  insert(db, "node", { id: "n1", name: "本机独有", sort: 1, updated_at: 1000 });
+  cloud.put("node", { id: "n2", name: "云端独有", sort: 2, updated_at: 2000, deleted_at: null, rev: 1 });
+  // 曾经的写法：把合并结果当裸数组返回，引擎静默回退本机行，云端就被覆盖成「本机有什么」。
+  const engine = engineFor(
+    db, cloud,
+    [{ name: "node", strategy: "whole", reconcile: (remoteRows, localRows) => [...localRows] }],
+    ["node"],
+  );
+  const report = await engine.run();
+  assert.equal(report.ok, false, "形状不符契约应让整轮失败，实际成功");
+  assert.match(report.error, /不符合 \{ rows: SyncRow\[\] \} 契约/, "错误要指明契约与实际形状，实际 " + report.error);
+  assert.ok(cloud.row("node", "n2"), "形状错时云端不得被整表覆盖，云端独有的行必须还在");
+  assert.equal(cloud.count("node"), 1, "形状错时不得向云端整表推送");
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM node").get().n, 1, "形状错时不得覆盖本机整表");
+}
+
+/**
+ * 资源表整表同步的收敛回归：两台设备来回同步不能把对方新增的行删掉。
+ *
+ * 事故现场：`reconcileResourceTree` 返回裸数组，整表策略 `Array.isArray(result?.rows)` 判否后
+ * 静默回退本机行，再 `replaceRows` + `transport.full` 把「本机原来有什么」整表推上云端——
+ * 另一台设备新增的行在云端被 DELETE 掉，手机端同步后消失。
+ *
+ * 这里直接跑真引擎与真 reconcile（不是替身），覆盖形状契约、双设备往返、删除墓碑下发。
+ */
+const RESOURCE_DDL =
+  "CREATE TABLE resource(id TEXT PRIMARY KEY, name TEXT NOT NULL DEFAULT '', name_key TEXT NOT NULL DEFAULT '', " +
+  "kind TEXT NOT NULL DEFAULT 'file', parent_id TEXT NOT NULL DEFAULT '0', path TEXT NOT NULL DEFAULT '/', " +
+  "depth INTEGER NOT NULL DEFAULT 0, sort INTEGER NOT NULL DEFAULT 0, rev INTEGER NOT NULL DEFAULT 1, " +
+  "updated_at INTEGER NOT NULL DEFAULT 0, deleted_at INTEGER)";
+
+function resourceDb() {
+  const db = new DatabaseSync(":memory:");
+  db.exec(SCHEMA_SQL);
+  db.exec(RESOURCE_DDL);
+  return db;
+}
+
+function resourceEngine(db, cloud, deviceId) {
+  return new SyncEngine({
+    db,
+    domains: [{
+      id: "resources",
+      tables: [{ name: "resource", persistence: "persistent" }],
+      sync: { tables: [{ name: "resource", strategy: "whole", reconcile: reconcileResourceTree }] },
+    }],
+    transport: cloud.transport,
+    clock: new SyncClock(),
+    userId: "owner",
+    deviceId,
+    epoch: "client-epoch-1",
+  });
+}
+
+// 8) 资源表 reconcile 的形状契约：必须返回 { rows }，不能是裸数组
+{
+  const out = reconcileResourceTree(
+    [{ id: "r1", name: "远端", name_key: "远端", kind: "file", parent_id: "0", sort: 0, rev: 1, updated_at: 1000 }],
+    [],
+  );
+  assert.equal(Array.isArray(out), false, "reconcile 不能返回裸数组（整表策略会静默回退本机行）");
+  assert.ok(Array.isArray(out.rows), "reconcile 必须返回 { rows: [] }");
+  assert.equal(out.rows[0].id, "r1");
+  assert.equal(out.rows[0].path, "/r1/", "归一化要重算 path");
+}
+
+// 9) A 新增两行 → 云端两行；B 空库同步后云端不丢、本机补齐并重算树
+{
+  const cloud = createFakeCloud();
+  const dbA = resourceDb();
+  insert(dbA, "resource", { id: "dir1", name: "资料", name_key: "资料", kind: "dir", parent_id: "0", sort: 0, updated_at: 1000 });
+  insert(dbA, "resource", { id: "file1", name: "报告.txt", name_key: "报告.txt", kind: "file", parent_id: "dir1", sort: 0, updated_at: 1100 });
+
+  const reportA = await resourceEngine(dbA, cloud, "dev-a").run();
+  assert.equal(reportA.ok, true, "A 首次整表同步应成功：" + (reportA.error ?? ""));
+  assert.equal(cloud.count("resource"), 2, "A 的两行都应推上云端");
+
+  // B 是空库：曾经的 bug 会在这里把云端覆盖成空表/仅本机行，A 的数据就此消失。
+  const dbB = resourceDb();
+  const reportB = await resourceEngine(dbB, cloud, "dev-b").run();
+  assert.equal(reportB.ok, true, "B 首次同步应成功：" + (reportB.error ?? ""));
+  assert.equal(cloud.count("resource"), 2, "B 同步后云端必须仍是两行，不能被整表覆盖成空");
+  assert.equal(dbB.prepare("SELECT COUNT(*) AS n FROM resource").get().n, 2, "B 应拉下两行");
+  const fileB = dbB.prepare("SELECT parent_id, path, depth FROM resource WHERE id='file1'").get();
+  assert.equal(fileB.parent_id, "dir1", "B 的本机行父子关系要保留");
+  assert.equal(fileB.path, "/dir1/file1/", "B 的本机行 path 要按树重算");
+  assert.equal(fileB.depth, 1);
+}
+
+// 10) 多轮往返不丢：B 新增后 A 再同步，双方都收敛到两行
+{
+  const cloud = createFakeCloud();
+  const dbA = resourceDb();
+  const dbB = resourceDb();
+  insert(dbA, "resource", { id: "a1", name: "甲", name_key: "甲", kind: "file", parent_id: "0", sort: 0, updated_at: 1000 });
+  assert.equal((await resourceEngine(dbA, cloud, "dev-a").run()).ok, true);
+  assert.equal((await resourceEngine(dbB, cloud, "dev-b").run()).ok, true);
+
+  insert(dbB, "resource", { id: "b1", name: "乙", name_key: "乙", kind: "file", parent_id: "0", sort: 1, updated_at: 2000 });
+  assert.equal((await resourceEngine(dbB, cloud, "dev-b").run()).ok, true);
+  assert.equal(cloud.count("resource"), 2, "B 新增的行要推上云端");
+
+  assert.equal((await resourceEngine(dbA, cloud, "dev-a").run()).ok, true);
+  assert.equal(cloud.count("resource"), 2, "A 再同步后云端仍是两行");
+  assert.ok(dbA.prepare("SELECT 1 FROM resource WHERE id='b1'").get(), "A 要拉到 B 新增的行");
+}
+
+// 11) 删除要能传下去：A 打墓碑 → B 也看到删除，而不是「重新复活」
+{
+  const cloud = createFakeCloud();
+  const dbA = resourceDb();
+  const dbB = resourceDb();
+  insert(dbA, "resource", { id: "x1", name: "要删的", name_key: "要删的", kind: "file", parent_id: "0", sort: 0, updated_at: 1000 });
+  assert.equal((await resourceEngine(dbA, cloud, "dev-a").run()).ok, true);
+  assert.equal((await resourceEngine(dbB, cloud, "dev-b").run()).ok, true);
+
+  dbA.prepare("UPDATE resource SET deleted_at=?, rev=rev+1, updated_at=? WHERE id='x1'").run(3000, 3000);
+  assert.equal((await resourceEngine(dbA, cloud, "dev-a").run()).ok, true);
+  assert.equal((await resourceEngine(dbB, cloud, "dev-b").run()).ok, true);
+  const gone = dbB.prepare("SELECT deleted_at FROM resource WHERE id='x1'").get();
+  assert.ok(gone && gone.deleted_at, "B 的本机行应同步到墓碑");
+  assert.equal(cloud.count("resource"), 1, "云端仍保留该行（墓碑计数）");
+}
+
+console.log("SYNC STRATEGIES TEST PASS：默认行级、整体策略、返回值形状校验、未知策略报错、旧 mode 兼容与只提示一次、自定义第三策略、逐表执行顺序、资源表双设备往返不丢行");

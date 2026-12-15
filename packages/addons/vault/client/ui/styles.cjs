@@ -169,6 +169,37 @@ module.exports = [
   ".wbv-modal-foot{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;padding-top:2px}",
   ".wbv-modal-foot .wbv-grow{flex:1 1 auto}",
 
+  /* ---------- 窄档弹层 ---------- */
+  // 窄档的弹窗形态不在这里改：新建/编辑凭据集给 FormDialog 传 sheet，由 overlay.cjs 的
+  // .wbov-sheet 铺满可用高度（壳内按宽度属性改列数/方向/折行会被 audit-display-variants 判红）。
+  // 这里只留一处像素级微调：不让弹窗里再套一个 220px 的小滚动区。
+  ":where([data-wb-lt600]) .wbv-modal-body .wbck-list{max-height:none}",
+  // sheet 形态的分区内边距与底栏分隔线，和工资/任务的分步弹窗同一口径：壳铺满整屏、
+  // 内容区各段自己留 16px，底栏贴底并带一条分隔线。这些规则都挂在 .wbov-sheet 类上，
+  // 由壳按结构传 props.sheet 决定，不看宽度。
+  ".wbv-modal.is-sheet{align-items:stretch;justify-content:stretch;padding:0;background:var(--wb-card);backdrop-filter:none;-webkit-backdrop-filter:none}",
+  ".wbv-modal-box.wbov-sheet.wbov-sheet{width:100%;max-width:none;max-height:none;height:100%;gap:0;padding:0;border:0;border-radius:0;box-shadow:none;padding-bottom:0}",
+  ".wbv-modal-box.wbov-sheet:focus-visible{outline:none}",
+  ".wbv-modal-box.wbov-sheet .wbv-modal-head{padding:12px 16px 4px}",
+  ".wbv-modal-box.wbov-sheet .wbv-modal-body{gap:10px;padding:4px 0 0}",
+  // 步骤条在窄档只给当前步写标题，其余只留序号：三段中文标题并排会在 375 档把第三段截掉，
+  // 折行又会把表单往下推。序号 + 底栏「2 / 3」已经能说清进度，点击跳步仍按整颗胶囊命中。
+  ".wbv-modal-box.wbov-sheet .wbctl-steps{padding:0 12px}",
+  ".wbv-modal-box.wbov-sheet .wbctl-step-list{flex-wrap:nowrap;gap:6px;margin:8px 0 2px}",
+  ".wbv-modal-box.wbov-sheet .wbctl-step-item{flex:0 0 auto}",
+  ".wbv-modal-box.wbov-sheet .wbctl-step{padding:6px 9px;font-size:11.5px;gap:5px}",
+  ".wbv-modal-box.wbov-sheet .wbctl-step-label{white-space:nowrap}",
+  ".wbv-modal-box.wbov-sheet .wbctl-step:not([data-state=current]) .wbctl-step-label{display:none}",
+  ".wbv-modal-box.wbov-sheet .wbctl-dialog-body{padding:4px 16px 12px;flex:1 1 auto}",
+  ".wbv-modal-box.wbov-sheet .wbctl-dialog-foot{padding:10px 16px;border-top:1px solid var(--wb-line);background:var(--wb-card)}",
+  ".wbv-step-groups,.wbv-step-secrets{display:flex;flex-direction:column;gap:8px;min-height:0}",
+  ".wbv-step-groups>p,.wbv-step-secrets>p{margin:0;font-size:12px;line-height:1.5}",
+  ".wbv-note-block{margin-top:2px}",
+  // 清单占满整屏剩下的高度：短列表时留白落在清单里，不再是「上面挤一坨、下面一大片空」。
+  ".wbv-modal-box.wbov-sheet .wbv-step-secrets,.wbv-modal-box.wbov-sheet .wbv-step-groups{flex:1 1 auto;min-height:0}",
+  ".wbv-modal-box.wbov-sheet .wbv-step-secrets>.wbck,.wbv-modal-box.wbov-sheet .wbv-step-groups>.wbck{flex:1 1 auto;min-height:0}",
+  ".wbv-modal-box.wbov-sheet .wbv-modal-body .wbck-list{flex:1 1 auto;max-height:none}",
+
   /* ---------- 分栏、列表、标签 ---------- */
   // 单屏滚动叶子：页头与工具条固定，只有 .wbv-body 滚。宽档两栏时左右各一个叶子。
   // 只给读屏和单测看的文本：视觉隐藏但仍参与可读名称。
@@ -248,6 +279,8 @@ module.exports = [
   ".wbv-chips{display:flex;align-items:center;gap:6px;flex-wrap:wrap}",
   ".wbv-chip{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border:1px solid var(--wb-border);border-radius:999px;background:var(--wb-surface);font-size:11px;line-height:1.6;max-width:100%}",
   ".wbv-chip>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+  // 详情里的挂靠组是只读回显：没有勾选态、没有指针光标，别让用户以为能点。
+  ".wbv-chip-ro{cursor:default;color:var(--wb-muted)}",
   ".wbv-pill{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:999px;font-size:11px;line-height:1.7;background:color-mix(in srgb,var(--wb-muted) 14%,transparent);color:inherit;white-space:nowrap}",
   ".wbv-pill>svg{flex:none}",
   ".wbv-pill-text{min-width:0}",
@@ -396,4 +429,10 @@ module.exports = [
   ".wbv-set-section>summary .wbfold-meta{min-width:0;overflow:hidden}",
   // 组里只有一个凭据集时没有折叠头，那一行自己成段。
   ".wbv-sec-single{min-width:0}",
-].concat(require("../../../lib/stepper.cjs").styles, require("../../../lib/staged-dialog.cjs").styles).concat(require("../../../lib/vault-lock.cjs").create({ prefix: "wbv" }).styles()).concat(require("../../../lib/filter-checklist-styles.cjs"), require("../../../lib/list-pager.cjs").styles).concat(require("../../../lib/client-base-styles.cjs").secretFieldStyles, require("../../../lib/icon-label.cjs").styles, require("../../../lib/switch.cjs").styles, require("../../../lib/panel-host.cjs").styles, require("../../../lib/section-fold.cjs").css, require("../../../lib/sticky-bar.cjs").styles, require("../../../lib/quick-menu.cjs").styles);
+].concat(
+  require("../../../lib/stepper.cjs").styles,
+  require("../../../lib/staged-dialog.cjs").styles,
+  // 窄档 sheet 形态来自共享 overlay：插件侧皮肤（.wbv-modal-box / .wbctl-dialog）会按宽度
+  // 或最大高度把它改回去，所以这份样式必须排在它们之后，且它自己用双类抬权重。
+  require("../../../lib/overlay.cjs").sheetStyles,
+).concat(require("../../../lib/vault-lock.cjs").create({ prefix: "wbv" }).styles()).concat(require("../../../lib/filter-checklist-styles.cjs"), require("../../../lib/list-pager.cjs").styles).concat(require("../../../lib/client-base-styles.cjs").secretFieldStyles, require("../../../lib/icon-label.cjs").styles, require("../../../lib/switch.cjs").styles, require("../../../lib/panel-host.cjs").styles, require("../../../lib/section-fold.cjs").css, require("../../../lib/sticky-bar.cjs").styles, require("../../../lib/quick-menu.cjs").styles);

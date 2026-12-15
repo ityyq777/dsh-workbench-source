@@ -3,8 +3,33 @@
  * 整表同步的树收敛：resource 用 strategy "whole"，
  * 宿主把远端整表与本机整表交进来，这里合并、修孤儿、断环、重算 path/depth/sort，
  * 同级同名直接抛 PATH_AMBIGUOUS 拒绝收敛——树不允许歧义。
+ *
+ * 返回值必须包成 `{ rows }`：整表策略会拿它覆盖本机并整表推上云端，形状错一次就等于
+ * 把「本机没有的行」从云端删掉，多设备来回同步会丢数据（曾因返回裸数组出过这个事故）。
  */
 import { domainError } from "./kernel/names.js";
+import type { SyncRow } from "@wb/sdk";
+
+/** SDK 契约要求的返回值：必须是 `{ rows }`，不能是裸数组（见 `SyncReconcileResult`）。 */
+export interface ResourceReconcileResult {
+  rows: SyncRow[];
+}
+
+/** 行只读到这些字段，用最小结构描述，避免这里跟数据库列定义互相牵制。 */
+export interface ResourceSyncRow {
+  id: string;
+  parent_id?: string;
+  name?: string;
+  name_key?: string;
+  kind?: string;
+  path?: string;
+  depth?: number;
+  sort?: number;
+  rev?: number;
+  updated_at?: number;
+  deleted_at?: number | null;
+  [key: string]: unknown;
+}
 
 function mergeRows(remoteRows, localRows) {
   const byId = new Map();
@@ -109,6 +134,6 @@ function normalize(rows) {
   return result;
 }
 
-export function reconcileResourceTree(remoteRows, localRows) {
-  return normalize(mergeRows(remoteRows, localRows));
+export function reconcileResourceTree(remoteRows: ResourceSyncRow[], localRows: ResourceSyncRow[]): ResourceReconcileResult {
+  return { rows: normalize(mergeRows(remoteRows, localRows)) as SyncRow[] };
 }

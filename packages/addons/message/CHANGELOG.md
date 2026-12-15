@@ -1,7 +1,16 @@
 # 消息插件 CHANGELOG
 
-> 包名：`dsh-workbench-message`；当前版本：0.7.0（以 `package.json` 为准）。
+> 包名：`dsh-workbench-message`；当前版本：0.7.1（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.7.1 — 2026-12-15
+
+修复点开消息悬浮球后工作台整块变空白。
+
+- 根因：宿主视图出口把 locale 绑定函数放进 `viewProps.t`（`t(key)` 形态），插件 `withCopy` 写成 `p.t || COPY[lang]`，函数是真值 → 永远用不上自己的文案字典，`t.unreadCount` 恒为 `undefined`；收件箱宽档直接 `.replace` 抛 `Cannot read properties of undefined (reading 'replace')`，主内容槽错误边界把整个工作台渲染成 null。
+- 新增 `client/ui/copy-pick.cjs`：`pick(lang, candidate)` 只接受「三个关键模板都是字符串」的普通对象，函数/空对象/缺失一律回落插件自己的 COPY；`withCopy`、`views/inbox/store.cjs`、`views/stats/store.cjs` 三处取值改走它。
+- `views/inbox.cjs` 的摘要与分页文案改用 `P.fmt`，缺键只退化成空串，不再抛错。
+- 新增 `scripts/test/message/test-message-inbox-copy.mjs`：覆盖「不传 t / 函数 t / 空对象 t」三种输入、0 条与多页两种口径、英文档，以及宽/中/紧凑/窄四档渲染不崩。
 
 ## 0.7.0 — 2026-12-13
 

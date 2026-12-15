@@ -50,7 +50,7 @@ module.exports = function InboxWide(props) {
       "aria-label": t.search,
       onChange: function (event) { m.actions.setText(event.target.value); },
     }),
-    h("span", { className: "wbm-sumbox", key: "sum" }, t.unreadCount.replace("{n}", String(m.unread)) + " · " + t.total.replace("{n}", String(m.total))),
+    h("span", { className: "wbm-sumbox", key: "sum" }, P.fmt(t.unreadCount, { n: m.unread }) + " · " + P.fmt(t.total, { n: m.total })),
     h("span", { className: "wbm-grow", key: "grow" }),
     m.selecting ? h(P.Btn, { key: "selnone", onClick: function () { m.actions.setSelecting(false); } }, t.selectNone)
       : h(P.Btn, { key: "sel", onClick: function () { m.actions.setSelecting(true); } }, t.select),
@@ -84,7 +84,7 @@ module.exports = function InboxWide(props) {
       disabled: m.st.page <= 1,
       onClick: function () { m.actions.load(m.st.page - 1, false); },
     }, t.prev),
-    h("span", { className: "wbm-pageinfo", key: "info" }, t.pageInfo.replace("{page}", String(m.st.page)).replace("{pages}", String(pages))),
+    h("span", { className: "wbm-pageinfo", key: "info" }, P.fmt(t.pageInfo, { page: m.st.page, pages: pages })),
     h(P.Btn, {
       key: "next",
       disabled: m.st.page >= pages,

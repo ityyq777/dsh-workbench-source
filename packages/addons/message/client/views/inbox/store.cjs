@@ -12,15 +12,13 @@
  */
 
 var PS = require("../../../../lib/panel-host.cjs");
+// 信封拆解只有一份实现（lib/client/envelope.cjs）。
+var envelope = require("../../../../lib/client/envelope.cjs");
+var unwrap = envelope.unwrap;
 
 var PAGE_SIZE = 20;
 var byApi = new WeakMap();
 var detached = null;
-
-/** 宿主 api.call 可能返回信封（{ok,result}）也可能直接返回结果，这里统一拆一层。 */
-function unwrap(r) {
-  return r && typeof r === "object" && Object.prototype.hasOwnProperty.call(r, "result") ? r.result : r;
-}
 
 function call(api, name, args) {
   if (!api || typeof api.call !== "function") return Promise.reject(new Error("宿主接口不可用"));
@@ -399,7 +397,8 @@ function useInbox(props) {
   var st = storeFor(props.api);
   var lang = props.lang === "en" ? "en" : "zh";
   st.lang = lang;
-  st.t = props.t || st.t || {};
+  // 宿主传进来的 t 可能是 locale 绑定函数，不能直接当字典用（见 ui/copy-pick.cjs）。
+  st.t = require("../../ui/copy-pick.cjs").pick(lang, props.t);
   st.pageSize = Number(props.pageSize) || st.pageSize;
   var tick = React.useState(0)[1];
   React.useEffect(function () {

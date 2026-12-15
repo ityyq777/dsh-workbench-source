@@ -1,7 +1,16 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.44.0（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.44.1（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.44.1 — 2026-12-15
+
+修复资源表整表同步把云端行删掉的数据丢失缺陷。
+
+- `resources/sync.ts` 的 `reconcileResourceTree` 改为返回 `{ rows }`（`SyncReconcileResult` 契约）。此前返回裸数组，整表策略按 `Array.isArray(result?.rows)` 判定失败后静默回退本机行，再整表覆盖云端，导致另一台设备新增的行在云端被删除。
+- `sync/sync-strategies.ts` 的 `runWholeStrategy` 不再兜底：`reconcile` 返回值形状不符契约时直接抛错（错误带表名与实际形状），既不覆盖本机也不推云端；整轮按整表失败计入 `failed_tables`。
+- 新增 `scripts/test/sync/test-sync-resource-whole.mjs`：真引擎 + 真 reconcile 的双设备往返用例（A 新增、B 空库同步、多轮往返、删除墓碑下发），并断言 `reconcile` 的返回形状。
+- `scripts/test/sync/test-sync-strategies.mjs` 补一条「reconcile 返回裸数组必须整表失败且不写本机/不推云端」。
 
 ## 0.44.0 — 2026-12-14
 

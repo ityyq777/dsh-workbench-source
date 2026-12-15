@@ -189,19 +189,24 @@ function renderDetailBody(M) {
         })),
     h("div", { className: "wbv-section-title", style: { marginTop: "14px" } },
       h(Icon, { name: "folder-tree", size: "card", "aria-hidden": true }), "挂靠凭据集组"),
-    h("div", { className: "wbv-chips" },
-      (M.snap.groups || []).length === 0 ? h("span", { className: "wbv-muted" }, "还没有凭据集组。") :
-        (M.snap.groups || []).map(function (grp) {
-          var on = (detail.groups || []).indexOf(grp.id) >= 0;
-          return h("label", { key: grp.id, className: "wbv-chip", style: { cursor: "pointer" } },
-            h("input", {
-              type: "checkbox",
-              checked: on,
-              disabled: M.snap.busy,
-              onChange: function (e) { M.toggleGroup(grp.id, e.target.checked); },
-            }),
-            h("span", null, grp.name));
-        })));
+    // 预览只读：挂靠关系属于编辑态，勾选入口统一收进「编辑」面板的第三步，
+    // 详情页只回答「现在挂在哪些组下」，避免在阅读态顺手改库。
+    renderGroupChips(M, detail.groups || []));
+}
+
+/** 已挂靠的凭据集组：只读胶囊。组被删或还没加载到时退化显示 id，不留空行。 */
+function renderGroupChips(M, ids) {
+  var h = M.h;
+  var groups = M.snap.groups || [];
+  if (!ids.length) {
+    return h("div", { className: "wbv-muted" },
+      groups.length === 0 ? "还没有凭据集组。" : "未挂靠任何凭据集组，点「编辑」在第三步里挂靠。");
+  }
+  return h("div", { className: "wbv-chips" }, ids.map(function (id) {
+    var hit = groups.filter(function (grp) { return grp.id === id; })[0];
+    return h("span", { key: id, className: "wbv-chip wbv-chip-ro", title: hit ? hit.name : id },
+      h("span", null, hit ? hit.name : id));
+  }));
 }
 
 /** 抽屉 footer：一屏一件事，动作集中在底部。 */
@@ -216,7 +221,13 @@ function renderDetailFoot(M) {
       h(Icon, { name: "trash-2", size: "inline", "aria-hidden": true }), "删除凭据集"));
 }
 
-/** 新建 / 编辑凭据集：两步表单（基本信息 → 关联凭据），弹窗外壳来自 ui/dialog.cjs。 */
+/**
+ * 新建 / 编辑凭据集：三步表单（基本信息 → 关联凭据 → 挂靠凭据集组），
+ * 弹窗外壳来自 ui/dialog.cjs。
+ *
+ * 第三步只做「挂到已有组」，不提供新建组的入口：建组是凭据集组页的职责，
+ * 表单里再放一次会让「保存凭据集」顺带长出第二类对象，失败时很难说清哪一步没成。
+ */
 function renderFormDialog(M) {
   var h = M.h;
   var React = M.React;
@@ -230,6 +241,9 @@ function renderFormDialog(M) {
     titleId: "wbv-set-form-title",
     icon: draft.id ? "pencil" : "plus",
     bodyClassName: "wbv-modal-body",
+    // 窄档把三步表单铺成整屏 sheet：390 档的居中小弹窗只剩一条缝，字段与步骤条都被压扁。
+    // 形态交给共享 overlay 的 sheet（.wbov-sheet），不在插件样式里按宽度改结构。
+    sheet: M.tier === "narrow",
     steps: [
       {
         key: "basic",
@@ -284,12 +298,40 @@ function renderFormDialog(M) {
             if (at >= 0) ids.splice(at, 1); else ids.push(id);
             patch({ secretIds: ids });
           }
-          return hh("div", { className: "wbctl-form" },
-            hh("div", { className: "full" },
-              picked.length ? hh(C.Field, {
+          // 与第三步同一版式：一句说明 + 一块清单，不再套字段标签，避免同一件事写三遍。
+          // 备注放在清单之后，且只在选了凭据时出现——它是关联的补充信息，不该抢主操作的位置。
+          return hh("div", { className: "wbv-step-secrets" },
+            hh("p", { className: "wbv-muted" },
+              "勾选要放进本凭据集的凭据；可跳过，保存后也能再关联。"),
+            hh(FilterChecklist, {
+              items: rows.map(function (sec) {
+                return { id: sec.id, name: sec.name, meta: K.KIND_LABEL[sec.kind] || sec.kind };
+              }),
+              selected: draft.secretIds || [],
+              onToggle: toggleSecret,
+              query: M.snap.pickQ,
+              onQuery: function (v) { M.setPickQ(v); },
+              title: "保险箱里的凭据",
+              total: (M.snap.secrets || []).length,
+              selectedText: "已选",
+              clearText: "清空",
+              onClear: function () {
+                if (M.snap.busy) return;
+                patch({ secretIds: [] });
+              },
+              searchPlaceholder: "搜索凭据名或类型",
+              emptyText: "保险箱还没有凭据，先去凭据页新建一条",
+              noMatchText: "没有匹配的凭据",
+              noMoreText: "",
+              loadingText: "读取中…",
+              disabled: M.snap.busy,
+              autoFocus: false,
+            }),
+            picked.length ? hh("div", { className: "wbv-note-block" },
+              hh(C.Field, {
                 h: hh,
                 label: "本凭据集的备注",
-                hint: "可选：每行只作用于「这条凭据 + 这个凭据集」，不影响凭据本体的备注",
+                hint: "可选：只写在「这条凭据 + 本凭据集」的关联上",
               }, picked.map(function (item) {
                 return hh("div", { key: item.id, className: "wbv-note-row" },
                   hh("span", { className: "wbv-note-name", title: item.name }, item.name),
@@ -301,31 +343,67 @@ function renderFormDialog(M) {
                     "aria-label": item.name + " 的备注",
                     onChange: function (e) { setNote(item.id, e.target.value); },
                   }));
-              })) : null,
-            hh(C.Field, { h: hh, label: "凭据", hint: "上面直接搜、下面直接勾；空凭据集也能保存，稍后再挂" },
-              hh(FilterChecklist, {
-                items: rows.map(function (sec) {
-                  return { id: sec.id, name: sec.name, meta: K.KIND_LABEL[sec.kind] || sec.kind };
-                }),
-                selected: draft.secretIds || [],
-                onToggle: toggleSecret,
-                query: M.snap.pickQ,
-                onQuery: function (v) { M.setPickQ(v); },
-                title: "保险箱里的凭据",
-                total: (M.snap.secrets || []).length,
-                selectedText: "已选",
-                clearText: "清空",
-                onClear: function () {
-                  if (M.snap.busy) return;
-                  patch({ secretIds: [] });
-                },
-                searchPlaceholder: "搜索凭据名或类型",
-                emptyText: "保险箱还没有凭据，先去凭据页新建一条",
-                noMatchText: "没有匹配的凭据",
-                loadingText: "读取中…",
-                disabled: M.snap.busy,
-                autoFocus: false,
-              }))));
+              }))) : null);
+        },
+        validate: function () { return ""; },
+      },
+      {
+        key: "groups",
+        label: "挂靠凭据集组",
+        hint: "可跳过；决定组内能看到的凭据",
+        optional: true,
+        render: function (hh) {
+          var groups = M.snap.groups || [];
+          var picked = draft.groupIds || [];
+          function toggleGroup(id) {
+            var ids = picked.slice();
+            var at = ids.indexOf(id);
+            if (at >= 0) ids.splice(at, 1); else ids.push(id);
+            patch({ groupIds: ids });
+          }
+          if (!groups.length) {
+            return hh("div", { className: "wbv-muted" },
+              "还没有凭据集组。可以先保存凭据集，之后到「凭据集组」页把它挂进去。");
+          }
+          var gq = (M.snap.groupPickQ || "").trim().toLowerCase();
+          var hits = groups.filter(function (grp) {
+            if (!gq) return true;
+            return (grp.name || "").toLowerCase().indexOf(gq) >= 0
+              || (grp.description || "").toLowerCase().indexOf(gq) >= 0;
+          });
+          // 第三步只留一块清单：清单自带标题/计数/搜索，不再套 Field 的标签与提示，
+          // 否则窄档里同一件事的说明会出现三遍（字段标签、字段提示、清单标题）。
+          return hh("div", { className: "wbv-step-groups" },
+            hh("p", { className: "wbv-muted" },
+              "可跳过。挂靠后该组内能看到本凭据集的凭据；要新建组请到「凭据集组」页。"),
+            hh(FilterChecklist, {
+              items: hits.map(function (grp) {
+                return {
+                  id: grp.id,
+                  name: grp.name,
+                  meta: typeof grp.setCount === "number" ? grp.setCount + " 个凭据集" : "",
+                };
+              }),
+              selected: picked,
+              onToggle: toggleGroup,
+              query: M.snap.groupPickQ,
+              onQuery: function (v) { M.setGroupPickQ(v); },
+              title: "凭据集组",
+              total: groups.length,
+              selectedText: "已选",
+              clearText: "清空",
+              onClear: function () {
+                if (M.snap.busy) return;
+                patch({ groupIds: [] });
+              },
+              searchPlaceholder: "搜索凭据集组名",
+              emptyText: "还没有凭据集组",
+              noMatchText: "没有匹配的凭据集组",
+              noMoreText: "",
+              loadingText: "读取中…",
+              disabled: M.snap.busy,
+              autoFocus: false,
+            }));
         },
         validate: function () { return ""; },
       },

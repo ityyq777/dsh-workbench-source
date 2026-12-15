@@ -5,8 +5,9 @@
  * - 锁定态整页让位：不渲染集合/凭据/分组信息，也不发列表与详情请求，只留锁定提示卡；
  * - 解锁后正常渲染集合列表、凭据名与操作入口；
  * - 详情页只读：外围不再有「加入凭据」选择器与每行「移出」，增删只在编辑面板；
+ * - 详情页的挂靠凭据集组是只读胶囊，勾选入口只在编辑面板第三步；
  * - 弹窗第二步直接把搜索框与勾选清单铺在表单里（不用触发器浮层，避免被弹窗裁切）；
- * - 集合弹窗只有两步（基本信息 / 关联凭据），新建凭据整步已移除。
+ * - 集合弹窗三步（基本信息 / 关联凭据 / 挂靠凭据集组），新建凭据整步已移除。
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -177,6 +178,8 @@ function makeApi(locked) {
       if (action === "vault.secretList") return Promise.resolve({ items: ITEMS.secrets });
       if (action === "vault.groupList") return Promise.resolve({ items: ITEMS.groups });
       if (action === "vault.secretReveal") return Promise.resolve({ secret: "p@ss" });
+      // 新建凭据集回传实体（含 id）：第三步的挂靠要用它，测试也按这个契约走。
+      if (action === "vault.setCreate") return Promise.resolve({ id: "set_new", name: args && args.name });
       return Promise.resolve({ ok: true });
     },
   };
@@ -249,6 +252,11 @@ test("解锁态：详情页只读，加入/移出只在编辑面板里做", asyn
   assert.equal(byClass(tree, "wbck").length, 0, "详情页不再有凭据清单");
   assert.doesNotMatch(texts(tree), /加入凭据|加入 1/, "外围不再有加入入口");
   assert.equal(buttonByText(tree, "移出"), null, "每行不再有移出按钮");
+  // 挂靠凭据集组同样是只读回显：没有勾选框，只有组名胶囊。
+  assert.equal(byClass(tree, "wbv-chip-picker").length, 0, "详情页不给挂靠勾选器");
+  assert.match(texts(tree), /公司/, "已挂的组名要回显");
+  assert.equal(walk(byClass(tree, "wbv-chip")[0] || { props: { children: null } }, [])
+    .filter((n) => n.type === "input").length, 0, "只读胶囊里没有勾选框");
   // 详情改成一条凭据一行（抽屉式），不再铺「名称/类型/备注/更新时间/操作」五列表格。
   assert.ok(byClass(tree, "wbv-card-row").length >= 1, "详情要有凭据行");
   assert.ok(buttonByText(tree, "查看明文"), "每行只留一个只读入口：查看明文");
@@ -270,6 +278,8 @@ test("解锁态：详情页只读，加入/移出只在编辑面板里做", asyn
   tree = view.paint();
   walk(byClass(tree, "wbck-opt")[1], []).filter((n) => n.type === "input")[0].props.onChange({});
   tree = view.paint();
+  // 第三步（挂靠凭据集组）不改动，直接保存。
+  tree = toLastStep(view);
   buttonByText(tree, "保存").props.onClick();
   await flush();
 
@@ -310,6 +320,16 @@ function toStep2(view, name) {
   tree = view.paint();
   buttonByText(tree, "下一步").props.onClick();
   return view.paint();
+}
+
+/** 从当前步一路点「下一步」直到末步（出现「保存」为止），最多三步。 */
+function toLastStep(view) {
+  let tree = view.paint();
+  for (let i = 0; i < 3 && !buttonByText(tree, "保存"); i += 1) {
+    buttonByText(tree, "下一步").props.onClick();
+    tree = view.paint();
+  }
+  return tree;
 }
 
 test("解锁态：详情页每行小眼睛看明文，弹层与凭据页同一份", async () => {
@@ -384,7 +404,7 @@ test("解锁态：会话超时被锁时，点小眼睛拉起主口令并重试�
   assert.equal(api.calls.filter((c) => c.action === "vault.secretReveal").length, 2, "只重试一次");
 });
 
-test("解锁态：集合弹窗分两步，第二步直接把搜索框与勾选清单铺出来", async () => {
+test("解锁态：集合弹窗分三步，第二步铺勾选清单、第三步只挂已有凭据集组", async () => {
   const api = makeApi(false);
   const view = mountSets(api);
   await settle(view);
@@ -394,8 +414,9 @@ test("解锁态：集合弹窗分两步，第二步直接把搜索框与勾选�
   const labels = texts(step1);
   assert.match(labels, /基本信息/, "第一步是基本信息");
   assert.match(labels, /关联凭据/, "步骤条列出第二步");
+  assert.match(labels, /挂靠凭据集组/, "步骤条列出第三步");
   assert.doesNotMatch(labels, /新凭据名称|新凭据需要/, "集合弹窗不再兼任新建凭据入口");
-  assert.match(labels, /1 \/ 2/, "步骤计数按两步算");
+  assert.match(labels, /1 \/ 3/, "步骤计数按三步算");
   assert.equal(byClass(step1, "wbck").length, 0, "第一步不渲染凭据清单");
 
   const tree = toStep2(view, "工作集合");
@@ -403,10 +424,10 @@ test("解锁态：集合弹窗分两步，第二步直接把搜索框与勾选�
   assert.equal(byClass(tree, "wbck-input").length, 1, "清单自带搜索框，不用再点按钮展开");
   assert.equal(walk(tree, []).filter((n) => n.type === "button" && n.props["aria-haspopup"] === "dialog").length, 0,
     "不再有展开浮层的触发器");
-  assert.match(texts(tree), /空凭据集也能保存/, "第二步给出可选提示");
-  assert.match(texts(tree), /2 \/ 2/, "末步进度显示 2 / 2");
-  assert.ok(buttonByText(tree, "保存"), "末步按钮直接是保存");
-  assert.equal(buttonByText(tree, "下一步"), null, "末步不再出现下一步");
+  assert.match(texts(tree), /可跳过，保存后也能再关联/, "第二步只留一句可选说明");
+  assert.match(texts(tree), /2 \/ 3/, "第二步进度显示 2 / 3");
+  assert.equal(buttonByText(tree, "保存"), null, "第二步还不是末步，按钮是「下一步」");
+  assert.ok(buttonByText(tree, "下一步"), "第二步仍有下一步");
 
   walk(byClass(tree, "wbck-opt")[0], []).filter((n) => n.type === "input")[0].props.onChange({});
   const picked = view.paint();
@@ -419,9 +440,42 @@ test("解锁态：集合弹窗分两步，第二步直接把搜索框与勾选�
   assert.equal(byClass(filtered, "wbck-opt").length, 1, "搜索后只剩一条匹配");
   assert.match(texts(filtered), /备用手机号/, "匹配项留下");
   assert.doesNotMatch(texts(byClass(filtered, "wbck")[0]), /邮箱密码/, "不匹配项被过滤掉");
+
+  // 第三步：只挂已有组，允许为空，不提供新建组入口（建组是凭据集组页的职责）。
+  const step3 = toLastStep(view);
+  assert.match(texts(step3), /3 \/ 3/, "末步进度显示 3 / 3");
+  assert.equal(byClass(step3, "wbck").length, 1, "第三步铺出可搜索的凭据集组勾选清单");
+  assert.equal(byClass(step3, "wbck-input").length, 1, "组清单同样自带搜索框");
+  assert.match(texts(step3), /公司/, "已有组列在可选范围里");
+  byClass(step3, "wbck-input")[0].props.onChange({ target: { value: "不存在" } });
+  const noMatch = view.paint();
+  assert.match(texts(noMatch), /没有匹配的凭据集组/, "搜索无结果时给出空态");
+  assert.equal(byClass(noMatch, "wbck-opt").length, 0, "不匹配的组被过滤掉");
+  byClass(noMatch, "wbck-input")[0].props.onChange({ target: { value: "" } });
+  assert.equal(buttonByText(step3, "下一步"), null, "末步不再出现下一步");
+  assert.ok(buttonByText(step3, "保存"), "末步按钮是保存");
+  const createGroupBtn = walk(step3, []).filter((n) => n.type === "button" && /新建.*组|新建凭据集组/.test(labelOf(n)));
+  assert.deepEqual(createGroupBtn, [], "第三步不提供新建凭据集组的交互");
 });
 
-test("解锁态：空名拦在第一步；弹窗只剩两步，新建凭据整步不存在", async () => {
+test("窄档：凭据集表单铺成整屏 sheet，宽档仍是居中弹窗", async () => {
+  // 窄档的形态不由插件样式按宽度改，而是给共享 overlay 传 sheet；这里断言两类同时出现。
+  const narrowView = mountSets(makeApi(false), "narrow");
+  await settle(narrowView);
+  buttonByText(narrowView.paint(), "新建凭据集").props.onClick();
+  const narrow = narrowView.paint();
+  assert.equal(byClass(narrow, "wbov-sheet").length, 1, "窄档表单弹窗要铺成 sheet");
+  assert.equal(byClass(narrow, "is-sheet").length, 1, "遮罩同步切到 sheet 形态");
+  assert.match(texts(narrow), /基本信息/, "sheet 形态里步骤条照常显示");
+
+  const wideView = mountSets(makeApi(false));
+  await settle(wideView);
+  buttonByText(wideView.paint(), "新建凭据集").props.onClick();
+  const wide = wideView.paint();
+  assert.equal(byClass(wide, "wbov-sheet").length, 0, "宽档仍是居中弹窗，不铺整屏");
+});
+
+test("解锁态：空名拦在第一步；弹窗只剩三步，新建凭据整步不存在", async () => {
   const api = makeApi(false);
   const view = mountSets(api);
   await settle(view);
@@ -456,6 +510,7 @@ test("解锁态：只挂已有凭据保存，提交 { id } 形式且空集合不
 
   // 不选凭据直接保存：能存空集合，body 里不带 secrets。
   let tree = toStep2(view, "空集合");
+  tree = toLastStep(view);
   buttonByText(tree, "保存").props.onClick();
   await flush();
   const empty = api.calls.filter((c) => c.action === "vault.setCreate").pop();
@@ -465,10 +520,57 @@ test("解锁态：只挂已有凭据保存，提交 { id } 形式且空集合不
   // 勾一条已有凭据再保存：只提交 { id }，不再拼内联明文对象。
   tree = toStep2(view, "工作集合");
   walk(byClass(tree, "wbck-opt")[0], []).filter((n) => n.type === "input")[0].props.onChange({});
-  tree = view.paint();
+  tree = toLastStep(view);
   buttonByText(tree, "保存").props.onClick();
   await flush();
   const saved = api.calls.filter((c) => c.action === "vault.setCreate").pop();
   assert.deepEqual(saved.args.secrets, [{ id: "sec_1", note: "" }], "只提交已有凭据的 id 与关联备注");
   assert.doesNotMatch(JSON.stringify(saved.args.secrets), /secret|name|kinds/, "不残留内联新建字段");
+});
+
+test("解锁态：第三步挂靠凭据集组，保存后按差集补挂到新凭据集", async () => {
+  const api = makeApi(false);
+  const view = mountSets(api);
+  await settle(view);
+
+  const tree = toStep2(view, "工作集合");
+  assert.ok(buttonByText(tree, "下一步"), "第二步可以继续往下走");
+  const step3 = toLastStep(view);
+  assert.equal(byClass(step3, "wbck").length, 1, "第三步是可勾选的组清单");
+  // 勾上「公司」这一组。
+  walk(byClass(step3, "wbck-opt")[0], []).filter((n) => n.type === "input")[0].props.onChange({});
+  const picked = view.paint();
+  assert.match(texts(picked), /公司/, "组名始终可见");
+  buttonByText(picked, "保存").props.onClick();
+  await flush();
+
+  const created = api.calls.filter((c) => c.action === "vault.setCreate").pop();
+  assert.ok(created, "先建凭据集");
+  const attach = api.calls.filter((c) => c.action === "vault.groupAttachSet");
+  assert.deepEqual(attach.map((c) => c.args), [{ groupId: "grp_1", setId: "set_new" }],
+    "用新建返回的 id 补挂勾选的组");
+  assert.equal(api.calls.filter((c) => c.action === "vault.groupDetachSet").length, 0,
+    "新建时没有旧挂靠，不该出现摘除");
+});
+
+test("解锁态：编辑时在第三步取消挂靠，保存后逐个摘除", async () => {
+  const api = makeApi(false);
+  const view = mountSets(api);
+  let tree = await settle(view);
+
+  byClass(tree, "wbv-item")[0].props.onClick();
+  await flush();
+  buttonByText(view.paint(), "编辑").props.onClick();
+  tree = view.paint();
+  assert.match(texts(tree), /编辑凭据集/, "编辑走同一个三步表单");
+  const step3 = toLastStep(view);
+  const box = walk(byClass(step3, "wbck-opt")[0], []).filter((n) => n.type === "input")[0];
+  assert.equal(box.props.checked, true, "已挂的组要回填成勾选态");
+  box.props.onChange({});
+  buttonByText(view.paint(), "保存").props.onClick();
+  await flush();
+
+  const detach = api.calls.filter((c) => c.action === "vault.groupDetachSet");
+  assert.deepEqual(detach.map((c) => c.args), [{ groupId: "grp_1", setId: "set_1" }],
+    "取消勾选的组在保存后摘除");
 });

@@ -253,6 +253,35 @@ const PUSH_BATCH = 200;
  * 所以任何一步出错（reconcile 抛错、本机整表替换失败、云端没有收下全部行）都直接抛出去，
  * 由引擎记进 failed_tables 并把整轮标为失败，绝不吞成「部分成功」。
  */
+
+/** 报文里描述一个值的形状，用于 reconcile 返回值形状不符时的报错文案。 */
+function shapeOf(value: unknown): string {
+  if (value === null) return "null";
+  if (Array.isArray(value)) return "数组";
+  return typeof value;
+}
+
+/**
+ * 校验 reconcile 的返回形状：契约是 `{ rows: SyncRow[] }`（`SyncReconcileResult`）。
+ *
+ * 这里**不允许**任何兜底：早期实现写成「不是 rows 就用本机行」，而整表策略会拿着这个数组
+ * 覆盖本机并把整表推上云端——一旦 reconcile 返回裸数组（资源表曾如此），云端就被覆盖成
+ * 「本机原来有什么」，其它设备新增的行在云端直接消失，本机也看不到。形状不对必须整表失败。
+ */
+function wholeRowsOf(table: string, result: unknown): SyncRow[] {
+  const detail = "整体策略表 " + table + " 的 reconcile 返回值不符合 { rows: SyncRow[] } 契约";
+  if (!result || typeof result !== "object" || Array.isArray(result)) {
+    // 不把返回值本身拼进文案：SQLite 行是 null 原型对象，String() 会抛二次错误。
+    const extra = Array.isArray(result) ? "（数组长度 " + result.length + "）" : "";
+    throw new Error(detail + "：实际拿到 " + shapeOf(result) + extra);
+  }
+  const rows = (result as { rows?: unknown }).rows;
+  if (!Array.isArray(rows)) {
+    throw new Error(detail + "：rows 实际是 " + shapeOf(rows));
+  }
+  return rows as SyncRow[];
+}
+
 export async function runWholeStrategy(ctx: SyncStrategyContext): Promise<TableOutcome> {
   const table = ctx.table;
   if (!ctx.binding.table.reconcile) throw new Error("整体策略缺 reconcile：" + table);
@@ -261,7 +290,7 @@ export async function runWholeStrategy(ctx: SyncStrategyContext): Promise<TableO
   const remoteRows = await ctx.fetchRows(table, [...summary.keys()]);
   const localRows = ctx.readRows(table);
   const result = await ctx.binding.table.reconcile(remoteRows, localRows);
-  const rows = Array.isArray(result?.rows) ? result.rows : localRows;
+  const rows = wholeRowsOf(table, result);
   ctx.replaceRows(table, rows);
   const pushed = await ctx.transport.full({ session_id: ctx.sessionId(), table, rows });
   // 云端只收下部分行同样是「有一行没同步成功」，按整体策略口径整表判失败。

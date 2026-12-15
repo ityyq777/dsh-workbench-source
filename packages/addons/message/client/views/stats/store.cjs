@@ -8,13 +8,12 @@
  */
 
 var PS = require("../../../../lib/panel-host.cjs");
+// 信封拆解与错误文案只有一份实现（lib/client/envelope.cjs）。
+var envelope = require("../../../../lib/client/envelope.cjs");
+var unwrap = envelope.unwrap;
 
 var byApi = new WeakMap();
 var detached = null;
-
-function unwrap(res) {
-  return res && res.result !== undefined ? res.result : res;
-}
 
 function createStore(api) {
   var st = {
@@ -53,7 +52,7 @@ function createStore(api) {
       .catch(function (err) {
         if (seq !== st.seq) return null;
         st.loading = false;
-        st.error = (err && err.message) || String(err || "stats failed");
+        st.error = envelope.errText(err, "stats failed");
         emit();
         return null;
       });
@@ -105,7 +104,8 @@ function useStats(props) {
   React.useEffect(function () {
     store.ensure();
   }, [api]);
-  var t = props.t || {};
+  // 同样只认插件自己的文案字典：宿主 t 是 locale 绑定函数，不是字典。
+  var t = require("../../ui/copy-pick.cjs").pick(props.lang === "en" ? "en" : "zh", props.t);
   return {
     h: React.createElement,
     React: React,

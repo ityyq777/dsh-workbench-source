@@ -491,6 +491,7 @@
       "files": {
         "client.src.cjs": "client.src.cjs",
         "config.cjs": "views/config.cjs",
+        "copy-pick.cjs": "ui/copy-pick.cjs",
         "inbox.cjs": "views/inbox.cjs",
         "stats.cjs": "views/stats.cjs",
         "views/inbox/store.cjs": "views/inbox/store.cjs",
