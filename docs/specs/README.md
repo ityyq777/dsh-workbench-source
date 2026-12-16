@@ -105,6 +105,7 @@ java -jar target/workbench-cloud.jar
 | [71-资源管理设计](./71-资源管理设计.md) | 本地对象库：根路径由用户选择并可迁移（`localOnly`）、目录与资源同表（`parent_id`+`path`+`sort`+`depth`，参考 `task_node`，整表树收敛）、内容寻址布局、迁移/复制的两阶段提交与崩溃恢复、资源表与操作队列、巡检与孤儿宽限、**元数据全量同步、字节默认只推不拉、按资源手动拉取（默认分片上传、断点续传、整文件可选）、全量拉取字节开关 `cloud.pullAllBytes`（默认关，只管字节）**、本机是否同步记在 `resource_blob`、共享云端按用户分层（`u/<userId>/`）、两套云端同一套 GC、客户端凭据走宿主 `setup.cloud`、与 17 号文件的合并建议 |
 
 | [72-DSH上游提案-updateBundle在bundle-in-use时回退原位安装](./72-DSH上游提案-updateBundle在bundle-in-use时回退原位安装.md) | 可直接提交上游的 issue 草案：被别的 bundle 用 patch 引用时插件页升级在 `removing` 步报 `bundle-in-use` 并中止；取证 `updateBundle`/`removeBundle`/`installBundle` 三处符号级行为、最小 diff（`installTarget({ replaceRunning: true })` 回退原位安装）、8 条回归清单与影响面 |
+| [73-架构解耦与复用评审](./73-架构解耦与复用评审.md) | 全仓只读架构评审：备份/时钟/同步节奏三条契约债与真实数据丢失证据、共享表才是跨插件主干道（`tag_mapping` 70 处 SQL vs 13 处跨域 action）、共享件「已存在无人用」清单、P0/P1/P2 修复优先级与「明确不该动」的 10 条保留项 |
 
 > **65–69 号已删除**：`65-sites`、`66-mail`、`67-vault`、`68-salary`、`69-统计页` 五篇窄屏设计稿已在提交
 > `31b5766c` 中删除，不要恢复、也不要再引用。它们的内容由 70 号设计语言 v2 与
