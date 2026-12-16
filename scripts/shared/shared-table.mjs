@@ -12,13 +12,20 @@ import { fileURLToPath } from "node:url";
 import { createContext, runInContext } from "node:vm";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-const LIB = resolve(ROOT, "packages/addons/lib");
 
-/** 从 shared-runtime.cjs 读出参与外置的模块短名，避免测试里维护第二份清单。 */
-export function sharedModuleNames() {
-  const src = readFileSync(resolve(ROOT, "packages/shell/client/host/shared-runtime.cjs"), "utf8");
+/**
+ * 从 shared-runtime.cjs 读出参与外置的模块：短名 → 源文件绝对路径。
+ * 文件位置以表里的 require 路径为准，共享件放 lib/ 还是 lib/client/ 测试都不必跟着改。
+ */
+export function sharedModuleFiles() {
+  const dir = resolve(ROOT, "packages/shell/client/host");
+  const src = readFileSync(resolve(dir, "shared-runtime.cjs"), "utf8");
   const block = src.slice(src.indexOf("var MODULES = {"), src.indexOf("var VERSION ="));
-  return [...block.matchAll(/"([a-z0-9-]+)":\s*require\(/g)].map((m) => m[1]);
+  const files = new Map();
+  for (const m of block.matchAll(/"([a-z0-9-]+)":\s*require\("([^"]+)"\)/g)) {
+    files.set(m[1], resolve(dir, m[2]));
+  }
+  return files;
 }
 
 /**
@@ -53,7 +60,7 @@ export function createSharedTable(deps = {}, globals = {}) {
     return mod.exports;
   }
   const modules = {};
-  for (const name of sharedModuleNames()) modules[name] = load(resolve(LIB, name + ".cjs"));
+  for (const [name, file] of sharedModuleFiles()) modules[name] = load(file);
   return { version, host: "dsh-workbench", modules, installedAt: 0 };
 }
 

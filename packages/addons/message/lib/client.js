@@ -44,8 +44,8 @@ var require_density_layout = __commonJS({
   "wb-shared:density-layout"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：density-layout 无法加载");
-    if (t.version !== 4) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
+    if (t.version !== 5) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "density-layout")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 density-layout，表版本 " + (t.version || "?"));
@@ -1365,8 +1365,8 @@ var require_switch = __commonJS({
   "wb-shared:switch"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：switch 无法加载");
-    if (t.version !== 4) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
+    if (t.version !== 5) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "switch")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 switch，表版本 " + (t.version || "?"));
@@ -1381,8 +1381,8 @@ var require_number_field = __commonJS({
   "wb-shared:number-field"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：number-field 无法加载");
-    if (t.version !== 4) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
+    if (t.version !== 5) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "number-field")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 number-field，表版本 " + (t.version || "?"));
@@ -1397,8 +1397,8 @@ var require_card_list = __commonJS({
   "wb-shared:card-list"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：card-list 无法加载");
-    if (t.version !== 4) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
+    if (t.version !== 5) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "card-list")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 card-list，表版本 " + (t.version || "?"));
@@ -1413,8 +1413,8 @@ var require_sticky_bar = __commonJS({
   "wb-shared:sticky-bar"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：sticky-bar 无法加载");
-    if (t.version !== 4) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
+    if (t.version !== 5) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "sticky-bar")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 sticky-bar，表版本 " + (t.version || "?"));
@@ -1429,8 +1429,8 @@ var require_panel_host = __commonJS({
   "wb-shared:panel-host"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：panel-host 无法加载");
-    if (t.version !== 4) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
+    if (t.version !== 5) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "panel-host")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 panel-host，表版本 " + (t.version || "?"));
@@ -1445,8 +1445,8 @@ var require_stats_charts = __commonJS({
   "wb-shared:stats-charts"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：stats-charts 无法加载");
-    if (t.version !== 4) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
+    if (t.version !== 5) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "stats-charts")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 stats-charts，表版本 " + (t.version || "?"));
@@ -1603,8 +1603,8 @@ var require_dropdown_select = __commonJS({
   "wb-shared:dropdown-select"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：dropdown-select 无法加载");
-    if (t.version !== 4) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
+    if (t.version !== 5) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "dropdown-select")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 dropdown-select，表版本 " + (t.version || "?"));
@@ -1614,39 +1614,19 @@ var require_dropdown_select = __commonJS({
   }
 });
 
-// packages/addons/lib/client/envelope.cjs
+// wb-shared:envelope
 var require_envelope = __commonJS({
-  "packages/addons/lib/client/envelope.cjs"(exports2, module2) {
-    "use strict";
-    var DEFAULT_ERROR = "操作失败";
-    function unwrap(reply) {
-      if (reply && reply.ok === false) {
-        var error = new Error(reply.error || reply.message || DEFAULT_ERROR);
-        if (reply.code !== void 0) error.code = reply.code;
-        error.payload = reply;
-        throw error;
-      }
-      return reply && reply.result !== void 0 ? reply.result : reply;
+  "wb-shared:envelope"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：envelope 无法加载");
+    if (t.version !== 5) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
     }
-    function asEnvelope(reply) {
-      if (reply && typeof reply.ok === "boolean") return reply;
-      return { ok: true, result: reply };
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "envelope")) {
+      throw new Error("[wb-shared] 宿主共享表缺少模块 envelope，表版本 " + (t.version || "?"));
     }
-    function call(api, action, args) {
-      return Promise.resolve(api.call(action, args || {})).then(unwrap);
-    }
-    function errText(error, fallback) {
-      if (!error) return fallback || DEFAULT_ERROR;
-      if (typeof error === "string") return error;
-      return error.message || error.error || String(error);
-    }
-    module2.exports = {
-      unwrap,
-      call,
-      asEnvelope,
-      errText,
-      DEFAULT_ERROR
-    };
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["envelope"];
   }
 });
 
@@ -2135,8 +2115,8 @@ var require_button = __commonJS({
   "wb-shared:button"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：button 无法加载");
-    if (t.version !== 4) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
+    if (t.version !== 5) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "button")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 button，表版本 " + (t.version || "?"));
@@ -3678,8 +3658,8 @@ var require_config_client = __commonJS({
   "wb-shared:config-client"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：config-client 无法加载");
-    if (t.version !== 4) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
+    if (t.version !== 5) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "config-client")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 config-client，表版本 " + (t.version || "?"));
@@ -4730,8 +4710,8 @@ var require_inject_styles = __commonJS({
   "wb-shared:inject-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：inject-styles 无法加载");
-    if (t.version !== 4) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
+    if (t.version !== 5) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "inject-styles")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 inject-styles，表版本 " + (t.version || "?"));

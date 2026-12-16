@@ -188,10 +188,43 @@ export function uuidv7(): string {
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
 }
 
+/**
+ * 域时钟：同步域写入的 `updated_at` 只认这一个来源。
+ *
+ * 注入宿主时钟（`packages/shell/src/sync/sync.ts` 的 `SyncClock`）时原样采用——它带服务端校准
+ * 偏移，跨设备比较时间靠的就是它；未注入时退回本地墙钟。两条路径都保证「同一毫秒内第二次
+ * 取值严格大于第一次」：时间戳相等时 LWW 会把本机改动判给远端，那是数据丢失，不是风格问题。
+ *
+ * 与插件侧内核 `packages/addons/lib/backend/db-core.js` 的 `createClock` 同一语义。宿主不跨包
+ * 相对引用插件目录（tsc 的 rootDir 与发布树布局都不允许），所以这里再有一份，由 `@wb/core` 出口。
+ */
+export interface Clock {
+  /** 换成别的时钟来源；传空回到本地墙钟。换源会重置单调护栏（新来源自带基准）。 */
+  bind(source?: (() => number) | null): void;
+  /** 取一个严格递增的毫秒时间戳。 */
+  now(): number;
+}
+
+export function createClock(source?: (() => number) | null): Clock {
+  let fn: (() => number) | null = typeof source === "function" ? source : null;
+  let last = 0;
+  return {
+    bind(next) {
+      fn = typeof next === "function" ? next : null;
+      last = 0;
+    },
+    now() {
+      const raw = fn ? fn() : Date.now();
+      // 注入来的值也要落成整数毫秒：库里存小数会让下游的时间比较与格式化各按各的精度来。
+      const wall = Number.isFinite(raw) ? Math.floor(raw) : Date.now();
+      last = wall > last ? wall : last + 1;
+      return last;
+    },
+  };
+}
+
 /** 单调化时间戳：防时钟回拨导致的乱序覆盖（07 失败模式清单）。 */
-let lastTs = 0;
+const defaultClock = createClock();
 export function monoNow(): number {
-  const wall = Date.now();
-  lastTs = Math.max(wall, lastTs + 1);
-  return lastTs;
+  return defaultClock.now();
 }

@@ -44,8 +44,8 @@ var require_density_layout = __commonJS({
   "wb-shared:density-layout"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：density-layout 无法加载");
-    if (t.version !== 4) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
+    if (t.version !== 5) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "density-layout")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 density-layout，表版本 " + (t.version || "?"));
@@ -1665,8 +1665,8 @@ var require_stepper = __commonJS({
   "wb-shared:stepper"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：stepper 无法加载");
-    if (t.version !== 4) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
+    if (t.version !== 5) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "stepper")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 stepper，表版本 " + (t.version || "?"));
@@ -1681,8 +1681,8 @@ var require_staged_dialog = __commonJS({
   "wb-shared:staged-dialog"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：staged-dialog 无法加载");
-    if (t.version !== 4) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
+    if (t.version !== 5) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "staged-dialog")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 staged-dialog，表版本 " + (t.version || "?"));
@@ -1697,8 +1697,8 @@ var require_overlay = __commonJS({
   "wb-shared:overlay"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：overlay 无法加载");
-    if (t.version !== 4) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
+    if (t.version !== 5) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "overlay")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 overlay，表版本 " + (t.version || "?"));
@@ -1713,8 +1713,8 @@ var require_vault_lock = __commonJS({
   "wb-shared:vault-lock"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：vault-lock 无法加载");
-    if (t.version !== 4) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
+    if (t.version !== 5) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "vault-lock")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 vault-lock，表版本 " + (t.version || "?"));
@@ -1729,8 +1729,8 @@ var require_filter_checklist_styles = __commonJS({
   "wb-shared:filter-checklist-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：filter-checklist-styles 无法加载");
-    if (t.version !== 4) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
+    if (t.version !== 5) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "filter-checklist-styles")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 filter-checklist-styles，表版本 " + (t.version || "?"));
@@ -1745,8 +1745,8 @@ var require_list_pager = __commonJS({
   "wb-shared:list-pager"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：list-pager 无法加载");
-    if (t.version !== 4) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
+    if (t.version !== 5) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "list-pager")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 list-pager，表版本 " + (t.version || "?"));
@@ -1761,8 +1761,8 @@ var require_client_base_styles = __commonJS({
   "wb-shared:client-base-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：client-base-styles 无法加载");
-    if (t.version !== 4) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
+    if (t.version !== 5) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "client-base-styles")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 client-base-styles，表版本 " + (t.version || "?"));
@@ -1777,8 +1777,8 @@ var require_icon_label2 = __commonJS({
   "wb-shared:icon-label"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：icon-label 无法加载");
-    if (t.version !== 4) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
+    if (t.version !== 5) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "icon-label")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 icon-label，表版本 " + (t.version || "?"));
@@ -1793,8 +1793,8 @@ var require_switch = __commonJS({
   "wb-shared:switch"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：switch 无法加载");
-    if (t.version !== 4) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
+    if (t.version !== 5) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "switch")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 switch，表版本 " + (t.version || "?"));
@@ -1809,8 +1809,8 @@ var require_panel_host = __commonJS({
   "wb-shared:panel-host"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：panel-host 无法加载");
-    if (t.version !== 4) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
+    if (t.version !== 5) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "panel-host")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 panel-host，表版本 " + (t.version || "?"));
@@ -2004,8 +2004,8 @@ var require_sticky_bar = __commonJS({
   "wb-shared:sticky-bar"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：sticky-bar 无法加载");
-    if (t.version !== 4) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
+    if (t.version !== 5) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "sticky-bar")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 sticky-bar，表版本 " + (t.version || "?"));
@@ -2020,8 +2020,8 @@ var require_quick_menu = __commonJS({
   "wb-shared:quick-menu"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：quick-menu 无法加载");
-    if (t.version !== 4) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
+    if (t.version !== 5) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "quick-menu")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 quick-menu，表版本 " + (t.version || "?"));
@@ -2494,8 +2494,8 @@ var require_inject_styles = __commonJS({
   "wb-shared:inject-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：inject-styles 无法加载");
-    if (t.version !== 4) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
+    if (t.version !== 5) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "inject-styles")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 inject-styles，表版本 " + (t.version || "?"));
@@ -2510,8 +2510,8 @@ var require_client_common = __commonJS({
   "wb-shared:client-common"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：client-common 无法加载");
-    if (t.version !== 4) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
+    if (t.version !== 5) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "client-common")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 client-common，表版本 " + (t.version || "?"));
@@ -2563,8 +2563,8 @@ var require_dropdown_select = __commonJS({
   "wb-shared:dropdown-select"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：dropdown-select 无法加载");
-    if (t.version !== 4) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
+    if (t.version !== 5) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "dropdown-select")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 dropdown-select，表版本 " + (t.version || "?"));
@@ -2900,8 +2900,8 @@ var require_filter_checklist = __commonJS({
   "wb-shared:filter-checklist"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：filter-checklist 无法加载");
-    if (t.version !== 4) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
+    if (t.version !== 5) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "filter-checklist")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 filter-checklist，表版本 " + (t.version || "?"));
@@ -3094,8 +3094,8 @@ var require_secret_field = __commonJS({
   "wb-shared:secret-field"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：secret-field 无法加载");
-    if (t.version !== 4) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
+    if (t.version !== 5) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "secret-field")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 secret-field，表版本 " + (t.version || "?"));
@@ -3819,554 +3819,19 @@ var require_slot_secret_picker = __commonJS({
   }
 });
 
-// packages/addons/lib/client/query.cjs
+// wb-shared:query
 var require_query = __commonJS({
-  "packages/addons/lib/client/query.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var DEFAULT_STALE_TIME = 0;
-    var DEFAULT_THROTTLE = 80;
-    var DEFAULT_MAX_ENTRIES = 200;
-    function stableStringify(value) {
-      var seen = [];
-      function walk(node) {
-        if (node === void 0) return "undefined";
-        if (node === null) return "null";
-        var type = typeof node;
-        if (type === "function") return "[function]";
-        if (type === "number" || type === "boolean") return String(node);
-        if (type === "bigint") return node.toString() + "n";
-        if (type === "string") return JSON.stringify(node);
-        if (type !== "object") return JSON.stringify(String(node));
-        if (seen.indexOf(node) >= 0) return "[circular]";
-        seen.push(node);
-        var out;
-        if (Array.isArray(node)) {
-          out = "[" + node.map(walk).join(",") + "]";
-        } else {
-          var keys = Object.keys(node).sort();
-          out = "{" + keys.map(function(k) {
-            return JSON.stringify(k) + ":" + walk(node[k]);
-          }).join(",") + "}";
-        }
-        seen.pop();
-        return out;
-      }
-      return walk(value);
+  "wb-shared:query"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：query 无法加载");
+    if (t.version !== 5) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
     }
-    function makeKey(domain, action, args) {
-      return String(domain || "-") + "::" + String(action || "-") + "::" + stableStringify(args || {});
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "query")) {
+      throw new Error("[wb-shared] 宿主共享表缺少模块 query，表版本 " + (t.version || "?"));
     }
-    function unwrapResult(response, domain, action) {
-      if (response && response.ok === false) {
-        var message = response.error || response.message || "服务端拒绝了这次调用";
-        var err = new Error("域 " + domain + " 的 action " + action + " 调用失败：" + message);
-        err.payload = response;
-        if (response.code !== void 0) err.code = response.code;
-        throw err;
-      }
-      return response && response.result !== void 0 ? response.result : response;
-    }
-    function matchKeyPattern(pattern, key) {
-      if (!pattern) return true;
-      var parts = String(pattern).split("*");
-      if (parts.length === 1) return key.indexOf(parts[0]) >= 0;
-      var rest = key;
-      for (var i = 0; i < parts.length; i += 1) {
-        var part = parts[i];
-        if (!part) continue;
-        var at = rest.indexOf(part);
-        if (at < 0) return false;
-        rest = rest.slice(at + part.length);
-      }
-      return true;
-    }
-    function normalizeRules(spec, options) {
-      var rules = [].concat(spec && spec.invalidateOn ? spec.invalidateOn : []).concat(options && options.invalidateOn ? options.invalidateOn : []);
-      return rules.map(function(rule) {
-        if (!rule) return null;
-        if (typeof rule === "string") return { event: rule };
-        if (!rule.event) return null;
-        return rule;
-      }).filter(Boolean);
-    }
-    function createQueryLayer(config) {
-      var cfg = config || {};
-      var now = cfg.now || function() {
-        return Date.now();
-      };
-      var setTimer = cfg.setTimeout || function(fn, ms) {
-        return setTimeout(fn, ms);
-      };
-      var clearTimer = cfg.clearTimeout || function(id) {
-        clearTimeout(id);
-      };
-      var throttleMs = cfg.throttleMs === void 0 ? DEFAULT_THROTTLE : cfg.throttleMs;
-      var staleTime = cfg.staleTime === void 0 ? DEFAULT_STALE_TIME : cfg.staleTime;
-      var maxEntries = cfg.maxEntries || DEFAULT_MAX_ENTRIES;
-      var entries = /* @__PURE__ */ new Map();
-      var eventIndex = /* @__PURE__ */ new Map();
-      var pending = /* @__PURE__ */ new Set();
-      var timer = null;
-      var bound = null;
-      var lastConnected = null;
-      var stats = { requests: 0, rounds: 0, errors: 0, aborted: 0, releases: 0 };
-      function emit(entry) {
-        entry.listeners.forEach(function(fn) {
-          try {
-            fn(entry.snap);
-          } catch (e) {
-            console.error(e);
-          }
-        });
-      }
-      function setState(entry, patch) {
-        var next = {};
-        for (var k in entry.snap) next[k] = entry.snap[k];
-        for (var j in patch) next[j] = patch[j];
-        entry.snap = next;
-        emit(entry);
-      }
-      function abortEntry(entry, reason) {
-        if (!entry.controller) return;
-        try {
-          entry.controller.abort(reason || "released");
-          stats.aborted += 1;
-        } catch (e) {
-        }
-        entry.controller = null;
-        entry.inflight = null;
-      }
-      function start(entry, force) {
-        if (entry.inflight) return entry.inflight;
-        var controller = typeof AbortController === "function" ? new AbortController() : null;
-        entry.controller = controller;
-        var seq = entry.seq + 1;
-        entry.seq = seq;
-        stats.requests += 1;
-        setState(entry, { fetching: true, status: entry.snap.data === void 0 || force === "cold" ? "loading" : entry.snap.status, error: "" });
-        var callArgs = [entry.action, entry.args];
-        if (controller) callArgs.push({ signal: controller.signal });
-        var started;
-        try {
-          if (!entry.api) throw new Error("查询层未绑定宿主的 api，无法调用 action " + entry.action);
-          started = Promise.resolve(entry.api.call.apply(entry.api, callArgs));
-        } catch (e) {
-          started = Promise.reject(e);
-        }
-        var promise = started.then(function(response) {
-          return unwrapResult(response, entry.domain, entry.action);
-        }).then(function(data) {
-          if (entry.seq !== seq) return void 0;
-          entry.inflight = null;
-          entry.controller = null;
-          entry.stale = false;
-          setState(entry, { status: "success", data, error: "", fetching: false, updatedAt: now() });
-          return data;
-        }).catch(function(e) {
-          if (entry.seq !== seq) return void 0;
-          entry.inflight = null;
-          entry.controller = null;
-          if (e && (e.name === "AbortError" || controller && controller.signal.aborted)) {
-            setState(entry, { fetching: false, status: entry.snap.data === void 0 ? "idle" : "success" });
-            return void 0;
-          }
-          stats.errors += 1;
-          setState(entry, { status: "error", error: readableError(e), fetching: false });
-          throw e;
-        });
-        entry.inflight = promise;
-        promise.catch(function() {
-        });
-        return promise;
-      }
-      function readableError(e) {
-        if (!e) return "查询失败";
-        if (typeof e === "string") return e;
-        return e.message || e.error || String(e);
-      }
-      function ensureRules(entry, rules) {
-        entry.rules = rules;
-        rules.forEach(function(rule) {
-          var idxKey = entry.domain + "::" + rule.event;
-          var set = eventIndex.get(idxKey);
-          if (!set) {
-            set = /* @__PURE__ */ new Set();
-            eventIndex.set(idxKey, set);
-          }
-          set.add(entry);
-        });
-      }
-      function rulesMatch(entry, event, data) {
-        return entry.rules.some(function(rule) {
-          if (rule.event !== event) return false;
-          if (typeof rule.match === "function") {
-            try {
-              return Boolean(rule.match(data, entry.args));
-            } catch (e) {
-              return false;
-            }
-          }
-          if (rule.keys) {
-            var patterns = Array.isArray(rule.keys) ? rule.keys : [rule.keys];
-            return patterns.some(function(pattern) {
-              return matchKeyPattern(pattern, entry.key);
-            });
-          }
-          return true;
-        });
-      }
-      function evictIfNeeded() {
-        if (entries.size <= maxEntries) return;
-        var idle = [];
-        entries.forEach(function(entry) {
-          if (entry.users === 0 && !entry.inflight) idle.push(entry);
-        });
-        idle.sort(function(a, b) {
-          return (a.snap.updatedAt || 0) - (b.snap.updatedAt || 0);
-        });
-        for (var i = 0; i < idle.length && entries.size > maxEntries; i += 1) drop(idle[i]);
-      }
-      function drop(entry) {
-        entries.delete(entry.key);
-        entry.rules.forEach(function(rule) {
-          var set = eventIndex.get(entry.domain + "::" + rule.event);
-          if (set) {
-            set.delete(entry);
-            if (!set.size) eventIndex.delete(entry.domain + "::" + rule.event);
-          }
-        });
-      }
-      function observe(spec, options) {
-        var opts = options || {};
-        var domainDefault = spec.domain || bound && bound.api && bound.api.domainId || "-";
-        var key = spec.key || makeKey(domainDefault, spec.action, spec.args);
-        var entry = entries.get(key);
-        if (!entry) {
-          entry = {
-            key,
-            domain: domainDefault,
-            action: spec.action,
-            args: spec.args || {},
-            api: bound && bound.api,
-            users: 0,
-            listeners: /* @__PURE__ */ new Set(),
-            inflight: null,
-            controller: null,
-            seq: 0,
-            stale: true,
-            rules: [],
-            snap: { status: "idle", data: void 0, error: "", fetching: false, updatedAt: 0 }
-          };
-          entries.set(key, entry);
-          evictIfNeeded();
-        } else {
-          entry.args = spec.args || entry.args;
-          entry.action = spec.action || entry.action;
-          entry.domain = domainDefault;
-        }
-        if (spec.api) entry.api = spec.api;
-        ensureRules(entry, normalizeRules(spec, opts));
-        if (!entry.api && bound) entry.api = bound.api;
-        return {
-          key,
-          layer: layerApi,
-          get snap() {
-            return entry.snap;
-          },
-          get rules() {
-            return entry.rules;
-          },
-          subscribe: function(fn) {
-            entry.listeners.add(fn);
-            return function() {
-              entry.listeners.delete(fn);
-            };
-          },
-          /** 标记还有人在看；首帧立刻取数（有新鲜缓存则直接命中）。 */
-          retain: function(force) {
-            entry.users += 1;
-            if (!entry.api && bound) entry.api = bound.api;
-            if (force || entry.stale || entry.snap.status === "idle" || entry.snap.status === "error") return start(entry);
-            var ttl = spec.staleTime === void 0 ? opts.staleTime === void 0 ? staleTime : opts.staleTime : spec.staleTime;
-            if (ttl <= 0 || now() - (entry.snap.updatedAt || 0) >= ttl) return start(entry);
-            return entry.inflight;
-          },
-          release: function() {
-            entry.users = Math.max(0, entry.users - 1);
-            stats.releases += 1;
-            if (entry.users === 0) abortEntry(entry, "unmounted");
-          },
-          refetch: function() {
-            return start(entry);
-          },
-          invalidate: function(hard) {
-            entry.stale = true;
-            if (hard && !entry.inflight) entry.snap = { status: "idle", data: entry.snap.data, error: "", fetching: false, updatedAt: 0 };
-            if (entry.users > 0) return start(entry);
-            return Promise.resolve();
-          },
-          abort: function() {
-            abortEntry(entry, "manual");
-          },
-          peek: function() {
-            return entry;
-          }
-        };
-      }
-      function markStale(key) {
-        var entry = entries.get(key);
-        if (!entry) return;
-        entry.stale = true;
-      }
-      function handleEvent(payload) {
-        if (!payload || !payload.event) return 0;
-        var domain = payload.domainId || payload.domain;
-        var idxKey = String(domain) + "::" + String(payload.event);
-        var set = eventIndex.get(idxKey);
-        if (!set || !set.size) return 0;
-        var hits = 0;
-        set.forEach(function(entry) {
-          if (!entries.has(entry.key)) return;
-          if (!rulesMatch(entry, payload.event, payload.data)) return;
-          pending.add(entry.key);
-          hits += 1;
-        });
-        if (hits) scheduleFlush();
-        return hits;
-      }
-      function scheduleFlush() {
-        if (timer) return;
-        timer = setTimer(function() {
-          timer = null;
-          flush();
-        }, throttleMs);
-      }
-      function flush() {
-        if (timer) {
-          clearTimer(timer);
-          timer = null;
-        }
-        if (!pending.size) return [];
-        var keys = Array.from(pending);
-        pending.clear();
-        stats.rounds += 1;
-        keys.forEach(function(key) {
-          var entry = entries.get(key);
-          if (!entry) return;
-          entry.stale = true;
-          if (entry.users > 0) start(entry);
-        });
-        return keys;
-      }
-      function invalidate(match) {
-        var keys = [];
-        entries.forEach(function(entry) {
-          if (!match || match(entry)) keys.push(entry.key);
-        });
-        keys.forEach(function(key) {
-          pending.add(key);
-          markStale(key);
-        });
-        if (keys.length) scheduleFlush();
-        return keys;
-      }
-      function refetchAll() {
-        entries.forEach(function(entry) {
-          entry.stale = true;
-          if (entry.users > 0) pending.add(entry.key);
-        });
-        if (pending.size) scheduleFlush();
-        return pending.size;
-      }
-      function onConnected(ok) {
-        var was = lastConnected;
-        lastConnected = Boolean(ok);
-        if (was === false && ok === true) refetchAll();
-      }
-      var layerApi = {
-        observe,
-        handleEvent,
-        flush,
-        invalidate,
-        refetchAll,
-        setConnected: onConnected,
-        stats: function() {
-          return { entries: entries.size, inflight: countInflight(), pending: pending.size, requests: stats.requests, rounds: stats.rounds, errors: stats.errors, aborted: stats.aborted };
-        },
-        keys: function() {
-          return Array.from(entries.keys());
-        },
-        reset: function() {
-          entries.forEach(function(entry) {
-            abortEntry(entry, "reset");
-          });
-          entries.clear();
-          eventIndex.clear();
-          pending.clear();
-          if (timer) {
-            clearTimer(timer);
-            timer = null;
-          }
-          stats = { requests: 0, rounds: 0, errors: 0, aborted: 0, releases: 0 };
-        },
-        /** 绑定宿主能力：domain-event 订阅 + 连接状态；重复调用幂等。 */
-        bind: function(api) {
-          if (!api) return layerApi;
-          if (bound && bound.api === api) return layerApi;
-          layerApi.unbind();
-          var offEvent = typeof api.subscribe === "function" ? api.subscribe(function(payload) {
-            handleEvent(payload);
-          }) : function() {
-          };
-          var offConn = typeof api.onConnection === "function" ? api.onConnection(function(ok) {
-            onConnected(ok);
-          }) : function() {
-          };
-          if (typeof api.isConnected === "function") lastConnected = Boolean(api.isConnected());
-          bound = { api, offEvent: offEvent || function() {
-          }, offConn: offConn || function() {
-          } };
-          return layerApi;
-        },
-        unbind: function() {
-          if (!bound) return;
-          try {
-            bound.offEvent();
-          } catch (e) {
-          }
-          try {
-            bound.offConn();
-          } catch (e) {
-          }
-          bound = null;
-        },
-        isBound: function() {
-          return Boolean(bound);
-        }
-      };
-      function countInflight() {
-        var n = 0;
-        entries.forEach(function(entry) {
-          if (entry.inflight) n += 1;
-        });
-        return n;
-      }
-      return layerApi;
-    }
-    var sharedLayer = null;
-    function defaultLayer() {
-      if (!sharedLayer) sharedLayer = createQueryLayer();
-      return sharedLayer;
-    }
-    function layerFor(api) {
-      var layer = defaultLayer();
-      if (api) layer.bind(api);
-      return layer;
-    }
-    function useQuery(ReactImpl, api, spec, options) {
-      var React2 = ReactImpl || require("react");
-      var opts = options || {};
-      var layer = layerFor(api);
-      var handle = layer.observe(Object.assign({}, spec, { api }), opts);
-      var initial = React2.useState(handle.snap);
-      var snap = initial[0];
-      var setSnap = initial[1];
-      var enabled = opts.enabled === void 0 ? true : Boolean(opts.enabled);
-      React2.useEffect(function() {
-        var off = handle.subscribe(function(next) {
-          setSnap(next);
-        });
-        setSnap(handle.snap);
-        if (enabled) handle.retain();
-        return function() {
-          off();
-          if (enabled) handle.release();
-        };
-      }, [handle.key, enabled]);
-      return {
-        key: handle.key,
-        status: snap.status,
-        // 首帧（还没 retain）也算 loading：页面不会先闪一下空态再变加载中。
-        loading: (snap.status === "loading" || snap.status === "idle") && snap.data === void 0,
-        fetching: Boolean(snap.fetching),
-        data: snap.data,
-        error: snap.error || "",
-        updatedAt: snap.updatedAt || 0,
-        refetch: function() {
-          return handle.refetch();
-        },
-        invalidate: function(hard) {
-          return handle.invalidate(hard);
-        }
-      };
-    }
-    function useAction(ReactImpl, api, action, options) {
-      var React2 = ReactImpl || require("react");
-      var opts = options || {};
-      var state = React2.useState({ loading: false, error: "", data: null });
-      var st = state[0];
-      var setSt = state[1];
-      var seq = React2.useRef(0);
-      var mounted = React2.useRef(true);
-      var controller = React2.useRef(null);
-      React2.useEffect(function() {
-        mounted.current = true;
-        return function() {
-          mounted.current = false;
-          var ctl = controller.current;
-          if (ctl && typeof ctl.abort === "function") {
-            try {
-              ctl.abort("unmounted");
-            } catch (e) {
-            }
-          }
-        };
-      }, []);
-      function run(args) {
-        var my = seq.current + 1;
-        seq.current = my;
-        var ctl = typeof AbortController === "function" ? new AbortController() : null;
-        controller.current = ctl;
-        setSt({ loading: true, error: "", data: st.data });
-        var callArgs = [action, args || {}];
-        if (ctl) callArgs.push({ signal: ctl.signal });
-        return Promise.resolve().then(function() {
-          return api.call.apply(api, callArgs);
-        }).then(function(response) {
-          return unwrapResult(response, opts.domain || api.domainId || "-", action);
-        }).then(function(data) {
-          if (seq.current === my && mounted.current) setSt({ loading: false, error: "", data });
-          return data;
-        }).catch(function(e) {
-          if (e && (e.name === "AbortError" || ctl && ctl.signal.aborted)) return void 0;
-          var message = e && e.message ? e.message : String(e);
-          if (seq.current === my && mounted.current) setSt({ loading: false, error: message, data: st.data });
-          throw e;
-        });
-      }
-      return {
-        run,
-        reset: function() {
-          setSt({ loading: false, error: "", data: null });
-        },
-        loading: st.loading,
-        error: st.error,
-        data: st.data
-      };
-    }
-    module2.exports = {
-      useQuery,
-      useAction,
-      createQueryLayer,
-      defaultLayer,
-      makeKey,
-      stableStringify,
-      unwrapResult,
-      matchKeyPattern,
-      DEFAULT_STALE_TIME,
-      DEFAULT_THROTTLE
-    };
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["query"];
   }
 });
 
@@ -4726,8 +4191,8 @@ var require_disclosure2 = __commonJS({
   "wb-shared:disclosure"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：disclosure 无法加载");
-    if (t.version !== 4) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
+    if (t.version !== 5) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "disclosure")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 disclosure，表版本 " + (t.version || "?"));
@@ -5210,8 +4675,8 @@ var require_config_client = __commonJS({
   "wb-shared:config-client"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：config-client 无法加载");
-    if (t.version !== 4) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
+    if (t.version !== 5) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "config-client")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 config-client，表版本 " + (t.version || "?"));
@@ -5543,8 +5008,8 @@ var require_search_picker = __commonJS({
   "wb-shared:search-picker"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：search-picker 无法加载");
-    if (t.version !== 4) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
+    if (t.version !== 5) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "search-picker")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 search-picker，表版本 " + (t.version || "?"));
@@ -6857,8 +6322,8 @@ var require_gestures = __commonJS({
   "wb-shared:gestures"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：gestures 无法加载");
-    if (t.version !== 4) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v4，宿主是 v" + t.version);
+    if (t.version !== 5) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "gestures")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 gestures，表版本 " + (t.version || "?"));

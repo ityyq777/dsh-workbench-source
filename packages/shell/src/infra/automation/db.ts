@@ -5,12 +5,18 @@
  * 只保留 setClock 让宿主把统一时钟注入进来（原插件用 bindClock(api.now)）。
  */
 
-/** 当前时钟。默认系统时间，宿主可在启动时通过 setClock 换成自己的单调时钟。 */
-let clock: () => number = () => Date.now();
+import { createClock } from "@wb/core";
 
-/** 绑定宿主时钟。非法入参忽略，保持上一次的时钟。 */
+/**
+ * 当前时钟走宿主共享内核（`@wb/core` 的 createClock），不再自带一份 `() => Date.now()`：
+ * 同一毫秒内的两条运行记录要能分出先后，宿主各域也不该各用一套时钟。
+ * 宿主未注入时退回本地墙钟。
+ */
+const clock = createClock();
+
+/** 绑定宿主时钟；传空回到本地墙钟。 */
 export function setClock(fn: (() => number) | null | undefined): void {
-  if (typeof fn === "function") clock = fn;
+  clock.bind(fn);
 }
 
 /** 兼容原插件命名：bindClock 与 setClock 等价。 */
@@ -18,7 +24,7 @@ export const bindClock = setClock;
 
 /** 当前毫秒时间戳（经宿主时钟）。 */
 export function now(): number {
-  return Number(clock());
+  return clock.now();
 }
 
 /** 生成带前缀的本地 id：prefix_<36 进制时间>_<8 位随机>。 */

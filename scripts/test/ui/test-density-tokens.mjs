@@ -196,7 +196,11 @@ check("客户端源码里不再有手写断点字面量（一律走 density-layo
 check("共享表登记了 density-layout 且版本号已升（构建期会比对两边一致）", () => {
   const runtime = fsMod.readFileSync(pathMod.join(ROOT, "packages/shell/client/host/shared-runtime.cjs"), "utf8");
   assert.match(runtime, /"density-layout":\s*require\("\.\.\/\.\.\/\.\.\/addons\/lib\/density-layout\.cjs"\)/);
-  assert.match(runtime, /var VERSION = 4;/, "共享表加了模块必须升 VERSION，否则老产物不报错而是查表失败");
+  // 版本号只卡「不许回退」：加模块必须 +1，否则老产物不报错而是查表失败。
+  const version = runtime.match(/var VERSION = (\d+);/);
+  assert.ok(version, "shared-runtime.cjs 里找不到 var VERSION");
+  assert.ok(Number(version[1]) >= 5,
+    "共享表 VERSION 不能回退（当前 " + version[1] + "，至少 5）：加模块必须 +1");
   const build = fsMod.readFileSync(pathMod.join(ROOT, "scripts/build/build-addon-clients.mjs"), "utf8");
   assert.match(build, /^ {2}"density-layout",$/m, "构建脚本的 SHARED_MODULES 必须与宿主共享表一致");
 });

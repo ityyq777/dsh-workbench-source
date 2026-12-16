@@ -1,7 +1,34 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.47.0（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.47.1（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.47.1 — 2026-12-16
+
+修两个「静态检查看不出来、只在真机上丢数据或白费体积」的缺陷。
+
+- **同步域的时钟重新单调**：`resources/db.ts` 的 `now()` 写的是 `Math.max(base, real) + clockTick`
+  再 `Math.floor`，0.001 的刻度正好被 floor 抹平，同一毫秒内连续取值全部相等（实测连调 5 次拿到
+  同一个 1797332389991）。resources 是同步域，`resource_link` 走行级 `updated_at` 的 LWW，时间戳
+  相等时远端胜出——本机改动会静默输给远端。现在宿主时钟统一来自 `@wb/core` 新增的 `createClock()`
+  （`packages/core/src/db.ts`）：注入 `SyncClock` 时原样采用，未注入走墙钟，两条路径都保证同一
+  毫秒内严格递增；`monoNow()` 也改为持有同一个实例。
+- **宿主不再是「共享内核」的例外区**：`infra/automation/db.ts` 自留的 `() => Date.now()` 换成同一个
+  `createClock()`，宿主装配（`packages/shell/src/index.ts`）在建引擎之前 `setClock(() => clock.now())`，
+  自动化域的 db 层与引擎从此共用一个时钟。
+- **子目录里的共享件真正外置了**：`lib/client/{envelope,host-env,i18n,query}.cjs` 之前既不在共享表
+  也不在 `SHARED_MODULES`，而构建期 shim 的过滤器只认 `lib/<name>.cjs`，于是四个文件被各产物分别
+  内联（`errText` 5 份、`hostHasAddon` 5 份、`query.cjs` 3 份）——0.44.2 记的「插件侧不再各自维护
+  副本」其实没生效，且构建不报错。四项现在都进了 `MODULES` / `SHARED_MODULES`（`VERSION` 4→5），
+  插件客户端合计 3615KB → 3559KB。
+- **内联不再是无声回退**：`scripts/build/build-addon-clients.mjs` 的过滤器改成「路径落在某个 `lib/`
+  下、目录层数不限」，并用 esbuild 的 metafile 做结构性断言——产物里内联了本该外置的共享件就判红
+  （存量未外置的 `icons`/`state-panel`/`view-props` 等按白名单放行，每次构建打印欠账单）；短名与
+  文件的对应关系以 `shared-runtime.cjs` 的 `MODULES` 为准，同名不同文件直接报冲突。
+- **`query.cjs` 外置的前置条件**：它的默认实例原是模块级单例，进了共享表就会让后绑定的插件把前一个
+  插件的 `subscribe`/`onConnection` 解绑（静默失效）。改为按插件 `api` 用 `WeakMap` 分实例，同一插件
+  跨视图仍共用一份缓存。
+- 测试垫片 `scripts/shared/shared-table.mjs` 按 `MODULES` 里的 require 路径解析文件，子目录自动跟上。
 
 ## 0.47.0 — 2026-12-16
 

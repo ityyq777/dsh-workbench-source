@@ -430,16 +430,29 @@ function createQueryLayer(config) {
   return layerApi;
 }
 
-// ── 默认单例：同一插件包内共享一份缓存与事件索引 ──
+// ── 默认实例：按插件 api 分开，同一个插件内共享缓存与事件索引 ──
+// 这份模块现在挂在宿主共享表上，所有插件拿到的是同一个模块对象；若只留一个单例，
+// 后一个插件 bind(api) 会先把前一个的订阅解绑（bind 的 bound 是单槽），前一个插件的
+// domain-event 刷新与连接状态会静默失效。宿主 apiFor 按插件 id 缓存 api 对象，同一个
+// 插件跨挂载、跨视图拿到的是同一个引用，所以按 api 弱引用分实例既够用也不会漏。
+var layerByApi = typeof WeakMap === "function" ? new WeakMap() : null;
 var sharedLayer = null;
+
+/** 无 api 的默认层：测试与非视图代码用，一个进程内仍是一份。 */
 function defaultLayer() {
   if (!sharedLayer) sharedLayer = createQueryLayer();
   return sharedLayer;
 }
+
 function layerFor(api) {
-  var layer = defaultLayer();
-  if (api) layer.bind(api);
-  return layer;
+  if (!api) return defaultLayer();
+  if (!layerByApi) return defaultLayer().bind(api);
+  var layer = layerByApi.get(api);
+  if (!layer) {
+    layer = createQueryLayer();
+    layerByApi.set(api, layer);
+  }
+  return layer.bind(api);
 }
 
 /**

@@ -37,6 +37,7 @@ import {
   createAutomation,
   registerAutomationActions,
   setActionOwnerResolver,
+  setClock,
   HOST_AUTOMATIONS,
   HOST_AUTOMATION_DOMAIN,
   HOST_AUTOMATION_MANIFEST,
@@ -79,7 +80,7 @@ const CLOUD_DEFAULT = process.env.WB_CLOUD_URL ?? "http://127.0.0.1:8791";
  * 宿主 API 版本：业务插件用它做兼容判断，也是界面与备份 manifest 里显示的版本。
  * 必须与 packages/shell/package.json 的 version 一致（test:ownership-host 会拦）。
  */
-export const SHELL_VERSION = "0.47.0";
+export const SHELL_VERSION = "0.47.1";
 
 const DOMAIN_ID_RE = /^[a-z][a-z0-9_-]{2,63}$/;
 const ACTION_RE = /^[a-z][a-z0-9_-]*(?:\.[a-z][a-z0-9_-]*)+$/i;
@@ -209,6 +210,9 @@ export function apply(ctx: any): void {
       return null;
     }
   };
+  // 自动化域的 db 层与引擎必须共用一个时钟：同一个动作在「行时间戳」和「运行记录时间戳」上
+  // 各取一套 Date.now 时，同一毫秒内的先后关系会互相矛盾（db.ts 里只是兜底用的墙钟）。
+  setClock(() => clock.now());
   const automation = createAutomation({
     db: state.db,
     invoke: (name: string, args?: Record<string, unknown>) => invokeRef.value(name, args ?? {}, "plugin"),

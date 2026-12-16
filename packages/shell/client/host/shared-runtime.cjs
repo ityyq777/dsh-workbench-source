@@ -18,6 +18,8 @@
 // 参与外置的共享模块：短名 → 模块导出。短名就是构建期 shim 认的名字（文件名去扩展名）。
 // 新增一项必须同时加进 build-addon-clients.mjs 的 SHARED_MODULES，否则插件侧会拿不到。
 // 清单与 scripts/build/build-addon-clients.mjs 的 SHARED_MODULES 必须完全一致（构建脚本会核对）。
+// 路径列是权威：短名与文件的对应关系由构建脚本从这张表解析（放在子目录的共享件如
+// lib/client/query.cjs 同样可以外置），别在别处再手抄一份文件路径，抄歪了构建直接报错。
 // 例外：icons.cjs 不在表里——图标表按插件保留，合成一张总表会让每个包都打进所有插件的图标。
 var MODULES = {
   "body-copy":                 require("../../../addons/lib/body-copy.cjs"),
@@ -37,9 +39,12 @@ var MODULES = {
   "density-layout":            require("../../../addons/lib/density-layout.cjs"),
   "display-variants":          require("../../../addons/lib/display-variants.cjs"),
   "dropdown-select":           require("../../../addons/lib/dropdown-select.cjs"),
+  "envelope":                  require("../../../addons/lib/client/envelope.cjs"),
   "filter-checklist":          require("../../../addons/lib/filter-checklist.cjs"),
   "filter-checklist-styles":   require("../../../addons/lib/filter-checklist-styles.cjs"),
   "gestures":                  require("../../../addons/lib/gestures.cjs"),
+  "host-env":                  require("../../../addons/lib/client/host-env.cjs"),
+  "i18n":                      require("../../../addons/lib/client/i18n.cjs"),
   "icon-label":                require("../../../addons/lib/icon-label.cjs"),
   "icon-toggle":               require("../../../addons/lib/icon-toggle.cjs"),
   "inject-styles":             require("../../../addons/lib/inject-styles.cjs"),
@@ -49,6 +54,7 @@ var MODULES = {
   "overlay":                   require("../../../addons/lib/overlay.cjs"),
   "page-surface":              require("../../../addons/lib/page-surface.cjs"),
   "panel-host":                require("../../../addons/lib/panel-host.cjs"),
+  "query":                     require("../../../addons/lib/client/query.cjs"),
   "quick-menu":                require("../../../addons/lib/quick-menu.cjs"),
   "scroll-strip":              require("../../../addons/lib/scroll-strip.cjs"),
   "search-picker":             require("../../../addons/lib/search-picker.cjs"),
@@ -68,7 +74,7 @@ var MODULES = {
 
 // 表版本：以后某个共享模块改了导出形状（不是加字段，是换形状），就在这里 +1，
 // 老的插件产物拿到不匹配的版本时显式报错，而不是在某个视图里悄悄崩。
-var VERSION = 4;
+var VERSION = 5;
 
 function install() {
   var modules = {};

@@ -5,7 +5,7 @@
 import { build } from "esbuild";
 import { readFileSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
-import { dirname, join, relative } from "node:path";
+import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
@@ -83,8 +83,9 @@ if (ONLY) {
 }
 
 // 外置成功后插件产物里不该再内联共享控件：既不许残留相对 lib 的 require，也必须出现查表 shim。
-// 两个方向都断言，改坏任一端构建就红。
-const LEFTOVER_REQUIRE = /require\("\.\.?\/[^"]*lib\/[a-z0-9-]+\.cjs"\)/;
+// 两个方向都断言，改坏任一端构建就红。路径要允许子目录（lib/client/xxx.cjs）——共享件
+// 按功能分目录后，主包外置了却漏掉子目录的那几个，这条残留检查会整条失效。
+const LEFTOVER_REQUIRE = /require\("\.\.?\/[^"]*lib\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.cjs"\)/;
 // 产物里的中文必须是原字符：一旦 charset 被改回默认（ascii），所有中文文案又变成
 // "\u8FD8\u6CA1\u6709\u5185\u5BB9"，签入仓库后等于不可维护。正则里的字符区间
 // （[\u4e00-\u9fff]）本来就该写转义、且紧跟在 [ 或 - 后面，所以只拦「引号后直接跟中文转义」这一种形态。
@@ -117,6 +118,42 @@ function assertSharedExternal(file, name) {
   }
 }
 
+// 结构性断言：插件产物里不许内联「本该外置」的共享件。
+// 体积预算与 LEFTOVER_REQUIRE 都抓不到这类回退——被 esbuild 解析掉的模块不会残留 require，
+// 几个小文件内联进产物也顶不破预算。只有读 metafile 的输入清单才看得见「这棵树里到底有谁」。
+// INLINE_ALLOWED 是存量欠账（还没搬进共享表的共享件）：列出来是为了让「还没共享」这件事
+// 每次构建都看得见，而不是让它悄悄躺着；新代码不要再往里加，该进 SHARED_MODULES。
+const INLINE_ALLOWED = new Set([
+  "icons", // 图标表按插件保留：合成总表会把所有插件的图标打进每个包（AGENTS 红线）
+  "body-mode",
+  "body-styles",
+  "card-density",
+  "highlight",
+  "section-fold",
+  "state-panel",
+  "view-props",
+]);
+const inlineDebt = new Map();
+function assertSharedNotInlined(metafile, name) {
+  const libRoot = join(ROOT, "packages/addons/lib");
+  const inlined = [];
+  for (const input of Object.keys(metafile?.inputs || {})) {
+    const rel = relative(libRoot, resolve(ROOT, input));
+    if (!rel || rel.startsWith("..") || !rel.endsWith(".cjs")) continue;
+    const shortName = rel.split("/").pop().replace(/\.cjs$/, "");
+    if (SHARED_MODULES.indexOf(shortName) >= 0) continue;
+    if (INLINE_ALLOWED.has(shortName)) {
+      inlineDebt.set(shortName, (inlineDebt.get(shortName) || 0) + 1);
+      continue;
+    }
+    inlined.push(relative(ROOT, resolve(libRoot, rel)));
+  }
+  if (inlined.length) {
+    throw new Error(name + " 内联了 packages/addons/lib 下的共享件：" + inlined.join("，") +
+      "；放子目录也要进 SHARED_MODULES（不进表等于没共享）");
+  }
+}
+
 // ── 共享层外置（window.__WB_SHARED__）────────────────────────────────────────
 // packages/addons/lib 的共享控件原来被每个插件各打一份。DSH 给插件的 require 是固定表，
 // 不能加 workbench 自己的模块名，所以由宿主挂 window.__WB_SHARED__
@@ -143,9 +180,12 @@ const SHARED_MODULES = [
   "density-layout",
   "display-variants",
   "dropdown-select",
+  "envelope",
   "filter-checklist",
   "filter-checklist-styles",
   "gestures",
+  "host-env",
+  "i18n",
   "icon-label",
   "icon-toggle",
   "inject-styles",
@@ -155,6 +195,7 @@ const SHARED_MODULES = [
   "overlay",
   "page-surface",
   "panel-host",
+  "query",
   "quick-menu",
   "scroll-strip",
   "search-picker",
@@ -171,6 +212,33 @@ const SHARED_MODULES = [
   "vault-lock",
   "visual-tokens",
 ];
+
+// 共享件按功能分目录后（lib/client/{envelope,host-env,i18n,query}.cjs），文件位置只在这张表里
+// 写一次：这里按 require 的相对路径解析出绝对路径，不再手抄第二份。抄歪的表现不是报错，而是
+// 「外置悄悄没生效、每个产物各内联一份」——那正是这次要堵的洞。
+const SHARED_DIR = join(ROOT, "packages/shell/client/host");
+function sharedModuleFiles() {
+  const src = readFileSync(join(SHARED_DIR, "shared-runtime.cjs"), "utf8");
+  const start = src.indexOf("var MODULES = {");
+  const end = src.indexOf("\n};", start);
+  if (start < 0 || end < 0) throw new Error("shared-runtime.cjs 里找不到 MODULES");
+  const files = new Map();
+  for (const m of src.slice(start, end).matchAll(/"([a-z0-9-]+)":\s*require\("([^"]+)"\)/g)) {
+    files.set(m[1], resolve(SHARED_DIR, m[2]));
+  }
+  return files;
+}
+
+const SHARED_FILES = sharedModuleFiles();
+{
+  const missing = SHARED_MODULES.filter((n) => !SHARED_FILES.has(n));
+  const extra = [...SHARED_FILES.keys()].filter((n) => SHARED_MODULES.indexOf(n) < 0);
+  if (missing.length || extra.length) {
+    throw new Error("共享表与 SHARED_MODULES 对不上：" +
+      (missing.length ? "shared-runtime.cjs 的 MODULES 里没有 " + missing.join("，") + "；" : "") +
+      (extra.length ? "这里的 SHARED_MODULES 少登记 " + extra.join("，") : ""));
+  }
+}
 
 // 表版本：与 shared-runtime.cjs 的 VERSION 比对，防止宿主更新了共享层而插件产物是老的。
 function sharedTableVersion() {
@@ -215,10 +283,21 @@ function sharedShimSource(name) {
 const sharedShimPlugin = {
   name: "wb-shared-modules",
   setup(build) {
-    build.onResolve({ filter: /(^|\/)lib\/[a-z0-9-]+\.cjs$/ }, (args) => {
+    // 路径必须落在某个 lib/ 下，但目录层数不设限：共享件放在 lib/ 还是 lib/client/ 都要命中。
+    // 之前写死 /(^|\/)lib\/[a-z0-9-]+\.cjs$/，子目录里的共享件全部漏掉，而且不报错；
+    // 但也不能放开到「任意相对 .cjs」——插件自己就有 message/client/float/button.cjs 这种
+    // 与共享件同名的本地模块，放太宽会把它们换成查表而炸在运行期。
+    build.onResolve({ filter: /(^|\/)lib\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.cjs$/ }, (args) => {
       if (args.path.indexOf("../") !== 0 && args.path.indexOf("./") !== 0) return null;
       const name = args.path.split("/").pop().replace(/\.cjs$/, "");
       if (SHARED_MODULES.indexOf(name) < 0) return null;
+      // 短名相同、文件不同（两个目录各有一份同名共享件）会把两份实现静默混成一份，
+      // 产物里看不出来。只认共享表指向的那一份。
+      const actual = resolve(args.resolveDir, args.path);
+      if (actual !== SHARED_FILES.get(name)) {
+        throw new Error("共享模块短名冲突：" + relative(ROOT, actual) + " 与共享表里的 " +
+          relative(ROOT, SHARED_FILES.get(name)) + " 都叫 " + name + "，请改名或合并");
+      }
       return { path: name, namespace: "wb-shared" };
     });
     build.onLoad({ filter: /.*/, namespace: "wb-shared" }, (args) => ({
@@ -266,6 +345,10 @@ for (const name of names) {
     format: "cjs",
     platform: "browser",
     target: ["es2020"],
+    // metafile 只用来核对「产物里到底内联了哪些共享件」（assertSharedNotInlined）；
+    // absWorkingDir 固定成仓库根，metafile 里的输入路径才是稳定可比对的形式。
+    metafile: true,
+    absWorkingDir: ROOT,
     // 中文按原字符落盘，别让 esbuild 转成 \uXXXX（见上面 CHARSET 的说明）。
     charset: CHARSET,
     // 同一份宿主共享模块表，插件客户端也走外置 react / react-dom。
@@ -283,6 +366,7 @@ for (const name of names) {
   if (errors) throw new Error(name + " build failed");
   assertReactExternal(outfile);
   assertPlainChinese(outfile);
+  assertSharedNotInlined(out.metafile, name);
   if (SHARED_ADDONS.has(name)) assertSharedExternal(outfile, name);
   results.push({ addon: name, package: pkg.name, version: pkg.wb?.addon?.version, outfile, shared: SHARED_ADDONS.has(name) });
 
@@ -321,6 +405,12 @@ for (const name of names) {
     assertPlainChinese(chunkOutfile);
     chunkResults.push({ addon: name, chunk: chunkFile, size: statSync(chunkOutfile).size });
   }
+}
+
+// 存量欠账一次说清：这些共享件还没进表，每个用到它的产物各内联一份。
+if (inlineDebt.size) {
+  const debt = [...inlineDebt.entries()].sort((a, b) => b[1] - a[1]).map(([n, c]) => n + "×" + c).join("，");
+  console.log("[shared] 尚未外置的共享件（各产物自留一份）：" + debt);
 }
 
 // ── 体积预算：拦住「悄悄退回内联」────────────────────────────────────────────
