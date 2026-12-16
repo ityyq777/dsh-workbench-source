@@ -57,6 +57,20 @@ var ZH = {
   "auto_narrow_stepPrompt": "提示词",
   "auto_narrow_stepTarget": "投递目标",
   "auto_narrow_copyName": "{name}（副本）",
+  "auto_narrow_res_ran": "执行",
+  "auto_narrow_res_fetched": "抓取",
+  "auto_narrow_res_due": "到期",
+  "auto_narrow_res_limit": "上限",
+  "auto_narrow_res_count": "条数",
+  "auto_narrow_res_pages": "页数",
+  "auto_narrow_res_items": "项",
+  "auto_narrow_res_created": "新建",
+  "auto_narrow_res_updated": "更新",
+  "auto_narrow_res_deleted": "删除",
+  "auto_narrow_res_skipped": "跳过",
+  "auto_narrow_res_sent": "发送",
+  "auto_narrow_res_ok": "成功",
+  "auto_narrow_res_failed": "失败",
 };
 
 var EN = {
@@ -113,6 +127,20 @@ var EN = {
   "auto_narrow_stepPrompt": "Prompt",
   "auto_narrow_stepTarget": "Delivery",
   "auto_narrow_copyName": "{name} (copy)",
+  "auto_narrow_res_ran": "Ran",
+  "auto_narrow_res_fetched": "Fetched",
+  "auto_narrow_res_due": "Due",
+  "auto_narrow_res_limit": "Limit",
+  "auto_narrow_res_count": "Count",
+  "auto_narrow_res_pages": "Pages",
+  "auto_narrow_res_items": "items",
+  "auto_narrow_res_created": "Created",
+  "auto_narrow_res_updated": "Updated",
+  "auto_narrow_res_deleted": "Deleted",
+  "auto_narrow_res_skipped": "Skipped",
+  "auto_narrow_res_sent": "Sent",
+  "auto_narrow_res_ok": "OK",
+  "auto_narrow_res_failed": "Failed",
 };
 
 module.exports = { zh: ZH, en: EN };

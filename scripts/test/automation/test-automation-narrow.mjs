@@ -87,12 +87,13 @@ function makeApi(opts) {
 
 /* ------------------------------------------------------------- 挂载工具 */
 
+// 档位由宿主传进来的 props.display 决定（宿主变体表裁决），视图不再自己量宽度。
 // 每个用例独立 boot：迷你 React 的 hook 帧按调用顺序复用，换根组件会拿到上一根的帧。
-function boot(width) {
+function boot(display) {
   const rt = createReact();
-  const roCalls = [];
   const windowStub = {
-    innerWidth: width,
+    // 视口宽度只用于 QuickMenu 弹层定位，不参与档位判断。
+    innerWidth: 390,
     innerHeight: 844,
     addEventListener() {},
     removeEventListener() {},
@@ -116,13 +117,6 @@ function boot(width) {
     {
       window: windowStub,
       document: documentStub,
-      // useShellWidth 的 ResizeObserver：测试里直接驱动回调模拟换档。
-      ResizeObserver: function ResizeObserverStub(cb) {
-        this.callback = cb;
-        roCalls.push(this);
-        this.observe = () => {};
-        this.disconnect = () => {};
-      },
     },
   );
   const api = makeApi();
@@ -132,9 +126,11 @@ function boot(width) {
     api: api.api,
     lang: "zh",
     t: t,
+    display: display || { id: "narrow", width: 390 },
+    onBack: () => {},
     head: (title, desc) => rt.React.createElement("div", { className: "wb-page-head" }, title, desc),
   };
-  return { rt, view, props, api: busOf(api), roCalls, windowStub };
+  return { rt, view, props, api: busOf(api), windowStub };
 }
 function busOf(bus) { return bus; }
 
@@ -209,29 +205,33 @@ async function check(name, fn) {
 
 console.log("automation 窄屏 v2：开关即主任务 / 整屏分步 / 时间线 / 换档不重发 / 页签收 ⋯");
 
-await check("窄档规则行有 switch 且就地调 host.automation.ruleUpdate（失败回滚提示）", async () => {
-  const booted = boot(390);
+function tabs(tree) { return byClass(tree, "wba-n-tab"); }
+function activeTab(tree) { return tabs(tree).filter((n) => n.props && n.props["aria-selected"] === "true"); }
+function tabByText(tree, text) { return tabs(tree).filter((n) => textOf(n).indexOf(text) !== -1)[0]; }
+
+await check("窄档首屏直接是规则页（默认页签=规则，页签条常驻顶栏，不用两跳）", async () => {
+  const booted = boot();
   await render(booted, booted.props);
   const tree = booted.rt.tree;
-  assert.ok(anyByClass(tree, "wba-n-shell"), "390px 应渲染窄档壳");
-  // 页签收进 ⋯：断言后再切到规则页签。
-  assert.ok(!anyByClass(tree, "wb-tabs"), "窄档不应渲染 chip 页签条");
-  const more = findAll(tree, (n) => n.type === "button" && classes(n).includes("wba-n-topmore"))[0];
-  assert.ok(more, "顶栏应有 ⋯ 按钮");
-  await asyncClick(more);
-  await settle(booted);
-  const tabBtn = byText(booted.rt.tree, t("rules.title"))[0];
-  assert.ok(tabBtn, "⋯ 菜单里应有规则页签");
-  await asyncClick(tabBtn);
-  await settle(booted);
+  assert.ok(anyByClass(tree, "wba-n-shell"), "display=narrow 应渲染窄档壳");
+  assert.ok(!anyByClass(tree, "wb-tabs"), "窄档不应再渲染桌面 chip 页签条");
+  assert.ok(anyByClass(tree, "wba-n-tabs"), "窄档应有常驻页签条");
+  assert.equal(tabs(tree).length, 4, "页签条应列出四个页签");
+  const active = activeTab(tree);
+  assert.equal(active.length, 1, "同时只能有一个选中页签");
+  assert.ok(textOf(active[0]).indexOf(t("rules.title")) !== -1, "默认页签应是规则：首屏即主任务");
+  assert.ok(anyByClass(tree, "wba-n-back"), "窄档顶栏应有返回首页的返回键");
+  // 主任务就是规则行本身：不必再点任何跳转。
+  assert.equal(byClass(tree, "wba-n-row").length, 2, "首屏应直接是两行规则卡");
+});
 
-  const tree2 = booted.rt.tree;
-  const rows = byClass(tree2, "wba-n-row");
-  assert.equal(rows.length, 2, "规则页应渲染两行规则卡");
-  const switches = findAll(tree2, (n) => n.props && n.props.role === "switch");
+await check("规则行开关就地调 host.automation.ruleUpdate（失败回滚提示）", async () => {
+  const booted = boot();
+  await render(booted, booted.props);
+  const tree = booted.rt.tree;
+  const switches = findAll(tree, (n) => n.props && n.props.role === "switch");
   assert.equal(switches.length, 2, "每行右端应有开关");
   const before = booted.api.count("host.automation.ruleUpdate");
-  // 就地开关：点第一行（每日备份）的开关。
   fire(switches[0]);
   await settle(booted);
   assert.equal(booted.api.count("host.automation.ruleUpdate"), before + 1, "开关应就地调 ruleUpdate");
@@ -239,15 +239,9 @@ await check("窄档规则行有 switch 且就地调 host.automation.ruleUpdate�
   // 沙箱对象与宿主 realm 原型不同，deepStrictEqual 必误报，改比 JSON。
   assert.equal(JSON.stringify(sent.args), JSON.stringify({ id: "r1", enabled: false }), "应按当前状态取反提交");
 
-  // 失败回滚：第二行开关失败，行内应出现原因提示。
-  const booted2 = boot(390);
+  const booted2 = boot();
   booted2.api.api.toggleFails = true;
   await render(booted2, booted2.props);
-  const more2 = findAll(booted2.rt.tree, (n) => n.type === "button" && classes(n).includes("wba-n-topmore"))[0];
-  await asyncClick(more2);
-  await settle(booted2);
-  await asyncClick(byText(booted2.rt.tree, t("rules.title"))[0]);
-  await settle(booted2);
   const sw2 = findAll(booted2.rt.tree, (n) => n.props && n.props.role === "switch")[1];
   assert.ok(sw2, "开关应在主行右端（非单独操作列）");
   fire(sw2);
@@ -257,17 +251,10 @@ await check("窄档规则行有 switch 且就地调 host.automation.ruleUpdate�
 });
 
 await check("窄档规则编辑是整屏四步（顶部步骤 + 底部 sticky 上一步/下一步/保存）", async () => {
-  const booted = boot(390);
+  const booted = boot();
   await render(booted, booted.props);
-  // 新建按钮在规则页签的底条：先经 ⋯ 菜单切到规则页签。
-  const more0 = findAll(booted.rt.tree, (n) => n.type === "button" && classes(n).includes("wba-n-topmore"))[0];
-  await asyncClick(more0);
-  await settle(booted);
-  await asyncClick(byText(booted.rt.tree, t("rules.title"))[0]);
-  await settle(booted);
-  // 新建规则 → 整屏编辑器第一屏。
   const newBtn = byText(booted.rt.tree, t("auto_common_create"))[0];
-  assert.ok(newBtn, "底条应有新建规则");
+  assert.ok(newBtn, "规则页底条应有新建规则");
   await asyncClick(newBtn);
   await settle(booted);
   const tree = booted.rt.tree;
@@ -277,10 +264,8 @@ await check("窄档规则编辑是整屏四步（顶部步骤 + 底部 sticky �
   const nextBtn = byText(tree, t("auto_common_next"))[0];
   assert.ok(nextBtn, "底部 sticky 应有下一步");
   assert.ok(byText(tree, t("auto_common_save")).length === 0, "未到最后一步不应出现保存");
-  // 第一步必填名称：先填名称再点下一步（真实流程也是先起名）。
   const nameInput = byClass(tree, "wba-input")[0];
   assert.ok(nameInput, "第一步应有名称输入框");
-  // 文本输入走真实 DOM 事件形态（e.target.value）。
   nameInput.props.onChange({ target: { value: "窄档测试规则" } });
   await settle(booted);
   const nextBtn2 = byText(booted.rt.tree, t("auto_common_next"))[0];
@@ -294,13 +279,12 @@ await check("窄档规则编辑是整屏四步（顶部步骤 + 底部 sticky �
   assert.ok(textOf(booted.rt.tree).indexOf(t("auto_narrow_step", { n: 1, total: 4 })) !== -1, "上一步应回到第 1/4 步");
 });
 
-await check("运行记录是竖排时间线（ul/li + 状态点），不是 table", async () => {
-  const booted = boot(390);
+await check("运行记录是竖排时间线（ul/li + 状态点 + 人话摘要），不是 table / 原始 JSON", async () => {
+  const booted = boot();
   await render(booted, booted.props);
-  const more = findAll(booted.rt.tree, (n) => n.type === "button" && classes(n).includes("wba-n-topmore"))[0];
-  await asyncClick(more);
-  await settle(booted);
-  await asyncClick(byText(booted.rt.tree, t("runs.title"))[0]);
+  const runTab = tabByText(booted.rt.tree, t("runs.title"));
+  assert.ok(runTab, "页签条应有运行记录页签");
+  await asyncClick(runTab);
   await settle(booted);
   const tree = booted.rt.tree;
   assert.ok(anyByClass(tree, "wba-n-tl"), "应渲染时间线列表 wba-n-tl");
@@ -308,53 +292,53 @@ await check("运行记录是竖排时间线（ul/li + 状态点），不是 tabl
   assert.equal(items.length, 3, "时间线应有三条运行记录");
   assert.ok(findAll(items[0], (n) => classes(n).includes("wba-n-dot")).length >= 1, "每条应有状态点");
   assert.equal(findAll(tree, (n) => n.type === "table").length, 0, "窄档运行记录不应出现 table");
-  // 点一条 → bottom 详情面板。
+  // result 是人话摘要，不再直接铺 JSON.stringify(run.result)。
+  assert.ok(textOf(tree).indexOf('{"ran"') === -1, "运行摘要不应是原始 JSON");
   await asyncClick(items[0]);
   await settle(booted);
   assert.ok(textOf(booted.rt.tree).indexOf(t("auto_runs.detail_title")) !== -1, "点时间线应打开运行详情面板");
-  // 失败筛选入口。
   const failBtn = byText(booted.rt.tree, t("auto_narrow_failedOnly"))[0];
   assert.ok(failBtn, "时间线上方应有失败筛选入口");
   await asyncClick(failBtn);
   await settle(booted);
-  const filtered = byClass(booted.rt.tree, "wba-n-tl-item");
-  assert.equal(filtered.length, 1, "只看失败应只剩一条");
+  assert.equal(byClass(booted.rt.tree, "wba-n-tl-item").length, 1, "只看失败应只剩一条");
 });
 
-await check("换档（390→560→800）不重置状态、不重发 ruleList", async () => {
-  const booted = boot(390);
+await check("换档（narrow→compact→宽档）保留当前页签、不重取规则", async () => {
+  const booted = boot();
   await render(booted, booted.props);
+  await asyncClick(tabByText(booted.rt.tree, t("runs.title")));
+  await settle(booted);
   const before = booted.api.count("host.automation.ruleList");
   assert.ok(before >= 1, "窄档应先拉一次规则");
-  // 390 → 560：mid 壳应出现，且不重发 ruleList。
-  booted.windowStub.innerWidth = 560;
-  booted.roCalls.forEach((ro) => ro.callback());
-  await settle(booted);
-  assert.ok(anyByClass(booted.rt.tree, "wba-m-shell"), "560px 应渲染中档壳");
-  assert.ok(anyByClass(booted.rt.tree, "wb-tabs"), "中档应有一行分段页签");
+  await render(booted, Object.assign({}, booted.props, { display: { id: "compact", width: 560 } }));
+  assert.ok(anyByClass(booted.rt.tree, "wba-m-shell"), "compact 档应渲染中档壳");
+  const midActive = activeTab(booted.rt.tree);
+  assert.equal(midActive.length, 1, "中档也应只有一个选中页签");
+  assert.ok(textOf(midActive[0]).indexOf(t("runs.title")) !== -1, "换档应保留当前页签");
+  // 中档时间线换成两列结构（wba-m-tl-item），条数应与窄档一致。
+  const midRows = byClass(booted.rt.tree, "wba-n-tl-item").length + byClass(booted.rt.tree, "wba-m-tl-item").length;
+  assert.equal(midRows, 3, "换档后运行记录仍在");
   assert.equal(booted.api.count("host.automation.ruleList"), before, "换档不应重发 ruleList");
-  // 560 → 800：回到桌面形态（wide 壳自取数据，容器取数器休眠）。
-  booted.windowStub.innerWidth = 800;
-  booted.roCalls.forEach((ro) => ro.callback());
-  await settle(booted);
-  assert.ok(!anyByClass(booted.rt.tree, "wba-m-shell"), "800px 不应再是中档壳");
-  assert.equal(booted.api.count("host.automation.ruleList"), before, "回宽档仍不应重发（wide 自取）");
+  // display 缺省 = 桌面档（宿主没给 display 时也必须有可用的兜底形态）。
+  await render(booted, Object.assign({}, booted.props, { display: undefined }));
+  assert.ok(!anyByClass(booted.rt.tree, "wba-m-shell"), "宽档不应再是中档壳");
+  assert.ok(!anyByClass(booted.rt.tree, "wba-n-shell"), "宽档不应再是窄档壳");
+  assert.ok(anyByClass(booted.rt.tree, "wb-page-head"), "宽档应画自己的页头");
 });
 
-await check("页签窄档收进顶栏 ⋯ 且菜单能切换页签", async () => {
-  const booted = boot(390);
+await check("顶栏 ⋯ 收页级动作（刷新/权限/模板），页签不再藏进菜单", async () => {
+  const booted = boot();
   await render(booted, booted.props);
   const tree = booted.rt.tree;
-  assert.ok(!anyByClass(tree, "wb-tabs"), "≤519 不应出现页签行");
   const more = findAll(tree, (n) => n.type === "button" && n.props["aria-haspopup"] === "menu")[0];
   assert.ok(more, "顶栏应有 ⋯（aria-haspopup=menu）");
   await asyncClick(more);
   await settle(booted);
-  const menuItems = byText(booted.rt.tree, t("runs.title"));
-  assert.ok(menuItems.length >= 1, "⋯ 菜单应列出四个页签（设置页已并进宿主配置页）");
-  await asyncClick(menuItems[0]);
-  await settle(booted);
-  assert.ok(anyByClass(booted.rt.tree, "wba-n-body"), "切到运行记录后应渲染窄档内容");
+  const items = findAll(booted.rt.tree, (n) => n.props && n.props.role === "menuitem");
+  assert.ok(items.length >= 1, "⋯ 菜单应有页级动作");
+  const texts = items.map(textOf);
+  assert.ok(!texts.some((x) => x.indexOf(t("runs.title")) !== -1), "页签不应再出现在 ⋯ 菜单里");
 });
 
 /* --------------------------------------------------- 类名与样式一致性（任务 03） */

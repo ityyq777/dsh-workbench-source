@@ -1,6 +1,6 @@
 "use strict";
 /**
- * 宿主「自动化」视图容器：实测容器宽度 → 分壳（narrow / mid / wide）。
+ * 宿主「自动化」视图容器：按宿主 display 变体渲染（automationWide/Compact/Narrow）。
  *
  * 状态全部住在这层（design：docs/specs/narrow/automation.md §1/§8）：
  * - 页签、规则筛选、运行筛选、编辑器（表单/步骤/脏标记/保存中）、面板栈、
@@ -8,19 +8,20 @@
  * - 换档只换渲染组件，不重置任何状态、不重发取数（桌面档取数器休眠，
  *   桌面视图仍按旧契约自取数据）；
  * - 面板栈走共享 panel-host（bottom 62%/92%、full 整屏编辑、dialog 危险确认）。
- * 宽度判断只在 automation/shells/index.cjs 出现一次；这里只拿档位。
+ * 档位不在这里判断：宿主 display 描述符经 `resolveVariant` 裁决，
+ * 声明在 `packages/shell/client/host/host-variants.cjs` 的 PAGES.automation。
+ * 这里只把裁决结果换成取数门控与编辑形态（宽档 = 桌面视图自取 + 模态编辑）。
  */
 var C = require("../../automation/common.cjs");
 var icons = C.icons;
 var rulesLib = require("../../automation/rules.cjs");
 var runsLib = require("../../automation/runs.cjs");
 var editorLib = require("../../automation/rule-editor.cjs");
-var shells = require("../../automation/shells/index.cjs");
 var panels = require("../../automation/shells/panels.cjs");
 var narrowEditor = require("../../automation/parts/narrow-rule-editor.cjs");
-var wideShell = require("../../automation/shells/wide.cjs");
-var widthHook = require("../../chrome/shell-box.cjs");
 var PanelHost = require("../../../../addons/lib/panel-host.cjs");
+var QuickMenu = require("../../../../addons/lib/quick-menu.cjs");
+var HostVariants = require("../../host/host-variants.cjs");
 
 /** 页签定义（供测试与 wide 壳引用）：[key, 文案键, 图标名]。 */
 var TABS = [
@@ -69,15 +70,24 @@ module.exports = function AutomationView(props) {
   var api = C.hostApi(props.api);
   var lang = props.lang === "en" ? "en" : "zh";
 
-  // 容器实测宽度 → 档位（首帧回退 window.innerWidth；node 下 0 → wide）。
-  var ref = React.useRef(null);
-  var width = widthHook.useShellWidth(ref);
-  var tier = shells.judgeTier(width);
+  // 档位来自宿主 display 描述符；首帧可能还没量到（resolve 成 default），
+  // 此时按桌面档渲染，量到后再切壳，状态与取数都不重建。
+  var resolved = HostVariants.resolveHostVariant("automation", props.display);
+  var variantId = resolved && resolved.id ? resolved.id : "default";
+  var tier = variantId === "narrow" ? "narrow" : (variantId === "compact" ? "mid" : "wide");
   var inNarrow = tier !== "wide";
 
   // —— 壳之上的状态（换档不重置） ——
   var tabS = React.useState("overview");
   var tab = tabS[0];
+  // 窄/中档的首屏必须是「规则」：概览问卡在手机上只是第二屏的装饰。
+  // 首次量到非桌面档时定一次默认页签，之后用户自己切过就不再覆盖。
+  var pickedTabS = React.useState(false);
+  React.useEffect(function () {
+    if (pickedTabS[0] || variantId === "default") return;
+    pickedTabS[1](true);
+    if (inNarrow) tabS[1]("rules");
+  }, [variantId]);
   var wantNewS = React.useState(false);
   var msgS = React.useState(null);
   var runningS = React.useState("");
@@ -295,12 +305,18 @@ module.exports = function AutomationView(props) {
       // 已包装成 call(action,args) 的宿主接口：排期视图自取数据用。
       api: api,
       lang: lang,
-      viewport: {
-        width: typeof window !== "undefined" ? window.innerWidth || width : width,
-        height: typeof window !== "undefined" ? window.innerHeight || 800 : 800,
-      },
+      // 顶栏用：宿主页头（标题 + 说明 + 返回首页）由宽档壳自己画，
+      // 窄/中档壳只借返回回调，标题由壳自己写。
+      hostHead: props.head,
+      onBack: props.onBack,
+      // 面板栈：窄/中档壳把 PanelHost 包在壳外，面板需要同一个 store。
+      panelStore: panelStore,
+      // 只给弹层定位用（QuickMenu.positionOf），不参与任何形态判断；
+      // 读窗口这件事留在共享弹层里，宿主壳自己不读 window（audit-display-variants 会拦）。
+      viewport: QuickMenu.defaultViewport() || {},
       tier: tier,
       twoCol: tier === "mid",
+      variant: variantId,
       tab: tab,
       onTab: onTab,
       onNavigate: onNavigate,
@@ -377,25 +393,13 @@ module.exports = function AutomationView(props) {
   // 编辑面板是常驻闭包：每帧把最新上下文挂到面板对象上，编辑器读 panel.ctx。
   var editorPanel = panelStore.find("rule-editor");
   if (editorPanel) editorPanel.ctx = ctx;
-  var Shell = inNarrow ? shells.shellFor(tier) : null;
-  var body = Shell
-    ? h(Shell, ctx)
-    : h(wideShell, {
-        h: h, React: React, api: api, lang: lang, t: t, icon: icons.icon,
-        tab: tab, onTab: onTab, onNavigate: onNavigate, wantNew: wantNewS[0],
-      });
-
-  // 面板栈挂在壳之外（同 calendar frame 先例）：整屏编辑、bottom 详情、
-  // 危险确认都渲染在它里面，换档与页签切换不销毁。
-  // 面板栈只在窄/中档启用；桌面档仍是模态编辑器，不需要它（也避免静态渲染时
-  // useSyncExternalStore 缺 server 快照报错）。
-  var shellEl = h("div", { key: "shell", className: "wb-auto" },
-    props.head(t("auto_page_title"), t("auto_page_desc")),
-    body);
-  return h("div", { className: "wb-root", ref: ref },
-    inNarrow
-      ? h(PanelHost.PanelHost, { h: h, React: React, store: panelStore }, [shellEl])
-      : shellEl);
+  // 壳由宿主变体表裁决并渲染（含面板栈与页头）：换档只换组件，状态住在这层。
+  return h(HostVariants.PageHost, {
+    h: h,
+    pageId: "automation",
+    display: props.display,
+    props: Object.assign({}, ctx, { wantNew: wantNewS[0] }),
+  });
 };
 
 /** 模板：动作名 → 示例参数（rule-editor 的示例即模板，单一事实来源）。 */

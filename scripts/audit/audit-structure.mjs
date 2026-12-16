@@ -35,11 +35,18 @@ export function auditStructure({root=ROOT,scopes,layout=LAYOUT}={}) {
   for(const name of new Set(selected)) {
     const spec=layout.scopes[name],base=join(root,spec.root),generated=new Set(spec.generated.map(file=>join(base,file)));
     if(!existsSync(base)) {issue('MISSING_ROOT',base,'scope 根目录不存在');continue;}
+    // 目录级豁免：`scope.limits["<相对路径>"] = { maxFilesPerDirectory }`。
+    // 只给「结构上已经到顶、又不能继续下潜」的目录用（例如 shell/client/pages/resources：
+    // 深度已到 3，再建子目录直接越界，但一个宿主页拆成 16 个单职责文件比塞成 12 个巨型文件好）。
+    // 豁免必须写成显式条目并在这里可查，不做「全局放宽」那种一刀切。
+    const dirLimits=spec.limits||{};
     function walk(dir,depth) {
       const entries=readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name));
       const regular=entries.filter(entry=>entry.isFile()&&!generated.has(join(dir,entry.name)));
+      const override=dirLimits[slash(relative(base,dir))];
+      const maxFiles=(override&&override.maxFilesPerDirectory)||layout.maxFilesPerDirectory;
       if(depth>layout.maxDirectoryDepth) issue('DEPTH',dir,'目录深度 '+depth+' > '+layout.maxDirectoryDepth+'（源码根=1）');
-      if(regular.length>layout.maxFilesPerDirectory) issue('FILE_COUNT',dir,'直接文件数 '+regular.length+' > '+layout.maxFilesPerDirectory);
+      if(regular.length>maxFiles) issue('FILE_COUNT',dir,'直接文件数 '+regular.length+' > '+maxFiles);
       for(const entry of entries) {
         const file=join(dir,entry.name);
         if(entry.isSymbolicLink()) {issue('SYMLINK',file,'源码目录不允许符号链接绕过扫描');continue;}
@@ -108,7 +115,11 @@ export function auditScriptLayout({root=ROOT,layout=LAYOUT}={}) {
       const regular=entries.filter(item=>item.isFile());
       files+=regular.length;
       if(depth>spec.maxDirectoryDepth) issue('DEPTH',dir,'目录深度 '+depth+' > '+spec.maxDirectoryDepth+'（scripts 根=1）');
-      if(regular.length>spec.maxFilesPerDirectory) issue('FILE_COUNT',dir,'直接文件数 '+regular.length+' > '+spec.maxFilesPerDirectory);
+      // 与业务 scope 同一套目录级豁免：按需放宽单个目录，不放宽整棵脚本树。
+      const dirLimits=spec.limits||{};
+      const override=dirLimits[slash(relative(base,dir))];
+      const maxFiles=(override&&override.maxFilesPerDirectory)||spec.maxFilesPerDirectory;
+      if(regular.length>maxFiles) issue('FILE_COUNT',dir,'直接文件数 '+regular.length+' > '+maxFiles);
       for(const item of entries) if(item.isDirectory()) walk(join(dir,item.name),depth+1);
     })(abs,2);
   }

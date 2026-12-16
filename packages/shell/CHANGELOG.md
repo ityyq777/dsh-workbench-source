@@ -1,7 +1,35 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.46.4（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.47.0（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.47.0 — 2026-12-16
+
+- 自动化、数据、角色管理、资源四个内建页的窄屏**重构**（不是隐藏列）：每页都各有一档一壳的独立
+  渲染器，档位统一由 `host/host-variants.cjs` 的 `PAGES.<路由>.display` 声明，宿主页壳不再自己量
+  容器宽度（`automation-page.cjs` 去掉 `useShellWidth`，这是它与 UI/08 红线 6 冲突的根源）。
+- 自动化：窄/紧凑档首屏直接是「规则」（开关就地生效、失败回滚并给原因），顶栏 ⋯ 只放页级动作
+  （刷新 / 权限 / 模板），页签改成常驻可横滑的触控条；新建规则走整屏四步编辑器；运行记录改成竖排
+  时间线并把 `run.result` 翻成人话，不再铺原始 JSON。
+- 数据：页头不再画两遍（`data-pages.cjs` 交出版面，四档壳各画一次），窄档「浏览 / 数据备份」改成
+  触控页签条；表卡整卡是主目标（`role="button"`），次要动作只留 40×40 的 ⋯，避免触屏上两个小目标；
+  两个面板 `hidden` 切换而不是卸载，切页签不丢备份表单。
+- 角色管理：窄/紧凑档改成「列表 → 详情 → 编辑」屏间栈，顶栏返回逐层退；搜索与来源/域筛选不再
+  常驻，收进筛选底面板，贴底条主操作是「新建角色」，详情页动作按来源分流（自定义角色可编辑、
+  插件角色只能复制）。取数与提交收敛到 `pages/roles/roles-controller.cjs`，宽档共用同一份实现；
+  筛选面板里的「域」用共享 `dropdown-select` 而不是原生 `<select>`，浮层夹在视口内不越界。
+- 资源：新增 `pages/resources-host.cjs` 持页签状态，窄/紧凑档改成「顶栏（返回 / 当前目录 / 配额）
+  + 页签横滑 + 条目卡 + 贴底条」，目录导航改成屏间 push，改名 / 移动 / 同步 / 删除从右键菜单搬到
+  行尾 40×40 的 ⋯（触屏上右键根本打不开），选择模式在有选中项时把底条换成批量操作。
+- 目录限额：`scripts/audit/audit-structure.mjs` 支持 scope 里按目录声明 `limits.maxFilesPerDirectory`，
+  `pages/resources`（16）、`pages/roles`（14）、`scripts/test/host`（14）用它换掉「12 个巨型文件」；
+  不做全局放宽，其它目录照旧 12。`scripts/test/infra/test-structure.mjs` 同步按同一口径断言。
+- 新增设计稿 `docs/specs/narrow/`（README 索引 + automation / data / roles / resources 四篇，各含
+  首屏必达、收口映射、返回栈、触控六态、类名清单、DOM 完成判据与已知限制），并补三档回归测试
+  `scripts/test/host/test-roles-narrow.mjs`、`scripts/test/host/test-resources-narrow.mjs`，
+  重写 `scripts/test/automation/test-automation-narrow.mjs` 为按 `display` 换档断言。
+- 设备矩阵基线随之更新（`scripts/fixtures/display-baseline.json`）：新增 automation / resources /
+  roles 三个宿主页的三档裁决记录。
 
 ## 0.46.4 — 2026-12-16
 

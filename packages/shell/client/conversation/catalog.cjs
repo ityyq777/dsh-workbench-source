@@ -17,7 +17,7 @@ var DS = require("../../../addons/lib/dropdown-select.cjs");
 var React = require("react");
 var h = React.createElement;
 var common = require("../../../addons/lib/client-common.cjs")("wbr");
-var Notice = common.Notice, Empty = common.Empty, Pill = common.Pill, unwrap = common.unwrap;
+var Notice = common.Notice, Empty = common.Empty, Pill = common.Pill;
 var bodyCopy = require("../../../addons/lib/body-copy.cjs");
 var BodyMode = require("../../../addons/lib/body-toggle.cjs")(React);
 var createBody = require("../../../addons/lib/markdown.cjs").createBody;
@@ -28,103 +28,25 @@ var groups = require("./catalog-groups.cjs");
 var Editor = require("./catalog-editor.cjs");
 var Body = createBody(React);
 
-var endpoint = "/role-catalog";
-
-function catalogRows(response) {
-  var value = unwrap(response);
-  if (!Array.isArray(value && value.roles)) throw new Error("Invalid role catalog");
-  return value.roles;
-}
-
-function blankDraft() {
-  return { mode: "create", id: "", name: "", description: "", instructions: "", actions: [] };
-}
-
-function draftOf(role) {
-  return {
-    mode: "update",
-    id: role.id,
-    name: role.name || "",
-    description: role.description || "",
-    instructions: role.instructions || "",
-    actions: (role.actions || []).slice(),
-  };
-}
-
-/** 提交载荷：actions 只是原样带上已有值，界面不再编辑它。 */
-function payloadOf(draft) {
-  return {
-    op: draft.mode,
-    ...(draft.id ? { id: draft.id } : {}),
-    name: String(draft.name || "").trim(),
-    description: String(draft.description || "").trim(),
-    instructions: String(draft.instructions || "").trim(),
-    actions: groups.dedupe(draft.actions || []),
-  };
-}
+// 取数、SSE、提交锁、筛选与草稿这几件事统一在 roles-controller 里：宽档与窄档、紧凑档
+// 读同一份实现，避免「同一页三套过滤规则」这类漂移。这一页只保留宽档的版面与渲染。
+var Ctrl = require("../pages/roles/roles-controller.cjs");
+var blankDraft = Ctrl.blankDraft;
+var draftOf = Ctrl.draftOf;
 
 function RoleCatalog(props) {
   var lang = props.lang === "en";
   var tr = function (zh, en) { return lang ? en : zh; };
-  var rowsState = React.useState(null), rows = rowsState[0], setRows = rowsState[1];
-  var errorState = React.useState(""), error = errorState[0], setError = errorState[1];
-  var filterState = React.useState({ q: "", source: "", domain: "" }), filter = filterState[0], setFilter = filterState[1];
-  var selectState = React.useState(""), selected = selectState[0], setSelected = selectState[1];
-  var draftState = React.useState(null), draft = draftState[0], setDraft = draftState[1];
-  var deleteState = React.useState(""), pendingDelete = deleteState[0], setDelete = deleteState[1];
-  var busyState = React.useState(false), busy = busyState[0], setBusy = busyState[1];
+  var q = Ctrl.useRoleCatalog(props.api);
+  var rows = q.rows, error = q.error;
+  var filter = q.filter, setFilter = q.setFilter;
+  var selected = q.selected, setSelected = q.setSelected;
+  var draft = q.draft, setDraft = q.setDraft;
+  var pendingDelete = q.pendingDelete, setDelete = q.setPendingDelete;
+  var busy = q.busy, refresh = q.refresh, mutate = q.mutate, submit = q.submit;
+  var filtered = q.filtered, current = q.current;
   // 指令正文只在「渲染」与「纯文本」之间切换，不写全局偏好（共享开关按块受控）。
   var modeState = React.useState("markdown"), mode = modeState[0], setMode = modeState[1];
-  var lock = React.useRef(false), sequence = React.useRef(0);
-
-  async function refresh() {
-    var req = ++sequence.current;
-    try {
-      var next = catalogRows(await props.api.get(endpoint));
-      if (req !== sequence.current) return;
-      setRows(next);
-      setError("");
-    } catch (e) {
-      if (req === sequence.current) setError(e.message);
-    }
-  }
-
-  React.useEffect(function () {
-    refresh();
-    var stream = new EventSource(require("../shared/api-base.cjs").API_BASE + "/events");
-    var events = ["role-catalog", "domains-changed", "open"];
-    events.forEach(function (event) { stream.addEventListener(event, refresh); });
-    return function () {
-      ++sequence.current;
-      stream.close();
-    };
-  }, []);
-
-  async function mutate(payload) {
-    if (lock.current) return;
-    lock.current = true;
-    setBusy(true);
-    setError("");
-    try {
-      var next = catalogRows(await props.api.post(endpoint, payload));
-      ++sequence.current;
-      setRows(next);
-      setDraft(null);
-      setDelete("");
-    } catch (e) {
-      setError(e.message);
-    } finally {
-      lock.current = false;
-      setBusy(false);
-    }
-  }
-
-  function submit() {
-    mutate(payloadOf(draft));
-  }
-
-  var filtered = groups.filterRoles(rows || [], filter);
-  var current = (rows || []).filter(function (role) { return role.id === selected; })[0] || null;
 
   function toolbar() {
     return h("div", { className: "wbr-toolbar" },

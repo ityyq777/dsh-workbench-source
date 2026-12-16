@@ -148,6 +148,18 @@ module.exports = require("../../../addons/lib/client-base-styles.cjs")("wba").jo
   ".wba-n-topmore:hover{background:color-mix(in oklab,var(--wb-accent) 10%,var(--wb-surface));border-color:var(--wb-accent)}",
   ".wba-n-topmore:active{background:color-mix(in oklab,var(--wb-accent) 18%,var(--wb-surface))}",
   ".wba-n-topmore[aria-expanded=true]{border-color:var(--wb-accent);color:var(--wb-accent)}",
+  // 返回钮：与「⋯」同尺寸（40×36），只用图标，不抢标题宽度。
+  ".wba-n-back{flex:none;width:36px;height:36px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;background:transparent;color:var(--wb-text)}",
+  ".wba-n-back:hover{background:color-mix(in oklab,var(--wb-accent) 10%,transparent)}",
+  ".wba-n-back:active{background:color-mix(in oklab,var(--wb-accent) 18%,transparent)}",
+  // 页签条：一行四段、命中 40 高；放不下时只横滑自身，不折叠成两行也不撑宽页面。
+  ".wba-n-tabs{display:flex;align-items:stretch;gap:6px;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}",
+  ".wba-n-tabs::-webkit-scrollbar{display:none}",
+  ".wba-n-tab{flex:1 0 auto;min-width:72px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 10px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-surface);color:var(--wb-muted);font-size:12px;line-height:1;white-space:nowrap}",
+  ".wba-n-tab.on{border-color:var(--wb-accent);color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 12%,var(--wb-surface));font-weight:600}",
+  ".wba-n-tab:hover{border-color:var(--wb-accent)}",
+  ".wba-n-tabicon{display:inline-flex;flex:none}",
+  ".wba-n-tabtext{overflow:hidden;text-overflow:ellipsis}",
   // 区块与空态跳转。
   ".wba-n-sec{display:flex;flex-direction:column;gap:10px}",
   ".wba-n-sech{display:flex;align-items:center;gap:6px;margin:0}",

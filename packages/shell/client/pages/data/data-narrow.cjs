@@ -64,7 +64,7 @@ function dataNarrow(props) {
       t: t,
       model: model,
       onBack: props.onBack || null,
-      title: t("tab_data_browse"),
+      title: t("tab_data"),
       subtitle: model.groups.length ? model.groups.length + " " + t("host_domains") : null,
       onFilter: model.openFilters,
       onMore: function (event) {
@@ -72,7 +72,10 @@ function dataNarrow(props) {
         setPageMenu({ x: (point && point.clientX) || 0, y: (point && point.clientY) || 0 });
       },
     }),
-    h("div", { key: "main", className: "wbh-main" }, body),
+    Parts.dataTabs({ h: h, React: React, t: t, tab: props.tab, onTab: props.onTab }),
+    h("div", { key: "main", className: "wbh-main" }, Parts.dataPanes({
+      h: h, tab: props.tab, browse: body, backup: props.backup || null,
+    })),
     menu
       ? h(QM.QuickMenu, {
         key: "menu",

@@ -393,6 +393,16 @@ const HOST_SHELL_FILES = [
   "queue-short.cjs",
   "queue-cards.cjs",
   "queue-controller.cjs",
+  "automation-page.cjs",
+  "automation/shells/index.cjs",
+  "automation/shells/narrow.cjs",
+  "automation/shells/mid.cjs",
+  "automation/shells/wide.cjs",
+  "resources-host.cjs",
+  "resources/narrow.cjs",
+  "resources/compact.cjs",
+  "roles/roles-narrow.cjs",
+  "roles/roles-compact.cjs",
 ];
 if (existsSync(HOST_VARIANTS_FILE)) {
   const hostSource = readFileSync(HOST_VARIANTS_FILE, "utf8");

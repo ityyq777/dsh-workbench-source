@@ -69,6 +69,74 @@ function dataTopBar(props) {
 }
 
 
+/**
+ * 页签条（浏览 / 数据备份）：两个 40 高的段，贴在顶栏下面。
+ *
+ * 为什么由壳渲染而不是 data-pages.cjs：页头与页签原来是合并页无条件画在壳外面，
+ * 窄档于是出现「壳顶栏标题 + 合并页页头 + 页签」三层，滚动时第一屏全被占满。
+ * 现在合并页只留状态，页签跟谁画顶栏就由谁画。
+ */
+function dataTabs(props) {
+  var h = props.h;
+  var t = props.t;
+  var tab = props.tab === "backup" ? "backup" : "data";
+  var items = [
+    { id: "data", label: t("tab_data_browse") },
+    { id: "backup", label: t("tab_data_backup") },
+  ];
+  function pick(id) {
+    if (typeof props.onTab === "function" && id !== tab) props.onTab(id);
+  }
+  return h("div", {
+    className: "wbh-tabs",
+    role: "tablist",
+    "aria-label": t("tab_data"),
+    onKeyDown: function (event) {
+      var key = event && event.key;
+      if (key !== "ArrowLeft" && key !== "ArrowRight") return;
+      if (event.preventDefault) event.preventDefault();
+      var next = tab === "data" ? "backup" : "data";
+      pick(next);
+      if (typeof document !== "undefined") {
+        var node = document.getElementById("wb-data-tab-" + next);
+        if (node && node.focus) node.focus();
+      }
+    },
+  }, items.map(function (item) {
+    var active = tab === item.id;
+    return h("button", {
+      key: item.id,
+      type: "button",
+      role: "tab",
+      id: "wb-data-tab-" + item.id,
+      "aria-selected": active ? "true" : "false",
+      tabIndex: active ? 0 : -1,
+      className: "wbh-tab" + (active ? " on" : ""),
+      onClick: function () { pick(item.id); },
+    }, item.label);
+  }));
+}
+
+/**
+ * 两个页面板：浏览面板与备份面板同时挂在树上，用 hidden 切换。
+ *
+ * 不切换时卸载：备份面板挂载会读一次配置中心，卸载再挂会重读，用户在备份表单里
+ * 填到一半的内容也会丢（手机上还连带丢焦点）。这与合并页当初的取舍一致。
+ */
+function dataPanes(props) {
+  var h = props.h;
+  var tab = props.tab === "backup" ? "backup" : "data";
+  // 面板带 id：既有测试与外部脚本按 `wb-data-panel-*` 找面板，换壳不改这层契约。
+  // 类名同时保留 `wb-data-pane`（宿主样式表里有 `[hidden]{display:none}` 与 min-width:0）
+  // 与 `wbh-pane`（窄档壳的纵向排版），两块面板同时留在树上用 hidden 切换。
+  return [
+    h("div", { key: "browse", id: "wb-data-panel-data", className: "wb-data-pane wbh-pane", role: "tabpanel", hidden: tab !== "data" }, props.browse),
+    props.backup
+      ? h("div", { key: "backup", id: "wb-data-panel-backup", className: "wb-data-pane wbh-pane", role: "tabpanel", hidden: tab !== "backup" }, props.backup)
+      : null,
+  ];
+}
+
 /** 数字一律走千分位，行数/列数在窄屏上更容易扫。 */
 function countText(value) {
   if (value === null || value === undefined) return "—";
@@ -114,13 +182,35 @@ function jsonText(row) {
 }
 
 /** 表卡：名称 + 行数·列数 + 主键，两个动作（打开、卡片内 ⋯）。 */
+/**
+ * 表卡（窄/紧凑档的主平面）：**整张卡就是「打开」**，不再额外放一个「打开」文字按钮。
+ *
+ * 原来的卡面同时有「打开」文字钮与「⋯」两个目标，触屏上两个 32px 的小目标挨着，
+ * 误触率高、卡片本身又不响应点击。现在点卡任意位置进表，只有右下「⋯」是第二个
+ * 目标（40×40，且阻止冒泡），行菜单里的第一项仍是「打开」。
+ *
+ * 用 div + role="button" 而不是 <button>：里面要嵌 ⋯ 按钮，button 套 button 是非法结构，
+ * 浏览器会把它拆开，命中区反而错位。
+ */
 function tableCard(props) {
   var table = props.table;
   var t = props.t;
   var columns = Array.isArray(table.columns) ? table.columns : [];
   var pk = pkOf(columns);
   var meta = countText(table.count) + " " + t("host_rows") + " · " + columns.length + " " + t("host_columns");
-  return h("div", { className: "wbh-card wbh-table-card", "data-table": table.name }, [
+  return h("div", {
+    className: "wbh-card wbh-table-card",
+    "data-table": table.name,
+    role: "button",
+    tabIndex: 0,
+    "aria-label": (table.label || table.name) + " · " + meta,
+    onClick: function () { props.onOpen(table); },
+    onKeyDown: function (event) {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      props.onOpen(table);
+    },
+  }, [
     h("div", { className: "wbh-card-head", key: "head" }, [
       h("div", { className: "wbh-card-title", key: "title" }, table.label || table.name),
       h("div", { className: "wbh-card-meta", key: "meta" }, meta),
@@ -133,15 +223,12 @@ function tableCard(props) {
       h("button", {
         key: "open",
         type: "button",
-        className: "wbh-btn primary",
-        onClick: function () { props.onOpen(table); },
-      }, t("host_open")),
-      h("button", {
-        key: "more",
-        type: "button",
         className: "wbh-icon-btn",
         "aria-label": t("host_more"),
-        onClick: function (event) { props.onMore(event, table); },
+        onClick: function (event) {
+          if (event && event.stopPropagation) event.stopPropagation();
+          props.onMore(event, table);
+        },
       }, "⋯"),
     ]),
   ]);
@@ -246,6 +333,8 @@ function filterSheet(props) {
 
 module.exports = {
   dataTopBar: dataTopBar,
+  dataTabs: dataTabs,
+  dataPanes: dataPanes,
   countText: countText,
   pkOf: pkOf,
   cellsOf: cellsOf,

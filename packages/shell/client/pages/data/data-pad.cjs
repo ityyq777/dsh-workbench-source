@@ -54,12 +54,15 @@ function dataPad(props) {
       t: t,
       model: model,
       onBack: props.onBack || null,
-      title: t("tab_data_browse"),
+      title: t("tab_data"),
       subtitle: model.groups.length ? model.groups.length + " " + t("host_domains") : null,
       onFilter: model.openFilters,
       onMore: model.openFilters,
     }),
-    h("div", { key: "main", className: "wbh-main" }, body),
+    Parts.dataTabs({ h: h, React: React, t: t, tab: props.tab, onTab: props.onTab }),
+    h("div", { key: "main", className: "wbh-main" }, Parts.dataPanes({
+      h: h, tab: props.tab, browse: body, backup: props.backup || null,
+    })),
     h(PM.PanelHost, { key: "panels", h: h, React: React, store: props.panels }),
     model.note ? h("div", { key: "note", className: "wbh-note" }, model.note) : null,
   ]);

@@ -43,6 +43,12 @@ var CSS = [
   // 用 flex 的 auto margin 实现：还有剩余高度时它把这一节推到底，内容超出一屏时自动算 0，
   // 不影响正常滚动；整理态（.wbh-arrange）没有 data-section，不会被推到底。
   ".wbh-home .wbh-main>[data-section=manage]:last-child{margin-top:auto}",
+  // 页签条（浏览 / 数据备份）：两段等宽、命中 40，与自动化窄档页签同一口径。
+  ".wbh-tabs{display:flex;gap:6px;min-width:0}",
+  ".wbh-tab{flex:1 1 0;min-width:0;min-height:40px;display:inline-flex;align-items:center;justify-content:center;padding:0 10px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-surface);color:var(--wb-muted);font:inherit;font-size:12px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+  ".wbh-tab.on{border-color:var(--wb-accent);color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 12%,var(--wb-surface));font-weight:600}",
+  ".wbh-tab:hover{border-color:var(--wb-accent)}",
+  ".wbh-pane{display:flex;flex-direction:column;gap:10px;min-width:0}",
   ".wbh-note{flex:none;padding:6px 12px;font-size:12px;color:var(--wb-accent);background:var(--wb-surface);border-bottom:1px solid var(--wb-line)}",
   ".wbh-hint{margin:0;font-size:12px;line-height:1.5;color:var(--wb-muted)}",
   ".wbh-section{display:flex;flex-direction:column;gap:8px;min-width:0}",
@@ -102,6 +108,12 @@ var CSS = [
   ".wbh-card-meta,.wbh-card-sub{color:var(--wb-muted);font-size:12px}",
   ".wbh-card-sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
   ".wbh-card-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:2px}",
+  // 表卡整卡是主目标：给点按反馈与键盘焦点，⋯ 是唯一的第二个目标（触控 40×40）。
+  ".wbh-table-card[role=button]{cursor:pointer}",
+  ".wbh-table-card[role=button]:hover{border-color:var(--wb-accent)}",
+  ".wbh-table-card[role=button]:active{background:color-mix(in oklab,var(--wb-accent) 8%,var(--wb-card))}",
+  ".wbh-table-card[role=button]:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
+  ".wbh-table-card .wbh-card-actions .wbh-icon-btn{width:40px;height:40px}",
   ".wbh-btn,.wbh-chip-btn,.wbh-link{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 10px;border:1px solid var(--wb-line);border-radius:8px;background:var(--wb-surface);color:inherit;font:inherit;font-size:12px;cursor:pointer}",
   ".wbh-btn.primary{border-color:var(--wb-accent);color:var(--wb-accent)}",
   ".wbh-link{border:0;padding:0;min-height:0;background:none;color:var(--wb-accent)}",

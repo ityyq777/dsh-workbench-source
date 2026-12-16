@@ -103,7 +103,7 @@ try {
   // 直接把已知的 preferences 交给它的 component，断言仍落在真实的页面组件输出上。
     // Action 权限页多一层状态容器（actions-page.cjs 的 HostActionsPage）：它持有所选域与抽屉栈，
   // 桩里没有宽度，展开后落到宽档壳 actionsWide，页头仍由 deps.head 渲染。
-  const HOST_SHELLS = new Set(["PageHost", "homeWide", "viewsWide", "dataWide", "queueWide", "auditWide", "accountWide", "actionsWide", "actionWide"]);
+  const HOST_SHELLS = new Set(["PageHost", "HostDataPage", "homeWide", "viewsWide", "dataWide", "queueWide", "auditWide", "accountWide", "actionsWide", "actionWide"]);
   // 页面状态容器（actions-page.cjs 的 HostActionsPage、audit-page.cjs 的 HostAuditPage）各有
   // 自己的 useState 序列：与首页共用一个槽数组会把「已选域」「筛选条件」读到路由 state 上，
   // 所以给每次展开配一份独立状态池，只让路由 state 继续用宿主那份。
@@ -138,7 +138,9 @@ try {
   function* nodes(node) {
     if (!node || typeof node !== "object") return;
     yield node;
-    for (const child of [node.props?.children].flat(Infinity)) yield* nodes(child);
+    // 宿主页壳用的是 h(type, props, children) 的三参写法：桩的 createElement 把子树放在
+    // element.children 上，而 jsx() 生成的在 props.children 上，两条都要走。
+    for (const child of [node.props?.children, node.children].flat(Infinity)) yield* nodes(child);
   }
   for (const tab of ["tab_action", "tab_account"]) {
     const entry = [...nodes(renderPage())].find(n => n.type === "button" && [...nodes(n)].some(c => c.props?.children === tab));
@@ -156,6 +158,18 @@ try {
   // 这里按真实 props 调一次；并用独立的状态槽，避免与首页 WorkbenchPage 的 useState 索引串号。
   const dataStates = [];
   function mountData() {
+    // 合并页把版面交给变体壳：页头与页签现在由宽档壳（dataWide）画，合并页本身只挂
+    // HostDataPage。浅渲染不进入函数组件，所以这里按 HOST_SHELLS 逐层展开，
+    // 断言才落回真实的页头与页签元素上。
+    const expandShells = (element) => {
+      if (!element || typeof element !== "object") return element;
+      if (typeof element.type === "function" && HOST_SHELLS.has(element.type.name)) {
+        return expandShells(element.type(element.props));
+      }
+      if (!element.props || element.props.children === undefined) return element;
+      const children = [element.props.children].flat(Infinity).map(expandShells);
+      return Object.assign({}, element, { props: Object.assign({}, element.props, { children }) });
+    };
     const page = [...nodes(renderPage())];
     const body = page[0];
     if (!body || typeof body.type !== "function") throw new Error("merged data page must be mounted as a component");
@@ -167,7 +181,7 @@ try {
       return [dataStates[i], value => { dataStates[i] = typeof value === "function" ? value(dataStates[i]) : value; }];
     };
     try {
-      return [...nodes(body.type(body.props))];
+      return [...nodes(expandShells(body.type(body.props)))];
     } finally {
       react.useState = savedUseState;
     }
@@ -185,18 +199,23 @@ try {
   dataStates.length = 0;
   dataEntry.props.onClick();
   let dataNodes = dataPageNodes();
+  // 页签文案：宽档壳用 h(type, props, children) 三参写，桩把子树放在 element.children 上，
+  // 所以取文案要同时看 props.children 与 children[0]。
+  const labelOf = (node) => node.props?.children ?? (Array.isArray(node.children) && node.children.length === 1 ? node.children[0] : undefined);
   const dataTabs = () => dataNodes.filter(n => n.type === "button" && n.props?.role === "tab");
   let tabs = dataTabs();
   if (tabs.length !== 2) throw new Error("data page tabs = " + tabs.length);
-  if (tabs[0].props.children !== "tab_data_browse" || tabs[1].props.children !== "tab_data_backup") throw new Error("unexpected data page tabs");
-  if (tabs[0].props["aria-selected"] !== true) throw new Error("merged data page should default to the browse tab");
+  if (labelOf(tabs[0]) !== "tab_data_browse" || labelOf(tabs[1]) !== "tab_data_backup") throw new Error("unexpected data page tabs: " + JSON.stringify(tabs.map(labelOf)));
+  // aria-selected 在 DOM 里是字符串（"true"/"false"），与 data-parts 的页签写法一致。
+  if (String(tabs[0].props["aria-selected"]) !== "true") throw new Error("merged data page should default to the browse tab");
   // 默认浏览页签只读数据表，不挂备份面板（备份面板挂载时会读配置中心）。
-  if (!dataNodes.some(n => n.props?.className === "wb-data-pane" && !n.props.hidden)) throw new Error("browse panel missing");
-  if (dataNodes.some(n => n.props?.className === "wb-data-pane" && n.props.hidden === false && n.props.id === "wb-data-panel-backup")) throw new Error("backup panel mounted before its tab is opened");
+  const panelClass = (n) => String((n.props && n.props.className) || "");
+  if (!dataNodes.some(n => panelClass(n).includes("wb-data-pane") && !n.props.hidden)) throw new Error("browse panel missing");
+  if (dataNodes.some(n => panelClass(n).includes("wb-data-pane") && n.props.hidden === false && n.props.id === "wb-data-panel-backup")) throw new Error("backup panel mounted before its tab is opened");
   tabs[1].props.onClick();
   dataNodes = dataPageNodes();
   tabs = dataTabs();
-  if (tabs[1].props["aria-selected"] !== true) throw new Error("backup tab not selected after click");
+  if (String(tabs[1].props["aria-selected"]) !== "true") throw new Error("backup tab not selected after click");
   const panelOf = id => dataNodes.find(n => n.props?.id === id);
   if (!panelOf("wb-data-panel-backup") || panelOf("wb-data-panel-backup").props.hidden) throw new Error("backup panel not shown");
   if (!panelOf("wb-data-panel-data") || !panelOf("wb-data-panel-data").props.hidden) throw new Error("browse panel should be hidden");
@@ -205,7 +224,7 @@ try {
   if (!tablist) throw new Error("data page tablist missing");
   tablist.props.onKeyDown({ key: "ArrowLeft", preventDefault() {} });
   dataNodes = dataPageNodes();
-  if (dataTabs()[0].props["aria-selected"] !== true) throw new Error("ArrowLeft did not switch back to browse");
+  if (String(dataTabs()[0].props["aria-selected"]) !== "true") throw new Error("ArrowLeft did not switch back to browse");
   dataNodes.find(n => n.props?.className === "wb-back").props.onClick();
   if (![...nodes(renderPage())].some(n => n.props?.className === "wb-hero")) throw new Error("return home failed from data page");
   if (!entryOf("tab_data")) throw new Error("data entry lost after returning home");

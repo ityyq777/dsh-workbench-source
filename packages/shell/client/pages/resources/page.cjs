@@ -29,11 +29,17 @@ var TABS = [
 // 因此从回收站恢复或彻底删除后切回「资源」即可看到最新状态。
 var VIEWS = { files: FilesView, sync: SyncView, trash: TrashView, openprefs: OpenPrefsView };
 
-function ResourcesPage(props) {
+/**
+ * 宽档渲染器：宿主页头 + 一行桌面页签 + 当前页签的视图。
+ *
+ * 窄/紧凑档各有一套壳（`./narrow.cjs`、`./compact.cjs`）：它们自己画顶栏、页签条与贴底条，
+ * 也不调用 `props.head()`。三档共用 `pages/resources-host.cjs` 里的页签状态，
+ * 换档只换渲染树，页签不重置。
+ */
+function resourcesWide(props) {
   ensureStyle();
-  var tabState = React.useState("files");
-  var tab = tabState[0];
-  var setTab = tabState[1];
+  var tab = TABS.some(function (item) { return item.key === props.tab; }) ? props.tab : "files";
+  var setTab = typeof props.setTab === "function" ? props.setTab : function () {};
   var Body = VIEWS[tab] || FilesView;
   // 宿主把内建页直接挂进 DSH 主内容槽（0.3.0 起不再有 .wb-immersive 外壳），
   // 主题 token 定义在 .wb-root 上，页面必须自己带上这一层，否则 --wb-* 全部取不到。
@@ -66,4 +72,6 @@ function ResourcesPage(props) {
   );
 }
 
-module.exports = { ResourcesPage: ResourcesPage, TABS: TABS };
+// ResourcesPage 是旧名字（路由曾经直接挂它）：保留导出，语义与宽档渲染器相同，
+// 既有的挂载测试与外部脚本不用改。
+module.exports = { ResourcesPage: resourcesWide, resourcesWide: resourcesWide, TABS: TABS };

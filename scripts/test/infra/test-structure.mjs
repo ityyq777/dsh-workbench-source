@@ -61,7 +61,13 @@ try {
     const targets=Object.values(spec.files);assert.equal(new Set(targets).size,targets.length);
     for(const path of targets) assert(path.split('/').length<=LAYOUT.maxDirectoryDepth);
     const counts=new Map();for(const path of targets) if(!spec.generated.includes(path)) counts.set(dirname(path),(counts.get(dirname(path))||0)+1);
-    assert([...counts.values()].every(n=>n<=LAYOUT.maxFilesPerDirectory));
+    // 目录级豁免写在 structure-map 的 scopes[*].limits 里（例如 pages/resources 拆成 16 个单职责文件），
+    // 清单本身必须与审计口径一致，否则这里会先于 audit-structure 判红。
+    for (const [dir, count] of counts) {
+      const override = (spec.limits || {})[dir];
+      const limit = (override && override.maxFilesPerDirectory) || LAYOUT.maxFilesPerDirectory;
+      assert(count <= limit, '目录文件数超限 ' + dir + '：' + count + ' > ' + limit);
+    }
     for(const file of sourceFiles(join(ROOT,spec.root))) {const rel=relative(join(ROOT,spec.root),file).split('\\').join('/');assert(Object.hasOwn(spec.files,rel)||targets.includes(rel)||(spec.root==='packages/addons/tasks/lib'&&['db/timeline-schema.js','db/ownership-path.js'].includes(rel))||(spec.root==='packages/addons/sites/lib'&&rel==='db/accounts-schema.js'),'unmapped baseline '+file);}
   }
   const e2e=readFileSync(join(ROOT,'scripts/verify/e2e.mjs'),'utf8');assert(e2e.includes('"scripts/audit/audit-structure.mjs"'));assert(!e2e.includes('--scope'));

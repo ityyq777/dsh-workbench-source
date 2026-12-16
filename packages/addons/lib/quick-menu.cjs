@@ -266,4 +266,7 @@ module.exports = {
   ensureStyles: ensureStyles,
   positionOf: positionOf,
   QuickMenu: QuickMenu,
+  // 弹层定位需要的窗口尺寸：宿主容器不再自己读 window（宿主壳禁止量宽度），
+  // 一律从这里取，读窗口这件事只发生在共享弹层里。
+  defaultViewport: defaultViewport,
 };

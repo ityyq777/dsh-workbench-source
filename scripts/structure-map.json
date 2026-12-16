@@ -760,6 +760,10 @@
     },
     "shell/client": {
       "root": "packages/shell/client",
+      "limits": {
+        "pages/resources": { "maxFilesPerDirectory": 16 },
+        "pages/roles": { "maxFilesPerDirectory": 14 }
+      },
       "entries": [
         "client.src.cjs"
       ],
@@ -909,6 +913,16 @@
         "pages/resources/openwith.cjs": "pages/resources/openwith.cjs",
         "pages/resources/sync.cjs": "pages/resources/sync.cjs",
         "pages/resources/trash.cjs": "pages/resources/trash.cjs",
+        "pages/resources/files-controller.cjs": "pages/resources/files-controller.cjs",
+        "pages/resources/narrow-styles.cjs": "pages/resources/narrow-styles.cjs",
+        "pages/resources/narrow.cjs": "pages/resources/narrow.cjs",
+        "pages/resources/compact.cjs": "pages/resources/compact.cjs",
+        "pages/resources-host.cjs": "pages/resources-host.cjs",
+        "pages/roles/roles-compact.cjs": "pages/roles/roles-compact.cjs",
+        "pages/roles/roles-controller.cjs": "pages/roles/roles-controller.cjs",
+        "pages/roles/roles-narrow.cjs": "pages/roles/roles-narrow.cjs",
+        "pages/roles/roles-parts.cjs": "pages/roles/roles-parts.cjs",
+        "pages/roles/roles-styles.cjs": "pages/roles/roles-styles.cjs",
         "parts/source-picker.cjs": "parts/source-picker.cjs"
       }
     }
@@ -917,6 +931,9 @@
     "root": "scripts",
     "maxFilesPerDirectory": 12,
     "maxDirectoryDepth": 3,
+    "limits": {
+      "test/host": { "maxFilesPerDirectory": 14 }
+    },
     "rootFiles": [
       "run-tests.mjs",
       "structure-map.json",

@@ -49,27 +49,56 @@ function NarrowShell(ctx) {
   else body = h(OverviewTab, ctx);
   return h("div", { className: "wba-n-shell" },
     h(TopBar, ctx),
+    h(TabStrip, ctx),
     ctx.msg ? h(C.Notice, { h: h, kind: ctx.msg.kind, text: ctx.msg.text }) : null,
     body);
 };
 
-/* ---------------------------------------------------------------- 顶栏页签 */
+/* ---------------------------------------------------------------- 顶栏与页签 */
 
+/**
+ * 顶栏：返回 + 页面名 + 「⋯」页级动作。
+ *
+ * 页签不再收进「⋯」（原来是「页面」菜单）：四个页签在 390px 下一行放得下，
+ * 让用户在首屏直接看见「规则 / 运行记录」比藏两跳菜单更接近真手机习惯；
+ * 「⋯」只留低频页级动作（刷新、可用动作、模板）。
+ */
 function TopBar(ctx) {
   var h = ctx.h;
   var t = ctx.t;
+  var icon = ctx.icon;
   var menuS = React.useState(false);
   var open = menuS[0];
   var setOpen = menuS[1];
   var anchorS = React.useState(null);
   var anchor = anchorS[0];
   var setAnchor = anchorS[1];
+  var items = [
+    { key: "refresh", label: t("auto_common_refresh"), onSelect: function () { setOpen(false); ctx.refreshRuleData(); } },
+    { key: "perms", label: t("auto_narrow_permsTitle"), onSelect: function () { setOpen(false); ctx.onPerms(); } },
+    { key: "templates", label: t("auto_narrow_templatesTitle"), onSelect: function () { setOpen(false); ctx.onTemplates(); } },
+  ].map(function (item) {
+    return Object.assign({}, item, {
+      icon: function () {
+        var name = item.key === "refresh" ? "repeat" : (item.key === "perms" ? "shield-check" : "layers");
+        return icon(name, 14);
+      },
+    });
+  });
   return h("div", { className: "wba-n-top" },
-    h("span", { className: "wba-n-title" }, t(TAB_TITLES[ctx.tab] || ctx.tab)),
+    typeof ctx.onBack === "function"
+      ? h("button", {
+          type: "button",
+          className: "wba-n-back",
+          "aria-label": t("auto_narrow_back"),
+          onClick: function () { ctx.onBack(); },
+        }, icon("chevron-left", 18))
+      : null,
+    h("span", { className: "wba-n-title" }, t("auto_page_title")),
     h("button", {
       type: "button",
       className: "wba-n-topmore",
-      "aria-label": t("auto_narrow_tabs"),
+      "aria-label": t("auto_narrow_moreActions"),
       "aria-haspopup": "menu",
       "aria-expanded": open ? "true" : "false",
       onClick: function (e) {
@@ -86,21 +115,32 @@ function TopBar(ctx) {
       React: React,
       anchorRect: anchor,
       viewport: ctx.viewport,
-      label: t("auto_narrow_tabs"),
+      label: t("auto_narrow_moreActions"),
       width: 200,
-      items: TAB_KEYS.map(function (key) {
-        return {
-          key: key,
-          label: t(TAB_TITLES[key]),
-          icon: function () { return ctx.icon(TAB_ICONS[key], 14); },
-          onSelect: function () {
-            setOpen(false);
-            ctx.onTab(key);
-          },
-        };
-      }),
+      items: items,
       onClose: function () { setOpen(false); },
     }) : null);
+}
+
+/** 页签条：一行四段，只横滑不折行；当前段用强调色标出。 */
+function TabStrip(ctx) {
+  var h = ctx.h;
+  var t = ctx.t;
+  var icon = ctx.icon;
+  return h("div", { className: "wba-n-tabs", role: "tablist", "aria-label": t("auto_narrow_tabs") },
+    TAB_KEYS.map(function (key) {
+      var active = ctx.tab === key;
+      return h("button", {
+        key: key,
+        type: "button",
+        role: "tab",
+        "aria-selected": active ? "true" : "false",
+        className: "wba-n-tab" + (active ? " on" : ""),
+        onClick: function () { if (!active) ctx.onTab(key); },
+      },
+        h("span", { className: "wba-n-tabicon" }, icon(TAB_ICONS[key], 14)),
+        h("span", { className: "wba-n-tabtext" }, t(TAB_TITLES[key])));
+    }));
 }
 
 /* -------------------------------------------------------------------- 概览 */
@@ -408,7 +448,7 @@ function TimelineList(props) {
           h("span", { className: "wba-n-dot " + status }),
           h("span", { className: "wba-m-tl-main" },
             h("span", { className: "wba-n-tl-name" }, name),
-            h("span", { className: "wba-n-tl-sum" }, summaryText(run)),
+            h("span", { className: "wba-n-tl-sum" }, summaryText(run, t)),
             h("span", { className: "wba-n-tl-cost" }, runsLib.cost(run))));
       }
       return h("li", {
@@ -422,7 +462,7 @@ function TimelineList(props) {
           h("span", { className: "wba-n-tl-grow" }),
           h("span", { className: "wba-n-tl-cost" }, runsLib.cost(run))),
         h("span", { className: "wba-n-tl-name" }, name),
-        h("span", { className: "wba-n-tl-sum" }, summaryText(run)));
+        h("span", { className: "wba-n-tl-sum" }, summaryText(run, t)));
     }));
 }
 
@@ -519,12 +559,48 @@ function pad2(n) {
   return (n < 10 ? "0" : "") + n;
 }
 
-function summaryText(run) {
+/**
+ * 运行结果的一行摘要：**不铺 JSON**。
+ *
+ * 原来直接 `JSON.stringify(run.result)`，手机上读到的是一屏花括号
+ * （例如排期器返回的 `{"ran":0,"fetched":0,"due":0,"limit":3}`）。
+ * 这里只挑已知计数键翻成人话，最多三项，其余留给详情面板的原始 JSON。
+ */
+var RESULT_LABELS = {
+  ran: "auto_narrow_res_ran",
+  fetched: "auto_narrow_res_fetched",
+  due: "auto_narrow_res_due",
+  limit: "auto_narrow_res_limit",
+  count: "auto_narrow_res_count",
+  pages: "auto_narrow_res_pages",
+  created: "auto_narrow_res_created",
+  updated: "auto_narrow_res_updated",
+  deleted: "auto_narrow_res_deleted",
+  skipped: "auto_narrow_res_skipped",
+  sent: "auto_narrow_res_sent",
+  ok: "auto_narrow_res_ok",
+  failed: "auto_narrow_res_failed",
+};
+
+function summaryText(run, t) {
   if (run.error) return run.error;
   var v = run.result;
   if (v === undefined || v === null) return "—";
   if (typeof v === "string") return v;
-  try { return JSON.stringify(v); } catch (e) { return String(v); }
+  if (typeof v === "number" || typeof v === "boolean") return String(v);
+  var tr = typeof t === "function" ? t : function (key) { return key; };
+  if (Array.isArray(v)) return v.length + " " + tr("auto_narrow_res_items");
+  if (typeof v !== "object") return String(v);
+  var parts = [];
+  Object.keys(v).forEach(function (key) {
+    var val = v[key];
+    if (val === null || val === undefined || val === "" || val === false) return;
+    if (typeof val === "object") return;
+    var label = RESULT_LABELS[key] ? tr(RESULT_LABELS[key]) : key;
+    parts.push(label + " " + val);
+  });
+  if (!parts.length) return "—";
+  return parts.slice(0, 3).join(" · ");
 }
 
 /* 供中档壳复用的导出：规则行与时间线。 */
@@ -538,6 +614,8 @@ module.exports = {
   filterRuns: filterRuns,
   RulesTab: RulesTab,
   TimelineList: TimelineList,
+  TopBar: TopBar,
+  TabStrip: TabStrip,
   TAB_KEYS: TAB_KEYS,
   TAB_TITLES: TAB_TITLES,
   TAB_ICONS: TAB_ICONS,

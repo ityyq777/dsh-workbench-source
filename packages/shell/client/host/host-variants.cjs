@@ -23,6 +23,13 @@ var DataWide = require("../pages/data/data-wide.cjs");
 var DataNarrow = require("../pages/data/data-narrow.cjs");
 var DataCompact = require("../pages/data/data-compact.cjs");
 var DataPad = require("../pages/data/data-pad.cjs");
+var AutomationShells = require("../automation/shells/index.cjs");
+var ResourcesWide = require("../pages/resources/page.cjs");
+var ResourcesNarrow = require("../pages/resources/narrow.cjs");
+var ResourcesCompact = require("../pages/resources/compact.cjs");
+var RolesWide = require("../conversation/catalog.cjs");
+var RolesNarrow = require("../pages/roles/roles-narrow.cjs");
+var RolesCompact = require("../pages/roles/roles-compact.cjs");
 var QueueWide = require("../pages/queue/queue-wide.cjs");
 var QueueNarrow = require("../pages/queue/queue-narrow.cjs");
 var QueueCompact = require("../pages/queue/queue-compact.cjs");
@@ -135,6 +142,42 @@ var PAGES = {
       { id: "pad", when: L.when("pad"), component: ViewsPad.viewsPad },
       { id: "compact", when: L.when("compact"), component: ViewsCompact.viewsCompact },
       { id: "narrow", when: L.when("narrow"), component: ViewsNarrow.viewsNarrow },
+    ],
+  },
+  // 自动化：三档各有独立壳。窄/中档是「规则即主平面」的重构形态，
+  // 桌面档仍是规则表格 + 模态三步编辑器。档位只由这里裁决，容器不再量宽度。
+  automation: {
+    id: "automation",
+    titleKey: "tab_automation",
+    icon: "automation",
+    component: AutomationShells.automationWide,
+    display: [
+      { id: "compact", when: L.when("compact"), component: AutomationShells.automationCompact },
+      { id: "narrow", when: L.when("narrow"), component: AutomationShells.automationNarrow },
+    ],
+  },
+  // 资源：宽档是「库根 + 六个工具条按钮 + 四列列表」，窄/紧凑档改成「顶栏 + 页签横滑 +
+  // 条目卡 + 贴底条」，单条动作从右键菜单搬到行尾 ⋯，目录导航改成屏间 push。
+  resources: {
+    id: "resources",
+    titleKey: "tab_resources",
+    icon: "resources",
+    component: ResourcesWide.resourcesWide,
+    display: [
+      { id: "compact", when: L.when("compact"), component: ResourcesCompact.resourcesCompact },
+      { id: "narrow", when: L.when("narrow"), component: ResourcesNarrow.resourcesNarrow },
+    ],
+  },
+  // 角色管理：宽档仍是「列表 + 详情」两栏，窄/紧凑档是「列表 → 详情 → 编辑」的屏间栈。
+  // 两档壳共用同一份 useRoleCatalog 状态，换档不丢筛选条件与屏指针。
+  roles: {
+    id: "roles",
+    titleKey: "tab_roles",
+    icon: "roles",
+    component: RolesWide,
+    display: [
+      { id: "compact", when: L.when("compact"), component: RolesCompact.rolesCompact },
+      { id: "narrow", when: L.when("narrow"), component: RolesNarrow.rolesNarrow },
     ],
   },
 };

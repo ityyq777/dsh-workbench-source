@@ -34,21 +34,6 @@ function backupTabFor(React, jsx) {
   return Tab;
 }
 
-/** 页签按钮：选中态同时给 aria-selected 与 .on，键盘用 ←/→ 在两者间切换。 */
-function tabButton(jsx, id, label, active, onPick) {
-  return jsx.jsx("button", {
-    type: "button",
-    role: "tab",
-    id: "wb-data-tab-" + id,
-    className: "wb-tab" + (active ? " on" : ""),
-    "aria-selected": active,
-    "aria-controls": "wb-data-panel-" + id,
-    tabIndex: active ? 0 : -1,
-    onClick: function () { onPick(id); },
-    children: label,
-  });
-}
-
 function dataPages(deps) {
   var jsx = deps.jsx;
   var React = deps.React;
@@ -65,60 +50,29 @@ function dataPages(deps) {
     if (id === "backup" && !visited) setVisited(true);
   }
 
-  // ←/→ 在页签间切换，并把手动焦点一起搬过去，键盘用户不必再 Tab 一次。
-  function onKeyDown(e) {
-    var key = e && e.key;
-    if (key !== "ArrowLeft" && key !== "ArrowRight") return;
-    if (e.preventDefault) e.preventDefault();
-    var next = tab === "data" ? "backup" : "data";
-    pick(next);
-    var node = typeof document !== "undefined" && document.getElementById("wb-data-tab-" + next);
-    if (node && node.focus) node.focus();
-  }
-
   var BackupTab = backupTabFor(React, jsx);
 
-  var dataPanel = jsx.jsx("div", {
-    className: "wb-data-pane",
-    role: "tabpanel",
-    id: "wb-data-panel-data",
-    "aria-labelledby": "wb-data-tab-data",
-    hidden: tab !== "data",
-    children: jsx.jsx(DataPage.HostDataPage, {
-      jsx: jsx, React: React, h: React.createElement, api: deps.api, lang: deps.lang, t: t,
-      display: deps.display, addons: deps.addons,
-    }),
-  });
-
-  var backupPanel = visited ? jsx.jsx("div", {
-    className: "wb-data-pane",
-    role: "tabpanel",
-    id: "wb-data-panel-backup",
-    "aria-labelledby": "wb-data-tab-backup",
-    hidden: tab !== "backup",
-    children: jsx.jsx(HostPages.PreferenceView, {
-      React: React, component: BackupTab, api: deps.api, t: t, lang: deps.lang, addons: deps.addons,
-    }),
+  // 备份面板节点：只在第一次切到备份页签后创建（PreferenceView 挂载会读一次配置中心），
+  // 创建后由壳用 hidden 切换，卸载才会丢半填的表单。
+  var backupNode = visited ? jsx.jsx(HostPages.PreferenceView, {
+    React: React, component: BackupTab, api: deps.api, t: t, lang: deps.lang, addons: deps.addons,
   }) : null;
 
+  // 页头与页签不在这里画：宽档由宽壳画宿主页头，窄/紧凑/平板档由壳画自己的顶栏与页签条，
+  // 否则窄档会出现「壳顶栏 + 合并页页头 + 页签」三层（见 docs/specs/narrow/data.md）。
   return jsx.jsxs("div", {
     className: "wb-root",
     children: [jsx.jsxs("div", {
       className: "wb-data-page",
       children: [
-        deps.head(t("tab_data"), t("data_desc"), "data"),
-        jsx.jsxs("div", {
-          className: "wb-page-tabs",
-          role: "tablist",
-          "aria-label": t("tab_data"),
-          onKeyDown: onKeyDown,
-          children: [
-            tabButton(jsx, "data", t("tab_data_browse"), tab === "data", pick),
-            tabButton(jsx, "backup", t("tab_data_backup"), tab === "backup", pick),
-          ],
+        jsx.jsx(DataPage.HostDataPage, {
+          jsx: jsx, React: React, h: React.createElement, api: deps.api, lang: deps.lang, t: t,
+          display: deps.display, addons: deps.addons,
+          tab: tab,
+          onTab: pick,
+          head: deps.head,
+          backup: backupNode,
         }),
-        dataPanel,
-        backupPanel,
       ],
     })],
   });

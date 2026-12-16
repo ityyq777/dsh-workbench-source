@@ -105,7 +105,21 @@ var require_narrow_locale = __commonJS({
       "auto_narrow_back": "返回",
       "auto_narrow_stepPrompt": "提示词",
       "auto_narrow_stepTarget": "投递目标",
-      "auto_narrow_copyName": "{name}（副本）"
+      "auto_narrow_copyName": "{name}（副本）",
+      "auto_narrow_res_ran": "执行",
+      "auto_narrow_res_fetched": "抓取",
+      "auto_narrow_res_due": "到期",
+      "auto_narrow_res_limit": "上限",
+      "auto_narrow_res_count": "条数",
+      "auto_narrow_res_pages": "页数",
+      "auto_narrow_res_items": "项",
+      "auto_narrow_res_created": "新建",
+      "auto_narrow_res_updated": "更新",
+      "auto_narrow_res_deleted": "删除",
+      "auto_narrow_res_skipped": "跳过",
+      "auto_narrow_res_sent": "发送",
+      "auto_narrow_res_ok": "成功",
+      "auto_narrow_res_failed": "失败"
     };
     var EN = {
       "auto_narrow_more": "More",
@@ -160,7 +174,21 @@ var require_narrow_locale = __commonJS({
       "auto_narrow_back": "Back",
       "auto_narrow_stepPrompt": "Prompt",
       "auto_narrow_stepTarget": "Delivery",
-      "auto_narrow_copyName": "{name} (copy)"
+      "auto_narrow_copyName": "{name} (copy)",
+      "auto_narrow_res_ran": "Ran",
+      "auto_narrow_res_fetched": "Fetched",
+      "auto_narrow_res_due": "Due",
+      "auto_narrow_res_limit": "Limit",
+      "auto_narrow_res_count": "Count",
+      "auto_narrow_res_pages": "Pages",
+      "auto_narrow_res_items": "items",
+      "auto_narrow_res_created": "Created",
+      "auto_narrow_res_updated": "Updated",
+      "auto_narrow_res_deleted": "Deleted",
+      "auto_narrow_res_skipped": "Skipped",
+      "auto_narrow_res_sent": "Sent",
+      "auto_narrow_res_ok": "OK",
+      "auto_narrow_res_failed": "Failed"
     };
     module2.exports = { zh: ZH, en: EN };
   }
@@ -3916,6 +3944,18 @@ var require_styles2 = __commonJS({
       ".wba-n-topmore:hover{background:color-mix(in oklab,var(--wb-accent) 10%,var(--wb-surface));border-color:var(--wb-accent)}",
       ".wba-n-topmore:active{background:color-mix(in oklab,var(--wb-accent) 18%,var(--wb-surface))}",
       ".wba-n-topmore[aria-expanded=true]{border-color:var(--wb-accent);color:var(--wb-accent)}",
+      // 返回钮：与「⋯」同尺寸（40×36），只用图标，不抢标题宽度。
+      ".wba-n-back{flex:none;width:36px;height:36px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;background:transparent;color:var(--wb-text)}",
+      ".wba-n-back:hover{background:color-mix(in oklab,var(--wb-accent) 10%,transparent)}",
+      ".wba-n-back:active{background:color-mix(in oklab,var(--wb-accent) 18%,transparent)}",
+      // 页签条：一行四段、命中 40 高；放不下时只横滑自身，不折叠成两行也不撑宽页面。
+      ".wba-n-tabs{display:flex;align-items:stretch;gap:6px;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}",
+      ".wba-n-tabs::-webkit-scrollbar{display:none}",
+      ".wba-n-tab{flex:1 0 auto;min-width:72px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 10px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-surface);color:var(--wb-muted);font-size:12px;line-height:1;white-space:nowrap}",
+      ".wba-n-tab.on{border-color:var(--wb-accent);color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 12%,var(--wb-surface));font-weight:600}",
+      ".wba-n-tab:hover{border-color:var(--wb-accent)}",
+      ".wba-n-tabicon{display:inline-flex;flex:none}",
+      ".wba-n-tabtext{overflow:hidden;text-overflow:ellipsis}",
       // 区块与空态跳转。
       ".wba-n-sec{display:flex;flex-direction:column;gap:10px}",
       ".wba-n-sech{display:flex;align-items:center;gap:6px;margin:0}",
@@ -5438,7 +5478,10 @@ var require_quick_menu = __commonJS({
       styles,
       ensureStyles,
       positionOf,
-      QuickMenu
+      QuickMenu,
+      // 弹层定位需要的窗口尺寸：宿主容器不再自己读 window（宿主壳禁止量宽度），
+      // 一律从这里取，读窗口这件事只发生在共享弹层里。
+      defaultViewport
     };
   }
 });
@@ -5749,6 +5792,12 @@ var require_narrow_shell_styles = __commonJS({
       // 用 flex 的 auto margin 实现：还有剩余高度时它把这一节推到底，内容超出一屏时自动算 0，
       // 不影响正常滚动；整理态（.wbh-arrange）没有 data-section，不会被推到底。
       ".wbh-home .wbh-main>[data-section=manage]:last-child{margin-top:auto}",
+      // 页签条（浏览 / 数据备份）：两段等宽、命中 40，与自动化窄档页签同一口径。
+      ".wbh-tabs{display:flex;gap:6px;min-width:0}",
+      ".wbh-tab{flex:1 1 0;min-width:0;min-height:40px;display:inline-flex;align-items:center;justify-content:center;padding:0 10px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-surface);color:var(--wb-muted);font:inherit;font-size:12px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+      ".wbh-tab.on{border-color:var(--wb-accent);color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 12%,var(--wb-surface));font-weight:600}",
+      ".wbh-tab:hover{border-color:var(--wb-accent)}",
+      ".wbh-pane{display:flex;flex-direction:column;gap:10px;min-width:0}",
       ".wbh-note{flex:none;padding:6px 12px;font-size:12px;color:var(--wb-accent);background:var(--wb-surface);border-bottom:1px solid var(--wb-line)}",
       ".wbh-hint{margin:0;font-size:12px;line-height:1.5;color:var(--wb-muted)}",
       ".wbh-section{display:flex;flex-direction:column;gap:8px;min-width:0}",
@@ -5805,6 +5854,12 @@ var require_narrow_shell_styles = __commonJS({
       ".wbh-card-meta,.wbh-card-sub{color:var(--wb-muted);font-size:12px}",
       ".wbh-card-sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       ".wbh-card-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:2px}",
+      // 表卡整卡是主目标：给点按反馈与键盘焦点，⋯ 是唯一的第二个目标（触控 40×40）。
+      ".wbh-table-card[role=button]{cursor:pointer}",
+      ".wbh-table-card[role=button]:hover{border-color:var(--wb-accent)}",
+      ".wbh-table-card[role=button]:active{background:color-mix(in oklab,var(--wb-accent) 8%,var(--wb-card))}",
+      ".wbh-table-card[role=button]:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
+      ".wbh-table-card .wbh-card-actions .wbh-icon-btn{width:40px;height:40px}",
       ".wbh-btn,.wbh-chip-btn,.wbh-link{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 10px;border:1px solid var(--wb-line);border-radius:8px;background:var(--wb-surface);color:inherit;font:inherit;font-size:12px;cursor:pointer}",
       ".wbh-btn.primary{border-color:var(--wb-accent);color:var(--wb-accent)}",
       ".wbh-link{border:0;padding:0;min-height:0;background:none;color:var(--wb-accent)}",
@@ -18647,6 +18702,56 @@ var require_host_data_parts = __commonJS({
         ])
       ]);
     }
+    function dataTabs(props) {
+      var h3 = props.h;
+      var t = props.t;
+      var tab = props.tab === "backup" ? "backup" : "data";
+      var items = [
+        { id: "data", label: t("tab_data_browse") },
+        { id: "backup", label: t("tab_data_backup") }
+      ];
+      function pick(id) {
+        if (typeof props.onTab === "function" && id !== tab) props.onTab(id);
+      }
+      return h3("div", {
+        className: "wbh-tabs",
+        role: "tablist",
+        "aria-label": t("tab_data"),
+        onKeyDown: function(event) {
+          var key = event && event.key;
+          if (key !== "ArrowLeft" && key !== "ArrowRight") return;
+          if (event.preventDefault) event.preventDefault();
+          var next = tab === "data" ? "backup" : "data";
+          pick(next);
+          if (typeof document !== "undefined") {
+            var node = document.getElementById("wb-data-tab-" + next);
+            if (node && node.focus) node.focus();
+          }
+        }
+      }, items.map(function(item) {
+        var active = tab === item.id;
+        return h3("button", {
+          key: item.id,
+          type: "button",
+          role: "tab",
+          id: "wb-data-tab-" + item.id,
+          "aria-selected": active ? "true" : "false",
+          tabIndex: active ? 0 : -1,
+          className: "wbh-tab" + (active ? " on" : ""),
+          onClick: function() {
+            pick(item.id);
+          }
+        }, item.label);
+      }));
+    }
+    function dataPanes(props) {
+      var h3 = props.h;
+      var tab = props.tab === "backup" ? "backup" : "data";
+      return [
+        h3("div", { key: "browse", id: "wb-data-panel-data", className: "wb-data-pane wbh-pane", role: "tabpanel", hidden: tab !== "data" }, props.browse),
+        props.backup ? h3("div", { key: "backup", id: "wb-data-panel-backup", className: "wb-data-pane wbh-pane", role: "tabpanel", hidden: tab !== "backup" }, props.backup) : null
+      ];
+    }
     function countText(value) {
       if (value === null || value === void 0) return "—";
       return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
@@ -18695,7 +18800,21 @@ var require_host_data_parts = __commonJS({
       var columns = Array.isArray(table.columns) ? table.columns : [];
       var pk = pkOf(columns);
       var meta = countText(table.count) + " " + t("host_rows") + " · " + columns.length + " " + t("host_columns");
-      return h2("div", { className: "wbh-card wbh-table-card", "data-table": table.name }, [
+      return h2("div", {
+        className: "wbh-card wbh-table-card",
+        "data-table": table.name,
+        role: "button",
+        tabIndex: 0,
+        "aria-label": (table.label || table.name) + " · " + meta,
+        onClick: function() {
+          props.onOpen(table);
+        },
+        onKeyDown: function(event) {
+          if (event.key !== "Enter" && event.key !== " ") return;
+          event.preventDefault();
+          props.onOpen(table);
+        }
+      }, [
         h2("div", { className: "wbh-card-head", key: "head" }, [
           h2("div", { className: "wbh-card-title", key: "title" }, table.label || table.name),
           h2("div", { className: "wbh-card-meta", key: "meta" }, meta)
@@ -18708,17 +18827,10 @@ var require_host_data_parts = __commonJS({
           h2("button", {
             key: "open",
             type: "button",
-            className: "wbh-btn primary",
-            onClick: function() {
-              props.onOpen(table);
-            }
-          }, t("host_open")),
-          h2("button", {
-            key: "more",
-            type: "button",
             className: "wbh-icon-btn",
             "aria-label": t("host_more"),
             onClick: function(event) {
+              if (event && event.stopPropagation) event.stopPropagation();
               props.onMore(event, table);
             }
           }, "⋯")
@@ -18824,6 +18936,8 @@ var require_host_data_parts = __commonJS({
     }
     module2.exports = {
       dataTopBar,
+      dataTabs,
+      dataPanes,
       countText,
       pkOf,
       cellsOf,
@@ -18875,6 +18989,11 @@ var init_search = __esm({
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/ellipsis.mjs
+var ellipsis_exports = {};
+__export(ellipsis_exports, {
+  __iconData: () => __iconData34,
+  default: () => Ellipsis
+});
 var __iconData34, Ellipsis;
 var init_ellipsis = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/ellipsis.mjs"() {
@@ -21023,13 +21142,63 @@ var require_data_wide = __commonJS({
   "packages/shell/client/pages/data/data-wide.cjs"(exports2, module2) {
     "use strict";
     var HostPages = require_host_pages();
+    var Parts = require_host_data_parts();
+    function wideTabs(props) {
+      var h2 = props.h;
+      var t = props.t;
+      var tab = props.tab === "backup" ? "backup" : "data";
+      var items = [
+        { id: "data", label: t("tab_data_browse") },
+        { id: "backup", label: t("tab_data_backup") }
+      ];
+      return h2("div", {
+        className: "wb-page-tabs",
+        role: "tablist",
+        "aria-label": t("tab_data"),
+        onKeyDown: function(event) {
+          var key = event && event.key;
+          if (key !== "ArrowLeft" && key !== "ArrowRight") return;
+          if (event.preventDefault) event.preventDefault();
+          var next = tab === "data" ? "backup" : "data";
+          if (typeof props.onTab === "function") props.onTab(next);
+          if (typeof document !== "undefined") {
+            var node = document.getElementById("wb-data-tab-" + next);
+            if (node && node.focus) node.focus();
+          }
+        }
+      }, items.map(function(item) {
+        var active = tab === item.id;
+        return h2("button", {
+          key: item.id,
+          type: "button",
+          role: "tab",
+          id: "wb-data-tab-" + item.id,
+          "aria-selected": active ? "true" : "false",
+          tabIndex: active ? 0 : -1,
+          className: "wb-tab" + (active ? " on" : ""),
+          onClick: function() {
+            if (!active && typeof props.onTab === "function") props.onTab(item.id);
+          }
+        }, item.label);
+      }));
+    }
     function dataWide(props) {
       var h2 = typeof props.h === "function" ? props.h : require("react").createElement;
       var React = props.React;
-      return h2("div", { className: "wbh-data-wide", "data-wb-variant": props.variant || "data.wide" }, h2(
-        HostPages.DataView,
-        { api: HostPages.hostApi(props.api), lang: props.lang }
-      ));
+      var t = props.t;
+      var tab = props.tab === "backup" ? "backup" : "data";
+      var head = typeof props.head === "function" ? props.head(t("tab_data"), t("data_desc"), "data") : null;
+      var browse = h2(HostPages.DataView, { api: HostPages.hostApi(props.api), lang: props.lang });
+      return h2("div", { className: "wbh-data-wide", "data-wb-variant": props.variant || "data.wide" }, [
+        head ? h2("div", { key: "head", className: "wbh-wide-head" }, head) : null,
+        h2("div", { key: "tabs", className: "wbh-wide-tabs" }, wideTabs({ h: h2, t, tab, onTab: props.onTab })),
+        // 与窄档共用同一份面板结构（含 id 与 hidden 切换），宽档不需要另写一套。
+        h2(
+          "div",
+          { key: "panes", className: "wbh-wide-panes" },
+          Parts.dataPanes({ h: h2, tab, browse, backup: props.backup || null })
+        )
+      ]);
     }
     module2.exports = { dataWide };
   }
@@ -21103,7 +21272,7 @@ var require_data_narrow = __commonJS({
           t,
           model,
           onBack: props.onBack || null,
-          title: t("tab_data_browse"),
+          title: t("tab_data"),
           subtitle: model.groups.length ? model.groups.length + " " + t("host_domains") : null,
           onFilter: model.openFilters,
           onMore: function(event) {
@@ -21111,7 +21280,13 @@ var require_data_narrow = __commonJS({
             setPageMenu({ x: point && point.clientX || 0, y: point && point.clientY || 0 });
           }
         }),
-        h2("div", { key: "main", className: "wbh-main" }, body),
+        Parts.dataTabs({ h: h2, React, t, tab: props.tab, onTab: props.onTab }),
+        h2("div", { key: "main", className: "wbh-main" }, Parts.dataPanes({
+          h: h2,
+          tab: props.tab,
+          browse: body,
+          backup: props.backup || null
+        })),
         menu ? h2(QM.QuickMenu, {
           key: "menu",
           h: h2,
@@ -21214,12 +21389,18 @@ var require_data_compact = __commonJS({
           t,
           model,
           onBack: props.onBack || null,
-          title: t("tab_data_browse"),
+          title: t("tab_data"),
           subtitle: model.groups.length ? model.groups.length + " " + t("host_domains") : null,
           onFilter: model.openFilters,
           onMore: model.openFilters
         }),
-        h2("div", { key: "main", className: "wbh-main" }, body),
+        Parts.dataTabs({ h: h2, React, t, tab: props.tab, onTab: props.onTab }),
+        h2("div", { key: "main", className: "wbh-main" }, Parts.dataPanes({
+          h: h2,
+          tab: props.tab,
+          browse: body,
+          backup: props.backup || null
+        })),
         menu ? h2(QM.QuickMenu, {
           key: "menu",
           h: h2,
@@ -21306,17 +21487,10489 @@ var require_data_pad = __commonJS({
           t,
           model,
           onBack: props.onBack || null,
-          title: t("tab_data_browse"),
+          title: t("tab_data"),
           subtitle: model.groups.length ? model.groups.length + " " + t("host_domains") : null,
           onFilter: model.openFilters,
           onMore: model.openFilters
         }),
-        h2("div", { key: "main", className: "wbh-main" }, body),
+        Parts.dataTabs({ h: h2, React, t, tab: props.tab, onTab: props.onTab }),
+        h2("div", { key: "main", className: "wbh-main" }, Parts.dataPanes({
+          h: h2,
+          tab: props.tab,
+          browse: body,
+          backup: props.backup || null
+        })),
         h2(PM.PanelHost, { key: "panels", h: h2, React, store: props.panels }),
         model.note ? h2("div", { key: "note", className: "wbh-note" }, model.note) : null
       ]);
     }
     module2.exports = { dataPad };
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/activity.mjs
+var activity_exports = {};
+__export(activity_exports, {
+  __iconData: () => __iconData39,
+  default: () => Activity
+});
+var __iconData39, Activity;
+var init_activity = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/activity.mjs"() {
+    init_createLucideIcon();
+    __iconData39 = {
+      name: "activity",
+      size: 24,
+      node: [
+        [
+          "path",
+          {
+            d: "M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2",
+            key: "169zse"
+          }
+        ]
+      ]
+    };
+    __iconData39.node;
+    Activity = createLucideIcon(__iconData39);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/chevron-left.mjs
+var chevron_left_exports = {};
+__export(chevron_left_exports, {
+  __iconData: () => __iconData40,
+  default: () => ChevronLeft
+});
+var __iconData40, ChevronLeft;
+var init_chevron_left = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/chevron-left.mjs"() {
+    init_createLucideIcon();
+    __iconData40 = {
+      name: "chevron-left",
+      size: 24,
+      node: [["path", { d: "m15 18-6-6 6-6", key: "1wnfg3" }]]
+    };
+    __iconData40.node;
+    ChevronLeft = createLucideIcon(__iconData40);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/funnel.mjs
+var __iconData41, Funnel;
+var init_funnel = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/funnel.mjs"() {
+    init_createLucideIcon();
+    __iconData41 = {
+      name: "funnel",
+      size: 24,
+      node: [
+        [
+          "path",
+          {
+            d: "M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z",
+            key: "sc7q7i"
+          }
+        ]
+      ],
+      aliases: ["filter"]
+    };
+    __iconData41.node;
+    Funnel = createLucideIcon(__iconData41);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/filter.mjs
+var filter_exports = {};
+__export(filter_exports, {
+  default: () => Funnel
+});
+var init_filter = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/filter.mjs"() {
+    init_funnel();
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/shield-off.mjs
+var shield_off_exports = {};
+__export(shield_off_exports, {
+  __iconData: () => __iconData42,
+  default: () => ShieldOff
+});
+var __iconData42, ShieldOff;
+var init_shield_off = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/shield-off.mjs"() {
+    init_createLucideIcon();
+    __iconData42 = {
+      name: "shield-off",
+      size: 24,
+      node: [
+        ["path", { d: "m2 2 20 20", key: "1ooewy" }],
+        [
+          "path",
+          {
+            d: "M5 5a1 1 0 0 0-1 1v7c0 5 3.5 7.5 7.67 8.94a1 1 0 0 0 .67.01c2.35-.82 4.48-1.97 5.9-3.71",
+            key: "1jlk70"
+          }
+        ],
+        [
+          "path",
+          {
+            d: "M9.309 3.652A12.252 12.252 0 0 0 11.24 2.28a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1v7a9.784 9.784 0 0 1-.08 1.264",
+            key: "18rp1v"
+          }
+        ]
+      ]
+    };
+    __iconData42.node;
+    ShieldOff = createLucideIcon(__iconData42);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/wand-sparkles.mjs
+var __iconData43, WandSparkles;
+var init_wand_sparkles = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/wand-sparkles.mjs"() {
+    init_createLucideIcon();
+    __iconData43 = {
+      name: "wand-sparkles",
+      size: 24,
+      node: [
+        [
+          "path",
+          {
+            d: "m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72",
+            key: "ul74o6"
+          }
+        ],
+        ["path", { d: "m14 7 3 3", key: "1r5n42" }],
+        ["path", { d: "M5 6v4", key: "ilb8ba" }],
+        ["path", { d: "M19 14v4", key: "blhpug" }],
+        ["path", { d: "M10 2v2", key: "7u0qdc" }],
+        ["path", { d: "M7 8H3", key: "zfb6yr" }],
+        ["path", { d: "M21 16h-4", key: "1cnmox" }],
+        ["path", { d: "M11 3H9", key: "1obp7u" }]
+      ],
+      aliases: ["wand-2"]
+    };
+    __iconData43.node;
+    WandSparkles = createLucideIcon(__iconData43);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/wand-2.mjs
+var wand_2_exports = {};
+__export(wand_2_exports, {
+  default: () => WandSparkles
+});
+var init_wand_2 = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/wand-2.mjs"() {
+    init_wand_sparkles();
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/calendar-clock.mjs
+var calendar_clock_exports = {};
+__export(calendar_clock_exports, {
+  __iconData: () => __iconData44,
+  default: () => CalendarClock
+});
+var __iconData44, CalendarClock;
+var init_calendar_clock = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/calendar-clock.mjs"() {
+    init_createLucideIcon();
+    __iconData44 = {
+      name: "calendar-clock",
+      size: 24,
+      node: [
+        ["path", { d: "M16 14v2.2l1.6 1", key: "fo4ql5" }],
+        ["path", { d: "M16 2v3", key: "otl347" }],
+        ["path", { d: "M21 7.338V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h2.338", key: "7hb8p4" }],
+        ["path", { d: "M3 9h5.859", key: "numkqi" }],
+        ["path", { d: "M8 2v3", key: "1ioesn" }],
+        ["circle", { cx: "16", cy: "16", r: "6", key: "qoo3c4" }]
+      ]
+    };
+    __iconData44.node;
+    CalendarClock = createLucideIcon(__iconData44);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/clock.mjs
+var clock_exports = {};
+__export(clock_exports, {
+  __iconData: () => __iconData45,
+  default: () => Clock
+});
+var __iconData45, Clock;
+var init_clock = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/clock.mjs"() {
+    init_createLucideIcon();
+    __iconData45 = {
+      name: "clock",
+      size: 24,
+      node: [
+        ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
+        ["path", { d: "M12 6v6l4 2", key: "mmk7yg" }]
+      ]
+    };
+    __iconData45.node;
+    Clock = createLucideIcon(__iconData45);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hourglass.mjs
+var hourglass_exports = {};
+__export(hourglass_exports, {
+  __iconData: () => __iconData46,
+  default: () => Hourglass
+});
+var __iconData46, Hourglass;
+var init_hourglass = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hourglass.mjs"() {
+    init_createLucideIcon();
+    __iconData46 = {
+      name: "hourglass",
+      size: 24,
+      node: [
+        ["path", { d: "M5 22h14", key: "ehvnwv" }],
+        ["path", { d: "M5 2h14", key: "pdyrp9" }],
+        [
+          "path",
+          {
+            d: "M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22",
+            key: "1d314k"
+          }
+        ],
+        [
+          "path",
+          {
+            d: "M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2",
+            key: "1vvvr6"
+          }
+        ]
+      ]
+    };
+    __iconData46.node;
+    Hourglass = createLucideIcon(__iconData46);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/repeat.mjs
+var repeat_exports = {};
+__export(repeat_exports, {
+  __iconData: () => __iconData47,
+  default: () => Repeat
+});
+var __iconData47, Repeat;
+var init_repeat = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/repeat.mjs"() {
+    init_createLucideIcon();
+    __iconData47 = {
+      name: "repeat",
+      size: 24,
+      node: [
+        ["path", { d: "m17 2 4 4-4 4", key: "nntrym" }],
+        ["path", { d: "M3 11v-1a4 4 0 0 1 4-4h14", key: "84bu3i" }],
+        ["path", { d: "m7 22-4-4 4-4", key: "1wqhfi" }],
+        ["path", { d: "M21 13v1a4 4 0 0 1-4 4H3", key: "1rx37r" }]
+      ]
+    };
+    __iconData47.node;
+    Repeat = createLucideIcon(__iconData47);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/send.mjs
+var send_exports = {};
+__export(send_exports, {
+  __iconData: () => __iconData48,
+  default: () => Send
+});
+var __iconData48, Send;
+var init_send = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/send.mjs"() {
+    init_createLucideIcon();
+    __iconData48 = {
+      name: "send",
+      size: 24,
+      node: [
+        [
+          "path",
+          {
+            d: "M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z",
+            key: "1ffxy3"
+          }
+        ],
+        ["path", { d: "m21.854 2.147-10.94 10.939", key: "12cjpa" }]
+      ]
+    };
+    __iconData48.node;
+    Send = createLucideIcon(__iconData48);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/sparkles.mjs
+var sparkles_exports = {};
+__export(sparkles_exports, {
+  __iconData: () => __iconData49,
+  default: () => Sparkles
+});
+var __iconData49, Sparkles;
+var init_sparkles = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/sparkles.mjs"() {
+    init_createLucideIcon();
+    __iconData49 = {
+      name: "sparkles",
+      size: 24,
+      node: [
+        [
+          "path",
+          {
+            d: "M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z",
+            key: "1s2grr"
+          }
+        ],
+        ["path", { d: "M20 2v4", key: "1rf3ol" }],
+        ["path", { d: "M22 4h-4", key: "gwowj6" }],
+        ["circle", { cx: "4", cy: "20", r: "2", key: "6kqj1y" }]
+      ],
+      aliases: ["stars"]
+    };
+    __iconData49.node;
+    Sparkles = createLucideIcon(__iconData49);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/alarm-clock.mjs
+var alarm_clock_exports = {};
+__export(alarm_clock_exports, {
+  __iconData: () => __iconData50,
+  default: () => AlarmClock
+});
+var __iconData50, AlarmClock;
+var init_alarm_clock = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/alarm-clock.mjs"() {
+    init_createLucideIcon();
+    __iconData50 = {
+      name: "alarm-clock",
+      size: 24,
+      node: [
+        ["circle", { cx: "12", cy: "13", r: "8", key: "3y4lt7" }],
+        ["path", { d: "M12 9v4l2 2", key: "1c63tq" }],
+        ["path", { d: "M5 3 2 6", key: "18tl5t" }],
+        ["path", { d: "m22 6-3-3", key: "1opdir" }],
+        ["path", { d: "M6.38 18.7 4 21", key: "17xu3x" }],
+        ["path", { d: "M17.64 18.67 20 21", key: "kv2oe2" }]
+      ]
+    };
+    __iconData50.node;
+    AlarmClock = createLucideIcon(__iconData50);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/triangle-exclamation-point.mjs
+var __iconData51, TriangleExclamationPoint;
+var init_triangle_exclamation_point = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/triangle-exclamation-point.mjs"() {
+    init_createLucideIcon();
+    __iconData51 = {
+      name: "triangle-exclamation-point",
+      size: 24,
+      node: [
+        [
+          "path",
+          {
+            d: "m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3",
+            key: "wmoenq"
+          }
+        ],
+        ["path", { d: "M12 9v4", key: "juzpu7" }],
+        ["path", { d: "M12 17h.01", key: "p32p05" }]
+      ],
+      aliases: ["alert-triangle", "triangle-alert"]
+    };
+    __iconData51.node;
+    TriangleExclamationPoint = createLucideIcon(__iconData51);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/alert-triangle.mjs
+var alert_triangle_exports = {};
+__export(alert_triangle_exports, {
+  default: () => TriangleExclamationPoint
+});
+var init_alert_triangle = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/alert-triangle.mjs"() {
+    init_triangle_exclamation_point();
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/circle-check-big.mjs
+var __iconData52, CircleCheckBig;
+var init_circle_check_big = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/circle-check-big.mjs"() {
+    init_createLucideIcon();
+    __iconData52 = {
+      name: "circle-check-big",
+      size: 24,
+      node: [
+        ["path", { d: "M21.801 10A10 10 0 1 1 17 3.335", key: "yps3ct" }],
+        ["path", { d: "m9 11 3 3L22 4", key: "1pflzl" }]
+      ],
+      aliases: ["check-circle"]
+    };
+    __iconData52.node;
+    CircleCheckBig = createLucideIcon(__iconData52);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/check-circle.mjs
+var check_circle_exports = {};
+__export(check_circle_exports, {
+  default: () => CircleCheckBig
+});
+var init_check_circle = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/check-circle.mjs"() {
+    init_circle_check_big();
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hand.mjs
+var hand_exports = {};
+__export(hand_exports, {
+  __iconData: () => __iconData53,
+  default: () => Hand
+});
+var __iconData53, Hand;
+var init_hand = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hand.mjs"() {
+    init_createLucideIcon();
+    __iconData53 = {
+      name: "hand",
+      size: 24,
+      node: [
+        ["path", { d: "M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2", key: "1fvzgz" }],
+        ["path", { d: "M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2", key: "1kc0my" }],
+        ["path", { d: "M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8", key: "10h0bg" }],
+        [
+          "path",
+          {
+            d: "M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15",
+            key: "1s1gnw"
+          }
+        ]
+      ]
+    };
+    __iconData53.node;
+    Hand = createLucideIcon(__iconData53);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/rotate-ccw-clock.mjs
+var __iconData54, RotateCcwClock;
+var init_rotate_ccw_clock = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/rotate-ccw-clock.mjs"() {
+    init_createLucideIcon();
+    __iconData54 = {
+      name: "rotate-ccw-clock",
+      size: 24,
+      node: [
+        ["path", { d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8", key: "1357e3" }],
+        ["path", { d: "M3 3v5h5", key: "1xhq8a" }],
+        ["path", { d: "M12 7v5l4 2", key: "1fdv2h" }]
+      ],
+      aliases: ["history"]
+    };
+    __iconData54.node;
+    RotateCcwClock = createLucideIcon(__iconData54);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/history.mjs
+var history_exports = {};
+__export(history_exports, {
+  default: () => RotateCcwClock
+});
+var init_history = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/history.mjs"() {
+    init_rotate_ccw_clock();
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layers.mjs
+var layers_exports = {};
+__export(layers_exports, {
+  __iconData: () => __iconData55,
+  default: () => Layers
+});
+var __iconData55, Layers;
+var init_layers = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layers.mjs"() {
+    init_createLucideIcon();
+    __iconData55 = {
+      name: "layers",
+      size: 24,
+      node: [
+        [
+          "path",
+          {
+            d: "M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z",
+            key: "zw3jo"
+          }
+        ],
+        [
+          "path",
+          {
+            d: "M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12",
+            key: "1wduqc"
+          }
+        ],
+        [
+          "path",
+          {
+            d: "M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17",
+            key: "kqbvx6"
+          }
+        ]
+      ],
+      aliases: ["layers-3"]
+    };
+    __iconData55.node;
+    Layers = createLucideIcon(__iconData55);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/list.mjs
+var list_exports = {};
+__export(list_exports, {
+  __iconData: () => __iconData56,
+  default: () => List
+});
+var __iconData56, List;
+var init_list = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/list.mjs"() {
+    init_createLucideIcon();
+    __iconData56 = {
+      name: "list",
+      size: 24,
+      node: [
+        ["path", { d: "M3 5h.01", key: "18ugdj" }],
+        ["path", { d: "M3 12h.01", key: "nlz23k" }],
+        ["path", { d: "M3 19h.01", key: "noohij" }],
+        ["path", { d: "M8 5h13", key: "1pao27" }],
+        ["path", { d: "M8 12h13", key: "1za7za" }],
+        ["path", { d: "M8 19h13", key: "m83p4d" }]
+      ]
+    };
+    __iconData56.node;
+    List = createLucideIcon(__iconData56);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/play.mjs
+var play_exports = {};
+__export(play_exports, {
+  __iconData: () => __iconData57,
+  default: () => Play
+});
+var __iconData57, Play;
+var init_play = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/play.mjs"() {
+    init_createLucideIcon();
+    __iconData57 = {
+      name: "play",
+      size: 24,
+      node: [
+        [
+          "path",
+          {
+            d: "M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z",
+            key: "10ikf1"
+          }
+        ]
+      ]
+    };
+    __iconData57.node;
+    Play = createLucideIcon(__iconData57);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/power.mjs
+var power_exports = {};
+__export(power_exports, {
+  __iconData: () => __iconData58,
+  default: () => Power
+});
+var __iconData58, Power;
+var init_power = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/power.mjs"() {
+    init_createLucideIcon();
+    __iconData58 = {
+      name: "power",
+      size: 24,
+      node: [
+        ["path", { d: "M12 2v10", key: "mnfbl" }],
+        ["path", { d: "M18.4 6.6a9 9 0 1 1-12.77.04", key: "obofu9" }]
+      ]
+    };
+    __iconData58.node;
+    Power = createLucideIcon(__iconData58);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/power-off.mjs
+var power_off_exports = {};
+__export(power_off_exports, {
+  __iconData: () => __iconData59,
+  default: () => PowerOff
+});
+var __iconData59, PowerOff;
+var init_power_off = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/power-off.mjs"() {
+    init_createLucideIcon();
+    __iconData59 = {
+      name: "power-off",
+      size: 24,
+      node: [
+        ["path", { d: "M18.36 6.64A9 9 0 0 1 20.77 15", key: "dxknvb" }],
+        ["path", { d: "M6.16 6.16a9 9 0 1 0 12.68 12.68", key: "1x7qb5" }],
+        ["path", { d: "M12 2v4", key: "3427ic" }],
+        ["path", { d: "m2 2 20 20", key: "1ooewy" }]
+      ]
+    };
+    __iconData59.node;
+    PowerOff = createLucideIcon(__iconData59);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/radio.mjs
+var radio_exports = {};
+__export(radio_exports, {
+  __iconData: () => __iconData60,
+  default: () => Radio
+});
+var __iconData60, Radio;
+var init_radio = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/radio.mjs"() {
+    init_createLucideIcon();
+    __iconData60 = {
+      name: "radio",
+      size: 24,
+      node: [
+        ["path", { d: "M16.247 7.761a6 6 0 0 1 0 8.478", key: "1fwjs5" }],
+        ["path", { d: "M19.075 4.933a10 10 0 0 1 0 14.134", key: "ehdyv1" }],
+        ["path", { d: "M4.925 19.067a10 10 0 0 1 0-14.134", key: "1q22gi" }],
+        ["path", { d: "M7.753 16.239a6 6 0 0 1 0-8.478", key: "r2q7qm" }],
+        ["circle", { cx: "12", cy: "12", r: "2", key: "1c9p78" }]
+      ]
+    };
+    __iconData60.node;
+    Radio = createLucideIcon(__iconData60);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/skip-forward.mjs
+var skip_forward_exports = {};
+__export(skip_forward_exports, {
+  __iconData: () => __iconData61,
+  default: () => SkipForward
+});
+var __iconData61, SkipForward;
+var init_skip_forward = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/skip-forward.mjs"() {
+    init_createLucideIcon();
+    __iconData61 = {
+      name: "skip-forward",
+      size: 24,
+      node: [
+        ["path", { d: "M21 4v16", key: "7j8fe9" }],
+        [
+          "path",
+          {
+            d: "M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z",
+            key: "zs4d6"
+          }
+        ]
+      ]
+    };
+    __iconData61.node;
+    SkipForward = createLucideIcon(__iconData61);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/timer.mjs
+var timer_exports = {};
+__export(timer_exports, {
+  __iconData: () => __iconData62,
+  default: () => Timer
+});
+var __iconData62, Timer;
+var init_timer = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/timer.mjs"() {
+    init_createLucideIcon();
+    __iconData62 = {
+      name: "timer",
+      size: 24,
+      node: [
+        ["line", { x1: "10", x2: "14", y1: "2", y2: "2", key: "14vaq8" }],
+        ["line", { x1: "12", x2: "15", y1: "14", y2: "11", key: "17fdiu" }],
+        ["circle", { cx: "12", cy: "14", r: "8", key: "1e1u0o" }]
+      ]
+    };
+    __iconData62.node;
+    Timer = createLucideIcon(__iconData62);
+  }
+});
+
+// packages/shell/client/automation/common.cjs
+var require_common = __commonJS({
+  "packages/shell/client/automation/common.cjs"(exports2, module2) {
+    "use strict";
+    var react2 = require("react");
+    var createCommon = require_client_common();
+    var iconsLib = require_icons();
+    var C = createCommon("wba");
+    var ICON_SET = iconsLib.create("wba", {
+      "activity": (init_activity(), __toCommonJS(activity_exports)).default,
+      "check": (init_check(), __toCommonJS(check_exports)).default,
+      "chevron-left": (init_chevron_left(), __toCommonJS(chevron_left_exports)).default,
+      "filter": (init_filter(), __toCommonJS(filter_exports)).default,
+      "shield-off": (init_shield_off(), __toCommonJS(shield_off_exports)).default,
+      "wand-2": (init_wand_2(), __toCommonJS(wand_2_exports)).default,
+      "bot": (init_bot(), __toCommonJS(bot_exports)).default,
+      "calendar-clock": (init_calendar_clock(), __toCommonJS(calendar_clock_exports)).default,
+      "clock": (init_clock(), __toCommonJS(clock_exports)).default,
+      "hourglass": (init_hourglass(), __toCommonJS(hourglass_exports)).default,
+      "repeat": (init_repeat(), __toCommonJS(repeat_exports)).default,
+      "send": (init_send(), __toCommonJS(send_exports)).default,
+      "sparkles": (init_sparkles(), __toCommonJS(sparkles_exports)).default,
+      "alarm-clock": (init_alarm_clock(), __toCommonJS(alarm_clock_exports)).default,
+      "alert-triangle": (init_alert_triangle(), __toCommonJS(alert_triangle_exports)).default,
+      "check-circle": (init_check_circle(), __toCommonJS(check_circle_exports)).default,
+      "database": (init_database(), __toCommonJS(database_exports)).default,
+      "hand": (init_hand(), __toCommonJS(hand_exports)).default,
+      "history": (init_history(), __toCommonJS(history_exports)).default,
+      "layers": (init_layers(), __toCommonJS(layers_exports)).default,
+      "list": (init_list(), __toCommonJS(list_exports)).default,
+      "pencil": (init_pencil(), __toCommonJS(pencil_exports)).default,
+      "plus": (init_plus(), __toCommonJS(plus_exports)).default,
+      "play": (init_play(), __toCommonJS(play_exports)).default,
+      "power": (init_power(), __toCommonJS(power_exports)).default,
+      "power-off": (init_power_off(), __toCommonJS(power_off_exports)).default,
+      "radio": (init_radio(), __toCommonJS(radio_exports)).default,
+      "shield-check": (init_shield_check(), __toCommonJS(shield_check_exports)).default,
+      "skip-forward": (init_skip_forward(), __toCommonJS(skip_forward_exports)).default,
+      "sliders-horizontal": (init_sliders_horizontal(), __toCommonJS(sliders_horizontal_exports)).default,
+      "timer": (init_timer(), __toCommonJS(timer_exports)).default,
+      "trash-2": (init_trash_2(), __toCommonJS(trash_2_exports)).default,
+      "x": (init_x(), __toCommonJS(x_exports)).default,
+      "zap": (init_zap(), __toCommonJS(zap_exports)).default
+    }, { fallback: "zap" });
+    function icon(name, size) {
+      return react2.createElement(ICON_SET.Icon, { name, size: size || 14 });
+    }
+    var ICONS = Object.assign({ icon }, ICON_SET);
+    function hostApi(api) {
+      return {
+        call: function(action, args) {
+          return api.post("/domains/wb-shell/actions/" + encodeURIComponent(action), args || {});
+        }
+      };
+    }
+    function autoT(t) {
+      return function(key, vars) {
+        var raw = String(key);
+        var text = t(raw.indexOf("auto_") === 0 ? raw : "auto_" + raw.replace(/\./g, "_"));
+        if (!vars) return text;
+        return String(text).replace(/\{(\w+)\}/g, function(m, name) {
+          return vars[name] === void 0 ? m : String(vars[name]);
+        });
+      };
+    }
+    module2.exports = Object.assign({}, C, {
+      icons: ICONS,
+      hostApi,
+      autoT
+    });
+  }
+});
+
+// packages/shell/client/automation/trigger-fields.cjs
+var require_trigger_fields = __commonJS({
+  "packages/shell/client/automation/trigger-fields.cjs"(exports2, module2) {
+    "use strict";
+    var DS = require_dropdown_select();
+    var NF = require_number_field();
+    var INTERVAL = { min: 1, max: 10080, integer: true };
+    var WEEKDAYS = [1, 2, 3, 4, 5, 6, 7];
+    var TZ_LIST = ["Asia/Shanghai", "UTC", "Asia/Tokyo", "Europe/London", "America/New_York"];
+    var DOMAIN_HINTS = ["wb-addon-connector", "wb-addon-message", "wb-addon-tasks", "wb-addon-sites"];
+    var EVENT_HINTS = ["item.created", "message.sent", "task.created", "site.created"];
+    function daysOf(value) {
+      return String(value || "").split(",").map(function(x) {
+        return Number(String(x).trim());
+      }).filter(function(n) {
+        return n >= 1 && n <= 7;
+      });
+    }
+    function triggerText(rule, t) {
+      var c = rule && rule.triggerConfig || {};
+      var kind = c.kind || rule && rule.triggerType || "manual";
+      if (kind === "interval") {
+        var sec = Number(c.everySeconds) || 0;
+        if (sec > 0 && sec < 60) return t("trigger.interval.textSeconds", { n: sec });
+        var n = Number(c.everyMinutes) || (sec ? Math.round(sec / 60) : 60);
+        return n % 60 === 0 && n >= 60 ? t("trigger.interval.textHours", { n: n / 60 }) : t("trigger.interval.text", { n });
+      }
+      if (kind === "dailyAt") return t("trigger.daily.text", { time: c.time || "09:00", tz: c.tz || "UTC" });
+      if (kind === "event") return t("trigger.event.text", { domain: c.domainId || "?", event: c.event || "?" });
+      return t("trigger.manual.text");
+    }
+    function TriggerFields(props) {
+      var h2 = props.h;
+      var t = props.t;
+      var form = props.form;
+      var set = props.set;
+      var errs = props.errs || {};
+      var icon = props.icon;
+      var lang = props.lang;
+      function unitOf(minutes) {
+        var n = Number(minutes) || 60;
+        return n >= 60 && n % 60 === 0 ? 60 : 1;
+      }
+      function changeUnit(unit2) {
+        var n = Number(form.everyMinutes);
+        if (!isFinite(n)) return;
+        if (unit2 === 60) {
+          var hours = Math.round(n / 60);
+          set("everyMinutes", (hours < 1 ? 1 : hours) * 60);
+        } else set("everyMinutes", n);
+      }
+      function reportValid(ok) {
+        if (typeof props.onValidChange === "function") props.onValidChange(ok);
+      }
+      function reportDraft(raw) {
+        reportValid(NF.validateNumber(raw, { min: INTERVAL.min, max: INTERVAL.max, integer: INTERVAL.integer, lang }).ok);
+      }
+      function toggleDay(day) {
+        var days2 = daysOf(form.weekdays);
+        var i = days2.indexOf(day);
+        if (i === -1) days2.push(day);
+        else days2.splice(i, 1);
+        days2.sort(function(a, b) {
+          return a - b;
+        });
+        set("weekdays", days2.join(","));
+      }
+      var kinds = [
+        ["interval", "timer", t("trigger.interval")],
+        ["dailyAt", "alarm-clock", t("trigger.dailyAt")],
+        ["event", "radio", t("trigger.event")],
+        ["manual", "hand", t("trigger.manual")]
+      ];
+      var unit = unitOf(form.everyMinutes);
+      var days = daysOf(form.weekdays);
+      return h2(
+        "div",
+        { className: "wba-block" },
+        h2(
+          "div",
+          { className: "wba-seg", role: "group" },
+          kinds.map(function(k) {
+            return h2("button", {
+              key: k[0],
+              type: "button",
+              "aria-pressed": form.kind === k[0],
+              onClick: function() {
+                reportValid(true);
+                set("kind", k[0]);
+              }
+            }, icon ? h2("span", { className: "wba-inline" }, icon(k[1], 12), k[2]) : k[2]);
+          })
+        ),
+        form.kind === "interval" ? h2(
+          "div",
+          { className: "wba-grid-2" },
+          h2(
+            "label",
+            { className: "wba-field" },
+            h2("span", { className: "wba-label" }, t("trigger.every")),
+            h2(
+              "div",
+              { className: "wba-inline" },
+              h2(NF.NumberField, {
+                h: h2,
+                lang,
+                value: form.everyMinutes,
+                min: INTERVAL.min,
+                max: INTERVAL.max,
+                integer: INTERVAL.integer,
+                className: "wba-num",
+                // 范围提示由本行下方的 wba-hint/wba-err-text 统一展示，避免出现两条提示。
+                hint: false,
+                ariaLabel: t("trigger.every"),
+                onCommit: function(next) {
+                  set("everyMinutes", next);
+                },
+                onDraft: reportDraft,
+                onValidChange: function(ok) {
+                  reportValid(ok);
+                }
+              }),
+              h2(
+                DS.Select,
+                {
+                  className: "wba-input wba-w-96",
+                  value: unit,
+                  "aria-label": t("trigger.minutes"),
+                  onChange: function(e) {
+                    changeUnit(Number(e.target.value));
+                  }
+                },
+                h2("option", { value: 1 }, t("trigger.minutes")),
+                h2("option", { value: 60 }, t("trigger.hours"))
+              )
+            ),
+            errs.everyMinutes ? h2("span", { className: "wba-err-text" }, errs.everyMinutes) : h2("span", { className: "wba-hint" }, t("trigger.intervalHint"))
+          )
+        ) : null,
+        form.kind === "dailyAt" ? h2(
+          "div",
+          { className: "wba-grid-3" },
+          h2(
+            "label",
+            { className: "wba-field" },
+            h2("span", { className: "wba-label" }, t("trigger.time")),
+            h2("input", { className: "wba-input" + (errs.time ? " err" : ""), type: "time", value: form.time, onChange: function(e) {
+              set("time", e.target.value);
+            } }),
+            errs.time ? h2("span", { className: "wba-err-text" }, errs.time) : null
+          ),
+          h2(
+            "label",
+            { className: "wba-field" },
+            h2("span", { className: "wba-label" }, t("trigger.tz")),
+            h2(
+              DS.Select,
+              { className: "wba-input", value: form.tz, onChange: function(e) {
+                set("tz", e.target.value);
+              } },
+              (TZ_LIST.indexOf(form.tz) === -1 ? [form.tz].concat(TZ_LIST) : TZ_LIST).map(function(z) {
+                return h2("option", { key: z, value: z }, z);
+              })
+            )
+          ),
+          h2(
+            "div",
+            { className: "wba-field" },
+            h2("span", { className: "wba-label" }, t("trigger.weekdays")),
+            h2(
+              "div",
+              { className: "wba-chips" },
+              WEEKDAYS.map(function(d) {
+                return h2("button", {
+                  key: d,
+                  type: "button",
+                  className: "wba-chip",
+                  "aria-pressed": days.indexOf(d) !== -1,
+                  onClick: function() {
+                    toggleDay(d);
+                  }
+                }, t("trigger.wd." + d));
+              })
+            ),
+            h2("span", { className: "wba-hint" }, t("trigger.weekdaysHint"))
+          )
+        ) : null,
+        form.kind === "event" ? h2(
+          "div",
+          { className: "wba-grid-2" },
+          h2(
+            "label",
+            { className: "wba-field" },
+            h2("span", { className: "wba-label" }, t("trigger.domain")),
+            h2("input", {
+              className: "wba-input" + (errs.domainId ? " err" : ""),
+              value: form.domainId,
+              list: "wba-domain-hints",
+              placeholder: "wb-addon-connector",
+              onChange: function(e) {
+                set("domainId", e.target.value);
+              }
+            }),
+            h2("datalist", { id: "wba-domain-hints" }, DOMAIN_HINTS.map(function(d) {
+              return h2("option", { key: d, value: d });
+            })),
+            errs.domainId ? h2("span", { className: "wba-err-text" }, errs.domainId) : h2("span", { className: "wba-hint" }, t("trigger.eventHint"))
+          ),
+          h2(
+            "label",
+            { className: "wba-field" },
+            h2("span", { className: "wba-label" }, t("trigger.eventName")),
+            h2("input", {
+              className: "wba-input" + (errs.event ? " err" : ""),
+              value: form.event,
+              list: "wba-event-hints",
+              placeholder: "item.created",
+              onChange: function(e) {
+                set("event", e.target.value);
+              }
+            }),
+            h2("datalist", { id: "wba-event-hints" }, EVENT_HINTS.map(function(d) {
+              return h2("option", { key: d, value: d });
+            })),
+            errs.event ? h2("span", { className: "wba-err-text" }, errs.event) : null
+          )
+        ) : null,
+        form.kind === "manual" ? h2("p", { className: "wba-sub" }, t("trigger.manualHint")) : null
+      );
+    }
+    module2.exports = { TriggerFields, triggerText, daysOf, TZ_LIST, WEEKDAYS };
+  }
+});
+
+// packages/shell/client/automation/agent-timing.cjs
+var require_agent_timing = __commonJS({
+  "packages/shell/client/automation/agent-timing.cjs"(exports2, module2) {
+    "use strict";
+    var DS = require_dropdown_select();
+    var NF = require_number_field();
+    var trig = require_trigger_fields();
+    var EVERY = { min: 1, max: 43200, integer: true };
+    var AFTER = { min: 1, max: 525600, integer: true };
+    var KINDS = [
+      ["every", "repeat", "agent.every"],
+      ["daily", "alarm-clock", "agent.daily"],
+      ["weekly", "calendar-clock", "agent.weekly"],
+      ["cron", "clock", "agent.cron"],
+      ["rrule", "repeat", "agent.rrule"],
+      ["at", "calendar-clock", "agent.at"],
+      ["after", "hourglass", "agent.after"]
+    ];
+    function hhmm(value) {
+      var s = String(value || "").trim();
+      return /^\d{2}:\d{2}$/.test(s) ? s + ":00" : s;
+    }
+    function buildTiming(form) {
+      var kind = form.pKind || "daily";
+      var tz = form.pTz || "Asia/Shanghai";
+      if (kind === "every") return { kind: "every", every_seconds: (Number(form.pEvery) || 60) * 60 };
+      if (kind === "after") return { kind: "after", after_seconds: (Number(form.pAfter) || 60) * 60 };
+      if (kind === "daily") return { kind: "daily", daily: { time: hhmm(form.pTime), time_zone: tz } };
+      if (kind === "weekly") {
+        return { kind: "weekly", weekly: { time: hhmm(form.pTime), time_zone: tz, weekdays: trig.daysOf(form.pWeekdays) } };
+      }
+      if (kind === "cron") return { kind: "cron", cron: { expression: String(form.pCron || "").trim().replace(/\s+/g, " "), time_zone: tz } };
+      if (kind === "at") return { kind: "at", at: { date: String(form.pDate || "").trim(), time: hhmm(form.pTime), time_zone: tz } };
+      return { kind: "rrule", rrule: String(form.pRrule || "").replace(/\r\n/g, "\n") };
+    }
+    function validateTiming(form, t) {
+      var errs = {};
+      var kind = form.pKind || "daily";
+      if (kind === "every") {
+        var every = Number(form.pEvery);
+        if (!isFinite(every) || every < EVERY.min || every > EVERY.max) errs.pEvery = t("agent.everyHint");
+      }
+      if (kind === "after") {
+        var after = Number(form.pAfter);
+        if (!isFinite(after) || after < AFTER.min || after > AFTER.max) errs.pAfter = t("agent.afterHint");
+      }
+      if (kind === "daily" || kind === "weekly" || kind === "at") {
+        if (!/^\d{2}:\d{2}$/.test(String(form.pTime || ""))) errs.pTime = t("trigger.time");
+      }
+      if (kind === "weekly" && trig.daysOf(form.pWeekdays).length === 0) errs.pWeekdays = t("trigger.weekdaysHint");
+      if (kind === "at" && !/^\d{4}-\d{2}-\d{2}$/.test(String(form.pDate || ""))) errs.pDate = t("agent.date");
+      if (kind === "cron") {
+        var expr = String(form.pCron || "").trim();
+        if (expr.split(/\s+/).filter(Boolean).length !== 5) errs.pCron = t("agent.cronHint");
+      }
+      if (kind === "rrule" && !/^DTSTART[^\n]*\nRRULE:/i.test(String(form.pRrule || "").replace(/\r\n/g, "\n"))) {
+        errs.pRrule = t("agent.rruleHint");
+      }
+      return errs;
+    }
+    function timingText(timing, t) {
+      var c = timing || {};
+      if (c.kind === "every") {
+        var mins = Math.round((Number(c.every_seconds) || 60) / 60);
+        return mins % 60 === 0 && mins >= 60 ? t("agent.text.everyHours", { n: mins / 60 }) : t("agent.text.every", { n: mins });
+      }
+      if (c.kind === "after") {
+        return t("agent.text.after", { n: Math.round((Number(c.after_seconds) || 60) / 60) });
+      }
+      if (c.kind === "daily" && c.daily) return t("agent.text.daily", { time: String(c.daily.time || "").slice(0, 5), tz: c.daily.time_zone || "" });
+      if (c.kind === "weekly" && c.weekly) {
+        var days = (Array.isArray(c.weekly.weekdays) ? c.weekly.weekdays : []).map(function(d) {
+          return t("trigger.wd." + d);
+        }).join(t("common.listSep"));
+        return t("agent.text.weekly", { days, time: String(c.weekly.time || "").slice(0, 5), tz: c.weekly.time_zone || "" });
+      }
+      if (c.kind === "cron" && c.cron) return t("agent.text.cron", { expr: c.cron.expression || "", tz: c.cron.time_zone || "" });
+      if (c.kind === "rrule") {
+        var m = String(c.rrule || "").match(/RRULE:([^\n]*)/i);
+        return t("agent.text.rrule", { expr: m ? m[1] : "" });
+      }
+      if (c.kind === "at") {
+        var at = c.at;
+        if (typeof at === "string") return t("agent.text.at", { at });
+        if (at && at.date) return t("agent.text.at", { at: at.date + " " + String(at.time || "").slice(0, 5) + (at.time_zone ? " (" + at.time_zone + ")" : "") });
+      }
+      return t("agent.text.missing");
+    }
+    function TimingFields(props) {
+      var h2 = props.h;
+      var t = props.t;
+      var icon = props.icon;
+      var lang = props.lang;
+      var form = props.form;
+      var set = props.set;
+      var errs = props.errs || {};
+      var kind = form.pKind || "daily";
+      var days = trig.daysOf(form.pWeekdays);
+      function reportValid(ok) {
+        if (typeof props.onValidChange === "function") props.onValidChange(ok);
+      }
+      function toggleDay(day) {
+        var list = trig.daysOf(form.pWeekdays);
+        var i = list.indexOf(day);
+        if (i === -1) list.push(day);
+        else list.splice(i, 1);
+        list.sort(function(a, b) {
+          return a - b;
+        });
+        set("pWeekdays", list.join(","));
+      }
+      var tzOptions = trig.TZ_LIST.indexOf(form.pTz) === -1 ? [form.pTz].concat(trig.TZ_LIST) : trig.TZ_LIST;
+      return h2(
+        "div",
+        { className: "wba-block" },
+        h2(
+          "div",
+          { className: "wba-seg", role: "group" },
+          KINDS.map(function(k) {
+            return h2("button", {
+              key: k[0],
+              type: "button",
+              "aria-pressed": kind === k[0],
+              onClick: function() {
+                reportValid(true);
+                set("pKind", k[0]);
+              }
+            }, icon ? h2("span", { className: "wba-inline" }, icon(k[1], 12), t(k[2])) : t(k[2]));
+          })
+        ),
+        kind === "every" ? h2(
+          "label",
+          { className: "wba-field" },
+          h2("span", { className: "wba-label" }, t("agent.every")),
+          h2(NF.NumberField, {
+            h: h2,
+            lang,
+            value: form.pEvery,
+            min: EVERY.min,
+            max: EVERY.max,
+            integer: EVERY.integer,
+            className: "wba-num",
+            hint: false,
+            ariaLabel: t("agent.every"),
+            onCommit: function(next) {
+              set("pEvery", next);
+            },
+            onValidChange: function(ok) {
+              reportValid(ok);
+            }
+          }),
+          errs.pEvery ? h2("span", { className: "wba-err-text" }, errs.pEvery) : h2("span", { className: "wba-hint" }, t("agent.everyHint"))
+        ) : null,
+        kind === "after" ? h2(
+          "label",
+          { className: "wba-field" },
+          h2("span", { className: "wba-label" }, t("agent.after")),
+          h2(NF.NumberField, {
+            h: h2,
+            lang,
+            value: form.pAfter,
+            min: AFTER.min,
+            max: AFTER.max,
+            integer: AFTER.integer,
+            className: "wba-num",
+            hint: false,
+            ariaLabel: t("agent.after"),
+            onCommit: function(next) {
+              set("pAfter", next);
+            },
+            onValidChange: function(ok) {
+              reportValid(ok);
+            }
+          }),
+          errs.pAfter ? h2("span", { className: "wba-err-text" }, errs.pAfter) : h2("span", { className: "wba-hint" }, t("agent.afterHint"))
+        ) : null,
+        kind === "daily" || kind === "weekly" || kind === "at" ? h2(
+          "div",
+          { className: kind === "at" ? "wba-grid-3" : "wba-grid-2" },
+          kind === "at" ? h2(
+            "label",
+            { className: "wba-field" },
+            h2("span", { className: "wba-label" }, t("agent.date")),
+            h2("input", {
+              className: "wba-input" + (errs.pDate ? " err" : ""),
+              type: "date",
+              value: form.pDate,
+              onChange: function(e) {
+                set("pDate", e.target.value);
+              }
+            }),
+            errs.pDate ? h2("span", { className: "wba-err-text" }, errs.pDate) : null
+          ) : null,
+          h2(
+            "label",
+            { className: "wba-field" },
+            h2("span", { className: "wba-label" }, t("trigger.time")),
+            h2("input", {
+              className: "wba-input" + (errs.pTime ? " err" : ""),
+              type: "time",
+              value: form.pTime,
+              onChange: function(e) {
+                set("pTime", e.target.value);
+              }
+            }),
+            errs.pTime ? h2("span", { className: "wba-err-text" }, errs.pTime) : null
+          ),
+          h2(
+            "label",
+            { className: "wba-field" },
+            h2("span", { className: "wba-label" }, t("trigger.tz")),
+            h2(
+              DS.Select,
+              { className: "wba-input", value: form.pTz, onChange: function(e) {
+                set("pTz", e.target.value);
+              } },
+              tzOptions.map(function(z) {
+                return h2("option", { key: z, value: z }, z);
+              })
+            )
+          ),
+          kind === "weekly" ? h2(
+            "div",
+            { className: "wba-field wba-span-2" },
+            h2("span", { className: "wba-label" }, t("trigger.weekdays")),
+            h2(
+              "div",
+              { className: "wba-chips" },
+              trig.WEEKDAYS.map(function(d) {
+                return h2("button", {
+                  key: d,
+                  type: "button",
+                  className: "wba-chip",
+                  "aria-pressed": days.indexOf(d) !== -1,
+                  onClick: function() {
+                    toggleDay(d);
+                  }
+                }, t("trigger.wd." + d));
+              })
+            ),
+            h2("span", { className: "wba-hint" }, t("trigger.weekdaysHint"))
+          ) : null
+        ) : null,
+        kind === "cron" ? h2(
+          "div",
+          { className: "wba-grid-2" },
+          h2(
+            "label",
+            { className: "wba-field" },
+            h2("span", { className: "wba-label" }, t("agent.cron")),
+            h2("input", {
+              className: "wba-input" + (errs.pCron ? " err" : ""),
+              value: form.pCron,
+              placeholder: t("agent.cronPh"),
+              spellCheck: false,
+              onChange: function(e) {
+                set("pCron", e.target.value);
+              }
+            }),
+            errs.pCron ? h2("span", { className: "wba-err-text" }, errs.pCron) : h2("span", { className: "wba-hint" }, t("agent.cronHint"))
+          ),
+          h2(
+            "label",
+            { className: "wba-field" },
+            h2("span", { className: "wba-label" }, t("trigger.tz")),
+            h2(
+              DS.Select,
+              { className: "wba-input", value: form.pTz, onChange: function(e) {
+                set("pTz", e.target.value);
+              } },
+              tzOptions.map(function(z) {
+                return h2("option", { key: z, value: z }, z);
+              })
+            )
+          )
+        ) : null,
+        kind === "rrule" ? h2(
+          "label",
+          { className: "wba-field" },
+          h2("span", { className: "wba-label" }, t("agent.rrule")),
+          h2("textarea", {
+            className: "wba-code sm" + (errs.pRrule ? " err" : ""),
+            value: form.pRrule,
+            placeholder: t("agent.rrulePh"),
+            spellCheck: false,
+            onChange: function(e) {
+              set("pRrule", e.target.value);
+            }
+          }),
+          errs.pRrule ? h2("span", { className: "wba-err-text" }, errs.pRrule) : h2("span", { className: "wba-hint" }, t("agent.rruleHint"))
+        ) : null
+      );
+    }
+    module2.exports = {
+      KINDS,
+      buildTiming,
+      validateTiming,
+      timingText,
+      TimingFields
+    };
+  }
+});
+
+// packages/shell/client/automation/json-editor.cjs
+var require_json_editor = __commonJS({
+  "packages/shell/client/automation/json-editor.cjs"(exports2, module2) {
+    "use strict";
+    var VARS = ["{{rule.name}}", "{{rule.id}}", "{{event.at}}", "{{event.item.title}}", "{{item.title}}", "{{item.url}}"];
+    function parseJsonSafe(text) {
+      var raw = String(text == null ? "" : text).trim();
+      if (!raw) return { ok: true, value: void 0, error: "" };
+      try {
+        return { ok: true, value: JSON.parse(raw), error: "" };
+      } catch (e) {
+        return { ok: false, value: void 0, error: e && e.message ? e.message : String(e) };
+      }
+    }
+    function formatJson(text) {
+      var r = parseJsonSafe(text);
+      if (!r.ok) return null;
+      return JSON.stringify(r.value, null, 2);
+    }
+    function JsonEditor(props) {
+      var h2 = props.h;
+      var t = props.t;
+      var React = props.React;
+      var value = props.value;
+      var onChange = props.onChange;
+      var ref = React.useRef(null);
+      var vars = props.vars === false ? [] : props.vars || VARS;
+      function insert(text) {
+        var el = ref.current;
+        if (!el) {
+          onChange(value + text);
+          return;
+        }
+        var start = typeof el.selectionStart === "number" ? el.selectionStart : value.length;
+        var end = typeof el.selectionEnd === "number" ? el.selectionEnd : start;
+        onChange(value.slice(0, start) + text + value.slice(end));
+        if (typeof window !== "undefined" && typeof window.requestAnimationFrame === "function") {
+          window.requestAnimationFrame(function() {
+            try {
+              el.focus();
+              el.setSelectionRange(start + text.length, start + text.length);
+            } catch (e) {
+            }
+          });
+        }
+      }
+      return h2(
+        "div",
+        { className: "wba-block" },
+        h2(
+          "div",
+          { className: "wba-inline" },
+          h2("span", { className: "wba-label" }, props.label || ""),
+          props.action ? h2("span", { className: "wba-grow" }) : null,
+          props.action || null
+        ),
+        vars.length ? h2(
+          "div",
+          { className: "wba-inline" },
+          h2("span", { className: "wba-hint" }, t("editor.insertVar")),
+          h2("div", { className: "wba-chips" }, vars.map(function(v) {
+            return h2("button", {
+              key: v,
+              type: "button",
+              className: "wba-chip",
+              onClick: function() {
+                insert(v);
+              }
+            }, v);
+          }))
+        ) : null,
+        h2("textarea", {
+          ref,
+          className: "wba-code" + (props.small ? " sm" : "") + (props.invalid ? " err" : ""),
+          value,
+          spellCheck: false,
+          autoComplete: "off",
+          "aria-invalid": props.invalid ? "true" : "false",
+          "aria-label": props.label || "JSON",
+          onChange: function(e) {
+            onChange(e.target.value);
+          },
+          onKeyDown: function(e) {
+            if (e.key === "Tab") {
+              e.preventDefault();
+              insert("  ");
+            }
+          }
+        }),
+        h2("div", { className: "wba-code-err", "aria-live": "polite" }, props.invalid ? props.error || t("editor.jsonInvalid", { msg: "JSON" }) : ""),
+        props.hint ? h2("span", { className: "wba-hint" }, props.hint) : null
+      );
+    }
+    module2.exports = { JsonEditor, parseJsonSafe, formatJson, VARS };
+  }
+});
+
+// packages/shell/client/automation/rule-editor.cjs
+var require_rule_editor = __commonJS({
+  "packages/shell/client/automation/rule-editor.cjs"(exports2, module2) {
+    "use strict";
+    var DS = require_dropdown_select();
+    var staged = require_staged_dialog();
+    var SW = require_switch();
+    var EditorDialog = staged.createStagedDialog({
+      maskClass: "wba-modal",
+      dialogClass: "wba-modal-box",
+      displayName: "AutomationRuleDialog",
+      ariaLabelOf: function(props) {
+        var t = props.t;
+        return props.form && props.form.id ? t("editor.editTitle") : t("editor.newTitle");
+      },
+      header: function(props) {
+        var hh = props.h;
+        return hh(
+          "div",
+          { className: "wba-modal-head" },
+          hh("h3", null, props.form && props.form.id ? props.t("editor.editTitle") : props.t("editor.newTitle")),
+          hh("button", {
+            type: "button",
+            className: "wba-icon-btn",
+            title: props.t("common.close"),
+            "aria-label": props.t("common.close"),
+            disabled: !!props.submitting,
+            onClick: props.onClose
+          }, props.icon ? props.icon("x", 15) : "×")
+        );
+      },
+      // 有未保存改动时要先问一次，所以关掉「点遮罩直接关」的默认行为，交给 close()。
+      closeOnMask: false,
+      closeOnEscape: function(props) {
+        return !props.submitting;
+      }
+    });
+    var trig = require_trigger_fields();
+    var atiming = require_agent_timing();
+    var json = require_json_editor();
+    function examplesOf(t) {
+      return {
+        "message.send": { title: t("editor.ex.message.title"), body: t("editor.ex.message.body") },
+        "tasks.create": { title: t("editor.ex.task.title"), description: t("editor.ex.task.description") },
+        "tags.create": { name: t("editor.ex.tag.name") },
+        "sites.create": { title: "{{item.title}}", url: "{{item.url}}" },
+        "connector.sourceRun": { sourceId: "{{event.data.sourceId}}" }
+      };
+    }
+    function plain(text) {
+      var r = json.parseJsonSafe(text);
+      if (!r.ok) return { ok: false, error: r.error };
+      if (r.value === void 0) return { ok: true, value: {} };
+      if (!r.value || typeof r.value !== "object" || Array.isArray(r.value)) return { ok: false, error: "object" };
+      return { ok: true, value: r.value };
+    }
+    function buildTarget(form) {
+      var kind = form.targetKind || "new_once";
+      if (kind === "session") return { kind: "session", sessionId: String(form.targetSession || "").trim() };
+      var create = {};
+      if (String(form.targetCwd || "").trim()) create.cwd = String(form.targetCwd).trim();
+      if (String(form.targetPreset || "").trim()) create.agentPreset = String(form.targetPreset).trim();
+      return Object.keys(create).length ? { kind, create } : { kind };
+    }
+    function isAgent(form) {
+      return Boolean(form) && form.execMode === "agent";
+    }
+    function validateForm(form, t) {
+      var errs = {};
+      if (!String(form.name || "").trim()) errs.name = t("editor.nameRequired");
+      if (isAgent(form)) {
+        if (!String(form.prompt || "").trim()) errs.prompt = t("editor.promptRequired");
+        Object.assign(errs, atiming.validateTiming(form, t));
+        if (String(form.targetKind || "new_once") === "session" && !String(form.targetSession || "").trim()) {
+          errs.targetSession = t("editor.targetSessionRequired");
+        }
+        return { errs, valid: Object.keys(errs).length === 0 };
+      }
+      if (!String(form.actionName || "").trim()) errs.actionName = t("editor.actionRequired");
+      var args = plain(form.actionArgs);
+      if (!args.ok) errs.actionArgs = args.error === "object" ? t("editor.argsObject") : t("editor.jsonInvalid", { msg: args.error });
+      if (form.condOn) {
+        var cond = plain(form.condition);
+        if (!cond.ok) errs.condition = cond.error === "object" ? t("editor.conditionObject") : t("editor.jsonInvalid", { msg: cond.error });
+      }
+      if (form.kind === "interval") {
+        var n = Number(form.everyMinutes);
+        if (!n || n < 1 || n > 10080) errs.everyMinutes = t("trigger.intervalHint");
+      }
+      if (form.kind === "dailyAt" && !/^\d{2}:\d{2}$/.test(String(form.time || ""))) errs.time = t("trigger.time");
+      if (form.kind === "event") {
+        if (!String(form.domainId || "").trim()) errs.domainId = t("trigger.domain");
+        if (!String(form.event || "").trim()) errs.event = t("trigger.eventName");
+      }
+      return { errs, valid: Object.keys(errs).length === 0 };
+    }
+    function buildPayload(form, t) {
+      var name = String(form.name || "").trim();
+      if (isAgent(form)) {
+        return {
+          id: form.id || void 0,
+          name,
+          enabled: Boolean(form.enabled),
+          execMode: "agent",
+          agent: {
+            prompt: String(form.prompt || "").trim(),
+            timing: atiming.buildTiming(form),
+            target: buildTarget(form)
+          }
+        };
+      }
+      var triggerConfig = { kind: form.kind };
+      if (form.kind === "interval") triggerConfig.everyMinutes = Number(form.everyMinutes) || 60;
+      if (form.kind === "dailyAt") {
+        triggerConfig.time = form.time;
+        triggerConfig.tz = form.tz;
+        triggerConfig.weekdays = trig.daysOf(form.weekdays);
+      }
+      if (form.kind === "event") {
+        triggerConfig.domainId = String(form.domainId || "").trim();
+        triggerConfig.event = String(form.event || "").trim();
+      }
+      var args = plain(form.actionArgs);
+      if (!args.ok) throw new Error(t ? t("editor.argsObject") : "actionArgs");
+      var condition = null;
+      if (form.condOn && String(form.condition || "").trim()) {
+        var cond = plain(form.condition);
+        if (!cond.ok) throw new Error(t ? t("editor.conditionObject") : "condition");
+        condition = cond.value;
+      }
+      return {
+        id: form.id || void 0,
+        name,
+        enabled: Boolean(form.enabled),
+        execMode: "action",
+        triggerType: form.kind === "event" ? "event" : form.kind === "manual" ? "manual" : "schedule",
+        triggerConfig,
+        actionName: form.actionName,
+        actionArgs: args.value,
+        condition
+      };
+    }
+    function snapshot(form) {
+      try {
+        return JSON.stringify(buildPayload(form));
+      } catch (e) {
+        return JSON.stringify({ name: form.name, actionArgs: form.actionArgs, condition: form.condition, kind: form.kind, prompt: form.prompt });
+      }
+    }
+    function RuleEditor(props) {
+      var h2 = props.h;
+      var C = props.C;
+      var t = props.t;
+      var React = props.React;
+      var form = props.form;
+      var set = props.set;
+      var busy = props.busy;
+      var lang = props.lang;
+      var actions = props.actions || [];
+      var icon = props.icon;
+      var initial = props.initial;
+      var agentMode = isAgent(form);
+      var locked = Boolean(form.id);
+      var agentAvailable = props.agentAvailable !== false;
+      var validation = validateForm(form, t);
+      var errs = validation.errs;
+      var exampleS = React.useState(false);
+      var numOkS = React.useState(true);
+      var touchedS = React.useState(Boolean(form.name));
+      var showNameErr = touchedS[0] && Boolean(errs.name);
+      var hasActions = actions.length > 0;
+      var actionName = !form.actionName || actions.indexOf(form.actionName) !== -1 ? actions : [form.actionName].concat(actions);
+      var actionMissing = hasActions && Boolean(form.actionName) && actions.indexOf(form.actionName) === -1;
+      var EXAMPLES = examplesOf(t);
+      var example = EXAMPLES[form.actionName];
+      React.useEffect(function() {
+        var prev = typeof document !== "undefined" ? document.body.style.overflow : "";
+        if (typeof document !== "undefined") document.body.style.overflow = "hidden";
+        return function() {
+          if (typeof document !== "undefined") document.body.style.overflow = prev;
+        };
+      });
+      function dirty() {
+        return snapshot(form) !== snapshot(initial || form);
+      }
+      function close() {
+        if (dirty() && typeof window !== "undefined" && !window.confirm(t("editor.discard"))) return;
+        props.onClose();
+      }
+      function pickMode(mode) {
+        if (locked || mode === (agentMode ? "agent" : "action")) return;
+        set("execMode", mode);
+      }
+      var modeButtons = [
+        ["action", t("editor.mode.action")],
+        ["agent", t("editor.mode.agent")]
+      ];
+      function renderBasic(hh) {
+        return hh(
+          "div",
+          { className: "wba-section" },
+          hh(
+            "div",
+            { className: "wba-grid-3" },
+            hh(
+              "label",
+              { className: "wba-field wba-span-2" },
+              hh("span", { className: "wba-label" }, t("editor.name")),
+              hh("input", {
+                className: "wba-input" + (showNameErr ? " err" : ""),
+                value: form.name,
+                placeholder: t("editor.namePh"),
+                onChange: function(e) {
+                  touchedS[1](true);
+                  set("name", e.target.value);
+                }
+              }),
+              showNameErr ? hh("span", { className: "wba-err-text" }, errs.name) : null
+            ),
+            hh(
+              "div",
+              { className: "wba-field" },
+              hh("span", { className: "wba-label" }, t("editor.enabled")),
+              hh(SW.Switch, {
+                h: hh,
+                checked: Boolean(form.enabled),
+                showState: true,
+                onText: t("rules.status.on"),
+                offText: t("rules.status.off"),
+                onChange: function(next) {
+                  set("enabled", next);
+                }
+              })
+            )
+          ),
+          hh("p", { className: "wba-section-title" }, t("editor.section.mode")),
+          renderModeBody(hh)
+        );
+      }
+      function renderModeBody(hh) {
+        return hh(
+          "div",
+          null,
+          hh(
+            "div",
+            { className: "wba-seg", role: "group" },
+            modeButtons.map(function(m) {
+              var off = locked || m[0] === "agent" && !agentAvailable;
+              return hh("button", {
+                key: m[0],
+                type: "button",
+                "data-mode": m[0],
+                "aria-pressed": (agentMode ? "agent" : "action") === m[0],
+                disabled: off,
+                title: m[0] === "agent" && !agentAvailable ? t("editor.mode.agentUnavailable") : "",
+                onClick: function() {
+                  pickMode(m[0]);
+                }
+              }, m[1]);
+            })
+          ),
+          hh("p", { className: "wba-sub" }, agentMode ? t("editor.mode.agentHint") : t("editor.mode.actionHint")),
+          locked ? hh("p", { className: "wba-hint" }, t("editor.mode.locked")) : null
+        );
+      }
+      function renderTiming(hh) {
+        return hh(
+          "div",
+          { className: "wba-section" },
+          agentMode ? hh(atiming.TimingFields, {
+            h: hh,
+            t,
+            lang,
+            form,
+            set,
+            errs,
+            icon,
+            onValidChange: function(ok) {
+              numOkS[1](ok);
+            }
+          }) : hh(trig.TriggerFields, {
+            h: hh,
+            t,
+            lang,
+            form,
+            set,
+            errs,
+            icon,
+            onValidChange: function(ok) {
+              numOkS[1](ok);
+            }
+          })
+        );
+      }
+      function renderPrompt(hh) {
+        return hh(
+          "div",
+          { className: "wba-section" },
+          hh(
+            "label",
+            { className: "wba-field" },
+            hh("span", { className: "wba-label" }, t("editor.prompt")),
+            hh("textarea", {
+              className: "wba-code sm" + (errs.prompt ? " err" : ""),
+              value: form.prompt,
+              placeholder: t("editor.promptPh"),
+              onChange: function(e) {
+                set("prompt", e.target.value);
+              }
+            }),
+            errs.prompt ? hh("span", { className: "wba-err-text" }, errs.prompt) : hh("span", { className: "wba-hint" }, t("editor.promptHint"))
+          ),
+          hh("p", { className: "wba-section-title" }, t("editor.section.target")),
+          hh(
+            "div",
+            { className: "wba-grid-3" },
+            hh(
+              "label",
+              { className: "wba-field" },
+              hh("span", { className: "wba-label" }, t("editor.target")),
+              hh(
+                DS.Select,
+                {
+                  className: "wba-input",
+                  value: form.targetKind || "new_once",
+                  onChange: function(e) {
+                    set("targetKind", e.target.value);
+                  }
+                },
+                ["new_once", "new", "session"].map(function(k) {
+                  return hh("option", { key: k, value: k }, t("editor.target." + k));
+                })
+              )
+            ),
+            (form.targetKind || "new_once") === "session" ? hh(
+              "label",
+              { className: "wba-field wba-span-2" },
+              hh("span", { className: "wba-label" }, t("editor.targetSession")),
+              hh("input", {
+                className: "wba-input" + (errs.targetSession ? " err" : ""),
+                value: form.targetSession || "",
+                placeholder: t("editor.targetSessionPh"),
+                onChange: function(e) {
+                  set("targetSession", e.target.value);
+                }
+              }),
+              errs.targetSession ? hh("span", { className: "wba-err-text" }, errs.targetSession) : null
+            ) : [
+              hh(
+                "label",
+                { key: "cwd", className: "wba-field" },
+                hh("span", { className: "wba-label" }, t("editor.targetCwd")),
+                hh("input", {
+                  className: "wba-input",
+                  value: form.targetCwd || "",
+                  placeholder: "/Users/me/work",
+                  onChange: function(e) {
+                    set("targetCwd", e.target.value);
+                  }
+                })
+              ),
+              hh(
+                "label",
+                { key: "preset", className: "wba-field" },
+                hh("span", { className: "wba-label" }, t("editor.targetPreset")),
+                hh("input", {
+                  className: "wba-input",
+                  value: form.targetPreset || "",
+                  placeholder: t("editor.targetPresetPh"),
+                  onChange: function(e) {
+                    set("targetPreset", e.target.value);
+                  }
+                })
+              )
+            ]
+          ),
+          hh("p", { className: "wba-hint" }, t("editor.targetHint"))
+        );
+      }
+      function renderAction(hh) {
+        return hh(
+          "div",
+          { className: "wba-section" },
+          hh(
+            "div",
+            { className: "wba-inline" },
+            hh(
+              "label",
+              { className: "wba-field" },
+              hh("span", { className: "wba-label" }, t("editor.action")),
+              hh(
+                DS.Select,
+                {
+                  className: "wba-input",
+                  value: form.actionName,
+                  disabled: !hasActions,
+                  onChange: function(e) {
+                    set("actionName", e.target.value);
+                  }
+                },
+                hasActions ? actionName.map(function(a) {
+                  return hh("option", { key: a, value: a }, a);
+                }) : hh("option", { value: "" }, t("editor.noActions"))
+              ),
+              !hasActions || actionMissing ? hh("span", { className: "wba-err-text" }, hasActions ? t("rules.actionDisabled") : t("editor.noActionsHint")) : null
+            ),
+            hh("span", { className: "wba-grow" }),
+            example ? hh(C.Btn, { h: hh, onClick: function() {
+              exampleS[1](!exampleS[0]);
+            } }, t("editor.showExample")) : null
+          ),
+          exampleS[0] && example ? hh(
+            "div",
+            { className: "wba-block" },
+            hh("span", { className: "wba-label" }, t("editor.exampleTitle")),
+            hh("pre", { className: "wba-pre" }, JSON.stringify(example, null, 2)),
+            hh(
+              "div",
+              { className: "wba-inline" },
+              hh(C.Btn, { h: hh, onClick: function() {
+                if (typeof window !== "undefined" && !window.confirm(t("editor.exampleHint"))) return;
+                set("actionArgs", JSON.stringify(example, null, 2));
+              } }, t("editor.fillExample")),
+              hh("span", { className: "wba-grow" })
+            )
+          ) : null,
+          hh(json.JsonEditor, {
+            h: hh,
+            t,
+            React,
+            label: "actionArgs",
+            hint: t("editor.argsHint"),
+            value: form.actionArgs,
+            invalid: Boolean(errs.actionArgs),
+            error: errs.actionArgs,
+            onChange: function(v) {
+              set("actionArgs", v);
+            },
+            action: hh(C.Btn, { h: hh, onClick: function() {
+              var next = json.formatJson(form.actionArgs);
+              if (next) set("actionArgs", next);
+            } }, t("editor.format"))
+          })
+        );
+      }
+      function renderCondition(hh) {
+        return hh(
+          "div",
+          { className: "wba-section" },
+          hh("p", { className: "wba-section-title" }, t("editor.section.condition")),
+          hh(SW.Switch, {
+            h: hh,
+            checked: Boolean(form.condOn),
+            label: t("editor.conditionOn"),
+            onChange: function(next) {
+              set("condOn", next);
+            }
+          }),
+          hh("p", { className: "wba-sub" }, t("editor.conditionHint")),
+          form.condOn ? hh(json.JsonEditor, {
+            h: hh,
+            t,
+            React,
+            small: true,
+            vars: false,
+            label: "condition",
+            value: form.condition,
+            invalid: Boolean(errs.condition),
+            error: errs.condition,
+            onChange: function(v) {
+              set("condition", v);
+            }
+          }) : hh("p", { className: "wba-sub" }, t("editor.conditionEmpty"))
+        );
+      }
+      function renderRun(hh) {
+        return hh(
+          "div",
+          null,
+          agentMode ? renderPrompt(hh) : renderAction(hh),
+          agentMode ? null : renderCondition(hh)
+        );
+      }
+      var steps = [
+        {
+          key: "basic",
+          label: t("editor.section.basic"),
+          render: renderBasic,
+          validate: function() {
+            return String(form.name || "").trim() ? "" : t("editor.nameRequired");
+          }
+        },
+        {
+          key: agentMode ? "timing" : "trigger",
+          label: agentMode ? t("editor.section.timing") : t("editor.section.trigger"),
+          render: renderTiming,
+          validate: function() {
+            if (numOkS[0]) return "";
+            return errs.pEvery || errs.pAfter || errs.everyMinutes || errs.pCron || errs.pRrule || errs.pDate || errs.pTime || errs.pWeekdays || t("trigger.intervalHint");
+          }
+        },
+        {
+          key: agentMode ? "prompt" : "run",
+          label: agentMode ? t("editor.section.prompt") : t("editor.section.run"),
+          render: renderRun,
+          validate: function() {
+            if (agentMode) return String(form.prompt || "").trim() ? "" : t("editor.promptRequired");
+            if (!hasActions || actionMissing) return hasActions ? t("rules.actionDisabled") : t("editor.noActionsHint");
+            return errs.actionArgs || errs.condition || "";
+          }
+        }
+      ];
+      return h2(EditorDialog, {
+        h: h2,
+        React,
+        t,
+        form,
+        icon,
+        steps,
+        // 测试与深链接需要直接落到某一步；正常打开都从第一步开始。
+        initialStep: props.initialStep,
+        submitting: busy,
+        submitDisabled: !validation.valid || !numOkS[0],
+        onClose: close,
+        onSubmit: function() {
+          if (!validation.valid || !numOkS[0]) return;
+          props.onSave(buildPayload(form, t));
+        },
+        submitText: t("common.save"),
+        cancelText: t("common.cancel"),
+        nextText: t("common.next"),
+        backText: t("common.back"),
+        // 页脚只在用户动过字段之后给一行说明（也是「保存」禁用时的原因）；
+        // 空表单首屏不再先红一片——此前一打开就显示「名称不能为空」。
+        footerNote: !touchedS[0] ? "" : validation.valid ? numOkS[0] ? "" : errs.pEvery || errs.pAfter || errs.everyMinutes || t("trigger.intervalHint") : errs.name || errs.prompt || errs.actionArgs || errs.condition || errs.pCron || errs.pRrule || errs.pDate || errs.pTime || errs.pWeekdays || t("editor.nameEmptySave")
+      });
+    }
+    module2.exports = {
+      RuleEditor,
+      buildPayload,
+      validateForm,
+      buildTarget,
+      examplesOf
+    };
+  }
+});
+
+// packages/shell/client/automation/rules.cjs
+var require_rules = __commonJS({
+  "packages/shell/client/automation/rules.cjs"(exports2, module2) {
+    "use strict";
+    var DS = require_dropdown_select();
+    var C = require_common();
+    var icons = require_common().icons;
+    var trig = require_trigger_fields();
+    var atiming = require_agent_timing();
+    var editor = require_rule_editor();
+    var createOverlay = require_overlay();
+    var TRIGGER_ICON = { interval: "timer", dailyAt: "alarm-clock", event: "radio", manual: "hand" };
+    function emptyForm() {
+      return {
+        id: "",
+        name: "",
+        enabled: true,
+        execMode: "action",
+        // action 模式
+        kind: "interval",
+        everyMinutes: 60,
+        time: "09:00",
+        tz: "Asia/Shanghai",
+        weekdays: "1,2,3,4,5",
+        domainId: "",
+        event: "",
+        actionName: "",
+        actionArgs: "{}",
+        condOn: false,
+        condition: '{\n  "field": "event.item.title",\n  "op": "contains",\n  "value": ""\n}',
+        // agent 模式
+        prompt: "",
+        pKind: "every",
+        pEvery: 60,
+        pAfter: 60,
+        pTime: "09:00",
+        pTz: "Asia/Shanghai",
+        pWeekdays: "1,2,3,4,5",
+        pCron: "0 9 * * *",
+        pRrule: "DTSTART;TZID=Asia/Shanghai:20260101T090000\nRRULE:FREQ=DAILY",
+        pDate: "",
+        targetKind: "new_once",
+        targetCwd: "",
+        targetPreset: "",
+        targetSession: ""
+      };
+    }
+    function timingToForm(f, timing) {
+      var ti = timing && typeof timing === "object" ? timing : {};
+      f.pKind = ti.kind || "every";
+      if (ti.kind === "every") f.pEvery = Math.max(1, Math.round((ti.every_seconds || 3600) / 60));
+      if (ti.kind === "after") f.pAfter = Math.max(1, Math.round((ti.after_seconds || 60) / 60));
+      if (ti.kind === "daily" && ti.daily) {
+        f.pTime = String(ti.daily.time || "09:00").slice(0, 5);
+        f.pTz = ti.daily.time_zone || "Asia/Shanghai";
+      }
+      if (ti.kind === "weekly" && ti.weekly) {
+        f.pTime = String(ti.weekly.time || "09:00").slice(0, 5);
+        f.pTz = ti.weekly.time_zone || "Asia/Shanghai";
+        f.pWeekdays = (ti.weekly.weekdays || [1, 2, 3, 4, 5]).join(",");
+      }
+      if (ti.kind === "cron" && ti.cron) {
+        f.pCron = ti.cron.expression || f.pCron;
+        f.pTz = ti.cron.time_zone || "Asia/Shanghai";
+      }
+      if (ti.kind === "rrule") f.pRrule = ti.rrule || f.pRrule;
+      if (ti.kind === "at") {
+        var at = ti.at;
+        if (typeof at === "string") {
+          f.pDate = at.slice(0, 10);
+          f.pTime = at.slice(11, 16) || f.pTime;
+        } else if (at && typeof at === "object") {
+          f.pDate = at.date || "";
+          f.pTime = String(at.time || "09:00").slice(0, 5);
+          f.pTz = at.time_zone || f.pTz;
+        }
+      }
+    }
+    function formFromRule(rule) {
+      var f = emptyForm();
+      f.id = rule.id;
+      f.name = rule.name;
+      f.enabled = rule.enabled;
+      f.execMode = rule.execMode === "agent" ? "agent" : "action";
+      if (f.execMode === "agent") {
+        var snap = rule.agent && typeof rule.agent === "object" ? rule.agent : {};
+        f.prompt = String(snap.prompt || "");
+        timingToForm(f, snap.timing);
+        var target = snap.target && typeof snap.target === "object" ? snap.target : {};
+        f.targetKind = target.kind || "new_once";
+        f.targetSession = target.sessionId || "";
+        var create = target.create && typeof target.create === "object" ? target.create : {};
+        f.targetCwd = create.cwd || "";
+        f.targetPreset = create.agentPreset || "";
+        return f;
+      }
+      f.actionName = rule.actionName;
+      f.actionArgs = JSON.stringify(rule.actionArgs || {}, null, 2);
+      f.condOn = Boolean(rule.condition);
+      f.condition = rule.condition ? JSON.stringify(rule.condition, null, 2) : f.condition;
+      var tc = rule.triggerConfig || {};
+      f.kind = tc.kind || "manual";
+      if (tc.kind === "interval") f.everyMinutes = tc.everyMinutes || 60;
+      if (tc.kind === "dailyAt") {
+        f.time = tc.time || "09:00";
+        f.tz = tc.tz || "Asia/Shanghai";
+        f.weekdays = (tc.weekdays || [1, 2, 3, 4, 5]).join(",");
+      }
+      if (tc.kind === "event") {
+        f.domainId = tc.domainId || "";
+        f.event = tc.event || "";
+      }
+      return f;
+    }
+    function filterRules(rows, filters) {
+      var q = String(filters && filters.q || "").trim().toLowerCase();
+      var status = filters && filters.status || "";
+      var trigger = filters && filters.trigger || "";
+      var mode = filters && filters.mode || "";
+      var origin = filters && filters.origin || "";
+      return rows.filter(function(r) {
+        if (q) {
+          var hit = String(r.name).toLowerCase().indexOf(q) !== -1 || String(r.actionName || "").toLowerCase().indexOf(q) !== -1 || String(r.ownerDomain || "").toLowerCase().indexOf(q) !== -1 || String(r.agent && r.agent.prompt || "").toLowerCase().indexOf(q) !== -1;
+          if (!hit) return false;
+        }
+        if (origin === "user" && r.origin === "plugin") return false;
+        if (origin === "plugin" && r.origin !== "plugin") return false;
+        if (status === "on" && !r.enabled) return false;
+        if (status === "off" && r.enabled) return false;
+        if (mode === "agent" && r.execMode !== "agent") return false;
+        if (mode === "action" && r.execMode === "agent") return false;
+        if (trigger) {
+          var kind = r.execMode === "agent" ? "agent" : r.triggerConfig && r.triggerConfig.kind || r.triggerType;
+          if (kind !== trigger) return false;
+        }
+        return true;
+      });
+    }
+    function resultKind(status) {
+      if (status === "ok") return "ok";
+      if (status === "error") return "error";
+      if (status === "skipped") return "warn";
+      return "";
+    }
+    function scheduleKind(status) {
+      if (status === "active") return "ok";
+      if (status === "paused") return "warn";
+      return "";
+    }
+    function originPill(C2, h2, t, r) {
+      if (r.origin !== "plugin") {
+        return h2(C2.Pill, { h: h2, kind: "" }, t("rules.origin.user"));
+      }
+      var state = r.originState || "active";
+      var kind = state === "active" ? "info" : state === "updated" ? "warn" : "error";
+      var label = t("rules.origin.plugin") + (r.ownerDomain ? " · " + shortDomain(r.ownerDomain) : "");
+      var pill = h2(C2.Pill, { h: h2, kind }, label);
+      if (state === "active") return pill;
+      return h2(
+        "span",
+        { className: "wba-inline" },
+        pill,
+        h2("span", { className: "wba-hint" }, t("rules.origin.state." + state))
+      );
+    }
+    function shortDomain(id) {
+      return String(id || "").replace(/^wb-addon-/, "");
+    }
+    function EmptyCard(props) {
+      var h2 = props.h;
+      var t = props.t;
+      var icon = props.icon;
+      return h2(
+        "div",
+        { className: "wba-empty-card" },
+        icon ? h2("span", { className: "wba-empty-ico" }, icon("zap", 36)) : null,
+        h2("p", { className: "wba-empty-title" }, props.title),
+        h2("p", { className: "wba-empty-body" }, props.body),
+        h2(
+          "div",
+          { className: "wba-inline" },
+          props.noActions ? null : h2(C.Btn, { h: h2, kind: "primary", onClick: props.onNew }, icons.label("plus", t("common.createShort"), { short: true }))
+        ),
+        h2("p", { className: "wba-empty-body" }, props.noActions ? t("rules.empty.noActionHint") : t("rules.empty.backup"))
+      );
+    }
+    function RuleRow(props) {
+      var h2 = props.h;
+      var t = props.t;
+      var icon = props.icon;
+      var r = props.rule;
+      var builtin = r.origin === "plugin";
+      var agentRule = r.execMode === "agent";
+      var snap = r.agent && typeof r.agent === "object" ? r.agent : {};
+      var kind = agentRule ? "agent" : r.triggerConfig && r.triggerConfig.kind || r.triggerType || "manual";
+      var last = r.lastRun;
+      var deliveredAt = snap.lastDeliveryAt;
+      return h2(
+        "tr",
+        null,
+        h2(
+          "td",
+          null,
+          h2("div", { className: "wba-strong wba-ellipsis", title: r.name }, r.name),
+          h2("div", { className: "wba-mono" }, r.id)
+        ),
+        h2("td", { className: "wba-nowrap" }, originPill(C, h2, t, r)),
+        h2(
+          "td",
+          { className: "wba-nowrap" },
+          h2(
+            "span",
+            { className: "wba-inline" },
+            icon ? icon(agentRule ? "bot" : TRIGGER_ICON[kind] || "zap", 13) : null,
+            agentRule ? atiming.timingText(snap.timing, t) : trig.triggerText(r, t)
+          )
+        ),
+        h2("td", null, agentRule ? h2(
+          "span",
+          { className: "wba-inline" },
+          h2(C.Pill, { h: h2, kind: "" }, t("rules.agentAction")),
+          h2("span", { className: "wba-ellipsis", title: snap.prompt || "" }, String(snap.prompt || "").slice(0, 48))
+        ) : h2(
+          "span",
+          { className: "wba-inline" },
+          h2("code", { className: "wba-ellipsis", title: r.actionName }, r.actionName),
+          !builtin && props.allowed.length > 0 && props.allowed.indexOf(r.actionName) === -1 ? h2(C.Pill, { h: h2, kind: "warn" }, t("rules.actionDisabled")) : null
+        )),
+        h2("td", null, agentRule ? h2(C.Pill, { h: h2, kind: r.scheduleMissing ? "error" : scheduleKind(r.scheduleStatus) }, t("rules.schedule." + (r.scheduleMissing ? "missing" : r.scheduleStatus || "paused"))) : h2(C.Pill, { h: h2, kind: r.enabled ? "ok" : "" }, r.enabled ? t("rules.status.on") : t("rules.status.off"))),
+        h2("td", { className: "wba-nowrap" }, agentRule ? h2("span", null, deliveredAt ? C.fmtTime(deliveredAt, props.lang) : t("common.none")) : h2(
+          "div",
+          { className: "wba-inline" },
+          h2("span", null, last ? C.fmtTime(last.startedAt, props.lang) : t("common.none")),
+          last ? h2(C.Pill, { h: h2, kind: resultKind(last.status) }, t("run.status." + last.status) || last.status) : null
+        )),
+        h2("td", null, h2(
+          "div",
+          { className: "wba-actions" },
+          agentRule ? h2("button", { type: "button", className: "wba-icon-btn", title: t("rules.history"), onClick: function() {
+            props.onHistory(r);
+          } }, icon ? icon("send", 14) : "✉") : null,
+          h2("button", { type: "button", className: "wba-icon-btn", title: t("common.run"), disabled: props.runningId === r.id || agentRule && r.scheduleMissing, onClick: function() {
+            props.onRun(r);
+          } }, icon ? icon("play", 14) : "▶"),
+          builtin ? null : h2("button", { type: "button", className: "wba-icon-btn", title: t("common.edit"), onClick: function() {
+            props.onEdit(r);
+          } }, icon ? icon("pencil", 14) : "✎"),
+          h2("button", { type: "button", className: "wba-icon-btn", title: r.enabled ? t("common.disable") : t("common.enable"), onClick: function() {
+            props.onToggle(r);
+          } }, icon ? icon(r.enabled ? "power-off" : "power", 14) : "⏻"),
+          builtin ? h2("span", { className: "wba-icon-btn", title: t("rules.builtinLocked") }, icon ? icon("lock", 14) : "🔒") : h2("button", { type: "button", className: "wba-icon-btn danger", title: t("common.delete"), onClick: function() {
+            props.onDelete(r);
+          } }, icon ? icon("trash-2", 14) : "🗑")
+        ))
+      );
+    }
+    function RulesBody(props) {
+      var h2 = props.h;
+      var t = props.t;
+      var icon = props.icon;
+      var rows = props.rows;
+      var filters = props.filters || {};
+      var allowed = props.allowed || [];
+      var orphans = Number(props.agentStatus && props.agentStatus.orphans && props.agentStatus.orphans.length || 0);
+      var offline = props.agentStatus && props.agentStatus.available === false;
+      return h2(
+        "div",
+        { className: "wba-panel" },
+        h2(
+          "div",
+          { className: "wba-toolbar wba-toolbar-filters" },
+          h2(
+            "label",
+            { className: "wba-field" },
+            h2("span", { className: "wba-label" }, t("common.search")),
+            h2("input", {
+              className: "wba-input",
+              type: "search",
+              value: filters.q || "",
+              placeholder: t("rules.searchPh"),
+              onChange: function(e) {
+                props.onFilter({ q: e.target.value });
+              }
+            })
+          ),
+          h2(
+            "label",
+            { className: "wba-field" },
+            h2("span", { className: "wba-label" }, t("rules.filterStatus")),
+            h2(
+              DS.Select,
+              { className: "wba-input", value: filters.status || "", onChange: function(e) {
+                props.onFilter({ status: e.target.value });
+              } },
+              h2("option", { value: "" }, t("common.all")),
+              h2("option", { value: "on" }, t("rules.status.on")),
+              h2("option", { value: "off" }, t("rules.status.off"))
+            )
+          ),
+          h2(
+            "label",
+            { className: "wba-field" },
+            h2("span", { className: "wba-label" }, t("rules.filterTrigger")),
+            h2(
+              DS.Select,
+              { className: "wba-input", value: filters.trigger || "", onChange: function(e) {
+                props.onFilter({ trigger: e.target.value });
+              } },
+              h2("option", { value: "" }, t("common.all")),
+              ["interval", "dailyAt", "event", "manual"].map(function(k) {
+                return h2("option", { key: k, value: k }, t("trigger." + k));
+              }),
+              h2("option", { value: "agent" }, t("rules.agentAction"))
+            )
+          ),
+          h2(
+            "label",
+            { className: "wba-field" },
+            h2("span", { className: "wba-label" }, t("rules.filterOrigin")),
+            h2(
+              DS.Select,
+              { className: "wba-input", value: filters.origin || "", onChange: function(e) {
+                props.onFilter({ origin: e.target.value });
+              } },
+              h2("option", { value: "" }, t("common.all")),
+              h2("option", { value: "user" }, t("rules.origin.user")),
+              h2("option", { value: "plugin" }, t("rules.origin.plugin"))
+            )
+          ),
+          h2(
+            "label",
+            { className: "wba-field" },
+            h2("span", { className: "wba-label" }, t("rules.exec.mode")),
+            h2(
+              DS.Select,
+              { className: "wba-input", value: filters.mode || "", onChange: function(e) {
+                props.onFilter({ mode: e.target.value });
+              } },
+              h2("option", { value: "" }, t("common.all")),
+              h2("option", { value: "action" }, t("editor.mode.action")),
+              h2("option", { value: "agent" }, t("editor.mode.agent"))
+            )
+          ),
+          h2("span", { className: "wba-grow" }),
+          h2(C.Btn, { h: h2, onClick: props.onClear }, t("common.clear"))
+        ),
+        props.error ? h2(C.Notice, { h: h2, kind: "error", text: props.error }) : null,
+        offline ? h2(C.Notice, { h: h2, kind: "warn", text: t("rules.agentOffline") }) : null,
+        orphans > 0 ? h2(C.Notice, { h: h2, kind: "warn", text: t("rules.orphans", { n: orphans }) }) : null,
+        props.loading ? h2(
+          "div",
+          { className: "wba-table-wrap" },
+          h2("div", { className: "wba-skel-row" }, [1, 2, 3, 4, 5].map(function(i) {
+            return h2("div", { key: i, className: "wba-skel" });
+          })),
+          h2("div", { className: "wba-skel-row" }, [1, 2, 3, 4, 5].map(function(i) {
+            return h2("div", { key: i, className: "wba-skel" });
+          })),
+          h2("div", { className: "wba-skel-row" }, [1, 2, 3, 4, 5].map(function(i) {
+            return h2("div", { key: i, className: "wba-skel" });
+          }))
+        ) : rows.length === 0 ? h2(EmptyCard, {
+          h: h2,
+          t,
+          icon,
+          title: props.hasRules ? t("rules.empty.filtered") : props.noActions ? t("rules.empty.noActionTitle") : t("rules.empty.title"),
+          body: props.hasRules ? t("rules.empty.filteredBody") : props.noActions ? t("rules.empty.noActionBody") : t("rules.empty.body"),
+          noActions: !props.hasRules && props.noActions,
+          onNew: props.onNew
+        }) : h2(
+          "div",
+          { className: "wba-table-wrap" },
+          h2(
+            "table",
+            { className: "wba-table" },
+            h2("thead", null, h2(
+              "tr",
+              null,
+              ["name", "origin", "trigger", "action", "status", "lastRun", "ops"].map(function(k) {
+                return h2("th", { key: k }, t("rules.col." + k));
+              })
+            )),
+            h2("tbody", null, rows.map(function(r) {
+              return h2(RuleRow, {
+                key: r.id,
+                h: h2,
+                t,
+                icon,
+                lang: props.lang,
+                rule: r,
+                allowed,
+                runningId: props.runningId,
+                onRun: props.onRun,
+                onEdit: props.onEdit,
+                onToggle: props.onToggle,
+                onDelete: props.onDelete,
+                onHistory: props.onHistory
+              });
+            }))
+          )
+        )
+      );
+    }
+    module2.exports = function RulesView(props) {
+      var h2 = props.h;
+      var api = props.api;
+      var React = props.React;
+      var lang = props.lang === "en" ? "en" : "zh";
+      var t = props.t;
+      var list = C.useLoad(React, api, "host.automation.ruleList", {}, []);
+      var opts = C.useLoad(React, api, "host.automation.actionOptions", {}, []);
+      var status = C.useLoad(React, api, "host.automation.agentStatus", {}, []);
+      var formS = React.useState(null);
+      var initS = React.useState(null);
+      var busyS = React.useState(false);
+      var msgS = React.useState("");
+      var filterS = React.useState({ q: "", status: "", trigger: "", mode: "", origin: "" });
+      var runningS = React.useState("");
+      var historyS = React.useState(null);
+      var all = list.data && list.data.items || [];
+      var rows = filterRules(all, filterS[0]);
+      var actions = opts.data && opts.data.actions || [];
+      var agentStatus = status.data || null;
+      var form = formS[0];
+      React.useEffect(function() {
+        if (props.viewParams && props.viewParams.new && !formS[0]) openNew();
+      }, [props.viewParams]);
+      function fail(e) {
+        msgS[1](C.errText(e));
+      }
+      function reload() {
+        list.refresh();
+        status.refresh();
+      }
+      function openNew() {
+        var f = emptyForm();
+        if (agentStatus && agentStatus.available === false) f.execMode = "action";
+        initS[1](f);
+        formS[1](f);
+        msgS[1]("");
+      }
+      function save(payload) {
+        busyS[1](true);
+        msgS[1]("");
+        var action = payload.id ? "host.automation.ruleUpdate" : "host.automation.ruleCreate";
+        C.call(api, action, payload).then(function() {
+          busyS[1](false);
+          formS[1](null);
+          reload();
+          msgS[1](t("common.saved"));
+        }).catch(function(e) {
+          busyS[1](false);
+          fail(e);
+        });
+      }
+      function remove(rule) {
+        if (typeof window !== "undefined" && !window.confirm(t("rules.confirm.delete", { name: rule.name }))) return;
+        C.call(api, "host.automation.ruleDelete", { id: rule.id }).then(reload).catch(fail);
+      }
+      function run(rule) {
+        runningS[1](rule.id);
+        msgS[1]("");
+        C.call(api, "host.automation.ruleRun", { id: rule.id }).then(function(r) {
+          runningS[1]("");
+          msgS[1](r && r.skipped ? "skipped: " + (r.reason || "") : t("common.saved"));
+          reload();
+        }).catch(function(e) {
+          runningS[1]("");
+          fail(e);
+        });
+      }
+      function toggle(rule) {
+        C.call(api, "host.automation.ruleUpdate", { id: rule.id, enabled: !rule.enabled }).then(reload).catch(fail);
+      }
+      function setForm(k, v) {
+        var next = Object.assign({}, formS[0]);
+        next[k] = v;
+        formS[1](next);
+      }
+      return h2(
+        "div",
+        { className: "wba-wrap" },
+        h2(
+          "div",
+          { className: "wba-head" },
+          h2(
+            "div",
+            null,
+            h2("h2", { className: "wba-title" }, t("rules.title")),
+            h2("p", { className: "wba-sub" }, t("rules.subtitle"))
+          ),
+          h2(
+            "div",
+            { className: "wba-row" },
+            h2(C.Btn, { h: h2, onClick: reload }, t("common.refresh")),
+            h2(C.Btn, { h: h2, kind: "primary", onClick: openNew }, icons.label("plus", t("common.createShort"), { short: true }))
+          )
+        ),
+        h2(C.Notice, { h: h2, text: msgS[0], kind: "info" }),
+        h2(RulesBody, {
+          h: h2,
+          t,
+          lang,
+          icon: props.icon,
+          rows,
+          hasRules: all.length > 0,
+          loading: list.loading,
+          error: list.error,
+          allowed: actions,
+          agentStatus,
+          noActions: actions.length === 0,
+          filters: filterS[0],
+          runningId: runningS[0],
+          onFilter: function(patch) {
+            filterS[1](Object.assign({}, filterS[0], patch));
+          },
+          onClear: function() {
+            filterS[1]({ q: "", status: "", trigger: "", mode: "", origin: "" });
+          },
+          onNew: openNew,
+          onRun: run,
+          onEdit: function(r) {
+            var f = formFromRule(r);
+            initS[1](f);
+            formS[1](f);
+          },
+          onToggle: toggle,
+          onDelete: remove,
+          onHistory: function(r) {
+            historyS[1](r);
+          }
+        }),
+        form ? h2(editor.RuleEditor, {
+          h: h2,
+          C,
+          t,
+          React,
+          lang,
+          icon: props.icon,
+          form,
+          initial: initS[0],
+          set: setForm,
+          busy: busyS[0],
+          actions,
+          agentAvailable: !(agentStatus && agentStatus.available === false),
+          onClose: function() {
+            formS[1](null);
+          },
+          onSave: save
+        }) : null,
+        historyS[0] ? h2(AgentHistory, {
+          h: h2,
+          api,
+          React,
+          t,
+          lang,
+          icon: props.icon,
+          rule: historyS[0],
+          onClose: function() {
+            historyS[1](null);
+          }
+        }) : null
+      );
+    };
+    module2.exports.filterRules = filterRules;
+    module2.exports.RulesBody = RulesBody;
+    module2.exports.RuleRow = RuleRow;
+    module2.exports.emptyForm = emptyForm;
+    module2.exports.formFromRule = formFromRule;
+    module2.exports.timingToForm = timingToForm;
+    var HistoryOverlay = createOverlay({
+      maskClass: "wba-modal",
+      dialogClass: "wba-modal-box",
+      ariaLabelOf: function(props) {
+        return props.t("hist.title");
+      },
+      closeOnMask: true,
+      autoFocusDialog: false
+    });
+    var LIMIT = 20;
+    function when(rec, lang) {
+      var ts = rec && (rec.deliveredAt || rec.scheduledAt);
+      if (!ts) return "";
+      var ms = Date.parse(ts);
+      return isNaN(ms) ? String(ts) : C.fmtTime(ms, lang);
+    }
+    function AgentHistory(props) {
+      var h2 = props.h;
+      var api = props.api;
+      var React = props.React;
+      var icon = props.icon;
+      var lang = props.lang === "en" ? "en" : "zh";
+      var t = props.t;
+      var rule = props.rule;
+      var cursorS = React.useState("");
+      var state = C.useLoad(React, api, "host.automation.ruleHistory", { id: rule.id, limit: LIMIT, before: cursorS[0] || void 0 }, [rule.id, cursorS[0]]);
+      var data = state.data || {};
+      var records = data.records || [];
+      var missing = Boolean(rule.scheduleMissing) || data.earlierRecordsUnavailable && records.length === 0;
+      var oldest = records.length ? records[records.length - 1].messageId : "";
+      var canOlder = records.length === LIMIT && Boolean(oldest);
+      return h2(
+        HistoryOverlay,
+        { t, onClose: props.onClose },
+        h2(
+          "div",
+          { className: "wba-modal-head" },
+          h2("h3", null, t("hist.title") + " · " + rule.name),
+          h2("button", { type: "button", className: "wba-icon-btn", title: t("common.close"), onClick: props.onClose }, icon ? icon("x", 15) : "×")
+        ),
+        h2(
+          "div",
+          { className: "wba-modal-body" },
+          h2("p", { className: "wba-sub" }, t("hist.subtitle")),
+          state.error ? h2(C.Notice, { h: h2, kind: "error", text: state.error }) : null,
+          missing ? h2("p", { className: "wba-sub" }, t("hist.missing")) : state.loading && records.length === 0 ? h2("div", { className: "wba-hist" }, [1, 2, 3].map(function(i) {
+            return h2("div", { key: i, className: "wba-skel" });
+          })) : records.length === 0 ? h2("p", { className: "wba-sub" }, t("hist.empty")) : h2(
+            "div",
+            { className: "wba-hist" },
+            h2("p", { className: "wba-sub" }, t("hist.records", { n: records.length })),
+            records.map(function(rec, i) {
+              return h2(
+                "div",
+                { key: rec.messageId || i, className: "wba-hist-row" },
+                h2(
+                  "div",
+                  { className: "wba-inline" },
+                  icon ? icon("send", 13) : null,
+                  h2("span", { className: "wba-nowrap" }, when(rec, lang)),
+                  h2("code", { className: "wba-mono wba-ellipsis", title: rec.targetSessionId }, rec.targetSessionId || "")
+                ),
+                rec.prompt ? h2("pre", { className: "wba-pre" }, rec.prompt) : null
+              );
+            }),
+            data.earlierRecordsPruned ? h2("p", { className: "wba-sub" }, t("hist.pruned")) : null,
+            canOlder ? h2(C.Btn, { h: h2, onClick: function() {
+              cursorS[1](oldest);
+            } }, t("common.more")) : null
+          )
+        ),
+        h2(
+          "div",
+          { className: "wba-modal-foot" },
+          h2("span", { className: "wba-grow" }),
+          h2(C.Btn, { h: h2, onClick: props.onClose }, t("common.close"))
+        )
+      );
+    }
+    module2.exports.AgentHistory = AgentHistory;
+  }
+});
+
+// packages/shell/client/automation/runs.cjs
+var require_runs = __commonJS({
+  "packages/shell/client/automation/runs.cjs"(exports2, module2) {
+    "use strict";
+    var DS = require_dropdown_select();
+    var C = require_common();
+    var LIMIT = 200;
+    function cost(run) {
+      if (!run || !run.finishedAt) return "—";
+      var ms = Math.max(0, Number(run.finishedAt) - Number(run.startedAt));
+      return ms < 1e3 ? ms + "ms" : (ms / 1e3).toFixed(1) + "s";
+    }
+    function resultKind(status) {
+      if (status === "ok") return "ok";
+      if (status === "error") return "error";
+      if (status === "skipped") return "warn";
+      return "";
+    }
+    function asText(value) {
+      if (value === null || value === void 0 || value === "") return "";
+      if (typeof value === "string") return value;
+      try {
+        return JSON.stringify(value, null, 2);
+      } catch (e) {
+        return String(value);
+      }
+    }
+    function summary(run) {
+      var text = run.error ? run.error : asText(run.result);
+      return String(text).replace(/\s+/g, " ").slice(0, 80) || "—";
+    }
+    function RunsBody(props) {
+      var h2 = props.h;
+      var t = props.t;
+      var icon = props.icon;
+      var rows = props.rows;
+      return h2(
+        "div",
+        { className: "wba-panel" },
+        h2(
+          "div",
+          { className: "wba-toolbar" },
+          h2(
+            "label",
+            { className: "wba-field" },
+            h2("span", { className: "wba-label" }, t("runs.filterRule")),
+            h2(
+              DS.Select,
+              { className: "wba-input", value: props.ruleId || "", onChange: function(e) {
+                props.onRule(e.target.value);
+              } },
+              h2("option", { value: "" }, t("common.all")),
+              (props.rules || []).map(function(r) {
+                return h2("option", { key: r.id, value: r.id }, r.name);
+              })
+            )
+          ),
+          h2(
+            "label",
+            { className: "wba-field" },
+            h2("span", { className: "wba-label" }, t("runs.filterStatus")),
+            h2(
+              DS.Select,
+              { className: "wba-input", value: props.status || "", onChange: function(e) {
+                props.onStatus(e.target.value);
+              } },
+              h2("option", { value: "" }, t("common.all")),
+              ["ok", "error", "skipped"].map(function(k) {
+                return h2("option", { key: k, value: k }, k);
+              })
+            )
+          ),
+          h2("span", { className: "wba-grow" }),
+          h2("span", { className: "wba-mono" }, t("runs.limitNote"))
+        ),
+        props.error ? h2(C.Notice, { h: h2, kind: "error", text: props.error }) : null,
+        props.loading ? h2(
+          "div",
+          { className: "wba-table-wrap" },
+          [0, 1, 2].map(function(i) {
+            return h2("div", { key: i, className: "wba-skel-row" }, [1, 2, 3, 4, 5].map(function(j) {
+              return h2("div", { key: j, className: "wba-skel" });
+            }));
+          })
+        ) : rows.length === 0 ? h2(
+          "div",
+          { className: "wba-empty-card" },
+          icon ? h2("span", { className: "wba-empty-ico" }, icon("history", 34)) : null,
+          h2("p", { className: "wba-empty-title" }, t("runs.empty.title")),
+          h2("p", { className: "wba-empty-body" }, t("runs.empty.body"))
+        ) : h2(
+          "div",
+          { className: "wba-table-wrap" },
+          h2(
+            "table",
+            { className: "wba-table" },
+            h2("thead", null, h2(
+              "tr",
+              null,
+              ["status", "rule", "trigger", "start", "cost", "summary"].map(function(k) {
+                return h2("th", { key: k }, t("runs.col." + k));
+              })
+            )),
+            h2("tbody", null, rows.map(function(r) {
+              var open = props.expanded === r.id;
+              return [
+                h2(
+                  "tr",
+                  {
+                    key: r.id,
+                    className: open ? "wba-row-open wba-clickable" : "wba-clickable",
+                    style: { cursor: "pointer" },
+                    onClick: function() {
+                      props.onExpand(open ? "" : r.id);
+                    }
+                  },
+                  h2("td", null, h2(C.Pill, { h: h2, kind: resultKind(r.status) }, t("run.status." + r.status) || r.status)),
+                  h2(
+                    "td",
+                    { className: "wba-ellipsis" },
+                    h2(
+                      "span",
+                      { className: "wba-inline" },
+                      h2("span", null, props.ruleName ? props.ruleName(r.ruleId) : r.ruleId),
+                      props.ruleOrigin && props.ruleOrigin(r.ruleId) === "plugin" ? h2(C.Pill, { h: h2, kind: "info" }, t("runs.origin.plugin")) : null
+                    )
+                  ),
+                  h2("td", { className: "wba-nowrap" }, r.trigger ? t("trigger." + r.trigger) || r.trigger : "—"),
+                  h2("td", { className: "wba-nowrap" }, C.fmtTime(r.startedAt, props.lang)),
+                  h2("td", { className: "wba-nowrap" }, cost(r)),
+                  h2("td", null, h2("span", { className: "wba-ellipsis", title: r.error || summary(r) }, summary(r)))
+                ),
+                open ? h2(
+                  "tr",
+                  { key: r.id + "-detail" },
+                  h2(
+                    "td",
+                    { colSpan: 6, className: "wba-detail-cell" },
+                    h2("p", { className: "wba-section-title" }, t("runs.detail.title")),
+                    h2(
+                      "div",
+                      { className: "wba-kv" },
+                      h2("b", null, t("runs.detail.id")),
+                      h2("code", null, r.id),
+                      h2("b", null, t("runs.detail.trigger")),
+                      h2("span", null, r.trigger ? t("trigger." + r.trigger) || r.trigger : "—"),
+                      h2("b", null, t("runs.detail.start")),
+                      h2("span", null, C.fmtTime(r.startedAt, props.lang)),
+                      h2("b", null, t("runs.detail.finish")),
+                      h2("span", null, r.finishedAt ? C.fmtTime(r.finishedAt, props.lang) : "—"),
+                      h2("b", null, t("runs.detail.cost")),
+                      h2("span", null, cost(r)),
+                      h2("b", null, t("runs.detail.error")),
+                      h2("span", { className: r.error ? "wba-err-text" : "" }, r.error || t("runs.detail.noError"))
+                    ),
+                    h2("p", { className: "wba-section-title" }, t("runs.detail.result")),
+                    h2("pre", { className: "wba-pre" }, asText(r.result) || "—")
+                  )
+                ) : null
+              ];
+            }))
+          )
+        )
+      );
+    }
+    module2.exports = function RunsView(props) {
+      var h2 = props.h;
+      var api = props.api;
+      var React = props.React;
+      var lang = props.lang === "en" ? "en" : "zh";
+      var t = props.t;
+      var runs = C.useLoad(React, api, "host.automation.runList", { limit: LIMIT }, []);
+      var rules = C.useLoad(React, api, "host.automation.ruleList", {}, []);
+      var filterS = React.useState({ ruleId: "", status: "" });
+      var expandS = React.useState("");
+      var ruleList = rules.data && rules.data.items || [];
+      var names = {};
+      var origins = {};
+      ruleList.forEach(function(r) {
+        names[r.id] = r.name;
+        origins[r.id] = r.origin;
+      });
+      var rows = (runs.data && runs.data.items || []).filter(function(r) {
+        if (filterS[0].ruleId && r.ruleId !== filterS[0].ruleId) return false;
+        if (filterS[0].status && r.status !== filterS[0].status) return false;
+        return true;
+      });
+      return h2(
+        "div",
+        { className: "wba-wrap" },
+        h2(
+          "div",
+          { className: "wba-head" },
+          h2(
+            "div",
+            null,
+            h2("h2", { className: "wba-title" }, t("runs.title")),
+            h2("p", { className: "wba-sub" }, t("runs.subtitle"))
+          ),
+          h2(
+            "div",
+            { className: "wba-row" },
+            h2(C.Btn, { h: h2, onClick: runs.refresh }, t("common.refresh"))
+          )
+        ),
+        h2(RunsBody, {
+          h: h2,
+          t,
+          lang,
+          icon: props.icon,
+          rows,
+          rules: ruleList,
+          ruleId: filterS[0].ruleId,
+          status: filterS[0].status,
+          expanded: expandS[0],
+          loading: runs.loading,
+          error: runs.error,
+          ruleName: function(id) {
+            return names[id] || id;
+          },
+          ruleOrigin: function(id) {
+            return origins[id] || "user";
+          },
+          onRule: function(v) {
+            filterS[1](Object.assign({}, filterS[0], { ruleId: v }));
+          },
+          onStatus: function(v) {
+            filterS[1](Object.assign({}, filterS[0], { status: v }));
+          },
+          onExpand: function(id) {
+            expandS[1](id);
+          }
+        })
+      );
+    };
+    module2.exports.RunsBody = RunsBody;
+    module2.exports.cost = cost;
+    module2.exports.LIMIT = LIMIT;
+  }
+});
+
+// packages/shell/client/automation/shells/upcoming.cjs
+var require_upcoming = __commonJS({
+  "packages/shell/client/automation/shells/upcoming.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var C = require_common();
+    var trig = require_trigger_fields();
+    var agents = require_agent_timing();
+    var SP = require_state_panel();
+    var WINDOWS = [
+      { hours: 24, label: "auto_upcoming_window24" },
+      { hours: 168, label: "auto_upcoming_window7d" }
+    ];
+    module2.exports = function UpcomingView(props) {
+      var h2 = props.h;
+      var t = props.t;
+      var icon = props.icon;
+      var lang = props.lang === "en" ? "en" : "zh";
+      var api = props.api;
+      var hoursS = React.useState(24);
+      var hours = hoursS[0];
+      var dataS = React.useState({ loading: true, data: null, error: "" });
+      var reloadS = React.useState(0);
+      var st = dataS[0];
+      React.useEffect(function() {
+        var alive = true;
+        dataS[1](function(prev) {
+          return { loading: true, data: prev.data, error: "" };
+        });
+        C.call(api, "host.automation.upcoming", { hours, limit: 120 }).then(function(d) {
+          if (alive) dataS[1]({ loading: false, data: d, error: "" });
+        }).catch(function(err) {
+          if (alive) dataS[1]({ loading: false, data: null, error: C.errText(err) });
+        });
+        return function() {
+          alive = false;
+        };
+      }, [hours, reloadS[0]]);
+      var data = st.data;
+      var items = data && data.items || [];
+      var groups = groupByDay(items, lang, t);
+      return h2(
+        "div",
+        { className: "wba-up-page" },
+        h2(
+          "div",
+          { className: "wba-up-head" },
+          h2(
+            "div",
+            { className: "wba-up-headtext" },
+            h2("h2", { className: "wba-panel-title" }, t("auto_upcoming_title")),
+            h2("p", { className: "wba-sub" }, t("auto_upcoming_subtitle"))
+          ),
+          h2(
+            "div",
+            { className: "wba-up-actions" },
+            h2(
+              "div",
+              { className: "wba-pills", role: "group", "aria-label": t("auto_upcoming_window") },
+              WINDOWS.map(function(w) {
+                var on = hours === w.hours;
+                return h2("button", {
+                  key: w.hours,
+                  type: "button",
+                  className: "wba-chip" + (on ? " on" : ""),
+                  "aria-pressed": on ? "true" : "false",
+                  onClick: function() {
+                    hoursS[1](w.hours);
+                  }
+                }, t(w.label));
+              })
+            ),
+            h2("button", {
+              type: "button",
+              className: "wba-chip",
+              onClick: function() {
+                reloadS[1](reloadS[0] + 1);
+              }
+            }, icon("repeat", 13), t("auto_common_refresh"))
+          )
+        ),
+        st.error ? h2(SP.StatePanel, {
+          h: h2,
+          kind: "error",
+          lang,
+          label: t("auto_upcoming_title"),
+          title: st.error,
+          onRetry: function() {
+            reloadS[1](reloadS[0] + 1);
+          },
+          retryLabel: t("auto_common_retry")
+        }) : st.loading && !data ? h2(SP.StatePanel, {
+          h: h2,
+          kind: "skeleton",
+          prefix: "wba",
+          lang,
+          label: t("auto_upcoming_title")
+        }) : h2(
+          "div",
+          { className: "wba-up-body" },
+          h2(
+            "div",
+            { className: "wba-up-kpis" },
+            h2(UpKpi, {
+              h: h2,
+              icon,
+              ico: "calendar-clock",
+              label: t("auto_upcoming_kpiCount"),
+              value: String(data ? data.total : 0)
+            }),
+            h2(UpKpi, {
+              h: h2,
+              icon,
+              ico: "list",
+              label: t("auto_upcoming_kpiRules"),
+              value: String(data ? data.scheduledRules : 0)
+            }),
+            h2(UpKpi, {
+              h: h2,
+              icon,
+              ico: "bot",
+              label: t("auto_upcoming_kpiAgent"),
+              value: String(data ? data.agentRules : 0)
+            })
+          ),
+          data && data.capped ? h2(C.Notice, { h: h2, kind: "warn", text: t("auto_upcoming_capped") }) : null,
+          items.length ? h2(
+            "div",
+            { className: "wba-up-days" },
+            groups.map(function(group) {
+              return h2(
+                "section",
+                { key: group.key, className: "wba-up-day" },
+                h2("div", { className: "wba-up-dayhead" }, group.label),
+                h2(
+                  "ul",
+                  { className: "wba-up-list" },
+                  group.items.map(function(item) {
+                    return h2(UpRow, { key: item.ruleId + "@" + item.at, h: h2, t, lang, item, icon });
+                  })
+                )
+              );
+            })
+          ) : h2(SP.StatePanel, {
+            h: h2,
+            kind: "empty",
+            lang,
+            label: t("auto_upcoming_title"),
+            title: t("auto_upcoming_emptyTitle", { hours }),
+            description: t("auto_upcoming_emptyBody")
+          }),
+          h2(
+            "p",
+            { className: "wba-sub wba-up-note" },
+            t("auto_upcoming_note", {
+              event: data ? data.eventRules : 0,
+              manual: data ? data.manualRules : 0,
+              disabled: data ? data.disabledRules : 0
+            })
+          ),
+          data && data.pollRules ? h2(
+            "p",
+            { className: "wba-sub wba-up-note" },
+            t("auto_upcoming_poll", {
+              n: data.pollRules,
+              names: (data.pollNames || []).join(lang === "en" ? ", " : "、")
+            })
+          ) : null
+        )
+      );
+    };
+    function UpKpi(props) {
+      var h2 = props.h;
+      return h2(
+        "div",
+        { className: "wba-card" },
+        h2(
+          "span",
+          { className: "wba-card-top" },
+          props.icon(props.ico, 14),
+          h2("span", { className: "wba-card-label" }, props.label)
+        ),
+        h2("span", { className: "wba-card-num" }, props.value)
+      );
+    }
+    function UpRow(props) {
+      var h2 = props.h;
+      var t = props.t;
+      var item = props.item;
+      var at = new Date(item.at);
+      var time = pad2(at.getHours()) + ":" + pad2(at.getMinutes());
+      var desc = item.execMode === "agent" ? item.agentTiming ? agents.timingText(item.agentTiming, t) : t("auto_upcoming_badgeAgent") : trig.triggerText({ triggerConfig: item.triggerConfig, triggerType: "schedule" }, t);
+      var tzNote = item.tz && item.tz !== localTz() ? " · " + item.tz : "";
+      return h2(
+        "li",
+        { className: "wba-up-row" },
+        h2(
+          "span",
+          { className: "wba-up-time" },
+          h2("b", null, time),
+          h2("em", null, relText(item.at - Date.now(), t))
+        ),
+        h2(
+          "span",
+          { className: "wba-up-main" },
+          h2("span", { className: "wba-up-name" }, item.name),
+          h2("span", { className: "wba-up-sub" }, desc + tzNote)
+        ),
+        h2(
+          "span",
+          { className: "wba-up-side" },
+          h2(
+            "span",
+            { className: "wba-pill " + (item.execMode === "agent" ? "info" : "") },
+            props.icon(item.execMode === "agent" ? "bot" : "zap", 12),
+            item.execMode === "agent" ? t("auto_upcoming_badgeAgent") : t("auto_upcoming_badgeAction")
+          ),
+          item.origin === "plugin" ? h2("span", { className: "wba-pill" }, t("auto_upcoming_badgeBuiltin")) : null
+        )
+      );
+    }
+    function pad2(n) {
+      return (n < 10 ? "0" : "") + n;
+    }
+    function localTz() {
+      try {
+        return Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+      } catch (e) {
+        return "";
+      }
+    }
+    function relText(diff, t) {
+      var minutes = Math.round(diff / 6e4);
+      if (minutes <= 0) return t("auto_upcoming_due");
+      if (minutes < 60) return t("auto_upcoming_inMinutes", { n: minutes });
+      var hours = Math.round(minutes / 60);
+      if (hours < 24) return t("auto_upcoming_inHours", { n: hours });
+      return t("auto_upcoming_inDays", { n: Math.round(hours / 24) });
+    }
+    function groupByDay(items, lang, t) {
+      var today = startOfDay(/* @__PURE__ */ new Date());
+      var out = [];
+      var index = {};
+      (items || []).forEach(function(item) {
+        var d = startOfDay(new Date(item.at));
+        var key = d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+        if (!index[key]) {
+          index[key] = { key, label: dayLabel(d, today, lang, t), items: [] };
+          out.push(index[key]);
+        }
+        index[key].items.push(item);
+      });
+      return out;
+    }
+    function startOfDay(d) {
+      return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    }
+    function dayLabel(d, today, lang, t) {
+      var diff = Math.round((d.getTime() - today.getTime()) / 864e5);
+      if (diff === 0) return t("auto_upcoming_today");
+      if (diff === 1) return t("auto_upcoming_tomorrow");
+      var weekday = "";
+      try {
+        weekday = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "zh-CN", { weekday: "short" }).format(d);
+      } catch (e) {
+        weekday = "";
+      }
+      var monthDay = d.getMonth() + 1 + "-" + d.getDate();
+      return weekday ? monthDay + " " + weekday : monthDay;
+    }
+  }
+});
+
+// packages/shell/client/automation/shells/narrow.cjs
+var require_narrow = __commonJS({
+  "packages/shell/client/automation/shells/narrow.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var C = require_common();
+    var rulesLib = require_rules();
+    var trig = require_trigger_fields();
+    var agents = require_agent_timing();
+    var runsLib = require_runs();
+    var SW = require_switch();
+    var SB = require_sticky_bar();
+    var SP = require_state_panel();
+    var QM = require_quick_menu();
+    var upcomingLib = require_upcoming();
+    var TAB_TITLES = {
+      overview: "auto_tab_overview",
+      upcoming: "auto_tab_upcoming",
+      rules: "rules.title",
+      runs: "runs.title"
+    };
+    var TAB_ICONS = {
+      overview: "activity",
+      upcoming: "calendar-clock",
+      rules: "list",
+      runs: "history"
+    };
+    var TAB_KEYS = ["overview", "upcoming", "rules", "runs"];
+    function NarrowShell(ctx) {
+      var h2 = ctx.h;
+      var body = null;
+      if (ctx.tab === "rules") body = h2(RulesTab, ctx);
+      else if (ctx.tab === "runs") body = h2(RunsTab, ctx);
+      else if (ctx.tab === "upcoming") body = h2(upcomingLib, ctx);
+      else body = h2(OverviewTab, ctx);
+      return h2(
+        "div",
+        { className: "wba-n-shell" },
+        h2(TopBar, ctx),
+        h2(TabStrip, ctx),
+        ctx.msg ? h2(C.Notice, { h: h2, kind: ctx.msg.kind, text: ctx.msg.text }) : null,
+        body
+      );
+    }
+    function TopBar(ctx) {
+      var h2 = ctx.h;
+      var t = ctx.t;
+      var icon = ctx.icon;
+      var menuS = React.useState(false);
+      var open = menuS[0];
+      var setOpen = menuS[1];
+      var anchorS = React.useState(null);
+      var anchor = anchorS[0];
+      var setAnchor = anchorS[1];
+      var items = [
+        { key: "refresh", label: t("auto_common_refresh"), onSelect: function() {
+          setOpen(false);
+          ctx.refreshRuleData();
+        } },
+        { key: "perms", label: t("auto_narrow_permsTitle"), onSelect: function() {
+          setOpen(false);
+          ctx.onPerms();
+        } },
+        { key: "templates", label: t("auto_narrow_templatesTitle"), onSelect: function() {
+          setOpen(false);
+          ctx.onTemplates();
+        } }
+      ].map(function(item) {
+        return Object.assign({}, item, {
+          icon: function() {
+            var name = item.key === "refresh" ? "repeat" : item.key === "perms" ? "shield-check" : "layers";
+            return icon(name, 14);
+          }
+        });
+      });
+      return h2(
+        "div",
+        { className: "wba-n-top" },
+        typeof ctx.onBack === "function" ? h2("button", {
+          type: "button",
+          className: "wba-n-back",
+          "aria-label": t("auto_narrow_back"),
+          onClick: function() {
+            ctx.onBack();
+          }
+        }, icon("chevron-left", 18)) : null,
+        h2("span", { className: "wba-n-title" }, t("auto_page_title")),
+        h2("button", {
+          type: "button",
+          className: "wba-n-topmore",
+          "aria-label": t("auto_narrow_moreActions"),
+          "aria-haspopup": "menu",
+          "aria-expanded": open ? "true" : "false",
+          onClick: function(e) {
+            var rect = e.currentTarget.getBoundingClientRect();
+            setAnchor({
+              left: rect.left,
+              top: rect.top,
+              right: rect.right,
+              bottom: rect.bottom,
+              width: rect.width,
+              height: rect.height
+            });
+            setOpen(!open);
+          }
+        }, "⋯"),
+        open && anchor ? h2(QM.QuickMenu, {
+          h: h2,
+          React,
+          anchorRect: anchor,
+          viewport: ctx.viewport,
+          label: t("auto_narrow_moreActions"),
+          width: 200,
+          items,
+          onClose: function() {
+            setOpen(false);
+          }
+        }) : null
+      );
+    }
+    function TabStrip(ctx) {
+      var h2 = ctx.h;
+      var t = ctx.t;
+      var icon = ctx.icon;
+      return h2(
+        "div",
+        { className: "wba-n-tabs", role: "tablist", "aria-label": t("auto_narrow_tabs") },
+        TAB_KEYS.map(function(key) {
+          var active = ctx.tab === key;
+          return h2(
+            "button",
+            {
+              key,
+              type: "button",
+              role: "tab",
+              "aria-selected": active ? "true" : "false",
+              className: "wba-n-tab" + (active ? " on" : ""),
+              onClick: function() {
+                if (!active) ctx.onTab(key);
+              }
+            },
+            h2("span", { className: "wba-n-tabicon" }, icon(TAB_ICONS[key], 14)),
+            h2("span", { className: "wba-n-tabtext" }, t(TAB_TITLES[key]))
+          );
+        })
+      );
+    }
+    function OverviewTab(ctx) {
+      var h2 = ctx.h;
+      var t = ctx.t;
+      var icon = ctx.icon;
+      var stats = ctx.stats;
+      var runs = ctx.runs.data || [];
+      var today = stats && stats.today || {};
+      var running = runs.filter(function(r) {
+        return !r.finishedAt;
+      }).length;
+      var nextTs = nextRunTs(ctx.rules.data);
+      var recent = runs.slice(0, 5);
+      var failing = (ctx.rules.data || []).filter(function(r) {
+        return r.lastRun && r.lastRun.status === "error";
+      });
+      return h2(
+        "div",
+        { className: "wba-n-page" },
+        h2(
+          "div",
+          { className: "wba-n-body" },
+          ctx.statsError ? h2(C.Notice, { h: h2, kind: "error", text: ctx.statsError }) : null,
+          h2(
+            "div",
+            { className: "wba-n-qcards" },
+            h2(QCard, {
+              h: h2,
+              t,
+              icon,
+              title: t("auto_narrow_qRunning"),
+              value: running > 0 ? String(running) : t("auto_narrow_qRunningNone"),
+              ico: "activity"
+            }),
+            h2(QCard, {
+              h: h2,
+              t,
+              icon,
+              title: t("auto_narrow_qToday"),
+              value: String(today.ok || 0) + " / " + String(today.error || 0),
+              ico: "check-circle"
+            }),
+            h2(QCard, {
+              h: h2,
+              t,
+              icon,
+              title: t("auto_narrow_qNext"),
+              value: nextTs ? nextText(nextTs, ctx.lang, t) : t("auto_narrow_nextNone"),
+              ico: "clock"
+            })
+          ),
+          h2(
+            "div",
+            { className: "wba-n-sec" },
+            h2(
+              "div",
+              { className: "wba-n-sech" },
+              h2("span", { className: "wba-n-sect" }, t("auto_narrow_recent")),
+              h2("button", {
+                type: "button",
+                className: "wba-n-linkbtn",
+                onClick: function() {
+                  ctx.onTab("runs");
+                }
+              }, t("auto_narrow_openRuns"))
+            ),
+            h2(TimelineList, { ctx, rows: recent, twoCol: !!ctx.twoCol })
+          ),
+          failing.length ? h2(
+            "div",
+            { className: "wba-n-failcard" },
+            h2(
+              "div",
+              { className: "wba-n-sech" },
+              h2("span", { className: "wba-n-sect" }, t("auto_narrow_failing"))
+            ),
+            failing.slice(0, 5).map(function(rule) {
+              return h2(
+                "button",
+                {
+                  key: rule.id,
+                  type: "button",
+                  className: "wba-n-failrow",
+                  onClick: function() {
+                    ctx.onFailRule(rule);
+                  }
+                },
+                h2("span", { className: "wba-n-failname" }, rule.name),
+                h2(
+                  "span",
+                  { className: "wba-n-failerr" },
+                  String(rule.lastRun.error || "—").slice(0, 80)
+                )
+              );
+            })
+          ) : null,
+          h2("button", {
+            type: "button",
+            className: "wba-n-linkbtn wba-n-center",
+            onClick: function() {
+              ctx.onTab("rules");
+            }
+          }, t("auto_narrow_overviewAll"))
+        )
+      );
+    }
+    function QCard(props) {
+      return props.h(
+        "div",
+        { className: "wba-n-qcard" },
+        props.h(
+          "span",
+          { className: "wba-n-qhead" },
+          props.icon(props.ico, 13),
+          props.title
+        ),
+        props.h("span", { className: "wba-n-qvalue" }, props.value)
+      );
+    }
+    function RulesTab(ctx) {
+      var h2 = ctx.h;
+      var t = ctx.t;
+      var icon = ctx.icon;
+      var rows = rulesLib.filterRules(ctx.rules.data || [], ctx.filters);
+      var noActions = ctx.actions.length === 0;
+      var offline = ctx.agentStatus && ctx.agentStatus.available === false;
+      var orphans = ctx.agentStatus && ctx.agentStatus.orphans && ctx.agentStatus.orphans.length;
+      var loading = ctx.rules.loading && !(ctx.rules.data || []).length;
+      var groups = rows.length > 8 ? groupRules(rows) : [{ on: null, items: rows }];
+      return h2(
+        "div",
+        { className: "wba-n-page" },
+        h2(
+          "div",
+          { className: "wba-n-body", style: SB.spacerStyle() },
+          offline ? h2(C.Notice, { h: h2, kind: "warn", text: t("rules.agentOffline") }) : null,
+          orphans ? h2(C.Notice, { h: h2, kind: "warn", text: t("rules.orphans") }) : null,
+          loading ? h2(SP.StatePanel, { h: h2, kind: "skeleton", prefix: "wba", label: t }) : ctx.rules.error ? h2(SP.StatePanel, {
+            h: h2,
+            kind: "error",
+            label: t,
+            title: ctx.rules.error,
+            onRetry: ctx.rules.refresh,
+            retryLabel: t("auto_common_retry")
+          }) : rows.length === 0 ? h2(SP.StatePanel, {
+            h: h2,
+            kind: "empty",
+            label: t,
+            title: t("auto_narrow_emptyList"),
+            description: noActions ? t("rules.empty.noActionBody") : t("auto_narrow_emptyListBody")
+          }) : groups.map(function(group, i) {
+            return h2(
+              "div",
+              { key: i, className: "wba-n-group" },
+              group.on !== null ? h2(
+                "div",
+                { className: "wba-n-grouph" },
+                group.on ? t("auto_narrow_groupOn") : t("auto_narrow_groupOff")
+              ) : null,
+              group.items.map(function(rule) {
+                return h2(RuleRowN, { key: rule.id, ctx, rule });
+              })
+            );
+          })
+        ),
+        h2(RulesStickyBar, { ctx, filterable: true })
+      );
+    }
+    function groupRules(rows) {
+      var on = rows.filter(function(r) {
+        return r.enabled;
+      });
+      var off = rows.filter(function(r) {
+        return !r.enabled;
+      });
+      return [
+        on.length ? { on: true, items: on } : null,
+        off.length ? { on: false, items: off } : null
+      ].filter(Boolean);
+    }
+    function RulesStickyBar(props) {
+      var ctx = props.ctx;
+      var h2 = ctx.h;
+      var t = ctx.t;
+      var icon = ctx.icon;
+      return h2(SB.StickyBar, {
+        h: h2,
+        React,
+        actions: [
+          { key: "new", label: t("auto_common_create"), primary: true, icon: function() {
+            return icon("plus", 14);
+          }, onClick: ctx.onNew },
+          { key: "refresh", label: t("auto_common_refresh"), onClick: ctx.refreshRuleData },
+          { key: "perms", label: t("auto_narrow_permsTitle"), onClick: ctx.onPerms },
+          { key: "templates", label: t("auto_narrow_templatesTitle"), onClick: ctx.onTemplates },
+          { key: "filter", label: t("auto_narrow_filter"), onClick: ctx.onRuleFilterPanel }
+        ],
+        maxVisible: 1,
+        moreLabel: t("auto_narrow_moreActions"),
+        label: t("rules.title")
+      });
+    }
+    function RuleRowN(props) {
+      var ctx = props.ctx;
+      var rule = props.rule;
+      var h2 = ctx.h;
+      var t = ctx.t;
+      var icon = ctx.icon;
+      var builtin = rule.origin === "plugin";
+      var agentRule = rule.execMode === "agent";
+      var summary = agentRule ? agents.timingText(rule.agent && rule.agent.timing, t) : trig.triggerText(rule, t);
+      var toggling = ctx.togglingId === rule.id;
+      var running = ctx.runningId === rule.id;
+      var last = rule.lastRun || (rule.lastRunAt ? { status: rule.lastStatus || "ok", startedAt: rule.lastRunAt, error: rule.lastError } : null);
+      var menuS = React.useState(false);
+      var menuOpen = menuS[0];
+      var setMenu = menuS[1];
+      var anchorS = React.useState(null);
+      var anchor = anchorS[0];
+      var setAnchor = anchorS[1];
+      var items = [];
+      if (!agentRule || !rule.scheduleMissing) {
+        items.push({
+          key: "run",
+          label: t("auto_common_run"),
+          icon: function() {
+            return icon("play", 14);
+          },
+          onSelect: function() {
+            setMenu(false);
+            ctx.onRun(rule);
+          }
+        });
+      }
+      if (!builtin) {
+        items.push({
+          key: "edit",
+          label: t("auto_common_edit"),
+          icon: function() {
+            return icon("pencil", 14);
+          },
+          onSelect: function() {
+            setMenu(false);
+            ctx.onEdit(rule);
+          }
+        });
+        items.push({
+          key: "copy",
+          label: t("auto_narrow_copy"),
+          icon: function() {
+            return icon("layers", 14);
+          },
+          onSelect: function() {
+            setMenu(false);
+            ctx.onCopy(rule);
+          }
+        });
+      }
+      items.push({
+        key: "runs",
+        label: agentRule ? t("auto_narrow_historyTitle") : t("auto_narrow_openRuns"),
+        icon: function() {
+          return icon("history", 14);
+        },
+        onSelect: function() {
+          setMenu(false);
+          ctx.onHistory(rule);
+        }
+      });
+      if (!builtin) {
+        items.push({
+          key: "delete",
+          label: t("auto_common_delete"),
+          tone: "danger",
+          icon: function() {
+            return icon("trash-2", 14);
+          },
+          confirm: { text: t("auto_narrow_deleteBody", { name: rule.name }), label: t("auto_common_delete") },
+          onSelect: function() {
+            setMenu(false);
+            ctx.onDelete(rule);
+          }
+        });
+      }
+      return h2(
+        "div",
+        { className: "wba-n-row" },
+        // 主行：名称块（名称+触发摘要）占满，开关与「⋯」固定右端；命中区 ≥44px。
+        h2(
+          "div",
+          { className: "wba-n-rowtop" },
+          h2(
+            "div",
+            {
+              className: "wba-n-nameblk" + (builtin ? " locked" : ""),
+              role: builtin ? null : "button",
+              tabIndex: builtin ? null : 0,
+              onClick: function() {
+                if (!builtin) ctx.onEdit(rule);
+              },
+              onKeyDown: function(e) {
+                if (e.key === "Enter" && !builtin) ctx.onEdit(rule);
+              }
+            },
+            h2(
+              "div",
+              { className: "wba-n-name" },
+              h2("span", { className: "wba-n-nametxt" }, rule.name),
+              builtin ? h2(C.Pill, { h: h2, kind: "info" }, t("rules.origin_plugin")) : null,
+              agentRule ? h2(C.Pill, { h: h2, kind: "" }, t("rules.agentAction")) : null,
+              rule.enabled === false ? h2(C.Pill, { h: h2, kind: "warn" }, t("rules.status_off")) : null
+            ),
+            h2("div", { className: "wba-n-sub" }, summary || "—")
+          ),
+          h2(
+            "div",
+            { className: "wba-n-rowops" },
+            h2(SW.Switch, {
+              h: h2,
+              className: "wba-n-switch",
+              checked: rule.enabled,
+              disabled: toggling,
+              ariaLabel: (rule.enabled ? t("auto_common_disable") : t("auto_common_enable")) + " · " + rule.name,
+              onChange: function() {
+                ctx.onToggle(rule);
+              }
+            }),
+            h2("button", {
+              type: "button",
+              className: "wba-n-more",
+              "aria-label": t("auto_narrow_moreActions"),
+              "aria-haspopup": "menu",
+              "aria-expanded": menuOpen ? "true" : "false",
+              onClick: function(e) {
+                var rect = e.currentTarget.getBoundingClientRect();
+                setAnchor({
+                  left: rect.left,
+                  top: rect.top,
+                  right: rect.right,
+                  bottom: rect.bottom,
+                  width: rect.width,
+                  height: rect.height
+                });
+                setMenu(!menuOpen);
+              }
+            }, "⋯")
+          )
+        ),
+        // 说明行：下次/上次/失败原因/进行中状态，单独一行铺满。
+        h2(
+          "div",
+          {
+            className: "wba-n-rowmeta" + (builtin ? " locked" : ""),
+            role: builtin ? null : "button",
+            tabIndex: builtin ? null : 0,
+            onClick: function() {
+              if (!builtin) ctx.onEdit(rule);
+            }
+          },
+          h2(
+            "div",
+            { className: "wba-n-meta" },
+            h2("span", null, rule.enabled ? rule.nextRunAt ? t("auto_narrow_next", { when: shortTime(rule.nextRunAt, ctx.lang) }) : t("auto_narrow_nextNone") : t("auto_narrow_never")),
+            last ? h2("span", null, t("auto_narrow_last", {
+              status: t("run.status." + last.status),
+              when: C.fmtTime(last.startedAt, ctx.lang)
+            })) : null
+          ),
+          last && last.status === "error" && last.error ? h2("div", { className: "wba-n-err" }, String(last.error).slice(0, 120)) : null,
+          toggling ? h2("span", { className: "wba-n-note" }, t("auto_narrow_toggleSaving")) : null,
+          running ? h2(C.Pill, { h: h2, kind: "info" }, t("auto_narrow_running")) : null
+        ),
+        // 就地菜单（quick-menu）：锚定「⋯」按钮。
+        menuOpen && anchor ? h2(QM.QuickMenu, {
+          h: h2,
+          React,
+          anchorRect: anchor,
+          viewport: ctx.viewport,
+          label: rule.name,
+          width: 210,
+          items,
+          onClose: function() {
+            setMenu(false);
+          }
+        }) : null
+      );
+    }
+    function TimelineList(props) {
+      var ctx = props.ctx;
+      var rows = props.rows;
+      var twoCol = props.twoCol;
+      var h2 = ctx.h;
+      var t = ctx.t;
+      if (!rows || !rows.length) return null;
+      return h2(
+        "ul",
+        { className: twoCol ? "wba-m-tl" : "wba-n-tl" },
+        rows.map(function(run) {
+          var status = run.status || "ok";
+          var name = ctx.ruleName && ctx.ruleName(run.ruleId) || run.ruleId;
+          var open = function() {
+            ctx.onRunDetail(run);
+          };
+          if (twoCol) {
+            return h2(
+              "li",
+              {
+                key: run.id,
+                className: "wba-m-tl-item",
+                role: "button",
+                tabIndex: 0,
+                onClick: open,
+                onKeyDown: function(e) {
+                  if (e.key === "Enter") open();
+                }
+              },
+              h2("span", { className: "wba-m-tl-time" }, shortTime(run.startedAt, ctx.lang)),
+              h2("span", { className: "wba-n-dot " + status }),
+              h2(
+                "span",
+                { className: "wba-m-tl-main" },
+                h2("span", { className: "wba-n-tl-name" }, name),
+                h2("span", { className: "wba-n-tl-sum" }, summaryText(run, t)),
+                h2("span", { className: "wba-n-tl-cost" }, runsLib.cost(run))
+              )
+            );
+          }
+          return h2(
+            "li",
+            {
+              key: run.id,
+              className: "wba-n-tl-item",
+              role: "button",
+              tabIndex: 0,
+              onClick: open,
+              onKeyDown: function(e) {
+                if (e.key === "Enter") open();
+              }
+            },
+            h2(
+              "span",
+              { className: "wba-n-tl-top" },
+              h2("span", { className: "wba-n-dot " + status }),
+              h2("span", { className: "wba-n-tl-time" }, shortTime(run.startedAt, ctx.lang)),
+              h2("span", { className: "wba-n-tl-grow" }),
+              h2("span", { className: "wba-n-tl-cost" }, runsLib.cost(run))
+            ),
+            h2("span", { className: "wba-n-tl-name" }, name),
+            h2("span", { className: "wba-n-tl-sum" }, summaryText(run, t))
+          );
+        })
+      );
+    }
+    function filterRuns(rows, filters) {
+      return (rows || []).filter(function(run) {
+        if (filters.failedOnly && run.status !== "error") return false;
+        if (!filters.failedOnly && filters.status && run.status !== filters.status) return false;
+        if (filters.ruleId && run.ruleId !== filters.ruleId) return false;
+        return true;
+      });
+    }
+    function RunsTab(ctx) {
+      var h2 = ctx.h;
+      var t = ctx.t;
+      var icon = ctx.icon;
+      var rows = filterRuns(ctx.runs.data, ctx.runFilter);
+      var loading = ctx.runs.loading && !(ctx.runs.data || []).length;
+      var active = ctx.runFilter.failedOnly || ctx.runFilter.status || ctx.runFilter.ruleId;
+      return h2(
+        "div",
+        { className: "wba-n-page" },
+        h2(
+          "div",
+          { className: "wba-n-body" },
+          h2(
+            "div",
+            { className: "wba-n-runbar" },
+            h2("button", {
+              type: "button",
+              className: "wba-n-chipbtn" + (ctx.runFilter.failedOnly ? " on" : ""),
+              "aria-pressed": ctx.runFilter.failedOnly ? "true" : "false",
+              onClick: function() {
+                ctx.onRunFilter({ failedOnly: !ctx.runFilter.failedOnly });
+              }
+            }, icon("alert-triangle", 13), t("auto_narrow_failedOnly")),
+            h2("button", {
+              type: "button",
+              className: "wba-n-chipbtn" + (active && !ctx.runFilter.failedOnly ? " on" : ""),
+              onClick: ctx.onRunFilterPanel
+            }, icon("filter", 13), t("auto_narrow_filter"))
+          ),
+          loading ? h2(SP.StatePanel, { h: h2, kind: "skeleton", prefix: "wba", label: t }) : ctx.runs.error ? h2(SP.StatePanel, {
+            h: h2,
+            kind: "error",
+            label: t,
+            title: ctx.runs.error,
+            onRetry: ctx.runs.refresh,
+            retryLabel: t("auto_common_retry")
+          }) : rows.length ? h2(TimelineList, { ctx, rows, twoCol: !!ctx.twoCol }) : h2(SP.StatePanel, {
+            h: h2,
+            kind: "empty",
+            label: t,
+            title: t("runs.empty.title"),
+            description: t("runs.empty.body")
+          }),
+          h2("p", { className: "wba-n-limit" }, t("runs.limitNote"))
+        )
+      );
+    }
+    function shortTime(ts, lang) {
+      if (!ts) return "—";
+      var d = new Date(ts);
+      if (isNaN(d.getTime())) return String(ts);
+      var now = /* @__PURE__ */ new Date();
+      var time = pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+      var day = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      var that = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+      if (that === day) return time;
+      return d.getMonth() + 1 + "-" + d.getDate() + " " + time;
+    }
+    function nextText(ts, lang, t) {
+      var d = new Date(ts);
+      if (isNaN(d.getTime())) return t("auto_narrow_next", { when: C.fmtTime(ts, lang) });
+      var now = /* @__PURE__ */ new Date();
+      var time = pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+      var day = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      var that = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+      var DAY = 864e5;
+      if (that === day) return t("auto_narrow_todayAt", { time });
+      if (that === day + DAY) return t("auto_narrow_tomorrowAt", { time });
+      return t("auto_narrow_next", { when: shortTime(ts, lang) });
+    }
+    function nextRunTs(rules) {
+      var best = null;
+      (rules || []).forEach(function(rule) {
+        if (!rule.enabled || !rule.nextRunAt) return;
+        var ts = new Date(rule.nextRunAt).getTime();
+        if (isNaN(ts)) return;
+        if (best === null || ts < best) best = ts;
+      });
+      return best;
+    }
+    function pad2(n) {
+      return (n < 10 ? "0" : "") + n;
+    }
+    var RESULT_LABELS = {
+      ran: "auto_narrow_res_ran",
+      fetched: "auto_narrow_res_fetched",
+      due: "auto_narrow_res_due",
+      limit: "auto_narrow_res_limit",
+      count: "auto_narrow_res_count",
+      pages: "auto_narrow_res_pages",
+      created: "auto_narrow_res_created",
+      updated: "auto_narrow_res_updated",
+      deleted: "auto_narrow_res_deleted",
+      skipped: "auto_narrow_res_skipped",
+      sent: "auto_narrow_res_sent",
+      ok: "auto_narrow_res_ok",
+      failed: "auto_narrow_res_failed"
+    };
+    function summaryText(run, t) {
+      if (run.error) return run.error;
+      var v = run.result;
+      if (v === void 0 || v === null) return "—";
+      if (typeof v === "string") return v;
+      if (typeof v === "number" || typeof v === "boolean") return String(v);
+      var tr = typeof t === "function" ? t : function(key) {
+        return key;
+      };
+      if (Array.isArray(v)) return v.length + " " + tr("auto_narrow_res_items");
+      if (typeof v !== "object") return String(v);
+      var parts = [];
+      Object.keys(v).forEach(function(key) {
+        var val = v[key];
+        if (val === null || val === void 0 || val === "" || val === false) return;
+        if (typeof val === "object") return;
+        var label = RESULT_LABELS[key] ? tr(RESULT_LABELS[key]) : key;
+        parts.push(label + " " + val);
+      });
+      if (!parts.length) return "—";
+      return parts.slice(0, 3).join(" · ");
+    }
+    module2.exports = {
+      NarrowShell,
+      OverviewTab,
+      RunsTab,
+      QCard,
+      nextRunTs,
+      nextText,
+      filterRuns,
+      RulesTab,
+      TimelineList,
+      TopBar,
+      TabStrip,
+      TAB_KEYS,
+      TAB_TITLES,
+      TAB_ICONS
+    };
+  }
+});
+
+// packages/shell/client/automation/shells/mid.cjs
+var require_mid = __commonJS({
+  "packages/shell/client/automation/shells/mid.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var C = require_common();
+    var SB = require_sticky_bar();
+    var narrow = require_narrow();
+    var upcomingLib = require_upcoming();
+    module2.exports = function MidShell(ctx) {
+      var h2 = ctx.h;
+      var body = null;
+      if (ctx.tab === "rules") body = h2(narrow.RulesTab, ctx);
+      else if (ctx.tab === "runs") body = h2(narrow.RunsTab, ctx);
+      else if (ctx.tab === "upcoming") body = h2(upcomingLib, ctx);
+      else body = h2(narrow.OverviewTab, ctx);
+      return h2(
+        "div",
+        { className: "wba-m-shell" },
+        h2(narrow.TopBar, ctx),
+        h2(narrow.TabStrip, ctx),
+        ctx.msg ? h2(C.Notice, { h: h2, kind: ctx.msg.kind, text: ctx.msg.text }) : null,
+        body
+      );
+    };
+  }
+});
+
+// packages/shell/client/automation/stats.cjs
+var require_stats = __commonJS({
+  "packages/shell/client/automation/stats.cjs"(exports2, module2) {
+    "use strict";
+    var C = require_common();
+    var icons = require_common().icons;
+    var DENIED = ["vault.*", "host.automation.*", "audit.*", "*.delete", "*.backup"];
+    function kpiRows(s) {
+      var today = s && s.today || {};
+      return [
+        ["total", "layers", s && s.total || 0, "stats.kpi.total", "stats.kpi.totalHint"],
+        ["enabled", "power", s && s.enabled || 0, "stats.kpi.enabled", "stats.kpi.enabledHint"],
+        ["ok", "check-circle", today.ok || 0, "stats.kpi.ok", "stats.kpi.okHint"],
+        ["error", "alert-triangle", today.error || 0, "stats.kpi.error", "stats.kpi.errorHint"],
+        ["skipped", "skip-forward", today.skipped || 0, "stats.kpi.skipped", "stats.kpi.skippedHint"]
+      ];
+    }
+    function StatsBody(props) {
+      var h2 = props.h;
+      var t = props.t;
+      var icon = props.icon;
+      var s = props.s;
+      return h2(
+        "div",
+        { className: "wba-panel" },
+        h2("div", { className: "wba-cards" }, kpiRows(props.s).map(function(k) {
+          return h2(
+            "div",
+            { key: k[0], className: "wba-card" },
+            h2(
+              "div",
+              { className: "wba-card-top" },
+              h2("span", { className: "wba-card-label" }, t(k[3])),
+              icon ? h2("span", { className: "wba-card-ico" }, icon(k[1], 18)) : null
+            ),
+            h2("div", { className: "wba-card-num" }, String(k[2])),
+            h2("p", { className: "wba-card-hint" }, t(k[4]))
+          );
+        })),
+        h2(
+          "div",
+          { className: "wba-panel" },
+          h2(
+            "div",
+            { className: "wba-panel-h" },
+            h2("p", { className: "wba-panel-title" }, t("stats.origin.title")),
+            h2("span", { className: "wba-hint" }, t("stats.origin.hint"))
+          ),
+          h2(
+            "div",
+            { className: "wba-kv" },
+            h2("b", null, t("stats.origin.user")),
+            h2("span", null, String(s && s.userRules || 0)),
+            h2("b", null, t("stats.origin.builtin")),
+            h2("span", null, String(s && s.builtinRules || 0)),
+            h2("b", null, t("stats.origin.builtinEnabled")),
+            h2("span", null, String(s && s.builtinEnabled || 0)),
+            h2("b", null, t("stats.origin.builtinDisabled")),
+            h2("span", null, String(s && s.builtinDisabled || 0)),
+            h2("b", null, t("stats.origin.stale")),
+            h2("span", null, String(s && s.builtinStale || 0)),
+            h2("b", null, t("stats.origin.uninstalled")),
+            h2("span", null, String(s && s.builtinUninstalled || 0))
+          )
+        ),
+        h2(
+          "div",
+          { className: "wba-panel" },
+          h2(
+            "div",
+            { className: "wba-panel-h" },
+            h2("p", { className: "wba-panel-title" }, t("stats.allowed")),
+            h2("span", { className: "wba-hint" }, t("stats.allowedHint"))
+          ),
+          (props.actions || []).length ? h2("div", { className: "wba-pills" }, (props.actions || []).map(function(a) {
+            return h2("span", { key: a, className: "wba-chip static" }, h2("code", null, a));
+          })) : h2(
+            "div",
+            { className: "wba-empty-inline" },
+            h2("p", { className: "wba-hint" }, t("stats.allowedEmpty"))
+          )
+        ),
+        h2(
+          "div",
+          { className: "wba-panel" },
+          h2(
+            "div",
+            { className: "wba-panel-h" },
+            h2("p", { className: "wba-panel-title" }, t("stats.denied")),
+            h2("span", { className: "wba-hint" }, t("stats.deniedHint"))
+          ),
+          h2("div", { className: "wba-pills" }, (props.denied || DENIED).map(function(a) {
+            return h2("span", { key: a, className: "wba-chip static wba-mono" }, a);
+          }))
+        ),
+        h2(
+          "div",
+          { className: "wba-panel" },
+          h2("p", { className: "wba-panel-title" }, t("stats.triggers")),
+          h2("div", { className: "wba-kv" }, ["interval", "dailyAt", "event", "manual"].map(function(k) {
+            return [h2("b", { key: k + "-k" }, t("trigger." + k)), h2("span", { key: k + "-v" }, t("stats.trigger." + k))];
+          }))
+        )
+      );
+    }
+    module2.exports = function StatsView(props) {
+      var h2 = props.h;
+      var api = props.api;
+      var React = props.React;
+      var lang = props.lang === "en" ? "en" : "zh";
+      var t = props.t;
+      var stats = C.useLoad(React, api, "host.automation.stats", {}, []);
+      var opts = C.useLoad(React, api, "host.automation.actionOptions", {}, []);
+      var s = stats.data || { total: 0, enabled: 0, today: {} };
+      return h2(
+        "div",
+        { className: "wba-wrap" },
+        h2(
+          "div",
+          { className: "wba-head" },
+          h2(
+            "div",
+            null,
+            h2("h2", { className: "wba-title" }, t("stats.title")),
+            h2("p", { className: "wba-sub" }, t("stats.subtitle"))
+          ),
+          h2(
+            "div",
+            { className: "wba-row" },
+            h2(C.Btn, { h: h2, onClick: function() {
+              stats.refresh();
+              opts.refresh();
+            } }, t("common.refresh")),
+            h2(C.Btn, { h: h2, kind: "primary", onClick: function() {
+              if (props.onNavigate) props.onNavigate("rules", { new: true });
+            } }, icons.label("plus", t("common.createShort"), { short: true }))
+          )
+        ),
+        stats.error ? h2(C.Notice, { h: h2, kind: "error", text: stats.error }) : null,
+        s.builtinStale || s.builtinUninstalled ? h2(C.Notice, {
+          h: h2,
+          kind: "warn",
+          text: t("stats.originWarning", { stale: s.builtinStale || 0, uninstalled: s.builtinUninstalled || 0 })
+        }) : null,
+        stats.loading ? h2("div", { className: "wba-cards" }, [0, 1, 2, 3, 4].map(function(i) {
+          return h2("div", { key: i, className: "wba-card" }, h2("div", { className: "wba-skel" }));
+        })) : h2(StatsBody, {
+          h: h2,
+          t,
+          icon: props.icon,
+          s,
+          actions: opts.data && opts.data.actions || [],
+          denied: opts.data && opts.data.denied || DENIED
+        })
+      );
+    };
+    module2.exports.StatsBody = StatsBody;
+    module2.exports.DENIED = DENIED;
+  }
+});
+
+// packages/shell/client/automation/shells/wide.cjs
+var require_wide = __commonJS({
+  "packages/shell/client/automation/shells/wide.cjs"(exports2, module2) {
+    "use strict";
+    var rules = require_rules();
+    var runsLib = require_runs();
+    var statsLib = require_stats();
+    var narrow = require_narrow();
+    var upcomingLib = require_upcoming();
+    module2.exports = function WideShell(props) {
+      var h2 = props.h;
+      var t = props.t;
+      var icon = props.icon;
+      var tab = props.tab;
+      var body = null;
+      if (tab === "rules") {
+        body = h2(rules, {
+          h: h2,
+          api: props.api,
+          React: props.React,
+          lang: props.lang,
+          t,
+          icon,
+          viewParams: props.wantNew ? { new: true } : null
+        });
+      } else if (tab === "runs") {
+        body = h2(runsLib, { h: h2, api: props.api, React: props.React, lang: props.lang, t, icon });
+      } else if (tab === "upcoming") {
+        body = h2(upcomingLib, {
+          h: h2,
+          api: props.api,
+          React: props.React,
+          lang: props.lang,
+          t,
+          icon
+        });
+      } else {
+        body = h2(statsLib, {
+          h: h2,
+          api: props.api,
+          React: props.React,
+          lang: props.lang,
+          t,
+          icon,
+          onNavigate: props.onNavigate
+        });
+      }
+      return h2(
+        "div",
+        { className: "wba-wide" },
+        h2(
+          "div",
+          { className: "wb-tabs", role: "tablist" },
+          narrow.TAB_KEYS.map(function(key) {
+            var active = tab === key;
+            return h2(
+              "button",
+              {
+                key,
+                type: "button",
+                role: "tab",
+                "aria-selected": active,
+                className: "wb-tab" + (active ? " on" : ""),
+                onClick: function() {
+                  props.onTab(key);
+                }
+              },
+              h2("span", { className: "wba-inline" }, icon(narrow.TAB_ICONS[key], 13), t(narrow.TAB_TITLES[key]))
+            );
+          })
+        ),
+        body
+      );
+    };
+  }
+});
+
+// packages/shell/client/automation/shells/index.cjs
+var require_shells = __commonJS({
+  "packages/shell/client/automation/shells/index.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var PM = require_panel_host();
+    var NarrowShell = require_narrow().NarrowShell;
+    var MidShell = require_mid();
+    var WideShell = require_wide();
+    function shellRoot(h2, variant, children) {
+      return h2("div", { className: "wb-auto wb-root", "data-wb-variant": variant }, children);
+    }
+    function withPanels(props, shell) {
+      var h2 = props.h;
+      return shellRoot(h2, props.variant, h2(PM.PanelHost, {
+        h: h2,
+        React,
+        store: props.panelStore
+      }, [shell]));
+    }
+    function automationNarrow(props) {
+      return withPanels(props, props.h(NarrowShell, props));
+    }
+    function automationCompact(props) {
+      return withPanels(props, props.h(MidShell, props));
+    }
+    function automationWide(props) {
+      var h2 = props.h;
+      var head = typeof props.hostHead === "function" ? props.hostHead(props.t("auto_page_title"), props.t("auto_page_desc")) : null;
+      return shellRoot(h2, props.variant, [
+        head,
+        h2(WideShell, {
+          key: "wide",
+          h: h2,
+          React,
+          api: props.api,
+          lang: props.lang,
+          t: props.t,
+          icon: props.icon,
+          tab: props.tab,
+          onTab: props.onTab,
+          onNavigate: props.onNavigate,
+          wantNew: props.wantNew
+        })
+      ]);
+    }
+    module2.exports = {
+      automationWide,
+      automationCompact,
+      automationNarrow
+    };
+  }
+});
+
+// packages/shell/client/pages/resources/styles.cjs
+var require_styles4 = __commonJS({
+  "packages/shell/client/pages/resources/styles.cjs"(exports2, module2) {
+    "use strict";
+    var SW = require_switch();
+    var NF = require_number_field();
+    var DS = require_dropdown_select();
+    var CSS2 = [
+      // 页面骨架：宿主已给出 .wb-inner.wb-view 这一层，页面只负责纵向排布与滚动槽。
+      // .wb-root 负责底色与 --wb-* token；页面只改内边距与滚动槽（列表/网格自己滚，整页不滚）。
+      ".wbrs-page{display:flex;flex-direction:column;gap:12px;height:100%;min-height:0;padding:16px 20px;overflow:hidden;box-sizing:border-box}",
+      "@media (max-width:760px){.wbrs-page{padding:12px}}",
+      ".wbrs-main{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}",
+      // 工具栏与面包屑
+      ".wbrs-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}",
+      ".wbrs-icon-btn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border:1px solid var(--wb-line);border-radius:8px;background:transparent;color:inherit;cursor:pointer;opacity:.85}",
+      ".wbrs-icon-btn:hover{opacity:1;background:color-mix(in oklab,currentColor 6%,transparent)}",
+      ".wbrs-icon-btn:disabled{opacity:.35;cursor:default;background:transparent}",
+      ".wbrs-crumbs{display:flex;align-items:center;gap:1px;min-width:0;overflow-x:auto;scrollbar-width:none;font-size:12.5px}",
+      ".wbrs-crumb{border:0;background:transparent;color:inherit;padding:4px 6px;border-radius:6px;cursor:pointer;font:inherit;font-size:12.5px;opacity:.72;white-space:nowrap}",
+      ".wbrs-crumb:hover{background:color-mix(in oklab,currentColor 7%,transparent);opacity:1}",
+      ".wbrs-crumb.is-cur{opacity:1;font-weight:600;cursor:default;background:transparent}",
+      ".wbrs-sep{opacity:.35;padding:0 1px}",
+      ".wbrs-search{flex:1 1 200px;min-width:130px;max-width:340px}",
+      ".wbrs-seg{display:inline-flex;border:1px solid var(--wb-line);border-radius:8px;overflow:hidden}",
+      ".wbrs-seg button{display:inline-flex;align-items:center;gap:4px;border:0;background:transparent;color:inherit;padding:6px 9px;font-size:12px;cursor:pointer;opacity:.62}",
+      ".wbrs-seg button:hover{opacity:.85}",
+      ".wbrs-seg button.on{opacity:1;background:color-mix(in oklab,var(--wb-accent,#11a89b) 14%,transparent)}",
+      ".wbrs-grow{flex:1 1 auto}",
+      // 列表视图：表头吸顶、行 hover/选中、窄档收列
+      ".wbrs-list{flex:1;min-height:0;overflow:auto;border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-surface)}",
+      ".wbrs-row-head,.wbrs-row{display:grid;grid-template-columns:minmax(0,1fr) 88px 92px 148px;align-items:center;gap:10px;padding:7px 12px;font-size:13px}",
+      ".wbrs-row-head{position:sticky;top:0;z-index:1;font-size:11.5px;font-weight:600;opacity:.62;background:var(--wb-card,var(--wb-surface));border-bottom:1px solid var(--wb-line)}",
+      ".wbrs-sort{border:0;background:transparent;color:inherit;font:inherit;font-size:11.5px;font-weight:600;cursor:pointer;text-align:left;padding:0;opacity:.8}",
+      ".wbrs-sort:hover{opacity:1}",
+      ".wbrs-sort.sorted{opacity:1;text-decoration:underline;text-underline-offset:3px}",
+      ".wbrs-row{border-bottom:1px solid var(--wb-line);cursor:default;user-select:none}",
+      ".wbrs-row:last-child{border-bottom:0}",
+      ".wbrs-row:hover{background:color-mix(in oklab,currentColor 5%,transparent)}",
+      ".wbrs-row.sel{background:color-mix(in oklab,var(--wb-accent,#11a89b) 13%,transparent)}",
+      ".wbrs-row:focus-visible{outline:2px solid var(--wb-accent,#11a89b);outline-offset:-2px}",
+      ".wbrs-name{display:flex;align-items:center;gap:8px;min-width:0}",
+      ".wbrs-ico{display:inline-flex;flex:none;opacity:.7}",
+      ".wbrs-ico.dir{opacity:.92}",
+      ".wbrs-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbrs-sub{font-size:11px;opacity:.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbrs-dim{font-size:12px;opacity:.62;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+      // 网格视图
+      ".wbrs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;padding:12px;align-content:start;flex:1;min-height:0;overflow:auto}",
+      ".wbrs-tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 10px;border:1px solid transparent;border-radius:10px;background:transparent;color:inherit;font:inherit;cursor:default;text-align:center;min-width:0}",
+      ".wbrs-tile:hover{background:color-mix(in oklab,currentColor 5%,transparent)}",
+      ".wbrs-tile.sel{background:color-mix(in oklab,var(--wb-accent,#11a89b) 13%,transparent);border-color:color-mix(in oklab,var(--wb-accent,#11a89b) 55%,transparent)}",
+      ".wbrs-tile-name{font-size:12.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbrs-tile-meta{font-size:11px;opacity:.55}",
+      // 空态与底部状态条
+      ".wbrs-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:56px 16px;text-align:center;flex:1;justify-content:center;min-height:0}",
+      ".wbrs-empty strong{font-size:15px;font-weight:600}",
+      ".wbrs-empty p{margin:0;font-size:12.5px;opacity:.6;max-width:46ch;line-height:1.6}",
+      ".wbrs-status{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;opacity:.72;padding:0 2px}",
+      // 选择模式：工具栏开关、行/磁贴复选框、底部批量条
+      ".wbrs-sel-toggle{display:inline-flex;align-items:center;gap:5px}",
+      ".wbrs-check{flex:none;width:15px;height:15px;margin:0;accent-color:var(--wb-accent,#11a89b);cursor:pointer}",
+      ".wbrs-tile .wbrs-check{position:absolute;top:8px;left:8px}",
+      ".wbrs-selbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 10px;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-card,var(--wb-surface));font-size:12.5px}",
+      // 「打开方式」对话框
+      ".wbrs-open-list{display:flex;flex-direction:column;gap:6px}",
+      ".wbrs-open-item{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:1px solid var(--wb-line);border-radius:9px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}",
+      ".wbrs-open-item:hover{background:color-mix(in oklab,currentColor 5%,transparent)}",
+      ".wbrs-open-item.on{border-color:color-mix(in oklab,var(--wb-accent,#11a89b) 55%,transparent);background:color-mix(in oklab,var(--wb-accent,#11a89b) 10%,transparent)}",
+      ".wbrs-open-item:disabled{opacity:.55;cursor:default}",
+      ".wbrs-open-radio{flex:none;box-sizing:border-box;width:14px;height:14px;border-radius:50%;border:1px solid var(--wb-line);display:inline-flex;align-items:center;justify-content:center}",
+      ".wbrs-open-item.on .wbrs-open-radio{border-color:var(--wb-accent,#11a89b)}",
+      ".wbrs-open-item.on .wbrs-open-radio::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--wb-accent,#11a89b)}",
+      ".wbrs-open-text{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}",
+      ".wbrs-open-text strong{font-size:13px;font-weight:600}",
+      ".wbrs-open-hint{font-size:11.5px;opacity:.58;line-height:1.5}",
+      ".wbrs-check-row{display:flex;align-items:center;gap:7px;font-size:12.5px;cursor:pointer}",
+      // 右键菜单
+      ".wbrs-menu{position:fixed;z-index:80;min-width:180px;padding:4px;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-card,var(--wb-surface));box-shadow:0 12px 30px color-mix(in oklab,currentColor 16%,transparent)}",
+      ".wbrs-menu-item{display:flex;width:100%;align-items:center;gap:8px;border:0;background:transparent;color:inherit;font:inherit;font-size:12.5px;padding:7px 10px;border-radius:6px;cursor:pointer;text-align:left}",
+      ".wbrs-menu-item:hover{background:color-mix(in oklab,currentColor 8%,transparent)}",
+      ".wbrs-menu-item.danger{color:var(--wb-danger,#e5484d)}",
+      ".wbrs-menu-sep{height:1px;background:var(--wb-line);margin:4px 2px}",
+      ".wbrs-menu-hint{padding:6px 10px;font-size:11.5px;opacity:.55}",
+      // 浮层（共享 overlay.cjs 只给行为，外观在这里）
+      // 遮罩与对话框对齐 packages/addons/lib/staged-dialog.cjs 的观感：muted 半透明 + 模糊，
+      // 对话框自身再用 layer-1 底色压一层，避免主题壁纸透上来发灰。
+      ".wbrs-mask{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:24px;background:color-mix(in oklab,var(--wb-muted,var(--wb-border,currentColor)) 58%,transparent);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}",
+      "@media (max-width:640px){.wbrs-mask{padding:0}}",
+      ".wbrs-dialog{width:min(92vw,440px);max-height:min(92vh,760px);display:flex;flex-direction:column;border:1px solid var(--wb-line);border-radius:12px;background-color:var(--dsw-alias-bg-layer-1,var(--dsw-alias-bg-layer-2,var(--wb-card,transparent)));background-image:linear-gradient(var(--wb-card,transparent),var(--wb-card,transparent));backdrop-filter:blur(12px) saturate(1.04);-webkit-backdrop-filter:blur(12px) saturate(1.04);box-shadow:0 24px 64px color-mix(in oklab,currentColor 18%,transparent),0 2px 8px color-mix(in oklab,currentColor 8%,transparent);overflow:hidden}",
+      ".wbrs-dialog.is-wide{width:min(94vw,720px)}",
+      "@media (max-width:640px){.wbrs-dialog,.wbrs-dialog.is-wide{width:100vw;max-height:100%;height:100%;border-radius:0}}",
+      ".wbrs-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 10px;border-bottom:1px solid var(--wb-line)}",
+      ".wbrs-dialog-title{font-size:14px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbrs-close{border:0;background:transparent;color:inherit;font-size:18px;line-height:1;padding:2px 4px;border-radius:6px;cursor:pointer;opacity:.65}",
+      ".wbrs-close:hover{opacity:1;background:color-mix(in oklab,currentColor 8%,transparent)}",
+      ".wbrs-dialog-body{display:flex;flex-direction:column;gap:10px;padding:14px;overflow:auto;min-height:0;font-size:13px}",
+      ".wbrs-dialog-foot{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;padding:10px 16px;border-top:1px solid var(--wb-line)}",
+      "@media (max-width:640px){.wbrs-dialog-body{padding:12px}.wbrs-dialog-foot{padding:8px 12px}}",
+      // 表单与说明
+      ".wbrs-field{display:flex;flex-direction:column;gap:4px;min-width:0}",
+      ".wbrs-field-label{font-size:11.5px;opacity:.68}",
+      ".wbrs-field-hint{font-size:11px;opacity:.5;line-height:1.5}",
+      ".wbrs-field .wb-input,.wbrs-field input.wb-input{width:100%}",
+      ".wbrs-inline{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}",
+      ".wbrs-stack{display:flex;flex-direction:column;gap:10px;min-width:0}",
+      ".wbrs-path{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--wb-line);border-radius:8px;background:color-mix(in oklab,currentColor 3%,transparent);font-size:12px}",
+      ".wbrs-path code{font-size:12px;overflow-wrap:anywhere;min-width:0}",
+      ".wbrs-quiet{font-size:12px;opacity:.55;line-height:1.6;margin:0}",
+      ".wbrs-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px}",
+      // 导入来源：系统对话框选出来的路径清单
+      ".wbrs-src{display:flex;flex-direction:column;gap:8px;min-width:0}",
+      ".wbrs-src-input{display:none}",
+      ".wbrs-src-list{display:flex;flex-direction:column;gap:4px;margin:0;padding:0;list-style:none;max-height:168px;overflow:auto}",
+      ".wbrs-src-item{display:flex;align-items:center;gap:8px;padding:5px 8px;border:1px solid var(--wb-line);border-radius:8px;background:color-mix(in oklab,currentColor 3%,transparent);min-width:0}",
+      ".wbrs-src-kind{display:inline-flex;align-items:center;flex:none;height:18px;padding:0 7px;border:1px solid var(--wb-line);border-radius:999px;font-size:10.5px;opacity:.7}",
+      ".wbrs-src-path{flex:1 1 auto;min-width:0;padding:0;border:0;background:transparent;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px}",
+      ".wbrs-src-x{flex:none;padding:2px 5px;border:0;border-radius:6px;background:transparent;color:inherit;font-size:15px;line-height:1;cursor:pointer;opacity:.6}",
+      ".wbrs-src-x:hover{opacity:1;background:color-mix(in oklab,currentColor 8%,transparent)}",
+      ".wbrs-src-x:disabled{opacity:.25;cursor:default;background:transparent}",
+      // 回收站页签：批次列表自己滚，页头给出批次/项数/占用汇总
+      ".wbrs-trash-page{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}",
+      ".wbrs-trash-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;opacity:.72;padding:0 2px}",
+      ".wbrs-trash-list{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;overflow:auto}",
+      ".wbrs-trash{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--wb-line);border-radius:9px;flex-wrap:wrap;background:var(--wb-surface)}",
+      ".wbrs-trash-main{display:flex;flex-direction:column;gap:2px;flex:1 1 200px;min-width:0}",
+      ".wbrs-trash-main strong{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbrs-trash-main span{font-size:11.5px;opacity:.55}",
+      // 默认打开方式页签：按后缀列出本机记住的系统应用
+      ".wbrs-prefs-page{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}",
+      ".wbrs-prefs-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;opacity:.72;padding:0 2px}",
+      ".wbrs-prefs-list{display:flex;flex-direction:column;flex:1;min-height:0;overflow:auto;border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-surface)}",
+      ".wbrs-pref-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--wb-line)}",
+      ".wbrs-pref-row:last-child{border-bottom:0}",
+      ".wbrs-pref-ext{flex:none;min-width:84px;font-size:13px;font-weight:600}",
+      ".wbrs-pref-main{display:flex;flex-direction:column;gap:2px;flex:1 1 180px;min-width:0}",
+      ".wbrs-pref-main strong{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbrs-pref-main span{font-size:11.5px;opacity:.55;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbrs-badge{display:inline-flex;align-items:center;padding:1px 7px;border:1px solid var(--wb-line);border-radius:999px;font-size:10.5px;opacity:.75}",
+      ".wbrs-badge.ok{color:var(--wb-ok,#2f9e6e);border-color:color-mix(in oklab,var(--wb-ok,#2f9e6e) 42%,transparent)}",
+      ".wbrs-badge.warn{color:var(--wb-warn,#b7791f);border-color:color-mix(in oklab,var(--wb-warn,#b7791f) 42%,transparent)}",
+      ".wbrs-badge.bad{color:var(--wb-danger,#e5484d);border-color:color-mix(in oklab,var(--wb-danger,#e5484d) 42%,transparent)}",
+      // 同步页
+      ".wbrs-sync{display:flex;flex-direction:column;gap:12px;height:100%;min-height:0}",
+      ".wbrs-kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}",
+      ".wbrs-kpi{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-surface);min-width:0}",
+      ".wbrs-kpi span{font-size:11px;opacity:.6}",
+      ".wbrs-kpi b{font-size:15px;font-weight:600;overflow-wrap:anywhere}",
+      ".wbrs-panel{display:flex;flex-direction:column;gap:10px;padding:12px 14px;border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-surface);min-height:0}",
+      ".wbrs-panel-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
+      ".wbrs-panel-head h3{margin:0;font-size:13px;font-weight:600}",
+      ".wbrs-table-wrap{border:1px solid var(--wb-line);border-radius:10px;overflow:auto;min-height:0}",
+      ".wbrs-table{width:100%;border-collapse:collapse;font-size:12.5px}",
+      ".wbrs-table th{text-align:left;font-size:11.5px;font-weight:600;opacity:.6;padding:6px 8px;border-bottom:1px solid var(--wb-line);white-space:nowrap}",
+      ".wbrs-table td{padding:7px 8px;border-bottom:1px solid var(--wb-line);vertical-align:middle}",
+      ".wbrs-table tr:last-child td{border-bottom:0}",
+      ".wbrs-progress{position:relative;display:inline-block;width:88px;height:6px;border-radius:3px;background:color-mix(in oklab,currentColor 14%,transparent);overflow:hidden;vertical-align:middle}",
+      ".wbrs-progress i{position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--wb-accent,#11a89b)}",
+      ".wbrs-blank{padding:26px 14px;text-align:center;font-size:12.5px;opacity:.6;line-height:1.7}",
+      // 窄档：列表只留名字与状态，工具栏压缩
+      "@media (max-width:640px){.wbrs-row-head,.wbrs-row{grid-template-columns:minmax(0,1fr) 84px}.wbrs-row-head .wbrs-c-size,.wbrs-row-head .wbrs-c-time,.wbrs-row .wbrs-c-size,.wbrs-row .wbrs-c-time{display:none}.wbrs-search{flex-basis:100%;max-width:none}.wbrs-trash-head,.wbrs-prefs-head{font-size:12px}.wbrs-trash .wbrs-inline,.wbrs-pref-row .wbrs-inline{flex:1 1 100%;justify-content:flex-end}}"
+    ].concat(SW.styles || [], NF.styles || [], DS.styles || []).join("\n");
+    module2.exports = { CSS: CSS2 };
+  }
+});
+
+// packages/shell/client/pages/resources/store.cjs
+var require_store = __commonJS({
+  "packages/shell/client/pages/resources/store.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    function useStore(api) {
+      var [state, setState] = React.useState({
+        loading: true,
+        store: null,
+        parentId: "0",
+        trail: [],
+        items: [],
+        total: 0,
+        query: "",
+        selected: {},
+        transfers: [],
+        message: null,
+        error: null
+      });
+      var call = React.useCallback(
+        function(name, args) {
+          return api.call(name, args || {});
+        },
+        [api]
+      );
+      var loadStore = React.useCallback(
+        function() {
+          return call("resources.storeStatus").then(function(store) {
+            setState(function(s) {
+              return Object.assign({}, s, { store, loading: false });
+            });
+            return store;
+          });
+        },
+        [call]
+      );
+      var loadTree = React.useCallback(
+        function(parentId, trail) {
+          return call("resources.tree", { parentId }).then(function(r) {
+            setState(function(s) {
+              return Object.assign({}, s, {
+                parentId,
+                trail: trail || s.trail,
+                items: r.items,
+                total: r.total,
+                loading: false,
+                error: null
+              });
+            });
+            return r;
+          });
+        },
+        [call]
+      );
+      var search = React.useCallback(
+        function(q) {
+          if (!q) return loadTree(state.parentId, state.trail);
+          return call("resources.list", { q, size: 100 }).then(function(r) {
+            setState(function(s) {
+              return Object.assign({}, s, { query: q, items: r.items, total: r.total, loading: false });
+            });
+          });
+        },
+        [call, loadTree, state.parentId, state.trail]
+      );
+      var open = React.useCallback(
+        function(item) {
+          if (item.kind === "dir") {
+            setState(function(s) {
+              return Object.assign({}, s, { trail: s.trail.concat([{ id: item.id, name: item.name }]) });
+            });
+            return loadTree(item.id);
+          }
+          return Promise.resolve();
+        },
+        [loadTree]
+      );
+      var toggle = React.useCallback(function(id) {
+        setState(function(s) {
+          var next = Object.assign({}, s.selected);
+          if (next[id]) delete next[id];
+          else next[id] = true;
+          return Object.assign({}, s, { selected: next });
+        });
+      }, []);
+      var clearSelection = React.useCallback(function() {
+        setState(function(s) {
+          return Object.assign({}, s, { selected: {} });
+        });
+      }, []);
+      var selectedIds = Object.keys(state.selected);
+      var run = React.useCallback(
+        function(name, args, after) {
+          return call(name, args).then(function(r) {
+            if (after) after();
+            return loadTree(state.parentId, state.trail).then(function() {
+              return r;
+            });
+          });
+        },
+        [call, loadTree, state.parentId, state.trail]
+      );
+      var setMessage = React.useCallback(function(message) {
+        setState(function(s) {
+          return Object.assign({}, s, { message, error: null });
+        });
+      }, []);
+      var setError = React.useCallback(function(error) {
+        setState(function(s) {
+          return Object.assign({}, s, { error, message: null });
+        });
+      }, []);
+      return { state, setState, call, loadStore, loadTree, search, open, toggle, clearSelection, selectedIds, run, setMessage, setError };
+    }
+    module2.exports = { useStore };
+  }
+});
+
+// packages/shell/client/pages/resources/format.cjs
+var require_format = __commonJS({
+  "packages/shell/client/pages/resources/format.cjs"(exports2, module2) {
+    "use strict";
+    function bytes(n) {
+      var v = Number(n) || 0;
+      if (v < 1024) return v + " B";
+      var units = ["KB", "MB", "GB", "TB"];
+      var i = -1;
+      do {
+        v /= 1024;
+        i += 1;
+      } while (v >= 1024 && i < units.length - 1);
+      return (v >= 10 ? v.toFixed(0) : v.toFixed(1)) + " " + units[i];
+    }
+    function iconOf(ext) {
+      var e = String(ext || "").toLowerCase();
+      if (/^(png|jpg|jpeg|gif|webp|bmp|svg|heic|avif)$/.test(e)) return "image";
+      if (/^(mp3|wav|flac|aac|m4a|ogg|opus)$/.test(e)) return "audio";
+      if (/^(mp4|mov|mkv|webm|avi)$/.test(e)) return "video";
+      if (/^(zip|7z|rar|gz|tar|bz2|xz)$/.test(e)) return "archive";
+      if (/^(md|txt|json|js|ts|cjs|mjs|py|java|sql|yml|yaml|toml|sh|css|html)$/.test(e)) return "file";
+      return "file";
+    }
+    function time(ts) {
+      if (!ts) return "";
+      var d = new Date(Number(ts));
+      if (Number.isNaN(d.getTime())) return "";
+      var pad = function(n) {
+        return (n < 10 ? "0" : "") + n;
+      };
+      return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+    }
+    module2.exports = { bytes, iconOf, time };
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/folder.mjs
+var folder_exports = {};
+__export(folder_exports, {
+  __iconData: () => __iconData63,
+  default: () => Folder
+});
+var __iconData63, Folder;
+var init_folder = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/folder.mjs"() {
+    init_createLucideIcon();
+    __iconData63 = {
+      name: "folder",
+      size: 24,
+      node: [
+        [
+          "path",
+          {
+            d: "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z",
+            key: "1kt360"
+          }
+        ]
+      ]
+    };
+    __iconData63.node;
+    Folder = createLucideIcon(__iconData63);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/file.mjs
+var file_exports = {};
+__export(file_exports, {
+  __iconData: () => __iconData64,
+  default: () => File
+});
+var __iconData64, File;
+var init_file = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/file.mjs"() {
+    init_createLucideIcon();
+    __iconData64 = {
+      name: "file",
+      size: 24,
+      node: [
+        [
+          "path",
+          {
+            d: "M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z",
+            key: "1oefj6"
+          }
+        ],
+        ["path", { d: "M14 2v5a1 1 0 0 0 1 1h5", key: "wfsgrz" }]
+      ]
+    };
+    __iconData64.node;
+    File = createLucideIcon(__iconData64);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/image.mjs
+var image_exports = {};
+__export(image_exports, {
+  __iconData: () => __iconData65,
+  default: () => Image
+});
+var __iconData65, Image;
+var init_image = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/image.mjs"() {
+    init_createLucideIcon();
+    __iconData65 = {
+      name: "image",
+      size: 24,
+      node: [
+        ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", ry: "2", key: "1m3agn" }],
+        ["circle", { cx: "9", cy: "9", r: "2", key: "af1f0g" }],
+        ["path", { d: "m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21", key: "1xmnt7" }]
+      ]
+    };
+    __iconData65.node;
+    Image = createLucideIcon(__iconData65);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eighth-notes.mjs
+var __iconData66, EighthNotes;
+var init_eighth_notes = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eighth-notes.mjs"() {
+    init_createLucideIcon();
+    __iconData66 = {
+      name: "eighth-notes",
+      size: 24,
+      node: [
+        ["path", { d: "M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19", key: "uy6ho8" }],
+        ["circle", { cx: "18", cy: "16", r: "3", key: "1hluhg" }],
+        ["circle", { cx: "6", cy: "19", r: "3", key: "1kj8tv" }]
+      ],
+      aliases: ["music"]
+    };
+    __iconData66.node;
+    EighthNotes = createLucideIcon(__iconData66);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/music.mjs
+var music_exports = {};
+__export(music_exports, {
+  default: () => EighthNotes
+});
+var init_music = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/music.mjs"() {
+    init_eighth_notes();
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/film.mjs
+var film_exports = {};
+__export(film_exports, {
+  __iconData: () => __iconData67,
+  default: () => Film
+});
+var __iconData67, Film;
+var init_film = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/film.mjs"() {
+    init_createLucideIcon();
+    __iconData67 = {
+      name: "film",
+      size: 24,
+      node: [
+        ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", key: "afitv7" }],
+        ["path", { d: "M7 3v18", key: "bbkbws" }],
+        ["path", { d: "M3 7.5h4", key: "zfgn84" }],
+        ["path", { d: "M3 12h18", key: "1i2n21" }],
+        ["path", { d: "M3 16.5h4", key: "1230mu" }],
+        ["path", { d: "M17 3v18", key: "in4fa5" }],
+        ["path", { d: "M17 7.5h4", key: "myr1c1" }],
+        ["path", { d: "M17 16.5h4", key: "go4c1d" }]
+      ]
+    };
+    __iconData67.node;
+    Film = createLucideIcon(__iconData67);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/archive.mjs
+var archive_exports = {};
+__export(archive_exports, {
+  __iconData: () => __iconData68,
+  default: () => Archive
+});
+var __iconData68, Archive;
+var init_archive = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/archive.mjs"() {
+    init_createLucideIcon();
+    __iconData68 = {
+      name: "archive",
+      size: 24,
+      node: [
+        ["rect", { width: "20", height: "5", x: "2", y: "3", rx: "1", key: "1wp1u1" }],
+        ["path", { d: "M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8", key: "1s80jp" }],
+        ["path", { d: "M10 12h4", key: "a56b0p" }]
+      ]
+    };
+    __iconData68.node;
+    Archive = createLucideIcon(__iconData68);
+  }
+});
+
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/square-check-big.mjs
+var square_check_big_exports = {};
+__export(square_check_big_exports, {
+  __iconData: () => __iconData69,
+  default: () => SquareCheckBig
+});
+var __iconData69, SquareCheckBig;
+var init_square_check_big = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/square-check-big.mjs"() {
+    init_createLucideIcon();
+    __iconData69 = {
+      name: "square-check-big",
+      size: 24,
+      node: [
+        [
+          "path",
+          { d: "M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344", key: "2acyp4" }
+        ],
+        ["path", { d: "m9 11 3 3L22 4", key: "1pflzl" }]
+      ],
+      aliases: ["check-square"]
+    };
+    __iconData69.node;
+    SquareCheckBig = createLucideIcon(__iconData69);
+  }
+});
+
+// packages/shell/client/pages/resources/icons.cjs
+var require_icons3 = __commonJS({
+  "packages/shell/client/pages/resources/icons.cjs"(exports2, module2) {
+    "use strict";
+    var icons = require_icons();
+    var set = icons.create("wbrs", {
+      folder: (init_folder(), __toCommonJS(folder_exports)).default,
+      file: (init_file(), __toCommonJS(file_exports)).default,
+      image: (init_image(), __toCommonJS(image_exports)).default,
+      audio: (init_music(), __toCommonJS(music_exports)).default,
+      video: (init_film(), __toCommonJS(film_exports)).default,
+      archive: (init_archive(), __toCommonJS(archive_exports)).default,
+      sync: (init_refresh_cw(), __toCommonJS(refresh_cw_exports)).default,
+      list: (init_list(), __toCommonJS(list_exports)).default,
+      grid: (init_layout_grid(), __toCommonJS(layout_grid_exports)).default,
+      "chevron-left": (init_chevron_left(), __toCommonJS(chevron_left_exports)).default,
+      select: (init_square_check_big(), __toCommonJS(square_check_big_exports)).default
+    }, { fallback: "file", classNameAppend: true, tabIcon: true });
+    module2.exports = { Icon: set.Icon, ICONS: set.ICONS, tabIcon: set.tabIcon };
+  }
+});
+
+// packages/shell/client/pages/resources/dialog.cjs
+var require_dialog = __commonJS({
+  "packages/shell/client/pages/resources/dialog.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h2 = React.createElement;
+    var createOverlay = require_overlay();
+    var SW = require_switch();
+    var NF = require_number_field();
+    var DS = require_dropdown_select();
+    var Select = DS.Select;
+    var Overlay = createOverlay({
+      maskClass: "wbrs-mask",
+      dialogClass: "wbrs-dialog",
+      dialogClassOf: function(props) {
+        return props.wide ? " is-wide" : "";
+      },
+      header: function(props) {
+        var heading = props.title;
+        return h2(
+          "header",
+          { className: "wbrs-dialog-head" },
+          h2("strong", { className: "wbrs-dialog-title", id: props.titleId || void 0 }, heading),
+          props.onClose && !props.busy ? h2("button", { type: "button", className: "wbrs-close", onClick: props.onClose, "aria-label": "关闭" }, "×") : null
+        );
+      },
+      closeOnEscape: function(props) {
+        return !props.busy;
+      },
+      closeOnMask: function(props) {
+        return !props.busy;
+      }
+    });
+    function Modal(props) {
+      return h2(
+        Overlay,
+        props,
+        h2("div", { className: "wbrs-dialog-body" }, props.children),
+        props.footer ? h2("footer", { className: "wbrs-dialog-foot" }, props.footer) : null
+      );
+    }
+    function Field(props) {
+      return h2(
+        "label",
+        { className: "wbrs-field" },
+        h2("span", { className: "wbrs-field-label" }, props.label),
+        props.children,
+        props.hint ? h2("span", { className: "wbrs-field-hint" }, props.hint) : null
+      );
+    }
+    function TextInput(props) {
+      return h2("input", {
+        className: "wb-input",
+        type: "text",
+        value: props.value,
+        placeholder: props.placeholder || "",
+        onChange: function(e) {
+          props.onChange(e.target.value);
+        },
+        onKeyDown: props.onEnter ? function(e) {
+          if (e.key === "Enter") props.onEnter();
+        } : void 0
+      });
+    }
+    function SelectInput(props) {
+      return h2(Select, {
+        value: props.value,
+        options: props.options || [],
+        onChange: function(e) {
+          props.onChange(e.target.value);
+        }
+      });
+    }
+    function Toggle(props) {
+      return h2(SW.Switch, {
+        h: h2,
+        checked: !!props.checked,
+        disabled: !!props.disabled,
+        label: props.label,
+        onChange: function(next) {
+          props.onChange(next);
+        }
+      });
+    }
+    function NumberInput(props) {
+      return h2(NF.NumberField, {
+        h: h2,
+        lang: props.lang === "en" ? "en" : "zh",
+        value: props.value,
+        min: props.min,
+        max: props.max,
+        integer: true,
+        unit: props.unit,
+        onCommit: function(next) {
+          props.onChange(next);
+        }
+      });
+    }
+    module2.exports = {
+      Modal,
+      Field,
+      TextInput,
+      SelectInput,
+      Toggle,
+      NumberInput,
+      componentStyles: [].concat(SW.styles || [], NF.styles || [], DS.styles || [])
+    };
+  }
+});
+
+// packages/shell/client/parts/source-picker.cjs
+var require_source_picker = __commonJS({
+  "packages/shell/client/parts/source-picker.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h2 = React.createElement;
+    var Disclosure = require_disclosure().createDisclosure(React).Disclosure;
+    var NO_BRIDGE_TIP = "当前窗口拿不到本机路径（不是在桌面端打开的），只能直接填写绝对路径；目录会按原层级放进来。";
+    function hostPathBridge() {
+      var bridge = typeof window === "undefined" ? null : window.__DSH_HOST_PATHS__;
+      return bridge && typeof bridge.pathFor === "function" ? bridge : null;
+    }
+    function directoryBridge() {
+      var bridge = typeof window === "undefined" ? null : window.__DSH_DIRECTORY_PICKER__;
+      return bridge && typeof bridge.pick === "function" ? bridge : null;
+    }
+    function hasHostPaths() {
+      return hostPathBridge() !== null;
+    }
+    function canPickDirectory() {
+      return directoryBridge() !== null;
+    }
+    function hostPathOf(file) {
+      var bridge = hostPathBridge();
+      if (bridge === null) return "";
+      try {
+        return String(bridge.pathFor(file) || "");
+      } catch (e) {
+        return "";
+      }
+    }
+    function parentOf(pathText) {
+      var text = String(pathText || "");
+      var cut = Math.max(text.lastIndexOf("/"), text.lastIndexOf("\\"));
+      return cut > 0 ? text.slice(0, cut) : "";
+    }
+    function errorText(e, fallback) {
+      return e && e.message || fallback;
+    }
+    function mergeSources(current, incoming) {
+      var seen = {};
+      var next = [];
+      (current || []).forEach(function(item) {
+        if (!item || !item.path || seen[item.path]) return;
+        seen[item.path] = true;
+        next.push({ path: item.path, kind: item.kind === "dir" ? "dir" : "file" });
+      });
+      (incoming || []).forEach(function(item) {
+        if (!item || !item.path || seen[item.path]) return;
+        seen[item.path] = true;
+        next.push({ path: item.path, kind: item.kind === "dir" ? "dir" : "file" });
+      });
+      return next;
+    }
+    function pickDirectoryPath() {
+      var bridge = directoryBridge();
+      if (bridge === null) return Promise.resolve(null);
+      return Promise.resolve(bridge.pick()).then(function(path) {
+        return String(path || "").trim() || null;
+      });
+    }
+    function SourcePicker(props) {
+      var sources = props.sources || [];
+      var disabled = !!props.disabled;
+      var filesRef = React.useRef(null);
+      var dirsRef = React.useRef(null);
+      var noteState = React.useState(null);
+      var note = noteState[0];
+      var setNote = noteState[1];
+      function add(list) {
+        setNote(null);
+        if (props.onChange) props.onChange(mergeSources(sources, list));
+      }
+      function remove(pathText) {
+        setNote(null);
+        if (!props.onChange) return;
+        props.onChange(
+          sources.filter(function(item) {
+            return item.path !== pathText;
+          })
+        );
+      }
+      function openInput(ref) {
+        if (!ref.current) return;
+        ref.current.value = "";
+        ref.current.click();
+      }
+      function pickFiles() {
+        setNote(null);
+        openInput(filesRef);
+      }
+      function pickDirectory() {
+        setNote(null);
+        if (canPickDirectory()) {
+          pickDirectoryPath().then(function(pathText) {
+            if (pathText) add([{ path: pathText, kind: "dir" }]);
+          }).catch(function(e) {
+            setNote(errorText(e, "打不开系统目录对话框"));
+          });
+          return;
+        }
+        openInput(dirsRef);
+      }
+      function onFilesChange(e) {
+        var input = e.currentTarget || e.target;
+        var files = input && input.files ? Array.prototype.slice.call(input.files) : [];
+        if (input) input.value = "";
+        var picked = [];
+        files.forEach(function(file) {
+          var pathText = hostPathOf(file);
+          if (pathText) picked.push({ path: pathText, kind: "file" });
+        });
+        if (!picked.length) {
+          setNote("系统没有返回本机路径，换个方式再试，或在下面直接填路径。");
+          return;
+        }
+        add(picked);
+      }
+      function onDirsChange(e) {
+        var input = e.currentTarget || e.target;
+        var files = input && input.files ? Array.prototype.slice.call(input.files) : [];
+        if (input) input.value = "";
+        if (!files.length) {
+          setNote("这个目录里没有可读文件，系统就拿不到它的路径；请在下面直接填目录路径。");
+          return;
+        }
+        var first = files[0];
+        var pathText = hostPathOf(first);
+        var rel = String(first && first.webkitRelativePath || "");
+        var dir = rel && pathText.length > rel.length ? pathText.slice(0, pathText.length - rel.length - 1) : parentOf(pathText);
+        if (!dir) {
+          setNote("系统没有返回本机路径，请在下面直接填目录路径。");
+          return;
+        }
+        add([{ path: dir, kind: "dir" }]);
+      }
+      if (!hasHostPaths()) {
+        return h2("div", { className: "wbrs-src" }, h2("p", { className: "wbrs-quiet" }, NO_BRIDGE_TIP), props.manual || null);
+      }
+      return h2(
+        "div",
+        { className: "wbrs-src" },
+        h2(
+          "div",
+          { className: "wbrs-inline" },
+          h2("button", { type: "button", className: "wb-btn", disabled, onClick: pickFiles }, "选择文件…"),
+          h2("button", { type: "button", className: "wb-btn ghost", disabled, onClick: pickDirectory }, "选择目录…")
+        ),
+        h2("input", {
+          ref: filesRef,
+          className: "wbrs-src-input",
+          type: "file",
+          multiple: true,
+          tabIndex: -1,
+          "aria-hidden": "true",
+          onChange: onFilesChange
+        }),
+        canPickDirectory() ? null : h2("input", {
+          ref: dirsRef,
+          className: "wbrs-src-input",
+          type: "file",
+          multiple: true,
+          webkitdirectory: "",
+          directory: "",
+          tabIndex: -1,
+          "aria-hidden": "true",
+          onChange: onDirsChange
+        }),
+        sources.length ? h2(
+          "ul",
+          { className: "wbrs-src-list" },
+          sources.map(function(item) {
+            return h2(
+              "li",
+              { key: item.path, className: "wbrs-src-item" },
+              h2("span", { className: "wbrs-src-kind" }, item.kind === "dir" ? "目录" : "文件"),
+              h2("code", { className: "wbrs-src-path", title: item.path }, item.path),
+              h2(
+                "button",
+                {
+                  type: "button",
+                  className: "wbrs-src-x",
+                  disabled,
+                  "aria-label": "移除",
+                  onClick: function() {
+                    remove(item.path);
+                  }
+                },
+                "×"
+              )
+            );
+          })
+        ) : h2("p", { className: "wbrs-quiet" }, "还没选：点上面的按钮从系统文件管理器里挑，文件和目录可以分几次加。"),
+        note ? h2("p", { className: "wb-err" }, note) : null,
+        props.manual ? h2(Disclosure, { title: "直接填路径", meta: "可选" }, props.manual) : null
+      );
+    }
+    module2.exports = {
+      SourcePicker,
+      hasHostPaths,
+      canPickDirectory,
+      pickDirectoryPath
+    };
+  }
+});
+
+// packages/shell/client/pages/resources/dialogs.cjs
+var require_dialogs = __commonJS({
+  "packages/shell/client/pages/resources/dialogs.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h2 = React.createElement;
+    var D = require_dialog();
+    var Picker = require_source_picker();
+    var ConfigPane = require_config_pane();
+    var LOCALE2 = require_locale2();
+    function translator(lang) {
+      var dict = LOCALE2[lang] || LOCALE2.zh || {};
+      return function(key) {
+        return dict[key] || key;
+      };
+    }
+    function errorText(e) {
+      return e && e.message || "操作失败";
+    }
+    function ImportDialog(props) {
+      var api = props.api;
+      var pickerState = React.useState([]);
+      var sources = pickerState[0];
+      var setSources = pickerState[1];
+      var typedState = React.useState("");
+      var typed = typedState[0];
+      var setTyped = typedState[1];
+      var modeState = React.useState("copy");
+      var mode = modeState[0];
+      var setMode = modeState[1];
+      var busyState = React.useState(false);
+      var busy = busyState[0];
+      var setBusy = busyState[1];
+      var progressState = React.useState(null);
+      var progress = progressState[0];
+      var setProgress = progressState[1];
+      var errorState = React.useState(null);
+      var error = errorState[0];
+      var setError = errorState[1];
+      var resultState = React.useState(null);
+      var result = resultState[0];
+      var setResult = resultState[1];
+      var desktop = Picker.hasHostPaths();
+      function submit() {
+        var list = sources.slice();
+        var manual = typed.trim();
+        if (manual) list.push({ path: manual, kind: "file" });
+        if (!list.length) {
+          setError(desktop ? "请先选择要导入的文件或目录" : "请填写要纳管的绝对路径");
+          return;
+        }
+        setBusy(true);
+        setError(null);
+        setProgress({ at: 0, total: list.length });
+        var summary = { state: "done", ok: 0, skipped: 0, failed: 0, errors: [] };
+        var step = Promise.resolve();
+        list.forEach(function(item, index) {
+          step = step.then(function() {
+            return api.call("resources.import", {
+              sourcePath: item.path,
+              mode,
+              targetDirId: props.targetDirId || "0",
+              createDirs: true
+            }).then(function(r) {
+              summary.failed += Number(r && r.failed || 0);
+              if (r && r.state === "skip") summary.skipped += 1;
+              else if (r && typeof r.files === "number")
+                summary.ok += Math.max(0, r.files - Number(r.failed || 0));
+              else if (r && r.resourceId) summary.ok += 1;
+              if (r && r.error) summary.errors.push({ path: item.path, message: String(r.error) });
+            }).catch(function(e) {
+              summary.failed += 1;
+              summary.errors.push({ path: item.path, message: errorText(e) });
+            }).then(function() {
+              setProgress({ at: index + 1, total: list.length });
+            });
+          });
+        });
+        step.then(function() {
+          if (summary.failed > 0) summary.state = "partial";
+          setProgress(null);
+          setResult(summary);
+          if (props.onDone) props.onDone(summary);
+          setBusy(false);
+        });
+      }
+      if (result) {
+        var tally = "新入库 " + String(result.ok || 0) + " 项";
+        if (result.skipped) tally += "，跳过 " + String(result.skipped) + " 项";
+        tally += "，失败 " + String(result.failed || 0) + " 项。";
+        return h2(
+          D.Modal,
+          {
+            title: "导入结果",
+            onClose: props.onClose,
+            footer: h2("button", { type: "button", className: "wb-btn", onClick: props.onClose }, "知道了")
+          },
+          result.state === "done" ? "导入完成。" : "导入结束，但有失败项。",
+          h2("p", { className: "wbrs-quiet" }, tally),
+          result.errors && result.errors.length ? h2(
+            "ul",
+            { className: "wbrs-src-list" },
+            result.errors.map(function(item, index) {
+              return h2(
+                "li",
+                { key: item.path + ":" + index, className: "wbrs-src-item" },
+                h2("code", { className: "wbrs-src-path", title: item.path }, item.path),
+                h2("span", { className: "wb-err" }, item.message)
+              );
+            })
+          ) : null
+        );
+      }
+      return h2(
+        D.Modal,
+        {
+          title: "导入资源",
+          busy,
+          onClose: props.onClose,
+          footer: h2(
+            React.Fragment,
+            null,
+            h2("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose, disabled: busy }, "取消"),
+            h2(
+              "button",
+              { type: "button", className: "wb-btn", onClick: submit, disabled: busy },
+              busy ? progress && progress.total > 1 ? "导入中 " + progress.at + "/" + progress.total + "…" : "导入中…" : "开始导入"
+            )
+          )
+        },
+        h2(
+          D.Field,
+          {
+            label: "要导入的文件或目录",
+            // 浏览器窗口里选择器自己会说明「拿不到本机路径」，这里不再重复一句灰字。
+            hint: desktop ? "点按钮会拉起系统自带的文件对话框；文件与目录可以分几次加，目录按原层级放进来。" : null
+          },
+          h2(Picker.SourcePicker, {
+            sources,
+            disabled: busy,
+            onChange: setSources,
+            manual: h2(D.TextInput, { value: typed, onChange: setTyped, placeholder: "/Users/me/Downloads/photo.jpg", onEnter: submit })
+          })
+        ),
+        h2(
+          D.Field,
+          { label: "纳管方式", hint: "迁移会删除源文件；复制保留源文件" },
+          h2(D.SelectInput, {
+            value: mode,
+            onChange: setMode,
+            options: [
+              { value: "copy", label: "复制（保留源）" },
+              { value: "move", label: "迁移（源消失）" }
+            ]
+          })
+        ),
+        h2("p", { className: "wbrs-quiet" }, "放入：" + (props.targetLabel || "库根")),
+        error ? h2("p", { className: "wb-err" }, error) : null
+      );
+    }
+    function NameDialog(props) {
+      var valueState = React.useState(props.initial || "");
+      var value = valueState[0];
+      var setValue = valueState[1];
+      var busyState = React.useState(false);
+      var busy = busyState[0];
+      var setBusy = busyState[1];
+      var errorState = React.useState(null);
+      var error = errorState[0];
+      var setError = errorState[1];
+      function submit() {
+        var name = value.trim();
+        if (!name) {
+          setError("名字不能为空");
+          return;
+        }
+        setBusy(true);
+        setError(null);
+        var args = props.mode === "mkdir" ? { parentId: props.parentId || "0", name } : { id: props.id, name };
+        var action = props.mode === "mkdir" ? "resources.mkdir" : "resources.rename";
+        props.api.call(action, args).then(function(r) {
+          if (props.onDone) props.onDone(r);
+          props.onClose();
+        }).catch(function(e) {
+          setError(errorText(e));
+        }).then(function() {
+          setBusy(false);
+        });
+      }
+      return h2(
+        D.Modal,
+        {
+          title: props.mode === "mkdir" ? "新建目录" : "重命名",
+          busy,
+          onClose: props.onClose,
+          footer: h2(
+            React.Fragment,
+            null,
+            h2("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose, disabled: busy }, "取消"),
+            h2("button", { type: "button", className: "wb-btn", onClick: submit, disabled: busy }, busy ? "保存中…" : "保存")
+          )
+        },
+        h2(D.Field, { label: "名字" }, h2(D.TextInput, { value, onChange: setValue, placeholder: "新名字", onEnter: submit })),
+        error ? h2("p", { className: "wb-err" }, error) : null
+      );
+    }
+    function MoveDialog(props) {
+      var pathState = React.useState("/");
+      var path = pathState[0];
+      var setPath = pathState[1];
+      var busyState = React.useState(false);
+      var busy = busyState[0];
+      var setBusy = busyState[1];
+      var errorState = React.useState(null);
+      var error = errorState[0];
+      var setError = errorState[1];
+      function submit() {
+        setBusy(true);
+        setError(null);
+        var target = path.trim();
+        props.api.call("resources.move", {
+          ids: props.ids || [props.id],
+          targetDirPath: target === "/" || target === "" ? "" : target
+        }).then(function(r) {
+          if (props.onDone) props.onDone(r);
+          props.onClose();
+        }).catch(function(e) {
+          setError(errorText(e));
+        }).then(function() {
+          setBusy(false);
+        });
+      }
+      return h2(
+        D.Modal,
+        {
+          title: "移动到目录",
+          busy,
+          onClose: props.onClose,
+          footer: h2(
+            React.Fragment,
+            null,
+            h2("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose, disabled: busy }, "取消"),
+            h2("button", { type: "button", className: "wb-btn", onClick: submit, disabled: busy }, busy ? "移动中…" : "移动")
+          )
+        },
+        h2(D.Field, { label: "目标目录", hint: "库内路径，例如 /照片/2026；留空或 / 表示根目录" }, h2(D.TextInput, { value: path, onChange: setPath, placeholder: "/", onEnter: submit })),
+        error ? h2("p", { className: "wb-err" }, error) : null
+      );
+    }
+    function ConfirmDialog(props) {
+      var busyState = React.useState(false);
+      var busy = busyState[0];
+      var setBusy = busyState[1];
+      var errorState = React.useState(null);
+      var error = errorState[0];
+      var setError = errorState[1];
+      function submit() {
+        setBusy(true);
+        setError(null);
+        props.api.call(props.action, props.args || {}).then(function(r) {
+          if (props.onDone) props.onDone(r);
+          props.onClose();
+        }).catch(function(e) {
+          setError(errorText(e));
+        }).then(function() {
+          setBusy(false);
+        });
+      }
+      return h2(
+        D.Modal,
+        {
+          title: props.title,
+          busy,
+          onClose: props.onClose,
+          footer: h2(
+            React.Fragment,
+            null,
+            h2("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose, disabled: busy }, "取消"),
+            h2("button", { type: "button", className: "wb-btn" + (props.danger === false ? "" : " danger"), onClick: submit, disabled: busy }, busy ? "处理中…" : props.confirmText || "确定")
+          )
+        },
+        h2("p", { className: "wbrs-quiet" }, props.message),
+        error ? h2("p", { className: "wb-err" }, error) : null
+      );
+    }
+    function SettingsDialog(props) {
+      var api = props.api;
+      var t = translator(props.lang);
+      var configState = React.useState(null);
+      var config = configState[0];
+      var setConfig = configState[1];
+      var errorState = React.useState(null);
+      var error = errorState[0];
+      var setError = errorState[1];
+      var busyState = React.useState(false);
+      var busy = busyState[0];
+      var setBusy = busyState[1];
+      var savingState = React.useState(false);
+      var saving = savingState[0];
+      var setSaving = savingState[1];
+      var rootState = React.useState(null);
+      var root = rootState[0];
+      var setRoot = rootState[1];
+      var changingState = React.useState(false);
+      var changing = changingState[0];
+      var setChanging = changingState[1];
+      var newPathState = React.useState("");
+      var newPath = newPathState[0];
+      var setNewPath = newPathState[1];
+      var movingState = React.useState(null);
+      var moving = movingState[0];
+      var setMoving = movingState[1];
+      function loadConfig() {
+        return api.call("wb.configGet", {}).then(function(r) {
+          setConfig(r || null);
+        });
+      }
+      React.useEffect(function() {
+        loadConfig().catch(function(e) {
+          setError(errorText(e));
+        });
+        api.call("resources.storeStatus", {}).then(function(r) {
+          setRoot({ path: r.rootPath, auto: !!r.auto, state: r.state });
+        }).catch(function(e) {
+          setError(errorText(e));
+        });
+        var off = null;
+        if (typeof api.on === "function") {
+          off = api.on("resources.op", function(ev) {
+            if (ev && ev.op === "relocate" && ev.state === "running") setMoving({ done: ev.done || 0, total: ev.total || 0 });
+          });
+        }
+        return function() {
+          if (typeof off === "function") off();
+        };
+      }, []);
+      function startRelocate() {
+        var target = String(newPath || "").trim();
+        if (!target) return;
+        setError(null);
+        setBusy(true);
+        setMoving({ done: 0, total: 0 });
+        api.call("resources.storeRelocate", { targetPath: target }).then(function(r) {
+          setRoot({ path: r.target, auto: false, state: "ready" });
+          setMoving(null);
+          setChanging(false);
+          setNewPath("");
+          if (props.onDone) props.onDone();
+        }).catch(function(e) {
+          setMoving(null);
+          setError(errorText(e));
+        }).then(function() {
+          setBusy(false);
+        });
+      }
+      function saveValue(id, value) {
+        var patch = {};
+        patch[id] = value;
+        setSaving(true);
+        setError(null);
+        return api.call("wb.configSet", { values: patch }).then(loadConfig).catch(function(e) {
+          setError(errorText(e));
+        }).then(function() {
+          setSaving(false);
+        });
+      }
+      function resetValue(id) {
+        setSaving(true);
+        setError(null);
+        return api.call("wb.configReset", { ids: [id] }).then(loadConfig).catch(function(e) {
+          setError(errorText(e));
+        }).then(function() {
+          setSaving(false);
+        });
+      }
+      var groups = (config && Array.isArray(config.groups) ? config.groups : []).filter(function(group) {
+        return group.view === "store";
+      }).map(function(group) {
+        return { key: group.id, title: group.label };
+      });
+      var storeKeys = groups.map(function(group) {
+        return group.key;
+      });
+      var items = (config && Array.isArray(config.items) ? config.items : []).filter(function(item) {
+        return storeKeys.indexOf(item.group) >= 0;
+      });
+      var pane = config ? h2(ConfigPane.ConfigGroupedPane, {
+        groups,
+        items,
+        values: config.values || {},
+        overrides: config.overrides || {},
+        busy: saving,
+        disabled: busy,
+        lang: props.lang,
+        t,
+        looseTitle: "其他",
+        onSave: saveValue,
+        onReset: resetValue,
+        copy: {
+          groups: "库配置",
+          crumbLabel: "配置层级",
+          metaFormat: "{n} 项",
+          empty: "该分组没有配置项。"
+        }
+      }) : h2("p", { className: "wbrs-quiet" }, "读取中…");
+      return h2(
+        D.Modal,
+        {
+          title: "资源库设置",
+          wide: true,
+          busy: busy || saving,
+          onClose: props.onClose,
+          footer: h2("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose, disabled: busy }, "关闭")
+        },
+        error ? h2("p", { className: "wb-err" }, error) : null,
+        h2(
+          D.Field,
+          { label: "对象库根路径", hint: "程序默认放在 ~/.dsh/workbench/resources，一般不用改。更改会把本机对象迁移过去，旧目录保留、可自行删除。" },
+          h2(
+            "div",
+            { className: "wbrs-path" },
+            h2("code", null, root ? root.path : "读取中…"),
+            root && root.auto ? h2("span", { className: "wbrs-badge" }, "自动") : null,
+            h2("span", { className: "wbrs-grow" }),
+            changing ? null : h2("button", { type: "button", className: "wb-btn ghost", disabled: busy, onClick: function() {
+              setChanging(true);
+              setNewPath(root ? root.path : "");
+            } }, "更改位置…")
+          ),
+          changing ? h2(
+            "div",
+            { className: "wbrs-stack" },
+            h2(D.TextInput, { value: newPath, onChange: setNewPath, placeholder: "/Volumes/NAS/resources" }),
+            h2(
+              "div",
+              { className: "wbrs-inline" },
+              Picker.canPickDirectory() ? h2(
+                "button",
+                {
+                  type: "button",
+                  className: "wb-btn ghost",
+                  disabled: busy,
+                  onClick: function() {
+                    Picker.pickDirectoryPath().then(function(pathText) {
+                      if (pathText) setNewPath(pathText);
+                    }).catch(function(e) {
+                      setError(errorText(e));
+                    });
+                  }
+                },
+                "选择目录…"
+              ) : null,
+              h2("span", { className: "wbrs-grow" }),
+              h2("button", { type: "button", className: "wb-btn ghost", disabled: busy, onClick: function() {
+                setChanging(false);
+                setNewPath("");
+                setError(null);
+              } }, "取消更改"),
+              h2("button", { type: "button", className: "wb-btn", disabled: busy || !String(newPath || "").trim(), onClick: startRelocate }, busy ? "迁移中…" : "迁移到新位置")
+            ),
+            moving ? h2("p", { className: "wbrs-quiet" }, "已复制 " + moving.done + " / " + (moving.total || moving.done) + " 个对象…") : h2("p", { className: "wbrs-quiet" }, "迁移成功后才切换配置；中断后可重跑，已复制且大小一致的会跳过。")
+          ) : null
+        ),
+        pane,
+        h2("p", { className: "wbrs-quiet" }, "容量与传输设置改完立即保存；这些设置只作用于本机，元数据始终随账号对账。")
+      );
+    }
+    module2.exports = {
+      ImportDialog,
+      NameDialog,
+      MoveDialog,
+      ConfirmDialog,
+      SettingsDialog
+    };
+  }
+});
+
+// packages/shell/client/pages/resources/openwith.cjs
+var require_openwith = __commonJS({
+  "packages/shell/client/pages/resources/openwith.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h2 = React.createElement;
+    var D = require_dialog();
+    var pickTitle2 = require_title_text().pickTitle;
+    function normExt(ext) {
+      return String(ext || "").toLowerCase().replace(/^\.+/, "");
+    }
+    function extLabel(ext) {
+      return ext ? "后缀 ." + ext + " 的文件" : "没有扩展名的文件";
+    }
+    function OpenWithDialog(props) {
+      var item = props.item || {};
+      var apps = props.apps || [];
+      var loading = !!props.loading;
+      var error = props.error || "";
+      var currentDefault = props.currentDefault || null;
+      var currentId = currentDefault ? currentDefault.id : "";
+      var ext = normExt(item.ext);
+      var selectedState = React.useState(currentId);
+      var selected = selectedState[0];
+      var setSelected = selectedState[1];
+      var rememberState = React.useState(false);
+      var remember = rememberState[0];
+      var setRemember = rememberState[1];
+      var busyState = React.useState(false);
+      var busy = busyState[0];
+      var setBusy = busyState[1];
+      var localErrorState = React.useState(null);
+      var localError = localErrorState[0];
+      var setLocalError = localErrorState[1];
+      var clearingState = React.useState(false);
+      var clearing = clearingState[0];
+      var setClearing = clearingState[1];
+      React.useEffect(
+        function() {
+          setSelected(function(prev) {
+            if (prev && apps.some(function(a) {
+              return a.id === prev;
+            })) return prev;
+            if (currentId && apps.some(function(a) {
+              return a.id === currentId;
+            })) return currentId;
+            return apps.length ? apps[0].id : "";
+          });
+        },
+        [currentId, apps]
+      );
+      var active = apps.filter(function(a) {
+        return a.id === selected;
+      })[0] || null;
+      function submit() {
+        if (busy || loading || !selected || !active) return;
+        setBusy(true);
+        setLocalError(null);
+        Promise.resolve().then(function() {
+          return props.onOpen(selected, remember);
+        }).then(function() {
+          props.onClose();
+        }).catch(function(e) {
+          setBusy(false);
+          setLocalError(e && e.message || "打开失败");
+        });
+      }
+      function clearDefault() {
+        if (clearing || !props.onClearDefault) return;
+        setClearing(true);
+        setLocalError(null);
+        Promise.resolve().then(function() {
+          return props.onClearDefault();
+        }).catch(function(e) {
+          setLocalError(e && e.message || "清除失败");
+        }).then(function() {
+          setClearing(false);
+        });
+      }
+      var confirmLabel = props.confirmLabel || "打开";
+      var footer = h2(
+        React.Fragment,
+        null,
+        h2("button", { type: "button", className: "wb-btn ghost", disabled: busy, onClick: props.onClose }, "取消"),
+        h2(
+          "button",
+          { type: "button", className: "wb-btn", disabled: busy || loading || !active, onClick: submit },
+          busy ? confirmLabel + "中…" : confirmLabel
+        )
+      );
+      var shownError = localError || error;
+      var title = pickTitle2(props.title, "zh") || "打开方式 · " + (item.name || "");
+      return h2(
+        D.Modal,
+        { title, onClose: props.onClose, busy, footer },
+        h2(
+          "div",
+          { className: "wbrs-stack" },
+          h2("div", { className: "wbrs-quiet" }, props.hint || (ext ? "选择用哪个应用打开 ." + ext + " 文件" : "选择用哪个应用打开没有扩展名的文件")),
+          loading ? h2("div", { className: "wbrs-blank" }, "正在读取系统里可用的应用…") : apps.length ? h2(
+            "div",
+            { className: "wbrs-open-list", role: "radiogroup", "aria-label": "打开方式" },
+            apps.map(function(app) {
+              var on = selected === app.id;
+              var isDefault = currentId && currentId === app.id;
+              return h2(
+                "button",
+                {
+                  key: app.id,
+                  type: "button",
+                  role: "radio",
+                  "aria-checked": on,
+                  className: "wbrs-open-item" + (on ? " on" : ""),
+                  disabled: busy,
+                  title: app.path || app.name,
+                  onClick: function() {
+                    setSelected(app.id);
+                  }
+                },
+                h2("span", { className: "wbrs-open-radio", "aria-hidden": "true" }),
+                h2(
+                  "span",
+                  { className: "wbrs-open-text" },
+                  h2("strong", null, app.name),
+                  app.path ? h2("span", { className: "wbrs-open-hint" }, app.path) : null
+                ),
+                isDefault ? h2("span", { className: "wbrs-badge ok" }, "默认") : null
+              );
+            })
+          ) : h2("div", { className: "wbrs-blank" }, shownError || "系统里没有找到可打开这种文件的应用。"),
+          loading || apps.length ? null : props.onReload ? h2(
+            "div",
+            { className: "wbrs-inline" },
+            h2("button", { type: "button", className: "wb-btn ghost", disabled: busy, onClick: props.onReload }, "重新读取")
+          ) : null,
+          loading ? null : shownError && apps.length ? h2("div", { className: "wb-err" }, shownError) : null,
+          apps.length && !props.hideRemember ? h2(
+            "label",
+            { className: "wbrs-check-row" },
+            h2("input", {
+              type: "checkbox",
+              checked: remember,
+              disabled: busy || selected === currentId,
+              onChange: function(e) {
+                setRemember(e.target.checked);
+              }
+            }),
+            h2("span", null, "以后都用这种方式打开" + extLabel(ext))
+          ) : null,
+          currentDefault ? h2(
+            "div",
+            { className: "wbrs-inline" },
+            h2("span", { className: "wbrs-quiet" }, "当前默认：" + currentDefault.name),
+            h2(
+              "button",
+              { type: "button", className: "wb-btn ghost", disabled: busy || clearing, onClick: clearDefault },
+              clearing ? "清除中…" : "清除默认"
+            )
+          ) : null
+        )
+      );
+    }
+    module2.exports = { OpenWithDialog, normExt };
+  }
+});
+
+// packages/shell/client/pages/resources/wide.cjs
+var require_wide2 = __commonJS({
+  "packages/shell/client/pages/resources/wide.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h2 = React.createElement;
+    var useStore = require_store().useStore;
+    var fmt = require_format();
+    var Icon2 = require_icons3().Icon;
+    var dialogs = require_dialogs();
+    var OpenWith = require_openwith();
+    function badgeOf(item) {
+      if (item.kind === "dir") return null;
+      if (item.blobState === "local") return { tone: "ok", text: "已同步" };
+      if (item.blobState === "corrupt") return { tone: "bad", text: "损坏" };
+      if (item.blobState === "missing") return { tone: "warn", text: "缺失" };
+      return { tone: "", text: "仅元数据" };
+    }
+    function Pill(props) {
+      var b = props.badge;
+      if (!b) return null;
+      var tip = props.hint || "";
+      return h2("span", { className: "wb-badge wbrs-badge" + (b.tone ? " " + b.tone : ""), title: tip }, b.text);
+    }
+    function when(ts) {
+      if (!ts) return "";
+      var d = new Date(ts);
+      if (isNaN(d.getTime())) return "";
+      var pad = function(n) {
+        return n < 10 ? "0" + n : String(n);
+      };
+      return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+    }
+    function iconOf(item) {
+      return item.kind === "dir" ? "folder" : fmt.iconOf(item.ext);
+    }
+    function sortItems(items, sort) {
+      var list = items.slice();
+      var key = sort.key;
+      var dir = sort.dir === "desc" ? -1 : 1;
+      list.sort(function(a, b) {
+        if (a.kind === "dir" !== (b.kind === "dir")) return a.kind === "dir" ? -1 : 1;
+        var av = key === "name" ? String(a.name || "").toLowerCase() : key === "size" ? Number(a.size) || 0 : Number(a.updatedAt) || 0;
+        var bv = key === "name" ? String(b.name || "").toLowerCase() : key === "size" ? Number(b.size) || 0 : Number(b.updatedAt) || 0;
+        if (av < bv) return -1 * dir;
+        if (av > bv) return 1 * dir;
+        return 0;
+      });
+      return list;
+    }
+    function FilesView(props) {
+      var store = useStore(props.api);
+      var state = store.state;
+      var dialogState = React.useState(null);
+      var dialog = dialogState[0];
+      var setDialog = dialogState[1];
+      var settingsState = React.useState(false);
+      var showSettings = settingsState[0];
+      var setShowSettings = settingsState[1];
+      var viewState = React.useState(function() {
+        try {
+          return window.localStorage.getItem("wbrs-view") === "grid" ? "grid" : "list";
+        } catch (e) {
+          return "list";
+        }
+      });
+      var viewMode = viewState[0];
+      var setViewMode = viewState[1];
+      var sortState = React.useState({ key: "name", dir: "asc" });
+      var sort = sortState[0];
+      var setSort = sortState[1];
+      var menuState = React.useState(null);
+      var menu = menuState[0];
+      var setMenu = menuState[1];
+      var selModeState = React.useState(false);
+      var selectionMode = selModeState[0];
+      var setSelectionMode = selModeState[1];
+      var openWithState = React.useState(null);
+      var openWith = openWithState[0];
+      var setOpenWith = openWithState[1];
+      var openOptsState = React.useState({ prefs: {} });
+      var openOpts = openOptsState[0];
+      var setOpenOpts = openOptsState[1];
+      var openAppsState = React.useState({ loading: false, apps: [], error: "", default: null });
+      var openApps = openAppsState[0];
+      var setOpenApps = openAppsState[1];
+      var autoDownloadState = React.useState(false);
+      var autoDownload = autoDownloadState[0];
+      var setAutoDownload = autoDownloadState[1];
+      var downloadTargetState = React.useState(null);
+      var downloadTarget = downloadTargetState[0];
+      var setDownloadTarget = downloadTargetState[1];
+      React.useEffect(function() {
+        store.loadStore().then(function(s) {
+          if (s.state === "ready") store.loadTree("0", []);
+        });
+        var alive = true;
+        loadAutoDownload();
+        store.call("resources.openOptions", {}).then(function(r) {
+          if (alive) setOpenOpts({ prefs: r && r.prefs || {} });
+        }).catch(function() {
+        });
+        return function() {
+          alive = false;
+        };
+      }, []);
+      React.useEffect(function() {
+        if (!menu) return void 0;
+        var close = function() {
+          setMenu(null);
+        };
+        window.addEventListener("click", close);
+        window.addEventListener("keydown", close);
+        return function() {
+          window.removeEventListener("click", close);
+          window.removeEventListener("keydown", close);
+        };
+      }, [menu]);
+      function changeView(mode) {
+        setViewMode(mode);
+        try {
+          window.localStorage.setItem("wbrs-view", mode);
+        } catch (e) {
+        }
+      }
+      function refresh() {
+        store.loadTree(state.parentId, state.trail);
+      }
+      function loadAutoDownload() {
+        return store.call("wb.configGet", {}).then(function(r) {
+          setAutoDownload(!!(r && r.values && r.values["ui.autoDownloadOnOpen"]));
+        }).catch(function() {
+        });
+      }
+      function goUp() {
+        if (!state.trail.length) return;
+        var trail = state.trail.slice(0, -1);
+        store.loadTree(trail.length ? trail[trail.length - 1].id : "0", trail);
+      }
+      function prefOf(item) {
+        return openOpts.prefs[OpenWith.normExt(item.ext)] || null;
+      }
+      function invokeOpen(item, appId, remember) {
+        return store.call("resources.open", { id: item.id, appId, remember: !!remember }).then(function(r) {
+          var ext = OpenWith.normExt(r && r.ext != null ? r.ext : item.ext);
+          if (remember) {
+            setOpenOpts(function(old) {
+              var prefs = Object.assign({}, old.prefs);
+              prefs[ext] = { id: r.appId, name: r.appName || appId };
+              return Object.assign({}, old, { prefs });
+            });
+          }
+          store.setMessage("已用 " + (r && r.appName || "系统应用") + " 打开：" + item.name);
+          return r;
+        });
+      }
+      function openErrorCode(e) {
+        if (!e) return "";
+        if (e.code) return String(e.code);
+        var m = /^([a-z][a-z0-9_]*)[：:]/.exec(String(e.message || ""));
+        return m ? m[1] : "";
+      }
+      function open(item) {
+        if (item.kind === "dir") return store.open(item);
+        if (item.blobState !== "local") return requestDownload(item);
+        return store.call("resources.open", { id: item.id, remember: false }).then(function(r) {
+          store.setMessage("已用 " + (r && r.appName || "系统应用") + " 打开：" + item.name);
+          return r;
+        }).catch(function(e) {
+          var code = openErrorCode(e);
+          if (code === "need_app" || code === "bad_app" || code === "no_apps") {
+            openWithDialog(item, code === "need_app" ? "" : e && e.message || "");
+            return;
+          }
+          store.setError(e && e.message || "打开失败");
+        });
+      }
+      function loadOpenApps(item, errorHint) {
+        var ext = OpenWith.normExt(item.ext);
+        setOpenApps({ loading: true, apps: [], error: errorHint || "", default: prefOf(item) });
+        return store.call("resources.openOptions", { id: item.id }).then(function(r) {
+          if (r && r.prefs) {
+            setOpenOpts(function(old) {
+              return Object.assign({}, old, { prefs: r.prefs });
+            });
+          }
+          setOpenApps({
+            loading: false,
+            apps: r && r.apps || [],
+            error: r && r.error || errorHint || "",
+            default: r && r.default || null
+          });
+        }).catch(function(e) {
+          setOpenApps(function(old) {
+            return Object.assign({}, old, { loading: false, error: e && e.message || "读取系统应用失败" });
+          });
+        });
+      }
+      function openWithDialog(item, errorHint) {
+        if (item.kind !== "file") return store.open(item);
+        if (item.blobState !== "local") return requestDownload(item);
+        setOpenWith(item);
+        loadOpenApps(item, errorHint || "");
+        return Promise.resolve();
+      }
+      function requestDownload(item) {
+        if (autoDownload) {
+          syncOne(item);
+          return Promise.resolve();
+        }
+        setDownloadTarget(item);
+        return Promise.resolve();
+      }
+      function toggleSelectionMode() {
+        if (selectionMode) {
+          setSelectionMode(false);
+          store.clearSelection();
+        } else {
+          setSelectionMode(true);
+        }
+      }
+      function clickItem(item, e) {
+        if (selectionMode) return store.toggle(item.id);
+        if (item.kind === "dir" && !(e.metaKey || e.ctrlKey)) return store.open(item);
+        selectOnly(item, e.metaKey || e.ctrlKey);
+        return void 0;
+      }
+      function queueSelected(action) {
+        return store.call("resources.cloud", { action, ids: store.selectedIds }).then(function(r) {
+          store.setMessage((action === "toLocal" ? "已排队下载 " : "已排队上传 ") + (r.queued || 0) + " 个");
+          store.clearSelection();
+        }).catch(function(e) {
+          store.setError(e && e.message || "操作失败");
+        });
+      }
+      function syncOne(item) {
+        store.call("resources.cloud", { action: "toLocal", ids: [item.id] }).then(function(r) {
+          store.setMessage("已加入下载队列" + (r && r.queued ? "（" + r.queued + "）" : "") + "，完成后可打开");
+        }).catch(function(e) {
+          store.setError(e.message);
+        });
+      }
+      function selectOnly(item, additive) {
+        if (additive) return store.toggle(item.id);
+        store.setState(function(s) {
+          var next = {};
+          next[item.id] = true;
+          return Object.assign({}, s, { selected: next });
+        });
+      }
+      function openMenu(e, item) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (item && !state.selected[item.id]) selectOnly(item, false);
+        setMenu({ x: Math.min(e.clientX, window.innerWidth - 200), y: Math.min(e.clientY, window.innerHeight - 260) });
+      }
+      var info = state.store;
+      var items = sortItems(state.items, sort);
+      var selected = store.selectedIds;
+      var selectedItems = items.filter(function(i) {
+        return state.selected[i.id];
+      });
+      if (!state.loading && info && info.state !== "ready") {
+        return h2(
+          "div",
+          { className: "wbrs-stack" },
+          h2(
+            "div",
+            { className: "wbrs-empty" },
+            h2("span", { className: "wbrs-ico" }, h2(Icon2, { name: "folder", size: 36 })),
+            h2("strong", null, "对象库未就绪"),
+            h2(
+              "p",
+              null,
+              (info.rootPath ? "根目录：" + info.rootPath + "。" : "") + "默认库在 ~/.dsh/workbench/resources；如果目录被移走或权限不足，修好后点「重新检测」。"
+            ),
+            h2(
+              "div",
+              { className: "wbrs-inline" },
+              h2(
+                "button",
+                {
+                  type: "button",
+                  className: "wb-btn ghost",
+                  onClick: function() {
+                    store.loadStore().then(function(s) {
+                      if (s.state === "ready") store.loadTree("0", []);
+                    });
+                  }
+                },
+                "重新检测"
+              ),
+              h2("button", { type: "button", className: "wb-btn", onClick: function() {
+                setShowSettings(true);
+              } }, "查看设置")
+            )
+          ),
+          showSettings ? h2(dialogs.SettingsDialog, {
+            api: props.api,
+            lang: props.lang,
+            onClose: function() {
+              setShowSettings(false);
+            },
+            onDone: function() {
+              store.loadStore().then(function(s) {
+                if (s.state === "ready") store.loadTree("0", []);
+              });
+            }
+          }) : null
+        );
+      }
+      var dialogNode = null;
+      if (dialog === "import")
+        dialogNode = h2(dialogs.ImportDialog, {
+          api: props.api,
+          targetDirId: state.parentId,
+          targetLabel: state.trail.length ? state.trail[state.trail.length - 1].name : "库根",
+          onClose: function() {
+            setDialog(null);
+          },
+          onDone: refresh
+        });
+      if (dialog === "mkdir")
+        dialogNode = h2(dialogs.NameDialog, {
+          api: props.api,
+          mode: "mkdir",
+          parentId: state.parentId,
+          onClose: function() {
+            setDialog(null);
+          },
+          onDone: refresh
+        });
+      if (dialog && dialog.rename)
+        dialogNode = h2(dialogs.NameDialog, {
+          api: props.api,
+          mode: "rename",
+          id: dialog.rename.id,
+          initial: dialog.rename.name,
+          onClose: function() {
+            setDialog(null);
+          },
+          onDone: refresh
+        });
+      if (dialog && dialog.move)
+        dialogNode = h2(dialogs.MoveDialog, {
+          api: props.api,
+          ids: dialog.move.ids,
+          onClose: function() {
+            setDialog(null);
+          },
+          onDone: refresh
+        });
+      if (dialog && dialog.del)
+        dialogNode = h2(dialogs.ConfirmDialog, {
+          api: props.api,
+          title: "移入回收站",
+          message: "删除「" + dialog.del.label + "」？目录会连同内容一起进回收站，之后可以恢复。",
+          confirmText: "移入回收站",
+          action: "resources.delete",
+          args: { ids: dialog.del.ids, recursive: true },
+          onClose: function() {
+            setDialog(null);
+          },
+          onDone: function() {
+            store.clearSelection();
+            refresh();
+            store.setMessage("已移入回收站");
+          }
+        });
+      var body = null;
+      if (state.items.length === 0 && !state.loading) {
+        body = h2(
+          "div",
+          { className: "wbrs-empty" },
+          h2(Icon2, { name: state.query ? "search" : "folder", size: 34 }),
+          h2("strong", null, state.query ? "没有匹配的文件" : "这个目录是空的"),
+          h2("p", null, state.query ? "换个关键词，或清空搜索框。" : "点上方「导入」把文件或目录收进来，也可以先新建目录。"),
+          state.query ? null : h2(
+            "div",
+            { className: "wbrs-inline" },
+            h2("button", { type: "button", className: "wb-btn", onClick: function() {
+              setDialog("import");
+            } }, "导入资源"),
+            h2("button", { type: "button", className: "wb-btn ghost", onClick: function() {
+              setDialog("mkdir");
+            } }, "新建目录")
+          )
+        );
+      } else if (viewMode === "grid") {
+        body = h2(
+          "div",
+          { className: "wbrs-grid" },
+          items.map(function(item) {
+            var tileProps = {
+              key: item.id,
+              className: "wbrs-tile" + (state.selected[item.id] ? " sel" : ""),
+              onClick: function(e) {
+                clickItem(item, e);
+              },
+              onDoubleClick: function() {
+                if (!selectionMode) open(item);
+              },
+              onContextMenu: function(e) {
+                openMenu(e, item);
+              },
+              title: item.name
+            };
+            if (selectionMode) {
+              tileProps.role = "button";
+              tileProps.tabIndex = 0;
+              tileProps.onKeyDown = function(e) {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  store.toggle(item.id);
+                }
+              };
+            } else {
+              tileProps.type = "button";
+            }
+            return h2(
+              selectionMode ? "div" : "button",
+              tileProps,
+              selectionMode ? h2("input", {
+                type: "checkbox",
+                className: "wbrs-check",
+                checked: !!state.selected[item.id],
+                "aria-label": "选择 " + item.name,
+                onClick: function(e) {
+                  e.stopPropagation();
+                },
+                onChange: function() {
+                  store.toggle(item.id);
+                }
+              }) : null,
+              h2("span", { className: "wbrs-ico" + (item.kind === "dir" ? " dir" : "") }, h2(Icon2, { name: iconOf(item), size: 34 })),
+              h2("span", { className: "wbrs-tile-name" }, item.name),
+              h2("span", { className: "wbrs-tile-meta" }, item.kind === "dir" ? "目录" : fmt.bytes(item.size)),
+              badgeOf(item) ? h2("span", { className: "wb-badge wbrs-badge" }, badgeOf(item).text) : null
+            );
+          })
+        );
+      } else {
+        body = h2(
+          "div",
+          { className: "wbrs-list", role: "list" },
+          h2(
+            "div",
+            { className: "wbrs-row-head" },
+            h2(
+              "button",
+              {
+                type: "button",
+                className: "wbrs-sort" + (sort.key === "name" ? " sorted" : ""),
+                onClick: function() {
+                  setSort({ key: "name", dir: sort.key === "name" && sort.dir === "asc" ? "desc" : "asc" });
+                }
+              },
+              "名称"
+            ),
+            h2("span", { className: "wbrs-c-size" }, "本机"),
+            h2(
+              "button",
+              {
+                type: "button",
+                className: "wbrs-sort wbrs-c-size" + (sort.key === "size" ? " sorted" : ""),
+                onClick: function() {
+                  setSort({ key: "size", dir: sort.key === "size" && sort.dir === "asc" ? "desc" : "asc" });
+                }
+              },
+              "大小"
+            ),
+            h2(
+              "button",
+              {
+                type: "button",
+                className: "wbrs-sort wbrs-c-time" + (sort.key === "updated" ? " sorted" : ""),
+                onClick: function() {
+                  setSort({ key: "updated", dir: sort.key === "updated" && sort.dir === "asc" ? "desc" : "asc" });
+                }
+              },
+              "修改时间"
+            )
+          ),
+          items.map(function(item) {
+            return h2(
+              "div",
+              {
+                key: item.id,
+                role: "listitem",
+                tabIndex: 0,
+                className: "wbrs-row" + (state.selected[item.id] ? " sel" : ""),
+                onClick: function(e) {
+                  clickItem(item, e);
+                },
+                onDoubleClick: function() {
+                  if (!selectionMode) open(item);
+                },
+                onContextMenu: function(e) {
+                  openMenu(e, item);
+                },
+                onKeyDown: function(e) {
+                  if (e.key === "Enter" && !selectionMode) open(item);
+                }
+              },
+              h2(
+                "span",
+                { className: "wbrs-name" },
+                selectionMode ? h2("input", {
+                  type: "checkbox",
+                  className: "wbrs-check",
+                  checked: !!state.selected[item.id],
+                  "aria-label": "选择 " + item.name,
+                  onClick: function(e) {
+                    e.stopPropagation();
+                  },
+                  onChange: function() {
+                    store.toggle(item.id);
+                  }
+                }) : null,
+                h2("span", { className: "wbrs-ico" + (item.kind === "dir" ? " dir" : "") }, h2(Icon2, { name: iconOf(item), size: 17 })),
+                h2("span", { className: "wbrs-text" }, item.name),
+                item.note ? h2("span", { className: "wbrs-sub" }, item.note) : null
+              ),
+              h2("span", { className: "wbrs-c-size" }, h2(Pill, { badge: badgeOf(item) })),
+              h2("span", { className: "wbrs-dim wbrs-c-size" }, item.kind === "dir" ? "—" : fmt.bytes(item.size)),
+              h2("span", { className: "wbrs-dim wbrs-c-time" }, when(item.updatedAt))
+            );
+          })
+        );
+      }
+      return h2(
+        "div",
+        { className: "wbrs-main", onContextMenu: function(e) {
+          e.preventDefault();
+          openMenu(e, null);
+        } },
+        h2(
+          "div",
+          { className: "wbrs-toolbar" },
+          h2(
+            "button",
+            { type: "button", className: "wbrs-icon-btn", onClick: goUp, disabled: !state.trail.length, "aria-label": "返回上一级", title: "返回上一级" },
+            h2(Icon2, { name: "chevron-left", size: 16 })
+          ),
+          h2(
+            "div",
+            { className: "wbrs-crumbs", "aria-label": "当前目录" },
+            h2(
+              "button",
+              { type: "button", className: "wbrs-crumb" + (state.trail.length ? "" : " is-cur"), onClick: function() {
+                store.loadTree("0", []);
+              } },
+              "库根"
+            ),
+            state.trail.map(function(node, i) {
+              var last = i === state.trail.length - 1;
+              return h2(
+                "span",
+                { key: node.id, className: "wbrs-inline" },
+                h2("span", { className: "wbrs-sep" }, "›"),
+                h2(
+                  "button",
+                  {
+                    type: "button",
+                    className: "wbrs-crumb" + (last ? " is-cur" : ""),
+                    onClick: function() {
+                      store.loadTree(node.id, state.trail.slice(0, i + 1));
+                    }
+                  },
+                  node.name
+                )
+              );
+            })
+          ),
+          h2("span", { className: "wbrs-grow" }),
+          h2("input", {
+            className: "wb-input wbrs-search",
+            placeholder: "搜索名字或备注",
+            value: state.query,
+            "aria-label": "搜索资源",
+            onChange: function(e) {
+              store.setState(function(s) {
+                return Object.assign({}, s, { query: e.target.value });
+              });
+              store.search(e.target.value);
+            }
+          }),
+          h2(
+            "span",
+            { className: "wbrs-seg", role: "group", "aria-label": "视图" },
+            h2(
+              "button",
+              { type: "button", className: viewMode === "list" ? "on" : "", onClick: function() {
+                changeView("list");
+              }, title: "列表", "aria-pressed": viewMode === "list" },
+              h2(Icon2, { name: "list", size: 16 })
+            ),
+            h2(
+              "button",
+              { type: "button", className: viewMode === "grid" ? "on" : "", onClick: function() {
+                changeView("grid");
+              }, title: "网格", "aria-pressed": viewMode === "grid" },
+              h2(Icon2, { name: "grid", size: 16 })
+            )
+          ),
+          h2("button", { type: "button", className: "wb-btn", onClick: function() {
+            setDialog("import");
+          } }, "导入"),
+          h2(
+            "button",
+            {
+              type: "button",
+              className: "wb-btn " + (selectionMode ? "wbrs-sel-toggle on" : "wbrs-sel-toggle ghost"),
+              "aria-pressed": selectionMode,
+              onClick: toggleSelectionMode
+            },
+            h2(Icon2, { name: "select", size: 13 }),
+            selectionMode ? "退出选择" : "选择"
+          ),
+          h2("button", { type: "button", className: "wb-btn ghost", onClick: function() {
+            setDialog("mkdir");
+          } }, "新建目录"),
+          h2("button", { type: "button", className: "wb-btn ghost", onClick: function() {
+            setShowSettings(true);
+          } }, "设置")
+        ),
+        state.error ? h2("div", { className: "wb-err" }, state.error) : null,
+        body,
+        selectionMode && selected.length ? h2(
+          "div",
+          { className: "wbrs-selbar", role: "toolbar", "aria-label": "选择操作" },
+          h2("b", null, "已选 " + selected.length + " 项"),
+          h2("span", { className: "wbrs-grow" }),
+          h2("button", { type: "button", className: "wb-btn ghost", onClick: store.clearSelection }, "清空")
+        ) : null,
+        h2(
+          "div",
+          { className: "wbrs-status" },
+          h2("span", null, state.items.length + " 项"),
+          selected.length ? h2("span", null, "已选 " + selected.length + " 项") : null,
+          h2("span", { className: "wbrs-grow" }),
+          h2("span", null, info ? "本机 " + fmt.bytes(info.usedBytes) + " / " + fmt.bytes(info.quotaBytes) : "")
+        ),
+        menu ? h2(
+          "div",
+          { className: "wbrs-menu", style: { left: menu.x + "px", top: menu.y + "px" }, role: "menu", onClick: function(e) {
+            e.stopPropagation();
+            setMenu(null);
+          } },
+          !selected.length ? h2("div", { className: "wbrs-menu-hint" }, "没有选中项") : h2(
+            React.Fragment,
+            null,
+            h2(
+              "button",
+              {
+                type: "button",
+                className: "wbrs-menu-item",
+                onClick: function() {
+                  var one = selectedItems[0];
+                  if (one) open(one);
+                }
+              },
+              "打开"
+            ),
+            selectedItems.length === 1 && selectedItems[0].kind === "file" ? h2(
+              "button",
+              {
+                type: "button",
+                className: "wbrs-menu-item",
+                onClick: function() {
+                  openWithDialog(selectedItems[0]);
+                }
+              },
+              "打开方式…"
+            ) : null,
+            h2(
+              "button",
+              {
+                type: "button",
+                className: "wbrs-menu-item",
+                onClick: function() {
+                  setDialog({
+                    rename: { id: selected[0], name: (selectedItems[0] || {}).name || "" }
+                  });
+                }
+              },
+              "改名"
+            ),
+            h2("button", { type: "button", className: "wbrs-menu-item", onClick: function() {
+              setDialog({ move: { ids: selected } });
+            } }, "移动到…"),
+            h2(
+              "button",
+              {
+                type: "button",
+                className: "wbrs-menu-item",
+                onClick: function() {
+                  queueSelected("toLocal");
+                }
+              },
+              "同步到本机"
+            ),
+            h2(
+              "button",
+              {
+                type: "button",
+                className: "wbrs-menu-item",
+                onClick: function() {
+                  queueSelected("toCloud");
+                }
+              },
+              "上传到云端"
+            ),
+            h2("div", { className: "wbrs-menu-sep" }),
+            h2(
+              "button",
+              {
+                type: "button",
+                className: "wbrs-menu-item danger",
+                onClick: function() {
+                  setDialog({ del: { ids: selected, label: selected.length === 1 ? "选中项" : selected.length + " 项" } });
+                }
+              },
+              "删除"
+            )
+          )
+        ) : null,
+        dialogNode,
+        downloadTarget ? h2(dialogs.ConfirmDialog, {
+          api: props.api,
+          title: "下载文件",
+          message: "「" + downloadTarget.name + "」还没有下载到本机，是否现在下载？",
+          confirmText: "下载",
+          danger: false,
+          action: "resources.cloud",
+          args: { action: "toLocal", ids: [downloadTarget.id] },
+          onClose: function() {
+            setDownloadTarget(null);
+          },
+          onDone: function(r) {
+            store.setMessage("已加入下载队列" + (r && r.queued ? "（" + r.queued + "）" : "") + "，完成后可打开");
+          }
+        }) : null,
+        openWith ? h2(OpenWith.OpenWithDialog, {
+          item: openWith,
+          apps: openApps.apps,
+          loading: openApps.loading,
+          error: openApps.error,
+          currentDefault: openApps.default,
+          onReload: function() {
+            loadOpenApps(openWith, "");
+          },
+          onOpen: function(appId, remember) {
+            return invokeOpen(openWith, appId, remember);
+          },
+          onClearDefault: function() {
+            var ext = OpenWith.normExt(openWith.ext);
+            return store.call("resources.setOpenPref", { ext, appId: "" }).then(function(r) {
+              setOpenOpts(function(old) {
+                var prefs = Object.assign({}, old.prefs);
+                delete prefs[ext];
+                return Object.assign({}, old, { prefs });
+              });
+              setOpenApps(function(old) {
+                return Object.assign({}, old, { default: null });
+              });
+              store.setMessage("已清除" + (ext ? " ." + ext : "无扩展名") + " 的默认打开应用");
+              return r;
+            });
+          },
+          onClose: function() {
+            setOpenWith(null);
+          }
+        }) : null,
+        showSettings ? h2(dialogs.SettingsDialog, {
+          api: props.api,
+          lang: props.lang,
+          onClose: function() {
+            setShowSettings(false);
+            loadAutoDownload();
+          },
+          onDone: function() {
+            store.loadStore();
+            loadAutoDownload();
+          }
+        }) : null,
+        state.message ? h2("div", { className: "wb-toast", role: "status" }, state.message) : null
+      );
+    }
+    module2.exports = { FilesView, Wide: FilesView };
+  }
+});
+
+// packages/shell/client/pages/resources/sync.cjs
+var require_sync = __commonJS({
+  "packages/shell/client/pages/resources/sync.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h2 = React.createElement;
+    var fmt = require_format();
+    var dialogs = require_dialogs();
+    function pct(t) {
+      var total = Number(t.bytesTotal) || 0;
+      if (!total) return 0;
+      return Math.min(100, Math.round((Number(t.bytesDone) || 0) * 100 / total));
+    }
+    function statusLabel(t) {
+      if (t.state === "queued") return "排队";
+      if (t.state === "running") return "传输中";
+      if (t.state === "failed") return "失败";
+      if (t.state === "done") return "完成";
+      if (t.state === "canceled") return "已取消";
+      return t.state;
+    }
+    function Kpi(props) {
+      return h2("div", { className: "wbrs-kpi" }, h2("span", null, props.label), h2("b", null, props.value));
+    }
+    function SyncView(props) {
+      var api = props.api;
+      var statusState = React.useState(null);
+      var status = statusState[0];
+      var setStatus = statusState[1];
+      var queueState = React.useState([]);
+      var queue = queueState[0];
+      var setQueue = queueState[1];
+      var storeState = React.useState(null);
+      var store = storeState[0];
+      var setStore = storeState[1];
+      var errorState = React.useState(null);
+      var error = errorState[0];
+      var setError = errorState[1];
+      var messageState = React.useState(null);
+      var message = messageState[0];
+      var setMessage = messageState[1];
+      var busyState = React.useState(false);
+      var busy = busyState[0];
+      var setBusy = busyState[1];
+      var settingsState = React.useState(false);
+      var showSettings = settingsState[0];
+      var setShowSettings = settingsState[1];
+      var load = React.useCallback(
+        function() {
+          return Promise.all([
+            api.call("resources.cloud", { action: "status" }),
+            api.call("resources.transfers", { limit: 50 }),
+            api.call("resources.storeStatus", {})
+          ]).then(function(r) {
+            setStatus(r[0]);
+            setQueue(r[1] && r[1].items || []);
+            setStore(r[2]);
+            setError(null);
+          }).catch(function(e) {
+            setError(e && e.message || "读取失败");
+          });
+        },
+        [api]
+      );
+      React.useEffect(function() {
+        load();
+        var timer = window.setInterval(load, 3e3);
+        return function() {
+          window.clearInterval(timer);
+        };
+      }, [load]);
+      function act(name, args, label) {
+        setBusy(true);
+        setMessage(null);
+        api.call(name, args || {}).then(function(r) {
+          if (label) setMessage(label(r));
+          return load();
+        }).catch(function(e) {
+          setError(e && e.message || "操作失败");
+        }).then(function() {
+          setBusy(false);
+        });
+      }
+      var active = queue.filter(function(t) {
+        return t.state === "queued" || t.state === "running";
+      }).length;
+      var failed = queue.filter(function(t) {
+        return t.state === "failed";
+      }).length;
+      var cloudText = status ? status.available ? status.mode === "shared" ? "共享云端" : "私人云端" : "未配置" : "…";
+      return h2(
+        "div",
+        { className: "wbrs-sync" },
+        store && store.state !== "ready" ? h2("div", { className: "wb-err" }, "还没有可用的对象库根路径，先到「资源」页重新检测或查看设置。") : null,
+        error ? h2("div", { className: "wb-err" }, error) : null,
+        message ? h2("div", { className: "wb-toast", role: "status" }, message) : null,
+        h2(
+          "div",
+          { className: "wbrs-kpis" },
+          h2(Kpi, { label: "云端", value: cloudText }),
+          h2(Kpi, { label: "传输 / 失败", value: active + (failed ? " · " + failed + " 失败" : "") }),
+          h2(Kpi, {
+            label: "云端配额",
+            value: status && status.quota ? fmt.bytes(status.quota.usedBytes) + " / " + fmt.bytes(status.quota.quotaBytes) : "—"
+          }),
+          h2(Kpi, { label: "本机用量", value: store ? fmt.bytes(store.usedBytes) + " / " + fmt.bytes(store.quotaBytes) : "—" })
+        ),
+        h2(
+          "section",
+          { className: "wbrs-panel" },
+          h2(
+            "div",
+            { className: "wbrs-panel-head" },
+            h2("h3", null, "连接与队列"),
+            h2("span", { className: "wbrs-grow" }),
+            h2(
+              "button",
+              {
+                type: "button",
+                className: "wb-btn",
+                disabled: busy,
+                onClick: function() {
+                  act("resources.cloud", { action: "drain" }, function(r) {
+                    return "处理了 " + (r.processed || 0) + " 个传输";
+                  });
+                }
+              },
+              "立即处理"
+            ),
+            h2(
+              "button",
+              {
+                type: "button",
+                className: "wb-btn ghost",
+                disabled: busy,
+                onClick: function() {
+                  act("resources.cloud", { action: "reconcile" }, function(r) {
+                    return "对账完成：补传 " + (r.pushed || 0) + " 个";
+                  });
+                }
+              },
+              "对账补传"
+            ),
+            h2(
+              "button",
+              {
+                type: "button",
+                className: "wb-btn ghost",
+                disabled: busy,
+                onClick: function() {
+                  act("resources.cloud", { action: "check", hashes: [] }, function() {
+                    return "已刷新云端状态";
+                  });
+                }
+              },
+              "刷新状态"
+            )
+          ),
+          h2(
+            "div",
+            { className: "wbrs-table-wrap" },
+            h2(
+              "table",
+              { className: "wbrs-table" },
+              h2(
+                "thead",
+                null,
+                h2("tr", null, h2("th", null, "资源 / SHA"), h2("th", null, "方向"), h2("th", null, "进度"), h2("th", null, "状态"), h2("th", null, "操作"))
+              ),
+              h2(
+                "tbody",
+                null,
+                queue.length === 0 ? h2(
+                  "tr",
+                  null,
+                  h2(
+                    "td",
+                    { colSpan: 5 },
+                    h2(
+                      "div",
+                      { className: "wbrs-empty", style: { padding: "32px 12px" } },
+                      h2("strong", null, "队列是空的"),
+                      h2("p", null, "在「资源」页选中文件点「同步到本机」或「上传到云端」，任务会出现在这里。")
+                    )
+                  )
+                ) : queue.map(function(t) {
+                  return h2(
+                    "tr",
+                    { key: t.id },
+                    h2(
+                      "td",
+                      null,
+                      h2("span", { className: "wbrs-mono", title: t.sha256 }, String(t.sha256 || "").slice(0, 14) + "…"),
+                      t.reason ? h2("span", { className: "wbrs-quiet" }, " · " + t.reason) : null
+                    ),
+                    h2("td", null, t.direction === "up" ? "上传" : "下载"),
+                    h2(
+                      "td",
+                      null,
+                      h2(
+                        "span",
+                        { className: "wbrs-inline" },
+                        h2("span", { className: "wbrs-progress" }, h2("i", { style: { width: pct(t) + "%" } })),
+                        h2("span", { className: "wbrs-quiet", style: { fontVariantNumeric: "tabular-nums" } }, pct(t) + "%")
+                      )
+                    ),
+                    h2(
+                      "td",
+                      null,
+                      h2(
+                        "span",
+                        { className: "wb-badge wbrs-badge" + (t.state === "failed" ? " bad" : t.state === "done" ? " ok" : ""), title: t.error || "" },
+                        statusLabel(t)
+                      )
+                    ),
+                    h2(
+                      "td",
+                      null,
+                      t.state === "queued" || t.state === "running" ? h2(
+                        "button",
+                        {
+                          type: "button",
+                          className: "wb-link",
+                          disabled: busy,
+                          onClick: function() {
+                            act("resources.cloud", { action: "cancel", transferId: t.id }, function() {
+                              return "已取消";
+                            });
+                          }
+                        },
+                        "取消"
+                      ) : h2(
+                        "button",
+                        {
+                          type: "button",
+                          className: "wb-link",
+                          disabled: busy,
+                          onClick: function() {
+                            act("resources.cloud", { action: "retry", transferId: t.id }, function() {
+                              return "已重排";
+                            });
+                          }
+                        },
+                        "重试"
+                      )
+                    )
+                  );
+                })
+              )
+            )
+          )
+        ),
+        h2(
+          "section",
+          { className: "wbrs-panel" },
+          h2(
+            "div",
+            { className: "wbrs-panel-head" },
+            h2("h3", null, "维护与设置"),
+            h2("span", { className: "wbrs-grow" }),
+            h2(
+              "button",
+              {
+                type: "button",
+                className: "wb-btn ghost",
+                disabled: busy,
+                onClick: function() {
+                  act("resources.scan", {}, function(r) {
+                    return "巡检完成：对象 " + r.objects + "，缺失 " + r.missing + "，隔离 " + r.quarantined;
+                  });
+                }
+              },
+              "巡检一致性"
+            ),
+            h2(
+              "button",
+              {
+                type: "button",
+                className: "wb-btn ghost",
+                disabled: busy,
+                onClick: function() {
+                  act("resources.verify", { limit: 3 }, function(r) {
+                    var bad = (r.results || []).filter(function(x) {
+                      return !x.ok;
+                    }).length;
+                    return "抽样校验 3 份，异常 " + bad + " 份";
+                  });
+                }
+              },
+              "校验字节"
+            ),
+            h2(
+              "button",
+              {
+                type: "button",
+                className: "wb-btn ghost",
+                disabled: busy,
+                onClick: function() {
+                  act("resources.gc", {}, function(r) {
+                    return "回收 " + r.blobs + " 个无引用对象，隔离区清 " + r.quarantined + " 个";
+                  });
+                }
+              },
+              "清理无引用"
+            ),
+            h2("button", { type: "button", className: "wb-btn ghost", onClick: function() {
+              setShowSettings(true);
+            } }, "库设置")
+          ),
+          store ? h2(
+            "p",
+            { className: "wbrs-quiet" },
+            "根路径 " + (store.rootPath || "未初始化") + " · " + String(store.nodes || 0) + " 个节点 · 本机 " + fmt.bytes(store.usedBytes) + " / " + fmt.bytes(store.quotaBytes)
+          ) : null
+        ),
+        showSettings ? h2(dialogs.SettingsDialog, { api, lang: props.lang, onClose: function() {
+          setShowSettings(false);
+        }, onDone: load }) : null
+      );
+    }
+    module2.exports = { SyncView };
+  }
+});
+
+// packages/shell/client/pages/resources/trash.cjs
+var require_trash = __commonJS({
+  "packages/shell/client/pages/resources/trash.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h2 = React.createElement;
+    var fmt = require_format();
+    var dialogs = require_dialogs();
+    function metaOf(b) {
+      var parts = [b.path || "/"];
+      parts.push(String(b.count) + " 项");
+      if (b.bytes) parts.push(fmt.bytes(b.bytes));
+      if (b.deletedAt) parts.push("删除于 " + fmt.time(b.deletedAt));
+      return parts.join(" · ");
+    }
+    function TrashView(props) {
+      var api = props.api;
+      var batchesState = React.useState(null);
+      var batches = batchesState[0];
+      var setBatches = batchesState[1];
+      var errorState = React.useState(null);
+      var error = errorState[0];
+      var setError = errorState[1];
+      var busyState = React.useState(false);
+      var busy = busyState[0];
+      var setBusy = busyState[1];
+      var messageState = React.useState(null);
+      var message = messageState[0];
+      var setMessage = messageState[1];
+      var purgeState = React.useState(null);
+      var purging = purgeState[0];
+      var setPurging = purgeState[1];
+      function load() {
+        return api.call("resources.trash", {}).then(function(r) {
+          setBatches(r.batches || []);
+          setError(null);
+        }).catch(function(e) {
+          setError(e && e.message || "读取回收站失败");
+        });
+      }
+      React.useEffect(function() {
+        load();
+      }, []);
+      function restore(b) {
+        setBusy(true);
+        setError(null);
+        setMessage(null);
+        api.call("resources.restore", { ids: [b.batch], recursive: true }).then(function() {
+          return load();
+        }).then(function() {
+          setMessage("已恢复「" + b.name + "」");
+        }).catch(function(e) {
+          setError(e && e.message || "恢复失败");
+        }).then(function() {
+          setBusy(false);
+        });
+      }
+      var total = (batches || []).reduce(
+        function(acc, b) {
+          acc.count += Number(b.count) || 0;
+          acc.bytes += Number(b.bytes) || 0;
+          return acc;
+        },
+        { count: 0, bytes: 0 }
+      );
+      var head = h2(
+        "div",
+        { className: "wbrs-trash-head" },
+        h2(
+          "span",
+          null,
+          batches === null ? "回收站" : String(batches.length) + " 个批次 · " + String(total.count) + " 项" + (total.bytes ? " · " + fmt.bytes(total.bytes) : "")
+        ),
+        h2("span", { className: "wbrs-grow" }),
+        h2(
+          "button",
+          {
+            type: "button",
+            className: "wb-btn ghost",
+            disabled: busy,
+            onClick: function() {
+              setMessage(null);
+              load();
+            }
+          },
+          "刷新"
+        )
+      );
+      var list;
+      if (error && !batches) {
+        list = null;
+      } else if (!batches) {
+        list = h2("p", { className: "wbrs-quiet" }, "读取中…");
+      } else if (batches.length === 0) {
+        list = h2(
+          "div",
+          { className: "wbrs-empty" },
+          h2("strong", null, "回收站是空的"),
+          h2("p", null, "删除的资源会先停在这里，确认后再彻底清掉。")
+        );
+      } else {
+        list = h2(
+          "div",
+          { className: "wbrs-trash-list" },
+          batches.map(function(b) {
+            return h2(
+              "div",
+              { key: b.batch, className: "wbrs-trash" },
+              h2("div", { className: "wbrs-trash-main" }, h2("strong", null, b.name), h2("span", null, metaOf(b))),
+              h2(
+                "span",
+                { className: "wbrs-inline" },
+                h2(
+                  "button",
+                  {
+                    type: "button",
+                    className: "wb-btn ghost",
+                    disabled: busy,
+                    onClick: function() {
+                      restore(b);
+                    }
+                  },
+                  "恢复"
+                ),
+                h2(
+                  "button",
+                  {
+                    type: "button",
+                    className: "wb-btn danger",
+                    disabled: busy,
+                    onClick: function() {
+                      setMessage(null);
+                      setPurging(b);
+                    }
+                  },
+                  "彻底删除"
+                )
+              )
+            );
+          })
+        );
+      }
+      return h2(
+        "div",
+        { className: "wbrs-trash-page" },
+        head,
+        error ? h2(
+          "div",
+          { className: "wbrs-inline" },
+          h2("span", { className: "wb-err" }, error),
+          h2(
+            "button",
+            {
+              type: "button",
+              className: "wb-btn ghost",
+              onClick: function() {
+                setError(null);
+                load();
+              }
+            },
+            "重试"
+          )
+        ) : null,
+        list,
+        message ? h2("div", { className: "wb-toast", role: "status" }, message) : null,
+        purging ? h2(dialogs.ConfirmDialog, {
+          api,
+          title: "彻底删除",
+          message: "「" + purging.name + "」及其 " + String(purging.count) + " 项将被永久删除，无法恢复。",
+          confirmText: "彻底删除",
+          action: "resources.purge",
+          args: { ids: [purging.batch], recursive: true },
+          onClose: function() {
+            setPurging(null);
+          },
+          onDone: function() {
+            setMessage("已彻底删除「" + purging.name + "」");
+            load();
+          }
+        }) : null
+      );
+    }
+    module2.exports = { TrashView };
+  }
+});
+
+// packages/shell/client/pages/resources/openprefs.cjs
+var require_openprefs = __commonJS({
+  "packages/shell/client/pages/resources/openprefs.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h2 = React.createElement;
+    var OpenWith = require_openwith();
+    function extLabel(ext) {
+      return ext ? "." + ext : "无扩展名";
+    }
+    function OpenPrefsView(props) {
+      var api = props.api;
+      var prefsState = React.useState(null);
+      var prefs = prefsState[0];
+      var setPrefs = prefsState[1];
+      var errorState = React.useState(null);
+      var error = errorState[0];
+      var setError = errorState[1];
+      var messageState = React.useState(null);
+      var message = messageState[0];
+      var setMessage = messageState[1];
+      var busyExtState = React.useState("");
+      var busyExt = busyExtState[0];
+      var setBusyExt = busyExtState[1];
+      var pickerState = React.useState(null);
+      var picker = pickerState[0];
+      var setPicker = pickerState[1];
+      function load() {
+        return api.call("resources.openOptions", {}).then(function(r) {
+          setPrefs(r && r.prefs || {});
+          setError(null);
+        }).catch(function(e) {
+          setError(e && e.message || "读取默认打开方式失败");
+        });
+      }
+      React.useEffect(function() {
+        load();
+      }, []);
+      function loadApps(ext) {
+        setPicker(function(cur) {
+          return cur && cur.ext === ext ? Object.assign({}, cur, { loading: true, error: "" }) : cur;
+        });
+        return api.call("resources.openOptions", { ext }).then(function(r) {
+          if (r && r.prefs) setPrefs(r.prefs);
+          setPicker(function(cur) {
+            if (!cur || cur.ext !== ext) return cur;
+            return {
+              ext,
+              loading: false,
+              apps: r && r.apps || [],
+              error: r && r.error || "",
+              default: r && r.default || null
+            };
+          });
+        }).catch(function(e) {
+          setPicker(function(cur) {
+            if (!cur || cur.ext !== ext) return cur;
+            return Object.assign({}, cur, { loading: false, error: e && e.message || "读取系统应用失败" });
+          });
+        });
+      }
+      function openPicker(ext) {
+        setError(null);
+        setMessage(null);
+        var current = prefs && prefs[ext];
+        setPicker({ ext, loading: true, apps: [], error: "", default: current ? { id: current.id, name: current.name } : null });
+        loadApps(ext);
+      }
+      function clearPref(ext) {
+        if (busyExt) return Promise.resolve();
+        setBusyExt(ext);
+        setError(null);
+        setMessage(null);
+        return api.call("resources.setOpenPref", { ext, appId: "" }).then(function() {
+          setPrefs(function(old) {
+            var next = Object.assign({}, old);
+            delete next[ext];
+            return next;
+          });
+          setMessage("已清除 " + extLabel(ext) + " 的默认打开应用");
+        }).catch(function(e) {
+          setError(e && e.message || "清除默认打开应用失败");
+        }).then(function() {
+          setBusyExt("");
+        });
+      }
+      function savePickerPref(appId) {
+        var info = picker;
+        if (!info) return Promise.resolve();
+        var app = (info.apps || []).filter(function(a) {
+          return a.id === appId;
+        })[0] || {};
+        setBusyExt(info.ext);
+        setError(null);
+        return api.call("resources.setOpenPref", { ext: info.ext, appId, appName: app.name || "" }).then(function(r) {
+          setPrefs(function(old) {
+            var next = Object.assign({}, old);
+            next[info.ext] = { id: r.appId, name: r.appName };
+            return next;
+          });
+          setMessage("已将 " + extLabel(info.ext) + " 的默认打开应用设为：" + r.appName);
+          setBusyExt("");
+          return r;
+        }).catch(function(e) {
+          setBusyExt("");
+          throw e;
+        });
+      }
+      function clearPickerPref() {
+        var info = picker;
+        if (!info) return Promise.resolve();
+        return api.call("resources.setOpenPref", { ext: info.ext, appId: "" }).then(function() {
+          setPrefs(function(old) {
+            var next = Object.assign({}, old);
+            delete next[info.ext];
+            return next;
+          });
+          setPicker(function(cur) {
+            return cur && cur.ext === info.ext ? Object.assign({}, cur, { default: null }) : cur;
+          });
+          setMessage("已清除 " + extLabel(info.ext) + " 的默认打开应用");
+        });
+      }
+      var exts = prefs ? Object.keys(prefs).sort(function(a, b) {
+        return a.localeCompare(b);
+      }) : [];
+      var head = h2(
+        "div",
+        { className: "wbrs-prefs-head" },
+        h2("span", null, prefs === null ? "默认打开方式" : String(exts.length) + " 个后缀已设置默认应用"),
+        h2("span", { className: "wbrs-grow" }),
+        h2(
+          "button",
+          {
+            type: "button",
+            className: "wb-btn ghost",
+            disabled: !!busyExt,
+            onClick: function() {
+              setMessage(null);
+              load();
+            }
+          },
+          "刷新"
+        )
+      );
+      var list;
+      if (prefs === null) {
+        list = h2("p", { className: "wbrs-quiet" }, "读取中…");
+      } else if (exts.length === 0) {
+        list = h2(
+          "div",
+          { className: "wbrs-empty" },
+          h2("strong", null, "还没有设置默认打开应用"),
+          h2("p", null, "在「资源」页双击文件或右键选择「打开方式…」，选定应用并勾选「以后都用这种方式打开」，这里就会列出每个后缀的默认应用。")
+        );
+      } else {
+        list = h2(
+          "div",
+          { className: "wbrs-prefs-list", role: "list" },
+          exts.map(function(ext) {
+            var pref = prefs[ext] || {};
+            var busy = busyExt === ext;
+            return h2(
+              "div",
+              { key: ext || "noext", className: "wbrs-pref-row", role: "listitem" },
+              h2("span", { className: "wbrs-pref-ext" }, h2("code", { className: "wbrs-mono" }, extLabel(ext))),
+              h2(
+                "span",
+                { className: "wbrs-pref-main" },
+                h2("strong", null, pref.name || pref.id || "未知应用"),
+                h2("span", { className: "wbrs-mono" }, pref.id || "")
+              ),
+              h2(
+                "span",
+                { className: "wbrs-inline" },
+                h2(
+                  "button",
+                  {
+                    type: "button",
+                    className: "wb-btn ghost",
+                    disabled: busy,
+                    onClick: function() {
+                      openPicker(ext);
+                    }
+                  },
+                  "更改"
+                ),
+                h2(
+                  "button",
+                  {
+                    type: "button",
+                    className: "wb-btn ghost",
+                    disabled: busy,
+                    onClick: function() {
+                      clearPref(ext);
+                    }
+                  },
+                  busy ? "清除中…" : "清除"
+                )
+              )
+            );
+          })
+        );
+      }
+      return h2(
+        "div",
+        { className: "wbrs-prefs-page" },
+        head,
+        error ? h2(
+          "div",
+          { className: "wbrs-inline" },
+          h2("span", { className: "wb-err" }, error),
+          h2(
+            "button",
+            {
+              type: "button",
+              className: "wb-btn ghost",
+              onClick: function() {
+                setError(null);
+                load();
+              }
+            },
+            "重试"
+          )
+        ) : null,
+        list,
+        message ? h2("div", { className: "wb-toast", role: "status" }, message) : null,
+        picker ? h2(OpenWith.OpenWithDialog, {
+          title: "更改默认打开方式 · " + extLabel(picker.ext),
+          hint: "选择用于打开 " + extLabel(picker.ext) + " 文件的默认系统应用",
+          item: { name: extLabel(picker.ext), ext: picker.ext },
+          apps: picker.apps,
+          loading: picker.loading,
+          error: picker.error,
+          currentDefault: picker.default,
+          confirmLabel: "设为默认",
+          hideRemember: true,
+          onReload: function() {
+            loadApps(picker.ext);
+          },
+          onOpen: savePickerPref,
+          onClearDefault: clearPickerPref,
+          onClose: function() {
+            setPicker(null);
+          }
+        }) : null
+      );
+    }
+    module2.exports = { OpenPrefsView };
+  }
+});
+
+// packages/shell/client/pages/resources/page.cjs
+var require_page = __commonJS({
+  "packages/shell/client/pages/resources/page.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h2 = React.createElement;
+    var CSS2 = require_styles4().CSS;
+    var FilesView = require_wide2().FilesView;
+    var SyncView = require_sync().SyncView;
+    var TrashView = require_trash().TrashView;
+    var OpenPrefsView = require_openprefs().OpenPrefsView;
+    var injected = false;
+    function ensureStyle() {
+      if (injected) return;
+      injected = true;
+      require_inject_styles()({ id: "wb-host-resources-style", css: CSS2 });
+    }
+    var TABS = [
+      { key: "files", label: "资源" },
+      { key: "sync", label: "同步" },
+      { key: "trash", label: "回收站" },
+      { key: "openprefs", label: "默认打开方式" }
+    ];
+    var VIEWS = { files: FilesView, sync: SyncView, trash: TrashView, openprefs: OpenPrefsView };
+    function resourcesWide(props) {
+      ensureStyle();
+      var tab = TABS.some(function(item) {
+        return item.key === props.tab;
+      }) ? props.tab : "files";
+      var setTab = typeof props.setTab === "function" ? props.setTab : function() {
+      };
+      var Body = VIEWS[tab] || FilesView;
+      return h2(
+        "div",
+        { className: "wb-root wbrs-page" },
+        props.head ? props.head("资源", "本机对象库；元数据随账号同步，字节按需下载") : null,
+        h2(
+          "div",
+          { className: "wb-tabs", role: "tablist" },
+          TABS.map(function(item) {
+            var on = tab === item.key;
+            return h2(
+              "button",
+              {
+                key: item.key,
+                type: "button",
+                role: "tab",
+                "aria-selected": on,
+                className: "wb-tab" + (on ? " on" : ""),
+                onClick: function() {
+                  setTab(item.key);
+                }
+              },
+              item.label
+            );
+          })
+        ),
+        h2(Body, { api: props.api, lang: props.lang, onNavigate: setTab, onSwitchTab: setTab })
+      );
+    }
+    module2.exports = { ResourcesPage: resourcesWide, resourcesWide, TABS };
+  }
+});
+
+// packages/shell/client/pages/resources/narrow-styles.cjs
+var require_narrow_styles = __commonJS({
+  "packages/shell/client/pages/resources/narrow-styles.cjs"(exports2, module2) {
+    "use strict";
+    var SS = require_scroll_strip();
+    var CSS2 = [
+      // 根容器：宽档 .wbrs-page 自带 16/20 内边距与 12 间距，窄档要顶栏贴边、主平面自己滚。
+      // 用复合选择器（0,2,0）压过 .wbrs-page（0,1,0），与注入顺序无关。
+      ".wbrs-page.wbrs-narrow,.wbrs-page.wbrs-compact{padding:0;gap:0;height:100%;min-height:0;overflow:hidden}",
+      // 顶栏：返回 + 标题/副标题 + 两个 40×40 图标按钮。
+      ".wbrs-top{flex:none;display:flex;align-items:center;gap:8px;min-height:56px;padding:6px 8px;border-bottom:1px solid var(--wb-line);background:var(--wb-card)}",
+      ".wbrs-top-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}",
+      ".wbrs-top-title{min-width:0;font-size:16px;font-weight:600;color:var(--wb-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbrs-top-sub{min-width:0;font-size:12px;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbrs-top-actions{flex:none;display:flex;align-items:center;gap:8px}",
+      // 40×40 命中区：视觉图标 18px，其余靠 padding 补足（§7）。
+      ".wbrs-nicon{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--wb-text);font-size:16px;line-height:1;cursor:pointer;transition:border-color 160ms ease,box-shadow 160ms ease}",
+      ".wbrs-nicon:hover,.wbrs-nicon:focus-visible{border-color:var(--wb-border);outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent)}",
+      ".wbrs-nicon[disabled]{opacity:.5;cursor:default}",
+      // 页签：唯一允许横滑的主结构（页签/日期条/分段切换）。
+      ".wbrs-tabs{flex:none;padding:0 8px;border-bottom:1px solid var(--wb-line)}",
+      ".wbrs-tabs .wbstrip-inner{gap:8px}",
+      ".wbrs-tabs .wb-tab{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 12px;white-space:nowrap;font-size:13.5px}",
+      // 主平面：唯一的竖向滚动层。
+      ".wbrs-main{flex:1;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;padding:8px;box-sizing:border-box}",
+      ".wbrs-main>*{min-width:0}",
+      // 条目行：整行可点，行内只有一个 ⋯ 是独立命中区，两者之间留 8px。
+      ".wbrs-list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}",
+      ".wbrs-item{display:flex;align-items:center;gap:8px;min-width:0;border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-card);transition:border-color 160ms ease,box-shadow 160ms ease,background-color 160ms ease}",
+      '.wbrs-item[data-selected="1"]{border-color:var(--wb-accent);box-shadow:inset 0 0 0 1px var(--wb-accent)}',
+      ".wbrs-item-open{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 10px;border:0;border-radius:12px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}",
+      ".wbrs-item-open:focus-visible{outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent)}",
+      ".wbrs-item-ico{flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--wb-surface);color:var(--wb-muted)}",
+      ".wbrs-item-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}",
+      ".wbrs-item-name{min-width:0;font-size:14px;color:var(--wb-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbrs-item-meta{display:flex;align-items:center;gap:6px;min-width:0;font-size:12px;color:var(--wb-muted)}",
+      ".wbrs-item-cell{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbrs-sep{flex:none;color:var(--wb-muted);opacity:.6}",
+      ".wbrs-item-more{flex:none;width:40px;height:40px;margin-right:4px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--wb-text);font-size:16px;line-height:1;cursor:pointer}",
+      ".wbrs-item-more:hover,.wbrs-item-more:focus-visible{border-color:var(--wb-border);outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent)}",
+      ".wbrs-item-check{flex:none;width:22px;height:22px;margin-left:10px;accent-color:var(--wb-accent);cursor:pointer}",
+      // 状态徽标：本机 / 云端 / 损坏 / 缺失。
+      ".wbrs-badge{flex:none;display:inline-flex;align-items:center;padding:1px 6px;border:1px solid var(--wb-line);border-radius:999px;background:var(--wb-surface);font-size:11px;color:var(--wb-muted);white-space:nowrap}",
+      '.wbrs-badge[data-tone="ok"]{color:var(--wb-ok);border-color:color-mix(in oklab,var(--wb-ok) 45%,var(--wb-line))}',
+      '.wbrs-badge[data-tone="warn"]{color:var(--wb-warn);border-color:color-mix(in oklab,var(--wb-warn) 45%,var(--wb-line))}',
+      '.wbrs-badge[data-tone="bad"]{color:var(--wb-danger);border-color:color-mix(in oklab,var(--wb-danger) 45%,var(--wb-line))}',
+      // 顶栏 ⋯ 菜单之外，底条由共享 sticky-bar 负责；这里只补它没有的两种按钮。
+      ".wbrs-btn{min-height:40px;padding:0 14px;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-surface);color:var(--wb-text);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}",
+      // 状态面板多出来的第二个动作（locked 态只能走 children 挂），居中排在主按钮下面。
+      ".wbrs-extra{display:flex;justify-content:center;gap:8px;margin-top:12px}",
+      ".wbrs-btn.ghost{background:transparent}",
+      ".wbrs-btn:hover,.wbrs-btn:focus-visible{border-color:var(--wb-border);outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent)}",
+      ".wbrs-panel-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px}",
+      // 搜索底面板：输入框 ≥16px（否则 iOS 会缩放），结果是可点的行。
+      ".wbrs-search{display:flex;flex-direction:column;gap:8px;min-height:0}",
+      ".wbrs-search-input{width:100%;min-height:44px;padding:0 12px;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-surface);color:var(--wb-text);font-size:16px;box-sizing:border-box}",
+      ".wbrs-search-input:focus{border-color:var(--wb-accent);outline:0}",
+      ".wbrs-search-list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}",
+      ".wbrs-result{display:flex;flex-direction:column;gap:3px;min-width:0;min-height:52px;padding:8px 10px;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-card);color:inherit;font:inherit;text-align:left;cursor:pointer}",
+      ".wbrs-result:focus-visible{outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent)}",
+      ".wbrs-result-name{min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbrs-result-meta{min-width:0;font-size:12px;color:var(--wb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      // 紧凑档：行里多两列小字（大小 / 修改时间），不做成桌面表头。
+      ".wbrs-page.wbrs-compact .wbrs-main{padding:10px 12px}",
+      ".wbrs-page.wbrs-compact .wbrs-item-open{min-height:60px;padding:8px 12px}",
+      ".wbrs-page.wbrs-compact .wbrs-item-cols{flex:none;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--wb-muted);font-variant-numeric:tabular-nums}",
+      ".wbrs-page.wbrs-compact .wbrs-item-size{min-width:58px;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbrs-page.wbrs-compact .wbrs-item-time{min-width:104px;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".wbrs-page.wbrs-compact .wbrs-item-tags{display:flex;align-items:center;gap:6px;min-width:0}",
+      // 页签 2/3/4 直接复用宽档视图，窄档只补「不许横向撑破」这一条。
+      ".wbrs-narrow .wbrs-main>.wbrs-sync,.wbrs-narrow .wbrs-main>.wbrs-trash-page,.wbrs-narrow .wbrs-main>.wbrs-prefs-page{min-width:0}",
+      ".wbrs-narrow .wbrs-kpis,.wbrs-compact .wbrs-kpis{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}",
+      ".wbrs-narrow .wbrs-inline,.wbrs-compact .wbrs-inline{flex-wrap:wrap}",
+      ".wbrs-narrow .wbrs-table-wrap{overflow-x:auto;max-width:100%}",
+      ".wbrs-narrow .wbrs-trash-main,.wbrs-narrow .wbrs-pref-main{min-width:0}"
+    ];
+    module2.exports = [SS.styles].concat(CSS2);
+  }
+});
+
+// packages/shell/client/pages/resources/files-controller.cjs
+var require_files_controller = __commonJS({
+  "packages/shell/client/pages/resources/files-controller.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var storeMod = require_store();
+    var fmt = require_format();
+    var OpenWith = require_openwith();
+    var dialogs = require_dialogs();
+    function badgeOf(item) {
+      if (!item || item.kind === "dir") return null;
+      if (item.blobState === "local") return { tone: "ok", text: "本机" };
+      if (item.blobState === "corrupt") return { tone: "bad", text: "损坏" };
+      if (item.blobState === "missing") return { tone: "warn", text: "缺失" };
+      if (item.blobState === "remote") return { tone: "", text: "云端" };
+      return { tone: "", text: "仅元数据" };
+    }
+    function iconOf(item) {
+      if (!item) return "file";
+      return item.kind === "dir" ? "folder" : fmt.iconOf(item.ext);
+    }
+    function when(ts) {
+      if (!ts) return "";
+      var d = new Date(Number(ts));
+      if (isNaN(d.getTime())) return "";
+      var pad = function(n) {
+        return n < 10 ? "0" + n : String(n);
+      };
+      return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+    }
+    function sortItems(items, sort) {
+      var spec = sort || { key: "name", dir: "asc" };
+      var key = spec.key;
+      var dir = spec.dir === "desc" ? -1 : 1;
+      var list = (items || []).slice();
+      list.sort(function(a, b) {
+        if (a.kind === "dir" !== (b.kind === "dir")) return a.kind === "dir" ? -1 : 1;
+        var av = key === "name" ? String(a.name || "").toLowerCase() : key === "size" ? Number(a.size) || 0 : Number(a.updatedAt) || 0;
+        var bv = key === "name" ? String(b.name || "").toLowerCase() : key === "size" ? Number(b.size) || 0 : Number(b.updatedAt) || 0;
+        if (av < bv) return -1 * dir;
+        if (av > bv) return 1 * dir;
+        return 0;
+      });
+      return list;
+    }
+    function quotaText(info, total) {
+      var parts = [];
+      if (Number(total) > 0) parts.push(Number(total) + " 项");
+      if (info) {
+        var used = fmt.bytes(info.usedBytes || 0);
+        var quota = Number(info.quotaBytes) > 0 ? fmt.bytes(info.quotaBytes) : "";
+        parts.push("本机 " + used + (quota ? " / " + quota : ""));
+      }
+      return parts.join(" · ");
+    }
+    function SearchPanel2(props) {
+      var rt = props.React || React;
+      var h2 = props.h || rt.createElement;
+      var api = props.api;
+      var queryState = rt.useState("");
+      var query = queryState[0];
+      var setQuery = queryState[1];
+      var resultState = rt.useState({ loading: false, items: [], total: 0, error: null });
+      var result = resultState[0];
+      var setResult = resultState[1];
+      var seqRef = rt.useRef ? rt.useRef(0) : { current: 0 };
+      function run(value) {
+        var text = String(value || "");
+        setQuery(text);
+        var id = (seqRef.current || 0) + 1;
+        seqRef.current = id;
+        if (!text.trim()) {
+          setResult({ loading: false, items: [], total: 0, error: null });
+          return;
+        }
+        setResult({ loading: true, items: [], total: 0, error: null });
+        api.call("resources.list", { q: text, size: 100 }).then(function(r) {
+          if (seqRef.current !== id) return;
+          setResult({ loading: false, items: r && r.items || [], total: r && r.total || 0, error: null });
+        }).catch(function(e) {
+          if (seqRef.current !== id) return;
+          setResult({ loading: false, items: [], total: 0, error: e && e.message || "搜索失败" });
+        });
+      }
+      var SPPanel = require_state_panel().StatePanel;
+      var body;
+      if (result.error) body = h2(SPPanel, { h: h2, React: rt, kind: "error", title: "搜索失败", description: String(result.error).slice(0, 40) });
+      else if (result.loading) body = h2(SPPanel, { h: h2, React: rt, kind: "skeleton" });
+      else if (!query.trim()) body = h2("p", { className: "wbrs-result-meta" }, "输入名称或扩展名，回车即搜。");
+      else if (!result.items.length) body = h2(SPPanel, { h: h2, React: rt, kind: "empty", title: "没有匹配项", description: "换个关键词，或清空后重搜。" });
+      else
+        body = h2(
+          "ul",
+          { className: "wbrs-search-list", role: "list" },
+          result.items.map(function(item, index) {
+            var badge = badgeOf(item);
+            var meta = [item.kind === "dir" ? "目录" : fmt.bytes(item.size)];
+            var stamp = when(item.updatedAt);
+            if (stamp) meta.push(stamp);
+            return h2(
+              "li",
+              { key: item.id || index, role: "listitem" },
+              h2(
+                "button",
+                {
+                  type: "button",
+                  className: "wbrs-result",
+                  "aria-label": "打开 " + String(item.name || ""),
+                  onClick: function() {
+                    if (typeof props.onPick === "function") props.onPick(item);
+                  }
+                },
+                h2("span", { className: "wbrs-result-name" }, String(item.name || "未命名")),
+                h2(
+                  "span",
+                  { className: "wbrs-result-meta" },
+                  meta.join(" · ") + (badge ? " · " + badge.text : "")
+                )
+              )
+            );
+          })
+        );
+      return h2("div", { className: "wbrs-search" }, [
+        h2("input", {
+          key: "input",
+          className: "wbrs-search-input",
+          type: "search",
+          inputMode: "search",
+          autoFocus: true,
+          placeholder: "搜索名称或扩展名",
+          "aria-label": "搜索资源",
+          value: query,
+          onChange: function(event) {
+            run(event && event.target ? event.target.value : "");
+          }
+        }),
+        h2("div", { key: "body", className: "wbrs-search-body" }, body)
+      ]);
+    }
+    function useFiles(api, props) {
+      var React2 = props && props.React || require("react");
+      var h2 = props && props.h || React2.createElement;
+      var store = storeMod.useStore(api);
+      var state = store.state;
+      var dialogState = React2.useState(null);
+      var dialog = dialogState[0];
+      var setDialog = dialogState[1];
+      var openWithState = React2.useState(null);
+      var openWith = openWithState[0];
+      var setOpenWith = openWithState[1];
+      var openOptsState = React2.useState({ prefs: {} });
+      var openOpts = openOptsState[0];
+      var setOpenOpts = openOptsState[1];
+      var openAppsState = React2.useState({ loading: false, apps: [], error: "", default: null });
+      var openApps = openAppsState[0];
+      var setOpenApps = openAppsState[1];
+      var autoState = React2.useState(false);
+      var autoDownload = autoState[0];
+      var setAutoDownload = autoState[1];
+      var targetState = React2.useState(null);
+      var downloadTarget = targetState[0];
+      var setDownloadTarget = targetState[1];
+      React2.useEffect(function() {
+        store.loadStore().then(function(info) {
+          if (info && info.state === "ready") store.loadTree("0", []);
+        }).catch(function(e) {
+          store.setError(e && e.message || "读取对象库失败");
+        });
+        loadAutoDownload();
+        store.call("resources.openOptions", {}).then(function(r) {
+          setOpenOpts({ prefs: r && r.prefs || {} });
+        }).catch(function() {
+        });
+      }, []);
+      function refresh() {
+        return store.loadTree(state.parentId, state.trail);
+      }
+      function loadAutoDownload() {
+        return store.call("wb.configGet", {}).then(function(r) {
+          setAutoDownload(!!(r && r.values && r.values["ui.autoDownloadOnOpen"]));
+        }).catch(function() {
+        });
+      }
+      function reloadStore() {
+        return store.loadStore().then(function(info) {
+          if (info && info.state === "ready") return store.loadTree("0", []);
+          return info;
+        });
+      }
+      function goUp() {
+        if (!state.trail.length) return;
+        var trail = state.trail.slice(0, -1);
+        return store.loadTree(trail.length ? trail[trail.length - 1].id : "0", trail);
+      }
+      function prefOf(item) {
+        if (!item) return null;
+        return openOpts.prefs[OpenWith.normExt(item.ext)] || null;
+      }
+      function invokeOpen(item, appId, remember) {
+        return store.call("resources.open", { id: item.id, appId, remember: !!remember }).then(function(r) {
+          var ext = OpenWith.normExt(r && r.ext != null ? r.ext : item.ext);
+          if (remember) {
+            setOpenOpts(function(old) {
+              var prefs = Object.assign({}, old.prefs);
+              prefs[ext] = { id: r.appId, name: r.appName || appId };
+              return Object.assign({}, old, { prefs });
+            });
+          }
+          store.setMessage("已用 " + (r && r.appName || "系统应用") + " 打开：" + item.name);
+          return r;
+        });
+      }
+      function openErrorCode(e) {
+        if (!e) return "";
+        if (e.code) return String(e.code);
+        var m = /^([a-z][a-z0-9_]*)[：:]/.exec(String(e.message || ""));
+        return m ? m[1] : "";
+      }
+      function open(item) {
+        if (!item) return Promise.resolve();
+        if (item.kind === "dir") return store.open(item);
+        if (item.blobState !== "local") return requestDownload(item);
+        return store.call("resources.open", { id: item.id, remember: false }).then(function(r) {
+          store.setMessage("已用 " + (r && r.appName || "系统应用") + " 打开：" + item.name);
+          return r;
+        }).catch(function(e) {
+          var code = openErrorCode(e);
+          if (code === "need_app" || code === "bad_app" || code === "no_apps") {
+            openWithDialog(item, code === "need_app" ? "" : e && e.message || "");
+            return;
+          }
+          store.setError(e && e.message || "打开失败");
+        });
+      }
+      function loadOpenApps(item, errorHint) {
+        var ext = OpenWith.normExt(item.ext);
+        setOpenApps({ loading: true, apps: [], error: errorHint || "", default: prefOf(item) });
+        return store.call("resources.openOptions", { id: item.id }).then(function(r) {
+          if (r && r.prefs) {
+            setOpenOpts(function(old) {
+              return Object.assign({}, old, { prefs: r.prefs });
+            });
+          }
+          setOpenApps({
+            loading: false,
+            apps: r && r.apps || [],
+            error: r && r.error || errorHint || "",
+            default: r && r.default || null
+          });
+        }).catch(function(e) {
+          setOpenApps(function(old) {
+            return Object.assign({}, old, { loading: false, error: e && e.message || "读取系统应用失败" });
+          });
+        });
+      }
+      function openWithDialog(item, errorHint) {
+        if (!item || item.kind !== "file") return open(item);
+        if (item.blobState !== "local") return requestDownload(item);
+        setOpenWith(item);
+        return loadOpenApps(item, errorHint || "");
+      }
+      function syncOne(item) {
+        return cloudOne(item, "toLocal");
+      }
+      function cloudOne(item, action) {
+        if (!item) return Promise.resolve();
+        return store.call("resources.cloud", { action, ids: [item.id] }).then(function(r) {
+          store.setMessage(
+            (action === "toCloud" ? "已排队上传 " : "已加入下载队列") + (r && r.queued ? "（" + r.queued + "）" : "") + (action === "toCloud" ? "" : "，完成后可打开")
+          );
+          return r;
+        }).catch(function(e) {
+          store.setError(e && e.message || "操作失败");
+        });
+      }
+      function requestDownload(item) {
+        if (!item) return Promise.resolve();
+        if (autoDownload) return syncOne(item);
+        setDownloadTarget(item);
+        return Promise.resolve();
+      }
+      function queueSelected(action) {
+        if (!store.selectedIds.length) return Promise.resolve();
+        return store.call("resources.cloud", { action, ids: store.selectedIds }).then(function(r) {
+          store.setMessage((action === "toLocal" ? "已排队下载 " : "已排队上传 ") + (r.queued || 0) + " 个");
+          store.clearSelection();
+          return r;
+        }).catch(function(e) {
+          store.setError(e && e.message || "操作失败");
+        });
+      }
+      function selectOnly(item, additive) {
+        if (!item) return;
+        if (additive) return store.toggle(item.id);
+        store.setState(function(s) {
+          var next = {};
+          next[item.id] = true;
+          return Object.assign({}, s, { selected: next });
+        });
+        return void 0;
+      }
+      function goInto(item) {
+        if (!item) return Promise.resolve();
+        return item.kind === "dir" ? store.open(item) : open(item);
+      }
+      var selectedIds = store.selectedIds;
+      var selectedItems = sortItems(state.items, { key: "name", dir: "asc" }).filter(function(item) {
+        return state.selected[item.id];
+      });
+      function dialogNodes() {
+        var nodes = [];
+        var lang = props && props.lang || "zh";
+        if (dialog === "import")
+          nodes.push(
+            h2(dialogs.ImportDialog, {
+              key: "import",
+              api,
+              targetDirId: state.parentId,
+              targetLabel: state.trail.length ? state.trail[state.trail.length - 1].name : "库根",
+              onClose: function() {
+                setDialog(null);
+              },
+              onDone: refresh
+            })
+          );
+        if (dialog === "mkdir")
+          nodes.push(
+            h2(dialogs.NameDialog, {
+              key: "mkdir",
+              api,
+              mode: "mkdir",
+              parentId: state.parentId,
+              onClose: function() {
+                setDialog(null);
+              },
+              onDone: refresh
+            })
+          );
+        if (dialog && dialog.rename)
+          nodes.push(
+            h2(dialogs.NameDialog, {
+              key: "rename",
+              api,
+              mode: "rename",
+              id: dialog.rename.id,
+              initial: dialog.rename.name,
+              onClose: function() {
+                setDialog(null);
+              },
+              onDone: refresh
+            })
+          );
+        if (dialog && dialog.move)
+          nodes.push(
+            h2(dialogs.MoveDialog, {
+              key: "move",
+              api,
+              ids: dialog.move.ids,
+              onClose: function() {
+                setDialog(null);
+              },
+              onDone: refresh
+            })
+          );
+        if (dialog && dialog.del)
+          nodes.push(
+            h2(dialogs.ConfirmDialog, {
+              key: "del",
+              api,
+              title: "移入回收站",
+              message: "删除「" + dialog.del.label + "」？目录会连同内容一起进回收站，之后可以恢复。",
+              confirmText: "移入回收站",
+              action: "resources.delete",
+              args: { ids: dialog.del.ids, recursive: true },
+              onClose: function() {
+                setDialog(null);
+              },
+              onDone: function() {
+                store.clearSelection();
+                refresh();
+                store.setMessage("已移入回收站");
+              }
+            })
+          );
+        if (dialog === "settings")
+          nodes.push(
+            h2(dialogs.SettingsDialog, {
+              key: "settings",
+              api,
+              lang,
+              onClose: function() {
+                setDialog(null);
+                loadAutoDownload();
+              },
+              onDone: function() {
+                store.loadStore();
+                loadAutoDownload();
+              }
+            })
+          );
+        if (downloadTarget)
+          nodes.push(
+            h2(dialogs.ConfirmDialog, {
+              key: "download",
+              api,
+              title: "下载文件",
+              message: "「" + downloadTarget.name + "」还没有下载到本机，是否现在下载？",
+              confirmText: "下载",
+              danger: false,
+              action: "resources.cloud",
+              args: { action: "toLocal", ids: [downloadTarget.id] },
+              onClose: function() {
+                setDownloadTarget(null);
+              },
+              onDone: function(r) {
+                store.setMessage("已加入下载队列" + (r && r.queued ? "（" + r.queued + "）" : "") + "，完成后可打开");
+              }
+            })
+          );
+        if (openWith)
+          nodes.push(
+            h2(OpenWith.OpenWithDialog, {
+              key: "openwith",
+              item: openWith,
+              apps: openApps.apps,
+              loading: openApps.loading,
+              error: openApps.error,
+              currentDefault: openApps.default,
+              onReload: function() {
+                loadOpenApps(openWith, "");
+              },
+              onOpen: function(appId, remember) {
+                return invokeOpen(openWith, appId, remember);
+              },
+              onClearDefault: function() {
+                var ext = OpenWith.normExt(openWith.ext);
+                return store.call("resources.setOpenPref", { ext, appId: "" }).then(function(r) {
+                  setOpenOpts(function(old) {
+                    var prefs = Object.assign({}, old.prefs);
+                    delete prefs[ext];
+                    return Object.assign({}, old, { prefs });
+                  });
+                  setOpenApps(function(old) {
+                    return Object.assign({}, old, { default: null });
+                  });
+                  store.setMessage("已清除" + (ext ? " ." + ext : "无扩展名") + " 的默认打开应用");
+                  return r;
+                });
+              },
+              onClose: function() {
+                setOpenWith(null);
+              }
+            })
+          );
+        return nodes;
+      }
+      return {
+        store,
+        state,
+        selectedIds,
+        selectedItems,
+        dialog,
+        setDialog,
+        openWith,
+        openWithApps: openApps,
+        downloadTarget,
+        setDownloadTarget,
+        autoDownload,
+        itemActions: {
+          open,
+          openWithDialog,
+          requestDownload,
+          syncOne,
+          cloudOne,
+          queueSelected,
+          selectOnly,
+          toggle: store.toggle,
+          goUp,
+          goInto,
+          refresh,
+          reloadStore
+        },
+        dialogNodes,
+        helpers: {
+          badgeOf,
+          iconOf,
+          when,
+          sortItems,
+          quotaText,
+          prefOf
+        }
+      };
+    }
+    module2.exports = {
+      useFiles,
+      SearchPanel: SearchPanel2,
+      badgeOf,
+      iconOf,
+      when,
+      sortItems,
+      quotaText
+    };
+  }
+});
+
+// packages/shell/client/pages/resources/narrow.cjs
+var require_narrow2 = __commonJS({
+  "packages/shell/client/pages/resources/narrow.cjs"(exports2, module2) {
+    "use strict";
+    var inject = require_inject_styles();
+    var STYLES = require_narrow_styles();
+    var SB = require_sticky_bar();
+    var SS = require_scroll_strip();
+    var QM = require_quick_menu();
+    var SP = require_state_panel();
+    var PM = require_panel_host();
+    var CTRL = require_files_controller();
+    var Icons = require_icons3();
+    var fmt = require_format();
+    var SyncView = require_sync().SyncView;
+    var TrashView = require_trash().TrashView;
+    var OpenPrefsView = require_openprefs().OpenPrefsView;
+    var STYLE_ID = "wb-host-resources-narrow-style";
+    var stylesReady = false;
+    function ensureStyles() {
+      if (stylesReady) return;
+      stylesReady = true;
+      inject({ id: STYLE_ID, css: STYLES });
+    }
+    ensureStyles();
+    var TABS = [
+      { key: "files", label: "资源" },
+      { key: "sync", label: "同步" },
+      { key: "trash", label: "回收站" },
+      { key: "openprefs", label: "默认打开方式" }
+    ];
+    var PANES = { sync: SyncView, trash: TrashView, openprefs: OpenPrefsView };
+    var Icon2 = Icons.Icon;
+    var SearchIcon = (init_search(), __toCommonJS(search_exports)).default;
+    var MoreIcon = (init_ellipsis(), __toCommonJS(ellipsis_exports)).default;
+    function nameOf(item) {
+      return String(item && item.name || "未命名");
+    }
+    function resourcesNarrow(props) {
+      var h2 = typeof props.h === "function" ? props.h : require("react").createElement;
+      var React = props.React || require("react");
+      var api = props.api;
+      var ctrl = CTRL.useFiles(api, props);
+      var store = ctrl.store;
+      var state = ctrl.state;
+      var helpers = ctrl.helpers;
+      var actions = ctrl.itemActions;
+      var tab = PANES[props.tab] ? props.tab : "files";
+      var panelsRef = React.useRef(null);
+      if (!panelsRef.current) panelsRef.current = PM.createStore();
+      var panels = panelsRef.current;
+      var menuState = React.useState(null);
+      var menu = menuState[0];
+      var setMenu = menuState[1];
+      var selectingState = React.useState(false);
+      var selecting = selectingState[0];
+      var setSelecting = selectingState[1];
+      React.useEffect(
+        function() {
+          if (!state.message) return void 0;
+          var timer = setTimeout(function() {
+            store.setMessage(null);
+          }, 2400);
+          return function() {
+            clearTimeout(timer);
+          };
+        },
+        [state.message]
+      );
+      function openMenuAt(event, payload) {
+        if (event && event.preventDefault) event.preventDefault();
+        var point = event && event.touches && event.touches[0] ? event.touches[0] : event;
+        setMenu({
+          x: point && point.clientX || 0,
+          y: point && point.clientY || 0,
+          item: payload && payload.item || null
+        });
+      }
+      function goBack() {
+        if (state.trail.length) {
+          actions.goUp();
+          return;
+        }
+        if (typeof props.onBack === "function") props.onBack();
+      }
+      function enterSelecting() {
+        setSelecting(true);
+      }
+      function exitSelecting() {
+        setSelecting(false);
+        store.clearSelection();
+      }
+      function openSearch() {
+        panels.push({
+          id: "search",
+          kind: "bottom",
+          title: "搜索资源",
+          height: "large",
+          render: function(box) {
+            return h2(CTRL.SearchPanel, {
+              h: h2,
+              React,
+              api,
+              onPick: function(item) {
+                box.close();
+                actions.goInto(item);
+              }
+            });
+          }
+        });
+      }
+      function rowMenuItems(item) {
+        var isDir = item.kind === "dir";
+        var local = item.blobState === "local";
+        var list = [
+          {
+            key: "open",
+            label: isDir ? "进入目录" : "打开",
+            onSelect: function() {
+              actions.open(item);
+            }
+          }
+        ];
+        if (!isDir)
+          list.push({
+            key: "openwith",
+            label: "打开方式",
+            onSelect: function() {
+              actions.openWithDialog(item);
+            }
+          });
+        list.push({
+          key: "rename",
+          label: "改名",
+          onSelect: function() {
+            ctrl.setDialog({ rename: { id: item.id, name: item.name } });
+          }
+        });
+        list.push({
+          key: "move",
+          label: "移动到",
+          onSelect: function() {
+            ctrl.setDialog({ move: { ids: [item.id] } });
+          }
+        });
+        if (!isDir && !local)
+          list.push({
+            key: "toLocal",
+            label: "同步到本机",
+            onSelect: function() {
+              actions.syncOne(item);
+            }
+          });
+        if (!isDir && local)
+          list.push({
+            key: "toCloud",
+            label: "上传到云端",
+            onSelect: function() {
+              actions.cloudOne(item, "toCloud");
+            }
+          });
+        list.push({
+          key: "delete",
+          label: "删除",
+          tone: "danger",
+          onSelect: function() {
+            ctrl.setDialog({ del: { ids: [item.id], label: nameOf(item) } });
+          }
+        });
+        return list;
+      }
+      function rowNode(item) {
+        var badge = helpers.badgeOf(item);
+        var selected = !!state.selected[item.id];
+        var stamp = helpers.when(item.updatedAt);
+        return h2("li", { key: item.id, className: "wbrs-item", "data-selected": selected ? "1" : void 0 }, [
+          selecting ? h2("input", {
+            key: "check",
+            type: "checkbox",
+            className: "wbrs-item-check",
+            checked: selected,
+            "aria-label": "选择 " + nameOf(item),
+            onChange: function() {
+              store.toggle(item.id);
+            }
+          }) : null,
+          h2(
+            "button",
+            {
+              key: "open",
+              type: "button",
+              className: "wbrs-item-open",
+              onClick: function() {
+                if (selecting) store.toggle(item.id);
+                else actions.goInto(item);
+              }
+            },
+            [
+              h2("span", { key: "ico", className: "wbrs-item-ico" }, h2(Icon2, { name: helpers.iconOf(item), size: 18 })),
+              h2("span", { key: "text", className: "wbrs-item-text" }, [
+                h2("span", { key: "name", className: "wbrs-item-name", title: nameOf(item) }, nameOf(item)),
+                h2("span", { key: "meta", className: "wbrs-item-meta" }, [
+                  h2("span", { key: "size", className: "wbrs-item-cell" }, item.kind === "dir" ? "目录" : fmt.bytes(item.size)),
+                  stamp ? h2("span", { key: "sep", className: "wbrs-sep" }, "·") : null,
+                  stamp ? h2("span", { key: "time", className: "wbrs-item-cell" }, stamp) : null,
+                  badge ? h2("span", { key: "badge", className: "wbrs-badge", "data-tone": badge.tone || void 0 }, badge.text) : null
+                ])
+              ])
+            ]
+          ),
+          h2(
+            "button",
+            {
+              key: "more",
+              type: "button",
+              className: "wbrs-item-more",
+              "aria-label": "更多操作：" + nameOf(item),
+              "aria-haspopup": "menu",
+              onClick: function(event) {
+                event.stopPropagation();
+                openMenuAt(event, { item });
+              }
+            },
+            h2(MoreIcon, { size: 18 })
+          )
+        ]);
+      }
+      function filesBody() {
+        if (state.error)
+          return h2(SP.StatePanel, {
+            h: h2,
+            React,
+            kind: "error",
+            title: "读不到资源",
+            description: String(state.error).slice(0, 40),
+            onRetry: actions.refresh,
+            retryLabel: "重试"
+          });
+        if (state.store && state.store.state !== "ready")
+          return h2(SP.StatePanel, {
+            h: h2,
+            React,
+            kind: "locked",
+            title: "对象库未就绪",
+            description: "默认库在 ~/.dsh/workbench/resources",
+            onAction: function() {
+              ctrl.setDialog("settings");
+            },
+            actionLabel: "查看设置"
+          }, h2("div", { className: "wbrs-extra" }, h2("button", {
+            type: "button",
+            className: "wbrs-btn",
+            onClick: actions.reloadStore
+          }, "重新检测")));
+        if (state.loading && !state.items.length) return h2(SP.StatePanel, { h: h2, React, kind: "skeleton" });
+        if (!state.items.length)
+          return h2(SP.StatePanel, {
+            h: h2,
+            React,
+            kind: "empty",
+            title: "这里还是空的",
+            description: "上传文件或新建目录，开始整理本机资源",
+            onAction: function() {
+              ctrl.setDialog(state.trail.length ? "mkdir" : "import");
+            },
+            actionLabel: state.trail.length ? "新建目录" : "上传/导入"
+          });
+        return h2(
+          "ul",
+          { className: "wbrs-list", role: "list" },
+          helpers.sortItems(state.items).map(rowNode)
+        );
+      }
+      function tabsNode() {
+        return h2(SS.ScrollStrip, {
+          h: h2,
+          React,
+          label: "资源页签",
+          className: "wbrs-tabs",
+          children: TABS.map(function(item) {
+            var on = item.key === tab;
+            return h2(
+              "button",
+              {
+                key: item.key,
+                type: "button",
+                role: "tab",
+                "aria-selected": on ? "true" : "false",
+                className: "wb-tab" + (on ? " on" : ""),
+                onClick: function() {
+                  if (typeof props.setTab === "function") props.setTab(item.key);
+                }
+              },
+              item.label
+            );
+          })
+        });
+      }
+      var title = state.trail.length ? nameOf(state.trail[state.trail.length - 1]) : "资源";
+      var sub = helpers.quotaText(state.store, state.total);
+      var canBack = state.trail.length > 0 || typeof props.onBack === "function";
+      var barActions = selecting ? [
+        {
+          key: "toCloud",
+          label: "上传到云端",
+          onClick: function() {
+            actions.queueSelected("toCloud");
+          }
+        },
+        {
+          key: "toLocal",
+          label: "同步到本机",
+          onClick: function() {
+            actions.queueSelected("toLocal");
+          }
+        },
+        {
+          key: "delete",
+          label: "删除",
+          tone: "danger",
+          onClick: function() {
+            ctrl.setDialog({ del: { ids: ctrl.selectedIds, label: ctrl.selectedIds.length + " 项" } });
+          }
+        },
+        { key: "cancel", label: "取消", onClick: exitSelecting }
+      ] : [
+        {
+          key: "import",
+          label: "上传/导入",
+          primary: true,
+          onClick: function() {
+            ctrl.setDialog("import");
+          }
+        },
+        {
+          key: "mkdir",
+          label: "新建目录",
+          onClick: function() {
+            ctrl.setDialog("mkdir");
+          }
+        },
+        { key: "select", label: "选择", onClick: enterSelecting },
+        { key: "refresh", label: "刷新", onClick: actions.refresh },
+        {
+          key: "settings",
+          label: "设置",
+          onClick: function() {
+            ctrl.setDialog("settings");
+          }
+        }
+      ];
+      var pageItems = [
+        {
+          key: "mkdir",
+          label: "新建目录",
+          onSelect: function() {
+            ctrl.setDialog("mkdir");
+          }
+        },
+        { key: "select", label: "选择", onSelect: enterSelecting },
+        { key: "refresh", label: "刷新", onSelect: actions.refresh },
+        {
+          key: "settings",
+          label: "设置",
+          onSelect: function() {
+            ctrl.setDialog("settings");
+          }
+        }
+      ];
+      return h2("div", { className: "wb-root wbrs-page wbrs-narrow", "data-wb-variant": props.variant || "resources.narrow" }, [
+        h2("header", { key: "top", className: "wbrs-top" }, [
+          canBack ? h2(
+            "button",
+            {
+              key: "back",
+              type: "button",
+              className: "wbrs-nicon",
+              "aria-label": state.trail.length ? "返回上级目录" : "返回工作台",
+              onClick: goBack
+            },
+            h2("span", { "aria-hidden": "true" }, "‹")
+          ) : null,
+          h2("div", { key: "text", className: "wbrs-top-text" }, [
+            h2("span", { key: "title", className: "wbrs-top-title", title }, title),
+            sub ? h2("span", { key: "sub", className: "wbrs-top-sub" }, sub) : null
+          ]),
+          h2("div", { key: "acts", className: "wbrs-top-actions" }, [
+            h2(
+              "button",
+              { key: "search", type: "button", className: "wbrs-nicon", "aria-label": "搜索", onClick: openSearch },
+              h2(SearchIcon, { size: 18 })
+            ),
+            h2(
+              "button",
+              {
+                key: "more",
+                type: "button",
+                className: "wbrs-nicon",
+                "aria-label": "更多操作",
+                "aria-haspopup": "menu",
+                onClick: function(event) {
+                  openMenuAt(event);
+                }
+              },
+              h2(MoreIcon, { size: 18 })
+            )
+          ])
+        ]),
+        tabsNode(),
+        h2("div", { key: "main", className: "wbrs-main", style: SB.spacerStyle() }, PANES[tab] ? h2(PANES[tab], { api, lang: props.lang }) : filesBody()),
+        h2(SB.StickyBar, {
+          key: "bar",
+          h: h2,
+          React,
+          label: "资源操作",
+          note: selecting ? "已选 " + ctrl.selectedIds.length + " 项" : null,
+          actions: barActions,
+          maxVisible: selecting ? 4 : 2
+        }),
+        h2(PM.PanelHost, { key: "panels", h: h2, React, store: panels }),
+        menu ? h2(QM.QuickMenu, {
+          key: "menu",
+          h: h2,
+          React,
+          x: menu.x,
+          y: menu.y,
+          label: menu.item ? nameOf(menu.item) : "页面操作",
+          items: menu.item ? rowMenuItems(menu.item) : pageItems,
+          onClose: function() {
+            setMenu(null);
+          }
+        }) : null,
+        ctrl.dialogNodes(),
+        state.message ? h2("div", { key: "toast", className: "wb-toast", role: "status" }, state.message) : null
+      ]);
+    }
+    module2.exports = { resourcesNarrow };
+  }
+});
+
+// packages/shell/client/pages/resources/compact.cjs
+var require_compact = __commonJS({
+  "packages/shell/client/pages/resources/compact.cjs"(exports2, module2) {
+    "use strict";
+    var inject = require_inject_styles();
+    var STYLES = require_narrow_styles();
+    var SB = require_sticky_bar();
+    var SS = require_scroll_strip();
+    var QM = require_quick_menu();
+    var SP = require_state_panel();
+    var PM = require_panel_host();
+    var CTRL = require_files_controller();
+    var Icons = require_icons3();
+    var fmt = require_format();
+    var SyncView = require_sync().SyncView;
+    var TrashView = require_trash().TrashView;
+    var OpenPrefsView = require_openprefs().OpenPrefsView;
+    var STYLE_ID = "wb-host-resources-narrow-style";
+    var stylesReady = false;
+    function ensureStyles() {
+      if (stylesReady) return;
+      stylesReady = true;
+      inject({ id: STYLE_ID, css: STYLES });
+    }
+    ensureStyles();
+    var TABS = [
+      { key: "files", label: "资源" },
+      { key: "sync", label: "同步" },
+      { key: "trash", label: "回收站" },
+      { key: "openprefs", label: "默认打开方式" }
+    ];
+    var PANES = { sync: SyncView, trash: TrashView, openprefs: OpenPrefsView };
+    var Icon2 = Icons.Icon;
+    var SearchIcon = (init_search(), __toCommonJS(search_exports)).default;
+    var MoreIcon = (init_ellipsis(), __toCommonJS(ellipsis_exports)).default;
+    function nameOf(item) {
+      return String(item && item.name || "未命名");
+    }
+    function resourcesCompact(props) {
+      var h2 = typeof props.h === "function" ? props.h : require("react").createElement;
+      var React = props.React || require("react");
+      var api = props.api;
+      var ctrl = CTRL.useFiles(api, props);
+      var store = ctrl.store;
+      var state = ctrl.state;
+      var helpers = ctrl.helpers;
+      var actions = ctrl.itemActions;
+      var tab = PANES[props.tab] ? props.tab : "files";
+      var panelsRef = React.useRef(null);
+      if (!panelsRef.current) panelsRef.current = PM.createStore();
+      var panels = panelsRef.current;
+      var menuState = React.useState(null);
+      var menu = menuState[0];
+      var setMenu = menuState[1];
+      var selectingState = React.useState(false);
+      var selecting = selectingState[0];
+      var setSelecting = selectingState[1];
+      React.useEffect(
+        function() {
+          if (!state.message) return void 0;
+          var timer = setTimeout(function() {
+            store.setMessage(null);
+          }, 2400);
+          return function() {
+            clearTimeout(timer);
+          };
+        },
+        [state.message]
+      );
+      function openMenuAt(event, payload) {
+        if (event && event.preventDefault) event.preventDefault();
+        var point = event && event.touches && event.touches[0] ? event.touches[0] : event;
+        setMenu({
+          x: point && point.clientX || 0,
+          y: point && point.clientY || 0,
+          item: payload && payload.item || null
+        });
+      }
+      function goBack() {
+        if (state.trail.length) {
+          actions.goUp();
+          return;
+        }
+        if (typeof props.onBack === "function") props.onBack();
+      }
+      function exitSelecting() {
+        setSelecting(false);
+        store.clearSelection();
+      }
+      function openSearch() {
+        panels.push({
+          id: "search",
+          kind: "bottom",
+          title: "搜索资源",
+          height: "half",
+          render: function(box) {
+            return h2(CTRL.SearchPanel, {
+              h: h2,
+              React,
+              api,
+              onPick: function(item) {
+                box.close();
+                actions.goInto(item);
+              }
+            });
+          }
+        });
+      }
+      function rowMenuItems(item) {
+        var isDir = item.kind === "dir";
+        var local = item.blobState === "local";
+        var list = [
+          {
+            key: "open",
+            label: isDir ? "进入目录" : "打开",
+            onSelect: function() {
+              actions.open(item);
+            }
+          }
+        ];
+        if (!isDir)
+          list.push({
+            key: "openwith",
+            label: "打开方式",
+            onSelect: function() {
+              actions.openWithDialog(item);
+            }
+          });
+        list.push({
+          key: "rename",
+          label: "改名",
+          onSelect: function() {
+            ctrl.setDialog({ rename: { id: item.id, name: item.name } });
+          }
+        });
+        list.push({
+          key: "move",
+          label: "移动到",
+          onSelect: function() {
+            ctrl.setDialog({ move: { ids: [item.id] } });
+          }
+        });
+        if (!isDir && !local)
+          list.push({
+            key: "toLocal",
+            label: "同步到本机",
+            onSelect: function() {
+              actions.syncOne(item);
+            }
+          });
+        if (!isDir && local)
+          list.push({
+            key: "toCloud",
+            label: "上传到云端",
+            onSelect: function() {
+              actions.cloudOne(item, "toCloud");
+            }
+          });
+        list.push({
+          key: "delete",
+          label: "删除",
+          tone: "danger",
+          onSelect: function() {
+            ctrl.setDialog({ del: { ids: [item.id], label: nameOf(item) } });
+          }
+        });
+        return list;
+      }
+      function rowNode(item) {
+        var badge = helpers.badgeOf(item);
+        var selected = !!state.selected[item.id];
+        var stamp = helpers.when(item.updatedAt);
+        return h2("li", { key: item.id, className: "wbrs-item", "data-selected": selected ? "1" : void 0 }, [
+          selecting ? h2("input", {
+            key: "check",
+            type: "checkbox",
+            className: "wbrs-item-check",
+            checked: selected,
+            "aria-label": "选择 " + nameOf(item),
+            onChange: function() {
+              store.toggle(item.id);
+            }
+          }) : null,
+          h2(
+            "button",
+            {
+              key: "open",
+              type: "button",
+              className: "wbrs-item-open",
+              onClick: function() {
+                if (selecting) store.toggle(item.id);
+                else actions.goInto(item);
+              }
+            },
+            [
+              h2("span", { key: "ico", className: "wbrs-item-ico" }, h2(Icon2, { name: helpers.iconOf(item), size: 18 })),
+              h2("span", { key: "text", className: "wbrs-item-text" }, [
+                h2("span", { key: "name", className: "wbrs-item-name", title: nameOf(item) }, nameOf(item)),
+                badge ? h2("span", { key: "tags", className: "wbrs-item-tags" }, [
+                  h2("span", { key: "k", className: "wbrs-item-cell" }, item.kind === "dir" ? "目录" : "文件"),
+                  h2("span", { key: "badge", className: "wbrs-badge", "data-tone": badge.tone || void 0 }, badge.text)
+                ]) : null
+              ]),
+              h2("span", { key: "cols", className: "wbrs-item-cols" }, [
+                h2("span", { key: "size", className: "wbrs-item-size" }, item.kind === "dir" ? "—" : fmt.bytes(item.size)),
+                h2("span", { key: "time", className: "wbrs-item-time" }, stamp || "—")
+              ])
+            ]
+          ),
+          h2(
+            "button",
+            {
+              key: "more",
+              type: "button",
+              className: "wbrs-item-more",
+              "aria-label": "更多操作：" + nameOf(item),
+              "aria-haspopup": "menu",
+              onClick: function(event) {
+                event.stopPropagation();
+                openMenuAt(event, { item });
+              }
+            },
+            h2(MoreIcon, { size: 18 })
+          )
+        ]);
+      }
+      function filesBody() {
+        if (state.error)
+          return h2(SP.StatePanel, {
+            h: h2,
+            React,
+            kind: "error",
+            title: "读不到资源",
+            description: String(state.error).slice(0, 40),
+            onRetry: actions.refresh,
+            retryLabel: "重试"
+          });
+        if (state.store && state.store.state !== "ready")
+          return h2(SP.StatePanel, {
+            h: h2,
+            React,
+            kind: "locked",
+            title: "对象库未就绪",
+            description: "默认库在 ~/.dsh/workbench/resources",
+            onAction: function() {
+              ctrl.setDialog("settings");
+            },
+            actionLabel: "查看设置"
+          }, h2("div", { className: "wbrs-extra" }, h2("button", {
+            type: "button",
+            className: "wbrs-btn",
+            onClick: actions.reloadStore
+          }, "重新检测")));
+        if (state.loading && !state.items.length) return h2(SP.StatePanel, { h: h2, React, kind: "skeleton" });
+        if (!state.items.length)
+          return h2(SP.StatePanel, {
+            h: h2,
+            React,
+            kind: "empty",
+            title: "这里还是空的",
+            description: "上传文件或新建目录，开始整理本机资源",
+            onAction: function() {
+              ctrl.setDialog(state.trail.length ? "mkdir" : "import");
+            },
+            actionLabel: state.trail.length ? "新建目录" : "上传/导入"
+          });
+        return h2(
+          "ul",
+          { className: "wbrs-list", role: "list" },
+          helpers.sortItems(state.items).map(rowNode)
+        );
+      }
+      function tabsNode() {
+        return h2(SS.ScrollStrip, {
+          h: h2,
+          React,
+          label: "资源页签",
+          className: "wbrs-tabs",
+          children: TABS.map(function(item) {
+            var on = item.key === tab;
+            return h2(
+              "button",
+              {
+                key: item.key,
+                type: "button",
+                role: "tab",
+                "aria-selected": on ? "true" : "false",
+                className: "wb-tab" + (on ? " on" : ""),
+                onClick: function() {
+                  if (typeof props.setTab === "function") props.setTab(item.key);
+                }
+              },
+              item.label
+            );
+          })
+        });
+      }
+      var crumbs = ["资源"].concat(
+        state.trail.map(function(node) {
+          return nameOf(node);
+        })
+      );
+      var title = crumbs.join(" › ");
+      var sub = helpers.quotaText(state.store, state.total);
+      var canBack = state.trail.length > 0 || typeof props.onBack === "function";
+      var barActions = selecting ? [
+        {
+          key: "toCloud",
+          label: "上传到云端",
+          onClick: function() {
+            actions.queueSelected("toCloud");
+          }
+        },
+        {
+          key: "toLocal",
+          label: "同步到本机",
+          onClick: function() {
+            actions.queueSelected("toLocal");
+          }
+        },
+        {
+          key: "delete",
+          label: "删除",
+          tone: "danger",
+          onClick: function() {
+            ctrl.setDialog({ del: { ids: ctrl.selectedIds, label: ctrl.selectedIds.length + " 项" } });
+          }
+        },
+        { key: "cancel", label: "取消", onClick: exitSelecting }
+      ] : [
+        {
+          key: "import",
+          label: "上传/导入",
+          primary: true,
+          onClick: function() {
+            ctrl.setDialog("import");
+          }
+        },
+        {
+          key: "mkdir",
+          label: "新建目录",
+          onClick: function() {
+            ctrl.setDialog("mkdir");
+          }
+        },
+        { key: "select", label: "选择", onClick: function() {
+          setSelecting(true);
+        } },
+        { key: "refresh", label: "刷新", onClick: actions.refresh },
+        {
+          key: "settings",
+          label: "设置",
+          onClick: function() {
+            ctrl.setDialog("settings");
+          }
+        }
+      ];
+      var pageItems = [
+        {
+          key: "mkdir",
+          label: "新建目录",
+          onSelect: function() {
+            ctrl.setDialog("mkdir");
+          }
+        },
+        { key: "select", label: "选择", onSelect: function() {
+          setSelecting(true);
+        } },
+        { key: "refresh", label: "刷新", onSelect: actions.refresh },
+        {
+          key: "settings",
+          label: "设置",
+          onSelect: function() {
+            ctrl.setDialog("settings");
+          }
+        }
+      ];
+      return h2("div", { className: "wb-root wbrs-page wbrs-compact", "data-wb-variant": props.variant || "resources.compact" }, [
+        h2("header", { key: "top", className: "wbrs-top" }, [
+          canBack ? h2(
+            "button",
+            {
+              key: "back",
+              type: "button",
+              className: "wbrs-nicon",
+              "aria-label": state.trail.length ? "返回上级目录" : "返回工作台",
+              onClick: goBack
+            },
+            h2("span", { "aria-hidden": "true" }, "‹")
+          ) : null,
+          h2("div", { key: "text", className: "wbrs-top-text" }, [
+            h2("span", { key: "title", className: "wbrs-top-title", title }, title),
+            sub ? h2("span", { key: "sub", className: "wbrs-top-sub" }, sub) : null
+          ]),
+          h2("div", { key: "acts", className: "wbrs-top-actions" }, [
+            h2(
+              "button",
+              { key: "search", type: "button", className: "wbrs-nicon", "aria-label": "搜索", onClick: openSearch },
+              h2(SearchIcon, { size: 18 })
+            ),
+            h2(
+              "button",
+              {
+                key: "more",
+                type: "button",
+                className: "wbrs-nicon",
+                "aria-label": "更多操作",
+                "aria-haspopup": "menu",
+                onClick: function(event) {
+                  openMenuAt(event);
+                }
+              },
+              h2(MoreIcon, { size: 18 })
+            )
+          ])
+        ]),
+        tabsNode(),
+        h2("div", { key: "main", className: "wbrs-main", style: SB.spacerStyle() }, PANES[tab] ? h2(PANES[tab], { api, lang: props.lang }) : filesBody()),
+        h2(SB.StickyBar, {
+          key: "bar",
+          h: h2,
+          React,
+          label: "资源操作",
+          note: selecting ? "已选 " + ctrl.selectedIds.length + " 项" : null,
+          actions: barActions,
+          maxVisible: selecting ? 4 : 3
+        }),
+        h2(PM.PanelHost, { key: "panels", h: h2, React, store: panels }),
+        menu ? h2(QM.QuickMenu, {
+          key: "menu",
+          h: h2,
+          React,
+          x: menu.x,
+          y: menu.y,
+          label: menu.item ? nameOf(menu.item) : "页面操作",
+          items: menu.item ? rowMenuItems(menu.item) : pageItems,
+          onClose: function() {
+            setMenu(null);
+          }
+        }) : null,
+        ctrl.dialogNodes(),
+        state.message ? h2("div", { key: "toast", className: "wb-toast", role: "status" }, state.message) : null
+      ]);
+    }
+    module2.exports = { resourcesCompact };
+  }
+});
+
+// packages/shell/client/conversation/catalog-groups.cjs
+var require_catalog_groups = __commonJS({
+  "packages/shell/client/conversation/catalog-groups.cjs"(exports2, module2) {
+    "use strict";
+    function dedupe(list) {
+      var out = [];
+      (list || []).forEach(function(raw) {
+        var name = String(raw || "").trim();
+        if (name && out.indexOf(name) < 0) out.push(name);
+      });
+      return out;
+    }
+    function domainKey(role) {
+      if (!role) return "";
+      if (role.source === "user") return "user";
+      var raw = String(role.domain || role.id || "");
+      return raw.replace(/^wb-addon-/, "").split(/[\/.]/)[0];
+    }
+    function filterRoles(rows, filter) {
+      var q = String(filter && filter.q || "").trim().toLowerCase();
+      var source = filter && filter.source || "";
+      var domain = filter && filter.domain || "";
+      return (rows || []).filter(function(role) {
+        if (source && role.source !== source) return false;
+        if (domain && domainKey(role) !== domain) return false;
+        if (!q) return true;
+        var text = [role.name, role.description, role.instructions, role.id].join(" ").toLowerCase();
+        return text.indexOf(q) >= 0;
+      });
+    }
+    function domainsOf(rows) {
+      var seen = [];
+      (rows || []).forEach(function(role) {
+        var key = domainKey(role);
+        if (key && seen.indexOf(key) < 0) seen.push(key);
+      });
+      return seen.sort();
+    }
+    module2.exports = {
+      domainKey,
+      dedupe,
+      filterRoles,
+      domainsOf
+    };
+  }
+});
+
+// packages/shell/client/conversation/catalog-editor.cjs
+var require_catalog_editor = __commonJS({
+  "packages/shell/client/conversation/catalog-editor.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h2 = React.createElement;
+    var common2 = require_client_common()("wbr");
+    var Field = common2.Field;
+    var Icon2 = require_icons2().Icon;
+    var Button = require_button()({ prefix: "wbr", Icon: Icon2 });
+    var Body = require_markdown().createBody(React);
+    var Steps = require_stepper().Steps;
+    var LOCALE2 = require_locale2();
+    function translator(lang) {
+      var dict = LOCALE2[lang] || LOCALE2.zh;
+      return function(key, values) {
+        var text = dict[key] || LOCALE2.zh[key] || key;
+        return values ? String(text).replace(/\{(\w+)\}/g, function(all, name) {
+          return name in values ? String(values[name]) : all;
+        }) : text;
+      };
+    }
+    function firstFailing(draft) {
+      if (!String(draft.name || "").trim()) return 0;
+      if (!String(draft.instructions || "").trim()) return 1;
+      return -1;
+    }
+    function Editor(props) {
+      var draft = props.draft;
+      var t = translator(props.lang);
+      var set = function(patch) {
+        props.setDraft(Object.assign({}, draft, patch));
+      };
+      var stepState = React.useState(0), step = stepState[0], setStep = stepState[1];
+      var visitedState = React.useState(0), maxVisited = visitedState[0], setMaxVisited = visitedState[1];
+      var invalidState = React.useState({}), invalid = invalidState[0], setInvalid = invalidState[1];
+      var statusState = React.useState(""), status = statusState[0], setStatus = statusState[1];
+      var tabState = React.useState("edit"), view = tabState[0], setView = tabState[1];
+      var nameRef = React.useRef(null), instructionsRef = React.useRef(null), saveRef = React.useRef(null);
+      var busy = !!props.busy;
+      React.useEffect(function() {
+        var node = step === 0 ? nameRef.current : instructionsRef.current || saveRef.current;
+        if (node && node.focus) node.focus();
+      }, [step]);
+      function mark(index, bad) {
+        var next2 = Object.assign({}, invalid);
+        if (bad) next2[index] = true;
+        else delete next2[index];
+        setInvalid(next2);
+      }
+      function goBack() {
+        setStatus("");
+        setStep(Math.max(0, step - 1));
+      }
+      function blockedText(index) {
+        return index === 0 ? t("role_name_required") : t("role_instructions_required");
+      }
+      function next() {
+        var blocked = firstFailing(draft);
+        if (blocked >= 0 && blocked <= step) {
+          mark(blocked, true);
+          setStatus(blockedText(blocked));
+          setStep(blocked);
+          return;
+        }
+        mark(step, false);
+        setStatus("");
+        var to = Math.min(1, step + 1);
+        setStep(to);
+        setMaxVisited(Math.max(maxVisited, to));
+      }
+      function goTo(index) {
+        if (index <= maxVisited) {
+          setStatus("");
+          setStep(index);
+        }
+      }
+      function submit() {
+        var blocked = firstFailing(draft);
+        if (blocked >= 0) {
+          mark(blocked, true);
+          setStatus(blockedText(blocked));
+          setStep(blocked);
+          return;
+        }
+        props.onSave();
+      }
+      function basicPane() {
+        return h2(
+          "div",
+          { className: "wbr-step-pane" },
+          h2(
+            Field,
+            { h: h2, label: t("role_name") },
+            h2("input", {
+              ref: nameRef,
+              name: "name",
+              className: "wbr-input",
+              value: draft.name || "",
+              onChange: function(e) {
+                mark(0, false);
+                set({ name: e.target.value });
+              }
+            })
+          ),
+          invalid[0] ? h2("p", { className: "wbr-field-error", role: "alert" }, t("role_name_required")) : null,
+          h2(
+            Field,
+            { h: h2, label: t("role_description") },
+            h2("input", {
+              name: "description",
+              className: "wbr-input",
+              value: draft.description || "",
+              onChange: function(e) {
+                set({ description: e.target.value });
+              }
+            })
+          )
+        );
+      }
+      function instructionsPane() {
+        var text = String(draft.instructions || "");
+        return h2(
+          "div",
+          { className: "wbr-step-pane" },
+          h2(
+            "section",
+            { className: "wbr-instructions" },
+            h2(
+              "div",
+              { className: "wbr-instructions-head" },
+              h2("strong", null, t("role_instructions")),
+              h2("span", { className: "wbr-count" }, t("role_chars", { n: text.trim().length })),
+              h2(
+                "div",
+                { className: "wbr-tabs", role: "tablist" },
+                h2("button", {
+                  type: "button",
+                  role: "tab",
+                  className: "wbr-tab",
+                  "aria-selected": view === "edit",
+                  onClick: function() {
+                    setView("edit");
+                  }
+                }, h2(Icon2, { name: "pencil", size: 13 }), h2("span", null, t("role_edit"))),
+                h2("button", {
+                  type: "button",
+                  role: "tab",
+                  className: "wbr-tab",
+                  "aria-selected": view === "preview",
+                  onClick: function() {
+                    setView("preview");
+                  }
+                }, h2(Icon2, { name: "eye", size: 13 }), h2("span", null, t("role_preview")))
+              )
+            ),
+            view === "edit" ? h2("textarea", {
+              ref: instructionsRef,
+              name: "instructions",
+              className: "wbr-input",
+              rows: 14,
+              value: draft.instructions || "",
+              onChange: function(e) {
+                mark(1, false);
+                set({ instructions: e.target.value });
+              }
+            }) : h2(
+              "div",
+              { className: "wbr-preview" },
+              text.trim() ? h2(Body, { text, mode: "markdown" }) : h2("em", null, t("role_preview_empty"))
+            )
+          ),
+          h2("p", { className: "wbr-instructions-hint" }, t("role_instructions_hint")),
+          invalid[1] ? h2("p", { className: "wbr-field-error", role: "alert" }, t("role_instructions_required")) : null
+        );
+      }
+      var panes = [basicPane, instructionsPane];
+      var labels = ["role_step_basic", "role_step_instructions"];
+      var steps = labels.map(function(key) {
+        return { key, label: t(key) };
+      });
+      return h2(
+        "section",
+        { className: "wb-card wbr-editor" },
+        h2(
+          "div",
+          { className: "wbr-editor-head" },
+          h2("strong", null, t(draft.mode === "create" ? "role_wizard_new" : "role_wizard_edit")),
+          draft.id ? h2("code", null, draft.id) : null
+        ),
+        h2(Steps, {
+          h: h2,
+          steps,
+          current: step,
+          maxVisited,
+          invalid,
+          disabled: busy,
+          label: t("role_step_label"),
+          onJump: goTo,
+          className: "wbr-steps"
+        }),
+        // 正文区吃满卡片剩余高度：指令框随窗口长高，内容超长时只在这一层滚动，底部按钮始终可见。
+        h2(
+          "div",
+          { className: "wbr-editor-body" },
+          panes[step](),
+          status ? h2("p", { className: "wbr-step-status", role: "alert" }, status) : null
+        ),
+        h2(
+          "div",
+          { className: "wbr-wizard-foot" },
+          h2(Button, { icon: "x", onClick: props.onCancel, disabled: busy }, t("role_cancel")),
+          h2(
+            "div",
+            { className: "wbr-wizard-nav" },
+            step > 0 ? h2(Button, { icon: "arrow-left", onClick: goBack, disabled: busy }, t("role_back")) : null,
+            step < 1 ? h2(Button, { icon: "arrow-right", onClick: next, disabled: busy }, t("role_next_step")) : h2(Button, { icon: "check", ref: saveRef, onClick: submit, disabled: busy }, t("role_save"))
+          )
+        )
+      );
+    }
+    module2.exports = Editor;
+    module2.exports.firstFailing = firstFailing;
+  }
+});
+
+// packages/shell/client/pages/roles/roles-controller.cjs
+var require_roles_controller = __commonJS({
+  "packages/shell/client/pages/roles/roles-controller.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var common2 = require_client_common()("wb");
+    var unwrap = common2.unwrap;
+    var groups = require_catalog_groups();
+    var API_BASE2 = require_api_base().API_BASE;
+    var endpoint = "/role-catalog";
+    var EVENTS = ["role-catalog", "domains-changed", "open"];
+    var EMPTY_FILTER = { q: "", source: "", domain: "" };
+    function catalogRows(response) {
+      var value = unwrap(response);
+      if (!Array.isArray(value && value.roles)) throw new Error("Invalid role catalog");
+      return value.roles;
+    }
+    function blankDraft() {
+      return { mode: "create", id: "", name: "", description: "", instructions: "", actions: [] };
+    }
+    function draftOf(role) {
+      return {
+        mode: "update",
+        id: role.id,
+        name: role.name || "",
+        description: role.description || "",
+        instructions: role.instructions || "",
+        actions: (role.actions || []).slice()
+      };
+    }
+    function payloadOf(draft) {
+      return {
+        op: draft.mode,
+        ...draft.id ? { id: draft.id } : {},
+        name: String(draft.name || "").trim(),
+        description: String(draft.description || "").trim(),
+        instructions: String(draft.instructions || "").trim(),
+        actions: groups.dedupe(draft.actions || [])
+      };
+    }
+    function countFilters(filter) {
+      var value = filter || EMPTY_FILTER;
+      return (String(value.q || "").trim() ? 1 : 0) + (value.source ? 1 : 0) + (value.domain ? 1 : 0);
+    }
+    function clearFilter() {
+      return { q: "", source: "", domain: "" };
+    }
+    function useRoleCatalog(api) {
+      var rowsState = React.useState(null), rows = rowsState[0], setRows = rowsState[1];
+      var errorState = React.useState(""), error = errorState[0], setError = errorState[1];
+      var filterState = React.useState(EMPTY_FILTER), filter = filterState[0], setFilter = filterState[1];
+      var selectState = React.useState(""), selected = selectState[0], setSelected = selectState[1];
+      var draftState = React.useState(null), draft = draftState[0], setDraft = draftState[1];
+      var deleteState = React.useState(""), pendingDelete = deleteState[0], setDelete = deleteState[1];
+      var busyState = React.useState(false), busy = busyState[0], setBusy = busyState[1];
+      var lock = React.useRef(false), sequence = React.useRef(0);
+      async function refresh() {
+        var req = ++sequence.current;
+        try {
+          var next = catalogRows(await api.get(endpoint));
+          if (req !== sequence.current) return;
+          setRows(next);
+          setError("");
+        } catch (e) {
+          if (req === sequence.current) setError(e && e.message || String(e));
+        }
+      }
+      React.useEffect(function() {
+        refresh();
+        if (typeof EventSource === "undefined") {
+          return function() {
+            ++sequence.current;
+          };
+        }
+        var stream2 = new EventSource(API_BASE2 + "/events");
+        EVENTS.forEach(function(event) {
+          stream2.addEventListener(event, refresh);
+        });
+        return function() {
+          ++sequence.current;
+          stream2.close();
+        };
+      }, []);
+      async function mutate(payload) {
+        if (lock.current) return;
+        lock.current = true;
+        setBusy(true);
+        setError("");
+        try {
+          var next = catalogRows(await api.post(endpoint, payload));
+          ++sequence.current;
+          setRows(next);
+          setDraft(null);
+          setDelete("");
+        } catch (e) {
+          setError(e && e.message || String(e));
+        } finally {
+          lock.current = false;
+          setBusy(false);
+        }
+      }
+      function submit() {
+        if (!draft) return Promise.resolve();
+        return mutate(payloadOf(draft));
+      }
+      var loading = rows === null && !error;
+      var list = rows || [];
+      var filtered = groups.filterRoles(list, filter);
+      var domains = groups.domainsOf(list);
+      var current = list.filter(function(role) {
+        return role.id === selected;
+      })[0] || null;
+      return {
+        rows,
+        error,
+        loading,
+        filter,
+        setFilter,
+        filtered,
+        domains,
+        selected,
+        setSelected,
+        current,
+        draft,
+        setDraft,
+        pendingDelete,
+        setPendingDelete: setDelete,
+        busy,
+        refresh,
+        mutate,
+        submit,
+        blankDraft,
+        draftOf,
+        payloadOf,
+        filterCount: countFilters(filter),
+        clearFilter,
+        total: list.length
+      };
+    }
+    module2.exports = {
+      endpoint,
+      EMPTY_FILTER,
+      catalogRows,
+      blankDraft,
+      draftOf,
+      payloadOf,
+      countFilters,
+      clearFilter,
+      useRoleCatalog
+    };
+  }
+});
+
+// packages/shell/client/conversation/catalog.cjs
+var require_catalog = __commonJS({
+  "packages/shell/client/conversation/catalog.cjs"(exports2, module2) {
+    "use strict";
+    var DS = require_dropdown_select();
+    var React = require("react");
+    var h2 = React.createElement;
+    var common2 = require_client_common()("wbr");
+    var Notice = common2.Notice;
+    var Empty = common2.Empty;
+    var Pill = common2.Pill;
+    var bodyCopy = require_body_copy();
+    var BodyMode = require_body_toggle()(React);
+    var createBody = require_markdown().createBody;
+    var Icon2 = require_icons2().Icon;
+    var Button = require_button()({ prefix: "wbr", Icon: Icon2 });
+    var groups = require_catalog_groups();
+    var Editor = require_catalog_editor();
+    var Body = createBody(React);
+    var Ctrl = require_roles_controller();
+    var blankDraft = Ctrl.blankDraft;
+    var draftOf = Ctrl.draftOf;
+    function RoleCatalog(props) {
+      var lang = props.lang === "en";
+      var tr = function(zh, en) {
+        return lang ? en : zh;
+      };
+      var q = Ctrl.useRoleCatalog(props.api);
+      var rows = q.rows, error = q.error;
+      var filter = q.filter, setFilter = q.setFilter;
+      var selected = q.selected, setSelected = q.setSelected;
+      var draft = q.draft, setDraft = q.setDraft;
+      var pendingDelete = q.pendingDelete, setDelete = q.setPendingDelete;
+      var busy = q.busy, refresh = q.refresh, mutate = q.mutate, submit = q.submit;
+      var filtered = q.filtered, current = q.current;
+      var modeState = React.useState("markdown"), mode = modeState[0], setMode = modeState[1];
+      function toolbar() {
+        return h2(
+          "div",
+          { className: "wbr-toolbar" },
+          h2("input", {
+            name: "search",
+            className: "wbr-input wbr-search",
+            value: filter.q,
+            placeholder: tr("搜索名称、简介或指令", "Search name, description or instructions"),
+            "aria-label": tr("搜索角色", "Search roles"),
+            onChange: function(e) {
+              setFilter(Object.assign({}, filter, { q: e.target.value }));
+            }
+          }),
+          h2(
+            DS.Select,
+            {
+              name: "source",
+              className: "wbr-input wbr-filter",
+              value: filter.source,
+              "aria-label": tr("按来源筛选", "Filter by source"),
+              onChange: function(e) {
+                setFilter(Object.assign({}, filter, { source: e.target.value }));
+              }
+            },
+            h2("option", { value: "" }, tr("全部来源", "All sources")),
+            h2("option", { value: "plugin" }, tr("插件角色", "Plugin roles")),
+            h2("option", { value: "user" }, tr("自定义角色", "Custom roles"))
+          ),
+          h2(
+            DS.Select,
+            {
+              name: "domain",
+              className: "wbr-input wbr-filter",
+              value: filter.domain,
+              "aria-label": tr("按域筛选", "Filter by domain"),
+              onChange: function(e) {
+                setFilter(Object.assign({}, filter, { domain: e.target.value }));
+              }
+            },
+            h2("option", { value: "" }, tr("全部域", "All domains")),
+            groups.domainsOf(rows || []).map(function(domain) {
+              return h2("option", { key: domain, value: domain }, domain);
+            })
+          ),
+          h2(Button, {
+            icon: "plus",
+            kind: "primary",
+            onClick: function() {
+              setDraft(blankDraft());
+              setDelete("");
+            },
+            disabled: !!draft
+          }, tr("新建角色", "New role"))
+        );
+      }
+      function badge(role) {
+        return h2(
+          Pill,
+          { h: h2, kind: role.source === "user" ? "info" : "" },
+          role.source === "user" ? tr("自定义", "Custom") : tr("插件", "Plugin")
+        );
+      }
+      function row(role) {
+        return h2(
+          "button",
+          {
+            key: role.id,
+            type: "button",
+            role: "listitem",
+            className: "wbr-item",
+            "aria-pressed": role.id === selected,
+            onClick: function() {
+              setSelected(role.id);
+              setDraft(null);
+              setDelete("");
+            }
+          },
+          h2(
+            "span",
+            { className: "wbr-item-glyph" },
+            h2(Icon2, { name: role.source === "user" ? "user" : "bot", size: 14 })
+          ),
+          h2(
+            "span",
+            { className: "wbr-item-body" },
+            h2("span", { className: "wbr-item-name" }, role.name),
+            h2(
+              "span",
+              { className: "wbr-item-meta" },
+              badge(role),
+              h2("code", { className: "wbr-item-id", title: role.id }, role.id),
+              h2("span", { className: "wbr-item-ver" }, "v" + role.version)
+            )
+          )
+        );
+      }
+      function list() {
+        if (rows === null) return h2("div", { className: "wbr-list-note" }, h2(Notice, { h: h2, text: tr("正在读取角色…", "Loading roles…") }));
+        if (!rows.length) return h2("div", { className: "wbr-list-note" }, h2(Empty, { h: h2, text: tr("暂无角色", "No roles") }));
+        if (!filtered.length) return h2("div", { className: "wbr-list-note" }, h2(Empty, { h: h2, text: tr("没有匹配的角色，试试清空筛选", "No role matches these filters") }));
+        return h2("div", { className: "wbr-items", role: "list" }, filtered.map(row));
+      }
+      function detail() {
+        if (!current) {
+          return h2(
+            "article",
+            { className: "wbr-panel wbr-detail is-empty" },
+            h2(Empty, { h: h2, text: tr("从左侧选择一个角色查看详情", "Pick a role on the left") })
+          );
+        }
+        var editable = current.source === "user";
+        return h2(
+          "article",
+          { className: "wbr-panel wbr-detail" },
+          h2(
+            "header",
+            { className: "wbr-detail-head" },
+            h2(
+              "div",
+              { className: "wbr-detail-title" },
+              h2("h3", { className: "wbr-detail-name" }, current.name),
+              badge(current)
+            ),
+            h2(
+              "div",
+              { className: "wbr-detail-meta" },
+              h2("code", { className: "wbr-detail-id", title: current.id }, current.id),
+              h2("span", { className: "wbr-chip" }, "v" + current.version),
+              h2("span", { className: "wbr-chip" }, current.domain || "user")
+            )
+          ),
+          current.description ? h2("p", { className: "wbr-detail-desc" }, current.description) : null,
+          h2(
+            "section",
+            { className: "wbr-section" },
+            h2(
+              "div",
+              { className: "wbr-section-head" },
+              h2("span", { className: "wbr-section-label" }, tr("角色指令", "Role instructions")),
+              h2(BodyMode, { mode, onChange: setMode, label: tr("角色指令", "Role instructions"), t: bodyCopy[lang ? "en" : "zh"], Icon: Icon2 })
+            ),
+            mode === "text" ? h2("div", { className: "wb-body-text wbr-section-body" }, current.instructions) : h2("div", { className: "wbr-section-body" }, h2(Body, { text: current.instructions, mode }))
+          ),
+          h2(
+            "footer",
+            { className: "wbr-detail-foot" },
+            h2(Button, { icon: "copy", onClick: function() {
+              mutate({ op: "copy", id: current.id });
+            }, disabled: busy || !!draft }, tr("复制为新角色", "Duplicate as a new role")),
+            editable ? h2(Button, { icon: "pencil", onClick: function() {
+              setDraft(draftOf(current));
+            }, disabled: busy || !!draft }, tr("编辑", "Edit")) : null,
+            editable ? h2(Button, { icon: "trash-2", kind: "danger", onClick: function() {
+              setDelete(current.id);
+            }, disabled: busy || !!draft }, tr("删除", "Delete")) : null
+          ),
+          pendingDelete === current.id ? h2(
+            "div",
+            { className: "wbr-danger-box", role: "group" },
+            h2("span", null, tr("删除后无法恢复，确定删除此角色？", "This cannot be undone. Delete this role?")),
+            h2(Button, { icon: "trash-2", kind: "danger", onClick: function() {
+              mutate({ op: "delete", id: current.id });
+            }, disabled: busy }, tr("确认删除", "Confirm deletion")),
+            h2(Button, { icon: "x", onClick: function() {
+              setDelete("");
+            }, disabled: busy }, tr("取消", "Cancel"))
+          ) : null
+        );
+      }
+      return h2("div", { className: "wb-root wbr-page" }, h2(
+        "div",
+        { className: "wb-inner wb-wide wb-stack" },
+        props.head(tr("角色管理", "Role management"), tr("按来源与域查看角色：指令可读、可编辑，动作由指令约定而不做限制", "Browse roles by source and domain; instructions are readable and editable, actions are described by the instructions rather than restricted")),
+        toolbar(),
+        error ? h2("div", { role: "alert" }, h2(Notice, { h: h2, kind: "error", text: error }), h2(Button, { icon: "refresh-cw", onClick: refresh }, tr("重新加载", "Reload"))) : null,
+        draft ? h2(Editor, {
+          h: h2,
+          lang: props.lang,
+          draft,
+          setDraft,
+          busy,
+          onSave: submit,
+          onCancel: function() {
+            setDraft(null);
+          }
+        }) : h2("div", { className: "wbr-split wb-fill" }, h2("section", { className: "wbr-panel wbr-list" }, list()), detail())
+      ));
+    }
+    module2.exports = RoleCatalog;
+  }
+});
+
+// packages/shell/client/pages/roles/roles-parts.cjs
+var require_roles_parts = __commonJS({
+  "packages/shell/client/pages/roles/roles-parts.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h2 = React.createElement;
+    var DS = require_drawer_sheet();
+    var DSS = require_dropdown_select();
+    var SP = require_state_panel();
+    var SB = require_sticky_bar();
+    var bodyCopy = require_body_copy();
+    var BodyMode = require_body_toggle()(React);
+    var Body = require_markdown().createBody(React);
+    var Editor = require_catalog_editor();
+    var Icon2 = require_icons2().Icon;
+    var backIcon = (init_arrow_left(), __toCommonJS(arrow_left_exports)).default;
+    var filterIcon = (init_filter(), __toCommonJS(filter_exports)).default;
+    var SOURCES = [
+      ["", "全部来源", "All sources"],
+      ["plugin", "插件角色", "Plugin roles"],
+      ["user", "自定义角色", "Custom roles"]
+    ];
+    function tr(lang) {
+      var en = lang === "en";
+      return function(zh, enText) {
+        return en ? enText : zh;
+      };
+    }
+    function isCustom(role) {
+      return !!role && role.source === "user";
+    }
+    function sourcePill(role, text) {
+      return h2("span", {
+        className: "wbrr-pill",
+        "data-source": isCustom(role) ? "user" : "plugin"
+      }, isCustom(role) ? text("自定义", "Custom") : text("插件", "Plugin"));
+    }
+    function glyph(role) {
+      return h2("span", {
+        className: "wbrr-glyph",
+        "data-source": isCustom(role) ? "user" : "plugin",
+        "aria-hidden": "true"
+      }, h2(Icon2, { name: isCustom(role) ? "user" : "bot", size: 15 }));
+    }
+    function TopBar(props) {
+      var text = props.tr;
+      var actions = (props.actions || []).slice();
+      if (props.onFilter) {
+        actions.push(h2("button", {
+          key: "filter",
+          type: "button",
+          className: "wbrr-top-btn",
+          "aria-label": text("筛选", "Filter"),
+          title: text("筛选", "Filter"),
+          "aria-haspopup": "dialog",
+          onClick: props.onFilter
+        }, [
+          h2(filterIcon, { key: "i", size: 18, "aria-hidden": "true", focusable: "false" }),
+          props.filterCount ? h2("span", { key: "dot", className: "wbrr-dot", "aria-hidden": "true" }) : null
+        ]));
+      }
+      return h2("header", { className: "wbrr-top" }, [
+        props.onBack ? h2("button", {
+          key: "back",
+          type: "button",
+          className: "wbrr-top-btn",
+          "aria-label": text("返回", "Back"),
+          title: text("返回", "Back"),
+          onClick: props.onBack
+        }, h2(backIcon, { size: 18, "aria-hidden": "true", focusable: "false" })) : null,
+        h2("div", { key: "text", className: "wbrr-top-text" }, [
+          h2("div", { key: "title", className: "wbrr-top-title" }, props.title),
+          props.sub ? h2("div", { key: "sub", className: "wbrr-top-sub" }, props.sub) : null
+        ]),
+        h2("div", { key: "actions", className: "wbrr-top-actions" }, actions)
+      ]);
+    }
+    function countText(q, text) {
+      var total = q.total || 0;
+      if (q.filterCount) return String((q.filtered || []).length) + " / " + String(total);
+      return String(total) + text(" 个角色", " roles");
+    }
+    function RoleRow(props) {
+      var role = props.role;
+      var text = props.tr;
+      return h2("button", {
+        key: role.id,
+        type: "button",
+        role: "listitem",
+        className: "wbrr-row",
+        "aria-current": props.active ? "true" : void 0,
+        onClick: props.onOpen
+      }, [
+        glyph(role),
+        h2("span", { key: "body", className: "wbrr-row-main" }, [
+          h2("span", { key: "name", className: "wbrr-row-name" }, role.name || role.id),
+          h2("span", { key: "meta", className: "wbrr-row-meta" }, [
+            sourcePill(role, text),
+            role.domain ? h2("span", { key: "dot", className: "wbrr-sep" }, "·") : null,
+            role.domain ? h2("span", { key: "dom", className: "wbrr-id", title: role.domain }, role.domain) : null,
+            h2("span", { key: "dot2", className: "wbrr-sep" }, "·"),
+            h2("code", { key: "id", className: "wbrr-id", title: role.id }, role.id),
+            role.version ? h2("span", { key: "ver", className: "wbrr-ver", title: "v" + role.version }, "v" + role.version) : null
+          ])
+        ])
+      ]);
+    }
+    function RoleRowInline(props) {
+      var role = props.role;
+      var text = props.tr;
+      return h2("button", {
+        key: role.id,
+        type: "button",
+        role: "listitem",
+        className: "wbrr-row wbrr-row-inline",
+        "aria-current": props.active ? "true" : void 0,
+        onClick: props.onOpen
+      }, [
+        glyph(role),
+        h2("span", { key: "name", className: "wbrr-row-name" }, role.name || role.id),
+        h2("span", { key: "meta", className: "wbrr-row-meta" }, [
+          role.domain ? h2("span", { key: "dom", className: "wbrr-id", title: role.domain }, role.domain) : null,
+          role.version ? h2("span", { key: "ver", className: "wbrr-ver", title: "v" + role.version }, "v" + role.version) : null,
+          sourcePill(role, text)
+        ])
+      ]);
+    }
+    function DetailBody(props) {
+      var role = props.role;
+      var text = props.tr;
+      var modeState = React.useState("markdown");
+      var mode = modeState[0], setMode = modeState[1];
+      return h2("div", { className: "wbrr-detail" }, [
+        h2("header", { key: "head", className: "wbrr-dhead" }, [
+          h2("div", { key: "name", className: "wbrr-dname" }, role.name || role.id),
+          h2("div", { key: "meta", className: "wbrr-dmeta" }, [
+            sourcePill(role, text),
+            h2("code", { key: "id", className: "wbrr-id", title: role.id }, role.id),
+            role.version ? h2("span", { key: "ver", className: "wbrr-pill" }, "v" + role.version) : null,
+            role.domain ? h2("span", { key: "dom", className: "wbrr-pill" }, role.domain) : null
+          ])
+        ]),
+        role.description ? h2("p", { key: "desc", className: "wbrr-desc" }, role.description) : null,
+        h2("section", { key: "sec", className: "wbrr-section" }, [
+          h2("div", { key: "head", className: "wbrr-section-head" }, [
+            h2("span", { key: "label", className: "wbrr-section-label" }, text("角色指令", "Role instructions")),
+            h2(BodyMode, {
+              key: "mode",
+              mode,
+              onChange: setMode,
+              label: text("角色指令", "Role instructions"),
+              t: bodyCopy[props.lang === "en" ? "en" : "zh"],
+              Icon: Icon2
+            })
+          ]),
+          role.instructions ? mode === "text" ? h2("div", { key: "plain", className: "wb-body-text wbrr-section-body" }, role.instructions) : h2("div", { key: "rich", className: "wbrr-section-body" }, h2(Body, { text: role.instructions, mode })) : h2(
+            "div",
+            { key: "empty", className: "wbrr-empty-hint" },
+            text("这个角色还没有写指令，编辑后就能读到它怎么做事。", "This role has no instructions yet.")
+          )
+        ])
+      ]);
+    }
+    function ListState(props) {
+      var q = props.q;
+      var text = props.tr;
+      var common2 = { h: props.h, React: props.React, prefix: "wbrr" };
+      if (q.error && !q.rows) {
+        return h2(SP.StatePanel, Object.assign({}, common2, {
+          kind: "error",
+          title: text("读取失败", "Load failed"),
+          description: String(q.error),
+          onRetry: q.refresh
+        }));
+      }
+      if (q.loading) {
+        return h2(SP.StatePanel, Object.assign({}, common2, { kind: "skeleton" }));
+      }
+      if (!q.total) {
+        return h2(SP.StatePanel, Object.assign({}, common2, {
+          kind: "empty",
+          title: text("还没有角色", "No roles yet"),
+          description: text("新建一个角色，写下它该怎么做事。", "Create a role and describe how it works."),
+          onAction: props.onCreate,
+          actionLabel: text("新建角色", "New role")
+        }));
+      }
+      if (!(q.filtered || []).length) {
+        return h2(SP.StatePanel, Object.assign({}, common2, {
+          kind: "empty",
+          title: text("没有匹配的角色", "No matching roles"),
+          description: text("换个关键字，或者清空筛选。", "Try another keyword or clear the filters."),
+          onAction: props.onClear,
+          actionLabel: text("清空筛选", "Clear filters")
+        }));
+      }
+      return null;
+    }
+    function openFilter(props) {
+      var store = props.store;
+      var text = props.tr;
+      function live() {
+        return props.live && props.live.current || props.q;
+      }
+      store.push({
+        id: "roles-filter",
+        kind: "bottom",
+        title: text("筛选角色", "Filter roles"),
+        height: "large",
+        render: function(panel) {
+          var q = live();
+          var fields = [
+            h2("label", { key: "q", className: "wbrr-field" }, [
+              h2("span", { key: "label", className: "wbrr-label" }, text("搜索名称、简介或指令", "Search name, description or instructions")),
+              h2("input", {
+                key: "input",
+                type: "search",
+                name: "search",
+                className: "wbrr-input",
+                value: q.filter.q,
+                placeholder: text("输入关键字", "Type a keyword"),
+                "aria-label": text("搜索角色", "Search roles"),
+                "data-autofocus": "1",
+                onChange: function(event) {
+                  q.setFilter(Object.assign({}, q.filter, { q: event.target.value }));
+                }
+              })
+            ]),
+            h2("div", { key: "source", className: "wbrr-field" }, [
+              h2("span", { key: "label", className: "wbrr-label" }, text("来源", "Source")),
+              h2("div", { key: "seg", className: "wbrr-seg" }, SOURCES.map(function(item) {
+                return h2("button", {
+                  key: item[0] || "all",
+                  type: "button",
+                  className: "wbrr-seg-btn",
+                  "aria-pressed": q.filter.source === item[0] ? "true" : "false",
+                  onClick: function() {
+                    q.setFilter(Object.assign({}, q.filter, { source: item[0] }));
+                  }
+                }, text(item[1], item[2]));
+              }))
+            ])
+          ];
+          if ((q.domains || []).length) {
+            fields.push(h2("div", { key: "domain", className: "wbrr-field" }, [
+              h2("span", { key: "label", className: "wbrr-label" }, text("域", "Domain")),
+              h2(DSS.Select, {
+                key: "select",
+                className: "wbrr-input",
+                ariaLabel: text("按域筛选", "Filter by domain"),
+                value: q.filter.domain,
+                options: [{ value: "", label: text("全部域", "All domains") }].concat(
+                  q.domains.map(function(domain) {
+                    return { value: domain, label: domain };
+                  })
+                ),
+                onChange: function(event) {
+                  q.setFilter(Object.assign({}, q.filter, { domain: event.target.value }));
+                }
+              })
+            ]));
+          }
+          fields.push(h2(
+            "p",
+            { key: "hint", className: "wbrr-empty-hint" },
+            text("改一项即时生效，关掉面板后筛选仍然保留。", "Every change applies instantly and stays after closing.")
+          ));
+          return DS.Sheet(props.h, { className: "wbrr-sheet" }, fields);
+        },
+        footer: function(panel) {
+          return h2("div", { className: "wbrr-sheet-foot" }, [
+            h2("button", {
+              key: "clear",
+              type: "button",
+              className: "wbrr-btn",
+              onClick: function() {
+                live().setFilter(live().clearFilter());
+              }
+            }, text("清空", "Clear")),
+            h2("button", {
+              key: "done",
+              type: "button",
+              className: "wbrr-btn",
+              "data-primary": "1",
+              onClick: function() {
+                panel.close();
+              }
+            }, text("完成", "Done"))
+          ]);
+        }
+      });
+    }
+    function openDelete(props) {
+      var role = props.role;
+      var text = props.tr;
+      var name = role.name || role.id;
+      props.q.setPendingDelete(role.id);
+      props.store.push({
+        id: "roles-delete",
+        kind: "dialog",
+        title: text("删除角色", "Delete role"),
+        render: function(panel) {
+          return h2("div", { className: "wbrr-dialog" }, [
+            h2(
+              "p",
+              { key: "text", className: "wbrr-dialog-text" },
+              text(
+                "删除后无法恢复，角色「" + name + "」的指令会一起删掉。",
+                "This cannot be undone: the instructions of “" + name + "” are deleted too."
+              )
+            ),
+            h2("div", { key: "acts", className: "wbrr-dialog-acts" }, [
+              h2("button", {
+                key: "cancel",
+                type: "button",
+                className: "wbrr-btn",
+                onClick: function() {
+                  props.q.setPendingDelete("");
+                  panel.close();
+                }
+              }, text("取消", "Cancel")),
+              h2("button", {
+                key: "confirm",
+                type: "button",
+                className: "wbrr-btn",
+                "data-tone": "danger",
+                onClick: function() {
+                  panel.close();
+                  props.q.setPendingDelete("");
+                  if (typeof props.onDeleted === "function") props.onDeleted();
+                  props.q.mutate({ op: "delete", id: role.id });
+                }
+              }, text("确认删除", "Delete"))
+            ])
+          ]);
+        }
+      });
+    }
+    function startCreate(q) {
+      q.setPendingDelete("");
+      q.setDraft(q.blankDraft());
+    }
+    function startEdit(q, role) {
+      q.setPendingDelete("");
+      q.setDraft(q.draftOf(role));
+    }
+    function startCopy(q, role, text) {
+      var base = q.draftOf(role);
+      q.setPendingDelete("");
+      q.setDraft(Object.assign({}, base, {
+        mode: "create",
+        id: "",
+        name: String(role.name || role.id) + text(" 副本", " copy")
+      }));
+    }
+    function commit(q, text, onBlocked) {
+      var draft = q.draft;
+      if (!draft) return;
+      var blocked = Editor.firstFailing(draft);
+      if (blocked >= 0) {
+        if (typeof onBlocked === "function") {
+          onBlocked(blocked === 0 ? text("请先填写角色名称。", "Name is required.") : text("请先填写角色指令。", "Instructions are required."));
+        }
+        return;
+      }
+      q.submit();
+    }
+    module2.exports = {
+      tr,
+      isCustom,
+      sourcePill,
+      glyph,
+      TopBar,
+      countText,
+      RoleRow,
+      RoleRowInline,
+      DetailBody,
+      ListState,
+      openFilter,
+      openDelete,
+      startCreate,
+      startEdit,
+      startCopy,
+      commit,
+      spacerStyle: SB.spacerStyle,
+      firstFailing: Editor.firstFailing
+    };
+  }
+});
+
+// packages/shell/client/pages/roles/roles-styles.cjs
+var require_roles_styles = __commonJS({
+  "packages/shell/client/pages/roles/roles-styles.cjs"(exports2, module2) {
+    "use strict";
+    var STYLES = [
+      // 页面根：宿主 .wb-root 自带 24/28 内边距与整页滚动，窄档改成「顶栏 + 主平面」两段布局。
+      ".wb-root.wbrr-page{--wb-description-line:color-mix(in oklab,currentColor 14%,transparent);display:flex;flex-direction:column;height:100%;min-height:0;padding:0;overflow:hidden;font-size:13px}",
+      // 顶栏：一行放三样东西——返回、标题+副标题、右侧图标动作。
+      ".wbrr-top{flex:0 0 auto;display:flex;align-items:center;gap:6px;min-height:56px;padding:8px 8px 8px 4px;background:var(--wb-surface);border-bottom:1px solid var(--wb-line)}",
+      ".wbrr-top-btn{position:relative;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:0;border-radius:10px;background:transparent;color:inherit;font:inherit;cursor:pointer;transition:background .16s ease}",
+      ".wbrr-top-btn:hover{background:color-mix(in oklab,currentColor 8%,transparent)}",
+      ".wbrr-top-btn:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
+      ".wbrr-top-btn[disabled]{opacity:.5;cursor:default}",
+      ".wbrr-dot{position:absolute;top:7px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--wb-accent);box-shadow:0 0 0 2px var(--wb-surface)}",
+      ".wbrr-top-text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}",
+      ".wbrr-top-title{font-size:16px;line-height:1.25;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+      ".wbrr-top-sub{font-size:11.5px;line-height:1.3;color:var(--wb-muted);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+      ".wbrr-top-actions{flex:0 0 auto;display:flex;align-items:center;gap:8px}",
+      // 主平面：唯一滚动层，底条高度由壳按 SB.spacerStyle() 内联补上。
+      ".wbrr-main{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior-y:contain;display:flex;flex-direction:column;gap:8px;padding:10px 10px calc(14px + var(--wb-safe-bottom,0px));-webkit-overflow-scrolling:touch}",
+      // 角色行：整行可点，命中高 52px（≥40），相邻行由 8px 间隙保证不误触。
+      ".wbrr-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;width:100%;min-height:52px;box-sizing:border-box;padding:9px 12px;border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-card);color:inherit;font:inherit;text-align:start;cursor:pointer;transition:border-color .16s ease}",
+      ".wbrr-row:hover{border-color:color-mix(in oklab,var(--wb-accent) 46%,var(--wb-line))}",
+      ".wbrr-row:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
+      '.wbrr-row[aria-current="true"]{border-color:var(--wb-accent)}',
+      ".wbrr-glyph{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:9px;border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-muted)}",
+      '.wbrr-glyph[data-source="user"]{color:var(--wb-accent);border-color:color-mix(in oklab,var(--wb-accent) 42%,var(--wb-line))}',
+      ".wbrr-row-main{display:flex;flex-direction:column;gap:3px;min-width:0}",
+      ".wbrr-row-name{font-size:14px;line-height:1.35;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+      ".wbrr-row-meta{display:flex;align-items:center;gap:6px;min-width:0;font-size:11.5px;line-height:1.45;color:var(--wb-muted)}",
+      ".wbrr-pill{flex:0 0 auto;padding:0 6px;border:1px solid var(--wb-line);border-radius:999px;font-size:10px;line-height:1.7;color:var(--wb-muted);white-space:nowrap}",
+      '.wbrr-pill[data-source="user"]{color:var(--wb-accent);border-color:color-mix(in oklab,var(--wb-accent) 42%,var(--wb-line))}',
+      ".wbrr-sep{flex:0 0 auto;color:var(--wb-muted)}",
+      ".wbrr-id{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px}",
+      // 版本号可能是长 UUID（用户自建角色的 version 就是 uuid），必须能收缩并省略，
+      // 否则会把行撑出视口（390px 实测右溢出 8px）。
+      ".wbrr-ver{flex:0 1 auto;min-width:0;max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}",
+      // 紧凑档：一行放完名称 + 域 + 版本 + 来源，图标与右侧元信息各占一段。
+      ".wbrr-row-inline{grid-template-columns:auto minmax(0,1fr) auto;min-height:48px;padding:8px 12px}",
+      ".wbrr-row-inline .wbrr-row-meta{flex:0 0 auto;justify-content:flex-end}",
+      // 列表与各屏的内容容器：一行接一行，8px 间隙保证命中区不叠在一起。
+      ".wbrr-list{display:flex;flex-direction:column;gap:8px;min-width:0}",
+      ".wbrr-screen{display:flex;flex-direction:column;gap:10px;min-width:0}",
+      // 详情屏
+      ".wbrr-detail{display:flex;flex-direction:column;gap:12px;min-width:0}",
+      ".wbrr-dhead{display:flex;flex-direction:column;gap:6px;min-width:0}",
+      ".wbrr-dname{font-size:19px;line-height:1.3;font-weight:650;overflow-wrap:anywhere}",
+      ".wbrr-dmeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11.5px;line-height:1.5;color:var(--wb-muted)}",
+      ".wbrr-desc{font-size:13px;line-height:1.6;padding:8px 10px;border-left:2px solid color-mix(in oklab,var(--wb-accent) 40%,transparent);border-radius:0 10px 10px 0;background:color-mix(in oklab,var(--wb-accent) 6%,transparent);overflow-wrap:anywhere;white-space:pre-wrap}",
+      ".wbrr-section{display:flex;flex-direction:column;gap:8px;min-width:0}",
+      ".wbrr-section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px}",
+      ".wbrr-section-label{font-size:12px;font-weight:600;color:var(--wb-muted)}",
+      ".wbrr-section-body{min-width:0;font-size:13px;line-height:1.65;overflow-wrap:anywhere}",
+      ".wbrr-empty-hint{font-size:12px;line-height:1.6;color:var(--wb-muted)}",
+      // 提示条：错误、进行中、就地校验都走这一条，不挤占主平面。
+      ".wbrr-note{flex:0 0 auto;margin:0;padding:8px 10px;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-surface);font-size:12px;line-height:1.5;overflow-wrap:anywhere}",
+      '.wbrr-note[data-tone="danger"]{color:var(--wb-danger);border-color:color-mix(in oklab,var(--wb-danger) 42%,var(--wb-line))}',
+      '.wbrr-note[data-tone="ok"]{color:var(--wb-ok)}',
+      // 编辑屏：复用 catalog-editor.cjs 的两步向导，把它的内部滚动让给整屏滚动容器。
+      ".wbrr-edit{display:flex;flex-direction:column;gap:8px;min-width:0}",
+      ".wbrr-edit .wbr-editor{flex:0 0 auto;min-height:0;padding:12px;border-radius:12px}",
+      ".wbrr-edit .wbr-editor-body{flex:0 0 auto;min-height:0;overflow:visible}",
+      ".wbrr-edit .wbr-instructions textarea{min-height:176px}",
+      ".wbrr-edit .wbr-input{font-size:16px}",
+      ".wbrr-edit .wbr-wizard-foot{position:static;padding-bottom:2px}",
+      // 筛选底面板：搜索框只在面板里出现，字号 16px 避免 iOS 聚焦自动放大。
+      ".wbrr-sheet{display:flex;flex-direction:column;gap:12px}",
+      ".wbrr-field{display:flex;flex-direction:column;gap:6px}",
+      ".wbrr-label{font-size:12px;line-height:1.4;color:var(--wb-muted)}",
+      ".wbrr-input{box-sizing:border-box;width:100%;min-height:40px;padding:8px 10px;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-surface);color:inherit;font:inherit;font-size:16px;line-height:1.4}",
+      ".wbrr-input:focus{outline:0;border-color:var(--wb-accent)}",
+      ".wbrr-seg{display:flex;gap:8px}",
+      ".wbrr-seg-btn{flex:1 1 0;min-height:40px;padding:0 10px;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-surface);color:inherit;font:inherit;font-size:13px;cursor:pointer}",
+      ".wbrr-seg-btn:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
+      '.wbrr-seg-btn[aria-pressed="true"]{border-color:var(--wb-accent);color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 10%,transparent)}',
+      ".wbrr-sheet-foot{display:flex;gap:8px}",
+      // 底面板 / 对话框里的按钮：与贴底条同尺寸（44px 高），不依赖 wbbar 的类。
+      ".wbrr-btn{flex:1 1 0;min-height:44px;padding:0 12px;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-card);color:inherit;font:inherit;font-size:13px;font-weight:500;cursor:pointer}",
+      ".wbrr-btn:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
+      ".wbrr-btn[disabled]{opacity:.5;cursor:default}",
+      '.wbrr-btn[data-primary="1"]{border-color:var(--wb-accent);background:var(--wb-accent);color:var(--wb-on-accent,var(--wb-card))}',
+      '.wbrr-btn[data-tone="danger"]{color:var(--wb-danger);border-color:color-mix(in oklab,var(--wb-danger) 44%,var(--wb-line))}',
+      ".wbrr-dialog{display:flex;flex-direction:column;gap:14px;padding:2px 0}",
+      ".wbrr-dialog-text{font-size:13px;line-height:1.6;overflow-wrap:anywhere}",
+      ".wbrr-dialog-acts{display:flex;gap:8px}",
+      // 贴底条：单主操作铺满整条，多操作等分；间距靠 gap 保证相邻 ≥8px。
+      ".wbrr-page .wbbar-acts{flex:1 1 auto;width:100%}",
+      ".wbrr-page .wbbar-act{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:6px}",
+      // 紧凑档：主平面留白略大，行内元信息与名称同一基线。
+      ".wbrr-compact .wbrr-main{padding:12px 14px calc(14px + var(--wb-safe-bottom,0px))}",
+      ".wbrr-compact .wbrr-top{min-height:60px;padding:10px 12px 10px 6px}",
+      ".wbrr-compact .wbrr-top-title{font-size:17px}"
+    ].join("\n");
+    module2.exports = { STYLES };
+  }
+});
+
+// packages/shell/client/pages/roles/roles-narrow.cjs
+var require_roles_narrow = __commonJS({
+  "packages/shell/client/pages/roles/roles-narrow.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var injectStyles = require_inject_styles();
+    var PM = require_panel_host();
+    var SB = require_sticky_bar();
+    var Editor = require_catalog_editor();
+    var Icon2 = require_icons2().Icon;
+    var Ctrl = require_roles_controller();
+    var Parts = require_roles_parts();
+    var Styles = require_roles_styles();
+    var STYLE_ID = "wb-host-roles-narrow-style";
+    injectStyles({ id: STYLE_ID, css: Styles.STYLES });
+    function actIcon(name, size) {
+      return function() {
+        return React.createElement(Icon2, { name, size: size || 16 });
+      };
+    }
+    function note(h2, tone, message, key) {
+      return h2("p", { key: key || "note", className: "wbrr-note", "data-tone": tone, role: "status" }, message);
+    }
+    function rolesNarrow(props) {
+      var h2 = props.h || React.createElement;
+      var R = props.React || React;
+      var text = Parts.tr(props.lang);
+      var q = Ctrl.useRoleCatalog(props.api);
+      var screenState = R.useState("list");
+      var screen = screenState[0], setScreen = screenState[1];
+      var backState = R.useState("list");
+      var editBack = backState[0], setEditBack = backState[1];
+      var noticeState = R.useState("");
+      var notice = noticeState[0], setNotice = noticeState[1];
+      var mainRef = R.useRef(null);
+      var scrollMemo = R.useRef(0);
+      var storeRef = R.useRef(null);
+      if (!storeRef.current) storeRef.current = PM.createStore();
+      var store = props.panels || storeRef.current;
+      var live = R.useRef(null);
+      live.current = q;
+      function remember() {
+        var node = mainRef.current;
+        scrollMemo.current = node && typeof node.scrollTop === "number" ? node.scrollTop : 0;
+      }
+      function goList() {
+        remember();
+        setScreen("list");
+      }
+      function openDetail(role2) {
+        q.setSelected(role2.id);
+        setNotice("");
+        remember();
+        setScreen("detail");
+      }
+      function openEdit(from) {
+        setNotice("");
+        setEditBack(from);
+        remember();
+        setScreen("edit");
+      }
+      function startCreate() {
+        Parts.startCreate(q);
+        openEdit("list");
+      }
+      function startEdit() {
+        if (!q.current) return;
+        Parts.startEdit(q, q.current);
+        openEdit("detail");
+      }
+      function startCopy() {
+        if (!q.current) return;
+        Parts.startCopy(q, q.current, text);
+        openEdit("detail");
+      }
+      function askDelete() {
+        if (!q.current) return;
+        Parts.openDelete({
+          h: h2,
+          q,
+          store,
+          role: q.current,
+          tr: text,
+          onDeleted: goList
+        });
+      }
+      function save() {
+        setNotice("");
+        Parts.commit(q, text, function(message) {
+          setNotice(message);
+        });
+      }
+      function cancelEdit() {
+        setNotice("");
+        q.setDraft(null);
+        remember();
+        setScreen(editBack);
+      }
+      function openFilter() {
+        Parts.openFilter({ h: h2, store, q, live, tr: text });
+      }
+      function clearFilters() {
+        q.setFilter(q.clearFilter());
+      }
+      R.useEffect(function() {
+        var node = mainRef.current;
+        if (!node) return;
+        node.scrollTop = screen === "list" ? scrollMemo.current : 0;
+      }, [screen]);
+      R.useEffect(function() {
+        if (screen !== "list" && !q.current) setScreen("list");
+        if (screen === "edit" && !q.draft) setScreen(editBack);
+      }, [screen, q.current, q.draft, editBack]);
+      var body;
+      var bar;
+      var title;
+      var sub = "";
+      if (screen === "detail" && q.current) {
+        var role = q.current;
+        var custom = Parts.isCustom(role);
+        title = text("角色详情", "Role");
+        sub = custom ? text("自定义角色", "Custom role") : text("插件角色", "Plugin role");
+        body = h2("div", { className: "wbrr-screen" }, [
+          h2(Parts.DetailBody, { key: "detail", role, tr: text, lang: props.lang }),
+          q.error ? note(h2, "danger", String(q.error)) : null,
+          q.busy ? note(h2, "ok", text("正在提交…", "Working…")) : null
+        ]);
+        var detailActions = [];
+        if (custom) {
+          detailActions.push({
+            key: "edit",
+            label: text("编辑", "Edit"),
+            primary: true,
+            icon: actIcon("pencil"),
+            onClick: startEdit
+          });
+          detailActions.push({
+            key: "copy",
+            label: text("复制为新角色", "Duplicate"),
+            icon: actIcon("copy"),
+            onClick: startCopy
+          });
+          detailActions.push({
+            key: "delete",
+            label: text("删除", "Delete"),
+            tone: "danger",
+            icon: actIcon("trash-2"),
+            onClick: askDelete
+          });
+        } else {
+          detailActions.push({
+            key: "copy",
+            label: text("复制为新角色", "Duplicate"),
+            primary: true,
+            icon: actIcon("copy"),
+            onClick: startCopy
+          });
+        }
+        bar = h2(SB.StickyBar, {
+          key: "bar",
+          h: h2,
+          React: R,
+          actions: detailActions,
+          // 自定义角色的次级动作收进 ⋯：主平面只留一个主操作。
+          maxVisible: 1
+        });
+      } else if (screen === "edit" && q.draft) {
+        title = q.draft.mode === "create" ? text("新建角色", "New role") : text("编辑角色", "Edit role");
+        body = h2("div", { className: "wbrr-screen wbrr-edit" }, [
+          q.error ? note(h2, "danger", String(q.error), "error") : null,
+          notice ? note(h2, "danger", notice, "hint") : null,
+          q.busy ? note(h2, "ok", text("正在保存…", "Saving…"), "busy") : null,
+          h2(Editor, {
+            key: "editor",
+            h: h2,
+            lang: props.lang,
+            draft: q.draft,
+            setDraft: q.setDraft,
+            busy: q.busy,
+            onSave: save,
+            onCancel: cancelEdit
+          })
+        ]);
+        bar = h2(SB.StickyBar, {
+          key: "bar",
+          h: h2,
+          React: R,
+          maxVisible: 2,
+          actions: [
+            {
+              key: "save",
+              label: q.busy ? text("保存中…", "Saving…") : text("保存", "Save"),
+              primary: true,
+              disabled: !!q.busy,
+              icon: actIcon("check"),
+              onClick: save
+            },
+            { key: "cancel", label: text("取消", "Cancel"), icon: actIcon("x"), onClick: cancelEdit }
+          ]
+        });
+      } else {
+        title = text("角色", "Roles");
+        sub = Parts.countText(q, text);
+        var state = Parts.ListState({
+          h: h2,
+          React: R,
+          q,
+          tr: text,
+          onCreate: startCreate,
+          onClear: clearFilters
+        });
+        if (state) {
+          body = state;
+        } else {
+          body = h2("div", { className: "wbrr-list", role: "list" }, [
+            q.error ? note(h2, "danger", String(q.error), "error") : null
+          ].concat(q.filtered.map(function(role2) {
+            return h2(Parts.RoleRow, {
+              key: role2.id,
+              role: role2,
+              tr: text,
+              active: q.selected === role2.id,
+              onOpen: function() {
+                openDetail(role2);
+              }
+            });
+          })));
+        }
+        bar = h2(SB.StickyBar, {
+          key: "bar",
+          h: h2,
+          React: R,
+          maxVisible: 1,
+          actions: [{
+            key: "create",
+            label: text("新建角色", "New role"),
+            primary: true,
+            icon: actIcon("plus"),
+            onClick: startCreate
+          }]
+        });
+      }
+      var back = screen === "list" ? props.onBack : screen === "edit" ? cancelEdit : goList;
+      return h2("div", {
+        className: "wb-root wbrr-page wbrr-narrow",
+        "data-wb-variant": props.variant || "roles.narrow",
+        "data-screen": screen,
+        "aria-busy": q.busy ? "true" : void 0
+      }, [
+        Parts.TopBar({
+          key: "top",
+          h: h2,
+          tr: text,
+          title,
+          sub,
+          onBack: back,
+          // 筛选只属于列表：详情与编辑屏上盯着条件没有意义，也就不给入口。
+          onFilter: screen === "list" ? openFilter : null,
+          filterCount: q.filterCount
+        }),
+        h2("div", {
+          key: "main",
+          className: "wbrr-main",
+          ref: mainRef,
+          style: Parts.spacerStyle("14px")
+        }, body),
+        bar,
+        h2(PM.PanelHost, { key: "panels", h: h2, React: R, store })
+      ]);
+    }
+    module2.exports = { rolesNarrow };
+  }
+});
+
+// packages/shell/client/pages/roles/roles-compact.cjs
+var require_roles_compact = __commonJS({
+  "packages/shell/client/pages/roles/roles-compact.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var injectStyles = require_inject_styles();
+    var PM = require_panel_host();
+    var SB = require_sticky_bar();
+    var Editor = require_catalog_editor();
+    var Icon2 = require_icons2().Icon;
+    var Ctrl = require_roles_controller();
+    var Parts = require_roles_parts();
+    var Styles = require_roles_styles();
+    var STYLE_ID = "wb-host-roles-narrow-style";
+    injectStyles({ id: STYLE_ID, css: Styles.STYLES });
+    function actIcon(name, size) {
+      return function() {
+        return React.createElement(Icon2, { name, size: size || 16 });
+      };
+    }
+    function note(h2, tone, message, key) {
+      return h2("p", { key: key || "note", className: "wbrr-note", "data-tone": tone, role: "status" }, message);
+    }
+    function rolesCompact(props) {
+      var h2 = props.h || React.createElement;
+      var R = props.React || React;
+      var text = Parts.tr(props.lang);
+      var q = Ctrl.useRoleCatalog(props.api);
+      var screenState = R.useState("list");
+      var screen = screenState[0], setScreen = screenState[1];
+      var backState = R.useState("list");
+      var editBack = backState[0], setEditBack = backState[1];
+      var noticeState = R.useState("");
+      var notice = noticeState[0], setNotice = noticeState[1];
+      var mainRef = R.useRef(null);
+      var scrollMemo = R.useRef(0);
+      var storeRef = R.useRef(null);
+      if (!storeRef.current) storeRef.current = PM.createStore();
+      var store = props.panels || storeRef.current;
+      var live = R.useRef(null);
+      live.current = q;
+      function remember() {
+        var node = mainRef.current;
+        scrollMemo.current = node && typeof node.scrollTop === "number" ? node.scrollTop : 0;
+      }
+      function goList() {
+        remember();
+        setScreen("list");
+      }
+      function openDetail(role2) {
+        q.setSelected(role2.id);
+        setNotice("");
+        remember();
+        setScreen("detail");
+      }
+      function openEdit(from) {
+        setNotice("");
+        setEditBack(from);
+        remember();
+        setScreen("edit");
+      }
+      function startCreate() {
+        Parts.startCreate(q);
+        openEdit("list");
+      }
+      function startEdit() {
+        if (!q.current) return;
+        Parts.startEdit(q, q.current);
+        openEdit("detail");
+      }
+      function startCopy() {
+        if (!q.current) return;
+        Parts.startCopy(q, q.current, text);
+        openEdit("detail");
+      }
+      function askDelete() {
+        if (!q.current) return;
+        Parts.openDelete({ h: h2, q, store, role: q.current, tr: text, onDeleted: goList });
+      }
+      function save() {
+        setNotice("");
+        Parts.commit(q, text, function(message) {
+          setNotice(message);
+        });
+      }
+      function cancelEdit() {
+        setNotice("");
+        q.setDraft(null);
+        remember();
+        setScreen(editBack);
+      }
+      function openFilter() {
+        Parts.openFilter({ h: h2, store, q, live, tr: text });
+      }
+      R.useEffect(function() {
+        var node = mainRef.current;
+        if (!node) return;
+        node.scrollTop = screen === "list" ? scrollMemo.current : 0;
+      }, [screen]);
+      R.useEffect(function() {
+        if (screen !== "list" && !q.current) setScreen("list");
+        if (screen === "edit" && !q.draft) setScreen(editBack);
+      }, [screen, q.current, q.draft, editBack]);
+      var body;
+      var bar;
+      var title;
+      var sub = "";
+      if (screen === "detail" && q.current) {
+        var role = q.current;
+        var custom = Parts.isCustom(role);
+        title = text("角色详情", "Role");
+        sub = custom ? text("自定义角色", "Custom role") : text("插件角色", "Plugin role");
+        body = h2("div", { className: "wbrr-screen" }, [
+          h2(Parts.DetailBody, { key: "detail", role, tr: text, lang: props.lang }),
+          q.error ? note(h2, "danger", String(q.error)) : null,
+          q.busy ? note(h2, "ok", text("正在提交…", "Working…")) : null
+        ]);
+        var detailActions = [];
+        if (custom) {
+          detailActions.push({
+            key: "edit",
+            label: text("编辑", "Edit"),
+            primary: true,
+            icon: actIcon("pencil"),
+            onClick: startEdit
+          });
+          detailActions.push({
+            key: "copy",
+            label: text("复制为新角色", "Duplicate"),
+            icon: actIcon("copy"),
+            onClick: startCopy
+          });
+          detailActions.push({
+            key: "delete",
+            label: text("删除", "Delete"),
+            tone: "danger",
+            icon: actIcon("trash-2"),
+            onClick: askDelete
+          });
+        } else {
+          detailActions.push({
+            key: "copy",
+            label: text("复制为新角色", "Duplicate"),
+            primary: true,
+            icon: actIcon("copy"),
+            onClick: startCopy
+          });
+        }
+        bar = h2(SB.StickyBar, { key: "bar", h: h2, React: R, actions: detailActions, maxVisible: 2 });
+      } else if (screen === "edit" && q.draft) {
+        title = q.draft.mode === "create" ? text("新建角色", "New role") : text("编辑角色", "Edit role");
+        body = h2("div", { className: "wbrr-screen wbrr-edit" }, [
+          q.error ? note(h2, "danger", String(q.error), "error") : null,
+          notice ? note(h2, "danger", notice, "hint") : null,
+          q.busy ? note(h2, "ok", text("正在保存…", "Saving…"), "busy") : null,
+          h2(Editor, {
+            key: "editor",
+            h: h2,
+            lang: props.lang,
+            draft: q.draft,
+            setDraft: q.setDraft,
+            busy: q.busy,
+            onSave: save,
+            onCancel: cancelEdit
+          })
+        ]);
+        bar = h2(SB.StickyBar, {
+          key: "bar",
+          h: h2,
+          React: R,
+          maxVisible: 2,
+          actions: [
+            {
+              key: "save",
+              label: q.busy ? text("保存中…", "Saving…") : text("保存", "Save"),
+              primary: true,
+              disabled: !!q.busy,
+              icon: actIcon("check"),
+              onClick: save
+            },
+            { key: "cancel", label: text("取消", "Cancel"), icon: actIcon("x"), onClick: cancelEdit }
+          ]
+        });
+      } else {
+        title = text("角色", "Roles");
+        sub = Parts.countText(q, text);
+        var state = Parts.ListState({
+          h: h2,
+          React: R,
+          q,
+          tr: text,
+          onCreate: startCreate,
+          onClear: function() {
+            q.setFilter(q.clearFilter());
+          }
+        });
+        if (state) {
+          body = state;
+        } else {
+          body = h2("div", { className: "wbrr-list", role: "list" }, [
+            q.error ? note(h2, "danger", String(q.error), "error") : null
+          ].concat(q.filtered.map(function(role2) {
+            return h2(Parts.RoleRowInline, {
+              key: role2.id,
+              role: role2,
+              tr: text,
+              active: q.selected === role2.id,
+              onOpen: function() {
+                openDetail(role2);
+              }
+            });
+          })));
+        }
+        bar = h2(SB.StickyBar, {
+          key: "bar",
+          h: h2,
+          React: R,
+          maxVisible: 1,
+          actions: [
+            {
+              key: "create",
+              label: text("新建角色", "New role"),
+              primary: true,
+              icon: actIcon("plus"),
+              onClick: startCreate
+            },
+            { key: "refresh", label: text("刷新", "Refresh"), icon: actIcon("refresh-cw"), onClick: q.refresh }
+          ]
+        });
+      }
+      var back = screen === "list" ? props.onBack : screen === "edit" ? cancelEdit : goList;
+      return h2("div", {
+        className: "wb-root wbrr-page wbrr-compact",
+        "data-wb-variant": props.variant || "roles.compact",
+        "data-screen": screen,
+        "aria-busy": q.busy ? "true" : void 0
+      }, [
+        Parts.TopBar({
+          key: "top",
+          h: h2,
+          tr: text,
+          title,
+          sub,
+          onBack: back,
+          onFilter: screen === "list" ? openFilter : null,
+          filterCount: q.filterCount
+        }),
+        h2("div", {
+          key: "main",
+          className: "wbrr-main",
+          ref: mainRef,
+          style: Parts.spacerStyle("14px")
+        }, body),
+        bar,
+        h2(PM.PanelHost, { key: "panels", h: h2, React: R, store })
+      ]);
+    }
+    module2.exports = { rolesCompact };
   }
 });
 
@@ -25223,6 +35876,13 @@ var require_host_variants = __commonJS({
     var DataNarrow = require_data_narrow();
     var DataCompact = require_data_compact();
     var DataPad = require_data_pad();
+    var AutomationShells = require_shells();
+    var ResourcesWide = require_page();
+    var ResourcesNarrow = require_narrow2();
+    var ResourcesCompact = require_compact();
+    var RolesWide = require_catalog();
+    var RolesNarrow = require_roles_narrow();
+    var RolesCompact = require_roles_compact();
     var QueueWide = require_queue_wide();
     var QueueNarrow = require_queue_narrow();
     var QueueCompact = require_queue_compact();
@@ -25330,6 +35990,42 @@ var require_host_variants = __commonJS({
           { id: "pad", when: L.when("pad"), component: ViewsPad.viewsPad },
           { id: "compact", when: L.when("compact"), component: ViewsCompact.viewsCompact },
           { id: "narrow", when: L.when("narrow"), component: ViewsNarrow.viewsNarrow }
+        ]
+      },
+      // 自动化：三档各有独立壳。窄/中档是「规则即主平面」的重构形态，
+      // 桌面档仍是规则表格 + 模态三步编辑器。档位只由这里裁决，容器不再量宽度。
+      automation: {
+        id: "automation",
+        titleKey: "tab_automation",
+        icon: "automation",
+        component: AutomationShells.automationWide,
+        display: [
+          { id: "compact", when: L.when("compact"), component: AutomationShells.automationCompact },
+          { id: "narrow", when: L.when("narrow"), component: AutomationShells.automationNarrow }
+        ]
+      },
+      // 资源：宽档是「库根 + 六个工具条按钮 + 四列列表」，窄/紧凑档改成「顶栏 + 页签横滑 +
+      // 条目卡 + 贴底条」，单条动作从右键菜单搬到行尾 ⋯，目录导航改成屏间 push。
+      resources: {
+        id: "resources",
+        titleKey: "tab_resources",
+        icon: "resources",
+        component: ResourcesWide.resourcesWide,
+        display: [
+          { id: "compact", when: L.when("compact"), component: ResourcesCompact.resourcesCompact },
+          { id: "narrow", when: L.when("narrow"), component: ResourcesNarrow.resourcesNarrow }
+        ]
+      },
+      // 角色管理：宽档仍是「列表 + 详情」两栏，窄/紧凑档是「列表 → 详情 → 编辑」的屏间栈。
+      // 两档壳共用同一份 useRoleCatalog 状态，换档不丢筛选条件与屏指针。
+      roles: {
+        id: "roles",
+        titleKey: "tab_roles",
+        icon: "roles",
+        component: RolesWide,
+        display: [
+          { id: "compact", when: L.when("compact"), component: RolesCompact.rolesCompact },
+          { id: "narrow", when: L.when("narrow"), component: RolesNarrow.rolesNarrow }
         ]
       }
     };
@@ -25713,21 +36409,6 @@ var require_data_pages = __commonJS({
       BACKUP_TABS.set(React, { jsx: jsx2, Tab });
       return Tab;
     }
-    function tabButton(jsx2, id, label, active, onPick) {
-      return jsx2.jsx("button", {
-        type: "button",
-        role: "tab",
-        id: "wb-data-tab-" + id,
-        className: "wb-tab" + (active ? " on" : ""),
-        "aria-selected": active,
-        "aria-controls": "wb-data-panel-" + id,
-        tabIndex: active ? 0 : -1,
-        onClick: function() {
-          onPick(id);
-        },
-        children: label
-      });
-    }
     function dataPages(deps) {
       var jsx2 = deps.jsx;
       var React = deps.React;
@@ -25741,66 +36422,34 @@ var require_data_pages = __commonJS({
         setTab(id);
         if (id === "backup" && !visited) setVisited(true);
       }
-      function onKeyDown(e) {
-        var key = e && e.key;
-        if (key !== "ArrowLeft" && key !== "ArrowRight") return;
-        if (e.preventDefault) e.preventDefault();
-        var next = tab === "data" ? "backup" : "data";
-        pick(next);
-        var node = typeof document !== "undefined" && document.getElementById("wb-data-tab-" + next);
-        if (node && node.focus) node.focus();
-      }
       var BackupTab2 = backupTabFor(React, jsx2);
-      var dataPanel = jsx2.jsx("div", {
-        className: "wb-data-pane",
-        role: "tabpanel",
-        id: "wb-data-panel-data",
-        "aria-labelledby": "wb-data-tab-data",
-        hidden: tab !== "data",
-        children: jsx2.jsx(DataPage.HostDataPage, {
-          jsx: jsx2,
-          React,
-          h: React.createElement,
-          api: deps.api,
-          lang: deps.lang,
-          t,
-          display: deps.display,
-          addons: deps.addons
-        })
-      });
-      var backupPanel = visited ? jsx2.jsx("div", {
-        className: "wb-data-pane",
-        role: "tabpanel",
-        id: "wb-data-panel-backup",
-        "aria-labelledby": "wb-data-tab-backup",
-        hidden: tab !== "backup",
-        children: jsx2.jsx(HostPages.PreferenceView, {
-          React,
-          component: BackupTab2,
-          api: deps.api,
-          t,
-          lang: deps.lang,
-          addons: deps.addons
-        })
+      var backupNode = visited ? jsx2.jsx(HostPages.PreferenceView, {
+        React,
+        component: BackupTab2,
+        api: deps.api,
+        t,
+        lang: deps.lang,
+        addons: deps.addons
       }) : null;
       return jsx2.jsxs("div", {
         className: "wb-root",
         children: [jsx2.jsxs("div", {
           className: "wb-data-page",
           children: [
-            deps.head(t("tab_data"), t("data_desc"), "data"),
-            jsx2.jsxs("div", {
-              className: "wb-page-tabs",
-              role: "tablist",
-              "aria-label": t("tab_data"),
-              onKeyDown,
-              children: [
-                tabButton(jsx2, "data", t("tab_data_browse"), tab === "data", pick),
-                tabButton(jsx2, "backup", t("tab_data_backup"), tab === "backup", pick)
-              ]
-            }),
-            dataPanel,
-            backupPanel
+            jsx2.jsx(DataPage.HostDataPage, {
+              jsx: jsx2,
+              React,
+              h: React.createElement,
+              api: deps.api,
+              lang: deps.lang,
+              t,
+              display: deps.display,
+              addons: deps.addons,
+              tab,
+              onTab: pick,
+              head: deps.head,
+              backup: backupNode
+            })
           ]
         })]
       });
@@ -25809,4050 +36458,6 @@ var require_data_pages = __commonJS({
       return dataPages(props);
     }
     module2.exports = { dataPages, DataPagesView, TABS };
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/activity.mjs
-var activity_exports = {};
-__export(activity_exports, {
-  __iconData: () => __iconData39,
-  default: () => Activity
-});
-var __iconData39, Activity;
-var init_activity = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/activity.mjs"() {
-    init_createLucideIcon();
-    __iconData39 = {
-      name: "activity",
-      size: 24,
-      node: [
-        [
-          "path",
-          {
-            d: "M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2",
-            key: "169zse"
-          }
-        ]
-      ]
-    };
-    __iconData39.node;
-    Activity = createLucideIcon(__iconData39);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/chevron-left.mjs
-var chevron_left_exports = {};
-__export(chevron_left_exports, {
-  __iconData: () => __iconData40,
-  default: () => ChevronLeft
-});
-var __iconData40, ChevronLeft;
-var init_chevron_left = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/chevron-left.mjs"() {
-    init_createLucideIcon();
-    __iconData40 = {
-      name: "chevron-left",
-      size: 24,
-      node: [["path", { d: "m15 18-6-6 6-6", key: "1wnfg3" }]]
-    };
-    __iconData40.node;
-    ChevronLeft = createLucideIcon(__iconData40);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/funnel.mjs
-var __iconData41, Funnel;
-var init_funnel = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/funnel.mjs"() {
-    init_createLucideIcon();
-    __iconData41 = {
-      name: "funnel",
-      size: 24,
-      node: [
-        [
-          "path",
-          {
-            d: "M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z",
-            key: "sc7q7i"
-          }
-        ]
-      ],
-      aliases: ["filter"]
-    };
-    __iconData41.node;
-    Funnel = createLucideIcon(__iconData41);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/filter.mjs
-var filter_exports = {};
-__export(filter_exports, {
-  default: () => Funnel
-});
-var init_filter = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/filter.mjs"() {
-    init_funnel();
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/shield-off.mjs
-var shield_off_exports = {};
-__export(shield_off_exports, {
-  __iconData: () => __iconData42,
-  default: () => ShieldOff
-});
-var __iconData42, ShieldOff;
-var init_shield_off = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/shield-off.mjs"() {
-    init_createLucideIcon();
-    __iconData42 = {
-      name: "shield-off",
-      size: 24,
-      node: [
-        ["path", { d: "m2 2 20 20", key: "1ooewy" }],
-        [
-          "path",
-          {
-            d: "M5 5a1 1 0 0 0-1 1v7c0 5 3.5 7.5 7.67 8.94a1 1 0 0 0 .67.01c2.35-.82 4.48-1.97 5.9-3.71",
-            key: "1jlk70"
-          }
-        ],
-        [
-          "path",
-          {
-            d: "M9.309 3.652A12.252 12.252 0 0 0 11.24 2.28a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1v7a9.784 9.784 0 0 1-.08 1.264",
-            key: "18rp1v"
-          }
-        ]
-      ]
-    };
-    __iconData42.node;
-    ShieldOff = createLucideIcon(__iconData42);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/wand-sparkles.mjs
-var __iconData43, WandSparkles;
-var init_wand_sparkles = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/wand-sparkles.mjs"() {
-    init_createLucideIcon();
-    __iconData43 = {
-      name: "wand-sparkles",
-      size: 24,
-      node: [
-        [
-          "path",
-          {
-            d: "m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72",
-            key: "ul74o6"
-          }
-        ],
-        ["path", { d: "m14 7 3 3", key: "1r5n42" }],
-        ["path", { d: "M5 6v4", key: "ilb8ba" }],
-        ["path", { d: "M19 14v4", key: "blhpug" }],
-        ["path", { d: "M10 2v2", key: "7u0qdc" }],
-        ["path", { d: "M7 8H3", key: "zfb6yr" }],
-        ["path", { d: "M21 16h-4", key: "1cnmox" }],
-        ["path", { d: "M11 3H9", key: "1obp7u" }]
-      ],
-      aliases: ["wand-2"]
-    };
-    __iconData43.node;
-    WandSparkles = createLucideIcon(__iconData43);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/wand-2.mjs
-var wand_2_exports = {};
-__export(wand_2_exports, {
-  default: () => WandSparkles
-});
-var init_wand_2 = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/wand-2.mjs"() {
-    init_wand_sparkles();
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/calendar-clock.mjs
-var calendar_clock_exports = {};
-__export(calendar_clock_exports, {
-  __iconData: () => __iconData44,
-  default: () => CalendarClock
-});
-var __iconData44, CalendarClock;
-var init_calendar_clock = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/calendar-clock.mjs"() {
-    init_createLucideIcon();
-    __iconData44 = {
-      name: "calendar-clock",
-      size: 24,
-      node: [
-        ["path", { d: "M16 14v2.2l1.6 1", key: "fo4ql5" }],
-        ["path", { d: "M16 2v3", key: "otl347" }],
-        ["path", { d: "M21 7.338V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h2.338", key: "7hb8p4" }],
-        ["path", { d: "M3 9h5.859", key: "numkqi" }],
-        ["path", { d: "M8 2v3", key: "1ioesn" }],
-        ["circle", { cx: "16", cy: "16", r: "6", key: "qoo3c4" }]
-      ]
-    };
-    __iconData44.node;
-    CalendarClock = createLucideIcon(__iconData44);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/clock.mjs
-var clock_exports = {};
-__export(clock_exports, {
-  __iconData: () => __iconData45,
-  default: () => Clock
-});
-var __iconData45, Clock;
-var init_clock = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/clock.mjs"() {
-    init_createLucideIcon();
-    __iconData45 = {
-      name: "clock",
-      size: 24,
-      node: [
-        ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
-        ["path", { d: "M12 6v6l4 2", key: "mmk7yg" }]
-      ]
-    };
-    __iconData45.node;
-    Clock = createLucideIcon(__iconData45);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hourglass.mjs
-var hourglass_exports = {};
-__export(hourglass_exports, {
-  __iconData: () => __iconData46,
-  default: () => Hourglass
-});
-var __iconData46, Hourglass;
-var init_hourglass = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hourglass.mjs"() {
-    init_createLucideIcon();
-    __iconData46 = {
-      name: "hourglass",
-      size: 24,
-      node: [
-        ["path", { d: "M5 22h14", key: "ehvnwv" }],
-        ["path", { d: "M5 2h14", key: "pdyrp9" }],
-        [
-          "path",
-          {
-            d: "M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22",
-            key: "1d314k"
-          }
-        ],
-        [
-          "path",
-          {
-            d: "M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2",
-            key: "1vvvr6"
-          }
-        ]
-      ]
-    };
-    __iconData46.node;
-    Hourglass = createLucideIcon(__iconData46);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/repeat.mjs
-var repeat_exports = {};
-__export(repeat_exports, {
-  __iconData: () => __iconData47,
-  default: () => Repeat
-});
-var __iconData47, Repeat;
-var init_repeat = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/repeat.mjs"() {
-    init_createLucideIcon();
-    __iconData47 = {
-      name: "repeat",
-      size: 24,
-      node: [
-        ["path", { d: "m17 2 4 4-4 4", key: "nntrym" }],
-        ["path", { d: "M3 11v-1a4 4 0 0 1 4-4h14", key: "84bu3i" }],
-        ["path", { d: "m7 22-4-4 4-4", key: "1wqhfi" }],
-        ["path", { d: "M21 13v1a4 4 0 0 1-4 4H3", key: "1rx37r" }]
-      ]
-    };
-    __iconData47.node;
-    Repeat = createLucideIcon(__iconData47);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/send.mjs
-var send_exports = {};
-__export(send_exports, {
-  __iconData: () => __iconData48,
-  default: () => Send
-});
-var __iconData48, Send;
-var init_send = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/send.mjs"() {
-    init_createLucideIcon();
-    __iconData48 = {
-      name: "send",
-      size: 24,
-      node: [
-        [
-          "path",
-          {
-            d: "M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z",
-            key: "1ffxy3"
-          }
-        ],
-        ["path", { d: "m21.854 2.147-10.94 10.939", key: "12cjpa" }]
-      ]
-    };
-    __iconData48.node;
-    Send = createLucideIcon(__iconData48);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/sparkles.mjs
-var sparkles_exports = {};
-__export(sparkles_exports, {
-  __iconData: () => __iconData49,
-  default: () => Sparkles
-});
-var __iconData49, Sparkles;
-var init_sparkles = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/sparkles.mjs"() {
-    init_createLucideIcon();
-    __iconData49 = {
-      name: "sparkles",
-      size: 24,
-      node: [
-        [
-          "path",
-          {
-            d: "M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z",
-            key: "1s2grr"
-          }
-        ],
-        ["path", { d: "M20 2v4", key: "1rf3ol" }],
-        ["path", { d: "M22 4h-4", key: "gwowj6" }],
-        ["circle", { cx: "4", cy: "20", r: "2", key: "6kqj1y" }]
-      ],
-      aliases: ["stars"]
-    };
-    __iconData49.node;
-    Sparkles = createLucideIcon(__iconData49);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/alarm-clock.mjs
-var alarm_clock_exports = {};
-__export(alarm_clock_exports, {
-  __iconData: () => __iconData50,
-  default: () => AlarmClock
-});
-var __iconData50, AlarmClock;
-var init_alarm_clock = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/alarm-clock.mjs"() {
-    init_createLucideIcon();
-    __iconData50 = {
-      name: "alarm-clock",
-      size: 24,
-      node: [
-        ["circle", { cx: "12", cy: "13", r: "8", key: "3y4lt7" }],
-        ["path", { d: "M12 9v4l2 2", key: "1c63tq" }],
-        ["path", { d: "M5 3 2 6", key: "18tl5t" }],
-        ["path", { d: "m22 6-3-3", key: "1opdir" }],
-        ["path", { d: "M6.38 18.7 4 21", key: "17xu3x" }],
-        ["path", { d: "M17.64 18.67 20 21", key: "kv2oe2" }]
-      ]
-    };
-    __iconData50.node;
-    AlarmClock = createLucideIcon(__iconData50);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/triangle-exclamation-point.mjs
-var __iconData51, TriangleExclamationPoint;
-var init_triangle_exclamation_point = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/triangle-exclamation-point.mjs"() {
-    init_createLucideIcon();
-    __iconData51 = {
-      name: "triangle-exclamation-point",
-      size: 24,
-      node: [
-        [
-          "path",
-          {
-            d: "m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3",
-            key: "wmoenq"
-          }
-        ],
-        ["path", { d: "M12 9v4", key: "juzpu7" }],
-        ["path", { d: "M12 17h.01", key: "p32p05" }]
-      ],
-      aliases: ["alert-triangle", "triangle-alert"]
-    };
-    __iconData51.node;
-    TriangleExclamationPoint = createLucideIcon(__iconData51);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/alert-triangle.mjs
-var alert_triangle_exports = {};
-__export(alert_triangle_exports, {
-  default: () => TriangleExclamationPoint
-});
-var init_alert_triangle = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/alert-triangle.mjs"() {
-    init_triangle_exclamation_point();
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/circle-check-big.mjs
-var __iconData52, CircleCheckBig;
-var init_circle_check_big = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/circle-check-big.mjs"() {
-    init_createLucideIcon();
-    __iconData52 = {
-      name: "circle-check-big",
-      size: 24,
-      node: [
-        ["path", { d: "M21.801 10A10 10 0 1 1 17 3.335", key: "yps3ct" }],
-        ["path", { d: "m9 11 3 3L22 4", key: "1pflzl" }]
-      ],
-      aliases: ["check-circle"]
-    };
-    __iconData52.node;
-    CircleCheckBig = createLucideIcon(__iconData52);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/check-circle.mjs
-var check_circle_exports = {};
-__export(check_circle_exports, {
-  default: () => CircleCheckBig
-});
-var init_check_circle = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/check-circle.mjs"() {
-    init_circle_check_big();
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hand.mjs
-var hand_exports = {};
-__export(hand_exports, {
-  __iconData: () => __iconData53,
-  default: () => Hand
-});
-var __iconData53, Hand;
-var init_hand = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/hand.mjs"() {
-    init_createLucideIcon();
-    __iconData53 = {
-      name: "hand",
-      size: 24,
-      node: [
-        ["path", { d: "M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2", key: "1fvzgz" }],
-        ["path", { d: "M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2", key: "1kc0my" }],
-        ["path", { d: "M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8", key: "10h0bg" }],
-        [
-          "path",
-          {
-            d: "M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15",
-            key: "1s1gnw"
-          }
-        ]
-      ]
-    };
-    __iconData53.node;
-    Hand = createLucideIcon(__iconData53);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/rotate-ccw-clock.mjs
-var __iconData54, RotateCcwClock;
-var init_rotate_ccw_clock = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/rotate-ccw-clock.mjs"() {
-    init_createLucideIcon();
-    __iconData54 = {
-      name: "rotate-ccw-clock",
-      size: 24,
-      node: [
-        ["path", { d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8", key: "1357e3" }],
-        ["path", { d: "M3 3v5h5", key: "1xhq8a" }],
-        ["path", { d: "M12 7v5l4 2", key: "1fdv2h" }]
-      ],
-      aliases: ["history"]
-    };
-    __iconData54.node;
-    RotateCcwClock = createLucideIcon(__iconData54);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/history.mjs
-var history_exports = {};
-__export(history_exports, {
-  default: () => RotateCcwClock
-});
-var init_history = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/history.mjs"() {
-    init_rotate_ccw_clock();
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layers.mjs
-var layers_exports = {};
-__export(layers_exports, {
-  __iconData: () => __iconData55,
-  default: () => Layers
-});
-var __iconData55, Layers;
-var init_layers = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/layers.mjs"() {
-    init_createLucideIcon();
-    __iconData55 = {
-      name: "layers",
-      size: 24,
-      node: [
-        [
-          "path",
-          {
-            d: "M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z",
-            key: "zw3jo"
-          }
-        ],
-        [
-          "path",
-          {
-            d: "M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12",
-            key: "1wduqc"
-          }
-        ],
-        [
-          "path",
-          {
-            d: "M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17",
-            key: "kqbvx6"
-          }
-        ]
-      ],
-      aliases: ["layers-3"]
-    };
-    __iconData55.node;
-    Layers = createLucideIcon(__iconData55);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/list.mjs
-var list_exports = {};
-__export(list_exports, {
-  __iconData: () => __iconData56,
-  default: () => List
-});
-var __iconData56, List;
-var init_list = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/list.mjs"() {
-    init_createLucideIcon();
-    __iconData56 = {
-      name: "list",
-      size: 24,
-      node: [
-        ["path", { d: "M3 5h.01", key: "18ugdj" }],
-        ["path", { d: "M3 12h.01", key: "nlz23k" }],
-        ["path", { d: "M3 19h.01", key: "noohij" }],
-        ["path", { d: "M8 5h13", key: "1pao27" }],
-        ["path", { d: "M8 12h13", key: "1za7za" }],
-        ["path", { d: "M8 19h13", key: "m83p4d" }]
-      ]
-    };
-    __iconData56.node;
-    List = createLucideIcon(__iconData56);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/play.mjs
-var play_exports = {};
-__export(play_exports, {
-  __iconData: () => __iconData57,
-  default: () => Play
-});
-var __iconData57, Play;
-var init_play = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/play.mjs"() {
-    init_createLucideIcon();
-    __iconData57 = {
-      name: "play",
-      size: 24,
-      node: [
-        [
-          "path",
-          {
-            d: "M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z",
-            key: "10ikf1"
-          }
-        ]
-      ]
-    };
-    __iconData57.node;
-    Play = createLucideIcon(__iconData57);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/power.mjs
-var power_exports = {};
-__export(power_exports, {
-  __iconData: () => __iconData58,
-  default: () => Power
-});
-var __iconData58, Power;
-var init_power = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/power.mjs"() {
-    init_createLucideIcon();
-    __iconData58 = {
-      name: "power",
-      size: 24,
-      node: [
-        ["path", { d: "M12 2v10", key: "mnfbl" }],
-        ["path", { d: "M18.4 6.6a9 9 0 1 1-12.77.04", key: "obofu9" }]
-      ]
-    };
-    __iconData58.node;
-    Power = createLucideIcon(__iconData58);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/power-off.mjs
-var power_off_exports = {};
-__export(power_off_exports, {
-  __iconData: () => __iconData59,
-  default: () => PowerOff
-});
-var __iconData59, PowerOff;
-var init_power_off = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/power-off.mjs"() {
-    init_createLucideIcon();
-    __iconData59 = {
-      name: "power-off",
-      size: 24,
-      node: [
-        ["path", { d: "M18.36 6.64A9 9 0 0 1 20.77 15", key: "dxknvb" }],
-        ["path", { d: "M6.16 6.16a9 9 0 1 0 12.68 12.68", key: "1x7qb5" }],
-        ["path", { d: "M12 2v4", key: "3427ic" }],
-        ["path", { d: "m2 2 20 20", key: "1ooewy" }]
-      ]
-    };
-    __iconData59.node;
-    PowerOff = createLucideIcon(__iconData59);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/radio.mjs
-var radio_exports = {};
-__export(radio_exports, {
-  __iconData: () => __iconData60,
-  default: () => Radio
-});
-var __iconData60, Radio;
-var init_radio = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/radio.mjs"() {
-    init_createLucideIcon();
-    __iconData60 = {
-      name: "radio",
-      size: 24,
-      node: [
-        ["path", { d: "M16.247 7.761a6 6 0 0 1 0 8.478", key: "1fwjs5" }],
-        ["path", { d: "M19.075 4.933a10 10 0 0 1 0 14.134", key: "ehdyv1" }],
-        ["path", { d: "M4.925 19.067a10 10 0 0 1 0-14.134", key: "1q22gi" }],
-        ["path", { d: "M7.753 16.239a6 6 0 0 1 0-8.478", key: "r2q7qm" }],
-        ["circle", { cx: "12", cy: "12", r: "2", key: "1c9p78" }]
-      ]
-    };
-    __iconData60.node;
-    Radio = createLucideIcon(__iconData60);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/skip-forward.mjs
-var skip_forward_exports = {};
-__export(skip_forward_exports, {
-  __iconData: () => __iconData61,
-  default: () => SkipForward
-});
-var __iconData61, SkipForward;
-var init_skip_forward = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/skip-forward.mjs"() {
-    init_createLucideIcon();
-    __iconData61 = {
-      name: "skip-forward",
-      size: 24,
-      node: [
-        ["path", { d: "M21 4v16", key: "7j8fe9" }],
-        [
-          "path",
-          {
-            d: "M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z",
-            key: "zs4d6"
-          }
-        ]
-      ]
-    };
-    __iconData61.node;
-    SkipForward = createLucideIcon(__iconData61);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/timer.mjs
-var timer_exports = {};
-__export(timer_exports, {
-  __iconData: () => __iconData62,
-  default: () => Timer
-});
-var __iconData62, Timer;
-var init_timer = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/timer.mjs"() {
-    init_createLucideIcon();
-    __iconData62 = {
-      name: "timer",
-      size: 24,
-      node: [
-        ["line", { x1: "10", x2: "14", y1: "2", y2: "2", key: "14vaq8" }],
-        ["line", { x1: "12", x2: "15", y1: "14", y2: "11", key: "17fdiu" }],
-        ["circle", { cx: "12", cy: "14", r: "8", key: "1e1u0o" }]
-      ]
-    };
-    __iconData62.node;
-    Timer = createLucideIcon(__iconData62);
-  }
-});
-
-// packages/shell/client/automation/common.cjs
-var require_common = __commonJS({
-  "packages/shell/client/automation/common.cjs"(exports2, module2) {
-    "use strict";
-    var react2 = require("react");
-    var createCommon = require_client_common();
-    var iconsLib = require_icons();
-    var C = createCommon("wba");
-    var ICON_SET = iconsLib.create("wba", {
-      "activity": (init_activity(), __toCommonJS(activity_exports)).default,
-      "check": (init_check(), __toCommonJS(check_exports)).default,
-      "chevron-left": (init_chevron_left(), __toCommonJS(chevron_left_exports)).default,
-      "filter": (init_filter(), __toCommonJS(filter_exports)).default,
-      "shield-off": (init_shield_off(), __toCommonJS(shield_off_exports)).default,
-      "wand-2": (init_wand_2(), __toCommonJS(wand_2_exports)).default,
-      "bot": (init_bot(), __toCommonJS(bot_exports)).default,
-      "calendar-clock": (init_calendar_clock(), __toCommonJS(calendar_clock_exports)).default,
-      "clock": (init_clock(), __toCommonJS(clock_exports)).default,
-      "hourglass": (init_hourglass(), __toCommonJS(hourglass_exports)).default,
-      "repeat": (init_repeat(), __toCommonJS(repeat_exports)).default,
-      "send": (init_send(), __toCommonJS(send_exports)).default,
-      "sparkles": (init_sparkles(), __toCommonJS(sparkles_exports)).default,
-      "alarm-clock": (init_alarm_clock(), __toCommonJS(alarm_clock_exports)).default,
-      "alert-triangle": (init_alert_triangle(), __toCommonJS(alert_triangle_exports)).default,
-      "check-circle": (init_check_circle(), __toCommonJS(check_circle_exports)).default,
-      "database": (init_database(), __toCommonJS(database_exports)).default,
-      "hand": (init_hand(), __toCommonJS(hand_exports)).default,
-      "history": (init_history(), __toCommonJS(history_exports)).default,
-      "layers": (init_layers(), __toCommonJS(layers_exports)).default,
-      "list": (init_list(), __toCommonJS(list_exports)).default,
-      "pencil": (init_pencil(), __toCommonJS(pencil_exports)).default,
-      "plus": (init_plus(), __toCommonJS(plus_exports)).default,
-      "play": (init_play(), __toCommonJS(play_exports)).default,
-      "power": (init_power(), __toCommonJS(power_exports)).default,
-      "power-off": (init_power_off(), __toCommonJS(power_off_exports)).default,
-      "radio": (init_radio(), __toCommonJS(radio_exports)).default,
-      "shield-check": (init_shield_check(), __toCommonJS(shield_check_exports)).default,
-      "skip-forward": (init_skip_forward(), __toCommonJS(skip_forward_exports)).default,
-      "sliders-horizontal": (init_sliders_horizontal(), __toCommonJS(sliders_horizontal_exports)).default,
-      "timer": (init_timer(), __toCommonJS(timer_exports)).default,
-      "trash-2": (init_trash_2(), __toCommonJS(trash_2_exports)).default,
-      "x": (init_x(), __toCommonJS(x_exports)).default,
-      "zap": (init_zap(), __toCommonJS(zap_exports)).default
-    }, { fallback: "zap" });
-    function icon(name, size) {
-      return react2.createElement(ICON_SET.Icon, { name, size: size || 14 });
-    }
-    var ICONS = Object.assign({ icon }, ICON_SET);
-    function hostApi(api) {
-      return {
-        call: function(action, args) {
-          return api.post("/domains/wb-shell/actions/" + encodeURIComponent(action), args || {});
-        }
-      };
-    }
-    function autoT(t) {
-      return function(key, vars) {
-        var raw = String(key);
-        var text = t(raw.indexOf("auto_") === 0 ? raw : "auto_" + raw.replace(/\./g, "_"));
-        if (!vars) return text;
-        return String(text).replace(/\{(\w+)\}/g, function(m, name) {
-          return vars[name] === void 0 ? m : String(vars[name]);
-        });
-      };
-    }
-    module2.exports = Object.assign({}, C, {
-      icons: ICONS,
-      hostApi,
-      autoT
-    });
-  }
-});
-
-// packages/shell/client/automation/trigger-fields.cjs
-var require_trigger_fields = __commonJS({
-  "packages/shell/client/automation/trigger-fields.cjs"(exports2, module2) {
-    "use strict";
-    var DS = require_dropdown_select();
-    var NF = require_number_field();
-    var INTERVAL = { min: 1, max: 10080, integer: true };
-    var WEEKDAYS = [1, 2, 3, 4, 5, 6, 7];
-    var TZ_LIST = ["Asia/Shanghai", "UTC", "Asia/Tokyo", "Europe/London", "America/New_York"];
-    var DOMAIN_HINTS = ["wb-addon-connector", "wb-addon-message", "wb-addon-tasks", "wb-addon-sites"];
-    var EVENT_HINTS = ["item.created", "message.sent", "task.created", "site.created"];
-    function daysOf(value) {
-      return String(value || "").split(",").map(function(x) {
-        return Number(String(x).trim());
-      }).filter(function(n) {
-        return n >= 1 && n <= 7;
-      });
-    }
-    function triggerText(rule, t) {
-      var c = rule && rule.triggerConfig || {};
-      var kind = c.kind || rule && rule.triggerType || "manual";
-      if (kind === "interval") {
-        var sec = Number(c.everySeconds) || 0;
-        if (sec > 0 && sec < 60) return t("trigger.interval.textSeconds", { n: sec });
-        var n = Number(c.everyMinutes) || (sec ? Math.round(sec / 60) : 60);
-        return n % 60 === 0 && n >= 60 ? t("trigger.interval.textHours", { n: n / 60 }) : t("trigger.interval.text", { n });
-      }
-      if (kind === "dailyAt") return t("trigger.daily.text", { time: c.time || "09:00", tz: c.tz || "UTC" });
-      if (kind === "event") return t("trigger.event.text", { domain: c.domainId || "?", event: c.event || "?" });
-      return t("trigger.manual.text");
-    }
-    function TriggerFields(props) {
-      var h2 = props.h;
-      var t = props.t;
-      var form = props.form;
-      var set = props.set;
-      var errs = props.errs || {};
-      var icon = props.icon;
-      var lang = props.lang;
-      function unitOf(minutes) {
-        var n = Number(minutes) || 60;
-        return n >= 60 && n % 60 === 0 ? 60 : 1;
-      }
-      function changeUnit(unit2) {
-        var n = Number(form.everyMinutes);
-        if (!isFinite(n)) return;
-        if (unit2 === 60) {
-          var hours = Math.round(n / 60);
-          set("everyMinutes", (hours < 1 ? 1 : hours) * 60);
-        } else set("everyMinutes", n);
-      }
-      function reportValid(ok) {
-        if (typeof props.onValidChange === "function") props.onValidChange(ok);
-      }
-      function reportDraft(raw) {
-        reportValid(NF.validateNumber(raw, { min: INTERVAL.min, max: INTERVAL.max, integer: INTERVAL.integer, lang }).ok);
-      }
-      function toggleDay(day) {
-        var days2 = daysOf(form.weekdays);
-        var i = days2.indexOf(day);
-        if (i === -1) days2.push(day);
-        else days2.splice(i, 1);
-        days2.sort(function(a, b) {
-          return a - b;
-        });
-        set("weekdays", days2.join(","));
-      }
-      var kinds = [
-        ["interval", "timer", t("trigger.interval")],
-        ["dailyAt", "alarm-clock", t("trigger.dailyAt")],
-        ["event", "radio", t("trigger.event")],
-        ["manual", "hand", t("trigger.manual")]
-      ];
-      var unit = unitOf(form.everyMinutes);
-      var days = daysOf(form.weekdays);
-      return h2(
-        "div",
-        { className: "wba-block" },
-        h2(
-          "div",
-          { className: "wba-seg", role: "group" },
-          kinds.map(function(k) {
-            return h2("button", {
-              key: k[0],
-              type: "button",
-              "aria-pressed": form.kind === k[0],
-              onClick: function() {
-                reportValid(true);
-                set("kind", k[0]);
-              }
-            }, icon ? h2("span", { className: "wba-inline" }, icon(k[1], 12), k[2]) : k[2]);
-          })
-        ),
-        form.kind === "interval" ? h2(
-          "div",
-          { className: "wba-grid-2" },
-          h2(
-            "label",
-            { className: "wba-field" },
-            h2("span", { className: "wba-label" }, t("trigger.every")),
-            h2(
-              "div",
-              { className: "wba-inline" },
-              h2(NF.NumberField, {
-                h: h2,
-                lang,
-                value: form.everyMinutes,
-                min: INTERVAL.min,
-                max: INTERVAL.max,
-                integer: INTERVAL.integer,
-                className: "wba-num",
-                // 范围提示由本行下方的 wba-hint/wba-err-text 统一展示，避免出现两条提示。
-                hint: false,
-                ariaLabel: t("trigger.every"),
-                onCommit: function(next) {
-                  set("everyMinutes", next);
-                },
-                onDraft: reportDraft,
-                onValidChange: function(ok) {
-                  reportValid(ok);
-                }
-              }),
-              h2(
-                DS.Select,
-                {
-                  className: "wba-input wba-w-96",
-                  value: unit,
-                  "aria-label": t("trigger.minutes"),
-                  onChange: function(e) {
-                    changeUnit(Number(e.target.value));
-                  }
-                },
-                h2("option", { value: 1 }, t("trigger.minutes")),
-                h2("option", { value: 60 }, t("trigger.hours"))
-              )
-            ),
-            errs.everyMinutes ? h2("span", { className: "wba-err-text" }, errs.everyMinutes) : h2("span", { className: "wba-hint" }, t("trigger.intervalHint"))
-          )
-        ) : null,
-        form.kind === "dailyAt" ? h2(
-          "div",
-          { className: "wba-grid-3" },
-          h2(
-            "label",
-            { className: "wba-field" },
-            h2("span", { className: "wba-label" }, t("trigger.time")),
-            h2("input", { className: "wba-input" + (errs.time ? " err" : ""), type: "time", value: form.time, onChange: function(e) {
-              set("time", e.target.value);
-            } }),
-            errs.time ? h2("span", { className: "wba-err-text" }, errs.time) : null
-          ),
-          h2(
-            "label",
-            { className: "wba-field" },
-            h2("span", { className: "wba-label" }, t("trigger.tz")),
-            h2(
-              DS.Select,
-              { className: "wba-input", value: form.tz, onChange: function(e) {
-                set("tz", e.target.value);
-              } },
-              (TZ_LIST.indexOf(form.tz) === -1 ? [form.tz].concat(TZ_LIST) : TZ_LIST).map(function(z) {
-                return h2("option", { key: z, value: z }, z);
-              })
-            )
-          ),
-          h2(
-            "div",
-            { className: "wba-field" },
-            h2("span", { className: "wba-label" }, t("trigger.weekdays")),
-            h2(
-              "div",
-              { className: "wba-chips" },
-              WEEKDAYS.map(function(d) {
-                return h2("button", {
-                  key: d,
-                  type: "button",
-                  className: "wba-chip",
-                  "aria-pressed": days.indexOf(d) !== -1,
-                  onClick: function() {
-                    toggleDay(d);
-                  }
-                }, t("trigger.wd." + d));
-              })
-            ),
-            h2("span", { className: "wba-hint" }, t("trigger.weekdaysHint"))
-          )
-        ) : null,
-        form.kind === "event" ? h2(
-          "div",
-          { className: "wba-grid-2" },
-          h2(
-            "label",
-            { className: "wba-field" },
-            h2("span", { className: "wba-label" }, t("trigger.domain")),
-            h2("input", {
-              className: "wba-input" + (errs.domainId ? " err" : ""),
-              value: form.domainId,
-              list: "wba-domain-hints",
-              placeholder: "wb-addon-connector",
-              onChange: function(e) {
-                set("domainId", e.target.value);
-              }
-            }),
-            h2("datalist", { id: "wba-domain-hints" }, DOMAIN_HINTS.map(function(d) {
-              return h2("option", { key: d, value: d });
-            })),
-            errs.domainId ? h2("span", { className: "wba-err-text" }, errs.domainId) : h2("span", { className: "wba-hint" }, t("trigger.eventHint"))
-          ),
-          h2(
-            "label",
-            { className: "wba-field" },
-            h2("span", { className: "wba-label" }, t("trigger.eventName")),
-            h2("input", {
-              className: "wba-input" + (errs.event ? " err" : ""),
-              value: form.event,
-              list: "wba-event-hints",
-              placeholder: "item.created",
-              onChange: function(e) {
-                set("event", e.target.value);
-              }
-            }),
-            h2("datalist", { id: "wba-event-hints" }, EVENT_HINTS.map(function(d) {
-              return h2("option", { key: d, value: d });
-            })),
-            errs.event ? h2("span", { className: "wba-err-text" }, errs.event) : null
-          )
-        ) : null,
-        form.kind === "manual" ? h2("p", { className: "wba-sub" }, t("trigger.manualHint")) : null
-      );
-    }
-    module2.exports = { TriggerFields, triggerText, daysOf, TZ_LIST, WEEKDAYS };
-  }
-});
-
-// packages/shell/client/automation/agent-timing.cjs
-var require_agent_timing = __commonJS({
-  "packages/shell/client/automation/agent-timing.cjs"(exports2, module2) {
-    "use strict";
-    var DS = require_dropdown_select();
-    var NF = require_number_field();
-    var trig = require_trigger_fields();
-    var EVERY = { min: 1, max: 43200, integer: true };
-    var AFTER = { min: 1, max: 525600, integer: true };
-    var KINDS = [
-      ["every", "repeat", "agent.every"],
-      ["daily", "alarm-clock", "agent.daily"],
-      ["weekly", "calendar-clock", "agent.weekly"],
-      ["cron", "clock", "agent.cron"],
-      ["rrule", "repeat", "agent.rrule"],
-      ["at", "calendar-clock", "agent.at"],
-      ["after", "hourglass", "agent.after"]
-    ];
-    function hhmm(value) {
-      var s = String(value || "").trim();
-      return /^\d{2}:\d{2}$/.test(s) ? s + ":00" : s;
-    }
-    function buildTiming(form) {
-      var kind = form.pKind || "daily";
-      var tz = form.pTz || "Asia/Shanghai";
-      if (kind === "every") return { kind: "every", every_seconds: (Number(form.pEvery) || 60) * 60 };
-      if (kind === "after") return { kind: "after", after_seconds: (Number(form.pAfter) || 60) * 60 };
-      if (kind === "daily") return { kind: "daily", daily: { time: hhmm(form.pTime), time_zone: tz } };
-      if (kind === "weekly") {
-        return { kind: "weekly", weekly: { time: hhmm(form.pTime), time_zone: tz, weekdays: trig.daysOf(form.pWeekdays) } };
-      }
-      if (kind === "cron") return { kind: "cron", cron: { expression: String(form.pCron || "").trim().replace(/\s+/g, " "), time_zone: tz } };
-      if (kind === "at") return { kind: "at", at: { date: String(form.pDate || "").trim(), time: hhmm(form.pTime), time_zone: tz } };
-      return { kind: "rrule", rrule: String(form.pRrule || "").replace(/\r\n/g, "\n") };
-    }
-    function validateTiming(form, t) {
-      var errs = {};
-      var kind = form.pKind || "daily";
-      if (kind === "every") {
-        var every = Number(form.pEvery);
-        if (!isFinite(every) || every < EVERY.min || every > EVERY.max) errs.pEvery = t("agent.everyHint");
-      }
-      if (kind === "after") {
-        var after = Number(form.pAfter);
-        if (!isFinite(after) || after < AFTER.min || after > AFTER.max) errs.pAfter = t("agent.afterHint");
-      }
-      if (kind === "daily" || kind === "weekly" || kind === "at") {
-        if (!/^\d{2}:\d{2}$/.test(String(form.pTime || ""))) errs.pTime = t("trigger.time");
-      }
-      if (kind === "weekly" && trig.daysOf(form.pWeekdays).length === 0) errs.pWeekdays = t("trigger.weekdaysHint");
-      if (kind === "at" && !/^\d{4}-\d{2}-\d{2}$/.test(String(form.pDate || ""))) errs.pDate = t("agent.date");
-      if (kind === "cron") {
-        var expr = String(form.pCron || "").trim();
-        if (expr.split(/\s+/).filter(Boolean).length !== 5) errs.pCron = t("agent.cronHint");
-      }
-      if (kind === "rrule" && !/^DTSTART[^\n]*\nRRULE:/i.test(String(form.pRrule || "").replace(/\r\n/g, "\n"))) {
-        errs.pRrule = t("agent.rruleHint");
-      }
-      return errs;
-    }
-    function timingText(timing, t) {
-      var c = timing || {};
-      if (c.kind === "every") {
-        var mins = Math.round((Number(c.every_seconds) || 60) / 60);
-        return mins % 60 === 0 && mins >= 60 ? t("agent.text.everyHours", { n: mins / 60 }) : t("agent.text.every", { n: mins });
-      }
-      if (c.kind === "after") {
-        return t("agent.text.after", { n: Math.round((Number(c.after_seconds) || 60) / 60) });
-      }
-      if (c.kind === "daily" && c.daily) return t("agent.text.daily", { time: String(c.daily.time || "").slice(0, 5), tz: c.daily.time_zone || "" });
-      if (c.kind === "weekly" && c.weekly) {
-        var days = (Array.isArray(c.weekly.weekdays) ? c.weekly.weekdays : []).map(function(d) {
-          return t("trigger.wd." + d);
-        }).join(t("common.listSep"));
-        return t("agent.text.weekly", { days, time: String(c.weekly.time || "").slice(0, 5), tz: c.weekly.time_zone || "" });
-      }
-      if (c.kind === "cron" && c.cron) return t("agent.text.cron", { expr: c.cron.expression || "", tz: c.cron.time_zone || "" });
-      if (c.kind === "rrule") {
-        var m = String(c.rrule || "").match(/RRULE:([^\n]*)/i);
-        return t("agent.text.rrule", { expr: m ? m[1] : "" });
-      }
-      if (c.kind === "at") {
-        var at = c.at;
-        if (typeof at === "string") return t("agent.text.at", { at });
-        if (at && at.date) return t("agent.text.at", { at: at.date + " " + String(at.time || "").slice(0, 5) + (at.time_zone ? " (" + at.time_zone + ")" : "") });
-      }
-      return t("agent.text.missing");
-    }
-    function TimingFields(props) {
-      var h2 = props.h;
-      var t = props.t;
-      var icon = props.icon;
-      var lang = props.lang;
-      var form = props.form;
-      var set = props.set;
-      var errs = props.errs || {};
-      var kind = form.pKind || "daily";
-      var days = trig.daysOf(form.pWeekdays);
-      function reportValid(ok) {
-        if (typeof props.onValidChange === "function") props.onValidChange(ok);
-      }
-      function toggleDay(day) {
-        var list = trig.daysOf(form.pWeekdays);
-        var i = list.indexOf(day);
-        if (i === -1) list.push(day);
-        else list.splice(i, 1);
-        list.sort(function(a, b) {
-          return a - b;
-        });
-        set("pWeekdays", list.join(","));
-      }
-      var tzOptions = trig.TZ_LIST.indexOf(form.pTz) === -1 ? [form.pTz].concat(trig.TZ_LIST) : trig.TZ_LIST;
-      return h2(
-        "div",
-        { className: "wba-block" },
-        h2(
-          "div",
-          { className: "wba-seg", role: "group" },
-          KINDS.map(function(k) {
-            return h2("button", {
-              key: k[0],
-              type: "button",
-              "aria-pressed": kind === k[0],
-              onClick: function() {
-                reportValid(true);
-                set("pKind", k[0]);
-              }
-            }, icon ? h2("span", { className: "wba-inline" }, icon(k[1], 12), t(k[2])) : t(k[2]));
-          })
-        ),
-        kind === "every" ? h2(
-          "label",
-          { className: "wba-field" },
-          h2("span", { className: "wba-label" }, t("agent.every")),
-          h2(NF.NumberField, {
-            h: h2,
-            lang,
-            value: form.pEvery,
-            min: EVERY.min,
-            max: EVERY.max,
-            integer: EVERY.integer,
-            className: "wba-num",
-            hint: false,
-            ariaLabel: t("agent.every"),
-            onCommit: function(next) {
-              set("pEvery", next);
-            },
-            onValidChange: function(ok) {
-              reportValid(ok);
-            }
-          }),
-          errs.pEvery ? h2("span", { className: "wba-err-text" }, errs.pEvery) : h2("span", { className: "wba-hint" }, t("agent.everyHint"))
-        ) : null,
-        kind === "after" ? h2(
-          "label",
-          { className: "wba-field" },
-          h2("span", { className: "wba-label" }, t("agent.after")),
-          h2(NF.NumberField, {
-            h: h2,
-            lang,
-            value: form.pAfter,
-            min: AFTER.min,
-            max: AFTER.max,
-            integer: AFTER.integer,
-            className: "wba-num",
-            hint: false,
-            ariaLabel: t("agent.after"),
-            onCommit: function(next) {
-              set("pAfter", next);
-            },
-            onValidChange: function(ok) {
-              reportValid(ok);
-            }
-          }),
-          errs.pAfter ? h2("span", { className: "wba-err-text" }, errs.pAfter) : h2("span", { className: "wba-hint" }, t("agent.afterHint"))
-        ) : null,
-        kind === "daily" || kind === "weekly" || kind === "at" ? h2(
-          "div",
-          { className: kind === "at" ? "wba-grid-3" : "wba-grid-2" },
-          kind === "at" ? h2(
-            "label",
-            { className: "wba-field" },
-            h2("span", { className: "wba-label" }, t("agent.date")),
-            h2("input", {
-              className: "wba-input" + (errs.pDate ? " err" : ""),
-              type: "date",
-              value: form.pDate,
-              onChange: function(e) {
-                set("pDate", e.target.value);
-              }
-            }),
-            errs.pDate ? h2("span", { className: "wba-err-text" }, errs.pDate) : null
-          ) : null,
-          h2(
-            "label",
-            { className: "wba-field" },
-            h2("span", { className: "wba-label" }, t("trigger.time")),
-            h2("input", {
-              className: "wba-input" + (errs.pTime ? " err" : ""),
-              type: "time",
-              value: form.pTime,
-              onChange: function(e) {
-                set("pTime", e.target.value);
-              }
-            }),
-            errs.pTime ? h2("span", { className: "wba-err-text" }, errs.pTime) : null
-          ),
-          h2(
-            "label",
-            { className: "wba-field" },
-            h2("span", { className: "wba-label" }, t("trigger.tz")),
-            h2(
-              DS.Select,
-              { className: "wba-input", value: form.pTz, onChange: function(e) {
-                set("pTz", e.target.value);
-              } },
-              tzOptions.map(function(z) {
-                return h2("option", { key: z, value: z }, z);
-              })
-            )
-          ),
-          kind === "weekly" ? h2(
-            "div",
-            { className: "wba-field wba-span-2" },
-            h2("span", { className: "wba-label" }, t("trigger.weekdays")),
-            h2(
-              "div",
-              { className: "wba-chips" },
-              trig.WEEKDAYS.map(function(d) {
-                return h2("button", {
-                  key: d,
-                  type: "button",
-                  className: "wba-chip",
-                  "aria-pressed": days.indexOf(d) !== -1,
-                  onClick: function() {
-                    toggleDay(d);
-                  }
-                }, t("trigger.wd." + d));
-              })
-            ),
-            h2("span", { className: "wba-hint" }, t("trigger.weekdaysHint"))
-          ) : null
-        ) : null,
-        kind === "cron" ? h2(
-          "div",
-          { className: "wba-grid-2" },
-          h2(
-            "label",
-            { className: "wba-field" },
-            h2("span", { className: "wba-label" }, t("agent.cron")),
-            h2("input", {
-              className: "wba-input" + (errs.pCron ? " err" : ""),
-              value: form.pCron,
-              placeholder: t("agent.cronPh"),
-              spellCheck: false,
-              onChange: function(e) {
-                set("pCron", e.target.value);
-              }
-            }),
-            errs.pCron ? h2("span", { className: "wba-err-text" }, errs.pCron) : h2("span", { className: "wba-hint" }, t("agent.cronHint"))
-          ),
-          h2(
-            "label",
-            { className: "wba-field" },
-            h2("span", { className: "wba-label" }, t("trigger.tz")),
-            h2(
-              DS.Select,
-              { className: "wba-input", value: form.pTz, onChange: function(e) {
-                set("pTz", e.target.value);
-              } },
-              tzOptions.map(function(z) {
-                return h2("option", { key: z, value: z }, z);
-              })
-            )
-          )
-        ) : null,
-        kind === "rrule" ? h2(
-          "label",
-          { className: "wba-field" },
-          h2("span", { className: "wba-label" }, t("agent.rrule")),
-          h2("textarea", {
-            className: "wba-code sm" + (errs.pRrule ? " err" : ""),
-            value: form.pRrule,
-            placeholder: t("agent.rrulePh"),
-            spellCheck: false,
-            onChange: function(e) {
-              set("pRrule", e.target.value);
-            }
-          }),
-          errs.pRrule ? h2("span", { className: "wba-err-text" }, errs.pRrule) : h2("span", { className: "wba-hint" }, t("agent.rruleHint"))
-        ) : null
-      );
-    }
-    module2.exports = {
-      KINDS,
-      buildTiming,
-      validateTiming,
-      timingText,
-      TimingFields
-    };
-  }
-});
-
-// packages/shell/client/automation/json-editor.cjs
-var require_json_editor = __commonJS({
-  "packages/shell/client/automation/json-editor.cjs"(exports2, module2) {
-    "use strict";
-    var VARS = ["{{rule.name}}", "{{rule.id}}", "{{event.at}}", "{{event.item.title}}", "{{item.title}}", "{{item.url}}"];
-    function parseJsonSafe(text) {
-      var raw = String(text == null ? "" : text).trim();
-      if (!raw) return { ok: true, value: void 0, error: "" };
-      try {
-        return { ok: true, value: JSON.parse(raw), error: "" };
-      } catch (e) {
-        return { ok: false, value: void 0, error: e && e.message ? e.message : String(e) };
-      }
-    }
-    function formatJson(text) {
-      var r = parseJsonSafe(text);
-      if (!r.ok) return null;
-      return JSON.stringify(r.value, null, 2);
-    }
-    function JsonEditor(props) {
-      var h2 = props.h;
-      var t = props.t;
-      var React = props.React;
-      var value = props.value;
-      var onChange = props.onChange;
-      var ref = React.useRef(null);
-      var vars = props.vars === false ? [] : props.vars || VARS;
-      function insert(text) {
-        var el = ref.current;
-        if (!el) {
-          onChange(value + text);
-          return;
-        }
-        var start = typeof el.selectionStart === "number" ? el.selectionStart : value.length;
-        var end = typeof el.selectionEnd === "number" ? el.selectionEnd : start;
-        onChange(value.slice(0, start) + text + value.slice(end));
-        if (typeof window !== "undefined" && typeof window.requestAnimationFrame === "function") {
-          window.requestAnimationFrame(function() {
-            try {
-              el.focus();
-              el.setSelectionRange(start + text.length, start + text.length);
-            } catch (e) {
-            }
-          });
-        }
-      }
-      return h2(
-        "div",
-        { className: "wba-block" },
-        h2(
-          "div",
-          { className: "wba-inline" },
-          h2("span", { className: "wba-label" }, props.label || ""),
-          props.action ? h2("span", { className: "wba-grow" }) : null,
-          props.action || null
-        ),
-        vars.length ? h2(
-          "div",
-          { className: "wba-inline" },
-          h2("span", { className: "wba-hint" }, t("editor.insertVar")),
-          h2("div", { className: "wba-chips" }, vars.map(function(v) {
-            return h2("button", {
-              key: v,
-              type: "button",
-              className: "wba-chip",
-              onClick: function() {
-                insert(v);
-              }
-            }, v);
-          }))
-        ) : null,
-        h2("textarea", {
-          ref,
-          className: "wba-code" + (props.small ? " sm" : "") + (props.invalid ? " err" : ""),
-          value,
-          spellCheck: false,
-          autoComplete: "off",
-          "aria-invalid": props.invalid ? "true" : "false",
-          "aria-label": props.label || "JSON",
-          onChange: function(e) {
-            onChange(e.target.value);
-          },
-          onKeyDown: function(e) {
-            if (e.key === "Tab") {
-              e.preventDefault();
-              insert("  ");
-            }
-          }
-        }),
-        h2("div", { className: "wba-code-err", "aria-live": "polite" }, props.invalid ? props.error || t("editor.jsonInvalid", { msg: "JSON" }) : ""),
-        props.hint ? h2("span", { className: "wba-hint" }, props.hint) : null
-      );
-    }
-    module2.exports = { JsonEditor, parseJsonSafe, formatJson, VARS };
-  }
-});
-
-// packages/shell/client/automation/rule-editor.cjs
-var require_rule_editor = __commonJS({
-  "packages/shell/client/automation/rule-editor.cjs"(exports2, module2) {
-    "use strict";
-    var DS = require_dropdown_select();
-    var staged = require_staged_dialog();
-    var SW = require_switch();
-    var EditorDialog = staged.createStagedDialog({
-      maskClass: "wba-modal",
-      dialogClass: "wba-modal-box",
-      displayName: "AutomationRuleDialog",
-      ariaLabelOf: function(props) {
-        var t = props.t;
-        return props.form && props.form.id ? t("editor.editTitle") : t("editor.newTitle");
-      },
-      header: function(props) {
-        var hh = props.h;
-        return hh(
-          "div",
-          { className: "wba-modal-head" },
-          hh("h3", null, props.form && props.form.id ? props.t("editor.editTitle") : props.t("editor.newTitle")),
-          hh("button", {
-            type: "button",
-            className: "wba-icon-btn",
-            title: props.t("common.close"),
-            "aria-label": props.t("common.close"),
-            disabled: !!props.submitting,
-            onClick: props.onClose
-          }, props.icon ? props.icon("x", 15) : "×")
-        );
-      },
-      // 有未保存改动时要先问一次，所以关掉「点遮罩直接关」的默认行为，交给 close()。
-      closeOnMask: false,
-      closeOnEscape: function(props) {
-        return !props.submitting;
-      }
-    });
-    var trig = require_trigger_fields();
-    var atiming = require_agent_timing();
-    var json = require_json_editor();
-    function examplesOf(t) {
-      return {
-        "message.send": { title: t("editor.ex.message.title"), body: t("editor.ex.message.body") },
-        "tasks.create": { title: t("editor.ex.task.title"), description: t("editor.ex.task.description") },
-        "tags.create": { name: t("editor.ex.tag.name") },
-        "sites.create": { title: "{{item.title}}", url: "{{item.url}}" },
-        "connector.sourceRun": { sourceId: "{{event.data.sourceId}}" }
-      };
-    }
-    function plain(text) {
-      var r = json.parseJsonSafe(text);
-      if (!r.ok) return { ok: false, error: r.error };
-      if (r.value === void 0) return { ok: true, value: {} };
-      if (!r.value || typeof r.value !== "object" || Array.isArray(r.value)) return { ok: false, error: "object" };
-      return { ok: true, value: r.value };
-    }
-    function buildTarget(form) {
-      var kind = form.targetKind || "new_once";
-      if (kind === "session") return { kind: "session", sessionId: String(form.targetSession || "").trim() };
-      var create = {};
-      if (String(form.targetCwd || "").trim()) create.cwd = String(form.targetCwd).trim();
-      if (String(form.targetPreset || "").trim()) create.agentPreset = String(form.targetPreset).trim();
-      return Object.keys(create).length ? { kind, create } : { kind };
-    }
-    function isAgent(form) {
-      return Boolean(form) && form.execMode === "agent";
-    }
-    function validateForm(form, t) {
-      var errs = {};
-      if (!String(form.name || "").trim()) errs.name = t("editor.nameRequired");
-      if (isAgent(form)) {
-        if (!String(form.prompt || "").trim()) errs.prompt = t("editor.promptRequired");
-        Object.assign(errs, atiming.validateTiming(form, t));
-        if (String(form.targetKind || "new_once") === "session" && !String(form.targetSession || "").trim()) {
-          errs.targetSession = t("editor.targetSessionRequired");
-        }
-        return { errs, valid: Object.keys(errs).length === 0 };
-      }
-      if (!String(form.actionName || "").trim()) errs.actionName = t("editor.actionRequired");
-      var args = plain(form.actionArgs);
-      if (!args.ok) errs.actionArgs = args.error === "object" ? t("editor.argsObject") : t("editor.jsonInvalid", { msg: args.error });
-      if (form.condOn) {
-        var cond = plain(form.condition);
-        if (!cond.ok) errs.condition = cond.error === "object" ? t("editor.conditionObject") : t("editor.jsonInvalid", { msg: cond.error });
-      }
-      if (form.kind === "interval") {
-        var n = Number(form.everyMinutes);
-        if (!n || n < 1 || n > 10080) errs.everyMinutes = t("trigger.intervalHint");
-      }
-      if (form.kind === "dailyAt" && !/^\d{2}:\d{2}$/.test(String(form.time || ""))) errs.time = t("trigger.time");
-      if (form.kind === "event") {
-        if (!String(form.domainId || "").trim()) errs.domainId = t("trigger.domain");
-        if (!String(form.event || "").trim()) errs.event = t("trigger.eventName");
-      }
-      return { errs, valid: Object.keys(errs).length === 0 };
-    }
-    function buildPayload(form, t) {
-      var name = String(form.name || "").trim();
-      if (isAgent(form)) {
-        return {
-          id: form.id || void 0,
-          name,
-          enabled: Boolean(form.enabled),
-          execMode: "agent",
-          agent: {
-            prompt: String(form.prompt || "").trim(),
-            timing: atiming.buildTiming(form),
-            target: buildTarget(form)
-          }
-        };
-      }
-      var triggerConfig = { kind: form.kind };
-      if (form.kind === "interval") triggerConfig.everyMinutes = Number(form.everyMinutes) || 60;
-      if (form.kind === "dailyAt") {
-        triggerConfig.time = form.time;
-        triggerConfig.tz = form.tz;
-        triggerConfig.weekdays = trig.daysOf(form.weekdays);
-      }
-      if (form.kind === "event") {
-        triggerConfig.domainId = String(form.domainId || "").trim();
-        triggerConfig.event = String(form.event || "").trim();
-      }
-      var args = plain(form.actionArgs);
-      if (!args.ok) throw new Error(t ? t("editor.argsObject") : "actionArgs");
-      var condition = null;
-      if (form.condOn && String(form.condition || "").trim()) {
-        var cond = plain(form.condition);
-        if (!cond.ok) throw new Error(t ? t("editor.conditionObject") : "condition");
-        condition = cond.value;
-      }
-      return {
-        id: form.id || void 0,
-        name,
-        enabled: Boolean(form.enabled),
-        execMode: "action",
-        triggerType: form.kind === "event" ? "event" : form.kind === "manual" ? "manual" : "schedule",
-        triggerConfig,
-        actionName: form.actionName,
-        actionArgs: args.value,
-        condition
-      };
-    }
-    function snapshot(form) {
-      try {
-        return JSON.stringify(buildPayload(form));
-      } catch (e) {
-        return JSON.stringify({ name: form.name, actionArgs: form.actionArgs, condition: form.condition, kind: form.kind, prompt: form.prompt });
-      }
-    }
-    function RuleEditor(props) {
-      var h2 = props.h;
-      var C = props.C;
-      var t = props.t;
-      var React = props.React;
-      var form = props.form;
-      var set = props.set;
-      var busy = props.busy;
-      var lang = props.lang;
-      var actions = props.actions || [];
-      var icon = props.icon;
-      var initial = props.initial;
-      var agentMode = isAgent(form);
-      var locked = Boolean(form.id);
-      var agentAvailable = props.agentAvailable !== false;
-      var validation = validateForm(form, t);
-      var errs = validation.errs;
-      var exampleS = React.useState(false);
-      var numOkS = React.useState(true);
-      var touchedS = React.useState(Boolean(form.name));
-      var showNameErr = touchedS[0] && Boolean(errs.name);
-      var hasActions = actions.length > 0;
-      var actionName = !form.actionName || actions.indexOf(form.actionName) !== -1 ? actions : [form.actionName].concat(actions);
-      var actionMissing = hasActions && Boolean(form.actionName) && actions.indexOf(form.actionName) === -1;
-      var EXAMPLES = examplesOf(t);
-      var example = EXAMPLES[form.actionName];
-      React.useEffect(function() {
-        var prev = typeof document !== "undefined" ? document.body.style.overflow : "";
-        if (typeof document !== "undefined") document.body.style.overflow = "hidden";
-        return function() {
-          if (typeof document !== "undefined") document.body.style.overflow = prev;
-        };
-      });
-      function dirty() {
-        return snapshot(form) !== snapshot(initial || form);
-      }
-      function close() {
-        if (dirty() && typeof window !== "undefined" && !window.confirm(t("editor.discard"))) return;
-        props.onClose();
-      }
-      function pickMode(mode) {
-        if (locked || mode === (agentMode ? "agent" : "action")) return;
-        set("execMode", mode);
-      }
-      var modeButtons = [
-        ["action", t("editor.mode.action")],
-        ["agent", t("editor.mode.agent")]
-      ];
-      function renderBasic(hh) {
-        return hh(
-          "div",
-          { className: "wba-section" },
-          hh(
-            "div",
-            { className: "wba-grid-3" },
-            hh(
-              "label",
-              { className: "wba-field wba-span-2" },
-              hh("span", { className: "wba-label" }, t("editor.name")),
-              hh("input", {
-                className: "wba-input" + (showNameErr ? " err" : ""),
-                value: form.name,
-                placeholder: t("editor.namePh"),
-                onChange: function(e) {
-                  touchedS[1](true);
-                  set("name", e.target.value);
-                }
-              }),
-              showNameErr ? hh("span", { className: "wba-err-text" }, errs.name) : null
-            ),
-            hh(
-              "div",
-              { className: "wba-field" },
-              hh("span", { className: "wba-label" }, t("editor.enabled")),
-              hh(SW.Switch, {
-                h: hh,
-                checked: Boolean(form.enabled),
-                showState: true,
-                onText: t("rules.status.on"),
-                offText: t("rules.status.off"),
-                onChange: function(next) {
-                  set("enabled", next);
-                }
-              })
-            )
-          ),
-          hh("p", { className: "wba-section-title" }, t("editor.section.mode")),
-          renderModeBody(hh)
-        );
-      }
-      function renderModeBody(hh) {
-        return hh(
-          "div",
-          null,
-          hh(
-            "div",
-            { className: "wba-seg", role: "group" },
-            modeButtons.map(function(m) {
-              var off = locked || m[0] === "agent" && !agentAvailable;
-              return hh("button", {
-                key: m[0],
-                type: "button",
-                "data-mode": m[0],
-                "aria-pressed": (agentMode ? "agent" : "action") === m[0],
-                disabled: off,
-                title: m[0] === "agent" && !agentAvailable ? t("editor.mode.agentUnavailable") : "",
-                onClick: function() {
-                  pickMode(m[0]);
-                }
-              }, m[1]);
-            })
-          ),
-          hh("p", { className: "wba-sub" }, agentMode ? t("editor.mode.agentHint") : t("editor.mode.actionHint")),
-          locked ? hh("p", { className: "wba-hint" }, t("editor.mode.locked")) : null
-        );
-      }
-      function renderTiming(hh) {
-        return hh(
-          "div",
-          { className: "wba-section" },
-          agentMode ? hh(atiming.TimingFields, {
-            h: hh,
-            t,
-            lang,
-            form,
-            set,
-            errs,
-            icon,
-            onValidChange: function(ok) {
-              numOkS[1](ok);
-            }
-          }) : hh(trig.TriggerFields, {
-            h: hh,
-            t,
-            lang,
-            form,
-            set,
-            errs,
-            icon,
-            onValidChange: function(ok) {
-              numOkS[1](ok);
-            }
-          })
-        );
-      }
-      function renderPrompt(hh) {
-        return hh(
-          "div",
-          { className: "wba-section" },
-          hh(
-            "label",
-            { className: "wba-field" },
-            hh("span", { className: "wba-label" }, t("editor.prompt")),
-            hh("textarea", {
-              className: "wba-code sm" + (errs.prompt ? " err" : ""),
-              value: form.prompt,
-              placeholder: t("editor.promptPh"),
-              onChange: function(e) {
-                set("prompt", e.target.value);
-              }
-            }),
-            errs.prompt ? hh("span", { className: "wba-err-text" }, errs.prompt) : hh("span", { className: "wba-hint" }, t("editor.promptHint"))
-          ),
-          hh("p", { className: "wba-section-title" }, t("editor.section.target")),
-          hh(
-            "div",
-            { className: "wba-grid-3" },
-            hh(
-              "label",
-              { className: "wba-field" },
-              hh("span", { className: "wba-label" }, t("editor.target")),
-              hh(
-                DS.Select,
-                {
-                  className: "wba-input",
-                  value: form.targetKind || "new_once",
-                  onChange: function(e) {
-                    set("targetKind", e.target.value);
-                  }
-                },
-                ["new_once", "new", "session"].map(function(k) {
-                  return hh("option", { key: k, value: k }, t("editor.target." + k));
-                })
-              )
-            ),
-            (form.targetKind || "new_once") === "session" ? hh(
-              "label",
-              { className: "wba-field wba-span-2" },
-              hh("span", { className: "wba-label" }, t("editor.targetSession")),
-              hh("input", {
-                className: "wba-input" + (errs.targetSession ? " err" : ""),
-                value: form.targetSession || "",
-                placeholder: t("editor.targetSessionPh"),
-                onChange: function(e) {
-                  set("targetSession", e.target.value);
-                }
-              }),
-              errs.targetSession ? hh("span", { className: "wba-err-text" }, errs.targetSession) : null
-            ) : [
-              hh(
-                "label",
-                { key: "cwd", className: "wba-field" },
-                hh("span", { className: "wba-label" }, t("editor.targetCwd")),
-                hh("input", {
-                  className: "wba-input",
-                  value: form.targetCwd || "",
-                  placeholder: "/Users/me/work",
-                  onChange: function(e) {
-                    set("targetCwd", e.target.value);
-                  }
-                })
-              ),
-              hh(
-                "label",
-                { key: "preset", className: "wba-field" },
-                hh("span", { className: "wba-label" }, t("editor.targetPreset")),
-                hh("input", {
-                  className: "wba-input",
-                  value: form.targetPreset || "",
-                  placeholder: t("editor.targetPresetPh"),
-                  onChange: function(e) {
-                    set("targetPreset", e.target.value);
-                  }
-                })
-              )
-            ]
-          ),
-          hh("p", { className: "wba-hint" }, t("editor.targetHint"))
-        );
-      }
-      function renderAction(hh) {
-        return hh(
-          "div",
-          { className: "wba-section" },
-          hh(
-            "div",
-            { className: "wba-inline" },
-            hh(
-              "label",
-              { className: "wba-field" },
-              hh("span", { className: "wba-label" }, t("editor.action")),
-              hh(
-                DS.Select,
-                {
-                  className: "wba-input",
-                  value: form.actionName,
-                  disabled: !hasActions,
-                  onChange: function(e) {
-                    set("actionName", e.target.value);
-                  }
-                },
-                hasActions ? actionName.map(function(a) {
-                  return hh("option", { key: a, value: a }, a);
-                }) : hh("option", { value: "" }, t("editor.noActions"))
-              ),
-              !hasActions || actionMissing ? hh("span", { className: "wba-err-text" }, hasActions ? t("rules.actionDisabled") : t("editor.noActionsHint")) : null
-            ),
-            hh("span", { className: "wba-grow" }),
-            example ? hh(C.Btn, { h: hh, onClick: function() {
-              exampleS[1](!exampleS[0]);
-            } }, t("editor.showExample")) : null
-          ),
-          exampleS[0] && example ? hh(
-            "div",
-            { className: "wba-block" },
-            hh("span", { className: "wba-label" }, t("editor.exampleTitle")),
-            hh("pre", { className: "wba-pre" }, JSON.stringify(example, null, 2)),
-            hh(
-              "div",
-              { className: "wba-inline" },
-              hh(C.Btn, { h: hh, onClick: function() {
-                if (typeof window !== "undefined" && !window.confirm(t("editor.exampleHint"))) return;
-                set("actionArgs", JSON.stringify(example, null, 2));
-              } }, t("editor.fillExample")),
-              hh("span", { className: "wba-grow" })
-            )
-          ) : null,
-          hh(json.JsonEditor, {
-            h: hh,
-            t,
-            React,
-            label: "actionArgs",
-            hint: t("editor.argsHint"),
-            value: form.actionArgs,
-            invalid: Boolean(errs.actionArgs),
-            error: errs.actionArgs,
-            onChange: function(v) {
-              set("actionArgs", v);
-            },
-            action: hh(C.Btn, { h: hh, onClick: function() {
-              var next = json.formatJson(form.actionArgs);
-              if (next) set("actionArgs", next);
-            } }, t("editor.format"))
-          })
-        );
-      }
-      function renderCondition(hh) {
-        return hh(
-          "div",
-          { className: "wba-section" },
-          hh("p", { className: "wba-section-title" }, t("editor.section.condition")),
-          hh(SW.Switch, {
-            h: hh,
-            checked: Boolean(form.condOn),
-            label: t("editor.conditionOn"),
-            onChange: function(next) {
-              set("condOn", next);
-            }
-          }),
-          hh("p", { className: "wba-sub" }, t("editor.conditionHint")),
-          form.condOn ? hh(json.JsonEditor, {
-            h: hh,
-            t,
-            React,
-            small: true,
-            vars: false,
-            label: "condition",
-            value: form.condition,
-            invalid: Boolean(errs.condition),
-            error: errs.condition,
-            onChange: function(v) {
-              set("condition", v);
-            }
-          }) : hh("p", { className: "wba-sub" }, t("editor.conditionEmpty"))
-        );
-      }
-      function renderRun(hh) {
-        return hh(
-          "div",
-          null,
-          agentMode ? renderPrompt(hh) : renderAction(hh),
-          agentMode ? null : renderCondition(hh)
-        );
-      }
-      var steps = [
-        {
-          key: "basic",
-          label: t("editor.section.basic"),
-          render: renderBasic,
-          validate: function() {
-            return String(form.name || "").trim() ? "" : t("editor.nameRequired");
-          }
-        },
-        {
-          key: agentMode ? "timing" : "trigger",
-          label: agentMode ? t("editor.section.timing") : t("editor.section.trigger"),
-          render: renderTiming,
-          validate: function() {
-            if (numOkS[0]) return "";
-            return errs.pEvery || errs.pAfter || errs.everyMinutes || errs.pCron || errs.pRrule || errs.pDate || errs.pTime || errs.pWeekdays || t("trigger.intervalHint");
-          }
-        },
-        {
-          key: agentMode ? "prompt" : "run",
-          label: agentMode ? t("editor.section.prompt") : t("editor.section.run"),
-          render: renderRun,
-          validate: function() {
-            if (agentMode) return String(form.prompt || "").trim() ? "" : t("editor.promptRequired");
-            if (!hasActions || actionMissing) return hasActions ? t("rules.actionDisabled") : t("editor.noActionsHint");
-            return errs.actionArgs || errs.condition || "";
-          }
-        }
-      ];
-      return h2(EditorDialog, {
-        h: h2,
-        React,
-        t,
-        form,
-        icon,
-        steps,
-        // 测试与深链接需要直接落到某一步；正常打开都从第一步开始。
-        initialStep: props.initialStep,
-        submitting: busy,
-        submitDisabled: !validation.valid || !numOkS[0],
-        onClose: close,
-        onSubmit: function() {
-          if (!validation.valid || !numOkS[0]) return;
-          props.onSave(buildPayload(form, t));
-        },
-        submitText: t("common.save"),
-        cancelText: t("common.cancel"),
-        nextText: t("common.next"),
-        backText: t("common.back"),
-        // 页脚只在用户动过字段之后给一行说明（也是「保存」禁用时的原因）；
-        // 空表单首屏不再先红一片——此前一打开就显示「名称不能为空」。
-        footerNote: !touchedS[0] ? "" : validation.valid ? numOkS[0] ? "" : errs.pEvery || errs.pAfter || errs.everyMinutes || t("trigger.intervalHint") : errs.name || errs.prompt || errs.actionArgs || errs.condition || errs.pCron || errs.pRrule || errs.pDate || errs.pTime || errs.pWeekdays || t("editor.nameEmptySave")
-      });
-    }
-    module2.exports = {
-      RuleEditor,
-      buildPayload,
-      validateForm,
-      buildTarget,
-      examplesOf
-    };
-  }
-});
-
-// packages/shell/client/automation/rules.cjs
-var require_rules = __commonJS({
-  "packages/shell/client/automation/rules.cjs"(exports2, module2) {
-    "use strict";
-    var DS = require_dropdown_select();
-    var C = require_common();
-    var icons = require_common().icons;
-    var trig = require_trigger_fields();
-    var atiming = require_agent_timing();
-    var editor = require_rule_editor();
-    var createOverlay = require_overlay();
-    var TRIGGER_ICON = { interval: "timer", dailyAt: "alarm-clock", event: "radio", manual: "hand" };
-    function emptyForm() {
-      return {
-        id: "",
-        name: "",
-        enabled: true,
-        execMode: "action",
-        // action 模式
-        kind: "interval",
-        everyMinutes: 60,
-        time: "09:00",
-        tz: "Asia/Shanghai",
-        weekdays: "1,2,3,4,5",
-        domainId: "",
-        event: "",
-        actionName: "",
-        actionArgs: "{}",
-        condOn: false,
-        condition: '{\n  "field": "event.item.title",\n  "op": "contains",\n  "value": ""\n}',
-        // agent 模式
-        prompt: "",
-        pKind: "every",
-        pEvery: 60,
-        pAfter: 60,
-        pTime: "09:00",
-        pTz: "Asia/Shanghai",
-        pWeekdays: "1,2,3,4,5",
-        pCron: "0 9 * * *",
-        pRrule: "DTSTART;TZID=Asia/Shanghai:20260101T090000\nRRULE:FREQ=DAILY",
-        pDate: "",
-        targetKind: "new_once",
-        targetCwd: "",
-        targetPreset: "",
-        targetSession: ""
-      };
-    }
-    function timingToForm(f, timing) {
-      var ti = timing && typeof timing === "object" ? timing : {};
-      f.pKind = ti.kind || "every";
-      if (ti.kind === "every") f.pEvery = Math.max(1, Math.round((ti.every_seconds || 3600) / 60));
-      if (ti.kind === "after") f.pAfter = Math.max(1, Math.round((ti.after_seconds || 60) / 60));
-      if (ti.kind === "daily" && ti.daily) {
-        f.pTime = String(ti.daily.time || "09:00").slice(0, 5);
-        f.pTz = ti.daily.time_zone || "Asia/Shanghai";
-      }
-      if (ti.kind === "weekly" && ti.weekly) {
-        f.pTime = String(ti.weekly.time || "09:00").slice(0, 5);
-        f.pTz = ti.weekly.time_zone || "Asia/Shanghai";
-        f.pWeekdays = (ti.weekly.weekdays || [1, 2, 3, 4, 5]).join(",");
-      }
-      if (ti.kind === "cron" && ti.cron) {
-        f.pCron = ti.cron.expression || f.pCron;
-        f.pTz = ti.cron.time_zone || "Asia/Shanghai";
-      }
-      if (ti.kind === "rrule") f.pRrule = ti.rrule || f.pRrule;
-      if (ti.kind === "at") {
-        var at = ti.at;
-        if (typeof at === "string") {
-          f.pDate = at.slice(0, 10);
-          f.pTime = at.slice(11, 16) || f.pTime;
-        } else if (at && typeof at === "object") {
-          f.pDate = at.date || "";
-          f.pTime = String(at.time || "09:00").slice(0, 5);
-          f.pTz = at.time_zone || f.pTz;
-        }
-      }
-    }
-    function formFromRule(rule) {
-      var f = emptyForm();
-      f.id = rule.id;
-      f.name = rule.name;
-      f.enabled = rule.enabled;
-      f.execMode = rule.execMode === "agent" ? "agent" : "action";
-      if (f.execMode === "agent") {
-        var snap = rule.agent && typeof rule.agent === "object" ? rule.agent : {};
-        f.prompt = String(snap.prompt || "");
-        timingToForm(f, snap.timing);
-        var target = snap.target && typeof snap.target === "object" ? snap.target : {};
-        f.targetKind = target.kind || "new_once";
-        f.targetSession = target.sessionId || "";
-        var create = target.create && typeof target.create === "object" ? target.create : {};
-        f.targetCwd = create.cwd || "";
-        f.targetPreset = create.agentPreset || "";
-        return f;
-      }
-      f.actionName = rule.actionName;
-      f.actionArgs = JSON.stringify(rule.actionArgs || {}, null, 2);
-      f.condOn = Boolean(rule.condition);
-      f.condition = rule.condition ? JSON.stringify(rule.condition, null, 2) : f.condition;
-      var tc = rule.triggerConfig || {};
-      f.kind = tc.kind || "manual";
-      if (tc.kind === "interval") f.everyMinutes = tc.everyMinutes || 60;
-      if (tc.kind === "dailyAt") {
-        f.time = tc.time || "09:00";
-        f.tz = tc.tz || "Asia/Shanghai";
-        f.weekdays = (tc.weekdays || [1, 2, 3, 4, 5]).join(",");
-      }
-      if (tc.kind === "event") {
-        f.domainId = tc.domainId || "";
-        f.event = tc.event || "";
-      }
-      return f;
-    }
-    function filterRules(rows, filters) {
-      var q = String(filters && filters.q || "").trim().toLowerCase();
-      var status = filters && filters.status || "";
-      var trigger = filters && filters.trigger || "";
-      var mode = filters && filters.mode || "";
-      var origin = filters && filters.origin || "";
-      return rows.filter(function(r) {
-        if (q) {
-          var hit = String(r.name).toLowerCase().indexOf(q) !== -1 || String(r.actionName || "").toLowerCase().indexOf(q) !== -1 || String(r.ownerDomain || "").toLowerCase().indexOf(q) !== -1 || String(r.agent && r.agent.prompt || "").toLowerCase().indexOf(q) !== -1;
-          if (!hit) return false;
-        }
-        if (origin === "user" && r.origin === "plugin") return false;
-        if (origin === "plugin" && r.origin !== "plugin") return false;
-        if (status === "on" && !r.enabled) return false;
-        if (status === "off" && r.enabled) return false;
-        if (mode === "agent" && r.execMode !== "agent") return false;
-        if (mode === "action" && r.execMode === "agent") return false;
-        if (trigger) {
-          var kind = r.execMode === "agent" ? "agent" : r.triggerConfig && r.triggerConfig.kind || r.triggerType;
-          if (kind !== trigger) return false;
-        }
-        return true;
-      });
-    }
-    function resultKind(status) {
-      if (status === "ok") return "ok";
-      if (status === "error") return "error";
-      if (status === "skipped") return "warn";
-      return "";
-    }
-    function scheduleKind(status) {
-      if (status === "active") return "ok";
-      if (status === "paused") return "warn";
-      return "";
-    }
-    function originPill(C2, h2, t, r) {
-      if (r.origin !== "plugin") {
-        return h2(C2.Pill, { h: h2, kind: "" }, t("rules.origin.user"));
-      }
-      var state = r.originState || "active";
-      var kind = state === "active" ? "info" : state === "updated" ? "warn" : "error";
-      var label = t("rules.origin.plugin") + (r.ownerDomain ? " · " + shortDomain(r.ownerDomain) : "");
-      var pill = h2(C2.Pill, { h: h2, kind }, label);
-      if (state === "active") return pill;
-      return h2(
-        "span",
-        { className: "wba-inline" },
-        pill,
-        h2("span", { className: "wba-hint" }, t("rules.origin.state." + state))
-      );
-    }
-    function shortDomain(id) {
-      return String(id || "").replace(/^wb-addon-/, "");
-    }
-    function EmptyCard(props) {
-      var h2 = props.h;
-      var t = props.t;
-      var icon = props.icon;
-      return h2(
-        "div",
-        { className: "wba-empty-card" },
-        icon ? h2("span", { className: "wba-empty-ico" }, icon("zap", 36)) : null,
-        h2("p", { className: "wba-empty-title" }, props.title),
-        h2("p", { className: "wba-empty-body" }, props.body),
-        h2(
-          "div",
-          { className: "wba-inline" },
-          props.noActions ? null : h2(C.Btn, { h: h2, kind: "primary", onClick: props.onNew }, icons.label("plus", t("common.createShort"), { short: true }))
-        ),
-        h2("p", { className: "wba-empty-body" }, props.noActions ? t("rules.empty.noActionHint") : t("rules.empty.backup"))
-      );
-    }
-    function RuleRow(props) {
-      var h2 = props.h;
-      var t = props.t;
-      var icon = props.icon;
-      var r = props.rule;
-      var builtin = r.origin === "plugin";
-      var agentRule = r.execMode === "agent";
-      var snap = r.agent && typeof r.agent === "object" ? r.agent : {};
-      var kind = agentRule ? "agent" : r.triggerConfig && r.triggerConfig.kind || r.triggerType || "manual";
-      var last = r.lastRun;
-      var deliveredAt = snap.lastDeliveryAt;
-      return h2(
-        "tr",
-        null,
-        h2(
-          "td",
-          null,
-          h2("div", { className: "wba-strong wba-ellipsis", title: r.name }, r.name),
-          h2("div", { className: "wba-mono" }, r.id)
-        ),
-        h2("td", { className: "wba-nowrap" }, originPill(C, h2, t, r)),
-        h2(
-          "td",
-          { className: "wba-nowrap" },
-          h2(
-            "span",
-            { className: "wba-inline" },
-            icon ? icon(agentRule ? "bot" : TRIGGER_ICON[kind] || "zap", 13) : null,
-            agentRule ? atiming.timingText(snap.timing, t) : trig.triggerText(r, t)
-          )
-        ),
-        h2("td", null, agentRule ? h2(
-          "span",
-          { className: "wba-inline" },
-          h2(C.Pill, { h: h2, kind: "" }, t("rules.agentAction")),
-          h2("span", { className: "wba-ellipsis", title: snap.prompt || "" }, String(snap.prompt || "").slice(0, 48))
-        ) : h2(
-          "span",
-          { className: "wba-inline" },
-          h2("code", { className: "wba-ellipsis", title: r.actionName }, r.actionName),
-          !builtin && props.allowed.length > 0 && props.allowed.indexOf(r.actionName) === -1 ? h2(C.Pill, { h: h2, kind: "warn" }, t("rules.actionDisabled")) : null
-        )),
-        h2("td", null, agentRule ? h2(C.Pill, { h: h2, kind: r.scheduleMissing ? "error" : scheduleKind(r.scheduleStatus) }, t("rules.schedule." + (r.scheduleMissing ? "missing" : r.scheduleStatus || "paused"))) : h2(C.Pill, { h: h2, kind: r.enabled ? "ok" : "" }, r.enabled ? t("rules.status.on") : t("rules.status.off"))),
-        h2("td", { className: "wba-nowrap" }, agentRule ? h2("span", null, deliveredAt ? C.fmtTime(deliveredAt, props.lang) : t("common.none")) : h2(
-          "div",
-          { className: "wba-inline" },
-          h2("span", null, last ? C.fmtTime(last.startedAt, props.lang) : t("common.none")),
-          last ? h2(C.Pill, { h: h2, kind: resultKind(last.status) }, t("run.status." + last.status) || last.status) : null
-        )),
-        h2("td", null, h2(
-          "div",
-          { className: "wba-actions" },
-          agentRule ? h2("button", { type: "button", className: "wba-icon-btn", title: t("rules.history"), onClick: function() {
-            props.onHistory(r);
-          } }, icon ? icon("send", 14) : "✉") : null,
-          h2("button", { type: "button", className: "wba-icon-btn", title: t("common.run"), disabled: props.runningId === r.id || agentRule && r.scheduleMissing, onClick: function() {
-            props.onRun(r);
-          } }, icon ? icon("play", 14) : "▶"),
-          builtin ? null : h2("button", { type: "button", className: "wba-icon-btn", title: t("common.edit"), onClick: function() {
-            props.onEdit(r);
-          } }, icon ? icon("pencil", 14) : "✎"),
-          h2("button", { type: "button", className: "wba-icon-btn", title: r.enabled ? t("common.disable") : t("common.enable"), onClick: function() {
-            props.onToggle(r);
-          } }, icon ? icon(r.enabled ? "power-off" : "power", 14) : "⏻"),
-          builtin ? h2("span", { className: "wba-icon-btn", title: t("rules.builtinLocked") }, icon ? icon("lock", 14) : "🔒") : h2("button", { type: "button", className: "wba-icon-btn danger", title: t("common.delete"), onClick: function() {
-            props.onDelete(r);
-          } }, icon ? icon("trash-2", 14) : "🗑")
-        ))
-      );
-    }
-    function RulesBody(props) {
-      var h2 = props.h;
-      var t = props.t;
-      var icon = props.icon;
-      var rows = props.rows;
-      var filters = props.filters || {};
-      var allowed = props.allowed || [];
-      var orphans = Number(props.agentStatus && props.agentStatus.orphans && props.agentStatus.orphans.length || 0);
-      var offline = props.agentStatus && props.agentStatus.available === false;
-      return h2(
-        "div",
-        { className: "wba-panel" },
-        h2(
-          "div",
-          { className: "wba-toolbar wba-toolbar-filters" },
-          h2(
-            "label",
-            { className: "wba-field" },
-            h2("span", { className: "wba-label" }, t("common.search")),
-            h2("input", {
-              className: "wba-input",
-              type: "search",
-              value: filters.q || "",
-              placeholder: t("rules.searchPh"),
-              onChange: function(e) {
-                props.onFilter({ q: e.target.value });
-              }
-            })
-          ),
-          h2(
-            "label",
-            { className: "wba-field" },
-            h2("span", { className: "wba-label" }, t("rules.filterStatus")),
-            h2(
-              DS.Select,
-              { className: "wba-input", value: filters.status || "", onChange: function(e) {
-                props.onFilter({ status: e.target.value });
-              } },
-              h2("option", { value: "" }, t("common.all")),
-              h2("option", { value: "on" }, t("rules.status.on")),
-              h2("option", { value: "off" }, t("rules.status.off"))
-            )
-          ),
-          h2(
-            "label",
-            { className: "wba-field" },
-            h2("span", { className: "wba-label" }, t("rules.filterTrigger")),
-            h2(
-              DS.Select,
-              { className: "wba-input", value: filters.trigger || "", onChange: function(e) {
-                props.onFilter({ trigger: e.target.value });
-              } },
-              h2("option", { value: "" }, t("common.all")),
-              ["interval", "dailyAt", "event", "manual"].map(function(k) {
-                return h2("option", { key: k, value: k }, t("trigger." + k));
-              }),
-              h2("option", { value: "agent" }, t("rules.agentAction"))
-            )
-          ),
-          h2(
-            "label",
-            { className: "wba-field" },
-            h2("span", { className: "wba-label" }, t("rules.filterOrigin")),
-            h2(
-              DS.Select,
-              { className: "wba-input", value: filters.origin || "", onChange: function(e) {
-                props.onFilter({ origin: e.target.value });
-              } },
-              h2("option", { value: "" }, t("common.all")),
-              h2("option", { value: "user" }, t("rules.origin.user")),
-              h2("option", { value: "plugin" }, t("rules.origin.plugin"))
-            )
-          ),
-          h2(
-            "label",
-            { className: "wba-field" },
-            h2("span", { className: "wba-label" }, t("rules.exec.mode")),
-            h2(
-              DS.Select,
-              { className: "wba-input", value: filters.mode || "", onChange: function(e) {
-                props.onFilter({ mode: e.target.value });
-              } },
-              h2("option", { value: "" }, t("common.all")),
-              h2("option", { value: "action" }, t("editor.mode.action")),
-              h2("option", { value: "agent" }, t("editor.mode.agent"))
-            )
-          ),
-          h2("span", { className: "wba-grow" }),
-          h2(C.Btn, { h: h2, onClick: props.onClear }, t("common.clear"))
-        ),
-        props.error ? h2(C.Notice, { h: h2, kind: "error", text: props.error }) : null,
-        offline ? h2(C.Notice, { h: h2, kind: "warn", text: t("rules.agentOffline") }) : null,
-        orphans > 0 ? h2(C.Notice, { h: h2, kind: "warn", text: t("rules.orphans", { n: orphans }) }) : null,
-        props.loading ? h2(
-          "div",
-          { className: "wba-table-wrap" },
-          h2("div", { className: "wba-skel-row" }, [1, 2, 3, 4, 5].map(function(i) {
-            return h2("div", { key: i, className: "wba-skel" });
-          })),
-          h2("div", { className: "wba-skel-row" }, [1, 2, 3, 4, 5].map(function(i) {
-            return h2("div", { key: i, className: "wba-skel" });
-          })),
-          h2("div", { className: "wba-skel-row" }, [1, 2, 3, 4, 5].map(function(i) {
-            return h2("div", { key: i, className: "wba-skel" });
-          }))
-        ) : rows.length === 0 ? h2(EmptyCard, {
-          h: h2,
-          t,
-          icon,
-          title: props.hasRules ? t("rules.empty.filtered") : props.noActions ? t("rules.empty.noActionTitle") : t("rules.empty.title"),
-          body: props.hasRules ? t("rules.empty.filteredBody") : props.noActions ? t("rules.empty.noActionBody") : t("rules.empty.body"),
-          noActions: !props.hasRules && props.noActions,
-          onNew: props.onNew
-        }) : h2(
-          "div",
-          { className: "wba-table-wrap" },
-          h2(
-            "table",
-            { className: "wba-table" },
-            h2("thead", null, h2(
-              "tr",
-              null,
-              ["name", "origin", "trigger", "action", "status", "lastRun", "ops"].map(function(k) {
-                return h2("th", { key: k }, t("rules.col." + k));
-              })
-            )),
-            h2("tbody", null, rows.map(function(r) {
-              return h2(RuleRow, {
-                key: r.id,
-                h: h2,
-                t,
-                icon,
-                lang: props.lang,
-                rule: r,
-                allowed,
-                runningId: props.runningId,
-                onRun: props.onRun,
-                onEdit: props.onEdit,
-                onToggle: props.onToggle,
-                onDelete: props.onDelete,
-                onHistory: props.onHistory
-              });
-            }))
-          )
-        )
-      );
-    }
-    module2.exports = function RulesView(props) {
-      var h2 = props.h;
-      var api = props.api;
-      var React = props.React;
-      var lang = props.lang === "en" ? "en" : "zh";
-      var t = props.t;
-      var list = C.useLoad(React, api, "host.automation.ruleList", {}, []);
-      var opts = C.useLoad(React, api, "host.automation.actionOptions", {}, []);
-      var status = C.useLoad(React, api, "host.automation.agentStatus", {}, []);
-      var formS = React.useState(null);
-      var initS = React.useState(null);
-      var busyS = React.useState(false);
-      var msgS = React.useState("");
-      var filterS = React.useState({ q: "", status: "", trigger: "", mode: "", origin: "" });
-      var runningS = React.useState("");
-      var historyS = React.useState(null);
-      var all = list.data && list.data.items || [];
-      var rows = filterRules(all, filterS[0]);
-      var actions = opts.data && opts.data.actions || [];
-      var agentStatus = status.data || null;
-      var form = formS[0];
-      React.useEffect(function() {
-        if (props.viewParams && props.viewParams.new && !formS[0]) openNew();
-      }, [props.viewParams]);
-      function fail(e) {
-        msgS[1](C.errText(e));
-      }
-      function reload() {
-        list.refresh();
-        status.refresh();
-      }
-      function openNew() {
-        var f = emptyForm();
-        if (agentStatus && agentStatus.available === false) f.execMode = "action";
-        initS[1](f);
-        formS[1](f);
-        msgS[1]("");
-      }
-      function save(payload) {
-        busyS[1](true);
-        msgS[1]("");
-        var action = payload.id ? "host.automation.ruleUpdate" : "host.automation.ruleCreate";
-        C.call(api, action, payload).then(function() {
-          busyS[1](false);
-          formS[1](null);
-          reload();
-          msgS[1](t("common.saved"));
-        }).catch(function(e) {
-          busyS[1](false);
-          fail(e);
-        });
-      }
-      function remove(rule) {
-        if (typeof window !== "undefined" && !window.confirm(t("rules.confirm.delete", { name: rule.name }))) return;
-        C.call(api, "host.automation.ruleDelete", { id: rule.id }).then(reload).catch(fail);
-      }
-      function run(rule) {
-        runningS[1](rule.id);
-        msgS[1]("");
-        C.call(api, "host.automation.ruleRun", { id: rule.id }).then(function(r) {
-          runningS[1]("");
-          msgS[1](r && r.skipped ? "skipped: " + (r.reason || "") : t("common.saved"));
-          reload();
-        }).catch(function(e) {
-          runningS[1]("");
-          fail(e);
-        });
-      }
-      function toggle(rule) {
-        C.call(api, "host.automation.ruleUpdate", { id: rule.id, enabled: !rule.enabled }).then(reload).catch(fail);
-      }
-      function setForm(k, v) {
-        var next = Object.assign({}, formS[0]);
-        next[k] = v;
-        formS[1](next);
-      }
-      return h2(
-        "div",
-        { className: "wba-wrap" },
-        h2(
-          "div",
-          { className: "wba-head" },
-          h2(
-            "div",
-            null,
-            h2("h2", { className: "wba-title" }, t("rules.title")),
-            h2("p", { className: "wba-sub" }, t("rules.subtitle"))
-          ),
-          h2(
-            "div",
-            { className: "wba-row" },
-            h2(C.Btn, { h: h2, onClick: reload }, t("common.refresh")),
-            h2(C.Btn, { h: h2, kind: "primary", onClick: openNew }, icons.label("plus", t("common.createShort"), { short: true }))
-          )
-        ),
-        h2(C.Notice, { h: h2, text: msgS[0], kind: "info" }),
-        h2(RulesBody, {
-          h: h2,
-          t,
-          lang,
-          icon: props.icon,
-          rows,
-          hasRules: all.length > 0,
-          loading: list.loading,
-          error: list.error,
-          allowed: actions,
-          agentStatus,
-          noActions: actions.length === 0,
-          filters: filterS[0],
-          runningId: runningS[0],
-          onFilter: function(patch) {
-            filterS[1](Object.assign({}, filterS[0], patch));
-          },
-          onClear: function() {
-            filterS[1]({ q: "", status: "", trigger: "", mode: "", origin: "" });
-          },
-          onNew: openNew,
-          onRun: run,
-          onEdit: function(r) {
-            var f = formFromRule(r);
-            initS[1](f);
-            formS[1](f);
-          },
-          onToggle: toggle,
-          onDelete: remove,
-          onHistory: function(r) {
-            historyS[1](r);
-          }
-        }),
-        form ? h2(editor.RuleEditor, {
-          h: h2,
-          C,
-          t,
-          React,
-          lang,
-          icon: props.icon,
-          form,
-          initial: initS[0],
-          set: setForm,
-          busy: busyS[0],
-          actions,
-          agentAvailable: !(agentStatus && agentStatus.available === false),
-          onClose: function() {
-            formS[1](null);
-          },
-          onSave: save
-        }) : null,
-        historyS[0] ? h2(AgentHistory, {
-          h: h2,
-          api,
-          React,
-          t,
-          lang,
-          icon: props.icon,
-          rule: historyS[0],
-          onClose: function() {
-            historyS[1](null);
-          }
-        }) : null
-      );
-    };
-    module2.exports.filterRules = filterRules;
-    module2.exports.RulesBody = RulesBody;
-    module2.exports.RuleRow = RuleRow;
-    module2.exports.emptyForm = emptyForm;
-    module2.exports.formFromRule = formFromRule;
-    module2.exports.timingToForm = timingToForm;
-    var HistoryOverlay = createOverlay({
-      maskClass: "wba-modal",
-      dialogClass: "wba-modal-box",
-      ariaLabelOf: function(props) {
-        return props.t("hist.title");
-      },
-      closeOnMask: true,
-      autoFocusDialog: false
-    });
-    var LIMIT = 20;
-    function when(rec, lang) {
-      var ts = rec && (rec.deliveredAt || rec.scheduledAt);
-      if (!ts) return "";
-      var ms = Date.parse(ts);
-      return isNaN(ms) ? String(ts) : C.fmtTime(ms, lang);
-    }
-    function AgentHistory(props) {
-      var h2 = props.h;
-      var api = props.api;
-      var React = props.React;
-      var icon = props.icon;
-      var lang = props.lang === "en" ? "en" : "zh";
-      var t = props.t;
-      var rule = props.rule;
-      var cursorS = React.useState("");
-      var state = C.useLoad(React, api, "host.automation.ruleHistory", { id: rule.id, limit: LIMIT, before: cursorS[0] || void 0 }, [rule.id, cursorS[0]]);
-      var data = state.data || {};
-      var records = data.records || [];
-      var missing = Boolean(rule.scheduleMissing) || data.earlierRecordsUnavailable && records.length === 0;
-      var oldest = records.length ? records[records.length - 1].messageId : "";
-      var canOlder = records.length === LIMIT && Boolean(oldest);
-      return h2(
-        HistoryOverlay,
-        { t, onClose: props.onClose },
-        h2(
-          "div",
-          { className: "wba-modal-head" },
-          h2("h3", null, t("hist.title") + " · " + rule.name),
-          h2("button", { type: "button", className: "wba-icon-btn", title: t("common.close"), onClick: props.onClose }, icon ? icon("x", 15) : "×")
-        ),
-        h2(
-          "div",
-          { className: "wba-modal-body" },
-          h2("p", { className: "wba-sub" }, t("hist.subtitle")),
-          state.error ? h2(C.Notice, { h: h2, kind: "error", text: state.error }) : null,
-          missing ? h2("p", { className: "wba-sub" }, t("hist.missing")) : state.loading && records.length === 0 ? h2("div", { className: "wba-hist" }, [1, 2, 3].map(function(i) {
-            return h2("div", { key: i, className: "wba-skel" });
-          })) : records.length === 0 ? h2("p", { className: "wba-sub" }, t("hist.empty")) : h2(
-            "div",
-            { className: "wba-hist" },
-            h2("p", { className: "wba-sub" }, t("hist.records", { n: records.length })),
-            records.map(function(rec, i) {
-              return h2(
-                "div",
-                { key: rec.messageId || i, className: "wba-hist-row" },
-                h2(
-                  "div",
-                  { className: "wba-inline" },
-                  icon ? icon("send", 13) : null,
-                  h2("span", { className: "wba-nowrap" }, when(rec, lang)),
-                  h2("code", { className: "wba-mono wba-ellipsis", title: rec.targetSessionId }, rec.targetSessionId || "")
-                ),
-                rec.prompt ? h2("pre", { className: "wba-pre" }, rec.prompt) : null
-              );
-            }),
-            data.earlierRecordsPruned ? h2("p", { className: "wba-sub" }, t("hist.pruned")) : null,
-            canOlder ? h2(C.Btn, { h: h2, onClick: function() {
-              cursorS[1](oldest);
-            } }, t("common.more")) : null
-          )
-        ),
-        h2(
-          "div",
-          { className: "wba-modal-foot" },
-          h2("span", { className: "wba-grow" }),
-          h2(C.Btn, { h: h2, onClick: props.onClose }, t("common.close"))
-        )
-      );
-    }
-    module2.exports.AgentHistory = AgentHistory;
-  }
-});
-
-// packages/shell/client/automation/runs.cjs
-var require_runs = __commonJS({
-  "packages/shell/client/automation/runs.cjs"(exports2, module2) {
-    "use strict";
-    var DS = require_dropdown_select();
-    var C = require_common();
-    var LIMIT = 200;
-    function cost(run) {
-      if (!run || !run.finishedAt) return "—";
-      var ms = Math.max(0, Number(run.finishedAt) - Number(run.startedAt));
-      return ms < 1e3 ? ms + "ms" : (ms / 1e3).toFixed(1) + "s";
-    }
-    function resultKind(status) {
-      if (status === "ok") return "ok";
-      if (status === "error") return "error";
-      if (status === "skipped") return "warn";
-      return "";
-    }
-    function asText(value) {
-      if (value === null || value === void 0 || value === "") return "";
-      if (typeof value === "string") return value;
-      try {
-        return JSON.stringify(value, null, 2);
-      } catch (e) {
-        return String(value);
-      }
-    }
-    function summary(run) {
-      var text = run.error ? run.error : asText(run.result);
-      return String(text).replace(/\s+/g, " ").slice(0, 80) || "—";
-    }
-    function RunsBody(props) {
-      var h2 = props.h;
-      var t = props.t;
-      var icon = props.icon;
-      var rows = props.rows;
-      return h2(
-        "div",
-        { className: "wba-panel" },
-        h2(
-          "div",
-          { className: "wba-toolbar" },
-          h2(
-            "label",
-            { className: "wba-field" },
-            h2("span", { className: "wba-label" }, t("runs.filterRule")),
-            h2(
-              DS.Select,
-              { className: "wba-input", value: props.ruleId || "", onChange: function(e) {
-                props.onRule(e.target.value);
-              } },
-              h2("option", { value: "" }, t("common.all")),
-              (props.rules || []).map(function(r) {
-                return h2("option", { key: r.id, value: r.id }, r.name);
-              })
-            )
-          ),
-          h2(
-            "label",
-            { className: "wba-field" },
-            h2("span", { className: "wba-label" }, t("runs.filterStatus")),
-            h2(
-              DS.Select,
-              { className: "wba-input", value: props.status || "", onChange: function(e) {
-                props.onStatus(e.target.value);
-              } },
-              h2("option", { value: "" }, t("common.all")),
-              ["ok", "error", "skipped"].map(function(k) {
-                return h2("option", { key: k, value: k }, k);
-              })
-            )
-          ),
-          h2("span", { className: "wba-grow" }),
-          h2("span", { className: "wba-mono" }, t("runs.limitNote"))
-        ),
-        props.error ? h2(C.Notice, { h: h2, kind: "error", text: props.error }) : null,
-        props.loading ? h2(
-          "div",
-          { className: "wba-table-wrap" },
-          [0, 1, 2].map(function(i) {
-            return h2("div", { key: i, className: "wba-skel-row" }, [1, 2, 3, 4, 5].map(function(j) {
-              return h2("div", { key: j, className: "wba-skel" });
-            }));
-          })
-        ) : rows.length === 0 ? h2(
-          "div",
-          { className: "wba-empty-card" },
-          icon ? h2("span", { className: "wba-empty-ico" }, icon("history", 34)) : null,
-          h2("p", { className: "wba-empty-title" }, t("runs.empty.title")),
-          h2("p", { className: "wba-empty-body" }, t("runs.empty.body"))
-        ) : h2(
-          "div",
-          { className: "wba-table-wrap" },
-          h2(
-            "table",
-            { className: "wba-table" },
-            h2("thead", null, h2(
-              "tr",
-              null,
-              ["status", "rule", "trigger", "start", "cost", "summary"].map(function(k) {
-                return h2("th", { key: k }, t("runs.col." + k));
-              })
-            )),
-            h2("tbody", null, rows.map(function(r) {
-              var open = props.expanded === r.id;
-              return [
-                h2(
-                  "tr",
-                  {
-                    key: r.id,
-                    className: open ? "wba-row-open wba-clickable" : "wba-clickable",
-                    style: { cursor: "pointer" },
-                    onClick: function() {
-                      props.onExpand(open ? "" : r.id);
-                    }
-                  },
-                  h2("td", null, h2(C.Pill, { h: h2, kind: resultKind(r.status) }, t("run.status." + r.status) || r.status)),
-                  h2(
-                    "td",
-                    { className: "wba-ellipsis" },
-                    h2(
-                      "span",
-                      { className: "wba-inline" },
-                      h2("span", null, props.ruleName ? props.ruleName(r.ruleId) : r.ruleId),
-                      props.ruleOrigin && props.ruleOrigin(r.ruleId) === "plugin" ? h2(C.Pill, { h: h2, kind: "info" }, t("runs.origin.plugin")) : null
-                    )
-                  ),
-                  h2("td", { className: "wba-nowrap" }, r.trigger ? t("trigger." + r.trigger) || r.trigger : "—"),
-                  h2("td", { className: "wba-nowrap" }, C.fmtTime(r.startedAt, props.lang)),
-                  h2("td", { className: "wba-nowrap" }, cost(r)),
-                  h2("td", null, h2("span", { className: "wba-ellipsis", title: r.error || summary(r) }, summary(r)))
-                ),
-                open ? h2(
-                  "tr",
-                  { key: r.id + "-detail" },
-                  h2(
-                    "td",
-                    { colSpan: 6, className: "wba-detail-cell" },
-                    h2("p", { className: "wba-section-title" }, t("runs.detail.title")),
-                    h2(
-                      "div",
-                      { className: "wba-kv" },
-                      h2("b", null, t("runs.detail.id")),
-                      h2("code", null, r.id),
-                      h2("b", null, t("runs.detail.trigger")),
-                      h2("span", null, r.trigger ? t("trigger." + r.trigger) || r.trigger : "—"),
-                      h2("b", null, t("runs.detail.start")),
-                      h2("span", null, C.fmtTime(r.startedAt, props.lang)),
-                      h2("b", null, t("runs.detail.finish")),
-                      h2("span", null, r.finishedAt ? C.fmtTime(r.finishedAt, props.lang) : "—"),
-                      h2("b", null, t("runs.detail.cost")),
-                      h2("span", null, cost(r)),
-                      h2("b", null, t("runs.detail.error")),
-                      h2("span", { className: r.error ? "wba-err-text" : "" }, r.error || t("runs.detail.noError"))
-                    ),
-                    h2("p", { className: "wba-section-title" }, t("runs.detail.result")),
-                    h2("pre", { className: "wba-pre" }, asText(r.result) || "—")
-                  )
-                ) : null
-              ];
-            }))
-          )
-        )
-      );
-    }
-    module2.exports = function RunsView(props) {
-      var h2 = props.h;
-      var api = props.api;
-      var React = props.React;
-      var lang = props.lang === "en" ? "en" : "zh";
-      var t = props.t;
-      var runs = C.useLoad(React, api, "host.automation.runList", { limit: LIMIT }, []);
-      var rules = C.useLoad(React, api, "host.automation.ruleList", {}, []);
-      var filterS = React.useState({ ruleId: "", status: "" });
-      var expandS = React.useState("");
-      var ruleList = rules.data && rules.data.items || [];
-      var names = {};
-      var origins = {};
-      ruleList.forEach(function(r) {
-        names[r.id] = r.name;
-        origins[r.id] = r.origin;
-      });
-      var rows = (runs.data && runs.data.items || []).filter(function(r) {
-        if (filterS[0].ruleId && r.ruleId !== filterS[0].ruleId) return false;
-        if (filterS[0].status && r.status !== filterS[0].status) return false;
-        return true;
-      });
-      return h2(
-        "div",
-        { className: "wba-wrap" },
-        h2(
-          "div",
-          { className: "wba-head" },
-          h2(
-            "div",
-            null,
-            h2("h2", { className: "wba-title" }, t("runs.title")),
-            h2("p", { className: "wba-sub" }, t("runs.subtitle"))
-          ),
-          h2(
-            "div",
-            { className: "wba-row" },
-            h2(C.Btn, { h: h2, onClick: runs.refresh }, t("common.refresh"))
-          )
-        ),
-        h2(RunsBody, {
-          h: h2,
-          t,
-          lang,
-          icon: props.icon,
-          rows,
-          rules: ruleList,
-          ruleId: filterS[0].ruleId,
-          status: filterS[0].status,
-          expanded: expandS[0],
-          loading: runs.loading,
-          error: runs.error,
-          ruleName: function(id) {
-            return names[id] || id;
-          },
-          ruleOrigin: function(id) {
-            return origins[id] || "user";
-          },
-          onRule: function(v) {
-            filterS[1](Object.assign({}, filterS[0], { ruleId: v }));
-          },
-          onStatus: function(v) {
-            filterS[1](Object.assign({}, filterS[0], { status: v }));
-          },
-          onExpand: function(id) {
-            expandS[1](id);
-          }
-        })
-      );
-    };
-    module2.exports.RunsBody = RunsBody;
-    module2.exports.cost = cost;
-    module2.exports.LIMIT = LIMIT;
-  }
-});
-
-// packages/shell/client/automation/shells/upcoming.cjs
-var require_upcoming = __commonJS({
-  "packages/shell/client/automation/shells/upcoming.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var C = require_common();
-    var trig = require_trigger_fields();
-    var agents = require_agent_timing();
-    var SP = require_state_panel();
-    var WINDOWS = [
-      { hours: 24, label: "auto_upcoming_window24" },
-      { hours: 168, label: "auto_upcoming_window7d" }
-    ];
-    module2.exports = function UpcomingView(props) {
-      var h2 = props.h;
-      var t = props.t;
-      var icon = props.icon;
-      var lang = props.lang === "en" ? "en" : "zh";
-      var api = props.api;
-      var hoursS = React.useState(24);
-      var hours = hoursS[0];
-      var dataS = React.useState({ loading: true, data: null, error: "" });
-      var reloadS = React.useState(0);
-      var st = dataS[0];
-      React.useEffect(function() {
-        var alive = true;
-        dataS[1](function(prev) {
-          return { loading: true, data: prev.data, error: "" };
-        });
-        C.call(api, "host.automation.upcoming", { hours, limit: 120 }).then(function(d) {
-          if (alive) dataS[1]({ loading: false, data: d, error: "" });
-        }).catch(function(err) {
-          if (alive) dataS[1]({ loading: false, data: null, error: C.errText(err) });
-        });
-        return function() {
-          alive = false;
-        };
-      }, [hours, reloadS[0]]);
-      var data = st.data;
-      var items = data && data.items || [];
-      var groups = groupByDay(items, lang, t);
-      return h2(
-        "div",
-        { className: "wba-up-page" },
-        h2(
-          "div",
-          { className: "wba-up-head" },
-          h2(
-            "div",
-            { className: "wba-up-headtext" },
-            h2("h2", { className: "wba-panel-title" }, t("auto_upcoming_title")),
-            h2("p", { className: "wba-sub" }, t("auto_upcoming_subtitle"))
-          ),
-          h2(
-            "div",
-            { className: "wba-up-actions" },
-            h2(
-              "div",
-              { className: "wba-pills", role: "group", "aria-label": t("auto_upcoming_window") },
-              WINDOWS.map(function(w) {
-                var on = hours === w.hours;
-                return h2("button", {
-                  key: w.hours,
-                  type: "button",
-                  className: "wba-chip" + (on ? " on" : ""),
-                  "aria-pressed": on ? "true" : "false",
-                  onClick: function() {
-                    hoursS[1](w.hours);
-                  }
-                }, t(w.label));
-              })
-            ),
-            h2("button", {
-              type: "button",
-              className: "wba-chip",
-              onClick: function() {
-                reloadS[1](reloadS[0] + 1);
-              }
-            }, icon("repeat", 13), t("auto_common_refresh"))
-          )
-        ),
-        st.error ? h2(SP.StatePanel, {
-          h: h2,
-          kind: "error",
-          lang,
-          label: t("auto_upcoming_title"),
-          title: st.error,
-          onRetry: function() {
-            reloadS[1](reloadS[0] + 1);
-          },
-          retryLabel: t("auto_common_retry")
-        }) : st.loading && !data ? h2(SP.StatePanel, {
-          h: h2,
-          kind: "skeleton",
-          prefix: "wba",
-          lang,
-          label: t("auto_upcoming_title")
-        }) : h2(
-          "div",
-          { className: "wba-up-body" },
-          h2(
-            "div",
-            { className: "wba-up-kpis" },
-            h2(UpKpi, {
-              h: h2,
-              icon,
-              ico: "calendar-clock",
-              label: t("auto_upcoming_kpiCount"),
-              value: String(data ? data.total : 0)
-            }),
-            h2(UpKpi, {
-              h: h2,
-              icon,
-              ico: "list",
-              label: t("auto_upcoming_kpiRules"),
-              value: String(data ? data.scheduledRules : 0)
-            }),
-            h2(UpKpi, {
-              h: h2,
-              icon,
-              ico: "bot",
-              label: t("auto_upcoming_kpiAgent"),
-              value: String(data ? data.agentRules : 0)
-            })
-          ),
-          data && data.capped ? h2(C.Notice, { h: h2, kind: "warn", text: t("auto_upcoming_capped") }) : null,
-          items.length ? h2(
-            "div",
-            { className: "wba-up-days" },
-            groups.map(function(group) {
-              return h2(
-                "section",
-                { key: group.key, className: "wba-up-day" },
-                h2("div", { className: "wba-up-dayhead" }, group.label),
-                h2(
-                  "ul",
-                  { className: "wba-up-list" },
-                  group.items.map(function(item) {
-                    return h2(UpRow, { key: item.ruleId + "@" + item.at, h: h2, t, lang, item, icon });
-                  })
-                )
-              );
-            })
-          ) : h2(SP.StatePanel, {
-            h: h2,
-            kind: "empty",
-            lang,
-            label: t("auto_upcoming_title"),
-            title: t("auto_upcoming_emptyTitle", { hours }),
-            description: t("auto_upcoming_emptyBody")
-          }),
-          h2(
-            "p",
-            { className: "wba-sub wba-up-note" },
-            t("auto_upcoming_note", {
-              event: data ? data.eventRules : 0,
-              manual: data ? data.manualRules : 0,
-              disabled: data ? data.disabledRules : 0
-            })
-          ),
-          data && data.pollRules ? h2(
-            "p",
-            { className: "wba-sub wba-up-note" },
-            t("auto_upcoming_poll", {
-              n: data.pollRules,
-              names: (data.pollNames || []).join(lang === "en" ? ", " : "、")
-            })
-          ) : null
-        )
-      );
-    };
-    function UpKpi(props) {
-      var h2 = props.h;
-      return h2(
-        "div",
-        { className: "wba-card" },
-        h2(
-          "span",
-          { className: "wba-card-top" },
-          props.icon(props.ico, 14),
-          h2("span", { className: "wba-card-label" }, props.label)
-        ),
-        h2("span", { className: "wba-card-num" }, props.value)
-      );
-    }
-    function UpRow(props) {
-      var h2 = props.h;
-      var t = props.t;
-      var item = props.item;
-      var at = new Date(item.at);
-      var time = pad2(at.getHours()) + ":" + pad2(at.getMinutes());
-      var desc = item.execMode === "agent" ? item.agentTiming ? agents.timingText(item.agentTiming, t) : t("auto_upcoming_badgeAgent") : trig.triggerText({ triggerConfig: item.triggerConfig, triggerType: "schedule" }, t);
-      var tzNote = item.tz && item.tz !== localTz() ? " · " + item.tz : "";
-      return h2(
-        "li",
-        { className: "wba-up-row" },
-        h2(
-          "span",
-          { className: "wba-up-time" },
-          h2("b", null, time),
-          h2("em", null, relText(item.at - Date.now(), t))
-        ),
-        h2(
-          "span",
-          { className: "wba-up-main" },
-          h2("span", { className: "wba-up-name" }, item.name),
-          h2("span", { className: "wba-up-sub" }, desc + tzNote)
-        ),
-        h2(
-          "span",
-          { className: "wba-up-side" },
-          h2(
-            "span",
-            { className: "wba-pill " + (item.execMode === "agent" ? "info" : "") },
-            props.icon(item.execMode === "agent" ? "bot" : "zap", 12),
-            item.execMode === "agent" ? t("auto_upcoming_badgeAgent") : t("auto_upcoming_badgeAction")
-          ),
-          item.origin === "plugin" ? h2("span", { className: "wba-pill" }, t("auto_upcoming_badgeBuiltin")) : null
-        )
-      );
-    }
-    function pad2(n) {
-      return (n < 10 ? "0" : "") + n;
-    }
-    function localTz() {
-      try {
-        return Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-      } catch (e) {
-        return "";
-      }
-    }
-    function relText(diff, t) {
-      var minutes = Math.round(diff / 6e4);
-      if (minutes <= 0) return t("auto_upcoming_due");
-      if (minutes < 60) return t("auto_upcoming_inMinutes", { n: minutes });
-      var hours = Math.round(minutes / 60);
-      if (hours < 24) return t("auto_upcoming_inHours", { n: hours });
-      return t("auto_upcoming_inDays", { n: Math.round(hours / 24) });
-    }
-    function groupByDay(items, lang, t) {
-      var today = startOfDay(/* @__PURE__ */ new Date());
-      var out = [];
-      var index = {};
-      (items || []).forEach(function(item) {
-        var d = startOfDay(new Date(item.at));
-        var key = d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
-        if (!index[key]) {
-          index[key] = { key, label: dayLabel(d, today, lang, t), items: [] };
-          out.push(index[key]);
-        }
-        index[key].items.push(item);
-      });
-      return out;
-    }
-    function startOfDay(d) {
-      return new Date(d.getFullYear(), d.getMonth(), d.getDate());
-    }
-    function dayLabel(d, today, lang, t) {
-      var diff = Math.round((d.getTime() - today.getTime()) / 864e5);
-      if (diff === 0) return t("auto_upcoming_today");
-      if (diff === 1) return t("auto_upcoming_tomorrow");
-      var weekday = "";
-      try {
-        weekday = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "zh-CN", { weekday: "short" }).format(d);
-      } catch (e) {
-        weekday = "";
-      }
-      var monthDay = d.getMonth() + 1 + "-" + d.getDate();
-      return weekday ? monthDay + " " + weekday : monthDay;
-    }
-  }
-});
-
-// packages/shell/client/automation/shells/narrow.cjs
-var require_narrow = __commonJS({
-  "packages/shell/client/automation/shells/narrow.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var C = require_common();
-    var rulesLib = require_rules();
-    var trig = require_trigger_fields();
-    var agents = require_agent_timing();
-    var runsLib = require_runs();
-    var SW = require_switch();
-    var SB = require_sticky_bar();
-    var SP = require_state_panel();
-    var QM = require_quick_menu();
-    var upcomingLib = require_upcoming();
-    var TAB_TITLES = {
-      overview: "auto_tab_overview",
-      upcoming: "auto_tab_upcoming",
-      rules: "rules.title",
-      runs: "runs.title"
-    };
-    var TAB_ICONS = {
-      overview: "activity",
-      upcoming: "calendar-clock",
-      rules: "list",
-      runs: "history"
-    };
-    var TAB_KEYS = ["overview", "upcoming", "rules", "runs"];
-    function NarrowShell(ctx) {
-      var h2 = ctx.h;
-      var body = null;
-      if (ctx.tab === "rules") body = h2(RulesTab, ctx);
-      else if (ctx.tab === "runs") body = h2(RunsTab, ctx);
-      else if (ctx.tab === "upcoming") body = h2(upcomingLib, ctx);
-      else body = h2(OverviewTab, ctx);
-      return h2(
-        "div",
-        { className: "wba-n-shell" },
-        h2(TopBar, ctx),
-        ctx.msg ? h2(C.Notice, { h: h2, kind: ctx.msg.kind, text: ctx.msg.text }) : null,
-        body
-      );
-    }
-    function TopBar(ctx) {
-      var h2 = ctx.h;
-      var t = ctx.t;
-      var menuS = React.useState(false);
-      var open = menuS[0];
-      var setOpen = menuS[1];
-      var anchorS = React.useState(null);
-      var anchor = anchorS[0];
-      var setAnchor = anchorS[1];
-      return h2(
-        "div",
-        { className: "wba-n-top" },
-        h2("span", { className: "wba-n-title" }, t(TAB_TITLES[ctx.tab] || ctx.tab)),
-        h2("button", {
-          type: "button",
-          className: "wba-n-topmore",
-          "aria-label": t("auto_narrow_tabs"),
-          "aria-haspopup": "menu",
-          "aria-expanded": open ? "true" : "false",
-          onClick: function(e) {
-            var rect = e.currentTarget.getBoundingClientRect();
-            setAnchor({
-              left: rect.left,
-              top: rect.top,
-              right: rect.right,
-              bottom: rect.bottom,
-              width: rect.width,
-              height: rect.height
-            });
-            setOpen(!open);
-          }
-        }, "⋯"),
-        open && anchor ? h2(QM.QuickMenu, {
-          h: h2,
-          React,
-          anchorRect: anchor,
-          viewport: ctx.viewport,
-          label: t("auto_narrow_tabs"),
-          width: 200,
-          items: TAB_KEYS.map(function(key) {
-            return {
-              key,
-              label: t(TAB_TITLES[key]),
-              icon: function() {
-                return ctx.icon(TAB_ICONS[key], 14);
-              },
-              onSelect: function() {
-                setOpen(false);
-                ctx.onTab(key);
-              }
-            };
-          }),
-          onClose: function() {
-            setOpen(false);
-          }
-        }) : null
-      );
-    }
-    function OverviewTab(ctx) {
-      var h2 = ctx.h;
-      var t = ctx.t;
-      var icon = ctx.icon;
-      var stats = ctx.stats;
-      var runs = ctx.runs.data || [];
-      var today = stats && stats.today || {};
-      var running = runs.filter(function(r) {
-        return !r.finishedAt;
-      }).length;
-      var nextTs = nextRunTs(ctx.rules.data);
-      var recent = runs.slice(0, 5);
-      var failing = (ctx.rules.data || []).filter(function(r) {
-        return r.lastRun && r.lastRun.status === "error";
-      });
-      return h2(
-        "div",
-        { className: "wba-n-page" },
-        h2(
-          "div",
-          { className: "wba-n-body" },
-          ctx.statsError ? h2(C.Notice, { h: h2, kind: "error", text: ctx.statsError }) : null,
-          h2(
-            "div",
-            { className: "wba-n-qcards" },
-            h2(QCard, {
-              h: h2,
-              t,
-              icon,
-              title: t("auto_narrow_qRunning"),
-              value: running > 0 ? String(running) : t("auto_narrow_qRunningNone"),
-              ico: "activity"
-            }),
-            h2(QCard, {
-              h: h2,
-              t,
-              icon,
-              title: t("auto_narrow_qToday"),
-              value: String(today.ok || 0) + " / " + String(today.error || 0),
-              ico: "check-circle"
-            }),
-            h2(QCard, {
-              h: h2,
-              t,
-              icon,
-              title: t("auto_narrow_qNext"),
-              value: nextTs ? nextText(nextTs, ctx.lang, t) : t("auto_narrow_nextNone"),
-              ico: "clock"
-            })
-          ),
-          h2(
-            "div",
-            { className: "wba-n-sec" },
-            h2(
-              "div",
-              { className: "wba-n-sech" },
-              h2("span", { className: "wba-n-sect" }, t("auto_narrow_recent")),
-              h2("button", {
-                type: "button",
-                className: "wba-n-linkbtn",
-                onClick: function() {
-                  ctx.onTab("runs");
-                }
-              }, t("auto_narrow_openRuns"))
-            ),
-            h2(TimelineList, { ctx, rows: recent, twoCol: !!ctx.twoCol })
-          ),
-          failing.length ? h2(
-            "div",
-            { className: "wba-n-failcard" },
-            h2(
-              "div",
-              { className: "wba-n-sech" },
-              h2("span", { className: "wba-n-sect" }, t("auto_narrow_failing"))
-            ),
-            failing.slice(0, 5).map(function(rule) {
-              return h2(
-                "button",
-                {
-                  key: rule.id,
-                  type: "button",
-                  className: "wba-n-failrow",
-                  onClick: function() {
-                    ctx.onFailRule(rule);
-                  }
-                },
-                h2("span", { className: "wba-n-failname" }, rule.name),
-                h2(
-                  "span",
-                  { className: "wba-n-failerr" },
-                  String(rule.lastRun.error || "—").slice(0, 80)
-                )
-              );
-            })
-          ) : null,
-          h2("button", {
-            type: "button",
-            className: "wba-n-linkbtn wba-n-center",
-            onClick: function() {
-              ctx.onTab("rules");
-            }
-          }, t("auto_narrow_overviewAll"))
-        )
-      );
-    }
-    function QCard(props) {
-      return props.h(
-        "div",
-        { className: "wba-n-qcard" },
-        props.h(
-          "span",
-          { className: "wba-n-qhead" },
-          props.icon(props.ico, 13),
-          props.title
-        ),
-        props.h("span", { className: "wba-n-qvalue" }, props.value)
-      );
-    }
-    function RulesTab(ctx) {
-      var h2 = ctx.h;
-      var t = ctx.t;
-      var icon = ctx.icon;
-      var rows = rulesLib.filterRules(ctx.rules.data || [], ctx.filters);
-      var noActions = ctx.actions.length === 0;
-      var offline = ctx.agentStatus && ctx.agentStatus.available === false;
-      var orphans = ctx.agentStatus && ctx.agentStatus.orphans && ctx.agentStatus.orphans.length;
-      var loading = ctx.rules.loading && !(ctx.rules.data || []).length;
-      var groups = rows.length > 8 ? groupRules(rows) : [{ on: null, items: rows }];
-      return h2(
-        "div",
-        { className: "wba-n-page" },
-        h2(
-          "div",
-          { className: "wba-n-body", style: SB.spacerStyle() },
-          offline ? h2(C.Notice, { h: h2, kind: "warn", text: t("rules.agentOffline") }) : null,
-          orphans ? h2(C.Notice, { h: h2, kind: "warn", text: t("rules.orphans") }) : null,
-          loading ? h2(SP.StatePanel, { h: h2, kind: "skeleton", prefix: "wba", label: t }) : ctx.rules.error ? h2(SP.StatePanel, {
-            h: h2,
-            kind: "error",
-            label: t,
-            title: ctx.rules.error,
-            onRetry: ctx.rules.refresh,
-            retryLabel: t("auto_common_retry")
-          }) : rows.length === 0 ? h2(SP.StatePanel, {
-            h: h2,
-            kind: "empty",
-            label: t,
-            title: t("auto_narrow_emptyList"),
-            description: noActions ? t("rules.empty.noActionBody") : t("auto_narrow_emptyListBody")
-          }) : groups.map(function(group, i) {
-            return h2(
-              "div",
-              { key: i, className: "wba-n-group" },
-              group.on !== null ? h2(
-                "div",
-                { className: "wba-n-grouph" },
-                group.on ? t("auto_narrow_groupOn") : t("auto_narrow_groupOff")
-              ) : null,
-              group.items.map(function(rule) {
-                return h2(RuleRowN, { key: rule.id, ctx, rule });
-              })
-            );
-          })
-        ),
-        h2(RulesStickyBar, { ctx, filterable: true })
-      );
-    }
-    function groupRules(rows) {
-      var on = rows.filter(function(r) {
-        return r.enabled;
-      });
-      var off = rows.filter(function(r) {
-        return !r.enabled;
-      });
-      return [
-        on.length ? { on: true, items: on } : null,
-        off.length ? { on: false, items: off } : null
-      ].filter(Boolean);
-    }
-    function RulesStickyBar(props) {
-      var ctx = props.ctx;
-      var h2 = ctx.h;
-      var t = ctx.t;
-      var icon = ctx.icon;
-      return h2(SB.StickyBar, {
-        h: h2,
-        React,
-        actions: [
-          { key: "new", label: t("auto_common_create"), primary: true, icon: function() {
-            return icon("plus", 14);
-          }, onClick: ctx.onNew },
-          { key: "refresh", label: t("auto_common_refresh"), onClick: ctx.refreshRuleData },
-          { key: "perms", label: t("auto_narrow_permsTitle"), onClick: ctx.onPerms },
-          { key: "templates", label: t("auto_narrow_templatesTitle"), onClick: ctx.onTemplates },
-          { key: "filter", label: t("auto_narrow_filter"), onClick: ctx.onRuleFilterPanel }
-        ],
-        maxVisible: 1,
-        moreLabel: t("auto_narrow_moreActions"),
-        label: t("rules.title")
-      });
-    }
-    function RuleRowN(props) {
-      var ctx = props.ctx;
-      var rule = props.rule;
-      var h2 = ctx.h;
-      var t = ctx.t;
-      var icon = ctx.icon;
-      var builtin = rule.origin === "plugin";
-      var agentRule = rule.execMode === "agent";
-      var summary = agentRule ? agents.timingText(rule.agent && rule.agent.timing, t) : trig.triggerText(rule, t);
-      var toggling = ctx.togglingId === rule.id;
-      var running = ctx.runningId === rule.id;
-      var last = rule.lastRun || (rule.lastRunAt ? { status: rule.lastStatus || "ok", startedAt: rule.lastRunAt, error: rule.lastError } : null);
-      var menuS = React.useState(false);
-      var menuOpen = menuS[0];
-      var setMenu = menuS[1];
-      var anchorS = React.useState(null);
-      var anchor = anchorS[0];
-      var setAnchor = anchorS[1];
-      var items = [];
-      if (!agentRule || !rule.scheduleMissing) {
-        items.push({
-          key: "run",
-          label: t("auto_common_run"),
-          icon: function() {
-            return icon("play", 14);
-          },
-          onSelect: function() {
-            setMenu(false);
-            ctx.onRun(rule);
-          }
-        });
-      }
-      if (!builtin) {
-        items.push({
-          key: "edit",
-          label: t("auto_common_edit"),
-          icon: function() {
-            return icon("pencil", 14);
-          },
-          onSelect: function() {
-            setMenu(false);
-            ctx.onEdit(rule);
-          }
-        });
-        items.push({
-          key: "copy",
-          label: t("auto_narrow_copy"),
-          icon: function() {
-            return icon("layers", 14);
-          },
-          onSelect: function() {
-            setMenu(false);
-            ctx.onCopy(rule);
-          }
-        });
-      }
-      items.push({
-        key: "runs",
-        label: agentRule ? t("auto_narrow_historyTitle") : t("auto_narrow_openRuns"),
-        icon: function() {
-          return icon("history", 14);
-        },
-        onSelect: function() {
-          setMenu(false);
-          ctx.onHistory(rule);
-        }
-      });
-      if (!builtin) {
-        items.push({
-          key: "delete",
-          label: t("auto_common_delete"),
-          tone: "danger",
-          icon: function() {
-            return icon("trash-2", 14);
-          },
-          confirm: { text: t("auto_narrow_deleteBody", { name: rule.name }), label: t("auto_common_delete") },
-          onSelect: function() {
-            setMenu(false);
-            ctx.onDelete(rule);
-          }
-        });
-      }
-      return h2(
-        "div",
-        { className: "wba-n-row" },
-        // 主行：名称块（名称+触发摘要）占满，开关与「⋯」固定右端；命中区 ≥44px。
-        h2(
-          "div",
-          { className: "wba-n-rowtop" },
-          h2(
-            "div",
-            {
-              className: "wba-n-nameblk" + (builtin ? " locked" : ""),
-              role: builtin ? null : "button",
-              tabIndex: builtin ? null : 0,
-              onClick: function() {
-                if (!builtin) ctx.onEdit(rule);
-              },
-              onKeyDown: function(e) {
-                if (e.key === "Enter" && !builtin) ctx.onEdit(rule);
-              }
-            },
-            h2(
-              "div",
-              { className: "wba-n-name" },
-              h2("span", { className: "wba-n-nametxt" }, rule.name),
-              builtin ? h2(C.Pill, { h: h2, kind: "info" }, t("rules.origin_plugin")) : null,
-              agentRule ? h2(C.Pill, { h: h2, kind: "" }, t("rules.agentAction")) : null,
-              rule.enabled === false ? h2(C.Pill, { h: h2, kind: "warn" }, t("rules.status_off")) : null
-            ),
-            h2("div", { className: "wba-n-sub" }, summary || "—")
-          ),
-          h2(
-            "div",
-            { className: "wba-n-rowops" },
-            h2(SW.Switch, {
-              h: h2,
-              className: "wba-n-switch",
-              checked: rule.enabled,
-              disabled: toggling,
-              ariaLabel: (rule.enabled ? t("auto_common_disable") : t("auto_common_enable")) + " · " + rule.name,
-              onChange: function() {
-                ctx.onToggle(rule);
-              }
-            }),
-            h2("button", {
-              type: "button",
-              className: "wba-n-more",
-              "aria-label": t("auto_narrow_moreActions"),
-              "aria-haspopup": "menu",
-              "aria-expanded": menuOpen ? "true" : "false",
-              onClick: function(e) {
-                var rect = e.currentTarget.getBoundingClientRect();
-                setAnchor({
-                  left: rect.left,
-                  top: rect.top,
-                  right: rect.right,
-                  bottom: rect.bottom,
-                  width: rect.width,
-                  height: rect.height
-                });
-                setMenu(!menuOpen);
-              }
-            }, "⋯")
-          )
-        ),
-        // 说明行：下次/上次/失败原因/进行中状态，单独一行铺满。
-        h2(
-          "div",
-          {
-            className: "wba-n-rowmeta" + (builtin ? " locked" : ""),
-            role: builtin ? null : "button",
-            tabIndex: builtin ? null : 0,
-            onClick: function() {
-              if (!builtin) ctx.onEdit(rule);
-            }
-          },
-          h2(
-            "div",
-            { className: "wba-n-meta" },
-            h2("span", null, rule.enabled ? rule.nextRunAt ? t("auto_narrow_next", { when: shortTime(rule.nextRunAt, ctx.lang) }) : t("auto_narrow_nextNone") : t("auto_narrow_never")),
-            last ? h2("span", null, t("auto_narrow_last", {
-              status: t("run.status." + last.status),
-              when: C.fmtTime(last.startedAt, ctx.lang)
-            })) : null
-          ),
-          last && last.status === "error" && last.error ? h2("div", { className: "wba-n-err" }, String(last.error).slice(0, 120)) : null,
-          toggling ? h2("span", { className: "wba-n-note" }, t("auto_narrow_toggleSaving")) : null,
-          running ? h2(C.Pill, { h: h2, kind: "info" }, t("auto_narrow_running")) : null
-        ),
-        // 就地菜单（quick-menu）：锚定「⋯」按钮。
-        menuOpen && anchor ? h2(QM.QuickMenu, {
-          h: h2,
-          React,
-          anchorRect: anchor,
-          viewport: ctx.viewport,
-          label: rule.name,
-          width: 210,
-          items,
-          onClose: function() {
-            setMenu(false);
-          }
-        }) : null
-      );
-    }
-    function TimelineList(props) {
-      var ctx = props.ctx;
-      var rows = props.rows;
-      var twoCol = props.twoCol;
-      var h2 = ctx.h;
-      var t = ctx.t;
-      if (!rows || !rows.length) return null;
-      return h2(
-        "ul",
-        { className: twoCol ? "wba-m-tl" : "wba-n-tl" },
-        rows.map(function(run) {
-          var status = run.status || "ok";
-          var name = ctx.ruleName && ctx.ruleName(run.ruleId) || run.ruleId;
-          var open = function() {
-            ctx.onRunDetail(run);
-          };
-          if (twoCol) {
-            return h2(
-              "li",
-              {
-                key: run.id,
-                className: "wba-m-tl-item",
-                role: "button",
-                tabIndex: 0,
-                onClick: open,
-                onKeyDown: function(e) {
-                  if (e.key === "Enter") open();
-                }
-              },
-              h2("span", { className: "wba-m-tl-time" }, shortTime(run.startedAt, ctx.lang)),
-              h2("span", { className: "wba-n-dot " + status }),
-              h2(
-                "span",
-                { className: "wba-m-tl-main" },
-                h2("span", { className: "wba-n-tl-name" }, name),
-                h2("span", { className: "wba-n-tl-sum" }, summaryText(run)),
-                h2("span", { className: "wba-n-tl-cost" }, runsLib.cost(run))
-              )
-            );
-          }
-          return h2(
-            "li",
-            {
-              key: run.id,
-              className: "wba-n-tl-item",
-              role: "button",
-              tabIndex: 0,
-              onClick: open,
-              onKeyDown: function(e) {
-                if (e.key === "Enter") open();
-              }
-            },
-            h2(
-              "span",
-              { className: "wba-n-tl-top" },
-              h2("span", { className: "wba-n-dot " + status }),
-              h2("span", { className: "wba-n-tl-time" }, shortTime(run.startedAt, ctx.lang)),
-              h2("span", { className: "wba-n-tl-grow" }),
-              h2("span", { className: "wba-n-tl-cost" }, runsLib.cost(run))
-            ),
-            h2("span", { className: "wba-n-tl-name" }, name),
-            h2("span", { className: "wba-n-tl-sum" }, summaryText(run))
-          );
-        })
-      );
-    }
-    function filterRuns(rows, filters) {
-      return (rows || []).filter(function(run) {
-        if (filters.failedOnly && run.status !== "error") return false;
-        if (!filters.failedOnly && filters.status && run.status !== filters.status) return false;
-        if (filters.ruleId && run.ruleId !== filters.ruleId) return false;
-        return true;
-      });
-    }
-    function RunsTab(ctx) {
-      var h2 = ctx.h;
-      var t = ctx.t;
-      var icon = ctx.icon;
-      var rows = filterRuns(ctx.runs.data, ctx.runFilter);
-      var loading = ctx.runs.loading && !(ctx.runs.data || []).length;
-      var active = ctx.runFilter.failedOnly || ctx.runFilter.status || ctx.runFilter.ruleId;
-      return h2(
-        "div",
-        { className: "wba-n-page" },
-        h2(
-          "div",
-          { className: "wba-n-body" },
-          h2(
-            "div",
-            { className: "wba-n-runbar" },
-            h2("button", {
-              type: "button",
-              className: "wba-n-chipbtn" + (ctx.runFilter.failedOnly ? " on" : ""),
-              "aria-pressed": ctx.runFilter.failedOnly ? "true" : "false",
-              onClick: function() {
-                ctx.onRunFilter({ failedOnly: !ctx.runFilter.failedOnly });
-              }
-            }, icon("alert-triangle", 13), t("auto_narrow_failedOnly")),
-            h2("button", {
-              type: "button",
-              className: "wba-n-chipbtn" + (active && !ctx.runFilter.failedOnly ? " on" : ""),
-              onClick: ctx.onRunFilterPanel
-            }, icon("filter", 13), t("auto_narrow_filter"))
-          ),
-          loading ? h2(SP.StatePanel, { h: h2, kind: "skeleton", prefix: "wba", label: t }) : ctx.runs.error ? h2(SP.StatePanel, {
-            h: h2,
-            kind: "error",
-            label: t,
-            title: ctx.runs.error,
-            onRetry: ctx.runs.refresh,
-            retryLabel: t("auto_common_retry")
-          }) : rows.length ? h2(TimelineList, { ctx, rows, twoCol: !!ctx.twoCol }) : h2(SP.StatePanel, {
-            h: h2,
-            kind: "empty",
-            label: t,
-            title: t("runs.empty.title"),
-            description: t("runs.empty.body")
-          }),
-          h2("p", { className: "wba-n-limit" }, t("runs.limitNote"))
-        )
-      );
-    }
-    function shortTime(ts, lang) {
-      if (!ts) return "—";
-      var d = new Date(ts);
-      if (isNaN(d.getTime())) return String(ts);
-      var now = /* @__PURE__ */ new Date();
-      var time = pad2(d.getHours()) + ":" + pad2(d.getMinutes());
-      var day = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-      var that = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
-      if (that === day) return time;
-      return d.getMonth() + 1 + "-" + d.getDate() + " " + time;
-    }
-    function nextText(ts, lang, t) {
-      var d = new Date(ts);
-      if (isNaN(d.getTime())) return t("auto_narrow_next", { when: C.fmtTime(ts, lang) });
-      var now = /* @__PURE__ */ new Date();
-      var time = pad2(d.getHours()) + ":" + pad2(d.getMinutes());
-      var day = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-      var that = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
-      var DAY = 864e5;
-      if (that === day) return t("auto_narrow_todayAt", { time });
-      if (that === day + DAY) return t("auto_narrow_tomorrowAt", { time });
-      return t("auto_narrow_next", { when: shortTime(ts, lang) });
-    }
-    function nextRunTs(rules) {
-      var best = null;
-      (rules || []).forEach(function(rule) {
-        if (!rule.enabled || !rule.nextRunAt) return;
-        var ts = new Date(rule.nextRunAt).getTime();
-        if (isNaN(ts)) return;
-        if (best === null || ts < best) best = ts;
-      });
-      return best;
-    }
-    function pad2(n) {
-      return (n < 10 ? "0" : "") + n;
-    }
-    function summaryText(run) {
-      if (run.error) return run.error;
-      var v = run.result;
-      if (v === void 0 || v === null) return "—";
-      if (typeof v === "string") return v;
-      try {
-        return JSON.stringify(v);
-      } catch (e) {
-        return String(v);
-      }
-    }
-    module2.exports = {
-      NarrowShell,
-      OverviewTab,
-      RunsTab,
-      QCard,
-      nextRunTs,
-      nextText,
-      filterRuns,
-      RulesTab,
-      TimelineList,
-      TAB_KEYS,
-      TAB_TITLES,
-      TAB_ICONS
-    };
-  }
-});
-
-// packages/shell/client/automation/shells/mid.cjs
-var require_mid = __commonJS({
-  "packages/shell/client/automation/shells/mid.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var C = require_common();
-    var SB = require_sticky_bar();
-    var narrow = require_narrow();
-    var upcomingLib = require_upcoming();
-    module2.exports = function MidShell(ctx) {
-      var h2 = ctx.h;
-      var t = ctx.t;
-      var icon = ctx.icon;
-      var body = null;
-      if (ctx.tab === "rules") body = h2(narrow.RulesTab, ctx);
-      else if (ctx.tab === "runs") body = h2(narrow.RunsTab, ctx);
-      else if (ctx.tab === "upcoming") body = h2(upcomingLib, ctx);
-      else body = h2(narrow.OverviewTab, ctx);
-      return h2(
-        "div",
-        { className: "wba-m-shell" },
-        h2(
-          "div",
-          { className: "wb-tabs", role: "tablist" },
-          narrow.TAB_KEYS.map(function(key) {
-            var active = ctx.tab === key;
-            return h2(
-              "button",
-              {
-                key,
-                type: "button",
-                role: "tab",
-                "aria-selected": active,
-                className: "wb-tab" + (active ? " on" : ""),
-                onClick: function() {
-                  ctx.onTab(key);
-                }
-              },
-              h2("span", { className: "wba-inline" }, icon(narrow.TAB_ICONS[key], 13), t(narrow.TAB_TITLES[key]))
-            );
-          })
-        ),
-        ctx.msg ? h2(C.Notice, { h: h2, kind: ctx.msg.kind, text: ctx.msg.text }) : null,
-        body
-      );
-    };
-  }
-});
-
-// packages/shell/client/automation/shells/index.cjs
-var require_shells = __commonJS({
-  "packages/shell/client/automation/shells/index.cjs"(exports2, module2) {
-    "use strict";
-    var NARROW_MAX = 519;
-    var MID_MAX = 759;
-    function judgeTier(width) {
-      var w = Number(width);
-      if (!w || w <= 0 || !isFinite(w)) return "wide";
-      if (w <= NARROW_MAX) return "narrow";
-      if (w <= MID_MAX) return "mid";
-      return "wide";
-    }
-    function shellFor(tier) {
-      if (tier === "narrow") return require_narrow().NarrowShell;
-      if (tier === "mid") return require_mid();
-      return null;
-    }
-    module2.exports = {
-      judgeTier,
-      shellFor
-    };
-  }
-});
-
-// packages/shell/client/automation/stats.cjs
-var require_stats = __commonJS({
-  "packages/shell/client/automation/stats.cjs"(exports2, module2) {
-    "use strict";
-    var C = require_common();
-    var icons = require_common().icons;
-    var DENIED = ["vault.*", "host.automation.*", "audit.*", "*.delete", "*.backup"];
-    function kpiRows(s) {
-      var today = s && s.today || {};
-      return [
-        ["total", "layers", s && s.total || 0, "stats.kpi.total", "stats.kpi.totalHint"],
-        ["enabled", "power", s && s.enabled || 0, "stats.kpi.enabled", "stats.kpi.enabledHint"],
-        ["ok", "check-circle", today.ok || 0, "stats.kpi.ok", "stats.kpi.okHint"],
-        ["error", "alert-triangle", today.error || 0, "stats.kpi.error", "stats.kpi.errorHint"],
-        ["skipped", "skip-forward", today.skipped || 0, "stats.kpi.skipped", "stats.kpi.skippedHint"]
-      ];
-    }
-    function StatsBody(props) {
-      var h2 = props.h;
-      var t = props.t;
-      var icon = props.icon;
-      var s = props.s;
-      return h2(
-        "div",
-        { className: "wba-panel" },
-        h2("div", { className: "wba-cards" }, kpiRows(props.s).map(function(k) {
-          return h2(
-            "div",
-            { key: k[0], className: "wba-card" },
-            h2(
-              "div",
-              { className: "wba-card-top" },
-              h2("span", { className: "wba-card-label" }, t(k[3])),
-              icon ? h2("span", { className: "wba-card-ico" }, icon(k[1], 18)) : null
-            ),
-            h2("div", { className: "wba-card-num" }, String(k[2])),
-            h2("p", { className: "wba-card-hint" }, t(k[4]))
-          );
-        })),
-        h2(
-          "div",
-          { className: "wba-panel" },
-          h2(
-            "div",
-            { className: "wba-panel-h" },
-            h2("p", { className: "wba-panel-title" }, t("stats.origin.title")),
-            h2("span", { className: "wba-hint" }, t("stats.origin.hint"))
-          ),
-          h2(
-            "div",
-            { className: "wba-kv" },
-            h2("b", null, t("stats.origin.user")),
-            h2("span", null, String(s && s.userRules || 0)),
-            h2("b", null, t("stats.origin.builtin")),
-            h2("span", null, String(s && s.builtinRules || 0)),
-            h2("b", null, t("stats.origin.builtinEnabled")),
-            h2("span", null, String(s && s.builtinEnabled || 0)),
-            h2("b", null, t("stats.origin.builtinDisabled")),
-            h2("span", null, String(s && s.builtinDisabled || 0)),
-            h2("b", null, t("stats.origin.stale")),
-            h2("span", null, String(s && s.builtinStale || 0)),
-            h2("b", null, t("stats.origin.uninstalled")),
-            h2("span", null, String(s && s.builtinUninstalled || 0))
-          )
-        ),
-        h2(
-          "div",
-          { className: "wba-panel" },
-          h2(
-            "div",
-            { className: "wba-panel-h" },
-            h2("p", { className: "wba-panel-title" }, t("stats.allowed")),
-            h2("span", { className: "wba-hint" }, t("stats.allowedHint"))
-          ),
-          (props.actions || []).length ? h2("div", { className: "wba-pills" }, (props.actions || []).map(function(a) {
-            return h2("span", { key: a, className: "wba-chip static" }, h2("code", null, a));
-          })) : h2(
-            "div",
-            { className: "wba-empty-inline" },
-            h2("p", { className: "wba-hint" }, t("stats.allowedEmpty"))
-          )
-        ),
-        h2(
-          "div",
-          { className: "wba-panel" },
-          h2(
-            "div",
-            { className: "wba-panel-h" },
-            h2("p", { className: "wba-panel-title" }, t("stats.denied")),
-            h2("span", { className: "wba-hint" }, t("stats.deniedHint"))
-          ),
-          h2("div", { className: "wba-pills" }, (props.denied || DENIED).map(function(a) {
-            return h2("span", { key: a, className: "wba-chip static wba-mono" }, a);
-          }))
-        ),
-        h2(
-          "div",
-          { className: "wba-panel" },
-          h2("p", { className: "wba-panel-title" }, t("stats.triggers")),
-          h2("div", { className: "wba-kv" }, ["interval", "dailyAt", "event", "manual"].map(function(k) {
-            return [h2("b", { key: k + "-k" }, t("trigger." + k)), h2("span", { key: k + "-v" }, t("stats.trigger." + k))];
-          }))
-        )
-      );
-    }
-    module2.exports = function StatsView(props) {
-      var h2 = props.h;
-      var api = props.api;
-      var React = props.React;
-      var lang = props.lang === "en" ? "en" : "zh";
-      var t = props.t;
-      var stats = C.useLoad(React, api, "host.automation.stats", {}, []);
-      var opts = C.useLoad(React, api, "host.automation.actionOptions", {}, []);
-      var s = stats.data || { total: 0, enabled: 0, today: {} };
-      return h2(
-        "div",
-        { className: "wba-wrap" },
-        h2(
-          "div",
-          { className: "wba-head" },
-          h2(
-            "div",
-            null,
-            h2("h2", { className: "wba-title" }, t("stats.title")),
-            h2("p", { className: "wba-sub" }, t("stats.subtitle"))
-          ),
-          h2(
-            "div",
-            { className: "wba-row" },
-            h2(C.Btn, { h: h2, onClick: function() {
-              stats.refresh();
-              opts.refresh();
-            } }, t("common.refresh")),
-            h2(C.Btn, { h: h2, kind: "primary", onClick: function() {
-              if (props.onNavigate) props.onNavigate("rules", { new: true });
-            } }, icons.label("plus", t("common.createShort"), { short: true }))
-          )
-        ),
-        stats.error ? h2(C.Notice, { h: h2, kind: "error", text: stats.error }) : null,
-        s.builtinStale || s.builtinUninstalled ? h2(C.Notice, {
-          h: h2,
-          kind: "warn",
-          text: t("stats.originWarning", { stale: s.builtinStale || 0, uninstalled: s.builtinUninstalled || 0 })
-        }) : null,
-        stats.loading ? h2("div", { className: "wba-cards" }, [0, 1, 2, 3, 4].map(function(i) {
-          return h2("div", { key: i, className: "wba-card" }, h2("div", { className: "wba-skel" }));
-        })) : h2(StatsBody, {
-          h: h2,
-          t,
-          icon: props.icon,
-          s,
-          actions: opts.data && opts.data.actions || [],
-          denied: opts.data && opts.data.denied || DENIED
-        })
-      );
-    };
-    module2.exports.StatsBody = StatsBody;
-    module2.exports.DENIED = DENIED;
   }
 });
 
@@ -30747,140 +37352,6 @@ var require_narrow_rule_editor = __commonJS({
   }
 });
 
-// packages/shell/client/automation/shells/wide.cjs
-var require_wide = __commonJS({
-  "packages/shell/client/automation/shells/wide.cjs"(exports2, module2) {
-    "use strict";
-    var rules = require_rules();
-    var runsLib = require_runs();
-    var statsLib = require_stats();
-    var narrow = require_narrow();
-    var upcomingLib = require_upcoming();
-    module2.exports = function WideShell(props) {
-      var h2 = props.h;
-      var t = props.t;
-      var icon = props.icon;
-      var tab = props.tab;
-      var body = null;
-      if (tab === "rules") {
-        body = h2(rules, {
-          h: h2,
-          api: props.api,
-          React: props.React,
-          lang: props.lang,
-          t,
-          icon,
-          viewParams: props.wantNew ? { new: true } : null
-        });
-      } else if (tab === "runs") {
-        body = h2(runsLib, { h: h2, api: props.api, React: props.React, lang: props.lang, t, icon });
-      } else if (tab === "upcoming") {
-        body = h2(upcomingLib, {
-          h: h2,
-          api: props.api,
-          React: props.React,
-          lang: props.lang,
-          t,
-          icon
-        });
-      } else {
-        body = h2(statsLib, {
-          h: h2,
-          api: props.api,
-          React: props.React,
-          lang: props.lang,
-          t,
-          icon,
-          onNavigate: props.onNavigate
-        });
-      }
-      return h2(
-        "div",
-        { className: "wba-wide" },
-        h2(
-          "div",
-          { className: "wb-tabs", role: "tablist" },
-          narrow.TAB_KEYS.map(function(key) {
-            var active = tab === key;
-            return h2(
-              "button",
-              {
-                key,
-                type: "button",
-                role: "tab",
-                "aria-selected": active,
-                className: "wb-tab" + (active ? " on" : ""),
-                onClick: function() {
-                  props.onTab(key);
-                }
-              },
-              h2("span", { className: "wba-inline" }, icon(narrow.TAB_ICONS[key], 13), t(narrow.TAB_TITLES[key]))
-            );
-          })
-        ),
-        body
-      );
-    };
-  }
-});
-
-// packages/shell/client/chrome/shell-box.cjs
-var require_shell_box = __commonJS({
-  "packages/shell/client/chrome/shell-box.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var NARROW_BAR = 520;
-    function useShellWidth(ref) {
-      var initial = React.useState(function() {
-        return typeof window === "undefined" ? 0 : Math.round(window.innerWidth || 0);
-      });
-      var width = initial[0], setWidth = initial[1];
-      React.useEffect(function() {
-        var observer = null;
-        var timer = null;
-        var tries = 0;
-        function read() {
-          var node = ref && ref.current;
-          var next = 0;
-          if (node && typeof node.getBoundingClientRect === "function") next = Math.round(node.getBoundingClientRect().width || 0);
-          if (!next && typeof window !== "undefined") next = Math.round(window.innerWidth || 0);
-          if (next > 0) setWidth(next);
-        }
-        read();
-        if (typeof ResizeObserver === "function") {
-          observer = new ResizeObserver(read);
-          if (ref && ref.current) observer.observe(ref.current);
-        }
-        if (typeof window !== "undefined" && window.addEventListener) {
-          window.addEventListener("resize", read);
-          window.addEventListener("orientationchange", read);
-          if ((!observer || !ref || !ref.current) && typeof setInterval === "function") {
-            timer = setInterval(function() {
-              tries += 1;
-              if (ref && ref.current || tries > 60) {
-                clearInterval(timer);
-                timer = null;
-                if (observer && ref && ref.current) observer.observe(ref.current);
-                read();
-              }
-            }, 32);
-          }
-        }
-        return function() {
-          if (observer) observer.disconnect();
-          if (timer && typeof clearInterval === "function") clearInterval(timer);
-          if (typeof window !== "undefined" && window.removeEventListener) {
-            window.removeEventListener("resize", read);
-            window.removeEventListener("orientationchange", read);
-          }
-        };
-      }, []);
-      return width;
-    }
-    module2.exports = { useShellWidth, NARROW_BAR };
-  }
-});
-
 // packages/shell/client/pages/automation/automation-page.cjs
 var require_automation_page = __commonJS({
   "packages/shell/client/pages/automation/automation-page.cjs"(exports2, module2) {
@@ -30890,12 +37361,11 @@ var require_automation_page = __commonJS({
     var rulesLib = require_rules();
     var runsLib = require_runs();
     var editorLib = require_rule_editor();
-    var shells = require_shells();
     var panels = require_panels();
     var narrowEditor = require_narrow_rule_editor();
-    var wideShell = require_wide();
-    var widthHook = require_shell_box();
     var PanelHost = require_panel_host();
+    var QuickMenu = require_quick_menu();
+    var HostVariants = require_host_variants();
     var TABS = [
       ["overview", "auto_tab_overview", "activity"],
       ["upcoming", "auto_tab_upcoming", "calendar-clock"],
@@ -30938,12 +37408,18 @@ var require_automation_page = __commonJS({
       var t = C.autoT(props.t);
       var api = C.hostApi(props.api);
       var lang = props.lang === "en" ? "en" : "zh";
-      var ref = React.useRef(null);
-      var width = widthHook.useShellWidth(ref);
-      var tier = shells.judgeTier(width);
+      var resolved = HostVariants.resolveHostVariant("automation", props.display);
+      var variantId = resolved && resolved.id ? resolved.id : "default";
+      var tier = variantId === "narrow" ? "narrow" : variantId === "compact" ? "mid" : "wide";
       var inNarrow = tier !== "wide";
       var tabS = React.useState("overview");
       var tab = tabS[0];
+      var pickedTabS = React.useState(false);
+      React.useEffect(function() {
+        if (pickedTabS[0] || variantId === "default") return;
+        pickedTabS[1](true);
+        if (inNarrow) tabS[1]("rules");
+      }, [variantId]);
       var wantNewS = React.useState(false);
       var msgS = React.useState(null);
       var runningS = React.useState("");
@@ -31131,12 +37607,18 @@ var require_automation_page = __commonJS({
           // 已包装成 call(action,args) 的宿主接口：排期视图自取数据用。
           api,
           lang,
-          viewport: {
-            width: typeof window !== "undefined" ? window.innerWidth || width : width,
-            height: typeof window !== "undefined" ? window.innerHeight || 800 : 800
-          },
+          // 顶栏用：宿主页头（标题 + 说明 + 返回首页）由宽档壳自己画，
+          // 窄/中档壳只借返回回调，标题由壳自己写。
+          hostHead: props.head,
+          onBack: props.onBack,
+          // 面板栈：窄/中档壳把 PanelHost 包在壳外，面板需要同一个 store。
+          panelStore,
+          // 只给弹层定位用（QuickMenu.positionOf），不参与任何形态判断；
+          // 读窗口这件事留在共享弹层里，宿主壳自己不读 window（audit-display-variants 会拦）。
+          viewport: QuickMenu.defaultViewport() || {},
           tier,
           twoCol: tier === "mid",
+          variant: variantId,
           tab,
           onTab,
           onNavigate,
@@ -31227,30 +37709,12 @@ var require_automation_page = __commonJS({
       var ctx = getCtx();
       var editorPanel = panelStore.find("rule-editor");
       if (editorPanel) editorPanel.ctx = ctx;
-      var Shell = inNarrow ? shells.shellFor(tier) : null;
-      var body = Shell ? h2(Shell, ctx) : h2(wideShell, {
+      return h2(HostVariants.PageHost, {
         h: h2,
-        React,
-        api,
-        lang,
-        t,
-        icon: icons.icon,
-        tab,
-        onTab,
-        onNavigate,
-        wantNew: wantNewS[0]
+        pageId: "automation",
+        display: props.display,
+        props: Object.assign({}, ctx, { wantNew: wantNewS[0] })
       });
-      var shellEl = h2(
-        "div",
-        { key: "shell", className: "wb-auto" },
-        props.head(t("auto_page_title"), t("auto_page_desc")),
-        body
-      );
-      return h2(
-        "div",
-        { className: "wb-root", ref },
-        inNarrow ? h2(PanelHost.PanelHost, { h: h2, React, store: panelStore }, [shellEl]) : shellEl
-      );
     };
     function templates(t) {
       return Object.keys(editorLib.examplesOf(t)).map(function(name) {
@@ -31524,580 +37988,60 @@ var require_view_menu = __commonJS({
   }
 });
 
-// packages/shell/client/conversation/catalog-groups.cjs
-var require_catalog_groups = __commonJS({
-  "packages/shell/client/conversation/catalog-groups.cjs"(exports2, module2) {
-    "use strict";
-    function dedupe(list) {
-      var out = [];
-      (list || []).forEach(function(raw) {
-        var name = String(raw || "").trim();
-        if (name && out.indexOf(name) < 0) out.push(name);
-      });
-      return out;
-    }
-    function domainKey(role) {
-      if (!role) return "";
-      if (role.source === "user") return "user";
-      var raw = String(role.domain || role.id || "");
-      return raw.replace(/^wb-addon-/, "").split(/[\/.]/)[0];
-    }
-    function filterRoles(rows, filter) {
-      var q = String(filter && filter.q || "").trim().toLowerCase();
-      var source = filter && filter.source || "";
-      var domain = filter && filter.domain || "";
-      return (rows || []).filter(function(role) {
-        if (source && role.source !== source) return false;
-        if (domain && domainKey(role) !== domain) return false;
-        if (!q) return true;
-        var text = [role.name, role.description, role.instructions, role.id].join(" ").toLowerCase();
-        return text.indexOf(q) >= 0;
-      });
-    }
-    function domainsOf(rows) {
-      var seen = [];
-      (rows || []).forEach(function(role) {
-        var key = domainKey(role);
-        if (key && seen.indexOf(key) < 0) seen.push(key);
-      });
-      return seen.sort();
-    }
-    module2.exports = {
-      domainKey,
-      dedupe,
-      filterRoles,
-      domainsOf
-    };
-  }
-});
-
-// packages/shell/client/conversation/catalog-editor.cjs
-var require_catalog_editor = __commonJS({
-  "packages/shell/client/conversation/catalog-editor.cjs"(exports2, module2) {
+// packages/shell/client/chrome/shell-box.cjs
+var require_shell_box = __commonJS({
+  "packages/shell/client/chrome/shell-box.cjs"(exports2, module2) {
     "use strict";
     var React = require("react");
-    var h2 = React.createElement;
-    var common2 = require_client_common()("wbr");
-    var Field = common2.Field;
-    var Icon2 = require_icons2().Icon;
-    var Button = require_button()({ prefix: "wbr", Icon: Icon2 });
-    var Body = require_markdown().createBody(React);
-    var Steps = require_stepper().Steps;
-    var LOCALE2 = require_locale2();
-    function translator(lang) {
-      var dict = LOCALE2[lang] || LOCALE2.zh;
-      return function(key, values) {
-        var text = dict[key] || LOCALE2.zh[key] || key;
-        return values ? String(text).replace(/\{(\w+)\}/g, function(all, name) {
-          return name in values ? String(values[name]) : all;
-        }) : text;
-      };
-    }
-    function firstFailing(draft) {
-      if (!String(draft.name || "").trim()) return 0;
-      if (!String(draft.instructions || "").trim()) return 1;
-      return -1;
-    }
-    function Editor(props) {
-      var draft = props.draft;
-      var t = translator(props.lang);
-      var set = function(patch) {
-        props.setDraft(Object.assign({}, draft, patch));
-      };
-      var stepState = React.useState(0), step = stepState[0], setStep = stepState[1];
-      var visitedState = React.useState(0), maxVisited = visitedState[0], setMaxVisited = visitedState[1];
-      var invalidState = React.useState({}), invalid = invalidState[0], setInvalid = invalidState[1];
-      var statusState = React.useState(""), status = statusState[0], setStatus = statusState[1];
-      var tabState = React.useState("edit"), view = tabState[0], setView = tabState[1];
-      var nameRef = React.useRef(null), instructionsRef = React.useRef(null), saveRef = React.useRef(null);
-      var busy = !!props.busy;
-      React.useEffect(function() {
-        var node = step === 0 ? nameRef.current : instructionsRef.current || saveRef.current;
-        if (node && node.focus) node.focus();
-      }, [step]);
-      function mark(index, bad) {
-        var next2 = Object.assign({}, invalid);
-        if (bad) next2[index] = true;
-        else delete next2[index];
-        setInvalid(next2);
-      }
-      function goBack() {
-        setStatus("");
-        setStep(Math.max(0, step - 1));
-      }
-      function blockedText(index) {
-        return index === 0 ? t("role_name_required") : t("role_instructions_required");
-      }
-      function next() {
-        var blocked = firstFailing(draft);
-        if (blocked >= 0 && blocked <= step) {
-          mark(blocked, true);
-          setStatus(blockedText(blocked));
-          setStep(blocked);
-          return;
-        }
-        mark(step, false);
-        setStatus("");
-        var to = Math.min(1, step + 1);
-        setStep(to);
-        setMaxVisited(Math.max(maxVisited, to));
-      }
-      function goTo(index) {
-        if (index <= maxVisited) {
-          setStatus("");
-          setStep(index);
-        }
-      }
-      function submit() {
-        var blocked = firstFailing(draft);
-        if (blocked >= 0) {
-          mark(blocked, true);
-          setStatus(blockedText(blocked));
-          setStep(blocked);
-          return;
-        }
-        props.onSave();
-      }
-      function basicPane() {
-        return h2(
-          "div",
-          { className: "wbr-step-pane" },
-          h2(
-            Field,
-            { h: h2, label: t("role_name") },
-            h2("input", {
-              ref: nameRef,
-              name: "name",
-              className: "wbr-input",
-              value: draft.name || "",
-              onChange: function(e) {
-                mark(0, false);
-                set({ name: e.target.value });
-              }
-            })
-          ),
-          invalid[0] ? h2("p", { className: "wbr-field-error", role: "alert" }, t("role_name_required")) : null,
-          h2(
-            Field,
-            { h: h2, label: t("role_description") },
-            h2("input", {
-              name: "description",
-              className: "wbr-input",
-              value: draft.description || "",
-              onChange: function(e) {
-                set({ description: e.target.value });
-              }
-            })
-          )
-        );
-      }
-      function instructionsPane() {
-        var text = String(draft.instructions || "");
-        return h2(
-          "div",
-          { className: "wbr-step-pane" },
-          h2(
-            "section",
-            { className: "wbr-instructions" },
-            h2(
-              "div",
-              { className: "wbr-instructions-head" },
-              h2("strong", null, t("role_instructions")),
-              h2("span", { className: "wbr-count" }, t("role_chars", { n: text.trim().length })),
-              h2(
-                "div",
-                { className: "wbr-tabs", role: "tablist" },
-                h2("button", {
-                  type: "button",
-                  role: "tab",
-                  className: "wbr-tab",
-                  "aria-selected": view === "edit",
-                  onClick: function() {
-                    setView("edit");
-                  }
-                }, h2(Icon2, { name: "pencil", size: 13 }), h2("span", null, t("role_edit"))),
-                h2("button", {
-                  type: "button",
-                  role: "tab",
-                  className: "wbr-tab",
-                  "aria-selected": view === "preview",
-                  onClick: function() {
-                    setView("preview");
-                  }
-                }, h2(Icon2, { name: "eye", size: 13 }), h2("span", null, t("role_preview")))
-              )
-            ),
-            view === "edit" ? h2("textarea", {
-              ref: instructionsRef,
-              name: "instructions",
-              className: "wbr-input",
-              rows: 14,
-              value: draft.instructions || "",
-              onChange: function(e) {
-                mark(1, false);
-                set({ instructions: e.target.value });
-              }
-            }) : h2(
-              "div",
-              { className: "wbr-preview" },
-              text.trim() ? h2(Body, { text, mode: "markdown" }) : h2("em", null, t("role_preview_empty"))
-            )
-          ),
-          h2("p", { className: "wbr-instructions-hint" }, t("role_instructions_hint")),
-          invalid[1] ? h2("p", { className: "wbr-field-error", role: "alert" }, t("role_instructions_required")) : null
-        );
-      }
-      var panes = [basicPane, instructionsPane];
-      var labels = ["role_step_basic", "role_step_instructions"];
-      var steps = labels.map(function(key) {
-        return { key, label: t(key) };
+    var NARROW_BAR = 520;
+    function useShellWidth(ref) {
+      var initial = React.useState(function() {
+        return typeof window === "undefined" ? 0 : Math.round(window.innerWidth || 0);
       });
-      return h2(
-        "section",
-        { className: "wb-card wbr-editor" },
-        h2(
-          "div",
-          { className: "wbr-editor-head" },
-          h2("strong", null, t(draft.mode === "create" ? "role_wizard_new" : "role_wizard_edit")),
-          draft.id ? h2("code", null, draft.id) : null
-        ),
-        h2(Steps, {
-          h: h2,
-          steps,
-          current: step,
-          maxVisited,
-          invalid,
-          disabled: busy,
-          label: t("role_step_label"),
-          onJump: goTo,
-          className: "wbr-steps"
-        }),
-        // 正文区吃满卡片剩余高度：指令框随窗口长高，内容超长时只在这一层滚动，底部按钮始终可见。
-        h2(
-          "div",
-          { className: "wbr-editor-body" },
-          panes[step](),
-          status ? h2("p", { className: "wbr-step-status", role: "alert" }, status) : null
-        ),
-        h2(
-          "div",
-          { className: "wbr-wizard-foot" },
-          h2(Button, { icon: "x", onClick: props.onCancel, disabled: busy }, t("role_cancel")),
-          h2(
-            "div",
-            { className: "wbr-wizard-nav" },
-            step > 0 ? h2(Button, { icon: "arrow-left", onClick: goBack, disabled: busy }, t("role_back")) : null,
-            step < 1 ? h2(Button, { icon: "arrow-right", onClick: next, disabled: busy }, t("role_next_step")) : h2(Button, { icon: "check", ref: saveRef, onClick: submit, disabled: busy }, t("role_save"))
-          )
-        )
-      );
-    }
-    module2.exports = Editor;
-    module2.exports.firstFailing = firstFailing;
-  }
-});
-
-// packages/shell/client/conversation/catalog.cjs
-var require_catalog = __commonJS({
-  "packages/shell/client/conversation/catalog.cjs"(exports2, module2) {
-    "use strict";
-    var DS = require_dropdown_select();
-    var React = require("react");
-    var h2 = React.createElement;
-    var common2 = require_client_common()("wbr");
-    var Notice = common2.Notice;
-    var Empty = common2.Empty;
-    var Pill = common2.Pill;
-    var unwrap = common2.unwrap;
-    var bodyCopy = require_body_copy();
-    var BodyMode = require_body_toggle()(React);
-    var createBody = require_markdown().createBody;
-    var Icon2 = require_icons2().Icon;
-    var Button = require_button()({ prefix: "wbr", Icon: Icon2 });
-    var groups = require_catalog_groups();
-    var Editor = require_catalog_editor();
-    var Body = createBody(React);
-    var endpoint = "/role-catalog";
-    function catalogRows(response) {
-      var value = unwrap(response);
-      if (!Array.isArray(value && value.roles)) throw new Error("Invalid role catalog");
-      return value.roles;
-    }
-    function blankDraft() {
-      return { mode: "create", id: "", name: "", description: "", instructions: "", actions: [] };
-    }
-    function draftOf(role) {
-      return {
-        mode: "update",
-        id: role.id,
-        name: role.name || "",
-        description: role.description || "",
-        instructions: role.instructions || "",
-        actions: (role.actions || []).slice()
-      };
-    }
-    function payloadOf(draft) {
-      return {
-        op: draft.mode,
-        ...draft.id ? { id: draft.id } : {},
-        name: String(draft.name || "").trim(),
-        description: String(draft.description || "").trim(),
-        instructions: String(draft.instructions || "").trim(),
-        actions: groups.dedupe(draft.actions || [])
-      };
-    }
-    function RoleCatalog(props) {
-      var lang = props.lang === "en";
-      var tr = function(zh, en) {
-        return lang ? en : zh;
-      };
-      var rowsState = React.useState(null), rows = rowsState[0], setRows = rowsState[1];
-      var errorState = React.useState(""), error = errorState[0], setError = errorState[1];
-      var filterState = React.useState({ q: "", source: "", domain: "" }), filter = filterState[0], setFilter = filterState[1];
-      var selectState = React.useState(""), selected = selectState[0], setSelected = selectState[1];
-      var draftState = React.useState(null), draft = draftState[0], setDraft = draftState[1];
-      var deleteState = React.useState(""), pendingDelete = deleteState[0], setDelete = deleteState[1];
-      var busyState = React.useState(false), busy = busyState[0], setBusy = busyState[1];
-      var modeState = React.useState("markdown"), mode = modeState[0], setMode = modeState[1];
-      var lock = React.useRef(false), sequence = React.useRef(0);
-      async function refresh() {
-        var req = ++sequence.current;
-        try {
-          var next = catalogRows(await props.api.get(endpoint));
-          if (req !== sequence.current) return;
-          setRows(next);
-          setError("");
-        } catch (e) {
-          if (req === sequence.current) setError(e.message);
-        }
-      }
+      var width = initial[0], setWidth = initial[1];
       React.useEffect(function() {
-        refresh();
-        var stream2 = new EventSource(require_api_base().API_BASE + "/events");
-        var events = ["role-catalog", "domains-changed", "open"];
-        events.forEach(function(event) {
-          stream2.addEventListener(event, refresh);
-        });
+        var observer = null;
+        var timer = null;
+        var tries = 0;
+        function read() {
+          var node = ref && ref.current;
+          var next = 0;
+          if (node && typeof node.getBoundingClientRect === "function") next = Math.round(node.getBoundingClientRect().width || 0);
+          if (!next && typeof window !== "undefined") next = Math.round(window.innerWidth || 0);
+          if (next > 0) setWidth(next);
+        }
+        read();
+        if (typeof ResizeObserver === "function") {
+          observer = new ResizeObserver(read);
+          if (ref && ref.current) observer.observe(ref.current);
+        }
+        if (typeof window !== "undefined" && window.addEventListener) {
+          window.addEventListener("resize", read);
+          window.addEventListener("orientationchange", read);
+          if ((!observer || !ref || !ref.current) && typeof setInterval === "function") {
+            timer = setInterval(function() {
+              tries += 1;
+              if (ref && ref.current || tries > 60) {
+                clearInterval(timer);
+                timer = null;
+                if (observer && ref && ref.current) observer.observe(ref.current);
+                read();
+              }
+            }, 32);
+          }
+        }
         return function() {
-          ++sequence.current;
-          stream2.close();
+          if (observer) observer.disconnect();
+          if (timer && typeof clearInterval === "function") clearInterval(timer);
+          if (typeof window !== "undefined" && window.removeEventListener) {
+            window.removeEventListener("resize", read);
+            window.removeEventListener("orientationchange", read);
+          }
         };
       }, []);
-      async function mutate(payload) {
-        if (lock.current) return;
-        lock.current = true;
-        setBusy(true);
-        setError("");
-        try {
-          var next = catalogRows(await props.api.post(endpoint, payload));
-          ++sequence.current;
-          setRows(next);
-          setDraft(null);
-          setDelete("");
-        } catch (e) {
-          setError(e.message);
-        } finally {
-          lock.current = false;
-          setBusy(false);
-        }
-      }
-      function submit() {
-        mutate(payloadOf(draft));
-      }
-      var filtered = groups.filterRoles(rows || [], filter);
-      var current = (rows || []).filter(function(role) {
-        return role.id === selected;
-      })[0] || null;
-      function toolbar() {
-        return h2(
-          "div",
-          { className: "wbr-toolbar" },
-          h2("input", {
-            name: "search",
-            className: "wbr-input wbr-search",
-            value: filter.q,
-            placeholder: tr("搜索名称、简介或指令", "Search name, description or instructions"),
-            "aria-label": tr("搜索角色", "Search roles"),
-            onChange: function(e) {
-              setFilter(Object.assign({}, filter, { q: e.target.value }));
-            }
-          }),
-          h2(
-            DS.Select,
-            {
-              name: "source",
-              className: "wbr-input wbr-filter",
-              value: filter.source,
-              "aria-label": tr("按来源筛选", "Filter by source"),
-              onChange: function(e) {
-                setFilter(Object.assign({}, filter, { source: e.target.value }));
-              }
-            },
-            h2("option", { value: "" }, tr("全部来源", "All sources")),
-            h2("option", { value: "plugin" }, tr("插件角色", "Plugin roles")),
-            h2("option", { value: "user" }, tr("自定义角色", "Custom roles"))
-          ),
-          h2(
-            DS.Select,
-            {
-              name: "domain",
-              className: "wbr-input wbr-filter",
-              value: filter.domain,
-              "aria-label": tr("按域筛选", "Filter by domain"),
-              onChange: function(e) {
-                setFilter(Object.assign({}, filter, { domain: e.target.value }));
-              }
-            },
-            h2("option", { value: "" }, tr("全部域", "All domains")),
-            groups.domainsOf(rows || []).map(function(domain) {
-              return h2("option", { key: domain, value: domain }, domain);
-            })
-          ),
-          h2(Button, {
-            icon: "plus",
-            kind: "primary",
-            onClick: function() {
-              setDraft(blankDraft());
-              setDelete("");
-            },
-            disabled: !!draft
-          }, tr("新建角色", "New role"))
-        );
-      }
-      function badge(role) {
-        return h2(
-          Pill,
-          { h: h2, kind: role.source === "user" ? "info" : "" },
-          role.source === "user" ? tr("自定义", "Custom") : tr("插件", "Plugin")
-        );
-      }
-      function row(role) {
-        return h2(
-          "button",
-          {
-            key: role.id,
-            type: "button",
-            role: "listitem",
-            className: "wbr-item",
-            "aria-pressed": role.id === selected,
-            onClick: function() {
-              setSelected(role.id);
-              setDraft(null);
-              setDelete("");
-            }
-          },
-          h2(
-            "span",
-            { className: "wbr-item-glyph" },
-            h2(Icon2, { name: role.source === "user" ? "user" : "bot", size: 14 })
-          ),
-          h2(
-            "span",
-            { className: "wbr-item-body" },
-            h2("span", { className: "wbr-item-name" }, role.name),
-            h2(
-              "span",
-              { className: "wbr-item-meta" },
-              badge(role),
-              h2("code", { className: "wbr-item-id", title: role.id }, role.id),
-              h2("span", { className: "wbr-item-ver" }, "v" + role.version)
-            )
-          )
-        );
-      }
-      function list() {
-        if (rows === null) return h2("div", { className: "wbr-list-note" }, h2(Notice, { h: h2, text: tr("正在读取角色…", "Loading roles…") }));
-        if (!rows.length) return h2("div", { className: "wbr-list-note" }, h2(Empty, { h: h2, text: tr("暂无角色", "No roles") }));
-        if (!filtered.length) return h2("div", { className: "wbr-list-note" }, h2(Empty, { h: h2, text: tr("没有匹配的角色，试试清空筛选", "No role matches these filters") }));
-        return h2("div", { className: "wbr-items", role: "list" }, filtered.map(row));
-      }
-      function detail() {
-        if (!current) {
-          return h2(
-            "article",
-            { className: "wbr-panel wbr-detail is-empty" },
-            h2(Empty, { h: h2, text: tr("从左侧选择一个角色查看详情", "Pick a role on the left") })
-          );
-        }
-        var editable = current.source === "user";
-        return h2(
-          "article",
-          { className: "wbr-panel wbr-detail" },
-          h2(
-            "header",
-            { className: "wbr-detail-head" },
-            h2(
-              "div",
-              { className: "wbr-detail-title" },
-              h2("h3", { className: "wbr-detail-name" }, current.name),
-              badge(current)
-            ),
-            h2(
-              "div",
-              { className: "wbr-detail-meta" },
-              h2("code", { className: "wbr-detail-id", title: current.id }, current.id),
-              h2("span", { className: "wbr-chip" }, "v" + current.version),
-              h2("span", { className: "wbr-chip" }, current.domain || "user")
-            )
-          ),
-          current.description ? h2("p", { className: "wbr-detail-desc" }, current.description) : null,
-          h2(
-            "section",
-            { className: "wbr-section" },
-            h2(
-              "div",
-              { className: "wbr-section-head" },
-              h2("span", { className: "wbr-section-label" }, tr("角色指令", "Role instructions")),
-              h2(BodyMode, { mode, onChange: setMode, label: tr("角色指令", "Role instructions"), t: bodyCopy[lang ? "en" : "zh"], Icon: Icon2 })
-            ),
-            mode === "text" ? h2("div", { className: "wb-body-text wbr-section-body" }, current.instructions) : h2("div", { className: "wbr-section-body" }, h2(Body, { text: current.instructions, mode }))
-          ),
-          h2(
-            "footer",
-            { className: "wbr-detail-foot" },
-            h2(Button, { icon: "copy", onClick: function() {
-              mutate({ op: "copy", id: current.id });
-            }, disabled: busy || !!draft }, tr("复制为新角色", "Duplicate as a new role")),
-            editable ? h2(Button, { icon: "pencil", onClick: function() {
-              setDraft(draftOf(current));
-            }, disabled: busy || !!draft }, tr("编辑", "Edit")) : null,
-            editable ? h2(Button, { icon: "trash-2", kind: "danger", onClick: function() {
-              setDelete(current.id);
-            }, disabled: busy || !!draft }, tr("删除", "Delete")) : null
-          ),
-          pendingDelete === current.id ? h2(
-            "div",
-            { className: "wbr-danger-box", role: "group" },
-            h2("span", null, tr("删除后无法恢复，确定删除此角色？", "This cannot be undone. Delete this role?")),
-            h2(Button, { icon: "trash-2", kind: "danger", onClick: function() {
-              mutate({ op: "delete", id: current.id });
-            }, disabled: busy }, tr("确认删除", "Confirm deletion")),
-            h2(Button, { icon: "x", onClick: function() {
-              setDelete("");
-            }, disabled: busy }, tr("取消", "Cancel"))
-          ) : null
-        );
-      }
-      return h2("div", { className: "wb-root wbr-page" }, h2(
-        "div",
-        { className: "wb-inner wb-wide wb-stack" },
-        props.head(tr("角色管理", "Role management"), tr("按来源与域查看角色：指令可读、可编辑，动作由指令约定而不做限制", "Browse roles by source and domain; instructions are readable and editable, actions are described by the instructions rather than restricted")),
-        toolbar(),
-        error ? h2("div", { role: "alert" }, h2(Notice, { h: h2, kind: "error", text: error }), h2(Button, { icon: "refresh-cw", onClick: refresh }, tr("重新加载", "Reload"))) : null,
-        draft ? h2(Editor, {
-          h: h2,
-          lang: props.lang,
-          draft,
-          setDraft,
-          busy,
-          onSave: submit,
-          onCancel: function() {
-            setDraft(null);
-          }
-        }) : h2("div", { className: "wbr-split wb-fill" }, h2("section", { className: "wbr-panel wbr-list" }, list()), detail())
-      ));
+      return width;
     }
-    module2.exports = RoleCatalog;
+    module2.exports = { useShellWidth, NARROW_BAR };
   }
 });
 
@@ -33075,2825 +39019,33 @@ var require_queue_host = __commonJS({
   }
 });
 
-// packages/shell/client/pages/resources/styles.cjs
-var require_styles4 = __commonJS({
-  "packages/shell/client/pages/resources/styles.cjs"(exports2, module2) {
-    "use strict";
-    var SW = require_switch();
-    var NF = require_number_field();
-    var DS = require_dropdown_select();
-    var CSS2 = [
-      // 页面骨架：宿主已给出 .wb-inner.wb-view 这一层，页面只负责纵向排布与滚动槽。
-      // .wb-root 负责底色与 --wb-* token；页面只改内边距与滚动槽（列表/网格自己滚，整页不滚）。
-      ".wbrs-page{display:flex;flex-direction:column;gap:12px;height:100%;min-height:0;padding:16px 20px;overflow:hidden;box-sizing:border-box}",
-      "@media (max-width:760px){.wbrs-page{padding:12px}}",
-      ".wbrs-main{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}",
-      // 工具栏与面包屑
-      ".wbrs-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}",
-      ".wbrs-icon-btn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border:1px solid var(--wb-line);border-radius:8px;background:transparent;color:inherit;cursor:pointer;opacity:.85}",
-      ".wbrs-icon-btn:hover{opacity:1;background:color-mix(in oklab,currentColor 6%,transparent)}",
-      ".wbrs-icon-btn:disabled{opacity:.35;cursor:default;background:transparent}",
-      ".wbrs-crumbs{display:flex;align-items:center;gap:1px;min-width:0;overflow-x:auto;scrollbar-width:none;font-size:12.5px}",
-      ".wbrs-crumb{border:0;background:transparent;color:inherit;padding:4px 6px;border-radius:6px;cursor:pointer;font:inherit;font-size:12.5px;opacity:.72;white-space:nowrap}",
-      ".wbrs-crumb:hover{background:color-mix(in oklab,currentColor 7%,transparent);opacity:1}",
-      ".wbrs-crumb.is-cur{opacity:1;font-weight:600;cursor:default;background:transparent}",
-      ".wbrs-sep{opacity:.35;padding:0 1px}",
-      ".wbrs-search{flex:1 1 200px;min-width:130px;max-width:340px}",
-      ".wbrs-seg{display:inline-flex;border:1px solid var(--wb-line);border-radius:8px;overflow:hidden}",
-      ".wbrs-seg button{display:inline-flex;align-items:center;gap:4px;border:0;background:transparent;color:inherit;padding:6px 9px;font-size:12px;cursor:pointer;opacity:.62}",
-      ".wbrs-seg button:hover{opacity:.85}",
-      ".wbrs-seg button.on{opacity:1;background:color-mix(in oklab,var(--wb-accent,#11a89b) 14%,transparent)}",
-      ".wbrs-grow{flex:1 1 auto}",
-      // 列表视图：表头吸顶、行 hover/选中、窄档收列
-      ".wbrs-list{flex:1;min-height:0;overflow:auto;border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-surface)}",
-      ".wbrs-row-head,.wbrs-row{display:grid;grid-template-columns:minmax(0,1fr) 88px 92px 148px;align-items:center;gap:10px;padding:7px 12px;font-size:13px}",
-      ".wbrs-row-head{position:sticky;top:0;z-index:1;font-size:11.5px;font-weight:600;opacity:.62;background:var(--wb-card,var(--wb-surface));border-bottom:1px solid var(--wb-line)}",
-      ".wbrs-sort{border:0;background:transparent;color:inherit;font:inherit;font-size:11.5px;font-weight:600;cursor:pointer;text-align:left;padding:0;opacity:.8}",
-      ".wbrs-sort:hover{opacity:1}",
-      ".wbrs-sort.sorted{opacity:1;text-decoration:underline;text-underline-offset:3px}",
-      ".wbrs-row{border-bottom:1px solid var(--wb-line);cursor:default;user-select:none}",
-      ".wbrs-row:last-child{border-bottom:0}",
-      ".wbrs-row:hover{background:color-mix(in oklab,currentColor 5%,transparent)}",
-      ".wbrs-row.sel{background:color-mix(in oklab,var(--wb-accent,#11a89b) 13%,transparent)}",
-      ".wbrs-row:focus-visible{outline:2px solid var(--wb-accent,#11a89b);outline-offset:-2px}",
-      ".wbrs-name{display:flex;align-items:center;gap:8px;min-width:0}",
-      ".wbrs-ico{display:inline-flex;flex:none;opacity:.7}",
-      ".wbrs-ico.dir{opacity:.92}",
-      ".wbrs-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      ".wbrs-sub{font-size:11px;opacity:.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      ".wbrs-dim{font-size:12px;opacity:.62;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
-      // 网格视图
-      ".wbrs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;padding:12px;align-content:start;flex:1;min-height:0;overflow:auto}",
-      ".wbrs-tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 10px;border:1px solid transparent;border-radius:10px;background:transparent;color:inherit;font:inherit;cursor:default;text-align:center;min-width:0}",
-      ".wbrs-tile:hover{background:color-mix(in oklab,currentColor 5%,transparent)}",
-      ".wbrs-tile.sel{background:color-mix(in oklab,var(--wb-accent,#11a89b) 13%,transparent);border-color:color-mix(in oklab,var(--wb-accent,#11a89b) 55%,transparent)}",
-      ".wbrs-tile-name{font-size:12.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      ".wbrs-tile-meta{font-size:11px;opacity:.55}",
-      // 空态与底部状态条
-      ".wbrs-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:56px 16px;text-align:center;flex:1;justify-content:center;min-height:0}",
-      ".wbrs-empty strong{font-size:15px;font-weight:600}",
-      ".wbrs-empty p{margin:0;font-size:12.5px;opacity:.6;max-width:46ch;line-height:1.6}",
-      ".wbrs-status{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;opacity:.72;padding:0 2px}",
-      // 选择模式：工具栏开关、行/磁贴复选框、底部批量条
-      ".wbrs-sel-toggle{display:inline-flex;align-items:center;gap:5px}",
-      ".wbrs-check{flex:none;width:15px;height:15px;margin:0;accent-color:var(--wb-accent,#11a89b);cursor:pointer}",
-      ".wbrs-tile .wbrs-check{position:absolute;top:8px;left:8px}",
-      ".wbrs-selbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 10px;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-card,var(--wb-surface));font-size:12.5px}",
-      // 「打开方式」对话框
-      ".wbrs-open-list{display:flex;flex-direction:column;gap:6px}",
-      ".wbrs-open-item{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:1px solid var(--wb-line);border-radius:9px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}",
-      ".wbrs-open-item:hover{background:color-mix(in oklab,currentColor 5%,transparent)}",
-      ".wbrs-open-item.on{border-color:color-mix(in oklab,var(--wb-accent,#11a89b) 55%,transparent);background:color-mix(in oklab,var(--wb-accent,#11a89b) 10%,transparent)}",
-      ".wbrs-open-item:disabled{opacity:.55;cursor:default}",
-      ".wbrs-open-radio{flex:none;box-sizing:border-box;width:14px;height:14px;border-radius:50%;border:1px solid var(--wb-line);display:inline-flex;align-items:center;justify-content:center}",
-      ".wbrs-open-item.on .wbrs-open-radio{border-color:var(--wb-accent,#11a89b)}",
-      ".wbrs-open-item.on .wbrs-open-radio::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--wb-accent,#11a89b)}",
-      ".wbrs-open-text{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}",
-      ".wbrs-open-text strong{font-size:13px;font-weight:600}",
-      ".wbrs-open-hint{font-size:11.5px;opacity:.58;line-height:1.5}",
-      ".wbrs-check-row{display:flex;align-items:center;gap:7px;font-size:12.5px;cursor:pointer}",
-      // 右键菜单
-      ".wbrs-menu{position:fixed;z-index:80;min-width:180px;padding:4px;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-card,var(--wb-surface));box-shadow:0 12px 30px color-mix(in oklab,currentColor 16%,transparent)}",
-      ".wbrs-menu-item{display:flex;width:100%;align-items:center;gap:8px;border:0;background:transparent;color:inherit;font:inherit;font-size:12.5px;padding:7px 10px;border-radius:6px;cursor:pointer;text-align:left}",
-      ".wbrs-menu-item:hover{background:color-mix(in oklab,currentColor 8%,transparent)}",
-      ".wbrs-menu-item.danger{color:var(--wb-danger,#e5484d)}",
-      ".wbrs-menu-sep{height:1px;background:var(--wb-line);margin:4px 2px}",
-      ".wbrs-menu-hint{padding:6px 10px;font-size:11.5px;opacity:.55}",
-      // 浮层（共享 overlay.cjs 只给行为，外观在这里）
-      // 遮罩与对话框对齐 packages/addons/lib/staged-dialog.cjs 的观感：muted 半透明 + 模糊，
-      // 对话框自身再用 layer-1 底色压一层，避免主题壁纸透上来发灰。
-      ".wbrs-mask{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:24px;background:color-mix(in oklab,var(--wb-muted,var(--wb-border,currentColor)) 58%,transparent);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}",
-      "@media (max-width:640px){.wbrs-mask{padding:0}}",
-      ".wbrs-dialog{width:min(92vw,440px);max-height:min(92vh,760px);display:flex;flex-direction:column;border:1px solid var(--wb-line);border-radius:12px;background-color:var(--dsw-alias-bg-layer-1,var(--dsw-alias-bg-layer-2,var(--wb-card,transparent)));background-image:linear-gradient(var(--wb-card,transparent),var(--wb-card,transparent));backdrop-filter:blur(12px) saturate(1.04);-webkit-backdrop-filter:blur(12px) saturate(1.04);box-shadow:0 24px 64px color-mix(in oklab,currentColor 18%,transparent),0 2px 8px color-mix(in oklab,currentColor 8%,transparent);overflow:hidden}",
-      ".wbrs-dialog.is-wide{width:min(94vw,720px)}",
-      "@media (max-width:640px){.wbrs-dialog,.wbrs-dialog.is-wide{width:100vw;max-height:100%;height:100%;border-radius:0}}",
-      ".wbrs-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 10px;border-bottom:1px solid var(--wb-line)}",
-      ".wbrs-dialog-title{font-size:14px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      ".wbrs-close{border:0;background:transparent;color:inherit;font-size:18px;line-height:1;padding:2px 4px;border-radius:6px;cursor:pointer;opacity:.65}",
-      ".wbrs-close:hover{opacity:1;background:color-mix(in oklab,currentColor 8%,transparent)}",
-      ".wbrs-dialog-body{display:flex;flex-direction:column;gap:10px;padding:14px;overflow:auto;min-height:0;font-size:13px}",
-      ".wbrs-dialog-foot{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;padding:10px 16px;border-top:1px solid var(--wb-line)}",
-      "@media (max-width:640px){.wbrs-dialog-body{padding:12px}.wbrs-dialog-foot{padding:8px 12px}}",
-      // 表单与说明
-      ".wbrs-field{display:flex;flex-direction:column;gap:4px;min-width:0}",
-      ".wbrs-field-label{font-size:11.5px;opacity:.68}",
-      ".wbrs-field-hint{font-size:11px;opacity:.5;line-height:1.5}",
-      ".wbrs-field .wb-input,.wbrs-field input.wb-input{width:100%}",
-      ".wbrs-inline{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}",
-      ".wbrs-stack{display:flex;flex-direction:column;gap:10px;min-width:0}",
-      ".wbrs-path{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--wb-line);border-radius:8px;background:color-mix(in oklab,currentColor 3%,transparent);font-size:12px}",
-      ".wbrs-path code{font-size:12px;overflow-wrap:anywhere;min-width:0}",
-      ".wbrs-quiet{font-size:12px;opacity:.55;line-height:1.6;margin:0}",
-      ".wbrs-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px}",
-      // 回收站页签：批次列表自己滚，页头给出批次/项数/占用汇总
-      ".wbrs-trash-page{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}",
-      ".wbrs-trash-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;opacity:.72;padding:0 2px}",
-      ".wbrs-trash-list{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;overflow:auto}",
-      ".wbrs-trash{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--wb-line);border-radius:9px;flex-wrap:wrap;background:var(--wb-surface)}",
-      ".wbrs-trash-main{display:flex;flex-direction:column;gap:2px;flex:1 1 200px;min-width:0}",
-      ".wbrs-trash-main strong{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      ".wbrs-trash-main span{font-size:11.5px;opacity:.55}",
-      // 默认打开方式页签：按后缀列出本机记住的系统应用
-      ".wbrs-prefs-page{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}",
-      ".wbrs-prefs-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;opacity:.72;padding:0 2px}",
-      ".wbrs-prefs-list{display:flex;flex-direction:column;flex:1;min-height:0;overflow:auto;border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-surface)}",
-      ".wbrs-pref-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--wb-line)}",
-      ".wbrs-pref-row:last-child{border-bottom:0}",
-      ".wbrs-pref-ext{flex:none;min-width:84px;font-size:13px;font-weight:600}",
-      ".wbrs-pref-main{display:flex;flex-direction:column;gap:2px;flex:1 1 180px;min-width:0}",
-      ".wbrs-pref-main strong{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      ".wbrs-pref-main span{font-size:11.5px;opacity:.55;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      ".wbrs-badge{display:inline-flex;align-items:center;padding:1px 7px;border:1px solid var(--wb-line);border-radius:999px;font-size:10.5px;opacity:.75}",
-      ".wbrs-badge.ok{color:var(--wb-ok,#2f9e6e);border-color:color-mix(in oklab,var(--wb-ok,#2f9e6e) 42%,transparent)}",
-      ".wbrs-badge.warn{color:var(--wb-warn,#b7791f);border-color:color-mix(in oklab,var(--wb-warn,#b7791f) 42%,transparent)}",
-      ".wbrs-badge.bad{color:var(--wb-danger,#e5484d);border-color:color-mix(in oklab,var(--wb-danger,#e5484d) 42%,transparent)}",
-      // 同步页
-      ".wbrs-sync{display:flex;flex-direction:column;gap:12px;height:100%;min-height:0}",
-      ".wbrs-kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}",
-      ".wbrs-kpi{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-surface);min-width:0}",
-      ".wbrs-kpi span{font-size:11px;opacity:.6}",
-      ".wbrs-kpi b{font-size:15px;font-weight:600;overflow-wrap:anywhere}",
-      ".wbrs-panel{display:flex;flex-direction:column;gap:10px;padding:12px 14px;border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-surface);min-height:0}",
-      ".wbrs-panel-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
-      ".wbrs-panel-head h3{margin:0;font-size:13px;font-weight:600}",
-      ".wbrs-table-wrap{border:1px solid var(--wb-line);border-radius:10px;overflow:auto;min-height:0}",
-      ".wbrs-table{width:100%;border-collapse:collapse;font-size:12.5px}",
-      ".wbrs-table th{text-align:left;font-size:11.5px;font-weight:600;opacity:.6;padding:6px 8px;border-bottom:1px solid var(--wb-line);white-space:nowrap}",
-      ".wbrs-table td{padding:7px 8px;border-bottom:1px solid var(--wb-line);vertical-align:middle}",
-      ".wbrs-table tr:last-child td{border-bottom:0}",
-      ".wbrs-progress{position:relative;display:inline-block;width:88px;height:6px;border-radius:3px;background:color-mix(in oklab,currentColor 14%,transparent);overflow:hidden;vertical-align:middle}",
-      ".wbrs-progress i{position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--wb-accent,#11a89b)}",
-      ".wbrs-blank{padding:26px 14px;text-align:center;font-size:12.5px;opacity:.6;line-height:1.7}",
-      // 窄档：列表只留名字与状态，工具栏压缩
-      "@media (max-width:640px){.wbrs-row-head,.wbrs-row{grid-template-columns:minmax(0,1fr) 84px}.wbrs-row-head .wbrs-c-size,.wbrs-row-head .wbrs-c-time,.wbrs-row .wbrs-c-size,.wbrs-row .wbrs-c-time{display:none}.wbrs-search{flex-basis:100%;max-width:none}.wbrs-trash-head,.wbrs-prefs-head{font-size:12px}.wbrs-trash .wbrs-inline,.wbrs-pref-row .wbrs-inline{flex:1 1 100%;justify-content:flex-end}}"
-    ].concat(SW.styles || [], NF.styles || [], DS.styles || []).join("\n");
-    module2.exports = { CSS: CSS2 };
-  }
-});
-
-// packages/shell/client/pages/resources/store.cjs
-var require_store = __commonJS({
-  "packages/shell/client/pages/resources/store.cjs"(exports2, module2) {
+// packages/shell/client/pages/resources-host.cjs
+var require_resources_host = __commonJS({
+  "packages/shell/client/pages/resources-host.cjs"(exports2, module2) {
     "use strict";
     var React = require("react");
-    function useStore(api) {
-      var [state, setState] = React.useState({
-        loading: true,
-        store: null,
-        parentId: "0",
-        trail: [],
-        items: [],
-        total: 0,
-        query: "",
-        selected: {},
-        transfers: [],
-        message: null,
-        error: null
-      });
-      var call = React.useCallback(
-        function(name, args) {
-          return api.call(name, args || {});
-        },
-        [api]
-      );
-      var loadStore = React.useCallback(
-        function() {
-          return call("resources.storeStatus").then(function(store) {
-            setState(function(s) {
-              return Object.assign({}, s, { store, loading: false });
-            });
-            return store;
-          });
-        },
-        [call]
-      );
-      var loadTree = React.useCallback(
-        function(parentId, trail) {
-          return call("resources.tree", { parentId }).then(function(r) {
-            setState(function(s) {
-              return Object.assign({}, s, {
-                parentId,
-                trail: trail || s.trail,
-                items: r.items,
-                total: r.total,
-                loading: false,
-                error: null
-              });
-            });
-            return r;
-          });
-        },
-        [call]
-      );
-      var search = React.useCallback(
-        function(q) {
-          if (!q) return loadTree(state.parentId, state.trail);
-          return call("resources.list", { q, size: 100 }).then(function(r) {
-            setState(function(s) {
-              return Object.assign({}, s, { query: q, items: r.items, total: r.total, loading: false });
-            });
-          });
-        },
-        [call, loadTree, state.parentId, state.trail]
-      );
-      var open = React.useCallback(
-        function(item) {
-          if (item.kind === "dir") {
-            setState(function(s) {
-              return Object.assign({}, s, { trail: s.trail.concat([{ id: item.id, name: item.name }]) });
-            });
-            return loadTree(item.id);
-          }
-          return Promise.resolve();
-        },
-        [loadTree]
-      );
-      var toggle = React.useCallback(function(id) {
-        setState(function(s) {
-          var next = Object.assign({}, s.selected);
-          if (next[id]) delete next[id];
-          else next[id] = true;
-          return Object.assign({}, s, { selected: next });
-        });
-      }, []);
-      var clearSelection = React.useCallback(function() {
-        setState(function(s) {
-          return Object.assign({}, s, { selected: {} });
-        });
-      }, []);
-      var selectedIds = Object.keys(state.selected);
-      var run = React.useCallback(
-        function(name, args, after) {
-          return call(name, args).then(function(r) {
-            if (after) after();
-            return loadTree(state.parentId, state.trail).then(function() {
-              return r;
-            });
-          });
-        },
-        [call, loadTree, state.parentId, state.trail]
-      );
-      var setMessage = React.useCallback(function(message) {
-        setState(function(s) {
-          return Object.assign({}, s, { message, error: null });
-        });
-      }, []);
-      var setError = React.useCallback(function(error) {
-        setState(function(s) {
-          return Object.assign({}, s, { error, message: null });
-        });
-      }, []);
-      return { state, setState, call, loadStore, loadTree, search, open, toggle, clearSelection, selectedIds, run, setMessage, setError };
-    }
-    module2.exports = { useStore };
-  }
-});
-
-// packages/shell/client/pages/resources/format.cjs
-var require_format = __commonJS({
-  "packages/shell/client/pages/resources/format.cjs"(exports2, module2) {
-    "use strict";
-    function bytes(n) {
-      var v = Number(n) || 0;
-      if (v < 1024) return v + " B";
-      var units = ["KB", "MB", "GB", "TB"];
-      var i = -1;
-      do {
-        v /= 1024;
-        i += 1;
-      } while (v >= 1024 && i < units.length - 1);
-      return (v >= 10 ? v.toFixed(0) : v.toFixed(1)) + " " + units[i];
-    }
-    function iconOf(ext) {
-      var e = String(ext || "").toLowerCase();
-      if (/^(png|jpg|jpeg|gif|webp|bmp|svg|heic|avif)$/.test(e)) return "image";
-      if (/^(mp3|wav|flac|aac|m4a|ogg|opus)$/.test(e)) return "audio";
-      if (/^(mp4|mov|mkv|webm|avi)$/.test(e)) return "video";
-      if (/^(zip|7z|rar|gz|tar|bz2|xz)$/.test(e)) return "archive";
-      if (/^(md|txt|json|js|ts|cjs|mjs|py|java|sql|yml|yaml|toml|sh|css|html)$/.test(e)) return "file";
-      return "file";
-    }
-    function time(ts) {
-      if (!ts) return "";
-      var d = new Date(Number(ts));
-      if (Number.isNaN(d.getTime())) return "";
-      var pad = function(n) {
-        return (n < 10 ? "0" : "") + n;
-      };
-      return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
-    }
-    module2.exports = { bytes, iconOf, time };
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/folder.mjs
-var folder_exports = {};
-__export(folder_exports, {
-  __iconData: () => __iconData63,
-  default: () => Folder
-});
-var __iconData63, Folder;
-var init_folder = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/folder.mjs"() {
-    init_createLucideIcon();
-    __iconData63 = {
-      name: "folder",
-      size: 24,
-      node: [
-        [
-          "path",
-          {
-            d: "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z",
-            key: "1kt360"
-          }
-        ]
-      ]
-    };
-    __iconData63.node;
-    Folder = createLucideIcon(__iconData63);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/file.mjs
-var file_exports = {};
-__export(file_exports, {
-  __iconData: () => __iconData64,
-  default: () => File
-});
-var __iconData64, File;
-var init_file = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/file.mjs"() {
-    init_createLucideIcon();
-    __iconData64 = {
-      name: "file",
-      size: 24,
-      node: [
-        [
-          "path",
-          {
-            d: "M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z",
-            key: "1oefj6"
-          }
-        ],
-        ["path", { d: "M14 2v5a1 1 0 0 0 1 1h5", key: "wfsgrz" }]
-      ]
-    };
-    __iconData64.node;
-    File = createLucideIcon(__iconData64);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/image.mjs
-var image_exports = {};
-__export(image_exports, {
-  __iconData: () => __iconData65,
-  default: () => Image
-});
-var __iconData65, Image;
-var init_image = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/image.mjs"() {
-    init_createLucideIcon();
-    __iconData65 = {
-      name: "image",
-      size: 24,
-      node: [
-        ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", ry: "2", key: "1m3agn" }],
-        ["circle", { cx: "9", cy: "9", r: "2", key: "af1f0g" }],
-        ["path", { d: "m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21", key: "1xmnt7" }]
-      ]
-    };
-    __iconData65.node;
-    Image = createLucideIcon(__iconData65);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eighth-notes.mjs
-var __iconData66, EighthNotes;
-var init_eighth_notes = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/eighth-notes.mjs"() {
-    init_createLucideIcon();
-    __iconData66 = {
-      name: "eighth-notes",
-      size: 24,
-      node: [
-        ["path", { d: "M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19", key: "uy6ho8" }],
-        ["circle", { cx: "18", cy: "16", r: "3", key: "1hluhg" }],
-        ["circle", { cx: "6", cy: "19", r: "3", key: "1kj8tv" }]
-      ],
-      aliases: ["music"]
-    };
-    __iconData66.node;
-    EighthNotes = createLucideIcon(__iconData66);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/music.mjs
-var music_exports = {};
-__export(music_exports, {
-  default: () => EighthNotes
-});
-var init_music = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/music.mjs"() {
-    init_eighth_notes();
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/film.mjs
-var film_exports = {};
-__export(film_exports, {
-  __iconData: () => __iconData67,
-  default: () => Film
-});
-var __iconData67, Film;
-var init_film = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/film.mjs"() {
-    init_createLucideIcon();
-    __iconData67 = {
-      name: "film",
-      size: 24,
-      node: [
-        ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", key: "afitv7" }],
-        ["path", { d: "M7 3v18", key: "bbkbws" }],
-        ["path", { d: "M3 7.5h4", key: "zfgn84" }],
-        ["path", { d: "M3 12h18", key: "1i2n21" }],
-        ["path", { d: "M3 16.5h4", key: "1230mu" }],
-        ["path", { d: "M17 3v18", key: "in4fa5" }],
-        ["path", { d: "M17 7.5h4", key: "myr1c1" }],
-        ["path", { d: "M17 16.5h4", key: "go4c1d" }]
-      ]
-    };
-    __iconData67.node;
-    Film = createLucideIcon(__iconData67);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/archive.mjs
-var archive_exports = {};
-__export(archive_exports, {
-  __iconData: () => __iconData68,
-  default: () => Archive
-});
-var __iconData68, Archive;
-var init_archive = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/archive.mjs"() {
-    init_createLucideIcon();
-    __iconData68 = {
-      name: "archive",
-      size: 24,
-      node: [
-        ["rect", { width: "20", height: "5", x: "2", y: "3", rx: "1", key: "1wp1u1" }],
-        ["path", { d: "M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8", key: "1s80jp" }],
-        ["path", { d: "M10 12h4", key: "a56b0p" }]
-      ]
-    };
-    __iconData68.node;
-    Archive = createLucideIcon(__iconData68);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/square-check-big.mjs
-var square_check_big_exports = {};
-__export(square_check_big_exports, {
-  __iconData: () => __iconData69,
-  default: () => SquareCheckBig
-});
-var __iconData69, SquareCheckBig;
-var init_square_check_big = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/square-check-big.mjs"() {
-    init_createLucideIcon();
-    __iconData69 = {
-      name: "square-check-big",
-      size: 24,
-      node: [
-        [
-          "path",
-          { d: "M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344", key: "2acyp4" }
-        ],
-        ["path", { d: "m9 11 3 3L22 4", key: "1pflzl" }]
-      ],
-      aliases: ["check-square"]
-    };
-    __iconData69.node;
-    SquareCheckBig = createLucideIcon(__iconData69);
-  }
-});
-
-// packages/shell/client/pages/resources/icons.cjs
-var require_icons3 = __commonJS({
-  "packages/shell/client/pages/resources/icons.cjs"(exports2, module2) {
-    "use strict";
-    var icons = require_icons();
-    var set = icons.create("wbrs", {
-      folder: (init_folder(), __toCommonJS(folder_exports)).default,
-      file: (init_file(), __toCommonJS(file_exports)).default,
-      image: (init_image(), __toCommonJS(image_exports)).default,
-      audio: (init_music(), __toCommonJS(music_exports)).default,
-      video: (init_film(), __toCommonJS(film_exports)).default,
-      archive: (init_archive(), __toCommonJS(archive_exports)).default,
-      sync: (init_refresh_cw(), __toCommonJS(refresh_cw_exports)).default,
-      list: (init_list(), __toCommonJS(list_exports)).default,
-      grid: (init_layout_grid(), __toCommonJS(layout_grid_exports)).default,
-      "chevron-left": (init_chevron_left(), __toCommonJS(chevron_left_exports)).default,
-      select: (init_square_check_big(), __toCommonJS(square_check_big_exports)).default
-    }, { fallback: "file", classNameAppend: true, tabIcon: true });
-    module2.exports = { Icon: set.Icon, ICONS: set.ICONS, tabIcon: set.tabIcon };
-  }
-});
-
-// packages/shell/client/pages/resources/dialog.cjs
-var require_dialog = __commonJS({
-  "packages/shell/client/pages/resources/dialog.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var h2 = React.createElement;
-    var createOverlay = require_overlay();
-    var SW = require_switch();
-    var NF = require_number_field();
-    var DS = require_dropdown_select();
-    var Select = DS.Select;
-    var Overlay = createOverlay({
-      maskClass: "wbrs-mask",
-      dialogClass: "wbrs-dialog",
-      dialogClassOf: function(props) {
-        return props.wide ? " is-wide" : "";
-      },
-      header: function(props) {
-        var heading = props.title;
-        return h2(
-          "header",
-          { className: "wbrs-dialog-head" },
-          h2("strong", { className: "wbrs-dialog-title", id: props.titleId || void 0 }, heading),
-          props.onClose && !props.busy ? h2("button", { type: "button", className: "wbrs-close", onClick: props.onClose, "aria-label": "关闭" }, "×") : null
-        );
-      },
-      closeOnEscape: function(props) {
-        return !props.busy;
-      },
-      closeOnMask: function(props) {
-        return !props.busy;
-      }
-    });
-    function Modal(props) {
-      return h2(
-        Overlay,
-        props,
-        h2("div", { className: "wbrs-dialog-body" }, props.children),
-        props.footer ? h2("footer", { className: "wbrs-dialog-foot" }, props.footer) : null
-      );
-    }
-    function Field(props) {
-      return h2(
-        "label",
-        { className: "wbrs-field" },
-        h2("span", { className: "wbrs-field-label" }, props.label),
-        props.children,
-        props.hint ? h2("span", { className: "wbrs-field-hint" }, props.hint) : null
-      );
-    }
-    function TextInput(props) {
-      return h2("input", {
-        className: "wb-input",
-        type: "text",
-        value: props.value,
-        placeholder: props.placeholder || "",
-        onChange: function(e) {
-          props.onChange(e.target.value);
-        },
-        onKeyDown: props.onEnter ? function(e) {
-          if (e.key === "Enter") props.onEnter();
-        } : void 0
-      });
-    }
-    function SelectInput(props) {
-      return h2(Select, {
-        value: props.value,
-        options: props.options || [],
-        onChange: function(e) {
-          props.onChange(e.target.value);
-        }
-      });
-    }
-    function Toggle(props) {
-      return h2(SW.Switch, {
-        h: h2,
-        checked: !!props.checked,
-        disabled: !!props.disabled,
-        label: props.label,
-        onChange: function(next) {
-          props.onChange(next);
-        }
-      });
-    }
-    function NumberInput(props) {
-      return h2(NF.NumberField, {
-        h: h2,
-        lang: props.lang === "en" ? "en" : "zh",
-        value: props.value,
-        min: props.min,
-        max: props.max,
-        integer: true,
-        unit: props.unit,
-        onCommit: function(next) {
-          props.onChange(next);
-        }
-      });
-    }
-    module2.exports = {
-      Modal,
-      Field,
-      TextInput,
-      SelectInput,
-      Toggle,
-      NumberInput,
-      componentStyles: [].concat(SW.styles || [], NF.styles || [], DS.styles || [])
-    };
-  }
-});
-
-// packages/shell/client/pages/resources/dialogs.cjs
-var require_dialogs = __commonJS({
-  "packages/shell/client/pages/resources/dialogs.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var h2 = React.createElement;
-    var D = require_dialog();
-    var ConfigPane = require_config_pane();
-    var LOCALE2 = require_locale2();
-    function translator(lang) {
-      var dict = LOCALE2[lang] || LOCALE2.zh || {};
-      return function(key) {
-        return dict[key] || key;
-      };
-    }
-    function errorText(e) {
-      return e && e.message || "操作失败";
-    }
-    function ImportDialog(props) {
-      var api = props.api;
-      var sourceState = React.useState("");
-      var source = sourceState[0];
-      var setSource = sourceState[1];
-      var modeState = React.useState("copy");
-      var mode = modeState[0];
-      var setMode = modeState[1];
-      var busyState = React.useState(false);
-      var busy = busyState[0];
-      var setBusy = busyState[1];
-      var errorState = React.useState(null);
-      var error = errorState[0];
-      var setError = errorState[1];
-      var resultState = React.useState(null);
-      var result = resultState[0];
-      var setResult = resultState[1];
-      function submit() {
-        if (!source.trim()) {
-          setError("请填写要纳管的绝对路径");
-          return;
-        }
-        setBusy(true);
-        setError(null);
-        api.call("resources.import", {
-          sourcePath: source.trim(),
-          mode,
-          targetDirId: props.targetDirId || "0",
-          createDirs: true
-        }).then(function(r) {
-          setResult(r);
-          if (props.onDone) props.onDone(r);
-        }).catch(function(e) {
-          setError(errorText(e));
-        }).then(function() {
-          setBusy(false);
-        });
-      }
-      if (result) {
-        var count = result.moved || result.copied || 0;
-        return h2(
-          D.Modal,
-          {
-            title: "导入结果",
-            onClose: props.onClose,
-            footer: h2("button", { type: "button", className: "wb-btn", onClick: props.onClose }, "知道了")
-          },
-          result.state === "done" ? "导入完成。" : "导入结束，但有失败项。",
-          h2("p", { className: "wbrs-quiet" }, "新入库 " + String(count) + " 项，失败 " + String(result.failed || 0) + " 项。"),
-          result.error ? h2("p", { className: "wb-err" }, result.error) : null
-        );
-      }
-      return h2(
-        D.Modal,
-        {
-          title: "导入资源",
-          busy,
-          onClose: props.onClose,
-          footer: h2(
-            React.Fragment,
-            null,
-            h2("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose, disabled: busy }, "取消"),
-            h2("button", { type: "button", className: "wb-btn", onClick: submit, disabled: busy }, busy ? "导入中…" : "开始导入")
-          )
-        },
-        h2(
-          D.Field,
-          { label: "源路径", hint: "本机绝对路径，可以是文件或目录；目录会按原层级放进来" },
-          h2(D.TextInput, { value: source, onChange: setSource, placeholder: "/Users/me/Downloads/photo.jpg", onEnter: submit })
-        ),
-        h2(
-          D.Field,
-          { label: "纳管方式", hint: "迁移会删除源文件；复制保留源文件" },
-          h2(D.SelectInput, {
-            value: mode,
-            onChange: setMode,
-            options: [
-              { value: "copy", label: "复制（保留源）" },
-              { value: "move", label: "迁移（源消失）" }
-            ]
-          })
-        ),
-        h2("p", { className: "wbrs-quiet" }, "放入：" + (props.targetLabel || "库根")),
-        error ? h2("p", { className: "wb-err" }, error) : null
-      );
-    }
-    function NameDialog(props) {
-      var valueState = React.useState(props.initial || "");
-      var value = valueState[0];
-      var setValue = valueState[1];
-      var busyState = React.useState(false);
-      var busy = busyState[0];
-      var setBusy = busyState[1];
-      var errorState = React.useState(null);
-      var error = errorState[0];
-      var setError = errorState[1];
-      function submit() {
-        var name = value.trim();
-        if (!name) {
-          setError("名字不能为空");
-          return;
-        }
-        setBusy(true);
-        setError(null);
-        var args = props.mode === "mkdir" ? { parentId: props.parentId || "0", name } : { id: props.id, name };
-        var action = props.mode === "mkdir" ? "resources.mkdir" : "resources.rename";
-        props.api.call(action, args).then(function(r) {
-          if (props.onDone) props.onDone(r);
-          props.onClose();
-        }).catch(function(e) {
-          setError(errorText(e));
-        }).then(function() {
-          setBusy(false);
-        });
-      }
-      return h2(
-        D.Modal,
-        {
-          title: props.mode === "mkdir" ? "新建目录" : "重命名",
-          busy,
-          onClose: props.onClose,
-          footer: h2(
-            React.Fragment,
-            null,
-            h2("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose, disabled: busy }, "取消"),
-            h2("button", { type: "button", className: "wb-btn", onClick: submit, disabled: busy }, busy ? "保存中…" : "保存")
-          )
-        },
-        h2(D.Field, { label: "名字" }, h2(D.TextInput, { value, onChange: setValue, placeholder: "新名字", onEnter: submit })),
-        error ? h2("p", { className: "wb-err" }, error) : null
-      );
-    }
-    function MoveDialog(props) {
-      var pathState = React.useState("/");
-      var path = pathState[0];
-      var setPath = pathState[1];
-      var busyState = React.useState(false);
-      var busy = busyState[0];
-      var setBusy = busyState[1];
-      var errorState = React.useState(null);
-      var error = errorState[0];
-      var setError = errorState[1];
-      function submit() {
-        setBusy(true);
-        setError(null);
-        var target = path.trim();
-        props.api.call("resources.move", {
-          ids: props.ids || [props.id],
-          targetDirPath: target === "/" || target === "" ? "" : target
-        }).then(function(r) {
-          if (props.onDone) props.onDone(r);
-          props.onClose();
-        }).catch(function(e) {
-          setError(errorText(e));
-        }).then(function() {
-          setBusy(false);
-        });
-      }
-      return h2(
-        D.Modal,
-        {
-          title: "移动到目录",
-          busy,
-          onClose: props.onClose,
-          footer: h2(
-            React.Fragment,
-            null,
-            h2("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose, disabled: busy }, "取消"),
-            h2("button", { type: "button", className: "wb-btn", onClick: submit, disabled: busy }, busy ? "移动中…" : "移动")
-          )
-        },
-        h2(D.Field, { label: "目标目录", hint: "库内路径，例如 /照片/2026；留空或 / 表示根目录" }, h2(D.TextInput, { value: path, onChange: setPath, placeholder: "/", onEnter: submit })),
-        error ? h2("p", { className: "wb-err" }, error) : null
-      );
-    }
-    function ConfirmDialog(props) {
-      var busyState = React.useState(false);
-      var busy = busyState[0];
-      var setBusy = busyState[1];
-      var errorState = React.useState(null);
-      var error = errorState[0];
-      var setError = errorState[1];
-      function submit() {
-        setBusy(true);
-        setError(null);
-        props.api.call(props.action, props.args || {}).then(function(r) {
-          if (props.onDone) props.onDone(r);
-          props.onClose();
-        }).catch(function(e) {
-          setError(errorText(e));
-        }).then(function() {
-          setBusy(false);
-        });
-      }
-      return h2(
-        D.Modal,
-        {
-          title: props.title,
-          busy,
-          onClose: props.onClose,
-          footer: h2(
-            React.Fragment,
-            null,
-            h2("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose, disabled: busy }, "取消"),
-            h2("button", { type: "button", className: "wb-btn" + (props.danger === false ? "" : " danger"), onClick: submit, disabled: busy }, busy ? "处理中…" : props.confirmText || "确定")
-          )
-        },
-        h2("p", { className: "wbrs-quiet" }, props.message),
-        error ? h2("p", { className: "wb-err" }, error) : null
-      );
-    }
-    function SettingsDialog(props) {
-      var api = props.api;
-      var t = translator(props.lang);
-      var configState = React.useState(null);
-      var config = configState[0];
-      var setConfig = configState[1];
-      var errorState = React.useState(null);
-      var error = errorState[0];
-      var setError = errorState[1];
-      var busyState = React.useState(false);
-      var busy = busyState[0];
-      var setBusy = busyState[1];
-      var savingState = React.useState(false);
-      var saving = savingState[0];
-      var setSaving = savingState[1];
-      var rootState = React.useState(null);
-      var root = rootState[0];
-      var setRoot = rootState[1];
-      var changingState = React.useState(false);
-      var changing = changingState[0];
-      var setChanging = changingState[1];
-      var newPathState = React.useState("");
-      var newPath = newPathState[0];
-      var setNewPath = newPathState[1];
-      var movingState = React.useState(null);
-      var moving = movingState[0];
-      var setMoving = movingState[1];
-      function loadConfig() {
-        return api.call("wb.configGet", {}).then(function(r) {
-          setConfig(r || null);
-        });
-      }
-      React.useEffect(function() {
-        loadConfig().catch(function(e) {
-          setError(errorText(e));
-        });
-        api.call("resources.storeStatus", {}).then(function(r) {
-          setRoot({ path: r.rootPath, auto: !!r.auto, state: r.state });
-        }).catch(function(e) {
-          setError(errorText(e));
-        });
-        var off = null;
-        if (typeof api.on === "function") {
-          off = api.on("resources.op", function(ev) {
-            if (ev && ev.op === "relocate" && ev.state === "running") setMoving({ done: ev.done || 0, total: ev.total || 0 });
-          });
-        }
-        return function() {
-          if (typeof off === "function") off();
-        };
-      }, []);
-      function startRelocate() {
-        var target = String(newPath || "").trim();
-        if (!target) return;
-        setError(null);
-        setBusy(true);
-        setMoving({ done: 0, total: 0 });
-        api.call("resources.storeRelocate", { targetPath: target }).then(function(r) {
-          setRoot({ path: r.target, auto: false, state: "ready" });
-          setMoving(null);
-          setChanging(false);
-          setNewPath("");
-          if (props.onDone) props.onDone();
-        }).catch(function(e) {
-          setMoving(null);
-          setError(errorText(e));
-        }).then(function() {
-          setBusy(false);
-        });
-      }
-      function saveValue(id, value) {
-        var patch = {};
-        patch[id] = value;
-        setSaving(true);
-        setError(null);
-        return api.call("wb.configSet", { values: patch }).then(loadConfig).catch(function(e) {
-          setError(errorText(e));
-        }).then(function() {
-          setSaving(false);
-        });
-      }
-      function resetValue(id) {
-        setSaving(true);
-        setError(null);
-        return api.call("wb.configReset", { ids: [id] }).then(loadConfig).catch(function(e) {
-          setError(errorText(e));
-        }).then(function() {
-          setSaving(false);
-        });
-      }
-      var groups = (config && Array.isArray(config.groups) ? config.groups : []).filter(function(group) {
-        return group.view === "store";
-      }).map(function(group) {
-        return { key: group.id, title: group.label };
-      });
-      var storeKeys = groups.map(function(group) {
-        return group.key;
-      });
-      var items = (config && Array.isArray(config.items) ? config.items : []).filter(function(item) {
-        return storeKeys.indexOf(item.group) >= 0;
-      });
-      var pane = config ? h2(ConfigPane.ConfigGroupedPane, {
-        groups,
-        items,
-        values: config.values || {},
-        overrides: config.overrides || {},
-        busy: saving,
-        disabled: busy,
-        lang: props.lang,
-        t,
-        looseTitle: "其他",
-        onSave: saveValue,
-        onReset: resetValue,
-        copy: {
-          groups: "库配置",
-          crumbLabel: "配置层级",
-          metaFormat: "{n} 项",
-          empty: "该分组没有配置项。"
-        }
-      }) : h2("p", { className: "wbrs-quiet" }, "读取中…");
-      return h2(
-        D.Modal,
-        {
-          title: "资源库设置",
-          wide: true,
-          busy: busy || saving,
-          onClose: props.onClose,
-          footer: h2("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose, disabled: busy }, "关闭")
-        },
-        error ? h2("p", { className: "wb-err" }, error) : null,
-        h2(
-          D.Field,
-          { label: "对象库根路径", hint: "程序默认放在 ~/.dsh/workbench/resources，一般不用改。更改会把本机对象迁移过去，旧目录保留、可自行删除。" },
-          h2(
-            "div",
-            { className: "wbrs-path" },
-            h2("code", null, root ? root.path : "读取中…"),
-            root && root.auto ? h2("span", { className: "wbrs-badge" }, "自动") : null,
-            h2("span", { className: "wbrs-grow" }),
-            changing ? null : h2("button", { type: "button", className: "wb-btn ghost", disabled: busy, onClick: function() {
-              setChanging(true);
-              setNewPath(root ? root.path : "");
-            } }, "更改位置…")
-          ),
-          changing ? h2(
-            "div",
-            { className: "wbrs-stack" },
-            h2(D.TextInput, { value: newPath, onChange: setNewPath, placeholder: "/Volumes/NAS/resources" }),
-            h2(
-              "div",
-              { className: "wbrs-inline" },
-              h2("button", { type: "button", className: "wb-btn ghost", disabled: busy, onClick: function() {
-                setChanging(false);
-                setNewPath("");
-                setError(null);
-              } }, "取消更改"),
-              h2("button", { type: "button", className: "wb-btn", disabled: busy || !String(newPath || "").trim(), onClick: startRelocate }, busy ? "迁移中…" : "迁移到新位置")
-            ),
-            moving ? h2("p", { className: "wbrs-quiet" }, "已复制 " + moving.done + " / " + (moving.total || moving.done) + " 个对象…") : h2("p", { className: "wbrs-quiet" }, "迁移成功后才切换配置；中断后可重跑，已复制且大小一致的会跳过。")
-          ) : null
-        ),
-        pane,
-        h2("p", { className: "wbrs-quiet" }, "容量与传输设置改完立即保存；这些设置只作用于本机，元数据始终随账号对账。")
-      );
-    }
-    module2.exports = {
-      ImportDialog,
-      NameDialog,
-      MoveDialog,
-      ConfirmDialog,
-      SettingsDialog
-    };
-  }
-});
-
-// packages/shell/client/pages/resources/openwith.cjs
-var require_openwith = __commonJS({
-  "packages/shell/client/pages/resources/openwith.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var h2 = React.createElement;
-    var D = require_dialog();
-    var pickTitle2 = require_title_text().pickTitle;
-    function normExt(ext) {
-      return String(ext || "").toLowerCase().replace(/^\.+/, "");
-    }
-    function extLabel(ext) {
-      return ext ? "后缀 ." + ext + " 的文件" : "没有扩展名的文件";
-    }
-    function OpenWithDialog(props) {
-      var item = props.item || {};
-      var apps = props.apps || [];
-      var loading = !!props.loading;
-      var error = props.error || "";
-      var currentDefault = props.currentDefault || null;
-      var currentId = currentDefault ? currentDefault.id : "";
-      var ext = normExt(item.ext);
-      var selectedState = React.useState(currentId);
-      var selected = selectedState[0];
-      var setSelected = selectedState[1];
-      var rememberState = React.useState(false);
-      var remember = rememberState[0];
-      var setRemember = rememberState[1];
-      var busyState = React.useState(false);
-      var busy = busyState[0];
-      var setBusy = busyState[1];
-      var localErrorState = React.useState(null);
-      var localError = localErrorState[0];
-      var setLocalError = localErrorState[1];
-      var clearingState = React.useState(false);
-      var clearing = clearingState[0];
-      var setClearing = clearingState[1];
-      React.useEffect(
-        function() {
-          setSelected(function(prev) {
-            if (prev && apps.some(function(a) {
-              return a.id === prev;
-            })) return prev;
-            if (currentId && apps.some(function(a) {
-              return a.id === currentId;
-            })) return currentId;
-            return apps.length ? apps[0].id : "";
-          });
-        },
-        [currentId, apps]
-      );
-      var active = apps.filter(function(a) {
-        return a.id === selected;
-      })[0] || null;
-      function submit() {
-        if (busy || loading || !selected || !active) return;
-        setBusy(true);
-        setLocalError(null);
-        Promise.resolve().then(function() {
-          return props.onOpen(selected, remember);
-        }).then(function() {
-          props.onClose();
-        }).catch(function(e) {
-          setBusy(false);
-          setLocalError(e && e.message || "打开失败");
-        });
-      }
-      function clearDefault() {
-        if (clearing || !props.onClearDefault) return;
-        setClearing(true);
-        setLocalError(null);
-        Promise.resolve().then(function() {
-          return props.onClearDefault();
-        }).catch(function(e) {
-          setLocalError(e && e.message || "清除失败");
-        }).then(function() {
-          setClearing(false);
-        });
-      }
-      var confirmLabel = props.confirmLabel || "打开";
-      var footer = h2(
-        React.Fragment,
-        null,
-        h2("button", { type: "button", className: "wb-btn ghost", disabled: busy, onClick: props.onClose }, "取消"),
-        h2(
-          "button",
-          { type: "button", className: "wb-btn", disabled: busy || loading || !active, onClick: submit },
-          busy ? confirmLabel + "中…" : confirmLabel
-        )
-      );
-      var shownError = localError || error;
-      var title = pickTitle2(props.title, "zh") || "打开方式 · " + (item.name || "");
-      return h2(
-        D.Modal,
-        { title, onClose: props.onClose, busy, footer },
-        h2(
-          "div",
-          { className: "wbrs-stack" },
-          h2("div", { className: "wbrs-quiet" }, props.hint || (ext ? "选择用哪个应用打开 ." + ext + " 文件" : "选择用哪个应用打开没有扩展名的文件")),
-          loading ? h2("div", { className: "wbrs-blank" }, "正在读取系统里可用的应用…") : apps.length ? h2(
-            "div",
-            { className: "wbrs-open-list", role: "radiogroup", "aria-label": "打开方式" },
-            apps.map(function(app) {
-              var on = selected === app.id;
-              var isDefault = currentId && currentId === app.id;
-              return h2(
-                "button",
-                {
-                  key: app.id,
-                  type: "button",
-                  role: "radio",
-                  "aria-checked": on,
-                  className: "wbrs-open-item" + (on ? " on" : ""),
-                  disabled: busy,
-                  title: app.path || app.name,
-                  onClick: function() {
-                    setSelected(app.id);
-                  }
-                },
-                h2("span", { className: "wbrs-open-radio", "aria-hidden": "true" }),
-                h2(
-                  "span",
-                  { className: "wbrs-open-text" },
-                  h2("strong", null, app.name),
-                  app.path ? h2("span", { className: "wbrs-open-hint" }, app.path) : null
-                ),
-                isDefault ? h2("span", { className: "wbrs-badge ok" }, "默认") : null
-              );
-            })
-          ) : h2("div", { className: "wbrs-blank" }, shownError || "系统里没有找到可打开这种文件的应用。"),
-          loading || apps.length ? null : props.onReload ? h2(
-            "div",
-            { className: "wbrs-inline" },
-            h2("button", { type: "button", className: "wb-btn ghost", disabled: busy, onClick: props.onReload }, "重新读取")
-          ) : null,
-          loading ? null : shownError && apps.length ? h2("div", { className: "wb-err" }, shownError) : null,
-          apps.length && !props.hideRemember ? h2(
-            "label",
-            { className: "wbrs-check-row" },
-            h2("input", {
-              type: "checkbox",
-              checked: remember,
-              disabled: busy || selected === currentId,
-              onChange: function(e) {
-                setRemember(e.target.checked);
-              }
-            }),
-            h2("span", null, "以后都用这种方式打开" + extLabel(ext))
-          ) : null,
-          currentDefault ? h2(
-            "div",
-            { className: "wbrs-inline" },
-            h2("span", { className: "wbrs-quiet" }, "当前默认：" + currentDefault.name),
-            h2(
-              "button",
-              { type: "button", className: "wb-btn ghost", disabled: busy || clearing, onClick: clearDefault },
-              clearing ? "清除中…" : "清除默认"
-            )
-          ) : null
-        )
-      );
-    }
-    module2.exports = { OpenWithDialog, normExt };
-  }
-});
-
-// packages/shell/client/pages/resources/wide.cjs
-var require_wide2 = __commonJS({
-  "packages/shell/client/pages/resources/wide.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var h2 = React.createElement;
-    var useStore = require_store().useStore;
-    var fmt = require_format();
-    var Icon2 = require_icons3().Icon;
-    var dialogs = require_dialogs();
-    var OpenWith = require_openwith();
-    function badgeOf(item) {
-      if (item.kind === "dir") return null;
-      if (item.blobState === "local") return { tone: "ok", text: "已同步" };
-      if (item.blobState === "corrupt") return { tone: "bad", text: "损坏" };
-      if (item.blobState === "missing") return { tone: "warn", text: "缺失" };
-      return { tone: "", text: "仅元数据" };
-    }
-    function Pill(props) {
-      var b = props.badge;
-      if (!b) return null;
-      var tip = props.hint || "";
-      return h2("span", { className: "wb-badge wbrs-badge" + (b.tone ? " " + b.tone : ""), title: tip }, b.text);
-    }
-    function when(ts) {
-      if (!ts) return "";
-      var d = new Date(ts);
-      if (isNaN(d.getTime())) return "";
-      var pad = function(n) {
-        return n < 10 ? "0" + n : String(n);
-      };
-      return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
-    }
-    function iconOf(item) {
-      return item.kind === "dir" ? "folder" : fmt.iconOf(item.ext);
-    }
-    function sortItems(items, sort) {
-      var list = items.slice();
-      var key = sort.key;
-      var dir = sort.dir === "desc" ? -1 : 1;
-      list.sort(function(a, b) {
-        if (a.kind === "dir" !== (b.kind === "dir")) return a.kind === "dir" ? -1 : 1;
-        var av = key === "name" ? String(a.name || "").toLowerCase() : key === "size" ? Number(a.size) || 0 : Number(a.updatedAt) || 0;
-        var bv = key === "name" ? String(b.name || "").toLowerCase() : key === "size" ? Number(b.size) || 0 : Number(b.updatedAt) || 0;
-        if (av < bv) return -1 * dir;
-        if (av > bv) return 1 * dir;
-        return 0;
-      });
-      return list;
-    }
-    function FilesView(props) {
-      var store = useStore(props.api);
-      var state = store.state;
-      var dialogState = React.useState(null);
-      var dialog = dialogState[0];
-      var setDialog = dialogState[1];
-      var settingsState = React.useState(false);
-      var showSettings = settingsState[0];
-      var setShowSettings = settingsState[1];
-      var viewState = React.useState(function() {
-        try {
-          return window.localStorage.getItem("wbrs-view") === "grid" ? "grid" : "list";
-        } catch (e) {
-          return "list";
-        }
-      });
-      var viewMode = viewState[0];
-      var setViewMode = viewState[1];
-      var sortState = React.useState({ key: "name", dir: "asc" });
-      var sort = sortState[0];
-      var setSort = sortState[1];
-      var menuState = React.useState(null);
-      var menu = menuState[0];
-      var setMenu = menuState[1];
-      var selModeState = React.useState(false);
-      var selectionMode = selModeState[0];
-      var setSelectionMode = selModeState[1];
-      var openWithState = React.useState(null);
-      var openWith = openWithState[0];
-      var setOpenWith = openWithState[1];
-      var openOptsState = React.useState({ prefs: {} });
-      var openOpts = openOptsState[0];
-      var setOpenOpts = openOptsState[1];
-      var openAppsState = React.useState({ loading: false, apps: [], error: "", default: null });
-      var openApps = openAppsState[0];
-      var setOpenApps = openAppsState[1];
-      var autoDownloadState = React.useState(false);
-      var autoDownload = autoDownloadState[0];
-      var setAutoDownload = autoDownloadState[1];
-      var downloadTargetState = React.useState(null);
-      var downloadTarget = downloadTargetState[0];
-      var setDownloadTarget = downloadTargetState[1];
-      React.useEffect(function() {
-        store.loadStore().then(function(s) {
-          if (s.state === "ready") store.loadTree("0", []);
-        });
-        var alive = true;
-        loadAutoDownload();
-        store.call("resources.openOptions", {}).then(function(r) {
-          if (alive) setOpenOpts({ prefs: r && r.prefs || {} });
-        }).catch(function() {
-        });
-        return function() {
-          alive = false;
-        };
-      }, []);
-      React.useEffect(function() {
-        if (!menu) return void 0;
-        var close = function() {
-          setMenu(null);
-        };
-        window.addEventListener("click", close);
-        window.addEventListener("keydown", close);
-        return function() {
-          window.removeEventListener("click", close);
-          window.removeEventListener("keydown", close);
-        };
-      }, [menu]);
-      function changeView(mode) {
-        setViewMode(mode);
-        try {
-          window.localStorage.setItem("wbrs-view", mode);
-        } catch (e) {
-        }
-      }
-      function refresh() {
-        store.loadTree(state.parentId, state.trail);
-      }
-      function loadAutoDownload() {
-        return store.call("wb.configGet", {}).then(function(r) {
-          setAutoDownload(!!(r && r.values && r.values["ui.autoDownloadOnOpen"]));
-        }).catch(function() {
-        });
-      }
-      function goUp() {
-        if (!state.trail.length) return;
-        var trail = state.trail.slice(0, -1);
-        store.loadTree(trail.length ? trail[trail.length - 1].id : "0", trail);
-      }
-      function prefOf(item) {
-        return openOpts.prefs[OpenWith.normExt(item.ext)] || null;
-      }
-      function invokeOpen(item, appId, remember) {
-        return store.call("resources.open", { id: item.id, appId, remember: !!remember }).then(function(r) {
-          var ext = OpenWith.normExt(r && r.ext != null ? r.ext : item.ext);
-          if (remember) {
-            setOpenOpts(function(old) {
-              var prefs = Object.assign({}, old.prefs);
-              prefs[ext] = { id: r.appId, name: r.appName || appId };
-              return Object.assign({}, old, { prefs });
-            });
-          }
-          store.setMessage("已用 " + (r && r.appName || "系统应用") + " 打开：" + item.name);
-          return r;
-        });
-      }
-      function openErrorCode(e) {
-        if (!e) return "";
-        if (e.code) return String(e.code);
-        var m = /^([a-z][a-z0-9_]*)[：:]/.exec(String(e.message || ""));
-        return m ? m[1] : "";
-      }
-      function open(item) {
-        if (item.kind === "dir") return store.open(item);
-        if (item.blobState !== "local") return requestDownload(item);
-        return store.call("resources.open", { id: item.id, remember: false }).then(function(r) {
-          store.setMessage("已用 " + (r && r.appName || "系统应用") + " 打开：" + item.name);
-          return r;
-        }).catch(function(e) {
-          var code = openErrorCode(e);
-          if (code === "need_app" || code === "bad_app" || code === "no_apps") {
-            openWithDialog(item, code === "need_app" ? "" : e && e.message || "");
-            return;
-          }
-          store.setError(e && e.message || "打开失败");
-        });
-      }
-      function loadOpenApps(item, errorHint) {
-        var ext = OpenWith.normExt(item.ext);
-        setOpenApps({ loading: true, apps: [], error: errorHint || "", default: prefOf(item) });
-        return store.call("resources.openOptions", { id: item.id }).then(function(r) {
-          if (r && r.prefs) {
-            setOpenOpts(function(old) {
-              return Object.assign({}, old, { prefs: r.prefs });
-            });
-          }
-          setOpenApps({
-            loading: false,
-            apps: r && r.apps || [],
-            error: r && r.error || errorHint || "",
-            default: r && r.default || null
-          });
-        }).catch(function(e) {
-          setOpenApps(function(old) {
-            return Object.assign({}, old, { loading: false, error: e && e.message || "读取系统应用失败" });
-          });
-        });
-      }
-      function openWithDialog(item, errorHint) {
-        if (item.kind !== "file") return store.open(item);
-        if (item.blobState !== "local") return requestDownload(item);
-        setOpenWith(item);
-        loadOpenApps(item, errorHint || "");
-        return Promise.resolve();
-      }
-      function requestDownload(item) {
-        if (autoDownload) {
-          syncOne(item);
-          return Promise.resolve();
-        }
-        setDownloadTarget(item);
-        return Promise.resolve();
-      }
-      function toggleSelectionMode() {
-        if (selectionMode) {
-          setSelectionMode(false);
-          store.clearSelection();
-        } else {
-          setSelectionMode(true);
-        }
-      }
-      function clickItem(item, e) {
-        if (selectionMode) return store.toggle(item.id);
-        if (item.kind === "dir" && !(e.metaKey || e.ctrlKey)) return store.open(item);
-        selectOnly(item, e.metaKey || e.ctrlKey);
-        return void 0;
-      }
-      function queueSelected(action) {
-        return store.call("resources.cloud", { action, ids: store.selectedIds }).then(function(r) {
-          store.setMessage((action === "toLocal" ? "已排队下载 " : "已排队上传 ") + (r.queued || 0) + " 个");
-          store.clearSelection();
-        }).catch(function(e) {
-          store.setError(e && e.message || "操作失败");
-        });
-      }
-      function syncOne(item) {
-        store.call("resources.cloud", { action: "toLocal", ids: [item.id] }).then(function(r) {
-          store.setMessage("已加入下载队列" + (r && r.queued ? "（" + r.queued + "）" : "") + "，完成后可打开");
-        }).catch(function(e) {
-          store.setError(e.message);
-        });
-      }
-      function selectOnly(item, additive) {
-        if (additive) return store.toggle(item.id);
-        store.setState(function(s) {
-          var next = {};
-          next[item.id] = true;
-          return Object.assign({}, s, { selected: next });
-        });
-      }
-      function openMenu(e, item) {
-        e.preventDefault();
-        e.stopPropagation();
-        if (item && !state.selected[item.id]) selectOnly(item, false);
-        setMenu({ x: Math.min(e.clientX, window.innerWidth - 200), y: Math.min(e.clientY, window.innerHeight - 260) });
-      }
-      var info = state.store;
-      var items = sortItems(state.items, sort);
-      var selected = store.selectedIds;
-      var selectedItems = items.filter(function(i) {
-        return state.selected[i.id];
-      });
-      if (!state.loading && info && info.state !== "ready") {
-        return h2(
-          "div",
-          { className: "wbrs-stack" },
-          h2(
-            "div",
-            { className: "wbrs-empty" },
-            h2("span", { className: "wbrs-ico" }, h2(Icon2, { name: "folder", size: 36 })),
-            h2("strong", null, "对象库未就绪"),
-            h2(
-              "p",
-              null,
-              (info.rootPath ? "根目录：" + info.rootPath + "。" : "") + "默认库在 ~/.dsh/workbench/resources；如果目录被移走或权限不足，修好后点「重新检测」。"
-            ),
-            h2(
-              "div",
-              { className: "wbrs-inline" },
-              h2(
-                "button",
-                {
-                  type: "button",
-                  className: "wb-btn ghost",
-                  onClick: function() {
-                    store.loadStore().then(function(s) {
-                      if (s.state === "ready") store.loadTree("0", []);
-                    });
-                  }
-                },
-                "重新检测"
-              ),
-              h2("button", { type: "button", className: "wb-btn", onClick: function() {
-                setShowSettings(true);
-              } }, "查看设置")
-            )
-          ),
-          showSettings ? h2(dialogs.SettingsDialog, {
-            api: props.api,
-            lang: props.lang,
-            onClose: function() {
-              setShowSettings(false);
-            },
-            onDone: function() {
-              store.loadStore().then(function(s) {
-                if (s.state === "ready") store.loadTree("0", []);
-              });
-            }
-          }) : null
-        );
-      }
-      var dialogNode = null;
-      if (dialog === "import")
-        dialogNode = h2(dialogs.ImportDialog, {
-          api: props.api,
-          targetDirId: state.parentId,
-          targetLabel: state.trail.length ? state.trail[state.trail.length - 1].name : "库根",
-          onClose: function() {
-            setDialog(null);
-          },
-          onDone: refresh
-        });
-      if (dialog === "mkdir")
-        dialogNode = h2(dialogs.NameDialog, {
-          api: props.api,
-          mode: "mkdir",
-          parentId: state.parentId,
-          onClose: function() {
-            setDialog(null);
-          },
-          onDone: refresh
-        });
-      if (dialog && dialog.rename)
-        dialogNode = h2(dialogs.NameDialog, {
-          api: props.api,
-          mode: "rename",
-          id: dialog.rename.id,
-          initial: dialog.rename.name,
-          onClose: function() {
-            setDialog(null);
-          },
-          onDone: refresh
-        });
-      if (dialog && dialog.move)
-        dialogNode = h2(dialogs.MoveDialog, {
-          api: props.api,
-          ids: dialog.move.ids,
-          onClose: function() {
-            setDialog(null);
-          },
-          onDone: refresh
-        });
-      if (dialog && dialog.del)
-        dialogNode = h2(dialogs.ConfirmDialog, {
-          api: props.api,
-          title: "移入回收站",
-          message: "删除「" + dialog.del.label + "」？目录会连同内容一起进回收站，之后可以恢复。",
-          confirmText: "移入回收站",
-          action: "resources.delete",
-          args: { ids: dialog.del.ids, recursive: true },
-          onClose: function() {
-            setDialog(null);
-          },
-          onDone: function() {
-            store.clearSelection();
-            refresh();
-            store.setMessage("已移入回收站");
-          }
-        });
-      var body = null;
-      if (state.items.length === 0 && !state.loading) {
-        body = h2(
-          "div",
-          { className: "wbrs-empty" },
-          h2(Icon2, { name: state.query ? "search" : "folder", size: 34 }),
-          h2("strong", null, state.query ? "没有匹配的文件" : "这个目录是空的"),
-          h2("p", null, state.query ? "换个关键词，或清空搜索框。" : "点上方「导入」把文件或目录收进来，也可以先新建目录。"),
-          state.query ? null : h2(
-            "div",
-            { className: "wbrs-inline" },
-            h2("button", { type: "button", className: "wb-btn", onClick: function() {
-              setDialog("import");
-            } }, "导入资源"),
-            h2("button", { type: "button", className: "wb-btn ghost", onClick: function() {
-              setDialog("mkdir");
-            } }, "新建目录")
-          )
-        );
-      } else if (viewMode === "grid") {
-        body = h2(
-          "div",
-          { className: "wbrs-grid" },
-          items.map(function(item) {
-            var tileProps = {
-              key: item.id,
-              className: "wbrs-tile" + (state.selected[item.id] ? " sel" : ""),
-              onClick: function(e) {
-                clickItem(item, e);
-              },
-              onDoubleClick: function() {
-                if (!selectionMode) open(item);
-              },
-              onContextMenu: function(e) {
-                openMenu(e, item);
-              },
-              title: item.name
-            };
-            if (selectionMode) {
-              tileProps.role = "button";
-              tileProps.tabIndex = 0;
-              tileProps.onKeyDown = function(e) {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  store.toggle(item.id);
-                }
-              };
-            } else {
-              tileProps.type = "button";
-            }
-            return h2(
-              selectionMode ? "div" : "button",
-              tileProps,
-              selectionMode ? h2("input", {
-                type: "checkbox",
-                className: "wbrs-check",
-                checked: !!state.selected[item.id],
-                "aria-label": "选择 " + item.name,
-                onClick: function(e) {
-                  e.stopPropagation();
-                },
-                onChange: function() {
-                  store.toggle(item.id);
-                }
-              }) : null,
-              h2("span", { className: "wbrs-ico" + (item.kind === "dir" ? " dir" : "") }, h2(Icon2, { name: iconOf(item), size: 34 })),
-              h2("span", { className: "wbrs-tile-name" }, item.name),
-              h2("span", { className: "wbrs-tile-meta" }, item.kind === "dir" ? "目录" : fmt.bytes(item.size)),
-              badgeOf(item) ? h2("span", { className: "wb-badge wbrs-badge" }, badgeOf(item).text) : null
-            );
-          })
-        );
-      } else {
-        body = h2(
-          "div",
-          { className: "wbrs-list", role: "list" },
-          h2(
-            "div",
-            { className: "wbrs-row-head" },
-            h2(
-              "button",
-              {
-                type: "button",
-                className: "wbrs-sort" + (sort.key === "name" ? " sorted" : ""),
-                onClick: function() {
-                  setSort({ key: "name", dir: sort.key === "name" && sort.dir === "asc" ? "desc" : "asc" });
-                }
-              },
-              "名称"
-            ),
-            h2("span", { className: "wbrs-c-size" }, "本机"),
-            h2(
-              "button",
-              {
-                type: "button",
-                className: "wbrs-sort wbrs-c-size" + (sort.key === "size" ? " sorted" : ""),
-                onClick: function() {
-                  setSort({ key: "size", dir: sort.key === "size" && sort.dir === "asc" ? "desc" : "asc" });
-                }
-              },
-              "大小"
-            ),
-            h2(
-              "button",
-              {
-                type: "button",
-                className: "wbrs-sort wbrs-c-time" + (sort.key === "updated" ? " sorted" : ""),
-                onClick: function() {
-                  setSort({ key: "updated", dir: sort.key === "updated" && sort.dir === "asc" ? "desc" : "asc" });
-                }
-              },
-              "修改时间"
-            )
-          ),
-          items.map(function(item) {
-            return h2(
-              "div",
-              {
-                key: item.id,
-                role: "listitem",
-                tabIndex: 0,
-                className: "wbrs-row" + (state.selected[item.id] ? " sel" : ""),
-                onClick: function(e) {
-                  clickItem(item, e);
-                },
-                onDoubleClick: function() {
-                  if (!selectionMode) open(item);
-                },
-                onContextMenu: function(e) {
-                  openMenu(e, item);
-                },
-                onKeyDown: function(e) {
-                  if (e.key === "Enter" && !selectionMode) open(item);
-                }
-              },
-              h2(
-                "span",
-                { className: "wbrs-name" },
-                selectionMode ? h2("input", {
-                  type: "checkbox",
-                  className: "wbrs-check",
-                  checked: !!state.selected[item.id],
-                  "aria-label": "选择 " + item.name,
-                  onClick: function(e) {
-                    e.stopPropagation();
-                  },
-                  onChange: function() {
-                    store.toggle(item.id);
-                  }
-                }) : null,
-                h2("span", { className: "wbrs-ico" + (item.kind === "dir" ? " dir" : "") }, h2(Icon2, { name: iconOf(item), size: 17 })),
-                h2("span", { className: "wbrs-text" }, item.name),
-                item.note ? h2("span", { className: "wbrs-sub" }, item.note) : null
-              ),
-              h2("span", { className: "wbrs-c-size" }, h2(Pill, { badge: badgeOf(item) })),
-              h2("span", { className: "wbrs-dim wbrs-c-size" }, item.kind === "dir" ? "—" : fmt.bytes(item.size)),
-              h2("span", { className: "wbrs-dim wbrs-c-time" }, when(item.updatedAt))
-            );
-          })
-        );
-      }
-      return h2(
-        "div",
-        { className: "wbrs-main", onContextMenu: function(e) {
-          e.preventDefault();
-          openMenu(e, null);
-        } },
-        h2(
-          "div",
-          { className: "wbrs-toolbar" },
-          h2(
-            "button",
-            { type: "button", className: "wbrs-icon-btn", onClick: goUp, disabled: !state.trail.length, "aria-label": "返回上一级", title: "返回上一级" },
-            h2(Icon2, { name: "chevron-left", size: 16 })
-          ),
-          h2(
-            "div",
-            { className: "wbrs-crumbs", "aria-label": "当前目录" },
-            h2(
-              "button",
-              { type: "button", className: "wbrs-crumb" + (state.trail.length ? "" : " is-cur"), onClick: function() {
-                store.loadTree("0", []);
-              } },
-              "库根"
-            ),
-            state.trail.map(function(node, i) {
-              var last = i === state.trail.length - 1;
-              return h2(
-                "span",
-                { key: node.id, className: "wbrs-inline" },
-                h2("span", { className: "wbrs-sep" }, "›"),
-                h2(
-                  "button",
-                  {
-                    type: "button",
-                    className: "wbrs-crumb" + (last ? " is-cur" : ""),
-                    onClick: function() {
-                      store.loadTree(node.id, state.trail.slice(0, i + 1));
-                    }
-                  },
-                  node.name
-                )
-              );
-            })
-          ),
-          h2("span", { className: "wbrs-grow" }),
-          h2("input", {
-            className: "wb-input wbrs-search",
-            placeholder: "搜索名字或备注",
-            value: state.query,
-            "aria-label": "搜索资源",
-            onChange: function(e) {
-              store.setState(function(s) {
-                return Object.assign({}, s, { query: e.target.value });
-              });
-              store.search(e.target.value);
-            }
-          }),
-          h2(
-            "span",
-            { className: "wbrs-seg", role: "group", "aria-label": "视图" },
-            h2(
-              "button",
-              { type: "button", className: viewMode === "list" ? "on" : "", onClick: function() {
-                changeView("list");
-              }, title: "列表", "aria-pressed": viewMode === "list" },
-              h2(Icon2, { name: "list", size: 16 })
-            ),
-            h2(
-              "button",
-              { type: "button", className: viewMode === "grid" ? "on" : "", onClick: function() {
-                changeView("grid");
-              }, title: "网格", "aria-pressed": viewMode === "grid" },
-              h2(Icon2, { name: "grid", size: 16 })
-            )
-          ),
-          h2("button", { type: "button", className: "wb-btn", onClick: function() {
-            setDialog("import");
-          } }, "导入"),
-          h2(
-            "button",
-            {
-              type: "button",
-              className: "wb-btn " + (selectionMode ? "wbrs-sel-toggle on" : "wbrs-sel-toggle ghost"),
-              "aria-pressed": selectionMode,
-              onClick: toggleSelectionMode
-            },
-            h2(Icon2, { name: "select", size: 13 }),
-            selectionMode ? "退出选择" : "选择"
-          ),
-          h2("button", { type: "button", className: "wb-btn ghost", onClick: function() {
-            setDialog("mkdir");
-          } }, "新建目录"),
-          h2("button", { type: "button", className: "wb-btn ghost", onClick: function() {
-            setShowSettings(true);
-          } }, "设置")
-        ),
-        state.error ? h2("div", { className: "wb-err" }, state.error) : null,
-        body,
-        selectionMode && selected.length ? h2(
-          "div",
-          { className: "wbrs-selbar", role: "toolbar", "aria-label": "选择操作" },
-          h2("b", null, "已选 " + selected.length + " 项"),
-          h2("span", { className: "wbrs-grow" }),
-          h2("button", { type: "button", className: "wb-btn ghost", onClick: store.clearSelection }, "清空")
-        ) : null,
-        h2(
-          "div",
-          { className: "wbrs-status" },
-          h2("span", null, state.items.length + " 项"),
-          selected.length ? h2("span", null, "已选 " + selected.length + " 项") : null,
-          h2("span", { className: "wbrs-grow" }),
-          h2("span", null, info ? "本机 " + fmt.bytes(info.usedBytes) + " / " + fmt.bytes(info.quotaBytes) : "")
-        ),
-        menu ? h2(
-          "div",
-          { className: "wbrs-menu", style: { left: menu.x + "px", top: menu.y + "px" }, role: "menu", onClick: function(e) {
-            e.stopPropagation();
-            setMenu(null);
-          } },
-          !selected.length ? h2("div", { className: "wbrs-menu-hint" }, "没有选中项") : h2(
-            React.Fragment,
-            null,
-            h2(
-              "button",
-              {
-                type: "button",
-                className: "wbrs-menu-item",
-                onClick: function() {
-                  var one = selectedItems[0];
-                  if (one) open(one);
-                }
-              },
-              "打开"
-            ),
-            selectedItems.length === 1 && selectedItems[0].kind === "file" ? h2(
-              "button",
-              {
-                type: "button",
-                className: "wbrs-menu-item",
-                onClick: function() {
-                  openWithDialog(selectedItems[0]);
-                }
-              },
-              "打开方式…"
-            ) : null,
-            h2(
-              "button",
-              {
-                type: "button",
-                className: "wbrs-menu-item",
-                onClick: function() {
-                  setDialog({
-                    rename: { id: selected[0], name: (selectedItems[0] || {}).name || "" }
-                  });
-                }
-              },
-              "改名"
-            ),
-            h2("button", { type: "button", className: "wbrs-menu-item", onClick: function() {
-              setDialog({ move: { ids: selected } });
-            } }, "移动到…"),
-            h2(
-              "button",
-              {
-                type: "button",
-                className: "wbrs-menu-item",
-                onClick: function() {
-                  queueSelected("toLocal");
-                }
-              },
-              "同步到本机"
-            ),
-            h2(
-              "button",
-              {
-                type: "button",
-                className: "wbrs-menu-item",
-                onClick: function() {
-                  queueSelected("toCloud");
-                }
-              },
-              "上传到云端"
-            ),
-            h2("div", { className: "wbrs-menu-sep" }),
-            h2(
-              "button",
-              {
-                type: "button",
-                className: "wbrs-menu-item danger",
-                onClick: function() {
-                  setDialog({ del: { ids: selected, label: selected.length === 1 ? "选中项" : selected.length + " 项" } });
-                }
-              },
-              "删除"
-            )
-          )
-        ) : null,
-        dialogNode,
-        downloadTarget ? h2(dialogs.ConfirmDialog, {
-          api: props.api,
-          title: "下载文件",
-          message: "「" + downloadTarget.name + "」还没有下载到本机，是否现在下载？",
-          confirmText: "下载",
-          danger: false,
-          action: "resources.cloud",
-          args: { action: "toLocal", ids: [downloadTarget.id] },
-          onClose: function() {
-            setDownloadTarget(null);
-          },
-          onDone: function(r) {
-            store.setMessage("已加入下载队列" + (r && r.queued ? "（" + r.queued + "）" : "") + "，完成后可打开");
-          }
-        }) : null,
-        openWith ? h2(OpenWith.OpenWithDialog, {
-          item: openWith,
-          apps: openApps.apps,
-          loading: openApps.loading,
-          error: openApps.error,
-          currentDefault: openApps.default,
-          onReload: function() {
-            loadOpenApps(openWith, "");
-          },
-          onOpen: function(appId, remember) {
-            return invokeOpen(openWith, appId, remember);
-          },
-          onClearDefault: function() {
-            var ext = OpenWith.normExt(openWith.ext);
-            return store.call("resources.setOpenPref", { ext, appId: "" }).then(function(r) {
-              setOpenOpts(function(old) {
-                var prefs = Object.assign({}, old.prefs);
-                delete prefs[ext];
-                return Object.assign({}, old, { prefs });
-              });
-              setOpenApps(function(old) {
-                return Object.assign({}, old, { default: null });
-              });
-              store.setMessage("已清除" + (ext ? " ." + ext : "无扩展名") + " 的默认打开应用");
-              return r;
-            });
-          },
-          onClose: function() {
-            setOpenWith(null);
-          }
-        }) : null,
-        showSettings ? h2(dialogs.SettingsDialog, {
-          api: props.api,
-          lang: props.lang,
-          onClose: function() {
-            setShowSettings(false);
-            loadAutoDownload();
-          },
-          onDone: function() {
-            store.loadStore();
-            loadAutoDownload();
-          }
-        }) : null,
-        state.message ? h2("div", { className: "wb-toast", role: "status" }, state.message) : null
-      );
-    }
-    module2.exports = { FilesView, Wide: FilesView };
-  }
-});
-
-// packages/shell/client/pages/resources/sync.cjs
-var require_sync = __commonJS({
-  "packages/shell/client/pages/resources/sync.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var h2 = React.createElement;
-    var fmt = require_format();
-    var dialogs = require_dialogs();
-    function pct(t) {
-      var total = Number(t.bytesTotal) || 0;
-      if (!total) return 0;
-      return Math.min(100, Math.round((Number(t.bytesDone) || 0) * 100 / total));
-    }
-    function statusLabel(t) {
-      if (t.state === "queued") return "排队";
-      if (t.state === "running") return "传输中";
-      if (t.state === "failed") return "失败";
-      if (t.state === "done") return "完成";
-      if (t.state === "canceled") return "已取消";
-      return t.state;
-    }
-    function Kpi(props) {
-      return h2("div", { className: "wbrs-kpi" }, h2("span", null, props.label), h2("b", null, props.value));
-    }
-    function SyncView(props) {
-      var api = props.api;
-      var statusState = React.useState(null);
-      var status = statusState[0];
-      var setStatus = statusState[1];
-      var queueState = React.useState([]);
-      var queue = queueState[0];
-      var setQueue = queueState[1];
-      var storeState = React.useState(null);
-      var store = storeState[0];
-      var setStore = storeState[1];
-      var errorState = React.useState(null);
-      var error = errorState[0];
-      var setError = errorState[1];
-      var messageState = React.useState(null);
-      var message = messageState[0];
-      var setMessage = messageState[1];
-      var busyState = React.useState(false);
-      var busy = busyState[0];
-      var setBusy = busyState[1];
-      var settingsState = React.useState(false);
-      var showSettings = settingsState[0];
-      var setShowSettings = settingsState[1];
-      var load = React.useCallback(
-        function() {
-          return Promise.all([
-            api.call("resources.cloud", { action: "status" }),
-            api.call("resources.transfers", { limit: 50 }),
-            api.call("resources.storeStatus", {})
-          ]).then(function(r) {
-            setStatus(r[0]);
-            setQueue(r[1] && r[1].items || []);
-            setStore(r[2]);
-            setError(null);
-          }).catch(function(e) {
-            setError(e && e.message || "读取失败");
-          });
-        },
-        [api]
-      );
-      React.useEffect(function() {
-        load();
-        var timer = window.setInterval(load, 3e3);
-        return function() {
-          window.clearInterval(timer);
-        };
-      }, [load]);
-      function act(name, args, label) {
-        setBusy(true);
-        setMessage(null);
-        api.call(name, args || {}).then(function(r) {
-          if (label) setMessage(label(r));
-          return load();
-        }).catch(function(e) {
-          setError(e && e.message || "操作失败");
-        }).then(function() {
-          setBusy(false);
-        });
-      }
-      var active = queue.filter(function(t) {
-        return t.state === "queued" || t.state === "running";
-      }).length;
-      var failed = queue.filter(function(t) {
-        return t.state === "failed";
-      }).length;
-      var cloudText = status ? status.available ? status.mode === "shared" ? "共享云端" : "私人云端" : "未配置" : "…";
-      return h2(
-        "div",
-        { className: "wbrs-sync" },
-        store && store.state !== "ready" ? h2("div", { className: "wb-err" }, "还没有可用的对象库根路径，先到「资源」页重新检测或查看设置。") : null,
-        error ? h2("div", { className: "wb-err" }, error) : null,
-        message ? h2("div", { className: "wb-toast", role: "status" }, message) : null,
-        h2(
-          "div",
-          { className: "wbrs-kpis" },
-          h2(Kpi, { label: "云端", value: cloudText }),
-          h2(Kpi, { label: "传输 / 失败", value: active + (failed ? " · " + failed + " 失败" : "") }),
-          h2(Kpi, {
-            label: "云端配额",
-            value: status && status.quota ? fmt.bytes(status.quota.usedBytes) + " / " + fmt.bytes(status.quota.quotaBytes) : "—"
-          }),
-          h2(Kpi, { label: "本机用量", value: store ? fmt.bytes(store.usedBytes) + " / " + fmt.bytes(store.quotaBytes) : "—" })
-        ),
-        h2(
-          "section",
-          { className: "wbrs-panel" },
-          h2(
-            "div",
-            { className: "wbrs-panel-head" },
-            h2("h3", null, "连接与队列"),
-            h2("span", { className: "wbrs-grow" }),
-            h2(
-              "button",
-              {
-                type: "button",
-                className: "wb-btn",
-                disabled: busy,
-                onClick: function() {
-                  act("resources.cloud", { action: "drain" }, function(r) {
-                    return "处理了 " + (r.processed || 0) + " 个传输";
-                  });
-                }
-              },
-              "立即处理"
-            ),
-            h2(
-              "button",
-              {
-                type: "button",
-                className: "wb-btn ghost",
-                disabled: busy,
-                onClick: function() {
-                  act("resources.cloud", { action: "reconcile" }, function(r) {
-                    return "对账完成：补传 " + (r.pushed || 0) + " 个";
-                  });
-                }
-              },
-              "对账补传"
-            ),
-            h2(
-              "button",
-              {
-                type: "button",
-                className: "wb-btn ghost",
-                disabled: busy,
-                onClick: function() {
-                  act("resources.cloud", { action: "check", hashes: [] }, function() {
-                    return "已刷新云端状态";
-                  });
-                }
-              },
-              "刷新状态"
-            )
-          ),
-          h2(
-            "div",
-            { className: "wbrs-table-wrap" },
-            h2(
-              "table",
-              { className: "wbrs-table" },
-              h2(
-                "thead",
-                null,
-                h2("tr", null, h2("th", null, "资源 / SHA"), h2("th", null, "方向"), h2("th", null, "进度"), h2("th", null, "状态"), h2("th", null, "操作"))
-              ),
-              h2(
-                "tbody",
-                null,
-                queue.length === 0 ? h2(
-                  "tr",
-                  null,
-                  h2(
-                    "td",
-                    { colSpan: 5 },
-                    h2(
-                      "div",
-                      { className: "wbrs-empty", style: { padding: "32px 12px" } },
-                      h2("strong", null, "队列是空的"),
-                      h2("p", null, "在「资源」页选中文件点「同步到本机」或「上传到云端」，任务会出现在这里。")
-                    )
-                  )
-                ) : queue.map(function(t) {
-                  return h2(
-                    "tr",
-                    { key: t.id },
-                    h2(
-                      "td",
-                      null,
-                      h2("span", { className: "wbrs-mono", title: t.sha256 }, String(t.sha256 || "").slice(0, 14) + "…"),
-                      t.reason ? h2("span", { className: "wbrs-quiet" }, " · " + t.reason) : null
-                    ),
-                    h2("td", null, t.direction === "up" ? "上传" : "下载"),
-                    h2(
-                      "td",
-                      null,
-                      h2(
-                        "span",
-                        { className: "wbrs-inline" },
-                        h2("span", { className: "wbrs-progress" }, h2("i", { style: { width: pct(t) + "%" } })),
-                        h2("span", { className: "wbrs-quiet", style: { fontVariantNumeric: "tabular-nums" } }, pct(t) + "%")
-                      )
-                    ),
-                    h2(
-                      "td",
-                      null,
-                      h2(
-                        "span",
-                        { className: "wb-badge wbrs-badge" + (t.state === "failed" ? " bad" : t.state === "done" ? " ok" : ""), title: t.error || "" },
-                        statusLabel(t)
-                      )
-                    ),
-                    h2(
-                      "td",
-                      null,
-                      t.state === "queued" || t.state === "running" ? h2(
-                        "button",
-                        {
-                          type: "button",
-                          className: "wb-link",
-                          disabled: busy,
-                          onClick: function() {
-                            act("resources.cloud", { action: "cancel", transferId: t.id }, function() {
-                              return "已取消";
-                            });
-                          }
-                        },
-                        "取消"
-                      ) : h2(
-                        "button",
-                        {
-                          type: "button",
-                          className: "wb-link",
-                          disabled: busy,
-                          onClick: function() {
-                            act("resources.cloud", { action: "retry", transferId: t.id }, function() {
-                              return "已重排";
-                            });
-                          }
-                        },
-                        "重试"
-                      )
-                    )
-                  );
-                })
-              )
-            )
-          )
-        ),
-        h2(
-          "section",
-          { className: "wbrs-panel" },
-          h2(
-            "div",
-            { className: "wbrs-panel-head" },
-            h2("h3", null, "维护与设置"),
-            h2("span", { className: "wbrs-grow" }),
-            h2(
-              "button",
-              {
-                type: "button",
-                className: "wb-btn ghost",
-                disabled: busy,
-                onClick: function() {
-                  act("resources.scan", {}, function(r) {
-                    return "巡检完成：对象 " + r.objects + "，缺失 " + r.missing + "，隔离 " + r.quarantined;
-                  });
-                }
-              },
-              "巡检一致性"
-            ),
-            h2(
-              "button",
-              {
-                type: "button",
-                className: "wb-btn ghost",
-                disabled: busy,
-                onClick: function() {
-                  act("resources.verify", { limit: 3 }, function(r) {
-                    var bad = (r.results || []).filter(function(x) {
-                      return !x.ok;
-                    }).length;
-                    return "抽样校验 3 份，异常 " + bad + " 份";
-                  });
-                }
-              },
-              "校验字节"
-            ),
-            h2(
-              "button",
-              {
-                type: "button",
-                className: "wb-btn ghost",
-                disabled: busy,
-                onClick: function() {
-                  act("resources.gc", {}, function(r) {
-                    return "回收 " + r.blobs + " 个无引用对象，隔离区清 " + r.quarantined + " 个";
-                  });
-                }
-              },
-              "清理无引用"
-            ),
-            h2("button", { type: "button", className: "wb-btn ghost", onClick: function() {
-              setShowSettings(true);
-            } }, "库设置")
-          ),
-          store ? h2(
-            "p",
-            { className: "wbrs-quiet" },
-            "根路径 " + (store.rootPath || "未初始化") + " · " + String(store.nodes || 0) + " 个节点 · 本机 " + fmt.bytes(store.usedBytes) + " / " + fmt.bytes(store.quotaBytes)
-          ) : null
-        ),
-        showSettings ? h2(dialogs.SettingsDialog, { api, lang: props.lang, onClose: function() {
-          setShowSettings(false);
-        }, onDone: load }) : null
-      );
-    }
-    module2.exports = { SyncView };
-  }
-});
-
-// packages/shell/client/pages/resources/trash.cjs
-var require_trash = __commonJS({
-  "packages/shell/client/pages/resources/trash.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var h2 = React.createElement;
-    var fmt = require_format();
-    var dialogs = require_dialogs();
-    function metaOf(b) {
-      var parts = [b.path || "/"];
-      parts.push(String(b.count) + " 项");
-      if (b.bytes) parts.push(fmt.bytes(b.bytes));
-      if (b.deletedAt) parts.push("删除于 " + fmt.time(b.deletedAt));
-      return parts.join(" · ");
-    }
-    function TrashView(props) {
-      var api = props.api;
-      var batchesState = React.useState(null);
-      var batches = batchesState[0];
-      var setBatches = batchesState[1];
-      var errorState = React.useState(null);
-      var error = errorState[0];
-      var setError = errorState[1];
-      var busyState = React.useState(false);
-      var busy = busyState[0];
-      var setBusy = busyState[1];
-      var messageState = React.useState(null);
-      var message = messageState[0];
-      var setMessage = messageState[1];
-      var purgeState = React.useState(null);
-      var purging = purgeState[0];
-      var setPurging = purgeState[1];
-      function load() {
-        return api.call("resources.trash", {}).then(function(r) {
-          setBatches(r.batches || []);
-          setError(null);
-        }).catch(function(e) {
-          setError(e && e.message || "读取回收站失败");
-        });
-      }
-      React.useEffect(function() {
-        load();
-      }, []);
-      function restore(b) {
-        setBusy(true);
-        setError(null);
-        setMessage(null);
-        api.call("resources.restore", { ids: [b.batch], recursive: true }).then(function() {
-          return load();
-        }).then(function() {
-          setMessage("已恢复「" + b.name + "」");
-        }).catch(function(e) {
-          setError(e && e.message || "恢复失败");
-        }).then(function() {
-          setBusy(false);
-        });
-      }
-      var total = (batches || []).reduce(
-        function(acc, b) {
-          acc.count += Number(b.count) || 0;
-          acc.bytes += Number(b.bytes) || 0;
-          return acc;
-        },
-        { count: 0, bytes: 0 }
-      );
-      var head = h2(
-        "div",
-        { className: "wbrs-trash-head" },
-        h2(
-          "span",
-          null,
-          batches === null ? "回收站" : String(batches.length) + " 个批次 · " + String(total.count) + " 项" + (total.bytes ? " · " + fmt.bytes(total.bytes) : "")
-        ),
-        h2("span", { className: "wbrs-grow" }),
-        h2(
-          "button",
-          {
-            type: "button",
-            className: "wb-btn ghost",
-            disabled: busy,
-            onClick: function() {
-              setMessage(null);
-              load();
-            }
-          },
-          "刷新"
-        )
-      );
-      var list;
-      if (error && !batches) {
-        list = null;
-      } else if (!batches) {
-        list = h2("p", { className: "wbrs-quiet" }, "读取中…");
-      } else if (batches.length === 0) {
-        list = h2(
-          "div",
-          { className: "wbrs-empty" },
-          h2("strong", null, "回收站是空的"),
-          h2("p", null, "删除的资源会先停在这里，确认后再彻底清掉。")
-        );
-      } else {
-        list = h2(
-          "div",
-          { className: "wbrs-trash-list" },
-          batches.map(function(b) {
-            return h2(
-              "div",
-              { key: b.batch, className: "wbrs-trash" },
-              h2("div", { className: "wbrs-trash-main" }, h2("strong", null, b.name), h2("span", null, metaOf(b))),
-              h2(
-                "span",
-                { className: "wbrs-inline" },
-                h2(
-                  "button",
-                  {
-                    type: "button",
-                    className: "wb-btn ghost",
-                    disabled: busy,
-                    onClick: function() {
-                      restore(b);
-                    }
-                  },
-                  "恢复"
-                ),
-                h2(
-                  "button",
-                  {
-                    type: "button",
-                    className: "wb-btn danger",
-                    disabled: busy,
-                    onClick: function() {
-                      setMessage(null);
-                      setPurging(b);
-                    }
-                  },
-                  "彻底删除"
-                )
-              )
-            );
-          })
-        );
-      }
-      return h2(
-        "div",
-        { className: "wbrs-trash-page" },
-        head,
-        error ? h2(
-          "div",
-          { className: "wbrs-inline" },
-          h2("span", { className: "wb-err" }, error),
-          h2(
-            "button",
-            {
-              type: "button",
-              className: "wb-btn ghost",
-              onClick: function() {
-                setError(null);
-                load();
-              }
-            },
-            "重试"
-          )
-        ) : null,
-        list,
-        message ? h2("div", { className: "wb-toast", role: "status" }, message) : null,
-        purging ? h2(dialogs.ConfirmDialog, {
-          api,
-          title: "彻底删除",
-          message: "「" + purging.name + "」及其 " + String(purging.count) + " 项将被永久删除，无法恢复。",
-          confirmText: "彻底删除",
-          action: "resources.purge",
-          args: { ids: [purging.batch], recursive: true },
-          onClose: function() {
-            setPurging(null);
-          },
-          onDone: function() {
-            setMessage("已彻底删除「" + purging.name + "」");
-            load();
-          }
-        }) : null
-      );
-    }
-    module2.exports = { TrashView };
-  }
-});
-
-// packages/shell/client/pages/resources/openprefs.cjs
-var require_openprefs = __commonJS({
-  "packages/shell/client/pages/resources/openprefs.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var h2 = React.createElement;
-    var OpenWith = require_openwith();
-    function extLabel(ext) {
-      return ext ? "." + ext : "无扩展名";
-    }
-    function OpenPrefsView(props) {
-      var api = props.api;
-      var prefsState = React.useState(null);
-      var prefs = prefsState[0];
-      var setPrefs = prefsState[1];
-      var errorState = React.useState(null);
-      var error = errorState[0];
-      var setError = errorState[1];
-      var messageState = React.useState(null);
-      var message = messageState[0];
-      var setMessage = messageState[1];
-      var busyExtState = React.useState("");
-      var busyExt = busyExtState[0];
-      var setBusyExt = busyExtState[1];
-      var pickerState = React.useState(null);
-      var picker = pickerState[0];
-      var setPicker = pickerState[1];
-      function load() {
-        return api.call("resources.openOptions", {}).then(function(r) {
-          setPrefs(r && r.prefs || {});
-          setError(null);
-        }).catch(function(e) {
-          setError(e && e.message || "读取默认打开方式失败");
-        });
-      }
-      React.useEffect(function() {
-        load();
-      }, []);
-      function loadApps(ext) {
-        setPicker(function(cur) {
-          return cur && cur.ext === ext ? Object.assign({}, cur, { loading: true, error: "" }) : cur;
-        });
-        return api.call("resources.openOptions", { ext }).then(function(r) {
-          if (r && r.prefs) setPrefs(r.prefs);
-          setPicker(function(cur) {
-            if (!cur || cur.ext !== ext) return cur;
-            return {
-              ext,
-              loading: false,
-              apps: r && r.apps || [],
-              error: r && r.error || "",
-              default: r && r.default || null
-            };
-          });
-        }).catch(function(e) {
-          setPicker(function(cur) {
-            if (!cur || cur.ext !== ext) return cur;
-            return Object.assign({}, cur, { loading: false, error: e && e.message || "读取系统应用失败" });
-          });
-        });
-      }
-      function openPicker(ext) {
-        setError(null);
-        setMessage(null);
-        var current = prefs && prefs[ext];
-        setPicker({ ext, loading: true, apps: [], error: "", default: current ? { id: current.id, name: current.name } : null });
-        loadApps(ext);
-      }
-      function clearPref(ext) {
-        if (busyExt) return Promise.resolve();
-        setBusyExt(ext);
-        setError(null);
-        setMessage(null);
-        return api.call("resources.setOpenPref", { ext, appId: "" }).then(function() {
-          setPrefs(function(old) {
-            var next = Object.assign({}, old);
-            delete next[ext];
-            return next;
-          });
-          setMessage("已清除 " + extLabel(ext) + " 的默认打开应用");
-        }).catch(function(e) {
-          setError(e && e.message || "清除默认打开应用失败");
-        }).then(function() {
-          setBusyExt("");
-        });
-      }
-      function savePickerPref(appId) {
-        var info = picker;
-        if (!info) return Promise.resolve();
-        var app = (info.apps || []).filter(function(a) {
-          return a.id === appId;
-        })[0] || {};
-        setBusyExt(info.ext);
-        setError(null);
-        return api.call("resources.setOpenPref", { ext: info.ext, appId, appName: app.name || "" }).then(function(r) {
-          setPrefs(function(old) {
-            var next = Object.assign({}, old);
-            next[info.ext] = { id: r.appId, name: r.appName };
-            return next;
-          });
-          setMessage("已将 " + extLabel(info.ext) + " 的默认打开应用设为：" + r.appName);
-          setBusyExt("");
-          return r;
-        }).catch(function(e) {
-          setBusyExt("");
-          throw e;
-        });
-      }
-      function clearPickerPref() {
-        var info = picker;
-        if (!info) return Promise.resolve();
-        return api.call("resources.setOpenPref", { ext: info.ext, appId: "" }).then(function() {
-          setPrefs(function(old) {
-            var next = Object.assign({}, old);
-            delete next[info.ext];
-            return next;
-          });
-          setPicker(function(cur) {
-            return cur && cur.ext === info.ext ? Object.assign({}, cur, { default: null }) : cur;
-          });
-          setMessage("已清除 " + extLabel(info.ext) + " 的默认打开应用");
-        });
-      }
-      var exts = prefs ? Object.keys(prefs).sort(function(a, b) {
-        return a.localeCompare(b);
-      }) : [];
-      var head = h2(
-        "div",
-        { className: "wbrs-prefs-head" },
-        h2("span", null, prefs === null ? "默认打开方式" : String(exts.length) + " 个后缀已设置默认应用"),
-        h2("span", { className: "wbrs-grow" }),
-        h2(
-          "button",
-          {
-            type: "button",
-            className: "wb-btn ghost",
-            disabled: !!busyExt,
-            onClick: function() {
-              setMessage(null);
-              load();
-            }
-          },
-          "刷新"
-        )
-      );
-      var list;
-      if (prefs === null) {
-        list = h2("p", { className: "wbrs-quiet" }, "读取中…");
-      } else if (exts.length === 0) {
-        list = h2(
-          "div",
-          { className: "wbrs-empty" },
-          h2("strong", null, "还没有设置默认打开应用"),
-          h2("p", null, "在「资源」页双击文件或右键选择「打开方式…」，选定应用并勾选「以后都用这种方式打开」，这里就会列出每个后缀的默认应用。")
-        );
-      } else {
-        list = h2(
-          "div",
-          { className: "wbrs-prefs-list", role: "list" },
-          exts.map(function(ext) {
-            var pref = prefs[ext] || {};
-            var busy = busyExt === ext;
-            return h2(
-              "div",
-              { key: ext || "noext", className: "wbrs-pref-row", role: "listitem" },
-              h2("span", { className: "wbrs-pref-ext" }, h2("code", { className: "wbrs-mono" }, extLabel(ext))),
-              h2(
-                "span",
-                { className: "wbrs-pref-main" },
-                h2("strong", null, pref.name || pref.id || "未知应用"),
-                h2("span", { className: "wbrs-mono" }, pref.id || "")
-              ),
-              h2(
-                "span",
-                { className: "wbrs-inline" },
-                h2(
-                  "button",
-                  {
-                    type: "button",
-                    className: "wb-btn ghost",
-                    disabled: busy,
-                    onClick: function() {
-                      openPicker(ext);
-                    }
-                  },
-                  "更改"
-                ),
-                h2(
-                  "button",
-                  {
-                    type: "button",
-                    className: "wb-btn ghost",
-                    disabled: busy,
-                    onClick: function() {
-                      clearPref(ext);
-                    }
-                  },
-                  busy ? "清除中…" : "清除"
-                )
-              )
-            );
-          })
-        );
-      }
-      return h2(
-        "div",
-        { className: "wbrs-prefs-page" },
-        head,
-        error ? h2(
-          "div",
-          { className: "wbrs-inline" },
-          h2("span", { className: "wb-err" }, error),
-          h2(
-            "button",
-            {
-              type: "button",
-              className: "wb-btn ghost",
-              onClick: function() {
-                setError(null);
-                load();
-              }
-            },
-            "重试"
-          )
-        ) : null,
-        list,
-        message ? h2("div", { className: "wb-toast", role: "status" }, message) : null,
-        picker ? h2(OpenWith.OpenWithDialog, {
-          title: "更改默认打开方式 · " + extLabel(picker.ext),
-          hint: "选择用于打开 " + extLabel(picker.ext) + " 文件的默认系统应用",
-          item: { name: extLabel(picker.ext), ext: picker.ext },
-          apps: picker.apps,
-          loading: picker.loading,
-          error: picker.error,
-          currentDefault: picker.default,
-          confirmLabel: "设为默认",
-          hideRemember: true,
-          onReload: function() {
-            loadApps(picker.ext);
-          },
-          onOpen: savePickerPref,
-          onClearDefault: clearPickerPref,
-          onClose: function() {
-            setPicker(null);
-          }
-        }) : null
-      );
-    }
-    module2.exports = { OpenPrefsView };
-  }
-});
-
-// packages/shell/client/pages/resources/page.cjs
-var require_page = __commonJS({
-  "packages/shell/client/pages/resources/page.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var h2 = React.createElement;
-    var CSS2 = require_styles4().CSS;
-    var FilesView = require_wide2().FilesView;
-    var SyncView = require_sync().SyncView;
-    var TrashView = require_trash().TrashView;
-    var OpenPrefsView = require_openprefs().OpenPrefsView;
-    var injected = false;
-    function ensureStyle() {
-      if (injected) return;
-      injected = true;
-      require_inject_styles()({ id: "wb-host-resources-style", css: CSS2 });
-    }
-    var TABS = [
-      { key: "files", label: "资源" },
-      { key: "sync", label: "同步" },
-      { key: "trash", label: "回收站" },
-      { key: "openprefs", label: "默认打开方式" }
-    ];
-    var VIEWS = { files: FilesView, sync: SyncView, trash: TrashView, openprefs: OpenPrefsView };
-    function ResourcesPage(props) {
-      ensureStyle();
+    var HostVariants = require_host_variants();
+    function ResourcesHost(props) {
+      var h2 = typeof props.h === "function" ? props.h : React.createElement;
       var tabState = React.useState("files");
       var tab = tabState[0];
       var setTab = tabState[1];
-      var Body = VIEWS[tab] || FilesView;
-      return h2(
-        "div",
-        { className: "wb-root wbrs-page" },
-        props.head ? props.head("资源", "本机对象库；元数据随账号同步，字节按需下载") : null,
-        h2(
-          "div",
-          { className: "wb-tabs", role: "tablist" },
-          TABS.map(function(item) {
-            var on = tab === item.key;
-            return h2(
-              "button",
-              {
-                key: item.key,
-                type: "button",
-                role: "tab",
-                "aria-selected": on,
-                className: "wb-tab" + (on ? " on" : ""),
-                onClick: function() {
-                  setTab(item.key);
-                }
-              },
-              item.label
-            );
-          })
-        ),
-        h2(Body, { api: props.api, lang: props.lang, onNavigate: setTab, onSwitchTab: setTab })
-      );
+      return h2(HostVariants.PageHost, {
+        h: h2,
+        pageId: "resources",
+        display: props.display,
+        props: Object.assign({}, props, {
+          h: h2,
+          React: props.React || React,
+          tab,
+          // 壳只读 tab、调 setTab；不把 setTab 命名成 onTab，避免和数据页的约定混淆。
+          setTab: function(next) {
+            if (next) setTab(next);
+          }
+        })
+      });
     }
-    module2.exports = { ResourcesPage, TABS };
+    module2.exports = { ResourcesHost };
   }
 });
 
@@ -36589,7 +39741,25 @@ var require_page2 = __commonJS({
           if (!hostFullscreen) return node;
           return jsx2.jsx("div", { className: "wb-root wb-immersive wb-host-shell", children: jsx2.jsx("div", { className: "wb-immersive-main wb-host-shell-main", children: node }) });
         }
-        if (route === "roles") return hostShell(h2(require_catalog(), { api, lang, head: pageHead }));
+        if (route === "roles") {
+          return hostShell(h2(HostVariants.PageHost, {
+            h: h2,
+            pageId: "roles",
+            display,
+            props: {
+              h: h2,
+              jsx: jsx2,
+              React: react2,
+              api,
+              lang,
+              t,
+              head: pageHead,
+              onBack: function() {
+                go("home");
+              }
+            }
+          }));
+        }
         if (route === "actions" || route === "audit") {
           return hostShell(jsx2.jsx(require_action_page().ActionPagesView, {
             jsx: jsx2,
@@ -36645,9 +39815,35 @@ var require_page2 = __commonJS({
             }
           }));
         }
-        if (route === "resources") return hostShell(jsx2.jsx(require_page().ResourcesPage, { jsx: jsx2, React: react2, api, lang, t, display, head: pageHead }));
+        if (route === "resources") {
+          return hostShell(jsx2.jsx(require_resources_host().ResourcesHost, {
+            h: h2,
+            jsx: jsx2,
+            React: react2,
+            api,
+            lang,
+            t,
+            display,
+            head: pageHead,
+            onBack: function() {
+              go("home");
+            }
+          }));
+        }
         if (route === "automation") {
-          return hostShell(jsx2.jsx(AutomationPage, { h: h2, jsx: jsx2, React: react2, api, lang, t, head: pageHead }));
+          return hostShell(jsx2.jsx(AutomationPage, {
+            h: h2,
+            jsx: jsx2,
+            React: react2,
+            api,
+            lang,
+            t,
+            head: pageHead,
+            display,
+            onBack: function() {
+              go("home");
+            }
+          }));
         }
         if (route === "views") {
           var InventoryPage = require_inventory_page();

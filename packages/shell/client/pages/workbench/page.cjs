@@ -237,7 +237,16 @@ module.exports = function createWorkbenchPage(deps) {
         jsx.jsx("div", { className: "wb-immersive-main wb-host-shell-main", children: node }) });
     }
 
-    if (route === "roles") return hostShell(h(require("../../conversation/catalog.cjs"), { api: api, lang: lang, head: pageHead }));
+    if (route === "roles") {
+      // 角色管理也交给宿主变体裁决：宽档两栏、窄/紧凑档屏间栈，档位只由变体表算。
+      return hostShell(h(HostVariants.PageHost, {
+        h: h, pageId: "roles", display: display,
+        props: {
+          h: h, jsx: jsx, React: react, api: api, lang: lang, t: t, head: pageHead,
+          onBack: function () { go("home"); },
+        },
+      }));
+    }
     // Action 权限与审计日志已合并成同一个「Action」页的两个页签：route==="audit" 保留为
     // 兼容入口（route 标识为 audit 的进入路径），落到同一页并默认选中「审计」页签。
     // 必须按组件挂载（ActionPagesView）：合并页工厂内部有 useState，直接调用会把 hook
@@ -275,9 +284,20 @@ module.exports = function createWorkbenchPage(deps) {
         },
       }));
     }
-    if (route === "resources") return hostShell(jsx.jsx(require("../resources/page.cjs").ResourcesPage, { jsx: jsx, React: react, api: api, lang: lang, t: t, display: display, head: pageHead }));
+    if (route === "resources") {
+      // 资源页交给宿主变体裁决：容器只持有当前页签，三档壳自己画顶栏与贴底条。
+      return hostShell(jsx.jsx(require("../resources-host.cjs").ResourcesHost, {
+        h: h, jsx: jsx, React: react, api: api, lang: lang, t: t, display: display, head: pageHead,
+        onBack: function () { go("home"); },
+      }));
+    }
     if (route === "automation") {
-      return hostShell(jsx.jsx(AutomationPage, { h: h, jsx: jsx, React: react, api: api, lang: lang, t: t, head: pageHead }));
+      // 自动化也交给宿主变体裁决：容器只出状态，三档壳自己画顶栏与页头。
+      return hostShell(jsx.jsx(AutomationPage, {
+        h: h, jsx: jsx, React: react, api: api, lang: lang, t: t, head: pageHead,
+        display: display,
+        onBack: function () { go("home"); },
+      }));
     }
     if (route === "views") {
       // 总览页只读，不经过 hostApi：它读的是宿主内存里的注册表快照，不是业务 action。
