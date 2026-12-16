@@ -106,6 +106,7 @@ java -jar target/workbench-cloud.jar
 
 | [72-DSH上游提案-updateBundle在bundle-in-use时回退原位安装](./72-DSH上游提案-updateBundle在bundle-in-use时回退原位安装.md) | 可直接提交上游的 issue 草案：被别的 bundle 用 patch 引用时插件页升级在 `removing` 步报 `bundle-in-use` 并中止；取证 `updateBundle`/`removeBundle`/`installBundle` 三处符号级行为、最小 diff（`installTarget({ replaceRunning: true })` 回退原位安装）、8 条回归清单与影响面 |
 | [73-架构解耦与复用评审](./73-架构解耦与复用评审.md) | 全仓只读架构评审：备份/时钟/同步节奏三条契约债与真实数据丢失证据、共享表才是跨插件主干道（`tag_mapping` 70 处 SQL vs 13 处跨域 action）、共享件「已存在无人用」清单、P0/P1/P2 修复优先级与「明确不该动」的 10 条保留项 |
+| [74-架构解耦与复用第二轮评审](./74-架构解耦与复用第二轮评审.md) | 第一轮落地后的增量复查：`sites` 备份顺序缺声明、跨插件依赖未进契约、宿主装配层 `any`/`@ts-nocheck` 与模块单例、客户端查询层/i18n/统计图半接入、标签判据五份与备份钩子墙钟回退；附建议顺序与误报排除 |
 
 > **65–69 号已删除**：`65-sites`、`66-mail`、`67-vault`、`68-salary`、`69-统计页` 五篇窄屏设计稿已在提交
 > `31b5766c` 中删除，不要恢复、也不要再引用。它们的内容由 70 号设计语言 v2 与
