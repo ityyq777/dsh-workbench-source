@@ -367,6 +367,9 @@ for (const name of addonNames()) {
 // 宿主内置页的变体声明也要覆盖：`host-variants.cjs` 与插件 `client.src.cjs` 用同一份
 // `resolveVariant`，所以同样校验 id、谓词、组件定义、设备矩阵可达与「一档一个壳」。
 const HOST_VARIANTS_FILE = path.join(ROOT, "packages/shell/client/host/host-variants.cjs");
+// 新增或改名宿主页壳文件时，必须把相对 `pages/` 的路径登记到这份清单里——下面「壳内不许自己
+// 量宽度」的扫描只走这里列出的文件，漏登记不会报错，只会让违规写法悄悄漏过去
+// （`automation-page.cjs` 当初用 `useShellWidth` 自量容器宽度，就是因为不在名单里没被拦住）。
 const HOST_SHELL_FILES = [
   "host-variants.cjs",
   "home-narrow.cjs",

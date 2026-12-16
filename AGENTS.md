@@ -72,6 +72,13 @@
    `view.toolbar` / `settings.sections` / `home.card.footer`，禁止改对方代码或整页嵌套；属主**不得**
    内建来源解析（不许写 `MAIL_REF`/`SITE_REF` 分支），来源一方贡献自己的「回到原处」；改完跑
    `pnpm test:slots`。
+6. **宿主内建页分档只写 `host/host-variants.cjs` 的 `PAGES`**：页面不得自量容器宽度；合并页不画
+   页头与页签（交给各档壳，宽档壳也要自己画）；窄档首屏落主平面，不落概览；卡上只留一个主入口。
+   见 [`UI/08-窄屏与移动端.md`](docs/AGENTS规范/UI/08-窄屏与移动端.md) 第 7 节。
+7. **改变体要连带改三处**：新壳登记 `scripts/audit/ui/audit-display-variants.mjs` 的
+   `HOST_SHELL_FILES`、`--update-baseline` 重算 `scripts/fixtures/display-baseline.json`、变体测试桩
+   传带 `width` 的 `display`（只给 `{ id: "narrow" }` 会静默落回桌面档）。见
+   [`UI/10-验证与常见错误.md`](docs/AGENTS规范/UI/10-验证与常见错误.md)。
 
 见 [`UI/08-窄屏与移动端.md`](docs/AGENTS规范/UI/08-窄屏与移动端.md)、
 [`UI/10-验证与常见错误.md`](docs/AGENTS规范/UI/10-验证与常见错误.md)、
@@ -170,6 +177,8 @@
    回滚。改完跑 `node scripts/test/addon/test-market-conflict.mjs`。
 5. **发布用官方 npm registry**，顺序 host → tasks → tags → sites；GitHub token、npm token 只存本机
    0600 私有文件。
+6. **对测试 profile 核版本用 `--profile-dir`**：环境里的 `DSH_PROFILE_DIR` 会盖过 `--profile`，
+   不显式指定时核的是用户桌面实例，「已一致」只是假象。
 
 见 [`03-安装与交付.md`](docs/AGENTS规范/03-安装与交付.md)、
 [`09-内置浏览器调试.md`](docs/AGENTS规范/09-内置浏览器调试.md) 与
