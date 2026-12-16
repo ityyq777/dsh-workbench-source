@@ -256,20 +256,26 @@ try {
 
   // 7c. 云端连接项走桥：读的是 cloud-config 内存副本，写也交给桥、不进 meta。
   {
-    const { setCloudConfigBridge } = await import("../../../packages/shell/lib/actions/host/host-data.js");
+    const { openDb } = await import("../../../packages/core/lib/index.js");
+    const { createHostDataActions } = await import("../../../packages/shell/lib/actions/host/host-data.js");
     const writes = [];
-    setCloudConfigBridge({
+    // 独立实例显式注入桥：桥不落模块级变量，热重载/重复 apply 不会串到另一个宿主实例。
+    const actions = createHostDataActions(openDb(":memory:"), {
+      domains: new Map(),
+      cloudConfigBridge: () => ({
       read: () => ({ "cloud.mode": "private", "cloud.privateUrl": "http://127.0.0.1:8792", "cloud.privateSecret": "", "cloud.deviceName": "本机" }),
       write: (values) => writes.push(values),
+      }),
     });
-    config = (await uiCall("wb.configGet", {})).payload.result;
-    assert(config.values["cloud.mode"] === "private", "云端类型应读桥上的值：" + JSON.stringify(config.values["cloud.mode"]));
-    assert(config.values["cloud.privateUrl"] === "http://127.0.0.1:8792", "私人云端地址应读桥上的值");
-    await uiCall("wb.configSet", { values: { "cloud.mode": "shared" } });
+    const cloudConfig = actions.get("wb.configGet").execute({});
+    assert(cloudConfig.values["cloud.mode"] === "private", "云端类型应读桥上的值：" + JSON.stringify(cloudConfig.values["cloud.mode"]));
+    assert(cloudConfig.values["cloud.privateUrl"] === "http://127.0.0.1:8792", "私人云端地址应读桥上的值");
+    actions.get("wb.configSet").execute({ values: { "cloud.mode": "shared" } });
     assert(writes.length === 1 && writes[0]["cloud.mode"] === "shared", "云端项写入应交给桥：" + JSON.stringify(writes));
-    const metaText2 = String((await uiCall("wb.dataQuery", { table: "meta", page: 1, pageSize: 20, search: "cloud.mode" })).payload.text);
-    assert(!metaText2.includes("key=cloud.mode"), "云端项不应落 meta：" + metaText2.slice(0, 200));
-    setCloudConfigBridge(null);
+    // 去掉桥后必须退回声明默认值，不能读到上一个实例残留的桥。
+    const withoutBridge = createHostDataActions(openDb(":memory:"), { domains: new Map() });
+    const fallback = withoutBridge.get("wb.configGet").execute({});
+    assert(fallback.values["cloud.mode"] === "none", "未提供桥的实例应退回默认值：" + JSON.stringify(fallback.values["cloud.mode"]));
   }
 
   const { verifyBackupSchemes } = await import("./test-host-backup-schemes.mjs");

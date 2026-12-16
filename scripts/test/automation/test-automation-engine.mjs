@@ -9,7 +9,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 
 const { openDb } = await import("../../../packages/core/lib/index.js");
-const { createAutomation, setActionOwnerResolver } = await import(
+const { createAutomation } = await import(
   "../../../packages/shell/lib/infra/automation/index.js"
 );
 // 内置规则定义只活在内存注册表：测试里直接操作它来模拟「到点」与重启。
@@ -17,7 +17,6 @@ const registry = await import("../../../packages/shell/lib/infra/automation/regi
 
 // 归属表：action → 登记它的域。真实环境由宿主 action 注册表提供，这里只模拟 mail 一个域。
 const OWNERS = { "mail.messageList": "wb-addon-mail", "mail.eventSubscriptions": "wb-addon-mail" };
-setActionOwnerResolver((name) => OWNERS[String(name)] || "");
 
 // 清单 action → 它返回的规则清单。所有测试引擎的 invoke 都从这里取，重建引擎也能拉到同一份。
 const MANIFESTS = {};
@@ -34,6 +33,7 @@ function engineOn(db, options = {}) {
     },
     getSchedule: options.getSchedule || (() => null),
     hasDomain: options.hasDomain || (() => true),
+    actionOwnerOf: (name) => OWNERS[String(name)] || "",
   });
 }
 

@@ -12,7 +12,7 @@
 import type { ActionOrigin } from "@wb/sdk";
 import { newId, now as dbNow, type AutomationRule } from "./db.js";
 import { conditionPass, nextAt, render } from "./rule.js";
-import { actionBelongsTo } from "./builtin.js";
+import type { ActionOwnerResolver } from "./builtin.js";
 
 /** 引擎侧 action 调用入口：宿主 invoke 的等价物（plugin 来源）。 */
 export type InvokeFn = (
@@ -47,6 +47,8 @@ export interface ActionExecutorDeps {
     errorCountDelta?: number;
     nextRunAt?: number;
   }) => void;
+  /** action 归属查询：由宿主注入，没提供时按「无归属」拒绝内置规则跨域兜底。 */
+  actionOwnerOf?: ActionOwnerResolver;
 }
 
 /** 一次执行的返回值（与源码一致）。 */
@@ -69,6 +71,7 @@ export function createActionExecutor({
   now = dbNow,
   audit = () => {},
   track = () => {},
+  actionOwnerOf = () => "",
 }: ActionExecutorDeps): ActionExecutor {
   /** 正在执行的 action 数；源码上限为 2。 */
   let active = 0;
@@ -163,7 +166,7 @@ export function createActionExecutor({
     // 内置规则：只允许调声明方本域 action（注册时已校验，这里再兜一道），调用另记审计。
     // 用户规则不再查自动化自己的名单：调用固定落成 plugin 来源，能不能调由分发器按来源判定。
     if (rule.origin === "plugin") {
-      if (!actionBelongsTo(rule.ownerDomain, rule.actionName)) {
+      if (String(actionOwnerOf(rule.actionName) || "") !== String(rule.ownerDomain || "")) {
         record(rule, trigger, "skipped", "", "内置规则跨域调用被拒绝：" + rule.actionName, now());
         if (trigger === "schedule") setNext(rule);
         return { skipped: true, reason: "disabled" };

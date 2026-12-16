@@ -16,7 +16,7 @@ import type { BuiltinAutomationDecl } from "@wb/sdk";
  * 所以这里把两项声明成规则，交给自动化服务统一定时调度：
  *
  * - 规则只能调用本域 action；归属按宿主 action 注册表里登记的 domainId 判定，
- *   宿主与插件走同一条判据（见 builtin.ts 的 setActionOwnerResolver / actionOwnerOf）。
+ *   宿主与插件走同一条判据（见 builtin.ts 的 ActionOwnerResolver，由装配层显式注入）。
  * - 用户可以在自动化页停用或改参数，宿主不再硬编码频率。
  * - 启动首扫不算周期调度：资源库仍在 start() 里先扫一遍，规则负责「之后每 24 小时」。
  * - 规则不随注册阶段送进来，而是由清单 action `wb-shell.automationRules` 在
@@ -70,7 +70,7 @@ export {
   type AutomationActionMeta,
 } from "./actions.js";
 
-export { setActionOwnerResolver, actionOwnerOf, actionBelongsTo } from "./builtin.js";
+export type { ActionOwnerResolver } from "./builtin.js";
 
 export {
   setClock,

@@ -26,6 +26,7 @@ import {
 } from "./db.js";
 import { HOST_META_DOMAIN, metaGet as hostMetaGet, metaSet as hostMetaSet } from "@wb/core";
 import { createActionExecutor, type ActionExecuteResult, type InvokeFn } from "./exec-action.js";
+import type { ActionOwnerResolver } from "./builtin.js";
 import { createAgentRules } from "./exec-agent.js";
 import { createAgentBridge, type ScheduleService } from "./agent-bridge.js";
 import {
@@ -36,7 +37,6 @@ import {
   normalizeTrigger,
   plainObject,
 } from "./rule.js";
-import { checkAction } from "./guard.js";
 import {
   builtinEditableArgs,
   builtinSchedulable,
@@ -118,6 +118,8 @@ export interface AutomationEngineOptions {
   hasDomain?: (id: string) => boolean;
   /** 审计入口：内置规则不走 action 来源开关，调用必须留痕 */
   audit?: (entry: { action: string; domain: string; ok: boolean; args?: unknown; error?: string }) => void;
+  /** action 归属查询：由宿主装配层注入；不提供时内置规则无法通过归属校验。 */
+  actionOwnerOf?: ActionOwnerResolver;
 }
 
 /** createAutomation 返回的引擎。 */
@@ -168,6 +170,7 @@ export function createAutomation({
   now,
   hasDomain = () => true,
   audit = () => {},
+  actionOwnerOf = () => "",
 }: AutomationEngineOptions): AutomationEngine {
   let timer: ReturnType<typeof setInterval> | null = null;
   let ticking = false;
@@ -184,6 +187,7 @@ export function createAutomation({
     config,
     now: nowFn,
     audit,
+    actionOwnerOf,
     // 内置规则的运行状态只在内存里记账（它们不落 host_automation_rule）。
     track: (rule, patch) => {
       registry.patchRuntime(rule.id, patch);
@@ -201,7 +205,7 @@ export function createAutomation({
   const agentRules = createAgentRules({ db, agent, log, getRule, listRules, now: nowFn });
 
   // 域清单的登记、拉取与对账也单独成模块：只收 db/invoke/log/now，不碰规则 CRUD 与调度。
-  const manifestHub = createManifestHub({ db, invoke, log, now: nowFn });
+  const manifestHub = createManifestHub({ db, invoke, log, now: nowFn, actionOwnerOf });
 
   function hostNumber(key: string, fallback: number): number {
     const raw = Number(hostMetaGet(db, HOST_META_DOMAIN, key));

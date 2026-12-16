@@ -12,7 +12,6 @@ import assert from "node:assert/strict";
 const { openDb } = await import("../../../packages/core/lib/index.js");
 const {
   createAutomation,
-  setActionOwnerResolver,
   HOST_AUTOMATIONS,
   HOST_AUTOMATION_DOMAIN,
   HOST_AUTOMATION_MANIFEST,
@@ -26,7 +25,7 @@ const OWNERS = {
   "audit.prune": "wb-shell",
   "resources.scan": "wb-shell",
 };
-setActionOwnerResolver((name) => OWNERS[String(name)] || "");
+const actionOwnerOf = (name) => OWNERS[String(name)] || "";
 
 // 清单 action → 它返回的规则清单；重建引擎时同一份还能再拉一次。
 const MANIFESTS = {};
@@ -51,6 +50,7 @@ function makeEngine(db, domains = ["wb-addon-mail"]) {
       return { result: { ok: true } };
     },
     hasDomain: (id) => domains.indexOf(id) >= 0,
+    actionOwnerOf,
   });
   return { engine, calls };
 }
@@ -236,6 +236,7 @@ test("宿主域 wb-shell：清单只认宿主自有 action，且不因不在 dom
       return { result: { ok: true, action, args } };
     },
     hasDomain: (id) => id === HOST_AUTOMATION_DOMAIN,
+    actionOwnerOf,
   });
   engine.registerManifest({
     domainId: HOST_AUTOMATION_DOMAIN,

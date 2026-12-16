@@ -1,4 +1,3 @@
-// @ts-nocheck
 /** 资源库的 SQLite 小工具：时钟、id、事务、分页与存在性判断。 */
 import { randomBytes } from "node:crypto";
 import { createClock } from "@wb/core";

@@ -26,28 +26,8 @@ import * as registry from "./registry.js";
 
 export { builtinRuleId, isBuiltinId } from "./registry.js";
 
-/**
- * action 归属查询：由宿主在装配时注入（查自己的 action 注册表，返回登记它时的 domainId）。
- * 这是内置规则授权的**唯一**判据——插件 action、元 action、内置 action 一视同仁。
- */
-let actionOwnerResolver: ((name: string) => string) | null = null;
-
-export function setActionOwnerResolver(fn: ((name: string) => string) | null): void {
-  actionOwnerResolver = typeof fn === "function" ? fn : null;
-}
-
-/** action 登记在哪个域（没有登记返回空串）。 */
-export function actionOwnerOf(action: string): string {
-  const name = String(action || "");
-  if (!name || !actionOwnerResolver) return "";
-  return String(actionOwnerResolver(name) || "");
-}
-
-/** action 是否属于该域（内置规则的唯一授权边界）。 */
-export function actionBelongsTo(domainId: string, action: string): boolean {
-  const owner = actionOwnerOf(action);
-  return Boolean(owner) && owner === String(domainId || "");
-}
+/** action 归属查询：由宿主在装配时注入（查自己的 action 注册表，返回登记它时的 domainId）。 */
+export type ActionOwnerResolver = (name: string) => string;
 
 const KEY_RE = /^[a-z][a-z0-9_-]{0,40}$/i;
 
@@ -66,7 +46,12 @@ type NormalizedDecl = registry.BuiltinDeclRuntime;
  * 事件触发要求该域声明了 subscriptionAction：没有查询入口就收不到事件，
  * 规则注册了也永远不会触发，所以注册期直接拒绝而不是留一条死规则。
  */
-function normalizeDecl(raw: any, domainId: string, subscriptionAction?: string): NormalizedDecl {
+function normalizeDecl(
+  raw: any,
+  domainId: string,
+  subscriptionAction: string | undefined,
+  actionOwnerOf: ActionOwnerResolver,
+): NormalizedDecl {
   if (!plainObject(raw)) throw bad("内置自动化声明必须是对象");
   const key = String(raw.key || "").trim();
   if (!KEY_RE.test(key)) throw bad("内置规则 key 不合法（小写字母开头，允许数字/_/-，≤41 字）：" + key);
@@ -116,8 +101,8 @@ function normalizeDecl(raw: any, domainId: string, subscriptionAction?: string):
   const actionInput = plainObject(raw.action) ? raw.action : {};
   const actionName = String(actionInput.name || "").trim();
   if (!validActionName(actionName)) throw bad("内置规则 action.name 不合法：" + key);
-  if (!actionBelongsTo(domainId, actionName)) {
-    const owner = actionOwnerOf(actionName);
+  const owner = String(actionOwnerOf(actionName) || "");
+  if (owner !== String(domainId || "")) {
     throw bad(
       "内置规则只能调用声明方本域 action：" +
         "规则 " +
@@ -205,14 +190,19 @@ export interface BuiltinRegisterResult {
  * 清单 action 返回 `{ rules: [...] }`（也接受裸数组）。任何一条不合规都整份拒绝：
  * 清单是域自己写的代码，写错就该在拉取日志里看见，而不是静默丢半份。
  */
-export function normalizeManifest(raw: unknown, domainId: string, subscriptionAction?: string): NormalizedDecl[] {
+export function normalizeManifest(
+  raw: unknown,
+  domainId: string,
+  subscriptionAction: string | undefined,
+  actionOwnerOf: ActionOwnerResolver,
+): NormalizedDecl[] {
   const payload: any = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : null;
   const list = Array.isArray(raw) ? raw : Array.isArray(payload && payload.rules) ? payload.rules : null;
   if (!list) throw bad("规则清单必须返回 { rules: [...] }（" + domainId + " 的清单 action 返回了 " + typeof raw + "）");
   const decls: NormalizedDecl[] = [];
   const seen = new Set<string>();
   for (const item of list) {
-    const decl = normalizeDecl(item, domainId, subscriptionAction);
+    const decl = normalizeDecl(item, domainId, subscriptionAction, actionOwnerOf);
     if (seen.has(decl.key)) throw bad("内置规则 key 重复：" + decl.key);
     seen.add(decl.key);
     decls.push(decl);

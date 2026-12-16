@@ -15,6 +15,7 @@ import {
   normalizeManifest,
   unregisterBuiltinRules,
   type BuiltinRegisterResult,
+  type ActionOwnerResolver,
 } from "../automation/builtin.js";
 import type { InvokeFn } from "../automation/exec-action.js";
 import * as registry from "../automation/registry.js";
@@ -60,6 +61,8 @@ export interface ManifestHubDeps {
   log: (...args: unknown[]) => void;
   /** 打时间戳用：拉取状态与内置规则覆盖都按它记。 */
   now: () => number;
+  /** action 归属查询：由宿主装配层注入，内置规则只允许调用声明方本域 action。 */
+  actionOwnerOf: ActionOwnerResolver;
 }
 
 /** 清单子系统的对外方法（由 engine.ts 装进 AutomationEngine）。 */
@@ -72,7 +75,7 @@ export interface ManifestHub {
   manifestList(): Array<{ domainId: string } & ManifestState>;
 }
 
-export function createManifestHub({ db, invoke, log, now }: ManifestHubDeps): ManifestHub {
+export function createManifestHub({ db, invoke, log, now, actionOwnerOf }: ManifestHubDeps): ManifestHub {
   /** 同一域的重复登记合并成一次拉取；启动期十几个域一起登记时只多跑一轮。 */
   const pullTimers = new Map<string, any>();
   /** 单飞：同一域同一时刻只允许一次拉取在飞，后来的直接复用。 */
@@ -114,7 +117,7 @@ export function createManifestHub({ db, invoke, log, now }: ManifestHubDeps): Ma
         ]);
         // 宿主 invoke 包了一层 { ok, result }，清单 action 的返回值在 result 上。
         const payload = response && (response as any).result !== undefined ? (response as any).result : response;
-        const decls = normalizeManifest(payload, id, manifest.subscriptionAction);
+        const decls = normalizeManifest(payload, id, manifest.subscriptionAction, actionOwnerOf);
         const out: BuiltinRegisterResult = applyManifest({
           db,
           domainId: id,

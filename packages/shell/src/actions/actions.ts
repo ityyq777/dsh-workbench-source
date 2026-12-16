@@ -29,6 +29,7 @@ export function createActions({
   queueRef,
   sessionRoles,
   onHostPreferencesChanged,
+  cloudConfigBridge,
 }: ActionsPorts): ActionsApi {
   /** 宿主内置的元 action 归属域（不参与备份，也不是业务插件）。 */
   const META_DOMAIN = "wb-shell";
@@ -548,7 +549,7 @@ function schemaSnapshot(domain?: string) {
       /* 审计失败不影响数据页 */
     }
   };
-  for (const [name, def] of createHostDataActions(db, { domains, onPreferencesChanged: onHostPreferencesChanged, warn: warnDataOutput })) META_ACTIONS.set(name, def);
+  for (const [name, def] of createHostDataActions(db, { domains, cloudConfigBridge, onPreferencesChanged: onHostPreferencesChanged, warn: warnDataOutput })) META_ACTIONS.set(name, def);
   // 本机 meta 记忆层：唯一的外部读写入口（读给 ui+agent，写只给 ui）。
   for (const [name, def] of createHostMetaActions(db)) META_ACTIONS.set(name, def);
   // 宿主「事件队列」页：读队列三张表 + 插件事件授权清单 + 重投/清理，重投后踢一次 drain。

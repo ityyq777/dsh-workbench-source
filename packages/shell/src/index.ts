@@ -36,7 +36,6 @@ import { createActions, type ActionsApi } from "./actions/actions.js";
 import {
   createAutomation,
   registerAutomationActions,
-  setActionOwnerResolver,
   setClock,
   HOST_AUTOMATIONS,
   HOST_AUTOMATION_DOMAIN,
@@ -48,7 +47,7 @@ import { createConfigCenter } from "./config/config-center.js";
 import { hostConfigBackupDomain, hostConfigSyncDomain, migrateLegacyForDomain } from "./config/config-host-domain.js";
 import { createHostResources } from "./resources/service.js";
 import { createHostConfigActions } from "./config/host-config-actions.js";
-import { hostConfigValues, setCloudConfigBridge } from "./actions/host/host-data.js";
+import { hostConfigValues, type CloudConfigBridge } from "./actions/host/host-data.js";
 import { createHostReady } from "./infra/host-ready.js";
 import { createDomainLifecycle } from "./infra/domains/lifecycle.js";
 import { createCloudHostConfig } from "./config/cloud-host.js";
@@ -215,6 +214,10 @@ export function apply(ctx: any): void {
   // 自动化域的 db 层与引擎必须共用一个时钟：同一个动作在「行时间戳」和「运行记录时间戳」上
   // 各取一套 Date.now 时，同一毫秒内的先后关系会互相矛盾（db.ts 里只是兜底用的墙钟）。
   setClock(() => clock.now());
+  // 本次 apply 的云端配置桥由 cloudHost 晚绑定填入；退出时清空，不跨 apply 共享模块级引用。
+  const cloudConfigBridge: { value: CloudConfigBridge | null } = { value: null };
+  // action 归属表要等 createActions 建好才存在；自动化引擎拿同一个闭包，不在模块级留全局。
+  let actionOwnerRef: ((name: string) => string) | null = null;
   const automation = createAutomation({
     db: state.db,
     invoke: (name: string, args?: Record<string, unknown>) => invokeRef.value(name, args ?? {}, "plugin"),
@@ -224,6 +227,7 @@ export function apply(ctx: any): void {
     // 内置规则的调度状态依赖「域是否仍安装」；卸载后立刻停跑。
     // wb-shell 是宿主的规则域，不在 domains 里；不认它会让宿主的规则一拉就被判「插件已卸载」。
     hasDomain: (id: string) => id === HOST_AUTOMATION_DOMAIN || domains.has(id),
+    actionOwnerOf: (name: string) => actionOwnerRef?.(name) ?? "",
     // 内置规则豁免白名单，调用另留一条可读日志（正式审计由 invoke 统一记）。
     audit: (entry: { action: string; domain: string; ok: boolean; error?: string }) =>
       log("[automation]", entry.domain, entry.action, entry.ok ? "ok" : "failed", entry.error || ""),
@@ -261,7 +265,7 @@ export function apply(ctx: any): void {
     now: () => clock.now(),
     log,
     emit,
-    configValues: () => hostConfigValues(state.db),
+    configValues: () => hostConfigValues(state.db, () => cloudConfigBridge.value),
     cloud: () => {
       const mode = (state.cloudConfig && state.cloudConfig.mode) || "none";
       return {
@@ -338,13 +342,14 @@ export function apply(ctx: any): void {
     builtinAutomations: (domainId: string) => automation.builtinCount(domainId),
     onHostPreferencesChanged,
     queueRef,
+    cloudConfigBridge: () => cloudConfigBridge.value,
   });
 
   invokeRef.value = invoke;
 
   // 内置规则「只允许调用本域 action」的唯一判据：查 action 登记时的 domainId。
   // 插件、元 action、宿主内置 action 一视同仁，没有名字前缀启发式，也没有域特例。
-  setActionOwnerResolver(actionOwnerOf);
+  actionOwnerRef = actionOwnerOf;
 
   // 宿主自己的周期工作与插件同构：wb-shell 只登记清单 action，规则由它在拉取时返回。
   // 登记后去抖拉一次；此时宿主 action 已随 createActions 全部进表，归属校验能查表。
@@ -556,7 +561,7 @@ export function apply(ctx: any): void {
     loadCreds,
   });
   const { reloadCloudConfigFromDisk, applyCloudConfig, clearAllData } = cloudHost;
-  setCloudConfigBridge({ read: cloudHost.readValues, write: cloudHost.writeValues });
+  cloudConfigBridge.value = { read: cloudHost.readValues, write: cloudHost.writeValues };
 
   const syncScheduleStatus: { get: () => SyncScheduleStatus | null } = { get: () => null };
   const { runSync, cloudRequest } = installNetwork({ ctx, state, saveCreds, clock, domains, emit, subscribers, listDomains, SHELL_VERSION, sessionRoles, audit, backupDomains, actionNames, invoke, log, schemaSnapshot, applyCloudConfig, reloadCloudConfigFromDisk, publicCloudConfig, clearAllData, resourcesContent: (query: any, range?: string) => resources.readContent(query, range), extraSyncDomains: () => [hostConfigSyncDomain(configCenter), rolesSyncDomain(state.db), resources.syncDomain()], getSyncSchedule: () => syncScheduleStatus.get(), onCredsChanged: () => reconfigureSyncSchedule(), dbPath: DB_PATH, dataDir: WB_HOME });
@@ -585,6 +590,8 @@ export function apply(ctx: any): void {
     () => () => {
       scheduler.stop();
       resourcesRuntime.stop(); // 先停资源库定时器，再逐域 dispose：否则重载后旧定时器还会对已关闭的库调 drain
+      actionOwnerRef = null;
+      cloudConfigBridge.value = null;
       for (const rec of domains.values()) {
         try {
           rec.dispose?.();

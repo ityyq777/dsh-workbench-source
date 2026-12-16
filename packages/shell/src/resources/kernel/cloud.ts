@@ -257,16 +257,22 @@ function backoffMs(attempts) {
   return [0, 2000, 8000, 30000, 120000, 600000][Math.min(5, attempts)] || 600000;
 }
 
-let draining = false;
+/** 按库记录在途 drain：同一库单飞，且不会把 A 实例的 draining 状态带给 B 实例。 */
+const activeDrains = new WeakSet<object>();
+
+interface DrainOptions {
+  max?: number;
+  shouldStop?: (() => boolean) | null;
+}
 
 /**
  * 处理队列：同方向待跑的一次跑一个，顺序稳定；单次最多 20 个，避免长占宿主。
  * `shouldStop` 让宿主卸载时在两段传输之间退出，不再碰已关闭的库。
  */
-export async function drain(api, { max = 20, shouldStop = null } = {}) {
-  if (draining) return { busy: true };
-  draining = true;
+export async function drain(api, { max = 20, shouldStop = null }: DrainOptions = {}): Promise<{ busy: true } | { processed: number }> {
   const db = api.db;
+  if (activeDrains.has(db)) return { busy: true };
+  activeDrains.add(db);
   let processed = 0;
   try {
     for (let i = 0; i < max; i += 1) {
@@ -284,7 +290,7 @@ export async function drain(api, { max = 20, shouldStop = null } = {}) {
     }
     return { processed };
   } finally {
-    draining = false;
+    activeDrains.delete(db);
   }
 }
 

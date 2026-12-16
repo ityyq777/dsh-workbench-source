@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * 资源库的宿主内置装配：表、action、同步/备份伪域与内容出口。
  *
@@ -161,7 +160,7 @@ export function createHostResources(deps: any) {
           } catch {
             /* ignore */
           }
-          return { ok: false, imported: 0, failed: imported, skipped: 0, message: String(e && e.message) };
+          return { ok: false, imported: 0, failed: imported, skipped: 0, message: String((e as { message?: unknown } | null)?.message ?? e) };
         }
         return { ok: true, imported, failed, skipped: 0 };
       },

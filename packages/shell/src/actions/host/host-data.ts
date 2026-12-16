@@ -22,28 +22,26 @@ import {
 import { declaredCatalog, mergeDiscovered, findCatalogTable, columnDecls, kindOf, maskRows, safeIdent, PLATFORM_TABLES } from "../data-catalog.js";
 
 import { activeScheme, atomic, loadStore, preferenceConfigSchemaProperties, preferenceItems, preferenceValue, saveStore, schemeActions, syncPreferenceIds, writableScheme } from "../backup-schemes.js";
+import type { CloudConfigBridge } from "../../types/host-ports.js";
 
 /**
- * 云端连接的读写桥：这几项的值在 cloud-config.json，不在本机 meta。宿主启动时注册一次，
- * 配置读写只按 `item.storage === "cloud"` 分流，这里不认具体是哪几个键。
+ * 云端连接的读写桥：这几项的值在 cloud-config.json，不在本机 meta。
+ * 桥由本次装配的调用方按需提供，本模块不保存任何跨 apply 的模块级引用。
  */
-type CloudBridge = {
-  read: () => Record<string, unknown>;
-  write: (values: Record<string, unknown>) => void;
-};
-let cloudBridge: CloudBridge | null = null;
-
-export function setCloudConfigBridge(bridge: CloudBridge | null): void {
-  cloudBridge = bridge;
-}
+export type { CloudConfigBridge };
+export type CloudConfigBridgeProvider = () => CloudConfigBridge | null;
 
 /**
  * 读一项配置：本机项走 meta，云端项走桥。桥没注册（例如单元测试直接调）
  * 时退回声明里的默认值，不抛错。
  */
-function readConfigItem(db: any, item: (typeof HOST_CONFIG_ITEMS)[number]): { value: any; overridden: boolean } {
+function readConfigItem(
+  db: any,
+  item: (typeof HOST_CONFIG_ITEMS)[number],
+  bridge: CloudConfigBridgeProvider,
+): { value: any; overridden: boolean } {
   if (item.storage !== "cloud") return readHostConfigValue(db, item);
-  const values = cloudBridge ? cloudBridge.read() : {};
+  const values = bridge()?.read() ?? {};
   if (!(item.id in values)) return { value: item.defaultValue, overridden: false };
   const value = coerceHostConfigValue(item, values[item.id]);
   return { value, overridden: value !== item.defaultValue };
@@ -317,17 +315,17 @@ async function queryPayload(db: any, args: any, ctx: HostDataContext): Promise<a
  * 资源库内核读配置的入口：宿主内置资源域不再有自己的配置分区，
  * 所有可调项都是宿主配置项（group 资源库 / 云端），这里统一取默认值 + 覆盖值。
  */
-export function hostConfigValues(db: any): Record<string, unknown> {
+export function hostConfigValues(db: any, bridge: CloudConfigBridgeProvider = () => null): Record<string, unknown> {
   const values: Record<string, unknown> = {};
-  for (const item of HOST_CONFIG_ITEMS) values[item.id] = readConfigItem(db, item).value;
+  for (const item of HOST_CONFIG_ITEMS) values[item.id] = readConfigItem(db, item, bridge).value;
   return values;
 }
 
-function configState(db: any): any {
+function configState(db: any, bridge: CloudConfigBridgeProvider = () => null): any {
   const values: Record<string, unknown> = {};
   const overrides: Record<string, unknown> = {};
   for (const item of HOST_CONFIG_ITEMS) {
-    const read = readConfigItem(db, item);
+    const read = readConfigItem(db, item, bridge);
     values[item.id] = read.value;
     if (read.overridden) overrides[item.id] = read.value;
   }
@@ -354,7 +352,7 @@ function configState(db: any): any {
   };
 }
 
-function writeValues(db: any, values: unknown): any {
+function writeValues(db: any, values: unknown, bridge: CloudConfigBridgeProvider): any {
   if (!values || typeof values !== "object") throw new Error("values 必须是对象");
   const entries = Object.entries(values as Record<string, unknown>);
   if (!entries.length) throw new Error("没有要保存的配置项");
@@ -383,12 +381,12 @@ function writeValues(db: any, values: unknown): any {
     }
     if (preferencesChanged) saveStore(db, store);
     // 云端项要重建凭据甚至清空同步游标，交给桥在 meta 事务之后统一应用。
-    if (Object.keys(cloudValues).length && cloudBridge) cloudBridge.write(cloudValues);
-    return Object.assign(configState(db), { changed });
+    if (Object.keys(cloudValues).length) bridge()?.write(cloudValues);
+    return Object.assign(configState(db, bridge), { changed });
   });
 }
 
-function resetValues(db: any, ids: unknown): any {
+function resetValues(db: any, ids: unknown, bridge: CloudConfigBridgeProvider): any {
   if (ids !== undefined && !Array.isArray(ids)) throw new Error("ids 必须是数组");
   const reset = Array.isArray(ids) && ids.length ? ids.map(String) : [...HOST_CONFIG_ITEMS, ...preferenceItems].map(item => item.id);
   const cloudValues: Record<string, unknown> = {};
@@ -403,14 +401,16 @@ function resetValues(db: any, ids: unknown): any {
       else if (scheme) delete scheme.overrides[id];
     }
     if (scheme) saveStore(db, store);
-    if (Object.keys(cloudValues).length && cloudBridge) cloudBridge.write(cloudValues);
-    return Object.assign(configState(db), { reset });
+    if (Object.keys(cloudValues).length) bridge()?.write(cloudValues);
+    return Object.assign(configState(db, bridge), { reset });
   });
 }
 
 /** 数据页要用到的宿主上下文：已注册域表（声明 + 可选发现 + 属主 dataQuery 都从它取）。 */
 export interface HostDataContext {
   domains: Map<string, any>;
+  /** 本次装配的云端连接读写桥；不提供时云端配置项只读声明里的默认值。 */
+  cloudConfigBridge?: CloudConfigBridgeProvider;
   /** 本机偏好保存/重置后的回调：同步调度器靠它立刻按新配置重排定时器。 */
   onPreferencesChanged?: () => void;
   /**
@@ -457,8 +457,9 @@ function renderQueryPage(result: any): string {
 }
 
 export function createHostDataActions(db: any, ctx: HostDataContext = { domains: new Map() }): Map<string, any> {
+  const bridge: CloudConfigBridgeProvider = ctx.cloudConfigBridge ?? (() => null);
   // 方案切换/删除同样会改变生效的同步偏好，统一在写完之后通知一次重排。
-  const schemes = schemeActions(db, () => configState(db));
+  const schemes = schemeActions(db, () => configState(db, bridge));
   for (const [name, def] of schemes) {
     const execute = def.execute;
     schemes.set(name, {
@@ -515,7 +516,7 @@ export function createHostDataActions(db: any, ctx: HostDataContext = { domains:
         description: "读取全局审计设置、本机备份与云端显示偏好、方案列表和当前方案。",
         input: { type: "object", properties: {} },
         examples: [{}],
-        execute: () => configState(db),
+        execute: () => configState(db, bridge),
         render: (s: any) => "宿主配置：" + s.items.map((item: any) => item.id + "=" + JSON.stringify(s.values[item.id])).join("、"),
       },
     ],
@@ -540,7 +541,7 @@ export function createHostDataActions(db: any, ctx: HostDataContext = { domains:
         },
         examples: [{ values: { "audit.retentionDays": 30 } }],
         execute: (args: any) => {
-          const result = writeValues(db, args && args.values);
+          const result = writeValues(db, args && args.values, bridge);
           if (result.changed.some((item: any) => syncPreferenceIds.includes(item.id))) ctx.onPreferencesChanged?.();
           return result;
         },
@@ -556,7 +557,7 @@ export function createHostDataActions(db: any, ctx: HostDataContext = { domains:
           properties: { ids: { type: "array", items: { type: "string" }, description: "要重置的配置 id" } },
         },
         execute: (args: any) => {
-          const result = resetValues(db, args && args.ids);
+          const result = resetValues(db, args && args.ids, bridge);
           if (result.reset.some((id: string) => syncPreferenceIds.includes(id))) ctx.onPreferencesChanged?.();
           return result;
         },

@@ -26,6 +26,12 @@ export interface ActionNameEntry {
   description?: string;
 }
 
+/** 云端连接配置项（cloud-config.json）的读写适配器，由宿主装配层按实例注入。 */
+export interface CloudConfigBridge {
+  read: () => Record<string, unknown>;
+  write: (values: Record<string, unknown>) => void;
+}
+
 /** 宿主 action 分发的依赖注入面。 */
 export interface ActionsPorts {
   domains: Map<string, RegisteredDomain>;
@@ -48,6 +54,8 @@ export interface ActionsPorts {
   queueRef: { value: EventQueue | null };
   sessionRoles: ReturnType<typeof createSessionRoles>;
   onHostPreferencesChanged: () => void;
+  /** 晚绑定的云端配置桥：读本次 apply 的 cloudHost，没就绪或未提供时返回 null。 */
+  cloudConfigBridge?: () => CloudConfigBridge | null;
 }
 
 /** 宿主 action 分发的对外接口；只有这五个成员，内部实现不外泄。 */

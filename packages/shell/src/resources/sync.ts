@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * 整表同步的树收敛：resource 用 strategy "whole"，
  * 宿主把远端整表与本机整表交进来，这里合并、修孤儿、断环、重算 path/depth/sort，
@@ -31,8 +30,8 @@ export interface ResourceSyncRow {
   [key: string]: unknown;
 }
 
-function mergeRows(remoteRows, localRows) {
-  const byId = new Map();
+function mergeRows(remoteRows: ResourceSyncRow[], localRows: ResourceSyncRow[]): ResourceSyncRow[] {
+  const byId = new Map<string, ResourceSyncRow>();
   for (const row of localRows || []) byId.set(String(row.id), row);
   for (const row of remoteRows || []) {
     const id = String(row.id);
@@ -51,9 +50,9 @@ function mergeRows(remoteRows, localRows) {
 }
 
 /** 从 id 向上找祖先；遇到不存在的父视为根，遇到环返回 null 由调用方挂根。 */
-function ancestorChain(rowsById, id) {
-  const chain = [];
-  const seen = new Set();
+function ancestorChain(rowsById: Map<string, ResourceSyncRow>, id: string): ResourceSyncRow[] | null {
+  const chain: ResourceSyncRow[] = [];
+  const seen = new Set<string>();
   let current = rowsById.get(String(id));
   while (current && current.parent_id && current.parent_id !== "0") {
     const parentId = String(current.parent_id);
@@ -67,11 +66,11 @@ function ancestorChain(rowsById, id) {
   return chain;
 }
 
-function normalize(rows) {
+function normalize(rows: ResourceSyncRow[]): ResourceSyncRow[] {
   const live = rows.filter((row) => !row.deleted_at);
-  const byId = new Map(live.map((row) => [String(row.id), row]));
+  const byId = new Map<string, ResourceSyncRow>(live.map((row) => [String(row.id), row]));
   const result = rows.map((row) => ({ ...row }));
-  const index = new Map(result.map((row) => [String(row.id), row]));
+  const index = new Map<string, ResourceSyncRow>(result.map((row) => [String(row.id), row]));
   const tombstoned = new Set(result.filter((row) => row.deleted_at).map((row) => String(row.id)));
 
   // 1. 修孤儿：父不在活集合里（被永久删除或从未同步到）就挂到库根。
@@ -91,7 +90,7 @@ function normalize(rows) {
   }
 
   // 3. 同级同名检查（只算活行）。
-  const seen = new Map();
+  const seen = new Map<string, string>();
   for (const row of result) {
     if (row.deleted_at) continue;
     const key = row.parent_id + "\u0000" + row.name_key;
@@ -103,17 +102,18 @@ function normalize(rows) {
   }
 
   // 4. 计算 path/depth 与兄弟顺序。
-  const children = new Map();
+  const children = new Map<string, ResourceSyncRow[]>();
   for (const row of result) {
     if (row.deleted_at) continue;
     const key = String(row.parent_id);
-    if (!children.has(key)) children.set(key, []);
-    children.get(key).push(row);
+    const list = children.get(key);
+    if (list) list.push(row);
+    else children.set(key, [row]);
   }
-  const order = (a, b) => Number(a.sort) - Number(b.sort) || String(a.id).localeCompare(String(b.id));
+  const order = (a: ResourceSyncRow, b: ResourceSyncRow) => Number(a.sort) - Number(b.sort) || String(a.id).localeCompare(String(b.id));
   for (const list of children.values()) list.sort(order);
 
-  const walk = (parentId, basePath, depth) => {
+  const walk = (parentId: string, basePath: string, depth: number): void => {
     for (const row of children.get(parentId) || []) {
       row.path = basePath + row.id + "/";
       row.depth = depth;

@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * 本机来源记录（仅本机表）：move 导入后删源失败、或源被外部恢复时，
  * 用来提示「这个资源是从这台机器的某个路径迁移来的」，不参与同步。
@@ -6,7 +5,13 @@
 import { lstatSync } from "node:fs";
 import { now } from "../db.js";
 
-export function rememberOrigin(api, resourceId, sourcePath) {
+interface OriginApi {
+  db: {
+    prepare(sql: string): { run: (...args: unknown[]) => unknown; get: (...args: unknown[]) => unknown };
+  };
+}
+
+export function rememberOrigin(api: OriginApi, resourceId: string, sourcePath: string): void {
   const db = api.db;
   let stat = null;
   try {
@@ -27,10 +32,10 @@ export function rememberOrigin(api, resourceId, sourcePath) {
   );
 }
 
-export function originOf(db, resourceId) {
+export function originOf(db: OriginApi["db"], resourceId: string): unknown {
   return db.prepare("SELECT * FROM resource_origin_local WHERE resource_id=?").get(String(resourceId)) || null;
 }
 
-export function forgetOrigin(db, resourceId) {
+export function forgetOrigin(db: OriginApi["db"], resourceId: string): void {
   db.prepare("DELETE FROM resource_origin_local WHERE resource_id=?").run(String(resourceId));
 }

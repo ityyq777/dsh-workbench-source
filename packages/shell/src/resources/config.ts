@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * 资源插件配置声明。方案由宿主配置中心保存（host_config_scheme），
  * 整份 localOnly：根路径与配额都描述这台机器上的库，不跟着账号同步。
@@ -84,8 +83,8 @@ const CONFIG_NODES = [
 ];
 
 /** 深度优先收集配置项 key，界面与校验都用它。 */
-function collectKeys(list) {
-  const keys = [];
+function collectKeys(list: any[]): string[] {
+  const keys: string[] = [];
   for (const node of list) {
     if (node.kind === "group") keys.push(...collectKeys(node.children || []));
     else keys.push(node.key);
