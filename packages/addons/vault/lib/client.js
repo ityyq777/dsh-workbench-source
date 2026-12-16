@@ -3491,6 +3491,22 @@ var require_kinds = __commonJS({
   }
 });
 
+// wb-shared:i18n
+var require_i18n = __commonJS({
+  "wb-shared:i18n"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：i18n 无法加载");
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "i18n")) {
+      throw new Error("[wb-shared] 宿主共享表缺少模块 i18n，表版本 " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["i18n"];
+  }
+});
+
 // packages/addons/vault/client/ui/slot-secret-picker.cjs
 var require_slot_secret_picker = __commonJS({
   "packages/addons/vault/client/ui/slot-secret-picker.cjs"(exports2, module2) {
@@ -3500,12 +3516,13 @@ var require_slot_secret_picker = __commonJS({
     var Kinds = require_kinds();
     var SecretField = require_secret_field();
     var FilterChecklist = require_filter_checklist();
+    var dictOf = require_i18n().dictOf;
     var PAGE = 20;
     function t(lang, zh, en) {
       return lang === "en" ? en : zh;
     }
     function kindText(lang, kind) {
-      var map = lang === "en" ? Kinds.KIND_LABEL_EN : Kinds.KIND_LABEL;
+      var map = dictOf({ zh: Kinds.KIND_LABEL, en: Kinds.KIND_LABEL_EN }, lang);
       return map[kind] || kind || t(lang, "凭据", "Credential");
     }
     function SetupForm(props) {

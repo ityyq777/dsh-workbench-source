@@ -13,6 +13,7 @@
  */
 
 var COPY = require("./copy.cjs");
+var dictOf = require("../../../lib/client/i18n.cjs").dictOf;
 
 /** 判定候选值是否真的是一份可用字典：普通对象且三个关键模板都是字符串。 */
 function isDict(value) {
@@ -23,7 +24,7 @@ function isDict(value) {
 }
 
 function pick(lang, candidate) {
-  var dict = COPY[lang === "en" ? "en" : "zh"] || COPY.zh;
+  var dict = dictOf(COPY, lang);
   return isDict(candidate) ? candidate : dict;
 }
 

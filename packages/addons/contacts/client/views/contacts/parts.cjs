@@ -13,6 +13,7 @@ var cardList = require("../../../../lib/card-list.cjs");
 var statePanel = require("../../../../lib/state-panel.cjs");
 var stickyBar = require("../../../../lib/sticky-bar.cjs");
 var clipboard = require("../../../../lib/clipboard.cjs");
+var createText = require("../../../../lib/client/i18n.cjs").createText;
 
 var Icon = icons.Icon;
 var Card = cardList.Card;
@@ -170,14 +171,8 @@ var TEXT = {
   },
 };
 
-function L(lang, key, vars) {
-  var pack = TEXT[lang === "en" ? "en" : "zh"] || TEXT.zh;
-  var text = pack[key] || TEXT.zh[key] || key;
-  if (vars) {
-    Object.keys(vars).forEach(function (k) { text = text.replace("{" + k + "}", String(vars[k])); });
-  }
-  return text;
-}
+// 查表、缺键回退中文与 {k} 插值都走共享实现；本文件只留自己的字典。
+var L = createText(TEXT);
 
 function fieldOf(row, kind) {
   var fields = (row && row.fields) || [];

@@ -14,6 +14,7 @@ var hostHasAddon = require("../../../lib/client/host-env.cjs").hostHasAddon;
 var SW = require("../../../lib/switch.cjs");
 // 端口这类数字项统一使用共享数字输入控件（输入自由、失焦校验、非法红字不提交）。
 var NF = require("../../../lib/number-field.cjs");
+var dictOf = require("../../../lib/client/i18n.cjs").dictOf;
 
 /** 端口的合法范围；只作提示与校验，不夹取键入值。 */
 var PORT = { min: 1, max: 65535, integer: true };
@@ -329,7 +330,7 @@ module.exports = function AccountForm(props) {
     else {
       var cls = r.errorClass || "unknown";
       var tx = probe.ERROR_TEXT[cls] || probe.ERROR_TEXT.unknown;
-      probeText = (lang === "en" ? tx.en : tx.zh) + " " + t(lang, "（" + cls + "）", "(" + cls + ")");
+      probeText = dictOf(tx, lang) + " " + t(lang, "（" + cls + "）", "(" + cls + ")");
     }
   }
 

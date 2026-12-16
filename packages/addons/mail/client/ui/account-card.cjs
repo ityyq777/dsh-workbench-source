@@ -1,6 +1,7 @@
 "use strict";
 /** 账户卡片：一行摘要 + 编辑/测试/删除，自检结果只活在这张卡片上。 */
 var probe = require("../../lib/domain/probe-error.js");
+var dictOf = require("../../../lib/client/i18n.cjs").dictOf;
 
 function t(lang, zh, en) {
   return lang === "en" ? en : zh;
@@ -11,7 +12,7 @@ function resultText(res, lang) {
   if (res.ok) return t(lang, "连接正常，已列出文件夹", "Connected; folders listed");
   var cls = res.errorClass || "unknown";
   var text = probe.ERROR_TEXT[cls] || probe.ERROR_TEXT.unknown;
-  return (lang === "en" ? text.en : text.zh) + (res.message ? "（" + res.message + "）" : "");
+  return dictOf(text, lang) + (res.message ? "（" + res.message + "）" : "");
 }
 
 module.exports = function AccountCard(props) {

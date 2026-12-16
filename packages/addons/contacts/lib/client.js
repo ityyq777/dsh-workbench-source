@@ -1795,6 +1795,22 @@ var require_clipboard = __commonJS({
   }
 });
 
+// wb-shared:i18n
+var require_i18n = __commonJS({
+  "wb-shared:i18n"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：i18n 无法加载");
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "i18n")) {
+      throw new Error("[wb-shared] 宿主共享表缺少模块 i18n，表版本 " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["i18n"];
+  }
+});
+
 // packages/addons/contacts/client/views/contacts/parts.cjs
 var require_parts = __commonJS({
   "packages/addons/contacts/client/views/contacts/parts.cjs"(exports2, module2) {
@@ -1807,6 +1823,7 @@ var require_parts = __commonJS({
     var statePanel = require_state_panel();
     var stickyBar = require_sticky_bar();
     var clipboard = require_clipboard();
+    var createText = require_i18n().createText;
     var Icon2 = icons.Icon;
     var Card = cardList.Card;
     var TEXT = {
@@ -1961,16 +1978,7 @@ var require_parts = __commonJS({
         selectedOne: "1 selected"
       }
     };
-    function L2(lang, key, vars) {
-      var pack = TEXT[lang === "en" ? "en" : "zh"] || TEXT.zh;
-      var text = pack[key] || TEXT.zh[key] || key;
-      if (vars) {
-        Object.keys(vars).forEach(function(k) {
-          text = text.replace("{" + k + "}", String(vars[k]));
-        });
-      }
-      return text;
-    }
+    var L2 = createText(TEXT);
     function fieldOf(row, kind) {
       var fields = row && row.fields || [];
       var primary = fields.filter(function(f) {

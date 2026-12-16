@@ -17,6 +17,7 @@ var Lock = require("./lock.cjs");
 var Kinds = require("./kinds.cjs");
 var SecretField = require("../../../lib/secret-field.cjs");
 var FilterChecklist = require("../../../lib/filter-checklist.cjs");
+var dictOf = require("../../../lib/client/i18n.cjs").dictOf;
 
 var PAGE = 20;
 
@@ -25,7 +26,7 @@ function t(lang, zh, en) {
 }
 
 function kindText(lang, kind) {
-  var map = lang === "en" ? Kinds.KIND_LABEL_EN : Kinds.KIND_LABEL;
+  var map = dictOf({ zh: Kinds.KIND_LABEL, en: Kinds.KIND_LABEL_EN }, lang);
   return map[kind] || kind || t(lang, "凭据", "Credential");
 }
 

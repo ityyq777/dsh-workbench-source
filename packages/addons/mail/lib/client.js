@@ -5892,6 +5892,22 @@ var require_host_env = __commonJS({
   }
 });
 
+// wb-shared:i18n
+var require_i18n = __commonJS({
+  "wb-shared:i18n"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：i18n 无法加载");
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "i18n")) {
+      throw new Error("[wb-shared] 宿主共享表缺少模块 i18n，表版本 " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["i18n"];
+  }
+});
+
 // packages/addons/mail/client/ui/provider-chips.cjs
 var require_provider_chips = __commonJS({
   "packages/addons/mail/client/ui/provider-chips.cjs"(exports2, module2) {
@@ -5935,6 +5951,7 @@ var require_account_form = __commonJS({
     var hostHasAddon = require_host_env().hostHasAddon;
     var SW = require_switch();
     var NF = require_number_field();
+    var dictOf = require_i18n().dictOf;
     var PORT = { min: 1, max: 65535, integer: true };
     function t(lang, zh, en) {
       return lang === "en" ? en : zh;
@@ -6223,7 +6240,7 @@ var require_account_form = __commonJS({
         else {
           var cls = r.errorClass || "unknown";
           var tx = probe.ERROR_TEXT[cls] || probe.ERROR_TEXT.unknown;
-          probeText = (lang === "en" ? tx.en : tx.zh) + " " + t(lang, "（" + cls + "）", "(" + cls + ")");
+          probeText = dictOf(tx, lang) + " " + t(lang, "（" + cls + "）", "(" + cls + ")");
         }
       }
       return h(
@@ -6310,6 +6327,7 @@ var require_account_card = __commonJS({
   "packages/addons/mail/client/ui/account-card.cjs"(exports2, module2) {
     "use strict";
     var probe = (init_probe_error(), __toCommonJS(probe_error_exports));
+    var dictOf = require_i18n().dictOf;
     function t(lang, zh, en) {
       return lang === "en" ? en : zh;
     }
@@ -6318,7 +6336,7 @@ var require_account_card = __commonJS({
       if (res.ok) return t(lang, "连接正常，已列出文件夹", "Connected; folders listed");
       var cls = res.errorClass || "unknown";
       var text = probe.ERROR_TEXT[cls] || probe.ERROR_TEXT.unknown;
-      return (lang === "en" ? text.en : text.zh) + (res.message ? "（" + res.message + "）" : "");
+      return dictOf(text, lang) + (res.message ? "（" + res.message + "）" : "");
     }
     module2.exports = function AccountCard(props) {
       var h = props.h;
