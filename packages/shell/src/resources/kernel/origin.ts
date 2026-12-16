@@ -3,12 +3,11 @@
  * 用来提示「这个资源是从这台机器的某个路径迁移来的」，不参与同步。
  */
 import { lstatSync } from "node:fs";
+import type { DatabaseSync } from "node:sqlite";
 import { now } from "../db.js";
 
 interface OriginApi {
-  db: {
-    prepare(sql: string): { run: (...args: unknown[]) => unknown; get: (...args: unknown[]) => unknown };
-  };
+  db: Pick<DatabaseSync, "prepare">;
 }
 
 export function rememberOrigin(api: OriginApi, resourceId: string, sourcePath: string): void {

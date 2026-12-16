@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * 导入管线：把本机文件/目录纳管进对象库。
  *
@@ -6,40 +5,91 @@
  * 先提交再删源：最坏是「两边各一份」，由用户重试删源，而不是既没入库又丢了源。
  */
 import { createReadStream, createWriteStream, lstatSync, readdirSync, rmSync, statSync } from "node:fs";
-import { basename, dirname, extname, join, resolve, sep } from "node:path";
+import type { Dirent } from "node:fs";
+import { basename, dirname, join, resolve, sep } from "node:path";
 import { createHash } from "node:crypto";
 import { pipeline } from "node:stream/promises";
-import { newId, now, tx } from "../db.js";
-import { cleanName, conflictName, domainError, ensureDirPath, mimeOf, placement, siblingExists } from "./names.js";
+import { newId, now } from "../db.js";
+import { cleanName, conflictName, domainError, ensureDirPath, placement, siblingExists } from "./names.js";
 import {
   assertRoom,
   commitStaged,
   fsyncDir,
-  freeBytes,
   rootPathOf,
-  saveStore,
-  stagingDir,
   withTx,
   markBlob,
   requireReadyStore,
 } from "./store.js";
-import { configValues } from "./store.js";
+import type { DatabaseSync } from "node:sqlite";
 
 export const MAX_NODES = 20000;
+type Db = Pick<DatabaseSync, "prepare" | "exec">;
+type ResourceRow = { id: string; kind: "file" | "dir"; name: string; name_key: string; path: string; depth: number; size?: number; ext?: string; sha256?: string | null };
+type NodeStat = ReturnType<typeof lstatSync>;
+type ImportApi = { db: Db; emit: (event: string, payload: unknown) => void };
+type ImportArgs = {
+  requestId?: string;
+  sourcePath?: string;
+  mode?: string;
+  dryRun?: boolean;
+  includeHidden?: boolean;
+  followSymlinks?: boolean;
+  onConflict?: string;
+  targetDirPath?: string;
+  targetDirId?: string;
+  createDirs?: boolean;
+  name?: string;
+  keepTree?: boolean;
+  expectedSha?: string;
+};
+type OpSpec = {
+  id: string;
+  requestKey?: string;
+  type?: string;
+  mode?: string;
+  state?: string;
+  phase?: string;
+  parentId?: string | null;
+  resourceId?: string | null;
+  sourcePath?: string;
+  targetPath?: string;
+  targetDirPath?: string;
+  bytesTotal?: number;
+  bytesDone?: number;
+  filesTotal?: number;
+  filesDone?: number;
+  errorCode?: string | null;
+  error?: string | null;
+};
+type OpPatch = Pick<OpSpec, "state" | "phase" | "bytesDone" | "filesDone" | "errorCode" | "error">;
+type ScanFile = { path: string; rel: string; size: number };
+type ScanIssue = { path: string; code: string };
+type ScanResult = { files: ScanFile[]; dirs: string[]; bytes: number; errors: ScanIssue[] };
+type StagedFile = { stagingPath: string; sha256: string; size: number };
+
+function errorCode(error: unknown, fallback: string): string {
+  return error && typeof error === "object" && "code" in error
+    ? String((error as { code?: unknown }).code || fallback)
+    : fallback;
+}
+
+function errorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
 
 /** 判断 path 是否在 root 内（含 root 本身）。 */
-export function insideRoot(root, pathText) {
+export function insideRoot(root: string, pathText: string): boolean {
   const rootAbs = resolve(root) + sep;
   const target = resolve(pathText);
   return target === resolve(root) || target.startsWith(rootAbs);
 }
 
-function statKind(path) {
-  let stat;
+function statKind(path: string): { kind: "file" | "dir"; size: number; stat: NodeStat } {
+  let stat: NodeStat;
   try {
     stat = lstatSync(path);
   } catch (e) {
-    if (e && e.code === "ENOENT") throw domainError("source_not_found", "源不存在：" + path);
+    if (errorCode(e, "") === "ENOENT") throw domainError("source_not_found", "源不存在：" + path);
     throw domainError("source_permission_denied", "无法读取源：" + path);
   }
   if (stat.isSymbolicLink()) throw domainError("unsupported_source", "不支持符号链接：" + path);
@@ -49,13 +99,16 @@ function statKind(path) {
 }
 
 /** 预扫描目录：文件数、字节数、隐藏项与不支持的项。 */
-function scanDirectory(path, { includeHidden = false, limit = 5000, followSymlinks = false } = {}) {
-  const files = [];
-  const dirs = [];
-  const errors = [];
+function scanDirectory(
+  path: string,
+  { includeHidden = false, limit = 5000, followSymlinks = false }: { includeHidden?: boolean; limit?: number; followSymlinks?: boolean } = {},
+): ScanResult {
+  const files: ScanFile[] = [];
+  const dirs: string[] = [];
+  const errors: ScanIssue[] = [];
   let bytes = 0;
-  const walk = (dir, rel) => {
-    let entries;
+  const walk = (dir: string, rel: string): void => {
+    let entries: Dirent[];
     try {
       entries = readdirSync(dir, { withFileTypes: true });
     } catch {
@@ -90,7 +143,7 @@ function scanDirectory(path, { includeHidden = false, limit = 5000, followSymlin
 }
 
 /** 复制一个文件到 staging，同时算 sha256；返回 { stagingPath, sha256, size } 或 dedupe 命中。 */
-export async function stageFile(root, sourcePath, shaHint) {
+export async function stageFile(root: string, sourcePath: string, shaHint?: string): Promise<StagedFile> {
   const rel = join("staging", newId() + ".part");
   const target = join(root, rel);
   const hash = createHash("sha256");
@@ -104,7 +157,7 @@ export async function stageFile(root, sourcePath, shaHint) {
   return { stagingPath: target, sha256: hash.digest("hex"), size: bytes };
 }
 
-function conflictTarget(db, parentId, name, kind, strategy) {
+function conflictTarget(db: Db, parentId: unknown, name: string, kind: "file" | "dir", strategy: string) {
   let clean = cleanName(name, kind);
   if (!siblingExists(db, parentId, clean.nameKey)) return { ...clean, conflict: false };
   if (strategy === "skip") throw "skip";
@@ -118,7 +171,10 @@ function conflictTarget(db, parentId, name, kind, strategy) {
 }
 
 /** 插入文件行；对象已在根里时直接写行（dedupe 命中）。 */
-function insertFileRow(db, { parentId, name, size, sha256, origin, note = "" }) {
+function insertFileRow(
+  db: Db,
+  { parentId, name, size, sha256, origin, note = "" }: { parentId: unknown; name: string; size: number; sha256: string; origin: string; note?: string },
+): string {
   const clean = cleanName(name, "file");
   const place = placement(db, parentId, "file");
   if (place.depth > 8) throw domainError("too_deep", "层级超过 8 层");
@@ -152,10 +208,10 @@ function insertFileRow(db, { parentId, name, size, sha256, origin, note = "" }) 
 }
 
 /** 目标目录的库内 id；createDirs 时缺的目录就地补。 */
-function targetDir(db, args) {
-  let target = { id: "0", path: "/", depth: -1 };
+function targetDir(db: Db, args: ImportArgs): { id: string; path: string; depth: number } {
+  let target: { id: string; path: string; depth: number } = { id: "0", path: "/", depth: -1 };
   if (args.targetDirId && args.targetDirId !== "0") {
-    const row = db.prepare("SELECT id,kind,path,depth FROM resource WHERE id=? AND deleted_at IS NULL").get(String(args.targetDirId));
+    const row = db.prepare("SELECT id,kind,path,depth FROM resource WHERE id=? AND deleted_at IS NULL").get(String(args.targetDirId)) as ResourceRow | undefined;
     if (!row || row.kind !== "dir") throw domainError("target_dir_not_found", "目标目录不存在");
     target = { id: row.id, path: row.path, depth: Number(row.depth) };
   } else if (args.targetDirPath) {
@@ -165,7 +221,7 @@ function targetDir(db, args) {
       const clean = cleanName(segment, "dir");
       const found = db
         .prepare("SELECT id,kind,path,depth FROM resource WHERE parent_id=? AND name_key=? AND kind='dir' AND deleted_at IS NULL")
-        .get(current, clean.nameKey);
+        .get(current, clean.nameKey) as { id: string; kind: string; path: string; depth: number } | undefined;
       if (found) {
         current = found.id;
         continue;
@@ -174,13 +230,13 @@ function targetDir(db, args) {
       const created = ensureDirPath(db, current, [clean.name]);
       current = created.id;
     }
-    const row = db.prepare("SELECT id,path,depth FROM resource WHERE id=?").get(current);
+    const row = db.prepare("SELECT id,path,depth FROM resource WHERE id=?").get(current) as { id: string; path: string; depth: number } | undefined;
     target = row ? { id: row.id, path: row.path, depth: Number(row.depth) } : target;
   }
   return target;
 }
 
-function writeOp(db, op) {
+function writeOp(db: Db, op: OpSpec): void {
   db.prepare(
     "INSERT INTO resource_op(id,request_key,type,mode,state,cancel_requested,phase,parent_id,resource_id,source_path,target_path,target_dir_path,bytes_total,bytes_done,files_total,files_done,error_code,error,attempts,created_at,updated_at,started_at,finished_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
   ).run(
@@ -210,10 +266,10 @@ function writeOp(db, op) {
   );
 }
 
-function finishOp(db, id, patch) {
+function finishOp(db: Db, id: string, patch: OpPatch): void {
   const ts = now();
   db.prepare("UPDATE resource_op SET state=?,phase=?,bytes_done=?,files_done=?,error_code=?,error=?,updated_at=?,finished_at=? WHERE id=?").run(
-    patch.state,
+    patch.state || null,
     patch.phase || null,
     patch.bytesDone || 0,
     patch.filesDone || 0,
@@ -226,7 +282,7 @@ function finishOp(db, id, patch) {
 }
 
 /** 删源前确认 ino/dev/size/mtime 没变，避免误删被替换过的文件。 */
-function safeDeleteSource(path, before) {
+function safeDeleteSource(path: string, before?: NodeStat | null): void {
   const stat = lstatSync(path);
   if (before && (stat.ino !== before.ino || stat.dev !== before.dev || stat.size !== before.size || stat.mtimeMs !== before.mtimeMs)) {
     throw domainError("source_changed", "源文件在导入过程中被修改，已保留");
@@ -238,7 +294,7 @@ function safeDeleteSource(path, before) {
  * 导入入口。返回 opId 与预览摘要（dryRun 时只返回预览）。
  * 单文件同步等待（宿主进程内直接跑），目录也同步跑但逐文件回报进度事件。
  */
-export async function importPath(api, args = {}) {
+export async function importPath(api: ImportApi, args: ImportArgs = {}) {
   const db = api.db;
   const root = rootPathOf(api);
   const source = String(args.sourcePath || "").trim();
@@ -280,11 +336,11 @@ export async function importPath(api, args = {}) {
     const before = info.stat;
     const parent = targetDir(db, args);
     assertRoom(api, db, info.size);
-    let staged;
+    let staged: StagedFile;
     try {
       staged = await stageFile(root, source);
     } catch (e) {
-      finishOp(db, opId, { state: "failed", errorCode: e.code || "io_error", error: e.message });
+      finishOp(db, opId, { state: "failed", errorCode: errorCode(e, "io_error"), error: errorMessage(e) });
       throw e;
     }
     if (args.expectedSha && args.expectedSha !== staged.sha256) {
@@ -302,7 +358,7 @@ export async function importPath(api, args = {}) {
         finishOp(db, opId, { state: "canceled", phase: "done" });
         return { opId, state: "skip" };
       }
-      finishOp(db, opId, { state: "failed", errorCode: e.code || "conflict", error: e.message });
+      finishOp(db, opId, { state: "failed", errorCode: errorCode(e, "conflict"), error: errorMessage(e) });
       throw e;
     }
     try {
@@ -317,7 +373,7 @@ export async function importPath(api, args = {}) {
         }),
       );
     } catch (e) {
-      finishOp(db, opId, { state: "failed", errorCode: e.code || "io_error", error: e.message });
+      finishOp(db, opId, { state: "failed", errorCode: errorCode(e, "io_error"), error: errorMessage(e) });
       throw e;
     }
     if (mode === "move") {
@@ -330,8 +386,8 @@ export async function importPath(api, args = {}) {
         safeDeleteSource(source, before);
       } catch (e) {
         // 已入库，删源失败只标记 partial，绝不回滚资源行。
-        db.prepare("UPDATE resource_op SET state='failed',error_code='source_delete_failed',error=?,updated_at=? WHERE id=?").run(e.message, now(), opId);
-        throw domainError("source_delete_failed", "已入库，但删除源文件失败：" + e.message);
+        db.prepare("UPDATE resource_op SET state='failed',error_code='source_delete_failed',error=?,updated_at=? WHERE id=?").run(errorMessage(e), now(), opId);
+        throw domainError("source_delete_failed", "已入库，但删除源文件失败：" + errorMessage(e));
       }
     }
     api.emit("resources.changed", { id: resourceId, op: "import" });
@@ -340,7 +396,7 @@ export async function importPath(api, args = {}) {
 
   // 目录导入：预扫描 → 逐文件导入；父 op 记录总量。
   const scan = scanDirectory(source, { includeHidden: args.includeHidden, followSymlinks: args.followSymlinks });
-  const existing = Number(db.prepare("SELECT COUNT(*) n FROM resource WHERE deleted_at IS NULL").get().n) || 0;
+  const existing = Number((db.prepare("SELECT COUNT(*) n FROM resource WHERE deleted_at IS NULL").get() as { n: number }).n) || 0;
   if (existing + scan.files.length > MAX_NODES) throw domainError("too_many", "资源节点将超过 2 万软上限");
   const parentOp = args.requestId || newId();
   writeOp(db, {
@@ -364,7 +420,7 @@ export async function importPath(api, args = {}) {
     const top = ensureDirPath(db, targetRoot.id, [cleanName(basename(source), "dir").name]);
     treeRoot = top.id;
   }
-  const results = [];
+  const results: Array<{ resourceId?: string; source: string; name?: string; ok: boolean; deduped?: boolean; skipped?: boolean; error?: string; code?: string }> = [];
   let bytesDone = 0;
   const createdDirs = new Set();
   for (const file of scan.files) {
@@ -411,7 +467,7 @@ export async function importPath(api, args = {}) {
         results.push({ source: file.path, ok: false, skipped: true });
         continue;
       }
-      results.push({ source: file.path, ok: false, error: e.message, code: e.code || "io_error" });
+      results.push({ source: file.path, ok: false, error: errorMessage(e), code: errorCode(e, "io_error") });
     }
   }
   // 空目录不保留；有文件的目录已随文件建出。
@@ -427,8 +483,8 @@ export async function importPath(api, args = {}) {
   return { opId: parentOp, state: failed === 0 ? "done" : "partial", files: results.length, failed };
 }
 
-function displayNameOf(db, id) {
-  const row = db.prepare("SELECT name FROM resource WHERE id=?").get(id);
+function displayNameOf(db: Db, id: string): string {
+  const row = db.prepare("SELECT name FROM resource WHERE id=?").get(id) as { name: string } | undefined;
   return row ? row.name : "";
 }
 
