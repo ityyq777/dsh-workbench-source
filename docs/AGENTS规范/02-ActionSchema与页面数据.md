@@ -1,6 +1,39 @@
 # Action schema 与页面数据
 
-> 从根 `AGENTS.md` 拆出的 schema 契约、文档同步与页面取数规范。
+> **管什么**：Action schema 与实现的契约、列表分页与运行时入参校验、调用来源、事件队列授权、
+> 表声明与插件页面取数。
+> **什么时候读**：增删改 action、改 schema 或事件队列、改表声明、写插件页面取数前。
+> **交付前必跑**：`node scripts/audit/audit-actions.mjs`、`pnpm test:action-validate`、
+> `pnpm test:native && pnpm test:tags && pnpm test:sites`。
+
+## 执行清单
+
+> 开工前看这一节就够；每条对应下文一节，理由、事故与命令细节在那节里。
+
+1. **改完 action 跑审计与测试**：`node scripts/audit/audit-actions.mjs` 零问题，再跑
+   `pnpm test`、`pnpm test:action-validate`、`pnpm test:native`。→ 见「改完必跑」
+2. **schema 与实现逐字段对齐**：声明的必须真读到、读到的必须声明（`ALIASES` 登记别名），
+   `required` 与实现一致。→ 见「硬规则」
+3. **五处版本号同批改**：`package.json` 的 `version` 与 `wb.addon.version`、
+   `client/client.src.cjs`、`lib/index.js` 同改，`pnpm build:clients`。→ 见「硬规则」
+4. **能力清单指向真实 action**：`records[].primaryAction` 指向真实存在的 action，
+   `warnings` 为空。→ 见「硬规则」
+5. **列表分页只认一套参数**：入参 `pageNumber`/`pageSize`，出参 `items`/`total`/`hasMore`，
+   用 `normalizeListQuery` 归一，字段名照 `ListQuery`/`ListResult<T>`。→ 见「列表分页契约」
+6. **入参由宿主在分发口校验**：`packages/shell/src/actions/validate-args.ts` 默认 warn-only，
+   `WB_ACTION_VALIDATE=enforce` 抛 `INVALID_ARGS`。→ 见「运行时入参校验（0.31.0 起）」
+7. **不自带 `actionSchema` 副本**：`packages/addons/lib/action-schema-view.cjs` 是共享视图，
+   页面调 `actions.list`。→ 见「Action 页与 schema 快照只读宿主注册表（0.31.0 起）」
+8. **`origins` 是唯一权限字段**：上界写 `origins`，默认启用写 `originsDefault`；
+   不给 agent 写 `["ui", "plugin"]`。→ 见「调用来源（origins）：唯一的权限字段」
+9. **先声明事件授权再 `publish`**：`events.publishes` 列出的类型才允许 `api.events.push`；
+   订阅写 `subscriptionAction`，不写静态 `subscriptions`。→ 见「事件队列：先声明授权，再发布/订阅」
+10. **一个域只开一个 `onEvent`**：名字 `<前缀>.onEvent`，按 `args.type` 自行分派，
+    `origins` 恰为 `["plugin"]`。→ 见「事件队列的消费入口：一个域只开 `onEvent`」
+11. **表声明写全性质与备份键**：表写 `persistence`，`backupKey` 对 `exportData()` 键，
+    密文/盐值/包裹密钥列 `mask: true`，内嵌写 `null`。→ 见「表声明是宿主数据页的契约（0.17.5 起）」
+12. **插件页面只用本域 action 取数**：`setup(api)` 注册只读 action，不调 `api.schema()`、
+    `capabilities.*`；用 `api.call("<域>.xxx")`。→ 见「插件页面必须自证数据源，不许走宿主统一接口」
 
 
 这一节不是文档洁癖：agent 调用工作台时，唯一能看到的就是每个 action 的 schema
