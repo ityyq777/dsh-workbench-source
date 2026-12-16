@@ -1,7 +1,11 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.48.0（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.48.1（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.48.1 — 2026-12-16
+
+- `configSet` 的选项 schema 改由 `preferenceItems` 生成，补回此前漏声明的 `backup.tableIds`，并把范围、步长与条目数量约束留在声明一处；mock 值也会按同一规则校验，非法 tableIds 不再写入配置。
 
 ## 0.48.0 — 2026-12-16
 

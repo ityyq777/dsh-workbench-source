@@ -96,6 +96,8 @@ export function apply(ctx) {
         sync: siteSync,
         // 提供落点：站点记录行渲染「条目操作」插槽，凭据分组的入口与弹窗由保险箱贡献。
         slotHosts: ["item.actions"],
+        // 备份恢复时站点会校验 tag_source 并写回 site 的 tag_mapping，必须在标签域之后恢复。
+        backupAfter: ["wb-addon-tags"],
         views: [
           { id: "stats", title: { zh: "统计", en: "Stats" } },
           { id: "sites", title: { zh: "记录", en: "Records" } },

@@ -266,6 +266,10 @@ mod.apply({
   effect: function (fn) { fn(); },
 });
 assert(domainDefs.length === 1, "registerDomain called once");
+assert(
+  Array.isArray(domainDefs[0].backupAfter) && domainDefs[0].backupAfter.indexOf("wb-addon-tags") >= 0,
+  "sites 备份依赖 tags 的 tag_source/tag_mapping，恢复顺序必须声明在 tags 之后",
+);
 const declaredNames = domainDefs[0].tables.map(function (t) { return typeof t === "string" ? t : t.name; });
 assert(
   declaredNames.join(",") === "site,site_node,site_node_mapping",

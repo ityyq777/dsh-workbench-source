@@ -7600,7 +7600,7 @@ var L = require_density_layout().createLadder({ short: { maxHeight: 560 } });
   injectStyles({ id: "wb-addon-sites-css", css: cssText });
   host.registerAddon({
     id: "wb-addon-sites",
-    version: "1.24.5",
+    version: "1.24.6",
     icon: icons.ICONS["globe"],
     views: [
       // 每个尺寸段一个独立壳：宿主用 resolveVariant 裁决命中哪一个，只挂载那一个组件。
