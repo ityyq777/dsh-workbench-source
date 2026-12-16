@@ -11308,8 +11308,9 @@ var require_narrow_text = __commonJS({
         count: "items"
       }
     };
+    var dictOf = require_i18n().dictOf;
     function txt(lang) {
-      return LABELS[lang === "en" ? "en" : "zh"];
+      return dictOf(LABELS, lang);
     }
     function pad(n) {
       return String(n).padStart(2, "0");

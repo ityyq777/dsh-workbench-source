@@ -331,8 +331,7 @@ function fmt(text, vars) {
   });
 }
 
-function pick(lang) {
-  return lang === "en" ? EN : ZH;
-}
+var dictOf = require("../../../lib/client/i18n.cjs").dictOf;
+function pick(lang) { return dictOf({ zh: ZH, en: EN }, lang); }
 
 module.exports = { zh: ZH, en: EN, pick: pick, fmt: fmt };

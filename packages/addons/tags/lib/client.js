@@ -2072,6 +2072,22 @@ var require_envelope = __commonJS({
   }
 });
 
+// wb-shared:i18n
+var require_i18n = __commonJS({
+  "wb-shared:i18n"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：i18n 无法加载");
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "i18n")) {
+      throw new Error("[wb-shared] 宿主共享表缺少模块 i18n，表版本 " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["i18n"];
+  }
+});
+
 // packages/addons/tags/client/records/copy.cjs
 var require_copy = __commonJS({
   "packages/addons/tags/client/records/copy.cjs"(exports2, module2) {
@@ -2306,8 +2322,9 @@ var require_copy = __commonJS({
         statsTop10: "Top 10 most used tags"
       }
     };
+    var dictOf = require_i18n().dictOf;
     module2.exports = { COPY, copyFor: function(lang) {
-      return COPY[lang === "en" ? "en" : "zh"];
+      return dictOf(COPY, lang);
     } };
   }
 });

@@ -104,4 +104,5 @@ var COPY = {
   },
 };
 
-module.exports = { COPY: COPY, copyFor: function (lang) { return COPY[lang === "en" ? "en" : "zh"]; } };
+var dictOf = require("../../../lib/client/i18n.cjs").dictOf;
+module.exports = { COPY: COPY, copyFor: function (lang) { return dictOf(COPY, lang); } };

@@ -2175,8 +2175,24 @@ var require_session = __commonJS({
   }
 });
 
-// packages/addons/devtools/client/ui/i18n.cjs
+// wb-shared:i18n
 var require_i18n = __commonJS({
+  "wb-shared:i18n"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：i18n 无法加载");
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "i18n")) {
+      throw new Error("[wb-shared] 宿主共享表缺少模块 i18n，表版本 " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["i18n"];
+  }
+});
+
+// packages/addons/devtools/client/ui/i18n.cjs
+var require_i18n2 = __commonJS({
   "packages/addons/devtools/client/ui/i18n.cjs"(exports2, module2) {
     "use strict";
     var ZH = {
@@ -2725,8 +2741,9 @@ var require_i18n = __commonJS({
       mmdDownloadFail: "Export failed",
       mmdPngFail: "PNG export failed"
     };
+    var dictOf = require_i18n().dictOf;
     function pick(lang) {
-      return lang === "en" ? EN : ZH;
+      return dictOf({ zh: ZH, en: EN }, lang);
     }
     module2.exports = { pick, ZH, EN };
   }
@@ -3745,7 +3762,7 @@ var require_json = __commonJS({
     var io = require_io();
     var Editor = require_editor();
     var C = require_common();
-    var i18n = require_i18n();
+    var i18n = require_i18n2();
     var session = require_session();
     var ui2 = require_icons2();
     var copyText = require_clipboard().copyText;
@@ -5340,7 +5357,7 @@ var require_convert = __commonJS({
     var React2 = require("react");
     var model = require_model();
     var C = require_common();
-    var i18n = require_i18n();
+    var i18n = require_i18n2();
     var session = require_session();
     var ui2 = require_icons2();
     var copyText = require_clipboard().copyText;
@@ -5604,7 +5621,7 @@ var require_xml2 = __commonJS({
     var React2 = require("react");
     var xml = require_xml();
     var C = require_common();
-    var i18n = require_i18n();
+    var i18n = require_i18n2();
     var session = require_session();
     var ui2 = require_icons2();
     var copyText = require_clipboard().copyText;
@@ -5868,7 +5885,7 @@ var require_encoding = __commonJS({
     var React2 = require("react");
     var codec = require_codec();
     var C = require_common();
-    var i18n = require_i18n();
+    var i18n = require_i18n2();
     var session = require_session();
     var ui2 = require_icons2();
     var copyText = require_clipboard().copyText;
@@ -7228,7 +7245,7 @@ var require_hash = __commonJS({
     "use strict";
     var React2 = require("react");
     var digests = require_digests();
-    var i18n = require_i18n();
+    var i18n = require_i18n2();
     var session = require_session();
     var C = require_common();
     var ui2 = require_icons2();
@@ -8506,7 +8523,7 @@ var require_aes = __commonJS({
     "use strict";
     var React2 = require("react");
     var api = require_openssl();
-    var i18n = require_i18n();
+    var i18n = require_i18n2();
     var session = require_session();
     var C = require_common();
     var ui2 = require_icons2();
@@ -8794,7 +8811,7 @@ var require_rsa = __commonJS({
     var DS = require_dropdown_select();
     var React2 = require("react");
     var keys = require_keys();
-    var i18n = require_i18n();
+    var i18n = require_i18n2();
     var session = require_session();
     var C = require_common();
     var ui2 = require_icons2();
@@ -10720,7 +10737,7 @@ var require_bcrypt = __commonJS({
     var DS = require_dropdown_select();
     var React2 = require("react");
     var bcrypt = require_umd();
-    var i18n = require_i18n();
+    var i18n = require_i18n2();
     var session = require_session();
     var C = require_common();
     var ui2 = require_icons2();
@@ -10980,7 +10997,7 @@ var require_pwd = __commonJS({
     "use strict";
     var React2 = require("react");
     var gen = require_gen();
-    var i18n = require_i18n();
+    var i18n = require_i18n2();
     var session = require_session();
     var C = require_common();
     var ui2 = require_icons2();
@@ -11212,7 +11229,7 @@ var require_timestamp = __commonJS({
     var React2 = require("react");
     var ts = require_ts();
     var C = require_common();
-    var i18n = require_i18n();
+    var i18n = require_i18n2();
     var session = require_session();
     var copyText = require_clipboard().copyText;
     var configClient = require_config_client();
@@ -11469,7 +11486,7 @@ var require_regex = __commonJS({
     var React2 = require("react");
     var engine = require_regex_engine();
     var C = require_common();
-    var i18n = require_i18n();
+    var i18n = require_i18n2();
     var session = require_session();
     var copyText = require_clipboard().copyText;
     var Disclosure = require_disclosure().createDisclosure(React2).Disclosure;
@@ -12126,7 +12143,7 @@ var require_mermaid = __commonJS({
     "use strict";
     var React2 = require("react");
     var C = require_common();
-    var i18n = require_i18n();
+    var i18n = require_i18n2();
     var session = require_session();
     var templates = require_mermaid_templates();
     var exporter = require_mermaid_export();
@@ -12610,7 +12627,7 @@ var require_tools = __commonJS({
   "packages/addons/devtools/client/views/tools/index.cjs"(exports2, module2) {
     "use strict";
     var React2 = require("react");
-    var i18n = require_i18n();
+    var i18n = require_i18n2();
     var registry = require_registry();
     var session = require_session();
     var GROUPS = [

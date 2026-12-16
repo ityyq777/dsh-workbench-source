@@ -51,9 +51,8 @@ var LABELS = {
   },
 };
 
-function txt(lang) {
-  return LABELS[lang === "en" ? "en" : "zh"];
-}
+var dictOf = require("../../../../lib/client/i18n.cjs").dictOf;
+function txt(lang) { return dictOf(LABELS, lang); }
 
 function pad(n) {
   return String(n).padStart(2, "0");

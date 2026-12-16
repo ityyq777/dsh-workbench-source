@@ -196,7 +196,6 @@ var TEXT = {
     thresholdOff: "Threshold is off",
   },
 };
-function copyFor(lang) {
-  return lang === "en" ? TEXT.en : TEXT.zh;
-}
+var dictOf = require("../../../lib/client/i18n.cjs").dictOf;
+function copyFor(lang) { return dictOf(TEXT, lang); }
 module.exports = { copyFor: copyFor, TEXT: TEXT };

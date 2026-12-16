@@ -551,8 +551,7 @@ var EN = {
   mmdPngFail: "PNG export failed",
 };
 
-function pick(lang) {
-  return lang === "en" ? EN : ZH;
-}
+var dictOf = require("../../../lib/client/i18n.cjs").dictOf;
+function pick(lang) { return dictOf({ zh: ZH, en: EN }, lang); }
 
 module.exports = { pick: pick, ZH: ZH, EN: EN };
