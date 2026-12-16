@@ -194,8 +194,10 @@ const views = new Map(HOST.addon.views.map((view) => [view.id, view]));
 {
   const css = styles.map((el) => el.textContent).join("\n");
   assert.ok(css.includes(".wbsal-v2-sum") && css.includes(".wbsal-v2-month"), "v2 形态类已注入");
+  assert.ok(css.includes(".wbsal-pay-sum") && css.includes(".wbsal-pay-month") && css.includes(".wbsal-pay-row"), "年台账形态类已注入");
   assert.ok(/\.wbsal-table th,\.wbsal-table td\{[^}]*text-align:right[^}]*font-variant-numeric:tabular-nums/.test(css), "表格金额列右对齐 + tabular-nums");
-  assert.ok(/\.wbsal-v2-bill-amount\{[^}]*font-variant-numeric:tabular-nums/.test(css), "账单卡金额保留 tabular-nums");
+  assert.ok(/\.wbsal-pay-amount\{[^}]*font-variant-numeric:tabular-nums/.test(css), "台账条目金额保留 tabular-nums");
+  assert.ok(/\.wbsal-pay-sum-net\{[^}]*font-variant-numeric:tabular-nums/.test(css), "年度实发汇总保留 tabular-nums");
 
   const containers = [];
   const marker = "@container wbsal (max-width:";
@@ -228,6 +230,21 @@ const views = new Map(HOST.addon.views.map((view) => [view.id, view]));
   }
   assert.ok(!/#[0-9a-fA-F]{3,8}\b/.test(local), "v2 自己的规则不写死颜色，只用主题 token");
   assert.ok(/\.wbsal-shell-narrow \.wbsal-page/.test(local) && /\.wbsal-shell-short \.wbsal-v2-table td/.test(local), "四档分化写在壳类名下");
+
+  // 节头：同月多笔才补「N 笔 + 实发小计」，单笔月份不重复下面那一行数字。
+  const parts = require(ROOT + "packages/addons/salary/client/views/records/parts.cjs");
+  const F = new Proxy({}, { get: () => (value) => String(value) });
+  const groups = parts.payGroups([
+    { payDate: "2026-10-28", netPay: 2000 },
+    { payDate: "2026-10-15", netPay: 1000 },
+    { payDate: "2026-09-15", netPay: 500 },
+  ], F);
+  const list = parts.payList(HOST.h, {}, F, { months: groups, multiYear: false, openId: "", onToggle() {} });
+  const sections = byClass(list, "wbsal-pay-month");
+  assert.equal(sections.length, 2, "两个有记录的月份两节");
+  assert.equal(byClass(list, "wbsal-pay-month-count").length, 1, "只有两笔的月份才写笔数");
+  assert.ok(/2 笔/.test(textOf(sections[0])), "同月两笔补笔数");
+  assert.ok(!/笔/.test(textOf(sections[1])), "单笔月份节头只剩月名");
 }
 
 // ── 3. 记录各档壳：真渲染出不同结构 ──────────────────────────────────────────
@@ -258,8 +275,8 @@ function tableHeaders(tree) {
   const first = tables(tree)[0];
   return first ? findAll(first, (node) => node.type === "th") : [];
 }
-function billHeads(tree) {
-  return findAll(tree, (node) => node.type === "button" && /wbsal-v2-bill-head/.test(node.props.className || ""));
+function payRows(tree) {
+  return findAll(tree, (node) => node.type === "button" && /wbsal-pay-head/.test(node.props.className || ""));
 }
 
 async function bootRecords() {
@@ -273,37 +290,32 @@ async function bootRecords() {
   const { api, tree: narrow } = await bootRecords();
   const narrowNames = classNames(narrow);
 
-  // 窄档：月份条 + 三数汇总 + 单列账单流 + 贴底记一笔。
+  // 窄档：一年一台账——年度汇总 + 有记录的月份各一节，没有月份条。
   assert.ok(!narrowNames.has("wbsal-table"), "390 不渲染表格");
-  assert.ok(narrowNames.has("wbsal-v2-sum"), "390 有收入/支出/结余三数汇总");
-  assert.ok(narrowNames.has("wbsal-v2-months"), "390 有粘性月份条");
-  assert.equal(byClass(narrow, "wbsal-v2-month").length, 12, "月份条 12 个月都能切");
-  assert.equal(billHeads(narrow).length, 1, "默认落在最近月，只显示当月这一笔");
-  assert.ok(!narrowNames.has("wbsal-v2-bills-2"), "窄档单列");
+  assert.ok(narrowNames.has("wbsal-pay-sum"), "390 有年度实发汇总");
+  assert.ok(!narrowNames.has("wbsal-v2-sum"), "390 不再挂收入/支出/结余三格");
+  assert.ok(!narrowNames.has("wbsal-v2-months"), "390 没有月份切换条");
+  assert.equal(byClass(narrow, "wbsal-v2-month").length, 0, "没有可切的月份格");
+  assert.equal(payRows(narrow).length, 2, "一年两笔一次列全，不用切月");
+  assert.equal(byClass(narrow, "wbsal-pay-month").length, 2, "只有有记录的月份才出节");
+  assert.equal(byClass(narrow, "wbsal-pay-month-count").length, 0, "单笔月份不重复笔数与小计");
+  const narrowText = textOf(narrow);
+  assert.ok(/8,189\.17/.test(narrowText) && /10,672\.36/.test(narrowText), "9 月与 10 月两笔同屏");
+  assert.ok(/18,861\.53/.test(narrowText), "年度汇总按整年算实发");
+  assert.ok(/2 笔/.test(narrowText), "汇总写清一年几笔");
+  assert.ok(!/收入|支出|结余/.test(narrowText), "不套记账软件的收支口径");
   assert.ok(narrowNames.has("wbsal-v2-quick"), "窄档有快捷记一笔");
   const narrowBar = findAll(narrow, (node) => node.type === SB.StickyBar)[0];
   assert.equal(narrowBar.props.flow, "fixed", "窄档底条贴视口底");
 
-  // 切月：本地过滤，不发请求。
-  const callsBeforeMonth = api.calls.length;
-  recordsStore.selectMonth("2026-09");
-  const sept = await render(RecordsNarrow, { ...baseProps, api }, api);
-  assert.equal(billHeads(sept).length, 1, "切到 9 月后只剩 9 月这一笔");
-  assert.equal(api.calls.length, callsBeforeMonth, "切月不重发 salary.recordList");
-  assert.ok(/8,189\.17/.test(textOf(sept)), "9 月账单显示 9 月的实发金额");
-  recordsStore.stepMonth(1);
-  const oct = await render(RecordsNarrow, { ...baseProps, api }, api);
-  assert.ok(/10,672\.36/.test(textOf(oct)), "右箭头回到 10 月");
-  assert.equal(api.calls.length, callsBeforeMonth, "月份箭头同样不发请求");
-
-  // 就地展开：点卡头只改 store.openId，不推抽屉。
-  const billHead = billHeads(oct)[0];
-  billHead.props.onClick();
-  assert.equal(recordsStore.get().openId, "sal_2", "点卡头把选中写进 store");
-  const host = findPanelHost(oct);
+  // 就地展开：点条目只改 store.openId，不推抽屉。
+  const octRow = payRows(narrow).find((row) => /10,672\.36/.test(textOf(row)));
+  octRow.props.onClick();
+  assert.equal(recordsStore.get().openId, "sal_2", "点条目把选中写进 store");
+  const host = findPanelHost(narrow);
   assert.equal(host.props.store.list.length, 0, "就地展开不 push 任何抽屉");
   const expanded = await render(RecordsNarrow, { ...baseProps, api }, api);
-  assert.ok(classNames(expanded).has("wbsal-v2-bill-body"), "展开后就地出现明细区");
+  assert.ok(classNames(expanded).has("wbsal-rec-body"), "展开后就地出现明细区");
   assert.ok(/十月工资/.test(textOf(expanded)), "展开区展示备注全文");
   assert.ok(/工资所属期/.test(textOf(expanded)), "展开区展示所属期等事实");
   assert.ok(!classNames(expanded).has("wbsal-drawer-body"), "不急用抽屉");
@@ -329,11 +341,14 @@ async function bootRecords() {
   assert.equal(updates[0].args.netPay, 11000, "只提交实发 netPay");
   assert.equal(recordsStore.get().list.data.items[0].netPay, 11000, "成功后本地数据同步");
 
-  // 紧凑档：两列账单 + 流内底条。
+  // 紧凑档：同一份年台账，汇总排成一行、底条在内容流末。
   const compact = await render(RecordsCompact, { ...baseProps, api }, api);
-  assert.ok(classNames(compact).has("wbsal-v2-bills-2"), "759 账单两列");
+  assert.ok(classNames(compact).has("wbsal-pay-sum"), "759 也是年台账");
+  assert.ok(byClass(compact, "wbsal-pay-sum")[0].props.className.includes("is-inline"), "759 年度汇总排成一行");
+  assert.equal(payRows(compact).length, 2, "759 两笔都在列表里");
   assert.equal(findAll(compact, (node) => node.type === SB.StickyBar)[0].props.flow, "inline", "紧凑档底条跟在内容流里");
   assert.ok(!classNames(compact).has("wbsal-table"), "759 仍不渲染表格");
+  assert.ok(!classNames(compact).has("wbsal-v2-months"), "759 也不再切月");
 
   // 中档：五列表格 + 月份条并排汇总。
   recordsStore.set({ openId: "" });
@@ -341,7 +356,18 @@ async function bootRecords() {
   assert.equal(tableHeaders(mid).length, 5, "中档五列表格");
   assert.ok(classNames(mid).has("wbsal-v2-table"), "中档用 v2 表格");
   assert.ok(classNames(mid).has("wbsal-v2-brief"), "中档头区月份条与汇总并排");
+  assert.ok(classNames(mid).has("wbsal-v2-months"), "760 以上仍按月切换");
   assert.ok(!classNames(mid).has("wbsal-v2-quick"), "中档不挂底条，记一笔在顶栏");
+
+  // 切月只剩中/矮档在用：本地过滤，不发请求。
+  const callsBeforeMonth = api.calls.length;
+  const monthChips = findAll(mid, (node) => node.type === "button" && /(^|\s)wbsal-v2-month(\s|$)/.test(node.props.className || ""));
+  assert.equal(monthChips.length, 12, "中档月份条 12 个月");
+  monthChips[8].props.onClick();
+  const sept = await render(RecordsMid, { ...baseProps, api }, api);
+  assert.equal(recordsStore.get().month, "2026-09", "点月份格写进 store.month");
+  assert.ok(/8,189\.17/.test(textOf(sept)) && !/10,672\.36/.test(textOf(sept)), "切到 9 月只剩 9 月这一笔");
+  assert.equal(api.calls.length, callsBeforeMonth, "切月不重发 salary.recordList");
 
   // 矮屏：同一套表格压高度，头区标记不同。
   const short = await render(RecordsShort, { ...baseProps, api }, api);
@@ -353,7 +379,7 @@ async function bootRecords() {
   await render(RecordsCompact, { ...baseProps, api }, api);
   await render(RecordsWide, { ...baseProps, api }, api);
   assert.equal(api.calls.length, callsAfterShells, "换壳不重发 salary.status / salary.recordList");
-  assert.equal(recordsStore.get().month, "2026-10", "换壳保留月份");
+  assert.equal(recordsStore.get().month, "2026-09", "换壳保留月份");
 }
 
 // ── 4. 筛选与年份面板 ───────────────────────────────────────────────────────

@@ -3,11 +3,13 @@ var NF = require("../../../../lib/number-field.cjs");
 var SS = require("../../../../lib/scroll-strip.cjs");
 var SB = require("../../../../lib/sticky-bar.cjs");
 /**
- * 记录页的档位无关部件：按月分组表格、卡片流、工具条、顶栏、详情内容、空态与骨架。
+ * 记录页的档位无关部件：按月分组表格、年度台账、工具条、顶栏、详情内容、空态与骨架。
  *
  * 这些部件不知道自己在哪个尺寸段，也不做任何宽度判断：列数、卡片列数由调用它的形态壳
  * 通过 className 决定。金额列统一右对齐并带 tabular-nums（样式在 ui/styles.cjs），
  * 各档只改像素与列数，不改金额的排版口径。
+ *
+ * 工资不是流水账：一年也就十几笔，窄档按「年」整页陈列发薪月，不做月份切换。
  */
 
 /** 按月分组并按发薪月倒序；表格与卡片流共用同一份分组结果。 */
@@ -264,20 +266,26 @@ function summaryOf(items, F) {
   return sum;
 }
 
-/** 按发薪日分组，日期倒序；日分组头与卡片共用。 */
-function dayGroups(items) {
+/**
+ * 按发薪月分组（年台账的一节一个月）：每节带笔数与实发小计，节内按发薪日倒序。
+ * 只列出真有记录的月份——空月份不出节，也就不留白。
+ */
+function payGroups(items, F) {
   var map = {};
-  var order = [];
   (items || []).forEach(function (item) {
-    var date = String(item.payDate);
-    if (!map[date]) {
-      map[date] = [];
-      order.push(date);
-    }
-    map[date].push(item);
+    var key = monthKeyOf(item.payDate);
+    if (!map[key]) map[key] = { key: key, count: 0, net: 0, items: [] };
+    map[key].count += 1;
+    map[key].net += F.num(item.netPay);
+    map[key].items.push(item);
   });
-  order.sort().reverse();
-  return order.map(function (date) { return { date: date, items: map[date] }; });
+  var keys = Object.keys(map).sort().reverse();
+  return keys.map(function (key) {
+    var group = map[key];
+    group.net = Math.round(group.net * 100) / 100;
+    group.items.sort(function (a, b) { return String(b.payDate) < String(a.payDate) ? -1 : String(b.payDate) > String(a.payDate) ? 1 : 0; });
+    return group;
+  });
 }
 
 /** 月份条：左右箭头 + 横滑（scroll-strip）；只承担切月，不是主结构。 */
@@ -323,7 +331,10 @@ function monthStrip(h, React, C, F, opts) {
     }, "›"));
 }
 
-/** 当月三数：收入 / 支出 / 结余，金额右对齐等宽数字。 */
+/**
+ * 当月三数：应发 / 代扣 / 实发，金额右对齐等宽数字。
+ * 工资只有「到手多少、扣了多少」两组口径，不套「收入 / 支出 / 结余」的记账模板。
+ */
 function summaryBar(h, C, F, opts) {
   var sum = opts.summary || { gross: 0, deduct: 0, net: 0 };
   function cell(kind, label, value) {
@@ -332,9 +343,9 @@ function summaryBar(h, C, F, opts) {
       h("b", { className: "wbsal-v2-sum-value" }, F.money(value)));
   }
   return h("div", { className: "wbsal-v2-sum", role: "group", "aria-label": (opts.monthLabel || "") + "金额汇总" },
-    cell("gross", "收入", sum.gross),
-    cell("deduct", "支出", sum.deduct),
-    cell("net", "结余", sum.net));
+    cell("gross", "应发", sum.gross),
+    cell("deduct", "代扣", sum.deduct),
+    cell("net", "实发", sum.net));
 }
 
 /** 窄/紧凑档的一行顶栏：标题 + 年份 + 筛选（带角标）+ 记一笔。 */
@@ -359,7 +370,7 @@ function v2Topbar(h, C, opts) {
 }
 
 /**
- * 卡片展开区：日期 / 结算 / 用工 / 所属期 + 备注全文 + 实发直编 + 编辑/删除。
+ * 条目展开区：日期 / 结算 / 用工 / 所属期 + 备注全文 + 实发直编 + 编辑/删除。
  * 就地展开，不弹层、不 push；应发只读（改它会与社保口径错位，走「编辑明细」）。
  */
 function recordBody(h, C, F, item, opts) {
@@ -369,15 +380,15 @@ function recordBody(h, C, F, item, opts) {
     ["用工类型", F.employmentLabel(item.employmentType)],
     ["工资所属期", item.incomePeriod ? F.monthLabel(item.incomePeriod) : "未归属"],
   ];
-  return h("div", { className: "wbsal-v2-bill-body" },
-    h("dl", { className: "wbsal-v2-facts" }, facts.map(function (pair) {
-      return h("div", { key: pair[0], className: "wbsal-v2-fact" },
+  return h("div", { className: "wbsal-rec-body" },
+    h("dl", { className: "wbsal-rec-facts" }, facts.map(function (pair) {
+      return h("div", { key: pair[0], className: "wbsal-rec-fact" },
         h("dt", null, pair[0]),
         h("dd", null, pair[1]));
     })),
-    item.note ? h("p", { className: "wbsal-v2-note-full" }, "备注：" + item.note) : null,
-    h("div", { className: "wbsal-v2-edit" },
-      h("span", { className: "wbsal-v2-edit-label" }, "实发金额"),
+    item.note ? h("p", { className: "wbsal-rec-note" }, "备注：" + item.note) : null,
+    h("div", { className: "wbsal-rec-edit" },
+      h("span", { className: "wbsal-rec-edit-label" }, "实发金额"),
       h(NF.NumberField, {
         h: h,
         lang: opts.lang,
@@ -387,56 +398,80 @@ function recordBody(h, C, F, item, opts) {
         allowEmpty: false,
         unit: "元",
         wide: true,
-        className: "wbsal-v2-edit-field",
+        className: "wbsal-rec-edit-field",
         ariaLabel: "实发金额，按回车或移开焦点保存",
         hint: "非法金额会红字提示且不提交；应发与社保明细用「编辑明细」",
         onCommit: function (raw) { opts.onAmount(item.id, raw); },
         disabled: !!opts.saving,
       })),
-    h("div", { className: "wbsal-v2-bill-actions" },
+    h("div", { className: "wbsal-rec-actions" },
       h(C.Btn, { h: h, onClick: function () { opts.onEdit(item); } }, "编辑明细"),
       opts.confirmId === item.id
-        ? h("span", { className: "wbsal-v2-confirm" },
+        ? h("span", { className: "wbsal-rec-confirm" },
           h("span", { className: "wbsal-danger" }, "确认删除？"),
           h(C.Btn, { h: h, kind: "danger", onClick: function () { opts.onRemove(item.id); } }, "删除"),
           h(C.Btn, { h: h, kind: "ghost", onClick: function () { opts.onCancelConfirm(); } }, "取消"))
         : h(C.Btn, { h: h, kind: "danger", onClick: function () { opts.onConfirm(item.id); } }, "删除")));
 }
 
-/** 账单卡：金额右对齐大字 + 类型图标 + 备注一行截断；点卡头就地展开。 */
-function billCard(h, C, F, item, opts) {
+/**
+ * 年度汇总：这一年（或当前筛选范围）几笔、实发多少、应发与代扣各多少。
+ * 窄屏只有这一处汇总，取代原来的「收入 / 支出 / 结余」三格与月份条。
+ */
+function paySummary(h, C, F, opts) {
+  var sum = opts.summary || { count: 0, gross: 0, deduct: 0, net: 0 };
+  // inline：紧凑档把三组数字排成一行，省下一屏的纵向空间。
+  return h("div", { className: "wbsal-pay-sum" + (opts.inline ? " is-inline" : ""), role: "group", "aria-label": (opts.scope || "全部") + "工资汇总" },
+    h("div", { className: "wbsal-pay-sum-head" },
+      h("span", null, opts.scope || "全部年份"),
+      h("span", null, sum.count + " 笔")),
+    h("div", { className: "wbsal-pay-sum-line" },
+      h("span", { className: "wbsal-pay-sum-label" }, "实发合计"),
+      h("b", { className: "wbsal-pay-sum-net" }, F.money(sum.net))),
+    h("div", { className: "wbsal-pay-sum-sub" },
+      h("span", null, "应发 ", h("b", null, F.money(sum.gross))),
+      h("span", null, "代扣 ", h("b", null, F.money(sum.deduct)))));
+}
+
+/**
+ * 年台账：一个发薪月一节（月名 + 笔数 + 实发小计），节内一行一笔工资。
+ * 只渲染真有记录的月份，空月份不出节，页面就不会被空月份撑出大片留白。
+ * 一个月只有一笔时节头不再重复「1 笔 + 实发 X」——那行数字就在下面，写两遍只是噪音。
+ */
+function payList(h, C, F, opts) {
+  return h("div", { className: "wbsal-pay-months" }, (opts.months || []).map(function (month) {
+    var label = opts.multiYear ? F.monthLabel(month.key) : F.monthLabel(month.key).slice(5);
+    var multi = month.count > 1;
+    return h("section", { key: month.key, className: "wbsal-pay-month" },
+      h("div", { className: "wbsal-pay-month-head" },
+        h("span", { className: "wbsal-pay-month-name" }, label),
+        multi ? h("span", { className: "wbsal-pay-month-count" }, month.count + " 笔") : null,
+        multi ? h("span", { className: "wbsal-pay-month-total" }, "实发 ", h("b", null, F.money(month.net))) : null),
+      h("div", { className: "wbsal-pay-rows" }, month.items.map(function (item) {
+        return payRow(h, C, F, item, opts);
+      })));
+  }));
+}
+
+/** 一行工资：发薪日（日 + 星期）+ 结算/用工 + 实发；点行就地展开明细。 */
+function payRow(h, C, F, item, opts) {
   var expanded = opts.openId === item.id;
-  // 没有备注时只用用工类型兜一行：两字在 320 宽也放得下，横滑截断留给真备注。
-  var note = item.note ? item.note : F.employmentLabel(item.employmentType);
-  return h("article", { className: "wbsal-v2-bill" + (expanded ? " is-open" : "") },
+  return h("article", { key: item.id, className: "wbsal-pay-row" + (expanded ? " is-open" : "") },
     h("button", {
       type: "button",
-      className: "wbsal-v2-bill-head",
+      className: "wbsal-pay-head",
       onClick: function () { opts.onToggle(item.id); },
       "aria-expanded": expanded ? "true" : "false",
       "aria-label": item.payDate + " 实发 " + F.money(item.netPay) + " 元，点开看明细",
     },
-      h("span", { className: "wbsal-v2-bill-icon" },
-        h(opts.icons.Icon, { name: item.cycle === "daily" ? "calendar-days" : "wallet", size: 16 })),
-      h("span", { className: "wbsal-v2-bill-note" }, note),
-      h("span", { className: "wbsal-v2-bill-amount" }, F.money(item.netPay)),
-      h("span", { className: "wbsal-v2-bill-caret", "aria-hidden": "true" }, expanded ? "▴" : "▾")),
+      h("span", { className: "wbsal-pay-day" },
+        h("b", null, String(Number(String(item.payDate).slice(8)))),
+        h("em", null, F.weekday(item.payDate))),
+      h("span", { className: "wbsal-pay-tags" },
+        (item.cycle === "daily" ? "日结" : "月结") + " · " + F.employmentLabel(item.employmentType)),
+      h("span", { className: "wbsal-pay-amount" }, F.money(item.netPay)),
+      h("span", { className: "wbsal-pay-caret", "aria-hidden": "true" }, expanded ? "▴" : "▾")),
     expanded ? recordBody(h, C, F, item, opts) : null);
-}
-
-/** 账单流：按日分组，组头是「10月15日 · 周三」。 */
-function bills(h, C, F, opts) {
-  return h("div", { className: "wbsal-v2-bills" + (opts.className ? " " + opts.className : "") }, (opts.days || []).map(function (day) {
-    var month = monthKeyOf(day.date);
-    var dateLabel = F.monthLabel(month).replace(/^\d+年/, "") + Number(day.date.slice(8)) + "日";
-    return h("section", { key: day.date, className: "wbsal-v2-day" },
-      h("div", { className: "wbsal-v2-day-head" },
-        h("span", { className: "wbsal-v2-day-date" }, dateLabel),
-        h("span", { className: "wbsal-v2-day-week" }, F.weekday(day.date))),
-      h("div", { className: "wbsal-v2-day-bills" }, day.items.map(function (item) {
-        return billCard(h, C, F, item, opts);
-      })));
-  }));
 }
 
 /** 表格行：760–899 与矮屏用，四/五列，行点开就地展开。 */
@@ -522,12 +557,13 @@ module.exports = {
   latestMonthKey: latestMonthKey,
   monthRows: monthRows,
   summaryOf: summaryOf,
-  dayGroups: dayGroups,
+  payGroups: payGroups,
   monthStrip: monthStrip,
   summaryBar: summaryBar,
   v2Topbar: v2Topbar,
   recordBody: recordBody,
-  bills: bills,
+  paySummary: paySummary,
+  payList: payList,
   v2Table: v2Table,
   quickAdd: quickAdd,
 };

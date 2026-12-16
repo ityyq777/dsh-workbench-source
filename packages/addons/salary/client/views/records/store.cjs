@@ -178,15 +178,12 @@ function setQuick(patch) {
   });
 }
 
-/** 快捷记账的日期：落在当前查看的月份里；当月取今天，其它月取 15 日。 */
-function quickPayDate(month, cycle) {
-  var now = new Date();
-  var key = month || currentMonthKey();
-  var todayKey = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
-  if ((cycle || "monthly") === "daily" && key === todayKey) {
-    return key + "-" + String(now.getDate()).padStart(2, "0");
-  }
-  return key + "-15";
+/**
+ * 快捷记账的日期：月结落在本月 15 日，日结落在今天。
+ * 不再跟随记录页选中的月份——窄档没有月份切换，记的永远是「这个月」。
+ */
+function quickPayDate(cycle) {
+  return pickDate(cycle === "daily" ? "daily" : "monthly");
 }
 
 /** 快捷记账：只写一个到账金额，应发按同额提交，社保等明细之后在「编辑明细」补。 */
@@ -198,19 +195,20 @@ function submitQuick(lang, done) {
     set({ msg: { kind: "error", text: "金额：" + check.error } });
     return;
   }
-  var month = activeMonth();
   var cycle = state.quick.cycle || "monthly";
   var amount = check.value;
+  var payDate = quickPayDate(cycle);
   set({ savingQuick: true, msg: null });
   C.call(state.api, "salary.recordCreate", {
-    payDate: quickPayDate(month, cycle),
+    payDate: payDate,
     cycle: cycle,
     grossPay: amount,
     netPay: amount,
   }).then(function () {
     set({
       savingQuick: false,
-      month: month,
+      // 中/矮档的月份条跟着跳到刚记的那一笔所在的月。
+      month: payDate.slice(0, 7),
       quick: { amount: "", cycle: cycle },
       msg: { kind: "ok", text: "已记一笔" },
     });

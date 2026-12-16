@@ -762,7 +762,7 @@ var require_v2_styles = __commonJS({
     "use strict";
     var DISCLOSURE_CSS = require_disclosure().css;
     var STYLES = [
-      /* 头区：一行顶栏 + 月份条 + 三数汇总 */
+      /* 头区：一行顶栏 + 月份条与三数汇总（中/矮档） */
       ".wbsal-v2-head{display:flex;flex-direction:column;gap:10px;min-width:0}",
       ".wbsal-v2-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;min-width:0}",
       ".wbsal-v2-top-main{display:flex;align-items:baseline;gap:8px;min-width:0}",
@@ -792,35 +792,51 @@ var require_v2_styles = __commonJS({
       ".wbsal-v2-sum-label{font-size:12px;color:var(--wb-muted);line-height:1.3}",
       ".wbsal-v2-sum-value{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
       ".wbsal-v2-sum-net .wbsal-v2-sum-value{font-size:18px}",
-      "@container wbsal (max-width:360px){.wbsal-v2-sum-value{font-size:13px}.wbsal-v2-sum-net .wbsal-v2-sum-value{font-size:15px}.wbsal-v2-sum{padding:10px 8px;gap:4px}.wbsal-kpi strong{font-size:16px}.wbsal-kpi em{font-size:11px}}",
+      "@container wbsal (max-width:360px){.wbsal-v2-sum-value{font-size:13px}.wbsal-v2-sum-net .wbsal-v2-sum-value{font-size:15px}.wbsal-v2-sum{padding:10px 8px;gap:4px}.wbsal-pay-sum-net{font-size:21px}.wbsal-pay-tags{font-size:11px}.wbsal-kpi strong{font-size:16px}.wbsal-kpi em{font-size:11px}}",
       ".wbsal-v2-brief{display:flex;flex-direction:column;gap:10px;min-width:0}",
-      /* 账单流：日分组 + 卡头（图标/备注/金额/箭头）+ 就地展开区 */
-      ".wbsal-v2-bills{display:flex;flex-direction:column;gap:14px;min-width:0}",
-      ".wbsal-v2-day{display:flex;flex-direction:column;gap:6px;min-width:0}",
-      ".wbsal-v2-day-head{display:flex;align-items:baseline;gap:8px;padding:0 2px;font-size:12px;color:var(--wb-muted)}",
-      ".wbsal-v2-day-date{font-weight:600;color:var(--wb-text,inherit)}",
-      ".wbsal-v2-day-bills{display:flex;flex-direction:column;gap:8px;min-width:0}",
-      ".wbsal-v2-bills-2 .wbsal-v2-day-bills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}",
-      ".wbsal-v2-bill{border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-card);overflow:hidden;min-width:0}",
-      ".wbsal-v2-bill.is-open{border-color:color-mix(in oklab,var(--wb-accent) 45%,var(--wb-line))}",
-      ".wbsal-v2-bill-head{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:10px 12px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}",
-      ".wbsal-v2-bill-head:focus-visible{outline:2px solid color-mix(in oklab,var(--wb-accent) 55%,transparent);outline-offset:-2px}",
-      ".wbsal-v2-bill-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:34px;height:34px;border-radius:10px;background:color-mix(in oklab,var(--wb-accent) 14%,transparent);color:var(--wb-accent)}",
-      ".wbsal-v2-bill-note{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:var(--wb-muted)}",
-      ".wbsal-v2-bill-amount{flex:none;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap;text-align:right}",
-      ".wbsal-v2-bill-caret{flex:none;width:18px;text-align:center;color:var(--wb-muted);font-size:12px}",
-      ".wbsal-v2-bill-body{display:flex;flex-direction:column;gap:10px;padding:2px 12px 12px;border-top:1px solid var(--wb-line)}",
-      ".wbsal-v2-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin:0}",
-      ".wbsal-v2-fact{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0;font-size:13px}",
-      ".wbsal-v2-fact dt{color:var(--wb-muted);white-space:nowrap}",
-      ".wbsal-v2-fact dd{margin:0;min-width:0;text-align:right;overflow-wrap:anywhere}",
-      ".wbsal-v2-note-full{margin:0;font-size:13px;line-height:1.5;color:var(--wb-text,inherit);overflow-wrap:anywhere}",
-      ".wbsal-v2-edit{display:flex;flex-direction:column;gap:6px;min-width:0}",
-      ".wbsal-v2-edit-label{font-size:12px;color:var(--wb-muted)}",
-      ".wbsal-v2-edit .wbctl-num{width:100%}",
-      ".wbsal-v2-edit .wbctl-num-input{width:100%;font-size:16px;min-height:40px}",
-      ".wbsal-v2-bill-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
-      ".wbsal-v2-confirm{display:inline-flex;align-items:center;gap:6px}",
+      /* 年台账：年度汇总（窄档竖排、紧凑档一行）+ 发薪月分节（月名/笔数/实发小计 + 一行一笔） */
+      ".wbsal-pay-sum{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-card);min-width:0}",
+      ".wbsal-pay-sum-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:12px;color:var(--wb-muted)}",
+      ".wbsal-pay-sum-line{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-width:0}",
+      ".wbsal-pay-sum-label{flex:none;font-size:13px;color:var(--wb-muted);white-space:nowrap}",
+      ".wbsal-pay-sum-net{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.15;white-space:nowrap}",
+      ".wbsal-pay-sum-sub{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--wb-muted);font-variant-numeric:tabular-nums}",
+      ".wbsal-pay-sum-sub b{font-weight:600;color:var(--wb-text,inherit)}",
+      ".wbsal-pay-sum.is-inline{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:4px 14px;padding:10px 12px}",
+      ".wbsal-pay-sum.is-inline .wbsal-pay-sum-net{font-size:20px}",
+      ".wbsal-pay-months{display:flex;flex-direction:column;gap:14px;min-width:0}",
+      ".wbsal-pay-month{display:flex;flex-direction:column;gap:6px;min-width:0}",
+      ".wbsal-pay-month-head{display:flex;align-items:baseline;gap:8px;padding:0 2px;font-size:12px;color:var(--wb-muted);min-width:0}",
+      ".wbsal-pay-month-name{font-size:13px;font-weight:600;color:var(--wb-text,inherit);white-space:nowrap}",
+      ".wbsal-pay-month-count{white-space:nowrap}",
+      ".wbsal-pay-month-total{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}",
+      ".wbsal-pay-month-total b{font-weight:600;color:var(--wb-text,inherit)}",
+      ".wbsal-pay-rows{display:flex;flex-direction:column;border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-card);overflow:hidden;min-width:0}",
+      ".wbsal-pay-row+.wbsal-pay-row{border-top:1px solid var(--wb-line)}",
+      ".wbsal-pay-head{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:8px 12px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}",
+      ".wbsal-pay-head:hover{background:var(--wb-surface)}",
+      ".wbsal-pay-head:focus-visible{outline:2px solid color-mix(in oklab,var(--wb-accent) 55%,transparent);outline-offset:-2px}",
+      ".wbsal-pay-row.is-open .wbsal-pay-head{background:var(--wb-surface)}",
+      ".wbsal-pay-day{display:flex;flex-direction:column;align-items:center;flex:none;width:42px}",
+      ".wbsal-pay-day b{font-size:17px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}",
+      ".wbsal-pay-day em{font-style:normal;font-size:11px;color:var(--wb-muted)}",
+      ".wbsal-pay-tags{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--wb-muted)}",
+      ".wbsal-pay-amount{flex:none;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap;text-align:right}",
+      ".wbsal-pay-caret{flex:none;width:16px;text-align:center;color:var(--wb-muted);font-size:11px}",
+      /* 条目展开区：日期/结算/用工/所属期 + 备注全文 + 实发直编 + 编辑/删除 */
+      ".wbsal-rec-body{display:flex;flex-direction:column;gap:10px;padding:10px 12px 12px;border-top:1px solid var(--wb-line);background:color-mix(in oklab,var(--wb-surface) 55%,transparent)}",
+      ".wbsal-rec-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin:0}",
+      ".wbsal-rec-fact{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0;font-size:13px}",
+      ".wbsal-rec-fact dt{color:var(--wb-muted);white-space:nowrap}",
+      ".wbsal-rec-fact dd{margin:0;min-width:0;text-align:right;overflow-wrap:anywhere}",
+      ".wbsal-rec-note{margin:0;font-size:13px;line-height:1.5;color:var(--wb-text,inherit);overflow-wrap:anywhere}",
+      ".wbsal-rec-edit{display:flex;flex-direction:column;gap:6px;min-width:0}",
+      ".wbsal-rec-edit-label{font-size:12px;color:var(--wb-muted)}",
+      ".wbsal-rec-edit-field{display:flex;flex-direction:column;gap:6px;min-width:0}",
+      ".wbsal-rec-edit .wbctl-num{width:100%}",
+      ".wbsal-rec-edit .wbctl-num-input{width:100%;font-size:16px;min-height:40px}",
+      ".wbsal-rec-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
+      ".wbsal-rec-confirm{display:inline-flex;align-items:center;gap:6px}",
       ".wbsal-danger{color:var(--wb-danger);font-size:13px}",
       ".wbsal-v2-empty{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:24px;border:1px dashed var(--wb-line);border-radius:12px;background:var(--wb-card)}",
       ".wbsal-v2-empty b{font-size:15px;font-weight:600}",
@@ -838,8 +854,8 @@ var require_v2_styles = __commonJS({
       ".wbsal-v2-table .wbsal-net{font-variant-numeric:tabular-nums;font-weight:600}",
       ".wbsal-v2-col-note{max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       ".wbsal-v2-table .wbsal-detail-cell{padding:0;height:auto}",
-      ".wbsal-v2-table .wbsal-v2-bill-body{border-top:0;background:color-mix(in oklab,var(--wb-surface) 60%,transparent);padding:10px 12px}",
-      ".wbsal-v2-table .wbsal-v2-facts{grid-template-columns:repeat(4,minmax(0,1fr))}",
+      ".wbsal-v2-table .wbsal-rec-body{border-top:0;background:color-mix(in oklab,var(--wb-surface) 60%,transparent);padding:10px 12px}",
+      ".wbsal-v2-table .wbsal-rec-facts{grid-template-columns:repeat(4,minmax(0,1fr))}",
       /* 快捷记一笔底条：金额优先 + 结算分段 + 保存 */
       ".wbsal-v2-quick{display:flex;align-items:center;gap:8px;width:100%;min-width:0}",
       ".wbsal-v2-quick-amount{flex:1;min-width:0}",
@@ -874,8 +890,8 @@ var require_v2_styles = __commonJS({
       ".wbsal-shell-short .wbsal-v2-table td{height:34px}",
       ".wbsal-shell-short .wbsal-v2-table thead th{padding:5px 10px}",
       ".wbsal-shell-short .wbsal-v2-col-emp{display:none}",
-      ".wbsal-shell-short .wbsal-v2-bill-head{min-height:46px;padding:8px 10px}",
-      ".wbsal-shell-short .wbsal-v2-bill-amount{font-size:16px}",
+      ".wbsal-shell-narrow .wbsal-pay-sum{padding:10px 12px}",
+      ".wbsal-shell-narrow .wbsal-pay-sum-net{font-size:24px}",
       /* 统计窄档：单列可展开的构成排行 */
       ".wbsal-v2-rank{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}",
       ".wbsal-v2-rank-row{display:grid;grid-template-columns:minmax(64px,auto) minmax(0,1fr) auto minmax(34px,auto);align-items:center;gap:8px;font-size:13px;min-width:0}",
@@ -2992,14 +3008,8 @@ var require_store3 = __commonJS({
         return { quick: Object.assign({}, state.quick, typeof patch === "function" ? patch(state.quick) : patch) };
       });
     }
-    function quickPayDate(month, cycle) {
-      var now = /* @__PURE__ */ new Date();
-      var key = month || currentMonthKey();
-      var todayKey = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
-      if ((cycle || "monthly") === "daily" && key === todayKey) {
-        return key + "-" + String(now.getDate()).padStart(2, "0");
-      }
-      return key + "-15";
+    function quickPayDate(cycle) {
+      return pickDate(cycle === "daily" ? "daily" : "monthly");
     }
     function submitQuick(lang, done) {
       var state = get();
@@ -3009,19 +3019,20 @@ var require_store3 = __commonJS({
         set({ msg: { kind: "error", text: "金额：" + check.error } });
         return;
       }
-      var month = activeMonth();
       var cycle = state.quick.cycle || "monthly";
       var amount = check.value;
+      var payDate = quickPayDate(cycle);
       set({ savingQuick: true, msg: null });
       C.call(state.api, "salary.recordCreate", {
-        payDate: quickPayDate(month, cycle),
+        payDate,
         cycle,
         grossPay: amount,
         netPay: amount
       }).then(function() {
         set({
           savingQuick: false,
-          month,
+          // 中/矮档的月份条跟着跳到刚记的那一笔所在的月。
+          month: payDate.slice(0, 7),
           quick: { amount: "", cycle },
           msg: { kind: "ok", text: "已记一笔" }
         });
@@ -3700,20 +3711,23 @@ var require_parts = __commonJS({
       sum.net = Math.round(sum.net * 100) / 100;
       return sum;
     }
-    function dayGroups(items) {
+    function payGroups(items, F) {
       var map = {};
-      var order = [];
       (items || []).forEach(function(item) {
-        var date = String(item.payDate);
-        if (!map[date]) {
-          map[date] = [];
-          order.push(date);
-        }
-        map[date].push(item);
+        var key = monthKeyOf(item.payDate);
+        if (!map[key]) map[key] = { key, count: 0, net: 0, items: [] };
+        map[key].count += 1;
+        map[key].net += F.num(item.netPay);
+        map[key].items.push(item);
       });
-      order.sort().reverse();
-      return order.map(function(date) {
-        return { date, items: map[date] };
+      var keys = Object.keys(map).sort().reverse();
+      return keys.map(function(key) {
+        var group = map[key];
+        group.net = Math.round(group.net * 100) / 100;
+        group.items.sort(function(a, b) {
+          return String(b.payDate) < String(a.payDate) ? -1 : String(b.payDate) > String(a.payDate) ? 1 : 0;
+        });
+        return group;
       });
     }
     function monthStrip(h, React, C, F, opts) {
@@ -3789,9 +3803,9 @@ var require_parts = __commonJS({
       return h(
         "div",
         { className: "wbsal-v2-sum", role: "group", "aria-label": (opts.monthLabel || "") + "金额汇总" },
-        cell("gross", "收入", sum.gross),
-        cell("deduct", "支出", sum.deduct),
-        cell("net", "结余", sum.net)
+        cell("gross", "应发", sum.gross),
+        cell("deduct", "代扣", sum.deduct),
+        cell("net", "实发", sum.net)
       );
     }
     function v2Topbar(h, C, opts) {
@@ -3832,20 +3846,20 @@ var require_parts = __commonJS({
       ];
       return h(
         "div",
-        { className: "wbsal-v2-bill-body" },
-        h("dl", { className: "wbsal-v2-facts" }, facts.map(function(pair) {
+        { className: "wbsal-rec-body" },
+        h("dl", { className: "wbsal-rec-facts" }, facts.map(function(pair) {
           return h(
             "div",
-            { key: pair[0], className: "wbsal-v2-fact" },
+            { key: pair[0], className: "wbsal-rec-fact" },
             h("dt", null, pair[0]),
             h("dd", null, pair[1])
           );
         })),
-        item.note ? h("p", { className: "wbsal-v2-note-full" }, "备注：" + item.note) : null,
+        item.note ? h("p", { className: "wbsal-rec-note" }, "备注：" + item.note) : null,
         h(
           "div",
-          { className: "wbsal-v2-edit" },
-          h("span", { className: "wbsal-v2-edit-label" }, "实发金额"),
+          { className: "wbsal-rec-edit" },
+          h("span", { className: "wbsal-rec-edit-label" }, "实发金额"),
           h(NF.NumberField, {
             h,
             lang: opts.lang,
@@ -3855,7 +3869,7 @@ var require_parts = __commonJS({
             allowEmpty: false,
             unit: "元",
             wide: true,
-            className: "wbsal-v2-edit-field",
+            className: "wbsal-rec-edit-field",
             ariaLabel: "实发金额，按回车或移开焦点保存",
             hint: "非法金额会红字提示且不提交；应发与社保明细用「编辑明细」",
             onCommit: function(raw) {
@@ -3866,13 +3880,13 @@ var require_parts = __commonJS({
         ),
         h(
           "div",
-          { className: "wbsal-v2-bill-actions" },
+          { className: "wbsal-rec-actions" },
           h(C.Btn, { h, onClick: function() {
             opts.onEdit(item);
           } }, "编辑明细"),
           opts.confirmId === item.id ? h(
             "span",
-            { className: "wbsal-v2-confirm" },
+            { className: "wbsal-rec-confirm" },
             h("span", { className: "wbsal-danger" }, "确认删除？"),
             h(C.Btn, { h, kind: "danger", onClick: function() {
               opts.onRemove(item.id);
@@ -3886,17 +3900,61 @@ var require_parts = __commonJS({
         )
       );
     }
-    function billCard(h, C, F, item, opts) {
+    function paySummary(h, C, F, opts) {
+      var sum = opts.summary || { count: 0, gross: 0, deduct: 0, net: 0 };
+      return h(
+        "div",
+        { className: "wbsal-pay-sum" + (opts.inline ? " is-inline" : ""), role: "group", "aria-label": (opts.scope || "全部") + "工资汇总" },
+        h(
+          "div",
+          { className: "wbsal-pay-sum-head" },
+          h("span", null, opts.scope || "全部年份"),
+          h("span", null, sum.count + " 笔")
+        ),
+        h(
+          "div",
+          { className: "wbsal-pay-sum-line" },
+          h("span", { className: "wbsal-pay-sum-label" }, "实发合计"),
+          h("b", { className: "wbsal-pay-sum-net" }, F.money(sum.net))
+        ),
+        h(
+          "div",
+          { className: "wbsal-pay-sum-sub" },
+          h("span", null, "应发 ", h("b", null, F.money(sum.gross))),
+          h("span", null, "代扣 ", h("b", null, F.money(sum.deduct)))
+        )
+      );
+    }
+    function payList(h, C, F, opts) {
+      return h("div", { className: "wbsal-pay-months" }, (opts.months || []).map(function(month) {
+        var label = opts.multiYear ? F.monthLabel(month.key) : F.monthLabel(month.key).slice(5);
+        var multi = month.count > 1;
+        return h(
+          "section",
+          { key: month.key, className: "wbsal-pay-month" },
+          h(
+            "div",
+            { className: "wbsal-pay-month-head" },
+            h("span", { className: "wbsal-pay-month-name" }, label),
+            multi ? h("span", { className: "wbsal-pay-month-count" }, month.count + " 笔") : null,
+            multi ? h("span", { className: "wbsal-pay-month-total" }, "实发 ", h("b", null, F.money(month.net))) : null
+          ),
+          h("div", { className: "wbsal-pay-rows" }, month.items.map(function(item) {
+            return payRow(h, C, F, item, opts);
+          }))
+        );
+      }));
+    }
+    function payRow(h, C, F, item, opts) {
       var expanded = opts.openId === item.id;
-      var note = item.note ? item.note : F.employmentLabel(item.employmentType);
       return h(
         "article",
-        { className: "wbsal-v2-bill" + (expanded ? " is-open" : "") },
+        { key: item.id, className: "wbsal-pay-row" + (expanded ? " is-open" : "") },
         h(
           "button",
           {
             type: "button",
-            className: "wbsal-v2-bill-head",
+            className: "wbsal-pay-head",
             onClick: function() {
               opts.onToggle(item.id);
             },
@@ -3905,34 +3963,20 @@ var require_parts = __commonJS({
           },
           h(
             "span",
-            { className: "wbsal-v2-bill-icon" },
-            h(opts.icons.Icon, { name: item.cycle === "daily" ? "calendar-days" : "wallet", size: 16 })
+            { className: "wbsal-pay-day" },
+            h("b", null, String(Number(String(item.payDate).slice(8)))),
+            h("em", null, F.weekday(item.payDate))
           ),
-          h("span", { className: "wbsal-v2-bill-note" }, note),
-          h("span", { className: "wbsal-v2-bill-amount" }, F.money(item.netPay)),
-          h("span", { className: "wbsal-v2-bill-caret", "aria-hidden": "true" }, expanded ? "▴" : "▾")
+          h(
+            "span",
+            { className: "wbsal-pay-tags" },
+            (item.cycle === "daily" ? "日结" : "月结") + " · " + F.employmentLabel(item.employmentType)
+          ),
+          h("span", { className: "wbsal-pay-amount" }, F.money(item.netPay)),
+          h("span", { className: "wbsal-pay-caret", "aria-hidden": "true" }, expanded ? "▴" : "▾")
         ),
         expanded ? recordBody(h, C, F, item, opts) : null
       );
-    }
-    function bills(h, C, F, opts) {
-      return h("div", { className: "wbsal-v2-bills" + (opts.className ? " " + opts.className : "") }, (opts.days || []).map(function(day) {
-        var month = monthKeyOf(day.date);
-        var dateLabel = F.monthLabel(month).replace(/^\d+年/, "") + Number(day.date.slice(8)) + "日";
-        return h(
-          "section",
-          { key: day.date, className: "wbsal-v2-day" },
-          h(
-            "div",
-            { className: "wbsal-v2-day-head" },
-            h("span", { className: "wbsal-v2-day-date" }, dateLabel),
-            h("span", { className: "wbsal-v2-day-week" }, F.weekday(day.date))
-          ),
-          h("div", { className: "wbsal-v2-day-bills" }, day.items.map(function(item) {
-            return billCard(h, C, F, item, opts);
-          }))
-        );
-      }));
     }
     function v2Table(h, C, F, opts) {
       var items = opts.items || [];
@@ -4042,12 +4086,13 @@ var require_parts = __commonJS({
       latestMonthKey,
       monthRows,
       summaryOf,
-      dayGroups,
+      payGroups,
       monthStrip,
       summaryBar,
       v2Topbar,
       recordBody,
-      bills,
+      paySummary,
+      payList,
       v2Table,
       quickAdd
     };
@@ -4092,7 +4137,9 @@ var require_controller2 = __commonJS({
       var year = String(month).slice(0, 4);
       var months = parts.monthRows(items, year, F);
       var summary = parts.summaryOf(monthItems, F);
-      var days = parts.dayGroups(monthItems);
+      var payGroups = parts.payGroups(items, F);
+      var paySum = parts.summaryOf(items, F);
+      var payScope = state.filter.year ? state.filter.year + " 年" : "全部年份";
       var actions = {
         ensure: store.ensure,
         selectMonth: store.selectMonth,
@@ -4142,7 +4189,10 @@ var require_controller2 = __commonJS({
         monthItems,
         months,
         summary,
-        days,
+        payGroups,
+        paySum,
+        payScope,
+        multiYear: !state.filter.year,
         quick: state.quick,
         savingQuick: state.savingQuick,
         savingId: state.savingId
@@ -5012,16 +5062,9 @@ var require_compact2 = __commonJS({
           onYear: drawer.openYearPanel,
           onFilter: actions.openFilters,
           filterOpen: state.filterOpen,
-          filterCount: ctrl.activeFilters.length,
-          onCreate: actions.openCreate
+          filterCount: ctrl.activeFilters.length
         }),
-        parts.monthStrip(h, React, C, F, {
-          months: ctrl.months,
-          month: ctrl.month,
-          onPick: actions.selectMonth,
-          onStep: actions.stepMonth
-        }),
-        parts.summaryBar(h, C, F, { summary: ctrl.summary, monthLabel: F.monthLabel(ctrl.month) })
+        parts.paySummary(h, C, F, { summary: ctrl.paySum, scope: ctrl.payScope, inline: true })
       );
       var body;
       if (state.list.loading) body = parts.skeleton(h);
@@ -5034,18 +5077,10 @@ var require_compact2 = __commonJS({
           },
           onCreate: actions.openCreate
         });
-      } else if (!ctrl.monthItems.length) {
-        body = h(
-          "div",
-          { className: "wbsal-v2-empty" },
-          h("b", null, F.monthLabel(ctrl.month) + "还没有记录"),
-          h("p", null, "滑月份条换一个月，或在下面直接记一笔。")
-        );
       } else {
-        body = parts.bills(h, C, F, {
-          days: ctrl.days,
-          className: "wbsal-v2-bills-2",
-          icons,
+        body = parts.payList(h, C, F, {
+          months: ctrl.payGroups,
+          multiYear: ctrl.multiYear,
           lang: props.lang,
           openId: state.openId,
           savingId: ctrl.savingId,
@@ -5128,13 +5163,7 @@ var require_narrow2 = __commonJS({
           filterOpen: state.filterOpen,
           filterCount: ctrl.activeFilters.length
         }),
-        parts.monthStrip(h, React, C, F, {
-          months: ctrl.months,
-          month: ctrl.month,
-          onPick: actions.selectMonth,
-          onStep: actions.stepMonth
-        }),
-        parts.summaryBar(h, C, F, { summary: ctrl.summary, monthLabel: F.monthLabel(ctrl.month) })
+        parts.paySummary(h, C, F, { summary: ctrl.paySum, scope: ctrl.payScope })
       );
       var body;
       if (state.list.loading) body = parts.skeleton(h);
@@ -5147,18 +5176,10 @@ var require_narrow2 = __commonJS({
           },
           onCreate: actions.openCreate
         });
-      } else if (!ctrl.monthItems.length) {
-        body = h(
-          "div",
-          { className: "wbsal-v2-empty" },
-          h("b", null, F.monthLabel(ctrl.month) + "还没有记录"),
-          h("p", null, "左右滑月份条换一个月，或直接记一笔。"),
-          h(C.Btn, { h, kind: "primary", onClick: actions.openCreate }, "记一笔")
-        );
       } else {
-        body = parts.bills(h, C, F, {
-          days: ctrl.days,
-          icons,
+        body = parts.payList(h, C, F, {
+          months: ctrl.payGroups,
+          multiYear: ctrl.multiYear,
           lang: props.lang,
           openId: state.openId,
           savingId: ctrl.savingId,
@@ -5366,7 +5387,7 @@ var GLYPHS = require_icons2().ICONS;
   ensureStyles();
   host.registerAddon({
     id: "wb-addon-salary",
-    version: "0.7.3",
+    version: "0.8.0",
     icon: GLYPHS["wallet"],
     views: [
       {

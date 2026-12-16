@@ -1,6 +1,6 @@
 "use strict";
 /**
- * 窄屏 v2 的形态样式：月份条、三数汇总、账单卡就地展开、快捷记账底条、筛选区间。
+ * 窄屏 v2 的形态样式：年度汇总、发薪月分节台账、条目就地展开、快捷记账底条、筛选区间。
  *
  * 只写「形态类」：结构差异放在各档壳的类名下（.wbsal-shell-narrow/compact/mid/short），
  * 像素细节才用 @container；颜色全部来自 --wb-* token。
@@ -10,7 +10,7 @@
 var DISCLOSURE_CSS = require("../../../lib/disclosure.cjs").css;
 
 var STYLES = [
-  /* 头区：一行顶栏 + 月份条 + 三数汇总 */
+  /* 头区：一行顶栏 + 月份条与三数汇总（中/矮档） */
   ".wbsal-v2-head{display:flex;flex-direction:column;gap:10px;min-width:0}",
   ".wbsal-v2-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;min-width:0}",
   ".wbsal-v2-top-main{display:flex;align-items:baseline;gap:8px;min-width:0}",
@@ -40,36 +40,53 @@ var STYLES = [
   ".wbsal-v2-sum-label{font-size:12px;color:var(--wb-muted);line-height:1.3}",
   ".wbsal-v2-sum-value{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
   ".wbsal-v2-sum-net .wbsal-v2-sum-value{font-size:18px}",
-  "@container wbsal (max-width:360px){.wbsal-v2-sum-value{font-size:13px}.wbsal-v2-sum-net .wbsal-v2-sum-value{font-size:15px}.wbsal-v2-sum{padding:10px 8px;gap:4px}.wbsal-kpi strong{font-size:16px}.wbsal-kpi em{font-size:11px}}",
+  "@container wbsal (max-width:360px){.wbsal-v2-sum-value{font-size:13px}.wbsal-v2-sum-net .wbsal-v2-sum-value{font-size:15px}.wbsal-v2-sum{padding:10px 8px;gap:4px}.wbsal-pay-sum-net{font-size:21px}.wbsal-pay-tags{font-size:11px}.wbsal-kpi strong{font-size:16px}.wbsal-kpi em{font-size:11px}}",
   ".wbsal-v2-brief{display:flex;flex-direction:column;gap:10px;min-width:0}",
 
-  /* 账单流：日分组 + 卡头（图标/备注/金额/箭头）+ 就地展开区 */
-  ".wbsal-v2-bills{display:flex;flex-direction:column;gap:14px;min-width:0}",
-  ".wbsal-v2-day{display:flex;flex-direction:column;gap:6px;min-width:0}",
-  ".wbsal-v2-day-head{display:flex;align-items:baseline;gap:8px;padding:0 2px;font-size:12px;color:var(--wb-muted)}",
-  ".wbsal-v2-day-date{font-weight:600;color:var(--wb-text,inherit)}",
-  ".wbsal-v2-day-bills{display:flex;flex-direction:column;gap:8px;min-width:0}",
-  ".wbsal-v2-bills-2 .wbsal-v2-day-bills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}",
-  ".wbsal-v2-bill{border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-card);overflow:hidden;min-width:0}",
-  ".wbsal-v2-bill.is-open{border-color:color-mix(in oklab,var(--wb-accent) 45%,var(--wb-line))}",
-  ".wbsal-v2-bill-head{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:10px 12px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}",
-  ".wbsal-v2-bill-head:focus-visible{outline:2px solid color-mix(in oklab,var(--wb-accent) 55%,transparent);outline-offset:-2px}",
-  ".wbsal-v2-bill-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:34px;height:34px;border-radius:10px;background:color-mix(in oklab,var(--wb-accent) 14%,transparent);color:var(--wb-accent)}",
-  ".wbsal-v2-bill-note{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:var(--wb-muted)}",
-  ".wbsal-v2-bill-amount{flex:none;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap;text-align:right}",
-  ".wbsal-v2-bill-caret{flex:none;width:18px;text-align:center;color:var(--wb-muted);font-size:12px}",
-  ".wbsal-v2-bill-body{display:flex;flex-direction:column;gap:10px;padding:2px 12px 12px;border-top:1px solid var(--wb-line)}",
-  ".wbsal-v2-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin:0}",
-  ".wbsal-v2-fact{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0;font-size:13px}",
-  ".wbsal-v2-fact dt{color:var(--wb-muted);white-space:nowrap}",
-  ".wbsal-v2-fact dd{margin:0;min-width:0;text-align:right;overflow-wrap:anywhere}",
-  ".wbsal-v2-note-full{margin:0;font-size:13px;line-height:1.5;color:var(--wb-text,inherit);overflow-wrap:anywhere}",
-  ".wbsal-v2-edit{display:flex;flex-direction:column;gap:6px;min-width:0}",
-  ".wbsal-v2-edit-label{font-size:12px;color:var(--wb-muted)}",
-  ".wbsal-v2-edit .wbctl-num{width:100%}",
-  ".wbsal-v2-edit .wbctl-num-input{width:100%;font-size:16px;min-height:40px}",
-  ".wbsal-v2-bill-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
-  ".wbsal-v2-confirm{display:inline-flex;align-items:center;gap:6px}",
+  /* 年台账：年度汇总（窄档竖排、紧凑档一行）+ 发薪月分节（月名/笔数/实发小计 + 一行一笔） */
+  ".wbsal-pay-sum{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-card);min-width:0}",
+  ".wbsal-pay-sum-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:12px;color:var(--wb-muted)}",
+  ".wbsal-pay-sum-line{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-width:0}",
+  ".wbsal-pay-sum-label{flex:none;font-size:13px;color:var(--wb-muted);white-space:nowrap}",
+  ".wbsal-pay-sum-net{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.15;white-space:nowrap}",
+  ".wbsal-pay-sum-sub{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--wb-muted);font-variant-numeric:tabular-nums}",
+  ".wbsal-pay-sum-sub b{font-weight:600;color:var(--wb-text,inherit)}",
+  ".wbsal-pay-sum.is-inline{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:4px 14px;padding:10px 12px}",
+  ".wbsal-pay-sum.is-inline .wbsal-pay-sum-net{font-size:20px}",
+  ".wbsal-pay-months{display:flex;flex-direction:column;gap:14px;min-width:0}",
+  ".wbsal-pay-month{display:flex;flex-direction:column;gap:6px;min-width:0}",
+  ".wbsal-pay-month-head{display:flex;align-items:baseline;gap:8px;padding:0 2px;font-size:12px;color:var(--wb-muted);min-width:0}",
+  ".wbsal-pay-month-name{font-size:13px;font-weight:600;color:var(--wb-text,inherit);white-space:nowrap}",
+  ".wbsal-pay-month-count{white-space:nowrap}",
+  ".wbsal-pay-month-total{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}",
+  ".wbsal-pay-month-total b{font-weight:600;color:var(--wb-text,inherit)}",
+  ".wbsal-pay-rows{display:flex;flex-direction:column;border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-card);overflow:hidden;min-width:0}",
+  ".wbsal-pay-row+.wbsal-pay-row{border-top:1px solid var(--wb-line)}",
+  ".wbsal-pay-head{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:8px 12px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}",
+  ".wbsal-pay-head:hover{background:var(--wb-surface)}",
+  ".wbsal-pay-head:focus-visible{outline:2px solid color-mix(in oklab,var(--wb-accent) 55%,transparent);outline-offset:-2px}",
+  ".wbsal-pay-row.is-open .wbsal-pay-head{background:var(--wb-surface)}",
+  ".wbsal-pay-day{display:flex;flex-direction:column;align-items:center;flex:none;width:42px}",
+  ".wbsal-pay-day b{font-size:17px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}",
+  ".wbsal-pay-day em{font-style:normal;font-size:11px;color:var(--wb-muted)}",
+  ".wbsal-pay-tags{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--wb-muted)}",
+  ".wbsal-pay-amount{flex:none;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap;text-align:right}",
+  ".wbsal-pay-caret{flex:none;width:16px;text-align:center;color:var(--wb-muted);font-size:11px}",
+
+  /* 条目展开区：日期/结算/用工/所属期 + 备注全文 + 实发直编 + 编辑/删除 */
+  ".wbsal-rec-body{display:flex;flex-direction:column;gap:10px;padding:10px 12px 12px;border-top:1px solid var(--wb-line);background:color-mix(in oklab,var(--wb-surface) 55%,transparent)}",
+  ".wbsal-rec-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin:0}",
+  ".wbsal-rec-fact{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0;font-size:13px}",
+  ".wbsal-rec-fact dt{color:var(--wb-muted);white-space:nowrap}",
+  ".wbsal-rec-fact dd{margin:0;min-width:0;text-align:right;overflow-wrap:anywhere}",
+  ".wbsal-rec-note{margin:0;font-size:13px;line-height:1.5;color:var(--wb-text,inherit);overflow-wrap:anywhere}",
+  ".wbsal-rec-edit{display:flex;flex-direction:column;gap:6px;min-width:0}",
+  ".wbsal-rec-edit-label{font-size:12px;color:var(--wb-muted)}",
+  ".wbsal-rec-edit-field{display:flex;flex-direction:column;gap:6px;min-width:0}",
+  ".wbsal-rec-edit .wbctl-num{width:100%}",
+  ".wbsal-rec-edit .wbctl-num-input{width:100%;font-size:16px;min-height:40px}",
+  ".wbsal-rec-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
+  ".wbsal-rec-confirm{display:inline-flex;align-items:center;gap:6px}",
   ".wbsal-danger{color:var(--wb-danger);font-size:13px}",
   ".wbsal-v2-empty{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:24px;border:1px dashed var(--wb-line);border-radius:12px;background:var(--wb-card)}",
   ".wbsal-v2-empty b{font-size:15px;font-weight:600}",
@@ -88,8 +105,8 @@ var STYLES = [
   ".wbsal-v2-table .wbsal-net{font-variant-numeric:tabular-nums;font-weight:600}",
   ".wbsal-v2-col-note{max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
   ".wbsal-v2-table .wbsal-detail-cell{padding:0;height:auto}",
-  ".wbsal-v2-table .wbsal-v2-bill-body{border-top:0;background:color-mix(in oklab,var(--wb-surface) 60%,transparent);padding:10px 12px}",
-  ".wbsal-v2-table .wbsal-v2-facts{grid-template-columns:repeat(4,minmax(0,1fr))}",
+  ".wbsal-v2-table .wbsal-rec-body{border-top:0;background:color-mix(in oklab,var(--wb-surface) 60%,transparent);padding:10px 12px}",
+  ".wbsal-v2-table .wbsal-rec-facts{grid-template-columns:repeat(4,minmax(0,1fr))}",
 
   /* 快捷记一笔底条：金额优先 + 结算分段 + 保存 */
   ".wbsal-v2-quick{display:flex;align-items:center;gap:8px;width:100%;min-width:0}",
@@ -127,8 +144,8 @@ var STYLES = [
   ".wbsal-shell-short .wbsal-v2-table td{height:34px}",
   ".wbsal-shell-short .wbsal-v2-table thead th{padding:5px 10px}",
   ".wbsal-shell-short .wbsal-v2-col-emp{display:none}",
-  ".wbsal-shell-short .wbsal-v2-bill-head{min-height:46px;padding:8px 10px}",
-  ".wbsal-shell-short .wbsal-v2-bill-amount{font-size:16px}",
+  ".wbsal-shell-narrow .wbsal-pay-sum{padding:10px 12px}",
+  ".wbsal-shell-narrow .wbsal-pay-sum-net{font-size:24px}",
 
   /* 统计窄档：单列可展开的构成排行 */
   ".wbsal-v2-rank{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}",

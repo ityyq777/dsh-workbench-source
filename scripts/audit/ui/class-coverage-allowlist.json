@@ -687,14 +687,6 @@
       "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/salary/client/client.src.cjs），补样式前先留在这里，别让新缺口混进豁免。"
     },
     {
-      "class": "wbsal-v2-day-week",
-      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/salary/client/views/records/parts.cjs），补样式前先留在这里，别让新缺口混进豁免。"
-    },
-    {
-      "class": "wbsal-v2-edit-field",
-      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/salary/client/views/records/parts.cjs），补样式前先留在这里，别让新缺口混进豁免。"
-    },
-    {
       "class": "wbsal-v2-head-short",
       "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/salary/client/views/records/short.cjs），补样式前先留在这里，别让新缺口混进豁免。"
     },

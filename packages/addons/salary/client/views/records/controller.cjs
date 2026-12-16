@@ -36,13 +36,16 @@ function useRecords(React, props) {
     return (state.draftFilter[key] || "") !== (state.filter[key] || "");
   });
 
-  // 月份条与账单分组都在这里算一次：壳只读结果，切月/换壳都不重发请求。
+  // 月份条（中/矮档）与年台账分组都在这里算一次：壳只读结果，切月/换壳都不重发请求。
   var month = state.month || parts.latestMonthKey(items) || currentMonthKey();
   var monthItems = items.filter(function (item) { return parts.monthKeyOf(item.payDate) === month; });
   var year = String(month).slice(0, 4);
   var months = parts.monthRows(items, year, F);
   var summary = parts.summaryOf(monthItems, F);
-  var days = parts.dayGroups(monthItems);
+  // 窄档一年一台账：分组按发薪月、汇总按整年，两者都不随切月变化。
+  var payGroups = parts.payGroups(items, F);
+  var paySum = parts.summaryOf(items, F);
+  var payScope = state.filter.year ? state.filter.year + " 年" : "全部年份";
 
   var actions = {
     ensure: store.ensure,
@@ -92,7 +95,10 @@ function useRecords(React, props) {
     monthItems: monthItems,
     months: months,
     summary: summary,
-    days: days,
+    payGroups: payGroups,
+    paySum: paySum,
+    payScope: payScope,
+    multiYear: !state.filter.year,
     quick: state.quick,
     savingQuick: state.savingQuick,
     savingId: state.savingId,

@@ -2,8 +2,9 @@
 /**
  * 工资记录页 · 紧凑档壳（520–759px，窄面板与小平板）。
  *
- * 与窄档同一套信息顺序，但账单卡排两列、记一笔条跟在内容流末（不悬浮、不盖内容），
- * 筛选仍在顶栏按钮后的底面板里。壳只读 props.variant 与 display 字段。
+ * 与窄档同一套「一年一台账」：顶栏 + 年度汇总 + 发薪月分节的条目列表，
+ * 差别只在密度与底条位置——年度汇总排成一行（实发 / 应发 / 代扣），
+ * 「记一笔」条跟在内容流末而不是贴视口底。壳只读 props.variant 与 display 字段。
  */
 var controller = require("./controller.cjs");
 var parts = require("./parts.cjs");
@@ -36,15 +37,8 @@ module.exports = function RecordsCompact(props) {
       onFilter: actions.openFilters,
       filterOpen: state.filterOpen,
       filterCount: ctrl.activeFilters.length,
-      onCreate: actions.openCreate,
     }),
-    parts.monthStrip(h, React, C, F, {
-      months: ctrl.months,
-      month: ctrl.month,
-      onPick: actions.selectMonth,
-      onStep: actions.stepMonth,
-    }),
-    parts.summaryBar(h, C, F, { summary: ctrl.summary, monthLabel: F.monthLabel(ctrl.month) }));
+    parts.paySummary(h, C, F, { summary: ctrl.paySum, scope: ctrl.payScope, inline: true }));
 
   var body;
   if (state.list.loading) body = parts.skeleton(h);
@@ -55,15 +49,10 @@ module.exports = function RecordsCompact(props) {
       onClear: function () { actions.setFilter({ year: "", cycle: "", employmentType: "", from: "", to: "" }); },
       onCreate: actions.openCreate,
     });
-  } else if (!ctrl.monthItems.length) {
-    body = h("div", { className: "wbsal-v2-empty" },
-      h("b", null, F.monthLabel(ctrl.month) + "还没有记录"),
-      h("p", null, "滑月份条换一个月，或在下面直接记一笔。"));
   } else {
-    body = parts.bills(h, C, F, {
-      days: ctrl.days,
-      className: "wbsal-v2-bills-2",
-      icons: icons,
+    body = parts.payList(h, C, F, {
+      months: ctrl.payGroups,
+      multiYear: ctrl.multiYear,
       lang: props.lang,
       openId: state.openId,
       savingId: ctrl.savingId,

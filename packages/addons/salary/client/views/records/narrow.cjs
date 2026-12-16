@@ -2,9 +2,13 @@
 /**
  * 工资记录页 · 窄档壳（≤519px，手机竖屏）。
  *
- * 结构（自上而下）：一行顶栏（年份/筛选/记一笔）→ 月份条 → 当月三数汇总 → 按日分组的单列账单卡 →
- * 贴视口底的「记一笔」条。账单卡点开就地展开，月份横滑切换，两者都不离开本屏。
- * 壳只读 props.variant 与 display 字段，不做任何宽度判断。
+ * 工资一年只有十几笔，没有需要按月翻的流水：整页就是「一年一台账」——
+ * 一行顶栏（年份/筛选/记一笔）→ 年度笔数与实发（应发、代扣各一行）→
+ * 按发薪月分节的条目列表 → 贴视口底的「记一笔」条。
+ *
+ * 这里没有月份条：切到没有记录的月份只会留出一屏白，改用「有记录的月份才出节」。
+ * 条目点开就地展开，不切月、不弹层、不 push。壳只读 props.variant 与 display 字段，
+ * 不做任何宽度判断。
  */
 var controller = require("./controller.cjs");
 var parts = require("./parts.cjs");
@@ -38,13 +42,7 @@ module.exports = function RecordsNarrow(props) {
       filterOpen: state.filterOpen,
       filterCount: ctrl.activeFilters.length,
     }),
-    parts.monthStrip(h, React, C, F, {
-      months: ctrl.months,
-      month: ctrl.month,
-      onPick: actions.selectMonth,
-      onStep: actions.stepMonth,
-    }),
-    parts.summaryBar(h, C, F, { summary: ctrl.summary, monthLabel: F.monthLabel(ctrl.month) }));
+    parts.paySummary(h, C, F, { summary: ctrl.paySum, scope: ctrl.payScope }));
 
   var body;
   if (state.list.loading) body = parts.skeleton(h);
@@ -55,15 +53,10 @@ module.exports = function RecordsNarrow(props) {
       onClear: function () { actions.setFilter({ year: "", cycle: "", employmentType: "", from: "", to: "" }); },
       onCreate: actions.openCreate,
     });
-  } else if (!ctrl.monthItems.length) {
-    body = h("div", { className: "wbsal-v2-empty" },
-      h("b", null, F.monthLabel(ctrl.month) + "还没有记录"),
-      h("p", null, "左右滑月份条换一个月，或直接记一笔。"),
-      h(C.Btn, { h: h, kind: "primary", onClick: actions.openCreate }, "记一笔"));
   } else {
-    body = parts.bills(h, C, F, {
-      days: ctrl.days,
-      icons: icons,
+    body = parts.payList(h, C, F, {
+      months: ctrl.payGroups,
+      multiYear: ctrl.multiYear,
       lang: props.lang,
       openId: state.openId,
       savingId: ctrl.savingId,
