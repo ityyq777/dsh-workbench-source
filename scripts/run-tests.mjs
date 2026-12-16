@@ -4,7 +4,9 @@
  * 仓库里有上百个独立测试脚本（package.json 的 test:* 与 scripts/test/<域>/test-*.mjs），此前没有全量入口，
  * 改动后只能靠人挑脚本跑。这个脚本做三件事：
  *  1. 自动发现：以 package.json 的 test:* 为准（命令里已写好 node --test 之类的正确调用方式），
- *     再补上 scripts/test/ 下没被任何 test:* 引用到的 test-*.mjs；
+ *     再补上两处漏网的：scripts/test/ 下没被任何 test:* 引用到的 test-*.mjs，以及
+ *     packages/ 里没登记的 *.test.mjs / *.test.cjs（它们只写在某个 test:* 里才会跑，
+ *     漏登记就等于永远不执行——此前有 8 个文件这样躺了很久）；
  *  2. 并发执行：默认 4 路（SQLite 文件锁与端口占用决定上限），`--serial` 退回顺序执行；
  *  3. 汇总：按域分组打印、失败项给出重跑命令、非零退出；`--timing` 把每个脚本耗时写到
  *     .tmp/test-timings.json，用于维护 SLOW_SCRIPTS 分级。
@@ -41,10 +43,10 @@ const SLOW_SCRIPTS = new Map([
   ["test:shared-ui", "扫描全部插件源码与产物"],
   ["test:view-icons", "扫描全部视图文件"],
   ["test:structure", "递归遍历全仓源码"],
-  ["test:audit-domains", "对 12 个插件做 TS AST 比对"],
+  ["test:audit-domains", "对 13 个插件做 TS AST 比对"],
   ["test:action-schema", "加载全部插件注册表并比对 action 清单"],
   ["audit:changelog", "扫 16 个包的 CHANGELOG"],
-  ["audit:domains", "对 12 个插件做 TS AST 比对"],
+  ["audit:domains", "对 13 个插件做 TS AST 比对"],
   ["audit:structure", "递归遍历全仓源码"],
   ["audit:version", "扫全部插件 package.json 与产物"],
 ]);
@@ -68,17 +70,14 @@ function discover() {
   const found = [];
   const uncovered = [];
   const covered = new Set();
-  const SCRIPT_RE = /scripts\/test\/[\w.-]+\/test-[\w.-]+\.mjs|scripts\/test-[\w.-]+\.mjs|packages\/[\w/.-]+\.test\.mjs/g;
   for (const [name, command] of Object.entries(scripts)) {
     if (name === "test" || name === "test:all") continue;
     if (!name.startsWith("test:")) continue;
     const slow = SLOW_SCRIPTS.get(name);
-    for (const m of command.matchAll(SCRIPT_RE)) {
-      covered.add(m[0]);
-    }
+    for (const rel of filesInCommand(command)) covered.add(rel);
     found.push({ name, command, domain: domainOf(name), slow: Boolean(slow), reason: slow || "" });
   }
-  // 兜底：没被 test:* 引用到的独立脚本直接交给 node 跑。
+  // 兜底一：没被 test:* 引用到的 scripts/test/ 独立脚本，直接交给 node 跑。
   const base = join(root, "scripts", "test");
   const walk = (dir) => {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -93,13 +92,83 @@ function discover() {
     }
   };
   if (existsSync(base)) walk(base);
+  // 兜底二：packages/ 下的包内测试。它们是 node:test 文件，调用方式是 `node --test <文件>`
+  // （.cjs 同样支持）。不遍历到这里，没写进 test:* 的文件就永远不会被执行——
+  // 此前有 8 个文件正是这样躺了很久：取消一次登记没人发现，因为没有任何入口会跑它们。
+  const walkPackages = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      if (entry.isDirectory()) {
+        if (!WALK_SKIP.has(entry.name)) walkPackages(join(dir, entry.name));
+        continue;
+      }
+      if (!/\.test\.(mjs|cjs)$/.test(entry.name)) continue;
+      const rel = relative(root, join(dir, entry.name)).split("\\").join("/");
+      if (covered.has(rel)) continue;
+      uncovered.push(rel);
+      const name = packageTestName(rel);
+      found.push({ name, command: "node --test " + rel, domain: domainOf(name), slow: false, reason: "" });
+    }
+  };
+  for (const entry of readdirSync(join(root, "packages"), { withFileTypes: true })) {
+    if (entry.isDirectory() && !WALK_SKIP.has(entry.name)) walkPackages(join(root, "packages", entry.name));
+  }
   // 闸门最后防线：脚本没登记 test:* 时仍会兜底执行，但必须显式报出来，避免某个 test:* 路径写错后静默跑空。
   if (uncovered.length) {
-    console.warn(`\n⚠ 有 ${uncovered.length} 个脚本未被任何 test:* 引用，已兜底执行：`);
+    console.warn(`\n⚠ 有 ${uncovered.length} 个测试文件未被任何 test:* 引用，已兜底执行：`);
     for (const rel of uncovered) console.warn("  · " + rel);
   }
-  const seen = new Set();
-  return found.filter((item) => (seen.has(item.name) ? false : (seen.add(item.name), true)));
+  // 名字必须唯一（输出与 --filter 都靠它），冲突时补序号而不是丢弃——丢一个就是少跑一个测试。
+  const seen = new Map();
+  return found.map((item) => {
+    const hit = seen.get(item.name) ?? 0;
+    seen.set(item.name, hit + 1);
+    return hit === 0 ? item : { ...item, name: `${item.name}-${hit + 1}` };
+  });
+}
+
+/** 遍历 packages/ 时要跳过的目录：依赖、构建产物与临时目录里没有需要跑的源码测试。 */
+const WALK_SKIP = new Set(["node_modules", "dist", ".tmp", ".git"]);
+
+/**
+ * 包内测试的脚本名：`packages/addons/danmaku/test/narrow-render.test.mjs` → `test:danmaku-narrow-render`。
+ * 带上包名是为了同名文件不撞（danmaku 与 connector 各有一个 narrow-render.test.mjs）。
+ */
+function packageTestName(rel) {
+  const key = rel
+    .replace(/^packages\//, "")
+    .replace(/^addons\//, "")
+    .replace(/\.test\.(mjs|cjs)$/, "")
+    .split("/")
+    .filter((part) => part !== "test")
+    .join("-");
+  return "test:" + key;
+}
+
+/**
+ * 把 test:* 命令里出现的测试文件展开成真实路径，供「兜底不重复跑」去重。
+ * 命令里既有显式文件，也有 `packages/addons/vault/test/*.test.mjs` 这类末尾通配；
+ * 不展开通配，兜底会把同一批文件再跑一遍。
+ */
+function filesInCommand(command) {
+  const files = [];
+  const escapeRe = (text) => text.replace(/[.+?^${}()|[\]\\]/g, "\\$&");
+  for (const raw of command.split(/[\s&|;()]+/)) {
+    const token = raw.replace(/^["']|["']$/g, "");
+    if (!/\.(mjs|cjs)$/.test(token)) continue;
+    if (!token.startsWith("scripts/") && !token.startsWith("packages/")) continue;
+    if (!token.includes("*")) {
+      if (existsSync(join(root, token))) files.push(token);
+      continue;
+    }
+    const slash = token.lastIndexOf("/");
+    const dir = token.slice(0, slash);
+    const pattern = new RegExp("^" + token.slice(slash + 1).split("*").map(escapeRe).join("[^/]*") + "$");
+    if (!existsSync(join(root, dir))) continue;
+    for (const entry of readdirSync(join(root, dir), { withFileTypes: true })) {
+      if (entry.isFile() && pattern.test(entry.name)) files.push(dir + "/" + entry.name);
+    }
+  }
+  return files;
 }
 
 /** 按脚本名的首段归类，只用于把输出分块，不参与执行。 */

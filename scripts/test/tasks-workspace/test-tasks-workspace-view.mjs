@@ -114,9 +114,29 @@ function loadView(React) {
   });
   const mod = { exports: {} };
   runInContext("(function (module, exports, require) {" + viewSource + "\n})", sandbox)(
-    // 视图只应 require 共享层的窄档判据，其余依赖全部由外壳工厂注入。
+    // 视图只应 require 共享层（窄档判据、空态、轻提示），其余依赖全部由外壳工厂注入。
     mod, mod.exports, (name) => {
       if (name === "../../../lib/display-variants.cjs") return require("../../../packages/addons/lib/display-variants.cjs");
+      if (name === "../../../lib/state-panel.cjs") return require("../../../packages/addons/lib/state-panel.cjs");
+      // 轻提示替身：只记录「谁弹了什么」，让断言仍能看见成功反馈文案。
+      if (name === "../../../lib/toast.cjs") {
+        let current = null;
+        return {
+          showToast: (msg, kind) => {
+            const next = msg == null ? "" : String(msg);
+            current = next ? { text: next, kind: kind || "info" } : null;
+            return current;
+          },
+          clearToast: () => { current = null; },
+          Toast: function Toast() {
+            return current
+              ? { type: "div", props: { className: "wbtoast", "data-kind": current.kind }, children: [current.text] }
+              : null;
+          },
+          normalizeKind: (kind) => kind || "info",
+          styles: "",
+        };
+      }
       throw new Error("view should not require anything else: " + name);
     },
   );

@@ -1,6 +1,7 @@
 /**
  * 同步调度配置的宿主级回归（不启动 DSH）：
- * 配置页新增三项能否读写、非法值是否被拒、/sync/status.schedule 是否跟着变。
+ * 配置页新增三项能否读写、非法值是否被拒、/sync/status.schedule 是否跟着变，
+ * 以及改间隔后宿主自动化规则（每 N 分钟同步云端）的触发器与下次时间是否跟随。
  * 用临时 WB_HOME，绝不碰生产库。
  */
 import assert from "node:assert/strict";
@@ -44,6 +45,24 @@ async function call(action, args) {
   const r = await host.invoke(action, args ?? {}, "ui");
   assert.ok(!r.isError, action + " 失败：" + JSON.stringify(r));
   return r.result;
+}
+
+/**
+ * 等宿主那条「每 N 分钟同步云端」的内置规则跟到预期状态。
+ *
+ * 规则的触发器参数是配置现算的，改配置后要重拉宿主清单才会更新；拉取是异步单飞，
+ * 所以这里轮询而不是断言一次。超时直接把当前规则打出来，失败原因一眼可见。
+ */
+async function waitHostSyncRule(predicate, label) {
+  const deadline = Date.now() + 3000;
+  let rule = null;
+  while (Date.now() < deadline) {
+    const list = (await call("host.automation.ruleList", {})).items;
+    rule = list.find((item) => item.id === "auto:wb-shell:syncLoop") || null;
+    if (rule && predicate(rule)) return rule;
+    await new Promise((resolve) => setTimeout(resolve, 25));
+  }
+  throw new Error("宿主循环同步规则未按预期更新（" + label + "）：" + JSON.stringify(rule));
 }
 
 try {
@@ -101,12 +120,35 @@ try {
   assert.match(rejected, /cloud\.syncIntervalMinutes/, "0 分钟应被拒绝，实际：" + rejected);
   assert.equal((await call("wb.configGet", {})).values["cloud.syncIntervalMinutes"], 7);
 
-  // ⑥ 关回循环：暂停原因回到开关本身。
+  // ⑥ 改间隔必须落到宿主规则本身：清单重拉后 triggerConfig 与 next_run_at 都要跟随。
+  //    这条同时是「双轨」缺口的回归——以前只有调度器那一侧重排，自动化引擎里还留着旧触发器。
+  const seededRule = await waitHostSyncRule(
+    (rule) => rule.triggerConfig && rule.triggerConfig.everyMinutes === 7,
+    "打开循环后应出现每 7 分钟一条",
+  );
+  assert.equal(seededRule.triggerType, "schedule", "宿主循环规则是间隔触发");
+  assert.equal(seededRule.actionName, "host.syncRun", "规则调用宿主同步入口");
+  assert.equal(seededRule.enabled, true, "宿主循环规则默认启用");
+  const switchedAt = Date.now();
+  await call("wb.configSet", { values: { "cloud.syncIntervalMinutes": 9 } });
+  const rescheduled = await waitHostSyncRule(
+    (rule) => rule.triggerConfig && rule.triggerConfig.everyMinutes === 9,
+    "改间隔后规则触发器要跟着变",
+  );
+  const delay = rescheduled.nextRunAt - switchedAt;
+  assert.ok(
+    delay > 8 * 60_000 && delay < 10 * 60_000,
+    "next_run_at 必须按新间隔重算（实际差 " + delay + "ms，说明还在沿用旧时刻）",
+  );
+  // 改回 7 分钟，后面「关循环 / 重置默认」两步仍按原口径断言。
+  await call("wb.configSet", { values: { "cloud.syncIntervalMinutes": 7 } });
+
+  // ⑦ 关回循环：暂停原因回到开关本身。
   await call("wb.configSet", { values: { "cloud.syncLoopEnabled": false } });
   status = (await api("GET", "/workbench/api/sync/status")).payload;
   assert.equal(status.schedule.skipped_reason, "loop_disabled");
 
-  // ⑦ 重置回默认值后调度配置跟着回落（两个开关都回 false）。
+  // ⑧ 重置回默认值后调度配置跟着回落（两个开关都回 false）。
   await call("wb.configReset", { ids: ["cloud.syncIntervalMinutes", "cloud.syncOnStartup", "cloud.syncLoopEnabled"] });
   const after = await call("wb.configGet", {});
   assert.equal(after.values["cloud.syncIntervalMinutes"], 1);
@@ -117,7 +159,7 @@ try {
   assert.equal(status.schedule.enabled, false);
   assert.equal(status.schedule.skipped_reason, "loop_disabled");
 
-  console.log("同步调度宿主回归通过：默认关闭 / 配置读写 / 登录态门槛 / 非法值拒绝 / 重置回落 / sync-status.schedule 实时跟随");
+  console.log("同步调度宿主回归通过：默认关闭 / 配置读写 / 登录态门槛 / 非法值拒绝 / 宿主规则触发器跟随间隔 / 重置回落 / sync-status.schedule 实时跟随");
 } finally {
   for (const dispose of cleanups.reverse()) {
     try { dispose(); } catch { /* ignore */ }

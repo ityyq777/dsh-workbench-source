@@ -24,9 +24,11 @@ const DISCLOSURE_STYLE_SRC = resolve(ROOT, "packages/addons/lib/disclosure-style
 const PARAMS_SRC = resolve(ROOT, "packages/addons/lib/action-schema-params.cjs");
 const PICKER_SRC = resolve(ROOT, "packages/addons/lib/action-domain-picker.cjs");
 const DROPDOWN_SRC = resolve(ROOT, "packages/addons/lib/dropdown-select.cjs");
+const TOAST_SRC = resolve(ROOT, "packages/addons/lib/toast.cjs");
+const INJECT_SRC = resolve(ROOT, "packages/addons/lib/inject-styles.cjs");
 
 function loadFactory(React) {
-  const sandbox = createContext({ console, Promise, Set, Map, JSON, Object, Array, String, Number, Error, RegExp, Date });
+  const sandbox = createContext({ console, Promise, Set, Map, JSON, Object, Array, String, Number, Error, RegExp, Date, setTimeout, clearTimeout });
   const cache = new Map();
   const requireStub = (name) => {
     if (name === "react") return React;
@@ -37,6 +39,8 @@ function loadFactory(React) {
     if (name === "./action-schema-params.cjs") return loadOnce(PARAMS_SRC);
     if (name === "./action-domain-picker.cjs") return loadOnce(PICKER_SRC);
     if (name === "./dropdown-select.cjs") return loadOnce(DROPDOWN_SRC);
+    if (name === "./toast.cjs") return loadOnce(TOAST_SRC);
+    if (name === "./inject-styles.cjs") return loadOnce(INJECT_SRC);
     // 共享折叠面板只用一个 chevron 图标，这里给个空组件顶替。
     if (name === "lucide-react/icons/chevron-right") return { default: function Chevron() { return null; } };
     throw new Error("Unexpected runtime dependency: " + name);

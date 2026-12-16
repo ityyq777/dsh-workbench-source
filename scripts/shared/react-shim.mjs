@@ -148,15 +148,34 @@ export function createReact() {
     }
   };
 
+  // 帧按「组件在树里的位置」认领，不按展开序号认领。
+  // 按序号会踩同一个坑：面板体这种「后来才挂上、位置又靠前」的组件会顶掉后面组件的帧号，
+  // 于是读到别人留下的 hook 槽（弹窗里的 useState 拿到轻提示组件的初值，确认态怎么点都不出现）。
+  const frameKeys = new Map();
+  function frameFor(key) {
+    let n = frameKeys.get(key);
+    // 用例会直接清空 rt.frames 当「清 hook 表」用，此时旧索引失效，重新分配。
+    if (n === undefined || !rt.frames[n]) {
+      n = rt.frames.length;
+      frameAt(n);
+      frameKeys.set(key, n);
+    }
+    return frameAt(n);
+  }
+  function nameOf(type) {
+    return String((type && (type.displayName || type.name)) || "anon");
+  }
+
   // 迷你 React 只渲染一棵元素树；视图现在包了一层 useConfig 外壳，
-  // 这里把函数组件就地展开（hook 槽位按调用顺序稳定即可）。
-  function expand(node) {
-    if (Array.isArray(node)) return node.map(expand);
+  // 这里把函数组件就地展开。
+  function expand(node, at) {
+    const path = at || "root";
+    if (Array.isArray(node)) return node.map((child, i) => expand(child, path + "/" + i));
     if (node === null || node === undefined || typeof node !== "object") return node;
     if (typeof node.type === "function") {
-      // 每个函数组件占一帧 hook 槽；帧号按序遍历，树形稳定时跨渲染稳定。
+      const key = path + "<" + nameOf(node.type) + ">";
       const prev = rt.cur;
-      rt.cur = frameAt(rt.frameIdx++);
+      rt.cur = frameFor(key);
       rt.cur.idx = 0;
       let out;
       try {
@@ -164,9 +183,9 @@ export function createReact() {
       } finally {
         rt.cur = prev;
       }
-      return expand(out);
+      return expand(out, key);
     }
-    const children = (node.children || []).map(expand);
+    const children = (node.children || []).map((child, i) => expand(child, path + "/" + i));
     if (children.length === (node.children || []).length && children.every((c, i) => c === node.children[i])) return node;
     return Object.assign({}, node, { children });
   }
@@ -179,7 +198,7 @@ export function createReact() {
       rt.dirty = false;
       rt.frameIdx = 0;
       rt.effects = [];
-      const rootFrame = frameAt(rt.frameIdx++);
+      const rootFrame = frameFor("root<" + nameOf(Component) + ">");
       rootFrame.idx = 0;
       rt.cur = rootFrame;
       let rootTree = null;

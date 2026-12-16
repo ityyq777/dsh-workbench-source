@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 依赖循环审计：确认 12 个业务插件 lib、跨插件共享后端（packages/addons/lib）
+ * 依赖循环审计：确认全部业务插件 lib、跨插件共享后端（packages/addons/lib）
  * 与宿主 packages/shell/src 里都没有 ESM 运行期循环依赖。
  *
  * 背景：tasks 域曾把共享助手挂在注册表 lib/tasks.js 上，子模块为了拿
@@ -28,15 +28,13 @@ import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
 import { sourceFiles } from "../shared/source-files.mjs";
+import { listAddonNames } from "../shared/addons.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const JSON_OUT = process.argv.includes("--json");
 
-/** 与 scripts/audit/audit-actions.mjs 的 12 个业务插件保持一致。 */
-const ADDONS = [
-  "tasks", "tags", "sites", "storage", "message", "vault",
-  "connector", "contacts", "calendar", "mail", "salary", "danmaku",
-];
+/** 与 scripts/audit/audit-actions.mjs 同源：`lib/index.js` 里真的调了 registerDomain 的插件。 */
+const ADDONS = listAddonNames({ withDomain: true });
 
 /** 扫描单元：标签 + 根目录；宿主源码与共享后端一起进图。 */
 const UNITS = [
@@ -120,8 +118,12 @@ export function collect() {
       perUnit.set(label, 0);
       continue;
     }
-    // lib/client.js 与 shell/src/client 之外，客户端生成物一律不参与手写源依赖图。
-    const list = sourceFiles(dir).filter((file) => file !== join(dir, "client.js"));
+    // lib/client.js 与 lib/client.<name>.js（懒加载 chunk 产物，devtools 的 mermaid 有 3.5MB）
+    // 之外，客户端生成物一律不参与手写源依赖图：拿打包结果当源码建图既慢又没意义。
+    const list = sourceFiles(dir).filter((file) => {
+      if (file === join(dir, "client.js")) return false;
+      return !(dirname(file) === dir && /^client\.[\w-]+\.js$/.test(file.slice(dir.length + 1)));
+    });
     perUnit.set(label, list.length);
     files.push(...list);
   }
@@ -180,7 +182,7 @@ export function report({ json = JSON_OUT } = {}) {
     for (const [label, count] of perUnit) console.log(`  ${label.padEnd(10)} ${String(count).padStart(3)} 个文件`);
     if (pass) {
       console.log("  循环：0 条");
-      console.log("PASS 12 个业务插件、共享后端与宿主源码均 0 循环");
+      console.log(`PASS ${ADDONS.length} 个业务插件、共享后端与宿主源码均 0 循环`);
     } else {
       console.log(`  循环：${cycles.length} 条`);
       for (const cycle of cycles) console.log("  " + cycle.map(rel).join(" -> "));

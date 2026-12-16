@@ -75,7 +75,8 @@
         "stats/difficulty-bins.js": "stats/difficulty-bins.js",
         "tagging/source.js": "tagging/source.js",
         "stats/events.js": "stats/events.js",
-        "stats/node-scope.js": "stats/node-scope.js"
+        "stats/node-scope.js": "stats/node-scope.js",
+        "tagging/tag-mapping.js": "tagging/tag-mapping.js"
       }
     },
     "tasks/client": {
@@ -206,7 +207,8 @@
         "tagging/source.js": "tagging/source.js",
         "domain/vault-groups.js": "domain/vault-groups.js",
         "sites-bulk.js": "domain/sites-bulk.js",
-        "roles.js": "session/roles.js"
+        "roles.js": "session/roles.js",
+        "domain/tag-mapping.js": "domain/tag-mapping.js"
       }
     },
     "sites/client": {
@@ -325,7 +327,8 @@
         "backup.js": "infra/backup.js",
         "backup-hooks.js": "infra/backup-hooks.js",
         "config.js": "infra/config.js",
-        "tagging/source.js": "tagging/source.js"
+        "tagging/source.js": "tagging/source.js",
+        "domain/tag-mapping.js": "domain/tag-mapping.js"
       }
     },
     "storage/client": {

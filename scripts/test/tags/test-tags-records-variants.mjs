@@ -3,7 +3,7 @@
 // 断言只看得见的结果：变体声明、解析结果、渲染出的 DOM 结构与请求次数。
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { dirname, resolve } from "node:path";
+import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createReact, loadCjs } from "../../shared/data-ui-harness.mjs";
 
@@ -210,9 +210,9 @@ await check("数据状态在壳之上：同 api 换档不重发 tags.list", asyn
 
 await check("空态与错误态：空库出空态，失败保留重试入口", async () => {
   const empty = (await mountFresh(byId.narrow.component, { lang: "zh", api: makeApi({ rows: [] }) })).tree;
-  assert.ok(byClass(empty, "wbg-empty").length >= 1, "空库缺空态");
+  assert.ok(byClass(empty, "wbstate-inline").length >= 1, "空库缺空态");
   const failed = (await mountFresh(byId.narrow.component, { lang: "zh", api: makeApi({ fail: true }) })).tree;
-  assert.ok(byClass(failed, "wbg-error").length >= 1, "失败缺行内错误条");
+  assert.ok(findAll(failed, (n) => n.props && n.props["data-kind"] === "error" && classes(n).includes("wbstate-inline")).length >= 1, "失败缺行内错误条");
   const retry = findAll(failed, (n) => n.type === "button" && n.children && String(n.children.join("")).includes("重试"));
   assert.ok(retry.length >= 1, "失败缺重试按钮");
 });

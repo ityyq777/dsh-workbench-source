@@ -15,24 +15,17 @@
 import { readFileSync } from "node:fs";
 import { createContext, runInContext } from "node:vm";
 import { createRequire } from "node:module";
+import { listAddons } from "../../shared/addons.mjs";
 
 const require = createRequire(import.meta.url);
 const catalog = require(new URL("../../../packages/shell/client/chrome/slot-catalog.cjs", import.meta.url).pathname);
 
-const ADDONS = [
-  ["tasks", "dsh-workbench-tasks", "wb-addon-tasks"],
-  ["tags", "dsh-workbench-tags", "wb-addon-tags"],
-  ["sites", "dsh-workbench-sites", "wb-addon-sites"],
-  ["storage", "dsh-workbench-storage", "wb-addon-storage"],
-  ["message", "dsh-workbench-message", "wb-addon-message"],
-  ["mail", "dsh-workbench-mail", "wb-addon-mail"],
-  ["vault", "dsh-workbench-vault", "wb-addon-vault"],
-  ["connector", "dsh-workbench-connector", "wb-addon-connector"],
-  ["contacts", "dsh-workbench-contacts", "wb-addon-contacts"],
-  ["calendar", "dsh-workbench-calendar", "wb-addon-calendar"],
-  ["salary", "dsh-workbench-salary", "wb-addon-salary"],
-  ["danmaku", "dsh-workbench-danmaku", "wb-addon-danmaku"],
-];
+/**
+ * 待审计的插件三元组 [目录名, 模块 id, 域 id]，三者都从 manifest 推导：
+ * 目录名是包目录、模块 id 是 `package.json#name`、域 id 是 `wb.addon.id`。
+ * 以前这里手写 12 组，devtools 漏在外面——它的插槽贡献从来没被审计过。
+ */
+const ADDONS = listAddons({ withClient: true, withManifest: true }).map((addon) => [addon.name, addon.packageName, addon.addonId]);
 
 function reactStub() {
   const createElement = (type, props, ...children) => ({ type, props: props || {}, children });

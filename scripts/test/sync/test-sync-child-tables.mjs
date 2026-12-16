@@ -53,6 +53,7 @@ for (const [addon, schemaPath] of [
 {
   const { ensureSchema } = await import("../../../packages/addons/calendar/lib/db/db.js");
   const { createCalendar } = await import("../../../packages/addons/calendar/lib/domain/calendar.js");
+  const { importCalendarData } = await import("../../../packages/addons/calendar/lib/infra/backup.js");
   const db = new DatabaseSync(":memory:");
   ensureSchema(db);
   const engine = createCalendar({ db, host: {}, log: () => {} });
@@ -71,10 +72,12 @@ for (const [addon, schemaPath] of [
   const li = childRows.find((r) => r.email === "l@x.com");
 
   // 备份导入即整组替换：张三原地保留，李四改墓碑，60 分钟那条提醒消失。
-  engine.importBackup({
+  // 备份入口已下沉到 lib/infra/backup.js（骨架在共享 backup-core）：这里走真实入口，
+  // 不再假设域引擎上还挂着 importBackup 方法。
+  importCalendarData({ db }, {
     calendars: [{ id: cal.id, name: "工作" }],
     events: [{ id: ev.id, calendarId: cal.id, title: "周会", startAt: 1000, endAt: 4600000, attendees: [{ name: "张三", email: "z@x.com" }], reminders: [{ minutesBefore: 15 }] }],
-  }, "overwrite");
+  }, { policy: "overwrite" }, engine);
   const active = engine.event(ev.id);
   assert.deepEqual(active.attendees.map((a) => a.email), ["z@x.com"], "替换后只剩张三");
   assert.equal(active.attendees[0].id, zhang.id, "内容没变的参与人应复用原 id");

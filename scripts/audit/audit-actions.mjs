@@ -4,7 +4,7 @@
  *
  * DSH 的 agent 主要靠 action 的 input JSON Schema 决定怎么填参数；schema 一旦
  * 落后于实现，agent 就会漏字段、填错值，或者填了以为生效其实实现没读。
- * 本脚本用假的 DSH ctx 无头加载「宿主 + 四个业务插件」，直接读注册出来的
+ * 本脚本用假的 DSH ctx 无头加载「宿主 + 全部业务插件」，直接读注册出来的
  * schema（不是静态解析），再和实现做交叉检查：
  *
  *   1. 版本漂移：package.json / wb.addon.version / client.src.cjs / lib/index.js /
@@ -19,12 +19,19 @@
  */
 import { mkdtempSync, readFileSync, existsSync } from "node:fs";
 import { readLibSource } from "../shared/source-files.mjs";
+import { listAddonNames } from "../shared/addons.mjs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const ADDONS = ["tasks", "tags", "sites", "storage", "message", "vault", "connector", "contacts", "calendar", "mail", "salary", "danmaku"];
+/**
+ * 审计集合 = 真的注册了业务域的插件。清单来自目录扫描而不是手写：devtools 是纯前端域
+ * （tables: [] 且 toolActions: []），以前被「12 项」清单漏掉，它的 schema 从来没被审过。
+ * 它对下面的检查是无害的：没有 action 就没有参数声明，required/别名/未声明字段三类
+ * 检查都只遍历真实注册出来的 action，空集合不会产生误报。
+ */
+const ADDONS = listAddonNames({ withDomain: true });
 
 /**
  * 兼容层别名：实现接受，但故意不写进 schema，避免污染 agent 的填参视野。
@@ -103,10 +110,13 @@ function versions(addon) {
     ["package.json version", pkg.version],
     ["package.json wb.addon.version", pkg.wb && pkg.wb.addon && pkg.wb.addon.version],
   ];
-  for (const [label, p] of [
-    ["client/client.src.cjs", join(dir, "client/client.src.cjs")],
-    ["lib/index.js", join(dir, "lib/index.js")],
-    ["lib/client.js", join(dir, "lib/client.js")],
+  // 客户端文件只认 registerAddon({ … }) 里的那次声明：产物是把依赖一起打进来的单文件
+  // （devtools 内联了 bcryptjs），整文件找第一个 `version: "…"` 会命中依赖里的一段代码，
+  // 变成「版本号不一致」的假告警——那正是 devtools 进审计集合后才暴露出来的。
+  for (const [label, p, scoped] of [
+    ["client/client.src.cjs", join(dir, "client/client.src.cjs"), true],
+    ["lib/index.js", join(dir, "lib/index.js"), false],
+    ["lib/client.js", join(dir, "lib/client.js"), true],
   ]) {
     if (!existsSync(p)) continue;
     const text = read(p);
@@ -115,7 +125,14 @@ function versions(addon) {
       entries.push([label, pkg.version]);
       continue;
     }
-    const m = text.match(/version:\s*"([^"]+)"/);
+    let scope = text;
+    if (scoped) {
+      const at = text.indexOf("registerAddon(");
+      // 产物里连 registerAddon 都找不到，说明这个文件不是客户端入口；交给其它检查。
+      if (at < 0) continue;
+      scope = text.slice(at);
+    }
+    const m = scope.match(/version:\s*"([^"]+)"/);
     // 服务端入口从 package.json 读版本（ADDON_VERSION），源码里没有字面量就跳过。
     if (m) entries.push([label, m[1]]);
   }

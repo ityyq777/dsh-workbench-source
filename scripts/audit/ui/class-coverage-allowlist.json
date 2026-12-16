@@ -439,10 +439,6 @@
       "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/message/client/views/inbox/panels.cjs），补样式前先留在这里，别让新缺口混进豁免。"
     },
     {
-      "class": "wbm-icon-btn",
-      "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/message/client/views/inbox/bars.cjs、packages/addons/message/client/views/inbox/format.cjs），补样式前先留在这里，别让新缺口混进豁免。"
-    },
-    {
       "class": "wbm-msg",
       "reason": "历史缺口：正文引用了这个类但没有样式规则（来源 packages/addons/message/client/views/inbox/cards.cjs），补样式前先留在这里，别让新缺口混进豁免。"
     },

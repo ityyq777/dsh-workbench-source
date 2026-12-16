@@ -39,7 +39,7 @@ function domainsFor(db, now) {
         tables: [{ name: "danmaku", persistence: "persistent", backupKey: "danmaku" }],
         sync: { tables: [] },
         exportData: () => exportDanmakuData(db),
-        importData: (payload, _ctx, options) => importDanmakuData(db, payload, options && options.policy),
+        importData: (payload, _ctx, options) => importDanmakuData(db, payload, options),
       },
       enabled: true,
       error: null,

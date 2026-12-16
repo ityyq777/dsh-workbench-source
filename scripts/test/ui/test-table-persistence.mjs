@@ -10,12 +10,13 @@
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SCHEMA_SQL } from "../../../packages/core/lib/schema.js";
 import { SyncEngine, SyncClock } from "../../../packages/shell/lib/sync/sync.js";
 import { declaredPersistence, persistentTableNames, readPersistence } from "../../../packages/shell/lib/infra/data/persistence.js";
 import { createFakeCloud } from "../../shared/sync-fake-cloud.mjs";
+import { listAddonNames } from "../../shared/addons.mjs";
 
 const ROOT = fileURLToPath(new URL("../../..", import.meta.url));
 
@@ -99,7 +100,9 @@ assert.deepEqual([...persistentTableNames(["bare_name", { name: "row_ok", persis
 }
 
 // ── 3) 声明覆盖：每个插件的 tables 声明都逐项写了 persistence ──
-const ADDONS = ["calendar", "connector", "contacts", "danmaku", "mail", "message", "salary", "sites", "storage", "tags", "tasks", "vault"];
+// 只有真正声明了表的插件才在覆盖范围内：没有 db 模块的纯前端域（devtools 的 tables 就是显式空数组）
+// 本来就不该有 persistence，用 withDb 把它们挡在外面，而不是让「表清单为空」变成一条假失败。
+const ADDONS = listAddonNames({ withDb: true });
 
 /** 从 `tables:` 后取出方括号内的原文（按括号配平，字符串里的括号不计）。 */
 function arrayBody(text, start) {

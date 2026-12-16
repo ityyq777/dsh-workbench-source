@@ -4,116 +4,14 @@
  * 用法：node scripts/test/tags/test-tags-ui.mjs（需先 pnpm build:clients）
  */
 import { readFileSync } from "node:fs";
+import { createReact } from "../../shared/react-shim.mjs";
 import { installSharedTable } from "../../shared/shared-table.mjs";
 import { join } from "node:path";
 import { createContext, runInContext } from "node:vm";
 
 const root = join(import.meta.dirname, "..", "..", "..");
 
-function createReact() {
-  const rt = {
-    hooks: [],
-    idx: 0,
-    dirty: false,
-    effects: [],
-    pending: [],
-    Component: null,
-    props: null,
-    tree: null,
-  };
-
-  function slot(init) {
-    const i = rt.idx++;
-    if (!(i in rt.hooks)) rt.hooks[i] = init;
-    return i;
-  }
-
-  function schedule() {
-    rt.dirty = true;
-  }
-
-  const React = {
-    createElement: (type, props, ...children) => ({ type, key: props?.key, props: { ...props, children }, children }),
-    Fragment: "Fragment",
-    forwardRef: (fn) => fn,
-    createContext: (v) => ({ Provider: (p) => p, Consumer: () => null, _currentValue: v }),
-    useContext: () => ({}),
-    useId: () => "id",
-    useState(initial) {
-      const i = slot({ v: typeof initial === "function" ? initial() : initial });
-      const set = (next) => {
-        const cur = rt.hooks[i].v;
-        const val = typeof next === "function" ? next(cur) : next;
-        if (val === cur) return;
-        rt.hooks[i].v = val;
-        schedule();
-      };
-      return [rt.hooks[i].v, set];
-    },
-    useRef(initial) {
-      const i = slot({ v: { current: initial } });
-      return rt.hooks[i].v;
-    },
-    useMemo(fn) {
-      const i = slot({ v: fn() });
-      return rt.hooks[i].v;
-    },
-    useCallback(fn) {
-      const i = slot({ v: fn });
-      return rt.hooks[i].v;
-    },
-    useEffect(fn, deps) {
-      const i = rt.idx++;
-      const prev = rt.hooks[i];
-      const changed =
-        !prev ||
-        !deps ||
-        !prev.deps ||
-        deps.length !== prev.deps.length ||
-        deps.some((d, k) => d !== prev.deps[k]);
-      rt.effects.push({ i, fn, deps: deps || null, run: changed });
-    },
-  };
-
-  // 迷你 React 只渲染一棵元素树；视图现在包了一层 useConfig 外壳，
-  // 这里把函数组件就地展开（hook 槽位按调用顺序稳定即可）。
-  function expand(node) {
-    if (Array.isArray(node)) return node.map(expand);
-    if (node === null || node === undefined || typeof node !== "object") return node;
-    if (typeof node.type === "function") {
-      return expand(node.type(Object.assign({}, node.props)));
-    }
-    const children = (node.children || []).map(expand);
-    if (children.length === (node.children || []).length && children.every((c, i) => c === node.children[i])) return node;
-    return Object.assign({}, node, { children });
-  }
-
-  rt.mount = (Component, props) => {
-    rt.Component = Component;
-    rt.props = props;
-    let guard = 0;
-    do {
-      rt.dirty = false;
-      rt.idx = 0;
-      rt.effects = [];
-      rt.tree = expand(Component(props));
-      // 先把 effect 挂起来，再统一执行变更过的
-      const runNow = rt.effects.filter((e) => e.run);
-      for (const e of runNow) {
-        const prev = rt.hooks[e.i];
-        if (prev && typeof prev.cleanup === "function") prev.cleanup();
-        rt.hooks[e.i] = { deps: e.deps, cleanup: e.fn() };
-      }
-      // effect 里常见的 setState 已经通过 schedule 置 dirty
-    } while (rt.dirty && ++guard < 60);
-    if (guard >= 60) throw new Error("render loop did not settle");
-    return rt.tree;
-  };
-  rt.rerender = () => rt.mount(rt.Component, rt.props);
-  rt.React = React;
-  return rt;
-}
-
+// 迷你 React 垫片只有一份：scripts/shared/react-shim.mjs（按组件在树里的位置分配 hook 帧）。
 const rt = createReact();
 const React = rt.React;
 
@@ -191,6 +89,13 @@ function walk(node, out = []) {
 }
 function findAll(tree, pred) { return walk(tree).filter(pred); }
 function byClass(tree, cls) { return findAll(tree, (n) => n.props && typeof n.props.className === "string" && n.props.className.split(" ").includes(cls)); }
+// 共享轻提示把文案放在子节点里，取文本要递归拼（按钮/提示都已是「容器 + 子节点」结构）。
+function textOf(n) {
+  if (n == null) return "";
+  if (typeof n === "string" || typeof n === "number") return String(n);
+  if (Array.isArray(n)) return n.map(textOf).join("");
+  return (n.children || []).map(textOf).join("");
+}
 
 const results = [];
 function check(name, fn) {
@@ -257,9 +162,10 @@ await tick();
 rt.rerender();
 
 check("改名成功后编辑态关闭并提示", () => {
+
   assert(byClass(rt.tree, "wbg-rename").length === 0, "still editing");
-  const toast = byClass(rt.tree, "wbg-toast")[0];
-  assert(toast && String(toast.children[0]).includes("已重命名"), "toast=" + (toast && toast.children));
+  const toast = byClass(rt.tree, "wbtoast")[0];
+  assert(toast && textOf(toast).includes("已重命名"), "toast=" + (toast && textOf(toast)));
 });
 
 check("Esc 取消不提交", () => {
@@ -303,8 +209,8 @@ check("空名被拦下且提示", () => {
   rt.rerender();
   const after = calls.filter((c) => c.action === "tags.update").length;
   assert(after === before, "空名被提交");
-  const toast = byClass(rt.tree, "wbg-toast")[0];
-  assert(toast && String(toast.children[0]).includes("不能为空"), "toast=" + (toast && toast.children));
+  const toast = byClass(rt.tree, "wbtoast")[0];
+  assert(toast && textOf(toast).includes("不能为空"), "toast=" + (toast && textOf(toast)));
 });
 
 // 同一客户端 bundle 验证统计页固定请求 100、只保留左列榜单以及区块开关。
@@ -313,8 +219,12 @@ const navigations = [];
 let statsSub = null;
 async function mountStats(sections, count = 100, lang = "zh", itemTypes = []) {
   await tick();
-  for (const slot of rt.hooks) if (typeof slot?.cleanup === "function") slot.cleanup();
-  rt.hooks = [];
+  // 共享垫片把 effect 记在各帧的 fx 里：先跑 cleanups，再清帧表（帧号会按位置重新认领）。
+  for (const frame of rt.frames) {
+    if (!frame || !frame.fx) continue;
+    for (const key of Object.keys(frame.fx)) if (typeof frame.fx[key]?.cleanup === "function") frame.fx[key].cleanup();
+  }
+  rt.frames.length = 0;
   statsSub = null;
   const statsApi = {
     subscribe(fn) { statsSub = fn; return () => {}; },
@@ -393,8 +303,11 @@ check("不足100项与英文标题", () => {
 await mountStats(["top"], 0);
 check("空库不显示空排行", () => assert(byClass(rt.tree, "wbg-top-column").length === 0, "empty ranking"));
 
-for (const slot of rt.hooks) if (typeof slot?.cleanup === "function") slot.cleanup();
-rt.hooks = [];
+for (const frame of rt.frames) {
+  if (!frame || !frame.fx) continue;
+  for (const key of Object.keys(frame.fx)) if (typeof frame.fx[key]?.cleanup === "function") frame.fx[key].cleanup();
+}
+rt.frames.length = 0;
 rt.mount(TagsView, { api, lang: "zh", viewParams: navigations[0].params });
 for (let i = 0; i < 8; i++) { await tick(); rt.rerender(); }
 check("跳转参数复用标签搜索请求", () => {

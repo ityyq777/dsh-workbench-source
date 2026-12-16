@@ -110,7 +110,7 @@ test("紧凑档顶栏只有一行：路径 + 搜索 + 更多，目录在「⋯�
   assert.equal(byClass(tree, "wbs-topactions").length, 0, "旧的横排操作条不该再出现");
   assert.equal(byClass(tree, "wbs-search").length, 0, "搜索框不再常驻顶栏");
   // 目录入口搬进「⋯」抽屉，点它把左树整棵推进面板栈（同一份实现）。
-  const more = byClass(tree, "wbs-iconbtn").find((n) => n.props["aria-label"] === "更多");
+  const more = byClass(tree, "wbs-icon-only").find((n) => n.props["aria-label"] === "更多");
   assert.ok(more, "顶栏有「更多」入口");
   more.props.onClick();
   tree = await env.refresh();

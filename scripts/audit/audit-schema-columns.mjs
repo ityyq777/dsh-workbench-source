@@ -1,5 +1,5 @@
 /**
- * 结构审计：把 12 个插件声明的列集合与真实库的 PRAGMA 形状逐列 diff。
+ * 结构审计：把有数据层的插件声明的列集合与真实库的 PRAGMA 形状逐列 diff。
  *
  * 做法：每个插件开一个内存 SQLite，只跑该插件的 ensureSchema，再把
  * SCHEMA_TABLES 里声明的列名与 PRAGMA table_info 的实际列名对比。
@@ -10,21 +10,20 @@
  * test:tags、test:sites 的老结构分支），不在本脚本里重造历史形状。
  */
 import { DatabaseSync } from "node:sqlite";
+import { listAddons } from "../shared/addons.mjs";
 
-const PLUGINS = [
-  { id: "calendar", tableExport: "SCHEMA_TABLES" },
-  { id: "contacts", tableExport: "SCHEMA_TABLES" },
-  { id: "connector", tableExport: "SCHEMA_TABLES" },
-  { id: "danmaku", tableExport: "SCHEMA_TABLES" },
-  { id: "mail", tableExport: "SCHEMA_TABLES" },
-  { id: "message", tableExport: "SCHEMA_TABLES" },
-  { id: "salary", tableExport: "SCHEMA_TABLES" },
-  { id: "sites", tableExport: "SCHEMA_TABLES" },
-  { id: "storage", tableExport: "SCHEMA_TABLES" },
-  { id: "tags", tableExport: "SCHEMA_TABLES" },
-  { id: "tasks", tableExport: "SCHEMA_TABLES" },
-  { id: "vault", tableExport: "VAULT_SCHEMA_TABLES" },
-];
+/**
+ * 表导出名不能靠猜：多数插件导出 `SCHEMA_TABLES`，vault 导出 `VAULT_SCHEMA_TABLES`。
+ * 差异只保留这一条显式配置，其余交给名字推导；将来真出现别的导出名，
+ * 加载后会报「没有导出 SCHEMA_TABLES」，改这里一行即可，不会静默跳过。
+ */
+const TABLE_EXPORT = { vault: "VAULT_SCHEMA_TABLES" };
+
+/** 有 `lib/db/db.js` 的插件（当前 12 个；纯前端域 devtools 没有 db，自然不在内）。 */
+const PLUGINS = listAddons({ withDb: true }).map((addon) => ({
+  id: addon.name,
+  tableExport: TABLE_EXPORT[addon.name] || "SCHEMA_TABLES",
+}));
 
 function quoteIdent(name) {
   if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(String(name))) throw new Error("非法表名：" + String(name));

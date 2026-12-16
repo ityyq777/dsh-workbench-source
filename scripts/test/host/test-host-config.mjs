@@ -310,8 +310,45 @@ restoreCenter.set(MAIL, { autoSync: true });
 assert(restoreCenter.values(TASKS).autoSync === undefined, "mail 的项不会漏进 tasks");
 assert(restoreCenter.values(MAIL).autoSync === true, "mail 自己的值生效");
 
+// ── 8. 单调时钟：同一毫秒连调 ≥5 次，updated_at 必须严格递增 ──
+// 注入一个冻结在 1000 的时钟来模拟「同一毫秒里的连续写入」。方案表随云同步走行级 LWW，
+// 时间戳相等时远端胜——本机刚改的配置会静默输给远端，所以时钟必须由 createClock 收口成严格递增。
+const clockDb = openDb(join(dir, "config-clock.db"));
+const clockCenter = createConfigCenter({ db: clockDb, log: () => {}, now: () => 1000 });
+clockCenter.register(TASKS, tasksDecl);
+const stamps = [];
+for (let i = 0; i < 5; i += 1) {
+  clockCenter.set(TASKS, { listPageSize: 20 + i });
+  stamps.push(clockCenter.activeScheme(TASKS).updatedAt);
+}
+for (let i = 1; i < stamps.length; i += 1) {
+  assert(
+    stamps[i] > stamps[i - 1],
+    "第 " + (i + 1) + " 次写入的 updated_at 必须严格大于前一次（实际 " + stamps.join(",") + "）",
+  );
+}
+assert(stamps[0] >= 1000, "时间戳以注入时钟为基准，不掺本机墙钟");
+
+// 新建 / 软删方案走同一个时钟：配置中心不能有一处再回去取墙钟。
+const clockScheme = clockCenter.createScheme(TASKS, "时钟方案", "default");
+assert(clockScheme.createdAt > stamps[stamps.length - 1], "新建方案的 created_at 必须继续递增（实际 " + clockScheme.createdAt + "）");
+clockCenter.deleteScheme(TASKS, clockScheme.id);
+const deletedRow = clockDb.prepare("SELECT updated_at, rev FROM host_config_scheme WHERE id=?").get(clockScheme.id);
+assert(Number(deletedRow.rev) === clockScheme.rev + 1, "软删要涨 rev");
+assert(Number(deletedRow.updated_at) > clockScheme.createdAt, "软删的 updated_at 也走同一时钟");
+
+// 备份导入缺时间戳时的兜底也用它：老备份没有时间戳，现取墙钟等于又开一条会回拨的时间来源。
+const imported = hostConfigBackupDomain(clockDb, clockCenter).importData(
+  JSON.stringify({ formatVersion: 1, schemes: [{ id: "no-ts", domain: TASKS, name: "缺时间戳", data: "{}" }] }),
+);
+assert(imported.imported === 1, "缺时间戳的方案也要导入");
+const importedRow = clockDb.prepare("SELECT created_at, updated_at FROM host_config_scheme WHERE id=?").get("no-ts");
+assert(Number(importedRow.created_at) > Number(deletedRow.updated_at), "缺时间戳的导入沿用配置中心的单调时钟");
+assert(Number(importedRow.updated_at) === Number(importedRow.created_at), "同一行补齐的创建与更新时间一致");
+
 db.close();
+clockDb.close();
 legacyDb.close();
 restoreDir.close();
 rmSync(dir, { recursive: true, force: true });
-console.log("host-config: 全部用例通过（声明校验 / 取值约束 / 方案 CRUD / 按域隔离 / 去重通知 / 旧表迁移 / 同步备份归属 / action 层）");
+console.log("host-config: 全部用例通过（声明校验 / 取值约束 / 方案 CRUD / 按域隔离 / 去重通知 / 旧表迁移 / 同步备份归属 / 单调时钟 / action 层）");

@@ -12,7 +12,12 @@ let active, dirty, effects, tree, root, props;
 const frames = new Map();
 const React = {
   // 与真实 React 一致：单个字符串子节点直接作为 props.children，组件据此推断 aria-label。
-  createElement(type, p, ...children) { return { type, props: { ...p, children: children.length === 1 ? children[0] : children }, children }; },
+  createElement(type, p, ...children) {
+    // 与 React 对齐：没有位置子节点时取 props.children（共享按钮把子节点放 props 里，
+    // jsx 运行时下位置参数会被当成 key 丢掉）。
+    const kids = children.length ? children : p && p.children !== undefined ? [].concat(p.children) : [];
+    return { type, props: { ...p, children: kids.length === 1 ? kids[0] : kids }, children: kids };
+  },
   Fragment: "fragment", forwardRef: fn => p => fn(p, null),
   createContext: value => ({ value }), useContext: c => c.value,
   useMemo(fn,deps=[]) { const f=active,i=f.i++,old=f.slots[i]; if(!old||deps.some((v,j)=>v!==old.deps[j])) f.slots[i]={deps,value:fn()}; return f.slots[i].value; },
@@ -82,8 +87,9 @@ for(const v of addon.views){
   const icons=all().filter(n=>n.type==='svg');assert.ok(icons.length>=3,v.id+' has at least three actual SVG icons');
   for(const svg of icons){assert.ok([11,14,16,48].includes(Number(svg.props.width)));assert.equal(svg.props.strokeWidth,2);assert.equal(String(svg.props['aria-hidden']),'true',v.id+' icon aria-hidden');}
   for(const n of all().filter(n=>n.type==='button'&&(n.props.className||'').includes('wbi-icon'))){
-    assert.ok(n.props['aria-label'],v.id+' labeled action');assert.ok(n.props.title,v.id+' titled action');
-    if(n.props.className.includes('wbi-icon-only'))assert.equal(text(n),'');
+    assert.ok(n.props['aria-label'],v.id+' labeled action');
+    // 纯图标按钮靠 title 补悬浮提示；图标 + 文字按钮不再挂 title（文字就印在按钮上，再弹原生提示是噪音）。
+    if(n.props.className.includes('wbi-icon-only')){assert.ok(n.props.title,v.id+' titled action');assert.equal(text(n),'');}
   }
   // 窄屏 v2 顶栏图标按钮只剩 aria-label，所以两种取法都要认。
   const refresh=all().find(n=>n.type==="button"&&(text(n)==="Refresh"||n.props['aria-label']==="Refresh"));

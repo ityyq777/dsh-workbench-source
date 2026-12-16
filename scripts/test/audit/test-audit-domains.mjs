@@ -6,7 +6,7 @@
  *  1. 把 packages/sdk/src 转译到临时目录，直接测 assertDomainDef 的 dev/production 两种口径；
  *  2. 在临时目录里构造正例与三类反例插件（缺建表 / action 未注册 / sync 表缺 updated_at），
  *     验证 auditPlugin() 能给出精确到「文件:行」的 FAIL；
- *  3. 真仓 12 个业务插件必须全 PASS，防止以后声明漂移时测试也一起“通过”。
+ *  3. 真仓全部业务插件（由 scripts/shared/addons.mjs 枚举）必须全 PASS，防止以后声明漂移时测试也一起“通过”。
  *
  * 用法：node scripts/test/audit/test-audit-domains.mjs
  */
@@ -287,7 +287,7 @@ export function apply(ctx) {
 }
 
 function testRealAddons() {
-  console.log("真仓 12 个业务插件：");
+  console.log("真仓 " + ADDONS.length + " 个业务插件：");
   for (const name of ADDONS) {
     const result = auditPlugin(join(ROOT, "packages/addons", name, "lib"));
     check(`${result.id || name} 声明与实现一致`, result.failures.length === 0, JSON.stringify(result.failures));

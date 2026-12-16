@@ -3,15 +3,21 @@
 // 源码在 client/client.src.cjs（CommonJS 风格，require("react") 由 DSH 模块加载器提供），
 // 产物 lib/client.js 是包在 window.__ModuleLoader__.load({ factory }) 里的单文件。
 import { build } from "esbuild";
-import { readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { dirname, join, relative, resolve, sep } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { listAddonNames } from "../shared/addons.mjs";
 
 const ROOT = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
 const require = createRequire(import.meta.url);
 
-const ADDONS = ["tasks", "tags", "sites", "storage", "message", "vault", "connector", "contacts", "calendar", "mail", "salary", "danmaku", "devtools"];
+/**
+ * 构建集合 = 真有客户端的插件（有 `client/client.src.cjs`）。
+ * 不手写：automation 是兼容保留包、没有客户端，判据天然把它排除；将来新插件带了
+ * client 就自动进构建，不用再回来改这份清单。
+ */
+const ADDONS = listAddonNames({ withClient: true });
 
 function wrapper(id) {
   return {
@@ -82,6 +88,21 @@ if (ONLY) {
   if (unknown.length) throw new Error("未知插件：" + unknown.join("，") + "；可选：" + ADDONS.join("，"));
 }
 
+// ── 输出根与产物清单 ───────────────────────────────────────────────────────
+// 默认写回仓库（签入的 lib/client.js 就是交付物）。`--out-dir=<dir>` 把同一套产物按相同的
+// packages/… 相对结构写到别处，`--manifest=<file>` 把实际产出的文件清单写成 JSON。
+// 这两条只服务产物新鲜度闸门（scripts/verify/check-artifacts-fresh.mjs）：它用完全相同的
+// 选项重建到临时目录再逐字节比对，所以 esbuild 选项必须留在这里、不能复制一份到闸门脚本里——
+// 复制出去的那份迟早和这里漂移，闸门自己就成了假绿。
+const outDirArg = argv.find((a) => a.startsWith("--out-dir="));
+const OUT_ROOT = outDirArg ? resolve(ROOT, outDirArg.slice("--out-dir=".length)) : ROOT;
+const manifestArg = argv.find((a) => a.startsWith("--manifest="));
+const MANIFEST = manifestArg ? resolve(ROOT, manifestArg.slice("--manifest=".length)) : null;
+/** 仓库相对路径 → 本次实际输出路径（默认就是仓库内原位置）。 */
+const outPath = (relPath) => join(OUT_ROOT, relPath);
+/** 本次真正写出的产物，按仓库相对路径记账，交付给 --manifest 与差异报告。 */
+const produced = [];
+
 // 外置成功后插件产物里不该再内联共享控件：既不许残留相对 lib 的 require，也必须出现查表 shim。
 // 两个方向都断言，改坏任一端构建就红。路径要允许子目录（lib/client/xxx.cjs）——共享件
 // 按功能分目录后，主包外置了却漏掉子目录的那几个，这条残留检查会整条失效。
@@ -107,7 +128,14 @@ function assertSharedExternal(file, name) {
   if (leftover) {
     throw new Error(relative(ROOT, file) + " 仍有相对共享控件引用：" + leftover[0] + "（该模块没进 SHARED_MODULES？）");
   }
-  const host = readFileSync(join(ROOT, "packages/shell/client/client.js"), "utf8");
+  // 宿主产物必须读「本次构建的输出根」而不是仓库里的签入件：--out-dir 重建时仓库那份
+  // 可能已经过期（共享表刚加过模块），拿它校验会让闸门卡在「旧宿主 + 新源码」上，
+  // 报出一个与本次改动无关的缺模块错误。
+  const hostFile = join(OUT_ROOT, "packages/shell/client/client.js");
+  if (!existsSync(hostFile)) {
+    throw new Error("找不到宿主产物 " + relative(ROOT, hostFile) + "：校验共享层需要本次构建先产出宿主 client.js");
+  }
+  const host = readFileSync(hostFile, "utf8");
   if (host.indexOf("window.__WB_SHARED__") < 0) {
     throw new Error("宿主 client.js 没有挂 window.__WB_SHARED__，" + name + " 会拿不到共享控件");
   }
@@ -209,6 +237,7 @@ const SHARED_MODULES = [
   "sticky-bar",
   "switch",
   "tag-filter",
+  "toast",
   "vault-lock",
   "visual-tokens",
 ];
@@ -316,9 +345,11 @@ const results = [];
 const chunkResults = [];
 const shellDir = join(ROOT, "packages/shell");
 if (withShell) {
+const SHELL_REL = "packages/shell/client/client.js";
+const shellOut = outPath(SHELL_REL);
 await build({
   entryPoints: [join(shellDir, "client/client.src.cjs")],
-  outfile: join(shellDir, "client/client.js"),
+  outfile: shellOut,
   bundle: true, format: "cjs", platform: "browser", target: ["es2020"],
   charset: CHARSET,
   // react-dom 与 react-dom/client 由 DSH 共享模块表提供（18.3.1），不能打进产物：
@@ -327,15 +358,17 @@ await build({
   legalComments: "none", logLevel: "warning",
   ...wrapper("dsh-workbench"),
 });
-assertReactExternal(join(shellDir, "client/client.js"));
-assertPlainChinese(join(shellDir, "client/client.js"));
+assertReactExternal(shellOut);
+assertPlainChinese(shellOut);
+produced.push({ package: "dsh-workbench", rel: SHELL_REL, outfile: shellOut });
 results.push({ package: "dsh-workbench", version: require(join(shellDir, "package.json")).version });
 }
 for (const name of names) {
   const dir = join(ROOT, "packages/addons", name);
   const pkg = require(join(dir, "package.json"));
   const entry = join(dir, "client/client.src.cjs");
-  const outfile = join(dir, "lib/client.js");
+  const relOut = "packages/addons/" + name + "/lib/client.js";
+  const outfile = outPath(relOut);
   const { banner, footer } = wrapper(pkg.name);
   const out = await build({
     entryPoints: [entry],
@@ -369,6 +402,7 @@ for (const name of names) {
   assertSharedNotInlined(out.metafile, name);
   if (SHARED_ADDONS.has(name)) assertSharedExternal(outfile, name);
   results.push({ addon: name, package: pkg.name, version: pkg.wb?.addon?.version, outfile, shared: SHARED_ADDONS.has(name) });
+  produced.push({ addon: name, package: pkg.name, rel: relOut, outfile });
 
   // 可选懒加载 chunk：wb.clientChunks 列出短名，源码放 client/chunks/<短名>.chunk.cjs，
   // 产物固定为 lib/client.<短名>.js。chunk 不参与主包预算（它不在首屏图里），
@@ -379,7 +413,8 @@ for (const name of names) {
     }
     const chunkFile = "client." + chunk + ".js";
     const chunkEntry = join(dir, "client/chunks", chunk + ".chunk.cjs");
-    const chunkOutfile = join(dir, "lib", chunkFile);
+    const chunkRel = "packages/addons/" + name + "/lib/" + chunkFile;
+    const chunkOutfile = outPath(chunkRel);
     const chunkWrap = chunkWrapper(pkg.name, chunkFile);
     await build({
       entryPoints: [chunkEntry],
@@ -404,6 +439,7 @@ for (const name of names) {
     assertNoInlinedReact(chunkOutfile);
     assertPlainChinese(chunkOutfile);
     chunkResults.push({ addon: name, chunk: chunkFile, size: statSync(chunkOutfile).size });
+    produced.push({ addon: name, chunk: chunkFile, rel: chunkRel, outfile: chunkOutfile });
   }
 }
 
@@ -453,4 +489,10 @@ for (const r of chunkResults) {
   console.log("[size] 懒加载 chunk " + r.addon + "/" + r.chunk + " " + kb + "KB（上限 " + CHUNK_BUDGET_KB + "KB）");
 }
 
-console.log(JSON.stringify({ ok: true, clients: results }, null, 2));
+// 产物清单：闸门据此知道「这套源码应该产出哪些文件」，不用在闸门里重抄一遍路径规则，
+// 也就不会出现「构建改了产物名、闸门还在比对旧名字」这种静默失效。
+if (MANIFEST) {
+  writeFileSync(MANIFEST, JSON.stringify({ outDir: OUT_ROOT, files: produced }, null, 2) + "\n");
+}
+
+console.log(JSON.stringify({ ok: true, clients: results, chunks: chunkResults }, null, 2));

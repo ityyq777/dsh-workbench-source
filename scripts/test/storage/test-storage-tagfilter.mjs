@@ -10,7 +10,12 @@ let active, dirty = false, effects = [], tree;
 const frames = new Map(), listeners = new Set(), timers = new Map(), cache = new Map();
 let timerId = 0;
 const React = {
-  createElement(type, props, ...children) { return { type, props: { ...props, children }, children }; },
+  createElement(type, props, ...children) {
+    // 与 React 对齐：没有位置子节点时取 props.children（共享按钮把子节点放 props 里，
+    // jsx 运行时下位置参数会被当成 key 丢掉）。
+    const kids = children.length ? children : props && props.children !== undefined ? [].concat(props.children) : [];
+    return { type, props: { ...props, children: kids }, children: kids };
+  },
   useState(initial) {
     const f = active, i = f.i++;
     if (typeof initial === "function") initial = initial();

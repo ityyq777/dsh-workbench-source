@@ -17,7 +17,16 @@ const PLUGINS = readdirSync(ADDONS)
   .filter((name) => existsSync(join(ADDONS, name, 'client')))
   .sort();
 
-assert.equal(PLUGINS.length, 13, '插件数量变了（现在 ' + PLUGINS.length + ' 个），请同步本测试与文档矩阵');
+// 这个数字是故意留的绊线：插件增删是低频事件，放开数字的同时必须顺手把下面这几处
+// 也改掉，否则清单会各自漂移、静默漏审（devtools 就这么漏了一整轮）。
+assert.equal(PLUGINS.length, 13,
+  '插件数量变了（现在 ' + PLUGINS.length + ' 个：' + PLUGINS.join('、') + '）。改这个数字之前先同步下面这些地方：\n' +
+  '  · scripts/shared/addons.mjs —— 插件清单的唯一来源，其余脚本都从它取数\n' +
+  '  · scripts/build/stage-release.mjs 的 ADDON_META —— 发布树的逐包市场文案（显式维护，不自动推导）\n' +
+  '  · scripts/verify/check-profile-sync.mjs —— 待核包的目录与中文标签\n' +
+  '  · scripts/test/infra/test-check-profile-sync.mjs —— 假源码树里按包数拼的 SOURCE_PKGS\n' +
+  '  · docs/架构文档 与 docs/AGENTS规范 里的插件矩阵、插件计数\n' +
+  '  · package.json 里按插件列出的脚本（如 test:vault / test:mail 的通配路径）');
 
 // 共享入口 → 语义。插件至少要接一个，且图标必须走 lib/icons.cjs 工厂。
 const SHARED = {
@@ -43,6 +52,7 @@ const SHARED = {
   'lib/quick-menu.cjs': '长按快捷面板',
   'lib/section-fold.cjs': '分区折叠（窄档分区头 + 展开）',
   'lib/state-panel.cjs': '状态面板（空/错/载统一壳）',
+  'lib/toast.cjs': '轻提示（统一 toast 状态机与组件）',
 };
 
 // 宿主专用共享件：插件端「数据」页签与「Action」页签已下线，只由宿主客户端引用。

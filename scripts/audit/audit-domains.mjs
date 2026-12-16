@@ -7,7 +7,7 @@
  * `updated_at`。声明与实现一旦漂移，宿主数据页会读到空表、能力清单会指向
  * 不存在的 action，同步引擎则会在运行期悄悄跳过整张表（missing_updated_at）。
  *
- * 本脚本用 TypeScript AST 静态解析 12 个业务插件（packages/addons/<name>/lib），
+ * 本脚本用 TypeScript AST 静态解析全部业务插件（packages/addons/<name>/lib），
  * 对每个域做三项比对：
  *   1. DomainDef.tables 里的表名，是否都能在插件 lib 的 CREATE TABLE 里找到；
  *   2. DomainDef 里出现的 action 名（capability.records[].primaryAction、
@@ -24,15 +24,36 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { listAddonNames } from "../shared/addons.mjs";
 
 const require = createRequire(import.meta.url);
 const ts = require("typescript");
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
-/** 12 个业务域；automation 刻意不 registerDomain，因此不在清单里。 */
-export const ADDONS = ["tasks", "tags", "sites", "storage", "message", "vault", "connector", "contacts", "calendar", "mail", "salary", "danmaku"];
+/**
+ * 业务域清单 = `lib/index.js` 里真的调了 registerDomain 的插件。
+ * 不手写：清单少一项只会静默漏审（devtools 就因此长期失审）。automation 是兼容保留包，
+ * 不注册域，会被这个判据自然排除。
+ */
+export const ADDONS = listAddonNames({ withDomain: true });
 
 const UNKNOWN = Symbol("unknown");
+
+/**
+ * 值里是否混进了求不出的占位。数组元素可以是 UNKNOWN，而 Symbol 一旦进了
+ * `String()` / `Array#join` 就会抛 TypeError——审计脚本不该被一份奇怪的源码整段崩掉，
+ * 求不出来就按 UNKNOWN 处理。
+ */
+function containsUnknown(value) {
+  if (value === UNKNOWN) return true;
+  if (Array.isArray(value)) return value.some(containsUnknown);
+  return false;
+}
+
+/** 能安全转字符串才转；含 UNKNOWN 的返回 UNKNOWN，别把求不出的拼接冒充成真的 DDL 文本。 */
+function stringOf(value) {
+  return containsUnknown(value) ? UNKNOWN : String(value);
+}
 /** 模板串里求不出的片段用这个占位，避免被当成真实的列名或表名。 */
 const MARKER = "\u0000";
 const ACTION_CALLS = new Set(["action", "registerAction", "tool"]);
@@ -47,7 +68,14 @@ export function listLibFiles(dir) {
       const path = join(current, name);
       const stat = statSync(path);
       if (stat.isDirectory()) walk(path);
-      else if (stat.isFile() && /\.(?:js|mjs|cjs)$/.test(name) && name !== "client.js") out.push(path);
+      else if (stat.isFile() && /\.(?:js|mjs|cjs)$/.test(name)) {
+        // lib/client.js 是构建产物；lib/client.<name>.js 是懒加载 chunk 产物（devtools 的 mermaid
+        // 有 3.5MB），它们的源码在 client/ 下。拿打包结果当源码求值没有意义，而且里面全是第三方
+        // 代码——之前只排除 client.js，devtools 一进审计集合就把 AST 求值器搞崩了。
+        if (name === "client.js") continue;
+        if (current === dir && /^client\.[\w-]+\.js$/.test(name)) continue;
+        out.push(path);
+      }
     }
   };
   if (existsSync(dir)) walk(dir);
@@ -261,7 +289,12 @@ function evalValue(node, file, seen = new Set()) {
     const right = evalValue(current.right, file, seen);
     if (left === UNKNOWN || right === UNKNOWN) return UNKNOWN;
     if (current.operatorToken.kind === ts.SyntaxKind.PlusToken) {
-      if (typeof left === "string" || typeof right === "string") return String(left) + String(right);
+      if (typeof left === "string" || typeof right === "string") {
+        const l = stringOf(left);
+        const r = stringOf(right);
+        if (l === UNKNOWN || r === UNKNOWN) return UNKNOWN;
+        return l + r;
+      }
       return Number(left) + Number(right);
     }
     if (current.operatorToken.kind === ts.SyntaxKind.QuestionQuestionToken) return left ?? right;
@@ -285,7 +318,11 @@ function evalValue(node, file, seen = new Set()) {
     if (ts.isPropertyAccessExpression(callee) && callee.name.text === "join") {
       const array = evalValue(callee.expression, file, seen);
       const sep = current.arguments.length ? evalValue(current.arguments[0], file, seen) : ",";
-      if (Array.isArray(array) && typeof sep === "string") return array.map(String).join(sep);
+      if (Array.isArray(array) && typeof sep === "string") {
+        // 求不出的元素用 MARKER 占位（与模板串一致）：字面量列照样能被校验，
+        // 含占位符的部分在 parseCreateStatements 里会被跳过，不会冒充成真实列。
+        return array.map((item) => (containsUnknown(item) ? MARKER : String(item))).join(sep);
+      }
     }
     // 声明式列数组常用 [..].concat(动态列)：保留能求出的字面量列，求不出的元素留 UNKNOWN。
     if (ts.isPropertyAccessExpression(callee) && callee.name.text === "concat") {
@@ -538,16 +575,32 @@ export function collectDomains(pluginDir) {
   return { domains, problems };
 }
 
+/**
+ * 读 `tables` 声明。
+ *
+ * state 区分四种情况：`missing`（属性根本没写——数据页白名单不允许隐式省略，报错）、
+ * `unresolved`（写了但静态求不出表名，无法校验，报错）、`empty`（显式 `tables: []`，
+ * 表示「本插件没有表」，纯前端域如 devtools 就属于这种，合法）与 `declared`（有具体表）。
+ */
 function declaredTableEntries(domainNode, file) {
   const prop = getProp(domainNode, "tables");
-  if (!prop) return [];
+  if (!prop) return { state: "missing", entries: [] };
   const value = unwrap(prop.initializer);
-  if (!ts.isArrayLiteralExpression(value)) {
+  let arrayNode = null;
+  let arrayFile = file;
+  if (ts.isArrayLiteralExpression(value)) arrayNode = value;
+  else {
     const resolved = resolveNode(value, file);
-    if (!resolved || !ts.isArrayLiteralExpression(resolved.node)) return [];
-    return arrayTableEntries(resolved.node, resolved.file);
+    if (resolved && ts.isArrayLiteralExpression(resolved.node)) {
+      arrayNode = resolved.node;
+      arrayFile = resolved.file;
+    }
   }
-  return arrayTableEntries(value, file);
+  if (!arrayNode) return { state: "unresolved", entries: [] };
+  const entries = arrayTableEntries(arrayNode, arrayFile);
+  if (entries.length) return { state: "declared", entries };
+  // 空数组是显式声明；有元素却一个名字都解析不出来，就不能冒充「没有表」。
+  return { state: arrayNode.elements.length ? "unresolved" : "empty", entries };
 }
 
 function arrayTableEntries(arrayNode, file) {
@@ -680,9 +733,16 @@ export function auditPlugin(pluginDir) {
     if (!/^wb-addon-[a-z0-9][a-z0-9_-]*$/.test(id)) {
       result.failures.push(`域 id 非法（应形如 wb-addon-xxx）：${JSON.stringify(id || "(缺失)")}（${where(domain.file, domain.node)}）`);
     }
-    const declared = declaredTableEntries(domain.node, domain.file);
+    const tableDecl = declaredTableEntries(domain.node, domain.file);
+    const declared = tableDecl.entries;
     result.tables = declared.length;
-    if (!declared.length) result.failures.push(`未声明 tables（${where(domain.file, domain.node)}）`);
+    if (tableDecl.state === "missing") {
+      result.failures.push(`未声明 tables（${where(domain.file, domain.node)}）`);
+    } else if (tableDecl.state === "unresolved") {
+      result.failures.push(`tables 声明无法静态解析，无法校验表名（${where(domain.file, domain.node)}）`);
+    } else if (tableDecl.state === "empty") {
+      result.notes.push("tables: []——显式声明没有表，跳过建表校验");
+    }
     for (const table of declared) {
       if (!created.has(table.name)) {
         result.failures.push(`声明的表 ${table.name} 在插件 SCHEMA 里没有 CREATE TABLE（声明于 ${where(table.file, table.node)}）`);

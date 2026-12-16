@@ -14,6 +14,7 @@ import { childrenOf, move, rename, remove, restore, purge, getRow } from "../../
 import { scan, collectGarbage } from "../../../packages/shell/lib/resources/kernel/scan.js";
 import { defaultAppOf, openOptionsOf, openResource, setOpenPref } from "../../../packages/shell/lib/resources/kernel/open.js";
 import { configDecl } from "../../../packages/shell/lib/resources/config.js";
+import { createHostResources } from "../../../packages/shell/lib/resources/service.js";
 import { HOST_CONFIG_BY_ID } from "../../../packages/shell/lib/actions/host/host-config-items.js";
 
 function sha256Of(path) {
@@ -349,4 +350,26 @@ test("宿主配置白名单暴露 ui.autoDownloadOnOpen 且默认关闭", () => 
   assert.equal(item.uiType, "switch");
   assert.equal(item.defaultValue, false);
   assert.equal(item.group, "store.local");
+});
+
+test("资源库周期自愈可停止：start 返回 stop，重复停止与重启用都安全", async () => {
+  const ctx = setup();
+  const resources = createHostResources({
+    db: ctx.db,
+    now: () => Date.now(),
+    log: () => {},
+    emit: () => {},
+    configValues: () => ctx.config,
+    cloud: () => null,
+  });
+  const handle = resources.start();
+  // 卸载路径靠这个句柄清定时器；没有它，重载后旧定时器会每 20 秒对已关闭的库调 drain。
+  assert.equal(typeof handle.stop, "function", "start 必须返回可停止的句柄");
+  handle.stop();
+  handle.stop();
+  const again = resources.start();
+  assert.equal(typeof again.stop, "function", "重启后仍要有句柄");
+  again.stop();
+  ctx.db.close();
+  ctx.cleanup();
 });

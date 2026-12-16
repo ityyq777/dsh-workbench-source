@@ -19,25 +19,30 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { listAddons } from "../shared/addons.mjs";
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
 
-/** 源码侧包清单；host 在源码里叫 dsh-workbench，发布名是 dsh-workbench-host。 */
+/**
+ * 表格里个别插件用更短的标签（`wb.addon.title` 是正式名，这里是列宽取舍）。
+ * 目前只有 vault：正式名「凭据保险箱」，交付核对表里一直写「保险箱」。
+ */
+const LABEL_OVERRIDE = { vault: "保险箱" };
+
+/**
+ * 源码侧包清单。host 显式一行（它在源码里叫 dsh-workbench、发布名是 dsh-workbench-host，
+ * 目录也不在 packages/addons 下），插件全部从 manifest 推导：只要声明了 `wb.addon`
+ * 就算要进 profile，兼容保留包（automation，没有 wb.addon）自然不在其中。
+ */
 const PACKAGES = [
   { key: "host", label: "宿主", dir: "packages/shell-dist", names: ["dsh-workbench-host", "dsh-workbench"], addon: false },
-  { key: "tasks", label: "任务", dir: "packages/addons/tasks", names: ["dsh-workbench-tasks"], addon: true },
-  { key: "tags", label: "标签", dir: "packages/addons/tags", names: ["dsh-workbench-tags"], addon: true },
-  { key: "sites", label: "站点", dir: "packages/addons/sites", names: ["dsh-workbench-sites"], addon: true },
-  { key: "storage", label: "储物", dir: "packages/addons/storage", names: ["dsh-workbench-storage"], addon: true },
-  { key: "message", label: "消息", dir: "packages/addons/message", names: ["dsh-workbench-message"], addon: true },
-  { key: "vault", label: "保险箱", dir: "packages/addons/vault", names: ["dsh-workbench-vault"], addon: true },
-  { key: "connector", label: "连接器", dir: "packages/addons/connector", names: ["dsh-workbench-connector"], addon: true },
-  { key: "contacts", label: "联系人", dir: "packages/addons/contacts", names: ["dsh-workbench-contacts"], addon: true },
-  { key: "calendar", label: "日历", dir: "packages/addons/calendar", names: ["dsh-workbench-calendar"], addon: true },
-  { key: "mail", label: "邮件", dir: "packages/addons/mail", names: ["dsh-workbench-mail"], addon: true },
-  { key: "salary", label: "工资", dir: "packages/addons/salary", names: ["dsh-workbench-salary"], addon: true },
-  { key: "danmaku", label: "弹幕", dir: "packages/addons/danmaku", names: ["dsh-workbench-danmaku"], addon: true },
-  { key: "devtools", label: "开发者工具", dir: "packages/addons/devtools", names: ["dsh-workbench-devtools"], addon: true },
+  ...listAddons({ withManifest: true }).map((addon) => ({
+    key: addon.name,
+    label: LABEL_OVERRIDE[addon.name] || addon.title || addon.name,
+    dir: addon.relDir,
+    names: [addon.packageName],
+    addon: true,
+  })),
 ];
 
 const EXIT_OK = 0;
