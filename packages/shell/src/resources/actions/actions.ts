@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * 资源域 action 层：只做参数校验与编排，读写下沉到 kernel。
  */
@@ -17,7 +16,6 @@ import {
   rename,
   restore,
   trashBatches,
-  subtreeOf,
 } from "../kernel/tree.js";
 import { importPath } from "../kernel/import.js";
 import {
@@ -36,7 +34,6 @@ import {
   cancelTransfer,
   checkHashes,
   drain,
-  enqueue,
   quota as cloudQuota,
   reconcile,
   retryTransfer,
@@ -47,23 +44,140 @@ import {
 } from "../kernel/cloud.js";
 import { originOf } from "../kernel/origin.js";
 import { openOptionsOf, openResource, setOpenPref } from "../kernel/open.js";
+import type { DatabaseSync } from "node:sqlite";
 
-const object = (properties = {}, required = []) => ({ type: "object", properties, required, additionalProperties: false });
-const str = (description) => ({ type: "string", description });
-const num = (description) => ({ type: "number", description });
-const bool = (description) => ({ type: "boolean", description });
-const strList = (description) => ({ type: "array", items: { type: "string" }, description });
+type Db = Pick<DatabaseSync, "prepare" | "exec">;
 
-function requireStore(api) {
+type CloudHandle = {
+  available(): boolean;
+  mode(): string;
+  fetch(path: string, init?: RequestInit): Promise<Response>;
+};
+
+type ActionDef<A = Record<string, unknown>> = {
+  description: string;
+  input: Record<string, unknown>;
+  execute: (args: A) => unknown;
+  origins?: string[];
+};
+
+type ResourceApi = {
+  db: Db;
+  config: { values: () => Record<string, unknown>; set?: (patch: Record<string, unknown>) => void };
+  cloud?: CloudHandle | null;
+  log?: (...args: unknown[]) => unknown;
+  emit: (event: string, payload: unknown) => void;
+  action: (name: string, defn: ActionDef<never>) => void;
+  listOpenApps?: (input: { ext: string; probe: string }) => unknown | Promise<unknown>;
+  openLauncher?: (filePath: string, app: { id: string; name: string; path: string }) => void | Promise<void>;
+};
+
+type ResourceRow = {
+  id: string;
+  parent_id: string;
+  path: string;
+  sort: number;
+  depth: number;
+  name: string;
+  name_key: string;
+  kind: "file" | "dir";
+  ext: string;
+  mime: string | null;
+  size: number | null;
+  sha256: string | null;
+  origin: string;
+  note: string;
+  created_at: number;
+  updated_at: number;
+  deleted_at: number | null;
+  deleted_root_id: string | null;
+  rev: number;
+  blob_state?: string | null;
+};
+
+type RowView = {
+  id: string;
+  parentId: string;
+  name: string;
+  kind: "file" | "dir";
+  ext: string;
+  mime: string;
+  size: number | null;
+  sha256: string | null;
+  origin: string;
+  note: string;
+  path: string;
+  depth: number;
+  sort: number;
+  createdAt: number;
+  updatedAt: number;
+  deletedAt: number | null;
+  blobState: string;
+  synced: boolean;
+  children?: RowView[];
+  summary?: { count: number; bytes: number };
+  originLocal?: unknown;
+};
+
+type StoreRelocateArgs = { targetPath?: string };
+type ImportActionArgs = {
+  sourcePath?: string;
+  mode?: string;
+  targetDirId?: string;
+  targetDirPath?: string;
+  createDirs?: boolean;
+  keepTree?: boolean;
+  onConflict?: string;
+  includeHidden?: boolean;
+  dryRun?: boolean;
+  requestId?: string;
+};
+type TreeArgs = { parentId?: string };
+type ListArgs = {
+  q?: string;
+  kind?: string;
+  blobState?: string;
+  page?: number;
+  size?: number;
+  sort?: string;
+};
+type IdArgs = { id: string };
+type UpdateArgs = { id: string; name?: string; note?: string };
+type MkdirArgs = { parentId?: string; parentPath?: string; name: string };
+type RenameArgs = { id: string; name: string };
+type MoveArgs = { ids?: string[]; targetDirId?: string; targetDirPath?: string };
+type DeleteArgs = { ids?: string[]; recursive?: boolean };
+type RestoreArgs = { ids?: string[] };
+type PurgeArgs = { ids?: string[]; recursive?: boolean };
+type ScanArgs = { mode?: string };
+type VerifyArgs = { sha?: string; ids?: string[]; limit?: number };
+type OpenOptionsArgs = { id?: string; ext?: string };
+type SetOpenPrefArgs = { ext: string; appId: string; appName?: string };
+type OpenArgs = { id: string; appId?: string; remember?: boolean };
+type CloudArgs = { action: string; ids?: string[]; sha?: string; transferId?: string; hashes?: string[] };
+type TransfersArgs = { state?: string; direction?: string; limit?: number };
+
+const object = (properties: Record<string, unknown> = {}, required: string[] = []) => ({
+  type: "object",
+  properties,
+  required,
+  additionalProperties: false,
+});
+const str = (description: string) => ({ type: "string", description });
+const num = (description: string) => ({ type: "number", description });
+const bool = (description: string) => ({ type: "boolean", description });
+const strList = (description: string) => ({ type: "array", items: { type: "string" }, description });
+
+function requireStore(api: ResourceApi) {
   const probe = probeStore(api);
   if (probe.state !== "ready") return probe;
   return probe;
 }
 
-function rowView(api, row, { withChildren = false } = {}) {
+function rowView(api: ResourceApi, row: ResourceRow, { withChildren = false }: { withChildren?: boolean } = {}): RowView {
   const db = api.db;
   const blob = row.kind === "file" && row.sha256 ? blobState(db, row.sha256) : "none";
-  const out = {
+  const out: RowView = {
     id: row.id,
     parentId: row.parent_id,
     name: row.name,
@@ -83,21 +197,21 @@ function rowView(api, row, { withChildren = false } = {}) {
     blobState: blob,
     synced: blob === "local",
   };
-  if (withChildren) out.children = childrenOf(db, row.id).map((child) => rowView(api, child));
+  if (withChildren) out.children = (childrenOf(db, row.id) as ResourceRow[]).map((child) => rowView(api, child));
   return out;
 }
 
-function requireIds(args) {
+function requireIds(args: { ids?: unknown } | null | undefined): string[] {
   const ids = (args && args.ids) || [];
   if (!Array.isArray(ids) || !ids.length) throw domainError("bad_request", "ids 不能为空");
   return ids.slice(0, 1000).map(String);
 }
 
 /** 注册全部 action；返回名称清单供能力页展示。 */
-export function registerResourceActions(api) {
-  const actions = {};
+export function registerResourceActions(api: ResourceApi) {
+  const actions: Record<string, ActionDef<never>> = {};
 
-  const def = (name, defn) => {
+  const def = <A extends object = Record<string, unknown>>(name: string, defn: ActionDef<A>): void => {
     actions[name] = defn;
     api.action(name, defn);
   };
@@ -133,8 +247,8 @@ export function registerResourceActions(api) {
         layout: probe.layout,
         usedBytes: usedBytes(api.db),
         quotaBytes: quotaBytes(api),
-        blobs: Number(api.db.prepare("SELECT COUNT(*) n FROM resource_blob").get().n),
-        nodes: Number(api.db.prepare("SELECT COUNT(*) n FROM resource WHERE deleted_at IS NULL").get().n),
+        blobs: Number((api.db.prepare("SELECT COUNT(*) n FROM resource_blob").get() as { n: number }).n),
+        nodes: Number((api.db.prepare("SELECT COUNT(*) n FROM resource WHERE deleted_at IS NULL").get() as { n: number }).n),
         trash: trashBatches(api.db).length,
         lastScanAt: row ? row.last_scan_at : null,
         cloud: api.cloud && api.cloud.available() ? { available: true, mode: api.cloud.mode() } : { available: false, mode: "none" },
@@ -145,7 +259,7 @@ export function registerResourceActions(api) {
   def("resources.storeRelocate", {
     description: "把本机对象库迁移到新的根目录（复制并校验 sha，成功后切换配置，旧根保留）",
     input: object({ targetPath: str("新的根目录绝对路径") }, ["targetPath"]),
-    execute: (args) => {
+    execute: (args: StoreRelocateArgs) => {
       const result = relocateStore(api, String(args.targetPath || ""));
       return { ok: true, source: result.source, target: result.target, files: result.files, bytes: result.bytes };
     },
@@ -168,7 +282,7 @@ export function registerResourceActions(api) {
       },
       ["sourcePath"],
     ),
-    execute: async (args) => {
+    execute: async (args: ImportActionArgs) => {
       const result = await importPath(api, args || {});
       if (result && result.sha256 && result.state === "done") {
         uploadAfterImport(api, [result.sha256]);
@@ -180,10 +294,10 @@ export function registerResourceActions(api) {
   def("resources.tree", {
     description: "读取某目录下的子节点（目录在前，按 sort）",
     input: object({ parentId: str("目录 id，缺省为库根") }),
-    execute: (args) => {
+    execute: (args: TreeArgs) => {
       const parentId = args && args.parentId ? String(args.parentId) : "0";
       // 目录一次取全：文件管理器不做分页，打开目录即加载该目录全部子节点。
-      const rows = childrenOf(api.db, parentId);
+      const rows = childrenOf(api.db, parentId) as ResourceRow[];
       return {
         parentId,
         total: rows.length,
@@ -202,13 +316,13 @@ export function registerResourceActions(api) {
       size: num("每页条数"),
       sort: { type: "string", enum: ["name", "size", "updated"] },
     }),
-    execute: (args) => {
+    execute: (args: ListArgs) => {
       const db = api.db;
       const q = String((args && args.q) || "").trim();
       const size = sizeOf(args && args.size, 50, 200);
       const page = Number(args && args.page) || 1;
       const where = ["r.deleted_at IS NULL"];
-      const params = [];
+      const params: string[] = [];
       if (q) {
         where.push("(r.name LIKE ? OR r.note LIKE ?)");
         params.push("%" + q + "%", "%" + q + "%");
@@ -229,13 +343,15 @@ export function registerResourceActions(api) {
         }
       }
       const total = Number(
-        db
-          .prepare(
-            "SELECT COUNT(*) n FROM resource r LEFT JOIN resource_blob b ON b.sha256=r.sha256 WHERE " +
-              where.join(" AND ") +
-              stateFilter,
-          )
-          .get(...whereParams).n,
+        (
+          db
+            .prepare(
+              "SELECT COUNT(*) n FROM resource r LEFT JOIN resource_blob b ON b.sha256=r.sha256 WHERE " +
+                where.join(" AND ") +
+                stateFilter,
+            )
+            .get(...whereParams) as { n: number }
+        ).n,
       );
       const order = args && args.sort === "size" ? "r.size DESC" : args && args.sort === "name" ? "r.name_key" : "r.updated_at DESC";
       const sql =
@@ -246,7 +362,7 @@ export function registerResourceActions(api) {
         order +
         " LIMIT ? OFFSET ?";
       const offset = (pageInfo(total, page, size).current - 1) * size;
-      const rows = db.prepare(sql).all(...whereParams, size, offset);
+      const rows = db.prepare(sql).all(...whereParams, size, offset) as ResourceRow[];
       return { total, page: pageInfo(total, page, size), items: rows.map((row) => rowView(api, row)) };
     },
   });
@@ -254,8 +370,8 @@ export function registerResourceActions(api) {
   def("resources.get", {
     description: "读取单个资源详情（含来源、目录摘要与子节点）",
     input: object({ id: str("资源 id") }, ["id"]),
-    execute: (args) => {
-      const row = getRow(api.db, args.id, { includeDeleted: true });
+    execute: (args: IdArgs) => {
+      const row = getRow(api.db, args.id, { includeDeleted: true }) as ResourceRow;
       const out = rowView(api, row, { withChildren: row.kind === "dir" });
       if (row.kind === "dir") out.summary = dirSummary(api.db, row.id);
       out.originLocal = originOf(api.db, row.id);
@@ -266,7 +382,7 @@ export function registerResourceActions(api) {
   def("resources.update", {
     description: "改名或修改备注",
     input: object({ id: str("资源 id"), name: str("新名字"), note: str("备注") }, ["id"]),
-    execute: (args) => {
+    execute: (args: UpdateArgs) => {
       const db = api.db;
       if (args.name) return rename(api, { id: args.id, name: args.name });
       const row = getRow(db, args.id);
@@ -278,37 +394,37 @@ export function registerResourceActions(api) {
   def("resources.mkdir", {
     description: "新建目录",
     input: object({ parentId: str("父目录 id，缺省根"), parentPath: str("父目录逻辑路径"), name: str("目录名") }, ["name"]),
-    execute: (args) => mkdir(api, args || {}),
+    execute: (args: MkdirArgs) => mkdir(api, args || ({} as MkdirArgs)),
   });
 
   def("resources.rename", {
     description: "重命名资源或目录（Path 不变）",
     input: object({ id: str("资源 id"), name: str("新名字") }, ["id", "name"]),
-    execute: (args) => rename(api, args),
+    execute: (args: RenameArgs) => rename(api, args),
   });
 
   def("resources.move", {
     description: "移动资源/目录到目标目录（目录整棵子树一起走）",
     input: object({ ids: strList("要移动的 id 列表"), targetDirId: str("目标目录 id"), targetDirPath: str("目标目录逻辑路径") }, ["ids"]),
-    execute: (args) => move(api, { ids: requireIds(args), targetDirId: args.targetDirId, targetDirPath: args.targetDirPath }),
+    execute: (args: MoveArgs) => move(api, { ids: requireIds(args), targetDirId: args.targetDirId, targetDirPath: args.targetDirPath }),
   });
 
   def("resources.delete", {
     description: "删除到回收站（目录默认要求 recursive）",
     input: object({ ids: strList("资源 id 列表"), recursive: bool("目录连同内容一起删") }, ["ids"]),
-    execute: (args) => remove(api, { ids: requireIds(args), recursive: !!args.recursive }),
+    execute: (args: DeleteArgs) => remove(api, { ids: requireIds(args), recursive: !!args.recursive }),
   });
 
   def("resources.restore", {
     description: "从回收站恢复（按删除批次整批恢复）",
     input: object({ ids: strList("资源 id 列表") }, ["ids"]),
-    execute: (args) => restore(api, { ids: requireIds(args) }),
+    execute: (args: RestoreArgs) => restore(api, { ids: requireIds(args) }),
   });
 
   def("resources.purge", {
     description: "永久删除（对象交给 GC 按引用回收）",
     input: object({ ids: strList("资源 id 列表"), recursive: bool("目录连同内容一起删") }, ["ids"]),
-    execute: (args) => purge(api, { ids: requireIds(args), recursive: !!args.recursive }),
+    execute: (args: PurgeArgs) => purge(api, { ids: requireIds(args), recursive: !!args.recursive }),
   });
 
   def("resources.trash", {
@@ -320,25 +436,27 @@ export function registerResourceActions(api) {
   def("resources.scan", {
     description: "巡检根、对象与行的一致性（不下载字节）",
     input: object({ mode: { type: "string", enum: ["startup", "manual"] } }),
-    execute: (args) => scan(api, { mode: (args && args.mode) || "manual" }),
+    execute: (args: ScanArgs) => scan(api, { mode: (args && args.mode) || "manual" }),
   });
 
   def("resources.verify", {
     description: "校验本机对象字节（给 sha 或资源 id，不给则抽样）",
     input: object({ sha: str("sha256"), ids: strList("资源 id 列表"), limit: num("抽样上限，默认 3") }),
-    execute: async (args) => {
+    execute: async (args: VerifyArgs) => {
       const db = api.db;
-      const shas = new Set();
+      const shas = new Set<string>();
       if (args && args.sha) shas.add(args.sha);
       for (const id of (args && args.ids) || []) {
-        const row = db.prepare("SELECT sha256 FROM resource WHERE id=? AND kind='file'").get(String(id));
+        const row = db.prepare("SELECT sha256 FROM resource WHERE id=? AND kind='file'").get(String(id)) as { sha256?: string | null } | undefined;
         if (row && row.sha256) shas.add(row.sha256);
       }
       if (!shas.size) {
         const limit = Number((args && args.limit) || 3);
-        for (const row of db.prepare("SELECT sha256 FROM resource_blob WHERE state='local' LIMIT ?").all(limit)) shas.add(row.sha256);
+        for (const row of db.prepare("SELECT sha256 FROM resource_blob WHERE state='local' LIMIT ?").all(limit) as Array<{ sha256: string }>) {
+          shas.add(row.sha256);
+        }
       }
-      const results = [];
+      const results: Array<{ sha: string; state: string }> = [];
       for (const sha of shas) results.push(await verifySha(api, sha));
       return { results };
     },
@@ -355,12 +473,15 @@ export function registerResourceActions(api) {
     input: object({}),
     execute: () => {
       const db = api.db;
-      const total = db.prepare("SELECT COUNT(*) n, COALESCE(SUM(size),0) bytes FROM resource WHERE kind='file' AND deleted_at IS NULL").get();
-      const dirs = db.prepare("SELECT COUNT(*) n FROM resource WHERE kind='dir' AND deleted_at IS NULL").get();
-      const local = db.prepare("SELECT COUNT(*) n FROM resource_blob WHERE state='local'").get();
+      const total = db.prepare("SELECT COUNT(*) n, COALESCE(SUM(size),0) bytes FROM resource WHERE kind='file' AND deleted_at IS NULL").get() as {
+        n: number;
+        bytes: number;
+      };
+      const dirs = db.prepare("SELECT COUNT(*) n FROM resource WHERE kind='dir' AND deleted_at IS NULL").get() as { n: number };
+      const local = db.prepare("SELECT COUNT(*) n FROM resource_blob WHERE state='local'").get() as { n: number };
       const byExt = db
         .prepare("SELECT COALESCE(NULLIF(ext,''),'(none)') AS ext, COUNT(*) n, COALESCE(SUM(size),0) bytes FROM resource WHERE kind='file' AND deleted_at IS NULL GROUP BY ext ORDER BY n DESC LIMIT 12")
-        .all();
+        .all() as Array<{ ext: string; n: number; bytes: number }>;
       return {
         files: Number(total.n),
         bytes: Number(total.bytes),
@@ -376,11 +497,11 @@ export function registerResourceActions(api) {
   def("resources.os", {
     description: "返回资源在磁盘上的真实位置（浏览器不能直接打开本地路径）",
     input: object({ id: str("资源 id") }, ["id"]),
-    execute: (args) => {
-      const row = getRow(api.db, args.id, { includeDeleted: true });
+    execute: (args: IdArgs) => {
+      const row = getRow(api.db, args.id, { includeDeleted: true }) as ResourceRow;
       if (row.kind !== "file" || !row.sha256) return { id: row.id, localPath: null, state: "none" };
       const blob = blobState(api.db, row.sha256);
-      let root;
+      let root: string;
       try {
         root = rootPathOf(api);
       } catch {
@@ -396,7 +517,7 @@ export function registerResourceActions(api) {
       id: str("资源 id；传入时按该资源的文件类型枚举系统应用"),
       ext: str("文件后缀，可带点，可空"),
     }),
-    execute: async (args) => openOptionsOf(api, args || {}),
+    execute: async (args: OpenOptionsArgs) => openOptionsOf(api, args || {}),
   });
 
   def("resources.setOpenPref", {
@@ -409,7 +530,7 @@ export function registerResourceActions(api) {
       },
       ["ext", "appId"],
     ),
-    execute: (args) => setOpenPref(api, args || {}),
+    execute: (args: SetOpenPrefArgs) => setOpenPref(api, args || {}),
   });
 
   def("resources.open", {
@@ -424,7 +545,7 @@ export function registerResourceActions(api) {
       ["id"],
     ),
     origins: ["ui", "plugin"],
-    execute: async (args) => openResource(api, args || {}),
+    execute: async (args: OpenArgs) => openResource(api, args || {}),
   });
 
   def("resources.cloud", {
@@ -436,7 +557,7 @@ export function registerResourceActions(api) {
       transferId: str("传输任务 id"),
       hashes: strList("要 check 的 sha 列表"),
     }, ["action"]),
-    execute: async (args) => {
+    execute: async (args: CloudArgs) => {
       const action = args.action;
       if (action === "status") {
         let q = null;
@@ -468,7 +589,7 @@ export function registerResourceActions(api) {
   def("resources.transfers", {
     description: "传输队列",
     input: object({ state: str("状态过滤"), direction: { type: "string", enum: ["upload", "download"] }, limit: num("条数") }),
-    execute: (args) => ({ items: transfers(api, args || {}) }),
+    execute: (args: TransfersArgs) => ({ items: transfers(api, args || {}) }),
   });
 
   def("resourcesTags.search", {
@@ -486,7 +607,7 @@ export function registerResourceActions(api) {
   return Object.keys(actions);
 }
 
-function objectPath(root, sha) {
+function objectPath(root: string, sha: string): string {
   return root + "/objects/" + sha.slice(0, 2) + "/" + sha.slice(2, 4) + "/" + sha;
 }
 
