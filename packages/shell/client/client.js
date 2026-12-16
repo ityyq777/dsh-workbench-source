@@ -6885,6 +6885,565 @@ var require_envelope = __commonJS({
   }
 });
 
+// packages/addons/lib/client/query.cjs
+var require_query = __commonJS({
+  "packages/addons/lib/client/query.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var DEFAULT_STALE_TIME = 0;
+    var DEFAULT_THROTTLE = 80;
+    var DEFAULT_MAX_ENTRIES = 200;
+    function stableStringify(value) {
+      var seen = [];
+      function walk(node) {
+        if (node === void 0) return "undefined";
+        if (node === null) return "null";
+        var type = typeof node;
+        if (type === "function") return "[function]";
+        if (type === "number" || type === "boolean") return String(node);
+        if (type === "bigint") return node.toString() + "n";
+        if (type === "string") return JSON.stringify(node);
+        if (type !== "object") return JSON.stringify(String(node));
+        if (seen.indexOf(node) >= 0) return "[circular]";
+        seen.push(node);
+        var out;
+        if (Array.isArray(node)) {
+          out = "[" + node.map(walk).join(",") + "]";
+        } else {
+          var keys = Object.keys(node).sort();
+          out = "{" + keys.map(function(k) {
+            return JSON.stringify(k) + ":" + walk(node[k]);
+          }).join(",") + "}";
+        }
+        seen.pop();
+        return out;
+      }
+      return walk(value);
+    }
+    function makeKey(domain, action, args) {
+      return String(domain || "-") + "::" + String(action || "-") + "::" + stableStringify(args || {});
+    }
+    function unwrapResult(response, domain, action) {
+      if (response && response.ok === false) {
+        var message = response.error || response.message || "服务端拒绝了这次调用";
+        var err = new Error("域 " + domain + " 的 action " + action + " 调用失败：" + message);
+        err.payload = response;
+        if (response.code !== void 0) err.code = response.code;
+        throw err;
+      }
+      return response && response.result !== void 0 ? response.result : response;
+    }
+    function matchKeyPattern(pattern, key) {
+      if (!pattern) return true;
+      var parts = String(pattern).split("*");
+      if (parts.length === 1) return key.indexOf(parts[0]) >= 0;
+      var rest = key;
+      for (var i = 0; i < parts.length; i += 1) {
+        var part = parts[i];
+        if (!part) continue;
+        var at = rest.indexOf(part);
+        if (at < 0) return false;
+        rest = rest.slice(at + part.length);
+      }
+      return true;
+    }
+    function normalizeRules(spec, options) {
+      var rules = [].concat(spec && spec.invalidateOn ? spec.invalidateOn : []).concat(options && options.invalidateOn ? options.invalidateOn : []);
+      return rules.map(function(rule) {
+        if (!rule) return null;
+        if (typeof rule === "string") return { event: rule };
+        if (!rule.event) return null;
+        return rule;
+      }).filter(Boolean);
+    }
+    function createQueryLayer(config) {
+      var cfg = config || {};
+      var now = cfg.now || function() {
+        return Date.now();
+      };
+      var setTimer = cfg.setTimeout || function(fn, ms) {
+        return setTimeout(fn, ms);
+      };
+      var clearTimer = cfg.clearTimeout || function(id) {
+        clearTimeout(id);
+      };
+      var throttleMs = cfg.throttleMs === void 0 ? DEFAULT_THROTTLE : cfg.throttleMs;
+      var staleTime = cfg.staleTime === void 0 ? DEFAULT_STALE_TIME : cfg.staleTime;
+      var maxEntries = cfg.maxEntries || DEFAULT_MAX_ENTRIES;
+      var entries = /* @__PURE__ */ new Map();
+      var eventIndex = /* @__PURE__ */ new Map();
+      var pending = /* @__PURE__ */ new Set();
+      var timer = null;
+      var bound = null;
+      var lastConnected = null;
+      var stats = { requests: 0, rounds: 0, errors: 0, aborted: 0, releases: 0 };
+      function emit(entry) {
+        entry.listeners.forEach(function(fn) {
+          try {
+            fn(entry.snap);
+          } catch (e) {
+            console.error(e);
+          }
+        });
+      }
+      function setState(entry, patch) {
+        var next = {};
+        for (var k in entry.snap) next[k] = entry.snap[k];
+        for (var j in patch) next[j] = patch[j];
+        entry.snap = next;
+        emit(entry);
+      }
+      function abortEntry(entry, reason) {
+        if (!entry.controller) return;
+        try {
+          entry.controller.abort(reason || "released");
+          stats.aborted += 1;
+        } catch (e) {
+        }
+        entry.controller = null;
+        entry.inflight = null;
+      }
+      function start(entry, force) {
+        if (entry.inflight) return entry.inflight;
+        var controller = typeof AbortController === "function" ? new AbortController() : null;
+        entry.controller = controller;
+        var seq = entry.seq + 1;
+        entry.seq = seq;
+        stats.requests += 1;
+        setState(entry, { fetching: true, status: entry.snap.data === void 0 || force === "cold" ? "loading" : entry.snap.status, error: "" });
+        var callArgs = [entry.action, entry.args];
+        if (controller) callArgs.push({ signal: controller.signal });
+        var started;
+        try {
+          if (!entry.api) throw new Error("查询层未绑定宿主的 api，无法调用 action " + entry.action);
+          started = Promise.resolve(entry.api.call.apply(entry.api, callArgs));
+        } catch (e) {
+          started = Promise.reject(e);
+        }
+        var promise = started.then(function(response) {
+          return unwrapResult(response, entry.domain, entry.action);
+        }).then(function(data) {
+          if (entry.seq !== seq) return void 0;
+          entry.inflight = null;
+          entry.controller = null;
+          entry.stale = false;
+          setState(entry, { status: "success", data, error: "", fetching: false, updatedAt: now() });
+          return data;
+        }).catch(function(e) {
+          if (entry.seq !== seq) return void 0;
+          entry.inflight = null;
+          entry.controller = null;
+          if (e && (e.name === "AbortError" || controller && controller.signal.aborted)) {
+            setState(entry, { fetching: false, status: entry.snap.data === void 0 ? "idle" : "success" });
+            return void 0;
+          }
+          stats.errors += 1;
+          setState(entry, { status: "error", error: readableError(e), fetching: false });
+          throw e;
+        });
+        entry.inflight = promise;
+        promise.catch(function() {
+        });
+        return promise;
+      }
+      function readableError(e) {
+        if (!e) return "查询失败";
+        if (typeof e === "string") return e;
+        return e.message || e.error || String(e);
+      }
+      function ensureRules(entry, rules) {
+        entry.rules = rules;
+        rules.forEach(function(rule) {
+          var idxKey = entry.domain + "::" + rule.event;
+          var set = eventIndex.get(idxKey);
+          if (!set) {
+            set = /* @__PURE__ */ new Set();
+            eventIndex.set(idxKey, set);
+          }
+          set.add(entry);
+        });
+      }
+      function rulesMatch(entry, event, data) {
+        return entry.rules.some(function(rule) {
+          if (rule.event !== event) return false;
+          if (typeof rule.match === "function") {
+            try {
+              return Boolean(rule.match(data, entry.args));
+            } catch (e) {
+              return false;
+            }
+          }
+          if (rule.keys) {
+            var patterns = Array.isArray(rule.keys) ? rule.keys : [rule.keys];
+            return patterns.some(function(pattern) {
+              return matchKeyPattern(pattern, entry.key);
+            });
+          }
+          return true;
+        });
+      }
+      function evictIfNeeded() {
+        if (entries.size <= maxEntries) return;
+        var idle = [];
+        entries.forEach(function(entry) {
+          if (entry.users === 0 && !entry.inflight) idle.push(entry);
+        });
+        idle.sort(function(a, b) {
+          return (a.snap.updatedAt || 0) - (b.snap.updatedAt || 0);
+        });
+        for (var i = 0; i < idle.length && entries.size > maxEntries; i += 1) drop(idle[i]);
+      }
+      function drop(entry) {
+        entries.delete(entry.key);
+        entry.rules.forEach(function(rule) {
+          var set = eventIndex.get(entry.domain + "::" + rule.event);
+          if (set) {
+            set.delete(entry);
+            if (!set.size) eventIndex.delete(entry.domain + "::" + rule.event);
+          }
+        });
+      }
+      function observe(spec, options) {
+        var opts = options || {};
+        var domainDefault = spec.domain || bound && bound.api && bound.api.domainId || "-";
+        var key = spec.key || makeKey(domainDefault, spec.action, spec.args);
+        var entry = entries.get(key);
+        if (!entry) {
+          entry = {
+            key,
+            domain: domainDefault,
+            action: spec.action,
+            args: spec.args || {},
+            api: bound && bound.api,
+            users: 0,
+            listeners: /* @__PURE__ */ new Set(),
+            inflight: null,
+            controller: null,
+            seq: 0,
+            stale: true,
+            rules: [],
+            snap: { status: "idle", data: void 0, error: "", fetching: false, updatedAt: 0 }
+          };
+          entries.set(key, entry);
+          evictIfNeeded();
+        } else {
+          entry.args = spec.args || entry.args;
+          entry.action = spec.action || entry.action;
+          entry.domain = domainDefault;
+        }
+        if (spec.api) entry.api = spec.api;
+        ensureRules(entry, normalizeRules(spec, opts));
+        if (!entry.api && bound) entry.api = bound.api;
+        return {
+          key,
+          layer: layerApi,
+          get snap() {
+            return entry.snap;
+          },
+          get rules() {
+            return entry.rules;
+          },
+          subscribe: function(fn) {
+            entry.listeners.add(fn);
+            return function() {
+              entry.listeners.delete(fn);
+            };
+          },
+          /** 标记还有人在看；首帧立刻取数（有新鲜缓存则直接命中）。 */
+          retain: function(force) {
+            entry.users += 1;
+            if (!entry.api && bound) entry.api = bound.api;
+            if (force || entry.stale || entry.snap.status === "idle" || entry.snap.status === "error") return start(entry);
+            var ttl = spec.staleTime === void 0 ? opts.staleTime === void 0 ? staleTime : opts.staleTime : spec.staleTime;
+            if (ttl <= 0 || now() - (entry.snap.updatedAt || 0) >= ttl) return start(entry);
+            return entry.inflight;
+          },
+          release: function() {
+            entry.users = Math.max(0, entry.users - 1);
+            stats.releases += 1;
+            if (entry.users === 0) abortEntry(entry, "unmounted");
+          },
+          refetch: function() {
+            return start(entry);
+          },
+          invalidate: function(hard) {
+            entry.stale = true;
+            if (hard && !entry.inflight) entry.snap = { status: "idle", data: entry.snap.data, error: "", fetching: false, updatedAt: 0 };
+            if (entry.users > 0) return start(entry);
+            return Promise.resolve();
+          },
+          abort: function() {
+            abortEntry(entry, "manual");
+          },
+          peek: function() {
+            return entry;
+          }
+        };
+      }
+      function markStale(key) {
+        var entry = entries.get(key);
+        if (!entry) return;
+        entry.stale = true;
+      }
+      function handleEvent(payload) {
+        if (!payload || !payload.event) return 0;
+        var domain = payload.domainId || payload.domain;
+        var idxKey = String(domain) + "::" + String(payload.event);
+        var set = eventIndex.get(idxKey);
+        if (!set || !set.size) return 0;
+        var hits = 0;
+        set.forEach(function(entry) {
+          if (!entries.has(entry.key)) return;
+          if (!rulesMatch(entry, payload.event, payload.data)) return;
+          pending.add(entry.key);
+          hits += 1;
+        });
+        if (hits) scheduleFlush();
+        return hits;
+      }
+      function scheduleFlush() {
+        if (timer) return;
+        timer = setTimer(function() {
+          timer = null;
+          flush();
+        }, throttleMs);
+      }
+      function flush() {
+        if (timer) {
+          clearTimer(timer);
+          timer = null;
+        }
+        if (!pending.size) return [];
+        var keys = Array.from(pending);
+        pending.clear();
+        stats.rounds += 1;
+        keys.forEach(function(key) {
+          var entry = entries.get(key);
+          if (!entry) return;
+          entry.stale = true;
+          if (entry.users > 0) start(entry);
+        });
+        return keys;
+      }
+      function invalidate(match) {
+        var keys = [];
+        entries.forEach(function(entry) {
+          if (!match || match(entry)) keys.push(entry.key);
+        });
+        keys.forEach(function(key) {
+          pending.add(key);
+          markStale(key);
+        });
+        if (keys.length) scheduleFlush();
+        return keys;
+      }
+      function refetchAll() {
+        entries.forEach(function(entry) {
+          entry.stale = true;
+          if (entry.users > 0) pending.add(entry.key);
+        });
+        if (pending.size) scheduleFlush();
+        return pending.size;
+      }
+      function onConnected(ok) {
+        var was = lastConnected;
+        lastConnected = Boolean(ok);
+        if (was === false && ok === true) refetchAll();
+      }
+      var layerApi = {
+        observe,
+        handleEvent,
+        flush,
+        invalidate,
+        refetchAll,
+        setConnected: onConnected,
+        stats: function() {
+          return { entries: entries.size, inflight: countInflight(), pending: pending.size, requests: stats.requests, rounds: stats.rounds, errors: stats.errors, aborted: stats.aborted };
+        },
+        keys: function() {
+          return Array.from(entries.keys());
+        },
+        reset: function() {
+          entries.forEach(function(entry) {
+            abortEntry(entry, "reset");
+          });
+          entries.clear();
+          eventIndex.clear();
+          pending.clear();
+          if (timer) {
+            clearTimer(timer);
+            timer = null;
+          }
+          stats = { requests: 0, rounds: 0, errors: 0, aborted: 0, releases: 0 };
+        },
+        /** 绑定宿主能力：domain-event 订阅 + 连接状态；重复调用幂等。 */
+        bind: function(api) {
+          if (!api) return layerApi;
+          if (bound && bound.api === api) return layerApi;
+          layerApi.unbind();
+          var offEvent = typeof api.subscribe === "function" ? api.subscribe(function(payload) {
+            handleEvent(payload);
+          }) : function() {
+          };
+          var offConn = typeof api.onConnection === "function" ? api.onConnection(function(ok) {
+            onConnected(ok);
+          }) : function() {
+          };
+          if (typeof api.isConnected === "function") lastConnected = Boolean(api.isConnected());
+          bound = { api, offEvent: offEvent || function() {
+          }, offConn: offConn || function() {
+          } };
+          return layerApi;
+        },
+        unbind: function() {
+          if (!bound) return;
+          try {
+            bound.offEvent();
+          } catch (e) {
+          }
+          try {
+            bound.offConn();
+          } catch (e) {
+          }
+          bound = null;
+        },
+        isBound: function() {
+          return Boolean(bound);
+        }
+      };
+      function countInflight() {
+        var n = 0;
+        entries.forEach(function(entry) {
+          if (entry.inflight) n += 1;
+        });
+        return n;
+      }
+      return layerApi;
+    }
+    var layerByApi = typeof WeakMap === "function" ? /* @__PURE__ */ new WeakMap() : null;
+    var sharedLayer = null;
+    function defaultLayer() {
+      if (!sharedLayer) sharedLayer = createQueryLayer();
+      return sharedLayer;
+    }
+    function layerFor(api) {
+      if (!api) return defaultLayer();
+      if (!layerByApi) return defaultLayer().bind(api);
+      var layer = layerByApi.get(api);
+      if (!layer) {
+        layer = createQueryLayer();
+        layerByApi.set(api, layer);
+      }
+      return layer.bind(api);
+    }
+    function useQuery(ReactImpl, api, spec, options) {
+      var React2 = ReactImpl || require("react");
+      var opts = options || {};
+      var layer = layerFor(api);
+      var handle = layer.observe(Object.assign({}, spec, { api }), opts);
+      var initial = React2.useState(handle.snap);
+      var snap = initial[0];
+      var setSnap = initial[1];
+      var enabled = opts.enabled === void 0 ? true : Boolean(opts.enabled);
+      React2.useEffect(function() {
+        var off = handle.subscribe(function(next) {
+          setSnap(next);
+        });
+        setSnap(handle.snap);
+        if (enabled) handle.retain();
+        return function() {
+          off();
+          if (enabled) handle.release();
+        };
+      }, [handle.key, enabled]);
+      return {
+        key: handle.key,
+        status: snap.status,
+        // 首帧（还没 retain）也算 loading：页面不会先闪一下空态再变加载中。
+        loading: (snap.status === "loading" || snap.status === "idle") && snap.data === void 0,
+        fetching: Boolean(snap.fetching),
+        data: snap.data,
+        error: snap.error || "",
+        updatedAt: snap.updatedAt || 0,
+        refetch: function() {
+          return handle.refetch();
+        },
+        invalidate: function(hard) {
+          return handle.invalidate(hard);
+        }
+      };
+    }
+    function useAction(ReactImpl, api, action, options) {
+      var React2 = ReactImpl || require("react");
+      var opts = options || {};
+      var state = React2.useState({ loading: false, error: "", data: null });
+      var st = state[0];
+      var setSt = state[1];
+      var seq = React2.useRef(0);
+      var mounted = React2.useRef(true);
+      var controller = React2.useRef(null);
+      React2.useEffect(function() {
+        mounted.current = true;
+        return function() {
+          mounted.current = false;
+          var ctl = controller.current;
+          if (ctl && typeof ctl.abort === "function") {
+            try {
+              ctl.abort("unmounted");
+            } catch (e) {
+            }
+          }
+        };
+      }, []);
+      function run(args) {
+        var my = seq.current + 1;
+        seq.current = my;
+        var ctl = typeof AbortController === "function" ? new AbortController() : null;
+        controller.current = ctl;
+        setSt({ loading: true, error: "", data: st.data });
+        var callArgs = [action, args || {}];
+        if (ctl) callArgs.push({ signal: ctl.signal });
+        return Promise.resolve().then(function() {
+          return api.call.apply(api, callArgs);
+        }).then(function(response) {
+          return unwrapResult(response, opts.domain || api.domainId || "-", action);
+        }).then(function(data) {
+          if (seq.current === my && mounted.current) setSt({ loading: false, error: "", data });
+          return data;
+        }).catch(function(e) {
+          if (e && (e.name === "AbortError" || ctl && ctl.signal.aborted)) return void 0;
+          var message = e && e.message ? e.message : String(e);
+          if (seq.current === my && mounted.current) setSt({ loading: false, error: message, data: st.data });
+          throw e;
+        });
+      }
+      return {
+        run,
+        reset: function() {
+          setSt({ loading: false, error: "", data: null });
+        },
+        loading: st.loading,
+        error: st.error,
+        data: st.data
+      };
+    }
+    module2.exports = {
+      useQuery,
+      useAction,
+      createQueryLayer,
+      defaultLayer,
+      // 暴露按 api 取层的入口：插件写操作后要按 action 主动失效，并和事件失效共用同一份缓存。
+      layerFor,
+      makeKey,
+      stableStringify,
+      unwrapResult,
+      matchKeyPattern,
+      DEFAULT_STALE_TIME,
+      DEFAULT_THROTTLE
+    };
+  }
+});
+
 // packages/addons/lib/button.cjs
 var require_button = __commonJS({
   "packages/addons/lib/button.cjs"(exports2, module2) {
@@ -7013,6 +7572,7 @@ var require_client_common = __commonJS({
     module2.exports = function createCommon(prefix) {
       var p = String(prefix || "wb");
       var envelope = require_envelope();
+      var Query = require_query();
       var unwrap = envelope.unwrap;
       var errText = envelope.errText;
       var call = envelope.call;
@@ -7064,27 +7624,21 @@ var require_client_common = __commonJS({
         return h2("pre", { className: p + "-json", children: text });
       }
       function useLoad(React, api, action, args, deps) {
-        var s = React.useState({ loading: true, data: null, error: "" });
-        var tick = React.useState(0);
-        var refresh = function() {
-          tick[1](tick[0] + 1);
+        var list = deps || [];
+        var spec = { action, args: args || {} };
+        if (list.length) {
+          spec.key = Query.makeKey(api && api.domainId, action, args || {}) + "::deps::" + Query.stableStringify(list);
+        }
+        var q = Query.useQuery(React, api, spec);
+        return {
+          // 旧调用点把 loading 当首屏/刷新统一态；共享层内部保留旧数据，这里只收起控件闪烁。
+          loading: q.status === "idle" || q.loading || q.fetching,
+          data: q.data === void 0 ? null : q.data,
+          error: q.error || "",
+          refresh: function() {
+            return q.refetch();
+          }
         };
-        React.useEffect(
-          function() {
-            var alive = true;
-            s[1]({ loading: true, data: null, error: "" });
-            call(api, action, args).then(function(data) {
-              if (alive) s[1]({ loading: false, data, error: "" });
-            }).catch(function(e) {
-              if (alive) s[1]({ loading: false, data: null, error: errText(e) });
-            });
-            return function() {
-              alive = false;
-            };
-          },
-          (deps || []).concat([tick[0]])
-        );
-        return { loading: s[0].loading, data: s[0].data, error: s[0].error, refresh };
       }
       return {
         unwrap,
@@ -11670,563 +12224,6 @@ var require_panel_host = __commonJS({
       createStore,
       usePanels,
       PanelHost
-    };
-  }
-});
-
-// packages/addons/lib/client/query.cjs
-var require_query = __commonJS({
-  "packages/addons/lib/client/query.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var DEFAULT_STALE_TIME = 0;
-    var DEFAULT_THROTTLE = 80;
-    var DEFAULT_MAX_ENTRIES = 200;
-    function stableStringify(value) {
-      var seen = [];
-      function walk(node) {
-        if (node === void 0) return "undefined";
-        if (node === null) return "null";
-        var type = typeof node;
-        if (type === "function") return "[function]";
-        if (type === "number" || type === "boolean") return String(node);
-        if (type === "bigint") return node.toString() + "n";
-        if (type === "string") return JSON.stringify(node);
-        if (type !== "object") return JSON.stringify(String(node));
-        if (seen.indexOf(node) >= 0) return "[circular]";
-        seen.push(node);
-        var out;
-        if (Array.isArray(node)) {
-          out = "[" + node.map(walk).join(",") + "]";
-        } else {
-          var keys = Object.keys(node).sort();
-          out = "{" + keys.map(function(k) {
-            return JSON.stringify(k) + ":" + walk(node[k]);
-          }).join(",") + "}";
-        }
-        seen.pop();
-        return out;
-      }
-      return walk(value);
-    }
-    function makeKey(domain, action, args) {
-      return String(domain || "-") + "::" + String(action || "-") + "::" + stableStringify(args || {});
-    }
-    function unwrapResult(response, domain, action) {
-      if (response && response.ok === false) {
-        var message = response.error || response.message || "服务端拒绝了这次调用";
-        var err = new Error("域 " + domain + " 的 action " + action + " 调用失败：" + message);
-        err.payload = response;
-        if (response.code !== void 0) err.code = response.code;
-        throw err;
-      }
-      return response && response.result !== void 0 ? response.result : response;
-    }
-    function matchKeyPattern(pattern, key) {
-      if (!pattern) return true;
-      var parts = String(pattern).split("*");
-      if (parts.length === 1) return key.indexOf(parts[0]) >= 0;
-      var rest = key;
-      for (var i = 0; i < parts.length; i += 1) {
-        var part = parts[i];
-        if (!part) continue;
-        var at = rest.indexOf(part);
-        if (at < 0) return false;
-        rest = rest.slice(at + part.length);
-      }
-      return true;
-    }
-    function normalizeRules(spec, options) {
-      var rules = [].concat(spec && spec.invalidateOn ? spec.invalidateOn : []).concat(options && options.invalidateOn ? options.invalidateOn : []);
-      return rules.map(function(rule) {
-        if (!rule) return null;
-        if (typeof rule === "string") return { event: rule };
-        if (!rule.event) return null;
-        return rule;
-      }).filter(Boolean);
-    }
-    function createQueryLayer(config) {
-      var cfg = config || {};
-      var now = cfg.now || function() {
-        return Date.now();
-      };
-      var setTimer = cfg.setTimeout || function(fn, ms) {
-        return setTimeout(fn, ms);
-      };
-      var clearTimer = cfg.clearTimeout || function(id) {
-        clearTimeout(id);
-      };
-      var throttleMs = cfg.throttleMs === void 0 ? DEFAULT_THROTTLE : cfg.throttleMs;
-      var staleTime = cfg.staleTime === void 0 ? DEFAULT_STALE_TIME : cfg.staleTime;
-      var maxEntries = cfg.maxEntries || DEFAULT_MAX_ENTRIES;
-      var entries = /* @__PURE__ */ new Map();
-      var eventIndex = /* @__PURE__ */ new Map();
-      var pending = /* @__PURE__ */ new Set();
-      var timer = null;
-      var bound = null;
-      var lastConnected = null;
-      var stats = { requests: 0, rounds: 0, errors: 0, aborted: 0, releases: 0 };
-      function emit(entry) {
-        entry.listeners.forEach(function(fn) {
-          try {
-            fn(entry.snap);
-          } catch (e) {
-            console.error(e);
-          }
-        });
-      }
-      function setState(entry, patch) {
-        var next = {};
-        for (var k in entry.snap) next[k] = entry.snap[k];
-        for (var j in patch) next[j] = patch[j];
-        entry.snap = next;
-        emit(entry);
-      }
-      function abortEntry(entry, reason) {
-        if (!entry.controller) return;
-        try {
-          entry.controller.abort(reason || "released");
-          stats.aborted += 1;
-        } catch (e) {
-        }
-        entry.controller = null;
-        entry.inflight = null;
-      }
-      function start(entry, force) {
-        if (entry.inflight) return entry.inflight;
-        var controller = typeof AbortController === "function" ? new AbortController() : null;
-        entry.controller = controller;
-        var seq = entry.seq + 1;
-        entry.seq = seq;
-        stats.requests += 1;
-        setState(entry, { fetching: true, status: entry.snap.data === void 0 || force === "cold" ? "loading" : entry.snap.status, error: "" });
-        var callArgs = [entry.action, entry.args];
-        if (controller) callArgs.push({ signal: controller.signal });
-        var started;
-        try {
-          if (!entry.api) throw new Error("查询层未绑定宿主的 api，无法调用 action " + entry.action);
-          started = Promise.resolve(entry.api.call.apply(entry.api, callArgs));
-        } catch (e) {
-          started = Promise.reject(e);
-        }
-        var promise = started.then(function(response) {
-          return unwrapResult(response, entry.domain, entry.action);
-        }).then(function(data) {
-          if (entry.seq !== seq) return void 0;
-          entry.inflight = null;
-          entry.controller = null;
-          entry.stale = false;
-          setState(entry, { status: "success", data, error: "", fetching: false, updatedAt: now() });
-          return data;
-        }).catch(function(e) {
-          if (entry.seq !== seq) return void 0;
-          entry.inflight = null;
-          entry.controller = null;
-          if (e && (e.name === "AbortError" || controller && controller.signal.aborted)) {
-            setState(entry, { fetching: false, status: entry.snap.data === void 0 ? "idle" : "success" });
-            return void 0;
-          }
-          stats.errors += 1;
-          setState(entry, { status: "error", error: readableError(e), fetching: false });
-          throw e;
-        });
-        entry.inflight = promise;
-        promise.catch(function() {
-        });
-        return promise;
-      }
-      function readableError(e) {
-        if (!e) return "查询失败";
-        if (typeof e === "string") return e;
-        return e.message || e.error || String(e);
-      }
-      function ensureRules(entry, rules) {
-        entry.rules = rules;
-        rules.forEach(function(rule) {
-          var idxKey = entry.domain + "::" + rule.event;
-          var set = eventIndex.get(idxKey);
-          if (!set) {
-            set = /* @__PURE__ */ new Set();
-            eventIndex.set(idxKey, set);
-          }
-          set.add(entry);
-        });
-      }
-      function rulesMatch(entry, event, data) {
-        return entry.rules.some(function(rule) {
-          if (rule.event !== event) return false;
-          if (typeof rule.match === "function") {
-            try {
-              return Boolean(rule.match(data, entry.args));
-            } catch (e) {
-              return false;
-            }
-          }
-          if (rule.keys) {
-            var patterns = Array.isArray(rule.keys) ? rule.keys : [rule.keys];
-            return patterns.some(function(pattern) {
-              return matchKeyPattern(pattern, entry.key);
-            });
-          }
-          return true;
-        });
-      }
-      function evictIfNeeded() {
-        if (entries.size <= maxEntries) return;
-        var idle = [];
-        entries.forEach(function(entry) {
-          if (entry.users === 0 && !entry.inflight) idle.push(entry);
-        });
-        idle.sort(function(a, b) {
-          return (a.snap.updatedAt || 0) - (b.snap.updatedAt || 0);
-        });
-        for (var i = 0; i < idle.length && entries.size > maxEntries; i += 1) drop(idle[i]);
-      }
-      function drop(entry) {
-        entries.delete(entry.key);
-        entry.rules.forEach(function(rule) {
-          var set = eventIndex.get(entry.domain + "::" + rule.event);
-          if (set) {
-            set.delete(entry);
-            if (!set.size) eventIndex.delete(entry.domain + "::" + rule.event);
-          }
-        });
-      }
-      function observe(spec, options) {
-        var opts = options || {};
-        var domainDefault = spec.domain || bound && bound.api && bound.api.domainId || "-";
-        var key = spec.key || makeKey(domainDefault, spec.action, spec.args);
-        var entry = entries.get(key);
-        if (!entry) {
-          entry = {
-            key,
-            domain: domainDefault,
-            action: spec.action,
-            args: spec.args || {},
-            api: bound && bound.api,
-            users: 0,
-            listeners: /* @__PURE__ */ new Set(),
-            inflight: null,
-            controller: null,
-            seq: 0,
-            stale: true,
-            rules: [],
-            snap: { status: "idle", data: void 0, error: "", fetching: false, updatedAt: 0 }
-          };
-          entries.set(key, entry);
-          evictIfNeeded();
-        } else {
-          entry.args = spec.args || entry.args;
-          entry.action = spec.action || entry.action;
-          entry.domain = domainDefault;
-        }
-        if (spec.api) entry.api = spec.api;
-        ensureRules(entry, normalizeRules(spec, opts));
-        if (!entry.api && bound) entry.api = bound.api;
-        return {
-          key,
-          layer: layerApi,
-          get snap() {
-            return entry.snap;
-          },
-          get rules() {
-            return entry.rules;
-          },
-          subscribe: function(fn) {
-            entry.listeners.add(fn);
-            return function() {
-              entry.listeners.delete(fn);
-            };
-          },
-          /** 标记还有人在看；首帧立刻取数（有新鲜缓存则直接命中）。 */
-          retain: function(force) {
-            entry.users += 1;
-            if (!entry.api && bound) entry.api = bound.api;
-            if (force || entry.stale || entry.snap.status === "idle" || entry.snap.status === "error") return start(entry);
-            var ttl = spec.staleTime === void 0 ? opts.staleTime === void 0 ? staleTime : opts.staleTime : spec.staleTime;
-            if (ttl <= 0 || now() - (entry.snap.updatedAt || 0) >= ttl) return start(entry);
-            return entry.inflight;
-          },
-          release: function() {
-            entry.users = Math.max(0, entry.users - 1);
-            stats.releases += 1;
-            if (entry.users === 0) abortEntry(entry, "unmounted");
-          },
-          refetch: function() {
-            return start(entry);
-          },
-          invalidate: function(hard) {
-            entry.stale = true;
-            if (hard && !entry.inflight) entry.snap = { status: "idle", data: entry.snap.data, error: "", fetching: false, updatedAt: 0 };
-            if (entry.users > 0) return start(entry);
-            return Promise.resolve();
-          },
-          abort: function() {
-            abortEntry(entry, "manual");
-          },
-          peek: function() {
-            return entry;
-          }
-        };
-      }
-      function markStale(key) {
-        var entry = entries.get(key);
-        if (!entry) return;
-        entry.stale = true;
-      }
-      function handleEvent(payload) {
-        if (!payload || !payload.event) return 0;
-        var domain = payload.domainId || payload.domain;
-        var idxKey = String(domain) + "::" + String(payload.event);
-        var set = eventIndex.get(idxKey);
-        if (!set || !set.size) return 0;
-        var hits = 0;
-        set.forEach(function(entry) {
-          if (!entries.has(entry.key)) return;
-          if (!rulesMatch(entry, payload.event, payload.data)) return;
-          pending.add(entry.key);
-          hits += 1;
-        });
-        if (hits) scheduleFlush();
-        return hits;
-      }
-      function scheduleFlush() {
-        if (timer) return;
-        timer = setTimer(function() {
-          timer = null;
-          flush();
-        }, throttleMs);
-      }
-      function flush() {
-        if (timer) {
-          clearTimer(timer);
-          timer = null;
-        }
-        if (!pending.size) return [];
-        var keys = Array.from(pending);
-        pending.clear();
-        stats.rounds += 1;
-        keys.forEach(function(key) {
-          var entry = entries.get(key);
-          if (!entry) return;
-          entry.stale = true;
-          if (entry.users > 0) start(entry);
-        });
-        return keys;
-      }
-      function invalidate(match) {
-        var keys = [];
-        entries.forEach(function(entry) {
-          if (!match || match(entry)) keys.push(entry.key);
-        });
-        keys.forEach(function(key) {
-          pending.add(key);
-          markStale(key);
-        });
-        if (keys.length) scheduleFlush();
-        return keys;
-      }
-      function refetchAll() {
-        entries.forEach(function(entry) {
-          entry.stale = true;
-          if (entry.users > 0) pending.add(entry.key);
-        });
-        if (pending.size) scheduleFlush();
-        return pending.size;
-      }
-      function onConnected(ok) {
-        var was = lastConnected;
-        lastConnected = Boolean(ok);
-        if (was === false && ok === true) refetchAll();
-      }
-      var layerApi = {
-        observe,
-        handleEvent,
-        flush,
-        invalidate,
-        refetchAll,
-        setConnected: onConnected,
-        stats: function() {
-          return { entries: entries.size, inflight: countInflight(), pending: pending.size, requests: stats.requests, rounds: stats.rounds, errors: stats.errors, aborted: stats.aborted };
-        },
-        keys: function() {
-          return Array.from(entries.keys());
-        },
-        reset: function() {
-          entries.forEach(function(entry) {
-            abortEntry(entry, "reset");
-          });
-          entries.clear();
-          eventIndex.clear();
-          pending.clear();
-          if (timer) {
-            clearTimer(timer);
-            timer = null;
-          }
-          stats = { requests: 0, rounds: 0, errors: 0, aborted: 0, releases: 0 };
-        },
-        /** 绑定宿主能力：domain-event 订阅 + 连接状态；重复调用幂等。 */
-        bind: function(api) {
-          if (!api) return layerApi;
-          if (bound && bound.api === api) return layerApi;
-          layerApi.unbind();
-          var offEvent = typeof api.subscribe === "function" ? api.subscribe(function(payload) {
-            handleEvent(payload);
-          }) : function() {
-          };
-          var offConn = typeof api.onConnection === "function" ? api.onConnection(function(ok) {
-            onConnected(ok);
-          }) : function() {
-          };
-          if (typeof api.isConnected === "function") lastConnected = Boolean(api.isConnected());
-          bound = { api, offEvent: offEvent || function() {
-          }, offConn: offConn || function() {
-          } };
-          return layerApi;
-        },
-        unbind: function() {
-          if (!bound) return;
-          try {
-            bound.offEvent();
-          } catch (e) {
-          }
-          try {
-            bound.offConn();
-          } catch (e) {
-          }
-          bound = null;
-        },
-        isBound: function() {
-          return Boolean(bound);
-        }
-      };
-      function countInflight() {
-        var n = 0;
-        entries.forEach(function(entry) {
-          if (entry.inflight) n += 1;
-        });
-        return n;
-      }
-      return layerApi;
-    }
-    var layerByApi = typeof WeakMap === "function" ? /* @__PURE__ */ new WeakMap() : null;
-    var sharedLayer = null;
-    function defaultLayer() {
-      if (!sharedLayer) sharedLayer = createQueryLayer();
-      return sharedLayer;
-    }
-    function layerFor(api) {
-      if (!api) return defaultLayer();
-      if (!layerByApi) return defaultLayer().bind(api);
-      var layer = layerByApi.get(api);
-      if (!layer) {
-        layer = createQueryLayer();
-        layerByApi.set(api, layer);
-      }
-      return layer.bind(api);
-    }
-    function useQuery(ReactImpl, api, spec, options) {
-      var React2 = ReactImpl || require("react");
-      var opts = options || {};
-      var layer = layerFor(api);
-      var handle = layer.observe(Object.assign({}, spec, { api }), opts);
-      var initial = React2.useState(handle.snap);
-      var snap = initial[0];
-      var setSnap = initial[1];
-      var enabled = opts.enabled === void 0 ? true : Boolean(opts.enabled);
-      React2.useEffect(function() {
-        var off = handle.subscribe(function(next) {
-          setSnap(next);
-        });
-        setSnap(handle.snap);
-        if (enabled) handle.retain();
-        return function() {
-          off();
-          if (enabled) handle.release();
-        };
-      }, [handle.key, enabled]);
-      return {
-        key: handle.key,
-        status: snap.status,
-        // 首帧（还没 retain）也算 loading：页面不会先闪一下空态再变加载中。
-        loading: (snap.status === "loading" || snap.status === "idle") && snap.data === void 0,
-        fetching: Boolean(snap.fetching),
-        data: snap.data,
-        error: snap.error || "",
-        updatedAt: snap.updatedAt || 0,
-        refetch: function() {
-          return handle.refetch();
-        },
-        invalidate: function(hard) {
-          return handle.invalidate(hard);
-        }
-      };
-    }
-    function useAction(ReactImpl, api, action, options) {
-      var React2 = ReactImpl || require("react");
-      var opts = options || {};
-      var state = React2.useState({ loading: false, error: "", data: null });
-      var st = state[0];
-      var setSt = state[1];
-      var seq = React2.useRef(0);
-      var mounted = React2.useRef(true);
-      var controller = React2.useRef(null);
-      React2.useEffect(function() {
-        mounted.current = true;
-        return function() {
-          mounted.current = false;
-          var ctl = controller.current;
-          if (ctl && typeof ctl.abort === "function") {
-            try {
-              ctl.abort("unmounted");
-            } catch (e) {
-            }
-          }
-        };
-      }, []);
-      function run(args) {
-        var my = seq.current + 1;
-        seq.current = my;
-        var ctl = typeof AbortController === "function" ? new AbortController() : null;
-        controller.current = ctl;
-        setSt({ loading: true, error: "", data: st.data });
-        var callArgs = [action, args || {}];
-        if (ctl) callArgs.push({ signal: ctl.signal });
-        return Promise.resolve().then(function() {
-          return api.call.apply(api, callArgs);
-        }).then(function(response) {
-          return unwrapResult(response, opts.domain || api.domainId || "-", action);
-        }).then(function(data) {
-          if (seq.current === my && mounted.current) setSt({ loading: false, error: "", data });
-          return data;
-        }).catch(function(e) {
-          if (e && (e.name === "AbortError" || ctl && ctl.signal.aborted)) return void 0;
-          var message = e && e.message ? e.message : String(e);
-          if (seq.current === my && mounted.current) setSt({ loading: false, error: message, data: st.data });
-          throw e;
-        });
-      }
-      return {
-        run,
-        reset: function() {
-          setSt({ loading: false, error: "", data: null });
-        },
-        loading: st.loading,
-        error: st.error,
-        data: st.data
-      };
-    }
-    module2.exports = {
-      useQuery,
-      useAction,
-      createQueryLayer,
-      defaultLayer,
-      makeKey,
-      stableStringify,
-      unwrapResult,
-      matchKeyPattern,
-      DEFAULT_STALE_TIME,
-      DEFAULT_THROTTLE
     };
   }
 });

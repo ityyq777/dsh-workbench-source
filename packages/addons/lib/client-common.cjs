@@ -12,6 +12,9 @@ module.exports = function createCommon(prefix) {
   // 信封解码与错误文案只有一份实现（lib/client/envelope.cjs）：本文件保留同名引用，
   // 插件侧的 common.unwrap / common.errText 调用点不用改，行为也与直接 require 一致。
   var envelope = require("./client/envelope.cjs");
+  // 旧 useLoad 签名仍被插件使用；请求、缓存、去重与事件失效统一交给共享查询层，
+  // 不允许这里再留一份自增 tick + 手写请求的实现。
+  var Query = require("./client/query.cjs");
   var unwrap = envelope.unwrap;
   var errText = envelope.errText;
   var call = envelope.call;
@@ -84,29 +87,22 @@ module.exports = function createCommon(prefix) {
   }
 
   function useLoad(React, api, action, args, deps) {
-    var s = React.useState({ loading: true, data: null, error: "" });
-    var tick = React.useState(0);
-    var refresh = function () {
-      tick[1](tick[0] + 1);
-    };
-    React.useEffect(
-      function () {
-        var alive = true;
-        s[1]({ loading: true, data: null, error: "" });
-        call(api, action, args)
-          .then(function (data) {
-            if (alive) s[1]({ loading: false, data: data, error: "" });
-          })
-          .catch(function (e) {
-            if (alive) s[1]({ loading: false, data: null, error: errText(e) });
-          });
-        return function () {
-          alive = false;
-        };
+    var list = deps || [];
+    var spec = { action: action, args: args || {} };
+    // 依赖变化但参数未变（如刷新序号）时也要换缓存键，保持旧调用点的刷新语义。
+    if (list.length) {
+      spec.key = Query.makeKey(api && api.domainId, action, args || {}) + "::deps::" + Query.stableStringify(list);
+    }
+    var q = Query.useQuery(React, api, spec);
+    return {
+      // 旧调用点把 loading 当首屏/刷新统一态；共享层内部保留旧数据，这里只收起控件闪烁。
+      loading: q.status === "idle" || q.loading || q.fetching,
+      data: q.data === undefined ? null : q.data,
+      error: q.error || "",
+      refresh: function () {
+        return q.refetch();
       },
-      (deps || []).concat([tick[0]]),
-    );
-    return { loading: s[0].loading, data: s[0].data, error: s[0].error, refresh: refresh };
+    };
   }
 
   return {

@@ -1,19 +1,24 @@
 "use strict";
-// connector 的模块级会话：查询缓存、视图筛选、展开项、重跑中状态、Notice 与面板栈
-// 全部挂在这里（按 api 实例分桶）。壳只负责画，换壳不重发请求、不丢筛选。
+// connector 的模块级会话：视图筛选、展开项、重跑中状态、Notice 与面板栈挂在这里
+// （按 api 实例分桶）；数据请求、缓存、去重与域事件失效统一交给宿主共享查询层。
+// 壳只负责画，换壳不重发请求、不丢筛选。
 var C = require("../ui/common.cjs");
 var PS = require("../../../lib/panel-host.cjs");
+var Query = require("../../../lib/client/query.cjs");
 
 var sessions = new WeakMap();
-
-/** 查询键：同一个 action + 同一份参数命中同一条缓存。 */
-function queryKey(action, args) {
-  return action + "|" + JSON.stringify(args || {});
-}
+var EVENT_RULE = { event: "connector.changed" };
+// 这些查询会被来源/条目/运行记录的变化影响；驱动与保险箱凭据列表不跟着刷新。
+var EVENT_REFRESHED = {
+  "connector.sourceList": true,
+  "connector.runList": true,
+  "connector.stats": true,
+  "connector.itemList": true,
+  "connector.status": true,
+};
 
 function createSession() {
   return {
-    queries: Object.create(null),
     view: Object.create(null),
     panels: Object.create(null),
     running: Object.create(null),
@@ -43,47 +48,14 @@ function notify(api) {
   });
 }
 
-/**
- * 读缓存并（首次/强制时）发起请求。已有 ok 或 loading 的同一查询直接复用，
- * 所以尺寸档切换、视图切来切去都不会重复打接口。
- */
-function load(api, action, args, force) {
-  var s = sessionOf(api);
-  var key = queryKey(action, args);
-  var old = s.queries[key];
-  if (old && !force && (old.status === "loading" || old.status === "ok")) return old;
-  var q = { action: action, args: args || {}, key: key, status: "loading", data: old ? old.data : null, error: "" };
-  s.queries[key] = q;
-  notify(api);
-  var p;
-  try {
-    p = C.call(api, action, args);
-  } catch (e) {
-    p = Promise.reject(e);
-  }
-  Promise.resolve(p).then(
-    function (data) {
-      q.status = "ok";
-      q.data = data;
-      q.error = "";
-      notify(api);
-    },
-    function (e) {
-      q.status = "error";
-      q.error = C.errText(e);
-      notify(api);
-    },
-  );
-  return q;
-}
-
-/** 刷新某个 action 的所有缓存分支（列表、带筛选的列表、统计一起更新）。 */
+/** 刷新某个 action 仍在使用的查询分支（列表、带筛选的列表、统计一起更新）。 */
 function refreshActions(api, actions) {
-  var s = sessionOf(api);
-  Object.keys(s.queries).forEach(function (key) {
-    var q = s.queries[key];
-    if (actions.indexOf(q.action) >= 0) load(api, q.action, q.args, true);
+  var layer = Query.layerFor(api);
+  layer.invalidate(function (entry) {
+    return entry && actions.indexOf(entry.action) >= 0;
   });
+  // 写操作完成后的刷新不等节流窗口；与稍后到达的同域事件共用 pending，不会重复发一轮。
+  layer.flush();
 }
 
 function setNotice(api, notice) {
@@ -110,23 +82,21 @@ function useSession(React, api) {
 }
 
 function useQuery(React, api, action, args) {
-  useSession(React, api);
-  var key = queryKey(action, args);
-  React.useEffect(
-    function () {
-      load(api, action, args);
-    },
-    [key],
-  );
-  var q = sessionOf(api).queries[key];
+  var q = Query.useQuery(React, api, {
+    action: action,
+    args: args || {},
+    // 旧会话在来源存活期间一直复用 ok/loading 结果；需要更新时由写操作或域事件显式失效。
+    staleTime: Infinity,
+    invalidateOn: EVENT_REFRESHED[action] ? [EVENT_RULE] : [],
+  });
   return {
-    key: key,
-    loading: !q || q.status === "loading",
-    data: q ? q.data : null,
-    error: q ? q.error : "",
-    hasData: !!(q && q.data),
+    key: q.key,
+    loading: q.loading || q.fetching,
+    data: q.data === undefined ? null : q.data,
+    error: q.error || "",
+    hasData: !!q.data,
     refresh: function () {
-      load(api, action, args, true);
+      return q.refetch();
     },
   };
 }
@@ -238,10 +208,8 @@ function saveSource(api, form) {
 }
 
 module.exports = {
-  queryKey: queryKey,
   sessionOf: sessionOf,
   notify: notify,
-  load: load,
   refreshActions: refreshActions,
   setNotice: setNotice,
   useSession: useSession,

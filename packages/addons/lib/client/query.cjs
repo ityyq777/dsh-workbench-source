@@ -558,6 +558,8 @@ module.exports = {
   useAction: useAction,
   createQueryLayer: createQueryLayer,
   defaultLayer: defaultLayer,
+  // 暴露按 api 取层的入口：插件写操作后要按 action 主动失效，并和事件失效共用同一份缓存。
+  layerFor: layerFor,
   makeKey: makeKey,
   stableStringify: stableStringify,
   unwrapResult: unwrapResult,

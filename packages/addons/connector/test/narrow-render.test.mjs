@@ -53,9 +53,24 @@ const DRIVERS = [
 
 function makeApi(overrides = {}) {
   const c = { status: 0, sourceList: 0, runList: 0, itemList: 0, stats: 0, driverList: 0, vaultStatus: 0, secretList: 0, run: 0, del: 0, itemDel: 0, seen: 0 };
+  const domainListeners = new Set();
+  const connectionListeners = new Set();
   const statsOf = () => JSON.parse(JSON.stringify(STATS));
   const api = {
     stats: c,
+    domainId: "wb-addon-connector",
+    subscribe(fn) {
+      domainListeners.add(fn);
+      return () => domainListeners.delete(fn);
+    },
+    onConnection(fn) {
+      connectionListeners.add(fn);
+      return () => connectionListeners.delete(fn);
+    },
+    isConnected() { return true; },
+    emitDomain(event, data) {
+      domainListeners.forEach((fn) => fn({ domainId: "wb-addon-connector", event, data }));
+    },
     async call(name, args) {
       if (overrides[name]) return overrides[name](args);
       if (name === "connector.status") { c.status += 1; return { ready: true, drivers: ["rss", "webhook"], stats: statsOf(), due: 1 }; }
@@ -347,6 +362,24 @@ test("换壳不重发请求：sources 窄→中→紧凑，首屏请求计数不
   await tick();
   assert.equal(api.stats.sourceList, 1, "再换一档也不重发");
   assert.equal(api.stats.runList, 1);
+});
+
+test("域事件失效：connector.changed 合并成一轮刷新，驱动与凭据列表不跟着重取", async () => {
+  const api = makeApi();
+  mount("sources", "narrow", api);
+  await tick();
+  assert.equal(api.stats.sourceList, 1);
+  assert.equal(api.stats.runList, 1);
+  assert.equal(api.stats.driverList, 1);
+  assert.equal(api.stats.secretList, 1);
+  api.emitDomain("connector.changed", { kind: "run-finished", runId: "r1", status: "ok" });
+  api.emitDomain("connector.changed", { kind: "item-created", sourceId: "s1" });
+  await new Promise((resolve) => setTimeout(resolve, 120));
+  await tick();
+  assert.equal(api.stats.sourceList, 2, "同一窗口多条事件合并成一轮");
+  assert.equal(api.stats.runList, 2);
+  assert.equal(api.stats.driverList, 1, "静态驱动清单不因域事件重取");
+  assert.equal(api.stats.secretList, 1, "保险箱凭据不归连接器事件失效");
 });
 
 test("六态：加载中骨架、错误重试、空态入口都走 StatePanel", async () => {

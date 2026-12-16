@@ -1305,19 +1305,40 @@ var require_common = __commonJS({
   }
 });
 
+// wb-shared:query
+var require_query = __commonJS({
+  "wb-shared:query"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：query 无法加载");
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "query")) {
+      throw new Error("[wb-shared] 宿主共享表缺少模块 query，表版本 " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["query"];
+  }
+});
+
 // packages/addons/connector/client/shared/session.cjs
 var require_session = __commonJS({
   "packages/addons/connector/client/shared/session.cjs"(exports2, module2) {
     "use strict";
     var C = require_common();
     var PS = require_panel_host();
+    var Query = require_query();
     var sessions = /* @__PURE__ */ new WeakMap();
-    function queryKey(action, args) {
-      return action + "|" + JSON.stringify(args || {});
-    }
+    var EVENT_RULE = { event: "connector.changed" };
+    var EVENT_REFRESHED = {
+      "connector.sourceList": true,
+      "connector.runList": true,
+      "connector.stats": true,
+      "connector.itemList": true,
+      "connector.status": true
+    };
     function createSession() {
       return {
-        queries: /* @__PURE__ */ Object.create(null),
         view: /* @__PURE__ */ Object.create(null),
         panels: /* @__PURE__ */ Object.create(null),
         running: /* @__PURE__ */ Object.create(null),
@@ -1343,41 +1364,12 @@ var require_session = __commonJS({
         }
       });
     }
-    function load(api, action, args, force) {
-      var s = sessionOf(api);
-      var key = queryKey(action, args);
-      var old = s.queries[key];
-      if (old && !force && (old.status === "loading" || old.status === "ok")) return old;
-      var q = { action, args: args || {}, key, status: "loading", data: old ? old.data : null, error: "" };
-      s.queries[key] = q;
-      notify(api);
-      var p;
-      try {
-        p = C.call(api, action, args);
-      } catch (e) {
-        p = Promise.reject(e);
-      }
-      Promise.resolve(p).then(
-        function(data) {
-          q.status = "ok";
-          q.data = data;
-          q.error = "";
-          notify(api);
-        },
-        function(e) {
-          q.status = "error";
-          q.error = C.errText(e);
-          notify(api);
-        }
-      );
-      return q;
-    }
     function refreshActions(api, actions) {
-      var s = sessionOf(api);
-      Object.keys(s.queries).forEach(function(key) {
-        var q = s.queries[key];
-        if (actions.indexOf(q.action) >= 0) load(api, q.action, q.args, true);
+      var layer = Query.layerFor(api);
+      layer.invalidate(function(entry) {
+        return entry && actions.indexOf(entry.action) >= 0;
       });
+      layer.flush();
     }
     function setNotice(api, notice) {
       sessionOf(api).notice = notice;
@@ -1401,23 +1393,21 @@ var require_session = __commonJS({
       return s;
     }
     function useQuery(React, api, action, args) {
-      useSession(React, api);
-      var key = queryKey(action, args);
-      React.useEffect(
-        function() {
-          load(api, action, args);
-        },
-        [key]
-      );
-      var q = sessionOf(api).queries[key];
+      var q = Query.useQuery(React, api, {
+        action,
+        args: args || {},
+        // 旧会话在来源存活期间一直复用 ok/loading 结果；需要更新时由写操作或域事件显式失效。
+        staleTime: Infinity,
+        invalidateOn: EVENT_REFRESHED[action] ? [EVENT_RULE] : []
+      });
       return {
-        key,
-        loading: !q || q.status === "loading",
-        data: q ? q.data : null,
-        error: q ? q.error : "",
-        hasData: !!(q && q.data),
+        key: q.key,
+        loading: q.loading || q.fetching,
+        data: q.data === void 0 ? null : q.data,
+        error: q.error || "",
+        hasData: !!q.data,
         refresh: function() {
-          load(api, action, args, true);
+          return q.refetch();
         }
       };
     }
@@ -1516,10 +1506,8 @@ var require_session = __commonJS({
       });
     }
     module2.exports = {
-      queryKey,
       sessionOf,
       notify,
-      load,
       refreshActions,
       setNotice,
       useSession,

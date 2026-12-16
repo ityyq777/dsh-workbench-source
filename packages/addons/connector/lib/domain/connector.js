@@ -36,6 +36,11 @@ function resultOf(reply) {
 export function createConnector({ db, host, log = () => {}, emit = null }) {
   const inFlight = new Set();
 
+  /** 来源、条目或运行记录有变化：广播给共享查询层做缓存失效，不携带敏感配置与凭据。 */
+  function changed(kind, extra = {}) {
+    if (typeof emit === "function") emit("connector.changed", { kind, ...extra });
+  }
+
   function call(action, args) {
     if (!host || typeof host.call !== "function") throw new Error("宿主版本过旧：缺少 host.call");
     return host.call(action, args || {}).then(resultOf);
@@ -109,6 +114,7 @@ export function createConnector({ db, host, log = () => {}, emit = null }) {
       if (String(error && error.message).includes("UNIQUE")) throw new Error("已有同名来源：" + name);
       throw error;
     }
+    changed("source-created", { sourceId: id });
     return { id, ok: true };
   }
 
@@ -146,6 +152,7 @@ export function createConnector({ db, host, log = () => {}, emit = null }) {
         id,
       );
     }
+    changed("source-updated", { sourceId: id });
     return { ok: true };
   }
 
@@ -154,6 +161,7 @@ export function createConnector({ db, host, log = () => {}, emit = null }) {
     const info = db.prepare("UPDATE connector_source SET deleted_at=?, updated_at=?, rev=rev+1 WHERE id=? AND deleted_at IS NULL").run(now(), now(), id);
     if (!info.changes) throw new Error("来源不存在：" + id);
     db.prepare("UPDATE connector_source_state SET next_run_at=0, updated_at=? WHERE source_id=?").run(now(), id);
+    changed("source-deleted", { sourceId: id });
     return { ok: true };
   }
 
@@ -167,6 +175,7 @@ export function createConnector({ db, host, log = () => {}, emit = null }) {
       if (!found) throw new Error("凭据不存在：" + secretId);
     }
     db.prepare("UPDATE connector_source_state SET secret_id=?, updated_at=? WHERE source_id=?").run(secretId, now(), id);
+    changed("source-updated", { sourceId: id });
     return { ok: true, secretId };
   }
 
@@ -175,6 +184,7 @@ export function createConnector({ db, host, log = () => {}, emit = null }) {
     sourceGet({ id });
     const enabled = args.enabled === false ? 0 : 1;
     db.prepare("UPDATE connector_source_state SET delivery_enabled=?, updated_at=? WHERE source_id=?").run(enabled, now(), id);
+    changed("source-updated", { sourceId: id });
     return { ok: true, deliveryEnabled: Boolean(enabled) };
   }
 
@@ -206,6 +216,7 @@ export function createConnector({ db, host, log = () => {}, emit = null }) {
       patch.error ? String(patch.error).slice(0, 500) : null,
       id,
     );
+    changed("run-finished", { runId: id, status: patch.status || "ok" });
   }
 
   function upsertItem(sourceId, item) {

@@ -1964,6 +1964,84 @@ var require_sections = __commonJS({
       var latestBreakdown = latest && latest.breakdown ? latest.breakdown : null;
       var deductionTotal = Number(data.deductionTotal) || 0;
       var sections = [];
+      sections.push(P.trendCard(Object.assign({
+        h,
+        React,
+        CH: ch,
+        lang: props.lang,
+        left,
+        strip: !!opts.seriesStrip,
+        title: "年度趋势",
+        note: "全部年份 · 三条线均按" + amountLabel,
+        series: SUM_SERIES,
+        rows: yearlyRows,
+        visible: st.yearVisible,
+        onToggle: toggleIn("yearVisible", SUM_SERIES),
+        hover: null,
+        onHover: null,
+        fmt: money,
+        label: function(row) {
+          return row.bucket + " 年";
+        },
+        tipTitle: function(row) {
+          return row.bucket + " 年 · " + amountLabel;
+        },
+        tipRows: function(row) {
+          return [
+            { key: "total", label: "合计", tone: "s1", value: row.total },
+            { key: "max", label: "单笔最高", tone: "s3", value: row.max },
+            { key: "avg", label: "单笔均值", tone: "s2", value: row.avg }
+          ];
+        },
+        tipNote: function(row) {
+          return "共 " + row.count + " 笔";
+        },
+        ariaLabel: "年度合计、单笔最高与单笔均值折线图",
+        emptyText: "还没有跨年度的工资记录",
+        allOffHint: "三条线都关掉了，点上方「合计 / 单笔最高 / 单笔均值」任意一个恢复显示",
+        footLeft: "每条线可点上方标签单独开关 · 鼠标移到某一年看合计、最高与均值",
+        footRight: "单位：元 · " + basisLabel,
+        height: 200
+      }, ctrl.hoverBind("year"))));
+      sections.push(P.trendCard(Object.assign({
+        h,
+        React,
+        CH: ch,
+        lang: props.lang,
+        left,
+        strip: !!opts.seriesStrip,
+        title: "季度趋势",
+        note: "最近 8 个有记录的季度",
+        series: SUM_SERIES,
+        rows: quarterRows,
+        visible: st.quarterVisible,
+        onToggle: toggleIn("quarterVisible", SUM_SERIES),
+        hover: null,
+        onHover: null,
+        fmt: money,
+        label: function(row) {
+          return quarterLabel(row.bucket);
+        },
+        tipTitle: function(row) {
+          return quarterLabel(row.bucket) + " · " + amountLabel;
+        },
+        tipRows: function(row) {
+          return [
+            { key: "total", label: "合计", tone: "s1", value: row.total },
+            { key: "max", label: "单笔最高", tone: "s3", value: row.max },
+            { key: "avg", label: "单笔均值", tone: "s2", value: row.avg }
+          ];
+        },
+        tipNote: function(row) {
+          return "共 " + row.count + " 笔";
+        },
+        ariaLabel: "季度合计、单笔最高与单笔均值折线图",
+        emptyText: "还没有带日期的工资记录",
+        allOffHint: "三条线都关掉了，点上方「合计 / 单笔最高 / 单笔均值」任意一个恢复显示",
+        footLeft: "季度按" + (basis === "income" ? "工资所属期" : "到账日期") + "归集 · 未来季度不画 0",
+        footRight: "单位：元 · " + amountLabel,
+        height: 200
+      }, ctrl.hoverBind("quarter"))));
       if (!hasYear) {
         sections.push(h("div", { key: "empty", className: "wbsal-card" }, h(SP.StatePanel, {
           h,
@@ -2141,85 +2219,6 @@ var require_sections = __commonJS({
         footRight: "单位：元 · " + amountLabel,
         height: 200
       }, ctrl.hoverBind("yoy"))));
-      sections.push(P.trendCard(Object.assign({
-        h,
-        React,
-        CH: ch,
-        lang: props.lang,
-        left,
-        strip: !!opts.seriesStrip,
-        title: "年度趋势",
-        note: "全部年份 · 三条线均按" + amountLabel,
-        series: SUM_SERIES,
-        rows: yearlyRows,
-        visible: st.yearVisible,
-        onToggle: toggleIn("yearVisible", SUM_SERIES),
-        hover: null,
-        onHover: null,
-        fmt: money,
-        label: function(row) {
-          return row.bucket + " 年";
-        },
-        tipTitle: function(row) {
-          return row.bucket + " 年 · " + amountLabel;
-        },
-        tipRows: function(row) {
-          return [
-            { key: "total", label: "合计", tone: "s1", value: row.total },
-            { key: "max", label: "单笔最高", tone: "s3", value: row.max },
-            { key: "avg", label: "单笔均值", tone: "s2", value: row.avg }
-          ];
-        },
-        tipNote: function(row) {
-          return "共 " + row.count + " 笔";
-        },
-        ariaLabel: "年度合计、单笔最高与单笔均值折线图",
-        emptyText: "还没有跨年度的工资记录",
-        allOffHint: "三条线都关掉了，点上方「合计 / 单笔最高 / 单笔均值」任意一个恢复显示",
-        footLeft: "每条线可点上方标签单独开关 · 鼠标移到某一年看合计、最高与均值",
-        footRight: "单位：元 · " + basisLabel,
-        height: 200
-      }, ctrl.hoverBind("year"))));
-      sections.push(P.trendCard(Object.assign({
-        h,
-        React,
-        CH: ch,
-        lang: props.lang,
-        left,
-        strip: !!opts.seriesStrip,
-        title: "季度趋势",
-        note: "最近 8 个有记录的季度",
-        series: SUM_SERIES,
-        rows: quarterRows,
-        visible: st.quarterVisible,
-        onToggle: toggleIn("quarterVisible", SUM_SERIES),
-        hover: null,
-        onHover: null,
-        fmt: money,
-        label: function(row) {
-          return quarterLabel(row.bucket);
-        },
-        tipTitle: function(row) {
-          return quarterLabel(row.bucket) + " · " + amountLabel;
-        },
-        tipRows: function(row) {
-          return [
-            { key: "total", label: "合计", tone: "s1", value: row.total },
-            { key: "max", label: "单笔最高", tone: "s3", value: row.max },
-            { key: "avg", label: "单笔均值", tone: "s2", value: row.avg }
-          ];
-        },
-        tipNote: function(row) {
-          return "共 " + row.count + " 笔";
-        },
-        ariaLabel: "季度合计、单笔最高与单笔均值折线图",
-        emptyText: "还没有带日期的工资记录",
-        allOffHint: "三条线都关掉了，点上方「合计 / 单笔最高 / 单笔均值」任意一个恢复显示",
-        footLeft: "季度按" + (basis === "income" ? "工资所属期" : "到账日期") + "归集 · 未来季度不画 0",
-        footRight: "单位：元 · " + amountLabel,
-        height: 200
-      }, ctrl.hoverBind("quarter"))));
-      
       sections.push(h(
         "div",
         { key: "dist", className: "wbsal-card wbsal-section" },

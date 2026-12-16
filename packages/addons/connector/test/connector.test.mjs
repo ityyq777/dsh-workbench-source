@@ -49,6 +49,31 @@ test("RSS 来源抓取、去重与投递", async () => {
   assert.equal(c.listSources({}).items[0].state.deliveryEnabled, true);
 });
 
+test("来源与运行变化广播 connector.changed，负载不泄漏配置和凭据", async () => {
+  const db = new DatabaseSync(":memory:");
+  ensureSchema(db);
+  const events = [];
+  const c = createConnector({ db, host, emit: (event, data) => events.push({ event, data }) });
+  globalThis.fetch = async () => ({
+    ok: true,
+    status: 200,
+    async text() {
+      return `<?xml version="1.0"?><rss><channel><item><title>Event</title><guid>ev-1</guid></item></channel></rss>`;
+    },
+  });
+  const { id } = c.sourceCreate({ name: "event-feed", driver: "rss", config: { url: "https://e.test/event.xml" }, scheduleSec: 900, secretId: "sec1" });
+  c.sourceUpdate({ id, enabled: false });
+  await c.sourceBind({ id, secretId: "sec1" });
+  c.sourceDelivery({ id, enabled: false });
+  await c.sourceRun({ id, force: true });
+  c.sourceDelete({ id });
+  const changed = events.filter((x) => x.event === "connector.changed").map((x) => x.data.kind);
+  assert.deepEqual(changed, ["source-created", "source-updated", "source-updated", "source-updated", "run-finished", "source-deleted"]);
+  const wire = JSON.stringify(events);
+  assert.ok(!wire.includes("tok-123") && !wire.includes("sec1"), "事件只带标识与状态，不带凭据引用或明文");
+  assert.ok(!wire.includes("https://e.test/event.xml"), "事件不带来源配置");
+});
+
 test("Webhook 入站校验 token、去重、投递", async () => {
   const { c } = make();
   const { id } = c.sourceCreate({ name: "hook", driver: "webhook", config: {} });
