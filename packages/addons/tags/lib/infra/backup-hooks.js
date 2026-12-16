@@ -3,7 +3,7 @@
  *
  * 列收敛保持旧实现语义：id/name 必填并 trim，时间戳缺省回退 updated_at。
  */
-import { MAPPING_TABLE, TAG_TABLE } from "../db/db.js";
+import { MAPPING_TABLE, TAG_TABLE, now } from "../db/db.js";
 import { ensureSourceRegistered } from "../domain/sources.js";
 import { integer, rowFrom, text } from "../../../lib/backend/backup-core.js";
 import { canonicalizeTagNames } from "./backup-names.js";
@@ -18,7 +18,7 @@ function tagValues(row) {
   if (!id) throw new Error("tag.id 为空");
   const name = text(row.name).trim();
   if (!name) throw new Error("tag.name 为空：" + id);
-  const updated = integer(row.updated_at, Date.now());
+  const updated = integer(row.updated_at, now());
   return [
     id,
     name,
@@ -37,7 +37,7 @@ function mappingValues(row) {
   const itemId = text(row.item_id).trim();
   const itemType = text(row.item_type).trim();
   if (!id || !tagId || !itemId || !itemType) throw new Error("tag_mapping 字段不完整：" + (id || "?"));
-  const updated = integer(row.updated_at, Date.now());
+  const updated = integer(row.updated_at, now());
   return [
     id,
     tagId,

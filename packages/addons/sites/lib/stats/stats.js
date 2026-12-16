@@ -2,6 +2,7 @@
 // 契约见 docs/specs/18-统计报表设计.md §6。
 import { parseLinks } from "../db/db.js";
 import { configValues } from "../infra/config.js";
+import { tagDomainAvailable } from "../../../lib/backend/tag-source.js";
 
 function pad(n) {
   return String(n).padStart(2, "0");
@@ -35,13 +36,6 @@ function round(n, digits) {
   const f = Math.pow(10, digits === undefined ? 1 : digits);
   return Math.round(n * f) / f;
 }
-function hasTable(db, name) {
-  return !!db.prepare("SELECT 1 AS x FROM sqlite_master WHERE type='table' AND name=?").get(name);
-}
-function hasTagDomain(db) {
-  return hasTable(db, "tag") && hasTable(db, "tag_mapping");
-}
-
 function resolveRange(db, args) {
   const today = startOfDay(new Date());
   let from;
@@ -129,12 +123,12 @@ function normalizeUrl(raw) {
   }
 }
 
-export function statsReport(db, args) {
+export function statsReport(db, args, api) {
   const input = args || {};
   const range = resolveRange(db, input);
   const top = Math.max(1, Math.min(20, Number(input.top) || 10));
   const warnings = [];
-  const tagsAvailable = hasTagDomain(db);
+  const tagsAvailable = tagDomainAvailable(api, db);
 
   const sites = db.prepare(
     "SELECT id,site_name,description,bindable,site_link,created_at,updated_at FROM site WHERE deleted_at IS NULL ORDER BY id ASC",

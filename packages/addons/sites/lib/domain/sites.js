@@ -7,6 +7,7 @@
 
 import { now, newId, idOf, tx, formatTime, parseLinks, encodeLinks, rowSite, nodeById, hasTagDomain, SITE_TABLE, NODE_MAPPING_TABLE } from "../db/db.js";
 import { statsReport, renderStats } from "../stats/stats.js";
+import { tagDomainAvailable } from "../../../lib/backend/tag-source.js";
 import { unbindSite } from "../infra/vault-link.js";
 import { configValues } from "../infra/config.js";
 import { replaceDirMappings, replaceTagMappings } from "./sites-mappings.js";
@@ -106,10 +107,7 @@ function tagRow(row) {
 }
 
 export function tagsOn(api, db) {
-  if (!hasTagDomain(db)) return false;
-  if (api && api.caps && typeof api.caps.has === "function") return api.caps.has("wb-addon-tags") === true;
-  // 旧宿主没有 caps 时退回表探测；客户端还会用 host.caps.has 再判一次。
-  return true;
+  return tagDomainAvailable(api, db);
 }
 
 function siteTagsOf(db, siteId, tagsAvailable) {
@@ -515,7 +513,7 @@ export function registerSiteActions(api) {
       },
     },
     examples: [{ range: "30d", top: 10 }],
-    execute: function (args) { return statsReport(db, args || {}); },
+    execute: function (args) { return statsReport(db, args || {}, api); },
     render: renderStats,
   });
 

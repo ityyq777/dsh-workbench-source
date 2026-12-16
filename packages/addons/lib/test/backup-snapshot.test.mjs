@@ -22,18 +22,24 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { DatabaseSync } from "node:sqlite";
 import { SCHEMA_SQL, createMetaHandle } from "../../../core/lib/index.js";
-import { bindMeta, createSchema as createTasksSchema } from "../../tasks/lib/db/db-core.js";
+import { bindClock as bindTasksClock, bindMeta, createSchema as createTasksSchema } from "../../tasks/lib/db/db-core.js";
 import { exportTasksData, importTasksData } from "../../tasks/lib/infra/backup.js";
-import { ensureSchema as ensureTagsSchema, TAG_TABLE_DDL } from "../../tags/lib/db/db.js";
+import { bindClock as bindTagsClock, ensureSchema as ensureTagsSchema, TAG_TABLE_DDL } from "../../tags/lib/db/db.js";
 import { exportTagsData, importTagsData } from "../../tags/lib/infra/backup.js";
-import { ensureSchema as ensureSitesSchema } from "../../sites/lib/db/db.js";
+import { bindClock as bindSitesClock, ensureSchema as ensureSitesSchema } from "../../sites/lib/db/db.js";
 import { exportSitesData, importSitesData } from "../../sites/lib/infra/backup.js";
-import { ensureSchema as ensureStorageSchema } from "../../storage/lib/db/db.js";
+import { bindClock as bindStorageClock, ensureSchema as ensureStorageSchema } from "../../storage/lib/db/db.js";
 import { exportStorageData, importStorageData } from "../../storage/lib/infra/backup.js";
 
 const FIXED_NOW = 1765000000000;
 const realNow = Date.now;
 Date.now = () => FIXED_NOW;
+// 备份行级映射改走各域注入的单调时钟；夹具把时钟同样钉在 FIXED_NOW，
+// 缺列时间戳才与迁移前基线（Date.now 恒返回同一值）一致。
+bindTasksClock(() => FIXED_NOW);
+bindSitesClock(() => FIXED_NOW);
+bindTagsClock(() => FIXED_NOW);
+bindStorageClock(() => FIXED_NOW);
 
 const here = dirname(fileURLToPath(import.meta.url));
 const goldenPath = join(here, "fixtures", "backup-snapshot.golden.json");

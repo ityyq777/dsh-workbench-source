@@ -1,6 +1,7 @@
 /** Storage owns its rows; tags owns tag and tag_mapping. */
 import { defineTable, ensureTable } from "../../../lib/backend/schema.js";
 import { createDbCore, tableExists as sharedTableExists, tx as sharedTx } from "../../../lib/backend/db-core.js";
+import { tagDomainAvailable } from "../../../lib/backend/tag-source.js";
 
 const core = createDbCore({ idKind: "uuidv7" });
 /** 宿主注入同步时钟；未注入时退回本地单调时钟。 */
@@ -40,8 +41,7 @@ export function ensureSchema(db) {
 /** 事务：顶层 BEGIN IMMEDIATE，已在事务里时退到 SAVEPOINT。 */
 export const tx = sharedTx;
 export function tagsOn(api) {
-  const has = !!(api && api.caps && typeof api.caps.has === "function" && api.caps.has("wb-addon-tags"));
-  return !!has && tableExists(api.db, "tag") && tableExists(api.db, "tag_mapping");
+  return tagDomainAvailable(api, api && api.db);
 }
 export function idsOf(value) {
   if (value === undefined) return [];

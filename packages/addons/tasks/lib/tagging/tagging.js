@@ -12,6 +12,7 @@
 import { idOf, now, newId, tableExists, metaGet, metaSet, tx } from "../db/db.js";
 import { TAG_SOURCE, TAG_SOURCE_OWNER, TAG_SOURCE_TITLE, ensureTagSource, withTagSource } from "./source.js";
 import { addTaskTagRow } from "./tag-mapping.js";
+import { tagDomainAvailable } from "../../../lib/backend/tag-source.js";
 
 // 行级写入骨架在 `lib/backend/tag-mapping.js`，本域差异声明在 `./tag-mapping.js`；这里只再导出。
 export { replaceTaskTags } from "./tag-mapping.js";
@@ -24,8 +25,7 @@ export const LEGACY_TYPE_TAGS = { "0": "工作", "1": "生活", "2": "学习", "
 const MIGRATION_KEY = "tags_from_types_v1";
 
 export function tagsAvailable(db, api) {
-  return !!api && !!api.caps && typeof api.caps.has === "function" && api.caps.has("wb-addon-tags") &&
-    tableExists(db, "tag_mapping") && tableExists(db, "tag");
+  return tagDomainAvailable(api, db);
 }
 
 export function normalizeTagIds(raw) {

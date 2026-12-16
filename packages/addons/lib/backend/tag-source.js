@@ -18,8 +18,23 @@
  *    `lib/test/tag-source.test.mjs` 用伪造来源覆盖。启动登记仍然不抛，避免插件加载被依赖缺失打断。
  */
 
+import { tableExists } from "./db-core.js";
+
 /** 缺标签域时的两种声明策略，导出给测试与文档引用。 */
 export var MISSING_POLICIES = ["skip", "throw"];
+
+/**
+ * 标签域当前是否真的可用，供 tasks / sites / storage 共用。
+ *
+ * 宿主提供了 `api.caps.has` 时以能力声明为准——插件被禁用或卸载后旧表可能还留着，
+ * 只看表会把「已经不可用」误判成可用；旧宿主没有 caps 时才退回表探测。
+ * 不论哪条路径，`tag` 与 `tag_mapping` 都必须存在，缺任一张都没有可读写的标签数据。
+ */
+export function tagDomainAvailable(api, db) {
+  if (!db || typeof tableExists !== "function") return false;
+  if (api && api.caps && typeof api.caps.has === "function" && api.caps.has("wb-addon-tags") !== true) return false;
+  return tableExists(db, "tag") && tableExists(db, "tag_mapping");
+}
 
 function coded(code, message) {
   return Object.assign(new Error(message), { code: code });

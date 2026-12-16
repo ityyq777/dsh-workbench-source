@@ -4,7 +4,7 @@
  * 通用骨架见 packages/addons/lib/backend/backup-core.js；本文件保留
  * 任务域特有的严格时间戳校验、迁移记录、旧类型标签与接取列告警。
  */
-import { metaGet, metaSetIfAbsent } from "../db/db.js";
+import { metaGet, metaSetIfAbsent, now } from "../db/db.js";
 import { LEGACY_TYPE_TAGS, addTaskTagByName, tagsAvailable } from "../tagging/tagging.js";
 import { identity, integer, rowFrom, text, textOrNull } from "../../../lib/backend/backup-core.js";
 
@@ -19,7 +19,7 @@ function taskValues(row) {
   if (!id) throw new Error("task.id 为空");
   const title = text(row.title);
   if (!title) throw new Error("task.title 为空：" + id);
-  const updated = integer(row.updated_at, Date.now());
+  const updated = integer(row.updated_at, now());
   return [
     id,
     title,
@@ -49,7 +49,7 @@ function taskValues(row) {
 function nodeValues(row) {
   const id = text(row && row.id).trim();
   if (!id) throw new Error("task_node.id 为空");
-  const updated = integer(row.updated_at, Date.now());
+  const updated = integer(row.updated_at, now());
   return [
     id,
     text(row.name, "未命名"),

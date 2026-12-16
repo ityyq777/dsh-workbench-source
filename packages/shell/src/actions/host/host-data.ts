@@ -8,7 +8,6 @@
  *
  * 配置页仍然只读写宿主本机 meta，与业务插件无关。
  */
-import { MAX_INTERVAL_MINUTES, MIN_INTERVAL_MINUTES } from "../../infra/sync/schedule.js";
 import {
   HOST_CONFIG_BY_ID,
   HOST_CONFIG_GROUPS,
@@ -22,7 +21,7 @@ import {
 } from "./host-config-items.js";
 import { declaredCatalog, mergeDiscovered, findCatalogTable, columnDecls, kindOf, maskRows, safeIdent, PLATFORM_TABLES } from "../data-catalog.js";
 
-import { activeScheme, atomic, loadStore, preferenceItems, preferenceValue, saveStore, schemeActions, syncPreferenceIds, writableScheme } from "../backup-schemes.js";
+import { activeScheme, atomic, loadStore, preferenceConfigSchemaProperties, preferenceItems, preferenceValue, saveStore, schemeActions, syncPreferenceIds, writableScheme } from "../backup-schemes.js";
 
 /**
  * 云端连接的读写桥：这几项的值在 cloud-config.json，不在本机 meta。宿主启动时注册一次，
@@ -532,12 +531,7 @@ export function createHostDataActions(db: any, ctx: HostDataContext = { domains:
               description: "要保存的配置项，键为配置 id、值为新值",
               properties: {
                 ...hostConfigSchemaProperties(),
-                "backup.exportFormat": { type: "string", enum: ["zip", "json", "csv", "txt"] },
-                "backup.moduleIds": { type: ["array", "null"], maxItems: 256, items: { type: "string", pattern: "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$" }, description: "null 动态全选，空数组不预选" },
-                "cloud.conflictLimit": { type: "integer", minimum: 1, maximum: 100 },
-                "cloud.syncOnStartup": { type: "boolean", description: "启动就绪后补跑一轮同步" },
-                "cloud.syncLoopEnabled": { type: "boolean", description: "是否按间隔循环同步" },
-                "cloud.syncIntervalMinutes": { type: "integer", minimum: MIN_INTERVAL_MINUTES, maximum: MAX_INTERVAL_MINUTES, description: "循环同步间隔（分钟）" },
+                ...preferenceConfigSchemaProperties(),
               },
               additionalProperties: false,
             },

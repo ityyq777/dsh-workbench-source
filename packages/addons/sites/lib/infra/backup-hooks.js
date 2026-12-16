@@ -1,7 +1,7 @@
 /**
  * 站点备份的列映射、标签来源门禁（域 hooks）。
  */
-import { NODE_MAPPING_TABLE, NODE_TABLE, SITE_TABLE, tableExists } from "../db/db.js";
+import { NODE_MAPPING_TABLE, NODE_TABLE, SITE_TABLE, now, tableExists } from "../db/db.js";
 import {
   TAG_SOURCE,
   TAG_SOURCE_OWNER,
@@ -23,7 +23,7 @@ const TAG_MAPPING_COLUMNS = ["id", "tag_id", "item_id", "item_type", "created_at
 function siteValues(row) {
   const id = text(row && row.id).trim();
   if (!id) throw new Error("site.id 为空");
-  const updated = integer(row.updated_at, Date.now());
+  const updated = integer(row.updated_at, now());
   const links = row.site_link === null || row.site_link === undefined ? null : String(row.site_link);
   return [
     id,
@@ -41,7 +41,7 @@ function siteValues(row) {
 function nodeValues(row) {
   const id = text(row && row.id).trim();
   if (!id) throw new Error("site_node.id 为空");
-  const updated = integer(row.updated_at, Date.now());
+  const updated = integer(row.updated_at, now());
   return [
     id,
     text(row.name, "未命名"),
@@ -62,7 +62,7 @@ function nodeMappingValues(row) {
   const siteId = text(row.site_id).trim();
   const nodeId = text(row.node_id).trim();
   if (!id || !siteId || !nodeId) throw new Error("site_node_mapping 字段不完整：" + (id || "?"));
-  const updated = integer(row.updated_at, Date.now());
+  const updated = integer(row.updated_at, now());
   return [
     id,
     siteId,
@@ -79,7 +79,7 @@ function tagMappingValues(row) {
   const tagId = text(row.tag_id).trim();
   const itemId = text(row.item_id).trim();
   if (!id || !tagId || !itemId) throw new Error("tag_mapping 字段不完整：" + (id || "?"));
-  const updated = integer(row.updated_at, Date.now());
+  const updated = integer(row.updated_at, now());
   return [
     id,
     tagId,
