@@ -251,6 +251,33 @@ export function ensureIndexes(db, table, indexes) {
   return executed;
 }
 
+/** 索引名按 SQL 标识符加双引号：旧库里的索引名不一定能通过 `ident` 的严格校验。 */
+function quoteIndex(name) {
+  return '"' + String(name).replace(/"/g, '""') + '"';
+}
+
+/**
+ * 清理某张表上的普通索引（`sqlite_` 前缀的自建索引除外）。
+ *
+ * 两处旧写法（枚举 `sqlite_master` 再逐个 `DROP INDEX IF EXISTS`）就是这一段，改表前的
+ * 「先摘索引再搬数据」与迁移里清索引都用它。表不存在或没有索引时返回 0，不抛错。
+ *
+ * @returns {number} 删掉的索引条数。
+ */
+export function dropIndexes(db, table) {
+  if (!db || typeof db.prepare !== "function") throw fail("dropIndexes 需要 node:sqlite DatabaseSync");
+  const name = ident(table, "表名");
+  const rows = db
+    .prepare("SELECT name FROM sqlite_master WHERE type='index' AND tbl_name=? AND name NOT LIKE 'sqlite_%'")
+    .all(name);
+  let dropped = 0;
+  for (const row of rows) {
+    db.exec("DROP INDEX IF EXISTS " + quoteIndex(row.name));
+    dropped += 1;
+  }
+  return dropped;
+}
+
 /**
  * 建表 → 补列 → 建索引 的完整入口。
  *

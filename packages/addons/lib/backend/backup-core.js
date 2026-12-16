@@ -1,10 +1,15 @@
 /**
  * 备份导入导出的共享骨架。
  *
- * 四个业务域（tasks / sites / tags / storage）的备份格式、列映射与特有校验由插件
- * 声明，这里只负责共同部分：表读取、版本与结构校验、行转换与重复 ID 检测、
- * 按 updated_at 的幂等 UPSERT（newest / skip / overwrite）、按本机表结构做列对齐、
- * 错误聚合与结果骨架。
+ * 各业务域的备份格式、列映射与特有校验由插件声明，这里只负责共同部分：表读取、
+ * 版本与结构校验、行转换与重复 ID 检测、按 updated_at 的幂等 UPSERT
+ * （newest / skip / overwrite）、按本机表结构做列对齐、错误聚合与结果骨架。
+ *
+ * 两类用法：
+ *  - mode="atomic"（tasks / storage）：整批转换后在一个事务里写，出错整批回滚；
+ *  - mode="rows"（sites / tags / calendar / contacts / salary / mail / danmaku / connector）：
+ *    逐行写入，单行失败只累加 failed。列结构与备份行一致时可以不写 convert，
+ *    由主键 upsert 原样落库（墓碑与 rev 都在行里，因此删除状态不会被复活）。
  *
  * 约定：
  *  - 本模块不 import 任何业务域；域差异全部经 spec.tables 的 hooks 接入；
@@ -247,6 +252,14 @@ export function exportBackup(api, spec) {
  * spec.success(ctx) 决定成功回执形状。
  * mode="atomic"（tasks/storage）：先整体转换，再在一个事务里写入，出错整批回滚；
  * mode="rows"（sites/tags）：逐行转换与写入，单行失败只累加 failed。
+ *
+ * 表级 hooks（都可省略）：
+ *  - convert(original, ctx)：备份行 → 待写行；省略时浅拷贝备份行原样落库；
+ *  - resolve(ctx, row)：改写非主键列（外键解析等）；
+ *  - locate(ctx, row)：按自然键认领本机已有行，通常只是把 row 的主键改成本机 id；
+ *  - preWrite(ctx, row, existing)：返回 "skip" 可丢弃这一行；
+ *  - afterRow(ctx, row, original)：本行写入成功后处理子表（内嵌行）；
+ *  - revFloor：本机 rev 更高时按本机值写，避免备份把 rev 拉回去。
  */
 export function importBackup(api, raw, options, spec) {
   const ctx = {
@@ -284,6 +297,11 @@ export function importBackup(api, raw, options, spec) {
     }
     if (spec.mode === "rows") {
       for (const table of spec.tables) applyRows(ctx, table);
+      try {
+        spec.afterWrite?.(ctx);
+      } catch (error) {
+        return spec.fail(ctx, messageOf(error), "write");
+      }
       return finish(ctx, spec);
     }
     let plans;
@@ -373,7 +391,7 @@ function planTable(ctx, table) {
     if (!original || typeof original !== "object" || Array.isArray(original)) {
       throw new Error(table.rowMessage || "非法备份行：" + table.table);
     }
-    const row = table.convert(original, ctx);
+    const row = table.convert ? table.convert(original, ctx) : Object.assign({}, original);
     const id = row[alignment.idColumn];
     if (seen) {
       if (seen.has(id)) throw new Error(table.duplicateMessage ? table.duplicateMessage(id) : "备份行 ID 重复：" + table.table + "/" + id);
@@ -395,14 +413,17 @@ function writePlan(ctx, plan) {
   const statements = new Map();
   for (const entry of rows) {
     const { row, original } = entry;
+    table.resolve?.(ctx, row);
+    // 自然键认领：备份行的主键与本机不同源时，locate 把它改写成本机那一行再走 LWW。
+    table.locate?.(ctx, row);
     const existing = select.get(row[plan.idColumn]);
-    table.resolve?.(ctx, row, existing);
     table.conflict?.(existing, row);
     if (table.preWrite && table.preWrite(ctx, row, existing) === "skip") {
       counts.skipped += 1;
       ctx.skipped += 1;
       continue;
     }
+    liftRev(table, existing, row);
     if (shouldSkip(ctx, table, existing, row)) {
       counts.skipped += 1;
       ctx.skipped += 1;
@@ -418,6 +439,7 @@ function writePlan(ctx, plan) {
     counts.imported += 1;
     ctx.imported += 1;
     ctx.changed.push({ table: table.table, row, original, existing, columns: aligned.columns });
+    table.afterRow?.(ctx, row, original);
   }
 }
 
@@ -444,30 +466,35 @@ function applyRows(ctx, table) {
       if (!original || typeof original !== "object" || Array.isArray(original)) {
         throw new Error(table.rowMessage || "非法备份行：" + table.table);
       }
-      const row = table.convert(original, ctx);
+      const row = table.convert ? table.convert(original, ctx) : Object.assign({}, original);
       const id = row[idColumn];
       if (seen) {
         if (seen.has(id)) throw new Error(table.duplicateMessage ? table.duplicateMessage(id) : "备份行 ID 重复：" + table.table + "/" + id);
         seen.add(id);
       }
       table.resolve?.(ctx, row);
-      const existing = select.get(id);
+      // 自然键认领：备份行的主键与本机不同源时，locate 把它改写成本机那一行再走 LWW。
+      table.locate?.(ctx, row);
+      const existing = select.get(row[idColumn]);
       table.conflict?.(existing, row);
       if (table.preWrite && table.preWrite(ctx, row, existing) === "skip") {
         ctx.skipped += 1;
         continue;
       }
+      liftRev(table, existing, row);
       if (shouldSkip(ctx, table, existing, row)) {
         ctx.skipped += 1;
         continue;
       }
       const aligned = alignRow(alignment, row, original);
       if (!aligned.ok) {
-        rejectRow(ctx, table, id, aligned.reason);
+        rejectRow(ctx, table, row[idColumn], aligned.reason);
         continue;
       }
       statementFor(statements, ctx.db, table.table, aligned.columns).run(...aligned.columns.map((column) => aligned.values[column]));
       ctx.imported += 1;
+      ctx.changed.push({ table: table.table, row, original, existing, columns: aligned.columns });
+      table.afterRow?.(ctx, row, original);
     } catch (error) {
       ctx.failed += 1;
       if (ctx.errors.length < 5) ctx.errors.push(messageOf(error));
@@ -481,6 +508,20 @@ function shouldSkip(ctx, table, existing, row) {
   if (ctx.policy === "skip") return true;
   if (table.skipIdentical && table.columns.every((column) => existing[column] === row[column])) return true;
   return ctx.policy === "newest" && Number(existing.updated_at) >= Number(row.updated_at);
+}
+
+/**
+ * rev 只进不退：本机 rev 更高时按本机值写。
+ *
+ * 备份里的 rev 是源设备当时的版本号；直接照写会把本机更高的 rev 拉回去，
+ * 跨设备合并时这一行就会被判成旧的。rev 是合并次序而非内容，抬高它不会丢数据。
+ */
+function liftRev(table, existing, row) {
+  if (!table.revFloor || !existing) return;
+  const local = Number(existing.rev);
+  const incoming = Number(row.rev);
+  if (!Number.isFinite(local) || !Number.isFinite(incoming) || local <= incoming) return;
+  row.rev = local;
 }
 
 /** 回执摘要：丢弃列、补齐列、拒绝行都要能在备份页看到，不能静默。 */
@@ -518,4 +559,3 @@ function finish(ctx, spec) {
   if (summary) receipt.message = receipt.message ? receipt.message + "；" + summary : summary;
   return receipt;
 }
-
