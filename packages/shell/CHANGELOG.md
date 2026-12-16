@@ -1,7 +1,20 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.46.3（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.46.4（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.46.4 — 2026-12-16
+
+- 资源导入不再要求用户手抄绝对路径：桌面端「导入资源」弹层改为「选择文件…」「选择目录…」两个按钮，
+  走 DSH 桌面壳 preload 暴露的 `__DSH_HOST_PATHS__.pathFor`（原生文件对话框 → 本机绝对路径）与
+  `__DSH_DIRECTORY_PICKER__.pick`（原生目录对话框，只回路径、不枚举目录内容）；一次可选多个来源，
+  选完按路径列出、可逐个移除，来源顺序即导入顺序。
+- 导入改为逐个来源顺序调 `resources.import`，汇总「新入库 / 失败」并在结果页按路径列出失败原因；
+  单个来源失败不再中断其余来源。顺带修掉「新入库 0 项」：内核只回单文件 `resourceId` 与目录
+  `files/failed`，不再读根本不存在的 `moved/copied`，按冲突策略跳过的另计「跳过 N 项」。
+- 「资源库设置」的「更改位置…」同样加「选择目录…」，与导入共用同一套目录对话框。
+- 浏览器窗口里没有这两个桥（拿不到本机路径），弹层退回手填绝对路径并说明原因。选择逻辑单独放在
+  `packages/shell/client/pages/resources/parts/source-picker.cjs`，弹层只做排版。
 
 ## 0.46.3 — 2026-12-15
 

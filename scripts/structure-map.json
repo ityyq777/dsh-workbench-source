@@ -908,7 +908,8 @@
         "pages/resources/openprefs.cjs": "pages/resources/openprefs.cjs",
         "pages/resources/openwith.cjs": "pages/resources/openwith.cjs",
         "pages/resources/sync.cjs": "pages/resources/sync.cjs",
-        "pages/resources/trash.cjs": "pages/resources/trash.cjs"
+        "pages/resources/trash.cjs": "pages/resources/trash.cjs",
+        "parts/source-picker.cjs": "parts/source-picker.cjs"
       }
     }
   },

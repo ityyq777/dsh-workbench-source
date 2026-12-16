@@ -4,6 +4,7 @@
 var React = require("react");
 var h = React.createElement;
 var D = require("./dialog.cjs");
+var Picker = require("../../parts/source-picker.cjs");
 var ConfigPane = require("../config/config-pane.cjs");
 var LOCALE = require("../../locale/locale.cjs");
 
@@ -23,50 +24,85 @@ function errorText(e) {
 
 function ImportDialog(props) {
   var api = props.api;
-  var sourceState = React.useState("");
-  var source = sourceState[0];
-  var setSource = sourceState[1];
+  var pickerState = React.useState([]);
+  var sources = pickerState[0];
+  var setSources = pickerState[1];
+  var typedState = React.useState("");
+  var typed = typedState[0];
+  var setTyped = typedState[1];
   var modeState = React.useState("copy");
   var mode = modeState[0];
   var setMode = modeState[1];
   var busyState = React.useState(false);
   var busy = busyState[0];
   var setBusy = busyState[1];
+  var progressState = React.useState(null);
+  var progress = progressState[0];
+  var setProgress = progressState[1];
   var errorState = React.useState(null);
   var error = errorState[0];
   var setError = errorState[1];
   var resultState = React.useState(null);
   var result = resultState[0];
   var setResult = resultState[1];
+  var desktop = Picker.hasHostPaths();
 
+  // 一次可以挑多个来源：按顺序逐个调 resources.import，再把计数合起来交给结果页。
+  // 单个来源失败不影响后面的，失败原因按路径记在结果里。
   function submit() {
-    if (!source.trim()) {
-      setError("请填写要纳管的绝对路径");
+    var list = sources.slice();
+    var manual = typed.trim();
+    if (manual) list.push({ path: manual, kind: "file" });
+    if (!list.length) {
+      setError(desktop ? "请先选择要导入的文件或目录" : "请填写要纳管的绝对路径");
       return;
     }
     setBusy(true);
     setError(null);
-    api
-      .call("resources.import", {
-        sourcePath: source.trim(),
-        mode: mode,
-        targetDirId: props.targetDirId || "0",
-        createDirs: true,
-      })
-      .then(function (r) {
-        setResult(r);
-        if (props.onDone) props.onDone(r);
-      })
-      .catch(function (e) {
-        setError(errorText(e));
-      })
-      .then(function () {
-        setBusy(false);
+    setProgress({ at: 0, total: list.length });
+    // 内核不回 moved/copied，只给单文件的 resourceId 与目录的 files/failed，按这两种形状计「新入库」。
+    var summary = { state: "done", ok: 0, skipped: 0, failed: 0, errors: [] };
+    var step = Promise.resolve();
+    list.forEach(function (item, index) {
+      step = step.then(function () {
+        return api
+          .call("resources.import", {
+            sourcePath: item.path,
+            mode: mode,
+            targetDirId: props.targetDirId || "0",
+            createDirs: true,
+          })
+          .then(function (r) {
+            summary.failed += Number((r && r.failed) || 0);
+            if (r && r.state === "skip") summary.skipped += 1;
+            else if (r && typeof r.files === "number")
+              summary.ok += Math.max(0, r.files - Number(r.failed || 0));
+            else if (r && r.resourceId) summary.ok += 1;
+            // 目录导入可能部分失败：内核把原因放在 error 里，逐条带给结果页。
+            if (r && r.error) summary.errors.push({ path: item.path, message: String(r.error) });
+          })
+          .catch(function (e) {
+            summary.failed += 1;
+            summary.errors.push({ path: item.path, message: errorText(e) });
+          })
+          .then(function () {
+            setProgress({ at: index + 1, total: list.length });
+          });
       });
+    });
+    step.then(function () {
+      if (summary.failed > 0) summary.state = "partial";
+      setProgress(null);
+      setResult(summary);
+      if (props.onDone) props.onDone(summary);
+      setBusy(false);
+    });
   }
 
   if (result) {
-    var count = result.moved || result.copied || 0;
+    var tally = "新入库 " + String(result.ok || 0) + " 项";
+    if (result.skipped) tally += "，跳过 " + String(result.skipped) + " 项";
+    tally += "，失败 " + String(result.failed || 0) + " 项。";
     return h(
       D.Modal,
       {
@@ -75,8 +111,21 @@ function ImportDialog(props) {
         footer: h("button", { type: "button", className: "wb-btn", onClick: props.onClose }, "知道了"),
       },
       result.state === "done" ? "导入完成。" : "导入结束，但有失败项。",
-      h("p", { className: "wbrs-quiet" }, "新入库 " + String(count) + " 项，失败 " + String(result.failed || 0) + " 项。"),
-      result.error ? h("p", { className: "wb-err" }, result.error) : null,
+      h("p", { className: "wbrs-quiet" }, tally),
+      result.errors && result.errors.length
+        ? h(
+            "ul",
+            { className: "wbrs-src-list" },
+            result.errors.map(function (item, index) {
+              return h(
+                "li",
+                { key: item.path + ":" + index, className: "wbrs-src-item" },
+                h("code", { className: "wbrs-src-path", title: item.path }, item.path),
+                h("span", { className: "wb-err" }, item.message),
+              );
+            }),
+          )
+        : null,
     );
   }
 
@@ -90,13 +139,26 @@ function ImportDialog(props) {
         React.Fragment,
         null,
         h("button", { type: "button", className: "wb-btn ghost", onClick: props.onClose, disabled: busy }, "取消"),
-        h("button", { type: "button", className: "wb-btn", onClick: submit, disabled: busy }, busy ? "导入中…" : "开始导入"),
+        h(
+          "button",
+          { type: "button", className: "wb-btn", onClick: submit, disabled: busy },
+          busy ? (progress && progress.total > 1 ? "导入中 " + progress.at + "/" + progress.total + "…" : "导入中…") : "开始导入",
+        ),
       ),
     },
     h(
       D.Field,
-      { label: "源路径", hint: "本机绝对路径，可以是文件或目录；目录会按原层级放进来" },
-      h(D.TextInput, { value: source, onChange: setSource, placeholder: "/Users/me/Downloads/photo.jpg", onEnter: submit }),
+      {
+        label: "要导入的文件或目录",
+        // 浏览器窗口里选择器自己会说明「拿不到本机路径」，这里不再重复一句灰字。
+        hint: desktop ? "点按钮会拉起系统自带的文件对话框；文件与目录可以分几次加，目录按原层级放进来。" : null,
+      },
+      h(Picker.SourcePicker, {
+        sources: sources,
+        disabled: busy,
+        onChange: setSources,
+        manual: h(D.TextInput, { value: typed, onChange: setTyped, placeholder: "/Users/me/Downloads/photo.jpg", onEnter: submit }),
+      }),
     ),
     h(
       D.Field,
@@ -438,6 +500,27 @@ function SettingsDialog(props) {
             h(
               "div",
               { className: "wbrs-inline" },
+              Picker.canPickDirectory()
+                ? h(
+                    "button",
+                    {
+                      type: "button",
+                      className: "wb-btn ghost",
+                      disabled: busy,
+                      onClick: function () {
+                        Picker.pickDirectoryPath()
+                          .then(function (pathText) {
+                            if (pathText) setNewPath(pathText);
+                          })
+                          .catch(function (e) {
+                            setError(errorText(e));
+                          });
+                      },
+                    },
+                    "选择目录…",
+                  )
+                : null,
+              h("span", { className: "wbrs-grow" }),
               h("button", { type: "button", className: "wb-btn ghost", disabled: busy, onClick: function () { setChanging(false); setNewPath(""); setError(null); } }, "取消更改"),
               h("button", { type: "button", className: "wb-btn", disabled: busy || !String(newPath || "").trim(), onClick: startRelocate }, busy ? "迁移中…" : "迁移到新位置"),
             ),

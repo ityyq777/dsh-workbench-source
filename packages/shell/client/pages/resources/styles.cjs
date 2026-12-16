@@ -119,6 +119,16 @@ var CSS = [
   ".wbrs-path code{font-size:12px;overflow-wrap:anywhere;min-width:0}",
   ".wbrs-quiet{font-size:12px;opacity:.55;line-height:1.6;margin:0}",
   ".wbrs-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px}",
+  // 导入来源：系统对话框选出来的路径清单
+  ".wbrs-src{display:flex;flex-direction:column;gap:8px;min-width:0}",
+  ".wbrs-src-input{display:none}",
+  ".wbrs-src-list{display:flex;flex-direction:column;gap:4px;margin:0;padding:0;list-style:none;max-height:168px;overflow:auto}",
+  ".wbrs-src-item{display:flex;align-items:center;gap:8px;padding:5px 8px;border:1px solid var(--wb-line);border-radius:8px;background:color-mix(in oklab,currentColor 3%,transparent);min-width:0}",
+  ".wbrs-src-kind{display:inline-flex;align-items:center;flex:none;height:18px;padding:0 7px;border:1px solid var(--wb-line);border-radius:999px;font-size:10.5px;opacity:.7}",
+  ".wbrs-src-path{flex:1 1 auto;min-width:0;padding:0;border:0;background:transparent;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px}",
+  ".wbrs-src-x{flex:none;padding:2px 5px;border:0;border-radius:6px;background:transparent;color:inherit;font-size:15px;line-height:1;cursor:pointer;opacity:.6}",
+  ".wbrs-src-x:hover{opacity:1;background:color-mix(in oklab,currentColor 8%,transparent)}",
+  ".wbrs-src-x:disabled{opacity:.25;cursor:default;background:transparent}",
   // 回收站页签：批次列表自己滚，页头给出批次/项数/占用汇总
   ".wbrs-trash-page{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}",
   ".wbrs-trash-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;opacity:.72;padding:0 2px}",
