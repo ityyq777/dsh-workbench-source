@@ -340,7 +340,7 @@ module.exports = function AccountForm(props) {
       "div",
       { className: "wbml-acct-head" },
       h("strong", null, editing ? t(lang, "编辑账户", "Edit account") : t(lang, "新增账户", "New account")),
-      h("button", { type: "button", className: "wbml-icon-btn", onClick: props.onCancel, title: t(lang, "关闭", "Close") }, "×"),
+      h("button", { type: "button", className: "wbml-icon-only", onClick: props.onCancel, title: t(lang, "关闭", "Close") }, "×"),
     ),
     h(require("./provider-chips.cjs"), { h: h, lang: lang, providers: providers, value: f.provider, onPick: onPick }),
     !f.accountSetId && editing

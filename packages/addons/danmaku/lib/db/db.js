@@ -39,6 +39,9 @@ const DANMAKU_TABLE = defineTable({
 /** 声明式表结构：建表、补列、索引都由此展开，供结构审计读取。 */
 export const SCHEMA_TABLES = [DANMAKU_TABLE];
 
+/** 备份导入按本机列名对齐：直接取表声明的列序，避免与 DDL 漂移。 */
+export const DANMAKU_COLUMNS = DANMAKU_TABLE.columns.map((c) => c.name);
+
 /** 兼容既有导出：由同一份声明生成（备份/同步脚本会直接 exec）。 */
 export const DANMAKU_DDL = [createTableSql(DANMAKU_TABLE)];
 export const DANMAKU_INDEX_DDL = DANMAKU_TABLE.indexes;

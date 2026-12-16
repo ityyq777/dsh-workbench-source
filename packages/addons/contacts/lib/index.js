@@ -11,15 +11,23 @@ const ADDON_VERSION = createRequire(import.meta.url)("../package.json").version;
 import { createContacts } from "./domain/contacts.js";
 import { registerContactActions } from "./domain/actions.js";
 import { bindHostConfig, configDecl } from "./infra/config.js";
+import { exportContactsData, importContactsData } from "./infra/backup.js";
 
 export const inject = ["workbench"];
 let engine = null;
+let domainApi = null;
+
+function requireApi() {
+  if (!domainApi) throw new Error("联系人模块尚未初始化");
+  return domainApi;
+}
 
 export function setup(api) {
   // 配置句柄先绑：引擎与 action 都在它之后创建，读到的一定是当前方案的生效值。
   bindHostConfig(api);
   if (typeof api.now === "function") bindClock(api.now);
   ensureSchema(api.db);
+  domainApi = api;
   engine = createContacts({ db: api.db, host: api, log: api.log });
   registerContactActions(api, engine);
   if (typeof api.registerSearchProvider === "function") {
@@ -75,11 +83,9 @@ export function apply(ctx) {
       notFor: ["不做 CardDAV 同步", "不做邮件发送"],
       notes: ["联系人、分组与多值字段会随云同步在多台设备间收敛；备份同样包含联系人与分组。", "vCard 导入、导出各有一条条数上限，可在工作台配置页调整（默认导入 500 条、导出 200 条）。"],
     },
-    exportData: () => ({ contacts: engine.list({ limit: 200 }).items, groups: engine.groups() }),
-    importData: (payload, _ctx, options) => {
-      // 逐行 UPSERT：同一份备份重复导入不产生第二份联系人（策略由宿主传入）。
-      return engine.importBackup(payload, options && options.policy);
-    },
+    // 逐行导入：同一份备份重复导入不产生第二份联系人（自然键兜底 + 策略在骨架里裁决）。
+    exportData: () => exportContactsData(requireApi()),
+    importData: (payload, _ctx, options) => importContactsData(requireApi(), payload, options, engine),
     setup,
   }), "contacts-domain");
 }

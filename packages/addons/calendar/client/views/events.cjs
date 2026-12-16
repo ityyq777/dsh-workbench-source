@@ -114,8 +114,8 @@ module.exports = function DesktopEvents(props) {
     title: lang === "en" ? "Calendar" : "日程",
     sub: F.fmtWeekRange(st.anchor, lang),
     children: [
-      h("button", { key: "cal", type: "button", className: "wbca-iconbtn", onClick: function () { panels.openCalendarPick(ctx); } }, h(I.Icon, { h: h, name: "calendar", size: 16 }), h("span", null, lang === "en" ? "Calendars" : "日历")),
-      h("button", { key: "add", type: "button", className: "wbca-iconbtn", "data-primary": "1", onClick: open ? function () { setOpen(false); } : begin }, h(I.Icon, { h: h, name: open ? "chevron-left" : "plus", size: 16 }), h("span", null, open ? (lang === "en" ? "Back" : "收起") : lang === "en" ? "New" : "新建")),
+      h("button", { key: "cal", type: "button", className: "wbca-icon-only", onClick: function () { panels.openCalendarPick(ctx); } }, h(I.Icon, { h: h, name: "calendar", size: 16 }), h("span", null, lang === "en" ? "Calendars" : "日历")),
+      h("button", { key: "add", type: "button", className: "wbca-icon-only", "data-primary": "1", onClick: open ? function () { setOpen(false); } : begin }, h(I.Icon, { h: h, name: open ? "chevron-left" : "plus", size: 16 }), h("span", null, open ? (lang === "en" ? "Back" : "收起") : lang === "en" ? "New" : "新建")),
     ],
   });
 

@@ -1,7 +1,12 @@
 # 连接器插件 CHANGELOG
 
-> 包名：`dsh-workbench-connector`；当前版本：0.4.3（以 `package.json` 为准）。
+> 包名：`dsh-workbench-connector`；当前版本：0.5.0（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.5.0 — 2026-12-16
+
+- 备份契约改 `schemaVersion: 2`（extras 保留 `formatVersion: 1`），`overwrite` 现在能真正更新既有来源行且不动 `connector_source_state.cursor`；此前存在即计 `skipped`。
+- 客户端共享层升到 v6：轻提示收口到 `packages/addons/lib/toast.cjs`（`showToast`/`useToast`/`Toast`，默认 3 秒、四种语气），按钮收口到 `packages/addons/lib/button.cjs#createButton`（`icon`/`iconOnly`/`size`/`aria-label`），本插件删掉自建的提示组件与图标按钮类名（统一成 `<前缀>-icon-only`）。
 
 ## 0.4.3 — 2026-12-15
 

@@ -242,19 +242,7 @@ var PAGE = [
   ".wbsal-table th.num,.wbsal-table td.num{text-align:right}",
   ".wbsal-table tbody tr:hover td{background:color-mix(in srgb,var(--wb-accent) 4%,transparent)}",
 
-  /* 空态 */
-  ".wbsal-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:180px;padding:44px 16px;border:1px dashed var(--wb-border);border-radius:12px;color:var(--wb-muted);font-size:12.5px;text-align:center}",
-  ".wbsal-empty strong{font-size:13px;font-weight:650;color:var(--wb-text,inherit)}",
-  ".wbsal-empty-actions{display:flex;gap:8px;justify-content:center;margin-top:2px}",
   ".wbsal-inline-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}",
-  /* 加载骨架：三行记录高度（44px），占位尺寸与真实行一致，切到数据时不跳。 */
-  ".wbsal-skeleton{display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-card)}",
-  ".wbsal-skeleton-row{height:44px;border-radius:8px;background:color-mix(in srgb,var(--wb-muted) 12%,transparent);animation:wbsal-pulse 1.4s ease-in-out infinite}",
-  "@keyframes wbsal-pulse{0%,100%{opacity:.55}50%{opacity:1}}",
-  "@media (prefers-reduced-motion:reduce){.wbsal-skeleton-row{animation:none}}",
-  /* 骨架保留一句给读屏的加载提示，但不上屏（不用 C.Empty 的「加载中…」文本块）。 */
-  ".wbsal-sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}",
-  ".wbsal-error{display:flex;flex-direction:column;align-items:flex-start;gap:8px}",
 
   /* 五险一金 */
   ".wbsal-social{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 14px}",
@@ -324,14 +312,11 @@ var PAGE = [
      间距、图表高度、点击区与弹窗铺满方式，不再改列数、主轴、折行或显隐。 */
   ".wbsal-shell-narrow .wbsal-section-head,.wbsal-shell-compact .wbsal-section-head{flex-wrap:wrap}",
   ".wbsal-shell-narrow .wbsal-detail-foot,.wbsal-shell-compact .wbsal-detail-foot{flex-direction:column;align-items:flex-start}",
-  ".wbsal-shell-narrow .wbsal-empty-actions,.wbsal-shell-compact .wbsal-empty-actions{flex-direction:column;align-items:stretch;width:100%;max-width:320px}",
   ".wbsal-shell-narrow .wbsal-chips,.wbsal-shell-compact .wbsal-chips{flex-wrap:wrap}",
   ".wbsal-shell-narrow .wbsal-comp-row,.wbsal-shell-compact .wbsal-comp-row{grid-template-columns:80px minmax(40px,1fr) 108px}",
   "@container wbsal (max-width:759px){"
     + ".wbsal-page{padding:0 0 calc(32px + var(--wb-safe-bottom,0px));gap:12px}"
     + ".wbsal-chart{height:170px}"
-    + ".wbsal-empty{padding:32px 16px;min-height:180px;justify-content:center}"
-    + ".wbsal-empty .wbsal-btn{min-height:44px;justify-content:center}"
     // 遮罩不再自己滚（第三层滚动），也不再吃水平内边距：18px×2 加上共享窄档
     // calc(100vw-16px) 的对话框，在 390 视口正好多出 20px，这是一期实测到的横向溢出。
     + ".wbsal-mask{padding:0;overflow:hidden;align-items:center}"
@@ -370,6 +355,8 @@ module.exports = BASE.concat(
   // 窄档整屏弹窗（overlay 的 sheet 模式）与筛选面板底部抽屉的共享样式，必须一并注入，
   // 否则「铺满整屏」只剩九成高度、抽屉抓手与安全区也丢失。
   [require("../../../lib/overlay.cjs").sheetStyles, require("../../../lib/sheet.cjs").styles, require("../../../lib/panel-host.cjs").styles],
+  // 列表内空/错误/骨架走共享空态件，样式随共享层一起注入。
+  require("../../../lib/state-panel.cjs").styles,
   // 窄屏 v2 的形态类（月份条/三数汇总/账单就地展开/快捷记账底条）与它们用到的共享件样式。
   require("./v2-styles.cjs"),
 ).join("\n");

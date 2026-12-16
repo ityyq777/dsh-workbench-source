@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 const { ensureSchema } = await import("../lib/db/db.js");
 const { createMail } = await import("../lib/domain/mail.js");
+const { exportMailData, importMailData } = await import("../lib/infra/backup.js");
 
 function make() {
   const db = new DatabaseSync(":memory:"); ensureSchema(db);
@@ -118,4 +119,33 @@ test("老库升级：补 html/content_id 列且不动既有正文缓存", () => 
   assert.equal(row.html, "");
   assert.equal(row.html_at, 0, "老缓存标记为未解析 HTML，供界面补拉一次");
   db.close();
+});
+
+test("备份只搬账户配置：墓碑随包走、密码引用不导出", () => {
+  const { db, m } = make();
+  const a = m.createAccount({ name: "主邮箱", email: "me@test", imapHost: "imap.test", smtpHost: "smtp.test", secretId: "sec1" });
+  m.deleteAccount(a.id);
+  const backup = exportMailData({ db });
+  assert.equal(backup.accounts.length, 1);
+  assert.equal(backup.accounts[0].secret_id, "");
+  assert.ok(Number(backup.accounts[0].deleted_at) > 0);
+
+  const fresh = new DatabaseSync(":memory:");
+  ensureSchema(fresh);
+  const report = importMailData({ db: fresh }, JSON.stringify(backup), { policy: "newest" });
+  assert.equal(report.failed, 0);
+  // 已删除的账户还原成删除态，不会在另一台机器上复活。
+  assert.equal(fresh.prepare("SELECT COUNT(*) AS n FROM mail_account WHERE deleted_at IS NULL").get().n, 0);
+});
+
+test("老备份（schemaVersion 3、camelCase 行）仍可导入", () => {
+  const { db, m } = make();
+  const legacy = {
+    schemaVersion: 3,
+    accounts: [{ id: "acc_old", name: "旧账户", email: "old@test", imapHost: "imap.old", imapPort: 993, smtpHost: "smtp.old", smtpPort: 465, enabled: true, createdAt: 1000, updatedAt: 2000 }],
+  };
+  const report = importMailData({ db }, JSON.stringify(legacy), { policy: "overwrite" });
+  assert.equal(report.failed, 0);
+  assert.equal(m.listAccounts().items.length, 1);
+  assert.equal(m.listAccounts().items[0].imapHost, "imap.old");
 });

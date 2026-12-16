@@ -40,7 +40,7 @@ module.exports = function GroupsNarrow(props) {
     h("div", { className: "wbct-shell wbct-narrow", "data-variant": "narrow" },
       h("div", { className: "wbct-bar" },
         h("div", { className: "wbct-bartitle" }, "分组"),
-        h("button", { type: "button", className: "wbct-ico", "aria-label": "新建分组", onClick: function () { openCreate(store); } }, h(require("../../ui/icons.cjs").Icon, { name: "plus", size: 18 }))),
+        h("button", { type: "button", className: "wbct-icon-only", "aria-label": "新建分组", onClick: function () { openCreate(store); } }, h(require("../../ui/icons.cjs").Icon, { name: "plus", size: 18 }))),
       h("div", { className: "wbct-scroll" }, body)));
 };
 

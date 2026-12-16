@@ -1,5 +1,5 @@
 "use strict";
-// 主平面零件：顶栏一行、卡片列表、屏底发送条、行内错误条与 toast。
+// 主平面零件：顶栏一行、卡片列表、屏底发送条、行内错误条。
 //
 // 四个壳只决定「这些零件怎么摆」，零件本身只认 store 与 variant 的两个事实
 // （列表密度、发送条是 fixed 还是 inline），不做任何宽度判断。
@@ -20,7 +20,7 @@ var DOT = { normal: "muted", accent: "accent", success: "ok", warn: "warn", dang
 function iconBtn(h, name, label, onClick, extra) {
   return h("button", Object.assign({
     type: "button",
-    className: "wbdm-ibtn",
+    className: "wbdm-icon-only",
     "aria-label": label,
     title: label,
     onClick: onClick,
@@ -300,7 +300,7 @@ function OfflineNotice(props) {
     h("button", {
       key: "x",
       type: "button",
-      className: "wbdm-ibtn sm",
+      className: "wbdm-icon-only sm",
       "aria-label": t.gotIt || "知道了",
       onClick: function () { hidden[1](true); },
     }, I.Icon({ name: "x", size: 14 })),
@@ -343,18 +343,6 @@ function SelectBar(props) {
   ])]);
 }
 
-/** 轻提示：抄写成功、样式已复制、删除完成都走这一条。 */
-function Toast(props) {
-  var h = props.h;
-  var toast = props.store.state.toast;
-  if (!toast || !toast.text) return null;
-  return h("div", {
-    className: "wbdm-toast",
-    "data-tone": toast.tone || "default",
-    role: "status",
-    "aria-live": "polite",
-  }, toast.text);
-}
 
 module.exports = {
   PAGE_SIZE: PAGE_SIZE,
@@ -365,5 +353,4 @@ module.exports = {
   SelectBar: SelectBar,
   ErrorBar: ErrorBar,
   OfflineNotice: OfflineNotice,
-  Toast: Toast,
 };

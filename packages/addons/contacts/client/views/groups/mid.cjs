@@ -36,7 +36,7 @@ module.exports = function GroupsMid(props) {
                 ? h("span", { className: "wbct-confirm-acts" },
                   h(C.Btn, { h: h, onClick: function () { store.askDelete(""); } }, "取消"),
                   h(C.Btn, { h: h, kind: "danger", onClick: function () { store.remove(g); } }, "确认删除"))
-                : h("button", { type: "button", className: "wbct-ico", "aria-label": "删除分组 " + g.name, onClick: function () { store.askDelete(g.id); } }, h(icons.Icon, { name: "trash-2", size: 16 })));
+                : h("button", { type: "button", className: "wbct-icon-only", "aria-label": "删除分组 " + g.name, onClick: function () { store.askDelete(g.id); } }, h(icons.Icon, { name: "trash-2", size: 16 })));
           }))),
         h("div", { className: "wbct-pane" },
           !active ? h("div", { className: "wbct-paneempty" }, "选一个分组查看成员") : null,

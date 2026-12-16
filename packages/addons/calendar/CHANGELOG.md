@@ -1,7 +1,12 @@
 # 日历插件 CHANGELOG
 
-> 包名：`dsh-workbench-calendar`；当前版本：0.3.3（以 `package.json` 为准）。
+> 包名：`dsh-workbench-calendar`；当前版本：0.4.0（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.4.0 — 2026-12-16
+
+- 备份/恢复下沉到 `calendar/lib/infra/backup.js`（`exportCalendarData`/`importCalendarData`），域引擎不再自带 `importBackup`；备份格式升到 2，导出不再只导 500 条，墓碑与 `rev` 随行搬运，导入按策略裁决（`newest`/`overwrite`/`skip`）。
+- 客户端共享层升到 v6：轻提示收口到 `packages/addons/lib/toast.cjs`（`showToast`/`useToast`/`Toast`，默认 3 秒、四种语气），按钮收口到 `packages/addons/lib/button.cjs#createButton`（`icon`/`iconOnly`/`size`/`aria-label`），本插件删掉自建的提示组件与图标按钮类名（统一成 `<前缀>-icon-only`）。
 
 ## 0.3.3 — 2026-12-15
 

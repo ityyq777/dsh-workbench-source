@@ -118,7 +118,7 @@ function EditorBody(props) {
             }),
             h("button", {
               type: "button",
-              className: "wbct-ico",
+              className: "wbct-icon-only",
               "aria-label": parts.L(lang, "remove") + " " + (index + 1),
               onClick: function () { removeField(index); },
             }, h(Icon, { name: "trash-2", size: 15 })));

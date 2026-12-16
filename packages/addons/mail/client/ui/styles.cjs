@@ -82,7 +82,7 @@ module.exports = require("../../../lib/client-base-styles.cjs")("wbml").concat(r
   ".wbml-attach-title{font-size:12px;color:var(--wb-muted)}",
   ".wbml-attach-list{display:flex;flex-wrap:wrap;gap:6px}",
   ".wbml-attach-item{font-size:12px;line-height:1.5;padding:2px 8px;border-radius:999px;background:var(--wb-surface);border:1px solid var(--wb-border);color:inherit;overflow-wrap:anywhere}",
-  ".wbml-icon-btn{border:0;background:transparent;color:var(--wb-muted);font-size:16px;cursor:pointer;padding:2px 6px}",
+  ".wbml-icon-only{border:0;background:transparent;color:var(--wb-muted);font-size:16px;cursor:pointer;padding:2px 6px}",
   /* 插槽贡献：渲染在任务详情里，不能假设外层有 .wbml-tools 的间距 */
   ".wbml-slot-back{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}",
   ".wbml-sync-status{margin:0 0 12px;padding:8px 10px;border:1px solid var(--wb-line);border-radius:8px;background:var(--wb-surface);color:var(--wb-muted);font-size:12px}",

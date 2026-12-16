@@ -12,6 +12,7 @@ var cardList = require("../../../../lib/card-list.cjs");
 var panelHost = require("../../../../lib/panel-host.cjs");
 var statePanel = require("../../../../lib/state-panel.cjs");
 var quickMenu = require("../../../../lib/quick-menu.cjs");
+var T = require("../../../../lib/toast.cjs");
 var parts = require("./parts.cjs");
 var panels = require("./panels.cjs");
 
@@ -58,14 +59,14 @@ function TopBar(props) {
   var lang = props.lang;
   var actions = props.actions || [];
   return h("header", { className: "wbct-bar" },
-    props.onBack ? h("button", { type: "button", className: "wbct-ico", "aria-label": L(lang, "back"), onClick: props.onBack }, h(Icon, { name: "arrow-left", size: 18 })) : null,
+    props.onBack ? h("button", { type: "button", className: "wbct-icon-only", "aria-label": L(lang, "back"), onClick: props.onBack }, h(Icon, { name: "arrow-left", size: 18 })) : null,
     props.title ? h("h2", null, props.title) : null,
     h("span", { className: "wbct-grow" }),
     actions.map(function (action) {
       return h("button", {
         key: action.key,
         type: "button",
-        className: "wbct-ico",
+        className: "wbct-icon-only",
         "aria-label": action.label,
         title: action.label,
         "aria-pressed": action.pressed ? "true" : undefined,
@@ -169,7 +170,7 @@ function DetailPane(props) {
   });
 }
 
-/** 面板层：PanelHost 包住底下的主平面，QuickMenu 与 toast 叠在最上。 */
+/** 面板层：PanelHost 包住底下的主平面，QuickMenu 与轻提示叠在最上。 */
 function Overlays(props) {
   var store = props.store;
   var lang = props.lang;
@@ -186,7 +187,7 @@ function Overlays(props) {
       onClose: store.closeMenu,
       items: menu.items || [],
     }) : null,
-    st.toast ? h("div", { className: "wbct-toast", role: "status" }, st.toast) : null);
+    h(T.Toast, {}));
 }
 
 module.exports = {

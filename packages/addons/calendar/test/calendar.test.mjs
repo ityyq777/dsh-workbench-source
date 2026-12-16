@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 const { ensureSchema } = await import("../lib/db/db.js");
 const { createCalendar } = await import("../lib/domain/calendar.js");
+const { exportCalendarData, importCalendarData } = await import("../lib/infra/backup.js");
 
 function make() {
   const db = new DatabaseSync(":memory:");
@@ -68,46 +69,58 @@ test("搜索标题/描述/地点", () => {
 });
 
 test("备份导入幂等：同一份备份导入两次不新增日历或事件", () => {
-  const { cal } = make();
+  const { db, cal } = make();
   const c = cal.createCalendar({ name: "工作" });
   cal.createEvent({ calendarId: c.id, title: "周会", startAt: 1000, endAt: 2000, attendees: [{ email: "a@b.test" }], reminders: [{ minutesBefore: 10 }] });
-  const payload = () => ({
-    calendars: cal.listCalendars().items,
-    events: cal.eventsBetween({ from: 0, to: 3000 }).items,
-  });
 
-  const first = cal.importBackup(payload(), "newest");
+  const backup = exportCalendarData({ db });
+  const first = importCalendarData({ db }, JSON.stringify(backup), { policy: "newest" }, cal);
   assert.equal(first.failed, 0);
   assert.equal(cal.listCalendars().items.length, 1);
   assert.equal(cal.eventsBetween({ from: 0, to: 3000 }).items.length, 1);
   // 参与人与提醒不能被重复追加。
-  assert.equal(cal.event(cal.eventsBetween({ from: 0, to: 3000 }).items[0].id).attendees.length, 1);
+  const eventId = cal.eventsBetween({ from: 0, to: 3000 }).items[0].id;
+  assert.equal(cal.event(eventId).attendees.length, 1);
+  assert.equal(cal.event(eventId).reminders.length, 1);
 
-  // 老备份没有 id 时按「标题 + 起止」兜底，同样不产生第二份。
-  const noIds = payload();
-  noIds.events = noIds.events.map(({ id, ...rest }) => rest);
-  noIds.calendars = noIds.calendars.map(({ id, ...rest }) => rest);
-  assert.equal(cal.importBackup(noIds, "overwrite").failed, 0);
+  // 老备份没有 id 时按「名字 / 标题 + 起止」兜底，同样不产生第二份。
+  const noIds = {
+    calendars: backup.calendars.map(({ id, ...rest }) => rest),
+    events: backup.events.map(({ id, ...rest }) => rest),
+  };
+  assert.equal(importCalendarData({ db }, JSON.stringify(noIds), { policy: "overwrite" }, cal).failed, 0);
   assert.equal(cal.listCalendars().items.length, 1);
   assert.equal(cal.eventsBetween({ from: 0, to: 3000 }).items.length, 1);
 
-  const third = cal.importBackup(noIds, "skip");
+  const third = importCalendarData({ db }, JSON.stringify(noIds), { policy: "skip" }, cal);
   assert.equal(third.skipped, 2); // 一份日历 + 一个事件
 });
 
+test("导出不受单页 500 条限制：520 个事件全部进入备份", () => {
+  const { db, cal } = make();
+  const c = cal.createCalendar({ name: "批量" });
+  for (let i = 0; i < 520; i += 1) {
+    cal.createEvent({ calendarId: c.id, title: "事件" + i, startAt: 1000000 + i * 1000, endAt: 1000500 + i * 1000 });
+  }
+  assert.ok(cal.eventsBetween({ from: 0, to: 2000000 }).total >= 500);
+  const backup = exportCalendarData({ db });
+  assert.equal(backup.events.length, 520);
+  assert.equal(backup.calendars.length, 1);
+});
+
 test("备份导入三档策略作用于事件", () => {
-  const { cal } = make();
+  const { db, cal } = make();
   const c = cal.createCalendar({ name: "工作" });
   const ev = cal.createEvent({ calendarId: c.id, title: "周会", startAt: 1000, endAt: 2000 });
   const newer = { ...ev, title: "备份新标题", updatedAt: ev.updatedAt + 5000 };
   const older = { ...ev, title: "备份旧标题", updatedAt: ev.updatedAt - 5000 };
 
-  cal.importBackup({ calendars: [], events: [newer] }, "skip");
+  importCalendarData({ db }, { calendars: [], events: [newer] }, { policy: "skip" }, cal);
   assert.equal(cal.event(ev.id).title, "周会");
-  cal.importBackup({ calendars: [], events: [older] }, "newest");
+  importCalendarData({ db }, { calendars: [], events: [older] }, { policy: "newest" }, cal);
   assert.equal(cal.event(ev.id).title, "周会");
-  cal.importBackup({ calendars: [], events: [newer] }, "newest");
+  importCalendarData({ db }, { calendars: [], events: [newer] }, { policy: "newest" }, cal);
   assert.equal(cal.event(ev.id).title, "备份新标题");
-  cal.importBackup({ calendars: [], events: [older] }, "overwrite");
+  importCalendarData({ db }, { calendars: [], events: [older] }, { policy: "overwrite" }, cal);
   assert.equal(cal.event(ev.id).title, "备份旧标题");
 });

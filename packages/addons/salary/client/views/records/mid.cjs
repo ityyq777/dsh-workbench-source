@@ -10,6 +10,8 @@ var parts = require("./parts.cjs");
 var frame = require("./frame.cjs");
 var drawers = require("./drawers.cjs");
 var icons = require("../../ui/icons.cjs");
+// 月份空态走共享空态件。
+var SP = require("../../../../lib/state-panel.cjs");
 
 module.exports = function RecordsMid(props) {
   var h = props.h;
@@ -49,7 +51,7 @@ module.exports = function RecordsMid(props) {
 
   var body;
   if (state.list.loading) body = parts.skeleton(h);
-  else if (state.list.error) body = parts.errorBlock(h, C, state.list.error, actions.loadList);
+  else if (state.list.error) body = parts.errorBlock(h, state.list.error, actions.loadList);
   else if (!ctrl.items.length) {
     body = parts.emptyBlock(h, C, icons, {
       hasFilter: ctrl.hasFilter,
@@ -57,9 +59,11 @@ module.exports = function RecordsMid(props) {
       onCreate: actions.openCreate,
     });
   } else if (!ctrl.monthItems.length) {
-    body = h("div", { className: "wbsal-v2-empty" },
-      h("b", null, F.monthLabel(ctrl.month) + "还没有记录"),
-      h("p", null, "用月份条换一个月，或点右上角记一笔。"));
+    body = h(SP.StatePanel, {
+      h: h, kind: "empty", inline: true,
+      title: F.monthLabel(ctrl.month) + "还没有记录",
+      description: "用月份条换一个月，或点右上角记一笔。",
+    });
   } else {
     body = parts.v2Table(h, C, F, {
       items: ctrl.monthItems,

@@ -127,8 +127,8 @@ module.exports = function NarrowCalendars(props) {
 
   var top = h("div", { className: "wbca-top" }, [
     h("div", { key: "t", className: "wbca-top-title" }, lang === "en" ? "Calendars" : "日历"),
-    h("button", { key: "r", type: "button", className: "wbca-iconbtn", "aria-label": lang === "en" ? "Refresh" : "刷新", onClick: refresh }, h(I.Icon, { h: h, name: "refresh-cw", size: 16 })),
-    h("button", { key: "add", type: "button", className: "wbca-iconbtn", "data-primary": "1", onClick: function () { openForm(ctx, null, refresh); } }, h(I.Icon, { h: h, name: "plus", size: 18 }), h("span", null, lang === "en" ? "New" : "新建")),
+    h("button", { key: "r", type: "button", className: "wbca-icon-only", "aria-label": lang === "en" ? "Refresh" : "刷新", onClick: refresh }, h(I.Icon, { h: h, name: "refresh-cw", size: 16 })),
+    h("button", { key: "add", type: "button", className: "wbca-icon-only", "data-primary": "1", onClick: function () { openForm(ctx, null, refresh); } }, h(I.Icon, { h: h, name: "plus", size: 18 }), h("span", null, lang === "en" ? "New" : "新建")),
   ]);
 
   var body;

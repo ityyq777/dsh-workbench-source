@@ -2,6 +2,8 @@
 var NF = require("../../../../lib/number-field.cjs");
 var SS = require("../../../../lib/scroll-strip.cjs");
 var SB = require("../../../../lib/sticky-bar.cjs");
+// 空/错误/骨架统一走共享空态件，本文件只给文案与动作。
+var SP = require("../../../../lib/state-panel.cjs");
 /**
  * 记录页的档位无关部件：按月分组表格、年度台账、工具条、顶栏、详情内容、空态与骨架。
  *
@@ -183,25 +185,27 @@ function detail(h, C, F, item, opts) {
 }
 
 function skeleton(h) {
-  return h("div", { className: "wbsal-skeleton", role: "status", "aria-busy": "true" },
-    [0, 1, 2].map(function (index) { return h("div", { key: index, className: "wbsal-skeleton-row" }); }),
-    h("span", { className: "wbsal-sr-only" }, "加载中…"));
+  return h(SP.StatePanel, { h: h, kind: "skeleton", inline: true, prefix: "wbsal" });
 }
 
-function errorBlock(h, C, error, onRetry) {
-  return h("div", { className: "wbsal-error" },
-    h(C.Notice, { h: h, kind: "error", text: error }),
-    h(C.Btn, { h: h, onClick: onRetry }, "重试"));
+function errorBlock(h, error, onRetry) {
+  return h(SP.StatePanel, {
+    h: h, kind: "error", inline: true,
+    title: "记录加载失败", description: String(error || ""),
+    onRetry: onRetry, retryLabel: "重试",
+  });
 }
 
 function emptyBlock(h, C, icons, opts) {
-  return h("div", { className: "wbsal-empty" },
-    h("div", null, opts.hasFilter ? "这个筛选条件下没有记录" : "还没有工资记录，先记一笔"),
-    h("div", { className: "wbsal-empty-actions" },
-      opts.hasFilter
-        ? h(C.Btn, { h: h, onClick: opts.onClear }, "清除筛选")
-        : null,
-      h(C.Btn, { h: h, kind: "primary", onClick: opts.onCreate }, icons.label("plus", "记账", { short: true }))));
+  var actions = [];
+  if (opts.hasFilter) actions.push(h(C.Btn, { h: h, key: "clear", onClick: opts.onClear }, "清除筛选"));
+  actions.push(h(C.Btn, { h: h, key: "create", kind: "primary", onClick: opts.onCreate }, icons.label("plus", "记账", { short: true })));
+  return h(SP.StatePanel, {
+    h: h, kind: "empty", inline: true,
+    title: opts.hasFilter ? "这个筛选条件下没有记录" : "还没有工资记录",
+    description: opts.hasFilter ? "换个条件或清除筛选再看看。" : "先记一笔，之后每个月都能对比。",
+    actions: actions,
+  });
 }
 
 

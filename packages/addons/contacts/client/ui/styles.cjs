@@ -20,9 +20,9 @@ var OWN = `
 .wbct-bar{display:flex;align-items:center;gap:8px;flex:none;min-height:52px;padding:8px 12px;border-bottom:1px solid var(--wb-line);background:var(--wb-card)}
 .wbct-bar h2{margin:0;font-size:16px;font-weight:650;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wbct-grow{flex:1 1 auto;min-width:0}
-.wbct-ico{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:40px;height:40px;padding:0;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--wb-text);cursor:pointer}
-.wbct-ico:hover,.wbct-ico:focus-visible{border-color:var(--wb-line);background:var(--wb-surface);outline:0}
-.wbct-ico[aria-pressed=true]{border-color:var(--wb-accent);color:var(--wb-accent)}
+.wbct-icon-only{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:40px;height:40px;padding:0;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--wb-text);cursor:pointer}
+.wbct-icon-only:hover,.wbct-icon-only:focus-visible{border-color:var(--wb-line);background:var(--wb-surface);outline:0}
+.wbct-icon-only[aria-pressed=true]{border-color:var(--wb-accent);color:var(--wb-accent)}
 .wbct-body{display:flex;flex:1 1 auto;min-height:0;flex-direction:column;overflow:hidden}
 .wbct-scroll{flex:1 1 auto;min-height:0;overflow:auto;padding:10px 12px 20px;overscroll-behavior:contain}
 .wbct-scroll[data-selecting=true]{padding-bottom:20px}
@@ -82,7 +82,7 @@ var OWN = `
 .wbct-editfields{display:flex;flex-direction:column;gap:8px}
 .wbct-editrow{display:grid;grid-template-columns:88px minmax(0,1fr) 40px;gap:6px;align-items:center}
 .wbct-editrow select,.wbct-editrow input{min-height:40px;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-surface);color:inherit;font:inherit;font-size:13px;padding:0 8px;min-width:0}
-.wbct-editrow .wbct-ico{height:40px;min-width:40px}
+.wbct-editrow .wbct-icon-only{height:40px;min-width:40px}
 .wbct-checkrow{display:flex;flex-wrap:wrap;gap:6px}
 .wbct-check{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;border:1px solid var(--wb-line);border-radius:999px;background:var(--wb-surface);font-size:13px;cursor:pointer}
 .wbct-check[data-on=true]{border-color:var(--wb-accent);color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 12%,var(--wb-surface))}
@@ -167,8 +167,6 @@ var OWN = `
 .wbct-groups-wide{display:grid;grid-template-columns:minmax(240px,0.9fr) minmax(0,1.1fr);gap:0;flex:1;min-height:0}
 .wbct-groups-wide>.wbct-pane+.wbct-pane{border-left:1px solid var(--wb-line)}
 
-/* ── 轻提示 ─────────────────────────────────────────────── */
-.wbct-toast{position:fixed;left:50%;bottom:calc(72px + var(--wb-safe-bottom,0px));z-index:1200;transform:translateX(-50%);max-width:calc(100% - 32px);padding:8px 14px;border:1px solid var(--wb-border);border-radius:999px;background:var(--wb-card);color:var(--wb-text);font-size:13px;box-shadow:0 6px 24px color-mix(in oklab,var(--wb-text) 18%,transparent)}
 `;
 
 module.exports = [].concat(

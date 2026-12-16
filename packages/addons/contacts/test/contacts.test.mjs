@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 const { ensureSchema } = await import("../lib/db/db.js");
 const { createContacts } = await import("../lib/domain/contacts.js");
+const { exportContactsData, importContactsData } = await import("../lib/infra/backup.js");
 
 function make() {
   const db = new DatabaseSync(":memory:");
@@ -58,38 +59,51 @@ test("非法导入被跳过", () => {
 });
 
 test("备份导入幂等：同一份备份导入两次不新增联系人或分组", () => {
-  const { c } = make();
+  const { db, c } = make();
   const g = c.createGroup({ name: "同事" });
   c.create({ name: "张三", org: "Acme", fields: [{ kind: "email", value: "z@a.test" }], groups: [g.id] });
-  const payload = () => ({ contacts: c.list({}).items, groups: c.groups() });
 
-  const first = c.importBackup(payload(), "newest");
+  const backup = exportContactsData({ db });
+  const first = importContactsData({ db }, JSON.stringify(backup), { policy: "newest" }, c);
   assert.equal(first.failed, 0);
   assert.equal(c.list({}).items.length, 1);
   assert.equal(c.groups().length, 1);
   assert.equal(c.list({}).items[0].groups.length, 1);
+  assert.equal(c.list({}).items[0].fields.length, 1);
 
   // 老备份没有 id：分组按同名、联系人按「姓名 + 单位」兜底。
-  const noIds = payload();
-  noIds.contacts = noIds.contacts.map((x) => ({ ...x, id: undefined }));
-  noIds.groups = noIds.groups.map((x) => ({ ...x, id: undefined }));
-  assert.equal(c.importBackup(noIds, "overwrite").failed, 0);
+  const noIds = {
+    contacts: backup.contacts.map(({ id, ...rest }) => rest),
+    groups: backup.groups.map(({ id, ...rest }) => rest),
+  };
+  assert.equal(importContactsData({ db }, JSON.stringify(noIds), { policy: "overwrite" }, c).failed, 0);
   assert.equal(c.list({}).items.length, 1);
   assert.equal(c.groups().length, 1);
+  assert.equal(c.list({}).items[0].groups.length, 1);
+});
+
+test("导出不受列表上限 200 条限制：统计页之外的 240 个联系人全部进入备份", () => {
+  const { db, c } = make();
+  for (let i = 0; i < 240; i += 1) c.create({ name: "联系人" + String(i).padStart(3, "0") });
+  // 列表本身仍分页：单页最多 200 条，240 个联系人一次列不全。
+  assert.equal(c.list({ pageSize: 200 }).items.length, 200);
+  assert.equal(c.list({ pageSize: 200 }).total, 240);
+  const backup = exportContactsData({ db });
+  assert.equal(backup.contacts.length, 240);
 });
 
 test("备份导入三档策略作用于联系人", () => {
-  const { c } = make();
+  const { db, c } = make();
   const ct = c.create({ name: "李四", fields: [{ kind: "email", value: "l@a.test" }] });
   const newer = { ...ct, title: "备份新头衔", updatedAt: ct.updatedAt + 5000 };
   const older = { ...ct, title: "备份旧头衔", updatedAt: ct.updatedAt - 5000 };
 
-  c.importBackup({ contacts: [newer], groups: [] }, "skip");
+  importContactsData({ db }, { contacts: [newer], groups: [] }, { policy: "skip" }, c);
   assert.equal(c.one(ct.id).title, "");
-  c.importBackup({ contacts: [older], groups: [] }, "newest");
+  importContactsData({ db }, { contacts: [older], groups: [] }, { policy: "newest" }, c);
   assert.equal(c.one(ct.id).title, "");
-  c.importBackup({ contacts: [newer], groups: [] }, "newest");
+  importContactsData({ db }, { contacts: [newer], groups: [] }, { policy: "newest" }, c);
   assert.equal(c.one(ct.id).title, "备份新头衔");
-  c.importBackup({ contacts: [older], groups: [] }, "overwrite");
+  importContactsData({ db }, { contacts: [older], groups: [] }, { policy: "overwrite" }, c);
   assert.equal(c.one(ct.id).title, "备份旧头衔");
 });

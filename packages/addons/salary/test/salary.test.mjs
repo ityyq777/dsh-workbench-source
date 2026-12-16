@@ -6,6 +6,7 @@ import { DatabaseSync } from "node:sqlite";
 import { bindClock, ensureSchema } from "../lib/db/db.js";
 import { createSalary } from "../lib/domain/salary.js";
 import { MONEY_FIELDS } from "../lib/domain/model.js";
+import { exportSalaryData, importSalaryData } from "../lib/infra/backup.js";
 
 function fresh() {
   bindClock(() => Date.UTC(2026, 10, 18, 1, 0, 0));
@@ -301,56 +302,93 @@ test("年度与季度聚合跟随归月口径：到账月与所属月分别归�
   assert.equal(income.distribution.reduce((n, d) => n + d.count, 0), 1);
 });
 
+/** 备份走 lib/infra/backup.js：导出读原始行（含墓碑与 rev），导入按策略与自然键落库。 */
+function freshPair() {
+  bindClock(() => Date.UTC(2026, 10, 18, 1, 0, 0));
+  const db = new DatabaseSync(":memory:");
+  ensureSchema(db);
+  return { db, sal: createSalary({ db, log: () => {} }) };
+}
+
+const liveCount = (db) => db.prepare("SELECT COUNT(*) AS n FROM salary_record WHERE deleted_at IS NULL").get().n;
+const backupOf = (db, records) => JSON.stringify({ records });
+
 test("备份导入幂等：同一份备份导入两次不新增行", () => {
-  const sal = fresh();
+  const { db, sal } = freshPair();
   sal.create({ payDate: "2026-09-15", grossPay: 9000, netPay: 7600, note: "9月" });
   sal.create({ payDate: "2026-10-15", grossPay: 9100, netPay: 7700, note: "10月" });
-  const backup = sal.dump();
-  assert.equal(backup.length, 2);
+  const backup = exportSalaryData({ db });
+  assert.equal(backup.records.length, 2);
 
-  const first = sal.importRecords(backup, "newest");
+  const first = importSalaryData({ db }, JSON.stringify(backup), { policy: "newest" });
   assert.deepEqual({ imported: first.imported, skipped: first.skipped, failed: first.failed }, { imported: 0, skipped: 2, failed: 0 });
-  assert.equal(sal.dump().length, 2);
+  assert.equal(liveCount(db), 2);
 
   // 备份行去掉 id（不同源的老备份）也应靠自然键命中，而不是再插一份。
-  const noIds = backup.map(({ id, ...rest }) => rest);
-  const second = sal.importRecords(noIds, "overwrite");
+  const noIds = backup.records.map(({ id, ...rest }) => rest);
+  const second = importSalaryData({ db }, backupOf(db, noIds), { policy: "overwrite" });
   assert.equal(second.imported, 2);
-  assert.equal(sal.dump().length, 2);
-  const third = sal.importRecords(noIds, "skip");
+  assert.equal(liveCount(db), 2);
+  const third = importSalaryData({ db }, backupOf(db, noIds), { policy: "skip" });
   assert.equal(third.skipped, 2);
-  assert.equal(sal.dump().length, 2);
+  assert.equal(liveCount(db), 2);
 });
 
 test("备份导入三档策略：skip 保留本地、overwrite 无条件覆盖、newest 只认更新的备份行", () => {
-  const sal = fresh();
+  const { db, sal } = freshPair();
   const { item } = sal.create({ payDate: "2026-11-15", grossPay: 8000, netPay: 6800, note: "本地原值" });
   const backupNew = { ...item, note: "备份新值", updatedAt: item.updatedAt + 5000 };
   const backupOld = { ...item, note: "备份旧值", updatedAt: item.updatedAt - 5000 };
 
   // skip：本地更新，备份行即使是新的也不覆盖。
-  assert.equal(sal.importRecords([backupNew], "skip").skipped, 1);
+  assert.equal(importSalaryData({ db }, backupOf(db, [backupNew]), { policy: "skip" }).skipped, 1);
   assert.equal(sal.get({ id: item.id }).item.note, "本地原值");
 
   // newest：备份更旧 → 跳过；备份更新 → 覆盖。
-  assert.equal(sal.importRecords([backupOld], "newest").skipped, 1);
+  assert.equal(importSalaryData({ db }, backupOf(db, [backupOld]), { policy: "newest" }).skipped, 1);
   assert.equal(sal.get({ id: item.id }).item.note, "本地原值");
-  assert.equal(sal.importRecords([backupNew], "newest").imported, 1);
+  assert.equal(importSalaryData({ db }, backupOf(db, [backupNew]), { policy: "newest" }).imported, 1);
   assert.equal(sal.get({ id: item.id }).item.note, "备份新值");
 
   // overwrite：备份更旧也照样覆盖。
-  assert.equal(sal.importRecords([backupOld], "overwrite").imported, 1);
+  assert.equal(importSalaryData({ db }, backupOf(db, [backupOld]), { policy: "overwrite" }).imported, 1);
   assert.equal(sal.get({ id: item.id }).item.note, "备份旧值");
   // 未识别的策略名回落 newest。
-  assert.equal(sal.importRecords([], "bogus").policy, "newest");
+  assert.equal(importSalaryData({ db }, backupOf(db, []), { policy: "bogus" }).policy, "newest");
 });
 
-test("备份导入不复活软删除的行", () => {
-  const sal = fresh();
+test("备份导入不复活软删除的行：墓碑随包搬运，旧备份按 newest 判旧跳过", () => {
+  const { db, sal } = freshPair();
   const { item } = sal.create({ payDate: "2026-12-15", grossPay: 8100, netPay: 6900 });
-  const backup = sal.dump();
+  const beforeDelete = exportSalaryData({ db });
   sal.remove({ id: item.id });
-  const report = sal.importRecords(backup, "overwrite");
-  assert.equal(report.skipped, 1);
+
+  // 删除后导出的包带墓碑：导入回去仍然是删除态，不会复活。
+  const afterDelete = exportSalaryData({ db });
+  assert.equal(afterDelete.records.length, 1);
+  assert.notEqual(afterDelete.records[0].deleted_at, null);
+  importSalaryData({ db }, JSON.stringify(afterDelete), { policy: "overwrite" });
   assert.equal(sal.list({}).total, 0);
+
+  // 删除前的旧包用 newest 导入：本地删除的 updated_at 更晚，判旧跳过。
+  assert.equal(importSalaryData({ db }, JSON.stringify(beforeDelete), { policy: "newest" }).skipped, 1);
+  assert.equal(sal.list({}).total, 0);
+});
+
+test("备份导入保留墓碑与 rev：删除态不回滚、rev 不被旧备份拉低", () => {
+  const { db, sal } = freshPair();
+  const { item } = sal.create({ payDate: "2026-08-15", grossPay: 7000, netPay: 6000, note: "8月" });
+  const backup = exportSalaryData({ db });
+  // 本机再改两次，rev 升到 3；备份里的 rev 仍是 1。
+  sal.update({ id: item.id, note: "8月改一" });
+  sal.update({ id: item.id, note: "8月改二" });
+  const revBefore = db.prepare("SELECT rev FROM salary_record WHERE id=?").get(item.id).rev;
+  assert.ok(revBefore > Number(backup.records[0].rev));
+
+  const report = importSalaryData({ db }, JSON.stringify(backup), { policy: "overwrite" });
+  assert.equal(report.imported, 1);
+  const now = db.prepare("SELECT rev, note FROM salary_record WHERE id=?").get(item.id);
+  // 内容按备份覆盖，但 rev 只进不退，跨设备合并不会把这一行判成旧的。
+  assert.equal(now.rev, revBefore);
+  assert.equal(now.note, "8月");
 });

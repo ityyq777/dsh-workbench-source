@@ -1,85 +1,65 @@
 "use strict";
-// 弹幕库的备份导入导出：只搬 danmaku 一张表，行内字段与库表同形（含墓碑），
-// 导入按 id 幂等 upsert，同一份备份重复导入不会多出一行。
+/**
+ * 弹幕库的备份导出/导入（薄声明）。
+ *
+ * 通用骨架在 packages/addons/lib/backend/backup-core.js；只搬 danmaku 一张表，
+ * 行内字段与库表同形（含墓碑与 rev）。播放节奏与桌面层开关属于本机配置，不进备份。
+ */
+import { assertBackupVersion, exportBackup, importBackup } from "../../lib/backend/backup-core.js";
+import { DANMAKU_COLUMNS } from "./db/db.js";
 
-const COLUMNS = [
-  "id", "body", "tone", "enabled", "card", "font_size", "speed", "opacity", "font_weight",
-  "font_family", "band", "prefix", "chance", "sort_order", "created_at", "updated_at", "deleted_at", "rev",
-];
+export const SCHEMA_VERSION = 1;
 
-export function exportDanmakuData(db) {
-  const rows = db.prepare("SELECT * FROM danmaku ORDER BY sort_order ASC, created_at ASC, id ASC").all();
-  return {
-    formatVersion: 1,
-    danmaku: rows.map((row) => {
-      const out = {};
-      for (const key of COLUMNS) out[key] = row[key] === undefined ? null : row[key];
-      return out;
-    }),
-    note: "只含弹幕库本体；播放节奏与桌面层开关属于本机配置，不进备份。",
-  };
+const DANMAKU_TABLE = "danmaku";
+
+/**
+ * 老备份只有 formatVersion、且行里可能没有 id。body 上有「未删除时唯一」的索引，
+ * 同一句话换了 id 再导入会被索引拦下，所以按 body 认领成本机已有行，交给策略裁决。
+ */
+function locateByBody(ctx, row) {
+  if (row.deleted_at !== null && row.deleted_at !== undefined) return;
+  const body = String(row.body == null ? "" : row.body);
+  const same = ctx.db.prepare("SELECT id FROM danmaku WHERE body=? AND deleted_at IS NULL").get(body);
+  if (same && String(same.id) !== String(row.id)) row.id = same.id;
 }
 
-export function importDanmakuData(db, raw, policy) {
-  let payload = raw;
-  if (typeof raw === "string") {
-    try {
-      payload = JSON.parse(raw);
-    } catch {
-      return { ok: false, imported: 0, failed: 0, skipped: 0, message: "备份内容不是合法 JSON" };
-    }
-  }
-  const rows = Array.isArray(payload && payload.danmaku) ? payload.danmaku : [];
-  const select = db.prepare("SELECT id, updated_at, deleted_at FROM danmaku WHERE id=?");
-  const selectBody = db.prepare("SELECT id FROM danmaku WHERE body=? AND deleted_at IS NULL");
-  const upsert = db.prepare(
-    "INSERT INTO danmaku (" + COLUMNS.join(",") + ") VALUES (" + COLUMNS.map(() => "?").join(",") + ") " +
-      "ON CONFLICT(id) DO UPDATE SET " + COLUMNS.filter((c) => c !== "id").map((c) => c + "=excluded." + c).join(", "),
-  );
-  let imported = 0;
-  let skipped = 0;
-  let failed = 0;
-  for (const row of rows) {
-    const id = String(row && row.id ? row.id : "").trim();
-    if (!id) {
-      failed += 1;
-      continue;
-    }
-    try {
-      const local = select.get(id);
-      if (local && policy === "skip") {
-        skipped += 1;
-        continue;
-      }
-      // 未删除的行按 updated_at 判新旧；墓碑（deleted_at 非空）只做落库，不做「更新」判断。
-      if (local && policy === "newest" && row.deleted_at === null) {
-        const localTs = Number(local.updated_at) || 0;
-        const remoteTs = Number(row.updated_at) || 0;
-        if (local.deleted_at === null && localTs > remoteTs) {
-          skipped += 1;
-          continue;
-        }
-      }
-      // body 上有「未删除时唯一」的索引：同一句话换了 id 再导入会被索引拦下，
-      // 按同一行处理（跳过），避免整包因为一条重复内容失败。
-      if (!local && row.deleted_at === null) {
-        const same = selectBody.get(String(row.body || ""));
-        if (same && String(same.id) !== id) {
-          skipped += 1;
-          continue;
-        }
-      }
-      upsert.run(...COLUMNS.map((key) => (row[key] === undefined ? null : row[key])));
-      imported += 1;
-    } catch (error) {
-      failed += 1;
-    }
-  }
-  return {
-    ok: failed === 0,
-    imported,
-    failed,
-    skipped,
-    message: "导入弹幕 " + imported + " 条" + (skipped ? "，跳过 " + skipped + " 条" : "") + (failed ? "，失败 " + failed + " 条" : ""),
-  };
+const spec = {
+  schemaVersion: SCHEMA_VERSION,
+  mode: "rows",
+  parse: (raw) => (raw && typeof raw === "object" ? raw : JSON.parse(String(raw))),
+  validate(ctx) {
+    const data = ctx.data;
+    if (!data || !Array.isArray(data.danmaku)) throw new Error("弹幕备份结构不完整");
+    const version = data.schemaVersion === undefined ? data.formatVersion : data.schemaVersion;
+    if (version !== undefined) assertBackupVersion(version, { min: 1, max: SCHEMA_VERSION, label: "弹幕" });
+  },
+  tables: [{ table: DANMAKU_TABLE, key: "danmaku", columns: DANMAKU_COLUMNS, revFloor: true, locate: locateByBody }],
+  fail(ctx, message) {
+    return { ok: false, imported: 0, skipped: 0, failed: 0, policy: ctx.policy, message };
+  },
+  success(ctx) {
+    return {
+      ok: ctx.failed === 0,
+      imported: ctx.imported,
+      skipped: ctx.skipped,
+      failed: ctx.failed,
+      policy: ctx.policy,
+      message:
+        "导入弹幕 " + ctx.imported + " 条" +
+        (ctx.skipped ? "，跳过 " + ctx.skipped + " 条" : "") +
+        (ctx.failed ? "，失败 " + ctx.failed + " 条" : ""),
+    };
+  },
+};
+
+export function exportDanmakuData(db) {
+  return exportBackup({ db }, {
+    schemaVersion: SCHEMA_VERSION,
+    extras: () => ({ formatVersion: 1, note: "只含弹幕库本体；播放节奏与桌面层开关属于本机配置，不进备份。" }),
+    tables: [{ table: DANMAKU_TABLE, key: "danmaku", orderBy: "sort_order ASC,created_at ASC,id ASC" }],
+  });
+}
+
+export function importDanmakuData(db, raw, options) {
+  return importBackup({ db }, raw, options, spec);
 }

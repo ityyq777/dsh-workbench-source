@@ -1,5 +1,5 @@
 "use strict";
-// 四个壳共用的屏：样式注入、面板栈、长按菜单、toast，以及「零件怎么摆」的那几个构造函数。
+// 四个壳共用的屏：样式注入、面板栈、长按菜单、轻提示，以及「零件怎么摆」的那几个构造函数。
 //
 // 壳内只认 `props.variant` 这一个结构事实：它决定密度（D2/D3）、预览是否可折叠、
 // 发送条是 fixed 还是 inline。没有任何宽度判断，也不自量容器。
@@ -11,6 +11,7 @@ var panelHost = require("../../../lib/panel-host.cjs");
 var quickMenu = require("../../../lib/quick-menu.cjs");
 var SW = require("../../../lib/switch.cjs");
 var SB = require("../../../lib/sticky-bar.cjs");
+var T = require("../../../lib/toast.cjs");
 
 var copy = require("../ui/copy.cjs");
 var I = require("../ui/icons.cjs");
@@ -165,7 +166,8 @@ function LibraryScreen(props) {
       return h(parts.OfflineNotice, { h: h, React: React, t: t, store: store });
     },
     toast: function () {
-      return h(parts.Toast, { h: h, store: store });
+      // 读屏可播报的底部轻提示，状态在共享 toast 里，不占本壳的 store。
+      return h(T.Toast, {});
     },
   };
 

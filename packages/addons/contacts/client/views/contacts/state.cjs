@@ -7,6 +7,8 @@
  */
 var C = require("../../ui/common.cjs");
 var panelHost = require("../../../../lib/panel-host.cjs");
+// 轻提示统一走共享 toast：本页不再自己维护一条永不过期的提示。
+var T = require("../../../../lib/toast.cjs");
 
 var CACHE = typeof WeakMap === "function" ? new WeakMap() : null;
 var FALLBACK = { store: null };
@@ -21,7 +23,6 @@ function emptyState(api) {
     ensured: false,
     error: "",
     errorKind: "error",
-    toast: "",
     q: "",
     groupId: "",
     activeId: "",
@@ -75,8 +76,8 @@ function createStore(api) {
   function call(action, args) {
     return C.call(api, action, args || {});
   }
-  function toast(text) {
-    set({ toast: text || "" });
+  function toast(text, kind) {
+    T.showToast(text, kind);
   }
   function errorKind(message) {
     return /锁定|权限|403|forbidden/i.test(String(message || "")) ? "locked" : "error";
@@ -293,7 +294,7 @@ function createStore(api) {
     removePicked: removePicked,
     addGroupToPicked: addGroupToPicked,
     toast: toast,
-    clearToast: function () { state.toast = ""; emit(); },
+    clearToast: function () { T.clearToast(); },
     setScrollTop: function (top) { state.scrollTop = Number(top) || 0; },
   };
   return store;

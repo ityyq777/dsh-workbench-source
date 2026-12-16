@@ -11,15 +11,23 @@ const ADDON_VERSION = createRequire(import.meta.url)("../package.json").version;
 import { createCalendar } from "./domain/calendar.js";
 import { registerCalendarActions } from "./domain/actions.js";
 import { bindHostConfig, configDecl } from "./infra/config.js";
+import { exportCalendarData, importCalendarData } from "./infra/backup.js";
 
 export const inject = ["workbench"];
 let engine = null;
+let domainApi = null;
+
+function requireApi() {
+  if (!domainApi) throw new Error("日历模块尚未初始化");
+  return domainApi;
+}
 
 export function setup(api) {
   // 配置句柄先绑：引擎与 action 都在它之后创建，读到的一定是当前方案的生效值。
   bindHostConfig(api);
   if (typeof api.now === "function") bindClock(api.now);
   ensureSchema(api.db);
+  domainApi = api;
   engine = createCalendar({ db: api.db, host: api, log: api.log });
   registerCalendarActions(api, engine);
   if (typeof api.registerSearchProvider === "function") {
@@ -74,11 +82,9 @@ export function apply(ctx) {
       notFor: ["不做 CalDAV 同步", "不展开 RRULE"],
       notes: ["日历、事件与参与人会随云同步在多台设备间收敛；备份同样包含日历与事件。", "提醒通过 message.send 发送，不新建通知通道。"],
     },
-    exportData: () => ({ calendars: engine.listCalendars().items, events: engine.eventsBetween({ from: 0, to: Number.MAX_SAFE_INTEGER, pageSize: 500 }).items }),
-    importData: (payload, _ctx, options) => {
-      // 逐行 UPSERT：同一份备份重复导入不产生第二份日历/事件（策略由宿主传入）。
-      return engine.importBackup(payload, options && options.policy);
-    },
+    // 逐行导入：同一份备份重复导入不产生第二份日历/事件（自然键兜底 + 策略在骨架里裁决）。
+    exportData: () => exportCalendarData(requireApi()),
+    importData: (payload, _ctx, options) => importCalendarData(requireApi(), payload, options, engine),
     setup,
   }), "calendar-domain");
 }

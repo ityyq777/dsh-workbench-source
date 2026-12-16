@@ -13,14 +13,22 @@ import { registerMailActions } from "./domain/actions.js";
 import { createAutoSync, registerAutoSyncActions } from "./domain/auto-sync.js";
 import { bindHostConfig, configDecl, configValues, onConfigChange } from "./infra/config.js";
 import { setFetchDebug } from "./infra/parts.js";
+import { exportMailData, importMailData } from "./infra/backup.js";
 
 export const inject = ["workbench"];
 let engine = null;
 let autoSync = null;
+let domainApi = null;
+
+function requireApi() {
+  if (!domainApi) throw new Error("邮件模块尚未初始化");
+  return domainApi;
+}
 
 export function setup(api) {
   if (typeof api.now === "function") bindClock(api.now);
   ensureSchema(api.db);
+  domainApi = api;
   // 配置读取改用宿主统一配置中心：先接住句柄与变更通知，后面的 action 与后台才读得到值。
   bindHostConfig(api);
   engine = createMail({ db: api.db, host: api, log: api.log });
@@ -116,38 +124,8 @@ export function apply(ctx) {
     },
     // 只导出账户：文件夹与信头是缓存（tables 里已标 ephemeral），旧的 messages/mailboxes 段
     // 不再写入备份包，导入侧按 dropKeys 忽略。
-    exportData: () => ({
-      schemaVersion: 3,
-      accounts: engine.listAccounts().items,
-    }),
-    importData: (payload, _ctx, options) => {
-      const d = payload && typeof payload === "object" ? payload : {};
-      const policy = ["newest", "skip", "overwrite"].includes(options && options.policy) ? options.policy : "newest";
-      const report = { ok: true, imported: 0, skipped: 0, failed: 0, policy };
-      const localAccounts = engine.listAccounts().items;
-      for (const a of Array.isArray(d.accounts) ? d.accounts : []) {
-        // 账户按邮箱地址判重：同一份备份导入两次不应再建第二个账户。
-        try {
-          const email = String((a && a.email) || "").trim().toLowerCase();
-          const local = email ? localAccounts.find((row) => String(row.email || "").trim().toLowerCase() === email) : null;
-          if (local) {
-            const newer = Number(a.updatedAt) > Number(local.updatedAt);
-            if (policy === "skip" || (policy === "newest" && !newer)) { report.skipped += 1; continue; }
-            engine.updateAccount({ ...a, id: local.id });
-            report.imported += 1;
-            continue;
-          }
-          engine.createAccount(a);
-          report.imported += 1;
-        } catch {
-          report.failed += 1;
-        }
-      }
-      // 旧备份里的 configSchemes 不再落本插件：方案已归宿主 host_config_scheme，
-      // 由宿主自己的备份清单搬运，这里忽略即可。
-      report.ok = report.failed === 0;
-      return report;
-    },
+    exportData: () => exportMailData(requireApi()),
+    importData: (payload, _ctx, options) => importMailData(requireApi(), payload, options),
     setup,
   }), "mail-domain");
 }

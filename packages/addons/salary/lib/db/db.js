@@ -41,6 +41,8 @@ const SALARY_TABLE = defineTable({
 
 /** 声明式表结构：建表、补列、索引都由此展开，供结构审计读取。 */
 export const SCHEMA_TABLES = [SALARY_TABLE];
+/** 备份导入按本机列名对齐：直接取表声明的列序，避免与 DDL 漂移。 */
+export const SALARY_COLUMNS = SALARY_TABLE.columns.map((c) => c.name);
 
 export function ensureSchema(db) {
   for (const table of SCHEMA_TABLES) ensureTable(db, table);

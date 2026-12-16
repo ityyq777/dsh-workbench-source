@@ -56,7 +56,7 @@ module.exports = function ImportNarrow(props) {
   }
   return h("div", { className: "wbct-shell wbct-narrow", "data-variant": "narrow" },
     h("div", { className: "wbct-bar" },
-      st.step !== "pick" ? h("button", { type: "button", className: "wbct-ico", "aria-label": "返回", onClick: back }, h(icons.Icon, { name: "arrow-left", size: 18 })) : null,
+      st.step !== "pick" ? h("button", { type: "button", className: "wbct-icon-only", "aria-label": "返回", onClick: back }, h(icons.Icon, { name: "arrow-left", size: 18 })) : null,
       h("div", { className: "wbct-bartitle" }, "导入导出")),
     h("div", { className: "wbct-scroll" }, body));
 };

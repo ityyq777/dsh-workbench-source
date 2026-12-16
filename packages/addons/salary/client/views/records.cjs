@@ -30,7 +30,7 @@ module.exports = function RecordsWide(props) {
 
   var body;
   if (state.list.loading) body = parts.skeleton(h);
-  else if (state.list.error) body = parts.errorBlock(h, C, state.list.error, actions.loadList);
+  else if (state.list.error) body = parts.errorBlock(h, state.list.error, actions.loadList);
   else if (!ctrl.items.length) {
     body = parts.emptyBlock(h, C, icons, {
       hasFilter: ctrl.hasFilter,

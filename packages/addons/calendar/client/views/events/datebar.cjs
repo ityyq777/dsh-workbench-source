@@ -80,7 +80,7 @@ function DateBar(props) {
         {
           key: "prev",
           type: "button",
-          className: "wbca-iconbtn",
+          className: "wbca-icon-only",
           "aria-label": lang === "en" ? "Previous week" : "上一周",
           onClick: function () {
             props.onStep(-1);
@@ -98,7 +98,7 @@ function DateBar(props) {
         {
           key: "next",
           type: "button",
-          className: "wbca-iconbtn",
+          className: "wbca-icon-only",
           "aria-label": lang === "en" ? "Next week" : "下一周",
           onClick: function () {
             props.onStep(1);
@@ -129,7 +129,7 @@ function MonthBar(props) {
         {
           key: "prev",
           type: "button",
-          className: "wbca-iconbtn",
+          className: "wbca-icon-only",
           "aria-label": lang === "en" ? "Previous month" : "上一月",
           onClick: function () {
             props.onStep(-1);
@@ -143,7 +143,7 @@ function MonthBar(props) {
         {
           key: "next",
           type: "button",
-          className: "wbca-iconbtn",
+          className: "wbca-icon-only",
           "aria-label": lang === "en" ? "Next month" : "下一月",
           onClick: function () {
             props.onStep(1);

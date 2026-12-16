@@ -5,6 +5,7 @@
  * 版本历史见 CHANGELOG.md。
  */
 import { ensureSchema, bindClock } from "./db/db.js";
+import { exportConnectorData, importConnectorData } from "./infra/backup.js";
 import { createRequire } from "node:module";
 
 // 版本号只认 package.json：首页插件卡读的就是这里注册的 version。
@@ -25,6 +26,12 @@ export function apply(ctx) {
 export function createDomain(host) {
   let connector = null;
   let schemas = [];
+  let domainApi = null;
+
+  function requireApi() {
+    if (!domainApi) throw new Error("连接器模块尚未初始化");
+    return domainApi;
+  }
 
   return {
     id: "wb-addon-connector",
@@ -89,6 +96,7 @@ export function createDomain(host) {
       notes: ["只有来源定义参与云同步；新设备首次拉取后需要重新绑定凭据。"],
     },
     setup(api) {
+      domainApi = api;
       bindHostConfig(api);
       ensureSchema(api.db);
       bindClock(() => api.now());
@@ -121,11 +129,12 @@ export function createDomain(host) {
       }
       // 周期抓取由宿主自动化规则驱动（见上面的 automations 声明），setup 不再启动定时器。
     },
+    // 只搬来源定义：cursor、secret_id、条目与运行记录不进入备份（见 lib/infra/backup.js）。
     exportData() {
-      return connector.exportData();
+      return exportConnectorData(requireApi());
     },
-    importData(data) {
-      return connector.importData(data);
+    importData(payload, _ctx, options) {
+      return importConnectorData(requireApi(), payload, options);
     },
   };
 }

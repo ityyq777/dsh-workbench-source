@@ -4,6 +4,7 @@ import { DatabaseSync } from "node:sqlite";
 
 const { ensureSchema } = await import("../lib/db/db.js");
 const { createConnector } = await import("../lib/domain/connector.js");
+const { exportConnectorData, importConnectorData } = await import("../lib/infra/backup.js");
 
 const calls = [];
 const secrets = new Map([["sec1", "tok-123"]]);
@@ -65,14 +66,15 @@ test("Webhook 入站校验 token、去重、投递", async () => {
   await assert.rejects(() => c.handleInbound({ ...req, headers: { "x-webhook-token": "bad" } }), /token 无效/);
 });
 
-test("导出只含来源定义，导入跳过同名/同 id", () => {
-  const { c } = make();
+test("导出只含来源定义，重复导入按策略跳过", () => {
+  const { db, c } = make();
   c.sourceCreate({ name: "a", driver: "rss", config: { url: "https://a.test/rss" }, scheduleSec: 0 });
-  const dump = c.exportData();
+  const dump = exportConnectorData({ db });
   assert.equal(dump.sources.length, 1);
+  // 游标与凭据引用留在本机，行上根本没有这两列。
   assert.equal(dump.sources[0].cursor, undefined);
-  assert.equal(dump.sources[0].secretId, undefined);
-  const imported = c.importData(dump);
+  assert.equal(dump.sources[0].secret_id, undefined);
+  const imported = importConnectorData({ db }, dump, { policy: "newest" });
   assert.equal(imported.imported, 0);
   assert.equal(imported.skipped, 1);
 });
@@ -111,4 +113,25 @@ test("Webhook 限流返回 429", async () => {
   const req = { headers: { "x-webhook-token": "tok-123" }, query: { source: id }, remoteAddress: "127.0.0.1", body: Buffer.from('{"id":"r1"}') };
   await c.handleInbound(req);
   await assert.rejects(() => c.handleInbound(req), /每分钟/);
+});
+
+test("备份能更新已存在的来源，且不覆盖本机游标", () => {
+  const { db, c } = make();
+  const src = c.sourceCreate({ name: "科技", driver: "rss", config: { url: "https://a.test/feed", limit: 20 }, scheduleSec: 600 });
+  db.prepare("UPDATE connector_source_state SET cursor=? WHERE source_id=?").run("c1", src.id);
+
+  const backup = exportConnectorData({ db });
+  assert.equal(backup.sources.length, 1);
+  // 造一份比本机旧的备份：newest 不该覆盖，overwrite 才覆盖。
+  const older = backup.sources.map((s) => ({ ...s, name: "科技（旧）", updated_at: Number(s.updated_at) - 5000 }));
+
+  const newest = importConnectorData({ db }, { sources: older }, { policy: "newest" });
+  assert.equal(newest.imported, 0);
+  assert.equal(c.sourceGet({ id: src.id }).source.name, "科技");
+
+  const overwrite = importConnectorData({ db }, { sources: older }, { policy: "overwrite" });
+  assert.equal(overwrite.imported, 1);
+  assert.equal(c.sourceGet({ id: src.id }).source.name, "科技（旧）");
+  // cursor 是本机状态，备份里的来源行不碰它。
+  assert.equal(db.prepare("SELECT cursor FROM connector_source_state WHERE source_id=?").get(src.id).cursor, "c1");
 });

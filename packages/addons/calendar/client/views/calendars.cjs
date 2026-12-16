@@ -55,7 +55,7 @@ module.exports = function DesktopCalendars(props) {
     h("div", { key: "top", className: "wbca-top" }, [
       h("div", { key: "t", className: "wbca-top-title" }, lang === "en" ? "Calendars" : "日历"),
       h("span", { key: "s", className: "wbca-top-sub" }, (stats.data && stats.data.events !== undefined ? stats.data.events : items.length) + (lang === "en" ? " events" : " 个事件")),
-      h("button", { key: "r", type: "button", className: "wbca-iconbtn", onClick: refresh, "aria-label": lang === "en" ? "Refresh" : "刷新" }, h(I.Icon, { h: h, name: "refresh-cw", size: 16 })),
+      h("button", { key: "r", type: "button", className: "wbca-icon-only", onClick: refresh, "aria-label": lang === "en" ? "Refresh" : "刷新" }, h(I.Icon, { h: h, name: "refresh-cw", size: 16 })),
     ]),
     h("div", { key: "page", className: "wbca-page" }, [
       h("div", { key: "form", className: "wbca-form-grid" }, [

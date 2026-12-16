@@ -59,8 +59,21 @@ function makeApi(overrides = {}) {
     async call(name, args) {
       if (overrides[name]) return overrides[name](args);
       if (name === "connector.status") { c.status += 1; return { ready: true, drivers: ["rss", "webhook"], stats: statsOf(), due: 1 }; }
-      if (name === "connector.sourceList") { c.sourceList += 1; return { sources: JSON.parse(JSON.stringify(SOURCES)), drivers: ["rss", "webhook"] }; }
-      if (name === "connector.runList") { c.runList += 1; return { runs: JSON.parse(JSON.stringify(RUNS)) }; }
+      // 桩必须跟真实 action 的返回形状一致：列表类统一是分页信封 { items, total, pageNumber, pageSize, hasMore }。
+      // 早期桩写成 { sources } / { runs }，分页改造后没人跑这个测试，形状漂移一直没被发现，
+      // 表现是每个壳都渲染成 0 张卡（清一色 0 !== 3）。
+      if (name === "connector.sourceList") {
+        c.sourceList += 1;
+        const q = String((args && args.q) || "").trim();
+        const items = q ? SOURCES.filter((x) => x.name.includes(q) || x.driver.includes(q)) : SOURCES;
+        return { items: JSON.parse(JSON.stringify(items)), total: items.length, pageNumber: 1, pageSize: 50, hasMore: false, drivers: ["rss", "webhook"] };
+      }
+      if (name === "connector.runList") {
+        c.runList += 1;
+        const srcId = args && args.sourceId;
+        const items = srcId ? RUNS.filter((x) => x.sourceId === srcId) : RUNS;
+        return { items: JSON.parse(JSON.stringify(items)), total: items.length, pageNumber: 1, pageSize: 50, hasMore: false };
+      }
       if (name === "connector.itemList") { c.itemList += 1; const srcId = args && args.sourceId; return { items: JSON.parse(JSON.stringify(srcId ? ITEMS.filter((x) => x.sourceId === srcId) : ITEMS)), total: srcId ? ITEMS.filter((x) => x.sourceId === srcId).length : ITEMS.length }; }
       if (name === "connector.stats") { c.stats += 1; return statsOf(); }
       if (name === "connector.driverList") { c.driverList += 1; return { drivers: JSON.parse(JSON.stringify(DRIVERS)) }; }

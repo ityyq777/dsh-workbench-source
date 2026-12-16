@@ -4,7 +4,7 @@ import { configValues } from "../infra/config.js";
 import { normalizeListQuery } from "../../../lib/backend/list-page.js";
 
 /** 默认事件跨度（毫秒）：取自配置项 calendar.defaultDuration，默认 60 分钟，读坏了退回 60。 */
-function defaultSpanMs() {
+export function defaultSpanMs() {
   const minutes = Number(configValues()["calendar.defaultDuration"]);
   return (Number.isFinite(minutes) && minutes > 0 ? minutes : 60) * 60000;
 }
@@ -180,84 +180,11 @@ export function createCalendar({ db, host, log }) {
     const like = "%" + String(q || "").replace(/[\\%_]/g, "\\$&") + "%";
     return all("SELECT id,title,description,start_at FROM calendar_event WHERE deleted_at IS NULL AND (title LIKE ? ESCAPE '\\' OR description LIKE ? ESCAPE '\\' OR location LIKE ? ESCAPE '\\') ORDER BY start_at DESC LIMIT ?", like, like, like, limit).map((r) => ({ id: r.id, title: r.title, snippet: r.description || "", at: r.start_at, view: "events" }));
   }
-  // 备份导入：日历按 id（或同名）UPSERT，事件按 id（或标题+起止）UPSERT，三档策略与备份规格一致。
-  // 同一份备份导入两次不应该再长出第二份日历或事件。
-  const IMPORT_POLICIES = ["newest", "skip", "overwrite"];
-  function importStamp(row) {
-    return {
-      created: Number(row && row.createdAt) > 0 ? Number(row.createdAt) : now(),
-      updated: Number(row && row.updatedAt) > 0 ? Number(row.updatedAt) : now(),
-      rev: Number(row && row.rev) > 0 ? Number(row.rev) : 1,
-    };
+  /** 供备份导入：把事件的参与人与提醒整组替换（同一自然键原地改，消失的改墓碑）。 */
+  function writeChildren(eventId, source) {
+    replaceAttendees(eventId, source && source.attendees);
+    replaceReminders(eventId, source && source.reminders);
   }
-  function importCalendarRow(cal, mode, report) {
-    const name = String((cal && cal.name) || "").trim();
-    if (!name) throw new Error("日历名称不能为空");
-    const backupId = typeof (cal && cal.id) === "string" ? cal.id.trim() : "";
-    let local = backupId ? one("SELECT * FROM calendar WHERE id=?", backupId) : null;
-    if (!local) local = one("SELECT * FROM calendar WHERE deleted_at IS NULL AND name=? ORDER BY created_at LIMIT 1", name);
-    if (local && local.deleted_at !== null && local.deleted_at !== undefined) { report.skipped += 1; return; }
-    const stamp = importStamp(cal);
-    if (local && (mode === "skip" || (mode === "newest" && Number(local.updated_at) >= stamp.updated))) { report.skipped += 1; return; }
-    const id = local ? local.id : (backupId || newId("cal"));
-    run(
-      `INSERT INTO calendar (id,name,color,tz,created_at,updated_at,rev) VALUES (?,?,?,?,?,?,?)
-       ON CONFLICT(id) DO UPDATE SET name=excluded.name,color=excluded.color,tz=excluded.tz,created_at=excluded.created_at,updated_at=excluded.updated_at,rev=excluded.rev,deleted_at=NULL`,
-      id, name, String(cal.color || ""), String(cal.tz || "Asia/Shanghai"), stamp.created, stamp.updated, stamp.rev,
-    );
-    report.imported += 1;
-  }
-  function importEventRow(ev, mode, report) {
-    const title = String((ev && ev.title) || "").trim();
-    if (!title) throw new Error("事件标题不能为空");
-    const startAt = Number(ev.startAt);
-    const endAt = Number(ev.endAt ?? startAt + defaultSpanMs());
-    if (!Number.isFinite(startAt) || !Number.isFinite(endAt) || endAt < startAt) throw new Error("事件时间不合法");
-    const backupId = typeof ev.id === "string" ? ev.id.trim() : "";
-    let local = backupId ? one("SELECT * FROM calendar_event WHERE id=?", backupId) : null;
-    if (!local) local = one("SELECT * FROM calendar_event WHERE deleted_at IS NULL AND title=? AND start_at=? AND end_at=? ORDER BY created_at LIMIT 1", title, startAt, endAt);
-    if (local && local.deleted_at !== null && local.deleted_at !== undefined) { report.skipped += 1; return; }
-    const stamp = importStamp(ev);
-    if (local && (mode === "skip" || (mode === "newest" && Number(local.updated_at) >= stamp.updated))) { report.skipped += 1; return; }
-    const wanted = String(ev.calendarId || "");
-    const calendarId = wanted && one("SELECT id FROM calendar WHERE id=? AND deleted_at IS NULL", wanted)
-      ? wanted
-      : (local ? local.calendar_id : (one("SELECT id FROM calendar WHERE deleted_at IS NULL ORDER BY created_at LIMIT 1") || {}).id);
-    if (!calendarId) throw new Error("请先创建日历");
-    const id = local ? local.id : (backupId || newId("evt"));
-    db.exec("BEGIN");
-    try {
-      run(
-        `INSERT INTO calendar_event (id,calendar_id,title,description,location,start_at,end_at,all_day,tz,rrule,status,created_at,updated_at,rev)
-         VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
-         ON CONFLICT(id) DO UPDATE SET calendar_id=excluded.calendar_id,title=excluded.title,description=excluded.description,location=excluded.location,start_at=excluded.start_at,end_at=excluded.end_at,all_day=excluded.all_day,tz=excluded.tz,rrule=excluded.rrule,status=excluded.status,created_at=excluded.created_at,updated_at=excluded.updated_at,rev=excluded.rev,deleted_at=NULL`,
-        id, calendarId, title, String(ev.description || ""), String(ev.location || ""), startAt, endAt, ev.allDay ? 1 : 0,
-        String(ev.tz || "Asia/Shanghai"), String(ev.rrule || ""), String(ev.status || "confirmed"), stamp.created, stamp.updated, stamp.rev,
-      );
-      // 参与人与提醒随事件整体替换：旧行改墓碑而不是物理删除，其它设备才看得到「删掉了」。
-      replaceAttendees(id, ev.attendees);
-      replaceReminders(id, ev.reminders);
-      db.exec("COMMIT");
-    } catch (e) { db.exec("ROLLBACK"); throw e; }
-    report.imported += 1;
-  }
-  function importBackup(payload, policy) {
-    const mode = IMPORT_POLICIES.includes(policy) ? policy : "newest";
-    const report = { ok: true, imported: 0, skipped: 0, failed: 0, policy: mode };
-    // 宿主把模块 JSON 原文交给域，域自己解析。
-    let raw = payload;
-    if (typeof raw === "string") {
-      try { raw = JSON.parse(raw); } catch { raw = {}; }
-    }
-    const data = raw && typeof raw === "object" ? raw : {};
-    for (const cal of Array.isArray(data.calendars) ? data.calendars : []) {
-      try { importCalendarRow(cal, mode, report); } catch { report.failed += 1; }
-    }
-    for (const ev of Array.isArray(data.events) ? data.events : []) {
-      try { importEventRow(ev, mode, report); } catch { report.failed += 1; }
-    }
-    report.ok = report.failed === 0;
-    return report;
-  }
-  return { status, listCalendars, createCalendar, updateCalendar, deleteCalendar, eventsBetween, event, createEvent, updateEvent, deleteEvent, remind, stats, search, importBackup };
+
+  return { status, listCalendars, createCalendar, updateCalendar, deleteCalendar, eventsBetween, event, createEvent, updateEvent, deleteEvent, remind, stats, search, writeChildren };
 }

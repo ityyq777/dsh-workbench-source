@@ -1,7 +1,12 @@
 # 工资插件 CHANGELOG
 
-> 包名：`dsh-workbench-salary`；当前版本：0.8.0（以 `package.json` 为准）。
+> 包名：`dsh-workbench-salary`；当前版本：0.9.0（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.9.0 — 2026-12-16
+
+- 备份格式升到 2，导出/导入改薄声明，删掉本地 `IMPORT_KEYS`/`dump` 手写契约。
+- 客户端共享层升到 v6：轻提示收口到 `packages/addons/lib/toast.cjs`（`showToast`/`useToast`/`Toast`，默认 3 秒、四种语气），按钮收口到 `packages/addons/lib/button.cjs#createButton`（`icon`/`iconOnly`/`size`/`aria-label`），本插件删掉自建的提示组件与图标按钮类名（统一成 `<前缀>-icon-only`）。
 
 ## 0.8.0 — 2026-12-16
 

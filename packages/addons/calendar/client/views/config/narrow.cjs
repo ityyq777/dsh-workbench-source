@@ -43,7 +43,7 @@ module.exports = function NarrowConfig(props) {
 
   var top = h("div", { className: "wbca-top" }, [
     h("div", { key: "t", className: "wbca-top-title" }, lang === "en" ? "Settings" : "设置"),
-    h("button", { key: "r", type: "button", className: "wbca-iconbtn", "aria-label": lang === "en" ? "Refresh" : "刷新", onClick: load.refresh }, h(I.Icon, { h: h, name: "refresh-cw", size: 16 })),
+    h("button", { key: "r", type: "button", className: "wbca-icon-only", "aria-label": lang === "en" ? "Refresh" : "刷新", onClick: load.refresh }, h(I.Icon, { h: h, name: "refresh-cw", size: 16 })),
   ]);
 
   var body;

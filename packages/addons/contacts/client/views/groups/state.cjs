@@ -6,6 +6,8 @@
  */
 var C = require("../../ui/common.cjs");
 var panelHost = require("../../../../lib/panel-host.cjs");
+// 轻提示统一走共享 toast。
+var T = require("../../../../lib/toast.cjs");
 
 var CACHE = typeof WeakMap === "function" ? new WeakMap() : null;
 
@@ -23,7 +25,6 @@ function empty(api) {
     busy: false,
     formError: "",
     confirmId: "",
-    toast: "",
     createOpen: false,
     panels: null,
   };
@@ -83,7 +84,7 @@ function createStore(api) {
     set({ busy: true, formError: "" });
     return call("contacts.groupCreate", { name: name, color: state.color }).then(function () {
       set({ busy: false, name: "" });
-      return load().then(function () { set({ createOpen: false, toast: "分组已创建" }); return true; });
+      return load().then(function () { set({ createOpen: false }); T.showToast("分组已创建", "ok"); return true; });
     }).catch(function (e) {
       set({ busy: false, formError: C.errText(e) });
       return null;
@@ -96,13 +97,15 @@ function createStore(api) {
     return call("contacts.groupDelete", { id: group.id }).then(function () {
       var members = Object.assign({}, state.members);
       delete members[group.id];
-      set({ busy: false, members: members, toast: "分组已删除，联系人本身保留" });
+      set({ busy: false, members: members });
+      T.showToast("分组已删除，联系人本身保留", "ok");
       (panels.list() || []).forEach(function (p) {
         if (p.kind === "group-members" && p.groupId === group.id) panels.pop(p.id);
       });
       return load();
     }).catch(function (e) {
-      set({ busy: false, toast: C.errText(e) });
+      set({ busy: false });
+      T.showToast(C.errText(e), "danger");
       return null;
     });
   }
@@ -163,7 +166,7 @@ function createStore(api) {
   function setColor(value) { set({ color: value }); }
   function openCreate(open) { set({ createOpen: Boolean(open), formError: "" }); }
   function askDelete(id) { set({ confirmId: state.confirmId === id ? "" : id }); }
-  function toast(text) { set({ toast: text || "" }); }
+  function toast(text, kind) { T.showToast(text, kind); }
 
   function useGroupsStore(React, props) {
     var ref = React.useRef(null);

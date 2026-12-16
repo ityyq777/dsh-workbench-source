@@ -126,7 +126,7 @@ export function apply(ctx) {
         // 只同步/备份弹幕库本体；播放节奏与桌面层开关属于本机配置，留在配置中心。
         sync: { tables: [{ name: TABLES[0] }] },
         exportData: () => exportDanmakuData(host.db),
-        importData: (payload, _ctx, options) => importDanmakuData(host.db, payload, options && options.policy),
+        importData: (payload, _ctx, options) => importDanmakuData(host.db, payload, options),
         config: configDecl(),
         views: [{ id: "library", title: { zh: "弹幕库", en: "Library" } }],
         capability: {

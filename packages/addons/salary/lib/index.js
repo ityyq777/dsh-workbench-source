@@ -11,14 +11,22 @@ const ADDON_VERSION = createRequire(import.meta.url)("../package.json").version;
 import { createSalary } from "./domain/salary.js";
 import { registerSalaryActions } from "./domain/actions.js";
 import { bindHostConfig, configDecl } from "./infra/config.js";
+import { exportSalaryData, importSalaryData } from "./infra/backup.js";
 
 export const inject = ["workbench"];
 let engine = null;
+let domainApi = null;
+
+function requireApi() {
+  if (!domainApi) throw new Error("工资模块尚未初始化");
+  return domainApi;
+}
 
 export function setup(api) {
   bindHostConfig(api);
   if (typeof api.now === "function") bindClock(api.now);
   ensureSchema(api.db);
+  domainApi = api;
   engine = createSalary({ db: api.db, host: api, log: api.log });
   registerSalaryActions(api, engine);
   api.log("salary domain ready", api.addon.version);
@@ -77,16 +85,9 @@ export function apply(ctx) {
         "agent 可新增、修改、软删除工资记录；删除后不再出现在列表与统计。",
       ],
     },
-    exportData: () => ({ records: engine.dump() }),
-    importData: (payload, _ctx, options) => {
-      let data = payload;
-      if (typeof data === "string") {
-        try { data = JSON.parse(data); } catch { data = {}; }
-      }
-      const records = data && Array.isArray(data.records) ? data.records : [];
-      // 逐行 UPSERT：同一份备份导入两次不应再长出重复行（importRecords 内部按 policy 处理）。
-      return engine.importRecords(records, options && options.policy);
-    },
+    // 逐行导入：同一份备份导入两次不会长出重复行（自然键兜底 + 策略在骨架里裁决）。
+    exportData: () => exportSalaryData(requireApi()),
+    importData: (payload, _ctx, options) => importSalaryData(requireApi(), payload, options),
     setup,
   }), "salary-domain");
 }

@@ -40,7 +40,7 @@ module.exports = function WideEvents(props) {
         {
           key: "today",
           type: "button",
-          className: "wbca-iconbtn",
+          className: "wbca-icon-only",
           disabled: F.isToday(st.anchor) && st.span === "day",
           onClick: ctrl.actions.goToday,
         },
@@ -51,7 +51,7 @@ module.exports = function WideEvents(props) {
         {
           key: "cal",
           type: "button",
-          className: "wbca-iconbtn",
+          className: "wbca-icon-only",
           "aria-label": lang === "en" ? "Visible calendars" : "显示哪些日历",
           onClick: function () {
             panels.openCalendarPick(ctx);
@@ -64,7 +64,7 @@ module.exports = function WideEvents(props) {
         {
           key: "add",
           type: "button",
-          className: "wbca-iconbtn",
+          className: "wbca-icon-only",
           "data-primary": "1",
           "aria-label": lang === "en" ? "New event" : "新建事件",
           onClick: openCreate,

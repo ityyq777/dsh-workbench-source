@@ -477,63 +477,6 @@ export function createConnector({ db, host, log = () => {}, emit = null }) {
     return { ran, fetched: rows.length, due: dueCount(), limit };
   }
 
-  function exportData() {
-    const rows = db.prepare("SELECT * FROM connector_source WHERE deleted_at IS NULL ORDER BY created_at").all();
-    return {
-      formatVersion: 1,
-      exportedAt: new Date(now()).toISOString(),
-      note: "只导出来源定义；cursor、secret_id、条目与运行记录不进入备份。",
-      sources: rows.map((r) => ({
-        id: r.id,
-        name: r.name,
-        driver: r.driver,
-        config: parseJson(r.config, {}),
-        enabled: Boolean(r.enabled),
-        scheduleSec: r.schedule_sec,
-        sink: r.sink,
-        sinkConfig: parseJson(r.sink_config, {}),
-        createdAt: r.created_at,
-        updatedAt: r.updated_at,
-      })),
-    };
-  }
-
-  function importData(data) {
-    const sources = Array.isArray(data?.sources) ? data.sources : [];
-    let imported = 0;
-    let skipped = 0;
-    for (const s of sources) {
-      if (!s || !s.id || !s.name || !driverById(s.driver)) {
-        skipped += 1;
-        continue;
-      }
-      const exists = db.prepare("SELECT id FROM connector_source WHERE id=?").get(String(s.id));
-      if (exists) {
-        skipped += 1;
-        continue;
-      }
-      const driver = driverById(s.driver);
-      let config;
-      try {
-        config = driver.validate(s.config || {});
-      } catch {
-        skipped += 1;
-        continue;
-      }
-      const ts = now();
-      tx(db, () => {
-        db.prepare(
-          "INSERT INTO connector_source(id,name,driver,config,enabled,schedule_sec,sink,sink_config,created_at,updated_at,rev) VALUES(?,?,?,?,?,?,?,?,?,?,1)",
-        ).run(String(s.id), text(s.name, 80), driver.id, JSON.stringify(config), s.enabled === false ? 0 : 1, Number(s.scheduleSec) || 900, s.sink === "message" ? "message" : "none", JSON.stringify(s.sinkConfig || {}), Number(s.createdAt) || ts, ts);
-        db.prepare(
-          "INSERT OR IGNORE INTO connector_source_state(source_id,secret_id,cursor,next_run_at,delivery_enabled,updated_at) VALUES(?,?,?,?,?,?)",
-        ).run(String(s.id), null, "", 0, 1, ts);
-      });
-      imported += 1;
-    }
-    return { ok: true, imported, skipped };
-  }
-
   function dueCount() {
     const row = db
       .prepare(
@@ -560,7 +503,5 @@ export function createConnector({ db, host, log = () => {}, emit = null }) {
     stats,
     dueRun,
     dueCount,
-    exportData,
-    importData,
   };
 }

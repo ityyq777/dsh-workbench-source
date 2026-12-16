@@ -88,9 +88,6 @@ var STYLES = [
   ".wbsal-rec-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
   ".wbsal-rec-confirm{display:inline-flex;align-items:center;gap:6px}",
   ".wbsal-danger{color:var(--wb-danger);font-size:13px}",
-  ".wbsal-v2-empty{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:24px;border:1px dashed var(--wb-line);border-radius:12px;background:var(--wb-card)}",
-  ".wbsal-v2-empty b{font-size:15px;font-weight:600}",
-  ".wbsal-v2-empty p{margin:0;font-size:13px;line-height:1.5;color:var(--wb-muted)}",
 
   /* 表格档：表头吸顶、备注截断、行点开就地展开 */
   ".wbsal-v2-table-wrap{border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-card);overflow:hidden}",

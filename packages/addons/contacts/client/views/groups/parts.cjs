@@ -12,6 +12,7 @@ var cardList = require("../../../../lib/card-list.cjs");
 var panelHost = require("../../../../lib/panel-host.cjs");
 var statePanel = require("../../../../lib/state-panel.cjs");
 var clipboard = require("../../../../lib/clipboard.cjs");
+var T = require("../../../../lib/toast.cjs");
 
 var Icon = icons.Icon;
 var Card = cardList.Card;
@@ -147,7 +148,7 @@ function Overlays(props) {
   var store = props.store;
   return h("div", { className: "wbct-overlays" },
     h(panelHost.PanelHost, { h: h, React: React, store: store.panels }, props.children),
-    store.state.toast ? h("div", { className: "wbct-toast", role: "status" }, store.state.toast) : null);
+    h(T.Toast, {}));
 }
 
 module.exports = {

@@ -7,6 +7,8 @@
  */
 var chartsLib = require("../../../../lib/stats-charts.cjs");
 var disclosureLib = require("../../../../lib/disclosure.cjs");
+// 空/错误态走共享空态件。
+var SP = require("../../../../lib/state-panel.cjs");
 
 // Disclosure 是纯渲染件：按 React 实例缓存一次即可。放在模块级而不是渲染函数里，
 // 避免「数据先空后有」时 hooks 数量变化（首屏崩溃：Rendered more hooks than previous render）。
@@ -160,10 +162,11 @@ function build(h, C, F, P, props, ctrl, opts) {
     return h("div", { className: "wbsal-card" }, h(ch.Skeleton, { text: "加载中…" }));
   }
   if (!data) {
-    return h("div", { className: "wbsal-card wbsal-empty" },
-      h("strong", null, "统计加载失败"),
-      h("span", null, st.data.error || "请稍后重试"),
-      h("div", { className: "wbsal-empty-actions" }, h(C.Btn, { h: h, onClick: actions.refresh }, "重试")));
+    return h("div", { className: "wbsal-card" }, h(SP.StatePanel, {
+      h: h, kind: "error", inline: true,
+      title: "统计加载失败", description: st.data.error || "请稍后重试",
+      onRetry: actions.refresh, retryLabel: "重试",
+    }));
   }
 
   function toggleIn(prop, series) {
@@ -229,9 +232,11 @@ function build(h, C, F, P, props, ctrl, opts) {
   }, ctrl.hoverBind("quarter"))));
 
   if (!hasYear) {
-    sections.push(h("div", { key: "empty", className: "wbsal-card wbsal-empty" },
-      h("strong", null, year + " 年还没有工资记录"),
-      h("span", null, "上面两张跨年度趋势仍按全部历史数据展示；换一个年份或先记一笔工资。")));
+    sections.push(h("div", { key: "empty", className: "wbsal-card" }, h(SP.StatePanel, {
+      h: h, kind: "empty", inline: true,
+      title: year + " 年还没有工资记录",
+      description: "上面两张跨年度趋势仍按全部历史数据展示；换一个年份或先记一笔工资。",
+    })));
     return h("div", { className: "wbsal-stack" }, sections);
   }
 

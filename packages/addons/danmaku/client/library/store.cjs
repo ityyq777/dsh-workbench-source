@@ -11,6 +11,8 @@ var panelHost = require("../../../lib/panel-host.cjs");
 // 信封拆解与错误文案走共享实现（lib/client/envelope.cjs）：本库的空错误文案按「请求失败」提示。
 var envelope = require("../../../lib/client/envelope.cjs");
 var payloadOf = envelope.unwrap;
+// 轻提示统一走共享 toast：消失时长与读屏播报不再由本库单独决定。
+var T = require("../../../lib/toast.cjs");
 
 var TONES = ["normal", "accent", "success", "warn", "danger"];
 var BANDS = ["", "full", "upper", "lower"];
@@ -145,12 +147,10 @@ function createStore(api, opts) {
     /** 「复制样式」的内存剪贴板，下次新建草稿沿用。 */
     styleClip: null,
     busy: false,
-    toast: null,
     scrollTop: 0,
     online: typeof navigator === "undefined" ? true : navigator.onLine !== false,
   };
   var panels = panelHost.createStore();
-  var toastTimer = null;
   var ensured = false;
 
   function emit() {
@@ -170,13 +170,7 @@ function createStore(api, opts) {
   }
 
   function notify(text, tone) {
-    state.toast = { text: text, tone: tone || "default" };
-    emit();
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () {
-      state.toast = null;
-      emit();
-    }, 2400);
+    T.showToast(text, tone);
   }
 
   function refresh() {
