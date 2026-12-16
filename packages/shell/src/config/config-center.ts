@@ -12,7 +12,7 @@
  */
 import { randomUUID } from "node:crypto";
 import type { DomainConfigApi, DomainConfigDecl, DomainConfigItemDecl } from "@wb/sdk";
-import { HOST_META_DOMAIN, metaDelete, metaGet, metaSet } from "@wb/core";
+import { createClock, HOST_META_DOMAIN, metaDelete, metaGet, metaSet } from "@wb/core";
 import { coerceItemValue, fail, normalizeConfigDecl, validateConfigDecl, type NormalizedConfigDecl } from "./config-decl.js";
 import { CONFIG_POINTER_KEY, clearLegacyPointers, readLegacyPointer } from "./config-pointer.js";
 
@@ -51,7 +51,15 @@ export interface ConfigScheme {
 
 export interface ConfigCenterOptions {
   db: any;
-  now?: () => number;
+  /**
+   * 写入 `created_at` / `updated_at` 的唯一时钟来源（必填，漏传在类型层报错）。
+   *
+   * 必须是**单调**时钟：方案表随云同步走行级 LWW，入站判定是「远端时间戳不小于本机就落地」，
+   * 同一毫秒内两次写库拿到相同时间戳时，本机改动会静默输给远端。这里经 `@wb/core` 的
+   * `createClock` 收口——即使传进来的是裸 `Date.now`，取到的值也保证严格递增。
+   * 不要传 `sync.ts` 的 `SyncClock`：它带服务端校准偏移，校准那一刻不是配置该跟随的时间基准。
+   */
+  now: () => number;
   /** 写库后调用：宿主在这里标脏同步并定向推事件。 */
   notify?: (domain: string, change: ConfigChange) => void;
   log?: (...args: unknown[]) => void;
@@ -65,7 +73,10 @@ export interface ConfigChange {
 
 export function createConfigCenter(options: ConfigCenterOptions) {
   const { db } = options;
-  const now = options.now ?? (() => Date.now());
+  // 时钟统一经 createClock 收口：调用方（含直接调本模块的测试脚本）漏传时仍有本地墙钟兜底，
+  // 但两条路径都严格单调——单调性靠实测验收，不靠调用方自觉。
+  const clock = createClock(options.now);
+  const now = () => clock.now();
   const log = options.log ?? (() => {});
   let notify = options.notify;
   db.exec(TABLE_SQL);
@@ -263,6 +274,12 @@ export function createConfigCenter(options: ConfigCenterOptions) {
   }
   const center = {
     CONFIG_TABLE,
+
+    /**
+     * 配置域的单调时间戳。备份导入这类不经过写入口的落库路径也要用它，
+     * 别处再取一次墙钟就等于又开了一条会回拨的时间来源。
+     */
+    now,
 
     /** 注册（或热重载覆盖）一个域的配置声明。 */
     register(domain: string, decl: DomainConfigDecl) {

@@ -201,10 +201,28 @@ export function markPullFailed(domainId: string, error: string, at: number): voi
 }
 
 /**
+ * 触发器参数的稳定比较键：键序无关地铺平 JSON。
+ *
+ * `JSON.stringify` 对键序敏感，同一份 `{kind, everyMinutes}` 换个书写顺序就会被判成
+ * 「触发器变了」；这里递归按键名排序后再比较，避免每次拉清单都白重算一遍 next_run_at。
+ */
+function stableKey(value: unknown): string {
+  if (value === undefined) return "undefined";
+  if (value === null || typeof value !== "object") return JSON.stringify(value);
+  if (Array.isArray(value)) return "[" + value.map(stableKey).join(",") + "]";
+  const record = value as Record<string, unknown>;
+  return "{" + Object.keys(record).sort().map((key) => JSON.stringify(key) + ":" + stableKey(record[key])).join(",") + "}";
+}
+
+/**
  * 用一份新清单整体替换某域的定义；幂等，只写内存。
  *
  * 重复拉取只刷新定义与 origin_version，不动 id 与运行计数；清单里消失的旧规则
  * 停用并记进 paused（同名规则回来时恢复原来的启用状态），不物理删除。
+ *
+ * `next_run_at` 的取舍：触发器（类型 + 配置）没变就沿用旧值，到点节奏不被打断；
+ * 触发器变了（典型是「每 N 分钟同步」的间隔改小/改大）必须按新配置重算，
+ * 否则界面与调度器都还停在旧节奏上——配置改了却不生效就是这条路径造成的。
  */
 export function applyDecls(input: {
   domainId: string;
@@ -252,6 +270,12 @@ export function applyDecls(input: {
     else enabled = decl.defaultEnabled;
     const actionArgs = override && override.args ? override.args : decl.actionArgs;
     const createdAt = existing ? existing.createdAt : input.now;
+    const triggerChanged = !existing
+      || existing.triggerType !== decl.triggerType
+      || stableKey(existing.triggerConfig) !== stableKey(decl.triggerConfig);
+    // 触发配置变了就不能留旧时间戳：先按新配置算一份，未变时才沿用旧值（旧值为 0 时同样重算）。
+    const recomputedNext = Number(nextAt(decl.triggerType, decl.triggerConfig, input.now)) || 0;
+    const keptNext = !triggerChanged && existing ? Number(existing.nextRunAt) || 0 : 0;
     rules.set(id, {
       id,
       name: decl.title,
@@ -264,10 +288,7 @@ export function applyDecls(input: {
       condition: decl.condition,
       actionName: decl.actionName,
       actionArgs,
-      // 新声明或上次算过的时间已过去时，按触发器重算一次下次时间。
-      nextRunAt: enabled
-        ? Number(existing && existing.nextRunAt) || Number(nextAt(decl.triggerType, decl.triggerConfig, input.now)) || 0
-        : 0,
+      nextRunAt: enabled ? keptNext || recomputedNext : 0,
       lastRunAt: existing ? existing.lastRunAt : null,
       lastStatus: existing ? existing.lastStatus : "",
       runCount: existing ? existing.runCount : 0,

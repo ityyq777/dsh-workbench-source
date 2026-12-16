@@ -11,7 +11,7 @@
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { readCreds, writeCreds } from "./config/credentials.js";
-import { createMetaHandle, metaSet, openDb, setSyncStateText } from "@wb/core";
+import { createClock, createMetaHandle, metaSet, openDb, setSyncStateText } from "@wb/core";
 import { parseDomainRoles } from "@wb/sdk";
 import { createSessionRoles } from "./session/roles.js";
 import { ensureRolesSyncTable, rolesBackupDomain, rolesSyncDomain, seedRolesSync } from "./infra/roles/sync.js";
@@ -80,7 +80,7 @@ const CLOUD_DEFAULT = process.env.WB_CLOUD_URL ?? "http://127.0.0.1:8791";
  * 宿主 API 版本：业务插件用它做兼容判断，也是界面与备份 manifest 里显示的版本。
  * 必须与 packages/shell/package.json 的 version 一致（test:ownership-host 会拦）。
  */
-export const SHELL_VERSION = "0.47.1";
+export const SHELL_VERSION = "0.48.0";
 
 const DOMAIN_ID_RE = /^[a-z][a-z0-9_-]{2,63}$/;
 const ACTION_RE = /^[a-z][a-z0-9_-]*(?:\.[a-z][a-z0-9_-]*)+$/i;
@@ -114,6 +114,8 @@ export function apply(ctx: any): void {
   const subscribers = new Set<Subscriber>();
   const domains = new Map<string, RegisteredDomain>();
   const clock = new SyncClock();
+  // 配置时钟独立于 clock（SyncClock 带校准偏移）；createClock 保证同一毫秒内严格递增，否则 LWW 会把本机改动判给远端。
+  const configClock = createClock();
   // 迁移守卫：每个业务域的 setup 单事务执行，失败整域回滚；最近一次结果写进宿主 meta 供界面读取。
   // 只包单域、不跨域——一个域迁移失败不能把已经成功的域也回滚掉。
   const migrationGuard = createMigrationGuard({
@@ -242,10 +244,15 @@ export function apply(ctx: any): void {
   // 配置保存、登录登出、云端切换、宿主就绪都通过它们触发重排或补同步。
   let reconfigureSyncSchedule: () => void = () => {};
   let hostReadyScheduleHook: (() => void) | null = null;
+  // 偏好改完的收口：调度器重排 + 重拉宿主规则清单（后者带着「每 N 分钟」触发器参数，不重拉就还是旧配置）
+  const onHostPreferencesChanged = () => {
+    reconfigureSyncSchedule();
+    void automation.pullManifest(HOST_AUTOMATION_DOMAIN);
+  };
 
   // 统一配置中心：各业务域只声明 schema，方案与覆盖项由宿主集中存 host_config_scheme。
   // 必须先于 createActions 建好，wb.configCenter* 这组元 action 要把它一起带进分发表。
-  const configCenter = createConfigCenter({ db: state.db, log });
+  const configCenter = createConfigCenter({ db: state.db, log, now: () => configClock.now() });
 
   // 资源库是宿主内置能力（与事件队列、自动化同类）：表、action、同步伪域与内容出口
   // 都在 resources/service.ts 里装配，不再作为子插件安装。
@@ -329,7 +336,7 @@ export function apply(ctx: any): void {
       ...createHostConfigActions(configCenter).entries(),
     ],
     builtinAutomations: (domainId: string) => automation.builtinCount(domainId),
-    onHostPreferencesChanged: () => reconfigureSyncSchedule(),
+    onHostPreferencesChanged,
     queueRef,
   });
 
@@ -568,7 +575,7 @@ export function apply(ctx: any): void {
     log: (message: string, detail?: unknown) => log(message, detail),
   });
   cloudRequestHolder = (path, init) => cloudRequest(path, init);
-  resources.start();
+  const resourcesRuntime = resources.start();
   syncScheduleStatus.get = () => scheduler.status();
   syncRuleRunHolder = () => scheduler.runInterval();
   reconfigureSyncSchedule = () => scheduler.reconfigure();
@@ -577,6 +584,7 @@ export function apply(ctx: any): void {
   ctx.effect?.(
     () => () => {
       scheduler.stop();
+      resourcesRuntime.stop(); // 先停资源库定时器，再逐域 dispose：否则重载后旧定时器还会对已关闭的库调 drain
       for (const rec of domains.values()) {
         try {
           rec.dispose?.();

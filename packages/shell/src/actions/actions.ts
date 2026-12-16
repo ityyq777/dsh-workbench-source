@@ -539,7 +539,16 @@ function schemaSnapshot(domain?: string) {
     },
   });
   // 宿主自己的「数据」「配置」两个视图：与业务域同构，但挂在 wb-shell 元 action 下。
-  for (const [name, def] of createHostDataActions(db, { domains, onPreferencesChanged: onHostPreferencesChanged })) META_ACTIONS.set(name, def);
+  // 数据页的输出与表声明漂移（声明打码的列没出现在输出列里）必须留痕：打码是红线，
+  // 回执里的告警只给当下这一次调用看，审计才留得下来。record 自己吞异常，不影响查询。
+  const warnDataOutput = (message: string) => {
+    try {
+      audit.record({ action: "wb.dataQuery", domain: META_DOMAIN, actor: "host", ok: false, error: message, force: true });
+    } catch {
+      /* 审计失败不影响数据页 */
+    }
+  };
+  for (const [name, def] of createHostDataActions(db, { domains, onPreferencesChanged: onHostPreferencesChanged, warn: warnDataOutput })) META_ACTIONS.set(name, def);
   // 本机 meta 记忆层：唯一的外部读写入口（读给 ui+agent，写只给 ui）。
   for (const [name, def] of createHostMetaActions(db)) META_ACTIONS.set(name, def);
   // 宿主「事件队列」页：读队列三张表 + 插件事件授权清单 + 重投/清理，重投后踢一次 drain。

@@ -10,7 +10,7 @@ import { registerResourceActions } from "./actions/actions.js";
 import { configDecl } from "./config.js";
 import { reconcileResourceTree } from "./sync.js";
 import { RESOURCE_TABLES } from "./schema.js";
-import { probeStore, openObjectStream } from "./kernel/store.js";
+import { objectAbs, openObjectStream, probeStore, rootPathOf } from "./kernel/store.js";
 import { scan } from "./kernel/scan.js";
 import { drain } from "./kernel/cloud.js";
 
@@ -49,8 +49,22 @@ export function createHostResources(deps: any) {
    * 每 24 小时调一次 resources.scan（见 infra/automation/index.ts 的 HOST_AUTOMATIONS），可停用、可改参数。
    */
   let timer: any = null;
+  /** 停止标志：宿主卸载后，重载前排队的那一次定时器回调不能再碰已关闭的库。 */
+  let stopped = false;
+  /** 周期自愈间隔（毫秒）：队列无人入队时也按这个节奏重试失败传输。 */
+  const DRAIN_INTERVAL_MS = 20000;
 
-  function start(): void {
+  /** 停掉周期自愈：清定时器并置停止标志，等值的在途 drain 也会在下一段之前退出。 */
+  function stop(): void {
+    stopped = true;
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  function start(): { stop: () => void } {
+    stopped = false;
     try {
       ensure();
       if (probeStore(adapter()).state === "ready") {
@@ -63,18 +77,21 @@ export function createHostResources(deps: any) {
         // 队列无人入队时也会定时自愈：失败传输按退避时间重试、断点续传的下一段继续。
         if (!timer) {
           timer = setInterval(() => {
+            // 卸载后旧定时器可能还会到点一次：先看停止标志，不再对已关闭的库调 drain。
+            if (stopped) return;
             try {
-              drain(adapter()).catch(() => {});
+              drain(adapter(), { shouldStop: () => stopped }).catch(() => {});
             } catch {
               /* 定时器里不抛错 */
             }
-          }, 20000);
+          }, DRAIN_INTERVAL_MS);
           if (typeof timer.unref === "function") timer.unref();
         }
       }
     } catch (e: any) {
       deps.log("[resources] 初始化失败：" + (e && e.message));
     }
+    return { stop };
   }
 
   function syncDomain() {
@@ -161,11 +178,10 @@ export function createHostResources(deps: any) {
     const api = adapter();
     let root: string;
     try {
-      root = (await import("./kernel/store.js")).rootPathOf(api);
+      root = rootPathOf(api);
     } catch (e: any) {
       return { status: 409, headers: jsonHeaders(), body: { ok: false, error: e && e.message } };
     }
-    const { objectAbs } = await import("./kernel/store.js");
     const path = objectAbs(root, row.sha256);
     let start = 0;
     let end: number | undefined;
@@ -184,7 +200,7 @@ export function createHostResources(deps: any) {
     }
   }
 
-  return { ensure, start, actions, syncDomain, backupDomain, readContent, configDecl };
+  return { ensure, start, stop, actions, syncDomain, backupDomain, readContent, configDecl };
 }
 
 function normalizeRow(row: any) {

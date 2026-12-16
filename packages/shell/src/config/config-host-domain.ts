@@ -78,6 +78,8 @@ export function hostConfigBackupDomain(db: any, center: ConfigCenter): DomainDef
       const touched = new Set<string>();
       let imported = 0;
       let skipped = 0;
+      // 老备份缺时间戳时用配置中心那一个单调时钟补齐，不在这里另取墙钟。
+      const fallbackTs = center.now();
       const insert = db.prepare(
         "INSERT INTO " + CONFIG_TABLE + " (id,domain,name,data,created_at,updated_at,deleted_at,rev) VALUES (?,?,?,?,?,?,?,?) " +
           "ON CONFLICT(id) DO UPDATE SET domain=excluded.domain, name=excluded.name, data=excluded.data, " +
@@ -96,8 +98,8 @@ export function hostConfigBackupDomain(db: any, center: ConfigCenter): DomainDef
             domain,
             String(row.name ?? "本机配置"),
             typeof row.data === "string" ? row.data : JSON.stringify(row.data ?? {}),
-            Number(row.created_at ?? Date.now()),
-            Number(row.updated_at ?? Date.now()),
+            Number(row.created_at ?? fallbackTs),
+            Number(row.updated_at ?? fallbackTs),
             row.deleted_at == null ? null : Number(row.deleted_at),
             Number(row.rev ?? 1),
           );

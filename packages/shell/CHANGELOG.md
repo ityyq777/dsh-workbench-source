@@ -1,7 +1,14 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.47.1（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.48.0（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.48.0 — 2026-12-16
+
+- 配置中心注入单调时钟（`createClock`），`ConfigCenterOptions.now` 改为必填：此前用 `Date.now()`，而配置方案表是行级 LWW 同步表，同一毫秒的两次写入会让本机改动静默输给远端。
+- 改同步间隔后立刻重拉宿主自动化规则并重算 `nextRunAt`：此前把 1 分钟改成 30 分钟后界面显示 30 分钟，实际仍按旧 `triggerConfig` 每分钟跑，直到重启。
+- `resources.start()` 返回 `{ stop }` 并在作用域销毁时停掉 20 秒排空定时器，不再对已关闭的库继续 drain。
+- 数据页取列失败不再静默跳过打码：`maskRows` 移到 `data-catalog.ts`，缺列时按声明列继续打码并写一条 `wb.dataQuery` 审计。
 
 ## 0.47.1 — 2026-12-16
 

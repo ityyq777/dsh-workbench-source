@@ -5,11 +5,11 @@
  * 原则：元数据对账不触发下载；只有用户动作、导入上传、缺云补传、pullAllBytes 四种来源入队。
  * 传输状态只存在于 resource_transfer（本机表），进度通过 resources.op 事件上报。
  */
-import { createReadStream, createWriteStream, existsSync, mkdirSync, openSync, readSync, closeSync, statSync, writeFileSync } from "node:fs";
+import { createReadStream, createWriteStream, mkdirSync, openSync, readSync, closeSync, statSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { newId, now } from "../db.js";
-import { configValues, commitStaged, objectAbs, openObjectStream, rootPathOf, stagingDir } from "./store.js";
+import { commitStaged, objectAbs, openObjectStream, rootPathOf, stagingDir } from "./store.js";
 import { domainError } from "./names.js";
 import { configNum } from "./scan.js";
 
@@ -259,14 +259,18 @@ function backoffMs(attempts) {
 
 let draining = false;
 
-/** 处理队列：同方向待跑的一次跑一个，顺序稳定；单次最多 20 个，避免长占宿主。 */
-export async function drain(api, { max = 20 } = {}) {
+/**
+ * 处理队列：同方向待跑的一次跑一个，顺序稳定；单次最多 20 个，避免长占宿主。
+ * `shouldStop` 让宿主卸载时在两段传输之间退出，不再碰已关闭的库。
+ */
+export async function drain(api, { max = 20, shouldStop = null } = {}) {
   if (draining) return { busy: true };
   draining = true;
   const db = api.db;
   let processed = 0;
   try {
     for (let i = 0; i < max; i += 1) {
+      if (shouldStop && shouldStop()) break;
       const row = db
         .prepare("SELECT * FROM resource_transfer WHERE state='queued' AND (next_at IS NULL OR next_at<=?) ORDER BY created_at LIMIT 1")
         .get(now());

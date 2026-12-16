@@ -190,3 +190,55 @@ export function kindOf(name: string, type: string): string {
 export function safeIdent(name: string): string {
   return TABLE_NAME_RE.test(name) ? name : "";
 }
+
+/**
+ * 打码：可打码列的权威来源是**表声明**，不是插件回执里的输出列。
+ *
+ * 失败方向必须是「宁可多打，不可漏打」。声明了 `mask` 的列如果没出现在输出列里，
+ * 说明声明与实现已经漂移（属主没按声明返回列，或表结构与声明不一致）。这里不静默跳过：
+ * - 行里只要出现同名列就一律打码（按声明名匹配，不看 `columns`）；
+ * - 把一条告警带回执，同时交给宿主记一条审计，漂移才看得见。
+ *
+ * 为什么缺列时不直接抛错：直读路径的行来自 `SELECT *`，库里不存在的列压根不会出现在行里，
+ * 抛错只会把一次声明漂移变成打不开的数据页（历史表、视图、降级过的库都会中招）；
+ * 而真正能泄露的那条路径——属主自己返回的行比它给的 `columns` 多出密文列——按声明名
+ * 打码之后已经被堵住。所以降级为「显式告警 + 按声明名打码」，而不是让整页失败。
+ */
+export function maskRows(input: {
+  rows: any[];
+  columns: any[];
+  table: any;
+  tableName: string;
+  warn?: (message: string) => void;
+}): { rows: any[]; warnings: string[] } {
+  const { rows, columns, table, tableName, warn } = input;
+  const declared = columnDecls(table);
+  const declaredMasked: string[] = [];
+  for (const [name, decl] of declared) if (decl?.mask) declaredMasked.push(name);
+  const outputColumns = Array.isArray(columns) ? columns : [];
+  // 属主自己标的 mask 也算数：并集只多不少，收窄口径会让插件已打的码退回去。
+  const fromColumns = outputColumns.filter((c: any) => c && c.mask).map((c: any) => String(c.name));
+  const maskedNames = [...new Set([...declaredMasked, ...fromColumns])];
+  if (!maskedNames.length || !Array.isArray(rows)) return { rows, warnings: [] };
+
+  const warnings: string[] = [];
+  const present = new Set(outputColumns.map((c: any) => String(c?.name ?? "")));
+  const missing = declaredMasked.filter((name) => !present.has(name));
+  if (missing.length) {
+    const message = "表 " + tableName + " 声明打码的列未出现在输出列里：" + missing.join("、") + "（已按声明名继续打码）";
+    warnings.push(message);
+    try {
+      warn?.(message);
+    } catch {
+      /* 告警本身失败不影响打码 */
+    }
+  }
+
+  const masked = rows.map((row) => {
+    if (!row || typeof row !== "object") return row;
+    const out: Record<string, unknown> = {};
+    for (const key of Object.keys(row)) out[key] = maskedNames.indexOf(key) >= 0 && row[key] !== null ? "***" : row[key];
+    return out;
+  });
+  return { rows: masked, warnings };
+}

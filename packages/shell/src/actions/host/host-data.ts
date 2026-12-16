@@ -20,7 +20,7 @@ import {
   resetHostConfigValue,
   writeHostConfigValue,
 } from "./host-config-items.js";
-import { declaredCatalog, mergeDiscovered, findCatalogTable, columnDecls, kindOf, safeIdent, PLATFORM_TABLES } from "../data-catalog.js";
+import { declaredCatalog, mergeDiscovered, findCatalogTable, columnDecls, kindOf, maskRows, safeIdent, PLATFORM_TABLES } from "../data-catalog.js";
 
 import { activeScheme, atomic, loadStore, preferenceItems, preferenceValue, saveStore, schemeActions, syncPreferenceIds, writableScheme } from "../backup-schemes.js";
 
@@ -174,35 +174,31 @@ async function tablesPayload(db: any, ctx: HostDataContext): Promise<any> {
   return { domain: DOMAIN, groups: shaped, tables: flat, count: flat.length, whitelist: PLATFORM_NAMES.length };
 }
 
-/** 声明了 mask 的列在输出层统一打码；插件自己返回的行也会再走一遍这里。 */
-function maskRows(rows: any[], columns: any[]): any[] {
-  const masked = columns.filter((c) => c.mask).map((c) => c.name);
-  if (!masked.length || !Array.isArray(rows)) return rows;
-  return rows.map((row) => {
-    if (!row || typeof row !== "object") return row;
-    const out: Record<string, unknown> = {};
-    for (const key of Object.keys(row)) out[key] = masked.indexOf(key) >= 0 && row[key] !== null ? "***" : row[key];
-    return out;
-  });
-}
-
 /** 属主域自己的 dataQuery：声明过也优先用它，保持插件对「自己数据怎么读」的解释权。 */
-async function queryViaOwner(rec: any, args: any): Promise<any> {
+async function queryViaOwner(rec: any, args: any, table: any, ctx: HostDataContext): Promise<any> {
   const action = rec.actions.get("dataQuery");
   if (!action) return null;
   const out: any = await action.execute(args, { origin: "ui", domainId: rec.def.id } as any);
   const payload: any = out && typeof out === "object" ? out : {};
   if (!Array.isArray(payload.rows)) return null;
   const columns = Array.isArray(payload.columns) ? payload.columns : [];
+  const masked = maskRows({
+    rows: payload.rows,
+    columns,
+    table,
+    tableName: String(args.table || table?.name || ""),
+    warn: ctx.warn,
+  });
   return Object.assign({}, payload, {
     domain: DOMAIN,
     table: String(args.table),
     owner: rec.def.id,
-    rows: maskRows(payload.rows, columns),
+    rows: masked.rows,
+    ...(masked.warnings.length ? { maskWarnings: masked.warnings } : {}),
   });
 }
 
-function directQueryPayload(db: any, table: any, args: any): any {
+function directQueryPayload(db: any, table: any, args: any, ctx: HostDataContext): any {
   const name = safeIdent(table.name);
   if (!name) throw new Error("表名不合法：" + table.name);
   if (!hasTable(db, name)) throw new Error("表 " + table.name + " 已声明但库里不存在（声明与库结构不一致）");
@@ -243,12 +239,14 @@ function directQueryPayload(db: any, table: any, args: any): any {
     .all(...params, pageSize, (page - 1) * pageSize)
     .map(toPlain);
 
+  const masked = maskRows({ rows, columns, table, tableName: name, warn: ctx.warn });
   return {
     domain: DOMAIN,
     table: name,
     owner: table.domainId,
     columns,
-    rows: maskRows(rows, columns),
+    rows: masked.rows,
+    ...(masked.warnings.length ? { maskWarnings: masked.warnings } : {}),
     page,
     pageSize,
     pages,
@@ -305,7 +303,7 @@ async function queryPayload(db: any, args: any, ctx: HostDataContext): Promise<a
   const rec = ctx.domains.get(table.domainId) ?? null;
   if (rec) {
     try {
-      const viaOwner = await queryViaOwner(rec, args);
+      const viaOwner = await queryViaOwner(rec, args, table, ctx);
       if (viaOwner) return viaOwner;
     } catch (e) {
       // 属主自己失败时回落到直读；未声明的表没有回落资格，错误如实抛出。
@@ -313,7 +311,7 @@ async function queryPayload(db: any, args: any, ctx: HostDataContext): Promise<a
     }
   }
   if (table.source !== "declared") throw new Error("表 " + table.name + " 只由属主域提供读取，属主未返回数据");
-  return directQueryPayload(db, table, args);
+  return directQueryPayload(db, table, args, ctx);
 }
 
 /**
@@ -416,6 +414,11 @@ export interface HostDataContext {
   domains: Map<string, any>;
   /** 本机偏好保存/重置后的回调：同步调度器靠它立刻按新配置重排定时器。 */
   onPreferencesChanged?: () => void;
+  /**
+   * 宿主侧的告警出口（审计留痕 + 控制台）：输出与表声明不一致时用。
+   * 打码漏列是红线问题，不能只活在返回值里。
+   */
+  warn?: (message: string, detail?: unknown) => void;
 }
 
 /** 把宿主的数据/配置 action 并进元 action 表（wb-shell 域，不进备份）。 */
