@@ -9,20 +9,17 @@
 import { existsSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { wbHome } from "../infra/crypto.js";
+import { formatTime } from "../../../lib/backend/db-core.js";
 
-/** 备份文件名里的时间戳：`20261205-231530`，本地时间，方便人肉对照。 */
+/**
+ * 备份文件名里的时间戳：`20261205-231530`，本地时间，方便人肉对照。
+ *
+ * 时间格式化只走共享内核的 `formatTime`，别再手搓一套 pad。
+ */
 export function stampOf(ts) {
-  const d = new Date(ts);
-  const pad = (n) => String(n).padStart(2, "0");
-  return (
-    d.getFullYear() +
-    pad(d.getMonth() + 1) +
-    pad(d.getDate()) +
-    "-" +
-    pad(d.getHours()) +
-    pad(d.getMinutes()) +
-    pad(d.getSeconds())
-  );
+  const parts = formatTime(ts).split(" ");
+  if (parts.length !== 2) return "";
+  return parts[0].replace(/-/g, "") + "-" + parts[1].replace(/:/g, "");
 }
 
 /**

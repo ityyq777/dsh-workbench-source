@@ -14,6 +14,8 @@ module.exports = function createOverlays(deps) {
   var BatchModal = deps.BatchModal;
   var TaskPreview = require("../../modals/task-preview.cjs")(React, TaskItem);
   var ownership = require("../../modals/ownership.cjs");
+  // 轻提示统一走共享 toast，换壳时不会把上一条提示带过来。
+  var T = require("../../../../lib/toast.cjs");
 
   // 返回单个容器而不是数组：弹层是同一次渲染的子节点，顺序（预览叠在时间线弹窗之上）
   // 才能被源码顺序断言验证；display:contents 保证它不参与布局。
@@ -94,7 +96,7 @@ module.exports = function createOverlays(deps) {
         onClose: function () { m.setBatchMode(null); },
         onDone: m.batchDone,
       }) : null,
-      m.toast ? h("div", { className: "wbt-toast", key: "toast" }, m.toast) : null,
+      h(T.Toast, { key: "toast" }),
     ]);
   };
 };

@@ -43,8 +43,8 @@ var require_density_layout = __commonJS({
   "wb-shared:density-layout"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：density-layout 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "density-layout")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 density-layout，表版本 " + (t.version || "?"));
@@ -67,8 +67,8 @@ var require_tag_filter = __commonJS({
   "wb-shared:tag-filter"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：tag-filter 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "tag-filter")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 tag-filter，表版本 " + (t.version || "?"));
@@ -172,8 +172,8 @@ var require_search_picker = __commonJS({
   "wb-shared:search-picker"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：search-picker 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "search-picker")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 search-picker，表版本 " + (t.version || "?"));
@@ -301,8 +301,8 @@ var require_date_picker = __commonJS({
   "wb-shared:date-picker"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：date-picker 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "date-picker")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 date-picker，表版本 " + (t.version || "?"));
@@ -317,8 +317,8 @@ var require_stats_charts = __commonJS({
   "wb-shared:stats-charts"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：stats-charts 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "stats-charts")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 stats-charts，表版本 " + (t.version || "?"));
@@ -333,8 +333,8 @@ var require_date_picker_styles = __commonJS({
   "wb-shared:date-picker-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：date-picker-styles 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "date-picker-styles")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 date-picker-styles，表版本 " + (t.version || "?"));
@@ -1154,8 +1154,8 @@ var require_config_client = __commonJS({
   "wb-shared:config-client"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：config-client 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "config-client")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 config-client，表版本 " + (t.version || "?"));
@@ -1650,8 +1650,8 @@ var require_dropdown_select = __commonJS({
   "wb-shared:dropdown-select"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：dropdown-select 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "dropdown-select")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 dropdown-select，表版本 " + (t.version || "?"));
@@ -3055,8 +3055,8 @@ var require_i18n = __commonJS({
   "wb-shared:i18n"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：i18n 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "i18n")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 i18n，表版本 " + (t.version || "?"));
@@ -3682,8 +3682,8 @@ var require_panel_host = __commonJS({
   "wb-shared:panel-host"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：panel-host 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "panel-host")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 panel-host，表版本 " + (t.version || "?"));
@@ -3799,8 +3799,8 @@ var require_disclosure = __commonJS({
   "wb-shared:disclosure"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：disclosure 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "disclosure")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 disclosure，表版本 " + (t.version || "?"));
@@ -4631,8 +4631,8 @@ var require_body_copy = __commonJS({
   "wb-shared:body-copy"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：body-copy 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "body-copy")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 body-copy，表版本 " + (t.version || "?"));
@@ -5089,8 +5089,8 @@ var require_host_env = __commonJS({
   "wb-shared:host-env"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：host-env 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "host-env")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 host-env，表版本 " + (t.version || "?"));
@@ -5105,8 +5105,8 @@ var require_overlay = __commonJS({
   "wb-shared:overlay"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：overlay 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "overlay")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 overlay，表版本 " + (t.version || "?"));
@@ -5221,14 +5221,187 @@ var require_display_variants = __commonJS({
   "wb-shared:display-variants"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：display-variants 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "display-variants")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 display-variants，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["display-variants"];
+  }
+});
+
+// packages/addons/lib/skeleton.cjs
+var require_skeleton = __commonJS({
+  "packages/addons/lib/skeleton.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h = React.createElement;
+    module2.exports = function createSkeleton(options) {
+      var opts = options || {};
+      var prefix = opts.prefix;
+      var text = opts.text || function(lang) {
+        return lang === "en" ? "Loading…" : "读取中…";
+      };
+      return function Skeleton(props) {
+        var label = props.label || text(props.lang);
+        return h(
+          "div",
+          { className: prefix + "-root " + prefix + "-grid " + prefix + "-skeleton", role: "status", "aria-label": label, "aria-busy": true },
+          h("span", { className: prefix + "-sr" }, label),
+          [0, 1, 2].map(function(i) {
+            return h(
+              "div",
+              { key: i, className: prefix + "-card " + prefix + "-skeleton-card", "aria-hidden": true },
+              h("div", { className: prefix + "-sk" }),
+              h("div", { className: prefix + "-sk" }),
+              h("div", { className: prefix + "-sk" })
+            );
+          })
+        );
+      };
+    };
+  }
+});
+
+// packages/addons/lib/state-panel.cjs
+var require_state_panel = __commonJS({
+  "packages/addons/lib/state-panel.cjs"(exports2, module2) {
+    "use strict";
+    var createSkeleton = require_skeleton();
+    var STYLES = [
+      ".wbstate{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:0;padding:32px 20px;text-align:center;color:var(--wb-muted)}",
+      ".wbstate-title{font-size:14px;font-weight:600;color:var(--wb-text);line-height:1.4}",
+      ".wbstate-desc{max-width:280px;font-size:12.5px;line-height:1.55;overflow-wrap:anywhere}",
+      ".wbstate-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}",
+      // 动作：视觉 36、命中 40（§7），主操作用强调色填充。
+      ".wbstate-act{min-height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-text);font:inherit;font-size:13px;cursor:pointer}",
+      ".wbstate-act:hover,.wbstate-act:focus-visible{border-color:var(--wb-border);outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent)}",
+      '.wbstate-act[data-primary="1"]{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--wb-card)}',
+      // 错误态：标题用危险色，说明保持弱化，避免整屏通红。
+      ".wbstate[data-kind=error] .wbstate-title{color:var(--wb-danger)}",
+      // 离线/锁定：标题带一个状态点，和顶栏状态点的语义对齐。
+      ".wbstate[data-kind=offline] .wbstate-title,.wbstate[data-kind=locked] .wbstate-title{display:inline-flex;align-items:center;gap:6px}",
+      ".wbstate-dot{width:8px;height:8px;border-radius:50%;background:var(--wb-warn)}",
+      ".wbstate[data-kind=locked] .wbstate-dot{background:var(--wb-muted)}",
+      // 列表内空态：虚线卡片 + 更轻的字重，和周围卡片同宽，不把整屏顶成一大块空白。
+      ".wbstate-inline{padding:18px 14px;gap:4px;border:1px dashed var(--wb-line);border-radius:10px;background:color-mix(in oklab,var(--wb-card) 55%,transparent)}",
+      ".wbstate-inline .wbstate-title{font-size:12.5px;font-weight:500;color:var(--wb-muted)}",
+      ".wbstate-inline .wbstate-desc{max-width:none;font-size:12px}",
+      ".wbstate-inline .wbstate-acts{margin-top:2px}",
+      // 图标由调用方给节点（lucide 各插件自己 require），共享件只负责尺寸与颜色。
+      ".wbstate-icon{display:inline-flex;align-items:center;justify-content:center;color:var(--wb-muted);margin-bottom:2px}"
+    ].join("\n");
+    var TEXT = {
+      empty: { title: { zh: "还没有内容", en: "Nothing here" }, desc: { zh: "", en: "" }, action: { zh: "新建", en: "Create" } },
+      error: { title: { zh: "加载失败", en: "Couldn't load" }, desc: { zh: "网络似乎不太稳定，稍后再试。", en: "The network looks unstable. Try again." }, action: { zh: "重试", en: "Retry" } },
+      offline: { title: { zh: "当前离线", en: "Offline" }, desc: { zh: "恢复网络后会自动继续。", en: "It will resume when you're back online." }, action: { zh: "重试", en: "Retry" } },
+      locked: { title: { zh: "内容已锁定", en: "Locked" }, desc: { zh: "解锁后才能查看。", en: "Unlock to view." }, action: { zh: "解锁", en: "Unlock" } },
+      skeleton: { title: { zh: "读取中", en: "Loading" }, desc: { zh: "", en: "" }, action: { zh: "", en: "" } }
+    };
+    var KINDS = { empty: true, error: true, offline: true, locked: true, skeleton: true };
+    var SKELETONS = {};
+    function skeletonFor(prefix) {
+      var name = prefix || "wbsp";
+      if (!SKELETONS[name]) {
+        SKELETONS[name] = createSkeleton({
+          prefix: name,
+          text: function(lang) {
+            return lang === "en" ? "Loading…" : "读取中…";
+          }
+        });
+      }
+      return SKELETONS[name];
+    }
+    function StatePanel(props) {
+      var h = props.h;
+      var kind = KINDS[props.kind] ? props.kind : "empty";
+      var lang = props.lang === "en" ? "en" : "zh";
+      var inline = props.inline === true || props.inline === "1";
+      var baseClass = "wbstate" + (inline ? " wbstate-inline" : "") + (props.className ? " " + props.className : "");
+      var pack = TEXT[kind];
+      var title = props.title !== void 0 && props.title !== null ? props.title : pack.title[lang];
+      var description = props.description !== void 0 && props.description !== null ? props.description : pack.desc[lang];
+      if (kind === "skeleton") {
+        var Skeleton = skeletonFor(props.prefix);
+        return h("div", {
+          className: baseClass,
+          "data-kind": "skeleton",
+          "data-inline": inline ? "1" : "0",
+          role: "status",
+          "aria-busy": true,
+          "aria-label": props.label || title
+        }, h(Skeleton, { lang, label: props.label || title }));
+      }
+      var actions = [];
+      var given = Array.isArray(props.actions) ? props.actions : props.actions ? [props.actions] : [];
+      given = given.filter(Boolean);
+      if (given.length) {
+        actions = given;
+      } else if (kind === "error" || kind === "offline") {
+        var retry = props.onRetry || props.onAction;
+        if (typeof retry === "function") {
+          actions.push(h("button", {
+            key: "retry",
+            type: "button",
+            className: "wbstate-act",
+            "data-primary": "1",
+            onClick: retry
+          }, props.retryLabel || pack.action[lang]));
+        }
+      } else {
+        if (props.action) actions.push(props.action);
+        else if (typeof props.onAction === "function") {
+          actions.push(h("button", {
+            key: "act",
+            type: "button",
+            className: "wbstate-act",
+            "data-primary": "1",
+            onClick: props.onAction
+          }, props.actionLabel || pack.action[lang]));
+        }
+      }
+      return h("div", {
+        className: baseClass,
+        "data-kind": kind,
+        "data-inline": inline ? "1" : "0",
+        role: kind === "error" ? "alert" : "status"
+      }, [
+        props.icon ? h("div", { className: "wbstate-icon", key: "icon", "aria-hidden": "true" }, props.icon) : null,
+        h(
+          "div",
+          { className: "wbstate-title", key: "title" },
+          kind === "offline" || kind === "locked" ? [h("span", { className: "wbstate-dot", key: "dot", "aria-hidden": "true" }), title] : title
+        ),
+        description ? h("div", { className: "wbstate-desc", key: "desc" }, description) : null,
+        actions.length ? h("div", { className: "wbstate-acts", key: "acts" }, actions) : null,
+        props.children || null
+      ]);
+    }
+    module2.exports = {
+      styles: STYLES,
+      KINDS,
+      TEXT,
+      skeletonFor,
+      StatePanel
+    };
+  }
+});
+
+// wb-shared:toast
+var require_toast = __commonJS({
+  "wb-shared:toast"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：toast 无法加载");
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "toast")) {
+      throw new Error("[wb-shared] 宿主共享表缺少模块 toast，表版本 " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["toast"];
   }
 });
 
@@ -5239,6 +5412,8 @@ var require_workspace_view = __commonJS({
     module2.exports = function(deps) {
       var React = deps.React, h = React.createElement;
       var DV = require_display_variants();
+      var SP = require_state_panel();
+      var T = require_toast();
       var createOverlay = deps.createOverlay;
       var FormOverlay = createOverlay({
         React,
@@ -5277,7 +5452,6 @@ var require_workspace_view = __commonJS({
         ".wbt-ws-ops{display:flex;gap:6px;flex:none;flex-wrap:wrap;justify-content:flex-end}",
         ".wbt-ws-ask{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:2px;border:1px solid color-mix(in oklab,var(--dsw-alias-state-error-primary) 45%,transparent);border-radius:var(--wb-radius-sm);padding:7px 9px;font-size:12.5px;line-height:1.5}",
         ".wbt-ws-ask .wbt-btn[data-danger]{color:var(--dsw-alias-state-error-primary)}",
-        ".wbt-ws-toast{font-size:12px;color:var(--dsw-alias-label-secondary,inherit);white-space:nowrap}",
         ".wbt-ws-fields{display:flex;flex-direction:column;gap:8px}",
         ".wbt-ws-fields .wbt-input{width:100%;box-sizing:border-box}",
         ".wbt-ws-fields textarea.wbt-input{min-height:64px;resize:vertical;font:inherit}"
@@ -5368,7 +5542,6 @@ var require_workspace_view = __commonJS({
         var queryS = React.useState(""), query = queryS[0], setQuery = queryS[1];
         var formS = React.useState(null), form = formS[0], setForm = formS[1];
         var askS = React.useState(null), ask = askS[0], setAsk = askS[1];
-        var toastS = React.useState(""), toast = toastS[0], setToast = toastS[1];
         React.useEffect(function() {
           var cancelled = false;
           setBusy(true);
@@ -5396,22 +5569,13 @@ var require_workspace_view = __commonJS({
           });
           return off;
         }, [api]);
-        React.useEffect(function() {
-          if (!toast) return;
-          var id = setTimeout(function() {
-            setToast("");
-          }, 2600);
-          return function() {
-            clearTimeout(id);
-          };
-        }, [toast]);
         function reload() {
           setTick(function(n) {
             return n + 1;
           });
         }
-        function say(msg) {
-          setToast(msg);
+        function say(msg, kind) {
+          T.showToast(msg, kind);
         }
         function openTasks(id) {
           if (typeof props.onNavigate === "function") props.onNavigate("tasks", { workspaceIds: [String(id)] });
@@ -5493,17 +5657,42 @@ var require_workspace_view = __commonJS({
           );
         }
         var body;
-        if (busy) body = h("p", { className: "wbt-empty", role: "status" }, t.loading);
-        else if (error) {
-          body = h(
-            "div",
-            { className: "wbt-err", role: "alert" },
-            h("div", null, t.error + "：" + error),
-            h("button", { className: "wbt-btn", type: "button", onClick: reload }, icon("refresh"), t.retry)
-          );
-        } else if (!list.length) body = h("p", { className: "wbt-empty", role: "status" }, t.empty);
-        else if (!shown.length) body = h("p", { className: "wbt-empty", role: "status" }, t.noMatch);
-        else body = shown.map(row);
+        if (busy) {
+          body = h(SP.StatePanel, { h, lang, kind: "skeleton", inline: true, prefix: "wbt", title: t.loading });
+        } else if (error) {
+          body = h(SP.StatePanel, {
+            h,
+            lang,
+            kind: "error",
+            inline: true,
+            title: t.error,
+            description: error,
+            onRetry: reload,
+            retryLabel: t.retry
+          });
+        } else if (!list.length) {
+          body = h(SP.StatePanel, {
+            h,
+            lang,
+            kind: "empty",
+            inline: true,
+            title: lang === "en" ? "No workspaces" : "还没有工作区",
+            description: t.empty,
+            onAction: function() {
+              setForm({ mode: "create", workspace: null });
+            },
+            actionLabel: t.create
+          });
+        } else if (!shown.length) {
+          body = h(SP.StatePanel, {
+            h,
+            lang,
+            kind: "empty",
+            inline: true,
+            title: lang === "en" ? "No matches" : "没有匹配",
+            description: t.noMatch
+          });
+        } else body = shown.map(row);
         return h(
           "div",
           { className: "wbt-root wbt-ws" + (compact ? " wbt-compact" : ""), "data-wb-layout": compact ? "compact" : "wide" },
@@ -5518,7 +5707,6 @@ var require_workspace_view = __commonJS({
               h("span", { className: "wbt-ws-hint" }, t.hint)
             ),
             h("div", { className: "wbt-grow" }),
-            toast ? h("span", { className: "wbt-ws-toast", "aria-live": "polite" }, toast) : null,
             h("button", { className: "wbt-btn ghost", type: "button", title: t.refresh, "aria-label": t.refresh, onClick: reload }, icon("refresh"), t.refresh),
             h("button", {
               className: "wbt-btn primary",
@@ -5560,7 +5748,8 @@ var require_workspace_view = __commonJS({
               say(mode === "edit" ? t.updated : t.created);
               reload();
             }
-          }) : null
+          }) : null,
+          h(T.Toast, {})
         );
       }
       return { WorkspaceView, CSS };
@@ -5573,8 +5762,8 @@ var require_description = __commonJS({
   "wb-shared:description"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：description 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "description")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 description，表版本 " + (t.version || "?"));
@@ -5589,8 +5778,8 @@ var require_visual_tokens = __commonJS({
   "wb-shared:visual-tokens"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：visual-tokens 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "visual-tokens")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 visual-tokens，表版本 " + (t.version || "?"));
@@ -5605,8 +5794,8 @@ var require_scroll_strip = __commonJS({
   "wb-shared:scroll-strip"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：scroll-strip 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "scroll-strip")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 scroll-strip，表版本 " + (t.version || "?"));
@@ -5788,8 +5977,8 @@ var require_filter_checklist_styles = __commonJS({
   "wb-shared:filter-checklist-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：filter-checklist-styles 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "filter-checklist-styles")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 filter-checklist-styles，表版本 " + (t.version || "?"));
@@ -5804,8 +5993,8 @@ var require_switch = __commonJS({
   "wb-shared:switch"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：switch 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "switch")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 switch，表版本 " + (t.version || "?"));
@@ -5820,8 +6009,8 @@ var require_icon_toggle = __commonJS({
   "wb-shared:icon-toggle"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：icon-toggle 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "icon-toggle")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 icon-toggle，表版本 " + (t.version || "?"));
@@ -5836,8 +6025,8 @@ var require_number_field = __commonJS({
   "wb-shared:number-field"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：number-field 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "number-field")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 number-field，表版本 " + (t.version || "?"));
@@ -5852,8 +6041,8 @@ var require_stepper = __commonJS({
   "wb-shared:stepper"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：stepper 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "stepper")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 stepper，表版本 " + (t.version || "?"));
@@ -5868,8 +6057,8 @@ var require_staged_dialog = __commonJS({
   "wb-shared:staged-dialog"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：staged-dialog 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "staged-dialog")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 staged-dialog，表版本 " + (t.version || "?"));
@@ -5884,8 +6073,8 @@ var require_disclosure_styles = __commonJS({
   "wb-shared:disclosure-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：disclosure-styles 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "disclosure-styles")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 disclosure-styles，表版本 " + (t.version || "?"));
@@ -5900,8 +6089,8 @@ var require_sheet = __commonJS({
   "wb-shared:sheet"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：sheet 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "sheet")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 sheet，表版本 " + (t.version || "?"));
@@ -5916,8 +6105,8 @@ var require_card_list = __commonJS({
   "wb-shared:card-list"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：card-list 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "card-list")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 card-list，表版本 " + (t.version || "?"));
@@ -5932,8 +6121,8 @@ var require_sticky_bar = __commonJS({
   "wb-shared:sticky-bar"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：sticky-bar 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "sticky-bar")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 sticky-bar，表版本 " + (t.version || "?"));
@@ -5961,6 +6150,8 @@ var require_styles = __commonJS({
       ".wbt-root{flex:1;overflow:hidden}.wbt-pathrow{flex:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:0 0 2px}.wbt-tabledesc{flex:none;max-height:64px;overflow:auto}",
       ".wbt-tree-slot{flex:0 0 auto;display:flex;align-items:center}",
       ".wbt-grow{flex:1;min-width:0}",
+      // 本插件不注入 client-base-styles.cjs，.wbt-btn 是唯一的基础规则（走本域 --wbt-* 令牌）。
+      // 与共享按钮字面相近，删掉就没有边框/底色，不能当冗余收敛。
       ".wbt-btn{border:1px solid var(--wbt-line);background:var(--wbt-surface);color:inherit;border-radius:var(--wb-radius-sm);padding:6px 11px;font-size:12.5px;cursor:pointer;white-space:nowrap;line-height:1.3;display:inline-flex;align-items:center;gap:5px}",
       ".wbt-svg{display:block;flex:none}",
       ".wbt-btn:hover{border-color:var(--wbt-accent)}",
@@ -6090,7 +6281,6 @@ var require_styles = __commonJS({
       ".wbt-ops .wbt-act-done:hover{background:color-mix(in oklab,var(--dsw-alias-state-success-primary) 16%,transparent)}",
       ".wbt-ops .wbt-act-close{color:var(--dsw-alias-state-error-primary)}",
       ".wbt-ops .wbt-act-close:hover{background:color-mix(in oklab,var(--dsw-alias-state-error-primary) 10%,transparent)}",
-      ".wbt-empty{border:1px dashed var(--wbt-line);border-radius:11px;padding:34px 12px;text-align:center;opacity:.5;font-size:12.5px}",
       ".wbt-err{font-size:12.5px;color:var(--dsw-alias-state-error-primary);line-height:1.5}",
       ".wbt-pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;font-size:12px;opacity:.8;flex-wrap:wrap}",
       ".wbt-drawer-mask{position:fixed;inset:0;z-index:800;display:flex;background:rgba(26,20,12,.26);animation:wbt-fade .16s ease}",
@@ -6184,7 +6374,6 @@ var require_styles = __commonJS({
       ".wbt-selbar .wbt-act-del{color:var(--dsw-alias-state-error-primary);background:color-mix(in oklab,var(--dsw-alias-state-error-primary) 9%,transparent)}",
       ".wbt-selbar .wbt-act-del:hover{background:color-mix(in oklab,var(--dsw-alias-state-error-primary) 16%,transparent)}",
       ".wbt-selbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:900;display:flex;gap:8px;align-items:center;background-color:var(--wbt-bg);background-image:linear-gradient(var(--wbt-bg),var(--wbt-bg)),linear-gradient(var(--wbt-bg),var(--wbt-bg)),linear-gradient(var(--wbt-bg),var(--wbt-bg));-webkit-backdrop-filter:blur(30px) saturate(1.4);backdrop-filter:blur(30px) saturate(1.4);border:1px solid var(--wbt-line);box-shadow:0 10px 34px rgba(26,20,12,.24);border-radius:12px;padding:8px 11px;max-width:94vw;flex-wrap:wrap}",
-      ".wbt-toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);z-index:1100;background:var(--dsw-alias-toast-bg);color:var(--dsw-alias-toast-label);border-radius:9px;padding:8px 14px;font-size:12.5px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:90vw;text-align:center}",
       ".wbt-stars{color:var(--dsw-alias-state-warn-primary);font-size:11px;letter-spacing:.5px;white-space:nowrap}",
       ".wbt-sum{display:flex;gap:5px;flex-wrap:wrap;font-size:11px;opacity:.55}",
       ".wbt-nowrap{white-space:nowrap}",
@@ -6250,7 +6439,7 @@ var require_styles = __commonJS({
       require_scroll_strip().styles,
       // 窄屏 v2 形态件（单任务流/双层列表/三栏/短屏网格）的类名与像素尺度。
       require_narrow_v2_styles()
-    ].concat(require_filter_checklist_styles(), require_date_picker_styles()("wbt"), require_switch().styles, require_icon_toggle().styles, require_number_field().styles, require_stepper().styles, require_staged_dialog().styles, require_disclosure_styles(), require_panel_host().styles, require_sheet().styles, require_card_list().styles, require_sticky_bar().styles).join("\n");
+    ].concat(require_filter_checklist_styles(), require_date_picker_styles()("wbt"), require_switch().styles, require_icon_toggle().styles, require_number_field().styles, require_stepper().styles, require_staged_dialog().styles, require_disclosure_styles(), require_panel_host().styles, require_sheet().styles, require_card_list().styles, require_sticky_bar().styles, require_state_panel().styles).join("\n");
   }
 });
 
@@ -6288,7 +6477,7 @@ var require_timeline_styles = __commonJS({
       ":is(.wbt-timeline-view,.wbt-timeline-modal) button.wbt-timeline-member{padding:8px 0;text-align:left;font-size:13px;line-height:1.5;overflow-wrap:anywhere;white-space:normal}:is(.wbt-timeline-view,.wbt-timeline-modal) button.wbt-timeline-member:hover{text-decoration:underline;text-underline-offset:3px}:is(.wbt-timeline-view,.wbt-timeline-modal) button.wbt-timeline-remove{display:flex;justify-content:center;align-items:center;width:28px;height:28px;padding:4px;opacity:.35}:is(.wbt-timeline-view,.wbt-timeline-modal) button.wbt-timeline-remove:is(:hover,:focus-visible){opacity:.9;background:var(--wbt-surface)}.wbt-timeline-member-row>.wbt-badge{white-space:nowrap;margin:0}.wbt-timeline-remove:disabled{cursor:default}",
       ".wbt-timeline-member-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--wbt-line);padding-top:8px}.wbt-timeline-member-footer>span{font-size:11.5px;opacity:.65}.wbt-timeline-member-footer .wbt-timeline-pager{margin:0}",
       ".wbt-modal.wide.wbt-timeline-modal{display:flex;flex-direction:column;max-height:90vh;overflow:hidden}.wbt-timeline-modal-body{min-height:0;overflow:auto;flex:1;padding:12px}.wbt-timeline-member-section{min-width:0;margin-top:12px}.wbt-timeline-member-scroll{max-height:40vh;overflow:auto;overscroll-behavior:contain}.wbt-timeline-pick{border-top:1px solid var(--wbt-line);padding-top:12px;margin-top:12px}.wbt-timeline-empty{padding:12px 0}.wbt-picker-selected{font-size:12px;margin:6px 0;min-height:16px}.wbt-picker-list{max-height:220px;overflow:auto;overscroll-behavior:contain;border:1px solid var(--wbt-line);border-radius:var(--wb-radius-sm,6px);padding:4px;background:var(--wbt-surface)}.wbt-picker-note{margin:6px;font-size:12px;opacity:.7}.wbt-picker-opt{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:6px 8px;border:0;border-radius:var(--wb-radius-sm,6px);background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}.wbt-picker-opt:hover,.wbt-picker-opt:focus-visible{background:color-mix(in oklab,var(--wbt-accent) 12%,transparent)}.wbt-picker-opt:focus-visible{outline:2px solid var(--wbt-accent);outline-offset:-2px}.wbt-picker-opt.selected{background:color-mix(in oklab,var(--wbt-accent) 16%,transparent);font-weight:600}.wbt-picker-opt-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wbt-picker-opt-count{font-size:11px;opacity:.6;white-space:nowrap}.wbt-timeline-confirm{padding:12px;border:1px solid var(--wbt-line);border-radius:var(--wb-radius-card,10px);margin:8px 0;line-height:1.6;background:var(--wbt-surface)}.wbt-timeline-confirm .wbt-btn{margin:8px 8px 0 0}",
-      ".wbt-timeline-desc.expanded{max-height:none}.wbt-timeline-selected{min-width:0;overflow-wrap:anywhere;flex:1}.wbt-modal-foot.wbt-timeline-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:none}.wbt-timeline-modal .wbt-empty{padding:12px;margin:8px 0;border:1px solid var(--wbt-line);border-radius:var(--wb-radius-card,10px);background:var(--wbt-surface);line-height:1.6}",
+      ".wbt-timeline-desc.expanded{max-height:none}.wbt-timeline-selected{min-width:0;overflow-wrap:anywhere;flex:1}.wbt-modal-foot.wbt-timeline-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:none}",
       // 窄档：搜索独占一行、工具条改竖排、成员行改五列。方向与列数是结构差异，
       // 跟着窄档变体类名走（stats/timeline 视图根节点由 DV.isCompact 加 .wbt-compact），
       // 这里只剩纯像素收窄按宽度走。
@@ -6325,6 +6514,7 @@ var require_narrow_shell2 = __commonJS({
     "use strict";
     var panelHost = require_panel_host();
     var WS_COPY = require_copy2();
+    var T = require_toast();
     module2.exports = function createWorkspaceNarrowShell(deps) {
       var React = deps.React, h = React.createElement;
       var Icon2 = deps.Icon;
@@ -6347,7 +6537,6 @@ var require_narrow_shell2 = __commonJS({
         var tickS = React.useState(0), tick = tickS[0], setTick = tickS[1];
         var queryS = React.useState(""), query = queryS[0], setQuery = queryS[1];
         var askS = React.useState(null), ask = askS[0], setAsk = askS[1];
-        var toastS = React.useState(""), toast = toastS[0], setToast = toastS[1];
         React.useEffect(function() {
           var cancelled = false;
           setBusy(true);
@@ -6374,15 +6563,9 @@ var require_narrow_shell2 = __commonJS({
             });
           });
         }, [api]);
-        React.useEffect(function() {
-          if (!toast) return void 0;
-          var id = setTimeout(function() {
-            setToast("");
-          }, 2600);
-          return function() {
-            clearTimeout(id);
-          };
-        }, [toast]);
+        function say(msg, kind) {
+          T.showToast(msg, kind);
+        }
         function reload() {
           setTick(function(n) {
             return n + 1;
@@ -6434,7 +6617,7 @@ var require_narrow_shell2 = __commonJS({
                 }
                 stack.pop("workspace-form");
                 reload();
-                setToast(mode === "edit" ? t.updated : t.created);
+                say(mode === "edit" ? t.updated : t.created, "ok");
               }, function(e) {
                 setSaving(false);
                 setErr(String(e && e.message || e));
@@ -6525,15 +6708,15 @@ var require_narrow_shell2 = __commonJS({
             try {
               result(r);
             } catch (e) {
-              setToast(String(e && e.message || e));
+              say(String(e && e.message || e), "danger");
               return;
             }
             setAsk(null);
             stack.pop("workspace-detail");
             reload();
-            setToast(t.removed);
+            say(t.removed, "ok");
           }, function(e) {
-            setToast(String(e && e.message || e));
+            say(String(e && e.message || e), "danger");
           });
         }
         var list = records || [];
@@ -6628,7 +6811,7 @@ var require_narrow_shell2 = __commonJS({
               h("button", { type: "button", className: "wbn-btn is-danger", onClick: confirmDelete }, t.confirm)
             )
           ) : null,
-          toast ? h("div", { className: "wbn-toast", role: "status" }, toast) : null
+          h(T.Toast, {})
         );
       };
     };
@@ -6694,8 +6877,8 @@ var require_markdown = __commonJS({
   "wb-shared:markdown"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：markdown 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "markdown")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 markdown，表版本 " + (t.version || "?"));
@@ -6710,8 +6893,8 @@ var require_body_toggle = __commonJS({
   "wb-shared:body-toggle"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：body-toggle 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "body-toggle")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 body-toggle，表版本 " + (t.version || "?"));
@@ -6733,8 +6916,8 @@ var require_body_id = __commonJS({
   "wb-shared:body-id"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：body-id 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "body-id")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 body-id，表版本 " + (t.version || "?"));
@@ -6926,8 +7109,8 @@ var require_filter_checklist = __commonJS({
   "wb-shared:filter-checklist"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：filter-checklist 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "filter-checklist")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 filter-checklist，表版本 " + (t.version || "?"));
@@ -8486,8 +8669,8 @@ var require_list_pager = __commonJS({
   "wb-shared:list-pager"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：list-pager 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "list-pager")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 list-pager，表版本 " + (t.version || "?"));
@@ -8560,6 +8743,7 @@ var require_task_timeline_modal = __commonJS({
     module2.exports = function(React, statusInfo) {
       var h = React.createElement, controls = require_timeline_controls()(React);
       var ListPager = require_list_pager();
+      var SP = require_state_panel();
       var MemberRows = require_timeline_member_rows()(React, statusInfo);
       var splitTitle = require_timeline_title();
       return function TaskTimelineModal(p) {
@@ -8710,7 +8894,7 @@ var require_task_timeline_modal = __commonJS({
               } }, tr("确认移出"))
             )
           ) : null,
-          h("div", { className: "wbt-timeline-member-scroll" }, members.length ? h(MemberRows, { rows: members.slice((page - 1) * 20, page * 20), lang, disabled: busy, onOpen: p.onOpen, onRemove: setRemoving }) : h("p", { className: "wbt-empty" }, tr("暂无可显示成员"))),
+          h("div", { className: "wbt-timeline-member-scroll" }, members.length ? h(MemberRows, { rows: members.slice((page - 1) * 20, page * 20), lang, disabled: busy, onOpen: p.onOpen, onRemove: setRemoving }) : h(SP.StatePanel, { h, lang, kind: "empty", inline: true, title: tr("暂无可显示成员") })),
           h(ListPager, {
             h,
             prefix: "wbt",
@@ -9120,6 +9304,7 @@ var require_tasks_overlays = __commonJS({
       var BatchModal = deps.BatchModal;
       var TaskPreview = require_task_preview()(React, TaskItem);
       var ownership = require_ownership();
+      var T = require_toast();
       return function renderOverlays(m) {
         var t = m.t;
         var sheet = m.compact === true;
@@ -9282,7 +9467,7 @@ var require_tasks_overlays = __commonJS({
             },
             onDone: m.batchDone
           }) : null,
-          m.toast ? h("div", { className: "wbt-toast", key: "toast" }, m.toast) : null
+          h(T.Toast, { key: "toast" })
         ]);
       };
     };
@@ -9824,8 +10009,8 @@ var require_query = __commonJS({
   "wb-shared:query"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：query 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "query")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 query，表版本 " + (t.version || "?"));
@@ -9900,6 +10085,8 @@ var require_tasks_state = __commonJS({
       var claimBatch = require_claim_batch();
       var SW = require_switch();
       var Query = require_query();
+      var T = require_toast();
+      var SP = require_state_panel();
       var activityNavigation = filters.navigation(viewParams);
       var taskNavigation = filters.taskNavigation(viewParams);
       var tableNavigation = !activityNavigation && viewParams && viewParams.tableId;
@@ -10013,8 +10200,6 @@ var require_tasks_state = __commonJS({
       var dragId = dragS[0], setDragId = dragS[1];
       var dropS = React.useState(null);
       var dropId = dropS[0], setDropId = dropS[1];
-      var toastS = React.useState("");
-      var toast = toastS[0], setToast = toastS[1];
       var refreshRef = React.useRef({});
       React.useEffect(function() {
         var paramsKey = stableKey(viewParams);
@@ -10045,18 +10230,9 @@ var require_tasks_state = __commonJS({
         setSelectedIds(/* @__PURE__ */ new Set());
         setSelectionMode(false);
       }, [JSON.stringify(viewParams || {})]);
-      function say(msg) {
-        setToast(String(msg || ""));
+      function say(msg, kind) {
+        T.showToast(msg, kind);
       }
-      React.useEffect(function() {
-        if (!toast) return;
-        var id = setTimeout(function() {
-          setToast("");
-        }, 3200);
-        return function() {
-          clearTimeout(id);
-        };
-      }, [toast]);
       var treeSearchRef = React.useRef(null);
       React.useEffect(function() {
         if (!drawer) return;
@@ -10427,7 +10603,7 @@ var require_tasks_state = __commonJS({
       var treeHits = tq ? flatNodes.filter(function(x) {
         return String(x.node.name || "").toLowerCase().indexOf(tq) >= 0;
       }) : [];
-      var treeBody = !tree.length ? h("div", { className: "wbt-empty" }, t.emptyTree) : tq ? treeHits.length ? treeHits.map(flatTreeRow) : h("div", { className: "wbt-empty" }, t.treeNoMatch) : tree.map(function(n) {
+      var treeBody = !tree.length ? h(SP.StatePanel, { h, lang, kind: "empty", inline: true, title: t.emptyTree }) : tq ? treeHits.length ? treeHits.map(flatTreeRow) : h(SP.StatePanel, { h, lang, kind: "empty", inline: true, title: t.treeNoMatch }) : tree.map(function(n) {
         return h(TreeNode, Object.assign({}, treeProps, { key: n.id, node: n, depth: 0 }));
       });
       var curDesc = curNode ? String(curNode.description || "") : "";
@@ -10538,7 +10714,6 @@ var require_tasks_state = __commonJS({
         editName,
         dragId,
         dropId,
-        toast,
         treeSearchRef,
         refreshRef,
         refreshTree,
@@ -10602,7 +10777,6 @@ var require_tasks_state = __commonJS({
         setEditName,
         setDragId,
         setDropId,
-        setToast,
         tables,
         pageable,
         totalPages,
@@ -10690,6 +10864,7 @@ var require_tasks_wide_layout = __commonJS({
   "packages/addons/tasks/client/views/layouts/tasks-wide-layout.cjs"(exports2, module2) {
     var DS = require_dropdown_select();
     var ListPager = require_list_pager();
+    var SP = require_state_panel();
     module2.exports = function createWideLayout(deps, options) {
       var opts = options || {};
       var React = deps.React;
@@ -10722,8 +10897,17 @@ var require_tasks_wide_layout = __commonJS({
         var m = props.model;
         var h2 = props.h || React.createElement;
         var IconToggle = IT.IconToggle;
-        var t = m.t, lang = m.lang, cfg = m.cfg, tree = m.tree, target = m.target, currentPath = m.currentPath, treeQuery = m.treeQuery, titleKey = m.titleKey, pageNumber = m.pageNumber, pageSize = m.pageSize, data = m.data, loading = m.loading, error = m.error, drawer = m.drawer, manager = m.manager, selectionMode = m.selectionMode, selectedIds = m.selectedIds, toast = m.toast, treeSearchRef = m.treeSearchRef, refreshTree = m.refreshTree, refreshTagNav = m.refreshTagNav, update = m.update, pickPath = m.pickPath, addNode = m.addNode, deleteTask = m.deleteTask, batchDelete = m.batchDelete, claimSelected = m.claimSelected, toggleTagId = m.toggleTagId, toggleSelect = m.toggleSelect, openSelected = m.openSelected, clearSelection = m.clearSelection, say = m.say, refreshList = m.refreshList, setPageNumber = m.setPageNumber, setPageSize = m.setPageSize, setTreeQuery = m.setTreeQuery, setDrawer = m.setDrawer, setManager = m.setManager, setSelectionMode = m.setSelectionMode, setBatchMode = m.setBatchMode, setCreateState = m.setCreateState, setTimelineTask = m.setTimelineTask, setDoneTask = m.setDoneTask, setEditTask = m.setEditTask, tables = m.tables, pageable = m.pageable, treeBody = m.treeBody, curDesc = m.curDesc, groupCount = m.groupCount, tableCount = m.tableCount, footGroupId = m.footGroupId, filterPanel = m.filterPanel;
-        var listBody = loading ? h2("div", { className: "wbt-empty" }, t.loading) : error ? h2("div", { className: "wbt-err" }, t.error + error) : data.items.length === 0 ? h2("div", { className: "wbt-empty" }, t.empty) : h2("div", { className: "wbt-list" }, data.items.map(function(task) {
+        var t = m.t, lang = m.lang, cfg = m.cfg, tree = m.tree, target = m.target, currentPath = m.currentPath, treeQuery = m.treeQuery, titleKey = m.titleKey, pageNumber = m.pageNumber, pageSize = m.pageSize, data = m.data, loading = m.loading, error = m.error, drawer = m.drawer, manager = m.manager, selectionMode = m.selectionMode, selectedIds = m.selectedIds, treeSearchRef = m.treeSearchRef, refreshTree = m.refreshTree, refreshTagNav = m.refreshTagNav, update = m.update, pickPath = m.pickPath, addNode = m.addNode, deleteTask = m.deleteTask, batchDelete = m.batchDelete, claimSelected = m.claimSelected, toggleTagId = m.toggleTagId, toggleSelect = m.toggleSelect, openSelected = m.openSelected, clearSelection = m.clearSelection, say = m.say, refreshList = m.refreshList, setPageNumber = m.setPageNumber, setPageSize = m.setPageSize, setTreeQuery = m.setTreeQuery, setDrawer = m.setDrawer, setManager = m.setManager, setSelectionMode = m.setSelectionMode, setBatchMode = m.setBatchMode, setCreateState = m.setCreateState, setTimelineTask = m.setTimelineTask, setDoneTask = m.setDoneTask, setEditTask = m.setEditTask, tables = m.tables, pageable = m.pageable, treeBody = m.treeBody, curDesc = m.curDesc, groupCount = m.groupCount, tableCount = m.tableCount, footGroupId = m.footGroupId, filterPanel = m.filterPanel;
+        var listBody = loading ? h2(SP.StatePanel, { h: h2, lang, kind: "skeleton", inline: true, prefix: "wbt", title: t.loading }) : error ? h2(SP.StatePanel, {
+          h: h2,
+          lang,
+          kind: "error",
+          inline: true,
+          title: lang === "en" ? "Couldn't load tasks" : "任务加载失败",
+          description: String(error),
+          onRetry: refreshList,
+          retryLabel: t.retry
+        }) : data.items.length === 0 ? h2(SP.StatePanel, { h: h2, lang, kind: "empty", inline: true, title: t.empty }) : h2("div", { className: "wbt-list" }, data.items.map(function(task) {
           return h2(TaskItem, {
             key: task.id,
             task,
@@ -11176,8 +11360,8 @@ var require_quick_menu = __commonJS({
   "wb-shared:quick-menu"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：quick-menu 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "quick-menu")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 quick-menu，表版本 " + (t.version || "?"));
@@ -11192,8 +11376,8 @@ var require_gestures = __commonJS({
   "wb-shared:gestures"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：gestures 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "gestures")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 gestures，表版本 " + (t.version || "?"));
@@ -13296,6 +13480,8 @@ var require_timeline_view = __commonJS({
       var React = deps.React, h = React.createElement, COPY = deps.COPY;
       var controls = require_timeline_controls()(React), AddMembers = require_timeline_add_members()(React);
       var DV = require_display_variants();
+      var SP = require_state_panel();
+      var T = require_toast();
       var Merge = require_timeline_merge()(React);
       var MemberRows = require_timeline_member_rows()(React, deps.statusInfo);
       var TaskPreview = require_task_preview()(React, deps.TaskItem);
@@ -13345,7 +13531,6 @@ var require_timeline_view = __commonJS({
         var doneS = React.useState(null), doneTask = doneS[0], setDoneTask = doneS[1];
         var timelineS = React.useState(null), timelineTask = timelineS[0], setTimelineTask = timelineS[1];
         var createS = React.useState(null), createState = createS[0], setCreateState = createS[1];
-        var toastS = React.useState(""), toast = toastS[0], setToast = toastS[1];
         var cfg = deps.configClient.useConfig(api, "tasks", deps.CFG_FALLBACK).values;
         React.useEffect(function() {
           deps.injectCss();
@@ -13415,15 +13600,6 @@ var require_timeline_view = __commonJS({
             cancelled = true;
           };
         }, [api, !!editTask, !!createState]);
-        React.useEffect(function() {
-          if (!toast) return;
-          var timer = setTimeout(function() {
-            setToast("");
-          }, 2600);
-          return function() {
-            clearTimeout(timer);
-          };
-        }, [toast]);
         function reload() {
           setRefresh(function(n) {
             return n + 1;
@@ -13471,8 +13647,8 @@ var require_timeline_view = __commonJS({
             setDetail(member);
           });
         }
-        function say(message) {
-          setToast(String(message || ""));
+        function say(message, kind) {
+          T.showToast(message, kind);
         }
         function refreshDetail(id) {
           api.call("tasks.get", { id }).then(result).then(function(r) {
@@ -13557,7 +13733,15 @@ var require_timeline_view = __commonJS({
             h(
               "section",
               { className: "wbt-timeline-left", "aria-label": t.timeline },
-              error ? h("p", { role: "alert", className: "wbt-err" }, t.error + error) : null,
+              error ? h(SP.StatePanel, {
+                h,
+                lang,
+                kind: "error",
+                inline: true,
+                title: lang === "en" ? "Couldn't load timelines" : "时间线加载失败",
+                description: String(error),
+                onRetry: reload
+              }) : null,
               h("div", { ref: listRef, className: "wbt-timeline-list", role: "listbox", "aria-label": t.timeline, "aria-multiselectable": multi, "aria-busy": busy }, data.items.map(function(item, i) {
                 var excerpt = String(item.description || "").trim().split(/\r?\n/)[0];
                 var isActive = activeKey === item.timelineKey, checked = selected.some(function(x) {
@@ -13589,9 +13773,16 @@ var require_timeline_view = __commonJS({
                   h("span", null, t.timelineTasks + " " + item.taskCount + " · " + t.timelineOpen + " " + item.openCount + " · " + t.timelineDone + " " + item.doneCount + " · " + t.timelineActivity + " " + (item.lastActivityDate || "—"))
                 );
               })),
-              busy ? h("p", { role: "status" }, t.loading) : !error && !data.items.length ? h("p", { className: "wbt-empty", role: "status" }, query ? t.timelineSearchEmpty.replace("{query}", function() {
-                return query;
-              }) : t.timelineEmpty) : null,
+              busy ? h(SP.StatePanel, { h, lang, kind: "skeleton", inline: true, prefix: "wbt" }) : !error && !data.items.length ? h(SP.StatePanel, {
+                h,
+                lang,
+                kind: "empty",
+                inline: true,
+                title: query ? lang === "en" ? "No matches" : "没有匹配" : lang === "en" ? "No timelines" : "还没有时间线",
+                description: query ? t.timelineSearchEmpty.replace("{query}", function() {
+                  return query;
+                }) : t.timelineEmpty
+              }) : null,
               h(ListPager, {
                 h,
                 prefix: "wbt",
@@ -13660,8 +13851,15 @@ var require_timeline_view = __commonJS({
                   } }, tr("确认删除时间线"))
                 ) : null
               ) : null,
-              memberError ? h("p", { role: "alert", className: "wbt-err" }, t.error + memberError) : null,
-              memberBusy ? h("p", { role: "status" }, t.loading) : h(MemberRows, {
+              memberError ? h(SP.StatePanel, {
+                h,
+                lang,
+                kind: "error",
+                inline: true,
+                title: lang === "en" ? "Couldn't load members" : "成员加载失败",
+                description: String(memberError)
+              }) : null,
+              memberBusy ? h(SP.StatePanel, { h, lang, kind: "skeleton", inline: true, prefix: "wbt" }) : h(MemberRows, {
                 rows: members,
                 lang,
                 disabled: writing,
@@ -13681,7 +13879,13 @@ var require_timeline_view = __commonJS({
                   });
                 }
               }),
-              !memberBusy && !memberError && !members.length ? h("p", { className: "wbt-empty" }, active ? tr("暂无可显示成员") : t.timelineEmpty) : null,
+              !memberBusy && !memberError && !members.length ? h(SP.StatePanel, {
+                h,
+                lang,
+                kind: "empty",
+                inline: true,
+                title: active ? tr("暂无可显示成员") : lang === "en" ? "No timelines" : "还没有时间线"
+              }) : null,
               active ? h("div", { className: "wbt-timeline-member-footer" }, h("span", null, t.timelineOrder), loaded && loaded.key === activeKey ? h("span", null, t.total + " " + members.length) : null) : null
             )
           ),
@@ -13822,7 +14026,7 @@ var require_timeline_view = __commonJS({
               reload();
             }
           }) : null,
-          toast ? h("div", { className: "wbt-toast" }, toast) : null
+          h(T.Toast, {})
         );
       }
       return TimelineView;
@@ -14491,7 +14695,7 @@ var L = require_density_layout().createLadder({ short: { maxHeight: 560 } });
   var TimelineNarrowView = require_narrow_shell4()({ React, COPY, statusInfo, Icon: Icon2, injectCss });
   host.registerAddon({
     id: "wb-addon-tasks",
-    version: "5.21.4",
+    version: "5.21.5",
     icon: ICONS["list-checks"],
     // 贡献声明写在 registerAddon 里：卸载任务插件时宿主按 addonId 一起撤销，
     // 不会在邮件里留一个渲染即报错的孤儿按钮。

@@ -1,7 +1,14 @@
 # 任务插件 CHANGELOG
 
-> 包名：`dsh-workbench-tasks`；当前版本：5.21.4（以 `package.json` 为准）。
+> 包名：`dsh-workbench-tasks`；当前版本：5.21.5（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 5.21.5 — 2026-12-16
+
+- 标签映射的行级写入收口到共享 `packages/addons/lib/backend/tag-mapping.js`（`createTagMapping`）：此前 tasks / sites / storage 三份逐字重复的「差集软删 + 复活墓碑 + 插入」只剩一份，本插件只留 `tasks/lib/tagging/tag-mapping.js` 适配器。
+- 任务树收敛改走共享 `packages/addons/lib/backend/lww.js#reconcileTree`（虚拟根参数化），删掉自写的 122 行逐段比对。
+- 列表信封统一用 `listResult`，索引清理改用 `schema.js#dropIndexes`。
+- 客户端共享层升到 v6：轻提示收口到 `packages/addons/lib/toast.cjs`（`showToast`/`useToast`/`Toast`，默认 3 秒、四种语气），按钮收口到 `packages/addons/lib/button.cjs#createButton`（`icon`/`iconOnly`/`size`/`aria-label`），本插件删掉自建的提示组件与图标按钮类名（统一成 `<前缀>-icon-only`）。
 
 ## 5.21.4 — 2026-12-16
 

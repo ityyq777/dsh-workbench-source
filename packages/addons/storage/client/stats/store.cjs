@@ -38,10 +38,6 @@ function createStatsStore(api, props) {
       if (index >= 0) s.listeners.splice(index, 1);
     };
   }
-  function say(message) {
-    s.toast = message;
-    notify();
-  }
   async function readThreshold() {
     try {
       var values = await configClient.readConfig(api, DOMAIN, CFG_FALLBACK);
@@ -80,7 +76,6 @@ function createStatsStore(api, props) {
       return s;
     },
     subscribe: subscribe,
-    say: say,
     notify: notify,
     ensure: function () {
       if (s.started) return;

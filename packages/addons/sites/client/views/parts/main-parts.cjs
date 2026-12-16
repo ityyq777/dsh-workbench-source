@@ -46,11 +46,11 @@ function Actions(p) {
       ownerId: "wb-addon-sites",
     }),
     h("button", {
-      className: "wbs-btn sm icononly", title: text(lang, "edit"), "aria-label": text(lang, "edit"),
+      className: "wbs-btn sm wbs-icon-only", title: text(lang, "edit"), "aria-label": text(lang, "edit"),
       onClick: function () { p.onEdit(s); },
     }, h(Icon, { name: "edit", size: 13 })),
     h("button", {
-      className: "wbs-btn sm danger icononly", title: text(lang, "del"), "aria-label": text(lang, "del"),
+      className: "wbs-btn sm danger wbs-icon-only", title: text(lang, "del"), "aria-label": text(lang, "del"),
       onClick: function () { p.onDelete(s); },
     }, h(Icon, { name: "trash", size: 13 })),
   );

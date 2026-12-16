@@ -24,7 +24,7 @@ function IconButton(props) {
     {
       icon: props.icon,
       iconOnly: true,
-      className: "wbi-iconbtn",
+      // 类名由共享按钮工厂补：iconOnly 会带上 wbi-icon-only。
       "aria-label": props.label,
       title: props.label,
       onClick: props.onClick,

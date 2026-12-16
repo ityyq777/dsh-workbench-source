@@ -218,18 +218,13 @@ export function createDomain(host) {
       api.tool = (toolName, def) => origTool(toolName, def);
       void host;
     },
+    // 密文与 KDF 参数不进备份：导出只留占位说明，导入直接回「无内容可导」。
+    // 实现只在 domain/vault-secrets.js 一处，这里转发，避免两份时间戳来源。
     exportData() {
-      return {
-        formatVersion: 1,
-        exportedAt: new Date().toISOString(),
-        note: "保险箱密文与 KDF 参数不进入备份；换机请重新输入口令（或等云同步），不要靠备份还原密文。",
-        secrets: [],
-        groups: [],
-        bindings: [],
-      };
+      return vault.exportData();
     },
     importData() {
-      return 0;
+      return vault.importData();
     },
   };
 }

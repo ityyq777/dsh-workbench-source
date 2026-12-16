@@ -5,6 +5,7 @@
  */
 import { now, newId } from '../db/db.js';
 import { taskTransaction } from '../task/write/task-transaction.js';
+import { normalizeListQuery, listResult } from '../../../lib/backend/list-page.js';
 import {
   workspaceError, workspaceOut, requireWorkspace, taskCount,
   workspacesForTasks, attachTasks, detachTasks, removeWorkspace, normalizeDir,
@@ -141,8 +142,10 @@ export function registerWorkspaceActions(api) {
         params.push(like, like, like);
       }
       if (args.directoryOnly) where.push("w.dir IS NOT NULL AND w.dir<>''");
-      const pageSize = Math.min(100, Math.max(1, Math.trunc(Number(args.pageSize) || 50)));
-      const pageNumber = Math.max(1, Math.trunc(Number(args.pageNumber) || 1));
+      // 工作区列表口径：默认 50 条、上限 100 条。
+      const page = normalizeListQuery(args, { defaultPageSize: 50, maxPageSize: 100 });
+      const pageSize = page.pageSize;
+      const pageNumber = page.pageNumber;
       const base = ' FROM task_workspace w WHERE ' + where.join(' AND ');
       const total = db.prepare('SELECT COUNT(*) AS n' + base).get(...params).n;
       const rows = db.prepare('SELECT w.*' + base + ' ORDER BY w.updated_at DESC,w.id ASC LIMIT ? OFFSET ?').all(...params, pageSize, (pageNumber - 1) * pageSize);
@@ -151,7 +154,13 @@ export function registerWorkspaceActions(api) {
         w.taskCount = taskCount(db, row.id);
         return w;
       });
-      return { items: records, total, pageNumber, pageSize, hasMore: (pageNumber - 1) * pageSize + records.length < total, filter: { keyword: keyword || null, directoryOnly: Boolean(args.directoryOnly) } };
+      return listResult({
+        items: records,
+        total: total,
+        pageNumber: pageNumber,
+        pageSize: pageSize,
+        extra: { filter: { keyword: keyword || null, directoryOnly: Boolean(args.directoryOnly) } },
+      });
     },
     render: function (r) {
       const lines = ['工作区 ' + r.total + ' 个（本页 ' + r.items.length + ' 个）'];

@@ -1,5 +1,6 @@
 // 标签下拉的按需分页查询：从 tagging.js 拆出，避免单文件持续膨胀。
 import { STATUS_FIELDS, countsOf, tagsAvailable } from "./tagging.js";
+import { normalizeListQuery, listResult } from "../../../lib/backend/list-page.js";
 
 /** 标签下拉的分页上限；客户端每次只多拉一页。 */
 export const TAG_OPTIONS_MAX = 100;
@@ -38,11 +39,19 @@ const TAG_COUNT_SELECT =
  */
 export function tagOptions(db, api, args) {
   const opt = args || {};
-  const pageSize = Math.max(1, Math.min(TAG_OPTIONS_MAX, Math.floor(Number(opt.pageSize) || 20)));
-  const pageNumber = Math.max(1, Math.floor(Number(opt.pageNumber) || 1));
+  // 标签下拉口径：默认 20 条、上限 TAG_OPTIONS_MAX；客户端每次只多拉一页。
+  const page = normalizeListQuery(opt, { defaultPageSize: 20, maxPageSize: TAG_OPTIONS_MAX });
+  const pageSize = page.pageSize;
+  const pageNumber = page.pageNumber;
   const text = String(opt.text == null ? "" : opt.text).trim();
   if (!tagsAvailable(db, api)) {
-    return { available: false, text: text, items: [], pageNumber: pageNumber, pageSize: pageSize, total: 0, hasMore: false, untagged: { total: 0, open: 0, shutdown: 0, done: 0, restarted: 0 } };
+    return listResult({
+      items: [],
+      total: 0,
+      pageNumber: pageNumber,
+      pageSize: pageSize,
+      extra: { available: false, text: text, untagged: { total: 0, open: 0, shutdown: 0, done: 0, restarted: 0 } },
+    });
   }
   const like = text ? "%" + escapeLike(text) + "%" : null;
   const where = "g.deleted_at IS NULL" + (like ? " AND g.name LIKE ? ESCAPE '\\'" : "");
@@ -55,16 +64,14 @@ export function tagOptions(db, api, args) {
   const tags = rows.map(function (row) {
     return Object.assign({ id: String(row.id), name: String(row.name || "") }, countsOf(row));
   });
-  return {
-    available: true,
-    text: text,
+  return listResult({
     items: tags,
+    total: total,
     pageNumber: pageNumber,
     pageSize: pageSize,
-    total: total,
-    hasMore: offset + tags.length < total,
-    untagged: untaggedCounts(db),
-  };
+    offset: offset,
+    extra: { available: true, text: text, untagged: untaggedCounts(db) },
+  });
 }
 
 

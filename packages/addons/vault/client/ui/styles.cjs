@@ -48,6 +48,8 @@ module.exports = [
   ".wbv-filter-menu{position:absolute;z-index:60;top:calc(100% + 6px);left:0;width:236px;max-height:320px;overflow:auto;padding:8px;border:1px solid var(--wb-border);border-radius:10px;background:var(--wb-card);box-shadow:0 14px 34px color-mix(in srgb,var(--wb-muted) 32%,transparent)}",
 
   /* ---------- 按钮 ---------- */
+  // 本插件不注入 client-base-styles.cjs，.wbv-btn 是唯一的基础规则（含自己的 30px 命中区）。
+  // 与共享按钮字面相近，但删掉就没有底色/边框/圆角，不能当冗余收敛。
   ".wbv-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:30px;padding:0 11px;border:1px solid var(--wb-border);border-radius:8px;background:var(--wb-card);color:inherit;font:inherit;font-size:12.5px;white-space:nowrap;cursor:pointer;transition:background 140ms ease,border-color 140ms ease,color 140ms ease}",
   ".wbv-btn:hover:enabled{background:color-mix(in srgb,var(--wb-accent) 8%,var(--wb-card));border-color:color-mix(in srgb,var(--wb-accent) 52%,var(--wb-border))}",
   ".wbv-btn:active:enabled{background:color-mix(in srgb,var(--wb-accent) 14%,var(--wb-card))}",
@@ -64,10 +66,10 @@ module.exports = [
   ".wbv-btn.ghost:hover:enabled{background:color-mix(in srgb,var(--wb-accent) 10%,transparent);border-color:transparent;color:var(--wb-accent)}",
   ".wbv-btn.wbv-delete{color:var(--wb-danger)}",
   ".wbv-btn.ghost.wbv-delete:hover:enabled{background:color-mix(in srgb,var(--wb-danger) 10%,transparent);color:var(--wb-danger)}",
-  ".wbv-icon-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--wb-muted);cursor:pointer;flex:none}",
-  ".wbv-icon-btn:hover:enabled{background:color-mix(in srgb,var(--wb-accent) 10%,transparent);color:var(--wb-accent)}",
-  ".wbv-icon-btn:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
-  ".wbv-icon-btn:disabled{opacity:.45;cursor:not-allowed}",
+  ".wbv-icon-only{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--wb-muted);cursor:pointer;flex:none}",
+  ".wbv-icon-only:hover:enabled{background:color-mix(in srgb,var(--wb-accent) 10%,transparent);color:var(--wb-accent)}",
+  ".wbv-icon-only:focus-visible{outline:2px solid var(--wb-accent);outline-offset:2px}",
+  ".wbv-icon-only:disabled{opacity:.45;cursor:not-allowed}",
 
   /* ---------- 表单 ---------- */
   ".wbv-field{display:flex;flex-direction:column;gap:5px;min-width:0}",
@@ -147,12 +149,6 @@ module.exports = [
   ".wbv-table .wbv-cell-sub{font-size:11px;color:var(--wb-muted)}",
 
   /* ---------- 空态 ---------- */
-  ".wbv-empty{padding:26px 16px;text-align:center;color:var(--wb-muted);font-size:12.5px;border:1px dashed var(--wb-border);border-radius:12px}",
-  ".wbv-empty-card{display:flex;flex-direction:column;align-items:center;gap:8px;padding:28px 16px;text-align:center;border:1px dashed var(--wb-border);border-radius:12px;background:var(--wb-card)}",
-  ".wbv-empty-icon{display:inline-flex;color:var(--wb-muted)}",
-  ".wbv-empty-icon svg{display:block}",
-  ".wbv-empty-title{font-size:14px;font-weight:600}",
-  ".wbv-empty-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:2px}",
 
   /* ---------- 弹层 ---------- */
   // 遮罩比之前更深并模糊背后内容：半透明主题下，背后凭据列表的文字不应可辨认。
@@ -250,10 +246,10 @@ module.exports = [
   ".wbv-set-note-meta{flex:none;font-size:11.5px}",
   ".wbv-card-row-meta{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;font-size:11.5px;color:var(--wb-muted);min-width:0}",
   ".wbv-card-row-actions{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end}",
-  ".wbv-card-row-actions .wbv-icon-btn{width:40px;height:40px;border-radius:10px;border-color:var(--wb-line);background:var(--wb-surface);color:inherit}",
-  ".wbv-card-row-actions .wbv-icon-btn:hover:enabled{background:color-mix(in srgb,var(--wb-accent) 10%,var(--wb-surface))}",
-  ".wbv-card-row-actions .wbv-icon-btn.wbv-delete{color:var(--wb-danger)}",
-  ".wbv-card-row-actions .wbv-icon-btn.wbv-delete:hover:enabled{background:color-mix(in srgb,var(--wb-danger) 10%,var(--wb-surface));color:var(--wb-danger)}",
+  ".wbv-card-row-actions .wbv-icon-only{width:40px;height:40px;border-radius:10px;border-color:var(--wb-line);background:var(--wb-surface);color:inherit}",
+  ".wbv-card-row-actions .wbv-icon-only:hover:enabled{background:color-mix(in srgb,var(--wb-accent) 10%,var(--wb-surface))}",
+  ".wbv-card-row-actions .wbv-icon-only.wbv-delete{color:var(--wb-danger)}",
+  ".wbv-card-row-actions .wbv-icon-only.wbv-delete:hover:enabled{background:color-mix(in srgb,var(--wb-danger) 10%,var(--wb-surface));color:var(--wb-danger)}",
   // 锁层：面板整屏铺满，锁卡不再 max-width + auto margin 居中收窄（界面红线一）。
   ".wbv-gate{display:flex;flex-direction:column;gap:14px;padding:16px;min-height:0;flex:1 1 auto;overflow:auto;overscroll-behavior:contain}",
   ".wbv-lock-card{max-width:none;margin:0;padding:20px 18px;border:1px solid var(--wb-border);border-radius:12px;background:var(--wb-surface)}",
@@ -346,7 +342,7 @@ module.exports = [
   ".wbv-stats-half{grid-template-columns:repeat(2,minmax(0,1fr))}",
   // 手指：按钮与图标命中区不小于 36/40px（规范：40px 命中区，相邻按钮之间留 2px 以上间隔）。
   ":where([data-wb-pointer='coarse']) .wbv-btn{min-height:36px}",
-  ":where([data-wb-pointer='coarse']) .wbv-icon-btn{width:36px;height:36px}",
+  ":where([data-wb-pointer='coarse']) .wbv-icon-only{width:36px;height:36px}",
   ":where([data-wb-pointer='coarse']) .wbv-btn.wbv-slot-icon{width:36px;min-height:36px}",
   ":where([data-wb-lt600]) .wbv-btn.wbv-slot-icon{width:36px;min-height:36px}",
   // 窄档表格兜底（凭据/凭据集列表在窄档已换成卡片行，这里只保详情里的只读小表不横向撑破）。
@@ -380,7 +376,7 @@ module.exports = [
   ".wbv-pane-list{display:flex;flex-direction:column;min-width:0;min-height:0;flex:1}",
   ".wbv-pane-detail{display:flex;flex-direction:column;min-width:0;min-height:0;flex:1.1;border-inline-start:1px solid var(--wb-line);padding-inline-start:12px;overflow:auto}",
   // 详情栏空态居中，别贴在左上角像一张多余的卡片
-  ".wbv-pane-detail>.wbv-empty,.wbv-pane-detail>.wbv-empty-card{margin:auto}",
+  ".wbv-pane-detail>.wbstate-inline{margin:auto}",
   ".wbv-rail{display:flex;flex-direction:column;gap:4px;min-width:0;min-height:0;overflow:auto;padding-inline-end:4px;border-inline-end:1px solid var(--wb-line)}",
   ".wbv-rail-title{font-size:11.5px;font-weight:600;letter-spacing:.02em;color:var(--wb-muted);padding:2px 8px 6px}",
   ".wbv-rail-item{display:flex;align-items:center;gap:8px;min-height:34px;padding:6px 8px;border:1px solid transparent;border-radius:8px;background:transparent;color:inherit;font:inherit;text-align:start;cursor:pointer}",

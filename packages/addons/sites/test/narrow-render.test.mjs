@@ -196,7 +196,7 @@ test("点卡进整屏详情，详情里能看到默认链接与标签", async ()
 test("「⋯」菜单里目录开整屏，可逐层下钻并用面包屑回跳", async () => {
   const h1 = await mount(mkApi(), "views/layouts/shell-narrow.cjs", "SitesNarrow");
   let tree = await h1.paint();
-  const more = byClass(tree, "wbs-iconbtn").find((n) => n.props["aria-label"] === "更多");
+  const more = byClass(tree, "wbs-icon-only").find((n) => n.props["aria-label"] === "更多");
   assert.ok(more, "顶栏有「更多」入口");
   more.props.onClick();
   tree = await h1.refresh();
@@ -220,7 +220,7 @@ test("搜索从顶栏进整屏，提交后按关键词重查", async () => {
   const api = mkApi();
   const h1 = await mount(api, "views/layouts/shell-narrow.cjs", "SitesNarrow");
   let tree = await h1.paint();
-  byClass(tree, "wbs-iconbtn").find((n) => n.props["aria-label"] === "搜索").props.onClick();
+  byClass(tree, "wbs-icon-only").find((n) => n.props["aria-label"] === "搜索").props.onClick();
   tree = await h1.refresh();
   const layer = panelOf(tree);
   assert.equal(layer.props["data-kind"], "full", "搜索是整屏独立任务");
@@ -290,7 +290,7 @@ test("统计短屏档：砍趋势、图表两列成对，明细仍是折叠清�
 test("「⋯」里的筛选面板在底部打开，只放排序/每页/标签", async () => {
   const h1 = await mount(mkApi(), "views/layouts/shell-narrow.cjs", "SitesNarrow");
   let tree = await h1.paint();
-  byClass(tree, "wbs-iconbtn").find((n) => n.props["aria-label"] === "更多").props.onClick();
+  byClass(tree, "wbs-icon-only").find((n) => n.props["aria-label"] === "更多").props.onClick();
   tree = await h1.refresh();
   const filterRow = byClass(panelOf(tree), "wbs-panelrow").find((r) => textOf(r).includes("筛选"));
   assert.ok(filterRow, "「⋯」菜单里有筛选入口");

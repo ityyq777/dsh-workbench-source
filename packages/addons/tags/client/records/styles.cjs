@@ -12,17 +12,20 @@ var CSS = [
   ".wbg-grow{flex:1;min-width:0}",
   ".wbg-body{display:flex;flex-direction:column;gap:12px;min-height:0;flex:1}",
   ".wbg-tools{display:flex;align-items:center;gap:8px;flex:none}",
-  ".wbg-iconbtn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;border:1px solid transparent;border-radius:10px;background:transparent;color:inherit;cursor:pointer;padding:0}",
-  ".wbg-iconbtn:hover{background:color-mix(in oklab,var(--wbg-accent) 10%,transparent);border-color:color-mix(in oklab,var(--wbg-accent) 25%,transparent)}",
-  ".wbg-iconbtn:focus-visible{outline:2px solid var(--wbg-accent);outline-offset:1px}",
-  ".wbg-iconbtn.bordered{border-color:var(--wbg-line);background:var(--wbg-surface)}",
-  ".wbg-iconbtn[aria-pressed=true]{color:var(--wbg-accent);border-color:color-mix(in oklab,var(--wbg-accent) 45%,transparent)}",
+  ".wbg-icon-only{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;border:1px solid transparent;border-radius:10px;background:transparent;color:inherit;cursor:pointer;padding:0}",
+  ".wbg-icon-only:hover{background:color-mix(in oklab,var(--wbg-accent) 10%,transparent);border-color:color-mix(in oklab,var(--wbg-accent) 25%,transparent)}",
+  ".wbg-icon-only:focus-visible{outline:2px solid var(--wbg-accent);outline-offset:1px}",
+  ".wbg-icon-only.bordered{border-color:var(--wbg-line);background:var(--wbg-surface)}",
+  ".wbg-icon-only[aria-pressed=\"true\"]{color:var(--wbg-accent);border-color:color-mix(in oklab,var(--wbg-accent) 45%,transparent)}",
   ".wbg-svg{display:block;flex:none}",
   // —— 输入与按钮 ——
   ".wbg-input{border:1px solid var(--wbg-line);background:transparent;color:inherit;border-radius:8px;padding:9px 11px;font-size:16px;outline:none;min-width:0}",
   ".wbg-input:focus-visible{outline:2px solid var(--wbg-accent);outline-offset:1px;border-color:var(--wbg-accent)}",
+  // .wbg-btn 在本文件里后于 .wbg-icon-only 声明，两边都是单类选择器；带 .wbg-btn 的图标按钮必须用双类取回内边距与尺寸，否则会被 .wbg-btn 的 9px 12px 覆盖。
   ".wbg-btn.wbg-icon-only{padding:0;width:40px;height:40px;justify-content:center}",
   ".wbg-btn.wbg-icon-only .wbg-btn-label{display:none}",
+  // 本插件不注入 client-base-styles.cjs，.wbg-btn 是唯一的基础规则（走本域 --wbg-* 令牌，40px 命中区）。
+  // 与共享按钮字面相近，删掉按钮就没了边框与底色，不能当冗余收敛。
   ".wbg-btn{border:1px solid var(--wbg-line);background:var(--wbg-surface);color:inherit;border-radius:8px;padding:9px 12px;font-size:12.5px;cursor:pointer;white-space:nowrap;line-height:1.3;display:inline-flex;align-items:center;gap:6px;min-height:40px}",
   ".wbg-btn:hover{border-color:var(--wbg-accent)}",
   ".wbg-btn:focus-visible{outline:2px solid var(--wbg-accent);outline-offset:1px}",
@@ -32,11 +35,8 @@ var CSS = [
   ".wbg-btn:disabled{opacity:.5;cursor:not-allowed}",
   ".wbg-btn .wbg-btn-label{white-space:nowrap}",
   // —— 列表骨架/错误/空态 ——
-  ".wbg-empty,.wbg-loading{border:1px dashed var(--wbg-line);border-radius:12px;padding:34px 16px;text-align:center;font-size:12.5px;color:var(--wbg-muted);display:flex;flex-direction:column;align-items:center;gap:10px}",
-  ".wbg-empty strong{font-size:13.5px;color:inherit;font-weight:600}",
-  ".wbg-empty span{line-height:1.6;max-width:36ch}",
+  ".wbg-loading{border:1px dashed var(--wbg-line);border-radius:12px;padding:34px 16px;text-align:center;font-size:12.5px;color:var(--wbg-muted);display:flex;flex-direction:column;align-items:center;gap:10px}",
   ".wbg-error{border:1px solid color-mix(in oklab,var(--wbg-danger) 40%,transparent);border-radius:10px;padding:12px 14px;color:var(--wbg-danger);font-size:12.5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}",
-  ".wbg-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:820;background:var(--dsw-alias-toast-bg,rgba(20,20,20,.88));color:var(--dsw-alias-toast-label,#fff);border-radius:9px;padding:10px 14px;font-size:12.5px;box-shadow:0 8px 24px rgba(0,0,0,.18);pointer-events:none;max-width:88vw}",
   ".wbg-hint{font-size:11.5px;color:var(--wbg-muted);line-height:1.5}",
   // —— 分组分区 ——
   ".wbg-groups{display:flex;flex-direction:column;gap:10px;min-height:0}",
@@ -75,7 +75,7 @@ var CSS = [
   ".wbg-palette{display:flex;align-items:center;gap:6px;flex-wrap:wrap;border:1px solid var(--wbg-line);border-radius:10px;padding:8px;background:var(--wbg-surface)}",
   ".wbg-swatch{width:40px;height:40px;flex:none;border:1px solid var(--wbg-line);border-radius:999px;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}",
   ".wbg-swatch::after{content:'';width:22px;height:22px;border-radius:999px;background:var(--swatch-color,var(--wbg-muted))}",
-  ".wbg-swatch[aria-pressed=true]{border-color:var(--wbg-accent);box-shadow:inset 0 0 0 2px var(--wbg-accent)}",
+  ".wbg-swatch[aria-pressed=\"true\"]{border-color:var(--wbg-accent);box-shadow:inset 0 0 0 2px var(--wbg-accent)}",
   ".wbg-swatch:focus-visible{outline:2px solid var(--wbg-accent);outline-offset:1px}",
   ".wbg-swatch.follow{width:auto;padding:0 10px;font-size:11.5px;color:inherit;gap:6px}",
   ".wbg-swatch.follow::after{display:none}",
@@ -111,7 +111,7 @@ var CSS = [
   ".wbg-side-head{font-size:11.5px;color:var(--wbg-muted);font-weight:600;letter-spacing:.3px}",
   ".wbg-side-item{display:flex;align-items:center;gap:8px;min-height:36px;border:0;background:transparent;color:inherit;cursor:pointer;border-radius:8px;padding:0 6px;font-size:12.5px;text-align:left;width:100%}",
   ".wbg-side-item:hover{background:color-mix(in oklab,var(--wbg-accent) 10%,transparent)}",
-  ".wbg-side-item[aria-pressed=true]{background:color-mix(in oklab,var(--wbg-accent) 14%,transparent);color:var(--wbg-accent);font-weight:600}",
+  ".wbg-side-item[aria-pressed=\"true\"]{background:color-mix(in oklab,var(--wbg-accent) 14%,transparent);color:var(--wbg-accent);font-weight:600}",
   ".wbg-side-item .wbg-grow{text-align:left}",
   ".wbg-side-count{font-variant-numeric:tabular-nums;color:var(--wbg-muted);font-size:11.5px}",
   // —— 底条、创建表单、批量条、分页 ——
@@ -133,7 +133,7 @@ var CSS = [
   ".wbg-field label,.wbg-field .wbg-label{font-size:11.5px;color:var(--wbg-muted)}",
   ".wbg-choice{display:flex;flex-direction:column;gap:6px}",
   ".wbg-choice button{display:flex;align-items:center;gap:10px;min-height:44px;border:1px solid var(--wbg-line);border-radius:10px;background:transparent;color:inherit;font-size:13px;padding:8px 10px;text-align:left;cursor:pointer}",
-  ".wbg-choice button[aria-pressed=true]{border-color:var(--wbg-accent);background:color-mix(in oklab,var(--wbg-accent) 10%,transparent)}",
+  ".wbg-choice button[aria-pressed=\"true\"]{border-color:var(--wbg-accent);background:color-mix(in oklab,var(--wbg-accent) 10%,transparent)}",
   ".wbg-choice .wbg-grow{text-align:left}",
   ".wbg-panel-search{display:flex;gap:8px;padding:8px 14px 0}",
   ".wbg-panel-search .wbg-input{flex:1}",
@@ -161,6 +161,8 @@ var CSS = [
   ":where([data-wb-lt760]) .wbg-trow{padding:8px 10px}",
   require("../../../lib/date-picker-styles.cjs")("wbg"),
   require("../../../lib/switch.cjs").styles,
+  // 列表内空/错误态走共享空态件。
+  require("../../../lib/state-panel.cjs").styles,
 ].join("\n");
 
 module.exports = { CSS: CSS };

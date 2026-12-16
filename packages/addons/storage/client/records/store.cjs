@@ -4,6 +4,7 @@
 var React = require("react");
 var configClient = require("../../../lib/config-client.cjs");
 var bodyMode = require("../../../lib/body-mode.cjs");
+var T = require("../../../lib/toast.cjs");
 var panelsMod = require("../../../lib/panel-host.cjs");
 // 信封归一与错误文案只有一份实现（lib/client/envelope.cjs）。
 var envelope = require("../../../lib/client/envelope.cjs");
@@ -86,8 +87,6 @@ function createStore(api, props) {
     timers: {},
     again: {},
     recentWrites: {},
-    // 反馈
-    toast: "",
     // 删除确认与面板栈
     confirmRow: null,
     deleting: false,
@@ -118,18 +117,9 @@ function createStore(api, props) {
     };
   }
 
+  /** 一次性反馈：时长与读屏播报交给共享 toast，存储页不再自己计时。 */
   function say(message) {
-    s.toast = String(message || "");
-    if (s.toastTimer) clearTimeout(s.toastTimer);
-    if (!s.toast) {
-      notify();
-      return;
-    }
-    s.toastTimer = setTimeout(function () {
-      s.toast = "";
-      notify();
-    }, 2400);
-    notify();
+    T.showToast(message);
   }
 
   function call(name, args) {
@@ -240,7 +230,6 @@ function createStore(api, props) {
 
   function dispose() {
     if (typeof s.off === "function") s.off();
-    if (s.toastTimer) clearTimeout(s.toastTimer);
     Object.keys(s.timers).forEach(function (id) {
       clearTimeout(s.timers[id]);
     });
@@ -652,7 +641,7 @@ function createStore(api, props) {
     panels: panelsApi,
     panelStore: s.panels,
     toast: function (message) {
-      say(message);
+      T.showToast(message);
     },
     hasPending: hasPending,
   };

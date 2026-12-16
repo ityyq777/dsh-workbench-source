@@ -277,7 +277,7 @@ export function createVaultSecrets({ db, requireUnlocked, groupExists, explainOp
       secrets: [],
       groups: [],
       bindings: [],
-      note: "保险箱密文与 KDF 参数不进入备份；换机请重新录入凭据。",
+      note: "保险箱密文与 KDF 参数不进入备份；换机请重新输入口令（或等云同步），不要靠备份还原密文。",
     };
   }
 

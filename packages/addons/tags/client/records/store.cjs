@@ -3,6 +3,7 @@
 // 不会丢滚动位置与展开项。状态按「api + 视图参数里的关键词」分桶，同一视图的
 // 不同实例互不串数据。
 var configClient = require("../../../lib/config-client.cjs");
+var T = require("../../../lib/toast.cjs");
 var panelsMod = require("../../../lib/panel-host.cjs");
 // 信封归一与错误文案只有一份实现（lib/client/envelope.cjs）。
 var envelope = require("../../../lib/client/envelope.cjs");
@@ -52,9 +53,7 @@ function createStore(api, opts) {
     editId: "", editName: "", paletteId: "", groupPickId: "",
     // 宽档删除二次确认
     confirmId: "",
-    // 反馈
-    toast: "",
-    // 面板栈（bottom/full/dialog）与长按菜单
+        // 面板栈（bottom/full/dialog）与长按菜单
     panels: panelsMod.createStore(),
     menu: null,
     started: false,
@@ -76,21 +75,13 @@ function createStore(api, opts) {
     };
   }
 
-  function say(msg) {
-    s.toast = String(msg || "");
-    if (s.toastTimer) clearTimeout(s.toastTimer);
-    if (!s.toast) { notify(); return; }
-    s.toastTimer = setTimeout(function () {
-      s.toast = "";
-      notify();
-    }, s.toastMs);
-    notify();
+  /** 一次性反馈：时长取配置里的 ui.toastDuration，其余交给共享 toast。 */
+  function say(msg, kind) {
+    T.showToast(msg, kind, { duration: s.toastMs });
   }
 
   function clearToast() {
-    if (s.toastTimer) clearTimeout(s.toastTimer);
-    s.toast = "";
-    notify();
+    T.clearToast();
   }
 
   function call(name, args) {
@@ -189,7 +180,6 @@ function createStore(api, opts) {
 
   function dispose() {
     if (typeof s.off === "function") s.off();
-    if (s.toastTimer) clearTimeout(s.toastTimer);
   }
 
   // —— 查询 ——
@@ -269,8 +259,8 @@ function createStore(api, opts) {
     var id = s.editId;
     if (!id) return Promise.resolve(false);
     var value = String(s.editName || "").trim();
-    if (!value) { say(t.needName); return Promise.resolve(false); }
-    if (value.length > s.maxName) { say(t.tooLong); return Promise.resolve(false); }
+    if (!value) { say(t.needName, "warn"); return Promise.resolve(false); }
+    if (value.length > s.maxName) { say(t.tooLong, "warn"); return Promise.resolve(false); }
     var current = s.rows.filter(function (row) { return String(row.id) === String(id); })[0];
     if (current && value === String(current.name || "")) { cancelRename(); return Promise.resolve(true); }
     if (s.renaming) return Promise.resolve(false);
@@ -279,10 +269,10 @@ function createStore(api, opts) {
     return call("tags.update", { id: id, name: value }).then(function (r) {
       s.renaming = false;
       if (r && r.ok) {
-        say(t.renamed + "：" + value);
+        say(t.renamed + "：" + value, "ok");
         return load(s.page, false).then(function () { return true; });
       }
-      say((r && r.error) || t.saveFailed);
+      say((r && r.error) || t.saveFailed, "danger");
       return false;
     });
   }
@@ -361,8 +351,8 @@ function createStore(api, opts) {
     s.paletteId = "";
     notify();
     return call("tags.setStyle", { id: id, color: value }).then(function (r) {
-      if (r && r.ok) { say(t.saved); return load(s.page, false).then(function () { return true; }); }
-      say((r && r.error) || t.saveFailed);
+      if (r && r.ok) { say(t.saved, "ok"); return load(s.page, false).then(function () { return true; }); }
+      say((r && r.error) || t.saveFailed, "danger");
       return false;
     });
   }
@@ -374,8 +364,8 @@ function createStore(api, opts) {
     s.groupPickId = "";
     notify();
     return call("tags.setStyle", { id: id, group: value }).then(function (r) {
-      if (r && r.ok) { say(t.saved); return load(s.page, false).then(function () { return true; }); }
-      say((r && r.error) || t.saveFailed);
+      if (r && r.ok) { say(t.saved, "ok"); return load(s.page, false).then(function () { return true; }); }
+      say((r && r.error) || t.saveFailed, "danger");
       return false;
     });
   }
@@ -404,7 +394,7 @@ function createStore(api, opts) {
       }
       return Promise.all(extra).then(function () {
         var existed = r.result && r.result.existing;
-        say((existed ? t.dupExisting : t.created) + "：" + value);
+        say((existed ? t.dupExisting : t.created) + "：" + value, "ok");
         s.text = "";
         s.query = "";
         return load(1, false).then(function () { return r; });
@@ -428,11 +418,11 @@ function createStore(api, opts) {
     if (!row) return Promise.resolve(false);
     return call("tags.delete", { id: String(row.id) }).then(function (r) {
       if (r && r.ok) {
-        say(t.deleted);
+        say(t.deleted, "ok");
         if (s.rows.length === 1 && s.page > 1) return load(s.page - 1, false).then(function () { return true; });
         return load(s.page, false).then(function () { return true; });
       }
-      say((r && r.error) || t.saveFailed);
+      say((r && r.error) || t.saveFailed, "danger");
       return false;
     });
   }
@@ -440,14 +430,14 @@ function createStore(api, opts) {
   function merge(source, targetId) {
     if (!source) return Promise.resolve(false);
     var target = String(targetId || "");
-    if (!target) { say(t.noTarget); return Promise.resolve(false); }
-    if (target === String(source.id)) { say(t.noTarget); return Promise.resolve(false); }
+    if (!target) { say(t.noTarget, "warn"); return Promise.resolve(false); }
+    if (target === String(source.id)) { say(t.noTarget, "warn"); return Promise.resolve(false); }
     return call("tags.merge", { sourceId: String(source.id), targetId: target }).then(function (r) {
       if (r && r.ok) {
-        say(t.merged);
+        say(t.merged, "ok");
         return load(1, false).then(function () { return true; });
       }
-      say((r && r.error) || t.saveFailed);
+      say((r && r.error) || t.saveFailed, "danger");
       return false;
     });
   }
@@ -462,7 +452,7 @@ function createStore(api, opts) {
         });
       });
     }, Promise.resolve(0)).then(function (done) {
-      say(t.deleted + (done ? "（" + done + "）" : ""));
+      say(t.deleted + (done ? "（" + done + "）" : ""), "ok");
       return load(1, false).then(function () { return done; });
     });
   }

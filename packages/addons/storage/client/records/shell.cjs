@@ -5,6 +5,7 @@ var React = require("react");
 var h = React.createElement;
 var injectStyles = require("../../../lib/inject-styles.cjs");
 var panelHost = require("../../../lib/panel-host.cjs");
+var T = require("../../../lib/toast.cjs");
 var statePanel = require("../../../lib/state-panel.cjs");
 var stickyBar = require("../../../lib/sticky-bar.cjs");
 var numberField = require("../../../lib/number-field.cjs");
@@ -116,7 +117,7 @@ function RecordsScreen(props) {
     "div",
     rootAttrs,
     h(panelHost.PanelHost, { h: h, React: React, store: store.panelStore }, body),
-    h(parts.Toast, { store: store }),
+    h(T.Toast, {}),
     h(parts.DeleteDialog, { store: store }),
   );
 }

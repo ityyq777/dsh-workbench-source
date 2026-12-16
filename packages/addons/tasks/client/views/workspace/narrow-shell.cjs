@@ -8,6 +8,8 @@
  */
 var panelHost = require("../../../../lib/panel-host.cjs");
 var WS_COPY = require("./copy.cjs");
+// 轻提示统一走共享 toast，窄壳不再自己计时。
+var T = require("../../../../lib/toast.cjs");
 
 module.exports = function createWorkspaceNarrowShell(deps) {
   var React = deps.React, h = React.createElement;
@@ -32,7 +34,6 @@ module.exports = function createWorkspaceNarrowShell(deps) {
     var tickS = React.useState(0), tick = tickS[0], setTick = tickS[1];
     var queryS = React.useState(""), query = queryS[0], setQuery = queryS[1];
     var askS = React.useState(null), ask = askS[0], setAsk = askS[1];
-    var toastS = React.useState(""), toast = toastS[0], setToast = toastS[1];
 
     React.useEffect(function () {
       var cancelled = false;
@@ -54,11 +55,8 @@ module.exports = function createWorkspaceNarrowShell(deps) {
       });
     }, [api]);
 
-    React.useEffect(function () {
-      if (!toast) return undefined;
-      var id = setTimeout(function () { setToast(""); }, 2600);
-      return function () { clearTimeout(id); };
-    }, [toast]);
+    /** 操作结果走共享轻提示。 */
+    function say(msg, kind) { T.showToast(msg, kind); }
 
     function reload() { setTick(function (n) { return n + 1; }); }
 
@@ -90,7 +88,7 @@ module.exports = function createWorkspaceNarrowShell(deps) {
           api.call(mode === "edit" ? "taskWorkspaces.update" : "taskWorkspaces.create", args).then(function (r) {
             setSaving(false);
             try { result(r); } catch (e) { setErr(String((e && e.message) || e)); return; }
-            stack.pop("workspace-form"); reload(); setToast(mode === "edit" ? t.updated : t.created);
+            stack.pop("workspace-form"); reload(); say(mode === "edit" ? t.updated : t.created, "ok");
           }, function (e) { setSaving(false); setErr(String((e && e.message) || e)); });
         }
         return h("div", { className: "wbn-form", "data-wb-region": "workspace-form" },
@@ -140,9 +138,9 @@ module.exports = function createWorkspaceNarrowShell(deps) {
     function confirmDelete() {
       if (!ask) return;
       api.call("taskWorkspaces.delete", { id: String(ask.ws.id) }).then(function (r) {
-        try { result(r); } catch (e) { setToast(String((e && e.message) || e)); return; }
-        setAsk(null); stack.pop("workspace-detail"); reload(); setToast(t.removed);
-      }, function (e) { setToast(String((e && e.message) || e)); });
+        try { result(r); } catch (e) { say(String((e && e.message) || e), "danger"); return; }
+        setAsk(null); stack.pop("workspace-detail"); reload(); say(t.removed, "ok");
+      }, function (e) { say(String((e && e.message) || e), "danger"); });
     }
 
     var list = records || [];
@@ -187,6 +185,6 @@ module.exports = function createWorkspaceNarrowShell(deps) {
         h("div", { className: "wbn-confirm-actions" },
           h("button", { type: "button", className: "wbn-btn", onClick: function () { setAsk(null); } }, t.cancel),
           h("button", { type: "button", className: "wbn-btn is-danger", onClick: confirmDelete }, t.confirm))) : null,
-      toast ? h("div", { className: "wbn-toast", role: "status" }, toast) : null);
+      h(T.Toast, {}));
   };
 };

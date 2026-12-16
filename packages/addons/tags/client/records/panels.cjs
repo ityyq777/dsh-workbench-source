@@ -9,6 +9,8 @@ var panelsMod = require("../../../lib/panel-host.cjs");
 var listPager = require("../../../lib/list-pager.cjs");
 var parts = require("./parts.cjs");
 var palette = require("./palette.cjs");
+// 引用列表空态走共享空态件。
+var SP = require("../../../lib/state-panel.cjs");
 
 function PanelBody(props) {
   return h("div", { className: "wbg-panel" }, props.children);
@@ -284,7 +286,7 @@ function RefsPanel(props) {
         ? h("div", { className: "wbg-error" }, t.error + view.error)
         : rows.length
           ? h("div", { className: "wbg-panel-list" }, rows)
-          : h("div", { className: "wbg-empty" }, h("strong", null, t.noRefsOfType)),
+          : h(SP.StatePanel, { h: h, kind: "empty", inline: true, title: t.noRefsOfType }),
     view.pages > 1 ? h(listPager.ListPager, {
       page: view.page, pageSize: 20, total: view.total, label: t.references,
       onChange: function (page) { load(page, view.itemType); },

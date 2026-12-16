@@ -12,6 +12,8 @@ var session = require("../../ui/session.cjs");
 var templates = require("./mermaid-templates.cjs");
 var exporter = require("./mermaid-export.cjs");
 var copyText = require("../../../../lib/clipboard.cjs").copyText;
+// 轻提示统一走共享 toast（本文件的 T 已被 i18n 文案占用）。
+var TO = require("../../../../lib/toast.cjs");
 
 var loadPromise = null;
 var renderSeq = 0;
@@ -55,7 +57,6 @@ module.exports = function MermaidUnit(props) {
   var [zoom, setZoom] = React.useState(1);
   var [busy, setBusy] = React.useState(!code.trim() ? false : true);
   var [error, setError] = React.useState("");
-  var [toast, setToast] = React.useState("");
   var [dark, setDark] = React.useState(detectDark);
   var [transparent, setTransparent] = React.useState(false);
   var [copied, setCopied] = React.useState("");
@@ -169,13 +170,13 @@ module.exports = function MermaidUnit(props) {
   function pickTemplate(template) {
     setCode(template.code);
     setActiveId(template.id);
-    setToast("");
+    TO.clearToast();
   }
 
   function copyTextTo(type, text) {
     copyText(text).then(function (ok) {
       if (!ok) {
-        setToast(T.copyFail);
+        TO.showToast(T.copyFail, "danger");
         return;
       }
       setCopied(type);
@@ -207,7 +208,7 @@ module.exports = function MermaidUnit(props) {
         exporter.downloadBlob(exporter.fileName("png"), blob);
       })
       .catch(function (cause) {
-        setToast(T.mmdPngFail + ": " + String((cause && cause.message) || cause));
+        TO.showToast(T.mmdPngFail + ": " + String((cause && cause.message) || cause), "danger");
       });
   }
 
@@ -216,7 +217,7 @@ module.exports = function MermaidUnit(props) {
     setActiveId("");
     setSvg("");
     setError("");
-    setToast("");
+    TO.clearToast();
   }
 
   var templateButtons = templates.templates.map(function (template) {
@@ -253,7 +254,7 @@ module.exports = function MermaidUnit(props) {
     "div",
     { className: "wbdt-mmd" },
     h("div", { className: "wbdt-mmd-templates", role: "group", "aria-label": T.mmdTemplates }, templateButtons),
-    toast ? h(C.Notice, { h: h, kind: "error", text: toast }) : null,
+    h(TO.Toast, {}),
     h(
       "div",
       { className: "wbdt-mmd-grid" + (props.stacked ? " is-stacked" : "") },

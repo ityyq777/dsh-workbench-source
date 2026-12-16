@@ -1,10 +1,11 @@
-// 标签记录页的公共外壳：配置门、样式注入、面板栈、长按菜单、toast 与六态顺序。
+// 标签记录页的公共外壳：配置门、样式注入、面板栈、长按菜单、轻提示与六态顺序。
 // 四档壳只提供「版式」函数（props.layout），外壳本身不读宽度、不判断设备，
 // 结构差异全部来自变体声明（client.src.cjs 的 display）。
 var React = require("react");
 var h = React.createElement;
 var injectStyles = require("../../../lib/inject-styles.cjs");
 var panelHost = require("../../../lib/panel-host.cjs");
+var T = require("../../../lib/toast.cjs");
 var quickMenu = require("../../../lib/quick-menu.cjs");
 var storeMod = require("./store.cjs");
 var COPY = require("./copy.cjs");
@@ -99,7 +100,7 @@ function RecordsScreen(props) {
   return h("div", { className: "wbg-root wbg-records-" + variant, "data-wb-records": variant },
     h(panelHost.PanelHost, { h: h, React: React, store: store.panels }, body),
     menu,
-    h(parts.Toast, { message: store.toast })
+    h(T.Toast, {})
   );
 }
 

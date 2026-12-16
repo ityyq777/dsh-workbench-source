@@ -41,7 +41,7 @@ var Dialog = createOverlay({
             "button",
             {
               type: "button",
-              className: "wbv-icon-btn",
+              className: "wbv-icon-only",
               "aria-label": props.closeLabel || "关闭",
               title: props.closeLabel || "关闭",
               disabled: props.busy,
@@ -128,7 +128,7 @@ var FormDialog = stagedFactory.createStagedDialog({
             "button",
             {
               type: "button",
-              className: "wbv-icon-btn",
+              className: "wbv-icon-only",
               "aria-label": props.closeLabel || "关闭",
               title: props.closeLabel || "关闭",
               disabled: !!props.submitting,

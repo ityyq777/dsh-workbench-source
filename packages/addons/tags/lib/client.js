@@ -44,8 +44,8 @@ var require_density_layout = __commonJS({
   "wb-shared:density-layout"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：density-layout 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "density-layout")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 density-layout，表版本 " + (t.version || "?"));
@@ -774,8 +774,8 @@ var require_stats_charts = __commonJS({
   "wb-shared:stats-charts"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：stats-charts 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "stats-charts")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 stats-charts，表版本 " + (t.version || "?"));
@@ -888,8 +888,8 @@ var require_config_client = __commonJS({
   "wb-shared:config-client"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：config-client 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "config-client")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 config-client，表版本 " + (t.version || "?"));
@@ -1632,8 +1632,8 @@ var require_panel_host = __commonJS({
   "wb-shared:panel-host"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：panel-host 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "panel-host")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 panel-host，表版本 " + (t.version || "?"));
@@ -1648,8 +1648,8 @@ var require_inject_styles = __commonJS({
   "wb-shared:inject-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：inject-styles 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "inject-styles")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 inject-styles，表版本 " + (t.version || "?"));
@@ -1689,15 +1689,15 @@ var require_narrow = __commonJS({
       ".wbg-narrow-name>span{position:relative;z-index:1}",
       ".wbg-narrow-count{z-index:1;color:var(--wb-muted,color-mix(in oklab,currentColor 55%,transparent));font-variant-numeric:tabular-nums}",
       ".wbg-narrow-empty{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;color:var(--wb-muted,color-mix(in oklab,currentColor 55%,transparent))}",
-      ".wbg-iconbtn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-surface,transparent);color:inherit;cursor:pointer;padding:0}",
-      ".wbg-iconbtn:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+      ".wbg-icon-only{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-surface,transparent);color:inherit;cursor:pointer;padding:0}",
+      ".wbg-icon-only:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
       ".wbg-btn{border:1px solid var(--wb-line);background:var(--wb-surface,transparent);color:inherit;border-radius:8px;padding:9px 12px;font-size:12.5px;min-height:40px;cursor:pointer}",
       ".wbg-btn:disabled{opacity:.5;cursor:not-allowed}",
       ".wbg-btn.ghost{background:transparent}",
       ".wbg-input{border:1px solid var(--wb-line);border-radius:8px;background:var(--wb-surface,transparent);color:inherit;font-size:16px;padding:8px 10px;min-height:40px;box-sizing:border-box}",
       ".wbg-input:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
       ".wbg-choice{min-height:40px;padding:8px 12px;border:1px solid var(--wb-line);border-radius:999px;background:var(--wb-surface,transparent);color:inherit;font-size:12.5px;cursor:pointer}",
-      ".wbg-choice[aria-pressed=true],.wbg-choice.on{border-color:var(--wb-accent);color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 10%,transparent)}",
+      '.wbg-choice[aria-pressed="true"],.wbg-choice.on{border-color:var(--wb-accent);color:var(--wb-accent);background:color-mix(in oklab,var(--wb-accent) 10%,transparent)}',
       ".wbg-choice-row{display:flex;flex-wrap:wrap;gap:8px}",
       ".wbg-panel-caliber{display:flex;flex-direction:column;gap:12px;padding:4px 14px 16px;min-height:0}",
       ".wbg-panel-h{margin:0;font-size:13px;font-weight:640}",
@@ -1971,13 +1971,13 @@ var require_narrow = __commonJS({
           h2("h2", null, t.title),
           h2("span", { className: "wbg-narrow-scope" }, rangeLabel(t, snap.range, snap.custom)),
           h2("button", {
-            className: "wbg-iconbtn",
+            className: "wbg-icon-only",
             type: "button",
             "aria-label": t.caliber,
             onClick: openCaliber
           }, t.caliber),
           h2("button", {
-            className: "wbg-iconbtn",
+            className: "wbg-icon-only",
             type: "button",
             "aria-label": t.refresh,
             disabled: !!snap.loading,
@@ -2024,13 +2024,29 @@ var require_narrow = __commonJS({
   }
 });
 
+// wb-shared:toast
+var require_toast = __commonJS({
+  "wb-shared:toast"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：toast 无法加载");
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "toast")) {
+      throw new Error("[wb-shared] 宿主共享表缺少模块 toast，表版本 " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["toast"];
+  }
+});
+
 // wb-shared:quick-menu
 var require_quick_menu = __commonJS({
   "wb-shared:quick-menu"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：quick-menu 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "quick-menu")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 quick-menu，表版本 " + (t.version || "?"));
@@ -2045,8 +2061,8 @@ var require_envelope = __commonJS({
   "wb-shared:envelope"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：envelope 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "envelope")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 envelope，表版本 " + (t.version || "?"));
@@ -2336,6 +2352,7 @@ var require_palette = __commonJS({
 var require_store2 = __commonJS({
   "packages/addons/tags/client/records/store.cjs"(exports2, module2) {
     var configClient = require_config_client();
+    var T = require_toast();
     var panelsMod = require_panel_host();
     var envelope = require_envelope();
     var unwrap = envelope.asEnvelope;
@@ -2394,8 +2411,6 @@ var require_store2 = __commonJS({
         groupPickId: "",
         // 宽档删除二次确认
         confirmId: "",
-        // 反馈
-        toast: "",
         // 面板栈（bottom/full/dialog）与长按菜单
         panels: panelsMod.createStore(),
         menu: null,
@@ -2418,23 +2433,11 @@ var require_store2 = __commonJS({
           if (i >= 0) s.listeners.splice(i, 1);
         };
       }
-      function say(msg) {
-        s.toast = String(msg || "");
-        if (s.toastTimer) clearTimeout(s.toastTimer);
-        if (!s.toast) {
-          notify();
-          return;
-        }
-        s.toastTimer = setTimeout(function() {
-          s.toast = "";
-          notify();
-        }, s.toastMs);
-        notify();
+      function say(msg, kind) {
+        T.showToast(msg, kind, { duration: s.toastMs });
       }
       function clearToast() {
-        if (s.toastTimer) clearTimeout(s.toastTimer);
-        s.toast = "";
-        notify();
+        T.clearToast();
       }
       function call(name, args) {
         if (!api || typeof api.call !== "function") {
@@ -2527,7 +2530,6 @@ var require_store2 = __commonJS({
       }
       function dispose() {
         if (typeof s.off === "function") s.off();
-        if (s.toastTimer) clearTimeout(s.toastTimer);
       }
       function setText(value) {
         s.text = String(value == null ? "" : value);
@@ -2601,11 +2603,11 @@ var require_store2 = __commonJS({
         if (!id) return Promise.resolve(false);
         var value = String(s.editName || "").trim();
         if (!value) {
-          say(t.needName);
+          say(t.needName, "warn");
           return Promise.resolve(false);
         }
         if (value.length > s.maxName) {
-          say(t.tooLong);
+          say(t.tooLong, "warn");
           return Promise.resolve(false);
         }
         var current = s.rows.filter(function(row) {
@@ -2621,12 +2623,12 @@ var require_store2 = __commonJS({
         return call("tags.update", { id, name: value }).then(function(r) {
           s.renaming = false;
           if (r && r.ok) {
-            say(t.renamed + "：" + value);
+            say(t.renamed + "：" + value, "ok");
             return load(s.page, false).then(function() {
               return true;
             });
           }
-          say(r && r.error || t.saveFailed);
+          say(r && r.error || t.saveFailed, "danger");
           return false;
         });
       }
@@ -2705,12 +2707,12 @@ var require_store2 = __commonJS({
         notify();
         return call("tags.setStyle", { id, color: value }).then(function(r) {
           if (r && r.ok) {
-            say(t.saved);
+            say(t.saved, "ok");
             return load(s.page, false).then(function() {
               return true;
             });
           }
-          say(r && r.error || t.saveFailed);
+          say(r && r.error || t.saveFailed, "danger");
           return false;
         });
       }
@@ -2722,12 +2724,12 @@ var require_store2 = __commonJS({
         notify();
         return call("tags.setStyle", { id, group: value }).then(function(r) {
           if (r && r.ok) {
-            say(t.saved);
+            say(t.saved, "ok");
             return load(s.page, false).then(function() {
               return true;
             });
           }
-          say(r && r.error || t.saveFailed);
+          say(r && r.error || t.saveFailed, "danger");
           return false;
         });
       }
@@ -2756,7 +2758,7 @@ var require_store2 = __commonJS({
           }
           return Promise.all(extra).then(function() {
             var existed = r.result && r.result.existing;
-            say((existed ? t.dupExisting : t.created) + "：" + value);
+            say((existed ? t.dupExisting : t.created) + "：" + value, "ok");
             s.text = "";
             s.query = "";
             return load(1, false).then(function() {
@@ -2779,7 +2781,7 @@ var require_store2 = __commonJS({
         if (!row) return Promise.resolve(false);
         return call("tags.delete", { id: String(row.id) }).then(function(r) {
           if (r && r.ok) {
-            say(t.deleted);
+            say(t.deleted, "ok");
             if (s.rows.length === 1 && s.page > 1) return load(s.page - 1, false).then(function() {
               return true;
             });
@@ -2787,7 +2789,7 @@ var require_store2 = __commonJS({
               return true;
             });
           }
-          say(r && r.error || t.saveFailed);
+          say(r && r.error || t.saveFailed, "danger");
           return false;
         });
       }
@@ -2795,21 +2797,21 @@ var require_store2 = __commonJS({
         if (!source) return Promise.resolve(false);
         var target = String(targetId || "");
         if (!target) {
-          say(t.noTarget);
+          say(t.noTarget, "warn");
           return Promise.resolve(false);
         }
         if (target === String(source.id)) {
-          say(t.noTarget);
+          say(t.noTarget, "warn");
           return Promise.resolve(false);
         }
         return call("tags.merge", { sourceId: String(source.id), targetId: target }).then(function(r) {
           if (r && r.ok) {
-            say(t.merged);
+            say(t.merged, "ok");
             return load(1, false).then(function() {
               return true;
             });
           }
-          say(r && r.error || t.saveFailed);
+          say(r && r.error || t.saveFailed, "danger");
           return false;
         });
       }
@@ -2823,7 +2825,7 @@ var require_store2 = __commonJS({
             });
           });
         }, Promise.resolve(0)).then(function(done) {
-          say(t.deleted + (done ? "（" + done + "）" : ""));
+          say(t.deleted + (done ? "（" + done + "）" : ""), "ok");
           return load(1, false).then(function() {
             return done;
           });
@@ -2943,8 +2945,8 @@ var require_gestures = __commonJS({
   "wb-shared:gestures"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：gestures 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "gestures")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 gestures，表版本 " + (t.version || "?"));
@@ -2959,8 +2961,8 @@ var require_button = __commonJS({
   "wb-shared:button"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：button 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "button")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 button，表版本 " + (t.version || "?"));
@@ -2975,14 +2977,171 @@ var require_skeleton = __commonJS({
   "wb-shared:skeleton"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：skeleton 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "skeleton")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 skeleton，表版本 " + (t.version || "?"));
     }
     if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
     module2.exports = t.modules["skeleton"];
+  }
+});
+
+// packages/addons/lib/skeleton.cjs
+var require_skeleton2 = __commonJS({
+  "packages/addons/lib/skeleton.cjs"(exports2, module2) {
+    "use strict";
+    var React2 = require("react");
+    var h2 = React2.createElement;
+    module2.exports = function createSkeleton(options) {
+      var opts = options || {};
+      var prefix = opts.prefix;
+      var text = opts.text || function(lang) {
+        return lang === "en" ? "Loading…" : "读取中…";
+      };
+      return function Skeleton(props) {
+        var label = props.label || text(props.lang);
+        return h2(
+          "div",
+          { className: prefix + "-root " + prefix + "-grid " + prefix + "-skeleton", role: "status", "aria-label": label, "aria-busy": true },
+          h2("span", { className: prefix + "-sr" }, label),
+          [0, 1, 2].map(function(i) {
+            return h2(
+              "div",
+              { key: i, className: prefix + "-card " + prefix + "-skeleton-card", "aria-hidden": true },
+              h2("div", { className: prefix + "-sk" }),
+              h2("div", { className: prefix + "-sk" }),
+              h2("div", { className: prefix + "-sk" })
+            );
+          })
+        );
+      };
+    };
+  }
+});
+
+// packages/addons/lib/state-panel.cjs
+var require_state_panel = __commonJS({
+  "packages/addons/lib/state-panel.cjs"(exports2, module2) {
+    "use strict";
+    var createSkeleton = require_skeleton2();
+    var STYLES = [
+      ".wbstate{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:0;padding:32px 20px;text-align:center;color:var(--wb-muted)}",
+      ".wbstate-title{font-size:14px;font-weight:600;color:var(--wb-text);line-height:1.4}",
+      ".wbstate-desc{max-width:280px;font-size:12.5px;line-height:1.55;overflow-wrap:anywhere}",
+      ".wbstate-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}",
+      // 动作：视觉 36、命中 40（§7），主操作用强调色填充。
+      ".wbstate-act{min-height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--wb-line);background:var(--wb-surface);color:var(--wb-text);font:inherit;font-size:13px;cursor:pointer}",
+      ".wbstate-act:hover,.wbstate-act:focus-visible{border-color:var(--wb-border);outline:0;box-shadow:inset 0 0 0 2px var(--wb-accent)}",
+      '.wbstate-act[data-primary="1"]{background:var(--wb-accent);border-color:var(--wb-accent);color:var(--wb-card)}',
+      // 错误态：标题用危险色，说明保持弱化，避免整屏通红。
+      ".wbstate[data-kind=error] .wbstate-title{color:var(--wb-danger)}",
+      // 离线/锁定：标题带一个状态点，和顶栏状态点的语义对齐。
+      ".wbstate[data-kind=offline] .wbstate-title,.wbstate[data-kind=locked] .wbstate-title{display:inline-flex;align-items:center;gap:6px}",
+      ".wbstate-dot{width:8px;height:8px;border-radius:50%;background:var(--wb-warn)}",
+      ".wbstate[data-kind=locked] .wbstate-dot{background:var(--wb-muted)}",
+      // 列表内空态：虚线卡片 + 更轻的字重，和周围卡片同宽，不把整屏顶成一大块空白。
+      ".wbstate-inline{padding:18px 14px;gap:4px;border:1px dashed var(--wb-line);border-radius:10px;background:color-mix(in oklab,var(--wb-card) 55%,transparent)}",
+      ".wbstate-inline .wbstate-title{font-size:12.5px;font-weight:500;color:var(--wb-muted)}",
+      ".wbstate-inline .wbstate-desc{max-width:none;font-size:12px}",
+      ".wbstate-inline .wbstate-acts{margin-top:2px}",
+      // 图标由调用方给节点（lucide 各插件自己 require），共享件只负责尺寸与颜色。
+      ".wbstate-icon{display:inline-flex;align-items:center;justify-content:center;color:var(--wb-muted);margin-bottom:2px}"
+    ].join("\n");
+    var TEXT = {
+      empty: { title: { zh: "还没有内容", en: "Nothing here" }, desc: { zh: "", en: "" }, action: { zh: "新建", en: "Create" } },
+      error: { title: { zh: "加载失败", en: "Couldn't load" }, desc: { zh: "网络似乎不太稳定，稍后再试。", en: "The network looks unstable. Try again." }, action: { zh: "重试", en: "Retry" } },
+      offline: { title: { zh: "当前离线", en: "Offline" }, desc: { zh: "恢复网络后会自动继续。", en: "It will resume when you're back online." }, action: { zh: "重试", en: "Retry" } },
+      locked: { title: { zh: "内容已锁定", en: "Locked" }, desc: { zh: "解锁后才能查看。", en: "Unlock to view." }, action: { zh: "解锁", en: "Unlock" } },
+      skeleton: { title: { zh: "读取中", en: "Loading" }, desc: { zh: "", en: "" }, action: { zh: "", en: "" } }
+    };
+    var KINDS = { empty: true, error: true, offline: true, locked: true, skeleton: true };
+    var SKELETONS = {};
+    function skeletonFor(prefix) {
+      var name = prefix || "wbsp";
+      if (!SKELETONS[name]) {
+        SKELETONS[name] = createSkeleton({
+          prefix: name,
+          text: function(lang) {
+            return lang === "en" ? "Loading…" : "读取中…";
+          }
+        });
+      }
+      return SKELETONS[name];
+    }
+    function StatePanel(props) {
+      var h2 = props.h;
+      var kind = KINDS[props.kind] ? props.kind : "empty";
+      var lang = props.lang === "en" ? "en" : "zh";
+      var inline = props.inline === true || props.inline === "1";
+      var baseClass = "wbstate" + (inline ? " wbstate-inline" : "") + (props.className ? " " + props.className : "");
+      var pack = TEXT[kind];
+      var title = props.title !== void 0 && props.title !== null ? props.title : pack.title[lang];
+      var description = props.description !== void 0 && props.description !== null ? props.description : pack.desc[lang];
+      if (kind === "skeleton") {
+        var Skeleton = skeletonFor(props.prefix);
+        return h2("div", {
+          className: baseClass,
+          "data-kind": "skeleton",
+          "data-inline": inline ? "1" : "0",
+          role: "status",
+          "aria-busy": true,
+          "aria-label": props.label || title
+        }, h2(Skeleton, { lang, label: props.label || title }));
+      }
+      var actions = [];
+      var given = Array.isArray(props.actions) ? props.actions : props.actions ? [props.actions] : [];
+      given = given.filter(Boolean);
+      if (given.length) {
+        actions = given;
+      } else if (kind === "error" || kind === "offline") {
+        var retry = props.onRetry || props.onAction;
+        if (typeof retry === "function") {
+          actions.push(h2("button", {
+            key: "retry",
+            type: "button",
+            className: "wbstate-act",
+            "data-primary": "1",
+            onClick: retry
+          }, props.retryLabel || pack.action[lang]));
+        }
+      } else {
+        if (props.action) actions.push(props.action);
+        else if (typeof props.onAction === "function") {
+          actions.push(h2("button", {
+            key: "act",
+            type: "button",
+            className: "wbstate-act",
+            "data-primary": "1",
+            onClick: props.onAction
+          }, props.actionLabel || pack.action[lang]));
+        }
+      }
+      return h2("div", {
+        className: baseClass,
+        "data-kind": kind,
+        "data-inline": inline ? "1" : "0",
+        role: kind === "error" ? "alert" : "status"
+      }, [
+        props.icon ? h2("div", { className: "wbstate-icon", key: "icon", "aria-hidden": "true" }, props.icon) : null,
+        h2(
+          "div",
+          { className: "wbstate-title", key: "title" },
+          kind === "offline" || kind === "locked" ? [h2("span", { className: "wbstate-dot", key: "dot", "aria-hidden": "true" }), title] : title
+        ),
+        description ? h2("div", { className: "wbstate-desc", key: "desc" }, description) : null,
+        actions.length ? h2("div", { className: "wbstate-acts", key: "acts" }, actions) : null,
+        props.children || null
+      ]);
+    }
+    module2.exports = {
+      styles: STYLES,
+      KINDS,
+      TEXT,
+      skeletonFor,
+      StatePanel
+    };
   }
 });
 
@@ -2997,6 +3156,7 @@ var require_parts = __commonJS({
     var makeButton = require_button();
     var makeSkeleton = require_skeleton();
     var palette = require_palette();
+    var SP = require_state_panel();
     var Button = makeButton({ prefix: "wbg", Icon: function(props) {
       return h2(Icon2, { name: props.name, size: props.size || 16 });
     } });
@@ -3351,30 +3511,30 @@ var require_parts = __commonJS({
     function EmptyState(props) {
       var t = props.t;
       var searching = !!props.searching;
-      return h2(
-        "div",
-        { className: "wbg-empty" },
-        h2(Icon2, { name: "tags", size: 28 }),
-        h2("strong", null, searching ? t.noMatch : t.empty),
-        h2("span", null, searching ? t.noMatchHint : t.hint),
-        searching ? h2(Button, { onClick: props.onClear }, t.clear) : h2(Button, { kind: "primary", onClick: props.onCreate }, t.create)
-      );
+      return h2(SP.StatePanel, {
+        h: h2,
+        kind: "empty",
+        inline: true,
+        icon: h2(Icon2, { name: "tags", size: 28 }),
+        title: searching ? t.noMatch : t.empty,
+        description: searching ? t.noMatchHint : t.hint,
+        actions: searching ? [h2(Button, { key: "clear", onClick: props.onClear }, t.clear)] : [h2(Button, { key: "create", kind: "primary", onClick: props.onCreate }, t.create)]
+      });
     }
     var Skeleton = makeSkeleton({ prefix: "wbg", text: function(lang) {
       return lang === "en" ? "Loading…" : "读取中…";
     } });
     function ErrorBar(props) {
       var t = props.t;
-      return h2(
-        "div",
-        { className: "wbg-error", role: "alert" },
-        h2("span", null, t.error + String(props.error || "")),
-        h2(Button, { onClick: props.onRetry }, t.retry)
-      );
-    }
-    function Toast(props) {
-      if (!props.message) return null;
-      return h2("div", { className: "wbg-toast", role: "status", "aria-live": "polite" }, String(props.message));
+      return h2(SP.StatePanel, {
+        h: h2,
+        kind: "error",
+        inline: true,
+        title: String(t.error || "").replace(/[：:]\s*$/, ""),
+        description: String(props.error || ""),
+        onRetry: props.onRetry,
+        retryLabel: t.retry
+      });
     }
     function BottomBar(props) {
       var t = props.t, store = props.store;
@@ -3419,7 +3579,6 @@ var require_parts = __commonJS({
       EmptyState,
       Skeleton,
       ErrorBar,
-      Toast,
       BottomBar,
       Pager
     };
@@ -3431,8 +3590,8 @@ var require_list_pager = __commonJS({
   "wb-shared:list-pager"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：list-pager 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "list-pager")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 list-pager，表版本 " + (t.version || "?"));
@@ -3453,6 +3612,7 @@ var require_panels = __commonJS({
     var listPager = require_list_pager();
     var parts = require_parts();
     var palette = require_palette();
+    var SP = require_state_panel();
     function SearchPanel(props) {
       var store = props.store, t = props.t, close = props.close;
       var state = React2.useState(store.query || "");
@@ -3839,7 +3999,7 @@ var require_panels = __commonJS({
             }
           }, item.label + " " + item.count);
         })),
-        view.loading ? h2("div", { className: "wbg-hint" }, t.refLoading) : view.error ? h2("div", { className: "wbg-error" }, t.error + view.error) : rows.length ? h2("div", { className: "wbg-panel-list" }, rows) : h2("div", { className: "wbg-empty" }, h2("strong", null, t.noRefsOfType)),
+        view.loading ? h2("div", { className: "wbg-hint" }, t.refLoading) : view.error ? h2("div", { className: "wbg-error" }, t.error + view.error) : rows.length ? h2("div", { className: "wbg-panel-list" }, rows) : h2(SP.StatePanel, { h: h2, kind: "empty", inline: true, title: t.noRefsOfType }),
         view.pages > 1 ? h2(listPager.ListPager, {
           page: view.page,
           pageSize: 20,
@@ -3962,8 +4122,8 @@ var require_date_picker_styles = __commonJS({
   "wb-shared:date-picker-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：date-picker-styles 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "date-picker-styles")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 date-picker-styles，表版本 " + (t.version || "?"));
@@ -3978,8 +4138,8 @@ var require_switch = __commonJS({
   "wb-shared:switch"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：switch 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "switch")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 switch，表版本 " + (t.version || "?"));
@@ -4003,17 +4163,20 @@ var require_styles = __commonJS({
       ".wbg-grow{flex:1;min-width:0}",
       ".wbg-body{display:flex;flex-direction:column;gap:12px;min-height:0;flex:1}",
       ".wbg-tools{display:flex;align-items:center;gap:8px;flex:none}",
-      ".wbg-iconbtn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;border:1px solid transparent;border-radius:10px;background:transparent;color:inherit;cursor:pointer;padding:0}",
-      ".wbg-iconbtn:hover{background:color-mix(in oklab,var(--wbg-accent) 10%,transparent);border-color:color-mix(in oklab,var(--wbg-accent) 25%,transparent)}",
-      ".wbg-iconbtn:focus-visible{outline:2px solid var(--wbg-accent);outline-offset:1px}",
-      ".wbg-iconbtn.bordered{border-color:var(--wbg-line);background:var(--wbg-surface)}",
-      ".wbg-iconbtn[aria-pressed=true]{color:var(--wbg-accent);border-color:color-mix(in oklab,var(--wbg-accent) 45%,transparent)}",
+      ".wbg-icon-only{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;border:1px solid transparent;border-radius:10px;background:transparent;color:inherit;cursor:pointer;padding:0}",
+      ".wbg-icon-only:hover{background:color-mix(in oklab,var(--wbg-accent) 10%,transparent);border-color:color-mix(in oklab,var(--wbg-accent) 25%,transparent)}",
+      ".wbg-icon-only:focus-visible{outline:2px solid var(--wbg-accent);outline-offset:1px}",
+      ".wbg-icon-only.bordered{border-color:var(--wbg-line);background:var(--wbg-surface)}",
+      '.wbg-icon-only[aria-pressed="true"]{color:var(--wbg-accent);border-color:color-mix(in oklab,var(--wbg-accent) 45%,transparent)}',
       ".wbg-svg{display:block;flex:none}",
       // —— 输入与按钮 ——
       ".wbg-input{border:1px solid var(--wbg-line);background:transparent;color:inherit;border-radius:8px;padding:9px 11px;font-size:16px;outline:none;min-width:0}",
       ".wbg-input:focus-visible{outline:2px solid var(--wbg-accent);outline-offset:1px;border-color:var(--wbg-accent)}",
+      // .wbg-btn 在本文件里后于 .wbg-icon-only 声明，两边都是单类选择器；带 .wbg-btn 的图标按钮必须用双类取回内边距与尺寸，否则会被 .wbg-btn 的 9px 12px 覆盖。
       ".wbg-btn.wbg-icon-only{padding:0;width:40px;height:40px;justify-content:center}",
       ".wbg-btn.wbg-icon-only .wbg-btn-label{display:none}",
+      // 本插件不注入 client-base-styles.cjs，.wbg-btn 是唯一的基础规则（走本域 --wbg-* 令牌，40px 命中区）。
+      // 与共享按钮字面相近，删掉按钮就没了边框与底色，不能当冗余收敛。
       ".wbg-btn{border:1px solid var(--wbg-line);background:var(--wbg-surface);color:inherit;border-radius:8px;padding:9px 12px;font-size:12.5px;cursor:pointer;white-space:nowrap;line-height:1.3;display:inline-flex;align-items:center;gap:6px;min-height:40px}",
       ".wbg-btn:hover{border-color:var(--wbg-accent)}",
       ".wbg-btn:focus-visible{outline:2px solid var(--wbg-accent);outline-offset:1px}",
@@ -4023,11 +4186,8 @@ var require_styles = __commonJS({
       ".wbg-btn:disabled{opacity:.5;cursor:not-allowed}",
       ".wbg-btn .wbg-btn-label{white-space:nowrap}",
       // —— 列表骨架/错误/空态 ——
-      ".wbg-empty,.wbg-loading{border:1px dashed var(--wbg-line);border-radius:12px;padding:34px 16px;text-align:center;font-size:12.5px;color:var(--wbg-muted);display:flex;flex-direction:column;align-items:center;gap:10px}",
-      ".wbg-empty strong{font-size:13.5px;color:inherit;font-weight:600}",
-      ".wbg-empty span{line-height:1.6;max-width:36ch}",
+      ".wbg-loading{border:1px dashed var(--wbg-line);border-radius:12px;padding:34px 16px;text-align:center;font-size:12.5px;color:var(--wbg-muted);display:flex;flex-direction:column;align-items:center;gap:10px}",
       ".wbg-error{border:1px solid color-mix(in oklab,var(--wbg-danger) 40%,transparent);border-radius:10px;padding:12px 14px;color:var(--wbg-danger);font-size:12.5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}",
-      ".wbg-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:820;background:var(--dsw-alias-toast-bg,rgba(20,20,20,.88));color:var(--dsw-alias-toast-label,#fff);border-radius:9px;padding:10px 14px;font-size:12.5px;box-shadow:0 8px 24px rgba(0,0,0,.18);pointer-events:none;max-width:88vw}",
       ".wbg-hint{font-size:11.5px;color:var(--wbg-muted);line-height:1.5}",
       // —— 分组分区 ——
       ".wbg-groups{display:flex;flex-direction:column;gap:10px;min-height:0}",
@@ -4065,7 +4225,7 @@ var require_styles = __commonJS({
       ".wbg-palette{display:flex;align-items:center;gap:6px;flex-wrap:wrap;border:1px solid var(--wbg-line);border-radius:10px;padding:8px;background:var(--wbg-surface)}",
       ".wbg-swatch{width:40px;height:40px;flex:none;border:1px solid var(--wbg-line);border-radius:999px;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}",
       ".wbg-swatch::after{content:'';width:22px;height:22px;border-radius:999px;background:var(--swatch-color,var(--wbg-muted))}",
-      ".wbg-swatch[aria-pressed=true]{border-color:var(--wbg-accent);box-shadow:inset 0 0 0 2px var(--wbg-accent)}",
+      '.wbg-swatch[aria-pressed="true"]{border-color:var(--wbg-accent);box-shadow:inset 0 0 0 2px var(--wbg-accent)}',
       ".wbg-swatch:focus-visible{outline:2px solid var(--wbg-accent);outline-offset:1px}",
       ".wbg-swatch.follow{width:auto;padding:0 10px;font-size:11.5px;color:inherit;gap:6px}",
       ".wbg-swatch.follow::after{display:none}",
@@ -4101,7 +4261,7 @@ var require_styles = __commonJS({
       ".wbg-side-head{font-size:11.5px;color:var(--wbg-muted);font-weight:600;letter-spacing:.3px}",
       ".wbg-side-item{display:flex;align-items:center;gap:8px;min-height:36px;border:0;background:transparent;color:inherit;cursor:pointer;border-radius:8px;padding:0 6px;font-size:12.5px;text-align:left;width:100%}",
       ".wbg-side-item:hover{background:color-mix(in oklab,var(--wbg-accent) 10%,transparent)}",
-      ".wbg-side-item[aria-pressed=true]{background:color-mix(in oklab,var(--wbg-accent) 14%,transparent);color:var(--wbg-accent);font-weight:600}",
+      '.wbg-side-item[aria-pressed="true"]{background:color-mix(in oklab,var(--wbg-accent) 14%,transparent);color:var(--wbg-accent);font-weight:600}',
       ".wbg-side-item .wbg-grow{text-align:left}",
       ".wbg-side-count{font-variant-numeric:tabular-nums;color:var(--wbg-muted);font-size:11.5px}",
       // —— 底条、创建表单、批量条、分页 ——
@@ -4123,7 +4283,7 @@ var require_styles = __commonJS({
       ".wbg-field label,.wbg-field .wbg-label{font-size:11.5px;color:var(--wbg-muted)}",
       ".wbg-choice{display:flex;flex-direction:column;gap:6px}",
       ".wbg-choice button{display:flex;align-items:center;gap:10px;min-height:44px;border:1px solid var(--wbg-line);border-radius:10px;background:transparent;color:inherit;font-size:13px;padding:8px 10px;text-align:left;cursor:pointer}",
-      ".wbg-choice button[aria-pressed=true]{border-color:var(--wbg-accent);background:color-mix(in oklab,var(--wbg-accent) 10%,transparent)}",
+      '.wbg-choice button[aria-pressed="true"]{border-color:var(--wbg-accent);background:color-mix(in oklab,var(--wbg-accent) 10%,transparent)}',
       ".wbg-choice .wbg-grow{text-align:left}",
       ".wbg-panel-search{display:flex;gap:8px;padding:8px 14px 0}",
       ".wbg-panel-search .wbg-input{flex:1}",
@@ -4149,7 +4309,9 @@ var require_styles = __commonJS({
       ":where([data-wb-lt760]) .wbg-search{width:100%;max-width:none}",
       ":where([data-wb-lt760]) .wbg-trow{padding:8px 10px}",
       require_date_picker_styles()("wbg"),
-      require_switch().styles
+      require_switch().styles,
+      // 列表内空/错误态走共享空态件。
+      require_state_panel().styles
     ].join("\n");
     module2.exports = { CSS };
   }
@@ -4162,6 +4324,7 @@ var require_shell = __commonJS({
     var h2 = React2.createElement;
     var injectStyles = require_inject_styles();
     var panelHost = require_panel_host();
+    var T = require_toast();
     var quickMenu = require_quick_menu();
     var storeMod = require_store2();
     var COPY = require_copy();
@@ -4319,7 +4482,7 @@ var require_shell = __commonJS({
         { className: "wbg-root wbg-records-" + variant, "data-wb-records": variant },
         h2(panelHost.PanelHost, { h: h2, React: React2, store: store.panels }, body),
         menu,
-        h2(parts.Toast, { message: store.toast })
+        h2(T.Toast, {})
       );
     }
     module2.exports = { RecordsScreen, ensureStyles, menuItems };
@@ -4652,7 +4815,7 @@ var TagsRecordsCompact = require_compact2();
 var TagsRecordsNarrow = require_narrow2();
 host.registerAddon({
   id: "wb-addon-tags",
-  version: "1.11.4",
+  version: "1.11.5",
   icon: ICONS.tag,
   views: [
     {

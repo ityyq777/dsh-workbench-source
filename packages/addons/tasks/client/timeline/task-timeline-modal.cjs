@@ -2,6 +2,8 @@
 module.exports = function (React, statusInfo) {
   var h = React.createElement, controls = require("./timeline-controls.cjs")(React);
   var ListPager = require("../../../lib/list-pager.cjs");
+  // 成员列表的空态走共享空态件。
+  var SP = require("../../../lib/state-panel.cjs");
   var MemberRows = require("./timeline-member-rows.cjs")(React, statusInfo);
   var splitTitle = require("./timeline-title.cjs");
   return function TaskTimelineModal(p) {
@@ -77,7 +79,7 @@ module.exports = function (React, statusInfo) {
         h("div", { className: "wbt-timeline-actions" },
           h("button", { type: "button", className: "wbt-btn", disabled: busy, onClick: function () { setRemoving(null); } }, tr("取消")),
           h("button", { type: "button", className: "wbt-btn wbt-act-del", disabled: busy, onClick: function () { change("taskTimelines.detach", { taskId: removing.id }); } }, tr("确认移出")))) : null,
-      h("div", { className: "wbt-timeline-member-scroll" }, members.length ? h(MemberRows, { rows: members.slice((page - 1) * 20, page * 20), lang: lang, disabled: busy, onOpen: p.onOpen, onRemove: setRemoving }) : h("p", { className: "wbt-empty" }, tr("暂无可显示成员"))),
+      h("div", { className: "wbt-timeline-member-scroll" }, members.length ? h(MemberRows, { rows: members.slice((page - 1) * 20, page * 20), lang: lang, disabled: busy, onOpen: p.onOpen, onRemove: setRemoving }) : h(SP.StatePanel, { h: h, lang: lang, kind: "empty", inline: true, title: tr("暂无可显示成员") })),
       h(ListPager, {
         h: h, prefix: "wbt", className: "wbt-timeline-pager", buttonClass: "wbt-btn", label: tr("成员"),
         page: page, pageSize: 20, total: members.length, disabled: busy, onChange: setPage,

@@ -9,6 +9,8 @@ var DS = require("../../../lib/dropdown-select.cjs");
  * 页面里不写死像素，这样图标档位只有一处定义。
  */
 var Icons = require("./icons.cjs");
+// 空态走共享空态件的列表内变体，图标与动作仍由调用方给。
+var SP = require("../../../lib/state-panel.cjs");
 
 /**
  * 窄档判定：只看宿主解析出的变体 id，不碰宽度。
@@ -101,14 +103,15 @@ function Stat(props) {
 function EmptyState(props) {
   var h = props.h;
   var Icon = props.icon;
-  return h(
-    "div",
-    { className: "wbv-empty-card" },
-    Icon ? h("span", { className: "wbv-empty-icon" }, h(Icon, { size: Icons.SIZES.empty, strokeWidth: 1.6, "aria-hidden": true, focusable: false })) : null,
-    props.title ? h("div", { className: "wbv-empty-title" }, props.title) : null,
-    props.hint ? h("div", { className: "wbv-muted" }, props.hint) : null,
-    props.children ? h("div", { className: "wbv-empty-actions" }, props.children) : null,
-  );
+  return h(SP.StatePanel, {
+    h: h,
+    kind: "empty",
+    inline: true,
+    icon: Icon ? h(Icon, { size: Icons.SIZES.empty, strokeWidth: 1.6, "aria-hidden": true, focusable: false }) : null,
+    title: props.title || "",
+    description: props.hint || "",
+    actions: props.children || null,
+  });
 }
 
 /**
@@ -191,7 +194,7 @@ function CardRow(props) {
 
 /**
  * 卡片行里的图标动作：视觉只有图标，可读名称放 aria-label 与视觉隐藏文本（读屏与单测都靠它）。
- * 命中区由 .wbv-icon-btn 在窄档/粗指针下放大到 40px。
+ * 命中区由 .wbv-icon-only 在窄档/粗指针下放大到 40px。
  */
 function IconAction(props) {
   var h = props.h;
@@ -199,7 +202,7 @@ function IconAction(props) {
   var label = props.label;
   return h("button", {
     type: "button",
-    className: "wbv-icon-btn" + (props.kind ? " " + props.kind : ""),
+    className: "wbv-icon-only" + (props.kind ? " " + props.kind : ""),
     title: label,
     "aria-label": label,
     disabled: props.disabled,

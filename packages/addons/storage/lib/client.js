@@ -43,8 +43,8 @@ var require_density_layout = __commonJS({
   "wb-shared:density-layout"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：density-layout 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "density-layout")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 density-layout，表版本 " + (t.version || "?"));
@@ -59,8 +59,8 @@ var require_description = __commonJS({
   "wb-shared:description"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：description 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "description")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 description，表版本 " + (t.version || "?"));
@@ -75,8 +75,8 @@ var require_visual_tokens = __commonJS({
   "wb-shared:visual-tokens"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：visual-tokens 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "visual-tokens")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 visual-tokens，表版本 " + (t.version || "?"));
@@ -91,8 +91,8 @@ var require_stepper = __commonJS({
   "wb-shared:stepper"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：stepper 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "stepper")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 stepper，表版本 " + (t.version || "?"));
@@ -107,8 +107,8 @@ var require_staged_dialog = __commonJS({
   "wb-shared:staged-dialog"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：staged-dialog 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "staged-dialog")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 staged-dialog，表版本 " + (t.version || "?"));
@@ -123,8 +123,8 @@ var require_filter_checklist_styles = __commonJS({
   "wb-shared:filter-checklist-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：filter-checklist-styles 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "filter-checklist-styles")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 filter-checklist-styles，表版本 " + (t.version || "?"));
@@ -1296,8 +1296,8 @@ var require_button = __commonJS({
   "wb-shared:button"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：button 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "button")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 button，表版本 " + (t.version || "?"));
@@ -1312,8 +1312,8 @@ var require_skeleton = __commonJS({
   "wb-shared:skeleton"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：skeleton 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "skeleton")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 skeleton，表版本 " + (t.version || "?"));
@@ -1328,8 +1328,8 @@ var require_overlay = __commonJS({
   "wb-shared:overlay"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：overlay 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "overlay")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 overlay，表版本 " + (t.version || "?"));
@@ -1448,7 +1448,14 @@ var require_state_panel = __commonJS({
       // 离线/锁定：标题带一个状态点，和顶栏状态点的语义对齐。
       ".wbstate[data-kind=offline] .wbstate-title,.wbstate[data-kind=locked] .wbstate-title{display:inline-flex;align-items:center;gap:6px}",
       ".wbstate-dot{width:8px;height:8px;border-radius:50%;background:var(--wb-warn)}",
-      ".wbstate[data-kind=locked] .wbstate-dot{background:var(--wb-muted)}"
+      ".wbstate[data-kind=locked] .wbstate-dot{background:var(--wb-muted)}",
+      // 列表内空态：虚线卡片 + 更轻的字重，和周围卡片同宽，不把整屏顶成一大块空白。
+      ".wbstate-inline{padding:18px 14px;gap:4px;border:1px dashed var(--wb-line);border-radius:10px;background:color-mix(in oklab,var(--wb-card) 55%,transparent)}",
+      ".wbstate-inline .wbstate-title{font-size:12.5px;font-weight:500;color:var(--wb-muted)}",
+      ".wbstate-inline .wbstate-desc{max-width:none;font-size:12px}",
+      ".wbstate-inline .wbstate-acts{margin-top:2px}",
+      // 图标由调用方给节点（lucide 各插件自己 require），共享件只负责尺寸与颜色。
+      ".wbstate-icon{display:inline-flex;align-items:center;justify-content:center;color:var(--wb-muted);margin-bottom:2px}"
     ].join("\n");
     var TEXT = {
       empty: { title: { zh: "还没有内容", en: "Nothing here" }, desc: { zh: "", en: "" }, action: { zh: "新建", en: "Create" } },
@@ -1475,21 +1482,28 @@ var require_state_panel = __commonJS({
       var h2 = props.h;
       var kind = KINDS[props.kind] ? props.kind : "empty";
       var lang = props.lang === "en" ? "en" : "zh";
+      var inline = props.inline === true || props.inline === "1";
+      var baseClass = "wbstate" + (inline ? " wbstate-inline" : "") + (props.className ? " " + props.className : "");
       var pack = TEXT[kind];
       var title = props.title !== void 0 && props.title !== null ? props.title : pack.title[lang];
       var description = props.description !== void 0 && props.description !== null ? props.description : pack.desc[lang];
       if (kind === "skeleton") {
         var Skeleton = skeletonFor(props.prefix);
         return h2("div", {
-          className: "wbstate" + (props.className ? " " + props.className : ""),
+          className: baseClass,
           "data-kind": "skeleton",
+          "data-inline": inline ? "1" : "0",
           role: "status",
           "aria-busy": true,
           "aria-label": props.label || title
         }, h2(Skeleton, { lang, label: props.label || title }));
       }
       var actions = [];
-      if (kind === "error" || kind === "offline") {
+      var given = Array.isArray(props.actions) ? props.actions : props.actions ? [props.actions] : [];
+      given = given.filter(Boolean);
+      if (given.length) {
+        actions = given;
+      } else if (kind === "error" || kind === "offline") {
         var retry = props.onRetry || props.onAction;
         if (typeof retry === "function") {
           actions.push(h2("button", {
@@ -1500,8 +1514,7 @@ var require_state_panel = __commonJS({
             onClick: retry
           }, props.retryLabel || pack.action[lang]));
         }
-      }
-      if (!actions.length) {
+      } else {
         if (props.action) actions.push(props.action);
         else if (typeof props.onAction === "function") {
           actions.push(h2("button", {
@@ -1514,10 +1527,12 @@ var require_state_panel = __commonJS({
         }
       }
       return h2("div", {
-        className: "wbstate" + (props.className ? " " + props.className : ""),
+        className: baseClass,
         "data-kind": kind,
+        "data-inline": inline ? "1" : "0",
         role: kind === "error" ? "alert" : "status"
       }, [
+        props.icon ? h2("div", { className: "wbstate-icon", key: "icon", "aria-hidden": "true" }, props.icon) : null,
         h2(
           "div",
           { className: "wbstate-title", key: "title" },
@@ -1543,8 +1558,8 @@ var require_stats_charts = __commonJS({
   "wb-shared:stats-charts"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：stats-charts 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "stats-charts")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 stats-charts，表版本 " + (t.version || "?"));
@@ -1577,7 +1592,7 @@ var require_parts = __commonJS({
         {
           icon: props.icon,
           iconOnly: true,
-          className: "wbi-iconbtn",
+          // 类名由共享按钮工厂补：iconOnly 会带上 wbi-icon-only。
           "aria-label": props.label,
           title: props.label,
           onClick: props.onClick
@@ -1703,8 +1718,8 @@ var require_panel_host = __commonJS({
   "wb-shared:panel-host"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：panel-host 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "panel-host")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 panel-host，表版本 " + (t.version || "?"));
@@ -1719,8 +1734,8 @@ var require_inject_styles = __commonJS({
   "wb-shared:inject-styles"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：inject-styles 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "inject-styles")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 inject-styles，表版本 " + (t.version || "?"));
@@ -1807,8 +1822,8 @@ var require_config_client = __commonJS({
   "wb-shared:config-client"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：config-client 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "config-client")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 config-client，表版本 " + (t.version || "?"));
@@ -1855,10 +1870,6 @@ var require_store = __commonJS({
           if (index >= 0) s.listeners.splice(index, 1);
         };
       }
-      function say(message) {
-        s.toast = message;
-        notify();
-      }
       async function readThreshold() {
         try {
           var values = await configClient.readConfig(api, DOMAIN, CFG_FALLBACK);
@@ -1895,7 +1906,6 @@ var require_store = __commonJS({
           return s;
         },
         subscribe,
-        say,
         notify,
         ensure: function() {
           if (s.started) return;
@@ -2169,8 +2179,8 @@ var require_sticky_bar = __commonJS({
   "wb-shared:sticky-bar"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：sticky-bar 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "sticky-bar")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 sticky-bar，表版本 " + (t.version || "?"));
@@ -2229,8 +2239,8 @@ var require_number_field = __commonJS({
   "wb-shared:number-field"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：number-field 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "number-field")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 number-field，表版本 " + (t.version || "?"));
@@ -2245,8 +2255,8 @@ var require_list_pager = __commonJS({
   "wb-shared:list-pager"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：list-pager 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "list-pager")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 list-pager，表版本 " + (t.version || "?"));
@@ -2350,7 +2360,8 @@ var require_parts2 = __commonJS({
         {
           icon: props.icon,
           iconOnly: true,
-          className: "wbi-iconbtn" + (props.className ? " " + props.className : ""),
+          // 图标类名由共享按钮工厂生成（iconOnly 时自带 wbi-icon-only），这里只透传调用方的附加类名。
+          className: props.className,
           "aria-label": props.label,
           title: props.label,
           disabled: props.disabled,
@@ -2440,11 +2451,6 @@ var require_parts2 = __commonJS({
         retryLabel: copy.actionLabel,
         className: "wbi-state"
       });
-    }
-    function Toast(props) {
-      var message = props.store.state.toast;
-      if (!message) return null;
-      return h2("div", { className: "wbi-toast", role: "status", "aria-live": "polite" }, message);
     }
     function DeleteDialog(props) {
       var store = props.store;
@@ -2703,13 +2709,28 @@ var require_parts2 = __commonJS({
       IconAction,
       Quantity,
       StateBlock,
-      Toast,
       DeleteDialog,
       SelBar,
       Pager,
       FilterSummary,
       hasDraft
     };
+  }
+});
+
+// wb-shared:toast
+var require_toast = __commonJS({
+  "wb-shared:toast"(exports2, module2) {
+    var t = window.__WB_SHARED__;
+    if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：toast 无法加载");
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
+    }
+    if (!Object.prototype.hasOwnProperty.call(t.modules, "toast")) {
+      throw new Error("[wb-shared] 宿主共享表缺少模块 toast，表版本 " + (t.version || "?"));
+    }
+    if (!t.firstUseAt) t.firstUseAt = typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    module2.exports = t.modules["toast"];
   }
 });
 
@@ -2777,8 +2798,8 @@ var require_envelope = __commonJS({
   "wb-shared:envelope"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：envelope 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "envelope")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 envelope，表版本 " + (t.version || "?"));
@@ -2999,8 +3020,8 @@ var require_filter_checklist = __commonJS({
   "wb-shared:filter-checklist"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：filter-checklist 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "filter-checklist")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 filter-checklist，表版本 " + (t.version || "?"));
@@ -3015,8 +3036,8 @@ var require_dropdown_select = __commonJS({
   "wb-shared:dropdown-select"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：dropdown-select 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "dropdown-select")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 dropdown-select，表版本 " + (t.version || "?"));
@@ -3031,8 +3052,8 @@ var require_tag_filter = __commonJS({
   "wb-shared:tag-filter"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：tag-filter 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "tag-filter")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 tag-filter，表版本 " + (t.version || "?"));
@@ -3364,8 +3385,8 @@ var require_markdown = __commonJS({
   "wb-shared:markdown"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：markdown 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "markdown")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 markdown，表版本 " + (t.version || "?"));
@@ -3380,8 +3401,8 @@ var require_body_toggle = __commonJS({
   "wb-shared:body-toggle"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：body-toggle 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "body-toggle")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 body-toggle，表版本 " + (t.version || "?"));
@@ -3396,8 +3417,8 @@ var require_body_copy = __commonJS({
   "wb-shared:body-copy"(exports2, module2) {
     var t = window.__WB_SHARED__;
     if (!t || !t.modules) throw new Error("[wb-shared] 宿主没有提供共享层 window.__WB_SHARED__：body-copy 无法加载");
-    if (t.version !== 5) {
-      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v5，宿主是 v" + t.version);
+    if (t.version !== 6) {
+      throw new Error("[wb-shared] 共享表版本不匹配：插件需要 v6，宿主是 v" + t.version);
     }
     if (!Object.prototype.hasOwnProperty.call(t.modules, "body-copy")) {
       throw new Error("[wb-shared] 宿主共享表缺少模块 body-copy，表版本 " + (t.version || "?"));
@@ -3846,6 +3867,7 @@ var require_store2 = __commonJS({
     var React = require("react");
     var configClient = require_config_client();
     var bodyMode = require_body_mode();
+    var T = require_toast();
     var panelsMod = require_panel_host();
     var envelope = require_envelope();
     var unwrap = envelope.asEnvelope;
@@ -3918,8 +3940,6 @@ var require_store2 = __commonJS({
         timers: {},
         again: {},
         recentWrites: {},
-        // 反馈
-        toast: "",
         // 删除确认与面板栈
         confirmRow: null,
         deleting: false,
@@ -3947,17 +3967,7 @@ var require_store2 = __commonJS({
         };
       }
       function say(message) {
-        s.toast = String(message || "");
-        if (s.toastTimer) clearTimeout(s.toastTimer);
-        if (!s.toast) {
-          notify();
-          return;
-        }
-        s.toastTimer = setTimeout(function() {
-          s.toast = "";
-          notify();
-        }, 2400);
-        notify();
+        T.showToast(message);
       }
       function call(name, args) {
         if (!api || typeof api.call !== "function") {
@@ -4056,7 +4066,6 @@ var require_store2 = __commonJS({
       }
       function dispose() {
         if (typeof s.off === "function") s.off();
-        if (s.toastTimer) clearTimeout(s.toastTimer);
         Object.keys(s.timers).forEach(function(id) {
           clearTimeout(s.timers[id]);
         });
@@ -4425,7 +4434,7 @@ var require_store2 = __commonJS({
         panels: panelsApi,
         panelStore: s.panels,
         toast: function(message) {
-          say(message);
+          T.showToast(message);
         },
         hasPending
       };
@@ -4478,8 +4487,8 @@ var require_styles3 = __commonJS({
 .wbi-topbar-title h2{font-size:16px;margin:0;white-space:nowrap}
 .wbi-count{font-size:11.5px;color:var(--wb-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .wbi-topbar-actions{display:flex;align-items:center;gap:6px;flex:none}
-.wbi-iconbtn.wbi-btn{min-width:40px;min-height:40px;padding:0;border-radius:10px}
-.wbi-iconbtn[data-on="1"]{background:color-mix(in oklab,var(--wb-accent) 14%,var(--wb-surface));color:var(--wb-accent)}
+.wbi-icon-only.wbi-btn{min-width:40px;min-height:40px;padding:0;border-radius:10px}
+.wbi-icon-only[data-on="1"]{background:color-mix(in oklab,var(--wb-accent) 14%,var(--wb-surface));color:var(--wb-accent)}
 .wbi-search{flex:1;min-width:0;height:38px;padding:0 10px;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-surface);color:inherit;font:inherit;font-size:13px}
 .wbi-search-full{width:100%;height:44px;font-size:16px;margin:4px 0 6px}
 .wbi-search::placeholder{color:var(--wb-muted)}
@@ -4538,7 +4547,6 @@ var require_styles3 = __commonJS({
 .wbi-side-row b{color:var(--wb-text,inherit);font-weight:600;overflow-wrap:anywhere;text-align:right;min-width:0}
 /* 分页、提示、整屏状态、删除确认 */
 .wbi-pager{margin:2px 0;padding-top:8px}
-.wbi-toast{position:fixed;left:50%;bottom:calc(16px + var(--wb-safe-bottom,0px) + var(--wb-kb,0px));transform:translateX(-50%);z-index:900;max-width:calc(100vw - 32px);padding:8px 14px;border-radius:999px;background:var(--wb-card);color:inherit;border:1px solid var(--wb-border);box-shadow:0 8px 24px color-mix(in oklab,var(--wb-text,currentColor) 18%,transparent);font-size:12.5px;overflow-wrap:anywhere;text-align:center}
 .wbi-state{padding:8px 0}
 .wbi-loading{padding:40px 0;text-align:center;color:var(--wb-muted)}
 .wbi-dialog-text{margin:6px 0;font-weight:600;overflow-wrap:anywhere}
@@ -4647,6 +4655,7 @@ var require_shell2 = __commonJS({
     var h2 = React.createElement;
     var injectStyles = require_inject_styles();
     var panelHost = require_panel_host();
+    var T = require_toast();
     var statePanel = require_state_panel();
     var stickyBar = require_sticky_bar();
     var numberField = require_number_field();
@@ -4748,7 +4757,7 @@ var require_shell2 = __commonJS({
         "div",
         rootAttrs,
         h2(panelHost.PanelHost, { h: h2, React, store: store.panelStore }, body),
-        h2(parts.Toast, { store }),
+        h2(T.Toast, {}),
         h2(parts.DeleteDialog, { store })
       );
     }
@@ -5203,7 +5212,7 @@ if (host) {
   RecordsNarrow = require_narrow2().RecordsNarrow;
   host.registerAddon({
     id: "wb-addon-storage",
-    version: "1.9.3",
+    version: "1.9.4",
     icon: GLYPHS["stock"],
     views: [
       {

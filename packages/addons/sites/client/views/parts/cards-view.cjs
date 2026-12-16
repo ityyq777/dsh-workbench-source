@@ -11,6 +11,8 @@ var SiteCard = require("./site-card.cjs").SiteCard;
 // 否则一进选择模式就顺手把卡片点开了。
 var uiIcons = require("../../ui/icons.cjs");
 var Icon = uiIcons.Icon;
+// 空态走共享空态件，只用列表内变体。
+var SP = require("../../../../lib/state-panel.cjs");
 var text = require("../../ui/copy.cjs").text;
 function usePress(p) {
   var pressed = React.useRef(null);
@@ -44,13 +46,15 @@ function usePress(p) {
 
 function emptyNode(p) {
   var lang = p.lang;
-  return h("div", { className: "wbs-empty" },
-    h("span", { className: "wbs-empty-ico" }, h(Icon, { name: p.filtered ? "filter" : "folder-open", size: 24 })),
-    h("b", null, p.filtered ? text(lang, "filteredEmpty") : text(lang, "empty")),
-    p.filtered
-      ? h("button", { type: "button", className: "wbs-btn sm", onClick: p.onClearFilter }, text(lang, "clearFilter"))
-      : h("span", null, text(lang, "emptyHint")),
-  );
+  return h(SP.StatePanel, {
+    h: h, lang: lang, kind: "empty", inline: true,
+    icon: h(Icon, { name: p.filtered ? "filter" : "folder-open", size: 24 }),
+    title: p.filtered ? text(lang, "filteredEmpty") : text(lang, "empty"),
+    description: p.filtered ? "" : text(lang, "emptyHint"),
+    actions: p.filtered
+      ? [h("button", { key: "clear", type: "button", className: "wbs-btn sm", onClick: p.onClearFilter }, text(lang, "clearFilter"))]
+      : null,
+  });
 }
 
 // 骨架三张：形状与真实卡一致，数据回来时列表高度不跳。

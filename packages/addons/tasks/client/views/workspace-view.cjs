@@ -7,6 +7,9 @@ module.exports = function (deps) {
   var React = deps.React, h = React.createElement;
   // 窄档判据走共享层，视图不自己量视口。
   var DV = require("../../../lib/display-variants.cjs");
+  // 空/错误/骨架与轻提示都走共享件，本视图只给文案与动作。
+  var SP = require("../../../lib/state-panel.cjs");
+  var T = require("../../../lib/toast.cjs");
   // 视图不自己 require：外壳工厂由入口注入，测试沙箱里也能只注入依赖。
   var createOverlay = deps.createOverlay;
   var FormOverlay = createOverlay({
@@ -51,7 +54,6 @@ module.exports = function (deps) {
     ".wbt-ws-ops{display:flex;gap:6px;flex:none;flex-wrap:wrap;justify-content:flex-end}",
     ".wbt-ws-ask{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:2px;border:1px solid color-mix(in oklab,var(--dsw-alias-state-error-primary) 45%,transparent);border-radius:var(--wb-radius-sm);padding:7px 9px;font-size:12.5px;line-height:1.5}",
     ".wbt-ws-ask .wbt-btn[data-danger]{color:var(--dsw-alias-state-error-primary)}",
-    ".wbt-ws-toast{font-size:12px;color:var(--dsw-alias-label-secondary,inherit);white-space:nowrap}",
     ".wbt-ws-fields{display:flex;flex-direction:column;gap:8px}",
     ".wbt-ws-fields .wbt-input{width:100%;box-sizing:border-box}",
     ".wbt-ws-fields textarea.wbt-input{min-height:64px;resize:vertical;font:inherit}",
@@ -119,7 +121,6 @@ module.exports = function (deps) {
     var queryS = React.useState(""), query = queryS[0], setQuery = queryS[1];
     var formS = React.useState(null), form = formS[0], setForm = formS[1];
     var askS = React.useState(null), ask = askS[0], setAsk = askS[1];
-    var toastS = React.useState(""), toast = toastS[0], setToast = toastS[1];
 
     React.useEffect(function () {
       var cancelled = false;
@@ -146,14 +147,8 @@ module.exports = function (deps) {
       return off;
     }, [api]);
 
-    React.useEffect(function () {
-      if (!toast) return;
-      var id = setTimeout(function () { setToast(""); }, 2600);
-      return function () { clearTimeout(id); };
-    }, [toast]);
-
     function reload() { setTick(function (n) { return n + 1; }); }
-    function say(msg) { setToast(msg); }
+    function say(msg, kind) { T.showToast(msg, kind); }
     function openTasks(id) {
       if (typeof props.onNavigate === "function") props.onNavigate("tasks", { workspaceIds: [String(id)] });
     }
@@ -200,14 +195,27 @@ module.exports = function (deps) {
     }
 
     var body;
-    if (busy) body = h("p", { className: "wbt-empty", role: "status" }, t.loading);
-    else if (error) {
-      body = h("div", { className: "wbt-err", role: "alert" },
-        h("div", null, t.error + "：" + error),
-        h("button", { className: "wbt-btn", type: "button", onClick: reload }, icon("refresh"), t.retry));
-    } else if (!list.length) body = h("p", { className: "wbt-empty", role: "status" }, t.empty);
-    else if (!shown.length) body = h("p", { className: "wbt-empty", role: "status" }, t.noMatch);
-    else body = shown.map(row);
+    if (busy) {
+      body = h(SP.StatePanel, { h: h, lang: lang, kind: "skeleton", inline: true, prefix: "wbt", title: t.loading });
+    } else if (error) {
+      body = h(SP.StatePanel, {
+        h: h, lang: lang, kind: "error", inline: true,
+        title: t.error, description: error, onRetry: reload, retryLabel: t.retry,
+      });
+    } else if (!list.length) {
+      body = h(SP.StatePanel, {
+        h: h, lang: lang, kind: "empty", inline: true,
+        title: lang === "en" ? "No workspaces" : "还没有工作区",
+        description: t.empty, onAction: function () { setForm({ mode: "create", workspace: null }); },
+        actionLabel: t.create,
+      });
+    } else if (!shown.length) {
+      body = h(SP.StatePanel, {
+        h: h, lang: lang, kind: "empty", inline: true,
+        title: lang === "en" ? "No matches" : "没有匹配",
+        description: t.noMatch,
+      });
+    } else body = shown.map(row);
 
     return h("div", { className: "wbt-root wbt-ws" + (compact ? " wbt-compact" : ""), "data-wb-layout": compact ? "compact" : "wide" },
       h("style", null, CSS),
@@ -216,7 +224,6 @@ module.exports = function (deps) {
           h("h2", { className: "wbt-ws-h2" }, t.title),
           h("span", { className: "wbt-ws-hint" }, t.hint)),
         h("div", { className: "wbt-grow" }),
-        toast ? h("span", { className: "wbt-ws-toast", "aria-live": "polite" }, toast) : null,
         h("button", { className: "wbt-btn ghost", type: "button", title: t.refresh, "aria-label": t.refresh, onClick: reload }, icon("refresh"), t.refresh),
         h("button", {
           className: "wbt-btn primary", type: "button",
@@ -240,7 +247,8 @@ module.exports = function (deps) {
             reload();
           },
         })
-        : null);
+        : null,
+      h(T.Toast, {}));
   }
 
   return { WorkspaceView: WorkspaceView, CSS: CSS };

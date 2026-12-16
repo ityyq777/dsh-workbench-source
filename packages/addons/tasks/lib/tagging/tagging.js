@@ -9,8 +9,12 @@
  * 标签，否则老任务会集体变成未打标签。迁移用 meta 标记，只跑一次。
  */
 
-import { idOf, newId, tableExists, metaGet, metaSet, tx } from "../db/db.js";
+import { idOf, now, newId, tableExists, metaGet, metaSet, tx } from "../db/db.js";
 import { TAG_SOURCE, TAG_SOURCE_OWNER, TAG_SOURCE_TITLE, ensureTagSource, withTagSource } from "./source.js";
+import { addTaskTagRow } from "./tag-mapping.js";
+
+// 行级写入骨架在 `lib/backend/tag-mapping.js`，本域差异声明在 `./tag-mapping.js`；这里只再导出。
+export { replaceTaskTags } from "./tag-mapping.js";
 
 export const TAG_ITEM_TYPE = "task";
 
@@ -120,33 +124,6 @@ export function ensureTagsByNames(db, names, ts, origin) {
 }
 
 /** 用 tagIds 全量替换某任务的标签；软删复用旧 mapping，避免每次写都新增历史行。 */
-function writeTaskTags(db, taskId, tagIds, ts, origin) {
-  const current = db.prepare(
-    "SELECT * FROM tag_mapping WHERE item_type=? AND item_id=? AND deleted_at IS NULL",
-  ).all(TAG_ITEM_TYPE, String(taskId));
-  const byTag = new Map();
-  for (const m of current) byTag.set(String(m.tag_id), m);
-  const wanted = new Set(tagIds.map(String));
-  for (const m of current) {
-    if (wanted.has(String(m.tag_id))) continue;
-    db.prepare("UPDATE tag_mapping SET deleted_at=?, updated_at=?, rev=rev+1 WHERE id=?").run(ts, ts, String(m.id));
-  }
-  for (const tagId of tagIds) {
-    if (byTag.has(String(tagId))) continue;
-    const deleted = db.prepare(
-      "SELECT * FROM tag_mapping WHERE item_type=? AND item_id=? AND tag_id=? AND deleted_at IS NOT NULL ORDER BY updated_at DESC LIMIT 1",
-    ).get(TAG_ITEM_TYPE, String(taskId), String(tagId));
-    if (deleted) {
-      db.prepare("UPDATE tag_mapping SET deleted_at=NULL, updated_at=?, rev=rev+1 WHERE id=?").run(ts, String(deleted.id));
-      continue;
-    }
-    const id = newId();
-    db.prepare(
-      "INSERT INTO tag_mapping(id,tag_id,item_id,item_type,created_at,updated_at,deleted_at,rev) VALUES(?,?,?,?,?,?,?,?)",
-    ).run(id, String(tagId), String(taskId), TAG_ITEM_TYPE, ts, ts, null, 1);
-  }
-}
-
 export function tagsForTasks(db, ids) {
   const map = new Map();
   if (!ids.length) return map;
@@ -186,16 +163,7 @@ export function attachTags(db, api, records) {
 /** 给一个任务补一个标签（按名，缺标签就建）；已有映射则跳过。导入旧备份时用。 */
 function writeTaskTagByName(db, taskId, name, ts, origin) {
   const ids = ensureTagsByNames(db, [name], ts, origin);
-  const tagId = ids[0];
-  const exists = db.prepare(
-    "SELECT 1 AS ok FROM tag_mapping WHERE item_type=? AND item_id=? AND tag_id=? AND deleted_at IS NULL",
-  ).get(TAG_ITEM_TYPE, String(taskId), String(tagId));
-  if (exists) return false;
-  const id = newId();
-  db.prepare(
-    "INSERT INTO tag_mapping(id,tag_id,item_id,item_type,created_at,updated_at,deleted_at,rev) VALUES(?,?,?,?,?,?,?,?)",
-  ).run(id, String(tagId), String(taskId), TAG_ITEM_TYPE, ts, ts, null, 1);
-  return true;
+  return addTaskTagRow(db, taskId, ids[0], ts);
 }
 
 /**
@@ -218,13 +186,6 @@ export function ensureTaskTagSource(db, log) {
     if (typeof log === "function") log("标签来源登记失败：" + String((e && e.message) || e));
     return { ok: false, error: String((e && e.message) || e) };
   }
-}
-
-/** 用 tagIds 全量替换某任务的标签（写入门禁：来源必须恰好注册一次）。 */
-export function replaceTaskTags(db, taskId, tagIds, ts, origin) {
-  return withTagSource(db, TAG_SOURCE, function () {
-    return writeTaskTags(db, taskId, tagIds, ts, origin);
-  });
 }
 
 /** 给一个任务补一个标签（按名，缺标签就建）；已有映射则跳过。导入旧备份时用。 */
@@ -318,7 +279,7 @@ export function migrateLegacyTypes(db, api, origin) {
   }
   let tagsCreated = 0;
   let mappings = 0;
-  const ts = Date.now();
+  const ts = now();
   tx(db, function () {
     for (const code of Object.keys(LEGACY_TYPE_TAGS)) {
       const name = LEGACY_TYPE_TAGS[code];
@@ -333,15 +294,7 @@ export function migrateLegacyTypes(db, api, origin) {
       for (const taskId of taskIds) {
         const alive = db.prepare("SELECT 1 AS ok FROM task WHERE id=? AND deleted_at IS NULL").get(String(taskId));
         if (!alive) continue;
-        const exists = db.prepare(
-          "SELECT 1 AS ok FROM tag_mapping WHERE item_type=? AND item_id=? AND tag_id=? AND deleted_at IS NULL",
-        ).get(TAG_ITEM_TYPE, String(taskId), String(tag.id));
-        if (exists) continue;
-        const id = newId();
-        db.prepare(
-          "INSERT INTO tag_mapping(id,tag_id,item_id,item_type,created_at,updated_at,deleted_at,rev) VALUES(?,?,?,?,?,?,?,?)",
-        ).run(id, String(tag.id), String(taskId), TAG_ITEM_TYPE, ts, ts, null, 1);
-        mappings += 1;
+        if (addTaskTagRow(db, taskId, tag.id, ts)) mappings += 1;
       }
     }
     metaSet(db, MIGRATION_KEY, String(ts));

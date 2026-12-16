@@ -10,6 +10,8 @@ import { statsReport, renderStats } from "../stats/stats.js";
 import { unbindSite } from "../infra/vault-link.js";
 import { configValues } from "../infra/config.js";
 import { replaceDirMappings, replaceTagMappings } from "./sites-mappings.js";
+import { removeAllTagMappings } from "./tag-mapping.js";
+import { normalizeListQuery, listResult } from "../../../lib/backend/list-page.js";
 
 const PAGE_SIZE_DEFAULT = 16;
 const PAGE_SIZE_MAX = 200;
@@ -28,15 +30,32 @@ function checkLinkLimit(db, links) {
   return links;
 }
 
-function clampPageNumber(v) {
-  const n = Number(v);
-  return Number.isFinite(n) && n >= 1 ? Math.floor(n) : 1;
+/** 站点域分页口径：默认 16 条、上限 200 条，认 pageNumber/pageSize 与 current/size。 */
+function listPage(args) {
+  const input = args || {};
+  const { pageNumber, pageSize } = input;
+  return normalizeListQuery(input, {
+    defaultPageSize: PAGE_SIZE_DEFAULT,
+    maxPageSize: PAGE_SIZE_MAX,
+    pageNumberKeys: ["pageNumber", "current"],
+    pageSizeKeys: ["pageSize", "size"],
+    pageNumber,
+    pageSize,
+  });
 }
 
-function clampPageSize(v, fallback, max) {
-  const n = Number(v);
-  if (!Number.isFinite(n) || n <= 0) return fallback;
-  return Math.min(Math.floor(n), max);
+/** 标签搜索口径：下拉要更短的一页，默认 10 条、上限 100 条。 */
+function tagSearchPage(args) {
+  const input = args || {};
+  const { pageNumber, pageSize } = input;
+  return normalizeListQuery(input, {
+    defaultPageSize: TAG_SEARCH_SIZE_DEFAULT,
+    maxPageSize: TAG_SEARCH_SIZE_MAX,
+    pageNumberKeys: ["pageNumber", "current"],
+    pageSizeKeys: ["pageSize", "size"],
+    pageNumber,
+    pageSize,
+  });
 }
 
 function pageInfo(total, pageNumber, pageSize) {
@@ -141,8 +160,9 @@ function resolveSort(args) {
 }
 
 function listSites(db, args, tagsAvailable) {
-  const pageNumber = clampPageNumber(args.pageNumber !== undefined ? args.pageNumber : args.current);
-  const pageSize = clampPageSize(args.pageSize !== undefined ? args.pageSize : args.size, PAGE_SIZE_DEFAULT, PAGE_SIZE_MAX);
+  const page = listPage(args);
+  const pageNumber = page.pageNumber;
+  const pageSize = page.pageSize;
   const nodeId = idOf(args.nodeId !== undefined ? args.nodeId : args.dirId);
   const text = String(args.text || args.titleKey || "").trim();
   const tagIds = normalizeTagIds(args.tagIds);
@@ -153,7 +173,7 @@ function listSites(db, args, tagsAvailable) {
     const node = nodeById(db, nodeId, false);
     if (!node) {
       const info = pageInfo(0, pageNumber, pageSize);
-      return { items: [], total: 0, pageNumber: info.current, pageSize: info.size, hasMore: false };
+      return listResult({ items: [], total: 0, pageNumber: info.current, pageSize: info.size });
     }
     // 只认直接关联：选中某个目录时只列挂在该目录上的站点，不展开子目录（与源系统 getSiteList 只传 nodeId 的口径一致）。
     where.push("EXISTS (SELECT 1 FROM " + NODE_MAPPING_TABLE + " m WHERE m.site_id=s.id AND m.deleted_at IS NULL AND m.node_id=?)");
@@ -184,7 +204,7 @@ function listSites(db, args, tagsAvailable) {
   );
   const rows = rowsStmt.all(...params.concat([pageSize, (info.current - 1) * pageSize]));
   const records = rows.map(function (r) { return enrichSite(db, r, tagsAvailable); });
-  return { items: records, total, pageNumber: info.current, pageSize: info.size, hasMore: info.current < info.pages };
+  return listResult({ items: records, total, pageNumber: info.current, pageSize: info.size });
 }
 
 function getSite(db, args, tagsAvailable) {
@@ -322,15 +342,7 @@ async function deleteSite(db, args, origin, api) {
       db.prepare("UPDATE " + NODE_MAPPING_TABLE + " SET deleted_at=?, updated_at=?, rev=rev+1 WHERE id=?").run(ts, ts, String(m.id));
       removedNodeMappings++;
     }
-    if (hasTagDomain(db)) {
-      const tags = db.prepare(
-        "SELECT * FROM tag_mapping WHERE item_type='site' AND item_id=? AND deleted_at IS NULL",
-      ).all(id);
-      for (const m of tags) {
-        db.prepare("UPDATE tag_mapping SET deleted_at=?, updated_at=?, rev=rev+1 WHERE id=?").run(ts, ts, String(m.id));
-        removedTagMappings++;
-      }
-    }
+    if (hasTagDomain(db)) removedTagMappings = removeAllTagMappings(db, id, ts);
   });
   api.emit("sites-changed", { id: id, op: "delete" });
   // 映射表归凭据保险箱：站点删掉后顺手清掉 subject 引用，未装保险箱时静默跳过。
@@ -345,11 +357,12 @@ async function deleteSite(db, args, origin, api) {
 }
 
 function searchTags(db, args, tagsAvailable) {
-  const pageNumber = clampPageNumber(args.pageNumber !== undefined ? args.pageNumber : args.current);
-  const pageSize = clampPageSize(args.pageSize !== undefined ? args.pageSize : args.size, TAG_SEARCH_SIZE_DEFAULT, TAG_SEARCH_SIZE_MAX);
+  const page = tagSearchPage(args);
+  const pageNumber = page.pageNumber;
+  const pageSize = page.pageSize;
   const text = String(args.text || "").trim();
   if (!tagsAvailable || !hasTagDomain(db)) {
-    return { items: [], total: 0, pageNumber, pageSize, hasMore: false, text: text };
+    return listResult({ items: [], total: 0, pageNumber: pageNumber, pageSize: pageSize, extra: { text: text } });
   }
   const where = ["deleted_at IS NULL"];
   const params = [];
@@ -364,7 +377,7 @@ function searchTags(db, args, tagsAvailable) {
   const info = pageInfo(total, pageNumber, pageSize);
   const rowsSql = "SELECT * FROM tag" + whereSql + " ORDER BY updated_at DESC, created_at DESC LIMIT ? OFFSET ?";
   const rows = db.prepare(rowsSql).all(...params.concat([pageSize, (info.current - 1) * pageSize]));
-  return { items: rows.map(tagRow), total, pageNumber: info.current, pageSize: info.size, hasMore: info.current < info.pages, text: text };
+  return listResult({ items: rows.map(tagRow), total, pageNumber: info.current, pageSize: info.size, extra: { text: text } });
 }
 
 function tagsByIds(db, args, tagsAvailable) {

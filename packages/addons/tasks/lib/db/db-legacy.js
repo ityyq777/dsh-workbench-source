@@ -4,13 +4,13 @@
  * 从 db.js 拆出，纯结构调整，行为不变（2026-11-09）。
  */
 import { quoteIdent, dropIndexesFor, now, newId, idOf, todayStr, dateText, timeMs, tableExists, columnsOf, hasColumn, metaGet, metaSet, tx, insertNode, createSchema, seedDefaultTree, ensureColumns, TASK_TABLE_DEF, NODE_TABLE_DEF } from "./db-core.js";
+import { formatTime } from "../../../lib/backend/db-core.js";
 
+/** 旧表名：`<表>_legacy_YYYYMMDD_HHMMSS`，时间部分只走共享内核的 formatTime，撞名再退序号。 */
 function legacyName(base, ts) {
-  const d = new Date(ts);
-  const pad = function (n) {
-    return String(n).padStart(2, "0");
-  };
-  let name = base + "_legacy_" + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "_" + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds());
+  const parts = formatTime(ts).split(" ");
+  const stamp = parts.length === 2 ? parts[0].replace(/-/g, "") + "_" + parts[1].replace(/:/g, "") : "";
+  let name = base + "_legacy_" + stamp;
   let i = 1;
   while (tableExists(name)) {
     name = base + "_legacy_" + (i++);

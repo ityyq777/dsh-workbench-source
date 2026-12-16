@@ -64,7 +64,6 @@ function iconBtn(m, name, label, onClick, extra) {
   return m.h(Btn, Object.assign({
     icon: name,
     iconOnly: true,
-    className: "wbm-icon-btn",
     "aria-label": label,
     title: label,
     onClick: onClick,

@@ -9,8 +9,8 @@ var CSS = `
 .wbi-topbar-title h2{font-size:16px;margin:0;white-space:nowrap}
 .wbi-count{font-size:11.5px;color:var(--wb-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .wbi-topbar-actions{display:flex;align-items:center;gap:6px;flex:none}
-.wbi-iconbtn.wbi-btn{min-width:40px;min-height:40px;padding:0;border-radius:10px}
-.wbi-iconbtn[data-on="1"]{background:color-mix(in oklab,var(--wb-accent) 14%,var(--wb-surface));color:var(--wb-accent)}
+.wbi-icon-only.wbi-btn{min-width:40px;min-height:40px;padding:0;border-radius:10px}
+.wbi-icon-only[data-on="1"]{background:color-mix(in oklab,var(--wb-accent) 14%,var(--wb-surface));color:var(--wb-accent)}
 .wbi-search{flex:1;min-width:0;height:38px;padding:0 10px;border:1px solid var(--wb-line);border-radius:10px;background:var(--wb-surface);color:inherit;font:inherit;font-size:13px}
 .wbi-search-full{width:100%;height:44px;font-size:16px;margin:4px 0 6px}
 .wbi-search::placeholder{color:var(--wb-muted)}
@@ -69,7 +69,6 @@ var CSS = `
 .wbi-side-row b{color:var(--wb-text,inherit);font-weight:600;overflow-wrap:anywhere;text-align:right;min-width:0}
 /* 分页、提示、整屏状态、删除确认 */
 .wbi-pager{margin:2px 0;padding-top:8px}
-.wbi-toast{position:fixed;left:50%;bottom:calc(16px + var(--wb-safe-bottom,0px) + var(--wb-kb,0px));transform:translateX(-50%);z-index:900;max-width:calc(100vw - 32px);padding:8px 14px;border-radius:999px;background:var(--wb-card);color:inherit;border:1px solid var(--wb-border);box-shadow:0 8px 24px color-mix(in oklab,var(--wb-text,currentColor) 18%,transparent);font-size:12.5px;overflow-wrap:anywhere;text-align:center}
 .wbi-state{padding:8px 0}
 .wbi-loading{padding:40px 0;text-align:center;color:var(--wb-muted)}
 .wbi-dialog-text{margin:6px 0;font-weight:600;overflow-wrap:anywhere}

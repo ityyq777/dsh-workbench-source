@@ -9,6 +9,8 @@ var hostOf = require("./site-card.cjs").hostOf;
 var uiIcons = require("../../ui/icons.cjs");
 var Icon = uiIcons.Icon;
 var text = require("../../ui/copy.cjs").text;
+// 搜索无结果走共享空态件。
+var SP = require("../../../../lib/state-panel.cjs");
 function SearchScreen(p) {
   var m = p.m;
   var lang = m.lang;
@@ -55,9 +57,11 @@ function SearchScreen(p) {
       : null,
     m.loading && m.textQuery ? h("div", { className: "wbs-loading" }, text(lang, "loading")) : null,
     showEmpty
-      ? h("div", { className: "wbs-empty" },
-        h("span", { className: "wbs-empty-ico" }, h(Icon, { name: "search", size: 22 })),
-        h("b", null, text(lang, "filteredEmpty")))
+      ? h(SP.StatePanel, {
+        h: h, lang: lang, kind: "empty", inline: true,
+        icon: h(Icon, { name: "search", size: 22 }),
+        title: text(lang, "filteredEmpty"),
+      })
       : null,
     results.length
       ? h("div", { className: "wbs-searchlist" },
@@ -70,7 +74,7 @@ function SearchScreen(p) {
             ),
             s.defaultLink
               ? h("a", {
-                className: "wbs-btn icononly wbs-iconbtn", href: s.defaultLink, target: "_blank", rel: "noreferrer noopener",
+                className: "wbs-btn wbs-icon-only", href: s.defaultLink, target: "_blank", rel: "noreferrer noopener",
                 title: text(lang, "openLink"), "aria-label": text(lang, "openLink"),
               }, h(Icon, { name: "external", size: 15 }))
               : null,

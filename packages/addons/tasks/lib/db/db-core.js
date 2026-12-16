@@ -4,7 +4,7 @@
  * 只依赖 api.db（node:sqlite DatabaseSync）。不 import 宿主模块。
  */
 
-import { createTableSql, defineTable, ensureColumns, ensureTable, tableColumns, tableExists as sharedTableExists, hasColumn as sharedHasColumn } from "../../../lib/backend/schema.js";
+import { createTableSql, defineTable, dropIndexes as sharedDropIndexes, ensureColumns, ensureTable, tableColumns, tableExists as sharedTableExists, hasColumn as sharedHasColumn } from "../../../lib/backend/schema.js";
 import { createDbCore, idOf as sharedIdOf } from "../../../lib/backend/db-core.js";
 import { TIMELINE_SCHEMA_TABLES } from "./timeline-schema.js";
 import { WORKSPACE_SCHEMA_TABLES } from "./workspace-schema.js";
@@ -139,11 +139,9 @@ export function quoteIdent(name) {
   return '"' + String(name).replace(/"/g, '""') + '"';
 }
 
+/** 清索引：实现随共享内核走（`lib/backend/schema.js#dropIndexes`），任务域只保留旧函数名。 */
 export function dropIndexesFor(db, table) {
-  const rows = db.prepare("SELECT name FROM sqlite_master WHERE type='index' AND tbl_name=? AND name NOT LIKE 'sqlite_%'").all(String(table));
-  for (const row of rows) {
-    db.exec("DROP INDEX IF EXISTS " + quoteIdent(row.name));
-  }
+  return sharedDropIndexes(db, table);
 }
 
 export function columnsOf(db, name) {

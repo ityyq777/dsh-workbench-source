@@ -1,4 +1,4 @@
-// 记录页的共享件：顶栏搜索框、数量步进器、整屏状态、提示条、删除确认、分页。
+// 记录页的共享件：顶栏搜索框、数量步进器、整屏状态、删除确认、分页。
 // 这里只做「每档都要用、结构相同」的部分；每一档的布局差异写在各档壳里。
 var React = require("react");
 var ui = require("../ui/ui.cjs");
@@ -41,7 +41,8 @@ function IconAction(props) {
     {
       icon: props.icon,
       iconOnly: true,
-      className: "wbi-iconbtn" + (props.className ? " " + props.className : ""),
+      // 图标类名由共享按钮工厂生成（iconOnly 时自带 wbi-icon-only），这里只透传调用方的附加类名。
+      className: props.className,
       "aria-label": props.label,
       title: props.label,
       disabled: props.disabled,
@@ -143,11 +144,6 @@ function StateBlock(props) {
 }
 
 /** 轻提示：数量改完给一句「已保存」，失败由行内红字说明。 */
-function Toast(props) {
-  var message = props.store.state.toast;
-  if (!message) return null;
-  return h("div", { className: "wbi-toast", role: "status", "aria-live": "polite" }, message);
-}
 
 /** 删除二次确认：写清「删的是哪件、影响是什么」；批量删除同层确认，列前几件名字。 */
 function DeleteDialog(props) {
@@ -425,7 +421,6 @@ module.exports = {
   IconAction: IconAction,
   Quantity: Quantity,
   StateBlock: StateBlock,
-  Toast: Toast,
   DeleteDialog: DeleteDialog,
   SelBar: SelBar,
   Pager: Pager,

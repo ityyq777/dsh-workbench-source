@@ -5,7 +5,7 @@
  */
 import { backupDatabase } from "./backup.js";
 import { columnNames as sharedColumnNames, createDbCore } from "../../../lib/backend/db-core.js";
-import { ensureColumns, ensureTable, tableColumns, tableExists as sharedTableExists, hasColumn as sharedHasColumn } from "../../../lib/backend/schema.js";
+import { ensureColumns, ensureTable, tableExists as sharedTableExists, hasColumn as sharedHasColumn } from "../../../lib/backend/schema.js";
 import { VAULT_DDL, VAULT_HEADER_TABLE, VAULT_SCHEMA_TABLES, VAULT_SET_SECRET_TABLE } from "./tables.js";
 
 export { VAULT_DDL, VAULT_SCHEMA_TABLES };
@@ -151,6 +151,8 @@ export function repairSecretKindColumn(db) {
   }
   tx(db, () => {
     // 旧表上的索引跟着表一起消失，重建后按当前 DDL 补回唯一索引。
+    // 这里不切到共享的 `dropIndexes`（枚举 sqlite_master 全删）：迁移脚本只该摘掉它明知存在的那几个
+    // 索引，全量枚举会把后来版本新增的索引一起删掉，而本条迁移执行时并不知道当时的完整索引清单。
     db.exec("DROP INDEX IF EXISTS idx_vault_secret_kind");
     db.exec("DROP INDEX IF EXISTS uk_vault_secret_name");
     db.exec(
@@ -279,6 +281,7 @@ export function migrateV10(db) {
 /** DROP COLUMN 不可用时的退路：建新表、整行搬过去、改名、重建唯一索引。 */
 function rebuildSetWithoutColor(db) {
   tx(db, () => {
+    // 同 repairSecretKindColumn：迁移只摘自己认识的唯一索引，不枚举全表索引（理由见那处注释）。
     db.exec("DROP INDEX IF EXISTS uk_vault_set_name");
     db.exec(
       "CREATE TABLE vault_set_next (" +

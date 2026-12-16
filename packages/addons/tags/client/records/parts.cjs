@@ -8,6 +8,8 @@ var gestures = require("../../../lib/gestures.cjs");
 var makeButton = require("../../../lib/button.cjs");
 var makeSkeleton = require("../../../lib/skeleton.cjs");
 var palette = require("./palette.cjs");
+// 空/错误态走共享空态件，面板里用列表内变体。
+var SP = require("../../../lib/state-panel.cjs");
 
 /** 按钮与骨架屏统一走共享件：类名前缀仍用 wbg，与插件样式表对得上。 */
 var Button = makeButton({ prefix: "wbg", Icon: function (props) { return h(Icon, { name: props.name, size: props.size || 16 }); } });
@@ -280,14 +282,15 @@ function GroupSection(props) {
 function EmptyState(props) {
   var t = props.t;
   var searching = !!props.searching;
-  return h("div", { className: "wbg-empty" },
-    h(Icon, { name: "tags", size: 28 }),
-    h("strong", null, searching ? t.noMatch : t.empty),
-    h("span", null, searching ? t.noMatchHint : t.hint),
-    searching
-      ? h(Button, { onClick: props.onClear }, t.clear)
-      : h(Button, { kind: "primary", onClick: props.onCreate }, t.create)
-  );
+  return h(SP.StatePanel, {
+    h: h, kind: "empty", inline: true,
+    icon: h(Icon, { name: "tags", size: 28 }),
+    title: searching ? t.noMatch : t.empty,
+    description: searching ? t.noMatchHint : t.hint,
+    actions: searching
+      ? [h(Button, { key: "clear", onClick: props.onClear }, t.clear)]
+      : [h(Button, { key: "create", kind: "primary", onClick: props.onCreate }, t.create)],
+  });
 }
 
 /** 骨架屏走 lib/skeleton.cjs：三张占位卡，不带 spinner 与计数。 */
@@ -295,16 +298,14 @@ var Skeleton = makeSkeleton({ prefix: "wbg", text: function (lang) { return lang
 
 function ErrorBar(props) {
   var t = props.t;
-  return h("div", { className: "wbg-error", role: "alert" },
-    h("span", null, t.error + String(props.error || "")),
-    h(Button, { onClick: props.onRetry }, t.retry)
-  );
+  return h(SP.StatePanel, {
+    h: h, kind: "error", inline: true,
+    title: String(t.error || "").replace(/[：:]\s*$/, ""),
+    description: String(props.error || ""),
+    onRetry: props.onRetry, retryLabel: t.retry,
+  });
 }
 
-function Toast(props) {
-  if (!props.message) return null;
-  return h("div", { className: "wbg-toast", role: "status", "aria-live": "polite" }, String(props.message));
-}
 
 /** 底条：新建 + 加载更多（窄档与双列档）。 */
 function BottomBar(props) {
@@ -345,7 +346,6 @@ module.exports = {
   EmptyState: EmptyState,
   Skeleton: Skeleton,
   ErrorBar: ErrorBar,
-  Toast: Toast,
   BottomBar: BottomBar,
   Pager: Pager,
 };

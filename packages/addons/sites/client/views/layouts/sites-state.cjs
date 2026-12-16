@@ -19,6 +19,8 @@ var formPanel = require("../panels/form-panel.cjs");
 var openDirScreen = require("../parts/dir-browser.cjs").openDirScreen;
 var openSearchScreen = require("../parts/search-screen.cjs").openSearchScreen;
 var Overlays = require("../panels/modals.cjs").Overlays;
+// 轻提示统一走共享 toast：底部位置、配色与读屏播报由共享件决定。
+var T = require("../../../../lib/toast.cjs");
 var MP = require("../parts/main-parts.cjs");
 var Icon = require("../../ui/icons.cjs").Icon;
 var text = require("../../ui/copy.cjs").text;
@@ -87,7 +89,6 @@ function useSitesState(d) {
   var cfgToast = Math.floor(Number(cfg["ui.toastDuration"]));
   if (!(cfgToast >= 800)) cfgToast = 2600;
 
-  var [toast, setToast] = useState(null);
   var [editing, setEditingCached] = useCached(api, "editing", function () { return null; });
   var [dirDlg, setDirDlg] = useCached(api, "dirDlg", function () { return null; });
   var [deleting, setDeleting] = useCached(api, "deleting", function () { return null; });
@@ -131,18 +132,12 @@ function useSitesState(d) {
   rowsRef.current = rows;
 
   function showToast(msg, kind) {
-    setToast({ msg: msg, kind: kind || "" });
+    T.showToast(msg, kind === "err" ? "danger" : kind, { duration: cfgToast });
   }
 
   function bump() {
     setTick(function (x) { return x + 1; });
   }
-
-  useEffect(function () {
-    if (!toast) return undefined;
-    var timer = setTimeout(function () { setToast(null); }, cfgToast);
-    return function () { clearTimeout(timer); };
-  }, [toast, cfgToast]);
 
   useEffect(function () {
     tree.refreshTree();
@@ -538,16 +533,18 @@ function useSitesState(d) {
   }
 
   function overlays() {
-    return h(Overlays, {
-      api: api, lang: lang, current: current, tagOn: tagsVisible,
-      editing: editing, dirDlg: dirDlg, deleting: deleting, toast: toast,
-      onCloseForm: function () { setEditingCached(null); },
-      onSaved: onSaved,
-      onCloseDir: function () { setDirDlg(null); },
-      onDirDone: onDirDone,
-      onCloseDelete: function () { setDeleting(null); },
-      onSiteDeleted: onSiteDeleted,
-    });
+    return h(React.Fragment, null,
+      h(Overlays, {
+        api: api, lang: lang, current: current, tagOn: tagsVisible,
+        editing: editing, dirDlg: dirDlg, deleting: deleting,
+        onCloseForm: function () { setEditingCached(null); },
+        onSaved: onSaved,
+        onCloseDir: function () { setDirDlg(null); },
+        onDirDone: onDirDone,
+        onCloseDelete: function () { setDeleting(null); },
+        onSiteDeleted: onSiteDeleted,
+      }),
+      h(T.Toast, {}));
   }
 
   // 列表滚动位置不进 React 状态：换档重挂时只需读回一个数字，不触发额外渲染。
@@ -582,7 +579,7 @@ function useSitesState(d) {
     searchNow: searchNow,
     openFilter: openFilter, applyFilter: applyFilter, clearFilter: clearFilter,
     openDeleteSite: onDeleteSite, openDirDlg: setDirDlg,
-    toast: toast, showToast: showToast,
+    showToast: showToast,
     editing: editing, dirDlg: dirDlg, deleting: deleting,
     closeEditing: function () { setEditingCached(null); },
     closeDirDlg: function () { setDirDlg(null); },

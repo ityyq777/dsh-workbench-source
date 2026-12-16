@@ -7,6 +7,7 @@
 
 import { MESSAGE_TABLE, newId, now, rowMessage } from "../db/db.js";
 import { configValues } from "../infra/config.js";
+import { normalizeListQuery, listResult } from "../../../lib/backend/list-page.js";
 
 export const LEVELS = ["info", "success", "warning", "error"];
 export const AUDIENCES = ["user", "agent", "all"];
@@ -178,11 +179,12 @@ function buildFilter(args) {
   return { where: where.join(" AND "), params: params };
 }
 
+/** 消息列表口径：默认 20 条、上限 100 条。 */
 function pageOf(args) {
   const input = args || {};
-  const pageSize = Math.max(1, Math.min(100, Number(input.pageSize) || 20));
-  const pageNumber = Math.max(1, Number(input.pageNumber) || 1);
-  return { pageSize: pageSize, pageNumber: pageNumber };
+  const { pageNumber, pageSize } = input;
+  const page = normalizeListQuery(input, { defaultPageSize: 20, maxPageSize: 100, pageNumber, pageSize });
+  return { pageSize: page.pageSize, pageNumber: page.pageNumber };
 }
 
 export function unreadSummary(db) {
@@ -213,14 +215,13 @@ export function listMessages(api, args) {
     .all(...filter.params, page.pageSize, (page.pageNumber - 1) * page.pageSize);
   const unread = unreadSummary(db);
   const records = rows.map(rowMessage);
-  return {
+  return listResult({
     items: records,
     total: Number(total),
     pageNumber: page.pageNumber,
     pageSize: page.pageSize,
-    hasMore: page.pageNumber * page.pageSize < Number(total),
-    unread: unread.unread,
-  };
+    extra: { unread: unread.unread },
+  });
 }
 
 export function markReadMessages(api, args) {

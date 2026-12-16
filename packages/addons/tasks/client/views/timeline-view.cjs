@@ -5,6 +5,9 @@ module.exports = function (deps) {
   var controls = require("../timeline/timeline-controls.cjs")(React), AddMembers = require("../timeline/timeline-add-members.cjs")(React);
 // 窄档判据走共享层。
 var DV = require("../../../lib/display-variants.cjs");
+// 列表内的空/错误/骨架与轻提示都走共享件，本视图只给文案与动作。
+var SP = require("../../../lib/state-panel.cjs");
+var T = require("../../../lib/toast.cjs");
   var Merge = require("../timeline/timeline-merge.cjs")(React);
   var MemberRows = require("../timeline/timeline-member-rows.cjs")(React, deps.statusInfo);
   var TaskPreview = require("../modals/task-preview.cjs")(React, deps.TaskItem);
@@ -50,7 +53,6 @@ var ListPager = require("../../../lib/list-pager.cjs");
     var doneS = React.useState(null), doneTask = doneS[0], setDoneTask = doneS[1];
     var timelineS = React.useState(null), timelineTask = timelineS[0], setTimelineTask = timelineS[1];
     var createS = React.useState(null), createState = createS[0], setCreateState = createS[1];
-    var toastS = React.useState(""), toast = toastS[0], setToast = toastS[1];
     var cfg = deps.configClient.useConfig(api, "tasks", deps.CFG_FALLBACK).values;
     React.useEffect(function () { deps.injectCss(); }, []);
     React.useEffect(function () {
@@ -77,7 +79,6 @@ var ListPager = require("../../../lib/list-pager.cjs");
       api.call("taskNodes.tree", {}).then(result).then(function (r) { if (!cancelled) setTree(Array.isArray(r) ? r : []); }).catch(function () {});
       return function () { cancelled = true; };
     }, [api, !!editTask, !!createState]);
-    React.useEffect(function () { if (!toast) return; var timer = setTimeout(function () { setToast(""); }, 2600); return function () { clearTimeout(timer); }; }, [toast]);
     function reload() { setRefresh(function (n) { return n + 1; }); }
     function choose(item, toggle) {
       if (busy) return;
@@ -104,7 +105,7 @@ var ListPager = require("../../../lib/list-pager.cjs");
         setDetail(r && r.ok && r.result && r.result.task ? r.result.task : member);
       }).catch(function () { setDetail(member); });
     }
-    function say(message) { setToast(String(message || "")); }
+    function say(message, kind) { T.showToast(message, kind); }
     function refreshDetail(id) {
       api.call("tasks.get", { id: id }).then(result).then(function (r) {
         setDetail(function (old) { return old && String(old.id) === String(id) ? r.task : old; });
@@ -137,7 +138,11 @@ var ListPager = require("../../../lib/list-pager.cjs");
           h("button", { className: "wbt-btn", disabled: busy, onClick: reload }, t.refresh))),
       h("div", { className: "wbt-timeline-columns" },
         h("section", { className: "wbt-timeline-left", "aria-label": t.timeline },
-          error ? h("p", { role: "alert", className: "wbt-err" }, t.error + error) : null,
+          error ? h(SP.StatePanel, {
+            h: h, lang: lang, kind: "error", inline: true,
+            title: lang === "en" ? "Couldn't load timelines" : "时间线加载失败",
+            description: String(error), onRetry: reload,
+          }) : null,
           h("div", { ref: listRef, className: "wbt-timeline-list", role: "listbox", "aria-label": t.timeline, "aria-multiselectable": multi, "aria-busy": busy }, data.items.map(function (item, i) {
             var excerpt = String(item.description || "").trim().split(/\r?\n/)[0];
             var isActive = activeKey === item.timelineKey, checked = selected.some(function (x) { return x.timelineKey === item.timelineKey; });
@@ -147,7 +152,11 @@ var ListPager = require("../../../lib/list-pager.cjs");
               excerpt ? h("span", { className: "wbt-timeline-excerpt", title: item.description }, h(Highlight, { text: Array.from(excerpt).slice(0, 90).join(""), keyword: query })) : null,
                h("span", null, t.timelineTasks + " " + item.taskCount + " · " + t.timelineOpen + " " + item.openCount + " · " + t.timelineDone + " " + item.doneCount + " · " + t.timelineActivity + " " + (item.lastActivityDate || "—")));
           })),
-          busy ? h("p", { role: "status" }, t.loading) : !error && !data.items.length ? h("p", { className: "wbt-empty", role: "status" }, query ? t.timelineSearchEmpty.replace("{query}", function () { return query; }) : t.timelineEmpty) : null,
+          busy ? h(SP.StatePanel, { h: h, lang: lang, kind: "skeleton", inline: true, prefix: "wbt" }) : !error && !data.items.length ? h(SP.StatePanel, {
+            h: h, lang: lang, kind: "empty", inline: true,
+            title: query ? (lang === "en" ? "No matches" : "没有匹配") : (lang === "en" ? "No timelines" : "还没有时间线"),
+            description: query ? t.timelineSearchEmpty.replace("{query}", function () { return query; }) : t.timelineEmpty,
+          }) : null,
           h(ListPager, {
             h: h, prefix: "wbt", className: "wbt-timeline-pager", buttonClass: "wbt-btn", label: t.timeline,
             page: page, pageSize: 20, total: data.total, disabled: busy, onChange: setPage,
@@ -167,11 +176,18 @@ var ListPager = require("../../../lib/list-pager.cjs");
               h("button", { className: "wbt-btn", disabled: writing, onClick: function () { setDeleting(false); } }, tr("取消删除")),
               h("button", { className: "wbt-btn", disabled: writing, onClick: function () { setWriting(true); api.call("taskTimelines.delete", { timelineId: activeKey }).then(result).then(function () { setDeleting(false); setSelected([]); reload(); }).catch(function (e) { setMemberError(String(e.message || e)); }).finally(function () { setWriting(false); }); } }, tr("确认删除时间线"))) : null) : null,
 
-          memberError ? h("p", { role: "alert", className: "wbt-err" }, t.error + memberError) : null,
-          memberBusy ? h("p", { role: "status" }, t.loading) : h(MemberRows, { rows: members, lang: lang, disabled: writing,
+          memberError ? h(SP.StatePanel, {
+            h: h, lang: lang, kind: "error", inline: true,
+            title: lang === "en" ? "Couldn't load members" : "成员加载失败",
+            description: String(memberError),
+          }) : null,
+          memberBusy ? h(SP.StatePanel, { h: h, lang: lang, kind: "skeleton", inline: true, prefix: "wbt" }) : h(MemberRows, { rows: members, lang: lang, disabled: writing,
              onOpen: function (task, e) { detailTrigger.current = e.currentTarget; setDetail(task); },
              onRemove: function (task) { setWriting(true); api.call("taskTimelines.detach", { taskId: task.id }).then(result).then(function () { createdRef.current = active; reload(); }).catch(function (e) { setMemberError(String(e.message || e)); }).finally(function () { setWriting(false); }); } }),
-           !memberBusy && !memberError && !members.length ? h("p", { className: "wbt-empty" }, active ? tr("暂无可显示成员") : t.timelineEmpty) : null,
+           !memberBusy && !memberError && !members.length ? h(SP.StatePanel, {
+             h: h, lang: lang, kind: "empty", inline: true,
+             title: active ? tr("暂无可显示成员") : (lang === "en" ? "No timelines" : "还没有时间线"),
+           }) : null,
           active ? h("div", { className: "wbt-timeline-member-footer" }, h("span", null, t.timelineOrder), loaded && loaded.key === activeKey ? h("span", null, t.total + " " + members.length) : null) : null)),
       editor ? h(controls.Editor, { api: api, t: t, item: editor.timelineKey ? editor : null, onClose: function () { setEditor(null); }, onSaved: function (line) { setEditor(null); setSingle(true); setDraft(""); setQuery(""); setPage(1); createdRef.current = Object.assign({}, line, { timelineKey: line.timelineId || line.timelineKey || line.id }); setActive(createdRef.current); reload(); } }) : null,
       adding && active ? h(AddMembers, { api: api, t: t, timelineId: activeKey, onClose: function () { setAdding(false); }, onSaved: function () { setAdding(false); createdRef.current = active; reload(); } }) : null,
@@ -215,7 +231,7 @@ var ListPager = require("../../../lib/list-pager.cjs");
         onClose: function () { setCreateState(null); },
         onCreated: function (result) { setCreateState(null); savedTask(result); createdRef.current = active; reload(); },
       }) : null,
-      toast ? h("div", { className: "wbt-toast" }, toast) : null);
+      h(T.Toast, {}));
   }
   return TimelineView;
 };

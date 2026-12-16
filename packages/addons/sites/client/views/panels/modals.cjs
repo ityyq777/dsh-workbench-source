@@ -1,7 +1,7 @@
 // 站点客户端的三类弹窗：新建/编辑站点（分步表单）、目录编辑、删除确认。
 // 分步表单的字段与校验在 client/views/form-steps.cjs，这里只负责套共享弹窗外壳；
 // 窄档不弹这些窗，改走整屏面板（client/views/form-panel.cjs）。
-// 文末的 Overlays 把三类弹窗与轻提示一起挂载，主体文件只用一个节点。
+// 文末的 Overlays 把三类弹窗一起挂载，主体文件只用一个节点。
 "use strict";
 
 var React = require("react");
@@ -174,7 +174,7 @@ function DeleteSiteModal(props) {
 }
 
 
-// 三类弹窗与轻提示统一挂载：主体文件里只写一个 h(modals.Overlays, {...})。
+// 三类弹窗统一挂载：主体文件里只写一个 h(modals.Overlays, {...})；轻提示由共享 toast 自渲染。
 function Overlays(p) {
   var api = p.api;
   var lang = p.lang;
@@ -203,7 +203,6 @@ function Overlays(p) {
       onClose: p.onCloseDelete,
       onDone: p.onSiteDeleted,
     }) : null,
-    p.toast ? h("div", { className: "wbs-toast" + (p.toast.kind === "err" ? " err" : "") }, p.toast.msg) : null,
   );
 }
 

@@ -1,5 +1,7 @@
 var DS = require("../../../../lib/dropdown-select.cjs");
 var ListPager = require("../../../../lib/list-pager.cjs");
+// 列表内的空/错误/骨架统一走共享空态件。
+var SP = require("../../../../lib/state-panel.cjs");
 // 宽档布局：左筛选 + 列表 + 分页，保持改造前的结构与像素不变。
 //
 // 这里刻意只做「把模型字段绑回局部名」这一件事，渲染树与改造前逐行一致——窄屏改造
@@ -35,14 +37,18 @@ module.exports = function createWideLayout(deps, options) {
     var m = props.model;
     var h = props.h || React.createElement;
     var IconToggle = IT.IconToggle;
-    var t = m.t, lang = m.lang, cfg = m.cfg, tree = m.tree, target = m.target, currentPath = m.currentPath, treeQuery = m.treeQuery, titleKey = m.titleKey, pageNumber = m.pageNumber, pageSize = m.pageSize, data = m.data, loading = m.loading, error = m.error, drawer = m.drawer, manager = m.manager, selectionMode = m.selectionMode, selectedIds = m.selectedIds, toast = m.toast, treeSearchRef = m.treeSearchRef, refreshTree = m.refreshTree, refreshTagNav = m.refreshTagNav, update = m.update, pickPath = m.pickPath, addNode = m.addNode, deleteTask = m.deleteTask, batchDelete = m.batchDelete, claimSelected = m.claimSelected, toggleTagId = m.toggleTagId, toggleSelect = m.toggleSelect, openSelected = m.openSelected, clearSelection = m.clearSelection, say = m.say, refreshList = m.refreshList, setPageNumber = m.setPageNumber, setPageSize = m.setPageSize, setTreeQuery = m.setTreeQuery, setDrawer = m.setDrawer, setManager = m.setManager, setSelectionMode = m.setSelectionMode, setBatchMode = m.setBatchMode, setCreateState = m.setCreateState, setTimelineTask = m.setTimelineTask, setDoneTask = m.setDoneTask, setEditTask = m.setEditTask, tables = m.tables, pageable = m.pageable, treeBody = m.treeBody, curDesc = m.curDesc, groupCount = m.groupCount, tableCount = m.tableCount, footGroupId = m.footGroupId, filterPanel = m.filterPanel;
+    var t = m.t, lang = m.lang, cfg = m.cfg, tree = m.tree, target = m.target, currentPath = m.currentPath, treeQuery = m.treeQuery, titleKey = m.titleKey, pageNumber = m.pageNumber, pageSize = m.pageSize, data = m.data, loading = m.loading, error = m.error, drawer = m.drawer, manager = m.manager, selectionMode = m.selectionMode, selectedIds = m.selectedIds, treeSearchRef = m.treeSearchRef, refreshTree = m.refreshTree, refreshTagNav = m.refreshTagNav, update = m.update, pickPath = m.pickPath, addNode = m.addNode, deleteTask = m.deleteTask, batchDelete = m.batchDelete, claimSelected = m.claimSelected, toggleTagId = m.toggleTagId, toggleSelect = m.toggleSelect, openSelected = m.openSelected, clearSelection = m.clearSelection, say = m.say, refreshList = m.refreshList, setPageNumber = m.setPageNumber, setPageSize = m.setPageSize, setTreeQuery = m.setTreeQuery, setDrawer = m.setDrawer, setManager = m.setManager, setSelectionMode = m.setSelectionMode, setBatchMode = m.setBatchMode, setCreateState = m.setCreateState, setTimelineTask = m.setTimelineTask, setDoneTask = m.setDoneTask, setEditTask = m.setEditTask, tables = m.tables, pageable = m.pageable, treeBody = m.treeBody, curDesc = m.curDesc, groupCount = m.groupCount, tableCount = m.tableCount, footGroupId = m.footGroupId, filterPanel = m.filterPanel;
 
     var listBody = loading
-      ? h("div", { className: "wbt-empty" }, t.loading)
+      ? h(SP.StatePanel, { h: h, lang: lang, kind: "skeleton", inline: true, prefix: "wbt", title: t.loading })
       : error
-        ? h("div", { className: "wbt-err" }, t.error + error)
+        ? h(SP.StatePanel, {
+          h: h, lang: lang, kind: "error", inline: true,
+          title: lang === "en" ? "Couldn't load tasks" : "任务加载失败",
+          description: String(error), onRetry: refreshList, retryLabel: t.retry,
+        })
         : data.items.length === 0
-          ? h("div", { className: "wbt-empty" }, t.empty)
+          ? h(SP.StatePanel, { h: h, lang: lang, kind: "empty", inline: true, title: t.empty })
           : h("div", { className: "wbt-list" }, data.items.map(function (task) {
               return h(TaskItem, {
                 key: task.id, task: task, t: t, lang: lang, keyword: titleKey.trim(),

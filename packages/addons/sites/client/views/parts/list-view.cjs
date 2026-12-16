@@ -11,6 +11,8 @@ var DS = require("../../../../lib/dropdown-select.cjs");
 // p.expandable 为 true 时行下可展开详情行（只有宽档这么做）。
 var uiIcons = require("../../ui/icons.cjs");
 var Icon = uiIcons.Icon;
+// 空态走共享空态件，只用列表内变体。
+var SP = require("../../../../lib/state-panel.cjs");
 var text = require("../../ui/copy.cjs").text;
 function TableView(p) {
   var lang = p.lang;
@@ -43,13 +45,15 @@ function TableView(p) {
       h("tbody", null,
         p.loading ? h("tr", null, h("td", { colSpan: colCount }, h("div", { className: "wbs-loading" }, text(lang, "loading")))) : null,
         !p.loading && !sites.length ? h("tr", null, h("td", { colSpan: colCount },
-          h("div", { className: "wbs-empty" },
-            h("span", { className: "wbs-empty-ico" }, h(Icon, { name: p.filtered ? "filter" : "folder-open", size: 24 })),
-            h("b", null, p.filtered ? text(lang, "filteredEmpty") : text(lang, "empty")),
-            p.filtered
-              ? h("button", { type: "button", className: "wbs-btn sm", onClick: p.onClearFilter }, text(lang, "clearFilter"))
-              : h("span", null, text(lang, "emptyHint")),
-          ),
+          h(SP.StatePanel, {
+            h: h, lang: lang, kind: "empty", inline: true,
+            icon: h(Icon, { name: p.filtered ? "filter" : "folder-open", size: 24 }),
+            title: p.filtered ? text(lang, "filteredEmpty") : text(lang, "empty"),
+            description: p.filtered ? "" : text(lang, "emptyHint"),
+            actions: p.filtered
+              ? [h("button", { key: "clear", type: "button", className: "wbs-btn sm", onClick: p.onClearFilter }, text(lang, "clearFilter"))]
+              : null,
+          }),
         )) : null,
         !p.loading ? sites.map(function (s) {
           var row = h("tr", { key: s.id },
@@ -95,12 +99,12 @@ function Pager(p) {
   return h("div", { className: "wbs-pager" },
     h("span", null, text(lang, "total", { n: p.total })),
     h("button", {
-      type: "button", className: "wbs-btn sm icononly", title: text(lang, "prev"), "aria-label": text(lang, "prev"),
+      type: "button", className: "wbs-btn sm wbs-icon-only", title: text(lang, "prev"), "aria-label": text(lang, "prev"),
       disabled: p.page <= 1, onClick: function () { p.onPage(Math.max(1, p.page - 1)); },
     }, h(Icon, { name: "chevron-left", size: 14 })),
     h("span", { className: "wbs-pager-pos" }, p.page + " / " + p.pages),
     h("button", {
-      type: "button", className: "wbs-btn sm icononly", title: text(lang, "next"), "aria-label": text(lang, "next"),
+      type: "button", className: "wbs-btn sm wbs-icon-only", title: text(lang, "next"), "aria-label": text(lang, "next"),
       disabled: p.page >= p.pages, onClick: function () { p.onPage(Math.min(p.pages, p.page + 1)); },
     }, h(Icon, { name: "chevron-right", size: 14 })),
     p.showPageSize === false ? null : h(DS.Select, {

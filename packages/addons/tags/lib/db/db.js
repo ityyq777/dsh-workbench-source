@@ -13,6 +13,7 @@ import {
   createTable,
   createTableSql,
   defineTable,
+  dropIndexes,
   ensureIndexes,
   hasColumn as sharedHasColumn,
 } from "../../../lib/backend/schema.js";
@@ -133,12 +134,11 @@ function migrateV2(db, log) {
       log("tag addon: 跳过未知结构表 " + table);
       continue;
     }
-    const legacy = table + "_legacy_v2_" + Date.now();
+    // 旧表名用域时钟按毫秒取：同一毫秒内给两张表改名也必须拿到不同后缀。
+    const legacy = table + "_legacy_v2_" + now();
     db.exec("ALTER TABLE " + quoteIdent(table) + " RENAME TO " + quoteIdent(legacy));
-    const indexes = db
-      .prepare("SELECT name FROM sqlite_master WHERE type='index' AND tbl_name=? AND name NOT LIKE 'sqlite_%'")
-      .all(legacy);
-    for (const idx of indexes) db.exec("DROP INDEX IF EXISTS " + quoteIdent(idx.name));
+    // 旧表的索引跟着表改名留在 legacy 上，先摘掉再按平台列重建。
+    dropIndexes(db, legacy);
     plans.push({ table: table, legacy: legacy });
     log("tag addon: 检测到 v2 表 " + table + "，已改名为 " + legacy);
   }

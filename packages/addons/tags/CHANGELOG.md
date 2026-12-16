@@ -1,7 +1,12 @@
 # 标签插件 CHANGELOG
 
-> 包名：`dsh-workbench-tags`；当前版本：1.11.4（以 `package.json` 为准）。
+> 包名：`dsh-workbench-tags`；当前版本：1.11.5（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 1.11.5 — 2026-12-16
+
+- 分页归一与信封走共享 `list-page.js`；`migrateV2` 的索引清理改 `schema.js#dropIndexes` 并使用域时钟（不再 `Date.now()`）。
+- 轻提示改用共享 `toast.cjs`，删掉自建的提示状态机与 `wbg-toast` 样式。
 
 ## 1.11.4 — 2026-12-16
 

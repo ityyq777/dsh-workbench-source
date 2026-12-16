@@ -215,7 +215,7 @@ function StatsStrip(m, spec) {
       m.customHint ? h("span", { className: "wbs-muted" }, m.customHint) : null,
       // 刷新放最右：它是这一行唯一的动作，夹在区间与「截至」之间读起来像状态指示器。
       h("button", {
-        type: "button", className: "wbs-btn icononly wbs-iconbtn", title: t.refresh, "aria-label": t.refresh,
+        type: "button", className: "wbs-btn wbs-icon-only", title: t.refresh, "aria-label": t.refresh,
         onClick: function () { m.reload(false); },
       }, h(Icon, { name: "refresh", size: 15 })));
   }

@@ -4,6 +4,7 @@ import { taskTransaction } from '../task/write/task-transaction.js';
 import { insertOwnedNode, validateNodePlacement } from './task-node-write.js';
 import { pathFromMap } from '../task/model/task-ownership-path.js';
 import { nodeMap } from '../db/db.js';
+import { normalizeListQuery, listResult } from '../../../lib/backend/list-page.js';
 /**
  * 任务树 action：邻接表 + 路径枚举 + sort + depth。
  *
@@ -282,9 +283,10 @@ function deleteAction(db, args, origin, api) {
 function searchNodesAction(db, args) {
   const keyword = String(args.keyword === undefined || args.keyword === null ? "" : args.keyword).trim();
   if (!keyword) throw new Error("keyword 不能为空");
-  const pageNumber = Math.max(1, Math.floor(Number(args.pageNumber) || 1));
-  const pageSize = Math.min(200, Math.max(1, Math.floor(Number(args.pageSize) || 20)));
-  const offset = (pageNumber - 1) * pageSize;
+  const page = normalizeListQuery(args, { defaultPageSize: 20, maxPageSize: 200 });
+  const pageNumber = page.pageNumber;
+  const pageSize = page.pageSize;
+  const offset = page.offset;
   const withTasks = args.includeTasks !== false;
   const like = "%" + keyword.replace(/[\\%_]/g, function (c) { return "\\" + c; }) + "%";
   const rows = db.prepare(
@@ -310,7 +312,13 @@ function searchNodesAction(db, args) {
     }
     return out;
   });
-  return { keyword, items: nodes, total: Number(total || 0), pageNumber: pageNumber, pageSize: pageSize, hasMore: offset + nodes.length < Number(total || 0) };
+  return listResult({
+    items: nodes,
+    total: Number(total || 0),
+    pageNumber: pageNumber,
+    pageSize: pageSize,
+    extra: { keyword: keyword },
+  });
 }
 
 /** 某节点子树（含自身）下的任务数。 */

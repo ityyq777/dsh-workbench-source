@@ -76,6 +76,10 @@ module.exports = function useTasksState(ctx) {
   var claimBatch = require("../claim-batch.cjs");
   var SW = require("../../../../lib/switch.cjs");
   var Query = require("../../../../lib/client/query.cjs");
+  // 操作结果统一走共享轻提示。
+  var T = require("../../../../lib/toast.cjs");
+  // 树里的空态走共享空态件。
+  var SP = require("../../../../lib/state-panel.cjs");
 
     var activityNavigation = filters.navigation(viewParams);
     var taskNavigation = filters.taskNavigation(viewParams);
@@ -189,13 +193,11 @@ module.exports = function useTasksState(ctx) {
     var nodeModal = nodeModalS[0], setNodeModal = nodeModalS[1];
     var editNameS = useStored("editName", "");
     var editName = editNameS[0], setEditName = editNameS[1];
-    // 拖拽与 toast 是瞬时的，不跨壳保留：换壳时还挂着一个高亮或一条提示反而像卡住了。
+    // 拖拽高亮是瞬时的，不跨壳保留：换壳时还挂着一个高亮反而像卡住了。
     var dragS = React.useState(null);
     var dragId = dragS[0], setDragId = dragS[1];
     var dropS = React.useState(null);
     var dropId = dropS[0], setDropId = dropS[1];
-    var toastS = React.useState("");
-    var toast = toastS[0], setToast = toastS[1];
     var refreshRef = React.useRef({});
     React.useEffect(function () {
       var paramsKey = stableKey(viewParams);
@@ -214,12 +216,8 @@ module.exports = function useTasksState(ctx) {
       setSelectedIds(new Set()); setSelectionMode(false);
     }, [JSON.stringify(viewParams || {})]);
 
-    function say(msg) { setToast(String(msg || "")); }
-    React.useEffect(function () {
-      if (!toast) return;
-      var id = setTimeout(function () { setToast(""); }, 3200);
-      return function () { clearTimeout(id); };
-    }, [toast]);
+    /** 操作结果走共享轻提示，时长与读屏播报由共享件决定。 */
+    function say(msg, kind) { T.showToast(msg, kind); }
 
     var treeSearchRef = React.useRef(null);
     React.useEffect(function () {
@@ -530,9 +528,9 @@ module.exports = function useTasksState(ctx) {
     var tq = treeQuery.trim().toLowerCase();
     var treeHits = tq ? flatNodes.filter(function (x) { return String(x.node.name || "").toLowerCase().indexOf(tq) >= 0; }) : [];
     var treeBody = !tree.length
-      ? h("div", { className: "wbt-empty" }, t.emptyTree)
+      ? h(SP.StatePanel, { h: h, lang: lang, kind: "empty", inline: true, title: t.emptyTree })
       : tq
-        ? (treeHits.length ? treeHits.map(flatTreeRow) : h("div", { className: "wbt-empty" }, t.treeNoMatch))
+        ? (treeHits.length ? treeHits.map(flatTreeRow) : h(SP.StatePanel, { h: h, lang: lang, kind: "empty", inline: true, title: t.treeNoMatch }))
         : tree.map(function (n) {
             return h(TreeNode, Object.assign({}, treeProps, { key: n.id, node: n, depth: 0 }));
           });
@@ -568,7 +566,7 @@ module.exports = function useTasksState(ctx) {
     selectedItems: selectedItems, selectedOpen: selectedOpen, batchMode: batchMode,
     createState: createState, timelineTask: timelineTask, doneTask: doneTask, editTask: editTask,
     timelinePreview: timelinePreview, timelineReload: timelineReload, edit: edit, nodeModal: nodeModal,
-    editName: editName, dragId: dragId, dropId: dropId, toast: toast,
+    editName: editName, dragId: dragId, dropId: dropId,
     treeSearchRef: treeSearchRef, refreshRef: refreshRef,
     refreshTree: refreshTree, refreshTagNav: refreshTagNav, refreshPath: refreshPath,
     update: update, pickNode: pickNode, pickPath: pickPath, toggleExpanded: toggleExpanded,
@@ -590,7 +588,7 @@ module.exports = function useTasksState(ctx) {
     setBatchMode: setBatchMode, setCreateState: setCreateState, setTimelineTask: setTimelineTask,
     setDoneTask: setDoneTask, setEditTask: setEditTask, setTimelinePreview: setTimelinePreview,
     setTimelineReload: setTimelineReload, setEdit: setEdit, setNodeModal: setNodeModal,
-    setEditName: setEditName, setDragId: setDragId, setDropId: setDropId, setToast: setToast,
+    setEditName: setEditName, setDragId: setDragId, setDropId: setDropId,
     tables: tables, pageable: pageable, totalPages: totalPages,
     treeProps: treeProps, treeBody: treeBody, curDesc: curDesc,
     groupCount: groupCount, tableCount: tableCount, footGroupId: footGroupId,

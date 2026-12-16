@@ -15,6 +15,8 @@ module.exports = [
     ".wbt-root{flex:1;overflow:hidden}.wbt-pathrow{flex:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:0 0 2px}.wbt-tabledesc{flex:none;max-height:64px;overflow:auto}",
     ".wbt-tree-slot{flex:0 0 auto;display:flex;align-items:center}",
     ".wbt-grow{flex:1;min-width:0}",
+    // 本插件不注入 client-base-styles.cjs，.wbt-btn 是唯一的基础规则（走本域 --wbt-* 令牌）。
+    // 与共享按钮字面相近，删掉就没有边框/底色，不能当冗余收敛。
     ".wbt-btn{border:1px solid var(--wbt-line);background:var(--wbt-surface);color:inherit;border-radius:var(--wb-radius-sm);padding:6px 11px;font-size:12.5px;cursor:pointer;white-space:nowrap;line-height:1.3;display:inline-flex;align-items:center;gap:5px}",
     ".wbt-svg{display:block;flex:none}",
     ".wbt-btn:hover{border-color:var(--wbt-accent)}",
@@ -147,7 +149,6 @@ module.exports = [
     ".wbt-ops .wbt-act-close:hover{background:color-mix(in oklab,var(--dsw-alias-state-error-primary) 10%,transparent)}",
     
     
-    ".wbt-empty{border:1px dashed var(--wbt-line);border-radius:11px;padding:34px 12px;text-align:center;opacity:.5;font-size:12.5px}",
     ".wbt-err{font-size:12.5px;color:var(--dsw-alias-state-error-primary);line-height:1.5}",
     ".wbt-pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;font-size:12px;opacity:.8;flex-wrap:wrap}",
     ".wbt-drawer-mask{position:fixed;inset:0;z-index:800;display:flex;background:rgba(26,20,12,.26);animation:wbt-fade .16s ease}",
@@ -241,7 +242,6 @@ module.exports = [
     ".wbt-selbar .wbt-act-del{color:var(--dsw-alias-state-error-primary);background:color-mix(in oklab,var(--dsw-alias-state-error-primary) 9%,transparent)}",
     ".wbt-selbar .wbt-act-del:hover{background:color-mix(in oklab,var(--dsw-alias-state-error-primary) 16%,transparent)}",
     ".wbt-selbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:900;display:flex;gap:8px;align-items:center;background-color:var(--wbt-bg);background-image:linear-gradient(var(--wbt-bg),var(--wbt-bg)),linear-gradient(var(--wbt-bg),var(--wbt-bg)),linear-gradient(var(--wbt-bg),var(--wbt-bg));-webkit-backdrop-filter:blur(30px) saturate(1.4);backdrop-filter:blur(30px) saturate(1.4);border:1px solid var(--wbt-line);box-shadow:0 10px 34px rgba(26,20,12,.24);border-radius:12px;padding:8px 11px;max-width:94vw;flex-wrap:wrap}",
-    ".wbt-toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);z-index:1100;background:var(--dsw-alias-toast-bg);color:var(--dsw-alias-toast-label);border-radius:9px;padding:8px 14px;font-size:12.5px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:90vw;text-align:center}",
     ".wbt-stars{color:var(--dsw-alias-state-warn-primary);font-size:11px;letter-spacing:.5px;white-space:nowrap}",
     ".wbt-sum{display:flex;gap:5px;flex-wrap:wrap;font-size:11px;opacity:.55}",
     ".wbt-nowrap{white-space:nowrap}",
@@ -306,4 +306,4 @@ module.exports = [
     // 窄屏 chips 用 scroll-strip 的横滑容器：少了这份样式，chips 会退化成 block 然后换行。
     require("../../../lib/scroll-strip.cjs").styles,
     // 窄屏 v2 形态件（单任务流/双层列表/三栏/短屏网格）的类名与像素尺度。
-    require("./narrow-v2-styles.cjs")].concat(require("../../../lib/filter-checklist-styles.cjs"), require("../../../lib/date-picker-styles.cjs")("wbt"), require("../../../lib/switch.cjs").styles, require("../../../lib/icon-toggle.cjs").styles, require("../../../lib/number-field.cjs").styles, require("../../../lib/stepper.cjs").styles, require("../../../lib/staged-dialog.cjs").styles, require("../../../lib/disclosure-styles.cjs"), require("../../../lib/panel-host.cjs").styles, require("../../../lib/sheet.cjs").styles, require("../../../lib/card-list.cjs").styles, require("../../../lib/sticky-bar.cjs").styles).join("\n");
+    require("./narrow-v2-styles.cjs")].concat(require("../../../lib/filter-checklist-styles.cjs"), require("../../../lib/date-picker-styles.cjs")("wbt"), require("../../../lib/switch.cjs").styles, require("../../../lib/icon-toggle.cjs").styles, require("../../../lib/number-field.cjs").styles, require("../../../lib/stepper.cjs").styles, require("../../../lib/staged-dialog.cjs").styles, require("../../../lib/disclosure-styles.cjs"), require("../../../lib/panel-host.cjs").styles, require("../../../lib/sheet.cjs").styles, require("../../../lib/card-list.cjs").styles, require("../../../lib/sticky-bar.cjs").styles, require("../../../lib/state-panel.cjs").styles).join("\n");

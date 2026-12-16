@@ -7,7 +7,7 @@
 
 import { ownershipError } from '../task/model/task-ownership-path.js';
 import { normalizeTimelineTask, normalizeTimelineLink, afterTimelineTask, afterTimelineLink, afterTimelineEntity } from '../timeline/timeline-sync.js';
-import { mergeRows, stableTs } from '../../../lib/backend/lww.js';
+import { reconcileTree } from '../../../lib/backend/lww.js';
 
 // 多设备同名不同 id 不自动合并；阻断同步收敛并交给用户用 id 消歧。
 function checkSiblingConflicts(rows) {
@@ -25,119 +25,40 @@ function checkSiblingConflicts(rows) {
   }
 }
 
-export function reconcileTaskTree(remoteRows, localRows) {
-  // 合并与同级同名冲突检测走共享骨架；tasks 只把冲突策略作为 hook 注入。
-  const all = mergeRows(remoteRows, localRows, { checkSiblingConflicts });
-  const baseTs = stableTs(all);
-  const live = all.filter((row) => row.deleted_at === null || row.deleted_at === undefined);
-  if (!live.length) return { rows: all.sort((a, b) => String(a.id).localeCompare(String(b.id))), dirtyRowTables: [] };
+/** 树表收敛的根哨兵：task_node 的 parent_id 顶层是 "0"，业务虚拟根是 "1"。 */
+const TREE_ROOT_ID = "0";
+const TASK_ROOT_ID = "1";
 
-  const byId = new Map(live.map((row) => [String(row.id), Object.assign({}, row)]));
-  let roots = [...byId.values()].filter((row) => String(row.parent_id || "0") === "0");
-  roots.sort((a, b) => Number(a.sort || 0) - Number(b.sort || 0) || String(a.id).localeCompare(String(b.id)));
-  let root = roots[0];
-  if (!root) {
-    root = {
-      id: "1",
-      name: "任务",
-      type: "0",
-      parent_id: "0",
-      path: "/1/",
-      sort: 0,
-      depth: 0,
-      created_at: baseTs,
-      updated_at: baseTs,
-      deleted_at: null,
-      rev: 1,
-    };
-    byId.set("1", root);
-    roots = [root];
-  }
-  root.parent_id = "0";
-  root.depth = 0;
-  root.sort = 0;
-  root.path = "/" + root.id + "/";
+/** 多个顶层行里挑根：sort → id（不含 created_at，保持历史口径）。 */
+function compareRoots(a, b) {
+  return Number(a.sort || 0) - Number(b.sort || 0) || String(a.id).localeCompare(String(b.id));
+}
 
-  // 其他根级节点挂到唯一根下，保证单树；孤儿也挂到根。
-  for (const node of byId.values()) {
-    if (node === root) continue;
-    const parent = byId.get(String(node.parent_id || "0"));
-    if (!parent || node.parent_id === "0" || node.parent_id === undefined) node.parent_id = String(root.id);
-  }
-  // 断环：沿 parent 链走，遇到自己则挂回根。
-  for (const node of byId.values()) {
-    if (node === root) continue;
-    let cur = node;
-    const seen = new Set();
-    while (cur && String(cur.parent_id) !== "0") {
-      if (seen.has(String(cur.id))) break;
-      seen.add(String(cur.id));
-      const parent = byId.get(String(cur.parent_id));
-      if (!parent) break;
-      if (parent === node) {
-        node.parent_id = String(root.id);
-        break;
-      }
-      cur = parent;
-    }
-  }
-
-  const children = new Map();
-  for (const node of byId.values()) {
-    if (node === root) continue;
-    const pid = String(node.parent_id);
-    if (!children.has(pid)) children.set(pid, []);
-    children.get(pid).push(node);
-  }
-  for (const list of children.values()) {
-    list.sort((a, b) => Number(a.sort || 0) - Number(b.sort || 0) || Number(a.created_at || 0) - Number(b.created_at || 0) || String(a.id).localeCompare(String(b.id)));
-  }
-
-  const ordered = [root];
-  const queue = [root];
-  while (queue.length) {
-    const parent = queue.shift();
-    const kids = children.get(String(parent.id)) || [];
-    let index = 0;
-    for (const child of kids) {
-      child.parent_id = String(parent.id);
-      child.sort = index++;
-      child.depth = Number(parent.depth) + 1;
-      child.path = String(parent.path) + String(child.id) + "/";
-      ordered.push(child);
-      queue.push(child);
-    }
-  }
-
-  // 不可达节点（数据损坏）挂根并追加。
-  for (const node of byId.values()) {
-    if (ordered.indexOf(node) >= 0) continue;
-    node.parent_id = String(root.id);
-    node.depth = 1;
-    node.path = String(root.path) + String(node.id) + "/";
-    ordered.push(node);
-  }
-  for (const node of ordered) {
-    const before = all.find((row) => String(row.id) === String(node.id));
-    const changed =
-      !before ||
-      String(before.parent_id) !== String(node.parent_id) ||
-      String(before.path) !== String(node.path) ||
-      Number(before.sort) !== Number(node.sort) ||
-      Number(before.depth) !== Number(node.depth);
-    if (changed && before) {
-      node.updated_at = Math.max(Number(before.updated_at) || 0, baseTs) + 1;
-      node.rev = (Number(before.rev) || 1) + 1;
-    }
-  }
-
-  // 挂根/断环会改变同级关系：返回替换行之前再次验证，不能等下一轮同步才发现碰撞。
-  checkSiblingConflicts(ordered);
-  const tombstones = all.filter((row) => row.deleted_at !== null && row.deleted_at !== undefined);
+/** 没有顶层行时补一个虚拟根「任务」，否则空库同步会把整棵树挂丢。 */
+function makeVirtualRoot({ baseTs }) {
   return {
-    rows: [...ordered, ...tombstones].sort((a, b) => String(a.id).localeCompare(String(b.id))),
-    dirtyRowTables: [],
+    id: TASK_ROOT_ID,
+    name: "任务",
+    type: "0",
+    parent_id: TREE_ROOT_ID,
+    path: "/" + TASK_ROOT_ID + "/",
+    sort: 0,
+    depth: 0,
+    created_at: baseTs,
+    updated_at: baseTs,
+    deleted_at: null,
+    rev: 1,
   };
+}
+
+export function reconcileTaskTree(remoteRows, localRows) {
+  // 收敛骨架在共享层：任务域只声明单一根（虚拟根「任务」）、根选择比较器与同级同名冲突钩子。
+  return reconcileTree(remoteRows, localRows, {
+    rootId: TREE_ROOT_ID,
+    hooks: { checkSiblingConflicts },
+    compareRoots,
+    ensureRoot: makeVirtualRoot,
+  });
 }
 
 /**

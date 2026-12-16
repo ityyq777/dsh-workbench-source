@@ -9,13 +9,14 @@
  * tag_mapping 预留给后续 site 模块：tag_id × item_id × item_type。
  */
 
-import { now, newId, idOf, tx, rowTag, formatTime } from "../db/db.js";
+import { now, newId, idOf, tx, rowTag } from "../db/db.js";
 import { quickStats, statsReport, renderStats } from "../stats/stats.js";
 import { configValues } from "../infra/config.js";
 import { sourceGate } from "./sources.js";
 import { setStyleTag, mergeTags } from "./tag-edit.js";
 import { pageArgs } from "./paging.js";
 import { tagReferences } from "./tag-refs.js";
+import { listResult } from "../../../lib/backend/list-page.js";
 
 /** 名称长度上限：配置可覆盖，读取失败回退 64。 */
 function maxName(db) {
@@ -77,20 +78,21 @@ function listTags(db, args) {
   const records = rows.map(function (row) {
     return Object.assign(rowTag(row), { count: Number(row.mapping_count || 0) });
   });
-  return {
+  return listResult({
     items: records,
     total: total,
     pageNumber: pageNumber,
     pageSize: pageSize,
-    hasMore: pageNumber * pageSize < total,
-    // 分组口径随列表一起回：筛选面板与分区头都靠它，不用前端自己聚合当前页。
-    groups: groups.map(function (row) {
-      return { name: String(row.g || ""), count: Number(row.n || 0) };
-    }),
-    text: text,
-    sort: sort,
-    group: group,
-  };
+    extra: {
+      // 分组口径随列表一起回：筛选面板与分区头都靠它，不用前端自己聚合当前页。
+      groups: groups.map(function (row) {
+        return { name: String(row.g || ""), count: Number(row.n || 0) };
+      }),
+      text: text,
+      sort: sort,
+      group: group,
+    },
+  });
 }
 
 /**

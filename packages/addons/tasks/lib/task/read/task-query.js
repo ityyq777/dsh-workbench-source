@@ -6,6 +6,7 @@ import { activityFilter } from "../../stats/activity-calendar.js";
 import { clampPriority } from "../model/task-priority.js";
 import { clampDifficulty } from "../model/task-model.js";
 import { attachWorkspaces } from "../../workspace/workspace-store.js";
+import { normalizeListQuery, listResult } from "../../../../lib/backend/list-page.js";
 import { LEGACY_TYPE_TAGS, tagsAvailable, normalizeTagIds, normalizeTagNames, tagIdsByNames, attachTags, migrateLegacyTypes } from "../../tagging/tagging.js";
 
 /**
@@ -87,6 +88,8 @@ export function listTasks(db, args, api) {
       notices.push({ code: "keyword_failed", field: "titleKey", keyword: word, message: "关键词「" + word + "」检索失败：" + message });
     }
   }
+  // 聚合层只回显入参：每个关键词已各自分页，这里再夹一次会让上层看到的 pageSize 与实际不符；
+  // 真正的分页口径（默认 12 条、上限 200）在 listTasksOnce 里由共享分页器负责。
   const pageNumber = Math.max(1, Math.floor(Number(args.pageNumber) || 1));
   const pageSize = Number(args.pageSize) > 0 ? Math.floor(Number(args.pageSize)) : 0;
   return {
@@ -314,19 +317,15 @@ function rangeArg(clamp, value, label, span) {
   const MAX_UNPAGED = 500;
   const wantPaging = args.pageNumber !== undefined || args.pageSize !== undefined;
   const pageable = wantPaging;
-  let pageNumber = 1;
-  let pageSize = 0;
-  let limitSql = "";
-  let pageSizeRequested = null;
-  if (pageable) {
-    pageNumber = Math.max(1, Math.floor(Number(args.pageNumber) || 1));
-    const rawSize = Number(args.pageSize);
-    pageSizeRequested = Number.isFinite(rawSize) && rawSize > 0 ? Math.floor(rawSize) : null;
-    pageSize = Math.max(1, Math.min(MAX_PAGE_SIZE, pageSizeRequested || 12));
-    limitSql = " LIMIT ? OFFSET ?";
-  } else {
-    limitSql = " LIMIT " + MAX_UNPAGED;
-  }
+  // 请求值只留来回显「被上限截断」，夹取口径统一走共享分页器（默认 12 条、上限 200）。
+  const rawPageSize = Number(args.pageSize);
+  const pageSizeRequested = Number.isFinite(rawPageSize) && rawPageSize > 0 ? Math.floor(rawPageSize) : null;
+  const page = pageable
+    ? normalizeListQuery(args, { defaultPageSize: 12, maxPageSize: MAX_PAGE_SIZE })
+    : { pageNumber: 1, pageSize: 0, offset: 0 };
+  const pageNumber = page.pageNumber;
+  const pageSize = page.pageSize;
+  const limitSql = pageable ? " LIMIT ? OFFSET ?" : " LIMIT " + MAX_UNPAGED;
 
   const SORTS = {
     priority: "t.priority", target: "t.target_date", publish: "t.publish_date",
@@ -357,7 +356,7 @@ function rangeArg(clamp, value, label, span) {
   const total = db.prepare("SELECT COUNT(*) AS n" + base).get(...params).n;
   const queryParams = params.slice();
   if (pageable) {
-    queryParams.push(pageSize, (pageNumber - 1) * pageSize);
+    queryParams.push(pageSize, page.offset);
   }
   const rows = db.prepare("SELECT t.*" + base + order + limitSql).all(...queryParams);
   const map = nodeMap(db);
@@ -401,12 +400,11 @@ function rangeArg(clamp, value, label, span) {
   if (targetFrom) filter.targetFrom = targetFrom;
   if (targetTo) filter.targetTo = targetTo;
   if (args.sort) filter.sort = String(args.sort) + (args.order ? " " + String(args.order) : "");
-  return withNotices({
+  return withNotices(listResult({
     items: records,
     total: total,
     pageNumber: pageable ? pageNumber : 1,
     pageSize: pageable ? pageSize : returned,
-    hasMore: pageable ? pageNumber * pageSize < total : truncated,
-    filter,
-  }, listNotices);
+    extra: { filter },
+  }), listNotices);
 }
