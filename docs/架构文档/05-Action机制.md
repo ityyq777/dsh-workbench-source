@@ -38,7 +38,8 @@ api.action("tags.create", {
 | `execute(args, ctx)` | 唯一执行体；`ctx.origin` 是调用来源，`ctx.emit` 广播本域事件 | 必填 |
 | `render(result)` | 给 agent 的文本；界面拿结构化的 `result` 自己渲染 | `JSON.stringify` |
 | `examples` | `actions.help` 原样返回，帮 agent 自举 | 无 |
-| `origins` / `originsDefault` | 允许/默认允许的来源，见第 6 节 | `ui/plugin/agent` |
+| `origins` | 允许的来源上界，见第 6 节 | `ui/plugin/agent`（不含 `sync`） |
+| `originsDefault` | 默认启用的来源子集（与 `origins` 取交） | 省略时等于 `origins`；`origins` 显式含 `sync` 时默认也会含 `sync` |
 
 两条容易忽略的语义：
 
@@ -108,16 +109,19 @@ flowchart LR
     L --> D["invoke(action, args, origin)"]
 ```
 
-**怎么读**：`registerDomain` 与 `registerAction` 都在 `packages/shell/src/index.ts`；非法名字（不满足
-`ACTION_RE`）直接抛错，setup 失败会让整个域进入错误态（`rec.error` 非空，`publicInfo` 的 `enabled`
+**怎么读**：`registerDomain` 与 `registerAction` 的实现都在
+`packages/shell/src/infra/domains/lifecycle.ts` 的 `createDomainLifecycle`
+（`packages/shell/src/index.ts` 只取出 `registerDomain` 暴露到宿主）；非法名字（不满足
+`ACTION_RE`）由 `registerAction` 直接抛错，setup 失败会让整个域进入错误态（`rec.error` 非空，`publicInfo` 的 `enabled`
 随之为 false）。
 `ctx.effect` 是反注册的锚点：插件被卸载时整个 `rec` 从 `domains` 删掉，action 也随之消失
-（`packages/shell/src/index.ts` 的 `registerDomain`）。
+（`packages/shell/src/infra/domains/lifecycle.ts` 的 `registerDomain` 返回的清理函数）。
 
-- 同名 action 后注册的覆盖先注册的（`Map.set` 语义），但**跨域不允许重名**：
-  分发时按 `findActionDef` 的固定顺序取第一个命中（内置 → 元 action → 各业务域，
-  `packages/shell/src/actions/actions.ts` 的 `findActionDef`），
-  所以业务域名里带域前缀是硬要求（`tasks.*`、`mail.*`）。
+- 同域同名 action 后注册的覆盖先注册的（`Map.set` 语义）；**跨域没有全局唯一性校验**，
+  宿主不会拒绝跨域重名：分发时按 `findActionDef` 的固定顺序取第一个命中（
+  `packages/shell/src/actions/actions.ts` 的 `findActionDef`：内置 → 元 action → 按 `domains`
+  插入顺序各业务域），所以跨域同名时先进入 `domains` 的域生效，后面的同名 action 会被遮蔽。
+  业务域名里带域前缀（`tasks.*`、`mail.*`）是避免撞名的约定，不是宿主强制的约束。
 - `BUILTIN_ACTIONS` 里的 `execute` 一律抛「内置 action 由宿主特殊分发」
   （`packages/shell/src/actions/builtin-actions.ts` 的 `BUILTIN_ACTIONS`）：
   它们不能进 `META_ACTIONS`，否则会被元 action 的通用分支吃掉，而又必须出现在
@@ -248,23 +252,30 @@ HTTP 入口、审计写入时机、来源校验与注册表覆盖语义的逐行
 | agent 输出 | 用 `render(result)`；缺省 `JSON.stringify` 一行 |
 | 业务校验失败 | `execute` 里 `throw new Error("可读原因")`；界面 RPC 返回 `{ ok:false, error }` |
 | agent 可见的错误 | `actionErrorText()`（`packages/shell/src/actions/action-output.ts`）会保留 `code` 与 `details` 字段，便于区分“参数错”和“被权限挡下” |
-| 权限类错误 | `code = ACTION_ORIGIN_DENIED / ACTION_UI_ONLY`，并带 `details`（action、origin、allowed），见 09 章 |
+| 权限类错误 | `code = ACTION_ORIGIN_DENIED`，并带 `details`（action、origin、allowed）；`ACTION_UI_ONLY` 当前只是 `actions.setActionOrigins` 内层兜底、标准分发不可达，见 09 章 |
 
 ### 5.1 一次调用可能在哪一步失败
 
-错误来源有六处，**只有第一处在 HTTP 路由层，其余五处都在 `invoke` 的 try 里**，所以界面看到的
-状态码只有 404 与 500 两种，真正的区分靠 `error` 文本里的 `code`：
+进入 action 路由后的错误来源有六处，**只有第一处在 HTTP 路由层，其余五处都在 `invoke` 的 try 里**，
+所以进入 action 路由后只可能返回 404 或 500 两种状态码，真正的区分靠 `error` 文本里的 `code`。
+在这之前还有连接门：`/workbench/api` 的 handler 在执行路由前先调
+`ctx.connection?.requestRejection?.(req)`，非 `undefined` 时直接以该状态码返回
+`{ ok:false, error:"connection rejected" }`，不进 `invoke`、不写审计（见 [15 章](15-Action分发器.md) §1）：
 
 ```mermaid
 flowchart TD
-    H["POST /workbench/api/domains/:id/actions/:name"] --> R1{"域存在且 action 属于该域"}
+    H["POST /workbench/api/domains/:id/actions/:name"] --> G{"connection.requestRejection 通过"}
+    G -->|"否"| EREJ["requestRejection 给的状态码：connection rejected，不进 invoke"]
+    G -->|"是"| R1{"域存在且 action 属于该域"}
     R1 -->|"否"| E404["HTTP 404：业务插件未注册该 action"]
     R1 -->|"是"| INV["invoke 开始，进入 try"]
-    INV --> A1{"action 在注册表里存在"}
-    A1 -->|"否"| E500A["HTTP 500：没有业务插件注册 action"]
-    A1 -->|"是"| A2{"agent 且 policy.allows 通过"}
+    INV --> A0{"origin 是 agent"}
+    A0 -->|"是"| A2{"policy.check 通过"}
+    A0 -->|"否"| A1{"action 在注册表里存在"}
     A2 -->|"否"| E500B["HTTP 500：ACTION_ROLE_STALE 或 ACTION_PLAN_READ_ONLY"]
-    A2 -->|"是"| A3{"effective 含本次 origin"}
+    A2 -->|"是"| A1
+    A1 -->|"否"| E500A["HTTP 500：没有业务插件注册 action"]
+    A1 -->|"是"| A3{"effective 含本次 origin"}
     A3 -->|"否"| E500C["HTTP 500：ACTION_ORIGIN_DENIED"]
     A3 -->|"是"| A4{"input 校验有 issue"}
     A4 -->|"否"| RUN["execute 执行"]
@@ -277,12 +288,17 @@ flowchart TD
     RND -->|"否"| OK["HTTP 200：ok/result/text"]
 ```
 
-**怎么读**：菱形 `R1` 在 `packages/shell/src/infra/network.ts` 的 `installNetwork`，
+**怎么读**：连接门 `G` 在 `packages/shell/src/infra/network/index.ts` 的 `installNetwork`，
+先于路由与 `try`，被拒时只返回 `requestRejection` 的状态码，不进入 `invoke`。菱形 `R1` 在
+`packages/shell/src/infra/network/api-actions.ts` 的 `handleActionRoutes`（由 `installNetwork` 挂载），
 它用的是 `actionNames()` 的归属而不是 `findActionDef`，所以“域对不对”和“action 存不存在”是两次
-独立判断：一个真实存在但属于别的域的 action，从这里进也会 404。菱形 `A1` 之后才轮到
-`invokeAction` 的三道门（`packages/shell/src/actions/actions.ts`）；
-`A1` 判否时那三道门**全部提前放行**（`findActionDef` 找不到就 return），错误留到最后的分发失败分支
-（`invokeAction` 末尾的 `throw`）。`A4` 有两条出边，是这套模型里唯一
+独立判断：一个真实存在但属于别的域的 action，从这里进也会 404。进入 `invoke` 后才轮到
+`invokeAction` 的三道门（`packages/shell/src/actions/actions.ts`）：`origin === "agent"` 先过
+`policy.check`（`A0`/`A2`），再是来源白名单（`A3`）与入参校验（`A4`）。`A1` 判否时
+`assertOriginAllowed` 与 `assertArgsValid` 都会因 `findActionDef` 找不到而提前 return，错误留到最后的分发失败分支
+（`invokeAction` 末尾的 `throw`），但那是 **agent 策略门通过之后** 的路径：`policy.check` 只读会话角色与计划模式，
+不查注册表，因此 `origin === "agent"` 且角色版本失效或计划模式只读时，未注册的 action 也会先在 `A2`
+抛 `ACTION_ROLE_STALE` / `ACTION_PLAN_READ_ONLY`。`A4` 的 warn 出边是这套模型里唯一
 “失败但继续执行”的分支。
 
 ### 5.2 错误码表
@@ -297,7 +313,7 @@ flowchart TD
 | 无（纯错误文本） | `invokeAction` | 名字在注册表里完全不存在 | 500 | 写（`audited` 为真时） |
 | `ACTION_ROLE_STALE` / `ACTION_PLAN_READ_ONLY` | `packages/shell/src/session/tool-policy.ts` 的 `rejection` | agent 角色版本失效、计划模式调非只读 action | 500 | 写（`isPolicyDenied` 命中，`force:true`） |
 | `ACTION_ORIGIN_DENIED` | `packages/shell/src/actions/actions.ts` 的 `originDeniedError` | 生效来源集合不含本次 `origin` | 500 | 写（同上） |
-| `ACTION_UI_ONLY` | `packages/shell/src/actions/actions.ts` 的 `uiOnlyError` | action 内又做了一次“只许界面”的判断 | 500 | 写（同上） |
+| `ACTION_UI_ONLY` | `packages/shell/src/actions/actions.ts` 的 `uiOnlyError` | 仅 `actions.setActionOrigins` 的 `execute` 内再次检查 `ctx.origin !== "ui"`；该 action 的来源已 pinned 为 `["ui"]`，标准 `invokeAction` 路径下非 `ui` 会先被 `assertOriginAllowed` 以 `ACTION_ORIGIN_DENIED` 拦下，本码当前只是防线、正常分发不可达 | 500（若被直接 `execute` 触发） | 写（同上） |
 | `INVALID_ARGS` | `packages/shell/src/actions/validate-hook.ts` 的 `assertArgsValid` | `WB_ACTION_VALIDATE=enforce` 且入参不合 `input` | 500 | 写（普通失败路径） |
 | 无（`【入参告警，未拦截】` 前缀） | `packages/shell/src/actions/validate-hook.ts` 的 `assertArgsValid` | `warn` 模式入参不合 schema，调用继续 | 200 | 额外写一条 `ok:false`（`force:true`） |
 
@@ -305,9 +321,15 @@ flowchart TD
 `packages/shell/src/actions/actions.ts` 的 `isPolicyDenied` 白名单里
 （前者是角色按动作拦截的历史兼容，后者已被 `ACTION_ORIGIN_DENIED` 取代），源码里**没有任何抛出点**，
 `packages/shell/src/session/tool.ts` 的工具描述（`installWorkbenchTools`）也还留着旧说法，读到不必去找。
+`ACTION_UI_ONLY` 也不是当前标准入口的可达错误：agent/plugin 调 `actions.setActionOrigins` 实际得到
+`ACTION_ORIGIN_DENIED`，上表另有说明。
+另外，审计列描述的是进入失败路径后是否调用 `audit.record`；只读 action 且非 `force` 的记录会被
+`audit.record` 的只读过滤丢弃（成功与失败均如此），详见 [15 章](15-Action分发器.md) §2。
 
-分页类 action 一律返回 `{ items, total, page, pageSize, pageable: true }` 这类显式结构，
-不要只回数组——Action 权限页与数据页按字段名取值，数组会被当成空列表。
+分页类 action 必须返回带分页元信息的显式对象，不要只回数组——Action 权限页与数据页按具体 action
+的字段名取值，数组会被当成空列表。字段名没有全仓统一契约：例如 `audit.list` 返回
+`{ records, total, returned, page, pageSize, pageable: true }`（`packages/shell/src/infra/audit.ts` 的 `list`），
+读取方要用它声明/实现的字段名，不能假设一律叫 `items`。
 
 ## 6. 来源声明：写在 action 上，不写在代码路径上
 
@@ -361,8 +383,8 @@ flowchart LR
 `LOCAL` 只在 `packages/shell/src/actions/origin-access.ts` 的 `effective()` 里汇合，`CALL` 只在 `assertOriginAllowed` 的最后一步参与比较
 （`packages/shell/src/actions/actions.ts` 的 `assertOriginAllowed`）。如果让 action 自己
 “声明本次来源”，等于让被调用方给自己发通行证：审计里的 `actor`、agent 只读策略、UI-only 这些
-**依赖来源的判定**会全部失真。所以 `ctx.origin` 只读，插件要更严只能再收窄
-（`ACTION_UI_ONLY` 那条路），不能放宽。
+**依赖来源的判定**会全部失真。所以 `ctx.origin` 只读，插件要更严只能在自己的 `execute` 里再收窄来源
+（如保险箱动作里的 `only(ctx, allowed, action)`），不能放宽。
 
 ## 7. 常见失败与定位
 

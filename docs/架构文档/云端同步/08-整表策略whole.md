@@ -25,7 +25,7 @@ sequenceDiagram
 
 `full` 没有逐行版本校验，因此不存在 409 重试链：**覆盖即合并，合并即收敛**。代价是两个设备同时改树时后覆盖者胜（整表级 LWW）；这与树本身很小、改动低频的现实相符。如果该策略的表超过 50000 行或 16MB，`full` 会被云端拒绝，需要业务侧先清理历史墓碑或拆分表。
 
-一次 `whole` 从「读云端」到「两侧收敛」只有一条主路，两个地方会让整表失败：
+一次 `whole` 从「读云端」到「两侧收敛」只有一条主路，下面这些地方会让整表失败：
 
 ```mermaid
 flowchart TD
@@ -36,10 +36,9 @@ flowchart TD
     B3 --> C["SELECT * 本地全表"]
     C --> D["reconcile(远端行, 本地行)"]
     D -->|"业务抛错，如 PATH_AMBIGUOUS"| F1["表级失败：failed_tables + 死信<br/>本地与云端都不动"]
-    D --> E{"返回值的 rows 是数组？"}
-    E -->|"不是或没返回"| E2["退回本地行集 localRows"]
+    D --> E{"返回值是对象且 rows 是数组？"}
+    E -->|"不是"| F4["抛「reconcile 返回值不符合 { rows: SyncRow[] } 契约」<br/>表级失败：failed_tables + 死信<br/>本地与云端都不动"]
     E -->|"是"| R["合并结果"]
-    E2 --> R
     R --> T["replaceRows：BEGIN IMMEDIATE<br/>整表 DELETE + 逐行 INSERT"]
     T --> U["full(table, rows)"]
     U -->|"413 行数或字节超限"| F2["表级失败：整表未覆盖"]
@@ -52,7 +51,10 @@ flowchart TD
 怎么读：上半段是「把两侧数据凑齐」，`summary` 给 id 清单、`rows` 按 id 取整行，取不到的 id 说明
 云端已删，`reconcile` 会把它当本地独有并可能写成墓碑。中间是唯一的业务决策点：`reconcile`
 是纯函数式的合并入口，它抛错就等于「这次合并没有结论」，所以整表失败而不是「先用一半」；
-它返回 `rows` 缺失时退回本地行集，相当于「远端没变化」。
+返回值必须满足 `{ rows: SyncRow[] }`，由 `wholeRowsOf` 校验——不是对象或 `rows` 不是数组时
+抛「整体策略表 … 的 reconcile 返回值不符合 { rows: SyncRow[] } 契约」，整表失败、写死信，
+**不会**退回本地行集。旧实现曾把缺失的 `rows` 兜底成本地行集，结果整表覆盖会把云端其它设备
+新增的行冲掉，所以现在契约不符一律拒绝。`dirtyRowTables` 只是给行表的提示，不参与校验。
 
 下半段是「写回」：先本地 `replaceRows`（`BEGIN IMMEDIATE` + 整表 `DELETE` + 逐行 `INSERT`，
 中途失败整体回滚），再云端 `full`。顺序不能反：先覆盖云端再改本地的话，本地写失败会让「云端

@@ -59,7 +59,7 @@ flowchart LR
     subgraph pertable["表级：每张表各跑一次"]
         SU["summary(table, after, limit)<br/>只回 id / deleted / updated_at"]
         RW["rows(table, ids)<br/>回整行 payload；云端没有的 id 直接省略"]
-        PU["push(changes)<br/>回 results[status]，stale 时带 current"]
+        PU["push(changes)<br/>回 results[status]，stale 带 current；<br/>私有云 equal 也带当前行"]
         FL["full(table, rows)<br/>回 count；事务内先删后插"]
     end
     OP -->|"其余五个端点都带 session_id"| SU
@@ -74,7 +74,11 @@ flowchart LR
 
 怎么读这张图：上半部分是一轮只做一次的握手，`open` 是六个端点里**唯一不需要 `session_id`** 的，也是 `SyncClock.calibrate` 唯一取材的地方。其余端点虽然也回 `server_time`，但引擎不再重新校准——时钟一轮只对一次，避免同一轮内多份偏移互相打架。下半部分是表级循环，`row` 策略走 `summary → push` 和/或 `summary → rows`，`whole` 策略走 `summary → rows → full`；没有差异的表只停在 `summary`。
 
-竖着看「谁带业务列」：只有 `rows` 的响应和 `full` 的请求携带整行 payload，`summary` 只回三元组，`push` 的响应只回状态与（`stale` 时的）云端当前行。所以一轮的流量结构是「摘要随行数线性 + 真正差异行的整行」，这也是 [`11-成本幂等与设计边界.md`](11-成本幂等与设计边界.md) 里成本表的来源。
+竖着看「谁带业务列」：`rows` 的响应、`push` 的**请求**（`changes[].payload`）和 `full` 的请求携带整行
+payload；`summary` 只回三元组，`push` 的响应只回状态与云端当前行（`stale` 带整行，私有云 `equal`
+也带当前行，公共云 `equal` 不带）。所以一轮的流量结构是「摘要随行数线性 + 真正差异行的整行」，
+`whole` 表则每轮都把全表行取回、再通过 `full` 整表传一遍——这也是
+[`11-成本幂等与设计边界.md`](11-成本幂等与设计边界.md) 里成本表的来源。
 
 失败归属也按端点分：`open` 失败整轮退出（`run()` 的 catch 只写 `report.error`）；`summary` / `rows` 失败让**整张表**失败；`push` 单条 `invalid` 只进死信、同批其它条继续；`close` 失败静默吞掉（catch 为空，不写日志），不影响 `SyncReport`（`packages/shell/src/sync/sync.ts` 的 `run()`）。
 
@@ -82,7 +86,7 @@ flowchart LR
 
 | 性质 | 具体表现 |
 | --- | --- |
-| **自愈** | 云端被清空或换实例后，云端摘要变成空集，本地下一次对账自然把所有行判成「云端缺失」，全量重推；不需要任何「同步进度代次」或重置信号（切换云端目标时的配置代次是另一回事，见 [`04-触发与状态机.md`](04-触发与状态机.md)） |
+| **自愈** | 云端被清空或换实例后，云端摘要变成空集，本地下一次对账自然把所有行判成「云端缺失」，全量重推；不需要任何「同步进度代次」或重置信号（切换云端目标时 `resetCloudSync` 清掉会话、时钟等运行时状态是另一回事，见 [`04-触发与状态机.md`](04-触发与状态机.md)） |
 | **可重来** | 任何一张表、任何一行失败都不会写「已完成」标记；下一轮从当前状态重新算，失败点不会成为永久缺口 |
 | **幂等** | 同一行重复推送，云端按 `updated_at` 返回 `equal`；同一行重复拉取，落库层用时间戳与内容比对挡住旧副本；`full` 重复覆盖结果相同 |
 
@@ -101,7 +105,7 @@ flowchart LR
 | 冲突查询、清理与人工处置 | [`packages/shell/src/sync/sync-conflicts.ts`](../../../packages/shell/src/sync/sync-conflicts.ts) |
 | 落库值归一化 | [`packages/shell/src/sync/sync-values.ts`](../../../packages/shell/src/sync/sync-values.ts) |
 | 跳过原因与一次性告警文案 | [`packages/shell/src/sync/sync-skip.ts`](../../../packages/shell/src/sync/sync-skip.ts) |
-| 传输层、路由与错误映射 | [`packages/shell/src/infra/network.ts`](../../../packages/shell/src/infra/network.ts) |
+| 传输层、路由与错误映射 | [`packages/shell/src/infra/network/sync-core.ts`](../../../packages/shell/src/infra/network/sync-core.ts)、[`packages/shell/src/infra/network/cloud-client.ts`](../../../packages/shell/src/infra/network/cloud-client.ts)（`packages/shell/src/infra/network.ts` 只是再导出兼容壳） |
 | 同步开关、间隔与下一次触发时间 | [`packages/shell/src/infra/sync/schedule.ts`](../../../packages/shell/src/infra/sync/schedule.ts) |
 | 冲突/死信表结构 | [`packages/core/src/schema.ts`](../../../packages/core/src/schema.ts)、[`packages/core/src/repo.ts`](../../../packages/core/src/repo.ts) |
 | 持久/临时表归一与同步闸门 | [`packages/shell/src/infra/data/persistence.ts`](../../../packages/shell/src/infra/data/persistence.ts) |

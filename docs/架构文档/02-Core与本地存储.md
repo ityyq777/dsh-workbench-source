@@ -8,13 +8,13 @@
 
 | 文件 | 职责 | 关键导出 |
 | --- | --- | --- |
-| `packages/core/src/db.ts` | 开库、旧库对齐、时间与主键工具 | `openDb`、`hasTable`、`hasColumn`、`monoNow`、`uuidv7` |
+| `packages/core/src/db.ts` | 开库、旧库对齐、时间与主键工具 | `openDb`、`uuidv7`、`monoNow`、`createClock`、`Clock`（`hasTable`、`hasColumn` 是模块内部函数，不导出） |
 | `packages/core/src/schema.ts` | 平台表基线 `SCHEMA_SQL`（首行 `PRAGMA journal_mode=WAL`） | `SCHEMA_SQL` |
 | `packages/core/src/meta.ts` | 按域分区的键值记忆、单键表重建与指针归位 | `createMetaHandle`、`migrateMetaDomains` |
 | `packages/core/src/repo.ts` | 远端行落库、冲突影表、死信、同步状态键 | `applyRemoteUpsert`、`writeConflict`、`recordDeadLetter` |
 | `packages/core/src/index.ts` | 纯再导出（5 行），不引入任何业务 | — |
 
-平台表全在这里建；业务表（`task*`、`vault*`…）由各域自己的迁移建，所以「卸载插件」真的等于「工作台里没有这张表」。`host_config_scheme`（`packages/shell/src/config/config-center.ts`）与 `user_role_sync`（`packages/shell/src/infra/roles/sync.ts`）是宿主自建的两张平台表，不在 `SCHEMA_SQL` 里。
+平台表基线在这里建；业务表（`task*`、`vault*`…）由各域自己的迁移建，所以「卸载插件」真的等于「工作台里没有这张表」。宿主自建的表不在 `SCHEMA_SQL` 里：`host_config_scheme`（`packages/shell/src/config/config-center.ts`）、`user_role_sync`（`packages/shell/src/infra/roles/sync.ts`），以及内建资源域的九张表（`resource`、`resource_link`、`resource_blob`、`resource_transfer`、`resource_transfer_part`、`resource_op`、`resource_origin_local`、`resource_store_local`、`resource_open_pref`），由 `packages/shell/src/resources/schema.ts` 的 `ensureResourceSchema` 创建，并经 `packages/shell/src/index.ts` 的 `guardBuiltinDb` 交给 `createHostResources`。
 
 ## 2. 启动：openDb 做的三件事
 
@@ -125,7 +125,7 @@ flowchart TD
 
 **怎么读图 3。** 上半段是 app 进程里的写：`api.db` 是宿主包了白名单的代理（`createGuardedDb`，`packages/shell/src/index.ts`），越界访问别人的表会告警或硬拦。下半段是同步轮的判定，入口 `runRowStrategy`（`packages/shell/src/sync/sync-strategies.ts`）。两条路**不共享事务**：本地先提交、同步后读取，中途没人拿锁等网络。`updated_at` 必须由 `api.now()`（带校时的单调时钟）写，直接 `Date.now()` 会在时钟回拨时让新写入「变旧」，同步就把旧版本留下了。
 
-本地写入**没有待推队列**：早期用 change log + `pendingChanges(seq > afterSeq)` 每批 200 条推进，这套机制已整体下线（`packages/core/src/db.ts` 会删老库的 `sync_change_log`），现在只剩推送时单请求的批量上限 `PUSH_BATCH = 200`（`sync-strategies.ts`）。`markSyncDirty` 仍写 `sync_state` 的 `dirty:<域>:<表>`（`packages/shell/src/index.ts`），但当前没有读取方，不要依赖它触发同步。
+本地写入**没有待推队列**：早期用 change log + `pendingChanges(seq > afterSeq)` 每批 200 条推进，这套机制已整体下线（`packages/core/src/db.ts` 会删老库的 `sync_change_log`），现在只剩推送时单请求的批量上限 `PUSH_BATCH = 200`（`sync-strategies.ts`）。`markSyncDirty` 是兼容残留：`packages/shell/src/infra/domains/lifecycle.ts` 的 `markSyncDirty` 仍写 `sync_state` 的 `dirty:<域>:<表>`，但当前没有读取方，不要依赖它触发同步。
 
 ### 4.1 远端行的判定顺序
 

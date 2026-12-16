@@ -32,7 +32,7 @@ classDiagram
         +DomainSharedTableDecl sharedTables
         +DomainSyncDef sync
         +DomainEventsInfo events
-        +BuiltinAutomationDecl automations
+        +DomainAutomationsDecl automations
         +DomainConfigDecl config
         +DomainRoleDef roles
         +DomainCapability capability
@@ -60,7 +60,7 @@ classDiagram
 
 **怎么读。** 分组依据是「宿主读它做什么」，不是字段类型。第一组只在 `publicInfo`（[packages/shell/src/index.ts](../../packages/shell/src/index.ts)）、首页卡片与导航里被读；`id` 另有三处约束：`DOMAIN_ID_RE`（`packages/shell/src/index.ts`）、`wb-addon-` 前缀检查、`assertDomainDef` 里的 `/^wb-addon-[a-z0-9][a-z0-9_-]*$/`（index.ts）——宿主注册时只跑前两条，第三条只有审计脚本跑。
 
-第二组在 `registerDomain` 里被一次性翻译：`tables`/`sharedTables` 变成 db 白名单与数据页，`events` 变成队列登记，`automations` 变成内存规则表，`config` 变成 configCenter 记录，`roles` 变成角色目录。翻译完宿主不再回读 `def`，所以运行期改这些字段没有效果——活的只有 `setupApi` 注入的那几项。第三组是唯一能产生副作用的：`setup` 的返回值被当作 dispose（index.ts），`exportData`/`importData` 的失败只影响一次导入导出，`backupAfter` 是备份钩子的时点声明。第四组不在 `DomainDef` 里，是宿主自己的记录 `RegisteredDomain`（[host-types.ts](../../packages/shell/src/types/host-types.ts)）；`error` 是 `enabled` 的唯一来源（`packages/shell/src/index.ts` 里 `enabled = rec.error === null`）。`capability` 归在声明型，但它描述的是行为：`records[].primaryAction` 必须指向真注册过的 action，否则能力清单只给告警、不报错（[capabilities.ts](../../packages/shell/src/actions/capabilities.ts)）。这就是「声明型字段约束行为型实现」的典型——图里 `声明型 *-- 行为型` 那条边的含义。
+第二组在 `registerDomain` 里被一次性登记或翻译：`tables`/`sharedTables` 变成 db 白名单与数据页，`events` 变成队列声明，`automations` 只登记 `manifestAction` 指针账本（形状是 `DomainAutomationsDecl`，规则数组在 `setup` 落定后才由 `pullManifest` 向该 action 拉取，不在 `DomainDef` 里直接出现），`config` 变成 configCenter 记录，`roles` 变成角色目录。翻译完宿主不再回读 `def` 的声明型字段，所以运行期改这些字段没有效果——活的只有 `setupApi` 注入的那几项。第三组是唯一能产生副作用的：`setup` 的返回值被当作 dispose，`exportData`/`importData` 的失败只影响一次导入导出，`backupAfter` 是备份钩子的时点声明。第四组不在 `DomainDef` 里，是宿主自己的记录 `RegisteredDomain`（[host-types.ts](../../packages/shell/src/types/host-types.ts)）；`error` 是 `enabled` 的唯一来源（`packages/shell/src/infra/domains/lifecycle.ts` 的 `publicInfo` 里 `enabled = rec.error === null`）。`capability` 归在声明型，但它描述的是行为：`records[].primaryAction` 必须指向真注册过的 action，否则能力清单只给告警、不报错（[capabilities.ts](../../packages/shell/src/actions/capabilities.ts)）。这就是「声明型字段约束行为型实现」的典型——图里 `声明型 *-- 行为型` 那条边的含义。
 
 ## 接入的四个阶段：每阶段各校验什么
 
@@ -115,8 +115,8 @@ flowchart TD
 | 装载业务域 | `WorkbenchHost.registerDomain(def)`、`DomainDef` | 插件给出稳定域 id、版本、视图等声明。宿主创建域记录，向 `setup` 提供运行时服务，并返回反注册函数。 |
 | 实现业务动作 | `DomainSetupApi.action`、`DomainActionDef` | 插件定义 `input`、`execute`、`origins`。执行时由宿主填入 `DomainActionContext.origin`，调用方可读取结构化 `result`。 |
 | 接入事件队列 | `DomainEventDecl`、`DomainEventBus`、`DomainEventPushOptions`、`DomainEventDeliveryArgs` | 在 `events.publishes` 声明允许发布的类型；订阅在 `events.subscriptionAction` 里声明一个无入参、`origins: ["plugin"]` 的查询 action（返回 `string[]` 或 `{ types: string[] }`），宿主每轮投递前调用一次。注册本域 `*.onEvent` 消费。要点名下发就在声明里写 `mode: "targeted"` + `targets`，push 时传 `options.targets`，此时不需要订阅。宿主分配 `eventId` 与 `deliveryId`，消费方用 `type` 分派、用 `deliveryMode` 分辨投递语义。 |
-| 接入内置自动化 | `BuiltinAutomationDecl`、`DomainDef.automations` | 插件声明自己的定时/事件规则，宿主注册域时即建规则并调度：id 固定为 `auto:<domain>:<key>`，可重复注册（按 key 幂等）。规则只能调本域 action；`event` 触发要求域已声明 `subscriptionAction`（事件类型由每轮运行时集合判定，注册期不再校验静态白名单），声明消失时规则停用但不删运行记录。用户可启停、可按 `editableArgs` 改参数，不能改触发与 action。 |
-| 接入会话角色 | `DomainRoleDef`、`DomainDef.roles` | 插件声明会话角色（`id`/`name`/`description`/`version`/`instructions`/`actions`）。宿主拼出 `<域 id>/<角色 id>`，用户选中后每轮注入 `instructions` 并按 `actions` 收窄可调用动作；`version` 变更会让已绑定旧版本的会话失效并要求重选。运行时行为、存储与排障见 [13 会话角色](13-会话角色.md)。 |
+| 接入内置自动化 | `DomainAutomationsDecl`、`BuiltinAutomationDecl`、`DomainDef.automations` | `DomainDef.automations` 只声明 `{ manifestAction }` 指针（指向本域无参查询 action，须在 `setup` 里注册）；宿主在 `setup` 落定后（同步返回或异步 resolve）由 `pullManifest` 以 `plugin` 来源调用它，取 `{ rules: [...] }` 清单，再在宿主内存里建规则并调度：id 固定为 `auto:<domain>:<key>`，可重复注册（按 key 幂等）。拉取或校验失败只保留上一版并记日志；规则只能调本域 action，跨域在清单落地校验时被拒（不是注册阶段抛错）。`event` 触发要求域已声明 `subscriptionAction`（事件类型由每轮运行时集合判定），声明消失时规则停用但不删运行记录。用户可启停、可按 `editableArgs` 改参数，不能改触发与 action。数组形式或对象缺 `manifestAction` 在注册期抛错。 |
+| 接入会话角色 | `DomainRoleDef`、`DomainDef.roles` | 插件声明会话角色（`id`/`name`/`description`/`version`/`instructions`/`actions`）。宿主拼出 `<域 id>/<角色 id>`，用户选中后每轮注入角色名与 `instructions`；`actions` 只是参考清单，不参与权限判定、不收窄可调用动作。`version` 变更会让已绑定旧版本的会话失效并要求重选。运行时行为、存储与排障见 [13 会话角色](13-会话角色.md)。 |
 | 声明配置项 | `DomainConfigDecl`、`DomainConfigItemDecl`、`DomainDef.config`、`DomainSetupApi.config` | 插件只声明分组与配置项（控件、取值类型、范围、默认值），由宿主统一建表、渲染配置页与做变更通知。setup 里用 `api.config.values()` 读生效值、`api.config.onChange` 订阅本域变更；写入口只有宿主的 `wb.configCenter*` 动作。丢掉声明就自动退回「插件没有配置」。细节见 [08 第 7 节](08-数据配置与同步.md)。 |
 | 持久化、导入与同步 | `DomainSyncDef`、`DomainSyncTable`、`DomainDataContext`、`DomainImportReport` | 域说明哪些表参与同步及其合并策略，通过导入导出钩子约定业务数据格式与处理结果。 |
 | 注册网页能力 | `WbHostBridge`、`WbClientModule`、`WbSlotContribution`、`WbItemRef` | 视图与插槽贡献携带真正的组件，宿主将域与导航、语言和 API 绑定。条目引用使用带命名空间的 `kind`。端到端加载、导航与插槽归属见 [专题 16：WbHostBridge 与浏览器桥接](16-WbHostBridge与浏览器桥接.md)。 |
@@ -164,7 +164,7 @@ sequenceDiagram
 
 三处校验拦的是三件不同的事：注册期把 `publishes` 记成**授权清单**（只记录，不验证能否发出去）；`push` 时校验「这个域有没有资格发这个类型」和 payload 能否 JSON 化；投递前才用订阅查询决定收件人。所以一个类型在 SDK 里有定义、在 `publishes` 里也声明了，仍可能零投递——发了，但没人订阅成功，或订阅查询超时被当作未就绪。定向投递绕开订阅集合：收件人来自 `options.targets`，必须在发布方声明的 `targets` 白名单内（`validateTargets`），广播事件带 `targets` 直接报错。两种模式落库也不同：广播在 `push` 时只落事件行、投递行在 drain 时展开，所以 `push` 的返回值 `deliveries` 对广播恒为 0（`packages/shell/src/infra/event-queue/publish.ts`）。而「未声明就发布」在 `push` 抛错，源码位置与错误文案在 `publish.ts` 的 `pushEvent`，别去 `registerDomain` 里找。队列送达时，`DomainEventDeliveryArgs` 包括 `eventId`、`deliveryId`、`type`、`source`、`payload`、`createdAt` 与 `deliveryMode`（`broadcast`/`targeted`）。具体载荷仍由事件双方约定，插件读到 `payload: unknown` 时需先判形状。[保险箱发布端](../../packages/addons/vault/lib/domain/actions.js) · [邮件注册端](../../packages/addons/mail/lib/index.js) · [队列实现](../../packages/shell/src/infra/event-queue.ts)
 
-内置自动化规则的来源模型和事件声明同构：`DomainDef.automations` 是**授权清单**，注册阶段就校验，跨域 action 直接报错且不落库。**内置规则的定义只存在宿主进程内存里**（`packages/shell/src/infra/automation/registry.ts`），`automation_rule` 只存用户自建规则；用户对内置规则的启停与参数覆盖是本机偏好，写在 `automation_meta` 的 `builtin-overrides:<domain>`，不参与云同步。页面与能力目录按来源展示（`origin='plugin'` 带 `owner_domain` + `rule_key`），备份与导出只带覆盖（启用状态、改过的参数）。[内置规则实现](../../packages/shell/src/infra/automation/builtin.ts) · [示例声明](../../packages/addons/mail/lib/index.js)
+内置自动化规则不再随 `DomainDef` 直接给出规则数组：`DomainDef.automations` 只声明 `{ manifestAction }` 指针，宿主在 `setup` 落定后由 `pullManifest` 以 `plugin` 来源调用本域清单 action，取得 `{ rules: [...] }` 后在宿主进程内存里建规则并调度；清单拉取失败保留上一版并记日志。**内置规则的定义只存在宿主进程内存里**（`packages/shell/src/infra/automation/registry.ts`），`host_automation_rule` 只存用户自建规则；用户对内置规则的启停与参数覆盖是本机偏好，写在 `host_automation_meta` 的 `builtin-overrides:<domain>`，不参与云同步。跨域 action 在清单落地校验时被拒并零写入，不是注册阶段校验。页面与能力目录按来源展示（`origin='plugin'` 带 `owner_domain` + `rule_key`），备份与导出只带覆盖（启用状态、改过的参数）。[内置规则实现](../../packages/shell/src/infra/automation/builtin.ts) · [示例声明](../../packages/addons/mail/lib/index.js)
 
 ## 改 SDK 的波及面：五处必须一起动
 
@@ -191,7 +191,7 @@ flowchart TB
         D1["tables 与 sharedTables"]
         D2["config 分组与配置项"]
         D3["events.publishes 与 subscriptionAction"]
-        D4["automations 规则"]
+        D4["automations 清单指针"]
     end
     subgraph IMPL["setup(api) 里实现 · 运行期才可见"]
         I1["真建表、真迁移、真抬 updated_at"]
