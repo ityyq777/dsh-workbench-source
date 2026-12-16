@@ -5,7 +5,9 @@
  * 1. SQL 表引用抽取：写入、DDL、PRAGMA、CTE、注释与字符串、表值函数；
  * 2. 白名单判定：本域表放行、共享表按 access 放行、越界识别；
  * 3. 代理行为：warn 放行且落审计、enforce 抛 CROSS_DOMAIN_TABLE（带域/表/调用点）；
- * 4. 宿主接线：setup 拿到的 api.db 已被代理，enforce 时越界写让该域初始化失败。
+ * 4. 宿主接线：setup 拿到的 api.db 已被代理，enforce 时越界写让该域初始化失败；
+ * 5. 宿主内建域：resources/automation/config/events/roles 的本域与共享表不误报，
+ *    越界落审计（actor 标 host:<域 id>），enforce 下同样拦截。
  *
  * 依赖构建产物：先跑 `pnpm --filter @wb/sdk build` 与 `pnpm --filter dsh-workbench build`。
  */
@@ -231,6 +233,77 @@ host.registerDomain({
 });
 const enforced = host.listDomains().find((d) => d.id === "wb-addon-fixture-enforce");
 ok(enforced && /跨域表访问被拦截/.test(String(enforced.error)) && String(enforced.error).includes("mail_message"), "enforce 模式下越界写应让初始化失败并记录拦截原因：" + (enforced && enforced.error));
+
+// ── 5. 宿主内建域接入同一白名单守卫 ───────────────────────────────
+{
+  const { BUILTIN_DB_DEFS, guardBuiltinDb } = await import("../../../packages/shell/lib/infra/db-guard/builtins.js");
+  const recorder = () => {
+    const records = [];
+    return { records, record: (entry) => records.push(entry) };
+  };
+  const tablesOf = (def) =>
+    [...(def.tables || []), ...(def.sharedTables || [])].map((item) => (typeof item === "string" ? item : item.name));
+
+  process.env.WB_DB_GUARD = "warn";
+  for (const [name, def] of Object.entries(BUILTIN_DB_DEFS)) {
+    const db = new DatabaseSync(":memory:");
+    for (const table of tablesOf(def)) db.exec(`CREATE TABLE "${table}" (id INTEGER PRIMARY KEY, v TEXT)`);
+    const audit = recorder();
+    const guarded = guardBuiltinDb(db, name, audit);
+    for (const table of tablesOf(def)) guarded.prepare(`SELECT * FROM "${table}"`).get();
+    ok(audit.records.length === 0, `${name} 的本域/共享表读取不应告警：` + JSON.stringify(audit.records));
+    db.close();
+  }
+
+  {
+    const db = new DatabaseSync(":memory:");
+    db.exec("CREATE TABLE resource(id INTEGER PRIMARY KEY)");
+    db.exec("CREATE TABLE host_event(id INTEGER PRIMARY KEY, type TEXT)");
+    const audit = recorder();
+    const guarded = guardBuiltinDb(db, "resources", audit);
+    guarded.prepare("INSERT INTO host_event(type) VALUES (?)").run("x");
+    ok(audit.records.length === 1, "内建域跨域写应落一条审计");
+    const entry = audit.records[0];
+    ok(entry.action === "db.guard" && entry.domain === "wb-shell-resources", "审计应标内建域：" + JSON.stringify(entry));
+    ok(entry.actor === "host:wb-shell-resources", "内建域 actor 应与插件区分：" + JSON.stringify(entry));
+    ok(entry.args?.table === "host_event" && entry.args?.operation === "write", "应记录表名与写操作：" + JSON.stringify(entry.args));
+    db.close();
+  }
+
+  {
+    const db = new DatabaseSync(":memory:");
+    db.exec("CREATE TABLE meta(domain TEXT, key TEXT, v TEXT)");
+    const resourceAudit = recorder();
+    guardBuiltinDb(db, "resources", resourceAudit)
+      .prepare("INSERT INTO meta(domain, key, v) VALUES (?, ?, ?)")
+      .run("wb-shell-resources", "k", "v");
+    ok(resourceAudit.records.length === 1 && resourceAudit.records[0].args?.reason, "resources 写只读共享 meta 应告警：" + JSON.stringify(resourceAudit.records));
+    const automationAudit = recorder();
+    guardBuiltinDb(db, "automation", automationAudit)
+      .prepare("INSERT INTO meta(domain, key, v) VALUES (?, ?, ?)")
+      .run("wb-shell", "syncInterval", "5");
+    ok(automationAudit.records.length === 0, "automation 写共享 meta 应放行：" + JSON.stringify(automationAudit.records));
+    db.close();
+  }
+
+  process.env.WB_DB_GUARD = "enforce";
+  {
+    const db = new DatabaseSync(":memory:");
+    db.exec("CREATE TABLE session_role(id INTEGER PRIMARY KEY)");
+    const guarded = guardBuiltinDb(db, "events", recorder());
+    assert.throws(
+      () => guarded.prepare("SELECT * FROM session_role"),
+      (error) =>
+        error?.code === "CROSS_DOMAIN_TABLE" &&
+        error?.table === "session_role" &&
+        error?.domain === "wb-shell-events",
+      "enforce 下内建事件域读角色表应被拦截",
+    );
+    passed += 1;
+    db.close();
+  }
+  process.env.WB_DB_GUARD = "warn";
+}
 
 raw.close();
 rmSync(home, { recursive: true, force: true });

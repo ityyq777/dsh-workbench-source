@@ -11,6 +11,7 @@
  * 插件自带默认方案不入库：values() 的顺序恒为「声明默认值 → 当前方案覆盖项」。
  */
 import { randomUUID } from "node:crypto";
+import type { DatabaseSync } from "node:sqlite";
 import type { DomainConfigApi, DomainConfigDecl, DomainConfigItemDecl } from "@wb/sdk";
 import { createClock, HOST_META_DOMAIN, metaDelete, metaGet, metaSet } from "@wb/core";
 import { coerceItemValue, fail, normalizeConfigDecl, validateConfigDecl, type NormalizedConfigDecl } from "./config-decl.js";
@@ -435,12 +436,17 @@ export function createConfigCenter(options: ConfigCenterOptions) {
      * 幂等：按 (domain, 名称, 创建时间) 去重；旧表的当前方案指针沿用同一个 meta 键，
      * 所以迁移后「哪个方案是当前」无需额外映射。返回每个域搬了多少行。
      */
-    migrateLegacy(legacy: Array<{ domain: string; table: string; legacyPointer?: string }>): Record<string, number> {
+    migrateLegacy(
+      legacy: Array<{ domain: string; table: string; legacyPointer?: string }>,
+      legacyDb: DatabaseSync = db,
+    ): Record<string, number> {
       const moved: Record<string, number> = {};
       for (const { domain, table, legacyPointer } of legacy) {
         let rows: any[] = [];
         try {
-          rows = db.prepare("SELECT * FROM " + table + " ORDER BY created_at ASC").all() as any[];
+          // 旧方案表属于历史插件命名空间，不在宿主配置域白名单内；读旧表走调用方给的
+          // 迁移句柄，写入统一表仍走本中心的受守卫句柄。
+          rows = legacyDb.prepare("SELECT * FROM " + table + " ORDER BY created_at ASC").all() as any[];
         } catch {
           continue; // 旧表不存在：该插件本版本已不再建，跳过
         }

@@ -33,6 +33,7 @@ import { createMigrationGuard, type MigrationResult } from "./infra/migration/gu
 
 import type { WbState, RegisteredDomain } from "./types/host-types.js";
 import { createActions, type ActionsApi } from "./actions/actions.js";
+import { guardBuiltinDb } from "./infra/db-guard/builtins.js";
 import {
   createAutomation,
   registerAutomationActions,
@@ -151,13 +152,23 @@ export function apply(ctx: any): void {
       }
     }
   };
+  const log = (...args: unknown[]) => console.warn("[dsh-workbench]", ...args);
+  // 审计日志：本机行为账本；表初始化与过期清理失败都不应影响宿主启动。
+  const audit = new AuditLog(state.db, () => clock.now());
+  try {
+    audit.ensureSchema();
+    audit.prune();
+  } catch (e) {
+    log("审计日志初始化失败", e);
+  }
+  // 宿主内建能力与插件域走同一套白名单守卫；roles 必须在建自己的表之前就拿到守卫句柄。
+  const rolesDb = guardBuiltinDb(state.db, "roles", audit);
   // 角色目录要上云：业务表 user_role 没有时间戳，先补齐承载时间戳的镜像表。
-  ensureRolesSyncTable(state.db);
-  const seededRoles = seedRolesSync(state.db, () => clock.now());
-  const sessionRoles = createSessionRoles(state.db, domains, emit, () => clock.now());
+  ensureRolesSyncTable(rolesDb);
+  const seededRoles = seedRolesSync(rolesDb, () => clock.now());
+  const sessionRoles = createSessionRoles(rolesDb, domains, emit, () => clock.now());
   ctx.on?.("agent/inbox/claimed", sessionRoles.claim);
   ctx.on?.("agent/inbox/discarded", sessionRoles.discard);
-  const log = (...args: unknown[]) => console.warn("[dsh-workbench]", ...args);
   if (seededRoles > 0) log("已补齐用户角色同步镜像 " + seededRoles + " 行");
   for (const message of bootLogs.splice(0)) log(message);
 
@@ -175,15 +186,6 @@ export function apply(ctx: any): void {
     };
   }
   const search = createSearch(searchProviders, (...args: unknown[]) => log(...args));
-  // 审计日志：本机行为账本；表初始化与过期清理失败都不应影响宿主启动。
-  const audit = new AuditLog(state.db, () => clock.now());
-  try {
-    audit.ensureSchema();
-    audit.prune();
-  } catch (e) {
-    log("审计日志初始化失败", e);
-  }
-
   // host.agentRun 要用 DSH 的会话服务，但服务是在后面 installService 才拿到的：
   // 这里先给一个可写的持有者，action 定义通过闭包读它，拿到服务前后都能工作。
   const sessionScope: { value: SessionControllerPort | null } = { value: null };
@@ -218,8 +220,9 @@ export function apply(ctx: any): void {
   const cloudConfigBridge: { value: CloudConfigBridge | null } = { value: null };
   // action 归属表要等 createActions 建好才存在；自动化引擎拿同一个闭包，不在模块级留全局。
   let actionOwnerRef: ((name: string) => string) | null = null;
+  const automationDb = guardBuiltinDb(state.db, "automation", audit);
   const automation = createAutomation({
-    db: state.db,
+    db: automationDb,
     invoke: (name: string, args?: Record<string, unknown>) => invokeRef.value(name, args ?? {}, "plugin"),
     log,
     getSchedule,
@@ -238,7 +241,7 @@ export function apply(ctx: any): void {
     {
       action: (actionName: string, def: DomainActionDef) => automationDefs.set(actionName, def),
       call: (actionName: string, args?: Record<string, unknown>) => invokeRef.value(actionName, args ?? {}, "plugin"),
-      db: state.db,
+      db: automationDb,
       shellVersion: SHELL_VERSION,
     },
     automation,
@@ -256,16 +259,18 @@ export function apply(ctx: any): void {
 
   // 统一配置中心：各业务域只声明 schema，方案与覆盖项由宿主集中存 host_config_scheme。
   // 必须先于 createActions 建好，wb.configCenter* 这组元 action 要把它一起带进分发表。
-  const configCenter = createConfigCenter({ db: state.db, log, now: () => configClock.now() });
+  const configDb = guardBuiltinDb(state.db, "config", audit);
+  const configCenter = createConfigCenter({ db: configDb, log, now: () => configClock.now() });
 
   // 资源库是宿主内置能力（与事件队列、自动化同类）：表、action、同步伪域与内容出口
   // 都在 resources/service.ts 里装配，不再作为子插件安装。
+  const resourcesDb = guardBuiltinDb(state.db, "resources", audit);
   const resources = createHostResources({
-    db: state.db,
+    db: resourcesDb,
     now: () => clock.now(),
     log,
     emit,
-    configValues: () => hostConfigValues(state.db, () => cloudConfigBridge.value),
+    configValues: () => hostConfigValues(resourcesDb, () => cloudConfigBridge.value),
     cloud: () => {
       const mode = (state.cloudConfig && state.cloudConfig.mode) || "none";
       return {
@@ -308,7 +313,7 @@ export function apply(ctx: any): void {
           execute: () => {
             // 循环同步的规则随配置出现/消失：关掉「循环同步」就不该留一条空转的定时规则。
             const rules: BuiltinAutomationDecl[] = HOST_AUTOMATIONS.slice();
-            const sync = cloudSyncSchedule(state.db);
+            const sync = cloudSyncSchedule(configDb);
             if (sync.loopEnabled) {
               rules.push({
                 key: "syncLoop",
@@ -366,8 +371,9 @@ export function apply(ctx: any): void {
 
   // 宿主事件队列：push 写库即返回，订阅方的消费 action 由后台 drain 异步分发。
   // 必须在 createActions 之后建，因为分发要用它固定 plugin 来源的 invoke。
+  const eventsDb = guardBuiltinDb(state.db, "events", audit);
   const eventQueue = createEventQueue({
-    db: state.db,
+    db: eventsDb,
     invoke,
     log,
     // 定向投递只按「已安装的域 + 它的 onEvent 入口」投，未安装的直接跳过（不落死信）。
@@ -463,6 +469,8 @@ export function apply(ctx: any): void {
     rolesBackupDomain,
     hostConfigBackupDomain,
     resources,
+    configDb,
+    rolesDb,
   });
   const { registerDomain, listDomains, backupDomains } = lifecycle;
 
@@ -564,7 +572,7 @@ export function apply(ctx: any): void {
   cloudConfigBridge.value = { read: cloudHost.readValues, write: cloudHost.writeValues };
 
   const syncScheduleStatus: { get: () => SyncScheduleStatus | null } = { get: () => null };
-  const { runSync, cloudRequest } = installNetwork({ ctx, state, saveCreds, clock, domains, emit, subscribers, listDomains, SHELL_VERSION, sessionRoles, audit, backupDomains, actionNames, invoke, log, schemaSnapshot, applyCloudConfig, reloadCloudConfigFromDisk, publicCloudConfig, clearAllData, resourcesContent: (query: any, range?: string) => resources.readContent(query, range), extraSyncDomains: () => [hostConfigSyncDomain(configCenter), rolesSyncDomain(state.db), resources.syncDomain()], getSyncSchedule: () => syncScheduleStatus.get(), onCredsChanged: () => reconfigureSyncSchedule(), dbPath: DB_PATH, dataDir: WB_HOME });
+  const { runSync, cloudRequest } = installNetwork({ ctx, state, saveCreds, clock, domains, emit, subscribers, listDomains, SHELL_VERSION, sessionRoles, audit, backupDomains, actionNames, invoke, log, schemaSnapshot, applyCloudConfig, reloadCloudConfigFromDisk, publicCloudConfig, clearAllData, resourcesContent: (query: any, range?: string) => resources.readContent(query, range), extraSyncDomains: () => [hostConfigSyncDomain(configCenter), rolesSyncDomain(rolesDb), resources.syncDomain()], getSyncSchedule: () => syncScheduleStatus.get(), onCredsChanged: () => reconfigureSyncSchedule(), dbPath: DB_PATH, dataDir: WB_HOME });
   runSyncHolder = runSync;
   installTool(ctx);
 
@@ -573,7 +581,7 @@ export function apply(ctx: any): void {
   const scheduler = createSyncScheduler({
     // 循环那一段交给自动化规则：调度器只算 next_run_at 给界面看，不再自建定时器。
     ruleDriven: true,
-    readConfig: () => cloudSyncSchedule(state.db),
+    readConfig: () => cloudSyncSchedule(configDb),
     canSync: () => Boolean(state.creds),
     run: () => runSync(),
     onChange: (status) => emit("sync-status", status),

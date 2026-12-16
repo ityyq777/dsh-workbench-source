@@ -427,6 +427,7 @@
         "infra/cloud-config.ts": "infra/cloud-config.ts",
         "infra/data-clear.ts": "infra/data-clear.ts",
         "infra/db-guard/index.ts": "infra/db-guard/index.ts",
+        "infra/db-guard/builtins.ts": "infra/db-guard/builtins.ts",
         "infra/db-guard/sql-tables.ts": "infra/db-guard/sql-tables.ts",
         "infra/device-info.ts": "infra/device/info.ts",
         "infra/domains/lifecycle.ts": "infra/domains/lifecycle.ts",

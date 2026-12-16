@@ -142,6 +142,9 @@ export function migrateLegacyForDomain(center: ConfigCenter, db: any, domainId: 
   }
   const table = tables.find((name) => names.has(name.slice(0, -suffix.length)));
   if (!table) return null;
-  center.migrateLegacy([{ domain: domainId, table, legacyPointer: "configScheme." + short + ".active" }]);
+  center.migrateLegacy(
+    [{ domain: domainId, table, legacyPointer: "configScheme." + short + ".active" }],
+    db,
+  );
   return table;
 }

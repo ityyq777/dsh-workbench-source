@@ -46,6 +46,9 @@ export interface DomainLifecycleDeps {
   rolesBackupDomain: any;
   hostConfigBackupDomain: any;
   resources: any;
+  /** 宿主内建域的受守卫句柄：备份导出与导入同样受表白名单约束。 */
+  configDb: any;
+  rolesDb: any;
 }
 
 export function createDomainLifecycle(deps: DomainLifecycleDeps) {
@@ -78,6 +81,8 @@ export function createDomainLifecycle(deps: DomainLifecycleDeps) {
     rolesBackupDomain,
     hostConfigBackupDomain,
     resources,
+    configDb,
+    rolesDb,
   } = deps;
 
   function publicInfo(rec: RegisteredDomain): DomainPublicInfo {
@@ -354,13 +359,13 @@ export function createDomainLifecycle(deps: DomainLifecycleDeps) {
     });
     // 统一配置方案同样跟着备份走：宿主平台表不属于任何业务域，只能由宿主自己补模块。
     out.push({
-      def: hostConfigBackupDomain(state.db, configCenter),
+      def: hostConfigBackupDomain(configDb, configCenter),
       enabled: true,
       error: null,
     });
     // 用户角色目录也是宿主平台表：跟着备份走，session 里选中的角色仍留本机。
     out.push({
-      def: rolesBackupDomain(state.db, () => clock.now()),
+      def: rolesBackupDomain(rolesDb, () => clock.now()),
       enabled: true,
       error: null,
     });
