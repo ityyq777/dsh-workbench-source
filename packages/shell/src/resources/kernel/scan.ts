@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * 巡检与 GC。
  *
@@ -8,13 +7,28 @@
 import { existsSync, readdirSync, rmSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { now } from "../db.js";
-import { domainError } from "./names.js";
 import { gcStaging, objectAbs, probeStore, quarantineDir, rootPathOf, saveStore, stagingDir } from "./store.js";
 import { quarantineEntries } from "./store.js";
+import type { DatabaseSync } from "node:sqlite";
 
 const DAY = 24 * 60 * 60 * 1000;
+type Db = Pick<DatabaseSync, "prepare" | "exec">;
+type Api = { db: Db; config: { values: () => Record<string, unknown> } };
+type ScanIssue = { code: string; detail: string; sha?: string };
+type ScanReport = {
+  mode: string;
+  at: number;
+  store: string;
+  objects: number;
+  missing: number;
+  corrupt: number;
+  quarantined: number;
+  staging: number;
+  orphans: number;
+  issues: ScanIssue[];
+};
 
-export function configNum(api, key, fallback) {
+export function configNum(api: Api, key: string, fallback: number): number {
   try {
     const values = api.config.values();
     const value = values && values[key];
@@ -25,9 +39,9 @@ export function configNum(api, key, fallback) {
 }
 
 /** 遍历 objects/aa/bb/<sha>，返回盘上的 sha 集合。 */
-export function listObjects(root) {
+export function listObjects(root: string) {
   const base = join(root, "objects");
-  const found = new Map();
+  const found = new Map<string, { path: string; size: number; mtimeMs: number }>();
   if (!existsSync(base)) return found;
   for (const aa of readdirSync(base)) {
     const level1 = join(base, aa);
@@ -49,7 +63,7 @@ export function listObjects(root) {
   return found;
 }
 
-function safeDir(path) {
+function safeDir(path: string): boolean {
   try {
     return statSync(path).isDirectory();
   } catch {
@@ -58,9 +72,9 @@ function safeDir(path) {
 }
 
 /** 扫描：只读库与盘，修复状态，不动用户内容。 */
-export function scan(api, { mode = "manual" } = {}) {
+export function scan(api: Api, { mode = "manual" }: { mode?: string } = {}): ScanReport {
   const db = api.db;
-  const report = { mode, at: now(), store: "ok", objects: 0, missing: 0, corrupt: 0, quarantined: 0, staging: 0, orphans: 0, issues: [] };
+  const report: ScanReport = { mode, at: now(), store: "ok", objects: 0, missing: 0, corrupt: 0, quarantined: 0, staging: 0, orphans: 0, issues: [] };
   const probe = probeStore(api);
   if (probe.state !== "ready") {
     report.store = probe.state;
@@ -71,7 +85,7 @@ export function scan(api, { mode = "manual" } = {}) {
   const disk = listObjects(root);
   report.objects = disk.size;
 
-  const blobs = db.prepare("SELECT sha256,size,state FROM resource_blob").all();
+  const blobs = db.prepare("SELECT sha256,size,state FROM resource_blob").all() as Array<{ sha256: string; size: number; state: string }>;
   const stmt = db.prepare("UPDATE resource_blob SET state=?,verified_at=?,updated_at=? WHERE sha256=?");
   const ts = now();
   for (const blob of blobs) {
@@ -100,7 +114,7 @@ export function scan(api, { mode = "manual" } = {}) {
       report.quarantined += 1;
       report.orphans += 1;
     } catch (e) {
-      report.issues.push({ code: "quarantine_failed", sha, detail: e.message });
+      report.issues.push({ code: "quarantine_failed", sha, detail: e instanceof Error ? e.message : String(e) });
     }
   }
   // staging 过期清理。
@@ -109,7 +123,7 @@ export function scan(api, { mode = "manual" } = {}) {
   const trashDays = configNum(api, "store.trashDays", 0);
   if (trashDays > 0) {
     const cutoff = ts - trashDays * DAY;
-    const batches = db.prepare("SELECT DISTINCT deleted_root_id AS batch FROM resource WHERE deleted_at IS NOT NULL AND deleted_at < ?").all(cutoff);
+    const batches = db.prepare("SELECT DISTINCT deleted_root_id AS batch FROM resource WHERE deleted_at IS NOT NULL AND deleted_at < ?").all(cutoff) as Array<{ batch: string }>;
     for (const batch of batches) {
       db.prepare("DELETE FROM resource WHERE deleted_root_id=?").run(batch.batch);
     }
@@ -124,9 +138,9 @@ function require_fs() {
 import { mkdirSync as mkdirSyncImpl, renameSync as renameSyncImpl } from "node:fs";
 
 /** 校验指定 sha 的字节（读全文件再算哈希，只用于用户手动触发）。 */
-export async function verifySha(api, sha) {
+export async function verifySha(api: Api, sha: string): Promise<{ sha: string; state: string }> {
   const db = api.db;
-  const row = db.prepare("SELECT sha256,size FROM resource_blob WHERE sha256=?").get(String(sha));
+  const row = db.prepare("SELECT sha256,size FROM resource_blob WHERE sha256=?").get(String(sha)) as { sha256: string; size: number } | undefined;
   if (!row) return { sha, state: "remote" };
   const root = rootPathOf(api);
   const path = objectAbs(root, sha);
@@ -137,7 +151,7 @@ export async function verifySha(api, sha) {
   const { createReadStream } = require_stream();
   const { createHash } = require_crypto();
   const hash = createHash("sha256");
-  await new Promise((resolve, reject) => {
+  await new Promise<void>((resolve, reject) => {
     const stream = createReadStream(path, { highWaterMark: 1024 * 1024 });
     stream.on("data", (chunk) => hash.update(chunk));
     stream.on("error", reject);
@@ -159,17 +173,17 @@ import { createReadStream as createReadStreamImpl } from "node:fs";
 import { createHash as createHashImpl } from "node:crypto";
 
 /** 对未使用的对象做 GC：先清无引用的 blob 行，再清隔离区超期文件。 */
-export function collectGarbage(api) {
+export function collectGarbage(api: Api): { blobs: number; bytes: number; quarantine: number } {
   const db = api.db;
   const report = { blobs: 0, bytes: 0, quarantine: 0 };
-  const live = db
+  const liveRows = db
     .prepare("SELECT DISTINCT sha256 FROM resource WHERE kind='file' AND sha256 IS NOT NULL AND deleted_at IS NULL")
-    .all()
-    .map((r) => r.sha256);
+    .all() as Array<{ sha256: string }>;
+  const live = liveRows.map((r) => r.sha256);
   const keep = new Set(live);
   const grace = configNum(api, "store.blobGraceDays", 7) * DAY;
   const cutoff = now() - grace;
-  const blobs = db.prepare("SELECT sha256,size,updated_at FROM resource_blob").all();
+  const blobs = db.prepare("SELECT sha256,size,updated_at FROM resource_blob").all() as Array<{ sha256: string; size: number; updated_at: number }>;
   const root = rootPathOf(api);
   for (const blob of blobs) {
     if (keep.has(blob.sha256)) continue;
