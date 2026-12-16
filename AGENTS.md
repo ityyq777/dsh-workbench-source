@@ -46,8 +46,11 @@
    `button.cjs`/`skeleton.cjs`，布尔开关 `switch.cjs`（多选清单仍用原生 checkbox），数字输入
    `number-field.cjs`，折叠面板 `disclosure.cjs`。两个以上插件出现的同类 UI 必须抽到
    `packages/addons/lib/`，共享件用 `domain`/`prefix`/`tables`/`Icon` 参数接收上下文、不得 import
-   具体业务域；lucide 图标各插件自己 require，不要合成总表。宿主内建页根节点必须自带 `wb-root`，
-   新页面先全仓搜类名前缀（`wbr-` 已被会话页占用）。
+  具体业务域；lucide 图标各插件自己 require，不要合成总表。宿主内建页根节点必须自带 `wb-root`，
+  新页面先全仓搜类名前缀（`wbr-` 已被会话页占用）。
+5. **同一份数据，窄档可以换控件**：统计页/工具条这类一长串同权重控件放不进窄屏时，不要压缩、
+   不要塞进横向滚动容器——主平面只留「当前范围 chip + 主要动作」，其余进抽屉（`kind:"bottom"`），
+   chip 文案写当前状态。见 [`UI/08-窄屏与移动端.md`](docs/AGENTS规范/UI/08-窄屏与移动端.md) 第 8 节。
 
 细则在 [`UI/README.md`](docs/AGENTS规范/UI/README.md)（11 篇维度文档 + 动 UI 必跑闸门），
 `wb-root` 与收窄判定见 [`UI/01-布局与页面骨架.md`](docs/AGENTS规范/UI/01-布局与页面骨架.md) 的
@@ -79,6 +82,12 @@
    `HOST_SHELL_FILES`、`--update-baseline` 重算 `scripts/fixtures/display-baseline.json`、变体测试桩
    传带 `width` 的 `display`（只给 `{ id: "narrow" }` 会静默落回桌面档）。见
    [`UI/10-验证与常见错误.md`](docs/AGENTS规范/UI/10-验证与常见错误.md)。
+8. **滚动容器里别装带横向负外边距的共享件**：折叠头 `summary` 的 `-8px` 负外边距把 `overflow:auto`
+   的父级撑出横向滚动条，七个插件统计页同时中招；共享件只留纵向负外边距，装进滚动容器后逐元素量
+   `scrollWidth`。见 [`UI/08-窄屏与移动端.md`](docs/AGENTS规范/UI/08-窄屏与移动端.md) 第 9 节。
+9. **给共享容器的类加修饰必须双类**：`.wbs-sgrid-1` 与共享件 `.wbs-sgrid` 同为单类，后注入者胜，
+   站点窄档因此被按 12 列压成竖条；写 `.wbs-sgrid.wbs-sgrid-1`，并用 `getComputedStyle` 验生效。
+   见 [`UI/10-验证与常见错误.md`](docs/AGENTS规范/UI/10-验证与常见错误.md) 第 5 节。
 
 见 [`UI/08-窄屏与移动端.md`](docs/AGENTS规范/UI/08-窄屏与移动端.md)、
 [`UI/10-验证与常见错误.md`](docs/AGENTS规范/UI/10-验证与常见错误.md)、
