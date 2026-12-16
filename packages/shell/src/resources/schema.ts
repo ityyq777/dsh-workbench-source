@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * 资源库的宿主内置表结构（原 wb-addon-resource 插件表，内化到宿主）。
  *

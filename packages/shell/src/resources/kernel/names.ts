@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * 名字、MIME、库内目录解析与展示路径。
  *
@@ -6,6 +5,12 @@
  * 目标目录只按 parent_id + name_key 逐段查（path 列里只有 id，不能拿来匹配名字）。
  */
 import { now, newId, tx } from "../db.js";
+import type { DatabaseSync } from "node:sqlite";
+
+type Db = Pick<DatabaseSync, "prepare" | "exec">;
+type DirKind = "file" | "dir";
+type ResourceRow = { id: string; kind?: string; path: string; depth: number; parent_id?: string; name?: string };
+type ResourceError = Error & { code: string; details?: unknown };
 
 const WINDOWS_RESERVED = new Set([
   "con", "prn", "aux", "nul",
@@ -26,28 +31,29 @@ const MIME_BY_EXT = {
 };
 
 /** 统一错误：带稳定 code，宿主包装后前端好判断。 */
-export function domainError(code, message, details) {
-  const error = new Error(message || code);
+export function domainError(code: string, message?: string, details?: unknown): ResourceError {
+  const error = new Error(message || code) as ResourceError;
   error.code = code;
   if (details !== undefined) error.details = details;
   return error;
 }
 
-export function extensionOf(name) {
+export function extensionOf(name: string): string {
   const dot = String(name).lastIndexOf(".");
   if (dot <= 0 || dot === name.length - 1) return "";
   return name.slice(dot + 1).toLowerCase();
 }
 
-export function mimeOf(ext) {
-  return MIME_BY_EXT[String(ext || "").toLowerCase()] || "application/octet-stream";
+export function mimeOf(ext: unknown): string {
+  const key = String(ext || "").toLowerCase() as keyof typeof MIME_BY_EXT;
+  return MIME_BY_EXT[key] || "application/octet-stream";
 }
 
 /**
  * 清洗并校验名字；失败一律抛 bad_name，不做「猜一个」。
  * 返回 { name, nameKey, ext, mime }。
  */
-export function cleanName(raw, kind = "file") {
+export function cleanName(raw: unknown, kind: DirKind = "file"): { name: string; nameKey: string; ext: string; mime: string | null } {
   let name = typeof raw === "string" ? raw.normalize("NFC") : "";
   name = name.replace(/[\u0000-\u001f\u007f]/g, "");
   if (!name.trim()) throw domainError("bad_name", "名字不能为空");
@@ -65,14 +71,14 @@ export function cleanName(raw, kind = "file") {
 }
 
 /** 兄弟冲突时生成 `a (2).mp3`；最多到 (999)。 */
-export function conflictName(name, n) {
+export function conflictName(name: string, n: number): string {
   const dot = name.lastIndexOf(".");
   const base = dot > 0 ? name.slice(0, dot) : name;
   const ext = dot > 0 ? name.slice(dot) : "";
   return base + " (" + n + ")" + ext;
 }
 
-export function siblingExists(db, parentId, nameKey, excludeId) {
+export function siblingExists(db: Db, parentId: unknown, nameKey: unknown, excludeId?: unknown): boolean {
   const row = db
     .prepare("SELECT id FROM resource WHERE parent_id=? AND name_key=? AND deleted_at IS NULL AND id<>? LIMIT 1")
     .get(String(parentId || "0"), String(nameKey), String(excludeId || ""));
@@ -80,22 +86,22 @@ export function siblingExists(db, parentId, nameKey, excludeId) {
 }
 
 /** 由父目录 id 与名字算出新节点的 path / depth / sort。 */
-export function placement(db, parentId, kind) {
+export function placement(db: Db, parentId: unknown, kind: DirKind) {
   const parent = parentId && parentId !== "0"
-    ? db.prepare("SELECT id,kind,path,depth FROM resource WHERE id=? AND deleted_at IS NULL").get(String(parentId))
+    ? (db.prepare("SELECT id,kind,path,depth FROM resource WHERE id=? AND deleted_at IS NULL").get(String(parentId)) as ResourceRow | undefined)
     : null;
   if (parentId && parentId !== "0" && !parent) throw domainError("target_dir_not_found", "目标目录不存在");
   if (parent && parent.kind !== "dir") throw domainError("not_a_dir", "目标不是目录");
   const basePath = parent ? parent.path : "/";
   const baseDepth = parent ? Number(parent.depth) : -1;
   const nextSort = Number(
-    db.prepare("SELECT COALESCE(MAX(sort),-1)+1 AS n FROM resource WHERE parent_id=? AND deleted_at IS NULL").get(parent ? parent.id : "0").n,
+    (db.prepare("SELECT COALESCE(MAX(sort),-1)+1 AS n FROM resource WHERE parent_id=? AND deleted_at IS NULL").get(parent ? parent.id : "0") as { n: number }).n,
   );
   return { parentId: parent ? parent.id : "0", basePath, depth: baseDepth + 1, sort: nextSort, kind };
 }
 
 /** 插入一个目录节点（导入建树、mkdir 共用），返回新行 id。 */
-export function insertDir(db, parentId, name, ts) {
+export function insertDir(db: Db, parentId: unknown, name: unknown, ts: number): string {
   const clean = cleanName(name, "dir");
   if (siblingExists(db, parentId, clean.nameKey)) throw domainError("name_conflict", "同一目录下已有同名项：" + clean.name);
   const place = placement(db, parentId, "dir");
@@ -111,9 +117,12 @@ export function insertDir(db, parentId, name, ts) {
  * 解析库内目录：targetDirId 优先，否则按 targetDirPath 从根逐段查。
  * 空 = 库根（返回 id '0'、path '/'、depth -1）。
  */
-export function resolveDir(db, { targetDirId, targetDirPath, createDirs = false } = {}) {
+export function resolveDir(
+  db: Db,
+  { targetDirId, targetDirPath, createDirs = false }: { targetDirId?: unknown; targetDirPath?: unknown; createDirs?: boolean } = {},
+): { id: string; path: string; depth: number } {
   if (targetDirId && String(targetDirId) !== "0") {
-    const row = db.prepare("SELECT id,kind,path,depth FROM resource WHERE id=? AND deleted_at IS NULL").get(String(targetDirId));
+    const row = db.prepare("SELECT id,kind,path,depth FROM resource WHERE id=? AND deleted_at IS NULL").get(String(targetDirId)) as ResourceRow | undefined;
     if (!row) throw domainError("target_dir_not_found", "目标目录不存在");
     if (row.kind !== "dir") throw domainError("not_a_dir", "目标不是目录");
     return { id: row.id, path: row.path, depth: Number(row.depth) };
@@ -127,12 +136,13 @@ export function resolveDir(db, { targetDirId, targetDirPath, createDirs = false 
     const clean = cleanName(segment, "dir");
     const row = db
       .prepare("SELECT id,path,depth FROM resource WHERE parent_id=? AND name_key=? AND kind='dir' AND deleted_at IS NULL")
-      .get(parentId, clean.nameKey);
+      .get(parentId, clean.nameKey) as ResourceRow | undefined;
     if (!row) {
       if (!createDirs) throw domainError("target_dir_not_found", "目标目录不存在：" + text);
       const ts = now();
       const id = insertDir(db, parentId, clean.name, ts);
-      const created = db.prepare("SELECT id,path,depth FROM resource WHERE id=?").get(id);
+      const created = db.prepare("SELECT id,path,depth FROM resource WHERE id=?").get(id) as ResourceRow | undefined;
+      if (!created) throw domainError("storage_error", "新建目录后未能读回");
       parentId = created.id;
       path = created.path;
       depth = Number(created.depth);
@@ -146,12 +156,12 @@ export function resolveDir(db, { targetDirId, targetDirPath, createDirs = false 
 }
 
 /** 沿 parent_id 拼出展示路径（最多 8 跳）。 */
-export function displayPath(db, id) {
+export function displayPath(db: Db, id: unknown): string {
   if (!id || id === "0") return "/";
   const names = [];
   let cursor = String(id);
   for (let guard = 0; guard < 12 && cursor && cursor !== "0"; guard += 1) {
-    const row = db.prepare("SELECT id,parent_id,name FROM resource WHERE id=?").get(cursor);
+    const row = db.prepare("SELECT id,parent_id,name FROM resource WHERE id=?").get(cursor) as ResourceRow | undefined;
     if (!row) break;
     names.unshift(row.name);
     cursor = String(row.parent_id || "0");
@@ -160,21 +170,21 @@ export function displayPath(db, id) {
 }
 
 /** 重排同一父下的 sort 为 0..n-1（增删移动后调用，不留空洞）。 */
-export function resequence(db, parentId) {
-  const rows = db.prepare("SELECT id FROM resource WHERE parent_id=? AND deleted_at IS NULL ORDER BY sort, id").all(String(parentId || "0"));
+export function resequence(db: Db, parentId: unknown): void {
+  const rows = db.prepare("SELECT id FROM resource WHERE parent_id=? AND deleted_at IS NULL ORDER BY sort, id").all(String(parentId || "0")) as Array<{ id: string }>;
   const stmt = db.prepare("UPDATE resource SET sort=? WHERE id=?");
   rows.forEach((row, index) => stmt.run(index, row.id));
 }
 
 /** 目录树里挂到某个父下：导入目录时用，缺的目录才建。 */
-export function ensureDirPath(db, parentId, segments) {
-  let current = parentId || "0";
+export function ensureDirPath(db: Db, parentId: unknown, segments: string[]): { id: string; created: number } {
+  let current = String(parentId || "0");
   let created = 0;
   for (const segment of segments) {
     const clean = cleanName(segment, "dir");
     const found = db
       .prepare("SELECT id FROM resource WHERE parent_id=? AND name_key=? AND kind='dir' AND deleted_at IS NULL")
-      .get(current, clean.nameKey);
+      .get(current, clean.nameKey) as { id: string } | undefined;
     if (found) {
       current = found.id;
       continue;
@@ -186,6 +196,6 @@ export function ensureDirPath(db, parentId, segments) {
 }
 
 /** 批量建目录放在一个事务里，失败整体回滚。 */
-export function ensureDirsTx(db, parentId, segments) {
+export function ensureDirsTx(db: Db, parentId: unknown, segments: string[]): { id: string; created: number } {
   return tx(db, () => ensureDirPath(db, parentId, segments));
 }

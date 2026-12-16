@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * 资源树的增删改移。
  *
@@ -8,27 +7,45 @@
 import { now, tx } from "../db.js";
 import { cleanName, displayPath, domainError, insertDir, placement, resequence, siblingExists } from "./names.js";
 import { liveRefs } from "./store.js";
+import type { DatabaseSync } from "node:sqlite";
 
-export function getRow(db, id, { includeDeleted = false } = {}) {
-  const row = db.prepare("SELECT * FROM resource WHERE id=?").get(String(id));
+type Db = Pick<DatabaseSync, "prepare" | "exec">;
+type Api = { db: Db };
+type IdInput = string | string[] | null | undefined;
+type ResourceRow = {
+  id: string;
+  kind: "file" | "dir";
+  name: string;
+  name_key: string;
+  parent_id: string;
+  path: string;
+  depth: number;
+  size?: number | null;
+  deleted_at?: number | null;
+  deleted_root_id?: string | null;
+  sort?: number;
+};
+
+export function getRow(db: Db, id: unknown, { includeDeleted = false }: { includeDeleted?: boolean } = {}): ResourceRow {
+  const row = db.prepare("SELECT * FROM resource WHERE id=?").get(String(id)) as ResourceRow | undefined;
   if (!row) throw domainError("not_found", "资源不存在");
   if (!includeDeleted && row.deleted_at) throw domainError("not_found", "资源已在回收站");
   return row;
 }
 
-export function childrenOf(db, parentId, { includeDeleted = false } = {}) {
+export function childrenOf(db: Db, parentId: unknown, { includeDeleted = false }: { includeDeleted?: boolean } = {}): ResourceRow[] {
   const where = includeDeleted ? "" : " AND deleted_at IS NULL";
   return db
     .prepare("SELECT * FROM resource WHERE parent_id=?" + where + " ORDER BY kind='dir' DESC, sort, id")
-    .all(String(parentId || "0"));
+    .all(String(parentId || "0")) as ResourceRow[];
 }
 
 /** 整棵子树（含自己）：path 前缀必须带尾斜杠，避免 a 前缀误中 ab。 */
-export function subtreeOf(db, row) {
-  return db.prepare("SELECT * FROM resource WHERE id=? OR path LIKE ? ORDER BY depth, sort, id").all(row.id, row.path + "%");
+export function subtreeOf(db: Db, row: Pick<ResourceRow, "id" | "path">): ResourceRow[] {
+  return db.prepare("SELECT * FROM resource WHERE id=? OR path LIKE ? ORDER BY depth, sort, id").all(row.id, row.path + "%") as ResourceRow[];
 }
 
-export function mkdir(api, { parentId, parentPath, name }) {
+export function mkdir(api: Api, { parentId, parentPath, name }: { parentId?: string; parentPath?: string; name: string }) {
   const db = api.db;
   return tx(db, () => {
     let pid = "0";
@@ -44,21 +61,21 @@ export function mkdir(api, { parentId, parentPath, name }) {
   });
 }
 
-function resolveDirId(db, pathText) {
+function resolveDirId(db: Db, pathText: unknown): string {
   const segments = String(pathText || "").split("/").filter(Boolean);
   let parent = "0";
   for (const segment of segments) {
     const clean = cleanName(segment, "dir");
     const row = db
       .prepare("SELECT id FROM resource WHERE parent_id=? AND name_key=? AND kind='dir' AND deleted_at IS NULL")
-      .get(parent, clean.nameKey);
+      .get(parent, clean.nameKey) as { id: string } | undefined;
     if (!row) throw domainError("target_dir_not_found", "目录不存在：" + pathText);
     parent = row.id;
   }
   return parent;
 }
 
-export function rename(api, { id, name }) {
+export function rename(api: Api, { id, name }: { id: string; name: string }) {
   const db = api.db;
   return tx(db, () => {
     const row = getRow(db, id);
@@ -84,7 +101,7 @@ export function rename(api, { id, name }) {
  * - 子树每行换 path 前缀、depth += delta，根行改 parent_id；
  * - 一个事务完成，再重排新旧父的 sort。
  */
-export function move(api, { ids, targetDirId, targetDirPath }) {
+export function move(api: Api, { ids, targetDirId, targetDirPath }: { ids: IdInput; targetDirId?: string; targetDirPath?: string }) {
   const db = api.db;
   const list = (Array.isArray(ids) ? ids : [ids]).map(String).filter(Boolean);
   if (!list.length) throw domainError("bad_request", "ids 不能为空");
@@ -95,7 +112,7 @@ export function move(api, { ids, targetDirId, targetDirPath }) {
     if (targetRow.kind !== "dir") throw domainError("not_a_dir", "目标不是目录");
     if (target !== "0" && targetRow.depth + 1 > 8) throw domainError("too_deep", "移动后超过 8 层");
     const ts = now();
-    const oldParents = new Set();
+    const oldParents = new Set<string>();
     for (const id of list) {
       const source = getRow(db, id);
       if (source.id === targetRow.id) throw domainError("cycle", "不能把目录移动到它自己里面");
@@ -111,13 +128,13 @@ export function move(api, { ids, targetDirId, targetDirPath }) {
         ts,
         source.id,
       );
-      const children = db.prepare("SELECT id,path FROM resource WHERE path LIKE ? AND id<>?").all(source.path + "%", source.id);
+      const children = db.prepare("SELECT id,path FROM resource WHERE path LIKE ? AND id<>?").all(source.path + "%", source.id) as Array<{ id: string; path: string }>;
       const stmt = db.prepare("UPDATE resource SET path=?,depth=depth+?,updated_at=?,rev=rev+1 WHERE id=?");
       for (const child of children) {
         stmt.run(newPath + String(child.path).slice(source.path.length), delta, ts, child.id);
       }
       // 目标目录里的顺序接在末尾。
-      const last = db.prepare("SELECT COALESCE(MAX(sort),-1)+1 AS n FROM resource WHERE parent_id=? AND deleted_at IS NULL AND id<>?").get(targetRow.id, source.id);
+      const last = db.prepare("SELECT COALESCE(MAX(sort),-1)+1 AS n FROM resource WHERE parent_id=? AND deleted_at IS NULL AND id<>?").get(targetRow.id, source.id) as { n: number };
       db.prepare("UPDATE resource SET sort=? WHERE id=?").run(Number(last.n), source.id);
     }
     resequence(db, targetRow.id);
@@ -127,7 +144,7 @@ export function move(api, { ids, targetDirId, targetDirPath }) {
 }
 
 /** 递归删除：整棵子树打同一个 deleted_root_id，恢复按批还原。 */
-export function remove(api, { ids, recursive = false }) {
+export function remove(api: Api, { ids, recursive = false }: { ids: IdInput; recursive?: boolean }) {
   const db = api.db;
   const list = (Array.isArray(ids) ? ids : [ids]).map(String).filter(Boolean);
   return tx(db, () => {
@@ -150,19 +167,19 @@ export function remove(api, { ids, recursive = false }) {
 }
 
 /** 按批恢复：之前被单独删过的子节点（批号是它自己）不会跟着回来。 */
-export function restore(api, { ids }) {
+export function restore(api: Api, { ids }: { ids: IdInput }) {
   const db = api.db;
   const list = (Array.isArray(ids) ? ids : [ids]).map(String).filter(Boolean);
   return tx(db, () => {
     const ts = now();
     let count = 0;
     for (const id of list) {
-      const row = db.prepare("SELECT * FROM resource WHERE id=?").get(String(id));
+      const row = db.prepare("SELECT * FROM resource WHERE id=?").get(String(id)) as ResourceRow | undefined;
       if (!row || !row.deleted_at) continue;
       const batchId = row.deleted_root_id || row.id;
-      const batch = db.prepare("SELECT * FROM resource WHERE deleted_root_id=? AND deleted_at IS NOT NULL ORDER BY depth, id").all(batchId);
+      const batch = db.prepare("SELECT * FROM resource WHERE deleted_root_id=? AND deleted_at IS NOT NULL ORDER BY depth, id").all(batchId) as ResourceRow[];
       let parentId = row.parent_id;
-      const parent = db.prepare("SELECT id,kind,path,depth FROM resource WHERE id=? AND deleted_at IS NULL AND kind='dir'").get(parentId);
+      const parent = db.prepare("SELECT id,kind,path,depth FROM resource WHERE id=? AND deleted_at IS NULL AND kind='dir'").get(parentId) as ResourceRow | undefined;
       if (!parent) parentId = "0";
       const base = parent ? parent.path : "/";
       const baseDepth = parent ? Number(parent.depth) : -1;
@@ -187,13 +204,13 @@ export function restore(api, { ids }) {
 }
 
 /** 永久删除行；对象与 blob 行由 GC 按引用回收。 */
-export function purge(api, { ids, recursive = false }) {
+export function purge(api: Api, { ids, recursive = false }: { ids: IdInput; recursive?: boolean }) {
   const db = api.db;
   const list = (Array.isArray(ids) ? ids : [ids]).map(String).filter(Boolean);
   return tx(db, () => {
     let count = 0;
     for (const id of list) {
-      const row = db.prepare("SELECT * FROM resource WHERE id=?").get(String(id));
+      const row = db.prepare("SELECT * FROM resource WHERE id=?").get(String(id)) as ResourceRow | undefined;
       if (!row) continue;
       const subtree = subtreeOf(db, row);
       if (row.kind === "dir" && subtree.length > 1 && !recursive) throw domainError("not_empty", "目录里还有内容，需要递归删除");
@@ -208,14 +225,14 @@ export function purge(api, { ids, recursive = false }) {
 }
 
 /** 回收站列表：按批次（deleted_root_id）聚合，给出根节点与数量。 */
-export function trashBatches(db) {
+export function trashBatches(db: Db) {
   const rows = db
     .prepare(
       "SELECT deleted_root_id AS batch, COUNT(*) AS n, SUM(COALESCE(size,0)) AS bytes, MAX(deleted_at) AS at FROM resource WHERE deleted_at IS NOT NULL GROUP BY deleted_root_id ORDER BY at DESC",
     )
-    .all();
+    .all() as Array<{ batch: string; n: number; bytes: number; at: number }>;
   return rows.map((row) => {
-    const head = db.prepare("SELECT id,name,kind,parent_id FROM resource WHERE id=?").get(row.batch);
+    const head = db.prepare("SELECT id,name,kind,parent_id FROM resource WHERE id=?").get(row.batch) as ResourceRow | undefined;
     return {
       batch: row.batch,
       name: head ? head.name : "(已清理)",
@@ -229,18 +246,18 @@ export function trashBatches(db) {
 }
 
 /** 目录详情里的「N 项 · 总大小」。 */
-export function dirSummary(db, id) {
-  const row = db.prepare("SELECT COUNT(*) n, COALESCE(SUM(size),0) bytes FROM resource WHERE parent_id=? AND deleted_at IS NULL").get(String(id));
+export function dirSummary(db: Db, id: unknown): { count: number; bytes: number } {
+  const row = db.prepare("SELECT COUNT(*) n, COALESCE(SUM(size),0) bytes FROM resource WHERE parent_id=? AND deleted_at IS NULL").get(String(id)) as { n: number; bytes: number };
   return { count: Number(row.n), bytes: Number(row.bytes) };
 }
 
 /** 删除/清空后，把本机无引用的 blob 行标出来，交给 GC。 */
-export function unreferencedBlobs(db) {
+export function unreferencedBlobs(db: Db): Array<{ sha256: string; size: number }> {
   return db
     .prepare(
       "SELECT b.sha256,b.size FROM resource_blob b WHERE NOT EXISTS (SELECT 1 FROM resource r WHERE r.sha256=b.sha256 AND r.kind='file' AND (r.deleted_at IS NULL OR r.deleted_at > ?))",
     )
-    .all(0);
+    .all(0) as Array<{ sha256: string; size: number }>;
 }
 
 export { displayPath, liveRefs, placement };
