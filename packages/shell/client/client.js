@@ -2695,7 +2695,14 @@ var require_state_panel = __commonJS({
       // 离线/锁定：标题带一个状态点，和顶栏状态点的语义对齐。
       ".wbstate[data-kind=offline] .wbstate-title,.wbstate[data-kind=locked] .wbstate-title{display:inline-flex;align-items:center;gap:6px}",
       ".wbstate-dot{width:8px;height:8px;border-radius:50%;background:var(--wb-warn)}",
-      ".wbstate[data-kind=locked] .wbstate-dot{background:var(--wb-muted)}"
+      ".wbstate[data-kind=locked] .wbstate-dot{background:var(--wb-muted)}",
+      // 列表内空态：虚线卡片 + 更轻的字重，和周围卡片同宽，不把整屏顶成一大块空白。
+      ".wbstate-inline{padding:18px 14px;gap:4px;border:1px dashed var(--wb-line);border-radius:10px;background:color-mix(in oklab,var(--wb-card) 55%,transparent)}",
+      ".wbstate-inline .wbstate-title{font-size:12.5px;font-weight:500;color:var(--wb-muted)}",
+      ".wbstate-inline .wbstate-desc{max-width:none;font-size:12px}",
+      ".wbstate-inline .wbstate-acts{margin-top:2px}",
+      // 图标由调用方给节点（lucide 各插件自己 require），共享件只负责尺寸与颜色。
+      ".wbstate-icon{display:inline-flex;align-items:center;justify-content:center;color:var(--wb-muted);margin-bottom:2px}"
     ].join("\n");
     var TEXT = {
       empty: { title: { zh: "还没有内容", en: "Nothing here" }, desc: { zh: "", en: "" }, action: { zh: "新建", en: "Create" } },
@@ -2722,21 +2729,28 @@ var require_state_panel = __commonJS({
       var h2 = props.h;
       var kind = KINDS[props.kind] ? props.kind : "empty";
       var lang = props.lang === "en" ? "en" : "zh";
+      var inline = props.inline === true || props.inline === "1";
+      var baseClass = "wbstate" + (inline ? " wbstate-inline" : "") + (props.className ? " " + props.className : "");
       var pack = TEXT[kind];
       var title = props.title !== void 0 && props.title !== null ? props.title : pack.title[lang];
       var description = props.description !== void 0 && props.description !== null ? props.description : pack.desc[lang];
       if (kind === "skeleton") {
         var Skeleton = skeletonFor(props.prefix);
         return h2("div", {
-          className: "wbstate" + (props.className ? " " + props.className : ""),
+          className: baseClass,
           "data-kind": "skeleton",
+          "data-inline": inline ? "1" : "0",
           role: "status",
           "aria-busy": true,
           "aria-label": props.label || title
         }, h2(Skeleton, { lang, label: props.label || title }));
       }
       var actions = [];
-      if (kind === "error" || kind === "offline") {
+      var given = Array.isArray(props.actions) ? props.actions : props.actions ? [props.actions] : [];
+      given = given.filter(Boolean);
+      if (given.length) {
+        actions = given;
+      } else if (kind === "error" || kind === "offline") {
         var retry = props.onRetry || props.onAction;
         if (typeof retry === "function") {
           actions.push(h2("button", {
@@ -2747,8 +2761,7 @@ var require_state_panel = __commonJS({
             onClick: retry
           }, props.retryLabel || pack.action[lang]));
         }
-      }
-      if (!actions.length) {
+      } else {
         if (props.action) actions.push(props.action);
         else if (typeof props.onAction === "function") {
           actions.push(h2("button", {
@@ -2761,10 +2774,12 @@ var require_state_panel = __commonJS({
         }
       }
       return h2("div", {
-        className: "wbstate" + (props.className ? " " + props.className : ""),
+        className: baseClass,
         "data-kind": kind,
+        "data-inline": inline ? "1" : "0",
         role: kind === "error" ? "alert" : "status"
       }, [
+        props.icon ? h2("div", { className: "wbstate-icon", key: "icon", "aria-hidden": "true" }, props.icon) : null,
         h2(
           "div",
           { className: "wbstate-title", key: "title" },
@@ -3084,7 +3099,7 @@ var require_client_base_styles = __commonJS({
         s + "-table tbody tr{transition:background .14s ease}",
         s + "-table tbody tr:hover{background:color-mix(in oklab,var(--wb-accent) 6%,transparent)}",
         s + "-list-row:hover," + s + "-row-item:hover{background:color-mix(in oklab,var(--wb-accent) 7%,transparent)}",
-        s + "-list-row:focus-visible," + s + "-row-item:focus-visible," + s + "-item:focus-visible," + s + "-btn:focus-visible," + s + "-icon-btn:focus-visible," + s + "-tab:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+        s + "-list-row:focus-visible," + s + "-row-item:focus-visible," + s + "-item:focus-visible," + s + "-btn:focus-visible," + s + "-icon-btn:focus-visible," + s + "-icon-only:focus-visible," + s + "-tab:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
         s + "-input:focus-visible," + s + "-select:focus-visible," + s + "-textarea:focus-visible," + s + "-field input:focus-visible," + s + "-field select:focus-visible," + s + "-field textarea:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px;box-shadow:0 0 0 3px color-mix(in oklab,var(--wb-accent) 18%,transparent)}"
       ];
     }
@@ -6870,6 +6885,79 @@ var require_envelope = __commonJS({
   }
 });
 
+// packages/addons/lib/button.cjs
+var require_button = __commonJS({
+  "packages/addons/lib/button.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var defaultH = React.createElement;
+    var ce = React.createElement;
+    var SIZE_NAMES = { xs: true, sm: true, md: true, lg: true };
+    module2.exports = function createButton(options) {
+      var opts = options || {};
+      var prefix = String(opts.prefix || "wb");
+      var Icon2 = opts.Icon;
+      function Button(props) {
+        var h2 = props.h || defaultH;
+        var Icon3 = props.Icon || opts.Icon;
+        var attrs = Object.assign({}, props, { type: props.type || "button" });
+        var iconOnly = !!props.iconOnly;
+        var classes = [prefix + "-btn"];
+        if (props.kind) classes.push(props.kind);
+        if (props.className) classes.push(props.className);
+        if (props.size && SIZE_NAMES[props.size]) classes.push(prefix + "-btn-" + props.size);
+        var hasIcon = !!(props.icon && Icon3);
+        if (hasIcon && !iconOnly) classes.push(prefix + "-icon-text");
+        if (iconOnly) classes.push(prefix + "-icon-only");
+        attrs.className = classes.filter(Boolean).join(" ");
+        delete attrs.icon;
+        delete attrs.iconOnly;
+        delete attrs.kind;
+        delete attrs.size;
+        delete attrs.h;
+        delete attrs.Icon;
+        var text = typeof props.children === "string" || typeof props.children === "number" ? String(props.children) : void 0;
+        var label = props["aria-label"] || props.title || text;
+        if (iconOnly) {
+          attrs["aria-label"] = label;
+          attrs.title = props.title || label;
+        } else if (hasIcon && text && !props["aria-label"]) {
+          attrs["aria-label"] = text;
+        }
+        if (hasIcon) {
+          var iconNode = ce(Icon3, { key: "icon", name: props.icon });
+          attrs.children = iconOnly ? iconNode : [
+            iconNode,
+            ce("span", { key: "label", className: prefix + "-btn-label" }, props.children)
+          ];
+        } else {
+          attrs.children = props.children;
+        }
+        return h2("button", attrs);
+      }
+      return Button;
+    };
+    module2.exports.styles = function buttonStyles(prefix) {
+      var p = "." + String(prefix || "wb");
+      return [
+        // 只有图标的按钮：外观保持「无边框图标热区」，命中区由 --wb-btn-icon 决定（粗指针设备上
+        // density-tokens.cjs 会把按钮整体抬到 32px，这一条不用各插件再写一遍）。
+        p + "-icon-only{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--wb-btn-icon,32px);height:var(--wb-btn-icon,32px);min-width:var(--wb-btn-icon,32px);min-height:var(--wb-btn-icon,32px);padding:0;border:1px solid transparent;border-radius:8px;background:transparent;color:inherit;cursor:pointer}",
+        p + "-icon-only:hover:not(:disabled){background:color-mix(in oklab,var(--wb-accent) 10%,transparent);border-color:color-mix(in oklab,var(--wb-accent) 30%,var(--wb-border))}",
+        p + "-icon-only:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+        p + "-icon-only:disabled{opacity:.45;cursor:not-allowed}",
+        // 窄档把「图标 + 文字」收成纯图标的那两条规则已经在 client-base-styles.cjs 里，这里不再重复声明，
+        // 否则两边都注入时只能靠注入顺序决定胜负。
+        // 尺寸档：只改高度/内边距/字号，不动结构；对应 client-base-styles.cjs 里 -btn 的默认 md。
+        p + "-btn-xs{min-height:var(--wb-ctl-h-xs,22px);padding:0 var(--wb-ctl-px-xs,6px);font-size:var(--wb-ctl-font-sm,11px)}",
+        p + "-btn-sm{min-height:var(--wb-btn-row,26px);padding:0 var(--wb-ctl-px-sm,10px);font-size:var(--wb-ctl-font-sm,11px)}",
+        p + "-btn-md{min-height:var(--wb-btn-toolbar,32px);padding:0 var(--wb-ctl-px-md,14px);font-size:var(--wb-ctl-font-md,12px)}",
+        p + "-btn-lg{min-height:var(--wb-btn-primary,40px);padding:0 var(--wb-ctl-px-lg,18px);font-size:var(--wb-ctl-font-lg,13px)}"
+      ];
+    };
+  }
+});
+
 // packages/addons/lib/icon-toggle.cjs
 var require_icon_toggle = __commonJS({
   "packages/addons/lib/icon-toggle.cjs"(exports2, module2) {
@@ -6928,6 +7016,8 @@ var require_client_common = __commonJS({
       var unwrap = envelope.unwrap;
       var errText = envelope.errText;
       var call = envelope.call;
+      var createButton = require_button();
+      var SharedButton = createButton({ prefix: p });
       function fmtTime(ts, lang) {
         if (!ts) return "—";
         try {
@@ -6937,16 +7027,7 @@ var require_client_common = __commonJS({
         }
       }
       function Btn(props) {
-        var h2 = props.h;
-        return h2("button", {
-          type: props.type || "button",
-          className: p + "-btn" + (props.kind ? " " + props.kind : "") + (props.className ? " " + props.className : ""),
-          disabled: props.disabled,
-          onClick: props.onClick,
-          title: props.title,
-          "aria-label": props["aria-label"],
-          children: props.children
-        });
+        return SharedButton(Object.assign({}, props, { h: props.h || require("react").createElement }));
       }
       function Field(props) {
         var h2 = props.h;
@@ -7902,42 +7983,6 @@ var require_slot_registry = __commonJS({
           return get(slotId).length;
         }
       };
-    };
-  }
-});
-
-// packages/addons/lib/button.cjs
-var require_button = __commonJS({
-  "packages/addons/lib/button.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var h2 = React.createElement;
-    module2.exports = function createButton(options) {
-      var opts = options || {};
-      var prefix = opts.prefix;
-      var Icon2 = opts.Icon;
-      function Button(props) {
-        var attrs = Object.assign({}, props, { type: props.type || "button" });
-        var classes = [prefix + "-btn"];
-        if (props.kind) classes.push(props.kind);
-        if (props.className) classes.push(props.className);
-        if (props.icon) classes.push(props.iconOnly ? prefix + "-icon-only" : prefix + "-icon-text");
-        attrs.className = classes.filter(Boolean).join(" ");
-        delete attrs.icon;
-        delete attrs.iconOnly;
-        delete attrs.kind;
-        if (props.icon) {
-          attrs["aria-label"] = props["aria-label"] || (typeof props.children === "string" ? props.children : void 0);
-          attrs.title = props.title || attrs["aria-label"];
-        }
-        return h2(
-          "button",
-          attrs,
-          props.icon ? h2(Icon2, { name: props.icon }) : null,
-          props.iconOnly ? null : props.icon ? h2("span", { className: prefix + "-btn-label" }, props.children) : props.children
-        );
-      }
-      return Button;
     };
   }
 });
@@ -13707,6 +13752,139 @@ var require_tag_filter = __commonJS({
   }
 });
 
+// packages/addons/lib/toast.cjs
+var require_toast = __commonJS({
+  "packages/addons/lib/toast.cjs"(exports2, module2) {
+    "use strict";
+    var React = require("react");
+    var h2 = React.createElement;
+    var injectStyles = require_inject_styles();
+    var DEFAULT_DURATION = 3e3;
+    var MIN_DURATION = 800;
+    var STYLES = [
+      // 只做一件事：把一条短消息浮在底部安全区上方，不拦截任何点击。
+      ".wbtoast{position:fixed;left:50%;bottom:calc(24px + var(--wb-safe-bottom,0px) + var(--wb-kb,0px));z-index:1200;transform:translateX(-50%);max-width:min(420px,86vw);padding:8px 14px;border:1px solid var(--wb-border);border-radius:999px;background:var(--wb-card);color:var(--wb-text);box-shadow:0 8px 24px color-mix(in oklab,var(--wb-text) 16%,transparent);font-size:12.5px;line-height:1.5;text-align:center;overflow-wrap:anywhere;pointer-events:none}",
+      ".wbtoast[data-kind=ok]{border-color:var(--wb-ok);color:var(--wb-ok)}",
+      ".wbtoast[data-kind=warn]{border-color:var(--wb-warn);color:var(--wb-warn)}",
+      ".wbtoast[data-kind=danger]{border-color:var(--wb-danger);color:var(--wb-danger)}",
+      // 亮色/深色都只靠令牌：背景卡面 + 边框强调色，真实对比度由主题保证。
+      "@media (prefers-reduced-motion:no-preference){.wbtoast{animation:wbtoast-in .16s ease-out}}",
+      "@keyframes wbtoast-in{from{opacity:0;transform:translate(-50%,4px)}to{opacity:1;transform:translate(-50%,0)}}"
+    ].join("\n");
+    var ALIASES = {
+      default: "info",
+      err: "danger",
+      error: "danger",
+      success: "ok",
+      warning: "warn"
+    };
+    var KINDS = { info: true, ok: true, warn: true, danger: true };
+    function normalizeKind(kind) {
+      var name = String(kind || "").toLowerCase();
+      if (ALIASES[name]) name = ALIASES[name];
+      return KINDS[name] ? name : "info";
+    }
+    var listeners2 = [];
+    var current = null;
+    var timer = null;
+    var seq = 0;
+    function emit() {
+      var snapshot = current;
+      listeners2.slice().forEach(function(fn) {
+        fn(snapshot);
+      });
+    }
+    function durationOf(options) {
+      var raw = typeof options === "number" ? options : options && options.duration;
+      var ms = Number(raw);
+      return ms >= MIN_DURATION ? ms : DEFAULT_DURATION;
+    }
+    function showToast(text, kind, options) {
+      var message = text === void 0 || text === null ? "" : String(text);
+      if (!message) {
+        clearToast();
+        return null;
+      }
+      if (options === void 0 && kind && typeof kind === "object") {
+        options = kind;
+        kind = options.kind;
+      }
+      current = { text: message, kind: normalizeKind(kind), id: ++seq };
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(function() {
+        timer = null;
+        current = null;
+        emit();
+      }, durationOf(options));
+      emit();
+      return current;
+    }
+    function clearToast() {
+      if (timer) clearTimeout(timer);
+      timer = null;
+      if (!current) return;
+      current = null;
+      emit();
+    }
+    function getToast() {
+      return current;
+    }
+    function subscribe(fn) {
+      if (typeof fn !== "function") return function() {
+      };
+      listeners2.push(fn);
+      return function() {
+        var at = listeners2.indexOf(fn);
+        if (at >= 0) listeners2.splice(at, 1);
+      };
+    }
+    function useToast() {
+      var pair = React.useState(getToast());
+      var toast = pair[0];
+      var setToast = pair[1];
+      React.useEffect(function() {
+        return subscribe(setToast);
+      }, []);
+      return { toast, showToast, clearToast };
+    }
+    var mounted = 0;
+    function Toast(props) {
+      var box = useToast();
+      var toast = props.toast !== void 0 ? props.toast : box.toast;
+      React.useEffect(function() {
+        injectStyles({ id: "wb-shared-toast-css", css: STYLES });
+        mounted += 1;
+        return function() {
+          mounted -= 1;
+          if (!mounted) clearToast();
+        };
+      }, []);
+      var text = toast && toast.text;
+      if (!text) return null;
+      return h2("div", {
+        className: "wbtoast" + (props.className ? " " + props.className : ""),
+        "data-kind": normalizeKind(toast.kind),
+        role: "status",
+        "aria-live": "polite",
+        style: props.bottom ? { bottom: props.bottom } : void 0
+      }, text);
+    }
+    module2.exports = {
+      DEFAULT_DURATION,
+      MIN_DURATION,
+      KINDS,
+      styles: STYLES,
+      normalizeKind,
+      showToast,
+      clearToast,
+      getToast,
+      subscribe,
+      useToast,
+      Toast
+    };
+  }
+});
+
 // packages/addons/lib/vault-lock.cjs
 var require_vault_lock = __commonJS({
   "packages/addons/lib/vault-lock.cjs"(exports2, module2) {
@@ -13859,10 +14037,11 @@ var require_shared_runtime = __commonJS({
       "sticky-bar": require_sticky_bar(),
       "switch": require_switch(),
       "tag-filter": require_tag_filter(),
+      "toast": require_toast(),
       "vault-lock": require_vault_lock(),
       "visual-tokens": require_visual_tokens()
     };
-    var VERSION = 5;
+    var VERSION = 6;
     function install() {
       var modules = {};
       Object.keys(MODULES).forEach(function(name) {
@@ -17009,7 +17188,6 @@ var require_data_style = __commonJS({
         "." + P + "-skwrap{display:flex;flex-direction:column;gap:1px;padding:2px}",
         "." + P + "-sk{height:26px;border-radius:4px;background:var(--dsw-alias-bg-skeleton,color-mix(in oklab,currentColor 6%,transparent));animation:" + PREFIX + "-data-pulse 1.4s ease-in-out infinite}",
         "@keyframes " + PREFIX + "-data-pulse{0%,100%{opacity:.6}50%{opacity:1}}",
-        "." + P + "-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:40;background:var(--dsw-alias-bg-layer-1,var(--cfg-surface));border:1px solid var(--cfg-line);border-radius:999px;padding:7px 14px;font-size:12px;color:var(--dsw-alias-label-primary,inherit);box-shadow:0 6px 24px color-mix(in oklab,currentColor 18%,transparent)}",
         "." + P + "-mask{position:fixed;inset:0;z-index:30;background:color-mix(in oklab,currentColor 26%,transparent)}",
         "." + P + "-drawer{position:fixed;top:0;right:0;bottom:0;z-index:31;width:min(520px,92vw);display:flex;flex-direction:column;gap:12px;background:var(--dsw-alias-bg-layer-1,var(--cfg-surface));border-left:1px solid var(--cfg-line);box-shadow:-8px 0 28px color-mix(in oklab,currentColor 16%,transparent);padding:18px 20px}",
         "." + P + "-drawer h3{margin:0;font-size:14px;font-weight:660;display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
@@ -17079,6 +17257,7 @@ var require_data_view = __commonJS({
     var SW = require_switch();
     var createPanels = require_data_panels();
     var DF = require_data_format();
+    var T = require_toast();
     var fmt = DF.fmt;
     var timeText = DF.timeText;
     var looksJson = DF.looksJson;
@@ -17142,11 +17321,8 @@ var require_data_view = __commonJS({
         var showSystemRaw = showSystemS[0], setShowSystem = showSystemS[1];
         var drawerS = React.useState(null);
         var drawer = drawerS[0], setDrawer = drawerS[1];
-        var toastS = React.useState("");
-        var toast = toastS[0], setToast = toastS[1];
         var filtersKey = JSON.stringify(filters);
         var reqRef = React.useRef(0);
-        var toastTimer = React.useRef(null);
         var refreshS = React.useState(0);
         function refresh() {
           loadTables();
@@ -17181,11 +17357,7 @@ var require_data_view = __commonJS({
         var includeDeleted = includeDeletedRaw === null ? cfg["data.includeDeleted"] === true : includeDeletedRaw;
         var showSystem = showSystemRaw === null ? cfg["data.showSystemColumns"] === true : showSystemRaw;
         function say(text) {
-          setToast(text);
-          if (toastTimer.current) clearTimeout(toastTimer.current);
-          toastTimer.current = setTimeout(function() {
-            setToast("");
-          }, 1600);
+          T.showToast(text);
         }
         function normalizeTableList(body) {
           if (Array.isArray(body.groups) && body.groups.length) {
@@ -17228,7 +17400,6 @@ var require_data_view = __commonJS({
           loadTables();
           return function() {
             indexReqRef.current++;
-            if (toastTimer.current) clearTimeout(toastTimer.current);
           };
         }, []);
         function selectTable(name) {
@@ -17802,7 +17973,7 @@ var require_data_view = __commonJS({
               )
             )
           ) : null,
-          toast ? h2("div", { className: P + "-toast", role: "status" }, toast) : null
+          h2(T.Toast, {})
         );
       }
       return { DataView, DOMAIN };
@@ -35477,7 +35648,6 @@ var require_action_schema_style = __commonJS({
         "." + P + "-params{min-width:0}",
         "." + P + "-empty{padding:24px;text-align:center;border:1px dashed var(--wb-border,#e3e5e9);border-radius:10px;color:var(--dsw-alias-label-tertiary,inherit)}",
         "." + P + "-error{padding:12px;border:1px solid var(--dsw-alias-state-error-primary,#d9534f);border-radius:10px;color:var(--dsw-alias-state-error-primary,#d9534f);display:flex;gap:10px;align-items:center;flex-wrap:wrap;overflow-wrap:anywhere}",
-        "." + P + "-toast{position:sticky;bottom:8px;align-self:flex-start;border-radius:999px;padding:3px 10px;background:var(--dsw-alias-bg-skeleton,#f2f3f5);font-size:11.5px;max-width:100%}",
         // 窄屏：五列参数表压成一列会丢失列名、且 table 布局按最小内容宽度撑破容器，
         // 这里整体改成块级网格：每行 = 名称 / 类型 / 必填 + 约束行 + 说明行，行间用细线分隔。
         ":where([data-wb-lt760]) ." + P + "-split{grid-template-columns:minmax(0,1fr)}:where([data-wb-lt760]) ." + P + "-domains{position:static;max-height:180px}:where([data-wb-lt760]) ." + P + "-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}:where([data-wb-lt760]) ." + P + "-search{grid-column:1/-1}:where([data-wb-lt760]) ." + P + "-toolbar>label{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:0}:where([data-wb-lt760]) ." + P + "-toolbar select{width:100%;min-width:0}:where([data-wb-lt760]) ." + P + "-cardhead{grid-template-columns:minmax(0,1fr);row-gap:6px}:where([data-wb-lt760]) ." + P + "-origins{justify-content:flex-start}:where([data-wb-lt760]) ." + P + "-table{display:block}:where([data-wb-lt760]) ." + P + "-table thead{display:none}:where([data-wb-lt760]) ." + P + "-table tbody{display:block}:where([data-wb-lt760]) ." + P + '-table tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"name type need" "extra extra extra" "desc desc desc";column-gap:8px;padding:9px 0;border-top:' + hairline + "}:where([data-wb-lt760]) ." + P + "-table tr:first-child{border-top:0;padding-top:2px}:where([data-wb-lt760]) ." + P + "-table tr:last-child{padding-bottom:2px}:where([data-wb-lt760]) ." + P + "-table td{display:block;border:0;padding:0;min-width:0}:where([data-wb-lt760]) ." + P + "-table td:empty{display:none}:where([data-wb-lt760]) ." + P + "-pname{grid-area:name;font-weight:640}:where([data-wb-lt760]) ." + P + "-ptype{grid-area:type;justify-self:start;align-self:center;color:var(--dsw-alias-label-tertiary,inherit)}:where([data-wb-lt760]) ." + P + "-pneed{grid-area:need;justify-self:end;align-self:center;font-size:11px;line-height:1.6;white-space:nowrap}:where([data-wb-lt760]) ." + P + "-pextra{grid-area:extra;margin-top:3px;color:var(--dsw-alias-label-secondary,inherit);line-height:1.55}:where([data-wb-lt760]) ." + P + "-pdesc{grid-area:desc;margin-top:3px;color:var(--dsw-alias-label-secondary,inherit);line-height:1.55}",
@@ -35516,6 +35686,7 @@ var require_action_schema_view = __commonJS({
     var paramRows = schemaParams.paramRows;
     var createDomainPicker = require_action_domain_picker();
     var h2 = React.createElement;
+    var T = require_toast();
     var COPY = {
       zh: {
         title: "Action",
@@ -35707,8 +35878,9 @@ var require_action_schema_view = __commonJS({
         var typePick = typeState[0], setTypePick = typeState[1];
         var originFilterState = React.useState("");
         var originPick = originFilterState[0], setOriginPick = originFilterState[1];
-        var toastState = React.useState("");
-        var toast = toastState[0], setToast = toastState[1];
+        function say(text, kind) {
+          T.showToast(text, kind);
+        }
         var savingState = React.useState("");
         var saving = savingState[0], setSaving = savingState[1];
         var foldsState = React.useState({});
@@ -35754,7 +35926,7 @@ var require_action_schema_view = __commonJS({
         }, [reload]);
         function copy(text) {
           var done = function() {
-            setToast(t.copied);
+            say(t.copied, "ok");
           };
           if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
             navigator.clipboard.writeText(text).then(done, function() {
@@ -35776,23 +35948,23 @@ var require_action_schema_view = __commonJS({
             return o !== origin;
           }) : current.concat([origin]);
           if (next.length === 0) {
-            setToast(t.originsEmpty);
+            say(t.originsEmpty, "warn");
             return;
           }
           next = ORIGINS.filter(function(o) {
             return next.indexOf(o) >= 0;
           });
           setSaving(name);
-          setToast("");
+          T.clearToast();
           var fail = function(e) {
             setSaving("");
-            setToast(t.originsFail + "：" + String(e && e.message || e || ""));
+            say(t.originsFail + "：" + String(e && e.message || e || ""), "danger");
           };
           var done = function(r) {
             setSaving("");
             var payload = r && typeof r === "object" && Object.prototype.hasOwnProperty.call(r, "result") ? r.result : r;
             if (r && r.ok === false) {
-              setToast(t.originsFail + "：" + String(r.error || r.text || ""));
+              say(t.originsFail + "：" + String(r.error || r.text || ""), "danger");
               return;
             }
             var value = payload && Array.isArray(payload.origins) ? payload.origins : next;
@@ -35806,7 +35978,7 @@ var require_action_schema_view = __commonJS({
                 })
               });
             });
-            setToast(t.originsToast);
+            say(t.originsToast, "ok");
           };
           if (!api || typeof api.call !== "function") {
             fail(new Error("no call api"));
@@ -36124,7 +36296,7 @@ var require_action_schema_view = __commonJS({
             hintline,
             toolbar,
             body,
-            toast ? h2("div", { className: P + "-toast", role: "status" }, toast) : null
+            h2(T.Toast, {})
           );
         }
         return h2(
@@ -36145,7 +36317,7 @@ var require_action_schema_view = __commonJS({
             }),
             h2("div", { className: P + "-main" }, toolbar, body)
           ) : body,
-          toast ? h2("div", { className: P + "-toast", role: "status" }, toast) : null
+          h2(T.Toast, {})
         );
       }
       return { ActionSchemaView, DOMAIN, typeLabel, paramRows };

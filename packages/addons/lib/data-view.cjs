@@ -11,6 +11,8 @@ var SW = require("./switch.cjs");
 var createPanels = require("./data-panels.cjs");
 // 纯格式化助手抽到 data-format.cjs：模板替换、时间、JSON 判定与详情抽屉文本。
 var DF = require("./data-format.cjs");
+// 轻提示统一走共享 toast：时长、语气与读屏播报不再由数据页单独决定。
+var T = require("./toast.cjs");
 var fmt = DF.fmt, timeText = DF.timeText, looksJson = DF.looksJson, rawText = DF.rawText, drawerText = DF.drawerText;
 module.exports = function createDataView(options) {
 var DOMAIN = options.domain;
@@ -72,11 +74,8 @@ function DataView(props) {
   var showSystemRaw = showSystemS[0], setShowSystem = showSystemS[1];
   var drawerS = React.useState(null);
   var drawer = drawerS[0], setDrawer = drawerS[1];
-  var toastS = React.useState("");
-  var toast = toastS[0], setToast = toastS[1];
   var filtersKey = JSON.stringify(filters);
   var reqRef = React.useRef(0);
-  var toastTimer = React.useRef(null);
   var refreshS = React.useState(0);
   function refresh() { loadTables(); refreshS[1](function (n) { return n + 1; }); }
 
@@ -118,9 +117,7 @@ function DataView(props) {
   var showSystem = showSystemRaw === null ? cfg["data.showSystemColumns"] === true : showSystemRaw;
 
   function say(text) {
-    setToast(text);
-    if (toastTimer.current) clearTimeout(toastTimer.current);
-    toastTimer.current = setTimeout(function () { setToast(""); }, 1600);
+    T.showToast(text);
   }
 
   /**
@@ -166,7 +163,7 @@ function DataView(props) {
   React.useEffect(function () {
     injectCss();
     loadTables();
-    return function () { indexReqRef.current++; if (toastTimer.current) clearTimeout(toastTimer.current); };
+    return function () { indexReqRef.current++; };
   }, []);
 
   function selectTable(name) {
@@ -584,7 +581,7 @@ function DataView(props) {
         h("div", { className: P + "-drawerfoot" },
           h("button", { type: "button", className: P + "-btn", onClick: function () { copyCell(drawer.value); } }, t.copy),
           h("button", { type: "button", className: P + "-btn", onClick: function () { setDrawer(null); } }, t.close)))) : null,
-    toast ? h("div", { className: P + "-toast", role: "status" }, toast) : null);
+    h(T.Toast, {}));
 }
 
 return { DataView: DataView, DOMAIN: DOMAIN };

@@ -16,6 +16,12 @@ module.exports = function createCommon(prefix) {
   var errText = envelope.errText;
   var call = envelope.call;
 
+  // 按钮只有一份实现：这里不再拼类名，直接转调 lib/button.cjs 的工厂。
+  // Btn 的历史签名（props.h + kind + className + disabled + onClick + title + aria-label + children）
+  // 原样保留，所以两百多个调用点不用改；图标与尺寸档跟着共享件一起补齐。
+  var createButton = require("./button.cjs");
+  var SharedButton = createButton({ prefix: p });
+
   function fmtTime(ts, lang) {
     if (!ts) return "—";
     try {
@@ -26,22 +32,16 @@ module.exports = function createCommon(prefix) {
   }
 
   /*
-   * ⚠️ 这里的组件必须把子节点放进 props.children，不能用 h(type, props, child, ...) 的位置参数：
+   * ⚠️ 子节点必须走 props.children，不能用 h(type, props, child, ...) 的位置参数：
    * 调用方传进来的 h 可能是 react/jsx-runtime 的 jsx（自动 JSX 运行时），它的第三个参数是 key，
    * 位置参数会被当成 key 丢掉，按钮就渲染成空壳（宿主插件页踩过一次，按钮看得见但没文字没反应）。
-   * 放进 props.children 后，createElement 与 jsx 运行时的行为一致。
+   * 这条约束现在由 lib/button.cjs 统一遵守，Btn 只负责把 h 传下去。
+   *
+   * 额外能力：icon / iconOnly / size 与 lib/button.cjs 一致；图标组件按插件保留，
+   * 调用方要图标时自己把 Icon 传给 props.Icon。
    */
   function Btn(props) {
-    var h = props.h;
-    return h("button", {
-      type: props.type || "button",
-      className: p + "-btn" + (props.kind ? " " + props.kind : "") + (props.className ? " " + props.className : ""),
-      disabled: props.disabled,
-      onClick: props.onClick,
-      title: props.title,
-      "aria-label": props["aria-label"],
-      children: props.children,
-    });
+    return SharedButton(Object.assign({}, props, { h: props.h || require("react").createElement }));
   }
 
   function Field(props) {

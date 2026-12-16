@@ -100,7 +100,8 @@ function STATE_STYLES(p) {
     s + "-list-row:hover," + s + "-row-item:hover{background:color-mix(in oklab,var(--wb-accent) 7%,transparent)}",
     s + "-list-row:focus-visible," + s + "-row-item:focus-visible,"
       + s + "-item:focus-visible," + s + "-btn:focus-visible,"
-      + s + "-icon-btn:focus-visible," + s + "-tab:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
+      + s + "-icon-btn:focus-visible," + s + "-icon-only:focus-visible,"
+      + s + "-tab:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px}",
     s + "-input:focus-visible," + s + "-select:focus-visible," + s + "-textarea:focus-visible,"
       + s + "-field input:focus-visible," + s + "-field select:focus-visible,"
       + s + "-field textarea:focus-visible{outline:2px solid var(--wb-accent);outline-offset:1px;"

@@ -6,13 +6,19 @@
  * 错误色一不一致，用户就会觉得每个模块都是不同人做的。骨架一律走 skeleton.cjs，
  * 这里不再写第二份占位结构。
  *
- * 分工：列表内部的空/错误/骨架仍由 card-list.cjs 自己出（那是「列表里没有」），
- * 这里负责「整屏没有」——首次加载失败、整页为空、账号未登录、内容锁定。
+ * 分工：整屏没有内容（首次加载失败、整页为空、账号未登录、内容锁定）用默认变体；
+ * 列表内、卡片内、面板内的局部空态用 `inline` 变体——同样一套标题/说明/动作，
+ * 但改成虚线卡片、更轻的字重，不占整屏高度。
+ *
+ * 另注：`card-list.cjs` 仍自带一套列表空/错/骨架（那是列表容器自己的占位），
+ * 走它的页面（如邮件、消息）外观由它决定，本组件不接管。
  *
  * 用法：
  *   var SP = require("../../lib/state-panel.cjs");
  *   h(SP.StatePanel, { h: h, React: React, kind: "error", prefix: "wbt",
  *     onRetry: reload, description: "网络似乎断了，检查后重试。" })
+ *   h(SP.StatePanel, { h: h, kind: "empty", inline: true, icon: h(Icon, {...}),
+ *     title: "还没有记录", description: "新建一条试试。", actions: [按钮节点] })
  *   并把 SP.styles 追加进插件样式表。
  *
  * 文案口径（§6）：标题 ≤12 字、说明 ≤40 字、动作 ≤6 字；都可由调用方覆盖。
@@ -35,6 +41,13 @@ var STYLES = [
   ".wbstate[data-kind=offline] .wbstate-title,.wbstate[data-kind=locked] .wbstate-title{display:inline-flex;align-items:center;gap:6px}",
   ".wbstate-dot{width:8px;height:8px;border-radius:50%;background:var(--wb-warn)}",
   ".wbstate[data-kind=locked] .wbstate-dot{background:var(--wb-muted)}",
+  // 列表内空态：虚线卡片 + 更轻的字重，和周围卡片同宽，不把整屏顶成一大块空白。
+  ".wbstate-inline{padding:18px 14px;gap:4px;border:1px dashed var(--wb-line);border-radius:10px;background:color-mix(in oklab,var(--wb-card) 55%,transparent)}",
+  ".wbstate-inline .wbstate-title{font-size:12.5px;font-weight:500;color:var(--wb-muted)}",
+  ".wbstate-inline .wbstate-desc{max-width:none;font-size:12px}",
+  ".wbstate-inline .wbstate-acts{margin-top:2px}",
+  // 图标由调用方给节点（lucide 各插件自己 require），共享件只负责尺寸与颜色。
+  ".wbstate-icon{display:inline-flex;align-items:center;justify-content:center;color:var(--wb-muted);margin-bottom:2px}",
 ].join("\n");
 
 /** 内置文案：只覆盖最常见的四种，调用方永远可以整句覆盖。 */
@@ -65,6 +78,9 @@ function StatePanel(props) {
   var h = props.h;
   var kind = KINDS[props.kind] ? props.kind : "empty";
   var lang = props.lang === "en" ? "en" : "zh";
+  // 列表内空态：紧凑虚线卡片，不占整屏；调用方只多传一个 inline。
+  var inline = props.inline === true || props.inline === "1";
+  var baseClass = "wbstate" + (inline ? " wbstate-inline" : "") + (props.className ? " " + props.className : "");
   var pack = TEXT[kind];
   var title = props.title !== undefined && props.title !== null ? props.title : pack.title[lang];
   var description = props.description !== undefined && props.description !== null
@@ -74,17 +90,22 @@ function StatePanel(props) {
   if (kind === "skeleton") {
     var Skeleton = skeletonFor(props.prefix);
     return h("div", {
-      className: "wbstate" + (props.className ? " " + props.className : ""),
+      className: baseClass,
       "data-kind": "skeleton",
+      "data-inline": inline ? "1" : "0",
       role: "status",
       "aria-busy": true,
       "aria-label": props.label || title,
     }, h(Skeleton, { lang: lang, label: props.label || title }));
   }
 
-  // 一个动作：错误态的重试优先，其它态按 action → onAction 的顺序取。
+  // 调用方给了动作（可能是两个按钮）就整组接管，不再叠加内置的单动作。
   var actions = [];
-  if (kind === "error" || kind === "offline") {
+  var given = Array.isArray(props.actions) ? props.actions : (props.actions ? [props.actions] : []);
+  given = given.filter(Boolean);
+  if (given.length) {
+    actions = given;
+  } else if (kind === "error" || kind === "offline") {
     var retry = props.onRetry || props.onAction;
     if (typeof retry === "function") {
       actions.push(h("button", {
@@ -95,8 +116,7 @@ function StatePanel(props) {
         onClick: retry,
       }, props.retryLabel || pack.action[lang]));
     }
-  }
-  if (!actions.length) {
+  } else {
     if (props.action) actions.push(props.action);
     else if (typeof props.onAction === "function") {
       actions.push(h("button", {
@@ -110,10 +130,12 @@ function StatePanel(props) {
   }
 
   return h("div", {
-    className: "wbstate" + (props.className ? " " + props.className : ""),
+    className: baseClass,
     "data-kind": kind,
+    "data-inline": inline ? "1" : "0",
     role: kind === "error" ? "alert" : "status",
   }, [
+    props.icon ? h("div", { className: "wbstate-icon", key: "icon", "aria-hidden": "true" }, props.icon) : null,
     h("div", { className: "wbstate-title", key: "title" },
       kind === "offline" || kind === "locked"
         ? [h("span", { className: "wbstate-dot", key: "dot", "aria-hidden": "true" }), title]

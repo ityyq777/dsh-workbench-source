@@ -68,13 +68,14 @@ var MODULES = {
   "sticky-bar":                require("../../../addons/lib/sticky-bar.cjs"),
   "switch":                    require("../../../addons/lib/switch.cjs"),
   "tag-filter":                require("../../../addons/lib/tag-filter.cjs"),
+  "toast":                     require("../../../addons/lib/toast.cjs"),
   "vault-lock":                require("../../../addons/lib/vault-lock.cjs"),
   "visual-tokens":             require("../../../addons/lib/visual-tokens.cjs"),
 };
 
 // 表版本：以后某个共享模块改了导出形状（不是加字段，是换形状），就在这里 +1，
 // 老的插件产物拿到不匹配的版本时显式报错，而不是在某个视图里悄悄崩。
-var VERSION = 5;
+var VERSION = 6;
 
 function install() {
   var modules = {};

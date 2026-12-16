@@ -18,6 +18,7 @@ var paramRows = schemaParams.paramRows;
 var createDomainPicker = require("./action-domain-picker.cjs");
 var h = React.createElement;
 
+var T = require("./toast.cjs");
 var COPY = {
   zh: {
     title: "Action",
@@ -201,8 +202,8 @@ module.exports = function createActionSchemaView(options) {
     var typePick = typeState[0], setTypePick = typeState[1];
     var originFilterState = React.useState("");
     var originPick = originFilterState[0], setOriginPick = originFilterState[1];
-    var toastState = React.useState("");
-    var toast = toastState[0], setToast = toastState[1];
+    // 轻提示走共享 toast：复制/改来源这类结果不再各写一份定时清除。
+    function say(text, kind) { T.showToast(text, kind); }
     var savingState = React.useState("");
     var saving = savingState[0], setSaving = savingState[1];
     // 参数折叠面板：action 名 → 是否展开（只记用户手动点过的，未点过的按筛选状态取默认）。
@@ -250,7 +251,7 @@ module.exports = function createActionSchemaView(options) {
     }, [reload]);
 
     function copy(text) {
-      var done = function () { setToast(t.copied); };
+      var done = function () { say(t.copied, "ok"); };
       if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
         navigator.clipboard.writeText(text).then(done, function () { plainCopy(text); done(); });
         return;
@@ -268,20 +269,20 @@ module.exports = function createActionSchemaView(options) {
       var current = Array.isArray(action.origins) ? action.origins.slice() : [];
       var index = current.indexOf(origin);
       var next = index >= 0 ? current.filter(function (o) { return o !== origin; }) : current.concat([origin]);
-      if (next.length === 0) { setToast(t.originsEmpty); return; }
+      if (next.length === 0) { say(t.originsEmpty, "warn"); return; }
       // 归一成 ui/plugin/agent/sync 的固定顺序，和宿主返回保持一致。
       next = ORIGINS.filter(function (o) { return next.indexOf(o) >= 0; });
       setSaving(name);
-      setToast("");
+      T.clearToast();
       var fail = function (e) {
         setSaving("");
-        setToast(t.originsFail + "：" + String((e && e.message) || e || ""));
+        say(t.originsFail + "：" + String((e && e.message) || e || ""), "danger");
       };
       var done = function (r) {
         setSaving("");
         var payload = r && typeof r === "object" && Object.prototype.hasOwnProperty.call(r, "result") ? r.result : r;
         if (r && r.ok === false) {
-          setToast(t.originsFail + "：" + String(r.error || r.text || ""));
+          say(t.originsFail + "：" + String(r.error || r.text || ""), "danger");
           return;
         }
         var value = payload && Array.isArray(payload.origins) ? payload.origins : next;
@@ -296,7 +297,7 @@ module.exports = function createActionSchemaView(options) {
             }),
           });
         });
-        setToast(t.originsToast);
+        say(t.originsToast, "ok");
       };
       if (!api || typeof api.call !== "function") { fail(new Error("no call api")); return; }
       Promise.resolve(api.call("actions.setActionOrigins", { action: name, origins: next })).then(done, fail);
@@ -544,7 +545,7 @@ module.exports = function createActionSchemaView(options) {
     // 插件页固定单域：保持「页头 + 工具栏 + 清单」的单列结构，不塞一个只有一行的左栏。
     if (!MULTI) {
       return h("div", { className: P }, head, hintline, toolbar, body,
-        toast ? h("div", { className: P + "-toast", role: "status" }, toast) : null);
+        h(T.Toast, {}));
     }
     return h("div", { className: P }, head, hintline,
       snap
@@ -557,7 +558,7 @@ module.exports = function createActionSchemaView(options) {
           }),
           h("div", { className: P + "-main" }, toolbar, body))
         : body,
-      toast ? h("div", { className: P + "-toast", role: "status" }, toast) : null);
+      h(T.Toast, {}));
   }
 
   return { ActionSchemaView: ActionSchemaView, DOMAIN: DOMAIN, typeLabel: typeLabel, paramRows: paramRows };
