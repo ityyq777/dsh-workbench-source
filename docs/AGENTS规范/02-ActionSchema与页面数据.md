@@ -1,7 +1,7 @@
 # Action schema 与页面数据
 
-> **管什么**：Action schema 与实现的契约、列表分页与运行时入参校验、调用来源、事件队列授权、
-> 表声明与插件页面取数。
+> **管什么**：Action schema 与实现的契约、宿主配置 schema 的单一来源、列表分页与运行时入参
+> 校验、调用来源、事件队列授权、表声明与插件页面取数。
 > **什么时候读**：增删改 action、改 schema 或事件队列、改表声明、写插件页面取数前。
 > **交付前必跑**：`node scripts/audit/audit-actions.mjs`、`pnpm test:action-validate`、
 > `pnpm test:native && pnpm test:tags && pnpm test:sites`。
@@ -12,8 +12,9 @@
 
 1. **改完 action 跑审计与测试**：`node scripts/audit/audit-actions.mjs` 零问题，再跑
    `pnpm test`、`pnpm test:action-validate`、`pnpm test:native`。→ 见「改完必跑」
-2. **schema 与实现逐字段对齐**：声明的必须真读到、读到的必须声明（`ALIASES` 登记别名），
-   `required` 与实现一致。→ 见「硬规则」
+2. **schema 与实现逐字段对齐且配置从声明生成**：声明的必须真读到、读到的必须声明（`ALIASES`
+   登记别名），`required` 与实现一致，宿主配置字段由 `HOST_CONFIG_ITEMS`/`preferenceItems` 派生。
+   → 见「硬规则」与「宿主配置 schema 从声明生成」
 3. **五处版本号同批改**：`package.json` 的 `version` 与 `wb.addon.version`、
    `client/client.src.cjs`、`lib/index.js` 同改，`pnpm build:clients`。→ 见「硬规则」
 4. **能力清单指向真实 action**：`records[].primaryAction` 指向真实存在的 action，
@@ -60,6 +61,21 @@
    `lib/index.js`（`lib/client.js` 是产物，跑 `pnpm build:clients` 重建）。
 6. **能力清单（capabilities）要跟着走**。新增记录域或桌面卡片时，
    `records[].primaryAction` 必须指向真实存在的 action，`warnings` 必须为空。
+
+### 宿主配置 schema 从声明生成
+
+宿主自己的配置 action（`wb.configSet` / `wb.configGet`）也对 agent 可见，可写字段必须从声明派生，
+不能手写一份平行 schema；否则声明加了范围、枚举或上限，agent 与保存校验仍按旧副本工作：
+
+- 全局配置项只在 `packages/shell/src/actions/host/host-config-items.ts` 的 `HOST_CONFIG_ITEMS`
+  声明，`hostConfigSchemaProperties()` 遍历它生成 `configSet` 的属性、枚举、范围与描述。
+- 备份与云端偏好只在 `packages/shell/src/actions/backup-schemes.ts` 的 `preferenceItems` 声明，
+  `preferenceConfigSchemaProperties()` 从同一份声明生成属性、枚举、`maxItems`、`pattern` 等；
+  默认值、保存校验与界面描述也读同一份声明。
+- 新增、改名或调整配置项限制时先改声明，不在 `input.properties`、前端校验或默认值表另抄一份。
+  `scripts/test/host/test-host-backup-schemes.mjs` 会逐项核对 `wb.configSet` 的 schema
+  与 `preferenceItems` 一致；改完跑 `pnpm test:host-backup-schemes`、`pnpm test:host-config`、
+  `node scripts/audit/audit-actions.mjs`。
 
 ### 列表分页契约
 

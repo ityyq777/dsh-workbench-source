@@ -19,8 +19,8 @@
 5. **文档与注释不写行号**：引用源码只写路径 + 符号名，`:123`、`:123-130`、「见第 444 行」一律不要。
 6. **手写源单文件 ≤600 行**（>600 告警、>900 失败），每目录 ≤12 个文件、深度 ≤3；新增源码文件
    登记 `scripts/structure-map.json`，客户端非入口文件放子目录。
-7. **`// @ts-nocheck` 只放过类型，不放正确性逻辑**：免检文件里不许出现时钟、主键、合并胜负、
-   数据迁移这类逻辑；改这类文件按「必须实测」对待，读代码判断不算验收。
+7. **`// @ts-nocheck` 只放过类型且存量只减不增**：新文件不得带标记；免检文件里不许出现时钟、
+   主键、合并胜负、数据迁移这类逻辑；改这类文件按「必须实测」对待，读代码判断不算验收。
 
 见 [`01-代码风格与目录.md`](docs/AGENTS规范/01-代码风格与目录.md)（第 3、4 条见「测试闸门」与
 「ESLint 与格式化」，第 5 条见「文档与注释里的引用不写行号」，第 6 条见「单文件规模」与
@@ -99,7 +99,8 @@
 1. **schema 是契约**：声明了就必须真读、读到了就必须声明；`required` 与实现一致；枚举描述写真实
    取值。agent 可见的 schema 变化要同步五处版本号（`package.json` 的 `version` 与
    `wb.addon.version`、`client/client.src.cjs`、`lib/index.js`，`lib/client.js` 是产物）与能力清单，
-   并跑 `node scripts/audit/audit-actions.mjs`。
+   并跑 `node scripts/audit/audit-actions.mjs`；宿主配置的可写字段由 `HOST_CONFIG_ITEMS` /
+   `preferenceItems` 派生进 `configSet` schema，不手写平行副本。
 2. **表声明是宿主数据页的白名单**：每张表写 `persistence`（`persistent`/`ephemeral`），要中文名、
    说明、列掩码或备份映射就写对象；`backupKey` 与 `exportData()` 的 payload 键一致，内嵌写的表
    标 `null`；密文、盐值、包裹密钥列必须 `mask: true`。
@@ -117,12 +118,15 @@
    来自 `packages/addons/lib/backend/db-core.js`，行映射用 `makeRowMapper`；时钟未注入时必须单调
    （同一毫秒两次写入不能得到相同 `updated_at`，否则 LWW 会让本机改动静默输给远端）。宿主侧的
    对应实现是 `@wb/core` 的 `createClock()`，`resources`、`automation` 都从它取，不许再写
-   `Date.now()` 或手搓补偿；单调性靠实测验收（同一毫秒连调 ≥5 次要拿到严格递增序列）。
+   `Date.now()` 或手搓补偿；备份钩子的兜底时间同样只用注入的 `now()`；单调性靠实测验收
+   （同一毫秒连调 ≥5 次要拿到严格递增序列）。
 7. **配置适配器只有一份**：各域 `lib/infra/config.js`（danmaku 是 `lib/config.js`）只留
    `CONFIG_NODES` 与域差异参数（`toItemDecl`/`aliases`/`decorateItem`/`onHostChange`/
    `stateExtras`），绑定、缓存、默认值合并、类型强制与告警来自
    `config-adapter.js` 的 `createConfigAdapter`；读取严格度用 `readMode`、越界用 `clamp`、布尔宽容
    用 `lenientBool`。
+8. **备份恢复顺序写进 `backupAfter`**：备份 payload 含别域数据时声明必须先导入的域 id，不靠 zip
+   或字母顺序；补正常、逆序与缺域测试，被依赖域缺失时跳过项必须写进回执，不静默丢数据。
 
 见 [`02-ActionSchema与页面数据.md`](docs/AGENTS规范/02-ActionSchema与页面数据.md) 与
 [`08-后端域模块与迁移.md`](docs/AGENTS规范/08-后端域模块与迁移.md)。
@@ -138,11 +142,15 @@
 3. **宿主装配层用命名端口，不用 `any` 大对象**：`packages/shell/src/index.ts` 注入的依赖写成命名
    接口（`NetworkPorts`、`ActionsPorts`），字段逐个有类型，可选依赖就地给默认值；工厂返回显式
    接口（`ActionsApi`、`AutomationEngine`）；晚绑定持有者（会话控制器、事件队列、action 分发）
-   也要有类型，不许 `{ value: any }`。`any` 在 `strict` 下不告警，只能靠 review。
+   也要有类型，不许 `{ value: any }`。一次 apply 的运行态（配置桥、定时器、晚绑定持有者）由闭包
+   或显式端口持有并在 dispose 清空，不写模块级可变变量。`any` 在 `strict` 下不告警，只能靠 review。
 4. **断言只断言看得见的结果**：不要对视图源码做 `indexOf`/`includes` 的顺序、结构断言；顺序要跑
    真注册/真渲染，代码形态约束用 `scripts/shared/source-order.mjs`，迷你 React 垫片只有
    `scripts/shared/react-shim.mjs` 一份（放 `scripts/lib/` 会被 `.gitignore` 的 `lib` 规则吞掉）；
    构建类约束写成产物检查。
+5. **宿主内建域同样过 db-guard**：`resources`/`automation`/`config`/`events`/`roles` 的表归属登记
+   在 `BUILTIN_DB_DEFS`，装配层经 `guardBuiltinDb` 注入，不直接传 `state.db`；动态 action 分发与
+   同步器是受控例外。
 
 见 [`08-后端域模块与迁移.md`](docs/AGENTS规范/08-后端域模块与迁移.md) 与
 [`01-代码风格与目录.md`](docs/AGENTS规范/01-代码风格与目录.md)（「宿主装配层」与「测试断言只断言
@@ -163,6 +171,9 @@
    闸门要查「模块真的进表」（构建脚本读 esbuild 的 metafile 输入清单），只查产物里有
    `window.__WB_SHARED__` 拦不住内联；过滤器只限定在某个 `lib/` 下，别放开到所有 `.cjs`——
    插件本地的 `button.cjs` 会和共享的 `lib/button.cjs` 撞名。
+4. **客户端取数与双语文案走共享层**：查询用 `lib/client/query.cjs`（旧 `useLoad` 已委托），写后
+   按域事件经 `invalidateOn` 失效；中英文查找用 `lib/client/i18n.cjs` 的 `dictOf`/`createText`，
+   不复制缓存、订阅或查表回退实现。
 
 见 [`07-客户端构建与共享运行时.md`](docs/AGENTS规范/07-客户端构建与共享运行时.md)。
 
