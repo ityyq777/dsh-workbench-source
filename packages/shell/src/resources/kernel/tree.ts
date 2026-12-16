@@ -21,6 +21,8 @@ type ResourceRow = {
   path: string;
   depth: number;
   size?: number | null;
+  sha256?: string | null;
+  ext?: string;
   deleted_at?: number | null;
   deleted_root_id?: string | null;
   sort?: number;

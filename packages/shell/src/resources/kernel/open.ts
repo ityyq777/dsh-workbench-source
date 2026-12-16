@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * 打开方式：按文件后缀记住用户选择的系统应用。
  * 可选应用来自本机系统登记（macOS LaunchServices、Linux .desktop 关联、Windows 注册表），
@@ -22,71 +21,86 @@ import { now } from "../db.js";
 import { blobState, objectAbs, rootPathOf } from "./store.js";
 import { getRow } from "./tree.js";
 import { domainError } from "./names.js";
+import type { DatabaseSync } from "node:sqlite";
 
 const EXT_MAX = 32;
 const APP_ID_MAX = 2048;
+type Db = Pick<DatabaseSync, "prepare" | "exec">;
+type ResourceRow = ReturnType<typeof getRow>;
+type OpenApp = { id: string; name: string; path: string };
+type OpenArgs = { ext?: unknown; id?: string; appId?: unknown; appName?: unknown; remember?: boolean };
+type OpenApi = {
+  db: Db;
+  listOpenApps?: (input: { ext: string; probe: string }) => unknown | Promise<unknown>;
+  openLauncher?: (filePath: string, app: OpenApp) => void | Promise<void>;
+};
+
+function errorText(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
 
 /** 后缀归一：小写、去掉前导点；空字符串表示「无扩展名」这一档。 */
-export function normalizeExt(raw) {
+export function normalizeExt(raw: unknown): string {
   const ext = String(raw == null ? "" : raw).trim().toLowerCase().replace(/^\.+/, "");
   if (ext.length > EXT_MAX || /[\/\\\s]/.test(ext)) throw domainError("bad_ext", "文件后缀不合法");
   return ext;
 }
 
-function normalizeAppId(raw) {
+function normalizeAppId(raw: unknown): string {
   const appId = String(raw == null ? "" : raw).trim();
   if (!appId) return "";
   if (appId.length > APP_ID_MAX || /[\0\r\n]/.test(appId)) throw domainError("bad_app", "应用标识不合法");
   return appId;
 }
 
-function normalizeAppName(raw) {
+function normalizeAppName(raw: unknown): string {
   return String(raw == null ? "" : raw)
     .trim()
     .replace(/\.app$/i, "")
     .slice(0, 200);
 }
 
-function appNameOf(id, name) {
+function appNameOf(id: unknown, name: unknown): string {
   const clean = normalizeAppName(name);
   if (clean) return clean;
   const base = basename(String(id || "")).replace(/\.app$/i, "");
   return base || String(id || "");
 }
 
-function normalizeApps(raw) {
-  const out = [];
-  const seen = new Set();
-  for (const item of Array.isArray(raw) ? raw : []) {
-    const rawId = item && (item.id != null ? item.id : item.appId);
+function normalizeApps(raw: unknown): OpenApp[] {
+  const out: OpenApp[] = [];
+  const seen = new Set<string>();
+  for (const rawItem of Array.isArray(raw) ? raw : []) {
+    const item = (rawItem && typeof rawItem === "object" ? rawItem : {}) as { id?: unknown; appId?: unknown; name?: unknown; path?: unknown };
+    const rawId = item.id != null ? item.id : item.appId;
     const id = String(rawId == null ? "" : rawId).trim();
     if (!id || id.length > APP_ID_MAX || /[\0\r\n]/.test(id) || seen.has(id)) continue;
     seen.add(id);
     out.push({
       id,
-      name: appNameOf(id, item && item.name),
-      path: item && typeof item.path === "string" ? item.path : "",
+      name: appNameOf(id, item.name),
+      path: typeof item.path === "string" ? item.path : "",
     });
   }
   return out;
 }
 
-export function defaultAppOf(api, rawExt) {
+export function defaultAppOf(api: OpenApi, rawExt: unknown): { id: string; name: string } | null {
   const ext = normalizeExt(rawExt);
-  const row = api.db.prepare("SELECT app_id, app_name FROM resource_open_pref WHERE ext=?").get(ext);
+  const row = api.db.prepare("SELECT app_id, app_name FROM resource_open_pref WHERE ext=?").get(ext) as { app_id: string; app_name: string } | undefined;
   if (!row || !row.app_id) return null;
   return { id: row.app_id, name: appNameOf(row.app_id, row.app_name) };
 }
 
-export function listOpenPrefs(api) {
-  const prefs = {};
-  const rows = api.db.prepare("SELECT ext, app_id, app_name FROM resource_open_pref WHERE app_id<>'' ORDER BY ext").all();
+export function listOpenPrefs(api: OpenApi): Record<string, { id: string; name: string }> {
+  const prefs: Record<string, { id: string; name: string }> = {};
+  const rows = api.db.prepare("SELECT ext, app_id, app_name FROM resource_open_pref WHERE app_id<>'' ORDER BY ext").all() as Array<{ ext: string; app_id: string; app_name: string }>;
   for (const row of rows) prefs[row.ext] = { id: row.app_id, name: appNameOf(row.app_id, row.app_name) };
   return prefs;
 }
 
 /** 设置或清除某后缀的默认应用；appId 为空表示清除。 */
-export function setOpenPref(api, args = {}) {
+export function setOpenPref(api: OpenApi, args: OpenArgs = {}): { ext: string; appId: string; appName: string } {
   const ext = normalizeExt(args.ext);
   const appId = normalizeAppId(args.appId);
   if (!appId) {
@@ -103,8 +117,8 @@ export function setOpenPref(api, args = {}) {
   return { ext, appId, appName };
 }
 
-function execText(command, args, timeout = 8000) {
-  return new Promise((resolve, reject) => {
+function execText(command: string, args: string[], timeout = 8000): Promise<string> {
+  return new Promise<string>((resolve, reject) => {
     execFile(command, args, { timeout, maxBuffer: 2 * 1024 * 1024, windowsHide: true }, (err, stdout, stderr) => {
       if (err) {
         const detail = String(stderr || "").trim() || (err && err.message) || "命令执行失败";
@@ -117,7 +131,7 @@ function execText(command, args, timeout = 8000) {
 }
 
 /** 生成一个带目标后缀的探测文件，供系统按文件类型枚举可用应用。 */
-function probeFilePath(api, ext) {
+function probeFilePath(api: OpenApi, ext: string): string {
   const root = rootPathOf(api);
   const dir = join(root, "open-cache", "probe");
   mkdirSync(dir, { recursive: true, mode: 0o700 });
@@ -147,37 +161,38 @@ const MAC_APPS_JXA = [
   "}",
 ].join("\n");
 
-function usableMacAppPath(path) {
+function usableMacAppPath(path: string): boolean {
   if (/\/Library\/Caches\//.test(path) || /\/\.cache\//.test(path) || /\/node_modules\//.test(path)) return false;
   if (/\/Application Support\/[^/]+\/updates\//.test(path)) return false;
   return existsSync(path);
 }
 
-async function appsOnMac(probe) {
+async function appsOnMac(probe: string): Promise<OpenApp[]> {
   const out = await execText("osascript", ["-l", "JavaScript", "-e", MAC_APPS_JXA, probe], 12000);
-  let parsed;
+  let parsed: unknown;
   try {
     parsed = JSON.parse(out.trim() || "[]");
   } catch {
     throw new Error("无法解析系统返回的应用列表");
   }
-  const apps = [];
-  const seenPath = new Set();
-  const seenId = new Set();
-  for (const item of Array.isArray(parsed) ? parsed : []) {
-    const path = String((item && item.path) || "");
+  const apps: OpenApp[] = [];
+  const seenPath = new Set<string>();
+  const seenId = new Set<string>();
+  for (const rawItem of Array.isArray(parsed) ? parsed : []) {
+    const item = (rawItem && typeof rawItem === "object" ? rawItem : {}) as { path?: unknown; id?: unknown; name?: unknown };
+    const path = String(item.path || "");
     if (!path || seenPath.has(path) || !usableMacAppPath(path)) continue;
     seenPath.add(path);
-    const id = String((item && item.id) || path);
+    const id = String(item.id || path);
     if (seenId.has(id)) continue;
     seenId.add(id);
-    apps.push({ id, name: appNameOf(id, item && item.name), path });
+    apps.push({ id, name: appNameOf(id, item.name), path });
   }
   apps.sort((a, b) => a.name.localeCompare(b.name, "zh-Hans-CN"));
   return apps;
 }
 
-async function appsOnLinux(probe) {
+async function appsOnLinux(probe: string): Promise<OpenApp[]> {
   let mime = "";
   try {
     mime = (await execText("xdg-mime", ["query", "filetype", probe], 4000)).trim();
@@ -193,10 +208,10 @@ async function appsOnLinux(probe) {
   }
   if (!mime) return [];
   const dirs = ["/usr/share/applications", "/usr/local/share/applications", join(homedir(), ".local/share/applications")];
-  const apps = [];
-  const seen = new Set();
+  const apps: OpenApp[] = [];
+  const seen = new Set<string>();
   for (const dir of dirs) {
-    let names = [];
+    let names: string[] = [];
     try {
       names = readdirSync(dir).filter((n) => n.endsWith(".desktop"));
     } catch {
@@ -225,7 +240,7 @@ async function appsOnLinux(probe) {
   return apps;
 }
 
-async function appsOnWindows(ext) {
+async function appsOnWindows(ext: string): Promise<OpenApp[]> {
   if (!ext) return [];
   const safe = ext.replace(/'/g, "''");
   const script = [
@@ -269,7 +284,7 @@ async function appsOnWindows(ext) {
     "if ($out.Count -eq 0) { '[]' } else { $out | ConvertTo-Json -Compress }",
   ].join("\n");
   const out = await execText("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", script], 15000);
-  let parsed;
+  let parsed: unknown;
   try {
     parsed = JSON.parse(out.trim() || "[]");
   } catch {
@@ -279,33 +294,33 @@ async function appsOnWindows(ext) {
 }
 
 /** 枚举系统里能打开该后缀的应用；测试可通过 api.listOpenApps 注入。 */
-export async function listOpenApps(api, args = {}) {
+export async function listOpenApps(api: OpenApi, args: OpenArgs = {}): Promise<OpenApp[]> {
   const ext = normalizeExt(args.ext != null ? args.ext : "");
   if (typeof api.listOpenApps === "function") {
     const raw = await api.listOpenApps({ ext, probe: probeFilePath(api, ext) });
     return normalizeApps(raw);
   }
-  let apps;
+  let apps: unknown;
   try {
     if (process.platform === "darwin") apps = await appsOnMac(probeFilePath(api, ext));
     else if (process.platform === "win32") apps = await appsOnWindows(ext);
     else apps = await appsOnLinux(probeFilePath(api, ext));
   } catch (e) {
-    throw domainError("no_apps", "读取系统打开方式失败：" + (e && e.message ? e.message : String(e)));
+    throw domainError("no_apps", "读取系统打开方式失败：" + errorText(e));
   }
   return normalizeApps(apps);
 }
 
-export async function openOptionsOf(api, args = {}) {
+export async function openOptionsOf(api: OpenApi, args: OpenArgs = {}) {
   const row = args.id ? getRow(api.db, args.id) : null;
   const ext = normalizeExt(row ? row.ext : args.ext != null ? args.ext : "");
-  let apps = [];
+  let apps: OpenApp[] = [];
   let error = "";
   if (row || args.ext != null) {
     try {
       apps = await listOpenApps(api, { ext });
     } catch (e) {
-      error = (e && e.message) || "读取系统打开方式失败";
+      error = errorText(e) || "读取系统打开方式失败";
     }
   }
   return {
@@ -318,7 +333,7 @@ export async function openOptionsOf(api, args = {}) {
 }
 
 /** 把对象链接成带原后缀的临时副本，供系统应用打开。 */
-export function materializeOpenFile(api, row) {
+export function materializeOpenFile(api: OpenApi, row: ResourceRow): string {
   const root = rootPathOf(api);
   const src = objectAbs(root, row.sha256);
   if (!existsSync(src)) throw domainError("missing", "本机对象文件不存在，请先巡检或重新同步");
@@ -358,34 +373,32 @@ export function materializeOpenFile(api, row) {
   return target;
 }
 
-function spawnLaunch(command, args) {
-  return new Promise((resolve, reject) => {
-    let child;
+function spawnLaunch(command: string, args: string[]): Promise<void> {
+  return new Promise<void>((resolve, reject) => {
     try {
-      child = spawn(command, args, { detached: true, stdio: "ignore", windowsHide: true });
+      const child = spawn(command, args, { detached: true, stdio: "ignore", windowsHide: true });
+      let settled = false;
+      child.once("error", (err) => {
+        if (settled) return;
+        settled = true;
+        reject(domainError("open_failed", "无法调用系统应用：" + err.message));
+      });
+      child.once("spawn", () => {
+        if (settled) return;
+        settled = true;
+        child.unref();
+        resolve();
+      });
     } catch (e) {
-      reject(domainError("open_failed", "无法调用系统应用：" + (e && e.message ? e.message : String(e))));
-      return;
+      reject(domainError("open_failed", "无法调用系统应用：" + errorText(e)));
     }
-    let settled = false;
-    child.once("error", (err) => {
-      if (settled) return;
-      settled = true;
-      reject(domainError("open_failed", "无法调用系统应用：" + err.message));
-    });
-    child.once("spawn", () => {
-      if (settled) return;
-      settled = true;
-      child.unref();
-      resolve();
-    });
   });
 }
 
-async function launchApp(api, filePath, app) {
+async function launchApp(api: OpenApi, filePath: string, app: OpenApp): Promise<void> {
   if (typeof api.openLauncher === "function") {
     await api.openLauncher(filePath, app);
-    return;
+    return undefined;
   }
   if (process.platform === "darwin") {
     const target = app.path && existsSync(app.path) ? app.path : /[\/]/.test(app.id) && existsSync(app.id) ? app.id : "";
@@ -407,7 +420,7 @@ async function launchApp(api, filePath, app) {
  * 打开一个资源：未指定 appId 时按后缀默认应用；都没有时抛 need_app
  * 交给前端弹出「打开方式」。remember=true 时同时把本次应用记为后缀默认。
  */
-export async function openResource(api, args = {}) {
+export async function openResource(api: OpenApi, args: OpenArgs = {}) {
   const row = getRow(api.db, args.id);
   if (row.kind !== "file") throw domainError("not_file", "目录请直接进入");
   if (!row.sha256) throw domainError("no_content", "这个资源还没有内容");
@@ -416,13 +429,13 @@ export async function openResource(api, args = {}) {
   const pref = defaultAppOf(api, row.ext);
   if (!appId && pref) appId = pref.id;
   if (!appId) throw domainError("need_app", "还没有为该格式选择系统应用");
-  let apps = [];
+  let apps: OpenApp[] = [];
   try {
     apps = await listOpenApps(api, { ext: row.ext });
   } catch (e) {
-    if (!pref || pref.id !== appId) throw domainError("no_apps", (e && e.message) || "读取系统打开方式失败");
+    if (!pref || pref.id !== appId) throw domainError("no_apps", errorText(e) || "读取系统打开方式失败");
   }
-  let app = apps.find((it) => it.id === appId) || null;
+  let app: OpenApp | null = apps.find((it) => it.id === appId) || null;
   if (!app && pref && pref.id === appId) {
     app = { id: pref.id, name: pref.name, path: /[\/]/.test(pref.id) ? pref.id : "" };
   }
