@@ -19,10 +19,12 @@
 5. **文档与注释不写行号**：引用源码只写路径 + 符号名，`:123`、`:123-130`、「见第 444 行」一律不要。
 6. **手写源单文件 ≤600 行**（>600 告警、>900 失败），每目录 ≤12 个文件、深度 ≤3；新增源码文件
    登记 `scripts/structure-map.json`，客户端非入口文件放子目录。
+7. **`// @ts-nocheck` 只放过类型，不放正确性逻辑**：免检文件里不许出现时钟、主键、合并胜负、
+   数据迁移这类逻辑；改这类文件按「必须实测」对待，读代码判断不算验收。
 
 见 [`01-代码风格与目录.md`](docs/AGENTS规范/01-代码风格与目录.md)（第 3、4 条见「测试闸门」与
 「ESLint 与格式化」，第 5 条见「文档与注释里的引用不写行号」，第 6 条见「单文件规模」与
-「拆到哪里去」）。
+「拆到哪里去」，第 7 条见「`@ts-nocheck` 与「读起来像做了、其实没做」的写法」）。
 
 ## 1. 界面红线（用户明确要求）
 
@@ -97,7 +99,9 @@
    改表/列要同步 `scripts/fixtures/<插件>/schema.json` 并跑 `pnpm audit:migrations`。
 6. **数据层只用共享内核的时钟与主键**：`bindClock`/`now`/`newId`/`tx`/`formatTime`/`tableExists`
    来自 `packages/addons/lib/backend/db-core.js`，行映射用 `makeRowMapper`；时钟未注入时必须单调
-   （同一毫秒两次写入不能得到相同 `updated_at`，否则 LWW 会让本机改动静默输给远端）。
+   （同一毫秒两次写入不能得到相同 `updated_at`，否则 LWW 会让本机改动静默输给远端）。宿主侧的
+   对应实现是 `@wb/core` 的 `createClock()`，`resources`、`automation` 都从它取，不许再写
+   `Date.now()` 或手搓补偿；单调性靠实测验收（同一毫秒连调 ≥5 次要拿到严格递增序列）。
 7. **配置适配器只有一份**：各域 `lib/infra/config.js`（danmaku 是 `lib/config.js`）只留
    `CONFIG_NODES` 与域差异参数（`toItemDecl`/`aliases`/`decorateItem`/`onHostChange`/
    `stateExtras`），绑定、缓存、默认值合并、类型强制与告警来自
@@ -140,6 +144,9 @@
 3. **共享层外置的清单两处同改**：`shared-runtime.cjs` 的 `MODULES` 与
    `scripts/build/build-addon-clients.mjs` 的 `SHARED_MODULES` 必须逐项相同并同时升 `VERSION`；
    加新的共享件不要往 `icons`/`state-panel` 这类白名单里塞，`pnpm build` 会打印欠账单。
+   闸门要查「模块真的进表」（构建脚本读 esbuild 的 metafile 输入清单），只查产物里有
+   `window.__WB_SHARED__` 拦不住内联；过滤器只限定在某个 `lib/` 下，别放开到所有 `.cjs`——
+   插件本地的 `button.cjs` 会和共享的 `lib/button.cjs` 撞名。
 
 见 [`07-客户端构建与共享运行时.md`](docs/AGENTS规范/07-客户端构建与共享运行时.md)。
 
