@@ -1,7 +1,11 @@
 # 任务插件 CHANGELOG
 
-> 包名：`dsh-workbench-tasks`；当前版本：5.21.5（以 `package.json` 为准）。
+> 包名：`dsh-workbench-tasks`；当前版本：5.21.6（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 5.21.6 — 2026-12-16
+
+- 时间线成员行的移出按钮不再手写「−」SVG，改用本插件图标表里 lucide 的 `minus`。
 
 ## 5.21.5 — 2026-12-16
 

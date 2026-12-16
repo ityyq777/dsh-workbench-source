@@ -1,7 +1,12 @@
 # 宿主 CHANGELOG
 
-> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.48.1（以 `package.json` 为准）。
+> 包名：`dsh-workbench`（对外发布名 `dsh-workbench-host`）；当前版本：0.48.2（以 `package.json` 为准）。
 > 本文件自 0.31.1 起维护；更早的版本史见 git 提交与各插件自己的 CHANGELOG，不回填。
+
+## 0.48.2 — 2026-12-16
+
+- 侧栏「工作台」入口图标改用 lucide 依赖的 `layout-dashboard`，不再内联手写同款 SVG 几何。
+- 备份页的齿轮、导出、导入 3 个图标改用 lucide 依赖的 `settings`、`download`、`upload`，删掉手写 SVG 路径。
 
 ## 0.48.1 — 2026-12-16
 

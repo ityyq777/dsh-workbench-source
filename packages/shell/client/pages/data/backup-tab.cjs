@@ -1,4 +1,9 @@
 var DS = require("../../../../addons/lib/dropdown-select.cjs");
+var BACKUP_ICONS = {
+  gear: require("lucide-react/icons/settings").default,
+  download: require("lucide-react/icons/download").default,
+  upload: require("lucide-react/icons/upload").default,
+};
 // 数据备份页：表勾选（模块折叠分组）+ 导出格式（zip/json/csv/txt）+ 拖拽导入 + 结果回执。
 // 勾选单位是表：临时表、未声明表与内嵌表列出但置灰，说明为什么不能备份。
 // 组件独立成文件，避免 system-tabs.cjs 继续膨胀；依赖由 createSystemTabs 注入。
@@ -11,25 +16,14 @@ module.exports = function createBackupTab(react, jsx) {
     { value: "txt", name: "backup_fmt_txt", hint: "backup_fmt_txt_hint" },
   ];
 
-  // 行内 SVG：壳体客户端不引图标库，这里只保留备份页需要的三个。
+  // 备份页需要的三个 lucide 图标。
   function icon(name) {
-    var paths = {
-      gear: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm7.4 0a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.56-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9c.2.63.75 1.08 1.41 1.14H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z",
-      download: "M12 3v11m0 0 4.2-4.2M12 14 7.8 9.8M4 16.5V18a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 18v-1.5",
-      upload: "M12 16V5m0 0 4.2 4.2M12 5 7.8 9.2M4 16.5V18a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 18v-1.5",
-    };
-    return jsx.jsx("svg", {
+    var Icon = BACKUP_ICONS[name] || BACKUP_ICONS.gear;
+    return jsx.jsx(Icon, {
       className: "wb-backup-icon",
-      viewBox: "0 0 24 24",
-      width: 16,
-      height: 16,
-      fill: "none",
-      stroke: "currentColor",
+      size: 16,
       strokeWidth: 1.7,
-      strokeLinecap: "round",
-      strokeLinejoin: "round",
       "aria-hidden": "true",
-      children: jsx.jsx("path", { d: paths[name] || paths.gear }),
     });
   }
 

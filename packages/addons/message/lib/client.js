@@ -403,17 +403,45 @@ var init_createLucideIcon = __esm({
   }
 });
 
+// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/message-square.mjs
+var message_square_exports = {};
+__export(message_square_exports, {
+  __iconData: () => __iconData,
+  default: () => MessageSquare
+});
+var __iconData, MessageSquare;
+var init_message_square = __esm({
+  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/message-square.mjs"() {
+    init_createLucideIcon();
+    __iconData = {
+      name: "message-square",
+      size: 24,
+      node: [
+        [
+          "path",
+          {
+            d: "M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z",
+            key: "18887p"
+          }
+        ]
+      ]
+    };
+    __iconData.node;
+    MessageSquare = createLucideIcon(__iconData);
+  }
+});
+
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/bell.mjs
 var bell_exports = {};
 __export(bell_exports, {
-  __iconData: () => __iconData,
+  __iconData: () => __iconData2,
   default: () => Bell
 });
-var __iconData, Bell;
+var __iconData2, Bell;
 var init_bell = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/bell.mjs"() {
     init_createLucideIcon();
-    __iconData = {
+    __iconData2 = {
       name: "bell",
       size: 24,
       node: [
@@ -427,22 +455,22 @@ var init_bell = __esm({
         ]
       ]
     };
-    __iconData.node;
-    Bell = createLucideIcon(__iconData);
+    __iconData2.node;
+    Bell = createLucideIcon(__iconData2);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/bell-off.mjs
 var bell_off_exports = {};
 __export(bell_off_exports, {
-  __iconData: () => __iconData2,
+  __iconData: () => __iconData3,
   default: () => BellOff
 });
-var __iconData2, BellOff;
+var __iconData3, BellOff;
 var init_bell_off = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/bell-off.mjs"() {
     init_createLucideIcon();
-    __iconData2 = {
+    __iconData3 = {
       name: "bell-off",
       size: 24,
       node: [
@@ -458,22 +486,22 @@ var init_bell_off = __esm({
         ["path", { d: "M8.668 3.01A6 6 0 0 1 18 8c0 2.687.77 4.653 1.707 6.05", key: "1hqiys" }]
       ]
     };
-    __iconData2.node;
-    BellOff = createLucideIcon(__iconData2);
+    __iconData3.node;
+    BellOff = createLucideIcon(__iconData3);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/inbox.mjs
 var inbox_exports = {};
 __export(inbox_exports, {
-  __iconData: () => __iconData3,
+  __iconData: () => __iconData4,
   default: () => Inbox
 });
-var __iconData3, Inbox;
+var __iconData4, Inbox;
 var init_inbox = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/inbox.mjs"() {
     init_createLucideIcon();
-    __iconData3 = {
+    __iconData4 = {
       name: "inbox",
       size: 24,
       node: [
@@ -487,22 +515,22 @@ var init_inbox = __esm({
         ]
       ]
     };
-    __iconData3.node;
-    Inbox = createLucideIcon(__iconData3);
+    __iconData4.node;
+    Inbox = createLucideIcon(__iconData4);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/mail.mjs
 var mail_exports = {};
 __export(mail_exports, {
-  __iconData: () => __iconData4,
+  __iconData: () => __iconData5,
   default: () => Mail
 });
-var __iconData4, Mail;
+var __iconData5, Mail;
 var init_mail = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/mail.mjs"() {
     init_createLucideIcon();
-    __iconData4 = {
+    __iconData5 = {
       name: "mail",
       size: 24,
       node: [
@@ -510,22 +538,22 @@ var init_mail = __esm({
         ["rect", { x: "2", y: "4", width: "20", height: "16", rx: "2", key: "izxlao" }]
       ]
     };
-    __iconData4.node;
-    Mail = createLucideIcon(__iconData4);
+    __iconData5.node;
+    Mail = createLucideIcon(__iconData5);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/mail-open.mjs
 var mail_open_exports = {};
 __export(mail_open_exports, {
-  __iconData: () => __iconData5,
+  __iconData: () => __iconData6,
   default: () => MailOpen
 });
-var __iconData5, MailOpen;
+var __iconData6, MailOpen;
 var init_mail_open = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/mail-open.mjs"() {
     init_createLucideIcon();
-    __iconData5 = {
+    __iconData6 = {
       name: "mail-open",
       size: 24,
       node: [
@@ -539,22 +567,22 @@ var init_mail_open = __esm({
         ["path", { d: "m22 10-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 10", key: "1qfld7" }]
       ]
     };
-    __iconData5.node;
-    MailOpen = createLucideIcon(__iconData5);
+    __iconData6.node;
+    MailOpen = createLucideIcon(__iconData6);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/chart-column.mjs
 var chart_column_exports = {};
 __export(chart_column_exports, {
-  __iconData: () => __iconData6,
+  __iconData: () => __iconData7,
   default: () => ChartColumn
 });
-var __iconData6, ChartColumn;
+var __iconData7, ChartColumn;
 var init_chart_column = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/chart-column.mjs"() {
     init_createLucideIcon();
-    __iconData6 = {
+    __iconData7 = {
       name: "chart-column",
       size: 24,
       node: [
@@ -565,22 +593,22 @@ var init_chart_column = __esm({
       ],
       aliases: ["bar-chart-3"]
     };
-    __iconData6.node;
-    ChartColumn = createLucideIcon(__iconData6);
+    __iconData7.node;
+    ChartColumn = createLucideIcon(__iconData7);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/settings.mjs
 var settings_exports = {};
 __export(settings_exports, {
-  __iconData: () => __iconData7,
+  __iconData: () => __iconData8,
   default: () => Settings
 });
-var __iconData7, Settings;
+var __iconData8, Settings;
 var init_settings = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/settings.mjs"() {
     init_createLucideIcon();
-    __iconData7 = {
+    __iconData8 = {
       name: "settings",
       size: 24,
       node: [
@@ -594,22 +622,22 @@ var init_settings = __esm({
         ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
       ]
     };
-    __iconData7.node;
-    Settings = createLucideIcon(__iconData7);
+    __iconData8.node;
+    Settings = createLucideIcon(__iconData8);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/database.mjs
 var database_exports = {};
 __export(database_exports, {
-  __iconData: () => __iconData8,
+  __iconData: () => __iconData9,
   default: () => Database
 });
-var __iconData8, Database;
+var __iconData9, Database;
 var init_database = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/database.mjs"() {
     init_createLucideIcon();
-    __iconData8 = {
+    __iconData9 = {
       name: "database",
       size: 24,
       node: [
@@ -618,22 +646,22 @@ var init_database = __esm({
         ["path", { d: "M3 12A9 3 0 0 0 21 12", key: "mv7ke4" }]
       ]
     };
-    __iconData8.node;
-    Database = createLucideIcon(__iconData8);
+    __iconData9.node;
+    Database = createLucideIcon(__iconData9);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/list.mjs
 var list_exports = {};
 __export(list_exports, {
-  __iconData: () => __iconData9,
+  __iconData: () => __iconData10,
   default: () => List
 });
-var __iconData9, List;
+var __iconData10, List;
 var init_list = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/list.mjs"() {
     init_createLucideIcon();
-    __iconData9 = {
+    __iconData10 = {
       name: "list",
       size: 24,
       node: [
@@ -645,42 +673,42 @@ var init_list = __esm({
         ["path", { d: "M8 19h13", key: "m83p4d" }]
       ]
     };
-    __iconData9.node;
-    List = createLucideIcon(__iconData9);
+    __iconData10.node;
+    List = createLucideIcon(__iconData10);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/check.mjs
 var check_exports = {};
 __export(check_exports, {
-  __iconData: () => __iconData10,
+  __iconData: () => __iconData11,
   default: () => Check
 });
-var __iconData10, Check;
+var __iconData11, Check;
 var init_check = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/check.mjs"() {
     init_createLucideIcon();
-    __iconData10 = {
+    __iconData11 = {
       name: "check",
       size: 24,
       node: [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]
     };
-    __iconData10.node;
-    Check = createLucideIcon(__iconData10);
+    __iconData11.node;
+    Check = createLucideIcon(__iconData11);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/check-check.mjs
 var check_check_exports = {};
 __export(check_check_exports, {
-  __iconData: () => __iconData11,
+  __iconData: () => __iconData12,
   default: () => CheckCheck
 });
-var __iconData11, CheckCheck;
+var __iconData12, CheckCheck;
 var init_check_check = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/check-check.mjs"() {
     init_createLucideIcon();
-    __iconData11 = {
+    __iconData12 = {
       name: "check-check",
       size: 24,
       node: [
@@ -688,22 +716,22 @@ var init_check_check = __esm({
         ["path", { d: "m22 10-7.5 7.5L13 16", key: "ke71qq" }]
       ]
     };
-    __iconData11.node;
-    CheckCheck = createLucideIcon(__iconData11);
+    __iconData12.node;
+    CheckCheck = createLucideIcon(__iconData12);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/search.mjs
 var search_exports = {};
 __export(search_exports, {
-  __iconData: () => __iconData12,
+  __iconData: () => __iconData13,
   default: () => Search
 });
-var __iconData12, Search;
+var __iconData13, Search;
 var init_search = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/search.mjs"() {
     init_createLucideIcon();
-    __iconData12 = {
+    __iconData13 = {
       name: "search",
       size: 24,
       node: [
@@ -711,22 +739,22 @@ var init_search = __esm({
         ["circle", { cx: "11", cy: "11", r: "8", key: "4ej97u" }]
       ]
     };
-    __iconData12.node;
-    Search = createLucideIcon(__iconData12);
+    __iconData13.node;
+    Search = createLucideIcon(__iconData13);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/refresh-cw.mjs
 var refresh_cw_exports = {};
 __export(refresh_cw_exports, {
-  __iconData: () => __iconData13,
+  __iconData: () => __iconData14,
   default: () => RefreshCw
 });
-var __iconData13, RefreshCw;
+var __iconData14, RefreshCw;
 var init_refresh_cw = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/refresh-cw.mjs"() {
     init_createLucideIcon();
-    __iconData13 = {
+    __iconData14 = {
       name: "refresh-cw",
       size: 24,
       node: [
@@ -736,22 +764,22 @@ var init_refresh_cw = __esm({
         ["path", { d: "M8 16H3v5", key: "1cv678" }]
       ]
     };
-    __iconData13.node;
-    RefreshCw = createLucideIcon(__iconData13);
+    __iconData14.node;
+    RefreshCw = createLucideIcon(__iconData14);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/plus.mjs
 var plus_exports = {};
 __export(plus_exports, {
-  __iconData: () => __iconData14,
+  __iconData: () => __iconData15,
   default: () => Plus
 });
-var __iconData14, Plus;
+var __iconData15, Plus;
 var init_plus = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/plus.mjs"() {
     init_createLucideIcon();
-    __iconData14 = {
+    __iconData15 = {
       name: "plus",
       size: 24,
       node: [
@@ -759,22 +787,22 @@ var init_plus = __esm({
         ["path", { d: "M12 5v14", key: "s699le" }]
       ]
     };
-    __iconData14.node;
-    Plus = createLucideIcon(__iconData14);
+    __iconData15.node;
+    Plus = createLucideIcon(__iconData15);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/volume-2.mjs
 var volume_2_exports = {};
 __export(volume_2_exports, {
-  __iconData: () => __iconData15,
+  __iconData: () => __iconData16,
   default: () => Volume2
 });
-var __iconData15, Volume2;
+var __iconData16, Volume2;
 var init_volume_2 = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/volume-2.mjs"() {
     init_createLucideIcon();
-    __iconData15 = {
+    __iconData16 = {
       name: "volume-2",
       size: 24,
       node: [
@@ -789,22 +817,22 @@ var init_volume_2 = __esm({
         ["path", { d: "M19.364 18.364a9 9 0 0 0 0-12.728", key: "ijwkga" }]
       ]
     };
-    __iconData15.node;
-    Volume2 = createLucideIcon(__iconData15);
+    __iconData16.node;
+    Volume2 = createLucideIcon(__iconData16);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/volume-x.mjs
 var volume_x_exports = {};
 __export(volume_x_exports, {
-  __iconData: () => __iconData16,
+  __iconData: () => __iconData17,
   default: () => VolumeX
 });
-var __iconData16, VolumeX;
+var __iconData17, VolumeX;
 var init_volume_x = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/volume-x.mjs"() {
     init_createLucideIcon();
-    __iconData16 = {
+    __iconData17 = {
       name: "volume-x",
       size: 24,
       node: [
@@ -819,22 +847,22 @@ var init_volume_x = __esm({
         ["path", { d: "m16.5 9.5 5 5", key: "1akey5" }]
       ]
     };
-    __iconData16.node;
-    VolumeX = createLucideIcon(__iconData16);
+    __iconData17.node;
+    VolumeX = createLucideIcon(__iconData17);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/moon.mjs
 var moon_exports = {};
 __export(moon_exports, {
-  __iconData: () => __iconData17,
+  __iconData: () => __iconData18,
   default: () => Moon
 });
-var __iconData17, Moon;
+var __iconData18, Moon;
 var init_moon = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/moon.mjs"() {
     init_createLucideIcon();
-    __iconData17 = {
+    __iconData18 = {
       name: "moon",
       size: 24,
       node: [
@@ -847,22 +875,22 @@ var init_moon = __esm({
         ]
       ]
     };
-    __iconData17.node;
-    Moon = createLucideIcon(__iconData17);
+    __iconData18.node;
+    Moon = createLucideIcon(__iconData18);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/clock.mjs
 var clock_exports = {};
 __export(clock_exports, {
-  __iconData: () => __iconData18,
+  __iconData: () => __iconData19,
   default: () => Clock
 });
-var __iconData18, Clock;
+var __iconData19, Clock;
 var init_clock = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/clock.mjs"() {
     init_createLucideIcon();
-    __iconData18 = {
+    __iconData19 = {
       name: "clock",
       size: 24,
       node: [
@@ -870,22 +898,22 @@ var init_clock = __esm({
         ["path", { d: "M12 6v6l4 2", key: "mmk7yg" }]
       ]
     };
-    __iconData18.node;
-    Clock = createLucideIcon(__iconData18);
+    __iconData19.node;
+    Clock = createLucideIcon(__iconData19);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/info.mjs
 var info_exports = {};
 __export(info_exports, {
-  __iconData: () => __iconData19,
+  __iconData: () => __iconData20,
   default: () => Info
 });
-var __iconData19, Info;
+var __iconData20, Info;
 var init_info = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/info.mjs"() {
     init_createLucideIcon();
-    __iconData19 = {
+    __iconData20 = {
       name: "info",
       size: 24,
       node: [
@@ -894,22 +922,22 @@ var init_info = __esm({
         ["path", { d: "M12 8h.01", key: "e9boi3" }]
       ]
     };
-    __iconData19.node;
-    Info = createLucideIcon(__iconData19);
+    __iconData20.node;
+    Info = createLucideIcon(__iconData20);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/circle-check.mjs
 var circle_check_exports = {};
 __export(circle_check_exports, {
-  __iconData: () => __iconData20,
+  __iconData: () => __iconData21,
   default: () => CircleCheck
 });
-var __iconData20, CircleCheck;
+var __iconData21, CircleCheck;
 var init_circle_check = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/circle-check.mjs"() {
     init_createLucideIcon();
-    __iconData20 = {
+    __iconData21 = {
       name: "circle-check",
       size: 24,
       node: [
@@ -918,17 +946,17 @@ var init_circle_check = __esm({
       ],
       aliases: ["check-circle-2"]
     };
-    __iconData20.node;
-    CircleCheck = createLucideIcon(__iconData20);
+    __iconData21.node;
+    CircleCheck = createLucideIcon(__iconData21);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/triangle-exclamation-point.mjs
-var __iconData21, TriangleExclamationPoint;
+var __iconData22, TriangleExclamationPoint;
 var init_triangle_exclamation_point = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/triangle-exclamation-point.mjs"() {
     init_createLucideIcon();
-    __iconData21 = {
+    __iconData22 = {
       name: "triangle-exclamation-point",
       size: 24,
       node: [
@@ -944,8 +972,8 @@ var init_triangle_exclamation_point = __esm({
       ],
       aliases: ["alert-triangle", "triangle-alert"]
     };
-    __iconData21.node;
-    TriangleExclamationPoint = createLucideIcon(__iconData21);
+    __iconData22.node;
+    TriangleExclamationPoint = createLucideIcon(__iconData22);
   }
 });
 
@@ -961,11 +989,11 @@ var init_triangle_alert = __esm({
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/circle-exclamation-point.mjs
-var __iconData22, CircleExclamationPoint;
+var __iconData23, CircleExclamationPoint;
 var init_circle_exclamation_point = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/circle-exclamation-point.mjs"() {
     init_createLucideIcon();
-    __iconData22 = {
+    __iconData23 = {
       name: "circle-exclamation-point",
       size: 24,
       node: [
@@ -975,8 +1003,8 @@ var init_circle_exclamation_point = __esm({
       ],
       aliases: ["alert-circle", "circle-alert"]
     };
-    __iconData22.node;
-    CircleExclamationPoint = createLucideIcon(__iconData22);
+    __iconData23.node;
+    CircleExclamationPoint = createLucideIcon(__iconData23);
   }
 });
 
@@ -994,14 +1022,14 @@ var init_circle_alert = __esm({
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/rotate-ccw.mjs
 var rotate_ccw_exports = {};
 __export(rotate_ccw_exports, {
-  __iconData: () => __iconData23,
+  __iconData: () => __iconData24,
   default: () => RotateCcw
 });
-var __iconData23, RotateCcw;
+var __iconData24, RotateCcw;
 var init_rotate_ccw = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/rotate-ccw.mjs"() {
     init_createLucideIcon();
-    __iconData23 = {
+    __iconData24 = {
       name: "rotate-ccw",
       size: 24,
       node: [
@@ -1009,22 +1037,22 @@ var init_rotate_ccw = __esm({
         ["path", { d: "M3 3v5h5", key: "1xhq8a" }]
       ]
     };
-    __iconData23.node;
-    RotateCcw = createLucideIcon(__iconData23);
+    __iconData24.node;
+    RotateCcw = createLucideIcon(__iconData24);
   }
 });
 
 // node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/play.mjs
 var play_exports = {};
 __export(play_exports, {
-  __iconData: () => __iconData24,
+  __iconData: () => __iconData25,
   default: () => Play
 });
-var __iconData24, Play;
+var __iconData25, Play;
 var init_play = __esm({
   "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/play.mjs"() {
     init_createLucideIcon();
-    __iconData24 = {
+    __iconData25 = {
       name: "play",
       size: 24,
       node: [
@@ -1037,36 +1065,8 @@ var init_play = __esm({
         ]
       ]
     };
-    __iconData24.node;
-    Play = createLucideIcon(__iconData24);
-  }
-});
-
-// node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/message-square.mjs
-var message_square_exports = {};
-__export(message_square_exports, {
-  __iconData: () => __iconData25,
-  default: () => MessageSquare
-});
-var __iconData25, MessageSquare;
-var init_message_square = __esm({
-  "node_modules/.pnpm/lucide-react@1.70.0_react@18.3.1/node_modules/lucide-react/dist/esm/icons/message-square.mjs"() {
-    init_createLucideIcon();
-    __iconData25 = {
-      name: "message-square",
-      size: 24,
-      node: [
-        [
-          "path",
-          {
-            d: "M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z",
-            key: "18887p"
-          }
-        ]
-      ]
-    };
     __iconData25.node;
-    MessageSquare = createLucideIcon(__iconData25);
+    Play = createLucideIcon(__iconData25);
   }
 });
 
@@ -1075,6 +1075,8 @@ var require_icons2 = __commonJS({
   "packages/addons/message/client/ui/icons.cjs"(exports2, module2) {
     "use strict";
     var icons = require_icons();
+    var messageSquare = (init_message_square(), __toCommonJS(message_square_exports));
+    var messageSquareNode = messageSquare.__iconData && messageSquare.__iconData.node;
     var set = icons.create("wbg", {
       bell: (init_bell(), __toCommonJS(bell_exports)).default,
       "bell-off": (init_bell_off(), __toCommonJS(bell_off_exports)).default,
@@ -1100,9 +1102,15 @@ var require_icons2 = __commonJS({
       error: (init_circle_alert(), __toCommonJS(circle_alert_exports)).default,
       reset: (init_rotate_ccw(), __toCommonJS(rotate_ccw_exports)).default,
       play: (init_play(), __toCommonJS(play_exports)).default,
-      "message-square": (init_message_square(), __toCommonJS(message_square_exports)).default
+      "message-square": messageSquare.default
     }, { fallback: "info", tabIcon: true });
-    module2.exports = { ICONS: set.ICONS, Icon: set.Icon, label: set.label, tabIcon: set.tabIcon };
+    module2.exports = {
+      ICONS: set.ICONS,
+      Icon: set.Icon,
+      label: set.label,
+      tabIcon: set.tabIcon,
+      MESSAGE_SQUARE_NODE: messageSquareNode || []
+    };
   }
 });
 
@@ -3938,7 +3946,8 @@ var require_style = __commonJS({
 var require_button2 = __commonJS({
   "packages/addons/message/client/float/button.cjs"(exports2, module2) {
     "use strict";
-    var ICON_PATH = "M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z";
+    var MESSAGE_SQUARE_NODE = require_icons2().MESSAGE_SQUARE_NODE;
+    var SVG_NS = "http://www.w3.org/2000/svg";
     var PULSE_MS = 600;
     function label(lang, count) {
       var n = count > 0 ? count : 0;
@@ -3964,7 +3973,7 @@ var require_button2 = __commonJS({
       btn.setAttribute("data-pos", "bottom-right");
       btn.setAttribute("aria-label", label(lang, 0));
       btn.setAttribute("title", label(lang, 0));
-      var svg = doc.createElementNS("http://www.w3.org/2000/svg", "svg");
+      var svg = doc.createElementNS(SVG_NS, "svg");
       svg.setAttribute("viewBox", "0 0 24 24");
       svg.setAttribute("fill", "none");
       svg.setAttribute("stroke", "currentColor");
@@ -3972,9 +3981,13 @@ var require_button2 = __commonJS({
       svg.setAttribute("stroke-linecap", "round");
       svg.setAttribute("stroke-linejoin", "round");
       svg.setAttribute("aria-hidden", "true");
-      var path = doc.createElementNS("http://www.w3.org/2000/svg", "path");
-      path.setAttribute("d", ICON_PATH);
-      svg.appendChild(path);
+      MESSAGE_SQUARE_NODE.forEach(function(entry) {
+        var node = doc.createElementNS(SVG_NS, entry[0]);
+        Object.keys(entry[1] || {}).forEach(function(key) {
+          if (key !== "key") node.setAttribute(key, entry[1][key]);
+        });
+        svg.appendChild(node);
+      });
       btn.appendChild(svg);
       var badge = doc.createElement("span");
       badge.className = "wbm-float-badge";
@@ -4052,7 +4065,7 @@ var require_button2 = __commonJS({
         destroy
       };
     }
-    module2.exports = { createButton, ICON_PATH, PULSE_MS };
+    module2.exports = { createButton, PULSE_MS };
   }
 });
 
@@ -4794,7 +4807,7 @@ var L = require_density_layout();
   ensureStyles();
   host.registerAddon({
     id: "wb-addon-message",
-    version: "0.8.5",
+    version: "0.8.6",
     icon: ICONS["message-square"],
     views: [
       {

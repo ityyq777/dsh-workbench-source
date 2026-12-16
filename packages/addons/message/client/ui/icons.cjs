@@ -1,6 +1,9 @@
 "use strict";
 // 图标表：lucide 图标按需引入，用哪个引哪个——这些图标都会随本插件 client.js 打包。
 var icons = require("../../../lib/icons.cjs");
+var messageSquare = require("lucide-react/icons/message-square");
+// 测试桩只暴露默认组件；纯 DOM 浮标需要图元数据，拿不到时退回空图形列表。
+var messageSquareNode = messageSquare.__iconData && messageSquare.__iconData.node;
 
 var set = icons.create("wbg", {
   bell: require("lucide-react/icons/bell").default,
@@ -27,7 +30,13 @@ var set = icons.create("wbg", {
   error: require("lucide-react/icons/circle-alert").default,
   reset: require("lucide-react/icons/rotate-ccw").default,
   play: require("lucide-react/icons/play").default,
-  "message-square": require("lucide-react/icons/message-square").default,
+  "message-square": messageSquare.default,
 }, { fallback: "info", tabIcon: true });
 
-module.exports = { ICONS: set.ICONS, Icon: set.Icon, label: set.label, tabIcon: set.tabIcon };
+module.exports = {
+  ICONS: set.ICONS,
+  Icon: set.Icon,
+  label: set.label,
+  tabIcon: set.tabIcon,
+  MESSAGE_SQUARE_NODE: messageSquareNode || [],
+};

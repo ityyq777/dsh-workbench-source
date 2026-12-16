@@ -8684,6 +8684,7 @@ var require_list_pager = __commonJS({
 var require_timeline_member_rows = __commonJS({
   "packages/addons/tasks/client/timeline/timeline-member-rows.cjs"(exports2, module2) {
     "use strict";
+    var Icon2 = require_icons2().Icon;
     module2.exports = function createMemberRows(React, statusInfo) {
       var h = React.createElement;
       return function MemberRows(props) {
@@ -8703,7 +8704,7 @@ var require_timeline_member_rows = __commonJS({
             h("span", { className: "wbt-badge " + status.cls }, status[lang]),
             props.onRemove ? h("button", { type: "button", className: "wbt-timeline-remove", disabled: props.disabled, title: remove, "aria-label": remove, onClick: function(event) {
               props.onRemove(task, event);
-            } }, h("svg", { width: 14, height: 14, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, "aria-hidden": true }, h("path", { d: "M5 12h14" }))) : null
+            } }, h(Icon2, { name: "minus", size: 14, strokeWidth: 2 })) : null
           );
         }));
       };
@@ -14696,7 +14697,7 @@ var L = require_density_layout().createLadder({ short: { maxHeight: 560 } });
   var TimelineNarrowView = require_narrow_shell4()({ React, COPY, statusInfo, Icon: Icon2, injectCss });
   host.registerAddon({
     id: "wb-addon-tasks",
-    version: "5.21.5",
+    version: "5.21.6",
     icon: ICONS["list-checks"],
     // 贡献声明写在 registerAddon 里：卸载任务插件时宿主按 addonId 一起撤销，
     // 不会在邮件里留一个渲染即报错的孤儿按钮。

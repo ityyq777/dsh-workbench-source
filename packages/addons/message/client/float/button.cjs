@@ -2,12 +2,12 @@
 /**
  * 全局消息悬浮按钮：纯 DOM（不依赖 React），浮层在插件页之外常驻。
  *
- * 图标用 lucide `message-square` 的同款几何内联绘制：这里在 React 之外，
- * 拿不到宿主 react，也不想为一张图标把 lucide 运行时打进消息插件。
+ * 图标取本插件图标表里的 lucide `message-square` 图形数据，再用原生 SVG DOM 绘制：
+ * 这里在 React 之外，不能直接渲染图标组件。
  */
 
-var ICON_PATH =
-  "M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z";
+var MESSAGE_SQUARE_NODE = require("../ui/icons.cjs").MESSAGE_SQUARE_NODE;
+var SVG_NS = "http://www.w3.org/2000/svg";
 var PULSE_MS = 600;
 
 function label(lang, count) {
@@ -45,7 +45,7 @@ function createButton(options) {
   btn.setAttribute("aria-label", label(lang, 0));
   btn.setAttribute("title", label(lang, 0));
 
-  var svg = doc.createElementNS("http://www.w3.org/2000/svg", "svg");
+  var svg = doc.createElementNS(SVG_NS, "svg");
   svg.setAttribute("viewBox", "0 0 24 24");
   svg.setAttribute("fill", "none");
   svg.setAttribute("stroke", "currentColor");
@@ -53,9 +53,13 @@ function createButton(options) {
   svg.setAttribute("stroke-linecap", "round");
   svg.setAttribute("stroke-linejoin", "round");
   svg.setAttribute("aria-hidden", "true");
-  var path = doc.createElementNS("http://www.w3.org/2000/svg", "path");
-  path.setAttribute("d", ICON_PATH);
-  svg.appendChild(path);
+  MESSAGE_SQUARE_NODE.forEach(function (entry) {
+    var node = doc.createElementNS(SVG_NS, entry[0]);
+    Object.keys(entry[1] || {}).forEach(function (key) {
+      if (key !== "key") node.setAttribute(key, entry[1][key]);
+    });
+    svg.appendChild(node);
+  });
   btn.appendChild(svg);
 
   var badge = doc.createElement("span");
@@ -151,4 +155,4 @@ function createButton(options) {
   };
 }
 
-module.exports = { createButton: createButton, ICON_PATH: ICON_PATH, PULSE_MS: PULSE_MS };
+module.exports = { createButton: createButton, PULSE_MS: PULSE_MS };

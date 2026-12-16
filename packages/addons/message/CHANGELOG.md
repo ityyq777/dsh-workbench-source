@@ -1,7 +1,11 @@
 # 消息插件 CHANGELOG
 
-> 包名：`dsh-workbench-message`；当前版本：0.8.5（以 `package.json` 为准）。
+> 包名：`dsh-workbench-message`；当前版本：0.8.6（以 `package.json` 为准）。
 > 源码入口 `lib/index.js` 只保留用途与当前版本，版本历史统一记录在这里；此后发版只追加本文件，不再往源码写版本史。
+
+## 0.8.6 — 2026-12-16
+
+- 全局消息悬浮按钮不再内联手写的 `message-square` 路径：图形数据改由本插件图标表里 lucide 的 `message-square` 提供，再用原生 SVG DOM 绘制。
 
 ## 0.8.5 — 2026-12-16
 
