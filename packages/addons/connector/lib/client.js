@@ -879,7 +879,9 @@ var require_disclosure_styles = __commonJS({
     module2.exports = [
       ".wb-disc{min-width:0;border:0;padding:0;margin:0}",
       // 原生 details/summary 保留键盘与无障碍语义，这里只接管观感：去掉默认三角并铺满整行。
-      ".wb-disc>summary{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12.5px;font-weight:600;line-height:1.6;color:inherit;user-select:none;list-style:none;padding:2px 8px 2px 2px;margin:-2px -8px -2px -2px;border-radius:7px}",
+      // 只保留纵向负外边距：横向 -8px/-2px 会让折叠头比父容器宽 10px，父级一旦声明
+      // overflow:auto（统计页、面板正文这类滚动容器），就凭空多出一条横向滚动条。
+      ".wb-disc>summary{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12.5px;font-weight:600;line-height:1.6;color:inherit;user-select:none;list-style:none;padding:2px 8px 2px 2px;margin:-2px 0;border-radius:7px;box-sizing:border-box;max-width:100%}",
       ".wb-disc>summary::-webkit-details-marker{display:none}",
       '.wb-disc>summary::marker{content:""}',
       ".wb-disc>summary:hover{background:color-mix(in oklab,currentColor 6%,transparent)}",

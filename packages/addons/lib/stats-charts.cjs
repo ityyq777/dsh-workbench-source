@@ -60,7 +60,9 @@ function css(prefix, extra) {
     ".@-kpi.@-kpi-tone-warn .@-kpi-v{color:var(--dsw-alias-state-warn-primary)}",
     ".@-kpi.@-kpi-tone-ok .@-kpi-v{color:var(--dsw-alias-state-success-primary)}",
     ".@-donut{display:flex;align-items:center;gap:16px;flex-wrap:wrap}",
-    ".@-donut svg{flex:0 0 auto}",
+    // 圆环尺寸由容器决定：卡片窄于 svg 固有宽度时（例如中档四列里的一张卡）
+    // 固定 168px 会顶出卡片边框被裁掉一块，这里允许它在固有宽度内收缩。
+    ".@-donut svg{flex:0 1 auto;max-width:100%;height:auto}",
     // legendBottom 变体：圆环居中、图例移到下方（仅排布细节，不含结构开关语义）
     ".@-donut.@-donut-bottom{flex-direction:column;align-items:center}",
     ".@-donut.@-donut-bottom .@-legend{width:100%;min-width:0}",

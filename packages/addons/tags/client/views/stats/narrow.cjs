@@ -16,7 +16,7 @@ var NARROW_STYLE_ID = "wb-addon-tags-stats-narrow-css";
 // 窄档专属样式：颜色全部来自主题 token，只写这一份；结构差异在壳里，像素细节在末尾。
 var NARROW_CSS = [
   ".wbg-stats-narrow{display:flex;flex-direction:column;flex:1;min-height:0;color:inherit;font-size:13px}",
-  ".wbg-narrow-stats{display:flex;flex-direction:column;gap:12px;flex:1;min-height:0;overflow:auto;padding:10px 10px 16px}",
+  ".wbg-narrow-stats{display:flex;flex-direction:column;gap:12px;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:10px 10px 16px}",
   ".wbg-narrow-head{display:flex;align-items:center;gap:8px;flex:none}",
   ".wbg-narrow-head h2{margin:0;font-size:17px;font-weight:640}",
   ".wbg-narrow-scope{color:var(--wb-muted,color-mix(in oklab,currentColor 55%,transparent));font-size:12px}",

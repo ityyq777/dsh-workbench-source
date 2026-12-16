@@ -4106,7 +4106,9 @@ var require_disclosure_styles = __commonJS({
     module2.exports = [
       ".wb-disc{min-width:0;border:0;padding:0;margin:0}",
       // 原生 details/summary 保留键盘与无障碍语义，这里只接管观感：去掉默认三角并铺满整行。
-      ".wb-disc>summary{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12.5px;font-weight:600;line-height:1.6;color:inherit;user-select:none;list-style:none;padding:2px 8px 2px 2px;margin:-2px -8px -2px -2px;border-radius:7px}",
+      // 只保留纵向负外边距：横向 -8px/-2px 会让折叠头比父容器宽 10px，父级一旦声明
+      // overflow:auto（统计页、面板正文这类滚动容器），就凭空多出一条横向滚动条。
+      ".wb-disc>summary{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12.5px;font-weight:600;line-height:1.6;color:inherit;user-select:none;list-style:none;padding:2px 8px 2px 2px;margin:-2px 0;border-radius:7px;box-sizing:border-box;max-width:100%}",
       ".wb-disc>summary::-webkit-details-marker{display:none}",
       '.wb-disc>summary::marker{content:""}',
       ".wb-disc>summary:hover{background:color-mix(in oklab,currentColor 6%,transparent)}",
@@ -12359,7 +12361,9 @@ var require_stats_charts = __commonJS({
         ".@-kpi.@-kpi-tone-warn .@-kpi-v{color:var(--dsw-alias-state-warn-primary)}",
         ".@-kpi.@-kpi-tone-ok .@-kpi-v{color:var(--dsw-alias-state-success-primary)}",
         ".@-donut{display:flex;align-items:center;gap:16px;flex-wrap:wrap}",
-        ".@-donut svg{flex:0 0 auto}",
+        // 圆环尺寸由容器决定：卡片窄于 svg 固有宽度时（例如中档四列里的一张卡）
+        // 固定 168px 会顶出卡片边框被裁掉一块，这里允许它在固有宽度内收缩。
+        ".@-donut svg{flex:0 1 auto;max-width:100%;height:auto}",
         // legendBottom 变体：圆环居中、图例移到下方（仅排布细节，不含结构开关语义）
         ".@-donut.@-donut-bottom{flex-direction:column;align-items:center}",
         ".@-donut.@-donut-bottom .@-legend{width:100%;min-width:0}",

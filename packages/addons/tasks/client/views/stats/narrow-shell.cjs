@@ -25,8 +25,8 @@ module.exports = function TasksStatsNarrowShell(props) {
       kind: "bottom",
       title: (props.lang === "en" ? "Filters" : "统计范围"),
       render: function () {
-        // 面板内控件纵向重排：RangeSwitch 根节点是 flex-wrap 横排，这里收成单列（像素级排布）。
-        return h("div", { className: "wbt-stats-panel", style: { display: "flex", flexDirection: "column", gap: "12px", padding: "12px" } }, parts.picker, parts.nodePicker);
+        // 面板内控件纵向重排：RangeSwitch 根节点是 flex-wrap 横排，这里收成单列（样式见 charts.cjs 的 .wbt-stats-panel）。
+        return h("div", { className: "wbt-stats-panel" }, parts.picker, parts.nodePicker);
       },
     });
   }

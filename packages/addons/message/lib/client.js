@@ -3596,7 +3596,7 @@ var require_compact2 = __commonJS({
       var h = m.h;
       var state = P.stateBlock(m);
       var body = h("div", { className: "wbm-stats-flow", key: "body" }, [
-        h("div", { className: "wbm-kpi-grid wbm-kpi-4", key: "kpis" }, P.kpis(m, { hint: false })),
+        h("div", { className: "wbm-kpi-grid wbm-kpi-2", key: "kpis" }, P.kpis(m, { hint: false })),
         h("div", { className: "wbmx-sgrid", key: "grid" }, [
           P.trend(m, { span: 12, height: 160 }),
           P.levelCard(m, { span: 6 }),
@@ -4798,7 +4798,7 @@ var L = require_density_layout();
   ensureStyles();
   host.registerAddon({
     id: "wb-addon-message",
-    version: "0.8.3",
+    version: "0.8.4",
     icon: ICONS["message-square"],
     views: [
       {

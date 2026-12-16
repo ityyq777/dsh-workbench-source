@@ -248,8 +248,10 @@ test("长按进入多选：卡片换勾选、底条出现批量动作", async ()
   assert.equal(byClass(tree, "wbs-sitecard-pick").length, 2, "每张卡左侧换成勾选框");
 });
 
-test("统计页层级：窄/短档由面板栈底座兜底滚动，宽/中档的根就是统计框", async () => {
-  for (const name of ["SitesStatsNarrow", "SitesStatsShort"]) {
+test("统计页层级：中/窄/短档由面板栈底座兜底滚动，宽档的根就是统计框", async () => {
+  // 中档也进了面板模式：≤899 时工具条挤不进一行，范围与日历改走底部面板，
+  // 面板要盖在统计页上就得有面板栈底座；只有宽档仍是「视图根即统计框」。
+  for (const name of ["SitesStatsMid", "SitesStatsNarrow", "SitesStatsShort"]) {
     const tree = await (await mount(mkApi(), "views/stats.cjs", name)).paint();
     assert.equal(byClass(tree, "wbpanel-base").length, 1, name + " 整页包在面板栈底座里（时间范围面板要盖在统计页上）");
     const base = byClass(tree, "wbpanel-base")[0];
@@ -257,7 +259,7 @@ test("统计页层级：窄/短档由面板栈底座兜底滚动，宽/中档的
     assert.ok(String(frame.props?.className || "").includes("wbs-stats"), name + " 的底座唯一子节点就是统计框，滚动槽由底座交给它");
     assert.equal(byClass(base, "wbpanel").length, 0, "面板层是底座的兄弟，不跟视图抢横向空间");
   }
-  for (const name of ["SitesStatsView", "SitesStatsMid"]) {
+  for (const name of ["SitesStatsView"]) {
     const tree = await (await mount(mkApi(), "views/stats.cjs", name)).paint();
     assert.equal(byClass(tree, "wbpanel-base").length, 0, name + " 不包面板栈：滚动由宿主 .wb-view-host 的兜底给到视图根");
     assert.ok(String(byClass(tree, "wbs-stats")[0].props?.className || "").includes("wbs-stats"), name + " 的视图根就是统计框");

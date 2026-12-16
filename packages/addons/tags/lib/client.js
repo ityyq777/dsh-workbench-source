@@ -1673,7 +1673,7 @@ var require_narrow = __commonJS({
     var NARROW_STYLE_ID = "wb-addon-tags-stats-narrow-css";
     var NARROW_CSS = [
       ".wbg-stats-narrow{display:flex;flex-direction:column;flex:1;min-height:0;color:inherit;font-size:13px}",
-      ".wbg-narrow-stats{display:flex;flex-direction:column;gap:12px;flex:1;min-height:0;overflow:auto;padding:10px 10px 16px}",
+      ".wbg-narrow-stats{display:flex;flex-direction:column;gap:12px;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:10px 10px 16px}",
       ".wbg-narrow-head{display:flex;align-items:center;gap:8px;flex:none}",
       ".wbg-narrow-head h2{margin:0;font-size:17px;font-weight:640}",
       ".wbg-narrow-scope{color:var(--wb-muted,color-mix(in oklab,currentColor 55%,transparent));font-size:12px}",
@@ -4672,7 +4672,7 @@ var TagsRecordsCompact = require_compact2();
 var TagsRecordsNarrow = require_narrow2();
 host.registerAddon({
   id: "wb-addon-tags",
-  version: "1.11.3",
+  version: "1.11.4",
   icon: ICONS.tag,
   views: [
     {

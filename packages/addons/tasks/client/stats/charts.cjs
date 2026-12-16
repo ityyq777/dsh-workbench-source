@@ -21,7 +21,19 @@ var STATUS_COLORS = { "0": COLORS[0], "1": COLORS[3], "2": COLORS[1], "4": COLOR
 function css(prefix) {
   return [
     ".@-table-link{border:0;padding:0;background:none;font:inherit;color:var(--dsw-alias-brand-primary);text-align:left;cursor:pointer}.@-table-link:hover{text-decoration:underline}.@-table-link:focus-visible{outline:2px solid currentColor;outline-offset:3px}.@-recent-difficulty{white-space:nowrap}.@-recent-reason{opacity:.65}",
-    ".@-stats{display:flex;flex-direction:column;gap:18px;padding:4px 2px 24px;flex:1;min-height:0;overflow:auto;color:var(--dsw-alias-label-primary)}",
+    // 这一层是整页滚动容器：只允许纵向滚动。横向交给卡片内部（表格/长标题自己裁），
+    // 否则子元素多出的几个像素（折叠头、长路径）就会变成页面级横向滚动条。
+    ".@-stats{display:flex;flex-direction:column;gap:18px;padding:4px 2px 24px;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;color:var(--dsw-alias-label-primary)}",
+    // 面板式工具条（紧凑档/窄档）：主平面只留「当前范围」「截至」「刷新」三件事。
+    ".@-stats-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}",
+    ".@-stats-bar .@-stats-refresh{margin-left:auto}",
+    ".@-stats-range{appearance:none;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);border-radius:8px;font-family:inherit;font-size:12.5px;padding:6px 10px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;min-width:0;max-width:100%;white-space:nowrap}",
+    ".@-stats-range:hover{border-color:var(--dsw-alias-brand-primary);color:var(--dsw-alias-brand-primary)}",
+    ".@-stats-range:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:1px}",
+    ".@-stats-range-caret{font-size:10px;opacity:.7}",
+    // 底部面板正文：范围选择器与节点选择器纵向重排（RangeSwitch 根节点是横排 flex）。
+    ".@-stats-panel{display:flex;flex-direction:column;gap:12px;padding:12px;min-width:0}",
+    ".@-stats-panel>*{min-width:0}",
     ".@-stoolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
     ".@-seg{display:inline-flex;border:1px solid var(--dsw-alias-border-l2);border-radius:9px;overflow:hidden;background:var(--dsw-alias-bg-layer-1)}",
     ".@-seg button{appearance:none;border:0;background:transparent;color:var(--dsw-alias-label-secondary);font-size:12px;padding:6px 10px;cursor:pointer;white-space:nowrap}",

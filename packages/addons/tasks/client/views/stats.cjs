@@ -535,11 +535,20 @@ function TasksStatsBody(props) {
       });
     }
     if (opts.toolbarMode === "panel") {
-      // narrow 壳：范围与节点选择收进底部面板（面板里纵向排），顶栏只留刷新一行。
+      // 窄档/紧凑档：把范围与节点选择收进底部面板，主平面只留「当前范围 + 刷新」。
+      // 按钮文案显示当前命中范围（如「近 30 天」）而不是「自定义日期范围」——后者是面板里
+      // 的一个选项，摆在主平面会让人以为只能手选日期。
+      var currentLabel = customFrom || customTo
+        ? t.rangeCustom
+        : ((options.filter(function (o) { return o.key === range; })[0] || {}).label || t.range30);
       return h("div", { className: "wbt-stats-bar" },
-        h("button", { type: "button", className: "wbt-ghost", disabled: !!loading, onClick: function () { load(false); } }, t.refresh),
+        h("button", {
+          type: "button", className: "wbt-stats-range", "aria-label": t.rangeLabel || t.rangeCustom,
+          "aria-haspopup": "dialog",
+          onClick: function () { opts.openFilters({ picker: picker, nodePicker: nodePicker() }); },
+        }, currentLabel, h("span", { className: "wbt-stats-range-caret", "aria-hidden": "true" }, "▾")),
         h("span", { className: "wbt-muted" }, data && data.generatedAt ? t.asOf + " " + ch.timeText(data.generatedAt) : ""),
-        h("button", { type: "button", className: "wbt-btn", onClick: function () { opts.openFilters({ picker: picker, nodePicker: nodePicker() }); } }, t.rangeCustom));
+        h("button", { type: "button", className: "wbt-ghost wbt-stats-refresh", disabled: !!loading, onClick: function () { load(false); } }, t.refresh));
     }
     return h(ch.RangeSwitch, {
       options: options, value: customFrom || customTo ? null : range,

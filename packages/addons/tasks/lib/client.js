@@ -447,7 +447,19 @@ var require_charts = __commonJS({
     function css(prefix) {
       return [
         ".@-table-link{border:0;padding:0;background:none;font:inherit;color:var(--dsw-alias-brand-primary);text-align:left;cursor:pointer}.@-table-link:hover{text-decoration:underline}.@-table-link:focus-visible{outline:2px solid currentColor;outline-offset:3px}.@-recent-difficulty{white-space:nowrap}.@-recent-reason{opacity:.65}",
-        ".@-stats{display:flex;flex-direction:column;gap:18px;padding:4px 2px 24px;flex:1;min-height:0;overflow:auto;color:var(--dsw-alias-label-primary)}",
+        // 这一层是整页滚动容器：只允许纵向滚动。横向交给卡片内部（表格/长标题自己裁），
+        // 否则子元素多出的几个像素（折叠头、长路径）就会变成页面级横向滚动条。
+        ".@-stats{display:flex;flex-direction:column;gap:18px;padding:4px 2px 24px;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;color:var(--dsw-alias-label-primary)}",
+        // 面板式工具条（紧凑档/窄档）：主平面只留「当前范围」「截至」「刷新」三件事。
+        ".@-stats-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}",
+        ".@-stats-bar .@-stats-refresh{margin-left:auto}",
+        ".@-stats-range{appearance:none;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);border-radius:8px;font-family:inherit;font-size:12.5px;padding:6px 10px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;min-width:0;max-width:100%;white-space:nowrap}",
+        ".@-stats-range:hover{border-color:var(--dsw-alias-brand-primary);color:var(--dsw-alias-brand-primary)}",
+        ".@-stats-range:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:1px}",
+        ".@-stats-range-caret{font-size:10px;opacity:.7}",
+        // 底部面板正文：范围选择器与节点选择器纵向重排（RangeSwitch 根节点是横排 flex）。
+        ".@-stats-panel{display:flex;flex-direction:column;gap:12px;padding:12px;min-width:0}",
+        ".@-stats-panel>*{min-width:0}",
         ".@-stoolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
         ".@-seg{display:inline-flex;border:1px solid var(--dsw-alias-border-l2);border-radius:9px;overflow:hidden;background:var(--dsw-alias-bg-layer-1)}",
         ".@-seg button{appearance:none;border:0;background:transparent;color:var(--dsw-alias-label-secondary);font-size:12px;padding:6px 10px;cursor:pointer;white-space:nowrap}",
@@ -3705,7 +3717,7 @@ var require_narrow_shell = __commonJS({
           kind: "bottom",
           title: props.lang === "en" ? "Filters" : "统计范围",
           render: function() {
-            return h("div", { className: "wbt-stats-panel", style: { display: "flex", flexDirection: "column", gap: "12px", padding: "12px" } }, parts.picker, parts.nodePicker);
+            return h("div", { className: "wbt-stats-panel" }, parts.picker, parts.nodePicker);
           }
         });
       }
@@ -3734,10 +3746,34 @@ var require_compact_shell = __commonJS({
   "packages/addons/tasks/client/views/stats/compact-shell.cjs"(exports2, module2) {
     "use strict";
     var statsView = require_stats();
+    var panelHost = require_panel_host();
     module2.exports = function TasksStatsCompactShell(props) {
-      return statsView.TasksStatsBody(Object.assign({}, props, {
-        shellOpts: { shellClass: "wbt-stats-compact", histHeight: 120, layoutTag: "compact" }
+      var React = require("react");
+      var h = props.h || React.createElement;
+      var stackRef = React.useRef(null);
+      if (!stackRef.current) stackRef.current = panelHost.createStore();
+      var stack = stackRef.current;
+      function openFilters(parts) {
+        stack.push({
+          id: "stats-filters",
+          kind: "bottom",
+          title: props.lang === "en" ? "Stats range" : "统计范围",
+          render: function() {
+            return h("div", { className: "wbt-stats-panel" }, parts.picker, parts.nodePicker);
+          }
+        });
+      }
+      var body = statsView.TasksStatsBody(Object.assign({}, props, {
+        shellOpts: {
+          shellClass: "wbt-stats-compact",
+          histHeight: 120,
+          layoutTag: "compact",
+          toolbarMode: "panel",
+          inlineNodePicker: false,
+          openFilters
+        }
       }));
+      return h(panelHost.PanelHost, { h, React, store: stack }, body);
     };
   }
 });
@@ -4525,16 +4561,25 @@ var require_stats = __commonJS({
           });
         }
         if (opts.toolbarMode === "panel") {
+          var currentLabel = customFrom || customTo ? t.rangeCustom : (options.filter(function(o) {
+            return o.key === range;
+          })[0] || {}).label || t.range30;
           return h(
             "div",
             { className: "wbt-stats-bar" },
-            h("button", { type: "button", className: "wbt-ghost", disabled: !!loading, onClick: function() {
-              load(false);
-            } }, t.refresh),
+            h("button", {
+              type: "button",
+              className: "wbt-stats-range",
+              "aria-label": t.rangeLabel || t.rangeCustom,
+              "aria-haspopup": "dialog",
+              onClick: function() {
+                opts.openFilters({ picker, nodePicker: nodePicker() });
+              }
+            }, currentLabel, h("span", { className: "wbt-stats-range-caret", "aria-hidden": "true" }, "▾")),
             h("span", { className: "wbt-muted" }, data && data.generatedAt ? t.asOf + " " + ch.timeText(data.generatedAt) : ""),
-            h("button", { type: "button", className: "wbt-btn", onClick: function() {
-              opts.openFilters({ picker, nodePicker: nodePicker() });
-            } }, t.rangeCustom)
+            h("button", { type: "button", className: "wbt-ghost wbt-stats-refresh", disabled: !!loading, onClick: function() {
+              load(false);
+            } }, t.refresh)
           );
         }
         return h(ch.RangeSwitch, {
@@ -15015,7 +15060,7 @@ var L = require_density_layout().createLadder({ short: { maxHeight: 560 } });
   var TimelineNarrowView = require_narrow_shell4()({ React, COPY, statusInfo, Icon: Icon2, injectCss });
   host.registerAddon({
     id: "wb-addon-tasks",
-    version: "5.21.3",
+    version: "5.21.4",
     icon: ICONS["list-checks"],
     // 贡献声明写在 registerAddon 里：卸载任务插件时宿主按 addonId 一起撤销，
     // 不会在邮件里留一个渲染即报错的孤儿按钮。

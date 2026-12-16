@@ -1638,6 +1638,9 @@ var require_stats_parts = __commonJS({
         rangeFrom: "起始日期",
         rangeTo: "终止日期",
         rangeClear: "清除自定义范围",
+        // 面板标题与 chip 的无障碍名用「时间范围」，不再借用「自定义日期范围」——
+        // 后者是面板里的一个选项，拿来当标题会让当前选的是「30 天」时标题说自定义。
+        rangeLabel: "时间范围",
         rangeCustom: "自定义日期范围",
         rangeIncomplete: "请选择完整的起始与终止日期",
         rangeInvalid: "起始日期不能晚于终止日期",
@@ -1706,6 +1709,7 @@ var require_stats_parts = __commonJS({
         rangeFrom: "Start date",
         rangeTo: "End date",
         rangeClear: "Clear custom range",
+        rangeLabel: "Time range",
         rangeCustom: "Custom date range",
         rangeIncomplete: "Pick both start and end dates",
         rangeInvalid: "Start date must not be after end date",
@@ -1941,6 +1945,9 @@ var require_stats_parts = __commonJS({
             h2(Icon3, { name: "filter", size: 14 }),
             h2("span", null, current)
           ),
+          m.data && m.data.generatedAt ? h2("span", { className: "wbs-muted" }, t.asOf + " " + m.ch.timeText(m.data.generatedAt)) : null,
+          m.customHint ? h2("span", { className: "wbs-muted" }, m.customHint) : null,
+          // 刷新放最右：它是这一行唯一的动作，夹在区间与「截至」之间读起来像状态指示器。
           h2("button", {
             type: "button",
             className: "wbs-btn icononly wbs-iconbtn",
@@ -1949,9 +1956,7 @@ var require_stats_parts = __commonJS({
             onClick: function() {
               m.reload(false);
             }
-          }, h2(Icon3, { name: "refresh", size: 15 })),
-          m.data && m.data.generatedAt ? h2("span", { className: "wbs-muted" }, t.asOf + " " + m.ch.timeText(m.data.generatedAt)) : null,
-          m.customHint ? h2("span", { className: "wbs-muted" }, m.customHint) : null
+          }, h2(Icon3, { name: "refresh", size: 15 }))
         );
       }
       return h2("div", { className: "wbs-strip" }, h2(ScrollStrip, { h: h2, React: React2, label: t.rangeCustom }, h2(ch.RangeSwitch, {
@@ -2298,6 +2303,8 @@ var require_stats = __commonJS({
       dup: 12,
       orphan: 12,
       emptyNodes: 12,
+      rangesShort: true,
+      toolbarMode: "panel",
       cols: { stale: ["name", "ageDays"], dup: ["url"], emptyNodes: ["name"] }
     };
     var NARROW = {
@@ -7415,10 +7422,16 @@ var require_styles = __commonJS({
       ".wbs-strip-compact .wbs-btn.sm{gap:6px;min-width:0;max-width:100%}",
       ".wbs-strip-compact .wbs-btn.sm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       ".wbs-strip-compact .wbs-muted{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      // 刷新按钮靠右：区间 chip 与「截至」左对齐，动作单独落在尾部，避免被误读成状态指示器。
+      ".wbs-strip-compact .wbs-iconbtn{margin-left:auto;flex:0 0 auto}",
       ".wbs-statspick{display:flex;flex-direction:column;gap:10px;padding:12px}",
-      ".wbs-sgrid-1{grid-template-columns:minmax(0,1fr)}",
-      ".wbs-sgrid-2{grid-template-columns:repeat(2,minmax(0,1fr))}",
-      ".wbs-nsec{min-width:0;border:1px solid var(--wbs-line);border-radius:12px;background:var(--wb-card);padding:10px 12px}",
+      // 单列/两列档位要压过共享件 .wbs-sgrid 的 12 列声明：两者同为一个类名的选择器，
+      // 谁后注入谁生效，写成 .wbs-sgrid.wbs-sgrid-1 才稳定（此前窄档仍按 12 列布局，
+      // 四份折叠清单被挤成 23.5px 宽的竖条）。
+      ".wbs-sgrid.wbs-sgrid-1{grid-template-columns:minmax(0,1fr)}",
+      ".wbs-sgrid.wbs-sgrid-2{grid-template-columns:repeat(2,minmax(0,1fr))}",
+      // 折叠清单恒占满整行：这类区块没有 span 声明，落在多列网格里会被压成一列宽。
+      ".wbs-nsec{grid-column:1 / -1;min-width:0;border:1px solid var(--wbs-line);border-radius:12px;background:var(--wb-card);padding:10px 12px}",
       ".wbs-nlist{display:flex;flex-direction:column;gap:0;min-width:0}",
       ".wbs-nrow{display:flex;align-items:baseline;gap:8px;min-width:0;padding:7px 0;border-bottom:1px solid color-mix(in oklab,var(--wb-line) 45%,transparent)}",
       ".wbs-nrow:last-child{border-bottom:0}",
@@ -7468,7 +7481,7 @@ var L = require_density_layout().createLadder({ short: { maxHeight: 560 } });
   injectStyles({ id: "wb-addon-sites-css", css: cssText });
   host.registerAddon({
     id: "wb-addon-sites",
-    version: "1.24.3",
+    version: "1.24.4",
     icon: icons.ICONS["globe"],
     views: [
       // 每个尺寸段一个独立壳：宿主用 resolveVariant 裁决命中哪一个，只挂载那一个组件。

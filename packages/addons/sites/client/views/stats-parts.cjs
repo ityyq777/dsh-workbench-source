@@ -22,7 +22,9 @@ var COPY = {
     range7Short: "7 天", range30Short: "30 天", range90Short: "90 天", range365Short: "1 年", rangeAllShort: "全部",
     refresh: "刷新", asOf: "截至", retry: "重试", loadFail: "统计服务未就绪，请升级插件后重试",
     rangeFrom: "起始日期", rangeTo: "终止日期", rangeClear: "清除自定义范围",
-    rangeCustom: "自定义日期范围", rangeIncomplete: "请选择完整的起始与终止日期",
+    // 面板标题与 chip 的无障碍名用「时间范围」，不再借用「自定义日期范围」——
+    // 后者是面板里的一个选项，拿来当标题会让当前选的是「30 天」时标题说自定义。
+    rangeLabel: "时间范围", rangeCustom: "自定义日期范围", rangeIncomplete: "请选择完整的起始与终止日期",
     rangeInvalid: "起始日期不能晚于终止日期",
     sites: "站点总数", bindable: "可绑定", tagged: "有标签", coverage: "标签覆盖率",
     nodes: "目录数", noLink: "无链接", multiLink: "多链接", newSites: "范围内新增站点",
@@ -48,7 +50,7 @@ var COPY = {
     range7Short: "7d", range30Short: "30d", range90Short: "90d", range365Short: "1y", rangeAllShort: "All",
     refresh: "Refresh", asOf: "As of", retry: "Retry", loadFail: "Stats service not ready. Upgrade the plugin and retry.",
     rangeFrom: "Start date", rangeTo: "End date", rangeClear: "Clear custom range",
-    rangeCustom: "Custom date range", rangeIncomplete: "Pick both start and end dates",
+    rangeLabel: "Time range", rangeCustom: "Custom date range", rangeIncomplete: "Pick both start and end dates",
     rangeInvalid: "Start date must not be after end date",
     sites: "Sites", bindable: "Bindable", tagged: "Tagged", coverage: "Tag coverage",
     nodes: "Folders", noLink: "No link", multiLink: "Multi-link", newSites: "New sites",
@@ -209,12 +211,13 @@ function StatsStrip(m, spec) {
     return h("div", { className: "wbs-strip wbs-strip-compact" },
       h("button", { type: "button", className: "wbs-btn sm", onClick: openRange, "aria-label": t.rangeLabel || t.rangeCustom },
         h(Icon, { name: "filter", size: 14 }), h("span", null, current)),
+      m.data && m.data.generatedAt ? h("span", { className: "wbs-muted" }, t.asOf + " " + m.ch.timeText(m.data.generatedAt)) : null,
+      m.customHint ? h("span", { className: "wbs-muted" }, m.customHint) : null,
+      // 刷新放最右：它是这一行唯一的动作，夹在区间与「截至」之间读起来像状态指示器。
       h("button", {
         type: "button", className: "wbs-btn icononly wbs-iconbtn", title: t.refresh, "aria-label": t.refresh,
         onClick: function () { m.reload(false); },
-      }, h(Icon, { name: "refresh", size: 15 })),
-      m.data && m.data.generatedAt ? h("span", { className: "wbs-muted" }, t.asOf + " " + m.ch.timeText(m.data.generatedAt)) : null,
-      m.customHint ? h("span", { className: "wbs-muted" }, m.customHint) : null);
+      }, h(Icon, { name: "refresh", size: 15 })));
   }
   return h("div", { className: "wbs-strip" }, h(ScrollStrip, { h: h, React: React, label: t.rangeCustom }, h(ch.RangeSwitch, {
     options: picked, value: m.customFrom || m.customTo ? null : m.range,

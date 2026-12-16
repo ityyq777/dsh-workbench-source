@@ -21,10 +21,13 @@ var WIDE = {
 };
 
 // 中档：8 列网格，指标一行两个，趋势与列表整宽，表格去掉最右一列。
+// 工具条走底部面板：≤899 时「分段 + 日历 + 刷新 + 截至」挤不进一行（520 宽会把刷新按钮裁掉），
+// 主平面只留「当前区间 + 刷新」，与窄档同一套控件，不在这里塞一条横向滚动条。
 var MID = {
   kpis: true, kpisCls: "wbs-kpis-2",
   links: 12, fresh: 12, nodes: 12, trend: 12, topTags: 12,
   stale: 12, dup: 12, orphan: 12, emptyNodes: 12,
+  rangesShort: true, toolbarMode: "panel",
   cols: { stale: ["name", "ageDays"], dup: ["url"], emptyNodes: ["name"] },
 };
 
